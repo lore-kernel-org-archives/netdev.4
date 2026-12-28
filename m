@@ -1,102 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.193
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497742;
-	b=e1DfvSWa1+pN6I5io2lqPBBsIwX2vaVO4gRAmXZYgvozL2TWp9T+ccfpBL//LNclgCwf
-	 sQ6VCJBaZcCms/k2cs0lBYOwDdXNBQaORN0qnDq8rHAL5Xv6XcA8+LlbNofmXXZDQtWP6
-	 qJts0APkDFGdsas5q20tGDLfLmPdpEtKIRRYWZ2TvHoZ94ldm5HqO59C6piDAB7QKZ91M
-	 t3egq7DM/Q8s4d+biNzbl7SyLNMoCh2S1Xinu8nTC/PefHMgLpe8oxm+APyPfvrSRlfCz
-	 CTbqN+sCKpeD8UL/aODuO2ODlzEtRA2BbvLlum+ke8tfpVaEOHgaAlkWCncV3pew8Sw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497742;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=SrdtbmAdXMi4wgaxppzIVVlGSr3MRdQI7Yh5votVSeo=;
-	b=rGXEYIyGZUrApQ1yy8lhaHx/6x2QVpBgBgunCCbRagZvEuB4cP6DnK+35UPIknDR4kHY
-	 kBl+C5xdqvFHWfctpnHiAxh8cGKYn97EybHXB3fG8aoKuS9KszF/nxwycEhkQ8i9OTJfT
-	 lahb09ebshiHuwr4Y7OXbhnegmoEYsTt3L3MNV0tqXT9efY6804FxKxDlQY2E4hf4urO2
-	 bfWTNtm/SUZxSgjrtUTCcommezwYWv3StHHhunvV3XxuA3ZAKFxm/iQHtUDzQlt4u8gvT
-	 HVGjj/V4sauMZmws7CuOZPomdAC8VaCXif1MiMFBM7q8dWvb6fAQW3k9QOoS1uHOzvQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=devling.xyz;
-	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=b3gxVvL7;
-	arc=none smtp.remote-ip=136.175.108.193
-Received: from mail-108-mta193.mxroute.com (mail-108-mta193.mxroute.com [136.175.108.193])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798498005;
+	b=g2u4ZM2CfqtwX50scHVbrJ6JMOUMsbdB8UVa7zQT09lZVwuVNI/EkSBmwNh+Ftnhcr5x
+	 kKQ/N7wpuxQqAK5gfxtKxAZwwGnhp/VJlPCdzBpNwlr9fAtNzzjNnL951T+cDx6xioEmJ
+	 DmdG2jH5l95CazopfIlxZpAi2QY0aBYGmwkWuo+M7sBhIbGExxKI4rUSM6xgcp8irZlSv
+	 56ErXsT/shX903wgCiW9ocKiLsTIVf6hzM0HBUKQUhIVOpedlDOdl7RrXV7Wtn331eR1M
+	 PEVxohtJySxAlUpBejNX2TZin7vjWMLm/abmjMk0mXbYFBU43ZKWsAk4ylN7tIvFX0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498005;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=XPPYik1goZubVNJLDrmTKklWkmsF9Ih76hu5pzykrZ4=;
+	b=DrgXCh0FqNtlBEkpuj2v7PxaxJ4u2efOx+DoR/8lNqtPfO9PqnzQOhu/wXCaTEE5zQHY
+	 JiNJGW81A+u/Kvgn5bEvjXD0hLwOXs2wS4kzwBknTn5rQ+l+vWSPsjkxJnufY7tr3Tbf0
+	 KwLAD0JlUJJlPBORx+Fa7+UoewrF+7CLVKYIMS2MsXMScArqomwm6Ynw9O40tpvapTrHs
+	 pIuJV/eqMCvW/ipXcnU4CoNHq0N1KDkNv4Y82r4m4pwgjtu/FzwyagYJx18EVHc5dzFU8
+	 CW8bs1kqdVcGFQvA5gYKJcpiHzgnhE7K5bZ/BBxSMbWMG1AxKO3bKGhJnr9F5W334vQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B0YLCl7y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D78606A335
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 22:42:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D78606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C897B606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 22:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C897B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=b3gxVvL7
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta193.mxroute.com (ZoneMTA) with ESMTPSA id 1a2bed18e6b000b42b.01e
- for <netdev@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 28 Dec 2026 22:42:14 +0000
-X-Zone-Loop: d6a135ae41eac117b2942df0423917897ad09babd650
-Received: by filter007.mxroute.com (Postfix) id 4jyrts484fzWZpJ;
-	Mon, 28 Dec 2026 22:42:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
-	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=SrdtbmAdXMi4wgaxppzIVVlGSr3MRdQI7Yh5votVSeo=; b=b3gxVv
-	L738jjGRzNGLVEDfndOphHTpI1fSG1eMvyIovohA79nl+e+MoVK53rc3kMkbtbgT2nHdl+HzeecmN
-	sHBMOPYTWnEv72HoFkEWr1nBi8I+7WkajMsdXEllKgADU3OObZlQhQCjmdFkBIAwpoQ0MVbOx0UOZ
-	vOHLqg2NeZtDgPJhGZh9xL9XikvLb5j908xEHrjTNX6gD+BVmRcviRJIJFZ4atoaHs8i6kmmhkeQM
-	w/kGb5TJifGsOF7zMn/O+BCbcziwK56t5H79YfiE52WXbjJ7pbp+eB7n3VdQCw2k85g+ydHy4Iz+w
-	aN7HcIy7eSBewFIdaaU01wauqvOw==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <valentin@devling.xyz>)
-	id 1xiJPt-00000005vJJ-3ijj;
-	Mon, 28 Dec 2026 23:42:09 +0100
-From: Valentin D'Emmanuele <valentin@devling.xyz>
-To: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
-	Toshiaki Makita <toshiaki.makita1@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Tianyi Gao <tianyi@cloudflare.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Valentin D'Emmanuele <valentin@devling.xyz>
-Subject: [PATCH net 4/4] selftests/bpf: connect with TCP through veth's XDP redirect
-Date: Mon, 28 Dec 2026 23:41:07 +0100
-Message-ID: <20261228224107.3297441-5-valentin@devling.xyz>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228224107.3297441-1-valentin@devling.xyz>
-References: <20261228224107.3297441-1-valentin@devling.xyz>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B0YLCl7y
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so39146095e9.0
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 14:46:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798498003; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MwoVmpC4DFS13Wi0eNB5pw1gg9yeE23I2zG9nGxUNz1nG7kAIkjHxXl1Q9JltTl1Dw
+         CZOlCVjGJGLNJjaZHuwl+8XgOe23xFdKuhlovpfjsA3Fl31n14eZdDiKygh22SIC0Zoq
+         0Z3zyh0Q5Wm7VYjYwHe1Q6X/jQqkA61mrDfWymustLj56l1YYfreaCUFavafjAOlimr2
+         o0cVitfxJpBc1h6jkIg2zCXJPxtEngdcUXP4DEVBTPPuGTFlNVKlY4Y0Kqm8/LmpmXig
+         KRJJP7pc6H4KkNpOeMJjvakZTDbiWGaCs2CCJt1vep03T8qRFYe5h64lI8blaByDH683
+         bOow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=XPPYik1goZubVNJLDrmTKklWkmsF9Ih76hu5pzykrZ4=;
+        fh=7lOq+cV3km1kp7BsbZplf40LOIbLt9s6ocGB8Yvr8A8=;
+        b=Hnk6H4zXqGwBEJJRRxntIDI7Fd96M706D3eWaQmXnQCuZX0syWNVyq71o5FSZO2uVL
+         DH3nmQUPulw1XfK7p9YHB1L365tse9JeUkNMJapeCaTGWK10Ov7znb0Js9XRe7W0duCM
+         9pMlm5Nr/nVapDwuukZMTXORZMQ764YVN0PJp4k5q2U8yKdxpsk1lJlowsMJDNBMzxky
+         TT3BSnNwWwG3ucPPQ/WCc8UHwEK3fcDNFSfurwl+40OUOHopog06azanWvDJtozTRq/2
+         ifp8C4qkHpuZjqYFNM+lT0POjHN3vIDuq25N4UHwLzHgwODH21OAKmF/cg81lJqbrXDb
+         6+mg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798498003; x=1799102803; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XPPYik1goZubVNJLDrmTKklWkmsF9Ih76hu5pzykrZ4=;
+        b=B0YLCl7ywZ521OZ5UfsxJOvEA1wH6n3dr5AtbVqyJ18joG/nNUz24FErMtgkq0ODSq
+         iuYfBEigq30SuXGHcGZYdjuN/VRWyJ7Jy7r/BMbHd6Nyq+3gBNwZrU0GpcZIO99vTV6t
+         SJ7fGdQU/+AUovOW/dxkiYLtzOxzcSpS1ethmNpGkZM7qVeEir1WdJgA3SnulTzZLCEA
+         3Ci38AisYNsr/ohcnkvK+Ca+IKSusOwDMjiFq/sukKSnGw3HyzKEjWTnGoAZCDw25rZx
+         yrIhzHwkM9PbjUd88iLMYkbt97ldfXdcpOQNuhcOFXUTghSbbSJ0nlYMUAcZN7GrINSC
+         1rRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798498003; x=1799102803;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XPPYik1goZubVNJLDrmTKklWkmsF9Ih76hu5pzykrZ4=;
+        b=sY59IOnBWv7SDqGYZ1uN3G1SAG2oYWS3hgC00HTX5p4TenLrW1+C5RTA4+q7qosFev
+         Cf960TNCeqTCHmbqSq5CAEidUTcmzhzd0lS7jTF5P48Oxb2bOz6tVRWOCcTmVYqzAaKR
+         A/Azdo9EBH4b1ralaAaZ91WXLdqWg6EKvORCXFwO0wA4VWDXIDjhfzggwI+U+RgzjFT5
+         bWiXwVIGomjN/TQP6TL42smwjL8mWImgdZ4nymZvN5w+Km2BOu89G5TQKGGzFjIHOuON
+         1tPVuJS7RpR7dd6KjJWEisMtUXNrSpadTbpPq9CIwBKw3ot5SYFZc1PD21nqJWeKlXcf
+         t7FQ==
+X-Gm-Message-State: AB4q+uHksGsZ8uvRzNPtNnOn1rf++5YG/bTpgR8NGMay+HDnRKL2CbVm
+	LbLm2FWkBrEfUTKiZ6Q/qKzZ8PqwxupYjTYSXaerTs+LznSwGC9/RtgiU0YYncN2EvBJv5JEyHp
+	RPtMLTovlIiH3XG/EijeLkNn+Psy67Pc=
+X-Gm-Gg: AZFdTZc/ZqCV+42mNR/GGDr+j+6bBbC7pBX6TyKSeaAAIcRiL5qYMrYXfMiMO9KWEjF
+	pyKGnprDqhcdQYMUQxIXXoNkd0ctmG9BmuWACCtoJ93oJlRZLXyJNQY6AdgwBkQJfbdwwZJAEYT
+	SS5DMi7VtBMy9o4MIFJSG0tx814DZuNjpxWpbrhncj8dFJf14J4hNTp8fr5iYgq91xuMB2wOKy/
+	UI7MzlRouFffz3Jod+4EhI+tw5qVu9nITpBcnvvy+mxkiXtS3u03j4kg7NSI2i+zi3WgqNxvRvF
+	foW4plyBlRlZG7ZWeUBfjQD1S4xNK7v3amtHn4TCB95iRYFGFtoPlgxjwcV5RSE2YxjjXLGnisy
+	wz0dgFTvXF8pZaHEboQrZATd/f93jE+RUCfXSxMKeK0OGvNNavQjlOxlNEtxyjNc9NWb/tmoTA7
+	e+sxUpXbYDeU9YNRLmoS/xo3tXEuUy/WYPYl/GLOY7TYm7L9B4VXWuB2zKNGjhOp2GvkrxvDwwR
+	r88lkaM8ozYrCihPfaVQfUtH3zqjRwJWI7yRjMe/PuTmJYoqZezyzD8F63YxPw7ErwLe0/YfN2P
+	LL3T+ygmAAJIYDeVEA==
+X-Received: by 2002:a05:600c:a11a:b0:4bd:7f96:5eff with SMTP id
+ 5b1f17b1804b1-4bdcf8914f9mr255863155e9.10.1798498003112; Mon, 28 Dec 2026
+ 14:46:43 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,74 +102,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: valentin@devling.xyz
+From: Azan ali <azaalijani06@gmail.com>
+Date: Mon, 28 Dec 2026 17:46:31 -0500
+X-Gm-Features: Aa3M54rl4sSldIBVwp8zfLbNtO-pbreSbhTBVSA8p4OpwVot7oigXKSyyr5G35M
+Message-ID: <CAMr8NgqbkRi==fiVqz2FpvO=uxvcyRhBHNu1k=0fjuYCwztUnA@mail.gmail.com>
+Subject: [PATCH net v3] net/sched: em_meta: reject out-of-range INT shift values
+To: jiri@resnulli.us, jhs@mojatatu.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, Willem de Bruijn <willemb@google.com>, horms@kernel.org, 
+	stable@vger.kernel.org, syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-The redirect test only sends a ping, which does not use the checksum
-offload. In native mode, TCP does not connect without the veth fix.
+The meta ematch stores the shift values from the userspace-supplied
+header without any validation. When a packet is classified,
+meta_int_apply_extras() shifts an unsigned long by that value, so a
+shift of 64 or more is undefined behaviour and triggers a UBSAN
+shift-out-of-bounds splat.
 
-This patch was written and tested with the help of an AI coding
-assistant; I reviewed it.
+Reject such configurations in em_meta_change(): if either value is
+of INT type and its shift is >= BITS_PER_LONG, fail with -EINVAL so
+the invalid filter is never created. Reproduced with the syzbot C
+reproducer: UBSAN splat before this change, clean run after.
 
-Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
+Cc: stable@vger.kernel.org
+Signed-off-by: yealux <azaalijani06@gmail.com>
 ---
- .../selftests/bpf/prog_tests/test_xdp_veth.c  | 29 ++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+Resend in plain text only: the first v3 copy was rejected by the
+netdev and stable lists for containing an HTML part. No code change.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/test_xdp_veth.c b/tools/testing/selftests/bpf/prog_tests/test_xdp_veth.c
-index 1675b32753..1429bf6746 100644
---- a/tools/testing/selftests/bpf/prog_tests/test_xdp_veth.c
-+++ b/tools/testing/selftests/bpf/prog_tests/test_xdp_veth.c
-@@ -16,7 +16,7 @@
-  *  ---------------------------------------------
-  *
-  * Test cases:
-- *  - [test_xdp_veth_redirect] : ping veth33 from veth11
-+ *  - [test_xdp_veth_redirect] : ping veth33 from veth11, then connect with TCP
-  *
-  *    veth11             veth22              veth33
-  *  (XDP_PASS)          (XDP_TX)           (XDP_PASS)
-@@ -225,6 +225,29 @@ static void cleanup_network(struct net_configuration *net_config)
- 		SYS_NOFAIL("ip netns del %s", net_config->veth_cfg[i].namespace);
- }
- 
-+static void connect_tcp(const char *src_ns, const char *dst_ns)
-+{
-+	struct nstoken *nstoken;
-+	int srv, cli;
+v3:
+- Rebase onto latest net as requested. No code change.
+
+v2:
+- Resend with [PATCH net v2] tag so CI runs. No code change.
+
+ net/sched/em_meta.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/net/sched/em_meta.c b/net/sched/em_meta.c
+index 48bdd77df..608b78c9a 100644
+--- a/net/sched/em_meta.c
++++ b/net/sched/em_meta.c
+@@ -936,6 +936,11 @@ static int em_meta_change(struct net *net, void
+*data, int len,
+  memcpy(&meta->lvalue.hdr, &hdr->left, sizeof(hdr->left));
+  memcpy(&meta->rvalue.hdr, &hdr->right, sizeof(hdr->right));
+
++ if (meta_type(&meta->lvalue) == TCF_META_TYPE_INT &&
++    (meta->lvalue.hdr.shift >= BITS_PER_LONG ||
++     meta->rvalue.hdr.shift >= BITS_PER_LONG))
++ goto errout;
 +
-+	nstoken = open_netns(dst_ns);
-+	if (!ASSERT_OK_PTR(nstoken, "open dst netns"))
-+		return;
-+	srv = start_server(AF_INET, SOCK_STREAM, IP_DST, 0, 0);
-+	close_netns(nstoken);
-+	if (!ASSERT_OK_FD(srv, "start_server"))
-+		return;
-+
-+	nstoken = open_netns(src_ns);
-+	if (ASSERT_OK_PTR(nstoken, "open src netns")) {
-+		cli = connect_to_fd(srv, 0);
-+		close_netns(nstoken);
-+		if (ASSERT_OK_FD(cli, "connect_to_fd"))
-+			close(cli);
-+	}
-+	close(srv);
-+}
-+
- #define VETH_REDIRECT_SKEL_NB	3
- static void xdp_veth_redirect(u32 flags)
- {
-@@ -307,6 +330,10 @@ static void xdp_veth_redirect(u32 flags)
- 	ASSERT_OK(SYS_NOFAIL("ip netns exec %s ping -c 1 -W 1 %s > /dev/null",
- 			     net_config.veth_cfg[0].namespace, IP_DST), "ping");
- 
-+	/* Unlike ping, TCP leaves its checksum to the device */
-+	connect_tcp(net_config.veth_cfg[0].namespace,
-+		    net_config.veth_cfg[2].namespace);
-+
- destroy_xdp_redirect_map:
- 	close_netns(nstoken);
- 	xdp_redirect_map__destroy(xdp_redirect_map);
+  if (!meta_is_supported(&meta->lvalue) ||
+     !meta_is_supported(&meta->rvalue)) {
+  err = -EOPNOTSUPP;
 -- 
-2.53.0
-
+2.56.0
