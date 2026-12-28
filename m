@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446661;
-	b=z/9OKv4Dfd0yg3xGuv8GaQXpMqUhsRtoES6duG8bttPGXtBg4JWszCeJOhPy25xA5M6+
-	 qVQxRhww4kWH8oqcWOUotmgL4xVRgNoQ4iRbC4N1CGE2y10MrgKCp0ug3ikg94AlFYFYF
-	 +F2l1btyHiz384Wx8HIj5WQyi4H3IoxRdY1dbuGJf8ouY3lMNWOkd0boQR3MOnnxrSZSp
-	 ZBpc28cjTkpMCb+UoRI+drPDJ4o54hA83SGvC9L6ydtvsRjt+8y3HpUzKapFtpZC9Ison
-	 WeEvtnjRRsBX+wjok1IDxkuyWiiNS/bY7wSQzkTh7QD1PSQiyWgAPTu79UBQ9qiCXQw==
+	t=1798446942;
+	b=oiDBsz3P3agyqINHvfMF4DGiMW19eKmcM0o8/BwAfrHxIUn7Pu5DzfG7HvAxFZnSIrof
+	 PW1ZKwRl0Oq3hMNE3MQpXx3oFBlOElUoLa/AWvkeowYnf+agIOY2QuM9SyEFg9AhiPPWA
+	 7IP8TBBNdEr2gOlkGj+EIghvnI4GIyaC5w3ijuUMo/XweOx8Z2pKVIweQzy/hAoVvZZyL
+	 KQSdTx7ZmYQyC6OFLxxRpIZOHe1lN0rJH5D/Lenk2ZkiuRSpHyOt0NyDLL2p1e6MsMv6Y
+	 PO001W5Qxhccu86/A2+GP2ZUih748hp3ORlkkoT2xWZ+P1D0Bj8yHziZAmolHJWU7jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446942;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+6HWOGvvRPsNnR17E9CK4qJRwRvbT/nZPbHRZhPchSg=;
-	b=gzt/ffKhB0RUKyrepOklwmbPoSWahcqGJ3Xf7/YgV6Go2K9mKUXh5cRoiRfNYl4yfXgE
-	 SIjhaSweVD8AMpSjSkLFCyJLPjVc4uKKFfLFScjw8k+JM47bfVgBbC5lx1xdrF7pgkp3V
-	 hlX0ZcpQOvf7D/4gP31yZ1WQXnVN/pokTDobulg1E3yoZfmSZk9nlsGpygAFKZ1BKPO9n
-	 Ls0xJkcDG9oE7RtvfhF18CBRWhJ+hqHE0AccGi4HISwGrkWN0uIjpJCIxfGAnpPkTYjcR
-	 AcyDX2MXWBoPEULtvHjUEuwfMcZx7sw4NRwNbgWerSVJkhbrINz19KzrGNNTJrT6srQ==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=27BazyK1Kcd4/KMKyTMTiohqovXbu1z+I510dQ3q1uw=;
+	b=pQJkZo1W+9wERfQ1Fh/f49oC97C1AXRWVPhZUC6Blzm5ZF27H9RprF7Ukp3jlPsF07sz
+	 9EFIV+Q0+uLKimF/HsIgEz15uraUnVM0oC0O79mQA2Q5Kz9mPWiXURCOHoCAjIJq2jnfM
+	 VXk7DLQ2p++En/kmTU2T3s6i+auORuMH36R2qE+oi7l7gplftSi5qN7lvsz6EV4W6g0Oq
+	 v7lNqzw9+hElOPXFTvmtqa+sIiE5SYPgBodgSp9BZFRRHLcces4xeNtzUu2o4vvYSbmAi
+	 /NaPqtqO1mo+lblj8jAuO2sY/mcsOpo+Q+GP9mhu1ahm2PId9kdWkbxjiR9NARhuWTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wecrkx9D;
-	arc=none smtp.remote-ip=91.218.175.69
-Received: from out-69.mta0.migadu.com (out-69.mta0.migadu.com [91.218.175.69])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jKff+9VZ;
+	arc=none smtp.remote-ip=95.215.58.182
+Received: from out-182.mta1.migadu.com (out-182.mta1.migadu.com [95.215.58.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F14606A683
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 08:31:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F14606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80309606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 08:35:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80309606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wecrkx9D
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jKff+9VZ
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6r2H8gwWETYRB8YCOAYN4/71MSsnpN8FKj3r9IVzltM=;
+DKIM-Signature: a=rsa-sha256; bh=YUbS44MBH7wpzzY0nPSvPgYFDS2CZVbq2/ASt7PwW48=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798446659; v=1; x=1799051459;
- b=wecrkx9DCwaizAcUWf4szw6UPm2UUFYOYax8Iaj4Gr2pMSoVtLZeWggYM5t+G2qNMo7057oP
- mbPvdomKdtJxfkGuMFMwI6poyrmPxkudDs2sLfYIVTIJNT0loXmVO9G0O6VoMX+LKSXBU2IxMKO
- b39ZAaPQr4CiK+WqRmbsL+6w=
+ t=1798446939; v=1; x=1799051739;
+ b=jKff+9VZKuss7h7OC0Tpym9omEIZfyXhnu7D3dnlMSfnpzCQpOfE83GGjvEgvhS52gUWiiFK
+ JtOAd1Vf5iC2Ddx+1zF6AAeb9SINMEdGuPiO6kRj3Kj73nVLuE3rb6xfix5fxj8pqky6N+l/Qtf
+ 4PjRf1ARvkM/9VllYq+q+Okw=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id a36af9e456d29fc1;
-	Mon, 28 Dec 2026 08:30:58 +0000
-X-Mizu-Trace-ID: a36af9e456d29fc1
+Received: by smtp.migadu.com with ESMTPS id a043b10e47736268;
+	Mon, 28 Dec 2026 08:35:38 +0000
+X-Mizu-Trace-ID: a043b10e47736268
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 16:30:39 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org,
-	Andrea Mayer <andrea.mayer@uniroma2.it>,
-	"David S.Miller" <davem@davemloft.net>,
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: netdev@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Stefano Salsano <stefano.salsano@uniroma2.it>
-Subject: Re: [PATCH net v3 2/3] seg6: fix transport header after End.BPF
- decapsulation
-Message-ID: <azIeL5JlHHRAHGet@fedora>
-References: <20261228163024.2263747-0-leegun25@proton.me>
- <20261228163024.2263747-2-leegun25@proton.me>
+	Lorenzo Colitti <lorenzo@google.com>,
+	Martin KaFai Lau <martin.lau@kernel.org>,
+	Aditi Ghag <aditi.ghag@isovalent.com>,
+	bpf@vger.kernel.org
+Subject: [PATCH net v2] tcp: fix race with a child's owner in inet_csk_listen_stop()
+Date: Mon, 28 Dec 2026 16:35:24 +0800
+Message-ID: <20261228083526.298306-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,61 +74,228 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228163024.2263747-2-leegun25@proton.me>
+Content-Transfer-Encoding: 8bit
 
-Hi Lee,
-On Mon, Dec 28, 2026 at 07:31:04AM +0000, Lee Keon-Hyeong wrote:
-> The End.DT6 action in bpf_lwt_seg6_action() resets the transport
-> header to the start of the inner IPv6 header. On local delivery,
-> the UDP receive path can then interpret the IPv6 header as a UDP
-> header and drop the packet.
-> 
-> Forwarded TCP GSO packets can also be dropped with SKB_BAD_GSO,
-> as noted by Andrea Mayer.
-> 
-> Set the transport header immediately after the inner IPv6 base
-> header, as in the native End.DT6 path.
-> 
-> Found by Sashiko during review of the IP6CB reset.
-> 
-> On net/main (38541e187605), the end_dt6_local subtest fails without
-> this fix, even with the IP6CB reset applied, and passes with it.
-> No kernel modifications or fault injection were needed to
-> reproduce the UDP delivery failure.
-> 
-> Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
-> Link: https://lore.kernel.org/r/179789762672.3133.8399021972368326013@kernel.org
+A child is in ehash before accept(), so its socket lock can be owned
+while the listener is closed. Three owners are known:
 
-Please use the `Closes` tag for the report link. The `Link` tag is added
-by the bot for your patch link.
+- the bpf tcp iterator, lock_sock() on every full socket
+- tcp_abort() from SOCK_DESTROY
+- sockmap, sk_msg redirect to a child added by a sockops prog
 
-Thanks
-Hangbin
-> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
-> ---
-> Changes in v3:
-> - Split from the IP6CB fix.
-> - Describe the UDP and TCP GSO packet drops.
-> 
->  net/core/filter.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 77019262a21..d226b753a92 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -7131,7 +7131,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
->  		__skb_pull(skb, hdroff);
->  		skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
->  		skb_reset_network_header(skb);
-> -		skb_reset_transport_header(skb);
-> +		skb_set_transport_header(skb, sizeof(struct ipv6hdr));
->  		skb->encapsulation = 0;
->  		srh_state->reset_ip6cb = true;
->  
-> -- 
-> 2.56.1
-> 
-> 
+The first two have been reported a few times already, and sockmap hit
+it recently as well.
+
+In all of them inet_csk_listen_stop() does not take the child's socket
+lock. It only takes bh_lock_sock() and then disconnects and destroys
+the child under the owner:
+
+WARNING: net/ipv4/inet_connection_sock.c:1539 at inet_csk_listen_stop+0x7ad/0xc80, CPU#3: lsw/1027
+CPU: 3 UID: 0 PID: 1027 Comm: lsw Tainted: G        W           7.4.0-rc5+ #2 PREEMPT
+Tainted: [W]=WARN
+RIP: 0010:inet_csk_listen_stop+0x7ad/0xc80
+RSP: 0018:ffff88811130f8e0 EFLAGS: 00010202
+RAX: 0000000000000000 RBX: ffff8881083e4e00 RCX: 0000000000000001
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff8881083e4fc0
+RBP: ffff88811130f970 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000000 R12: ffff888113a0bc28
+R13: dffffc0000000000 R14: ffff88800d0fce00 R15: ffff888113a0b2b8
+FS:  00007ff673761740(0000) GS:ffff888164074000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ff673762060 CR3: 000000010daf2004 CR4: 0000000000770ef0
+PKRU: 55555554
+Call Trace:
+ <TASK>
+ __tcp_close+0xb64/0xee0
+ tcp_close+0x24/0xf0
+ inet_release+0x10a/0x240
+ __sock_release+0xaf/0x270
+ sock_close+0x18/0x30
+ __fput+0x360/0xa90
+ fput_close_sync+0xe6/0x1d0
+ __x64_sys_close+0x80/0xe0
+ x64_sys_call+0x2680/0x27e0
+ do_syscall_64+0xe7/0x630
+ entry_SYSCALL_64_after_hwframe+0x76/0x7e
+RIP: 0033:0x7ff67387a724
+RSP: 002b:00007fffa5bb9198 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
+RAX: ffffffffffffffda RBX: 0000000000000005 RCX: 00007ff67387a724
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000005
+RBP: 0000000000000040 R08: 0000000000000040 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000006
+R13: 000055ccaf7303a0 R14: 0000000000000000 R15: 0000000000000040
+ </TASK>
+
+Wait for the owner: take the child's lock with lock_sock_nested()
+before bh_lock_sock(). The callers hold the listener's lock, and the
+order, listener then child, is the one the comment in tcp_fastopen.c
+describes. Destroying a socket with its lock owned and releasing it
+afterwards is what tcp_close() does.
+
+BPF is the exception, it can't wait. bpf_sock_destroy() on a listener
+gets here from tcp_abort(), inside the iterator prog. So skip
+inet_csk_listen_stop() in tcp_abort() in BPF context and call it from
+bpf_iter_tcp_seq_show() once the prog has returned, the listener's lock
+is still held there. No child is lost in between: accept() needs the
+listener's lock, and inet_csk_reqsk_queue_add() drops a new child once
+the listener has left TCP_LISTEN.
+
+Other options:
+1. Fix the owners one by one. This was done for one race in
+   tcp_abort() by commit dbd62ad55a4c ("tcp: avoid double destroy in
+   tcp_abort() of an unaccepted child"), which notes that the WARN can
+   still trigger.
+2. Let the owner do it from tcp_release_cb(). It needs a new deferred
+   flag, and the listener and the req must stay around until then.
+
+inet_csk_listen_stop() no longer runs in BPF context, and it can't
+close a child under tcp_abort() any more. So drop the
+has_current_bpf_ctx() check in front of cond_resched(), and the
+re-check in tcp_abort() from the commit above.
+
+Fixes: c1e64e298b8c ("net: diag: Support destroying TCP sockets.")
+Fixes: 4ddbcb886268 ("bpf: Add bpf_sock_destroy kfunc")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+v2: Drop dead code.
+v1: https://lore.kernel.org/netdev/20261220002537.114902-1-jiayuan.chen@linux.dev/
+---
+ net/ipv4/inet_connection_sock.c | 15 +++++++++++----
+ net/ipv4/tcp.c                  | 19 ++++---------------
+ net/ipv4/tcp_ipv4.c             | 11 ++++++++++-
+ 3 files changed, 25 insertions(+), 20 deletions(-)
+
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 1404f2132e84..c703051fc9c2 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1515,6 +1515,12 @@ struct sock *inet_csk_complete_hashdance(struct sock *sk, struct sock *child,
+ 	return NULL;
+ }
+ 
++/* MPTCP locks the listener subflow with SINGLE_DEPTH_NESTING */
++#define INET_CSK_CHILD_DEPTH_NESTING	2
++#if INET_CSK_CHILD_DEPTH_NESTING == SINGLE_DEPTH_NESTING
++#error "The child requires its own lockdep subclass"
++#endif
++
+ /*
+  *	This routine closes sockets which have been at least partially
+  *	opened, but not yet accepted.
+@@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
+ 		struct sock *child = req->sk, *nsk;
+ 		struct request_sock *nreq;
+ 
++		sock_hold(child);
++		/* The child is in ehash and can have an owner, wait for it */
++		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
+ 		local_bh_disable();
+ 		bh_lock_sock(child);
+-		WARN_ON(sock_owned_by_user(child));
+-		sock_hold(child);
+ 
+ 		nsk = reuseport_migrate_sock(sk, child, NULL);
+ 		if (nsk) {
+@@ -1574,10 +1581,10 @@ void inet_csk_listen_stop(struct sock *sk)
+ 		reqsk_put(req);
+ 		bh_unlock_sock(child);
+ 		local_bh_enable();
++		release_sock(child);
+ 		sock_put(child);
+ 
+-		if (!has_current_bpf_ctx())
+-			cond_resched();
++		cond_resched();
+ 	}
+ 	reqsk_fastopen_purge_rst(queue);
+ 	WARN_ON_ONCE(sk->sk_ack_backlog);
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index f4a0afa862ba..55d9f35782df 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -5137,8 +5137,6 @@ void tcp_done(struct sock *sk)
+ int tcp_abort(struct sock *sk, int err)
+ {
+ 	int state = inet_sk_state_load(sk);
+-	bool listener = false;
+-	int ret = 0;
+ 
+ 	if (state == TCP_NEW_SYN_RECV) {
+ 		struct request_sock *req = inet_reqsk(sk);
+@@ -5174,32 +5172,23 @@ int tcp_abort(struct sock *sk, int err)
+ 
+ 	if (sk->sk_state == TCP_LISTEN) {
+ 		tcp_set_state(sk, TCP_CLOSE);
+-		inet_csk_listen_stop(sk);
+-		listener = true;
++		/* bpf_iter_tcp_seq_show() does it after the prog */
++		if (!has_current_bpf_ctx())
++			inet_csk_listen_stop(sk);
+ 	}
+ 
+-	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
+ 	local_bh_disable();
+ 	bh_lock_sock(sk);
+ 
+-	/* An unaccepted child might have been closed by
+-	 * inet_csk_listen_stop() while we were not holding its BH lock.
+-	 */
+-	if (!listener && sk->sk_state == TCP_CLOSE) {
+-		ret = -ENOENT;
+-		goto out;
+-	}
+-
+ 	if (tcp_need_reset(sk->sk_state))
+ 		tcp_send_active_reset(sk, SK_RST_REASON_TCP_STATE);
+ 	tcp_done_with_error(sk, err);
+ 
+-out:
+ 	bh_unlock_sock(sk);
+ 	local_bh_enable();
+ 	if (!has_current_bpf_ctx())
+ 		release_sock(sk);
+-	return ret;
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(tcp_abort);
+ 
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index ab0943e4fb2c..57b0e2003978 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -3289,6 +3289,7 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
+ {
+ 	struct bpf_iter_meta meta;
+ 	struct bpf_prog *prog;
++	bool listener = false;
+ 	struct sock *sk = v;
+ 	uid_t uid;
+ 	int ret;
+@@ -3296,8 +3297,10 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
+ 	if (v == SEQ_START_TOKEN)
+ 		return 0;
+ 
+-	if (sk_fullsock(sk))
++	if (sk_fullsock(sk)) {
+ 		lock_sock(sk);
++		listener = sk->sk_state == TCP_LISTEN;
++	}
+ 
+ 	if (unlikely(sk_unhashed(sk))) {
+ 		ret = SEQ_SKIP;
+@@ -3319,6 +3322,12 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
+ 	prog = bpf_iter_get_info(&meta, false);
+ 	ret = tcp_prog_seq_show(prog, &meta, v, uid);
+ 
++	/* The prog may have aborted the listener, see tcp_abort().
++	 * Close the children left in its accept queue here.
++	 */
++	if (listener && sk->sk_state == TCP_CLOSE)
++		inet_csk_listen_stop(sk);
++
+ unlock:
+ 	if (sk_fullsock(sk))
+ 		release_sock(sk);
+-- 
+2.43.0
+
