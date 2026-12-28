@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798460838;
-	b=i8bGZ1EA6mINUgLBTybHGlQdH8obtL9+zS3UdJFDdprClEOSrf1wNXZ3I7EX0grSMFoM
-	 lMaywqOFyeacJLMO4cVA1yjc5MfJVi5HS7KAD6PMN6kL9VxRnQPDro+3Gsp9QyJGcomR2
-	 Yx8ciuZjrEA+ul/ms1XVZMX66bem2t1ftuvNEne76MzsOWpYtVQez2Jy3JDXGiKV+eWth
-	 3I12ExY3HbATXdndZ9AE8VIdmihNEBtEWeLWAhi+OIKaqXd6UqSR3awcxFprM+UW5LsJ1
-	 EYgRxRjVvFHlksmOlrbt3yYqP+m8/b+wdJuK8QiTw6CHz6WtOA3STm3qbp/FwxMfZGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798460838;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=WnRLzfJte0PU7unL0C2n5Vxdcj2uF6uO8jTUaAUiJZM=;
-	b=crDjTtlyXfVJvmIT+pToaQjzvFZ4L2Y1mEsq82OFICGbpBbq5xfYl+LTDCvux3JlRknv
-	 53rZPqp5Xbon3Yofj6gj3/Oa7GLxzEwKV79OMS8JkajFNDicLeR5hTxIXb2/gPShGsGaI
-	 lvMVNflBHZY90oPi0uCwFf2jIXpY/xoyexAWUYLY2Mj5aIT6n9cqN/RPaLEwlBMTdJhb8
-	 s7KHXMrk7coTaBM8OrkvWcJdDNETRwcEy4RTuv5BLU7vqktMeH57LB9E8ZHpAPj7q3+gh
-	 zt97af2UKvqTOYdPz6vc8tKqv039MybhZPMFCDFkFrO73vAEYVAROKaYEOu/Al17jyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zrw8XF4g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.23
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010023.outbound.protection.outlook.com [40.93.198.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798460982;
+	b=H55nHu/2o2KEAQvJrcCODxVeHz01cJdI0it6YYN6iQslEcNU0ZCdrjNWtJstfxCJXXWF
+	 rslU/DhmCzvtyp2tjVQILM5EjKuRnqA3LbZTqIRxrbxT9OR9pDoudT9iQN7Na5s8D3bqI
+	 6X5nAh4HVv3GqnCvpE52ZDyg73ZCnA6N9DVF575KvBuWVy3wA1D0tao3zN7u6OUwuMxlL
+	 +Va+k9vbbfRczjEg34rLihCrR+uxSrekiQsHa5vIcG87KLiF5+bX0DJ4di8a6QLLnk+Lh
+	 4oSsGtflDRJw9ccI5v8lr6SLSb+YaGmtllTcBkA+rjOL1RoDBqnPPxFwY1MFo4glJew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798460982;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Xvml3UjqpsnuDQjpCRjzqVWvvoeTqgZpOdx0v7m0QQs=;
+	b=YhjeHklgd/raAXOtouPc+oBBe70/gDnp+pywdpEBiZXs+N/qz72xyzuYyV3RfiHzQ8VY
+	 eF3fE3eG/ik3Uhc0F4sLcRdDjEf+slN82Kr3+d4R85jk5RBmVI4owX4n6vioG4QvQS00B
+	 D6F9DWHYM4i2TI2P7L+lbPNY3ByGCFrepFgkU3hmNCtjpDUUSejs7RgAngHj/W4GvAXV+
+	 g5kGinybfMist7NQGfAKLZ4W8+EpEI14RpCDaonwnCd5k2G5EAo/5zGBozGvDy/pOtTqG
+	 e2NS59N4+Td/TEA0pCZPe8qKrgZpnuxNxTdsYKI+ePOtFIwg/L+dwaW2nnjMYVTbVbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIjcPtrB;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E07E6606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:27:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E07E6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D05606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:29:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0D05606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zrw8XF4g
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yLSa3ohMmKtQ4A6lggi8g4eHnY7L2ErfAX4+EBmfDqZjFA8eEVLxjeC8YHWzoIwPP9ltiGIU0BM76Xev6QqJB1hFzyujMYgO8oMSdJtul8vdN0ekFZQ3hyyfyUS2haLvNryzM1ZiSNYgITF2BOenNQINfZ2iFY8CevGqRp8zQOXYIZtRnbYj0BvXwtIEJaUQ6nu8RKLK5zPbvflfq16rZWjfrX5nY2HFZCYtrRUeyAOEpOpKx4rm1rlimvy4Dj1BQte30cJbqaDLoD6q1WJnAXgvpKIoe7isCBGBWCbbfOZrZejvImz0IINHcW5X9d/6YjS5+eRFTNjaO9H1e366RQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WnRLzfJte0PU7unL0C2n5Vxdcj2uF6uO8jTUaAUiJZM=;
- b=jfbgg3syIIM4LRp7lBhddbP8wu0/fBnu8Uurvu/LXQNlGg2Ek+ZfuARxKC8X1MT/GyHUx+wQzG3uTfVo3mpyIbQLmfm7VkAin8hhpuHAcmG6COVB5Vah50c5osWPF9bssn7HUQ5q+3GAdkdE41rqFPauepMl9IlULLjQ0hx3PpVQ3nMnAytwYFr/Q6MlfGiLK3LdE7lad+t4u+gK+Jae4+qS0Y9s4u1tknMcuJ1lneE71svR2UDdBQzO3fB2WkSMtm+pOJhlvwKGlmWRtKpfFUcC5wkUbzhh8aEtkPQo/8wC/iAytlaM7YR+RDV/koMeSXxWnCZcIo/aX7I9IsalIw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WnRLzfJte0PU7unL0C2n5Vxdcj2uF6uO8jTUaAUiJZM=;
- b=Zrw8XF4g2qkPDaJIyACg9Rij9tWonPQRTywgVPGnq2X9GFoHna3d3OaX5mCEvPYvV/E42blJm8bk/yQmN7sr5yfcGiVWuMD1gb/JVPp5V/iuoHiLyMn0dC7QLwyJ0pTqzAcgd4S42MdCjKuOTkirhVDQKexC2tms9/fVdBaNXOBu3a3Z7EqZ3J38Dkl8Cbl3i1J3cRvbQriJAs8pKhQ77hBorN/X3J9Hxk24L0fjGqDL1UIB7ThQ5YKLlN82jizqli1FPKI0yy5yNQoHgXid5mq7FgrajT4WDjLmwT/YE9ng2FwLdoKlqVB77b7/hMQ557CTDPnF0gc970YNF67u4A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
- by DS5PPF884E1ABEC.namprd12.prod.outlook.com (2603:10b6:f:fc00::658) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Mon, 28 Dec
- 2026 12:27:14 +0000
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 12:27:13 +0000
-Message-ID: <37b1ddb9-c33a-4f17-a025-2458e64b1dc3@nvidia.com>
-Date: Mon, 28 Dec 2026 14:27:08 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 0/2] virtio_pci: Lock admin virtqueue info across
- driver bind and unbind
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: netdev@vger.kernel.org, jasowang@redhat.com, pabeni@redhat.com,
- virtualization@lists.linux.dev, parav@nvidia.com, yohadt@nvidia.com,
- xuanzhuo@linux.alibaba.com, eperezma@redhat.com, jgg@ziepe.ca,
- kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- edumazet@google.com, gal@nvidia.com, tariqt@nvidia.com, jiri@nvidia.com,
- feliu@nvidia.com
-References: <20261222153907.3967572-1-shshitrit@nvidia.com>
- <20261228071731-mutt-send-email-mst@kernel.org>
-Content-Language: en-US
-From: Shahar Shitrit <shshitrit@nvidia.com>
-In-Reply-To: <20261228071731-mutt-send-email-mst@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TL2P290CA0012.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::16) To BL0PR12MB5505.namprd12.prod.outlook.com
- (2603:10b6:208:1ce::7)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIjcPtrB
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f743644693so29827895ad.3
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 04:29:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798460981; x=1799065781; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xvml3UjqpsnuDQjpCRjzqVWvvoeTqgZpOdx0v7m0QQs=;
+        b=eIjcPtrBu1cgn/3ino0SauH+Fz2hhq3C75c9OXoPcQ/3uBgxFYJaYAN1su2IIpYUA3
+         x1ZoMCy7KiTYhdDRuAiVqSaYuNw7n/+mx5Df1heU03h21IjPYEhkJjFda6lAU71ZasOF
+         ebwbEX6iW8+asH2upadOtiDSh/0QUKLbuZbzMmwhRGnMzFiJhtEaTuVHTfdnejHWdWu6
+         VUVZnlR+GybZiotcG+guey1Q0JrdBM/A4BcCdlY/ujln5FKIKb98rurxEEVSW7naOvUa
+         Rq6uLuqxZHVyr0dz5MqufeTu5/ThfGZHMO3PrnlzodWmcbxTpNzY8uFzPeQOgNUiVAQh
+         ruJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798460981; x=1799065781;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xvml3UjqpsnuDQjpCRjzqVWvvoeTqgZpOdx0v7m0QQs=;
+        b=OcwK3fKZRe5fy6Drv4PygsIBrrH4QR9E+2WjFHT9vhn+rPEnHYX5N7fUXGWrutW7YE
+         Tf1jYcSjC1XdI0OT9P6Jw33/JQqUmIkBuKnoSEJa0mYWg8lUTLZzkBLK7fmS9wdxPQIi
+         eCFr6+qXqrS0nm+jYuIpN4/p8cJK1WwtjifX7cuaEnqOgZCYMmn1h+KUCerAfOzrrRvz
+         3Z4cA64ipWbkRydl8RHxTvNbPz4EMTuwoWhcacu29lqrVBRHnPxTg8ZxD9MosmttH6gF
+         FinOQJTfbm8I9ulqmB1UvvNR8rl1aNDpiaqdBgZPwUVa7VDQ+C3FE1SoVN34hsj5fMzg
+         qC+w==
+X-Forwarded-Encrypted: i=1; AL+hErFEjSGURXGE0THH1MnZSxV9wwMxlK3BM/54FPDL5pD2xuyvS4VSkC+UqybwrMoCJ6mXC6euizE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGaTIMLYdziuoplZEeEEqc0tW+1VCFR1ChS+crm6Ad0Q2ttwF6y
+	xnM/SxvMJx5D1PRFwahSfKbFV1Slt/O+HGSGNWYKM2jACsahObhFK/pI
+X-Gm-Gg: AZFdTZdPNWvpiuKv7rPlRI2Kt7scpMag2NFEot1E5SaYRwfoELWCy4xGOswrU+FspG2
+	UnP8MQ54JtKjrYoFDw3hustyHuZqGEp7C4VS92IuSJqh8DuyLUhy2WCxfG/dn2jGwjOCXNDc2JO
+	9c1bll9ej9umFSc1Vf0b2V/YS79U4GqkIY/Q/ODh65/lpew5MfgjxU80RGIxJEfiHQypkAEl7Pr
+	GCZiG82nNCuppdgSZvtrZvbIzwdf0nkR3dqPTdDz24X88ykwc1lHc1FWWCwW1EWl2gRlZwGRjK8
+	NwjhEkZP4tywq/+nBRBQOekc8sRigNQinOk2GqPNbkGhS0m5xy+fvjGuuoGnPAM4NGZrDYR4hlY
+	UmzlzCXkY6wQKOL3igGQvEtGYerDVXLrTTb3jfL37vXbaCXuiSI16v1x63lgCK16Jba3paR7JP6
+	a1s7BmOPM/XQv5as32EN+C3FBM/FfrJT/ZLvKNyqJU7wWCRFsV+XiPiDd0a7ef5uHgkW/e2GKyw
+	rIFHbR++XkFCMoMNdtJxKOCGcL3QTqAqpEu8eietUzPm9ZRkqKYC9ZSKAqrcfW01iFY/9hDXxpk
+	GnblJOxlo/tGE1LD1SEnJPMN5vqxLrhimqekyW/zpXM67hSsl3n+hSgTFMJ6Rd25cQ==
+X-Received: by 2002:a17:902:f687:b0:2ed:38c0:3328 with SMTP id d9443c01a7336-2f7722fdd59mr163560905ad.28.1798460981039;
+        Mon, 28 Dec 2026 04:29:41 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51a6e5sm185182585ad.55.2026.12.28.04.29.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 04:29:40 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Aaron Conole <aconole@ovn.org>,
+	Eelco Chaudron <echaudron@ovn.org>,
+	Ilya Maximets <i.maximets@ovn.org>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	dev@openvswitch.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: openvswitch: fix use-after-free when fragmentation is nested
+Date: Mon, 28 Dec 2026 21:29:12 +0900
+Message-ID: <20261228122912.1386-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,120 +104,202 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|DS5PPF884E1ABEC:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4c8bf6e3-63da-43e4-7340-08df64dde6fb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|261223233116899003|7416014|376014|23010399003|366016|22082099003|18002099003|261028144727099003|10067099003|261021121427099003|261021123027099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|261102123227099003|4143699003|11063799006|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	FR6SnywiCuIjzBFu3NF1tiVfxKopWfdL50fqrLrLlaeb7r4aHOhmvlNdx4DCIpBot87kyWZSf1nwVb4FPvWRrafyJt4hQLb7q048XXO4r+3FHzaM0GzGGSZiypN21Z+i2tXiwZb+uzbT15i3Osg8FHjlc1qSwFIibQjidCIQZIy2a5DfFUh6pIbCn05tmGNmy+CWZjdIyhIvOuOM7Sl6ZVRDxBnPOl+ag5uThowrg/lw/Q6yHaz+ulO88pqDl+sNBHYF4U5y20hUJ/t253objMQTxRiLwdLPbY+vYrqRNVqOoimfSquzZYyUXxzXaDzVSmpqQY+rwTEfxE0CNm+aXOC4uwDjU4/kMaevaMXswWHAzWiFAA+jsEniawluFfBluCQPSPL7db7eONXdvjH7r1EyajYxa1mRSr9UMQVdhAXgX8zeO3THxBBQShVIzxVXQnho0XqnZopgMIAJXQuepb5l24YZ4xAgKL36XG1sj9g77daYAINWbapAU8oTx7nP6R1tKDAFw2Xf9QBXI7dlPIGPCclA0s2OivGZ4UW3ZyFu7fe0WMw0t5CkIoiXG+8B3l4i8YtrURnInVWEjEwKJEXL7OMibEwcvv6SaGBYGbYZzt5VdXXoaRvGv98gNJd6GgkoP0XD5sfpcuFdwyT64zjiTvloz84jrJMEX79MIUI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(261223233116899003)(7416014)(376014)(23010399003)(366016)(22082099003)(18002099003)(261028144727099003)(10067099003)(261021121427099003)(261021123027099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(261102123227099003)(4143699003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?YUFrdDhnWnhpV3cxK29vTitTNjVMREZ6bFhjTzVwb2I4NXNrcjdOY2ljYkhT?=
- =?utf-8?B?WWxmWTM2bEZ0dnJndXl0WnUrcDhVTjlncnpRQzB2ZGZ6VFA4aWNqRyszYk1Z?=
- =?utf-8?B?K21RQkFxdUU3S1FTaytOWE5DVkFwdHUvR3BRYWFzSng5NThoVmYwOGxTYnpT?=
- =?utf-8?B?NmM1MXliRlVHSWdUTW9UZVNpbU9Hckx2ZjZ2SGlpRktFVlJWTTBCQkVVUzBk?=
- =?utf-8?B?cGt2c1h3QkpNMnN3cTMxcW5kYTNocjQyOUcyRVJCcXE3cGh3ODkwWHBIeElW?=
- =?utf-8?B?RU1rSXhWZWRDY1dna2lVUHFpOUoyMSthZDNFZEE0ellSdFhhQTM3Mm1VVHFr?=
- =?utf-8?B?TklmYk9VSTlvQW1TUXNjd2t2cUhUYmZQejVSL1pkNnlvMVNtN1NaMlBOUGVY?=
- =?utf-8?B?eGpSRFNkY0pZYlhPQS9rNEM2MEtVcmxPRzBvd0dCL0s3OUxsTzZEZ01WZHlQ?=
- =?utf-8?B?cnVPcCtUWW1mTHBBK21pc2dYVHJheXgwSE92SlZ4M016KzhFcGJqZmhKL0VL?=
- =?utf-8?B?b1FkZTR3aXhPUmhOdnRwOUdMSk93TllyQlJLTnRuREdmbWNxeFpyS05xRERZ?=
- =?utf-8?B?Mkd0UFc5S1BrZTVuM1JpemZ5Vy9kMng4VGZPNjM5dWdLa3hBWlk2L1R4blZE?=
- =?utf-8?B?N012MXFSVVVld1c1eVNNUDA5dVl5M3RMMVFyVVRnM1lKOXFxUmVaVjZrYTJj?=
- =?utf-8?B?WnJYZDhmTVpLdGdRYWlaeTJyM3ZpTlg4dC9IcTRZTnBBUmJWRC9WNWVsQ2tw?=
- =?utf-8?B?ellveDVZSUoxVVRybEJMa0xkVTNCQUxqZTNXUmxoVXpFditkcXdKeUVudFAr?=
- =?utf-8?B?aUxCQ3o2a3UzVDQ1WVFZMkkvcXNwOUhDM1Q2U3M0UWlMTkdpekExdW5CNFk3?=
- =?utf-8?B?cGJZaGVEUDBmSkVHSENKcUZrR0ZEQWZKM0dheWFnUWkxRVJJdjZHNWtyNmtB?=
- =?utf-8?B?a0JUNk1QRnVIZkR4VnJxcGYrYWxaMXZSQUVhQ2pCMm9wVDFCa1hPQXZCMXV2?=
- =?utf-8?B?VEJXWjdiYVhTSjgrdWwrZ3R6ZURISlE5aUVvQ2JmSElpVWxZcXlUZVRRTHdF?=
- =?utf-8?B?UDdscFhxMWZINW5PbDhxc3hML0ptTUN1RGRMUUVQTm5iK0lpYXJ3aXN6NHFN?=
- =?utf-8?B?ZFROa0RSV1NpRmdsempIelQ4SXNLamc2ZWR0RzBnSzIzWTlRTGhuNUhFN3pW?=
- =?utf-8?B?SUFjVXhVaEF0dTNIR0tmQ293OXV3TFlzYWFVR3Z5a0FZWjNHY1N3cXVyM295?=
- =?utf-8?B?c3BEMGpEaWFESnA4UWRheWhiekJhRkp2ckR5SkZ5UkJiOVBHNzRKVUI0U3pi?=
- =?utf-8?B?cDZYWnI0WmVRQ2FYRzJ4UmhtK1BDTm1rMExCZitDQklXVEVQODFadGhETnlJ?=
- =?utf-8?B?R2d0L1BCc2NMbWU1dTRLaU9sMUUrQ084Y25JY0FjSXhWNmorV3JrNzByc1N3?=
- =?utf-8?B?NlorWC96UUoxNWNtOWNpYWxJK1J1cU9tZWRvQkg2TDAvbnVqYVZEZjRLYUor?=
- =?utf-8?B?U0IyWmYvenRCVE1LYVdyZ20yOGNLTEtvVW5pZjBpWGdWNmx6cmlrTVA0dHE0?=
- =?utf-8?B?Um54aTJnaHBIaUtSZTZsWDJIdEdEQzZTTGM4d0dyYnl5cjlqNTI0dFJkRjR1?=
- =?utf-8?B?ZFV6OXh1RVpYMFlvSDZ4U01hUGI4Q3lWSjBpL0lkRnZwOWtpL01ZYjUyQks4?=
- =?utf-8?B?cmppc0dvYkxxMDhLRXFsRENLeFZRU2NFZUQyMkFRdW5WVUdJTzZSUXU4MTZR?=
- =?utf-8?B?UUlqSzNDbjNVcmtNL0lleFdSZ0d3NCtzb3FFUHh1OTJEN3o5dzV2SEN2cm5z?=
- =?utf-8?B?RXY3MktHcUpQU0ZyT2dUZDRXb1AvYnZDNTRsMVF2R2ZPa3ZoNnNBQTdvQTNR?=
- =?utf-8?B?cUNNbVp1Q3Z0ZmxKN1Nwak9RZENQVFFwUmpQa1I2NUhiZm1GVnFHUFdXOUFZ?=
- =?utf-8?B?RVZDSWxPdnVwdzFOVWZNMEt4emJsdHFmTWxWdWhoWkhlTHh0ZXp4Y3VYL21I?=
- =?utf-8?B?VkhtSzNUYWxaQ2VuRWZuaHBCK3d1NCtkZDRJMnhzZlB1Y2Z4L29WK0txY2dG?=
- =?utf-8?B?TU1JSm1zRG1LS2V3UFhXbVpuWUI0Tkg1MXlrajg3UDVDeHVKcjhCK2RKbXdt?=
- =?utf-8?B?U09DdlBoRUc3enA4VUJ6b2RkZ0hrVU84SEsyaGwrbzBjOXIxeGdvRnFLcUFq?=
- =?utf-8?B?RW1HTHFTaGV1MXpMRlFnbW9TaVNjYnV1ZGtKL2pmU3QvN0RoZmQyZDIzL2RR?=
- =?utf-8?B?aTVYVXFzbmFmb1lEMXNrOWxFU0tJNy9DVDVuT1I1eHdPZkxKd0V3ZmhCOTJY?=
- =?utf-8?B?TG1ZN29RREE4Qm90UUFuQS9nSkFQUDdnWkpJVjk3Vy9SRjAweDJ6dz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4c8bf6e3-63da-43e4-7340-08df64dde6fb
-X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 12:27:13.8131
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3a/OXNWhdU2Y3fyyQW0NlT/O03VApsPwd0phqDJ19vNOU1wdqFluiozLHPS7BWF3sYQSclA5DQKcWTd25oyeKA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPF884E1ABEC
+Content-Transfer-Encoding: 8bit
 
+ovs_fragment() keeps the output port, the dst, the L2 header and the cb of
+the packet in per-CPU data while ip_do_fragment() sends the fragments. One
+fragment can lead to another ovs_fragment() call on the same CPU, for example
+when it goes to a tunnel, the tunnel packet is fragmented in turn and routed
+to an internal port, and the ct action there reassembles it. The inner call
+overwrites the data, and the remaining fragments of the outer packet are
+sent to the output port of the inner packet, with its header and its dst.
+The inner call has dropped its reference to that dst, which can have been
+the last one:
 
+  rcuref - imbalanced put()
+  BUG: KASAN: slab-use-after-free in dst_release+0x2e/0x1e0
+  Write of size 4 at addr ff11000007f87a40 by task swapper/0/0
+   dst_release
+   __dev_queue_xmit
+   macvlan_start_xmit
+   dev_hard_start_xmit
+   sch_direct_xmit
+   __qdisc_run
+   net_tx_action
 
-On 28/12/2026 14:17, Michael S. Tsirkin wrote:
-> On Tue, Dec 22, 2026 at 05:39:05PM +0200, Shahar Shitrit wrote:
->> This series fixes unprotected access to the admin virtqueue info while
->> a virtio type specific driver (e.g. virtio_net) binds to or unbinds
->> from the PF. It makes every access to admin_vq.info take the admin
->> virtqueue lock.
->>
->> The admin virtqueue belongs to virtio-pci, but it is set up and deleted
->> together with the other virtqueues when the type specific driver binds
->> or unbinds. The PF stays bound to virtio-pci meanwhile, so
->> virtio_vfio_pci can still send admin commands for its VFs.
->> Commit 4199107e3912 ("virtio_pci_modern: treat
->> vp_dev->admin_vq.info.vq pointer as static") assumed no VF exists in
->> that window, which is wrong.
->>
->> For example, unloading virtio_net from the PF and then stopping a VM
->> with a VF bound to virtio_vfio_pci sends an admin command to stop the
->> VF. It uses the freed admin virtqueue and crashes the host. With this
->> series the command fails with -EIO instead.
->>
->> Patch 1 fixes this use-after-free on unbind: clear admin_vq.info under
->> the admin virtqueue lock when the queue is deleted, and check it under
->> the lock before sending a command.
->>
->> Patch 2 fixes the remaining races with bind and unbind: take the lock
->> when setting up and cleaning up the queue, so a command can no longer
->> read admin_vq.info while it is written, or be left pending on a queue
->> that is about to be deleted.
->>
->> Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
->>
->> Shahar Shitrit (2):
->>   virtio_pci: Fix admin virtqueue use-after-free after driver unbind
->>   virtio_pci: Access the admin virtqueue only under its lock
-> 
-> Why is this "net" - looks like a virtio core patchset?
+An unprivileged user can do this in a user and network namespace.
 
-Right, this belongs in virtio core. Unloading virtio_net is the
-reproducer, but the bug is in the virtio-pci admin virtqueue lifetime
-and synchronization. I'll resend and drop the net designation.
+Keep the data on the stack, together with the temporary dst that is there
+already. Each fragment points to that dst when it reaches
+ovs_vport_output(), so the data can be found from the fragment. This adds 88
+bytes to the stack frame of ovs_fragment() on x86-64.
 
-> 
->>  drivers/virtio/virtio_pci_common.c | 20 +++++++++++++++++---
->>  drivers/virtio/virtio_pci_common.h |  2 +-
->>  drivers/virtio/virtio_pci_modern.c | 23 +++++++++++++----------
->>  3 files changed, 31 insertions(+), 14 deletions(-)
->>
->> -- 
->> 2.49.0
->>
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64: the
+reproducer does not trigger KASAN anymore, all fragments leave through the
+right port, and large IPv4 and IPv6 pings through the ct action are
+reassembled by the receiver as before.
+
+Fixes: 7f8a436eaa2c ("openvswitch: Add conntrack action")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+The reproducer is not posted here, I send it to the maintainers separately.
+With CONFIG_DEBUG_NET, ovs_fragment() still warns once in skb_dst_check_unset(),
+as before this patch.
+ net/openvswitch/actions.c  | 61 ++++++++++++++++++++++++++------------
+ net/openvswitch/datapath.h | 15 ----------
+ 2 files changed, 42 insertions(+), 34 deletions(-)
+
+diff --git a/net/openvswitch/actions.c b/net/openvswitch/actions.c
+index c8503901c95..48e54c180ef 100644
+--- a/net/openvswitch/actions.c
++++ b/net/openvswitch/actions.c
+@@ -42,6 +42,31 @@
+ 
+ struct ovs_pcpu_storage __percpu *ovs_pcpu_storage;
+ 
++#define MAX_L2_LEN	(VLAN_ETH_HLEN + 3 * MPLS_HLEN)
++
++/* Lives on the stack of ovs_fragment(). Every fragment that reaches
++ * ovs_vport_output() still points to frag_dst, which leads back to the data of
++ * its own packet, also when ovs_fragment() is running more than once on this
++ * CPU.
++ */
++struct ovs_frag_data {
++	union {
++		struct dst_entry frag_dst;
++		struct rtable rt;
++		struct rt6_info rt6;
++	};
++	unsigned long dst;
++	struct vport *vport;
++	struct ovs_skb_cb cb;
++	__be16 inner_protocol;
++	u16 network_offset;	/* valid only for MPLS */
++	u16 vlan_tci;
++	__be16 vlan_proto;
++	unsigned int l2_len;
++	u8 mac_proto;
++	u8 l2_data[MAX_L2_LEN];
++};
++
+ /* Make a clone of the 'key', using the pre-allocated percpu 'flow_keys'
+  * space. Return NULL if out of key spaces.
+  */
+@@ -729,7 +754,9 @@ static int set_sctp(struct sk_buff *skb, struct sw_flow_key *flow_key,
+ static int ovs_vport_output(struct net *net, struct sock *sk,
+ 			    struct sk_buff *skb)
+ {
+-	struct ovs_frag_data *data = this_cpu_ptr(&ovs_pcpu_storage->frag_data);
++	struct ovs_frag_data *data = container_of(skb_dst(skb),
++						  struct ovs_frag_data,
++						  frag_dst);
+ 	struct vport *vport = data->vport;
+ 
+ 	if (skb_cow_head(skb, data->l2_len) < 0) {
+@@ -776,12 +803,11 @@ static struct dst_ops ovs_dst_ops = {
+  * ovs_vport_output(), which is called once per fragmented packet.
+  */
+ static void prepare_frag(struct vport *vport, struct sk_buff *skb,
+-			 u16 orig_network_offset, u8 mac_proto)
++			 struct ovs_frag_data *data, u16 orig_network_offset,
++			 u8 mac_proto)
+ {
+ 	unsigned int hlen = skb_network_offset(skb);
+-	struct ovs_frag_data *data;
+ 
+-	data = this_cpu_ptr(&ovs_pcpu_storage->frag_data);
+ 	data->dst = skb->_skb_refdst;
+ 	data->vport = vport;
+ 	data->cb = *OVS_CB(skb);
+@@ -806,6 +832,8 @@ static void ovs_fragment(struct net *net, struct vport *vport,
+ {
+ 	enum ovs_drop_reason reason;
+ 	u16 orig_network_offset = 0;
++	struct ovs_frag_data data;
++	unsigned long orig_dst;
+ 
+ 	if (eth_p_mpls(skb->protocol)) {
+ 		orig_network_offset = skb_network_offset(skb);
+@@ -819,34 +847,29 @@ static void ovs_fragment(struct net *net, struct vport *vport,
+ 	}
+ 
+ 	if (key->eth.type == htons(ETH_P_IP)) {
+-		struct rtable ovs_rt = { 0 };
+-		unsigned long orig_dst;
+-
+-		prepare_frag(vport, skb, orig_network_offset,
++		memset(&data.rt, 0, sizeof(data.rt));
++		prepare_frag(vport, skb, &data, orig_network_offset,
+ 			     ovs_key_mac_proto(key));
+-		dst_init(&ovs_rt.dst, &ovs_dst_ops, NULL,
++		dst_init(&data.frag_dst, &ovs_dst_ops, NULL,
+ 			 DST_OBSOLETE_NONE, DST_NOCOUNT);
+-		ovs_rt.dst.dev = vport->dev;
++		data.frag_dst.dev = vport->dev;
+ 
+ 		orig_dst = skb->_skb_refdst;
+-		skb_dst_set_noref(skb, &ovs_rt.dst);
++		skb_dst_set_noref(skb, &data.frag_dst);
+ 		IPCB(skb)->frag_max_size = mru;
+ 
+ 		ip_do_fragment(net, skb->sk, skb, ovs_vport_output);
+ 		refdst_drop(orig_dst);
+ 	} else if (key->eth.type == htons(ETH_P_IPV6)) {
+-		unsigned long orig_dst;
+-		struct rt6_info ovs_rt;
+-
+-		prepare_frag(vport, skb, orig_network_offset,
++		memset(&data.rt6, 0, sizeof(data.rt6));
++		prepare_frag(vport, skb, &data, orig_network_offset,
+ 			     ovs_key_mac_proto(key));
+-		memset(&ovs_rt, 0, sizeof(ovs_rt));
+-		dst_init(&ovs_rt.dst, &ovs_dst_ops, NULL,
++		dst_init(&data.frag_dst, &ovs_dst_ops, NULL,
+ 			 DST_OBSOLETE_NONE, DST_NOCOUNT);
+-		ovs_rt.dst.dev = vport->dev;
++		data.frag_dst.dev = vport->dev;
+ 
+ 		orig_dst = skb->_skb_refdst;
+-		skb_dst_set_noref(skb, &ovs_rt.dst);
++		skb_dst_set_noref(skb, &data.frag_dst);
+ 		IP6CB(skb)->frag_max_size = mru;
+ 
+ 		ip6_fragment(net, skb->sk, skb, ovs_vport_output);
+diff --git a/net/openvswitch/datapath.h b/net/openvswitch/datapath.h
+index 7a7afaeceee..3764552fa35 100644
+--- a/net/openvswitch/datapath.h
++++ b/net/openvswitch/datapath.h
+@@ -181,20 +181,6 @@ struct ovs_net {
+ 	bool xt_label;
+ };
+ 
+-#define MAX_L2_LEN	(VLAN_ETH_HLEN + 3 * MPLS_HLEN)
+-struct ovs_frag_data {
+-	unsigned long dst;
+-	struct vport *vport;
+-	struct ovs_skb_cb cb;
+-	__be16 inner_protocol;
+-	u16 network_offset;	/* valid only for MPLS */
+-	u16 vlan_tci;
+-	__be16 vlan_proto;
+-	unsigned int l2_len;
+-	u8 mac_proto;
+-	u8 l2_data[MAX_L2_LEN];
+-};
+-
+ struct deferred_action {
+ 	struct sk_buff *skb;
+ 	const struct nlattr *actions;
+@@ -222,7 +208,6 @@ struct action_flow_keys {
+ struct ovs_pcpu_storage {
+ 	struct action_fifo action_fifos;
+ 	struct action_flow_keys flow_keys;
+-	struct ovs_frag_data frag_data;
+ 	int exec_level;
+ 	struct task_struct *owner;
+ 	local_lock_t bh_lock;
+-- 
+2.43.0
 
