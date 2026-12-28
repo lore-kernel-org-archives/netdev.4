@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798423189;
-	b=zwzlfMUSML2mh5xYtS9O//2Y0ugJK9+ul+EoenaZfy8cI0j/6bebMHrpZmjzs31QZRXz
-	 n+7MoCoKh+M22rri9dKat7j/NpxH2PfMziJp9gKJoU6C0qXKfA5X0G0GSWcWh5b/celkf
-	 +aKIc0iJm0qjovyTqAIT2MNslyZyk7ivhxTUmh/d2tXir8olLnXMT81+2UAjLtcBOdjcQ
-	 GgCPU9bnQeKNp5gy8CgVauEV0ajNfNfwAVMaHaMDD5WcvvF8YdEC36RCp1rMswmdAjhqW
-	 mNAb4WWRPlJKydwrwpVAb7TljuSSHrbia0dZ4PvF29pTfNR8xGg2FvCgQEPQXl1A0uw==
+	t=1798423227;
+	b=Vnd+PmiBwzFinhxwupK+Osgg9oBgnVn2KkNSZMAJCmosfzSMJIXzurvGp0Bmk9PGuPPP
+	 fTrB38PBkBwxaAs/yrPi6HePF+JyZc0FFwY5ir9TnNMlJdjdhgDoYokHxDhl1epk7bRF+
+	 d+e7HO25ogBKFNnyvT7VqhElpvglQIP3CUQLOMiyQKYi6DBPbX5AiMopSp9ZfeEISsKzY
+	 eVE1h6Ai3P/36rD/o6lei0WnY0wU4c+p0wuVo/kMaNsgU3oA19EiSpxkwIVbVui5LJv1v
+	 LnF3ep7XqSxFbGLlqdHzBZ3srU5kiKk3mnRddBcEr1fc6jrViWb9BlggEtZQykzlvcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798423189;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=yLDXBC7AW+02EzTpU0j/WTMkn8YcMt7+bs+fW+QfyU0=;
-	b=fwcw8yKafb/xLtsNIMl8nXKGzaiVAacGLX2fdkwZ/TvRQBlOtMueP/U1MobKjUQR89mf
-	 TonN+Y9p2TnATA5Ka6MQH4rvC8pz/uCh+f7JHXrMdVuIEDLVOQ/pP+blN6rKSX5FYY/BU
-	 G3IWVg/m7OMtg+RgbcLyvxCMLrF5kjBXyHJfnVbKXkWOqs8YvhjRndJKHYvPSQ5ho6aWr
-	 k2pIEz/CgxI9szuPiNH+afTDeANowp3ZZ+qVD82YGFcQIyijB6GkiVozj6X78oAzl7ktd
-	 P79a3Y8aoIMKXHv6iN2seHYPV5A3gwpv3i1Fz69jhbyKrAIcIMljM6QaHRL7507p17Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798423227;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RQDK77aW9aEfZUGfXXcJXRV0Zg5jY/CjaUBz5vRZFJU=;
+	b=Tvnfl6UWynp176dXO+TQ05wlpcGZS6Svx+N65d16vavrEzIYqhKHR413CfQc/cz2dAlN
+	 Rxy+v29b7ChBXmVDRRvjtOgRCT/6s7IRZshp9B1EzeL2309wtCtyfJyY4fnWD5BWxBdgy
+	 SYT+IBcphCoDEFRUiGesxicJ04+OqSwcgMuXqEklLfc4mpsFWlgnbF+FqyaLDPAxTj+kV
+	 dFfO9dWqhCX72hSCVF1h6igYMYGmO63McvVq49XbRtxFkx6jH2jx92rkd1wcygS5SeXPR
+	 sjCp+1CZKTgm7PTQ1Yaq0Q5wImy7w+xFU6Badk2+Y5fiW3kGxi4UCH+O0vyNibH/QKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XfCYGtJY;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fP0Ejvu1;
+	arc=none smtp.remote-ip=109.224.244.116
+Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5A1606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A5A1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19287606A32A
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 02:00:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19287606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XfCYGtJY
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=yLDXBC7AW+02EzTpU0j/WTMkn8YcMt7+bs+fW+QfyU0=;
-	b=XfCYGtJYKh8LKFCXZcKI+wX0CnE2Mawu3Ix2M9fXiR7UiBn1sw2MDGe9o2j4DGVRjjGmBhhc9
-	0TNK0MR7PkKUYOVSrYf7rDOp+TUe4lKBiBxpN4a51IFmD54kJvLleH2E+w1593edL3csKWT+X6e
-	854QCdnRQwkbZ3jKma/f5bo=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jyKH51KmrzLlSL
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:57:53 +0800 (CST)
-Received: from kwepemk100014.china.huawei.com (unknown [7.202.194.62])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4477540561
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:59:39 +0800 (CST)
-Received: from [10.174.176.236] (10.174.176.236) by
- kwepemk100014.china.huawei.com (7.202.194.62) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 28 Dec 2026 09:59:38 +0800
-Message-ID: <44dd8adf-faa4-4720-821c-112f299bb314@huawei.com>
-Date: Mon, 28 Dec 2026 09:59:38 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fP0Ejvu1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798423222; x=1798682422;
+	bh=RQDK77aW9aEfZUGfXXcJXRV0Zg5jY/CjaUBz5vRZFJU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=fP0Ejvu1K5ASipoWODlEHF6ryg31eRZ9udCsIsdFF/rFI52TsMTe6UdgP8e05L6ZU
+	 qWMzT1vdyNNwHFDQi9+dFX3FkTe7CYm6NJCXbwTmdrYuIFO+G31SpFB9dcuMcrCbrZ
+	 AlO//d8huijRTjq6FyxhzPpUHDPF8cNSUvIHLPyyzRQ0WaWTgBt+N+2h5TPp2ItMs2
+	 DI54zA3duIeiX1Kd7OuhYURzjppiZDs/mFmleqA7o0/M3LxEjIPgZcJqBDhb1lzVm3
+	 lkiORe6Sx2RO88k3uCMlzUJH35bc+HnjcRe3zHME+ufFXUHUSnGVoC1nO6ncAtc16g
+	 tttozm5+HzhrQ==
+Date: Mon, 28 Dec 2026 02:00:17 +0000
+To: netdev-bot+sinfo@kernel.org
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: Alexander Aring <alex.aring@gmail.com>, Miquel Raynal <miquel.raynal@bootlin.com>, linux-wpan@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net] ieee802154: hwsim: honor LQI when creating a new edge
+Message-ID: <P86XhrKFLpAgV_ElqP4uUC8UO-42-DEJObelxNF97sJzJC0i4LtRg-iQ6LTqXZyqOHYJtB5pZcBwG4w0kNBIcYu1sLmDIxWrp5WJgKqeFDA=@proton.me>
+In-Reply-To: <179842258512.3287.13618808579255629459@kernel.org>
+References: <179842252700.2166497.4448128119785460760@proton.me> <179842258512.3287.13618808579255629459@kernel.org>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: bbc8c3c2b091cf3ed06476c6b42958acb71088f6
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,49 +64,33 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 0/6] tunnels: apply encap after changelink
- validation
-To: <netdev@vger.kernel.org>
-References: <20261222021017.2722096-1-yuehaibing@huawei.com>
- <20261226155700.GC3580215@shredder>
-Content-Language: en-US
-From: Yue Haibing <yuehaibing@huawei.com>
-In-Reply-To: <20261226155700.GC3580215@shredder>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk100014.china.huawei.com (7.202.194.62)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 2026/12/26 23:57, Ido Schimmel wrote:
-> On Tue, Dec 22, 2026 at 10:10:11AM +0800, Yue Haibing wrote:
-> 
-> [...]
-> 
->> The issue was found during code review of the IPv6 encap setup path
->> while comparing it with the IPv4 implementation; It is not theoretical:
->> on an unpatched kernel a failed changelink returns -EINVAL but
->> ip6_tnl_encap_setup() has already cleared the live tunnel's encapsulation,
->> and FOU-encapsulated traffic is then 100% dropped in a VM test.  There is
->> no WARN, oops or stack trace; the state corruption is silent.  With these
->> patches the same request still fails with -EINVAL, but the encapsulation
->> is left unchanged.
-> 
-> These are all day-one bugs, not regressions / security issues. Please
-> send v3 to net-next when it reopens and remove the Fixes tags:
-> 
-> https://netdev.bots.linux.dev/net-next.html
-> 
->> Tested with the new selftest on a kernel with FOU and the tunnel drivers
->> enabled.
-> 
-> There is no need for the selftest. The risk for regressions is low and
-> these are not scenarios that actual users use. Please drop it from v3.
-> 
-> 
+On Monday, December 28th, 2026 at 10:49, netdev-bot+sinfo@kernel.org <netde=
+v-bot+sinfo@kernel.org> wrote:
 
-Thanks for your review.
+> Hi!
+>=20
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>=20
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>=20
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>=20
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
+>=20
 
-Agreed. I will send v3 to net-next once it reopens, without Fixes tags and
-the selftest. I'll keep the series to the minimal encapsulation state fix
-and adjust the commit messages accordingly.
+I found this while working on improvements to link emulation in hwsim.
+
+Thanks,
+Lee
