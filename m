@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798486771;
-	b=cO1g2QYAaAnwlBxkrW9De0puBLFPb6+Rkj1bvNkQbRiYf76TJtztm6UNLWxVAlPTMLVk
-	 5Q+pADB8KWuECLFmH0gTIC8mk/1wZ+CXX85jicUJDei5isRDNerJGDX8jStFwRUX0r/68
-	 b14mhMyWtmNtV0SJZ+QS4JSqviqae0nmsgUb+/x1rpYYnFr/Lna33qzAbJMb622ewJ949
-	 pZVostbPQcfqh45ThQZ+/fJ1rZzY9BtCHg0ubanP8TU2u/D4TaCGh7+fKCJAaOnFvJCX9
-	 uIFVUF2zbo83KGyxUsbswCn2tzyyR3V7DpB++yCzjv9aa+9RcbAJ5I2/ZLyLDz5SU9g==
+	t=1798486796;
+	b=Jne3AbjwZcfK14EFWbYrAnHYqSeSvox2G1IBGTcmTigtpCSMcvsJ/5NbZBPA7dbeooDj
+	 btdRI2JREzfJOktWnq+a4YQ0dhzA4OFbzpwtgan9sp2n69Vq0fL5GfON8leESqA23xLap
+	 uLz/FlYgQfggtNhenRg5ieZlCvNGUfVCD76uPhK1xA/xhgaUpjLZ3RvDzSmpDR+6d+D6b
+	 rYcz60DKHCqfdeveYeQ8Q7d9JPoc5UHCHq7NKCSHhE5tBIGvlgO6JJyMSyws6YzfzT0Tl
+	 hS8DQsbGJXMg31QZgYbyxu/Zg5pyLYCTOBfpLkLKTLu4lNWj4tGmc+Na8Rpwb1rCH/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798486771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798486796;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/QmOlKIEnWsWTEpssrARoRckHlJYZaMxiCO0MST67T8=;
-	b=v8i2b9Upg4KQkWUViFVfeoZ2WjrctnG6JjUzIm3dktjxY0oZjXniYN6q5scSJbN2K+Ca
-	 azKe4ETd1a6Ni2G2cVMfNt3hg4VHxZZOZHu5xfcd6LL5NQ3O7pE5bMnXdxfb+FEp76lj0
-	 jn90y4eu6bKvwLeNIfcwg2D7pcqZCZG/zBpCI4useASkd0rbg/I6pWKB5diReWaSnchoL
-	 JTkniAj8BVlSWPvg19UTRIpKW1NEpT4mpAWBAmGaDQzPOM8N7l7FEagHI+j4J/3I0RUBU
-	 eTQYxzF/hsoBtLr/KvOIgpWcHyjTsw3ztxp6oCM3rM+uX/pFt76FmvYQWCUWsF5cc4A==
+	bh=GMbOM40JTyyCyk7rB0gkeEDyZbUqFxnVd7VlrXMaMkY=;
+	b=KuazW33mWdLZjsu6j3LEAG6S4C3gI2tqPlSDb/qoOpE/DOVGCcjHexkSglhgz6ph7yIl
+	 dFfDMEy75cm39dk9olxRv7K6zcvq97pUnXhQ47FknpHFmc8iJNCvmFoTqshPoLTlJLlOL
+	 jhlTvXLec/9pQOTqhkv69fsuU9yQoy6dt15j5Dt59NSwKybew3fVKIVdKyWnRJh6HtvRv
+	 EknMvj+rN2PWDs1TEUS5TO74VW0LvIvLjkC6qTpsBZ5IC1V74NP9aiJ0lR4lV0fuQSkPC
+	 g/bWRk732m14v68McFRjVHyAoYnwzNPxfD3K8neEa1GeWANn5JdBQxg6p8Cb/cfPFow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SksdV8zc;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0t8mnSHw;
 	arc=none smtp.remote-ip=209.85.128.41
 Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947E7606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 19:39:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947E7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF9C606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 19:39:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF9C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SksdV8zc
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so52207285e9.1
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 11:39:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0t8mnSHw
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so51889665e9.2
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 11:39:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798486769; x=1799091569; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798486794; x=1799091594; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/QmOlKIEnWsWTEpssrARoRckHlJYZaMxiCO0MST67T8=;
-        b=SksdV8zc10yufMcWWaZSY41mTPdrKxxkEJn7YsxV1Ip9ywDWLvee0UqQ26aWwRlLll
-         WYBFbBnfqEJwwy664XzJQFGFFdSVvJF61ZYIkT8IbWN+TxyQQt/ezdwYBFuwJNueAcNr
-         eoEh7AVT/L/ILbjtIkaBMPVI3xyh6jzRnaqne9Fs7d8f4ZXJL5OfVQh6mbZcGROGFGGd
-         yNUJaHeNslK+IlmYMdZc11nD1fiNZnaqQnOOFrRENCvSLobUDtqub23Z4XYBYUjXluCr
-         iYTqhDLmYeA6yhuBKpE/Nwxru/IArOsIOqlPixuCyJ1/Ov55MJ61ZQSIquwlliBf7S//
-         cRzw==
+        bh=GMbOM40JTyyCyk7rB0gkeEDyZbUqFxnVd7VlrXMaMkY=;
+        b=0t8mnSHwfl4u7YVg+bmNug2JF8qLUcCSlLq+EBiIh5tvrIpaOC5Yw0bHNjUaPdMJ1P
+         04L9/zQk9efCIlPUzSF6PIJGZ7ULrf2JRmkBWMrNnWZvFVPkin3MT/NG40uUSRmNiQd6
+         M1d4Yvt843Tbz3XzS7tkjmqKHeE7T3rfyPUA5LtUeV/Q9VaRlFtsxIczR9xHF3/pu2Q6
+         JXKJe3DbJe9Kw85UMskWVRnKg863ti+Ebd8wJzwnbFead7aMB34RgcmEnM97eIhMGW3g
+         xCku8iM4S08IyNG2pS2/ctLsIPwmoZ7mz6Mu4hA9pA+Zs9xlM6nazD27zNbU+QBa4T6j
+         HSPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798486769; x=1799091569;
+        d=1e100.net; s=20260707; t=1798486794; x=1799091594;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/QmOlKIEnWsWTEpssrARoRckHlJYZaMxiCO0MST67T8=;
-        b=kBKHU3687XJ7IOV2482du+JBqO5L3PkrwxC/9ZNsp/3F81TkQzlwR9h98Lxo4xBzXt
-         BXep7CrFY/ArqWJT2Y+jBdjEBz3KS6e0ZWGQaXgJxBOPHPPYcGSeliUId23iqX5YDKzh
-         DLV0VYB7dFs55/i9ifMQQfibilOvFvZ8Dxo79LWJU0qElsuW86VEHyg2PgOsWo31KCt9
-         YSqAYnAULzsxVX8kpThlGEMeiEITQnBpwCOhfcYd7mR5O6Mm6w1wx9ggTcLdbUsgyBVI
-         fEZi7nTYAK1yW83QpKv9n2pEVyATbL9AM9dp+BX1gjmXE1INouNe7pLFOetkrxyRNBQR
-         31eA==
-X-Forwarded-Encrypted: i=1; AL+hErEliIeADsZkt0e56qBBeF+DQbS8UXsLYtPjido+ooxwpV5kkCaDB7I9W0v6lDHYo5HY2ovdDWo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMxH0iK9p9cevixhkxV07/GmosYdr/DOXp3QDWYM49CyYxj9lf
-	tyJWVqYzAaqb+0flNHvOKhPD1BLOgmW8MUjWHooc7xJhHb5PhMLNs+B5
-X-Gm-Gg: AZFdTZedlQptSqBnSXLGdUZriqcj45u/pRo7GMJtMIknEmtbQBb7h+D1fUI0rvIeJxh
-	gD2uGIsUSOa9wMydI+SS+bj5MAwC0gSRT9OQQp+4wNI+ezHNkxJrkxAe/IiDYno0Yp6T3OCSZi8
-	c4/99Wg+/8bqHlwemDJ3BgpB3XDSsEsBXgCo5sRjWFc1bouUwotSHgJH3l4vE6l5Cc9br9Aoq/N
-	yTBKGqoTmVOupdNuQgh9xToaZ2FfiLRsiSO3y5kr+z5hCyNqF232ORVHWkaxgsQxteMXwYqngnh
-	1ucQ3xrcTmYJSShwFHjMrtzm2SRTq+LiqC0/RYYMmbtQ0ZkM8OsP8JMZGAeNHNic5Op+25tFlh/
-	ZZ4gCOuGuQjSzsbARgbENrjK7GM+okJKWl90BdZ+MN4Rw3/anUITuh7YFLHRRKLm1VLcJY+Z8UR
-	BHdFXecZGPr2f18ToSh7kKjC7yxmKV0XOFs00A4FQwcgyEFBIJP5RGNr7qJ8Hzrm0AZMj6hwFMO
-	WAwIVVWjmZy2yA0IoP5hTMyAre3NEso0T9+LNsgg5WrUMJ7gJPLruUfBQKybif6NLMgurCBYrtG
-	Jbn8mi4rCAv7/R84oiVmk+a+vHv0Xaij/9ioRAmVHzJzdP93
-X-Received: by 2002:a05:600c:138b:b0:4bd:e32d:2d82 with SMTP id 5b1f17b1804b1-4bde32d2e4bmr234443975e9.32.1798486768828;
-        Mon, 28 Dec 2026 11:39:28 -0800 (PST)
+        bh=GMbOM40JTyyCyk7rB0gkeEDyZbUqFxnVd7VlrXMaMkY=;
+        b=p2BVCEiZi66o+H4t3qPf6SOy3GEATZshsSVLVnZWxCx7mvl/Bk6O0teykffdff5waD
+         xTCLg2PrvX5bJEfebV5GgJ2qYOGbJ+3MISDRojfw7/5jMfscUcW4yDjn9YHGl3uDxhji
+         qXMsGNp1GcmoG3xLbVtXrgf95pmNH6XltLUffaZ7Vp++cyfnt5Ks6oGvGNSIsluTl5MS
+         YX+JV6y8t22Eazz0NCcD5TiwuTFZgnCNyfvUZ0Hg90e1FiLm5bDfL8i3IX2qlzJf1acQ
+         b1M6ThbuULSyJoEMChXbl217GeQlW0CNrzCChM+UhbPLG5EPO8Qu3zR9sPS1hHfDTcZF
+         j1iA==
+X-Forwarded-Encrypted: i=1; AL+hErFBcsyXJ136cL4crv9xbfPHYQrtNLLFjXKcPAjlw59QRs/hhdrClKx/o2V1KNvQEyUFBr7s2SE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECyVivjpohB7tsHzIzYdM8xaI8yfY3p+HTlRTvwdOzyzKPEur4
+	N39SuACEmWsTjxQimdeY9nK7+4GQV3pA52oL2Lb8NtjAdkbrwI8GnakF
+X-Gm-Gg: AZFdTZcTaEmH0EgOFbw+lmY4SE9+w+J0LOi3U8hFvH6eNcqM+SHLdLGWC76pnQusvRu
+	U/tcotyYeJtTkfarvCHDoWcZf7qe/cGk4F4DWkwo5zk/8SwaLbKgQCQADgGQDf6MhX1WJDEH4X4
+	BejRaptauFlOyq9OhaPJyluZ58d0e4GgzvEAG3XMMihkRk5XNTPoQ9KSgyCIGtEaazKDEHLXEwx
+	u6MHEoxM0yw3bcwwjcFZ70hlicIMouprj4svhXeqV63LVqfeLE0kAb3It4Ak8p9NXOrW/RnH1mO
+	ShIyHpAtazW2HrQUrA3QHBUjo8QLOmCXgXQEmOZP9zfYjuiRiQ333+SuIqhciqzLoBepEiBpUXV
+	ne0+XB6yo1GjBcRJnHXs8X0eehJYBOQoYkmG7/DQ4hj0QRAns3wL/L1iBzVgI/k6pVZo9/Uvey9
+	E5cw5vRms2qDj+dYWzqDx+z3act1R9pXQrL+SCb8bFtq5K0slfJHrsChIGyXSo2V5d6TJoLcrE6
+	jrZh1msuxIpR1T4qiGe4IsVqBJbv947Zd5Gvp9TqSzkLXhohn9q1/fvs3BWXHqdCLSFIK2XRiaL
+	h/LvVOLgH2tlJXft0W9VgSrX7gm3AqGiCdm40Be30O/NtDd6
+X-Received: by 2002:a05:600c:1f95:b0:4bd:c97c:c886 with SMTP id 5b1f17b1804b1-4bdcf8dba74mr348673915e9.27.1798486794536;
+        Mon, 28 Dec 2026 11:39:54 -0800 (PST)
 Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm711745235e9.3.2026.12.28.11.39.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm34313530f8f.43.2026.12.28.11.39.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 11:39:28 -0800 (PST)
+        Mon, 28 Dec 2026 11:39:54 -0800 (PST)
 From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
 To: David Howells <dhowells@redhat.com>,
 	Marc Dionne <marc.dionne@auristor.com>,
@@ -90,9 +90,9 @@ To: David Howells <dhowells@redhat.com>,
 Cc: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>,
 	linux-afs@lists.infradead.org,
 	netdev@vger.kernel.org
-Subject: [PATCH net] rxrpc: Fix bundle leak when a client connection is replaced
-Date: Mon, 28 Dec 2026 22:39:00 +0300
-Message-ID: <20261228193909.382292-1-omermetekaya0@gmail.com>
+Subject: [PATCH net] rxrpc: Don't free channels of a replaced client connection
+Date: Mon, 28 Dec 2026 22:39:29 +0300
+Message-ID: <20261228193938.382452-1-omermetekaya0@gmail.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -106,34 +106,38 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Each connection in a bundle holds an active count, which is dropped by
-rxrpc_unbundle_conn() if the connection is still in its slot. Once it has
-been replaced, it isn't, so the count is never dropped and the bundle leaks
-with its peer, key and local endpoint.
+When a call ends, rxrpc_disconnect_client_call() marks its channel as
+available in the bundle, even if its connection has been replaced in the
+slot. The bit then refers to a channel of the new connection, which may be
+in use, and the next call takes over that channel:
 
-Drop the count when replacing the connection.
+  WARNING: net/rxrpc/conn_client.c:615 at rxrpc_disconnect_client_call
 
-Fixes: 3bcd6c7eaa53 ("rxrpc: Fix race between conn bundle lookup and bundle removal [ZDI-CAN-15975]")
+Only mark the channel if the connection is still in its slot.
+
+Fixes: 245500d853e9 ("rxrpc: Rewrite the client connection manager")
 Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
 ---
 Found by the Sashiko AI review of "rxrpc: Release client connection IDs once
 and under a lock".
 
- net/rxrpc/conn_client.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/rxrpc/conn_client.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/net/rxrpc/conn_client.c b/net/rxrpc/conn_client.c
-index 139360b54355..d736854fd58a 100644
+index d736854fd58a..95710274a3f2 100644
 --- a/net/rxrpc/conn_client.c
 +++ b/net/rxrpc/conn_client.c
-@@ -358,6 +358,7 @@ static bool rxrpc_add_conn_to_bundle(struct rxrpc_bundle *bundle,
- 		bundle->conns[slot] = NULL;
- 		bundle->conn_ids[slot] = 0;
- 		trace_rxrpc_client(old, -1, rxrpc_client_replace);
-+		rxrpc_deactivate_bundle(bundle);
- 		rxrpc_put_connection(old, rxrpc_conn_put_noreuse);
- 	}
+@@ -662,7 +662,8 @@ void rxrpc_disconnect_client_call(struct rxrpc_bundle *bundle, struct rxrpc_call
  
+ 	/* Deactivate the channel. */
+ 	chan->call = NULL;
+-	set_bit(conn->bundle_shift + channel, &conn->bundle->avail_chans);
++	if (bundle->conns[conn->bundle_shift / RXRPC_MAXCALLS] == conn)
++		set_bit(conn->bundle_shift + channel, &bundle->avail_chans);
+ 	conn->act_chans	&= ~(1 << channel);
+ 
+ 	/* If no channels remain active, then put the connection on the idle
 -- 
 2.98.0
 
