@@ -1,63 +1,160 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.60
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798425604;
-	b=sePqlI9fngh+UmVvbxWrkaH/rdBLzFvWZ8HgLf377Y6YZLkGxsVytycg0KsCOKxyxTug
-	 zregH/9b/16TlNIRjNKtuN8nahkIYpnEY97II9Uz+U2MLrGYzWFXQ55VLCd/QzsdfCynC
-	 DQKXgB/Z7apEWGzyWDc4jb3GAMerq7c+KdtTDmAcu2O3DbMkyUOXXlIpT5QqY4yziJmNg
-	 D62gE5UeTuClCUbw34l7RZHTaZJ7MaUq/7BTMVXIsAcYKKwEvBkI9chQYdWTjMNPqtIcr
-	 HssztRz9dCvKJWQQtymjZXocWjjoiC3dov/c6n226NKVROX+HFAtjEyKnvjTHyNX1WQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798425604;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KpMsMd1M3dIEZx/22CvoA9klEmtdyKTmZJvbNDz/3Uk=;
-	b=s8+y1gtmVwNSC5mr29dlXDzTgH3Cozx458h3QSqIdgl2qgJE1SOT7PoG2jlBkfNkMzPH
-	 YVsQtHvxHAEpboIhzoOyfXZYNwbf4z1v+vamXNhZQfjtOF5OeqkiI9c5Qy31pIl3C4qrD
-	 TxAKdjI5D1EtFGJsZH99WfDwCE4rqwKZPPPIp7nl5nDu6lAJveLPCZFLAZpZjXxRQfcGo
-	 bLyt74HpZ4oZaBR4EIlKRwtKNTu9lYT7ipXE6DUx8/Ehz8H7Q87Ty47mP/w95+wtmQZXG
-	 5+JmY6OYrHyUWAuT/VDOpCzNzfo4Vl1eimJ7Jc+tqDK+NIdqWjXN0xlsSXO8baMsMcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PV755OND;
-	arc=none smtp.remote-ip=95.215.58.60
-Received: from out-60.mta1.migadu.com (out-60.mta1.migadu.com [95.215.58.60])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.21
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798425659;
+	b=03e4FjgDjvV5QsHyEUXindyOxuXfYdAm27Oa0/2IjaHTXrFd1f7Xv0Icx/fXn/Rit6qv
+	 m4CNkYilO6ZZ4iy1SCJtbZsIegFR6u/2MkgEsfdQLxC6yuWWqmf8BzptrQebXrEgj1/Wc
+	 6k8E2wKDy1tit2bUVNeEcQK3IKvRRVk5doom3uqGeUUQ86Y+E5DudgvMuqyZ3PCCQ+3J4
+	 lBs40MncrPcIzDLHpqY0jLdQBN0oLBq1kn8fXWtT3P/S+dBoWvbwW3qnS2+CJ7XqUyiEI
+	 8ohift+jCi68ic1PQcVt/hCeoQmgyPincqIRR6evw5Bq66aVeBqRgrJhPY+bhI2bCRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425659;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=0l1Jzx5UVtidUBqKy94y8jbzNUyNCPCh3wHsKHciuiQ=;
+	b=eVILNfEW6Vr2EDkPI/rx4Zo+uDU6t8vPWblx8k6kiiY+mz5qEOP/fBKKtItU+Y149XXC
+	 N/viC53IFKkY+hbQqs52N/pmF+QqQXGGUbffAGa9EnXyASVUaHxtV+XjAn9lYalpSJEyn
+	 fsn8GBdgxcFs0MTH12q5Rop/fxircP/WMsKebG7QnCjSSEvtJWfRHrD6IQ+R11O4ikzzz
+	 ocRewC2a2+ocJGDbc3saKS1rTVZ8K0HoqZW8UjUgJ9dWlAaQQG+wwzpn2nZYxAi+UZyCY
+	 FLuBs55wnNNJ8Uge8c4J3+H02nzRyNRY3HlIzsrbZbyJLWMt8Rg0cPdRPDeuqfq/lHA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=jabil.com;
+	spf=pass smtp.mailfrom=jabil.com;
+	dkim=pass header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b="oMZTKM/i";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.21
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010021.outbound.protection.outlook.com [52.101.61.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34452606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 02:40:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34452606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DEBA606A689;
+	Mon, 28 Dec 2026 02:40:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DEBA606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jabil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jabil.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PV755OND
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=76kmeIx53lMwU6wKFJniBuupcpZ5rekFC1/7kPntc+s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798425601; v=1; x=1799030401;
- b=PV755ONDEHUTFwzhoT4iHzXTJ0R1MlcyRBm+XDibpulk26MlAB5kuudxDQ6lE8vRWLPbi7Zd
- G2mgI2OohZNg87jgXq8Am/M5AWditOTUogz8QahJfW9TlIGpWEjwpMF16YpNjjF0SYtm8/yxgEW
- AEEgKatAqKggpPuKdylLrBJg=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id df4f545a8b7b54b5;
-	Mon, 28 Dec 2026 02:40:01 +0000
-X-Mizu-Trace-ID: df4f545a8b7b54b5
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 10:39:46 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: netdev@vger.kernel.org, "David S.Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v2 1/2] ipv6: ping: validate flowlabel ownership
-Message-ID: <azHL8nxbfdbT2Yju@fedora>
-References: <1797976411.203628.10527506025691342066-1@proton.me>
+	dkim=pass (2048-bit key, unprotected) header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b=oMZTKM/i
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=axHy+ZM6KrMzcEDpIrehrtnsGgZCA/LkpYZUf1uhYW3UiB7h3NKMBV2XDbznCGp1NpJyMNAem6q8o2XcfrKAHLSwP69Dn10SQXWsRdQvv2ScMxnpwKj+mzkZiy57MMEcuFLu3YRynyllOIpW1Gb/Jq6FAGcCe41H0ULVOv25WXTwoXEeJHhhgUJXqesGOAsLcQMVhVEgri7B6xvtRb7OAJGAXwvhuqf1q7X6URwIHn1WA078N3hrazuJdOhLEETGuIAndOv1IJvZGY7gEiWyRdp4JREBMbYv6evbnO4vuHxHJVkxpeR+XOMZq5VZqw9i9QlC0esmGEeZ0R4+pSPhDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0l1Jzx5UVtidUBqKy94y8jbzNUyNCPCh3wHsKHciuiQ=;
+ b=dQccB/Zv7+FOfWe3Y4H4pp7yR+tI7RIVAfYNooV0ncTtRdGGajXIYxz44uan1TY3S7U4SbsdbYTW99mYIfzXatKG0JwPg+BDqwGiv2M27LQu6zoCz4F1SekPiSjmE24fIfgnM90Yew+p8bPAwCPjK5lbcvdctC7wJcHvEQvYpBFa4XRP9E5aFI/L2ZfxxcaXdr32n7Jj/fJSvrywbKke9OBgDzmo0Zs30ddyv6giV36Q6CLtqABBdsAqmizC6D5PAnv8OqneezMBGYL+919jv945y9hhgoCCoL6F9Hg2JjSXpwGi1arisjjfW/ONx0IVu4hSFUbtgOI/XkloDo91Cw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=jabil.com; dmarc=pass action=none header.from=jabil.com;
+ dkim=pass header.d=jabil.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jabil.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0l1Jzx5UVtidUBqKy94y8jbzNUyNCPCh3wHsKHciuiQ=;
+ b=oMZTKM/iIZv9c3/mkdbZo4JDqUXeciyNr/N5cEpkocQ3JeBVcW0OzqnlhzgePLFLDnDTUr/LyIKa/0zenImGo3l55rLRtAaoly0svIGotLE46CTJLYu0HygDRziwTRlhrQSlawV+9ZSoFI3axrFE4fHAjPFhZtzUdW7HUSlgN32lETwUoFOIQr8z2nyLJalo74y2KFceNRET8WKvdbBiB/aZ9pDmc8B2SC28gdWdgJEmYkEdcwTjxbUP62FR7RzxBXRMUUAzCqp3DbY3OlKlGNJ1X907/B1Neuro/7oKrKD0A7dvITj6buTAg3YcVBgxIkjLmRB/PtKX3HvThZ72NQ==
+Received: from DM8PR02MB8087.namprd02.prod.outlook.com (2603:10b6:8:1b::11) by
+ PH7PR02MB8977.namprd02.prod.outlook.com (2603:10b6:510:1fb::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 02:40:56 +0000
+Received: from DM8PR02MB8087.namprd02.prod.outlook.com
+ ([fe80::6e40:b3cf:7280:6497]) by DM8PR02MB8087.namprd02.prod.outlook.com
+ ([fe80::6e40:b3cf:7280:6497%4]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 02:40:56 +0000
+From: Kenny Hsieh <kenny_hsieh@jabil.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"jk@codeconstruct.com.au" <jk@codeconstruct.com.au>,
+	"matt@codeconstruct.com.au" <matt@codeconstruct.com.au>,
+	"andi.shyti@kernel.org" <andi.shyti@kernel.org>, "peda@lysator.liu.se"
+	<peda@lysator.liu.se>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "willemb@google.com"
+	<willemb@google.com>, "linux-i2c@vger.kernel.org"
+	<linux-i2c@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net-next v7] mctp i2c: add sysfs control for mux child
+ netdevs
+Thread-Topic: [PATCH net-next v7] mctp i2c: add sysfs control for mux child
+ netdevs
+Thread-Index: AQHdk4HbW/RKpQiEU0+T6zSGAF9dWbdxwjtw
+Date: Mon, 28 Dec 2026 02:40:56 +0000
+Message-ID:
+ <DM8PR02MB808785F9994004A682D1B74F8E22A@DM8PR02MB8087.namprd02.prod.outlook.com>
+References: <20261221083509.162474-1-kenny_hsieh@jabil.com>
+ <179810137864.179043.5098738201634974812@kernel.org>
+In-Reply-To: <179810137864.179043.5098738201634974812@kernel.org>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=jabil.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM8PR02MB8087:EE_|PH7PR02MB8977:EE_
+x-ms-office365-filtering-correlation-id: 981af2f6-9da9-43ba-b018-08df648bffa1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|261223233116899003|11063799006|4143699003|56012099006|38070700021|18002099003|22082099003|261026121527099003|10067099003;
+x-microsoft-antispam-message-info:
+ sZmEFjp9Fk7W2uG6K27cz89Ybfptce8PabNROlzKCqIOgIB+GDUuzaA4xcEj1pw1sVyUog2tvETNwF27/81auAPmTH4LIs/iqm95hwrUTjK5ZhfegH/WJi1uAogEoOVSb/jN3moc8SNx0KgXOCd9hHgU5ZBUegSnx4J6FEZDlhle8jEJUimhqJ/2D3+LjqZiTWZu5zpLWGtV49uTWZlf4ezneQuwqvNKvHQMP8nIGidYcEyshuuVrMkv/Vb0BLSG5abYIR/R5r1LbZeY9aI6+Ld5x0EQ3LoU6VbCI9QoD1BVdJWk9j6FtQhu5TiM7+Kub+yBbRDeFYmVpmd/ZV+af2crZ+IXT7JpXfn4eN6Kf7UXm1u0iXav7ecisCoDQs9bcrM3W1LkySbIUnXgs8TR1W2HMlo/HiJoV91UFp7v9hku3ebYacK+tG1ImK/HYdK1HqtHSUFgW7O5PNDlOlqyP/vimN2Ua4Njh0EMoZPxkt+66gRYoPndkoSlJfvVvPQUaIZ1SP5Uiu6f5F+nWyFSIr+CePH3gQvCnRoBZ7Ix1nMQihqpbQrhQ+ybE1yFnq6dHSlu1Bc66hSV2EoHgPv+uoIJoUBVv4K3dp5mQWCKEAaWxkKxZs+4X9bhAkqPDe1ULFiXKEuscpIaWjSPStAUkP1UF8ufxC8yGQu22tW/SxTYWbt0xUrZ0ldr11kVf2XEGcgK4gXr6HohFXTrjnfJVHzqlYeH6PDh+PXaleBfl/s=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM8PR02MB8087.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(261223233116899003)(11063799006)(4143699003)(56012099006)(38070700021)(18002099003)(22082099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?K0s2dk81UXVJVzlUeHE3VFJkSGJIeXpCYUQ5djFabEsrT1YzOVBsSEUxSlNo?=
+ =?utf-8?B?MGhwTkJDOG4vL3BDVjV2dTJRWTF2ay9pb0pZTnlRd1RoZFhTTnowcXRxaitn?=
+ =?utf-8?B?R3pKQ1Y1NWVSWExkcy94d2xpYm1tM2VqdWdWTVJhK3dIZ2ExbXBHNDhYZG16?=
+ =?utf-8?B?ZU1QYUpFOGpKUkhpQU42M0FGUS9NUnAwYWs0aWlFRStldk0xQ1R3b01ZalFj?=
+ =?utf-8?B?NVlvN25GRTc3bGNjNG02azIzRStFdGcyTzVXWERKOHlSM2E3UFJ6SngybzJQ?=
+ =?utf-8?B?S0RXdmFobW00QkE5aytHeE9hUFRxZmdRb1hRNHZkTUVkU0c2Qk1rWGc1bXYx?=
+ =?utf-8?B?eVFZajFwcVlzVG1JSlhkTWdORzlwaVpLS0N3VkJ0Sm9wWHkxQmh6NHcrdUhz?=
+ =?utf-8?B?Y0dqUWtoWlZjTVpBOWhBTVVSWmVNQVFDaHlJcEJDdi9MbWVMblphMHZ1a3dL?=
+ =?utf-8?B?dUprYlMyK1ZXT09rSWJNUWdxSEJodDNkSzN0ZHIxbCtsdVNpZm5iM0kwc0I1?=
+ =?utf-8?B?SDJ1dnhmWnUrYXd3OTRCQjRqY1NNOXoydDAyNzZkdFNHUlgzb0pNSGNRdXQ4?=
+ =?utf-8?B?Wlp2Q0R4eEVmYTVWaDlWeVF2M2lkS1BHZGV0U2I2Q0I3TGJzNmRKYzNTWXVq?=
+ =?utf-8?B?U01XaWNuRG9JcklYeFc5a1c1cWhvYmVld2NKT2pPczNUYlJ5SjE5MUcwTGgv?=
+ =?utf-8?B?b2h0eXFzR1hXQzlHR3F1dmg4elZaSEJveFF1dFJzcGJIcFN3Yy90bmpYek1p?=
+ =?utf-8?B?dnlPK3AwZ0VkVXhoZHdpUFIvZ2ZOMCszbHRLMGNYdDkzSjlSeW5QQjg1bG1s?=
+ =?utf-8?B?SEY3d3Z1YTJ6Uk5yN0ZFV0I5dW5pdnlCSzgrV3Z3SHJhZTc1ZmVzZUFkQWY5?=
+ =?utf-8?B?YUplbXo2ZzQxRVhtcUM2U1dxTU5CQmtIN3hOYmdNc0J3bit2L1QydjJaTU5H?=
+ =?utf-8?B?ZDdIazFHUllPQzNuMVlIUTlHaTNjQnhBUU5kR0d6V3BEYnVGaVdKRDdQSTVo?=
+ =?utf-8?B?RThJNHZ4Y1JITC9hbWRodHM3QTZuRnh4RmVZN1QySGVGSXlQdno4cGNlUGFX?=
+ =?utf-8?B?WVpVRHdrSjhycjlnaUVTV0dNa205Q0ZiaElSVHhnOWd1VXF2K3JvZ2lFRHJ1?=
+ =?utf-8?B?K2ZqSkJXWk9mWlhvcUdPQVdpczdWemVOdzZ2MG93c2tWelIzUmpUWHd4RHhu?=
+ =?utf-8?B?SEUzRXVLRWF4M2RkaEpnSld6NU9rMGZ1MHROeUpBRVlJU3NMc1BIcmd6cmZK?=
+ =?utf-8?B?ZjdrSUxLeUp3QnErRnJlcDBRSHRhWDJkU1FsMkJ2MGxtNjdpemhLbjZCY3Aw?=
+ =?utf-8?B?MUM3Z3ZXT25uTVV4SmVTSHN6MUF4eStKTnNva3BRblFzS3dXNmUrZ1d4U1Y5?=
+ =?utf-8?B?YXZDVGpBZGhyMTRqZEdNL0pmUldMM2c0aDE5ekNaUkpxRGRvODZiaFFXOG9F?=
+ =?utf-8?B?cnhCNEwvMzc5TmNDZnh5OGlHSDdPeTZDekwyUitUQzBZWkZmeEdFVzZqUno1?=
+ =?utf-8?B?bHV1cmFCNVdJOURkTWpKTzNDUHlOR0IxVTExYXZ6blM0WW0xWWZ0RDRDdHN1?=
+ =?utf-8?B?blRhQ2tzbk5ZV0d1Znlzb3Y5UUJIMlF6bmw2aHBYQU9TTlF6T2o5YllCUzhi?=
+ =?utf-8?B?dEJLdjZtUEg5bHM0REs3d0w1dXEzV2tjVzJyM3JzamZaRlBFWFdjd2RpNDNv?=
+ =?utf-8?B?c0ltR0Z0RjhKWVNCWkpYWVozUEMxV1V1TngyRk1yTFZWcTl3WnVPTkxlZUJJ?=
+ =?utf-8?B?d3hHUmsySDdiM3NRYlhvZUc0Y0c4R3ByZ2F6QmMyUUpOMlNJZDRFNGxaRGJO?=
+ =?utf-8?B?eU02Q21OUGlTZEZDSXV2N211Qjc1OGt6RVFhSkprVXNJeXlwWWUwbHVINGg2?=
+ =?utf-8?B?RmxhaG16L3JvVTNYdm9PdzNYTXhxVnExdUlqWWV4VXB1YzlJUHpYbzJrVndQ?=
+ =?utf-8?B?dTE0L2dJUCtsRW5udlhLNTRrUTY4eXZ1TWNKcWhGTG00VHpnTzBzWlEwNjgr?=
+ =?utf-8?B?azJ2bjZMNCtMYVZzT0t0MTMyQ0ZFR3BOQTQ5TDlpWjVSZ2J6UUlPUCtkZm1P?=
+ =?utf-8?B?QXJwM1VaaXJKbWFUL2dpd05TMTluQ2Z2c0xTWVRtTThJUjNxWERiWThlVmRO?=
+ =?utf-8?B?SXFsL295REJjWGpQU09CTllOY0NTZFQzdzNhSEpKTk1HNGZtNXhYWGFGNnNn?=
+ =?utf-8?B?QjdMdXk5dTNuSDRFMUFmOHpGYk9PaVNvYnRQQStUOU40TjVzWEIrb0h4eXA4?=
+ =?utf-8?B?VmVkTFpqeHNqTHBlb2UwU28xdldTcWlaUnRVM3FZellnSUdXRFdUbDBlZ3Y0?=
+ =?utf-8?B?K3dOT1hRampoOXNnV3MyUWl5UlVOT0ZlbERLa0N6RXRURWxwK0FIUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,120 +164,23 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1797976411.203628.10527506025691342066-1@proton.me>
+X-OriginatorOrg: jabil.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM8PR02MB8087.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 981af2f6-9da9-43ba-b018-08df648bffa1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 02:40:56.1632
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: bc876b21-f134-4c12-a265-8ed26b7f0f3b
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: w2pMBTo0iAzJNWf4LIw3ESylRJcgNv9u67BpdaabIECWYoFj1knQ13PyNKFkND85/u6MDR4TI4Wy6+uDt1PsmA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR02MB8977
 
-On Tue, Dec 22, 2026 at 09:53:40PM +0000, Lee Keon-Hyeong wrote:
-> Unlike UDPv6, ping_v6_sendmsg() does not validate flowlabels supplied
-> through sin6_flowinfo in the sendmsg sockaddr or an IPV6_FLOWINFO cmsg.
-> A ping socket can therefore transmit packets carrying a flowlabel
-> allocated exclusively to another socket.
-> 
-> Validate flowlabels supplied through the sendmsg sockaddr or ancillary
-> data with fl6_sock_lookup() after ip6_datagram_send_ctl(), returning
-> -EINVAL on lookup errors. Leave connected sends without a sockaddr or
-> ancillary data unchanged, relying on the connect-time validation in
-> ip6_datagram_dst_update(), as UDPv6 does.
-> 
-> Keep the flowlabel reference for the duration of the send path and
-> release it on both the normal and error paths. Dropping the reference
-> before the payload copy completes allows ip6_fl_gc() to free the label
-> and another socket to allocate it with IPV6_FL_S_EXCL while the send is
-> blocked.
-> 
-> Narrow the stale comment above ipc6.opt = NULL to txoptions, since flow
-> information from the cmsg is applied through ip6_make_flowinfo().
-> 
-> Found during an LLM-assisted code review. Reproduced on v7.4-rc7
-> and net/main (a229aea7c95a) with one socket owning an exclusive
-> flowlabel and a separate ping socket sending with both IPV6_FLOWINFO
-> and sin6_flowinfo.
-> 
-> On the unpatched kernels, AF_PACKET captured ICMPv6 echo requests
-> carrying the unowned flowlabel. UDPv6 rejected both sends with EINVAL.
-> 
-> With the fix applied, both ping sends failed with EINVAL. Sends
-> without an explicit flowlabel and plain connected sends succeeded.
-> The regression tests in the following patch also passed.
-> 
-> Fixes: e6652a8ef3e6 ("net: ping6: Fix ping -6 with interface name")
-> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
-> ---
-> Changes in v2:
-> - Keep the flowlabel reference for the duration of the send path and
->   release it on the normal and error paths.
-> - Limit the ownership check to sockaddr/cmsg paths so connected sends
->   without a message-supplied flowlabel keep UDPv6 behavior.
-> - Narrow the stale comment about flowinfo to txoptions.
-> - Rebase onto net/main (a229aea7c95a).
-> 
-> v1: https://lore.kernel.org/netdev/179752922044.186053.14700198201617141523@proton.me/
-> 
->  net/ipv6/ping.c | 18 +++++++++++++++---
->  1 file changed, 15 insertions(+), 3 deletions(-)
-> 
-> diff --git a/net/ipv6/ping.c b/net/ipv6/ping.c
-> index 6e90d0bf9..44d07bc10 100644
-> --- a/net/ipv6/ping.c
-> +++ b/net/ipv6/ping.c
-> @@ -72,6 +72,7 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  	struct rt6_info *rt;
->  	struct pingfakehdr pfh;
->  	struct ipcm6_cookie ipc6;
-> +	struct ip6_flowlabel *flowlabel = NULL;
->  
->  	err = ping_common_sendmsg(AF_INET6, msg, len, &user_icmph,
->  				  sizeof(user_icmph));
-> @@ -131,12 +132,19 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  		if (err < 0)
->  			return err;
->  
-> -		/* Changes to txoptions and flow info are not implemented, yet.
-> +		/* Changes to txoptions are not implemented, yet.
->  		 * Drop the options.
->  		 */
->  		ipc6.opt = NULL;
->  	}
->  
-> +	if ((msg->msg_name || msg->msg_controllen) &&
-> +	    (fl6.flowlabel & IPV6_FLOWLABEL_MASK)) {
-> +		flowlabel = fl6_sock_lookup(sk, fl6.flowlabel);
-> +		if (IS_ERR(flowlabel))
-> +			return -EINVAL;
-> +	}
-> +
->  	fl6.flowi6_proto = IPPROTO_ICMPV6;
->  	fl6.saddr = np->saddr;
->  	fl6.daddr = *daddr;
-> @@ -149,8 +157,10 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  	fl6.flowlabel = ip6_make_flowinfo(ipc6.tclass, fl6.flowlabel);
->  
->  	dst = ip6_sk_dst_lookup_flow(sk, &fl6, daddr, false);
-> -	if (IS_ERR(dst))
-> -		return PTR_ERR(dst);
-> +	if (IS_ERR(dst)) {
-> +		err = PTR_ERR(dst);
-> +		goto out;
-> +	}
->  	rt = dst_rt6_info(dst);
->  
->  	if (!fl6.flowi6_oif && ipv6_addr_is_multicast(&fl6.daddr))
-> @@ -187,6 +197,8 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  
->  	dst_release(dst);
->  
-> +out:
-> +	fl6_sock_release(flowlabel);
->  	if (err)
->  		return err;
->  
-> 
-> base-commit: a229aea7c95a285039e8eac09ef748077a67a9d0
-> -- 
-> 2.56.1
-> 
-> 
-> 
-
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+PiAtIFtNZWRpdW1dIFRoaXMgcGF0Y2ggZml4ZXMgcmVhbCBidWdzIHRoYXQgcHJlZGF0ZSBpdCwg
+YnV0IGl0IHNoaXBzIHRoZW0NCj4gICBpbnNpZGUgYSBuZXQtbmV4dCBmZWF0dXJlIHBhdGNoIHdp
+dGggbm8gRml4ZXM6IHRhZy4NCg0KU2FtZSBhcyBvbiB2NCB0byB2Ni4gVGhleSBzdGF5IGluIHRo
+aXMgcGF0Y2guDQoNCj4gLSBbTWVkaXVtXSBBIHN5c2ZzIHdyaXRlIGNhbiBjcmVhdGUgYW4gTUNU
+UCBuZXRkZXYgZm9yIGFuIGFkYXB0ZXIgd2hvc2UNCj4gICBkZXZpY2VfYWRkKCkgaGFzIG5vdCBm
+aW5pc2hlZC4NCg0KU2FtZSBhcyBvbiB2NCB0byB2Ni4gVGhlIHByb2JlIHdhbGsgaGFzIHRoZSBz
+YW1lIHdpbmRvdywgYW5kIHRoZQ0KcHJvcGVyIGZpeCBiZWxvbmdzIGluIHRoZSBkcml2ZXIgY29y
+ZS4NCg==
