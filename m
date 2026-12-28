@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798450892;
-	b=gd9RZpAPZ+qw10qIPDrlzVcsuXw/VueIIJjAlNXNJRJ4nmJhdhgADLZjBx9eNZE0nwSH
-	 Tfc7TKRTqFWJgqyzF/bxDg7VWhfVwNe/Vged0lOzgOvHIVDtDOCUVfuEP0RDi7rPmaQew
-	 /PMTcI2OYYuC94nb3XP5NjvmwrUYmufHp8EKIQyJtQdDjT4FWSQhd5zJu7dz4wrXRNtRs
-	 6QXLBdDBDbREvYhgE3ObpFoZkBRg3X1gxlhfpXzvaBwVtlQDZJASuJVhA2FGcQWm1jiNv
-	 EITf/SY8ITnb8I/CbnSB7uv9Rt2qFGOsajzIntgiSQ/lzX/tfrg5cCw4QQvD9rMG0uQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450892;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cSeCFI5nLkxZhTTlWVX8MlznhpYfdpfqm5l6bAvmH3g=;
-	b=PAuPIjSEkhBb03rEuGk1Pfp507Z5aPY4ePkU1xCsyNY2fxGCz9Tf/Xn/ISBygNBpkOmY
-	 GXSjNsAEfjfS0lWqEU6uxA1K2PybieiVLKdia8GHbcPQotZggradKIm9Ic3k5SB0Rkqnk
-	 oN6ugfRW34u+EgQYDmyBmtNkKc5FZrvg9D9xrIfJxoU29w/CHNOZP32dvTkhlD4R8COPX
-	 OiBc+asrmvNxoKe0ccSMJaNRnLSuOwV9VdziiQfcqfpCdAccO4nZmSVJ1+ErX1qI4M8EF
-	 HsXtxDDMRd8sw10H39KGdZA5MXIKoFyeJGgotiUGadH3FmJSqM4RZiVDfIvr87N7svQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyiHklWz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.44
-Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798450964;
+	b=ptFER3l6O+eaop5DxqBhmlm0SmQF8CP72vZIITdGLvAKruaubjk67N7hE2I6wnYM55He
+	 bcs7fWC94nPwyhBLIzFrRM449RmNxevEAM4i6rNXVThOKzDtQfgujuVkUTF6NId9sSHrd
+	 5zRabCa3QALvlxRziWe6tiOCoyvBt7TCDmh4OBaYibcfA8CfEFND2bw6LPaZUGBhXlFQP
+	 viMohQQRRfmA7+tJpKm6/ckMsUWL//bWKJmXdoy1C8Od7qNk3+8WJVKtwycXyNYflNZIB
+	 CznVhcgLGaqxfDM/odaiIwAW3n5c78iHHFpjIMBXH4eQCDun1hrdBKMX7wt+vJY37PQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798450964;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=r5rPQ9wT/JTBhKq/C5SHBS+TzYysQ5aDw0JCE5blAz0=;
+	b=mG0DTBGTT4rWHkipnUuO8VNEcXUO90+vbgPIk7JD0TrHW/9RgjuvUJYg/xTfC9zEdON4
+	 fqucjdR393tzKHW68iL9aSHnQZpLCQB5dfeBN8vKmVdJ3XxGGtVjkXRLsBfrdxg4AvUWA
+	 M8DLhuVH0zOoIaQ7vCKL8NpSCCdca0Bpatl1MCwVoFb1NKh/QROHFFgTmw2C0o59b1TgO
+	 x7K76WKCwbS6Rk9k7k8ECGseSYj9c/CNRvao8ymPhmPaUYUIU9dBckU/Dea93UXwvq64S
+	 q6gydHsEItF/qjAfjPqa8Xn3Iq08ZDW8HlyaN0BgugDoOb+vc1Bg/WsdVq+QXfj8Xyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291B5606A684
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:41:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 291B5606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyiHklWz
-Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-513bdb69fa2so3577089fac.3
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:41:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798450891; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cmoFjc+dS4+YrL8aJ3ZbTPCmasr/Jrn1Y8LK8fyIeBlAmLyxhnOXnJP9KG30jEVKPS
-         VyR16xcenBQthuk6fvyXilfF2MHWhOxbWg55uSUBaINxoqAq7Lt35bQ8qODsmwCLbA2p
-         49pGcny+aafCIhYSaaBYq/5o1rVTiUjYIdKRsutsGsYraQwt5yCcfzS6eebeCdTlgbV7
-         WTb6WkdEsXjISudBunj+TfQpTzV6GZioD+vF6mOVpCvQh+HCb3FjHe+LSh2jogLEZjX1
-         HjqtDYHMtK97EZwCQ1XjTckef+Z+FooPpWWn/Yb8ubwZEKwMXwyfwNvAf6/N3hxa+nIU
-         JoEw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cSeCFI5nLkxZhTTlWVX8MlznhpYfdpfqm5l6bAvmH3g=;
-        fh=aQjK6XyTSzvGS3NxoVT86Dtlnoztm/lCR+LnPsPGYYs=;
-        b=q0B1OCU5BznQRd9TTEtWirSBcKmtcx0eCLTIqEGlexPag4N+7AfDe8X80qclsmQSGY
-         HH8Zq6VOZjJLABeg6e6hi/Sm29Px7RFWL+/ylX1+wjUja+5y7kZMYZ2G5trWHtM/iV7J
-         pNdkhDy26MknExwBeJ3fNRlN21gtLMmI1jGoDmE1RxdcpUjs/wl+GB8xNsn2xDvVp5XG
-         K/pgl7dzpW7SG3VekpIQd2VeMFwl3/WqLNt9TB6IfvwltMOIiipXlRkX+jViC8UCUCnb
-         /EVyZosOwaqgRDOsWgP9ug/gZQJunPySI5gVNTYm7aygzVxuJGdJxU3XTNLVd36vWwBW
-         Dt4g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798450891; x=1799055691; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cSeCFI5nLkxZhTTlWVX8MlznhpYfdpfqm5l6bAvmH3g=;
-        b=UyiHklWzLBV1Db+Jri2TNtxkLKnhEgdzvc4f4v3ohE1E53pEdW4DYIQGJwcpuIlMDK
-         HcFij5uo3sIy9/fJAFjYg8PgNHqFp6GU2SNe2J+rUScKWLMOaUwu0KBH8OWji+EUqQLP
-         mUXglzgKhezYewMemzSn17cMSrprPftQos9IB3vgvuiBc9OCbAJwZXwupiBelVGxeaVB
-         rxlcVcj14PWKRoGw7VpIhQwLk/KAerMvsoLIqLuaGGW/Zqp4I2UYfboIvoTmv9I8u3Ww
-         EPuNc5eNJ6cgf3AXNrDTz9zsFsi+pIY1gzjyQIkA07+3oCQaZL0ZQt3YeV/Dr/9Z3vFF
-         YQUA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40CCA606A683
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:42:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40CCA606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-58c1a07f9e7so2404961b6e.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:42:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798450891; x=1799055691;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798450963; x=1799055763;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cSeCFI5nLkxZhTTlWVX8MlznhpYfdpfqm5l6bAvmH3g=;
-        b=1gnXo/4KlbvOh3hrGyosm/cZAMsTj7/qAcca1zTww67mT/KcDv/5dTRYT6BupDRcEa
-         8Is3FVmvDVUTV2MJIWn+r29ZTIJ+ACujYinAyM9UaD0C8tfk0kRHAxW33661D9hPBjAy
-         n82sowlm2b8ix+LUyduGmpmYGFcR44Vb6c3LHeuHaN8hQca+Bf7Y9y9z05vvV1sPtIfO
-         tuFwf1VUVAVKoODxdI7MY+Q/R3z/465c2uy83BGXpF4ZLVo+dQPFGov9OmEWJZhPsr1n
-         YmHLeHPRejuNd6dv0iHPzq6GyZniNLDZFwDbOBuckAahmMaPeTUV4WPXBrBskSan52ju
-         vyzw==
-X-Gm-Message-State: AB4q+uGD59K7jy6DbBG9lAw1Om+Jt/WTTaCRIMdp0MdG3H7YNaQfeh2k
-	yu0oTaOiVanqUt/CyJ+NCefa5PusLvdtUA4MR4V16+DLVYEDea+2PKWtbfIxIxVTe3TakPMh4Os
-	oTdKd5YBJU8Udsongh456Q4Jx5tvXWu4=
-X-Gm-Gg: AZFdTZc9Iq1rkGfETHLyrW0OHwPTNAa8DSYJpeSdjlxaj1jFw41jloNGZO0BwmNBpbM
-	U+do6y+8EPRA5xESlNhfdG/iSzJTYgagTxJizpO8jbHYadunPnmxKGt4YLJugGCTRozV9WeZiQ2
-	5ENl9XIRDU0/vh6MsJ/Jfjbme2eXRDbq+BkMTawmkvzdtZDen5IVgI+7GYzfzElex2xyQ9piCjZ
-	4QJAF4hLRbjzXCMnX0pooW7hV20v+AyK5gfhhhD3ELXjbXutui8GTcLw8yWoj1cby8Xc3wWk6g4
-	mLC5wel1aeIAIudcrRaCRjiO3AR2JtHjQ0AkGD/iK3cF8sgLkQWthvXTi+YRMGp1DbqzbJPSZld
-	wZV0oM3tZPbdllzrrRyPCx/vGdL2J6c0e0EaOQJAOW6rRVUV9Jq6A8Yanwg==
-X-Received: by 2002:a05:6870:7242:10b0:524:d66d:9d88 with SMTP id
- 586e51a60fabf-524d66d9fb0mr5712100fac.62.1798450890973; Mon, 28 Dec 2026
- 01:41:30 -0800 (PST)
+        bh=r5rPQ9wT/JTBhKq/C5SHBS+TzYysQ5aDw0JCE5blAz0=;
+        b=QqcZ7dErjxk6XOYipx9cxypO86nm9AVbl8Fm71Yl7L8CYCPni7tPFrRzw1nZjS528a
+         79fU5eiCwFgfAzANKh7PZ4qmQDDClOn2sWobQd/E/yXvkacbVjp0ZW2I6FppAdIqdFAK
+         iWrCY/hpg432ktXZKq8ZBPwKH6HRCbolVoE6XfOCZgBqmPVttF0f4fHbvyz3f3NwI+Ge
+         5VnybLML+VOFrj0oUkUPQdwzsf15BE8+OhUH6SB5lluWnlrRat0EUffRUDlQzcVPbcZX
+         0WxbTPwFoH3C4MFYNFBvAxoYvqLxn7P9irq1oJKvhPVaH5vtkXhjjvyQ7n3q1+MyQoNl
+         lxvA==
+X-Forwarded-Encrypted: i=1; AL+hErFS/LvSxoPZfkdsekIsAL9avkntd9mO6iETM7lTxrrpZ99vnGX/bnn9GRH/ALazupzVTG0Z+2U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKopAxFj+W2boadrqW0i8iCaZA9s+GRO6k2aoNFmCk0fpSSoew
+	WIZ9yq3RJTyjHioKPodbK5cBus9uhSWG0A/uiM/Y0gkIeRGr3HYgj0cA6cbe1eLq/zO3Iq59JOR
+	6gFCTeMr9aAphtyYyVMwH4X2THMymIIO1yGhcwBUfLMzCZxgA5UZEbkz1wQ8=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,230 +58,142 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223065811.94575-3-michele.dionisio@gmail.com> <179835678344.179043.15979057747560273080@kernel.org>
-In-Reply-To: <179835678344.179043.15979057747560273080@kernel.org>
-From: Michele Dionisio <michele.dionisio@gmail.com>
-Date: Mon, 28 Dec 2026 10:41:26 +0100
-X-Gm-Features: Aa3M54opEEqqYX0d4Eo3n1UDJx2CHkmDQ_gX17dMLHlpaSk8d_gnyJfjtvPcjRM
-Message-ID: <CAFwEtmoMzTqXrnyRuz3W-uBMbrDYua9pnptnXXqihckVg7xm3w@mail.gmail.com>
-Subject: Re: [PATCH net 2/2] selftests: net: test which ARP replies confirm reachability
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org
+X-Received: by 2002:a05:6808:350b:b0:583:3349:d687 with SMTP id
+ 5614622812f47-5899e2afdcfmr16076708b6e.48.1798450963273; Mon, 28 Dec 2026
+ 01:42:43 -0800 (PST)
+Date: Mon, 28 Dec 2026 01:42:43 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b322f13.4c78ddbf.218105.0013.GAE@google.com>
+Subject: [syzbot] [wireless?] KASAN: null-ptr-deref Read in trace_event_raw_event_rdev_set_monitor_channel
+From: syzbot <syzbot+4b6540aac4dbf45801ba@syzkaller.appspotmail.com>
+To: johannes.berg@intel.com, johannes@sipsolutions.net, 
+	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, nbd@nbd.name, 
+	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-> Could wait_state() be built on top of ksft_busy_wait(), passing
-> deadline=3DTIMEOUT?
+Hello,
 
-Yes, v2 will use it.
+syzbot found the following issue on:
 
-Michele
+HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=17b7fe4b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b944fa01dfa41a84
+dashboard link: https://syzkaller.appspot.com/bug?extid=4b6540aac4dbf45801ba
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=166f48ed580000
 
-Il giorno dom 27 dic 2026 alle ore 08:33
-<netdev-bot+sashiko@kernel.org> ha scritto:
->
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in ca=
-se
-> you want to address the nit picks below when you respin.
->
-> Low priority / nit picks for your consideration:
->
-> - [Low] selftests: net: hand-rolled polling loop in Link.wait_state()
->
-> --
->
-> > diff --git a/tools/testing/selftests/net/arp_bcast_reply.py b/tools/tes=
-ting/selftests/net/arp_bcast_reply.py
-> > --- /dev/null
-> > +++ b/tools/testing/selftests/net/arp_bcast_reply.py
-> > @@ -0,0 +1,146 @@
-> > +#!/usr/bin/env python3
-> > +# SPDX-License-Identifier: GPL-2.0
-> > +
-> > +"""
-> > +Test which ARP replies confirm the reachability of a neighbour.
-> > +
-> > +The host under test is a namespace with one end of a veth pair.  The o=
-ther
-> > +end has no IP address: the test itself answers the ARP requests from t=
-here
-> > +with a packet socket, so that it controls the destination of the reply=
- (link
-> > +layer unicast or broadcast) and its target hardware address.
-> > +"""
-> > +
-> > +import socket
-> > +import struct
-> > +import time
-> > +
-> > +from lib.py import KsftNamedVariant, NetNS, NetNSEnter
-> > +from lib.py import ip, ksft_eq, ksft_exit, ksft_not_in, ksft_run, \
-> > +    ksft_variants
-> > +
-> > +HOST_IF =3D "veth-host"
-> > +PEER_IF =3D "veth-peer"
-> > +HOST_IP =3D "192.0.2.1"
-> > +PEER_IP =3D "192.0.2.2"
-> > +HOST_MAC =3D "02:00:00:00:00:01"
-> > +PEER_MAC =3D "02:00:00:00:00:02"
-> > +OTHER_MAC =3D "02:00:00:00:00:03"
-> > +BCAST_MAC =3D "ff:ff:ff:ff:ff:ff"
-> > +
-> > +ETH_P_ARP =3D 0x0806
-> > +ARPOP_REQUEST =3D 1
-> > +ARPOP_REPLY =3D 2
-> > +ARP_FMT =3D "!HHBBH6s4s6s4s"
-> > +TIMEOUT =3D 5
-> > +
-> > +
-> > +def mac(addr):
-> > +    """Convert a MAC address to bytes."""
-> > +    return bytes.fromhex(addr.replace(":", ""))
-> > +
-> > +
-> > +class Link:
-> > +    """The host under test, and the packet socket on the other end."""
-> > +
-> > +    def __init__(self):
-> > +        self.host =3D NetNS()
-> > +        self.peer =3D NetNS()
-> > +
-> > +        ip(f"link add {HOST_IF} address {HOST_MAC} netns {self.host} "
-> > +           f"type veth peer name {PEER_IF} address {PEER_MAC} "
-> > +           f"netns {self.peer}")
-> > +        ip(f"addr add {HOST_IP}/24 dev {HOST_IF}", ns=3Dself.host)
-> > +        ip(f"link set {HOST_IF} up", ns=3Dself.host)
-> > +        ip(f"link set {PEER_IF} up", ns=3Dself.peer)
-> > +
-> > +        with NetNSEnter(self.peer):
-> > +            self.sock =3D socket.socket(socket.AF_PACKET, socket.SOCK_=
-RAW,
-> > +                                      socket.htons(ETH_P_ARP))
-> > +        self.sock.bind((PEER_IF, ETH_P_ARP))
-> > +
-> > +    def __enter__(self):
-> > +        return self
-> > +
-> > +    def __exit__(self, ex_type, ex_value, ex_tb):
-> > +        self.sock.close()
-> > +        del self.peer
-> > +        del self.host
-> > +
-> > +    def wait_request(self):
-> > +        """Wait for a request for PEER_IP, return its destination MAC.=
-"""
-> > +        end =3D time.monotonic() + TIMEOUT
-> > +        while (left :=3D end - time.monotonic()) > 0:
-> > +            self.sock.settimeout(left)
-> > +            frame =3D self.sock.recv(2048)
-> > +            arp =3D struct.unpack_from(ARP_FMT, frame, 14)
-> > +            if arp[4] =3D=3D ARPOP_REQUEST and arp[8] =3D=3D socket.in=
-et_aton(PEER_IP):
-> > +                return frame[:6]
-> > +        raise TimeoutError("no ARP request received")
-> > +
-> > +    def send_reply(self, dst, tha):
-> > +        """Send the reply for PEER_IP to dst, with target MAC tha."""
-> > +        eth =3D mac(dst) + mac(PEER_MAC) + struct.pack("!H", ETH_P_ARP=
-)
-> > +        arp =3D struct.pack(ARP_FMT, 1, 0x0800, 6, 4, ARPOP_REPLY,
-> > +                          mac(PEER_MAC), socket.inet_aton(PEER_IP),
-> > +                          mac(tha), socket.inet_aton(HOST_IP))
-> > +        self.sock.send(eth + arp)
-> > +
-> > +    def resolve(self, dst, tha):
-> > +        """Make the host resolve PEER_IP and answer its request."""
-> > +        with NetNSEnter(self.host):
-> > +            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as u=
-dp:
-> > +                udp.sendto(b"x", (PEER_IP, 9))
-> > +        ksft_eq(self.wait_request(), mac(BCAST_MAC),
-> > +                "the first request is broadcast")
-> > +        self.send_reply(dst, tha)
-> > +
-> > +    def wait_state(self, done):
-> > +        """Wait until done(state) is true, return the last state seen.=
-"""
-> > +        end =3D time.monotonic() + TIMEOUT
-> > +        while True:
-> > +            neigh =3D ip(f"neigh show {PEER_IP} dev {HOST_IF}", json=
-=3DTrue,
-> > +                       ns=3Dself.host)
-> > +            state =3D neigh[0]["state"][0] if neigh else "NONE"
-> > +            if done(state) or time.monotonic() > end:
-> > +                return state
-> > +            time.sleep(0.01)
-> > +
-> > +
-> > +@ksft_variants([
-> > +    KsftNamedVariant("unicast", HOST_MAC),
-> > +    KsftNamedVariant("broadcast", BCAST_MAC),
-> > +])
-> > +def resolve_confirms(dst):
-> > +    """A reply to our own request makes a new entry REACHABLE."""
-> > +    with Link() as link:
-> > +        link.resolve(dst, HOST_MAC)
-> > +        state =3D link.wait_state(lambda s: s not in ("NONE", "INCOMPL=
-ETE"))
-> > +        ksft_eq(state, "REACHABLE")
-> > +
-> > +
-> > +@ksft_variants([
-> > +    KsftNamedVariant("unicast", HOST_MAC),
-> > +    KsftNamedVariant("broadcast", BCAST_MAC),
-> > +])
-> > +def probe_confirms(dst):
-> > +    """A reply to our own unicast probe makes the entry REACHABLE agai=
-n."""
-> > +    with Link() as link:
-> > +        ip(f"neigh add {PEER_IP} lladdr {PEER_MAC} dev {HOST_IF} nud p=
-robe",
-> > +           ns=3Dlink.host)
-> > +        ksft_eq(link.wait_request(), mac(PEER_MAC), "the probe is unic=
-ast")
-> > +        link.send_reply(dst, HOST_MAC)
-> > +        state =3D link.wait_state(lambda s: s !=3D "PROBE")
-> > +        ksft_eq(state, "REACHABLE")
-> > +
-> > +
-> > +def other_host_does_not_confirm():
-> > +    """A broadcast reply to the request of another host does not confi=
-rm."""
-> > +    with Link() as link:
-> > +        link.resolve(BCAST_MAC, OTHER_MAC)
-> > +        state =3D link.wait_state(lambda s: s not in ("NONE", "INCOMPL=
-ETE"))
-> > +        ksft_not_in(state, ("NONE", "INCOMPLETE", "FAILED", "REACHABLE=
-"))
-> > +
-> > +
-> > +if __name__ =3D=3D "__main__":
-> > +    ksft_run([resolve_confirms, probe_confirms, other_host_does_not_co=
-nfirm])
-> > +    ksft_exit()
-> >
->
-> [Severity: Low]
-> This isn't a bug, but Link.wait_state() open-codes a polling loop with a
-> time.monotonic() deadline and time.sleep(0.01), which is what
-> ksft_busy_wait() in tools/testing/selftests/net/lib/py/ksft.py already
-> provides. Other Python tests in this directory, such as
-> fdb_notify_portid.py and nl_netdev.py, use the shared helper.
->
-> Keeping a private copy means one more loop to maintain, and a timeout
-> here is not reported as such: wait_state() silently returns the last
-> state seen and the failure only shows up in the ksft_eq() or
-> ksft_not_in() check of the caller. ksft_busy_wait() would report that
-> the condition timed out.
->
-> Could wait_state() be built on top of ksft_busy_wait(), passing
-> deadline=3DTIMEOUT? The helper does not return a value, so the condition
-> would have to record the last state for the callers to check. If there
-> is a reason the helper does not fit here, could you explain it?
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261223065811.94575-1-michele.dionisio%40gmail.com
+The issue was bisected by AI to:
+
+commit 9c4f830927750a2bf9fd9426a5257f0fdce3b662
+Author: Felix Fietkau <nbd@nbd.name>
+Date:   Wed Oct 9 08:25:47 2024 +0000
+
+    wifi: cfg80211: pass net_device to .set_monitor_channel
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=81e19da0-a92f-4f1f-8496-cd750cac3267
+
+AI-generated root cause summary:
+In net/wireless/trace.h, the NETDEV_ASSIGN macro used by
+TRACE_EVENT(rdev_set_monitor_channel) unconditionally dereferences netdev->name
+and netdev->ifindex without checking if netdev is NULL. However,
+nl80211_set_wiphy() legitimately invokes __nl80211_set_channel() with a NULL
+netdev (both when no NL80211_ATTR_IFINDEX is provided and when
+!nl80211_can_set_dev_channel(wdev)), which defaults iftype to
+NL80211_IFTYPE_MONITOR and calls cfg80211_set_monitor_channel() and
+rdev_set_monitor_channel() with dev == NULL. When a wiphy has a running monitor
+interface (and no conflicting non-monitor interface on the target radio) and the
+rdev_set_monitor_channel tracepoint is enabled, memcpy(__entry->name,
+netdev->name, IFNAMSIZ) attempts a 16-byte read from offset 0x120 (struct
+net_device::name) off a NULL pointer, causing a kernel NULL-pointer dereference.
+All driver set_monitor_channel callbacks either ignore dev or explicitly handle
+dev == NULL, making the missing NULL check in net/wireless/trace.h the root
+cause.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=4b6540aac4dbf45801ba
+
+AI patch candidate, your feedback is welcome:
+wifi: cfg80211: avoid NULL deref in NETDEV_ASSIGN trace macro
+https://lore.kernel.org/all/05ddf2a3-695e-4a13-8959-83ef0e0502b4@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+4b6540aac4dbf45801ba@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 9c4f83092775 ("wifi: cfg80211: pass net_device to .set_monitor_channel")
+
+==================================================================
+BUG: KASAN: null-ptr-deref in do_trace_event_raw_event_rdev_set_monitor_channel net/wireless/trace.h:1411 [inline]
+BUG: KASAN: null-ptr-deref in trace_event_raw_event_rdev_set_monitor_channel+0x1cc/0xae0 net/wireless/trace.h:1411
+Read of size 16 at addr 0000000000000120 by task syz-executor261/6129
+
+CPU: 3 UID: 0 PID: 6129 Comm: syz-executor261 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ kasan_report+0xdf/0x1c0 mm/kasan/report.c:595
+ check_region_inline mm/kasan/generic.c:186 [inline]
+ kasan_check_range+0x10f/0x1e0 mm/kasan/generic.c:200
+ __asan_memcpy+0x23/0x60 mm/kasan/shadow.c:105
+ do_trace_event_raw_event_rdev_set_monitor_channel net/wireless/trace.h:1411 [inline]
+ trace_event_raw_event_rdev_set_monitor_channel+0x1cc/0xae0 net/wireless/trace.h:1411
+ __do_trace_rdev_set_monitor_channel net/wireless/trace.h:1411 [inline]
+ trace_rdev_set_monitor_channel net/wireless/trace.h:1411 [inline]
+ rdev_set_monitor_channel net/wireless/rdev-ops.h:497 [inline]
+ cfg80211_set_monitor_channel+0x644/0xa80 net/wireless/chan.c:1881
+ __nl80211_set_channel+0x243/0xd40 net/wireless/nl80211.c:4353
+ nl80211_set_wiphy+0x1370/0x3900 net/wireless/nl80211.c:4549
+ genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
+ genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
+ genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
+ netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
+ genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
+ netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+ netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
+ netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x49e/0x4f0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0xe0/0x1c0 net/socket.c:2284
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f88bd22fb77
+Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+RSP: 002b:00007ffc9817db70 EFLAGS: 00000202 ORIG_RAX: 000000000000002c
+RAX: ffffffffffffffda RBX: 0000555562913400 RCX: 00007f88bd22fb77
+RDX: 0000000000000024 RSI: 00007ffc9817dd10 RDI: 0000000000000003
+RBP: 00007ffc9817dc10 R08: 00007ffc9817dbe4 R09: 000000000000000c
+R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
+R13: 0000000000000026 R14: 0000000000000004 R15: 0000000000000007
+ </TASK>
+==================================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
