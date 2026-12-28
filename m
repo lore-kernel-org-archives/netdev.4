@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798480587;
-	b=LRj34BKr8AVI6cS9cSfcdTeN1xsTT2y5SWS35MUQSKX2bSDn5eoTaN0wkRYNhA0JUNV9
-	 3Z2kKdrGrf2b+FLltnoqU0jkmiGqp2iNMoIvfCgJd8KZ2fbrY77LCw+9KFtmQzEujWm2J
-	 vS0atczeMQFqMdq++0jflYjHTMNYd7sbUw8wJ/Q8cRCWfSgrU53h8MUOCFsEzJcHiiuKZ
-	 9CVr3WjWU0Pqc5Hgh92VeYSF8luVVZ6TU9qI9AlGtJGb8oHdi7tX+YtI7GjTLMrOFSPtx
-	 ifU9Ks14Si7rXgSiIEVbjiQYsbr20EpTt51n6lgH6QSy8cRlSBt86a7ppfsTW8QOMaQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798480587;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-	b=Y2OYM9pTxxggL2dT6V9ua2oTTDT9BRDsrZsjI3e1AZDF2c2Jv6v4QApA0BniAs4Zkhxw
-	 98/eVNLxFvWA84c+AFCGhPpky9dBadYTLfgxgGWxuOhZZUV74H0AmvtDtUX2bCvJuOqGl
-	 ErJv6m4/abSA8be7j6y52f7in3sQXD7poBIQxuQ7LjVER0GWLB8QfBo52zQXQrQiYer76
-	 SAPXt5GjiSk9U3f3VPXdhyOfmNCfHqqTQHZbsO3zlQAGUBxpjQ9IevMlBA/x5B/CB82cB
-	 4/RAnNqxcbBKPWfHqU1AxYq47rFuzCEuUZ+p5lm23jQ9agg8FR74nJsjt4oCCoaGtRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqSbiTGU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798480816;
+	b=nXGpZISNvWVjTm/fCCLolsy8cDrKyobl+CP6gpuhUdkqmOzL9k8dAKa76jgDUzTs3ne3
+	 DEWKcWuwL6MjJqeSJsC6DBz9mj+K86QhXokW4ls6r/HeYSQ+K1uV0ZRDRHs3YhfUUjMtk
+	 FdPu+nEdSfGHh2Bvc7+H+1efEKni1EnWjvP+GSst8zsRIjOlyl24XLWaZNnT1skSX2dcl
+	 ZDIPqsQukYA7Oo3mtgodCQ1hyPpuMdbRk3+/+Oy7RdoJMwLg93vn8g4DMYMHdEvuqdqAy
+	 RJ5iaCQhhMxgR7UOs0eetaX82vAV9M38gK1UfAS1z1bjVEb71fJszvSj4wJ9xwPf2Rw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798480816;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=y/12x//+iDdmGtJDOhzdDmov+Kiw9qi6V/cbqvHReqA=;
+	b=goFfV8JTcHz5zr0VHxtdiIMRUXX6eCCLHzYIc1vaeWLHIhkODJq6yhjpe0tsDSxzdNnk
+	 u6/pvtobNOvnOOwda+wLKVV3UoP05S3ELGev1i9rTryR4ASHPxAPSnK01/nIVN6SJiVJu
+	 EELTQeJ8E9M1eaRSwT+lpkLXR9um5/U0DdTl/7FbggGTbIWo4tYlRi/WZ7ycErI+xH/3b
+	 D4n9g2ztaEgzsU/QI7SG2prNBAYC9YuFxVYm3g8/Y9DIjQiCzrLda0dRI6wLKDBmujIwC
+	 pTzysmy6CFGpf+HHXMLZs1ek2lVVV6s96y4h1UH/qjbxBVoeqQ0J8yrPmD2YWsoHlYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bn4tmCwV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBD9606A335
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 17:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDBD9606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12703606A31F;
+	Mon, 28 Dec 2026 18:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqSbiTGU
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b8fcc245baso49171267b3.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:56:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798480586; cv=none;
-        d=google.com; s=arc-20260327;
-        b=U6Cv01JPONynszvGaW7k4pUyshdCN9ruRRng+QmoQ2m85TZ6XTCIcLeZaXMBuYiLBQ
-         42K4NbsyvrZ5DvOkBzfvn8pIURUe0lfcPM1XG544ST2yCugEkS9GRMgepTDora62LOpK
-         1iPR1EeiMUxlREmyI78wZiVRM4ZOIKeU9o8rK3nzGl+YHzfOh+vY5t73x3k+VLaP9otp
-         5MskwKQYvKq87aLgpiXF20pR3zWbdI24R+5oNc+WktlMXJ45nx2S9Tchq2/9DWk23KP8
-         FyxCyZHRWZR5yepCyYROvvifh65M868haZTS6fa2etzt8Ls1Dre6WozzAK0zoymPSjvg
-         uKhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-        fh=VOb3GowU6rfQd/h8T7gAa84jmQqA1Hvb3bzZxIFd8FY=;
-        b=I+x3d0uHY04ppQRgAZfEtDK+zlYiooLgVL9st3GlYUNwmAnGuunWrYRBLLZO+A8pDm
-         aTtpHcCT7T+H/A3dPwhpGSpJGkbfeNUGrI+UImUkIf+ccW09EyZqbgpFViRO8yArulF6
-         pzSiqvQG+oO3sigus9rDXFMWLIS2PAjncXR1su+LZfbGS5vYJPjM4wJ6fjd4tlT5Oj59
-         SRT61jKh859cu1OaWbia8QY3GqYUx9uUrSaRX28Nv/SHIAQ86PpPXn/a/L7MQoDE1pSK
-         WZ1kqpSNdXfLidXeEpRMWOOo+MdzL4izVRdzFG9GOSYE6mbpPuP3joAQaQv91TxSzFf1
-         wCFQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798480586; x=1799085386; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-        b=ZqSbiTGUm9wziNjveUPkcpB0CQpPFY4RcdMkalS+AvQqLVD73Ru5WvXbjUWjUTx8Zt
-         2YCDUEvy3laXtTEXA4mpL2GS7vNDYE3w6xoLG3h2UpUYBCiPjQsxQ0DMfv/0zWRf4oTk
-         6JjhwjAdBpbTMJ5nsyoI9xBEU2Jf4aAK4SbyPCVWbWnYZ7uEi44yu4/DY2rMjG8mnxIn
-         oB5JwoEwocS+OJi8+/jNf8/dNmWQnD4idVnCfTbWnA9uBRK9t3RF98ZNQ0ySOPhNEL/J
-         DgtsXm0uOMMo7MkdOnH3gdDrHs+7qMfH1bLXuBvC9t4TPh2tJKeKmc1W6vmOMRM/hF8l
-         +xPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798480586; x=1799085386;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-        b=frZP3hNcTDRxYjQ8eRrL3uNQ3YGbxJoXAu89zm8F/wlighCgFqptV4OAJ7nn6IXX6n
-         rAJRLl2W0gk8S5OgYaCuVJR/OGlvof9rSkyd0dmnrM/F7uFzw13A6zK49mmpNMQqn4hO
-         fjEZ4a2kdnFX0zDM6JTJMvPBCtPQWR+dH1b8A46W01T+8JtSQtMq1Pnkq2+KGCRaHcUc
-         Ht7Mnns7iqIikm7a/CZDL0ZsApu2P7TOn9XnkpS7TWgBAdp0UtvlpPRDl1LkQD5KFURr
-         raw5ZoZs5+ucp+bwAVSITJVwAyJT2uGv8pobjR5yIh9kXQg58jTIZ9yC0ZcgfnwsiezH
-         yyEg==
-X-Forwarded-Encrypted: i=1; AL+hErGnzKkODMLSZw877LeZGJhMfTw0pFLPcEBVNXdEAR/QHSa7PzQ5TdGdWnWirNe6BbOSRp/j7cc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEy1OoO1qKAYS4t6cPKQmYIHB5MoCq/sYq2MNu7mCjF2WwOMscJ
-	+gM8ssdPaYz7WZPQR0rx9rksIK4q2iaXaM7uyF22k5WcyNGhrk96sZn2DiyJe9hSXjMZ48Uq0ir
-	HRPIhMLf6JZDYcLSrth5jdw+LlBSC5tjjE+NEDfc=
-X-Gm-Gg: AZFdTZfZp7/l4IBeFKGpLaQthr+pv4hhc8turQ68zh0P8QW0njKrfZzxUHl2+1iyZP+
-	jo+KAiCSxm8McMdxBuCRAaCmVKWZS9+TFcvfL3oYQSC/KXdNUiFA/2hwWAmeskrlmLSyly6nbDH
-	WCeJAqPBQZC5xUe2/mjH6L9x3cw0qhpb8hC7vAQflMiI4osU0KoVVhDMGS4yaej5afw/AElUbtD
-	MXxnemAhu5swqBNaraUMkN3HvHKWsJz3RdAskKjWBniiOBBnF0C8u2H2jeKslq8+5LvL63Zfeuw
-	JbJPZBLPmyxCnFs3ffDSxDGJAFk9DSqsaqf804eXLjXWbff5UmWkDU2vKTNHbGksfkdXHXPJljr
-	IkcTPmB91Uts03zVM6kh6Fp2EE/BAaWYVYeYn5ZYdJh7mLU0hKHUp5j0/fHXtNDvyrqMl+4ufQE
-	Cp9ia6Xs5HrQv1Qk0=
-X-Received: by 2002:a05:690c:6e83:b0:8b8:f063:b9ef with SMTP id
- 00721157ae682-8b919297de3mr69815217b3.47.1798480585689; Mon, 28 Dec 2026
- 09:56:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bn4tmCwV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74511F000D9;
+	Mon, 28 Dec 2026 18:00:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798480815;
+	bh=y/12x//+iDdmGtJDOhzdDmov+Kiw9qi6V/cbqvHReqA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bn4tmCwVf1CDZe1o1IiH1FchzOdfKMbFHmxIopTHsRbBDWiToBtNnwaoPh9O+xAIN
+	 k29lN5/2/jun8hSyjqmitMtDA352JU50l2zs/8ZnN4KB1Gzr1zqYOX6rRCS9JfhJt9
+	 ZVlICPuW9wk6dTzFyOyQcxeMcDm0vUyJAoaJXceVko4sEm/m/7vCGiOjto1QS2PG0V
+	 91tvghviXzrrtaV2H187PXyUutjSQnlhcGfnlTL4S2fZuKusDgKweDTlhCcph2aZNJ
+	 QOdssSFidUTDar9lgLftuJijLsZRkpD6KepCT5J93myRjoGOEgHKJ18XtB295om+4m
+	 EkCos61I11yaA==
+Subject: Re: [PATCH net] net: airoha: ppe: filter shared GDM port MTU by PPE
+From: netdev-bot+sashiko@kernel.org
+To: yyh94306@gmail.com
+Cc: lorenzo@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 18:00:14 +0000
+Message-ID: <179848081444.179043.8055272419892769938@kernel.org>
+In-Reply-To: <20261225025717.103336-1-yyh94306@gmail.com>
+References: <20261225025717.103336-1-yyh94306@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,325 +63,251 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223191903.2113888-3-bestswngs@gmail.com> <179840003731.179043.10983153048550509504@kernel.org>
-In-Reply-To: <179840003731.179043.10983153048550509504@kernel.org>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Tue, 29 Dec 2026 01:55:49 +0800
-X-Gm-Features: Aa3M54obTZe3qZYTcxSjVbDKwMC7Wxf2FDV799WG3D4D9rS23Kul4pTDoxgfZI8
-Message-ID: <CANgPUi2CvvEib2fe87hJ9otRT0FvE3Zd2jeQWLGYL3LC+c=cow@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: mpls: keep transport offsets valid across
- label changes
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, co+b3e1928dd33a1bd6@bugs.sh, xmei5@asu.edu, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 3:33=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 2 =C2=B7 Medium: 2 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The patch rejects encapsulated GSO skbs in skb_mpls_pop() and
->   mpls_forward() because "simultaneous tunnel and MPLS GSO is=E2=80=A6
-> - [High] The new skb->encapsulation && skb_is_gso(skb) check also matches
->   ordinary, non-tunnelled MPLS GSO skbs, so valid packets are dropped.
-> - [Medium] The patch claims to "keep transport offsets valid", but
->   skb_mpls_push(), skb_mpls_pop() and mpls_forward() set a stale=E2=80=A6
-> - [Medium] The patch moves a stale transport_header up to network_header
->   without ensuring that a TCP header is linear there.
->
-> --
->
-> net: mpls: keep transport offsets valid across label changes
->
-> This commit moves a transport_header that sits at or before the network
-> header along with network_header in skb_mpls_push(), skb_mpls_pop() and
-> mpls_forward(). It also refreshes mac_len in skb_mpls_pop() and rejects
-> encapsulated GSO skbs in skb_mpls_pop() and mpls_forward().
->
-> > diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> > index 5562950060c80..82f861f064cb2 100644
-> > --- a/net/core/skbuff.c
-> > +++ b/net/core/skbuff.c
->
-> [ ... ]
->
-> > @@ -7162,6 +7167,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 nex=
-t_proto, int mac_len,
-> >       if (unlikely(!eth_p_mpls(skb->protocol)))
-> >               return 0;
-> >
-> > +     /* Networking stack does not allow simultaneous Tunnel and MPLS G=
-SO. */
-> > +     if (unlikely(skb->encapsulation && skb_is_gso(skb)))
-> > +             return -EINVAL;
-> > +
->
-> [Severity: High]
-> Can this check in skb_mpls_pop() also match plain MPLS GSO skbs that were
-> never tunnelled, and drop valid packets?
->
-> The GSO unwind helper sets the encapsulation bit unconditionally:
->
-> include/net/gso.h:skb_gso_error_unwind() {
->         skb->protocol =3D protocol;
->         skb->encapsulation =3D 1;
->     ...
-> }
->
-> and mpls_gso_segment() calls it for a successful NULL return as well as f=
-or
-> errors:
->
-> net/mpls/mpls_gso.c:mpls_gso_segment() {
->     ...
->         segs =3D skb_mac_gso_segment(skb, mpls_features);
->         if (IS_ERR_OR_NULL(segs)) {
->                 skb_gso_error_unwind(skb, mpls_protocol, mpls_hlen, mac_o=
-ffset,
->                                      mac_len);
->     ...
-> }
->
-> tcp_gso_segment() returns NULL when it only has to validate an SKB_GSO_DO=
-DGY
-> skb that the device can otherwise handle. For a TCP GSO skb from tap or
-> virtio_net that gets a label pushed and is sent out a veth or netkit devi=
-ce,
-> the sequence looks like this:
->
-> validate_xmit_skb()
->   __skb_gso_segment()
->     mpls_gso_segment()
->       tcp_gso_segment() returns NULL
->       skb_gso_error_unwind() sets skb->encapsulation =3D 1
->   the original skb is transmitted, still MPLS and still GSO
->
-> peer device:
->   tcf_mpls_act()
->     skb_mpls_pop() returns -EINVAL
->   the action returns TC_ACT_SHOT
->
-> Before this patch, skb_mpls_pop() accepted these skbs. The OVS pop_mpls()
-> path reaches the same check, and mpls_forward() has the same condition.
->
-> Would it be better to test the tunnel gso_type bits here, or to have
-> skb_gso_error_unwind() restore the original encapsulation value?
->
-> >       err =3D skb_ensure_writable(skb, mac_len + MPLS_HLEN);
-> >       if (unlikely(err))
-> >               return err;
-> > @@ -7173,6 +7182,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 nex=
-t_proto, int mac_len,
-> >       __skb_pull(skb, MPLS_HLEN);
-> >       skb_reset_mac_header(skb);
-> >       skb_set_network_header(skb, mac_len);
-> > +     if (skb_transport_header_was_set(skb) &&
-> > +         skb->transport_header <=3D skb->network_header)
-> > +             skb->transport_header =3D skb->network_header;
->
-> [Severity: Medium]
-> The subject says this keeps transport offsets valid, but is the result a
-> valid L4 offset?
->
-> After this assignment in skb_mpls_pop(), transport_header points at the n=
-ext
-> label or at the IP header. The same assignment in skb_mpls_push() and
-> mpls_forward() also leaves it on a label or an IP header.
->
-> This stops the unsigned underflow, but for a non-encapsulated GSO skb wit=
-h a
-> stale transport_header, the two consumers named in the commit message sti=
-ll
-> seem to compute wrong lengths.
->
-> In net/core/gso.c, skb_gso_network_seglen() now counts zero bytes of L3
-> header:
->
->         unsigned int hdr_len =3D skb_transport_header(skb) -
->                                skb_network_header(skb);
->
->         return hdr_len + skb_gso_transport_seglen(skb);
->
-> so when mpls_forward() calls mpls_pkt_too_big() on a GSO skb larger than =
-the
-> mtu, the segment size is underestimated by the length of the IP header.
->
-> In net/core/dev.c, qdisc_pkt_len_segs_init() only rejects a negative offs=
-et
-> for TCP GSO:
->
->         if ((int)hdr_len < 0 ||
->             !pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
->                 return SKB_DROP_REASON_SKB_BAD_GSO;
->
->         th =3D (const struct tcphdr *)(skb->data + hdr_len);
->         tlen =3D __tcp_hdrlen(th);
->
-> With transport_header on an IPv4 header, doff is taken from the first oct=
-et
-> of the source address. A 10.x source gives a length of 0 and a drop, whil=
-e a
-> 192.x source gives a 48 byte TCP header. skb_gso_transport_seglen() reads
-> doff from the same place through tcp_hdrlen().
->
-> Should the real L4 offset be recovered for these skbs, or could the commi=
-t
-> message at least describe this limitation?
->
-> > +     skb_reset_mac_len(skb);
-> >
-> >       if (ethernet && mac_len >=3D ETH_HLEN) {
-> >               struct ethhdr *hdr;
-> > diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
-> > index e2e5da8d757b8..7ea37016a3e11 100644
-> > --- a/net/mpls/af_mpls.c
-> > +++ b/net/mpls/af_mpls.c
-> > @@ -400,6 +400,9 @@ static int mpls_forward(struct sk_buff *skb, struct=
- net_device *dev,
-> >       if (skb->pkt_type !=3D PACKET_HOST)
-> >               goto err;
-> >
-> > +     if (unlikely(skb->encapsulation && skb_is_gso(skb)))
-> > +             goto err;
-> > +
->
-> [Severity: High]
-> Does mpls_xmit() in net/mpls/mpls_iptunnel.c need handling for encapsulat=
-ed
-> GSO skbs as well?
->
-> It is the lwtunnel MPLS push path. It has no check for
-> skb->encapsulation && skb_is_gso(skb), and it overwrites the inner metada=
-ta
-> that the tunnel set up:
->
-> net/mpls/mpls_iptunnel.c:mpls_xmit() {
->     ...
->         skb_set_inner_protocol(skb, skb->protocol);
->         skb_reset_inner_network_header(skb);
->
->         skb_push(skb, new_header_size);
->     ...
-> }
->
-> If the route to a VXLAN remote uses encap mpls, a TCP GSO skb gets there
-> through:
->
-> iptunnel_handle_offloads() sets skb->encapsulation =3D 1
-> ip_finish_output2()
->   lwtunnel_xmit()
->     mpls_xmit()
->
-> When the output device's mpls_features lack UDP tunnel GSO, as on veth,
-> netkit or mlx5, software segmentation then runs:
->
-> mpls_gso_segment()
->   inet_gso_segment()
->     skb_udp_tunnel_segment()
->       __skb_udp_tunnel_segment()
->
-> That last function pulls to the inner mac header and does:
->
->         skb->mac_len =3D skb_inner_network_offset(skb);
->
-> inner_network_header now refers to the outer IP header, so for VXLAN over
-> IPv4 the offset is -36, which is stored in the u16 mac_len as 65500.
-> skb_mac_gso_segment() then uses that as its pull depth, segmentation retu=
-rns
-> -EINVAL for skbs shorter than that, and validate_xmit_skb() drops the pac=
-ket.
->
-> mpls_xmit() isn't touched by this patch, but commit 48d2ab609b6b from the
-> Fixes: tags is the one that added these assignments there. The commit mes=
-sage
-> doesn't mention this path.
->
-> The segmentation failure was only confirmed for UDP tunnels. ipip skbs, f=
-or
-> example from ipip_tunnel_xmit(), don't use the overwritten fields in the =
-same
-> way and may still segment correctly, so a plain rejection in mpls_xmit()
-> could regress them.
->
-> Would segmenting before the label push be an option here?
->
-> >       if ((skb =3D skb_share_check(skb, GFP_ATOMIC)) =3D=3D NULL)
-> >               goto err;
-> >
-> > @@ -425,6 +428,9 @@ static int mpls_forward(struct sk_buff *skb, struct=
- net_device *dev,
-> >       /* Pop the label */
-> >       skb_pull(skb, sizeof(*hdr));
-> >       skb_reset_network_header(skb);
-> > +     if (skb_transport_header_was_set(skb) &&
-> > +         skb->transport_header <=3D skb->network_header)
-> > +             skb->transport_header =3D skb->network_header;
->
-> [Severity: Medium]
-> Can moving transport_header forward here in mpls_forward() cause a read p=
-ast
-> the linear data?
->
-> Only the 4 byte label has been pulled at this point. For a non-encapsulat=
-ed
-> TCP GSO skb with skb->len > mtu, the MTU check that follows reads doff at
-> transport_header + 12 without a length check:
->
-> mpls_pkt_too_big()
->   skb_gso_validate_network_len()
->     skb_gso_network_seglen()
->       skb_gso_transport_seglen()
->         thlen =3D tcp_hdrlen(skb);
->
-> As an example, take a tap user sending an MPLS frame larger than a page w=
-ith
-> a virtio_net_hdr using gso_type TCPV4, NEEDS_CSUM, hdr_len 40 and
-> csum_start 20. That guarantees 40 linear bytes, and the label stack start=
-s at
-> offset 14.
->
-> If act_mpls pops three labels and mpls_forward() pops a fourth,
-> network_header is at offset 30. skb_mpls_pop() only ensures
-> mac_len + MPLS_HLEN bytes for each pop, so nothing extends the linear are=
-a
-> along the way.
->
-> Before the patch, transport_header stayed at offset 20 and doff was read =
-at
-> offset 32, inside the linear area. With the patch, transport_header becom=
-es 30
-> and doff is read at offset 42, in uninitialized skb head memory. The valu=
-e
-> then feeds the MTU decision.
->
-> Should this path make sure the TCP header is linear, for example with
-> pskb_may_pull(), before mpls_pkt_too_big() is called?
->
-> >
-> >       skb_orphan(skb);
-> >
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261223191903.2113888-3-bestswngs%40gmail.com
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-I will send v3 to address them.
+Critical: 0 · High: 2 · Medium: 1 (1) · Low: 0
 
-pw-bot: cr
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] airoha_ppe_set_xmit_frame_size() buckets each device's MTU by
+  that egress device's own LAN/WAN role, then writes every enabled PPE…
+- [High] The patch assumes that on a GDM port shared by LAN and WAN
+  net_devices, 'LAN devices use PPE0 while WAN devices use PPE1'.
+- [Medium] The commit message does not describe the patch's full effect,
+  and its test evidence does not support the claimed fix.
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  airoha_ppe_set_xmit_frame_size() has no lock common to all its callers.
+
+--
+
+net: airoha: ppe: filter shared GDM port MTU by PPE
+
+This commit changes airoha_ppe_set_xmit_frame_size() to track the maximum
+running MTU separately for each PPE instance, based on the LAN/WAN role of
+each net_device on the GDM port. It then writes the MTU register of every
+enabled PPE instance for that port, instead of only the instance mapped to
+the calling device.
+
+> When a single GDM
+> port hosts both LAN and WAN net_devices and PPE1 is enabled, LAN
+> devices use PPE0 while WAN devices use PPE1, so aggregating across all
+> port->devs[] leaks a WAN interface's MTU into PPE0 (or vice versa)
+
+[ ... ]
+
+> hardware-verified on an Airoha AN7581 board (Gemtek XR1710G, Linux
+> 6.18.68) by reading REG_PPE_MTU(0/1, index) across GDM1/GDM2/GDM4 MTU
+> updates, confirming both PPE0 and PPE1 registers stay initialized and
+> isolated.
+
+[Severity: Medium]
+Could the commit message describe the effect on ports that are not shared?
+
+With PPE1 enabled, airoha_ppe_set_xmit_frame_size() in
+drivers/net/ethernet/airoha/airoha_ppe.c now also writes the other PPE
+instance's entry for a LAN-only GDM1 or a WAN-only GDM2. That entry becomes
+0 + VLAN_ETH_HLEN, which is 18 bytes. Before this patch it was left
+untouched.
+
+An entry holding 18 would also read back as "initialized and isolated".
+What values were observed in the registers?
+
+Could the tested setup reach the case being fixed? The message lists GDM2
+MTU updates. If GDM2 has a netdev, airoha_dev_init() in
+drivers/net/ethernet/airoha/airoha_eth.c always makes it the WAN device, and
+GDM3/GDM4 devices stay LAN:
+
+	case AIROHA_GDM3_IDX:
+	case AIROHA_GDM4_IDX:
+		if (airoha_get_wan_gdm_dev(dev->eth))
+			break;
+		fallthrough;
+	case AIROHA_GDM2_IDX:
+		/* GDM2 is always used as wan */
+		set_bit(AIROHA_DEV_F_WAN, &dev->flags);
+
+airoha_enable_qos_for_gdm34() then rejects the role swap with -EBUSY when
+the WAN device is on GDM2, so no port would host both roles.
+
+The test ran on 6.18.68, while the patch was only compile-tested against
+net. The port->devs[] and port->users code dates from June 2026. Which
+backports did the tested tree contain?
+
+The patch has a Fixes: tag and targets net, but the message does not name a
+user-visible symptom or say why a port-wide maximum is wrong for the
+hardware.
+
+Could the message include the user-visible impact, register values before
+and after, the tested tree and topology, and full-MTU LAN->WAN and WAN->LAN
+offload results?
+
+> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
+> index e1f7a90ec5607..f055df7337e83 100644
+> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
+> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+
+[ ... ]
+
+> @@ -115,16 +117,18 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
+>  			continue;
+>  
+>  		netdev = netdev_from_priv(d);
+> -		if (netif_running(netdev))
+> -			len = max_t(u32, len, netdev->mtu);
+> +		if (!netif_running(netdev))
+> +			continue;
+> +
+> +		ppe_id = !airoha_is_lan_gdm_dev(d) && ppe1_en;
+> +		len[ppe_id] = max_t(u32, len[ppe_id], netdev->mtu);
+
+[Severity: High]
+Does this per-device mapping match how the driver steers traffic on a shared
+port?
+
+The ingress PPE is selected by REG_GDM_FWD_CFG(port->id), which is one
+register per GDM port with no per-net_device selector. In
+drivers/net/ethernet/airoha/airoha_eth.c, airoha_dev_open(),
+airoha_enable_qos_for_gdm34() and airoha_disable_qos_for_gdm34() each
+overwrite it for the whole port:
+
+	airoha_set_gdm_port_fwd_cfg(qdma->eth, REG_GDM_FWD_CFG(port->id),
+				    pse_port);
+
+So the last writer appears to decide the PPE for both the LAN and the WAN
+device.
+
+Can this also regress the stop path? With PPE1 enabled and no GDM2 netdev
+registered, take a GDM3 or GDM4 port with one LAN and one WAN device:
+
+  open LAN device, MTU 1500
+  open WAN device             port now forwards to FE_PSE_PORT_PPE2
+  close WAN device            port->users is still non-zero
+
+airoha_dev_stop() then only recomputes the MTUs and leaves the forward
+configuration alone:
+
+	if (--port->users)
+		airoha_ppe_set_xmit_frame_size(dev);
+	else
+		airoha_set_gdm_port_fwd_cfg(dev->eth,
+					    REG_GDM_FWD_CFG(port->id),
+					    FE_PSE_PORT_DROP);
+
+The closing WAN device is no longer running, so len[1] stays 0. PPE0 gets
+1518 and PPE1 gets 18, while the port still points at PPE1. The old code
+wrote the remaining LAN device's 1518 to PPE1 here, because the closing WAN
+device was the caller.
+
+Should the MTU programming follow the per-port forward configuration, or use
+a port-wide maximum in every enabled PPE?
+
+>  	}
+> -	len += VLAN_ETH_HLEN;
+>  
+> -	ppe_id = !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
+> -	index = port->id == AIROHA_GDM4_IDX ? 7 : port->id;
+> -	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
+> -		      FP_EGRESS_MTU_MASK(index),
+> -		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
+> +	for (ppe_id = 0; ppe_id <= ppe1_en; ppe_id++)
+> +		airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
+> +			      FP_EGRESS_MTU_MASK(index),
+> +			      __field_prep(FP_EGRESS_MTU_MASK(index),
+> +					   len[ppe_id] + VLAN_ETH_HLEN));
+
+[Severity: High]
+Can this loop in airoha_ppe_set_xmit_frame_size()
+(drivers/net/ethernet/airoha/airoha_ppe.c) program an 18-byte egress limit
+for routed LAN<->WAN traffic?
+
+len[] starts at 0 and nothing checks whether a running device contributed to
+an entry. When PPE1 is enabled and the port has no running device of the
+matching role, the value written is 0 + VLAN_ETH_HLEN.
+
+With GDM1 LAN-only and GDM2 WAN-only, both at MTU 1500, the result is:
+
+  PPE0, port 1: 1518        PPE1, port 1: 18
+  PPE0, port 2: 18          PPE1, port 2: 1518
+
+The PPE that handles a frame is chosen by the ingress GDM port, through
+REG_GDM_FWD_CFG in airoha_dev_open(). The register field name,
+FP_EGRESS_MTU_MASK, suggests that the limit is indexed by the egress forward
+port, and airoha_ppe_foe_entry_prepare() takes that port from the
+destination netdev:
+
+	if (dsa_port >= 0 || airoha_is_lan_gdm_dev(dev))
+		pse_port = port->id == 4 ? FE_PSE_PORT_GDM4
+					 : port->id;
+	else
+		pse_port = 2; /* uplink relies on GDM2
+			       * loopback
+			       */
+
+If that reading is right, the flows use these entries:
+
+  LAN->WAN: ingress PPE0, egress port 2, limit 18
+  WAN->LAN: ingress PPE1, egress port 1, limit 18
+
+Would hardware forwarding then drop these frames or punt them to the CPU?
+
+airoha_ppe_hw_init() calls this helper for every device when the first flow
+is offloaded, so these values would be written during normal bring-up.
+Before a7c6debfec17, airoha_ppe_hw_init() programmed AIROHA_MAX_MTU for all
+ports in every PPE instance.
+
+Could the maximum MTU of all running devices on the GDM port be written to
+every enabled PPE instance instead? At minimum, could the 18-byte value be
+avoided for an instance with no contributing device?
+
+[Severity: Medium]
+This is a pre-existing issue, not introduced by this patch, but can this
+airoha_fe_rmw() in airoha_ppe_set_xmit_frame_size()
+(drivers/net/ethernet/airoha/airoha_ppe.c) race with another caller?
+
+There is no lock common to all the callers:
+
+  RTNL, without flow_offload_mutex:
+    airoha_dev_open()
+    airoha_dev_stop()
+    airoha_dev_change_mtu()
+
+  flow_offload_mutex, without RTNL (flowtable offload worker):
+    airoha_ppe_setup_tc_block_cb()
+      airoha_ppe_offload_setup()
+        airoha_ppe_hw_init()
+          airoha_ppe_set_xmit_frame_size()
+
+airoha_rmw() is a plain read, modify and write:
+
+	val |= (airoha_rr(base, offset) & ~mask);
+	airoha_wr(base, offset, val);
+
+Ports 2 and 3 share one REG_PPE_MTU register. If a GDM2 MTU change overlaps
+the worker's update for GDM3, can the GDM2 value be lost?
+
+The worker can also read the old netdev->mtu, and then write the old limit
+back after airoha_dev_change_mtu() has written the new one. In both cases
+the register stays wrong until the next open, stop or MTU change that
+recomputes that port.
+
+The patch does widen the exposure. With PPE1 enabled, a WAN GDM2 previously
+wrote only PPE1 and a LAN GDM3 wrote only PPE0, while now every call writes
+both instances. The ppe1_en snapshot could also go stale if PPE1 is enabled
+concurrently during NPU initialisation.
+
+Would taking flow_offload_mutex around the helper in the RTNL-only callers
+close this? airoha_enable_qos_for_gdm34() already nests flow_offload_mutex
+inside RTNL.
+
+>  }
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225025717.103336-1-yyh94306%40gmail.com
