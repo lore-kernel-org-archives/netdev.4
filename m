@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457445;
-	b=Vo3it1ZoI1K4FxAcU7d4vXqYHSF7JYjP3xpm0cHQdxjxu8kWnqXAQ0IFzreSbbA4GnOj
-	 JeS+W8UEN0sURFlyNsWf7+XTebtTNaog13eZm5pkYReXSUjLGyMUEFI919ufOxbeN6cYz
-	 sngOat+NkqTqfvXgKuEe9QY352uh2spwz1EpKk7wjGtwYRcLfDg5nHg/ckHyrNdjQnGne
-	 A040FyUv+e4IYzJ658boi70EqwksdbwVjCQGrIy3qbgfOvj3NBg9cWo3yoE0Hv1H4i+tQ
-	 keFc65rCfHRJoBi249gNQ9udjWCNBJU87SxUiSnuqrwHmPIgDyVKManSbzDDKzjUQLw==
+	t=1798457450;
+	b=SvIu4+O6jSY6TsanuWjP0880KDMpTWR5oH1de7vYqYG8tF5sDpp5gPdeOCoIo7QCIP6X
+	 aqQNTJsz71XZ0m2Uf7BdjqKK5lHXl7la2C5cCa4Jnmyeygr/NNSpC4hg7+tUfFeGiSKaV
+	 nqIfiP/xpTokUoiqoFz2fC1ep60EZ+PQmZseA23UCmicoB7SIBddSay+//4WMrvZJNKgc
+	 biwmJ1lW1Ze2HdzNM50LIr8Ym+Z3OE0Er/lL77gz/xclVheKzwmanx2s/QCT9INJtvGrZ
+	 LVG7jmiNLAcn0cDiTaPhs2ewAGisv/EDCbUUFGXx4OMmMbc1HAsYB7cSlHMM79+Up9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457450;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JH3lpkge+Rj0x0+/08nkGvlyNZr6545IXVUZiwHO+rc=;
-	b=kB/4AbqvjG02GqeIrRmqblTBUnMShYhrAf77tviedszrE78uXiOSBHH8rKvHB2igfLoT
-	 mNiFddacSaCHqd01HKq6s6YId5ejKZjmwVcmFMUIAJKUBaKRIbDQI7fdk1KoSWxRyO/7s
-	 DIsjdURcLCBVLRCIsMPTV57Ogw++SO8Jd+rrmmbq2yDUqCVyJqM7XiP1GZhv32tMdNBa+
-	 n5d2qrONxUt6v9XlCmLqR7luG3ks0OknFLVAi3zZnBS12lvhoeAWbykcIkNOz8zQdMb6P
-	 HLOYeLnYgcdZz5XV6wVuNZW/Tmo9rMttcWo+n3YyGOF83WT2wJZzivhORF9U77gHj9w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Eidgclul362+pRc8LNDCImQnAuvxJdCoIFQ2FBdxEuE=;
+	b=sLgTJAhrI4T6rFqPoW/IOSX+6xDBCQEoCpa0+7+lqriVSLLIiNfgdhE0KVCE3eezE/N0
+	 mz9c6P/8IGKbeXzW3wyGW37PMQoA0XPfejR2JhRPowuBoL7J3n1AraFtlb4hYxW71NPvF
+	 NdWFP9Q46H4H8OkhY4BvorgpQnwlOE4lP3+IkZOcfw12WKWThpYx3GQbAufhXo0EVJBkL
+	 BZeuxh12uOkaGGo5CmCDKwO/vE8Pid/vUkqNGFfmwF7H6ikYvIbcuRCvkzLNM6CuBgegK
+	 e3myc5TDJ5NzOEZ3Ya0mDsjghhivZF+iiAD7N8Q0NQi0XlX7d5IctgKdrfXbtULpTLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6oEd4sR;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0neLPCH;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD80606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 11:30:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD80606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90CA606A682
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 11:30:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C90CA606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6oEd4sR
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4eff4679153so4426510f8f.2
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 03:30:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0neLPCH
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso2854656f8f.3
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 03:30:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798457443; x=1799062243; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JH3lpkge+Rj0x0+/08nkGvlyNZr6545IXVUZiwHO+rc=;
-        b=F6oEd4sRRctLXgsHOlVKm9k2lf0eApmKrY7EcRr721x5SzOjf2Elvlk+JIfrQV75d1
-         97anKCNgTWtnjF7LPo0PXjOF8Lh95ynUDYlP+P6wmByddnYkjwYAeeENvlncBhFT0ATj
-         znVZIajgKgbJW4nVihuxt8IWWMMdGyaxuRjIGezYbQWUTgGsOra1FBoRfSQl7/02olri
-         U8vjDAyCM2Qv5TeHXYYvuQ6A5PSKG0Fn5yjz4id7sRpPQs29PmulgADsHHVcJ6M+4YZZ
-         QFk4nHGKlpn1E4tMX0AY3FpwvrDZ5mqS6awKrShuF92hF9asf3TIUsE5ZMdugNzLlHEI
-         Otkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798457443; x=1799062243;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798457448; x=1799062248; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=JH3lpkge+Rj0x0+/08nkGvlyNZr6545IXVUZiwHO+rc=;
-        b=iYUG0fPBPoXXMAagUNPPXOWNnnjV+9BkkqVKMGDdWgLjB805Tjh5Q1DQuRx5TxfhQ1
-         k7hDi/YOD4cg30GGHGCR2VNGYFrBfBgRa5BsNYgze7doSYOshHeqNNbVPVow7EKu20p5
-         woHQOHkKaUJK+IYa67t0MojF7XuVCPdJP8mhu9FxcT4gVbKV5dRP2ImlLYukCabak1SO
-         JQeJPwE4ITgJ9Otijafkc/OZ5r5Fur3k94lmMqsR9N6ySipkG6PmszDVGlk8ITHiCmad
-         OWCuHyBMZo+4WynaqeKizLAi9dVDqoBA9Wu4P4Zc4I9HeU92E92T4vITzu2LpeQRuUc8
-         KYXw==
-X-Forwarded-Encrypted: i=1; AL+hErGUQicwaroB+Q0vYOTqfkazmBL8YKwEH4W31if2stcpshpW0IBs13sJ/8HpQUJgSMwshyME1JM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/5oLeVZ/W1yoaQEWNtKN4FJ7BV3byl8OFc20PdE1cybbAi2Lp
-	W02D2+Nc2u0FmUYqJZtsTFqz8dVwjSRFW+17DUyuO0n6lxTKck+GsK0x
-X-Gm-Gg: AZFdTZeKk7kzMuNv8NzJeRIU3ZV6G9cytlgPgoTON2ms726LHj2Iaebsty7x/6RUZJC
-	Txs7G2NC6Fzwl573Gfk1iqSDc6GYpDg3DAFedVxxCA+vfxYrpS33j3UC3T0Xi47D6Wh8Tu/GAd5
-	fkEXKhDRxkyqP2QNhU3L/g1troSFhZdoXvjGwIV0yUFubL24IxhmMBmnrA7nyKh1DZIP/3gRAh7
-	10ki+zWGt47Kwy8/MOR6xF5TLCQburk/mY793a2UAM3DakCkdQk4qmHlTccYGE64Eh41IGXqgQn
-	ic2xWkuZL9Bg0JZTyME8jBgqQMqDc1C12XQ+gKnaIBco0HLbdOy90v6k7ovJLAedRjQkRnOKl9w
-	b5S5IHeZ9tjMz87WsauFiJdrtdeFh5xtOef8M9Xl3U/g0nWfLJnPOwIRQhNjuSX5E+0E4D7GPCf
-	vHAvvGoYKh0zj6ykeaZrOPtBNFz8iLfcRTgPZj3PZ4PR+Ot3VQDdrAeX6ZY9A3k3G7CNlo2iPA7
-	N7OiYv3we3y/szO+LxThL46WAEMzEDO0U9BewjHfdhtcAAcppRE5P4BLaNWaoj3qklC5KiRlTdo
-	Zz8FA/47n7yGiNcMCUvTjTeBIQNNRU4tAmtn9iGwxJ57b/8L
-X-Received: by 2002:a05:6000:2886:b0:4f1:5806:86b0 with SMTP id ffacd0b85a97d-4f158068718mr14083388f8f.16.1798457442708;
-        Mon, 28 Dec 2026 03:30:42 -0800 (PST)
+        bh=Eidgclul362+pRc8LNDCImQnAuvxJdCoIFQ2FBdxEuE=;
+        b=c0neLPCHGtTI3+b6DJJ4X+2vjuOr5ZIkp9AtZd57ZRqIvuqUGJ04uwnbP0Aqz7fYcT
+         uQM8uIJGfaudanJ2kmjwx9zY5VxD+JE2OFjx1yuh4SVPX9EoSyopIkHHhnn+4Eo1oh5I
+         ytumTSxGzbk8a7mVkzI3wUXccLA8/YuficFXxVkzNQ59mBLoYa1voCSxzfniUpA30n2u
+         2PALaKsUH7UOcqtZxYur7EyF6tx7E4s4OmrkwaxwGEo/GecTf4yODUEnFXGS/uMkrjNl
+         idynMN7vmGIyc1TIwkZLR15PidZ2yQc3h7LzqPmn02TbfVQq3uY2sSEOQwR5RCbqjipX
+         RSsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798457448; x=1799062248;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Eidgclul362+pRc8LNDCImQnAuvxJdCoIFQ2FBdxEuE=;
+        b=0mIo/W+hr6SdPOcyMq74vcri3TK7F6zGwhRn3/n00tzyVx4fBnJyphtbynMe9NAjgE
+         zoKpYMJl6kdImEdDZ2sQ1z0Ay8hS9q/beSUx7waRG8vGyqlQdmUY0STLSJDCigTik9XQ
+         XVuoLnaYty3a3rF2LJqz0PGFxFn5/UxDLVPLthVFavtm3XdvogLPSdjCbPgSoOrkAwUY
+         E+D/a4+9YTMuQVPuiWKaMdx24UKpk+h19nqAyVXEFDihMedADw40PBysR6CZE2NWIdHm
+         5HUNXVgMLLCZGH9uT1gSIzt1GuE5clrsZpXOvcwF0JiqiVBSPRcWDI8HJSo19XTs2yov
+         eJMg==
+X-Forwarded-Encrypted: i=1; AL+hErHZ9vOds0AiqdXaIFyakvF+LyeIrDqlr/npb3PCNwzofy67/xL1vG08bXhA4LZgxcaHcqWBHnQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsnEEtgRsoOER0eTaUV7LgW3rDjbluAy0Nb63GR8c7aaOyCTRw
+	ZYx+T56zT0fgoU9RIMmnbG55osnJqKMlHURPmAHIiHXrWJO9ZVGT2d51
+X-Gm-Gg: AZFdTZcTq9QsyMms/Vjd4bQ7tF2iEvPPRd55t3hmy2j83QlBELWlwZxYQ1hON6Z4ygY
+	qI6+iSlIgATQKFayohCEKCvP2P8W04ZftWIjWAcCfQ37Vx6WFGKVlu9SyIscYjTVp0zud8AQbHe
+	yuHfXBmObr3u39QfL0VEBFpKTrSMfwvfyHzNZ7+6Lrfe4mxloyRK9WGuGSoPXVgG1YHgSW+fogi
+	r74hfo556vdlag5H01MQsiBvofXT7ZhkqqANYo7Grc1L0v999YRYoUn6TebQ3iec17lP/vHV+yS
+	Eqh9yXKW2xaa84PmTwpcK3mglNJk8APzBhkHr2cF2zrbjPVwhqhBW45Kdrw1Oj2adnUW1/R7Hpd
+	cWIzO4fPPNsa+FDP4sY+R0IZubYCyKjTRsnIqbg8U49jegnmT+uAu5BsCMbTsk4IFgelBkbr/wq
+	GbRsZdqMcnE8WOJVkUc+LE7fXLJeiVqCi17B/9qebs1NKbEjopIBEPb+1Bp52etd+gstN94vY4M
+	j54wIw41FPXlh4kpDMhXrHo44yESWFqifuyO3QgGIlRdbzRv9hf/UECVUFwX9H7DDsFlQv2rapR
+	S6rtHOC49FJAqYpiKVatGzBHkUBYaZILgzoywIF2tzNJSf+a
+X-Received: by 2002:a5d:5f42:0:b0:4f1:5344:3c13 with SMTP id ffacd0b85a97d-4f153443dbdmr21802198f8f.53.1798457448031;
+        Mon, 28 Dec 2026 03:30:48 -0800 (PST)
 Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm44308062f8f.47.2026.12.28.03.30.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm44308062f8f.47.2026.12.28.03.30.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:30:42 -0800 (PST)
+        Mon, 28 Dec 2026 03:30:47 -0800 (PST)
 From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
 To: Jamal Hadi Salim <jhs@mojatatu.com>,
 	Jiri Pirko <jiri@resnulli.us>,
@@ -87,15 +88,22 @@ To: Jamal Hadi Salim <jhs@mojatatu.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Mythili Prabhu <mysuryan@cisco.com>,
-	Vijay Subramanian <vijaynsu@cisco.com>
+	"Mohit P. Tahiliani" <tahiliani@nitk.edu.in>,
+	"V. Saicharan" <vsaicharan1998@gmail.com>,
+	Gautam Ramakrishnan <gautamramk@gmail.com>,
+	Mohit Bhasi <mohitbhasi1998@gmail.com>,
+	Leslie Monis <lesliemonis@gmail.com>
 Cc: victor@mojatatu.com,
 	=?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>,
+	syzbot+35aa3f316d1a1d6b905e@syzkaller.appspotmail.com,
+	"Sachin D. Patil" <sdp.sachin@gmail.com>,
 	netdev@vger.kernel.org
-Subject: [PATCH net v3 1/2] net/sched: pie: serialize the reset with the timer
-Date: Mon, 28 Dec 2026 14:28:54 +0300
-Message-ID: <20261228113014.252835-1-omermetekaya0@gmail.com>
+Subject: [PATCH net v3 2/2] net/sched: fq_pie: serialize the reset with the timer
+Date: Mon, 28 Dec 2026 14:28:55 +0300
+Message-ID: <20261228113014.252835-2-omermetekaya0@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261228113014.252835-1-omermetekaya0@gmail.com>
+References: <20261228113014.252835-1-omermetekaya0@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,19 +116,18 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pie_reset() can run without the root lock when the qdisc is destroyed,
-while the adaptation timer is only stopped later in pie_destroy(). The
-timer can run during the reset and, for example, divide by avg_dq_rate
-while it is being cleared.
+fq_pie_reset() can run without the root lock when the qdisc is destroyed,
+while the adaptation timer is only stopped later in fq_pie_destroy(). The
+timer can run during the reset and, for example, divide by a flow's
+avg_dq_rate while it is being cleared.
 
 Checking the refcount is not enough, as a child of a destroyed parent is
-reset while its refcount is still 1. Protect the variables with a private
-lock instead.
+reset while its refcount is still 1. Protect the flows with a private lock
+instead.
 
-Read the backlog with READ_ONCE(), as qdisc_reset() clears it outside of
-the new lock.
-
-Fixes: d4b36210c2e6 ("net: pkt_sched: PIE AQM scheme")
+Fixes: ec97ecf1ebe4 ("net: sched: add Flow Queue PIE packet scheduler")
+Reported-by: syzbot+35aa3f316d1a1d6b905e@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=35aa3f316d1a1d6b905e
 Suggested-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
 ---
@@ -128,52 +135,62 @@ v3: use a private lock instead of the refcount check (Victor)
     Tested with CONFIG_PROVE_LOCKING, also as a child of prio.
 v2: split into one patch per qdisc
 
- net/sched/sch_pie.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ net/sched/sch_fq_pie.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/net/sched/sch_pie.c b/net/sched/sch_pie.c
-index 6b1ac5c543f8..21fc4e4ef6c2 100644
---- a/net/sched/sch_pie.c
-+++ b/net/sched/sch_pie.c
-@@ -28,6 +28,7 @@ struct pie_sched_data {
+diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
+index 7b588ef6585c..e690d2cf6a41 100644
+--- a/net/sched/sch_fq_pie.c
++++ b/net/sched/sch_fq_pie.c
+@@ -70,6 +70,7 @@ struct fq_pie_sched_data {
+ 	u32 overmemory;
  	struct pie_stats stats;
  	struct timer_list adapt_timer;
- 	struct Qdisc *sch;
-+	spinlock_t reset_lock;	/* serializes pie_reset() with the timer */
++	spinlock_t reset_lock;	/* serializes fq_pie_reset() with the timer */
  };
  
- bool pie_drop_early(struct Qdisc *sch, struct pie_params *params,
-@@ -431,7 +432,10 @@ static void pie_timer(struct timer_list *t)
- 	rcu_read_lock();
- 	root_lock = qdisc_lock(qdisc_root_sleeping(sch));
- 	spin_lock(root_lock);
--	pie_calculate_probability(&q->params, &q->vars, sch->qstats.backlog);
+ static unsigned int fq_pie_hash(const struct fq_pie_sched_data *q,
+@@ -401,12 +402,14 @@ static void fq_pie_timer(struct timer_list *t)
+ 
+ 	/* Limit this expensive loop to 2048 flows per round. */
+ 	max_cnt = min_t(int, q->flows_cnt - q->flows_cursor, 2048);
 +	spin_lock(&q->reset_lock);
-+	pie_calculate_probability(&q->params, &q->vars,
-+				  READ_ONCE(sch->qstats.backlog));
+ 	for (i = 0; i < max_cnt; i++) {
+ 		pie_calculate_probability(&q->p_params,
+ 					  &q->flows[q->flows_cursor].vars,
+ 					  q->flows[q->flows_cursor].backlog);
+ 		q->flows_cursor++;
+ 	}
 +	spin_unlock(&q->reset_lock);
  
- 	/* reset the timer to fire after 'tupdate'. tupdate is in jiffies. */
- 	if (q->params.tupdate)
-@@ -450,6 +454,7 @@ static int pie_init(struct Qdisc *sch, struct nlattr *opt,
- 	sch->limit = q->params.limit;
+ 	tupdate = q->p_params.tupdate;
+ 	next = 0;
+@@ -439,6 +442,7 @@ static int fq_pie_init(struct Qdisc *sch, struct nlattr *opt,
  
- 	q->sch = sch;
+ 	INIT_LIST_HEAD(&q->new_flows);
+ 	INIT_LIST_HEAD(&q->old_flows);
 +	spin_lock_init(&q->reset_lock);
- 	timer_setup(&q->adapt_timer, pie_timer, 0);
+ 	timer_setup(&q->adapt_timer, fq_pie_timer, 0);
  
  	if (opt) {
-@@ -537,7 +542,10 @@ static void pie_reset(struct Qdisc *sch)
- 	struct pie_sched_data *q = qdisc_priv(sch);
+@@ -547,6 +551,8 @@ static void fq_pie_reset(struct Qdisc *sch)
  
- 	qdisc_reset_queue(sch);
+ 	INIT_LIST_HEAD(&q->new_flows);
+ 	INIT_LIST_HEAD(&q->old_flows);
 +
 +	spin_lock_bh(&q->reset_lock);
- 	pie_vars_reset(&q->vars);
+ 	for (idx = 0; idx < q->flows_cnt; idx++) {
+ 		struct fq_pie_flow *flow = q->flows + idx;
+ 
+@@ -558,6 +564,8 @@ static void fq_pie_reset(struct Qdisc *sch)
+ 		INIT_LIST_HEAD(&flow->flowchain);
+ 		pie_vars_reset(&flow->vars);
+ 	}
 +	spin_unlock_bh(&q->reset_lock);
++
+ 	q->memory_usage = 0;
  }
  
- static void pie_destroy(struct Qdisc *sch)
 -- 
 2.98.0
 
