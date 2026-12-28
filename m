@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500607;
-	b=adMyGN7n/GtmZwJwX/JHH9LdkTZFr8+paNeD3B+Rg4iVRxKN1qLOVMwyair5oiqjIes5
-	 KM+XDJZ73OlExQ4ful0iWRPkne6kVhGRRmbK/PPdcNEm3Lh/1S0lw/baXbeXtnnI1gOi3
-	 WQ5ql/bCzbWGWN7wj8o0B2gFNVuIqdcj5G7fWr+lcTVkeSf2emnPQUTDv+CBHf4PkHjrq
-	 G4Rb6fgaLj5rNY84QsQRnXDfJPIc12Ers2t6iENjeq/n8DHnQkFzlYFJ7ONGtVAKXRd9V
-	 Q6EDdpYwy9xym4O2rtMiK20zjMo2MDqLq5QDQI2fqeXv1HuaTsL0W4zIP0t7Ef9uf4A==
+	t=1798500608;
+	b=fg+H/1eS+Hp1EkqlnZoLkxfupah2Xlp95oWc9mxdsFEyOYTqX7PBmjBtRcQCAuzZZm9I
+	 7jhHb/RvG7ePHohyPuK+d6Ugv7qCwjiBGLxWJd/5w8Y3gRVVGGgq3+ipahJBsCatVRywt
+	 Pb7HMXrOJ0ip2Xh/q2fSXVUg3XJ0TvJ8DCmENJ01aMzK4fhPqM9iVqT8t3J+azrhGNDZz
+	 AfbH31dM0jqO12roW33v6yUsuZ4kJWJT8KOOOuHpnpSyNOwm56bvxm0Lyl7XxbpVa0fKl
+	 wwJTSoLP3fKH5/Dc7sg4sXAHz2oRyFTbZWvd1e3RbBWiMNyHRFroDRXSuevyFeD8nRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500608;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=j9y9M8fEP2o+xh1sY20yN+8GiJEqYuDKUvcTfdXT0m0=;
-	b=NKf6dfn1/oQTlZhT/kHCrrOEmR9qTR7aBFy2QEy00uziWJPtqIb+ZoCtz8nyGvs04zDh
-	 frRYNIdqhKuRIFD7tuq1Bv4jYDGB4Yrqja6wi8mn9ks1roUFFfNrx83YDn5SuYJ/sJ8M/
-	 pO5zlpaAeDU4Ze+HxWdMAV7XUmh7pMUyozI6uue8gqggBYoBj+MNMMb68vuzMQa3ymcbQ
-	 Ff5OH0MUrsVWVF/hVQmK2V9FJ8TtD+FcePA5e7qFHAW1bISGJI45N6fSspmJIdg+LrITn
-	 GLm8Jbf8x0fZZ7dZuLd+rIqKV3Fz0G6ToNJ5BgaLJlJ0pkcBjz7nfBMmV0jGnZRdR1w==
+	bh=agyPhuZP4RzERm9UVVu9qgBpACnpQlRi33PaGocnvlk=;
+	b=dQkyWX051IM37PwkfvrPyCvs0IE7zk7TEQyeCj9zWnfnbNDI4w8Zin5JL485jv3vGQ/W
+	 4Weg09St7L5su1Z32WrF7zZbzzo7elCrdwwutkm045clfvMbZzbQPV89gscyU5Y6kFCSw
+	 dpa4YpiAuXEq5+QhgcNv3EoPrx9HUJ6+Mm8lo69P5kx9gr7XKpH/lv86a0ZuVHB8XSw9Z
+	 P7tdIp4WE5I7axe09Xuyczp2zWI4KdxhGbwkzw6Bh7wOQI4xdLplMu+nwvz7vEB3X7vSF
+	 gpTEpzxjlWi1YBQ4H5zlR9t4JkrYmQXgr4B0VSHEubUwRRzXxmQ8wngMAw64abRnFBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHkJ8WLX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lu2f/5PL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83B8606A330;
-	Mon, 28 Dec 2026 23:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7FD606A68B;
+	Mon, 28 Dec 2026 23:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHkJ8WLX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855211F000DA;
-	Mon, 28 Dec 2026 23:30:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lu2f/5PL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D44C1F000DB;
+	Mon, 28 Dec 2026 23:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798500606;
-	bh=j9y9M8fEP2o+xh1sY20yN+8GiJEqYuDKUvcTfdXT0m0=;
+	s=k20260515; t=1798500608;
+	bh=agyPhuZP4RzERm9UVVu9qgBpACnpQlRi33PaGocnvlk=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=fHkJ8WLXVdofloHCE3mYECLjsrgMAeJzOeQHdjBFFelqp2l8otzzTreAL1Lo7emaf
-	 H8x406uhyc0q/f0+NuSPLmoTdfjF0ZIbjf0EvVSD4lS+I+xdIHfG298CsIaDpLW8l2
-	 jnGaRfsVtIzE0qKMAnx1v3FhNtHP/tA88XalMjWn9N/tPSRKlYQiQlXeWGQP1hovWd
-	 JbJpvXZm2MRMckWZOr9/sZC85UbUen9zb8BKX9oFmO59cRUhIPlPZFRxtj71lqDD98
-	 7fjFVgH1ip5m4f+izkABoY9WYZL9qQVk3JpEV5mY39GDcc0wqBbcr7kSoxS0aTvw2S
-	 L+r0jzu7TxdBQ==
+	b=lu2f/5PLWZcKnSMrZSqaBELtA4bvtcVvW3o2HTDVCsHvAhpUZ5fa9qdGASIjqoEm6
+	 JX8kswDivxOn/dGuxu3Z183KOx6l7q4X9vcrTgbJ4UwVUH6UtTJpEJlaeP5djg3lSl
+	 wJhZPcFCvqNhgVoH7l9rzlq7OkjDPKWTaKiM2jdMRg2n3GDu7hvNZbRKbNIz0/X35w
+	 k+gbkWg5DM5ZH/UzlenPNYLSb6iutYETreXEivN3ITx2CwOZwcVH6Ms2GwLWWNx2mN
+	 F0xURKIoouFCHInfcu+85EStaIubjJFzTE/SsSwmbYi9PZbIchAvQ45YbICsh26GFC
+	 M4U99moW3TtXw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79DC3393106A;
-	Mon, 28 Dec 2026 23:30:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3F27393106A;
+	Mon, 28 Dec 2026 23:30:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,38 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: usb: cdc_ncm: ensure low-mem NTB size forces
- a
- short packet
+Subject: Re: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in
+ token
+ lookups
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179850060531.2062503.29536002755774573.git-patchwork-notify@kernel.org>
-Date: Mon, 28 Dec 2026 23:30:05 +0000
-References: <20261219232005.94467-1-william@wkennington.com>
-In-Reply-To: <20261219232005.94467-1-william@wkennington.com>
-To: William A. Kennington III <william@wkennington.com>
-Cc: oliver@neukum.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, bjorn@mork.no,
- linux-usb@vger.kernel.org, netdev@vger.kernel.org
+ <179850060654.2062503.7309398073027083410.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 23:30:06 +0000
+References: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+In-Reply-To: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: martineau@kernel.org, matttbe@kernel.org, geliang@kernel.org,
+ mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Sat, 19 Dec 2026 23:20:05 +0000 you wrote:
-> cdc_ncm_update_rxtx_max() increments ctx->tx_max by one byte whenever it is
-> smaller than dwNtbOutMaxSize and divisible by the bulk OUT maxpacket size,
-> so cdc_ncm_fill_tx_frame() always has room to append a trailing zero byte
-> and end shorter NTBs with a short USB packet.
+On Tue, 22 Dec 2026 02:54:20 +0000 you wrote:
+> mptcp_token_get_sock() and mptcp_token_iter_next() call
+> refcount_inc_not_zero() and immediately inspect socket fields such as
+> msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
+> expresses the required acquire ordering before reading those fields.
 > 
-> The low-memory fallback in cdc_ncm_fill_tx_frame() skips that adjustment
-> and sets ctx->tx_curr_size directly to USB_CDC_NCM_NTB_MIN_OUT_SIZE (2048
-> bytes), or skb->len when larger. When a fallback NTB fills to an exact
-> multiple of dev->maxpacket equal to ctx->tx_curr_size (for example 2048
-> bytes on a high-speed link with a 16384-byte dwNtbOutMaxSize),
-> skb_out->len < ctx->tx_curr_size is false and no pad byte is appended.
-> Because cdc_ncm_info sets FLAG_MULTI_PACKET without FLAG_SEND_ZLP,
-> usbnet_start_xmit() neither appends a pad byte nor sets URB_ZERO_PACKET.
+> Found by static analysis and manual code review. Not triggered at
+> runtime and not tested on weakly ordered hardware.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net: usb: cdc_ncm: ensure low-mem NTB size forces a short packet
-    https://git.kernel.org/netdev/net/c/9cf9e56a1ec6
+  - [net,v2] mptcp: use refcount_inc_not_zero_acquire() in token lookups
+    https://git.kernel.org/netdev/net/c/363daf2fa569
 
 You are awesome, thank you!
 -- 
