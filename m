@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.212
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798493228;
-	b=e6hzfhoqfC6JLgc7IyNKro8K1TGmqYjvTw883D1BOHLbp8IEFvD9OykGzSrkCcgHLIJw
-	 NR0RQlhEmMYMSkS7X8lRk+yZpD4Kf01hZggiGL9DxBoDSvr88LC2VhsfQZtBLXdEwrheo
-	 JKKX2tFFhodf1DovKIqmf9M2gYcu8CgS7YC+i7JuSj+8QmreSLcLuuYUtHy7KS8bJgXzX
-	 GVY9A3LWNPc9Ji+bLnGtKfjxCvo3O4jVldSyTgxwSnTFwKkhukkX/pZ8bHFLXfnODELno
-	 /SUmMR079yuzSNcePvC0x6wDlVQEzB7G4wwpNHWsy19Qm624vHia9C1HF1RaXO1YxpA==
+	t=1798493735;
+	b=XrUolp0G6RJlXwPiB2joMkA2stmdFeZgJhUzjekg/KcU6f3r76DXl09ohZ19x84kdblb
+	 BeY6zbqMcA8DKSmtL6i14DfizRViuM4Ef8A44NZpcQWjut2kMYiVLCeSLV8ZjBQ4K6fO8
+	 FIlayUOr6zK2VPZCkZ9U/QoFCL3kX1u4bvoci7WClHqaIW04fEcLZLZcf1znP+rpQZ9Vf
+	 TisuiX5znDm3gh8/W/EwV07eESI/+pGOnfsyXpfj16zP54x5jJ72ysEfSuKQUHlFEa8ry
+	 PfJiECHrubBEoGOcmUVFx/abtKPFdQI+IFy/VFT0F0gqeyv386oY51fbKCLW6UQ8Avw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798493228;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7mvzjgD33nz0BEDYvZ2czOeLv3zbYgx9ylbLBt2yTOU=;
-	b=Xv2aonL2hIL1sPmDv1VUOFszEdf7Jo/zY3nvywQxA1myJR+4yoB7KEATLZQINrposwMz
-	 xTuSmSPxjKdUcxPEAYNXF0pU2VKdO5MLM+9Un/I6jfLLYqds4uoWBvkScPyYYBpHhG5kj
-	 yH2sJQaEbuEZCG96xGMX51Uw7rxDOsgnnMyedJNzYFXg/uY+U0d7ED97qLTDJx4bJ9lWF
-	 yJj9CTJN9NzL3TGfyoAiS49i/vzjR8GdKyvTDK21WPNn/VG7GkCb0N3FdbbEorft18/DJ
-	 hlKuAo0tMplBNUH6DJH8D6xmhHbZTvtFd2JweCs80OSvsC3JJKed/4aSn0spV+HFrlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798493735;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=AWIC+vhvkvTfT2j670yZQvCQoTiKv4wxULOTtELVj5c=;
+	b=OTacoQTfue5MMgh1+Nhxi1mc8t+CfyKevXwJSxL8jy9bMZklnJga7Ygr/pcZEE6nKMUn
+	 GcA/9/8IMQm+GxsCYXJI9PK1EQLW+ORdcYOd39hSuuV+y+js4Jh5TmJRjpyVZkDDO0+p8
+	 /b0a/OgOQYGgew/5W+P/yodBkZgWvkfrv63w8CvuWypmndZC57xApTxqduFoJyNTHAJVy
+	 bus3eAHH2m3sIceScx9m+VQdZKk/dzufr6TnL3yld5vqDbSTjkTMQUxAjyHLSzkRbn1hk
+	 B7eq7Xe1y+wglLCOLFQXPnCCNP0YucEcVKdoYXTU5E3d+lL+lXn6UbBTLsV5cH6m5mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mfgSVPZ0;
-	arc=none smtp.remote-ip=95.215.58.212
-Received: from out-212.mta1.migadu.com (out-212.mta1.migadu.com [95.215.58.212])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--eugenehlee.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kKJXLyMC;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1269606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 21:27:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1269606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA78606A335
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 21:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA78606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--eugenehlee.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mfgSVPZ0
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=POFX7WGMwRS98ZXokuyxNpkiWjjZPSFlCLXirbqm2HM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798493221; v=1; x=1799098021;
- b=mfgSVPZ0SodMpRAoi85Tghk/yDuYDRQbndJP7kx74YMDVknkhdmhHFnyhgJZmOpHELUyuftH
- W7IuYg9cpPFOIULUFC/6pbMhYov+2Lr7rF7MKvEfYJb7HbqA8bfb98uTNpWo450o7VmcK9Mowwr
- NaIMioEKY9F7JDeJ65m8evFs=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f01ee54da263de3f;
-	Mon, 28 Dec 2026 21:27:00 +0000
-X-Mizu-Trace-ID: f01ee54da263de3f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0480afb2-7cdb-4cc4-8a24-e5890872c4a4@linux.dev>
-Date: Mon, 28 Dec 2026 21:26:59 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kKJXLyMC
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bbdf41fc50so5731318a91.3
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 13:35:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798493734; x=1799098534; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AWIC+vhvkvTfT2j670yZQvCQoTiKv4wxULOTtELVj5c=;
+        b=kKJXLyMC4HlySrmg6G7mzQ12R93HpkXlLPltEEIiUtJAFfqgW1i0hP2PX5e1GslYhy
+         93qUnqjmGC61zOrUdihibiinIZ8yb8YdEdpDVdYWjON3CB6gcVOCkzkckq43tqLjIQU4
+         NyzEU1DAYb/qyH6yvITGgVJeeJiDizUI7+wPjiu64DTc9QQuojbCfUj+PjMCheEeKCv7
+         7hD/tWcgE3zrp1lFYeMusyiSdvSv55Yc5oL0vmMTgKBsfXklvmes5PU4wM9BEbXk6rLI
+         JABvDb2ggAkBQ9b9yyq1SyBLBrsqT6bTD4deC09SOC01a7ElodvOg/c4NSbDzBVyCnSr
+         VRRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798493734; x=1799098534;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AWIC+vhvkvTfT2j670yZQvCQoTiKv4wxULOTtELVj5c=;
+        b=QPIuBGbHO03FiSxG9GYtpR1zEbMNPLzUHa9hBsfwg22s/1jMYNXPi4ALaze7zkMZjB
+         oNSLCvAkYx4P6HAZMTNz8wF0TleTqTGgDih8C9oDTUN8ouk5gFm30wy5f7RygJtXRw0O
+         7uexoMeu5z+kbgXMDaiPR2dfE1Hfn7ASRs4ce6suYvvNO1MzTfojU9x0neLPiJpbc4wA
+         bHXYikUIXyUfAWQ6EYMiqFpSkFWkAkwg5GHhoDcaBWY4oVxye7eAFyYeslAna9ukT6Ua
+         dYAYJyt2WvD+aqrSl/WlJ1qTzhU9ax1J8BHdxTC4+2EXiTjurQ5B+ThamBxAfxraAMoc
+         Tj5A==
+X-Gm-Message-State: AB4q+uHBcCjwNHcUUzWWqQVhOzJhrVNkH9Tt3/O6Xr+v0g44ZSNE77Yf
+	2Wl7VK0L98GkSgdPOxvXcd+qc0XAOfZHWpsr7moc41XP0Hm7+Efbc9YM9ThWwBCMQMBgrg7+RNh
+	uXzdQjoBJljuEPTU2Wtb2dg==
+X-Received: from pjbgd14.prod.google.com ([2002:a17:90b:fce:b0:3ba:9f60:465d])
+ (user=eugenehlee job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:1c09:b0:3ba:d4f:77e8 with SMTP id 98e67ed59e1d1-3bbbbbcc91dmr17712712a91.67.1798493733933;
+ Mon, 28 Dec 2026 13:35:33 -0800 (PST)
+Date: Mon, 28 Dec 2026 21:24:19 +0000
+In-Reply-To: <179841796616.179043.9278933439432256707@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -57,55 +76,38 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 1/3] ptp: Initialize sts for each sample in
- ptp_sys_offset_extended()
-To: "Bshara, Saeed [C]" <saeedb@amazon.com>,
- Richard Cochran <richardcochran@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>
-Cc: Miroslav Lichvar <mlichvar@redhat.com>, Jian Shen
- <shenjian15@huawei.com>, Jijie Shao <shaojijie@huawei.com>,
- Huazhong Tan <tanhuazhong@huawei.com>, Yufeng Mo <moyufeng@huawei.com>,
- Guangbin Huang <huangguangbin2@huawei.com>,
- Andrei Botila <andrei.botila@oss.nxp.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>,
- "Radu Pirea (NXP OSS)" <radu-nicolae.pirea@oss.nxp.com>,
- "Kiyanovski, Arthur" <akiyano@amazon.com>,
- "Bernstein, Amit" <amitbern@amazon.com>
-References: <20261226114652.3854815-1-saeedb@amazon.com>
- <20261226114652.3854815-2-saeedb@amazon.com>
- <ef84493b-5449-4280-b693-0410c3293239@linux.dev>
- <DS4PR18MB988372A1214C17A6CD92354334B722A@DS4PR18MB988372.namprd18.prod.outlook.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <DS4PR18MB988372A1214C17A6CD92354334B722A@DS4PR18MB988372.namprd18.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <179841796616.179043.9278933439432256707@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261228212420.4131798-1-eugenehlee@google.com>
+Subject: Re: [PATCH net v2 2/2] gve: Move XPS configurations to preserve user settings
+From: Eugene Lee <eugenehlee@google.com>
+To: netdev-bot+sashiko@kernel.org, joshwash@google.com
+Cc: netdev@vger.kernel.org, hramamurthy@google.com, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	jordanrhee@google.com, willemb@google.com, przemyslaw.kitszel@intel.com, 
+	maolson@google.com, amaan.cheval@gmail.com, nktgrg@google.com, 
+	horms@kernel.org, jeroendb@google.com, awogbemila@google.com, 
+	csully@google.com, eugenehlee@google.com, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 28.12.2026 09:05, Bshara, Saeed [C] wrote:
->>>
->>> -     sts.clockid = extoff->clockid;
->>>        for (unsigned int i = 0; i < extoff->n_samples; i++) {
->>> +             struct ptp_system_timestamp sts = {
->>> +                     .clockid = extoff->clockid,
->>> +             };
->>
->> no need re-init it every time. single zero-init in the beginning of the function
->> will make it good enough
-> 
-> Indeed should be enough as long as gettimex calls ptp_read_system_prets/posts unless it returns an error, that will be the case once 2/3 and 3/3 applied.
+On Sun, Dec 27, 2026 at 4:32 PM, <netdev-bot+sashiko@kernel.org> wrote:
+> [Severity: Medium]
+> Can the default XPS maps and the vector affinities diverge after CPU hotplug?
+> [...]
+> Before this patch, gve_tx_add_to_block() rewrote the defaults on every queue
+> setup. Could the driver track which entries are still driver defaults and
+> refresh those when the vector affinities are reprogrammed?
 
-I don't see any dependency on 2/3 and 3/3. These drivers were broken since
-a6d799608e6a "ptp: Switch to ktime_get_snapshot_id() for pre/post timestamps"
-have to be fixed. No reason to write defensive code for possible future bugs.
-There is stable ABI, drivers have to follow it.
+Yes, the default XPS maps and IRQ affinities can diverge after CPU
+hotplug followed by a reset or queue count increase.
 
-> However,  this per sample reset will catch future cases where the above won't hold due to some bug. From the other side, there is the overhead with this re-init (~104 bytes memset).
-> Other option is to reset only sts.pre_sts.valid and sts.post_sts.valid per sample , should be cheap and robust.
-> saeedb
+For resets, the kernel does not seem to provide a way for drivers to
+read or detect whether an XPS mapping was changed by the user.
+Reapplying default XPS mappings on reset would overwrite user-configured
+XPS settings, which defeats the purpose of this fix, so we only set
+default XPS once per queue like other drivers (i40e, ice, ixgbe).
 
+Reprogramming IRQ affinities on queue start for ethtool -L would have
+the same problem since IRQ affinities can also be configured by the
+user.
