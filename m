@@ -1,62 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798420934;
-	b=CqwgzGFPZfLQWxFMHFtNHCBXzyVDJwgknHJxzZZ8R+Uryg9csyM1miX4aWBJaByviIck
-	 SkeMo5Vp2i75rtvLyJcYQrEUhTMNDkBn3EPKcVIZoFkVNj5k7GcxpauLtWT0mbA+O/qbM
-	 dnlohjAEq8KEegIlJmF8TclI8+H3CKLKBmV9OEv648FwsTRXz4WLTdPFhsBwQUMU2dy6t
-	 qcOqz2BkShw/gOpk5mK7XTXtV8lhF1pc2IvlWnXZ1NxE9ISv94hIkUSUKiuQTM6XBxKKv
-	 KCthMk1+MNy4QmFHMTOdCd1YGvrgk83pFQPnjO1QRyWOry+nvbuOXMKc4RSBrvj+zTQ==
+	t=1798421591;
+	b=xe9t+ese7fSIMv/eGqdhR7OvHjUEgg5UDtcCIbb3cpwPLiAyv15e1Neh0NMmz1nIc0Ag
+	 LzQF6WFfS2j3lwcrX1dvRQygpgcFPZ3uA/Q6sU8/Ux03U7EaoLIrVwyUsU0LMUNA5jNiA
+	 0AEZzSePgXoXi0b+QGtwImVxB6Uv7uPujzc4YR5GC1VGF329Lg5ZjRQVBnWecypLVWR0R
+	 BhP+yvGHAaRz7NJgjnaCl6xDeQd8SzK6SvtBmMaU/BWJZa++wrFbJsUfPtTcbyfARBVMF
+	 nwQrjgeg3KYAomZhf4Q0LLdk2wZ7zQ+ZipYmG7/GwOjKpEkW6tQNROGdv2Ntx5WxOmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798420934;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=H5bq8PQZNKtllSuvKWIdZIKOG66bA1xlqz8n32ywccU=;
-	b=Z2sJFfuI+0N4Fii+SL+1yQ+D8cHqZwqDnUnHTKyuLRvtnBMlW4BpIn1eCbAko+TAuVSy
-	 PMc7INAv5isEyUHX//1dQTz4gSfoTnpEWWDLXh1dJHteQZ1NzCRkO/FYalCEMmC27KhHZ
-	 qI6p7B/KnmDkKWLvgUUEFH0JBX7mu0HWgRjmNIcrcg+GE/69uQYgKNz9sF6Fy5fbOaIvD
-	 VsugNIErhy1wFxmPm2ZgdAwy0PxgI33wqVZugyZu1wp1cp0p9A+iyRJEGhMp+24YyJy6V
-	 BgnwKTXmMA/q5n5VIFiMCIN7HedEHu5kCXq+QZLz5MssLqOwItSbrhTGSGuBXjVVRkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798421591;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mzwPxc/13ET0FmLiOGfgYtoXfon05y7uk7/Gr3BHgSI=;
+	b=QfUPudPC0uJU25a9avYRbygqgGMhM5gE8cL1W2YdpmH4ftcOUKsAhtM9/laPuIMva/Hk
+	 abwgNFIDP9r5+6oFwMu/ri4XGikdU8TLW0svo8Z3+k032OMpPTLB4PQEp//pgv0aixnCr
+	 C7+ZUWa8zbcPpBfcKWKuL5Ml/Mhn5bP/efljsHYQQvzvjFoMdxwPUZOnZuKnC0METsBOv
+	 wf0JiDVZ/tGCoPAZqE3y16ojFwqBkaFWTXHpOlOb7SE6ze5CHw48bZHq5/xPF0mRAoiXR
+	 rtBj0SorondrucG163dGIEwXwiMCeOUM5lqjMbz6nypoxyB/EK0udvau5FvMN36PfpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=K44Lq2sX;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MZD0Q+c+;
+	arc=none smtp.remote-ip=91.218.175.126
+Received: from out-126.mta0.migadu.com (out-126.mta0.migadu.com [91.218.175.126])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89197606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89197606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC93606A32A
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC93606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=K44Lq2sX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=H5bq8PQZNKtllSuvKWIdZIKOG66bA1xlqz8n32ywccU=; b=K44Lq2sXUjYXZTCAMs0X+PHMDR
-	PjbcW5GRKP4Xm2NX6Lu1N0PzvfHRDK+wrB6l8lwVHMlqt+FpPsLXsOHPuqw/Tb4CE6fFYlcQGG3KD
-	JNOjgRLGWP7NSl+MLX1TYFPT8oBsC7IeKEQl2ruZBIP7DYm9dMINJ3fFOblwKpQ9alPDIb136s3D9
-	GxGzdUJMioZKTrRQjAZbZbSiXKJVj3jk0+CU9n7tm8wtnwvn58aISIUpghKVwAR/NvHYnodmONZpK
-	EkNTgZam6O8Z4ifwAcTcvxCyDtUhbdhd7Ddt7wHblOBvL3qaUlO3Yg9S8RocSH4llOBkBxEifywGR
-	axd5JOmA==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Marius Dinu <marius@psihoexpert.ro>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
- Shawn Lin <shawn.lin@rock-chips.com>, linux-rockchip@lists.infradead.org,
- netdev@vger.kernel.org, Coia Prant <coiaprant@gmail.com>,
- Eric Dumazet <edumazet@kernel.org>, linux-arm-kernel@lists.infradead.org
-Subject:
- Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
- PM_GENERIC_DOMAINS
-Date: Mon, 28 Dec 2026 02:21:55 +0100
-Message-ID: <y3fgWTV_RhCr4k6GlFqEVQ@sntech.de>
-In-Reply-To: <ay2dMrHm04OVbaD8@GRAPHRT>
-References:
- <20261224112737.1381154-1-shawn.lin@rock-chips.com>
- <5ljOGcDtQRqnzBeiimrIVQ@sntech.de> <ay2dMrHm04OVbaD8@GRAPHRT>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MZD0Q+c+
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=qGY1uRYjuZS3rSAPqFElYT2Y5paX7Y+vzbcB8fCs7oo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798421587; v=1; x=1799026387;
+ b=MZD0Q+c+ckUshpJaRZEwQ1QQ4dPgxIwLw635CocqA5XkDi0g3H11og/B3kHb+UBoZ3ryAgHZ
+ wU/VSykmexmvqn6rFQJ8G+aMvmbsw9aGaY9J39Wk48d1bYbEWzfN3v0YZlh0kfCl5e6XykDBJKd
+ E4nUJZmDPjhpk8iPi/YT2kEg=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id d3c7dd3d229c0910;
+	Mon, 28 Dec 2026 01:33:06 +0000
+X-Mizu-Trace-ID: d3c7dd3d229c0910
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 09:32:42 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Qipeng Ding <goodmandqp@gmail.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	willemb@google.com, horms@kernel.org, shuah@kernel.org,
+	fmancera@suse.de, kuniyu@google.com
+Subject: Re: [PATCH net-next] selftests: net: fib_tests: preserve failures
+ within route count groups
+Message-ID: <azG8OiL4ZLm4ZtL3@fedora>
+References: <20261225073156.968-1-goodmandqp@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,129 +67,139 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225073156.968-1-goodmandqp@gmail.com>
 
-Am Donnerstag, 24. Dezember 2026, 23:31:14 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Marius Dinu:
-> On Thu, 2026-12-24 15.38.19 ++0100, Heiko St=C3=BCbner wrote:
-> > Am Donnerstag, 24. Dezember 2026, 12:27:37 Mitteleurop=C3=A4ische Norma=
-lzeit schrieb Shawn Lin:
-> > > PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
-> > > DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platform=
-s,
-> > > enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
-> > > PM_GENERIC_DOMAINS_OF.
-> > >=20
-> > > RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depen=
-ds on
-> > > HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp inste=
-ad of
-> > > PSCI. All devices with power-domains then fail to attach to a domain =
-and
-> > > fail probe when CONFIG_MODULES=3Dn:
-> > >=20
-> > >   rockchip-rga ff920000.rga: ignoring dependency for device,
-> > >   assuming no driver
-> > >   ...
-> > >   panfrost ffa30000.gpu: ignoring dependency for device,
-> > >   assuming no driver
-> > >=20
-> > > Drop the select from PCS_XPCS_ROCKCHIP instead of pulling genpd in. T=
-he
-> > > driver only uses dev_pm_genpd_rpm_always_on(), which has a stub retur=
-ning
-> > > -EOPNOTSUPP when CONFIG_PM_GENERIC_DOMAINS is disabled, so no Kconfig
-> > > dependency is needed. RK356x still gets PM_GENERIC_DOMAINS from
-> > > ROCKCHIP_PM_DOMAINS, which provides the PD_PIPE domain the XPCS requi=
-res.
-> > >=20
-> > > On RK3288, DWMAC_ROCKCHIP still selects PCS_XPCS_ROCKCHIP and builds =
-the
-> > > glue driver, but it no longer forces genpd on. If the XPCS device is =
-never
-> > > instantiated the driver simply never probes; if it is probed without =
-genpd,
-> > > dev_pm_genpd_rpm_always_on() fails and probe exits cleanly.
-> > >=20
-> > > Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform gl=
-ue driver")
-> > > Reported-by: Marius Dinu <marius@psihoexpert.ro>
-> > > Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPH=
-RT/
-> > > Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-> > >=20
-> > > ---
-> > >=20
-> > > Changes in v2:
-> > > - Only drop the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP inst=
-ead of
-> > >   adding a Kconfig dependency, a conditional select and an xpcs_rk_cr=
-eate()
-> > >   stub.
-> > >=20
-> > >  drivers/net/pcs/Kconfig | 1 -
-> > >  1 file changed, 1 deletion(-)
-> > >=20
-> > > diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
-> > > index 108d47257bee..19ae5af2335a 100644
-> > > --- a/drivers/net/pcs/Kconfig
-> > > +++ b/drivers/net/pcs/Kconfig
-> > > @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
-> > >  	tristate "Rockchip XPCS controller support"
-> > >  	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
-> > >  	select GENERIC_PHY
-> > > -	select PM_GENERIC_DOMAINS if PM
-> > >  	help
-> > >  	  Support for XPCS controller on Rockchip RK356x SoC.
-> >=20
-> > hmm, I'd disagree with the solution I guess.
-> >=20
-> > RK3288 also has power-domains, which I guess are currently broken due
-> > to the HAVE_ARM_SMCCC_DISCOVERY thing there?
-> > (same for rk3188, rk3066, etc)
-> >=20
-> > Disabling PM_GENERIC_DOMAINS is just hacking around the actual issue
-> > that the arm32 power-domains are currently broken I guess?
-> >=20
-> >=20
-> > arm_smccc_1_1_get_conduit() has stubs for when=20
-> > CONFIG_HAVE_ARM_SMCCC_DISCOVERY is not enabled.
-> > So I guess the nicer option would be to just set=20
-> > drivers/pmdomain/rockchip/Kconfig to
-> >=20
-> >     depends on HAVE_ARM_SMCCC_DISCOVERY if ARM64
-> >=20
-> > I guess, as the ARM32 SoCs do not care about the SIP call to
-> > trusted-firmware at all.
-> >=20
-> >=20
-> > Heiko
-> >=20
->=20
-> The rockchip power domains driver does support RK3288, but it's not visib=
-le
-> in menuconfig because of HAVE_ARM_SMCCC_DISCOVERY dependency. I removed t=
-hat,
-> built the kernel with the driver, and everything works, net and video. No
-> errors at all.
-> My system doesn't have SMCCC/PSCI/TEE-OS/BL31.
->=20
-> However, "depends on HAVE_ARM_SMCCC_DISCOVERY if ARM64" does not make it
-> visible. I had to comment it out entirely to see the driver.
+Hi Qipeng,
+On Fri, Dec 25, 2026 at 03:31:56PM +0800, Qipeng Ding wrote:
+> check_rt_num() resets RET to zero each time a count matches. Some
+> callers perform multiple checks before logging a single result. A
+> successful final check can therefore hide an earlier failure and
+> make the entire script exit successfully despite a failure message.
+> 
+> Commit 4841fb8f557d ("selftests: fib_tests: use per-test return value
+> in subtests") separated the global exit code ret from the per-test
+> status RET, but it still resets RET inside check_rt_num().
 
-So managed to find time to look a bit deeper:
+`check_rt_num()` resets `$RET` based on its result. The later `log_test()`
+checks `$RET` and stores the result in `$ret` for the exit value.
 
-I think we can actually get rid of the whole build-dependency now.
-Somewhere during the last 7.4 cycle the - very very fresh -
-commit 6cc03818814a ("firmware: smccc: Provide stubs for HAVE_ARM_SMCCC_DIS=
-COVERY=3Dn")
-was added that provides the stubs I mentioned, so now it does not matter
-if HAVE_ARM_SMCCC_DISCOVERY is enabled or not, hence the whole depends
-can just go away I think.
+So what is the issue with the reset in `check_rt_num()`?
 
+Thanks
+Hangbin
 
-Heiko
-
-
-
+> 
+> Initialize RET before each independently logged group of checks.
+> Do not reset it on a subsequent successful count, so that any earlier
+> failure within the same group is retained. Independent groups still
+> start with a clean per-test status.
+> 
+> The original comparison and logging helpers were run with synthetic
+> integer count fixtures covering all 38 match/mismatch combinations
+> of the eight groups. The fix corrects all 11 mistaken group verdicts.
+> An additional sequence with each of the 14 checks individually
+> failing, plus an all-pass sequence, improves the final status from
+> 9/15 to 15/15 correct. The full networking selftests were not run.
+> 
+> Found during data-driven white-box reconciliation of structured
+> protocol data with open-source code using AI. ChatGPT assisted with
+> source review, the minimal fix, the changelog and the offline tests.
+> 
+> Fixes: d7dbda878920 ("selftests: fib_tests: add fib6 from ra to static test")
+> Fixes: fdd973148a11 ("selftests: net: add ipv6 RA route to ECMP merge test")
+> Fixes: 3e9e84e92c9c ("selftest: net: Add GC test for temporary routes with exceptions.")
+> Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
+> ---
+>  tools/testing/selftests/net/fib_tests.sh | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
+> index 84d7b5c..c4239bb 100755
+> --- a/tools/testing/selftests/net/fib_tests.sh
+> +++ b/tools/testing/selftests/net/fib_tests.sh
+> @@ -772,6 +772,7 @@ reset_dummy_10()
+>  	$IP -6 address add 2001:10::1/64 dev dummy_10
+>  }
+>  
+> +# RET accumulates failures within a group. Callers reset it before each group.
+>  check_rt_num()
+>  {
+>      local expected=$1
+> @@ -780,8 +781,6 @@ check_rt_num()
+>      if [ $num -ne $expected ]; then
+>  	echo "FAIL: Expected $expected routes, got $num"
+>  	RET=1
+> -    else
+> -	RET=0
+>      fi
+>  }
+>  
+> @@ -827,6 +826,7 @@ fib6_gc_test()
+>  	done
+>  	sleep $GC_WAIT_TIME
+>  	$NS_EXEC sysctl -wq net.ipv6.route.flush=1
+> +	RET=0
+>  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
+>  	log_test "$RET" 0 "ipv6 route garbage collection"
+>  
+> @@ -845,6 +845,7 @@ fib6_gc_test()
+>  	done
+>  	# Wait for GC
+>  	sleep $GC_WAIT_TIME
+> +	RET=0
+>  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
+>  	log_test "$RET" 0 "ipv6 route garbage collection (with permanent routes)"
+>  
+> @@ -863,6 +864,7 @@ fib6_gc_test()
+>  	done
+>  	# Wait for GC
+>  	sleep $GC_WAIT_TIME
+> +	RET=0
+>  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
+>  	log_test "$RET" 0 "ipv6 route garbage collection (replace with expires)"
+>  
+> @@ -883,6 +885,7 @@ fib6_gc_test()
+>  
+>  	# Wait for GC
+>  	sleep $GC_WAIT_TIME
+> +	RET=0
+>  	check_rt_num 5 $($IP -6 route list |grep -v expires|grep 2001:20::|wc -l)
+>  	log_test "$RET" 0 "ipv6 route garbage collection (replace with permanent)"
+>  
+> @@ -923,6 +926,7 @@ fib6_gc_test()
+>  		-r 2001:10::$i -t fe80:dead::3 -p ICMP6
+>  	done
+>  
+> +	RET=0
+>  	check_rt_num 5 $($IP -6 route list | grep expires | grep 2001:10:: | wc -l)
+>  
+>  	# Promote to permanent routes by "prepend" (w/o NLM_F_EXCL and NLM_F_REPLACE)
+> @@ -975,6 +979,7 @@ fib6_gc_test()
+>  
+>  	# Wait for GC
+>  	sleep $GC_WAIT_TIME
+> +	RET=0
+>  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
+>  	log_test "$RET" 0 "ipv6 route garbage collection (RA message)"
+>  
+> @@ -1591,6 +1596,7 @@ fib6_ra_to_static()
+>  	$IP -6 address add 2001:12::dead/64 dev veth1 nodad
+>  
+>  	# On-link route won't expire anymore, default route still owned by RA
+> +	RET=0
+>  	check_rt_num 1 $($IP -6 route list |grep expires|wc -l)
+>  
+>  	# Send a second RA message with a prefix from veth2.
+> @@ -1616,6 +1622,7 @@ fib6_ra_to_static()
+>  	$NS_EXEC ra6 -i veth2 -d 2001:10::1 -R 2001:12::/64#1#120
+>  
+>  	# Routes are not merged as RA routes are not elegible for ECMP
+> +	RET=0
+>  	check_rt_num 2 "$($IP -6 route list | grep -c "2001:12::/64 via")"
+>  
+>  	$IP -6 route append 2001:12::/64 via fe80::dead:feeb dev veth1
+> -- 
+> 2.55.0.windows.3
+> 
