@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443334;
-	b=lbTwrDLS7qBtLC5houEio3pEvqs1gIbbXQa67+ofyBHJV57nRx1eIrvD7B96zS2e0OpN
-	 8w8gavL5xYuCF85f0/vPHBGTy7lCH4tAmGwGisMVv6l31t9m7PdVdRISC/a4V2b02EsKy
-	 DPiRxwsCG40eGyHsjulNXHqgDZFs+ekaUvdXOyvtzxJmTM19c0DO9aTY3VaXq9c3MbZKV
-	 o/HdCVH/s73gPSKhk7iqejPsm4zlFsrZsoB4imlFqx1mL4DO9km34N+2foUS9v2zr5HrZ
-	 WN5F1+6juDvEPjDqIeKGcf9mzk2KMWNy5pvJnEDhN+wRmRBMXZqwxy6Mxv7CroS1uAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443334;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OSx58XWbXjX9Ug9quDf43I2Xwm9oRiymcNzGrR1a2f8=;
-	b=aRC6bF3DjOrAHsIgT8QDBZ+QJBUjeiKIdAFhCmTTvAawAGehojKOwyqDk1q5VG35ggG0
-	 3RjnCgOYsh45OcHfAYwjg6KoypSRQXyOC6NUYDkshDdNJZd2J+BQnBcs5kESj+UNl3Mu8
-	 QfZZmkDPAqfgaAXQ9QYrDNkDoYwtsEZG6yJUqX/ODb8xxzizTaJhUXfOtwLzeNfw6VdWJ
-	 gX/aulFYpgu+BD/Z5+cHbRWbd+GIc5gVFu/j4EbVv27AS9QXnudBN5Dv3MCoaJfcBPTr5
-	 FXTHOHDPzjMMRX6/afoBhjmrfbEg9QyoenSDcRB8o9BLyXm6tnB/I4msEhRinT90SUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V+6FskwE;
-	arc=none smtp.remote-ip=91.218.175.53
-Received: from out-53.mta0.migadu.com (out-53.mta0.migadu.com [91.218.175.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798443496;
+	b=fQ9IFPCxN8hyWeTqjYRcBoqgqMEj9HWEiCc0DK2k4IRuUYKByqil9mkf1OkKUp+810jK
+	 R3tSPln8DRDLdzJngFb2uZWMpb9zlm8k2JyZ6yOrvROC45PDQosQAcMRDFiyOCdezoJYx
+	 X6kmkzdhlED3YzNk4tCjB/ZSQlU6FNdwiumtmQCABuJYd+tYnB1YnWGSUQgmfkmd2lmuk
+	 ovSEBgXua/iHe54WT+WwYkeGwE0MUEEGuX8Dw2hiZQ8ZO0Sb6oKrtOMhIt/QzdLW5qKMx
+	 meEnImBk5UaI/8MaFFLtkYNesAgIKfWVHOvWknCk6Vu/fveaeN4l8Uh9f+8KChtvvvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798443496;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zIjcp6T2vRF++oSbAMhj4r5pBgMRr7+o3Z43uwWe8cA=;
+	b=wW+XHSbFZlD/SKvMtpFeMlIzwjXvhd4Lpxcd5JusTESBb8lm5Yr9SRW5qNhgFPM+U57D
+	 nA/qXTKyS+6Caz8D5k+hGRyT0TLHS9m36hXN3HIStpAY/TmhwoGmyBMtUMygFISGQckvX
+	 pc8veF5o67YpY7vUwiDcFe675DvLe9fcrnHuaqe4vxXMFlP2X2lH4LGPkryhV8z49UWTt
+	 SpH1NxDh6YAXs4chjGhOEr8gVHxZCDM0spmJpzUI5Ign/AEdIOJifhkiMUfT2/Q6FOARp
+	 3hUOAtf2slrGJhCUF0PLwt6OR7D4ZN8Doh22l42por2gKzx8q5MZ8URndBZGOqVH2YQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UYmfkHL0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.24
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012024.outbound.protection.outlook.com [40.93.195.24])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 443C8606A682
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 07:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 443C8606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E212E606A31F;
+	Mon, 28 Dec 2026 07:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E212E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V+6FskwE
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=J0WzJz08mQOTZnvya3Gb0bw2FzqBHIm4fJTPNCFbwVI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798443331; v=1; x=1799048131;
- b=V+6FskwELvY9tjiohWmALViJEWRWNQBLKEdifFS3n8scbmmnjP3/MhLfZa+MCCpm6cbHGsV8
- hLMjTy4QeivKKdoj/fxsa8KitpbxcJrXYK/MTKPdPNqIeoKbd/Q28uJyT+La307nMq6PjgXoDhm
- Vzk/jdB6VezEkq4TM5Kvoc00=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 67517ccbccd53ed5;
-	Mon, 28 Dec 2026 07:35:30 +0000
-X-Mizu-Trace-ID: 67517ccbccd53ed5
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <1b71f010-b33c-402a-8e0c-e0518ce52b5a@linux.dev>
-Date: Mon, 28 Dec 2026 15:35:25 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UYmfkHL0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KTI6LXe3I4Woyv0FHpN+cxkxJp+kET9ECVkHFmfZnlHUqqxnpjmkgqw/c/FlFcuQqKyQFAbvevTpeTIszdWIIp+D1v0Iy0kaJ/VT+Ggc8ASK2jEkz9lFVRE2uoKtj5Ue97ernTrBm/b3GWrzAwLc4hkXPwiqOsmpahw1KfbfW70hZZPK3cO+Wx8L5MWKSE09qvUlulV2zyh1l10el1tM2itsrgxVVE8X4JWeg/KBEroxsBkw0vFgngPJexaaRXi3MVc1q2MUmXdMevySC5tzcZIoEhu7rKWQKk2RY7cqwnR/diNGWK+tiDPEy/3vSpD3p2sSW0wdyy9hwX0LtWghsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zIjcp6T2vRF++oSbAMhj4r5pBgMRr7+o3Z43uwWe8cA=;
+ b=NrMhuIsy26APo1dwY8DnFuQBNray/F0DF7rlw84e4+N4c0yuLbvdEFa8z2tpqytriTsmXn4WpXzboC5lsJeKFpi/WHeNKWXWH6A50LnrJr2Zds5CrZ7+2h3NTg1a0LUIMl86NTWkFaJp3/pPjzqGPUqQQpDd8Ez1kc/IgcY8kJueXfC9yaUMAKxV2g9hxJTnuMVfHMpE4fl6dT4VbHfbQnY+N0+LactByrykKGUKAfQ90goLtYYoP7zV+6+AXCm9VeKo1z9LebRcE4Eg6BFDfUILkVDEOn0RCtRoht+ejkvrCk4mV4OfDumQihiznuAzrnH8wrAndJMmidS/aOokrA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zIjcp6T2vRF++oSbAMhj4r5pBgMRr7+o3Z43uwWe8cA=;
+ b=UYmfkHL0O5fwFBV2FQ8Spy3zO8t59VxyGUJrK6JqyyhSP8J8FmUZ2dpTHZReCMcRGr7HSM0WuyAp+7KcxvDj3xZSiWNIht6kmT7wEdnULFpg6I5+tpOg75ID1zg8CbCGgdDn83ZaOs3MaDE4w3K+Ve28WBjaef0VHj48V2v4zuRTjnT49VXjER4OskfJhoDB7woGWeycqedlG0L/YF5FhITyO91bcEEsogYRYSPRed7u5LBrov/RNqw0VA61rpeL90KNyJId9qUt8t6G0PIp10umg100yR+Kfps3F8Ff+oRhufvzdlzz1lyVkYnuh2hz0bkcBjehBflbWo81nX7OBg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DM4PR12MB5962.namprd12.prod.outlook.com (2603:10b6:8:69::7) by
+ LV2PR12MB6016.namprd12.prod.outlook.com (2603:10b6:408:14e::5) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.14; Mon, 28 Dec 2026 07:38:13 +0000
+Received: from DM4PR12MB5962.namprd12.prod.outlook.com
+ ([fe80::4de8:7f1b:dcac:1e46]) by DM4PR12MB5962.namprd12.prod.outlook.com
+ ([fe80::4de8:7f1b:dcac:1e46%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 07:38:12 +0000
+Message-ID: <26587e06-8baf-462c-bc52-a254e284b249@nvidia.com>
+Date: Mon, 28 Dec 2026 09:38:01 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/mlx5: Serialize final devcom component put with
+ lookup
+To: Jaeyeong Lee <lee@jaeyeong.cc>, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+References: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
+Content-Language: en-US
+From: Shay Drori <shayd@nvidia.com>
+In-Reply-To: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL0P290CA0010.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::14) To DM4PR12MB5962.namprd12.prod.outlook.com
+ (2603:10b6:8:69::7)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,146 +101,143 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] tcp: fix race with a child's owner in
- inet_csk_listen_stop()
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
- kuniyu@google.com, davem@davemloft.net, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, lorenzo@google.com,
- aditi.ghag@isovalent.com, martin.lau@kernel.org, bpf@vger.kernel.org
-References: <20261220002537.114902-1-jiayuan.chen@linux.dev>
- <20261226225117.1256451-2-kuba@kernel.org>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261226225117.1256451-2-kuba@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5962:EE_|LV2PR12MB6016:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1104968c-3df4-4c49-3692-08df64b586e2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|261223233116899003|376014|366016|23010399003|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261022105027099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|11063799006|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	EDOEd9lBkipRP/Ki1sWyj/OulrlzNkYdwEdV3swsYoIUAnaXDrzwIhlcvclfFi4Ox0b6UuPZtjOm3IDFWjf6t60/J96pNlqBTBppoa6kh6S/m2Kx+93IEWfm5FiDxaChdCLU6DmV29pVjYi/6X0/CuaK+felNaO/yjWuQ8dRKVo4ji/PW9It4Gf3f6tfX5khSkhLlmRACxlJW5Qzi+Hoih+9xQrUYXPUW0AG9zbsWorVe7mTc4LyNPxyfSh6ATMkobS1Oh6skeTplHli1Qz0ZMzk78W0FDgFhhHR9tkGqtMYfk0YJW5XEr5BfRdzPdzI9MIF4k+DzhYNDGafYs7bfmFiUhNZTQj5+cUYE0vlU3Lpy5r4JoWPppWuToBkBb4PFY99SCbISf+l+aBVGA+cX3Z1Mjb33muoSiPz/CkEuFzq+n1ZOa7m3WwEikMl9tBoNYtdJha0FFgd1UsHYALgq8bW2ay83uy4B1d2RMuflNKS8EDyViL3a8M9FEA5jsVAuv6kIzuGDWWQuXTlZzy+WAG9Xq4PgMyddkCaNUIUShGLm2XqWCDroaropysART7JenbbujrU1bAqQWwoNqGM4nqYVHR0Xn8rL59XPx5LusIheA8xG5NUJrondMtiaTdEAP3YAIxQgS6Ul5NnGzU42tDs7+VpMfQe0NVhVjbfuJk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5962.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(261223233116899003)(376014)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SklwRG9MZlVyRllaVHpsalBQc1RwdFBmbnpDR2l0MHRqNlA5RmdJNnU2bTVp?=
+ =?utf-8?B?TXgvVjdaaWNSbTJjcG5PalFLSXFBamNJV2cvU3EwRlNybEUyMldiTjltZ0wy?=
+ =?utf-8?B?a2dMUC9iUU9lcEtXU1RRUmhiWDNJenFMUFUxbTRsNlY2R3JtRUFjWHo4VU1Q?=
+ =?utf-8?B?eGxDRWRXeEk5S3NsUmErTnFTUWU0SWdrc3hHZ3ZVdFhudU80OVl5Tk1Ld3dm?=
+ =?utf-8?B?c3BRajk0bk4xRjJ0OURMVUEwbFNLM0ZaZjRPS0s3RUJhbmJpUmNyQXJYZ2ZB?=
+ =?utf-8?B?UE5kazdhQzd0ejNvOHVNemNuTUJrVlY4WmFVcWJyK0M5L2grWDF3ZGxXOFYw?=
+ =?utf-8?B?RHJyQlRIZndkRitaWTRRaTNPM1ovSWdJL3dlcjhxa0UxV243VWlHWXF4SDNL?=
+ =?utf-8?B?bWZaeVJOSmhlbThNNUFwMk5ha0NHYU5CMktPRkZuL25ndWh2a25KYVY5Yitz?=
+ =?utf-8?B?c1VyYm1PRmhzcjczM0ZrM0xFckM4b1JLZm93WUlFMHJrcHNIdEEzQ0NtM3lH?=
+ =?utf-8?B?Q3NaVjR5bHFtUmg2bDRJSFV3K09HemttL3l0L1RBaVg5cjl1RlZRRjRrRjMv?=
+ =?utf-8?B?a1FGVjJJWnB5K0pqSUhBWFFLWmZ6dElsMnUvN2pLZkRScE9FWlRvN2Yzc2wy?=
+ =?utf-8?B?WE90RXd4NHpkQnVFUjM0S01nNkd6VkpxdG9Dek9pbGtEaTVXQ1lRNTdnVkRq?=
+ =?utf-8?B?YlA3TjR0Uk4vQU1DZnR1enp2Ukk1VHRTS1N0eklzbFQzODZqL2NacTZVL2VD?=
+ =?utf-8?B?NzFvQVh2Q1BKZm9IVStYYXBzOGxWbEV6S0hqRDlOdjYrNURyM29MeTRqaXlw?=
+ =?utf-8?B?bVdPN0VacFhRcG5CaXg0dmhFNUM2Ryt0eWtlcHkxUEl5dTBrSkdUSW15ZWIz?=
+ =?utf-8?B?SG1WWFRSUFZkdWJxZlNBTUpReWpRS2E0RkpZNjJXZ3Myb21UWnM5N2JsYk42?=
+ =?utf-8?B?NmJHaGFpa2R3RG5lNXlCQm5KbEhXUWQ5ekhOV3hJNjJUVW5kVjRlQTZLQS84?=
+ =?utf-8?B?dllXcXZCY3pDT25yajZ3OW1aSjRHMDRZVzByUysydTR1STFMM2Njek5LdkpX?=
+ =?utf-8?B?WXRNTEgyTW1DaXpIbWtKTmlFWkFESnlZVUpZdGhvUTNmUVpVVjhMak9BM0Vz?=
+ =?utf-8?B?T0Z4OVZsMnVhZTJPbHVvR0JERHNVSTdVMjk5WjQvZXdvVUlGRS9YelR2STVs?=
+ =?utf-8?B?S21KUHRPbXVxSVhGZjhGbHJoOVV6dU51K2E5RHpWSU9oYktFY3FQSnBJNkN3?=
+ =?utf-8?B?aE81aFlUdEZsQzNaNHl3VTJ4ZXkxdDI0Q1lCek9SSE5MUEVQbzdZbUo5Yk90?=
+ =?utf-8?B?WGhnWFFFRHl1bTVzQUVwYW9oVWpzbktFWCtMSVc2WHVEK3NPNFUyanc4Rm5W?=
+ =?utf-8?B?MTJqRVBNOUJBNFdHcjFnbVpQeEczRytMYk9yRHZmekZaVnRSTUdkWDZJRE9E?=
+ =?utf-8?B?cWpOMjZUSHpwNTRkK2NUbUYzbjhZYm5BSzFDQVRGYVJiY0h2WXFKYVkyNUl0?=
+ =?utf-8?B?MzJEYWVtRmNMdVhLMUprRU9NY1AyNHVrR0l5SmtHUTk4ODNyRlpUNHZvNXFT?=
+ =?utf-8?B?WDR3S24ydnNuVmxHTlVGZDlVY3FGbVFYZTRSVnlkSXJaSC9SYWJiWmxnaFdt?=
+ =?utf-8?B?WmRvQnJIMHF6dlIwZFlJOFcwZllWdk5JdmR1VG0xdWlwa3prenlnZXhxR2Jh?=
+ =?utf-8?B?Zy9zRjJSU2dpcXRGVzk5enp0ZHJQRXVYTXRVZGZWdlJuS1E3SFFOb3QzRGxX?=
+ =?utf-8?B?MVl5RGlPeExUL0ZxN0xwMXNmVTUzWC9vMkVEbmNDYlo5aWlpeGpxNnFNQXFa?=
+ =?utf-8?B?dHYrSVdsaStIR1Zuck1iRnhPcjd1S0g1UXRxYUJoRi9HeXdJa0ZMdXdBK0pM?=
+ =?utf-8?B?Q3BKV1oySVFYbGhsdnlNMTdacXczRFpqZnk5anU0VzFyVVIyd0pmL0YxSGtY?=
+ =?utf-8?B?N1dhb1hQb1FZMzI2Q2hzM09jVmpzdmtTdGFhZUNxdkJRajJLOW9vTGRvMGMr?=
+ =?utf-8?B?bEwyaElYd2VzY1lwckZLUHJ6OFZZd1Y0MVZ1YzMvOEFnZW90RWxQR25BZmJj?=
+ =?utf-8?B?YW45Q2VrL0Z2TVRIbU5vZkZlMFp1UFIwbWphcXgzVnBGc2tGR0pZZGxkaU1j?=
+ =?utf-8?B?NW9RRlNaRDN4U3pJaXFKVGxmSlNQUDVkdVZPMTVDd1VXQ3lLcnFXd1Q0VW5H?=
+ =?utf-8?B?UGdZakFOT0ZmelJjVlZhejhmcWNVdnIwelUzdlVINVNUREFMaHdKUTVmSWtG?=
+ =?utf-8?B?VUpTNkpIM3FRMzlmNDE3SmxuSjd5TFFFcUQ3NVp3SktzTzFObGVGcmNtZXhy?=
+ =?utf-8?Q?z9ORKT7quSnx1VmYZT?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1104968c-3df4-4c49-3692-08df64b586e2
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5962.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 07:38:12.5927
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6CHap5rZEEbz5gCoqGhww9KX87WxmsrwrlFeYFKbdsvvnSQ24/CMKhyGzkZLGbEr9Lis3waTtYhiD5BdGFGqHA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB6016
 
 
+On 27/12/2026 9:32, Jaeyeong Lee wrote:
+> External email: Use caution opening links or attachments
+>
+>
+> A devcom component can reach a zero reference count before its release
+> callback takes comp_list_lock and removes it from the global list.
+> Registration can find that component in the meantime and increment its
+> zero reference count. The release callback can subsequently free an
+> object that the new registration is using.
+>
+> Use kref_put_mutex() for both component put sites, including the
+> registration allocation-failure path. The final decrement and list
+> removal are then serialized with lookup and kref_get() under
+> comp_list_lock. The release callback receives the mutex held and
+> continues to release it after unlinking the component.
+>
+> This issue was found with static analysis.
 
-On 12/27/26 6:51 AM, Jakub Kicinski wrote:
-> This is an AI-generated review of your patch. The human sending this
-> email has considered the AI review valid, or at least plausible.
+thanks for the patch.
+AFAIU, using kref_get_unless_zero() in devcom_component_get()
+will have the same affect and is simpler.
+
+Something like:
+
+                           if (handler == comp->handler) {
+   -                               kref_get(&comp->ref);
+   +                               if (!kref_get_unless_zero(&comp->ref))
+   +                                       continue;
+                                   return comp;
+                           }
+
+can you change it?
+
+>
+> Fixes: 88d162b47981 ("net/mlx5: Devcom, Infrastructure changes")
+> Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
 > ---
-> tcp: fix race with a child's owner in inet_csk_listen_stop()
-> 
-> This patch makes inet_csk_listen_stop() take each child's socket lock with
-> lock_sock_nested() before bh_lock_sock(). It now waits for an existing
-> owner instead of destroying the child underneath it. BPF context can't
-> sleep, so tcp_abort() skips inet_csk_listen_stop() when
-> has_current_bpf_ctx() is true. In that case bpf_iter_tcp_seq_show() calls
-> it once the iterator prog has returned.
-> 
->> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
->> index 1404f2132e84c..395fdad0a6216 100644
->> --- a/net/ipv4/inet_connection_sock.c
->> +++ b/net/ipv4/inet_connection_sock.c
-> 
-> [ ... ]
-> 
->> @@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
->>  		struct sock *child = req->sk, *nsk;
->>  		struct request_sock *nreq;
->>  
->> +		sock_hold(child);
->> +		/* The child is in ehash and can have an owner, wait for it */
->> +		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
->>  		local_bh_disable();
->>  		bh_lock_sock(child);
->> -		WARN_ON(sock_owned_by_user(child));
->> -		sock_hold(child);
->>  
->>  		nsk = reuseport_migrate_sock(sk, child, NULL);
->>  		if (nsk) {
->> @@ -1574,6 +1581,7 @@ void inet_csk_listen_stop(struct sock *sk)
->>  		reqsk_put(req);
->>  		bh_unlock_sock(child);
->>  		local_bh_enable();
->> +		release_sock(child);
->>  		sock_put(child);
->>  
->>  		if (!has_current_bpf_ctx())
->> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
->> index f4a0afa862ba9..4375d2d680c9e 100644
->> --- a/net/ipv4/tcp.c
->> +++ b/net/ipv4/tcp.c
->> @@ -5174,7 +5174,9 @@ int tcp_abort(struct sock *sk, int err)
->>  
->>  	if (sk->sk_state == TCP_LISTEN) {
->>  		tcp_set_state(sk, TCP_CLOSE);
->> -		inet_csk_listen_stop(sk);
->> +		/* bpf_iter_tcp_seq_show() does it after the prog */
->> +		if (!has_current_bpf_ctx())
->> +			inet_csk_listen_stop(sk);
->>  		listener = true;
->>  	}
->>  
-> 
-> [Severity: Low]
-> With this guard in place, and with bpf_iter_tcp_seq_show() calling
-> inet_csk_listen_stop() only after the prog has returned, does any caller
-> still reach inet_csk_listen_stop() with a BPF run ctx set?
-> 
-> The remaining callers are inet_csk_listen_start(), __tcp_close(),
-> tcp_disconnect(), tcp_abort() (non-BPF only), bpf_iter_tcp_seq_show()
-> (after bpf_iter_run_prog() has reset the run ctx), mptcp_check_listen_stop()
-> and mptcp_listen(). None of them appear to run with a BPF run ctx set.
-> 
-> If so, this check at the end of the loop in inet_csk_listen_stop() is now
-> always true:
-> 
-> net/ipv4/inet_connection_sock.c:inet_csk_listen_stop() {
->     ...
-> 		if (!has_current_bpf_ctx())
-> 			cond_resched();
->     ...
-> }
-> 
-> It also suggests that BPF context is still supported, while the same loop
-> now calls the sleeping lock_sock_nested() on every child. Should this
-> guard be dropped?
-
-
-Yes, it is dead now. I'll drop it in v2.
-
-> 
-> Two comments further down in tcp_abort() also look stale now that
-> inet_csk_listen_stop() takes the child's owner lock:
-> 
-> net/ipv4/tcp.c:tcp_abort() {
->     ...
-> 	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
-> 	local_bh_disable();
-> 	bh_lock_sock(sk);
-> 
-> 	/* An unaccepted child might have been closed by
-> 	 * inet_csk_listen_stop() while we were not holding its BH lock.
-> 	 */
-> 	if (!listener && sk->sk_state == TCP_CLOSE) {
-> 		ret = -ENOENT;
-> 		goto out;
-> 	}
->     ...
-> }
-> 
-> The re-check came from commit dbd62ad55a4c ("tcp: avoid double destroy in
-> tcp_abort() of an unaccepted child"). It covers inet_csk_listen_stop()
-> closing the child while holding only the child's BH lock.
-> 
-> With lock_sock_nested(child) added, inet_csk_listen_stop() now waits for
-> the owner. That owner is tcp_abort()'s own lock_sock(), or the lock_sock()
-> in bpf_iter_tcp_seq_show() in the BPF case.
-> 
-> If inet_csk_listen_stop() gets the lock first, tcp_abort() already sees
-> TCP_CLOSE at the earlier "Avoid closing the same socket twice" check and
-> returns -ENOENT.
-> 
-> Can the window described by that comment still be hit? The commit message
-> mentions dbd62ad55a4c as the alternative approach. It doesn't say whether
-> this re-check is kept on purpose as a defence.
-> 
-> Should these comments and the re-check be updated or removed?
-
-Right, the re-check can't be hit any more.
-
-
+> LLM assistance was used for the patch and commit message.
+>
+>   drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c | 6 +++---
+>   1 file changed, 3 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
+> index aed9e2a..a70011d 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
+> @@ -146,7 +146,6 @@ mlx5_devcom_comp_release(struct kref *ref)
+>   {
+>          struct mlx5_devcom_comp *comp = container_of(ref, struct mlx5_devcom_comp, ref);
+>
+> -       mutex_lock(&comp_list_lock);
+>          list_del(&comp->comp_list);
+>          mutex_unlock(&comp_list_lock);
+>          lockdep_unregister_key(&comp->lock_key);
+> @@ -189,7 +188,7 @@ devcom_free_comp_dev(struct mlx5_devcom_comp_dev *devcom)
+>
+>          kref_put(&devcom->devc->ref, mlx5_devcom_dev_release);
+>          kfree(devcom);
+> -       kref_put(&comp->ref, mlx5_devcom_comp_release);
+> +       kref_put_mutex(&comp->ref, mlx5_devcom_comp_release, &comp_list_lock);
+>   }
+>
+>   static bool
+> @@ -266,7 +265,8 @@ mlx5_devcom_register_component(struct mlx5_devcom_dev *devc,
+>
+>          devcom = devcom_alloc_comp_dev(devc, comp, data);
+>          if (!devcom)
+> -               kref_put(&comp->ref, mlx5_devcom_comp_release);
+> +               kref_put_mutex(&comp->ref, mlx5_devcom_comp_release,
+> +                              &comp_list_lock);
+>
+>          return devcom;
+>
+>
+>
