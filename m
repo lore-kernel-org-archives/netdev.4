@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798440792;
-	b=Kxgx8oJCa3jFXlfVG9UW52IZ9iGz8q7L3UcVUOYg0tBuXyMrh33n5dp4JeVTXtGr2qx7
-	 WIKOCwYsj1pP7Uvly/JS7JQciUqmSeqqIt2lI7gC3lGrpeZAyksLfICUSN7nRDXc3jaSG
-	 O+HSQVnkt0HUz0Dz3SgAy6Mv3CWghbRoNnJegjby5J5Kw0YbvFwJxIbpVBCYeQOp+o2P0
-	 mjqlPx2+mQ552oua0QUkLrgXWnyF0kTQkZWTU6X91tzQ5RAIijDlzXs/6tyxlGZnKE/51
-	 yRrAPpraMqpD+XJFp6INZcAQMAcic98eTr9KR2LEfEy7lgDjamZvwpQaycU834UF3Vw==
+	t=1798440795;
+	b=vPCdjDcIg5Sb+jGf6kN3SXgGizv+JwF4sJb+0SuOdkkn7iiql37PANxj2q8pnlc9bP++
+	 X2Z+nKtCjtO0HRuQUHhxcYf+FMJ9dnBtmm9AiFEevMpaFqFBZXOIvzLpMc5+MuS62My8S
+	 TFqh934csr2B11mQiQHbf4QsfH5BgBm8dCIAN9AknDFgzelmpvVhFy/M1Gp3knlWNF2bh
+	 i744rbg4YsI8csPlzzLymBRIquI4ze3YIiGCkEMfjYbn9JI5RQa/SUQLVhyH3ntBdOGyb
+	 H/BTXku6KnCaCbad4iPkzxhtB63/mWDmnzhFAUv9mgW5+XMqQpjnxUQWQBumH0YW4TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798440792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798440795;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=OP1zU2RkNT5SCvD+5M0ZqWtQvvK1sdL5eRX6+bKvEZY=;
-	b=eSzPWn2hlESdX2Hj5vh3xk7fyZN0JBPoxnjZPjtHMb9Bd+p5erA8DSnYr4sHY/sIKwUm
-	 mNu32MijnmP9lZ1zXep2MkOZntoXYrqAE4l95E62YxSLgYo2XZY80cRPC+71tA9+u5qi4
-	 uCL8Ae4QAsNPXMkiwXO0Cd6/VwinfXTx5OLXfIVByi7SILYGsxCi6vRMyVt35ahppR8QT
-	 Tk7WdDFGlgk2LRr2bD4zdpnNFX0k3W9tyxuJnUxCTivqywCG3gJvS3rYK8PHawm9BpYlT
-	 XTGTyvmZdtHvJL6a+5Qw3TYOxgUqknuJhRE3yHtA/ePa/49M/eUzpTfkxA1rRGl7DYg==
+	bh=LR1yirpCrX55Q32ILK9IdnPLOzVk8SouvCcfShc+35A=;
+	b=BJ7Je5ib8tan+yF+CDJ2L7EYaEkAz8hR9nw91q3OFbbfhD8QLuWoqNwbn32zk4tBRG/t
+	 PBauBijvUn5Mbunk72R/2QsPniS1qqe7QNDtJqyrljVatDu6+tPM+CHlQ+qTYxd14TruY
+	 k9Sths0EPAQVjIlwdqKnmAYvl54qAZO6bb5zI695d/KtSCnNNG/Ct0JidIMZMeVIgnX80
+	 Lm9PIkkAQWOuC3SUXKLx3hyWe/tpoBVOQf1FvA3X78FTABIt/oqyKCv/fcLeVBIKYKHbU
+	 cSqm5tW9lz9g04kOAvmiEejJ/seHGodDGG5+HeiGMeUuhz1FQPdDK8imSaZc91KV1mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3In8V18;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DCy+jn/b";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E89606A31F;
-	Mon, 28 Dec 2026 06:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A543606A686;
+	Mon, 28 Dec 2026 06:53:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3In8V18
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8661F000DA;
-	Mon, 28 Dec 2026 06:53:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCy+jn/b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161C51F000DA;
+	Mon, 28 Dec 2026 06:53:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798440791;
-	bh=OP1zU2RkNT5SCvD+5M0ZqWtQvvK1sdL5eRX6+bKvEZY=;
+	s=k20260515; t=1798440795;
+	bh=LR1yirpCrX55Q32ILK9IdnPLOzVk8SouvCcfShc+35A=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=N3In8V18zZltwkEnHh+TZzpSEAYOA18UJKjjI5NHikDuVJRqyKIIyccAeZbnIL4M4
-	 b/LX6GDuKhZhZGYXE5Y6LNI1s7FMjgAMzPDp0niCSAqAr9ZgWuLv1NkVtie5fUPB1v
-	 0WlitRXEiAiRKgW/llvXC73ZZctMYdWGV+Qh6sIjS3BV0Mk/1kLjRD0omfxOuKkf24
-	 rUnjY0wpQq8SXCauwfvj5/GofjMEOkXCtw0HhO/BR6XjSX607U5r7s6kx8JK0CTC47
-	 P81bDyJD+JIoaNjEswLye6v6bzlSv8IZGTQEz+IMuvzLr6c1DKg/5NNf59YrNt7OGm
-	 0+1fZ/GNVxMrg==
-Subject: Re: [PATCH net v9 1/4] net: openvswitch: read the datapath features
- once when sending an upcall
+	b=DCy+jn/b3F4DBKtkSBpzUIFxx0pBKTBhmJXK5cOgnyvUWpufbba+N0r78K/5IU/Xn
+	 c4eBNZ/Yg1DamoD93uMbeD9+HzpuaY3Q4rUljSw814HmQs7SpEOE6V5K+FDld/MzY8
+	 uzMcOFgOFpwyVgJYJcuRDq+T1DgJFSKoRfWK+7V9Onfh1jTTfxBJy3jBpKCHwxk0zr
+	 IPrN8Hu0heAEMu1FSsCdiLQtifE2v4NiwOT8AlMBQsj/SQ1aTMn4AM/r+E0p4GF0Sx
+	 5Q3x3j98PB9Du1Msz4hk8Sj/QidtdtDZyr22h5oeahLjXzBeUuPxIZ/d+XvhbvccpN
+	 FJT1Xd6pedLfw==
+Subject: Re: [PATCH net v9 3/4] net: openvswitch: annotate lockless user
+ feature readers
 From: netdev-bot+sashiko@kernel.org
 To: houminxi@gmail.com
 Cc: netdev@vger.kernel.org, aconole@ovn.org, davem@davemloft.net,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, aconole@ovn.org, davem@davemloft.net,
  kuba@kernel.org, linux-kselftest@vger.kernel.org, matttbe@kernel.org,
  pabeni@redhat.com, paulb@nvidia.com, shuah@kernel.org, stable@vger.kernel.org,
  tgraf@suug.ch, willemb@google.com, zoltan.kiss@citrix.com
-Date: Mon, 28 Dec 2026 06:53:10 +0000
-Message-ID: <179844079025.179043.8878103012046089647@kernel.org>
-In-Reply-To: <20261224065246.3615325-2-houminxi@gmail.com>
-References: <20261224065246.3615325-2-houminxi@gmail.com>
+Date: Mon, 28 Dec 2026 06:53:13 +0000
+Message-ID: <179844079360.179043.10856449781100155673@kernel.org>
+In-Reply-To: <20261224065246.3615325-4-houminxi@gmail.com>
+References: <20261224065246.3615325-4-houminxi@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,158 +73,126 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The comment added in queue_userspace_packet()
-  (net/openvswitch/datapath.c, lines 498-502) says "hlen is the number…
+- [Low] The new kernel-doc for `user_features` in `struct datapath`
+  (net/openvswitch/datapath.h) says "Readers holding ovs_mutex use…
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  queue_userspace_packet() in net/openvswitch/datapath.c can still be…
-- [Low] This patch makes queue_userspace_packet() in
-  net/openvswitch/datapath.c read dp->user_features with READ_ONCE()…
+- [Low] This problem wasn't introduced by this patch, but the lockless
+  upcall paths read `dp->user_features` and then `dp->upcall_portids`…
 
 --
 
-net: openvswitch: read the datapath features once when sending an upcall
+net: openvswitch: annotate lockless user feature readers
 
-queue_userspace_packet() read dp->user_features once to choose hlen and again
-in pad_packet() to decide on padding, so a concurrent feature change could
-make pad_packet() extend a nonlinear skb and hit SKB_LINEAR_ASSERT(). This
-commit reads the field once with READ_ONCE() and passes that value to
-pad_packet().
-
-> diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
-> index b2a0b09fd4a56..0454311377fbd 100644
-> --- a/net/openvswitch/datapath.c
-> +++ b/net/openvswitch/datapath.c
+This commit uses READ_ONCE() for three reads of dp->user_features that can
+run without ovs_mutex, in output_userspace(), ovs_dp_process_packet() and
+ovs_vport_get_upcall_portids(). It also documents the locking rule for
+user_features and the meaning of the recirc sharing bit in the struct
+datapath kernel-doc.
 
 [ ... ]
 
-> @@ -494,11 +495,18 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
->  	    (err = skb_csum_hwoffload_help(skb, 0)))
->  		goto out;
+> diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
+> index 67bc2b0be82f8..579a707bc11b2 100644
+> --- a/net/openvswitch/datapath.c
+> +++ b/net/openvswitch/datapath.c
+> @@ -269,7 +269,8 @@ void ovs_dp_process_packet(struct sk_buff *skb, struct sw_flow_key *key)
 >  
-> +	/* Keep the hlen decision and padding test on the same feature value.
-> +	 * hlen is the number of bytes skb_zerocopy() copies into user_skb's
-> +	 * linear area. If the value changes before padding, pad_packet() can
-> +	 * extend a nonlinear skb.
-> +	 */
+>  		if (OVS_CB(skb)->upcall_pid)
+>  			upcall.portid = OVS_CB(skb)->upcall_pid;
+> -		else if (dp->user_features & OVS_DP_F_DISPATCH_UPCALL_PER_CPU)
+> +		else if (READ_ONCE(dp->user_features) &
+> +			 OVS_DP_F_DISPATCH_UPCALL_PER_CPU)
+>  			upcall.portid =
+>  			    ovs_dp_get_upcall_portid(dp, smp_processor_id());
 
 [Severity: Low]
-This isn't a functional problem, but is the description of hlen in this
-queue_userspace_packet() comment accurate for small packets?
+This is a pre-existing issue and was not introduced by this patch, but can
+ovs_dp_process_packet() see OVS_DP_F_DISPATCH_UPCALL_PER_CPU set while
+dp->upcall_portids still reads as NULL?
 
-When the payload fits in the destination tailroom, skb_zerocopy() ignores
-hlen and copies all len bytes into the linear area:
-
-net/core/skbuff.c:skb_zerocopy() {
-	...
-	/* dont bother with small payloads */
-	if (len <= skb_tailroom(to))
-		return skb_copy_bits(from, 0, skb_put(to, len), len);
-	...
-}
-
-For example, with OVS_DP_F_UNALIGNED set and a head_frag skb,
-skb_zerocopy_headlen() can return 0, yet a small packet is still copied in
-full and user_skb stays linear.
-
-Could the comment instead say that hlen sizes the linear area reserved in
-user_skb, and that skb_zerocopy() attaches the remaining data as frags only
-when the packet does not fit?
-
-> +	features = READ_ONCE(dp->user_features);
-> +
-
-[Severity: Low]
-This is a pre-existing issue, but should the other side of this lockless
-access be annotated as well?
-
-At this commit, both writers in net/openvswitch/datapath.c still use plain
-stores under ovs_mutex:
-
-ovs_dp_reset_user_features()
-	dp->user_features = 0;
+On the write side in net/openvswitch/datapath.c, the PID array is published
+first and the flag is stored afterwards:
 
 ovs_dp_change()
-	dp->user_features = user_features;
+  ovs_dp_set_upcall_portids()
+    rcu_assign_pointer(dp->upcall_portids, dp_nlsk_pids);
+  ovs_dp_set_user_features()
+    WRITE_ONCE(dp->user_features, features);
 
-The packet path readers in ovs_dp_process_packet() and in output_userspace()
-in net/openvswitch/actions.c are also still plain loads.
+The store-release in rcu_assign_pointer() does not order the later
+WRITE_ONCE() of the flag.
 
-If an OVS_DP_CMD_SET, or an old-version OVS_DP_CMD_NEW, runs while a packet
-is being processed under RCU only, can KCSAN report these accesses as a data
-race?
+On the read side, only a control dependency links the two loads, and that
+does not order one load against another:
 
-This appears to be resolved later in the series. The commit "net:
-openvswitch: do not record user features when the change fails" moves both
-writers to WRITE_ONCE(), and "net: openvswitch: annotate lockless user
-feature readers" converts the remaining lockless readers to READ_ONCE().
+ovs_dp_process_packet()
+  READ_ONCE(dp->user_features)
+  ovs_dp_get_upcall_portid()
+    rcu_dereference(dp->upcall_portids)
 
->  	/* Older versions of OVS user space enforce alignment of the last
->  	 * Netlink attribute to NLA_ALIGNTO which would require extensive
->  	 * padding logic. Only perform zerocopy if padding is not required.
->  	 */
-> -	if (dp->user_features & OVS_DP_F_UNALIGNED)
-> +	if (features & OVS_DP_F_UNALIGNED)
->  		hlen = min(skb_zerocopy_headlen(skb), cutlen);
->  	else
->  		hlen = skb_len;
-> @@ -598,7 +606,7 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
->  		goto out;
+Suppose OVS_DP_CMD_SET enables per-CPU dispatch and supplies the first
+OVS_DP_ATTR_PER_CPU_PIDS on a live datapath. A weakly ordered CPU handling a
+flow miss could then see the new flag with a NULL upcall_portids.
 
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can the skb_zerocopy() call
-just above this point in queue_userspace_packet() still reach
-skb_over_panic(), without any race on user_features?
+ovs_dp_get_upcall_portid() would return 0, and the upcall would be lost in
+ovs_dp_upcall():
 
-upcall_msg_size() reserves only OVS_CB(skb)->acts_origlen bytes for
-OVS_PACKET_ATTR_ACTIONS, which is the length of the actions as supplied by
-user space. ovs_nla_put_actions() can write more than that, because the zone
-is always emitted when CONFIG_NF_CONNTRACK_ZONES is enabled, even if the
-original ct action had none:
+	if (upcall_info->portid == 0) {
+		err = -ENOTCONN;
+		goto err;
+	}
 
-net/openvswitch/conntrack.c:ovs_ct_action_to_attr() {
-	...
-	if (IS_ENABLED(CONFIG_NF_CONNTRACK_ZONES) &&
-	    nla_put_u16(skb, OVS_CT_ATTR_ZONE, ct_info->zone.id))
-		return -EMSGSIZE;
-	...
-}
+On the flow miss path the skb is then freed. If an older PID array was
+already installed, the stale array could be used instead.
 
-Each empty 4-byte OVS_ACTION_ATTR_CT is therefore dumped as 12 bytes.
+output_userspace() in net/openvswitch/actions.c has the same flag-then-pointer
+sequence for OVS_USERSPACE_ATTR_PID.
 
-If an action list has a userspace action with OVS_USERSPACE_ATTR_ACTIONS
-followed by enough empty ct actions, the dump can use up the tailroom meant
-for the packet data. The dump itself still succeeds, since it is bounded only
-by the total tailroom, and the later nla_reserve() only checks room for a
-zero-length attribute:
+Would it make sense to use smp_store_release() for the flag in
+ovs_dp_set_user_features(), paired with smp_load_acquire() in these two
+per-CPU dispatch readers?
 
-queue_userspace_packet()
-  upcall_msg_size(upcall_info, hlen, OVS_CB(skb)->acts_origlen)
-  ovs_nla_put_actions()
-    ovs_ct_action_to_attr()        <- 8 extra bytes per empty ct action
-  nla_reserve(user_skb, OVS_PACKET_ATTR_PACKET, 0)
-  skb_zerocopy(user_skb, skb, skb_len, hlen)
-    skb_put(to, hlen)              <- hlen larger than the tailroom
-      skb_over_panic()
+>  		else
+> diff --git a/net/openvswitch/datapath.h b/net/openvswitch/datapath.h
+> index 7a7afaeceee5e..beae706212ab3 100644
+> --- a/net/openvswitch/datapath.h
+> +++ b/net/openvswitch/datapath.h
+> @@ -76,7 +76,11 @@ struct dp_nlsk_pids {
+>   * ovs_mutex and RCU.
+>   * @stats_percpu: Per-CPU datapath statistics.
+>   * @net: Reference to net namespace.
+> - * @user_features: Bitmap of enabled %OVS_DP_F_* features.
+> + * @user_features: Bitmap of enabled %OVS_DP_F_* features. Written by
+> + * ovs_dp_set_user_features() under ovs_mutex. Readers holding ovs_mutex use
+> + * ordinary loads; lockless readers use READ_ONCE(). The
 
-As a rough estimate, a 1400-byte packet with about 290 empty ct actions looks
-sufficient, though the exact numbers depend on the config. This comes from
-code inspection and has not been reproduced.
+[Severity: Low]
+This isn't a functional bug, but is the rule for user_features in struct
+datapath worded too broadly?
 
-The actions can be supplied through OVS_PACKET_CMD_EXECUTE or
-OVS_FLOW_CMD_NEW, which need CAP_NET_ADMIN only in the user namespace that
-owns the network namespace. That is the same privilege level the commit
-message describes.
+ovs_vport_get_upcall_portids() in net/openvswitch/vport.c now uses
+READ_ONCE() unconditionally:
 
-Would it make sense to size the reservation from the real dump size, to emit
-the zone only when it was supplied, or to check skb_tailroom(user_skb)
-against hlen before calling skb_zerocopy()?
+	if (READ_ONCE(vport->dp->user_features) & OVS_DP_F_VPORT_PIDS)
 
->  
->  	/* Pad OVS_PACKET_ATTR_PACKET if linear copy was performed */
-> -	pad_packet(dp, user_skb);
-> +	pad_packet(user_skb, features);
+That helper can be called with either ovs_mutex or rcu_read_lock held. One
+path that reaches it with ovs_mutex held is:
+
+ovs_vport_cmd_new()
+  ovs_lock()
+  ovs_vport_cmd_fill_info()
+    ovs_vport_get_upcall_portids()
+
+The READ_ONCE() is correct there and should stay, since the RCU-only callers
+need it. The comment just doesn't cover helpers shared by both kinds of
+caller.
+
+Could it say something like "readers that may run without ovs_mutex use
+READ_ONCE(); readers that always hold ovs_mutex may use ordinary loads"?
+
+> + * %OVS_DP_F_TC_RECIRC_SHARING bit tracks this datapath's tc skb extension
+> + * reference.
 
 [ ... ]
 
