@@ -1,126 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.201
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798445428;
-	b=A1aIcVlPGCJXLztvmDKxM7xvFeqQzMX6F/+m0qHVL7hNyNW2WJaUr+gaTgExsSuriPHe
-	 g/eANbKFPyY2RF/Gm+sltsOw2wI8mk9rMWVe1PIoKzKD7WsvrLMwiYosWHidMC8e/PB9C
-	 p8Bss+aO3JTfTLFgpGbrYNYAfvQc307c5Mibe2ZC84uW5VIHhGhX6gt8MwNa7tkmt8ZQT
-	 hDQSAT7lX2hWt7rldmfQSoKZ1Q/OZg1AO7Ernjz/+VR42AW0glxN19EkkPkt/woG8FLBe
-	 u+kr9Mh5drW+UhH6okwRYBuPhp5S7w9ViT2Ii9IgHstdgpV7kwMcIh9IcTxjx1ilbdw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798445428;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798445480;
+	b=qkFhBcpZyXrwNrzTff+cSqtHaG3oBfv6z0SROVVS793Myr+4qIc3XWCEMblEXUfKIAuz
+	 0XSNcNRwmdul96DFv1UQgEyUJZBrHdigY0cSlC70w+QQ5z996ib9OSRjQhO7yyLZYjLZG
+	 rz1ZxWGunv59QIFxCFrE198zNUn9VcHypzwKyYj69zKfNpy/8QztAQr0d/9LCGMP4RIq7
+	 cRSfcpIMxZR9nwjIPW2cAufVyRikbn+rv0yxjtdqccdJV1txCJv4gtiZQFMJXg3v9nnn4
+	 THNoANKSJqNNPqI+CCgZUrUv2XDu40QyxcPO9VcioCbDkd7ky3jRSlt5D8ZqP3HFShQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798445480;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1AYzk6yVTedLn4bQ+hv5S43pBd07nDJDhvUuLiOH36I=;
-	b=ZwCgCjCGGP7TrnEDQGYIhv1RFkd623U7BZ1fnJpEOptipg9jdA4E72LHorYaxPRBPWOm
-	 /0qmcMnltCxMaHufL2E++eKzjJVRKUNOPygtoKgpfxboGqhT0teCNjoqydUsI870nKUll
-	 xdO6omMQFaTBqiK1HVTnfC4Rio+HYqqgCY4p9FEQ2Vxbiyf+g8kk9VNU1YyQr1+tTmBwP
-	 A53r/oki8fHmuhGpnEuPpXrnBPAlfOnxFmB5r+o37Xmr1F9zccaa3BQ2Az/aWqdivI2iP
-	 T1qa2PXuO4cnrCk5aeap/0AOTRGkT6P2uEvJLn6TZR2h1LTK0cDYKS9SjzjakriB+iQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ww7SRX1so7DC9SKl2XJp/sVqbjJg0AhxeGCx82goGKI=;
+	b=SUTyohHhgREa7zuw/hxzWZuXHdIpQWAe/86nrOOBNmWbGE7aLdfwx6ovqxz3PLYrxxAK
+	 3vqvX7JItMskpedMR4L/erJSVT916iOR11ZQQeaIgCKL9yJm68tzMWGtX7e1tPZxuT5m+
+	 PuYHHBAyvVqVnqJaXN4fjejCO/pkg+9kjWkShbCdxorBahXiXg7yx8oKV/ggHGMMvMjlA
+	 zxvY5amoeqddmzlbiHj9hd5FE5uSRNLtGbhsf1MCIV2fhMSbvaVi7GfBTfP+fmrC6cxd1
+	 PLvhY0xC4pnWXnnQOglb4Xs/dXR9TUjW6LPuXY3JbxuiuTgu3+crivBXATk0Jq4Zo6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r2MiKp8V;
-	arc=none smtp.remote-ip=74.125.227.201
-Received: from mail-pi2-f9.google.com (mail-pi2-f9.google.com [74.125.227.201])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UBfXM/oI";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
+Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCE5606A682
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 08:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCE5606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74816606A683
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 08:11:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74816606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r2MiKp8V
-Received: by mail-pi2-f9.google.com with SMTP id 41be03b00d2f7-ce484bc6f5eso329683a12.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 00:10:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UBfXM/oI
+Received: by mail-yx2-f7.google.com with SMTP id 00721157ae682-8b91f27840cso15317747b3.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 00:11:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798445479; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dr9AvUTFLFCu/bQYIz5rdHTCa9BnXqyrbEsPnmgd1kWBH2/p7OtP94XEaQe/HPlHMf
+         gac3InJKAg0t+4WYsglzcAk6z29AVrLrdCCNl/8+SYT9KOE+bUWTkuGCApZpYkv1bfH3
+         Lnh1NQjv1NwENORxc1Ws6p66quY6a5/k3iwfE2+nlEpEstHxrM9LoXNCAFTKA2LS6dTg
+         1gOm9hEhs2nNpWngitpRxuy8iyO8eoPYiGklVksakEW9v8HIVlNgjJ5lLOd8lD+AAzmF
+         ofOdagjmpJJX8vvaCBLmykwO9g6Hl/vyoAhQR+aKJPeuvlVLyLYUlMzsGg37sSDtCVMz
+         1XZg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ww7SRX1so7DC9SKl2XJp/sVqbjJg0AhxeGCx82goGKI=;
+        fh=8yavorvdkQILl29qUxkLU8MuQKkCkT9/EynAaMSOo0Q=;
+        b=mTvh7jaQlFbH8vKTC6vB8UKu2yDCaUGte+Eeb6WSJez+ymrvNvOKZd8uFcrdg2noDb
+         XDKtTtsGiAKWJ1v2nGVk63Y9A9siLGwb0T3gWwbvfCC/tS9yxXeuUr/qygO86fzPpZba
+         MZJgdd4NST/FKpjEosyTd8jIeOf6JZxvf1wHr9ZF19nqAVVx/KqnApY4eoAWWGm6E04m
+         rCgICM/qQfY4TZQ050Sfm1fKG3ECU14rpwi6dY3Hc2pgatJtU/UoDQSxwSzPU5NyY4Qh
+         1wsXr95IZNa05dbcUmWMMRaquR2ZDuRcn1pZikRbMxm7lKhsCMxSDSH6Hu/KO2juSPHl
+         z1IA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798445427; x=1799050227; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1AYzk6yVTedLn4bQ+hv5S43pBd07nDJDhvUuLiOH36I=;
-        b=r2MiKp8Vs7pqBlPHzbGVA+BjoGKfIFU366VejABtYUG3PTkiZOFHsnRgQUgj3qnhtj
-         T2GMqARl+IrCgVq9nmdIzKWr1wNyOM7tJTGzMq54vv+uRmMy8mYpPPfYPelrlan+w7ST
-         oPNQc8lnq1XsGwebFg9JJVoO+QKu85/TnozTSuDcM+NCnUsaVvdXQcgqd2jwi/S0UpC0
-         4GqZGMSPtxylETJG/PiaqyqKan10dLqN0bF8F3ZAnDWDYk2ONmRCJM6hBkb3qQ83wFzW
-         STtDR/xmHzv/L9sSFYATnkPcAH4eGjQxmj99sOWKCjSBbin2Fwk17/v8UJ1L58yJ6LaC
-         1EhA==
+        d=gmail.com; s=20260707; t=1798445479; x=1799050279; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ww7SRX1so7DC9SKl2XJp/sVqbjJg0AhxeGCx82goGKI=;
+        b=UBfXM/oIu2+6NsbbkvuGO88JkLJalXq467Nv7rWidO6ahH+wcpN8ps4ETbT/jtvPpr
+         v1gtTV1RyejibUgiHkK3Exze1gw2QitgubaPh4QBPPtVnNckdwK9HTooHPhXoIK/qOb2
+         N0RBFq2ygH0wBLAm9Pjq7f/TXJgPAyOpSN/RmC7nkFXvLgWMYVbVxwkgKbnpkD85Q9s/
+         0KDnHfCZFgWY/GPY/3gUh1No4dDYDH9j2qQaj/kF+tqOylILolZ30ij616Xu46RMzvPh
+         2mk6UgfgCWH2zkH8+Ax6QH0MXN/YM3pFjj0LupB2lX+zZ0vKxSetriPwbsyhkHaX0FM4
+         MNEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798445427; x=1799050227;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1AYzk6yVTedLn4bQ+hv5S43pBd07nDJDhvUuLiOH36I=;
-        b=vb1U13ce1iCYDKrLJ4Z9Fbg2PJndyXS7BUmgiNwigR+CUXd713EGUr14u+AIqwYhFj
-         YGrBIILr9fh2vF4wXSbxg3vJRJnZ5nUrlM+9SB+uqcovJshfz0+719Zt5F+8jhnXc/0J
-         JO50p3BCJapret1PfwoGfccCme2fOTAGn9niu6si9kvVKPCKZz/5tHVFSdoxbWjZqTrR
-         UU0/WA1AojDbHRu642jy1x/VM+B+xgfUq3cjJXE0YqfQRf0ZPdP4LAwmw6LHEk6xJE/E
-         P5VyrPYCBUfyIW/ntviN0yvEh0B/Y/IrATlmAVu6iLuD6P8/a2fSVmfr9Psb02IPPFMs
-         7GOA==
-X-Forwarded-Encrypted: i=1; AL+hErF7V6nqudVZt7CRHFIJcyVZZldGhsP9ttbNlD8mPNGP7dDD+cvl/4j2EZ2/H0tEzWzCRZt32A4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7oS7baMPUSJjKf+PezosJHZqBc9+gaOXR2tKrsKNFGJ7cpe6y
-	xQMORdmR1HHSOQIrFlbKbjOljDHPeze8JtSVjrh0p3IyYFzOUBX2CaOk
-X-Gm-Gg: AZFdTZfCIEecolcoAJQ0xzdSKnOdyW4TFuwFOBuQIyRcC0kG/vVira6Gi0oKI71308/
-	uNhuA3Y9a/q2V8lIoM0A4X9xP8QgupmfFEjtYBTLzM6hHpVBLXklS5J06bC9GF15Utf0DeCu9px
-	LqODCs4Knv6bgUZj6TFAHovHeQCYWxxEGN4w3peCaFWZc9aoOqFggIq7msotyMWZUcSRi+xJlb5
-	gHMGcQXaQLBb34XjIbiQcsdfFNYat0gIGQpVqke6fedggeIp17XyUJB2jMX3ixaf8+NaBaaD+9v
-	UXNFCI+KFuXklBF/Gh4V+iDaq4QmLwMdEIDUtwAJ9WxRSl5INIoC47PnoIs3cMAJFeYIpXtT/Pt
-	bd+6xnb1CDrtx9MpDPZHIZJXu72CCRPfI0/tVbgjxRRerjVKVl3BlH1ROSTpazG09GU8Ujjzn9L
-	suJL7b/Bak89ja35hzvRIolVWV28duv/SW7epO/ev5I3jMDaVSqxfl2sDOTQHvfwy79HgrkZ0rS
-	C+uW6tZcw/59lj5v+Ujzfhd43l+Cz13RlmZUA4Q5zakPspKxXKOs5fc/LctEq39VEJbqxVXmI9D
-	M58ERM1cISEF8PwKkNTUnnF8mRozzOw6g6IoJi6JNQVB/eIA8/ngeM/actg=
-X-Received: by 2002:a05:6a00:408e:b0:8e3:b266:c75c with SMTP id d2e1a72fcca58-8f274dbb6cbmr15180092b3a.50.1798445427015;
-        Mon, 28 Dec 2026 00:10:27 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264551sm19529339b3a.30.2026.12.28.00.10.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 00:10:26 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: joshwash@google.com,
-	hramamurthy@google.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	martin.lau@linux.dev,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev
-Cc: jordanrhee@google.com,
-	nktgrg@google.com,
-	maolson@google.com,
-	eddiephillips@google.com,
-	kees@kernel.org,
-	jeroendb@google.com,
-	pkaligineedi@google.com,
-	willemb@google.com,
-	liuhangbin@gmail.com,
-	toke@redhat.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>
-Subject: [PATCH v2 3/3] xdp: do not release the ZC buffer when a frame redirect fails
-Date: Mon, 28 Dec 2026 16:09:26 +0800
-Message-Id: <20261228080926.1415359-4-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
-In-Reply-To: <20261228080926.1415359-1-l1za0.sec@gmail.com>
-References: <20261228080926.1415359-1-l1za0.sec@gmail.com>
+        d=1e100.net; s=20260707; t=1798445479; x=1799050279;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ww7SRX1so7DC9SKl2XJp/sVqbjJg0AhxeGCx82goGKI=;
+        b=Xx6fIqkyNMzzUiqKBr+SFfDWb1KgdprSzHlU/RKCBKRvtew0HgMcfTMVkSCLQ7XpkF
+         dcdT5NbMaMOkCk1pF8YQs+Gxh+Bti+Ov6nXRcGWkDQaZCzayMZCBI8qduIE0WCeEEGRy
+         FPpb6giZWNKuoCNF7Tp4mMf7AkVCLXNxDyq8JYn9gFuHmmJvrqxORYZR6WsdufkhAMwF
+         fqBI1rQTukG4GUFa1olxxKJB1xJvDd/nypcUxuCnwoqaTfNiWYWjI+68igLMpx54/+ZZ
+         xHymyd54fAJtDYCmEo3s3jOht9Pi4rlvr028EdbU4AGBbzMwc1U1dFwDRB4P4hDthog6
+         Tt7g==
+X-Forwarded-Encrypted: i=1; AL+hErEdR4tYlWB+oIwxaX+IhTcJDirbjnkKej5Rq3bOJ5VjbHub7Qcg7FZiWRHgwY4nd9YyGI4f5+k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHScMqTr6tdYteEX6K25lhJc8j3ZVQCCvpQaRUByuQmA0hrfeMF
+	waN86ijwApjePQEaUzLEj9ECHlhzvwoHlfqFCGEof4DNOCacxeCs4n9X2Ub0NV03d8VEdIIjUZm
+	JPuiWDaVFzQp1Pe8+lg8okiqjJIFoUDI=
+X-Gm-Gg: AZFdTZdvKqAQOjENYwyjDC4TlpUzEd6MqSvHYylThuaFJa/3jwO5qSvoHE1KJSP2WdK
+	3uTA7xljh070AsoU0mawmB3qaOy9RgACj7IZrclP4Gm4iymfSCrqT6Z95c0ZGLo2ln/xKE7M/H7
+	ny43KdES91KPuqq33g9FtzjCAmgo1akcVX3KRAtAqH9J9Ribr+hgb96TIj1TSZefJUd5ZqctCQD
+	xoPRCmkk/Wbya7yoHpKlDXWfnfwplFe7mtKyf3AtzYdPd0I6z7u9xh54XOZ8C7Bxo/CEBtOADN7
+	7WfyHIF6JWrvHwDz8yzT7nsDe4k1HYGA6TbOJoh3NIXD7ajiyBb9OtNbDmm4PtCsPUu1wF0l94u
+	bZKX9hhcrO6fCa/hJ/R9DYCe9Piu/Y0KjVZFyeBRTnLhcbXL7h7i3Qaj/qtI=
+X-Received: by 2002:a05:690c:304:b0:8b9:2178:efdb with SMTP id
+ 00721157ae682-8b9217931edmr55165487b3.43.1798445479464; Mon, 28 Dec 2026
+ 00:11:19 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -130,130 +104,219 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261219082030.725312-1-l1za0.sec@gmail.com> <179801484151.179043.13385521005262785384@kernel.org>
+In-Reply-To: <179801484151.179043.13385521005262785384@kernel.org>
+From: Li Zao <l1za0.sec@gmail.com>
+Date: Mon, 28 Dec 2026 16:10:53 +0800
+X-Gm-Features: Aa3M54qqHkH5q2EOk8u_4FGZ9_cJ3zYFIFZY715gjqgW8y5KARilOte4FSYrqUY
+Message-ID: <CAAwbnpfZkcwQh0j+H+45g7V2b3EPTphpDU=_RjwKx+4wwaJ5_Q@mail.gmail.com>
+Subject: Re: [PATCH] gve: free XSK buffer when DQO redirect fails
+To: netdev-bot+sashiko@kernel.org
+Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
+	john.fastabend@gmail.com, sdf@fomichev.me, jordanrhee@google.com, 
+	nktgrg@google.com, kees@kernel.org, eddiephillips@google.com, 
+	maolson@google.com, jeroendb@google.com, willemb@google.com, 
+	pkaligineedi@google.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org, l1zao@zju.edu.cn, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+On Wed, Dec 23, 2026 at 4:34=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 (1) =C2=B7 Medium: 0 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] The fix is incomplete, and its commit message gives a wrong
+>   reason for leaving XDP_TX unchanged.
+>
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but the patch's
+>   premise, "A failed redirect leaves ownership of the XSK buffer with=E2=
+=80=A6
+>
+> --
+>
+> gve: free XSK buffer when DQO redirect fails
+>
+> This patch frees the XSK buffer in gve_xsk_done_dqo() when
+> xdp_do_redirect() fails on a DQO AF_XDP zero-copy queue. The goal is to
+> stop leaking the UMEM frame. The XDP_TX error path is left as it is.
+>
+> > Keep XDP_TX error handling unchanged because it has separate ownership
+> > and conversion failure cleanup.
+>
+> [Severity: High]
+> Is the XDP_TX path really fine here? The conversion failure cleanup in
+> gve_xdp_tx_dqo() only runs when xdp_convert_buff_to_frame() returns NULL:
+>
+> drivers/net/ethernet/google/gve/gve_rx_dqo.c:gve_xdp_tx_dqo() {
+>         xdpf =3D xdp_convert_buff_to_frame(xdp);
+>         if (unlikely(!xdpf)) {
+>                 if (rx->xsk_pool)
+>                         xsk_buff_free(xdp);
+>                 return -ENOSPC;
+>         }
+>         ...
+>         err =3D gve_xdp_xmit_one_dqo(priv, tx, xdpf);
+>         spin_unlock(&tx->dqo_tx.xdp_lock);
+>
+>         return err;
+> }
+>
+> In zero-copy mode the rxq memory model is MEM_TYPE_XSK_BUFF_POOL, so the
+> conversion goes through xdp_convert_zc_to_xdp_frame(). That function:
+>
+>   - allocates a new page with dev_alloc_page()
+>   - copies the packet into it
+>   - sets mem_type to MEM_TYPE_PAGE_ORDER0
+>   - calls xsk_buff_free(xdp) and returns the new xdpf
+>
+> After that, the caller owns the page.
+>
+> gve_xdp_xmit_one_dqo() can then fail without taking ownership of xdpf:
+>
+> drivers/net/ethernet/google/gve/gve_tx_dqo.c:gve_xdp_xmit_one_dqo() {
+>         if (unlikely(!gve_has_tx_slots_available(tx, num_descs)))
+>                 return -EBUSY;
+>
+>         pkt =3D gve_alloc_pending_packet(tx);
+>         if (unlikely(!pkt))
+>                 return -EBUSY;
+>         ...
+> err:
+>         pkt->xdpf =3D NULL;
+>         pkt->num_bufs =3D 0;
+>         gve_free_pending_packet(tx, pkt);
+>         return err;
+> }
+>
+> On that error, gve_xsk_done_dqo() only increments xdp_tx_errors, and
+> gve_rx_xsk_dqo() only calls gve_free_buf_state(). Nothing else keeps the
+> xdpf pointer.
+>
+> Does this leak the page allocated by xdp_convert_zc_to_xdp_frame() on eve=
+ry
+> failed XDP_TX in zero-copy mode? One example is the XDP TX ring being ful=
+l
+> under load.
+>
+> The non-XSK path doesn't have this problem. There the xdpf lives inside
+> the RX buffer, and gve_xdp_done_dqo() calls gve_free_buffer() on error.
+>
+> Could gve_xdp_tx_dqo() call xdp_return_frame(xdpf) when
+> gve_xdp_xmit_one_dqo() fails and rx->xsk_pool is set? The commit message'=
+s
+> statement about XDP_TX would then need updating too.
+>
+> > diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net=
+/ethernet/google/gve/gve_rx_dqo.c
+> > index b4dbfb1ba39b0..349b42d60fc2d 100644
+> > --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> > +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> > @@ -687,8 +687,10 @@ static void gve_xsk_done_dqo(struct gve_priv *priv=
+, struct gve_rx_ring *rx,
+> >                       goto err;
+> >               break;
+> >       case XDP_REDIRECT:
+> > -             if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog)))
+> > +             if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog))) {
+> > +                     xsk_buff_free(xdp);
+>
+> [Severity: High]
+> This is a pre-existing issue and was not introduced by this patch. The
+> commit message says "A failed redirect leaves ownership of the XSK buffer
+> with the driver". Is that true for every redirect target?
+>
+> It is true for XSKMAP redirects and for conversion failure (-EOVERFLOW).
+> For DEVMAP, DEVMAP_HASH and ifindex redirects, xdp_do_redirect() converts
+> the buffer first:
+>
+> net/core/filter.c:xdp_do_redirect() {
+>         ...
+>         return __xdp_do_redirect_frame(ri, dev, xdp_convert_buff_to_frame=
+(xdp),
+>                                        xdp_prog);
+> }
+>
+> For a ZC buffer, this conversion allocates a new page and already calls
+> xsk_buff_free(xdp).
+>
+> __xdp_do_redirect_frame() can still fail after that, with -ENOENT, -EINVA=
+L
+> for a missing ifindex, or -EBADRQC. __xdp_enqueue() can also fail:
+>
+>   - -EOPNOTSUPP when the target lacks NETDEV_XDP_ACT_NDO_XMIT
+>   - -ENETDOWN or -EMSGSIZE from xdp_ok_fwd_dev()
+>
+> The error label only traces and returns:
+>
+> net/core/filter.c:__xdp_do_redirect_frame() {
+>         ...
+> err:
+>         _trace_xdp_redirect_map_err(dev, xdp_prog, fwd, map_type, map_id,=
+ ri->tgt_index, err);
+>         return err;
+> }
+>
+> Can this leak the copied page on each failed non-XSKMAP redirect from a
+> zero-copy queue? The driver never sees xdpf, so it has no way to free it.
+>
+> In that case, the new xsk_buff_free(xdp) here frees an xskb that was
+> already freed. It does no harm only because xp_free() returns early:
+>
+> net/xdp/xsk_buff_pool.c:xp_free() {
+>         if (!list_empty(&xskb->list_node))
+>                 return;
+>         ...
+> }
+>
+> The core redirect error path seems to have been written for drivers whose
+> xdpf lives inside their own RX buffer. It doesn't handle frames that the
+> core allocated during ZC conversion.
+>
+> >                       goto err;
+> > +             }
+> >               break;
+> >       }
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261219082030.725312-1-l1za0.sec%40gmail.com
 
-When a zero-copy buffer is redirected to a devmap, a cpumap or a
-map-less target, xdp_do_redirect() converts it with
-xdp_convert_buff_to_frame(). For MEM_TYPE_XSK_BUFF_POOL this calls
-xdp_convert_zc_to_xdp_frame(), which copies the packet into a new
-PAGE_ORDER0 frame and releases the original XSK buffer before
-__xdp_do_redirect_frame() runs. If the redirect then fails, for example
-with -EOPNOTSUPP, -ENETDOWN, -EMSGSIZE, -EINVAL or -ENOMEM, nothing
-frees the copied page and the driver releases the XSK buffer a second
-time. The copy leaks for every zero-copy driver; a driver that releases
-the buffer later can also return a buffer that has been reallocated in
-the meantime.
+Thanks for the review. Both findings are valid.
 
-Keep xdp_convert_zc_to_xdp_frame() releasing the buffer for its XDP_TX
-users. Add __xdp_convert_zc_to_xdp_frame() with a release argument and
-use it from xdp_do_redirect() to copy a zero-copy buffer without
-releasing the original. Release the XSK buffer only after the copied
-frame has been redirected successfully, and release the copy if the
-redirect fails. This leaves the caller owning its receive buffer on
-error, as for XSKMAP redirects. Other memory types keep using
-xdp_convert_buff_to_frame() and their existing cleanup.
+The XDP_TX path does leak the page returned by
+xdp_convert_zc_to_xdp_frame() when gve_xdp_xmit_one_dqo() fails after a
+successful conversion. v2 now has a separate gve patch that calls
+xdp_return_frame() on that error path for zero-copy queues only.
 
-Fixes: e624d4ed4aa8 ("xdp: Extend xdp_redirect_map with broadcast support")
-Fixes: d53ad5d8b218 ("xdp: Move conversion to xdp_frame out of map functions")
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
- include/net/xdp.h |  2 ++
- net/core/filter.c | 23 +++++++++++++++++++++--
- net/core/xdp.c    | 19 +++++++++++++++++--
- 3 files changed, 40 insertions(+), 4 deletions(-)
+The second issue is a pre-existing issue in the non-XSKMAP frame
+redirect path. v2 adds a separate xdp patch: xdp_do_redirect() copies a
+zero-copy buffer without releasing the XSK buffer, returns the copied
+frame on error, and releases the XSK buffer only after the frame has
+been redirected. A failed redirect therefore leaves the original XSK
+buffer owned by the caller. xdp_convert_zc_to_xdp_frame() keeps its
+existing release semantics for XDP_TX users.
 
-diff --git a/include/net/xdp.h b/include/net/xdp.h
-index 07231adfb..918867d66 100644
---- a/include/net/xdp.h
-+++ b/include/net/xdp.h
-@@ -381,6 +381,8 @@ void xdp_warn(const char *msg, const char *func, const int line);
- 
- struct sk_buff *xdp_build_skb_from_buff(const struct xdp_buff *xdp);
- struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp);
-+struct xdp_frame *__xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp,
-+						bool release);
- struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp);
- struct sk_buff *__xdp_build_skb_from_frame(struct xdp_frame *xdpf,
- 					   struct sk_buff *skb,
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 4e1e1b710..7520eb34e 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -4784,12 +4784,31 @@ int xdp_do_redirect(struct net_device *dev, struct xdp_buff *xdp,
- {
- 	struct bpf_redirect_info *ri = bpf_net_ctx_get_ri();
- 	enum bpf_map_type map_type = ri->map_type;
-+	struct xdp_frame *xdpf;
-+	bool zc;
-+	int err;
- 
- 	if (map_type == BPF_MAP_TYPE_XSKMAP)
- 		return __xdp_do_redirect_xsk(ri, dev, xdp, xdp_prog);
- 
--	return __xdp_do_redirect_frame(ri, dev, xdp_convert_buff_to_frame(xdp),
--				       xdp_prog);
-+	zc = xdp->rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL;
-+	if (unlikely(zc))
-+		xdpf = __xdp_convert_zc_to_xdp_frame(xdp, false);
-+	else
-+		xdpf = xdp_convert_buff_to_frame(xdp);
-+	err = __xdp_do_redirect_frame(ri, dev, xdpf, xdp_prog);
-+	if (unlikely(zc)) {
-+		/*
-+		 * On error, the XSK buffer is still owned and freed by the
-+		 * driver, only its copy has to be released here.
-+		 */
-+		if (!err)
-+			xsk_buff_free(xdp);
-+		else if (xdpf)
-+			xdp_return_frame(xdpf);
-+	}
-+
-+	return err;
- }
- EXPORT_SYMBOL_GPL(xdp_do_redirect);
- 
-diff --git a/net/core/xdp.c b/net/core/xdp.c
-index 1d679e8fd..0466b1d62 100644
---- a/net/core/xdp.c
-+++ b/net/core/xdp.c
-@@ -573,7 +573,8 @@ void xdp_attachment_setup(struct xdp_attachment_info *info,
- }
- EXPORT_SYMBOL_GPL(xdp_attachment_setup);
- 
--struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
-+struct xdp_frame *
-+__xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp, bool release)
- {
- 	unsigned int metasize, totsize;
- 	void *addr, *data_to_copy;
-@@ -607,9 +608,23 @@ struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
- 	xdpf->frame_sz = PAGE_SIZE;
- 	xdpf->mem_type = MEM_TYPE_PAGE_ORDER0;
- 
--	xsk_buff_free(xdp);
-+	if (release)
-+		xsk_buff_free(xdp);
-+
- 	return xdpf;
- }
-+
-+/**
-+ * xdp_convert_zc_to_xdp_frame - copy an XSk buffer into a new &xdp_frame
-+ * @xdp: XSk buffer to copy, freed if the copy succeeds
-+ *
-+ * Return: new %MEM_TYPE_PAGE_ORDER0 frame, or %NULL if the data does not
-+ * fit into a page or the allocation fails.
-+ */
-+struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
-+{
-+	return __xdp_convert_zc_to_xdp_frame(xdp, true);
-+}
- EXPORT_SYMBOL_GPL(xdp_convert_zc_to_xdp_frame);
- 
- /* Used by XDP_WARN macro, to avoid inlining WARN() in fast-path */
--- 
-2.51.0
+The redirect patch's commit message has also been rewritten to drop the
+claim that every failed redirect leaves the XSK buffer with the driver
+and the XDP_TX ownership claim.
 
+v2 is a three-patch series. It was built and exercised with a restricted
+GVE/XSK runtime harness (no GVE PCI function or real AF_XDP socket);
+details are in the cover letter.
+
+pw-bot: cr
