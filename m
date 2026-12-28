@@ -1,89 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492986;
-	b=NL4VBlSlTAmqS0dfjPX92BFFpO5BOTuSDjyyD5tlehTVZ6bH2EYZEBPjqO2JQFqxxXsU
-	 Sbn5hjMyPzGRyPFbRHsAU0k3kopDtP7Bkafq1wl8Wb6lz/lQNzNsHzFHuz6niTd8aec5L
-	 +hR8Ofy6NATkwYJeQc18nHFv5o6ceRjWGXSs2gY38yPNovKzF3bMvhgcckZ2EXvQh8Bh1
-	 0nbuKcxflWl5MiOBZwGMDqJMpWgM82hhpO4xRmZYQJd9aBc/FC+qkY3E5V8C/NrBdQfo1
-	 HLAqSJM9s2jL0hq+qsp2wM81tzwlLbUpHA/XOpYuu4BHZNVkn1AX2KonhpSiO02XdyA==
+	t=1798492998;
+	b=GveAUaytPYfoFuJC96PJmUNS5414EAcpRC8gghQBcdV0vEwaFsgFfJec+3+q9cO60w1r
+	 wB7glJ9WBPWAAybUT0Cd2LqdBsjucZBVItfR7L7e/8kSUvjDJtOVOZ1z1u4Pt/8mVLghw
+	 4gZ8HFwqgMOWWYnK08OoWuiQt5A/J68OB4Ojmp+Ue8x4pw0Y3sQobrivXYFCPfFPprcRH
+	 Dk8ei/i05o46l9DzbU/Mj6IfZFVUHHG+v2ac9d+bAp8xGydboysXpO0hGCifnJPtEkEFE
+	 y6UEKWEc92n5+WnHgbLSz208BmAEzf5WMuY/g0bnnjIJ2+IRpDjgHlXMNN/Sby6Npcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492998;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UE55c0UoR9DmuOOr9EcmHA/kZVuD/fd2vh3J7uuVAGQ=;
-	b=L4vVuIw3s5QB96FpSDgFL09T1ReFlxqFDz3xJ3OkcHErKr8Kdl3MBJv6dwWJSLdTDXTb
-	 9QiyntFIAODBLd5pxMlU/drXmlulZ1AGELGlACLDHBz/Dq5f1Pg21V5kmi8Ok9dzSsDqz
-	 0OoniZc4ah0UJy+x/78op1NgWjvw4P+MGelKw0Uv4tsIvnyt4O2jAPiXu1Irvdt8jKrdT
-	 EmPcty4l8I0icrmKae2KOuOMuOobfj/d8bdSPS2SC/V3MIbKDX9m/T8SFh6CRhw1pW392
-	 IQ4xFxmt4mWG43wNOOAY4KFp5V0lvm1weagQZteFCFOF3IBmD3VjigsiLdrZVLz2iXA==
+	bh=oN4sgoK103dLPfCrZallIusL5HxEDgeO5y/aL4DXHEY=;
+	b=HM7prtui3IxOBwcTkTvxWM45y2C/SzHlLiRkEXnOJ1z9hDkjDhwnIXGW2n7SJZrCsiVk
+	 pKObSVl53Q9eQxfbbl4xY9zbzpF69KAH5Rg8UrjGDE9JpIYwGOW8nB9MqHHt6i8PUZGE4
+	 dBknK10BaTMImpJj+CAqdiRgDLok41bxF5vCbUtn4zA+cKQKK5TKH/Uq9FTNcpYlwvsI/
+	 X9q1G7SX2AWQwIfgTnKeZMnCsJgAIDCtPCdSS/l9gfFkBUnL5cJw7XFR+fFzdCI+1cIYD
+	 9INwGpF14ddCqTaxQRN/UsWV5ZVlnjZhOBUzvWocELcj+EmB0kP+pU5NlyF8JaMVgCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jn6n+fwp;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UHCCUeGH;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBF9606A335
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 21:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBF9606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FDF606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 21:23:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FDF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jn6n+fwp
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f16f23042fso484442f8f.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 13:23:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UHCCUeGH
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so4475037f8f.3
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 13:23:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492984; x=1799097784; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798492997; x=1799097797; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UE55c0UoR9DmuOOr9EcmHA/kZVuD/fd2vh3J7uuVAGQ=;
-        b=Jn6n+fwpNWUGwDv7Uc4owPOl9g5a/KseB9HXSranUVOhgz3GIp/5aiFwlxTka0hv19
-         J4XxcUKsMxIhVzRFAMkkPJdv1xgIclKLHdaB7SS+NtDZ95qOEvkpTzYttL+pLll+LT3P
-         TEmfSXJjrPipCPSBrgnwl/HvrCjo4JSGnvvSRRNKe7mTE7m5Fog96IriHEsBKqw0d9XI
-         eiUqRHEtbf50j94UnUWdfC8I4ekxHlgAQeaA4PoXfLJEfmLR29XCH86qsz1rPXJVmB0Z
-         L2Fefuf6TRqh9noTzO3zx+QmqDaytRDZ8GhPce85qqfMsZFujlCS5xv/2s1h0D12SAfv
-         yXjQ==
+        bh=oN4sgoK103dLPfCrZallIusL5HxEDgeO5y/aL4DXHEY=;
+        b=UHCCUeGHcxrQyLEoD9ncmIkN//uW+guT/Qns1ovsjlXxvTKJMcjlYe5u13MXDCfvw/
+         sqPP4S2OEavl7P72ca03CqNKajWCRsHsxsi1X7XKSOabCJKmAG8JVKdVoQYfeJaQ6DDw
+         83VIdKqY2avXOiprjP6SvjNV2wkI05wQJS5LrDzYUCMybe0edQ3A/4dhlBfgxsceqI82
+         7T5kNx/so/TcJ3wNxUVphgxXjXA5HPi+sOw0IH4F85Nh/rOQF7vpU9H9bePxfQT52AzC
+         dVUz7oCXEnLQgfy0TvDPRSGV9hGcahDzF+e0kiDC243J0M4ta/HZYfeY8VcgEIEJyWod
+         gXkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492984; x=1799097784;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UE55c0UoR9DmuOOr9EcmHA/kZVuD/fd2vh3J7uuVAGQ=;
-        b=zMgpPyLa/a2nyR1QNUCE34ZS5DkBDMUSvGa758Lua3No5NgjYRHq9Ahm/oghJVh/fx
-         G5sUy2dZBX4/1l2MZkMdC2Wva3axaJsBbbhMBvFG5hH5qFNkQjVE940Y8vwp4BeNGn4J
-         dOnT0zu9J0u5mqSao8VIuU03Xc75TbgoOSvc4EBFmPdY/T2iqzcW5gYPj+Xzv4h38UeD
-         v/rmhkSTIZ+1Bv7GDOacFgGgl7vL+s8Y6b6FxBpfDFmTm7NtaKfZH4eLazjfnnPCryCL
-         JsO+B1TBu4jIyVEzEZ6OwTIkp2Fg5I1j8oLNnARL7+6CGTNbSXZilblMCbVhEQAxLsGw
-         1qyg==
-X-Forwarded-Encrypted: i=1; AL+hErF1lL+S6iFWlSzoWo5AtEfetXaz6rIMDv2UB+cPNLOfGwZIrlMdACP0kKZREzMYTJPfiN/tm6c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcpjxB+1yOPxlOIu5+lA9llmOxBzmESm62/HnMjlJB9Snf7htC
-	Q5wbX4JwadbRvU56JoQrGfv3VUwvlXAqL3aqs6GZD8RENukuHlQ8FEUf
-X-Gm-Gg: AZFdTZclGIe8+CzNiccrTspNLxL6wSAXLxESObyUqhj1t1lna+cGBsnPS2/6QUsaSXm
-	kq2VAeFUOF7WDttA6a0Pc3N+/FE2aiW9N3+BHZV0pOl3s+yo4jk/BvzxwAuKrUJui/AfKpT9NZM
-	pJpYSwto6QDGbOaaPJfqcYSXwyNYOgnJq1lAd9e7wvZuzf8AqHnyRwdzsue6eBRcJi/cG3ZNMAy
-	PPKr4Xl4LGpJ7NnyLo+uYrw1uwjKDaeuS6HaVrishEj5lVoy0GG0BV7snLwXFkjinwk3FjzLkWr
-	+2Je7rp+1JJUVOpJdJ7zrTzyG3+lOuop0q3dJdc8cGLQgfD28+rMOQc1s6sjAP0FqJ1FsX3N4Dy
-	RdjeYQTDb06Wn46TP+IYz66mE9X4LcNa3pHaGF06Z9gF/Klx3V4X6qDQGIww/EC9I0Hny2aqiaQ
-	tB6mXmweeTeOkYbcLfXL3OnNEf8JX9Gv5PjWwoIRf6ponu1KqAz7Ddmi7E9LUgK+ax4eTeLyxbO
-	mkNPC5Yu8oOk8/oKsOtnv3yWj/KD3EzXxYvojXNwYfx05KL0/2jcVQ0pkOtFceXFOhb11GYz8aT
-	IiIbo/4Ktl6eudhf+EGdXylkSJ/SngUGTEmHyXhOf53t8FahBWbp8sosCQwbe7TO/ApJ+0LhBwr
-	w2P2UUfY=
-X-Received: by 2002:a05:6000:652:b0:4ef:f2ca:97a0 with SMTP id ffacd0b85a97d-4f00e1d50f6mr30579621f8f.41.1798492983969;
-        Mon, 28 Dec 2026 13:23:03 -0800 (PST)
-Received: from [192.168.18.21] ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm38856755f8f.52.2026.12.28.13.23.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 13:23:02 -0800 (PST)
-Message-ID: <433a123c-5a60-4dbd-af2f-112eb67a1ff2@gmail.com>
-Date: Tue, 29 Dec 2026 00:22:59 +0300
+        d=1e100.net; s=20260707; t=1798492997; x=1799097797;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oN4sgoK103dLPfCrZallIusL5HxEDgeO5y/aL4DXHEY=;
+        b=ycu6hXYuEC7lgAvpPqjpcLuZiCy20z/4pOR2fVB4S6yTsQCSENeaxBBzfnIe5wd55a
+         64XYggiE7z/eG4UaiIZh33p9ep80nJcPckf0jIKmqq+rrd4CwOk3OY2iBJkbNkQ2UAaU
+         uqEwUElJDwU8pcqsTX9LSgFGLtnVzRjjhr5t7mpaqlHWnVDWRGGnuYcUZYY8x0e9Ravi
+         lwV9OAqTIUwdNoAxDdQui8i6m704yNTwoXfsU5CLBHzhUEwGIyoLS/gamswUAxigXxmW
+         8KEVcX0ejQZScKsiLbKopwnMBo+1ejvojXAGjffPh/DREZvQEzC99ExkfA98QIf1N4hp
+         pHUw==
+X-Forwarded-Encrypted: i=1; AL+hErFZYIj09mmDHYVqO/gXNUaTtCx2fft5/IlmGrcBBpU3WQA4tl3WKQkjkTDf1J9g0b64H7GCeVU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkvYykk4997s0C+ZTuzNJhlqAblRBcEbKl1CqLnn/xK8oXENgI
+	MIolMrnL98vZVV7dTjzx7QutO24+QkaCb9ZGyq8NMEs1rFF7iQRvgccq
+X-Gm-Gg: AZFdTZdVXGNKPiWUhref38SY4G8uBseZbxBGENsI6XT9eGuDlveoGdqhRLVGXOUZg1S
+	gBwInp9gld/C+qVPlSApGhl6j9iMxJm7NzrEQ/opBb0Ng1XvWACD0/gzoV/nMfI6p/BfyEkHcL3
+	lQQLTBN+hODzdakJ1yGar516JTc7HF9mDIXFw4Qz06VjLgZjugqAIfyuyTrjIt33JfpxnuxbwhJ
+	GVJprSgHXIpiZrT5FU0E6NR7sES2pImIj+kyv4sL6dwc2Kf56Jaw0MjxKyN9v9Mw1fi/HVkmD4y
+	ys7By8+umz02J4WyQz1jxgqWbAragGbdjHS69ZvurMsyvao596AnZWab2a8t0xPgkbBN1dK7XrO
+	nsZWaVS5awt1b5XjpsUaDRJ1xHUG1aoQ+3m++Nr7z36Gra/Apbm1XOCZYh/Y4j3bLOtpTDl2WOG
+	eVwtpvf7BXgXxu13pYQBQGAOWaGQyBDLdo73ZJbpQ4jFFB1TgvyehR8vPhkckuZf1gmQis9XT2x
+	Xq8RnOCWmqfE5/7Zin3GSGB1FZyxN8UHHfCMpddpCbsRIHUXUnOMLr/rSl3IBQUYJeoA1BKCoKi
+	0a9iUOrOWT7435ftLQIGwocPrt4kJ0cK8dV+5+cUYyx/9u/y/A==
+X-Received: by 2002:a05:6000:290c:b0:4eb:67e3:f272 with SMTP id ffacd0b85a97d-4f00dc0458amr31017035f8f.36.1798492996746;
+        Mon, 28 Dec 2026 13:23:16 -0800 (PST)
+Received: from metepc ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm36599462f8f.11.2026.12.28.13.23.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 13:23:16 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org
+Subject: [PATCH net] net/sched: cls_route: store fastmap entries under the full id
+Date: Mon, 28 Dec 2026 23:26:07 +0300
+Message-ID: <20261228212134.413346-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,75 +101,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] virtio_net: fix XDP frame_sz in small buffer mode
-To: Mohsin Bashir <mohsin.bashr@gmail.com>,
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
- Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
- virtualization@lists.linux.dev, bpf@vger.kernel.org
-References: <20261228141159.295215-1-omermetekaya0@gmail.com>
- <f31b0f37-46b9-496d-8c39-a825172dd28e@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
-In-Reply-To: <f31b0f37-46b9-496d-8c39-a825172dd28e@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+route4_classify() clears the lower half of id before it searches the
+table for wildcard destinations, and stores the result in the fastmap
+under this masked id. A later packet whose realm equals the masked id
+hits that entry and gets the wrong class. Packets that match a wildcard
+filter never hit the cache, because their lookup uses the full id.
 
+Use the original dst->tclassid as the key.
 
-On 12/28/26 23:14, Mohsin Bashir wrote:
-> 
-> 
-> On 12/28/26 6:08 AM, Ömer Mete Kaya wrote:
->> receive_small_xdp() passes the full buffer length as frame_sz, but
->> data_hard_start is VIRTNET_RX_PAD + hdr_len bytes into that buffer. The
->> frame is reported larger than it is, so bpf_xdp_adjust_tail() can grow
->> the packet into the skb_shared_info area and build_skb() then panics in
->> skb_over_panic().
->>
->> Subtract the offset from frame_sz.
->>
->> Found by Sashiko. Reproduced in QEMU with a program
->> that grows the tail: the guest panics without this patch and passes
->> traffic with it.
->>
->> Fixes: 9ce6146ec7b5 ("virtio_net: Add XDP frame size in two code paths")
->> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
->> ---
->>   drivers/net/virtio_net.c | 3 ++-
->>   1 file changed, 2 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
->> index 5eef2c315963..2b58b7e4f059 100644
->> --- a/drivers/net/virtio_net.c
->> +++ b/drivers/net/virtio_net.c
->> @@ -1915,7 +1915,8 @@ static struct sk_buff *receive_small_xdp(struct
->> net_device *dev,
->>           page = xdp_page;
->>       }
->>   -    xdp_init_buff(&xdp, buflen, &rq->xdp_rxq);
->> +    xdp_init_buff(&xdp, buflen - VIRTNET_RX_PAD - vi->hdr_len,
->> +              &rq->xdp_rxq);
->>       xdp_prepare_buff(&xdp, buf + VIRTNET_RX_PAD + vi->hdr_len,
->>                xdp_headroom, len, true);
->>   
-> The bug looks real and the change should fix the issue.
-> 
-> I was wondering if instead of subtracting the offset from buflen, can we
-> update hard_start in xdp_prepare_buff() just like we are doing in the
-> merge path virtnet_build_xdp_buff_mrg()?
-> Basically, xdp_prepare_buff(&xdp, buf, header_offset + vi->hdr_len, ...)
+Found by Sashiko. Reproduced in QEMU: packets to one destination are
+classified to 1:1, then to 1:3 after another realm was seen.
+With this patch they stay in 1:1.
 
-Makes sense, thanks for suggestion.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+ net/sched/cls_route.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Cheers,
-Mete
+diff --git a/net/sched/cls_route.c b/net/sched/cls_route.c
+index 6f8b4a98bb..b1279a5980 100644
+--- a/net/sched/cls_route.c
++++ b/net/sched/cls_route.c
+@@ -125,7 +125,7 @@ static inline int route4_hash_wild(void)
+ 		}						\
+ 		return r;					\
+ 	} else if (!dont_cache)					\
+-		route4_set_fastmap(head, id, iif, f);		\
++		route4_set_fastmap(head, dst->tclassid, iif, f); \
+ 	return 0;						\
+ }
+ 
+@@ -194,7 +194,7 @@ TC_INDIRECT_SCOPE int route4_classify(struct sk_buff *skb,
+ 	}
+ 
+ 	if (!dont_cache)
+-		route4_set_fastmap(head, id, iif, ROUTE4_FAILURE);
++		route4_set_fastmap(head, dst->tclassid, iif, ROUTE4_FAILURE);
+ failure:
+ 	return -1;
+ }
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.43.0
 
