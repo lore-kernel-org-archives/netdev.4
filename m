@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462346;
-	b=mGTjy98Eq3YDUP/p2JUAZ5pQ+bmWmOieJJosOIc3GTyHY7p0+mL68+pRVLLcpLr2viD8
-	 0yMDegoQoLjSW8m1AxhwnMyABOOsMBXUVYcitztlqb3X8Owz2iJZKN2LzY7+bveMI8gtW
-	 40bo1hNJfXiDOA+fX6eZ4aVDrvlenBV5NgIR9ygvSx8me2rx3j1r62H+CQQzgPHfkPIO7
-	 MCS7Q80wjfwFRTD+1T9QgF1ryMg4/0Iw6sEyl6mdMF/s41a2CbrKR+bOBUXjxyh4hR1lI
-	 usLf+6HWCxD0Inmbx2qtjh3JICt1ZVSvbsvbRoMBJjNiuqbw+bQeGbgrq/T1UXHHMgQ==
+	t=1798462560;
+	b=M2pUQD/F/q9mliqvXZ6FcJWChNvi7V1rrqO/DtJPsNupEUGd363t6OphYa743+d2e73V
+	 i5EInr9BtIK60R9JZAxzsbmv3bTPEyqi5YkV4bjfZa1ah59LMRHSn+xof+m2YzBURNRuF
+	 KaDHuqp9OP/L3Ije5HhpAIl/CMFZpue5H85v+PVMTnM4WPD9aLVUVwZ6HyvoLSLKklxkJ
+	 A9+tDKmW9eK0nOt5YwXtHV6tarifnYaDtkKYnxyMwLp3x97QZdcBM7K/WAzJ13UjoF4XN
+	 MV43X0F/475oYO9plcZD0YzcRIMxfJOsip2QtTdBJTQNeK85MqOm5wltRESBbvDxhmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462346;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462560;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZLnpd855tOTrWKZPmwCzEsxe2REerXM0pCbg7oZJeI8=;
-	b=zzGxKGf0tLwR92EJ50gmAfe4abUEt2UWMhCtGGfUO4OPkOBjuut9gZNlypKF4Gz+G4y9
-	 MbdKUrh+cXmS6XBu9sctyxMNlhpG1kwuqtzkyF1IOPmHhwTE2vTYKktoavUHUEPB7myZ4
-	 GvYWduPBXAM3BzFItsXgTteBB3Mtrb+aNV1hPLhukTkkmE9gnHdUq3+cBdCIxPEIIqafL
-	 zAT3S6l03RDDh1kYpdZVQvZI071sIBEgEs+S3wq1fo1S7WctbROd2DxS/Cv6ivfgoYo2V
-	 2CQ2Jy6nXl6NGS3ydSoj5zLBJ6z1FSQW8+KWGGX3DIrhFH1oV+v0smFyl8tUb2LpYWg==
+	bh=T/Mesl8BzlGIh1zMQRiOQnPbEKORzUnlW89PCqLil3A=;
+	b=bcI6kq2FiFEvf3Ng6q22m42UcQWpOr96o3OO2Ve+T5xPkoIrZA+zoyNUMMO5vaf9YWim
+	 H/tO/mrcuARRAn/Bx5g5m6iY/e/RFy/WJssbNii3UsAfDJtkUe8aF2mHsB4fHPbSveTNe
+	 mqx0J9bFGhAnOwFU6k32fRUtP0AssTqIauCjMptuuc8eWQH2I7XqYLQKQcuP6GtsX01Dq
+	 nl1erSsox3WJYI06Vt/iI0uMD1/vTF3REaY8hkPkHzTaHf8nUEEVwharywuf+ytM3V6ug
+	 naZX3a09cMNtwASQ/0YDxfpYTzLrCAncR1WIxgxRcGXZl2X5D05ElyOhXdXpFNOI0Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pObjJ39O;
-	arc=none smtp.remote-ip=95.215.58.15
-Received: from out-15.mta1.migadu.com (out-15.mta1.migadu.com [95.215.58.15])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=STyQCN1d;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A86606A6A4
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A86606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C86606A693
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:55:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C86606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pObjJ39O
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=97FQqc6BqWLBjW5lequhQEL6pxHd7N2POjHKqRtPIso=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462343; v=1; x=1799067143;
- b=pObjJ39Oj1FgfrDsvS9706Oaim2UtBxxzO4YOIvy6rHgF7D1oAf6Idc1dHR3U9ERQ5GrkBdn
- oE0Eyu0I3yqajrOR9PowOLde4yfaSl4VLdYGhGg1qHzrn979Gy0BGtNcbO1/Nr6fBCMfdDCdKB0
- +exmrJY87sOzPiX9IE/1dLOQ=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b43cfed080bc0b97;
-	Mon, 28 Dec 2026 12:52:23 +0000
-X-Mizu-Trace-ID: b43cfed080bc0b97
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
-Date: Mon, 28 Dec 2026 20:52:16 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=STyQCN1d
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so3469859b3a.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 04:55:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798462559; x=1799067359; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T/Mesl8BzlGIh1zMQRiOQnPbEKORzUnlW89PCqLil3A=;
+        b=STyQCN1dYW1qYLz3q5VLiNcyPpely0zeVyP+pSbFtgAq7Ts/gZhrtGigwvBnAvnPJ4
+         T4R9VRrngrlpTS0laztjsFsgncCs6tzSv/jHa+T7RQ5IH0qNscaFAYyrYQtNrMU9V3yF
+         1cHwFh7aqiUyOPzMmFF1gHKMnlflYHVjxUwfYY2MitU5UlZRsyijn+a+5x1g4dIdpgsh
+         rrplx2cO/b5HLpzTvdoQvMFfheM62x6VZHFdpV1/TFFRI6KzVx/qyVeTcPLwduRstM/s
+         lnyBwzLQRrGFtAI1wUseW0Q6ltyTnfOey/T9Ksc6lopKvauEcdn7/TGNN9SkiGiiNz3j
+         ucOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798462559; x=1799067359;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T/Mesl8BzlGIh1zMQRiOQnPbEKORzUnlW89PCqLil3A=;
+        b=nfxeKMuqg6gh/oSs201E7CP1V2LsHLHdTjfZHHL6rGZz5zvw4K33LoElwsBuWAu4P0
+         BL629sDuRqCPtVQj37vqvb/0hSDvYvEXfKeRLboLrTpe/NcQZhfi3ssJkWm7+1k/8o5J
+         Awn8oJRQykCtGNmfL4jry18d3yVaxrmkzoxwu/KtHbm7qpfBoqaiK3VH/mYp4sSSox24
+         gpFRo1wwYqMQNmfpCc1ezJvH8A62Omito/9vcD/9v/duIyt3Y0/czHuRSe42/EArqQwI
+         jPQDxK9vW0oObbhwTA8cAhCKTArXz5S+GaNf4IT83qqP+bN7c/L4xoTvY3VimZTAsM3b
+         SalQ==
+X-Forwarded-Encrypted: i=1; AL+hErG9jopQHA8Qsay9RvdhOnRfDtAoM/7z+ukdYyGFw1zQh2YVuXeWmPO7RtKKstHku2lFUwVWN/Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhW8iW9eVILoLZnzjHBd+5rpUgIq+eoI1WejqmgzlWNqGt8Z2s
+	/YG78GYkcnTS5noFoKvhG5n8xho3Y+eWs2njdaFtLOHF0fxzuR78d5f78UvRnw==
+X-Gm-Gg: AZFdTZeoEmAMMq7ON9vMoirDiI54sGZcx9LtRtBYKIrZbN2mJBzzJViOuf4UW0olDXY
+	FeUiMZywc4EXcs/VnDBQlz4KYL9sVJldhDOflPKywYZILGeDdF0DiZ+4+B5wpj/Du9YQoG9TBow
+	7N+q7VsvousWuyXAa3b2uMpS//lTPsHAiewlu/Co9cYheYFMi8VI5x7BHsrdJob2Iq0ZXT4JLk8
+	IrAQSpxM1n0msnqkkkrNr4r6Lhm/ExE6ZZKnUfZi81eLQnyhTOACvuLbjHO4rLNbxe0z3PeKYnA
+	oYacXFWHGb3/DOwgAWLl2J4/hMyDqlxSnwwKOV2Y9CCwtRWmyVtnVhSRQKuzofq7WNiKT1UK4sj
+	541ShLsMw1c+PzNzzlbaXyak90ZfPL1QvSrB9eJIN/o2paD0L646t8OVg7CIX6kZSKdkZCZVi6X
+	K+gfIdJCJE6pk1Gl3IRLhxH00fXnlQ8G0ld7y8HY0U85dccu7SIZdwSw9Xxca/4IkUsl5YuzCkG
+	1PDeZ7U6sKUn/EMlnIQRiAeaEtHSaFQwgxU8znJtiHlGd8IsbnQNgrTKGFr5pCTcRkkEw9hteJA
+	6tq4HtweYegpErdizwPXq3M5t2JnON4Q4hEnDWi7rZZ/Aa0sZsa+eA8HEBH3hZ3d1w==
+X-Received: by 2002:a05:6a00:408e:b0:8f2:3ad8:43d8 with SMTP id d2e1a72fcca58-8f274e269f4mr15398383b3a.41.1798462558910;
+        Mon, 28 Dec 2026 04:55:58 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cf3csm20353028b3a.39.2026.12.28.04.55.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 04:55:58 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net/sched: act_ife: update the network header when encoding at ingress
+Date: Mon, 28 Dec 2026 21:55:39 +0900
+Message-ID: <20261228125539.1483-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,112 +102,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
- since d59fc95be9d0
-To: James Sawyer <jamessawyer@outlook.com>, Eric Dumazet <edumazet@kernel.org>
-Cc: Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
- <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+tcf_ife_encode() puts an outer Ethernet header and the IFE header in front
+of the packet. At ingress, skb->data points to the IFE header afterwards,
+but skb->protocol and the network header are still those of the original
+packet. An IPv4 packet is then passed to ip_rcv() with an ip_hdr() that is
+24 bytes or more behind skb->data.
 
+pskb_may_pull() counts from skb->data, so the IP code can access more than
+it has checked. With a nonlinear skb, ip_rcv_core() reads the end of the IP
+header from struct skb_shared_info, and ip_options_compile() writes the
+address for a record route option there. The user can choose the address,
+and this makes it frag_list:
 
-On 12/26/26 6:47 PM, James Sawyer wrote:
-> Hi Eric,
-> 
-> Since v6.16, a loopback TCP receiver that uses small reads is much
-> slower with the default tcp_rmem. I bisected it to
-> 
->   d59fc95be9d0 ("tcp: remove zero TCP TS samples for autotuning")
-> 
-> This is that commit against its parent ea33537d8292, with the same
-> config, in a KVM guest on a Xeon E5-2698 v3. One sender does 1 MB
-> writes, one receiver does fixed-size reads, each pinned to its own CPU.
-> Median Gbit/s of 20 runs over two boots, and median final sk_rcvbuf:
-> 
->   read size                    parent         d59fc95be9d0
->   4K                           30.9  1365K    19.3   331K
->   16K                          39.0  4015K    25.8   419K
->   64K                          38.9  7411K    34.1   582K
->   4K, tcp_rmem[1] = 1 MB       30.9  1260K    30.7  1061K
->   4K, tcp_timestamps = 0       17.4   329K    21.8   395K
-> 
-> On the slow kernel the 4K reader is only 74% busy and sleeps about 1.2
-> times per MB. On the parent it is 100% busy and almost never sleeps.
-> 
-> Mainline is still affected. In an arm64 guest, 4K reads, 10 runs each:
-> 
->   ea33537d8292                                   116.8 Gbit/s
->   d59fc95be9d0                                    70.5
->   a79543c10b20 (mainline, 24 Dec)                 75.2
->   a79543c10b20, zero TS delta counted as 1 ms    121.5
-> 
-> What I think happens: before the commit, a zero timestamp delta gave a
-> 1 ms RTT sample, so tcp_rcv_space_adjust() looked at about 1 ms worth of
-> copied data. Now it uses the window based estimate, about 3 us here.
-> In a trace of 12000 decisions on mainline, copied - inq never exceeded
-> rcvq_space.space, so sk_rcvbuf stayed at 128K. The parent is just as
-> slow with timestamps off, which fits: it has no 1 ms sample then.
-> 
-> So loopback was fast because of a wrong RTT sample, and I am not asking
-> for a revert. The smaller buffers are clearly intended, and with a
-> receiver that does heavy work per read, a larger buffer gained nothing
-> in my tests. But here the receiver drains the queue and then sleeps, and
-> the buffer still does not grow.
-> 
-> netperf shows it as well:
-> 
->   netperf -H 127.0.0.1 -t TCP_STREAM -l 2 -T 1,2 -- -m 1M -M 4K
-> 
-> On a 7.0.14 arm64 guest, six runs each, this gives 57 to 84 Gbit/s with
-> the default tcp_rmem and 84 to 96 with tcp_rmem[1] = 1 MB.
-> 
-> It is not only a VM effect. On the same Xeon without a VM, running a
-> patched 7.3.10 (xanmod), 4K reads get 6.9 Gbit/s with tcp_rmem[1] at
-> 128K and 19.6 with 1 MB. I have no before/after numbers without a VM.
-> 
-> A veth pair between two namespaces does not show it: on the 7.0.14
-> guest, 4K reads give 80.5 Gbit/s with the default tcp_rmem and 82.2 with
-> 1 MB, against 71.5 and 85.3 on loopback in the same run (medians of six
-> 1 second runs).
-> 
-> I only tested single flows, and no real NIC. The commit was also
-> backported to v6.12.35 and v6.15.4, which I have not tested.
-> 
-> Is this an acceptable cost for loopback, or should the receive buffer
-> still grow when the reader keeps emptying the queue? I can test patches
-> and send my test program.
-> 
-> #regzbot introduced: d59fc95be9d0
-> 
-> I used an AI assistant (Claude) for the bisection, the testing, the
-> analysis and this mail.
-> 
-> Thanks,
-> James
+  Oops: general protection fault, probably for non-canonical address ...
+  KASAN: probably user-memory-access in range [0x41414140-0x41414147]
+  RIP: 0010:kfree_skb_list_reason+0xc0/0x700
+   skb_release_data
+   sk_skb_reason_drop
+   icmp_rcv
 
+Also, raw_rcv() calls skb_push() with a negative length, which panics. An
+unprivileged user can do both in a user and network namespace.
 
-possible solution is that we ignore one mss in inq.
+Set the network header and the protocol to those of the new packet, as
+tcf_ife_decode() does. act_mirred needs this as well: it compares the
+network header with skb->data to see if it has to push the Ethernet header.
+Until now, "ife encode" at ingress followed by a redirect to the egress of
+another device sent packets without the outer Ethernet header.
 
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64: the
+reproducers run to the end without a warning, also on PREEMPT_RT, and pings
+pass through "ife encode" at egress, at ingress of a bridge port, and at
+ingress with a redirect, and "ife decode" at the receiver. The last of the
+three did not work before.
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index ac236ec958a8..e21f5fc22f9e 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -1021,6 +1021,7 @@ void tcp_rcv_space_adjust(struct sock *sk)
-        copied = tp->copied_seq - tp->rcvq_space.seq;
-        /* Number of bytes in receive queue. */
-        inq = tp->rcv_nxt - tp->copied_seq;
-+       inq -= min_t(int, inq, inet_csk(sk)->icsk_ack.rcv_mss);
-        copied -= inq;
-        if (copied <= tp->rcvq_space.space)
-                goto new_measure;
+Fixes: ef6980b6becb ("introduce IFE action")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+The reproducer is not posted here, I send it to the maintainers separately.
+ net/sched/act_ife.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/net/sched/act_ife.c b/net/sched/act_ife.c
+index e04c59291b3..7517e28a890 100644
+--- a/net/sched/act_ife.c
++++ b/net/sched/act_ife.c
+@@ -869,8 +869,12 @@ static int tcf_ife_encode(struct sk_buff *skb, const struct tc_action *a,
+ 		ether_addr_copy(oethh->h_dest, p->eth_dst);
+ 	oethh->h_proto = htons(p->eth_type);
+ 
+-	if (skb_at_tc_ingress(skb))
++	if (skb_at_tc_ingress(skb)) {
+ 		skb_pull(skb, ETH_HLEN);
++		/* data is at the IFE header now, not at the old L3 header */
++		skb_reset_network_header(skb);
++		skb->protocol = oethh->h_proto;
++	}
+ 
+ 	return action;
+ }
+-- 
+2.43.0
+
