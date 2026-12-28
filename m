@@ -1,60 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457857;
-	b=CCtjgy4S7wrUAXV6n7cRp94miuTLdhg+k1qekA2Ynyu7UjHgfowAEoMsTaYqtKqRqCjr
-	 4uZ2ggP3un3iWxKdkkb2igLpEligTiXrq3WZEd5eunux7jt1CJM5ceEehV+srYjQMeViB
-	 /26FzuncKUBuZacVkLHY1pBWYbv0zE5T2YKJTyDEj9jgOakjG3V4agOA3I+aosCXmXldD
-	 79lPKZfH7V+Dl/XKPVWaZMRqXatM9NTqHErwQWeoPV07xMkJcV/oPVDRYYM/6xYb2Afvb
-	 nhLc9st3XLMCK7IX1lO7ca6mqsb3S6Piy27ujubVG+/ZfFALMktW2VRXQCGVeR3sEew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457857;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xRYOC6XbibFmt5mh8+lZGL2Ju/ZHzGFsTzUv36yBdXM=;
-	b=gN05YVQkciV6gyPWfb0UUq2Ha8OZ40kPdyjlpbrCK+UEhEF7/TN8Wt7KqD/GCC0G9q6Q
-	 kOIe0c02oV65+PViPBtzkY5V4/svp4qQ8uvooTNfwkYSsQ5/DoqamboodQBG11H+NEnRL
-	 nI3wNk7KzmcaI7k/mCM3JB8ZA0hZxdjrNE7OVBpqb/as1+DosD6gEKF6w59Ang2Vq8dqs
-	 OF1lxWSNnN3BwpR10R2bEm9ipE28+wyqPNEtHVQxl1oWs/ctx7X0QS8ymk2RfltJBbKTA
-	 A+g+Tr6O05wfRHk/1bNYdbBqDgFsLVE/n74qwulZphcEMM+XZ4io1gRiQBtM3ZskLqA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TINjReWW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798458031;
+	b=ldoDkb01WnM77mmWryZ5lIasEXQGxrcki7wHHBeBZ2zH0qcym1rDjLtiDhy4cidzxPbq
+	 BlGMQePWe3dpBmPqO8U10HK6/8H8bqaGTZGmXLel6+IBkctCsklHKHcEHIxugkgxoTcIg
+	 dV8Si1VjiAoQbxxdg3b5UupOhe/8dZ/wXJ0LQjSM4R8xhsJqgLRlqraSdfV3gQDqACMQj
+	 DbG4EOjyVNVKiJXYGJ9ii5Ajsv4EpiFTdFs9gpxfSk0CXc9fdVlL1s+Zpg2LmriEfM4WW
+	 v3RgdY/CQTNYwyXXptmtHRUNBTaTDxwJhQP5ZNQKTKveXx+SkP1wpPcAI+jdrQN07HQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458031;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=PxsYBfXYNwnJ1d2/7UT9s8Go9o0wYcKvCjmvrQimKNk=;
+	b=kgiz3rIieBjNSo9Z403BzQfHXk+rMRZTm7n4m+ykXQVSJeVF/YE/lU0ba6uP7qnAxoxz
+	 XHXln8CQpAVq/LEaJ6Yazb/l/1rjy9jCzA+WLFmuT4HArwIP8qsn215Xqve/OMuFj7rsp
+	 jfowaregX2vKBZKKD1z7dRPiJw+MSj/w2nXlYXZYYEScY3o87IBoiqOLrxordeZuUlHjk
+	 V+xHv6RmfYd5iMxAL34N74Kj5UOEbkPkmR9I/9N7aaWlXqe3B4osUNZXijIaQNd0NZ9Sf
+	 nwjXFDFOP/Z54d0HSZOZb38UsCQJM7JF4HGbDpZ4JSGC4NxyTuAPH2nPUqO4sMlwhJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Oj+lFMRj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.50
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012050.outbound.protection.outlook.com [40.107.209.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0ED606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 11:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3029606A31F;
+	Mon, 28 Dec 2026 11:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3029606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TINjReWW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031671F000DA;
-	Mon, 28 Dec 2026 11:37:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457857;
-	bh=xRYOC6XbibFmt5mh8+lZGL2Ju/ZHzGFsTzUv36yBdXM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TINjReWW3jBLbLsXeOOi31+H6a5IyQP1CoE1vhVjEgb5hulIb3lx0JhMxCUEhhliU
-	 Cs6es6/uGIK81dlWzT85mVsFoxqoDWtq7ATFMM3EDoEq6t+b9HHGXPMq/REEkpNgVd
-	 POsLWZcCoS+XFRUigVJuT+1s/aJE4uT2JsRL9VlF3nCb7DrSYe5vVleAUkXKMeCACQ
-	 WaTCs0NYxPP/V6KjodkR4MJzf9FV5qF7SyhjOm/Jdr4jy5VWYO3KniV3LLnZ8dTc4+
-	 IKaBMSS1OYuC/vsX3wJQUgBP539vGEVQEtsYL4ugp1LKwYeKK4WqkGm561EuWd8798
-	 AWrG+BgYzoxxw==
-Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
- PM_GENERIC_DOMAINS
-From: netdev-bot+sashiko@kernel.org
-To: shawn.lin@rock-chips.com
-Cc: andrew+netdev@lunn.ch, kuba@kernel.org, linux-rockchip@lists.infradead.org,
- netdev@vger.kernel.org, marius@psihoexpert.ro, heiko@sntech.de,
- coiaprant@gmail.com, edumazet@kernel.org,
- linux-arm-kernel@lists.infradead.org
-Date: Mon, 28 Dec 2026 11:37:36 +0000
-Message-ID: <179845785655.179043.7516493717642353617@kernel.org>
-In-Reply-To: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
-References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Oj+lFMRj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hejpsiOqV1rXY+H9nDu17M+3ZpbviQzwcUmU7Zhnb0Rcu2xS1/Jx/BcvKNP7uCL31VtwbSw9fKvsaEGRRx+acCNoJe5GygTm7OZjhSItBYmB2wA/hMRsIj9G2yQrFabhFomk3gStfCjMK89d0S70msU7BlE7TkAyZwB+RItwIcEaMxpK0J3LqM7dT5TsNuaVn5CuyuRsLsUT1SLlFER1dpwneWNtVfaDBNvK3mU6q9H3y//cSz+weHaPtQugXlLEuZnQqnqpeB8sy1QUCh3+Dy7iyE/451rvqBIK5TuIMLd6ui14NGxF1fIxq6ql+q1wxOdnMeXL9M/WbGP97u9k0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PxsYBfXYNwnJ1d2/7UT9s8Go9o0wYcKvCjmvrQimKNk=;
+ b=ChXnylAxYpGW5eqO7Cm1IWuZVeUe8r8mWAt+qnTQ9xli54oGkmDjlWt+b+PPFIjR+EcSwxtcqiuOeJu2ftWfZfG0o0YB0jU7K4NZdjKeSxCTGy/Adg9BkwovTNfZ9GkyGEeYfJhwb6qWt3WEZpnWb0CDS/66fNg13p0KL/szzPNuQzzdBYWFwgwxYXYNDI/bRGtj5Usy8fy0CHpPgx+EioQOwGsFgypDY5J2BJJ+KuPL4vKNUgeZsEx7ECL6UHtaB2h93PWrMCygUQ4RSiISx8aE/6kXN5dvFZ6BprODgsq6ifXyN2bLeN2lnp9Qz76/TcD80zIR9Vdxg/rocc4b1A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=PxsYBfXYNwnJ1d2/7UT9s8Go9o0wYcKvCjmvrQimKNk=;
+ b=Oj+lFMRjGEF0pqFo3dT4zsU2pnNOUJHbEJxn/kviF4KpBmCYthJQEfhNYCiBO/WpCP8yeIxbyAenz2MvS1jP/J14vJlZjCN5OqqQAPMNWbn2QUEmUk+IVw7sgWT4zdJ4YRn9zhDsa5fg0etMD5NH4pEAvh6OWKAvfJMAYDlz5NYBcPFp5WWMt5wq82wxhJmLVX9rtlUykJqKCePmNKFGtQTGkv8E1qMFP2ICIDdSVKC64+f2DBjAqiGgtO9oJczLbwB6jr5Bm3bAddSMsSJUVygA3SVg1buA8jQGEyYqWCDHNvYvQgBoCe73VGdCVuTxYDtSMrvW0YJYx4zRFI6ifQ==
+Received: from DS7P220CA0101.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:25d::7) by
+ DM4PR12MB6590.namprd12.prod.outlook.com (2603:10b6:8:8f::11) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.14; Mon, 28 Dec 2026 11:40:25 +0000
+Received: from DS2PEPF00007109.namprd05.prod.outlook.com
+ (2603:10b6:8:25d:cafe::ab) by DS7P220CA0101.outlook.office365.com
+ (2603:10b6:8:25d::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
+ 28 Dec 2026 11:40:25 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ DS2PEPF00007109.mail.protection.outlook.com (10.167.23.72) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 11:40:24 +0000
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 28 Dec
+ 2026 03:40:09 -0800
+Received: from rnnvmail202.nvidia.com (10.129.68.7) by rnnvmail204.nvidia.com
+ (10.129.68.6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 28 Dec
+ 2026 03:40:08 -0800
+Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.7)
+ with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Mon, 28
+ Dec 2026 03:40:03 -0800
+From: Tariq Toukan <tariqt@nvidia.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+CC: Boris Pismenny <borisp@nvidia.com>, Dragos Tatulea <dtatulea@nvidia.com>,
+	Eran Ben Elisha <eranbe@mellanox.com>, Gal Pressman <gal@nvidia.com>, "Leon
+ Romanovsky" <leon@kernel.org>, <linux-rdma@vger.kernel.org>, Mark Bloch
+	<mbloch@nvidia.com>, Rishikesh Jethwani <rjethwani@everpuredata.com>, "Saeed
+ Mahameed" <saeedm@mellanox.com>, Saeed Mahameed <saeedm@nvidia.com>, "Shahar
+ Shitrit" <shshitrit@nvidia.com>, Tariq Toukan <tariqt@mellanox.com>, "Tariq
+ Toukan" <tariqt@nvidia.com>, William Tu <witu@nvidia.com>
+Subject: [PATCH net V2 0/2] net/mlx5e: kTLS TX fixes for WQEs in flight
+Date: Mon, 28 Dec 2026 13:39:16 +0200
+Message-ID: <20261228113918.1124862-1-tariqt@nvidia.com>
+X-Mailer: git-send-email 2.44.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,150 +119,105 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS2PEPF00007109:EE_|DM4PR12MB6590:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5927089c-8f93-4c8e-ba22-08df64d75cee
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|82310400026|261223233116899003|36860700016|23010399003|1800799024|11063799006|56012099006|6133799003|18002099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|261009223027099003|261026140227099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Snw8ye49s3EEpEkwWhK/U85bkfQReH+5KE+pM9w7soS7sWQz6Luq6fWqqgAP2I+cUIsGee+BBErCeegpeOhQBLvyw/oWK0VhcxTCWKR4djc7h9er5elWgbLNGDvIuvwZdYrifpKFem3Jf9FPrGc5oF0CbLnNSkAW5bcFlUzsnRcG4AV/+tpfqCgOVFrYKZNAlcZu4CslQbCxvbXGZ58qGtvrnngTdRrMaKGmWMC2JrEtTZxPYMFhsWMRKgqhO09ZJeCEy+0TkgoTHqdfUO0hna+miK9LFf4YAEtoHF+WaLkkXRgzUWpzV46MK9Aau8fbSm5gcdTbeXDTfUDOQRAtc7SxEoKAxCLFn8YeQ77MeqzH5DjDYF13LrZqD8Uq0CcPyYg3TNsU1MgFkuIekUkxJOZY27oRJ7llyaXkN+pR92BlumItbOW11qZjaEFODkBhSSfVkcF67vU+wm3WnjPdcBykLHJGOZerFqBTTNppfVWhpThwZiHtp5Bn9hGjgZ2a0XlM3AssCZmu8dH+Mf8ziN+PIyk3juC1dPemeROmZJEy+dHhXhrSe6BcjpGJUXzfXezqQuj9KeBARBm4hYvqejO4Yw3catkmrxLLdRlc1upgaxRZ15rNREfKPzCaOJNhayQguhc0ML3fduK15b/pwaNPJ5W63kfJkbMyUHV0CDp0WrycV82aP3IMKHqS9XmzlKC4xiVx36+4aWeLbX5fTw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(261223233116899003)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(6133799003)(18002099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261009223027099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	XIzPndHPq38kaW5qOVf1Ht5Foy45bKa/9d3161Vj+gWpl4X56uTjk0E1l2KSDzUcrm3MNLzZAVxfoCOQJ13FslXtWj3u3H4aC3bfEjtitpvvteCjwi2nWVWj5Z+0Fmari5+ofB5qf9qyCj29OU4BM4LuNz3IYOq/gj7/fBqn2nQUNKw0YgLNM+D4RY+KsbbLwgPBoY/JPw8D2ER4kx+aqsnnpPGle45a4PEaFJ5a+TbsRAF57filTlI1SVKCAf4pksj2sX8Oi/r/LU8bcOY1sCQF/Y6yEW7OMVb2WJWVqR1heZWzNpjisR0FYg5K3IV/N3JGkEpo1FQFAuE+XJnW9sjskiwxwnVuhWqsUpP46DeWLZfDDRq+j62FTQJv1FkkC/6fo+OS2NEqHbQlxMbv4F94ZD/3e1i3DldRAwbK1y82VYNyOYwfCSkutx8leXSb
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:40:24.8428
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5927089c-8f93-4c8e-ba22-08df64d75cee
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS2PEPF00007109.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6590
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi,
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
+This series fixes kTLS TX offload cases in which the driver releases
+the device state of a connection, or takes it as in sync, although
+WQEs that were posted for the connection did not execute. Records then
+go out wrongly encrypted, or the TIS and DEK are released while still
+in use.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+kTLS TX WQEs update the crypto and record tracking state of the
+connection's TIS as they execute. The series makes sure that:
 
-- [High] The patch removes one trigger of the RK3288 breakage and leaves
-  the cause in place.
-- [Low] The commit message says the affected devices 'fail probe when
-  CONFIG_MODULES=n', which suggests that modular kernels are unaffected.
-- [Low] After this patch, nothing in the PCS_XPCS_ROCKCHIP Kconfig entry
-  says that the XPCS needs a power-domain provider.
+- An skb that is dropped after WQEs were posted for it is held until
+  they complete (patch 1).
+- A connection whose WQEs were lost is resynced fully by its next skb
+  (patch 2).
 
---
+Patch 2 fixes an issue that Rishikesh Jethwani pointed out while
+discussing kTLS TX TIS reuse for TLS 1.3 rekey [1]. The bug fixed by
+patch 1 was found by LLM-assisted code inspection.
 
-net: pcs: xpcs: rockchip: fix RK3288 regression from PM_GENERIC_DOMAINS
+Both were reproduced on ConnectX-6 Dx, with a software kTLS receiver
+that checks every byte, and each fix was verified there:
 
-This commit drops the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP, so
-that enabling DWMAC_ROCKCHIP on 32-bit RK3288 no longer turns on genpd when
-no power-domain provider is built. RK356x continues to get PM_GENERIC_DOMAINS
-through ROCKCHIP_PM_DOMAINS.
+- Patch 1: failing the SEND DMA mapping of kTLS skbs released 32 TX
+  contexts with WQEs pending in 60 seconds. With the patch, none.
+- Patch 2: with the same failures, 2186 of 2217 connections failed
+  decryption. With the patch, none did.
 
-Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
+A note on patch 2: an error CQE marks as lost every kTLS connection
+with WQEs in the range that it retires, including ones that executed
+before the failed WQE. This is the safe side: a connection wrongly
+marked as lost pays one extra resync, on an SQ that hit an error and
+is being recovered, while one wrongly taken as executed is encrypted
+with a stale state.
 
-> PSCI. All devices with power-domains then fail to attach to a domain and
-> fail probe when CONFIG_MODULES=n:
+[1]
+https://lore.kernel.org/netdev/20261022181751.1349984-1-rjethwani@purestorage.com/
+[2]
+https://lore.kernel.org/netdev/20261210184843.1791918-4-rjethwani@purestorage.com/
 
-[Severity: Low]
-This isn't a problem with the code change, but is the failure really limited
-to CONFIG_MODULES=n?
+Regards,
+Tariq
 
-With PM_GENERIC_DOMAINS=y and no provider, __genpd_dev_pm_attach() returns
-driver_deferred_probe_check_state(), which never returns 0:
+V2:
+- Patches 1-2 of the RFC, for net. Patch 4 of the RFC was applied
+  separately, and patches 5-7 will follow as a separate series.
+- Patch 3 of the RFC is left out: with [2], an skb without
+  skb->decrypted does not reach the driver's kTLS TX handler, so it
+  cannot post the params of a context that it does not use.
+- Patch 1: hold the dropped skb on a NOP of its own, posted right after
+  its WQEs. The flush that follows a drop rings the doorbell.
+- Patch 2: adapted to patch 1, with no functional change.
+- Shortened the commit messages, and added Reviewed-by from Shahar
+  Shitrit.
 
-drivers/base/dd.c:driver_deferred_probe_check_state() {
-	...
-	if (!driver_deferred_probe_timeout && initcalls_done) {
-		dev_warn(dev, "deferred probe timeout, ignoring dependency\n");
-		return -ETIMEDOUT;
-	}
+V1:
+https://lore.kernel.org/all/20261109114734.2087878-1-tariqt@nvidia.com/
 
-	return -EPROBE_DEFER;
-}
+Tariq Toukan (2):
+  net/mlx5e: kTLS, Hold a dropped skb until its posted WQEs complete
+  net/mlx5e: kTLS, Resync TX fully after its WQEs were lost
 
-With CONFIG_MODULES=y the devices first get -EPROBE_DEFER, then -ETIMEDOUT
-once the deferred probe timeout (10 seconds by default) expires. In both
-cases platform_probe() returns before calling the driver's own probe.
+ .../mellanox/mlx5/core/en_accel/ktls_tx.c     | 82 +++++++++++++++----
+ .../mellanox/mlx5/core/en_accel/ktls_txrx.h   | 19 +++++
+ .../net/ethernet/mellanox/mlx5/core/en_tx.c   | 41 ++++++++--
+ 3 files changed, 120 insertions(+), 22 deletions(-)
 
-Could the changelog describe CONFIG_MODULES=n as the reported configuration
-rather than as a condition for the failure?
 
-> diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
-> index 108d47257bee2..19ae5af2335a9 100644
-> --- a/drivers/net/pcs/Kconfig
-> +++ b/drivers/net/pcs/Kconfig
-> @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
->  	tristate "Rockchip XPCS controller support"
->  	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
->  	select GENERIC_PHY
-> -	select PM_GENERIC_DOMAINS if PM
-
-[Severity: High]
-Does removing this select fix the cause of the RK3288 probe failures, or only
-one way of reaching them?
-
-The commit message says "RK3288 has no usable genpd provider because
-ROCKCHIP_PM_DOMAINS depends on HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses
-rockchip,rk3066-smp instead of PSCI."
-
-The tree does have an RK3288 provider. rockchip_pm_domain_dt_match[] in
-drivers/pmdomain/rockchip/pm-domains.c contains
-"rockchip,rk3288-power-controller", and rk3288.dtsi instantiates that node.
-
-The driver doesn't appear to need PSCI firmware either, since
-rockchip_do_pmu_set_power_domain() skips the SMC call without a conduit:
-
-	/* Inform firmware to keep this pd on or off */
-	if (arm_smccc_1_1_get_conduit() != SMCCC_CONDUIT_NONE)
-		arm_smccc_smc(ROCKCHIP_SIP_SUSPEND_MODE, ROCKCHIP_SLEEP_PD_CONFIG,
-
-So the provider seems to be missing only because of the Kconfig dependency,
-which can't be met on 32-bit arm when CONFIG_ARM_PSCI=n.
-
-Is that dependency still needed? Commit bc4bc2a16097 ("pmdomain: rockchip: Fix
-build error") added it to avoid an undefined reference to
-arm_smccc_1_1_get_conduit().
-
-Commit 6cc03818814a ("firmware: smccc: Provide stubs for
-HAVE_ARM_SMCCC_DISCOVERY=n"), already in this tree, now covers that case:
-
-	#define arm_smccc_1_1_get_conduit()	SMCCC_CONDUIT_NONE
-
-With this patch, an RK3288 kernel with ARM_PSCI=n still has no power-domain
-driver. Won't the same probe failures return as soon as something else enables
-PM_GENERIC_DOMAINS?
-
-In a multi-platform ARMv7 kernel, ARCH_EXYNOS and ARCH_OMAP2PLUS both select
-it, and the path is then:
-
-platform_probe()
-  dev_pm_domain_attach()
-    genpd_dev_pm_attach()
-      __genpd_dev_pm_attach()
-        driver_deferred_probe_check_state()
-
-Would it be better to drop the HAVE_ARM_SMCCC_DISCOVERY dependency from
-ROCKCHIP_PM_DOMAINS, or relax it to HAVE_ARM_SMCCC? The RK3288 devices would
-then find their provider, and the select removed here would be harmless.
-
-This alternative comes from reading the source and has not been built or
-booted. COMPILE_TEST on other architectures would need checking if the
-dependency is dropped completely.
-
->  	help
->  	  Support for XPCS controller on Rockchip RK356x SoC.
-
-[Severity: Low]
-This isn't a regression, but could the help text mention that the XPCS needs
-ROCKCHIP_PM_DOMAINS?
-
-The binding lists power-domains as required, and xpcs_rk_serdes_phy_poweron()
-fails the probe without genpd:
-
-	ret = dev_pm_genpd_rpm_always_on(dev, true);
-	if (ret) {
-		dev_err(dev, "Failed to power on power-domains\n");
-		return ret;
-	}
-
-On arm64 with ROCKCHIP_PM_DOMAINS=n (or REGULATOR=n) and nothing else enabling
-PM_GENERIC_DOMAINS, the driver still builds but its probe always fails with
--EOPNOTSUPP. xpcs_rk_create() then returns -EPROBE_DEFER to dwmac-rk, which
-hides the real reason.
-
-The removed select enabled only the genpd framework and not the provider, so
-the XPCS was already unusable in that configuration before this patch.
-Restoring the select would bring back the RK3288 problem, so a sentence in the
-help text should be enough.
-
+base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224112737.1381154-1-shawn.lin%40rock-chips.com
+2.44.0
+
