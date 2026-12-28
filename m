@@ -1,91 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475142;
-	b=Mqkv14oltC8mvBzpxy8sWrTxAFyEhhS0vLDcOjKUAIJ3vgzL1Z8ckP7H3QBT2PsC4bny
-	 KSXoqoW33dvqPzu185iY/S8MG0kHh9N2UiLIDiSVp/ofs40derKuFwSs9G1rdtwqHlRPh
-	 mss7k+RDef8UBHX2eJycx5pVW2tKBloE0Qz7a1eH86QnBfiP2pXtZhDSTxhILmMd7iVAh
-	 Qr7hMLtNXaSiez6yGwZQb8h+67RZ/32ewEVZJVh95MjEA2T18gbafZ1ND27xZ9Uut2uxB
-	 yyhBSmqCcGccSBsjag3QHC2ZhSgEvGefWRcx7zEbQ/mN5SAWA8QapjzgW4HyenavVEw==
+	t=1798475894;
+	b=YqE9uISiItHv61rMaoV6j+RKVKmqjNISvVnnlAAjyKAk9D1rm5c1q4KNnn8PhSHYed3X
+	 nr45Mcz/WlXkTJxxW6Do+B7zksLwMDO64BrKbj5hh5SJ+SWtUGFtQ9qvDD0+qTB/bOHyn
+	 wWgBzDB/bi/Fr6urr2jLC6o+YinNDq5ZUgIsSs4MczVe4cY7bJ4OQ8IksEsD7Go5shHo6
+	 3DH3xAK9wA52wv6HsBhrmJyuzTpXeZcT0qLCT5PmbL+5wlPYO2bk/Ktwd0b6PQVFMhm8V
+	 +bPsUj/zdBeI7sU4GDh2LV82h99CA9QGMJFw1R1gxOZ+kffxv0pN35aZX6pB9IMd2bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475142;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=nAshybuBXg4KSTXl/8UWekgfAtUJqSz1O0bCV+gQuRY=;
-	b=Dl67HLftdA6aQILFd89mnhGr8GbVn5QYuzOm795g3SpDdI/esHlHA73f/U0cRVkub2fD
-	 8PfBFOrsSWWWtJcXOfkLrpeATA+y1YG77mjg9A/8TWrlsjBxxRgogLh7kdjzEXUeJdPO2
-	 rlDvZwKKIi0fdsIfxfVt/wD/djWAUOOr71lzJUTg8/UPOab84rHEAVugC8k351lSGbmfZ
-	 VSgB/14ikzzPhsoTg7oMpA4OVPU8z1kKKTMI9tbbBT7fOhswy36hWEJ/QAiYKwuijZHl4
-	 Ya9zDuM6EKCFWEYKjfbo81moUJwrpaf8/9PKneZcMmeF6+Vyj15H3Bnk5SCQqYEOLpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475894;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Subject:Date:X-OQ-MSGID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CI8qwsaZp7Ce1PPS6as4pXmLM/dUY1LkDUMLDdX88yg=;
+	b=qt599d8AltWdi3wUHpr/8qK2hSjb4JJQJbrRhkuwaJB9/MHNYGKVYZ57TY7Ax3UHfAax
+	 qlt3JnWkbfvPK/z2gvumSL1tvfsUOxRfHG+aVSA4SRriNxvujDfq8T4JU6YZ4xL7xgH4i
+	 hLLIfPBFqFJqBIRJwpklsPxWYmiQQvkGydrI0URw/DN5xg/rVaM8nhy9GE8qXiLaaAOIb
+	 p6alJvsQsrEh8mWgmtOXD4H1Bv5fNuZ9NkfpF+cgp9iqBcLq31Bztb4XXGT+XEuXRhjIm
+	 iRIoo5vFEXd9IVnWSBIeG0enuhRtFbL9pyTw18XGbaFRnTSvpriCK8Pxp1c66FvqpYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=LlL4MHdW;
-	arc=none smtp.remote-ip=195.10.208.40
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=mSotCBGR;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A551A606A31F;
-	Mon, 28 Dec 2026 16:25:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A551A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7C1606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 16:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC7C1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=LlL4MHdW
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jyhXD3kCFzFr1T;
-	Mon, 28 Dec 2026 17:25:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798475132;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nAshybuBXg4KSTXl/8UWekgfAtUJqSz1O0bCV+gQuRY=;
-	b=LlL4MHdW7lukUX1qKRKv62qsrumezVebhTjAHEhTbMg/pvGrRdqw83CN1LW8I9dMPtwqRi
-	cuYusOsZY0w/KUZwKVh4noqz4sYTvFqyfg2b2rKAqLYhsvCJakW9ayDWPuLuN2CNXC2/Vm
-	5j9D+QGoSJdC7T0IvZXmqkfFbOY7aDiqzZ68ZE82fcYXWBKm15J2ffS9pGdgRcrUXtiacq
-	eslrY/NA9mO98ZPduNC1t6h3vSEU9VeBhVD0tPsNibdLG+7IDf+CKlI9bMpT/jXmYguVKa
-	c+BiyY2NnPArIZdvNhnqzMsconObRotfdFr/EL5YFY23PhCrjk17jWkO2Ghn2g==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Goetz Goerisch <goetz@goerisch.eu>
-Cc: netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=mSotCBGR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798475889; bh=CI8qwsaZp7Ce1PPS6as4pXmLM/dUY1LkDUMLDdX88yg=;
+	h=From:To:Subject:Date;
+	b=mSotCBGRP5gfvZbrsfraNucZhzFTV2bArFkwGnyhNiiR+nhak4rlyxSnds4sEJGEY
+	 RsBSUWM/tElUJtk0QBsrXRh/PVN55sjbOnwRJdTePoHWEXG+aekS6fkhy62E2G4xss
+	 CcYFLy+wrm/5arDXeiXkxbUeSW6ujJHQAKzvuCoo=
+Received: from martis.localdomain ([218.26.158.176])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 968BB2DE; Tue, 29 Dec 2026 00:37:40 +0800
+X-QQ-mid: xmsmtpt1798475860t605op6i8
+Message-ID: <tencent_EDDB8B52D7789EE4DFC50F8F36CCEDBF6107@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5mOqTLg6lYuRmSI17ASm6loCsqc7sosuYWRCIvsDpReoniE2bvx
+	 J4PIU7lLawN8maLFv6iVh7o1vgJ6crh8d4wShgnSi8xtpLGcGAX2Ukgtpp7xTB6S0IfAlqLRcEGv
+	 NN9qGM0nqVjmdczHmh5iDoOLBRarvzhLXU9WAhu1xtNu4svhyEG+aa3dIOK1n7q/EXjgFmDo1ZHm
+	 rLAw5+IzXd0yFjG+JtwrVhg7EJFU3wL0qzU+piFcv5vj3cE1zO56D/eIZ0RgqemRLPB9uo1SJ3Rf
+	 v6qOtfXAS5rVEshiaUrPc10tXvLF4nCQ9rz30NzTgQwEnNuZiZdkgZpVFdJcpG915IN0ObLZfZU6
+	 /BR1l56NOfZN1gRzJ4JoMlAS1tzKZP/A8hrA/yLVnlOtjjTPfE/Y9XW/JUHlaSq4LxBLC4VlUbYb
+	 UpoFa8MrMEFQEhOd+5WMozKeSJMyUGUWf/CMKsGT0TEXGit3Avox4O96gsYzphQoD/vxIT0MblpZ
+	 RoLbpFrlaRmCIVij2Nf/cowxrYIfue3LlbwSKH4Izewo8rlLOmQ2OXDg/onu7ejMHEsj3tCcsEDK
+	 TU8RAy+b8AX2X7BO/IFW8W2TqdSvv6fc+iHJckJhJAlx2lZ5W7f9yO9KGH2lHj7vMyqPgyhH/GEZ
+	 e9Uni0mmQEw87aY5mZKhdjhXczzHPxksdpZv5h1JsdyhlpIJpmE0Uo/oqVcoElwQ+GOJ1bE3uAOx
+	 EllOqwaBkjYOxxzBkOq+8jmaxhcKk2I2Bg7sS8+Q539YLsHORf5dOC87dSQ5upAbDIu8uN8OpG1c
+	 07JiwVL2AMFydTyg34glTnJH+rR+NjYEu5yEkk7Bp6vH5TAJ1kZRZpTluQZvsmScIUnqgTkT3tGX
+	 R7NexeqGzbB1FbPHuyXvKXl8GpoRhvishJAzVt4D/KEr7c9bBRtVGx5PXBJGZPRNKrEgATffid7R
+	 gUjBdXt2Cf/lcgicaBWOlVdPWyfx+dGb3uxm93PaOH8zmSACxf9fRhjDsmJuvxP7UqxK8uum39AF
+	 wvAw29Jmj7EF3eW7Wb/SnY4KbZv7eOpaVyS4qc9Q==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Haoxiang Lin <1328216639@qq.com>
+To: netdev@vger.kernel.org,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	coreteam@netfilter.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
-	Beniamino Galvani <bgalvani@redhat.com>,
-	=?UTF-8?q?Daniel=20Gr=C3=B6ber?= <dxld@darkboxed.org>,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	Xavier Hsinyuan <XavierHsinyuan@outlook.com>,
-	=?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>,
-	Alberto Leiva Popper <ydahhrk@gmail.com>,
-	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
-	ipv6@lists.monostack.org
-Subject: Re: [RFC net-next v3 15/15] docs: networking: add ipxlat guide
-Date: Mon, 28 Dec 2026 17:25:21 +0100
-Message-ID: <20261228162521.802059-1-ralf@mandelbit.com>
+	Simon Horman <horms@kernel.org>
+Subject: [PATCH net] ip6_tunnel: validate inner protocol before copying DSCP
+Date: Mon, 28 Dec 2026 11:37:37 -0500
+X-OQ-MSGID: <20261228163737.36801-1-1328216639@qq.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <5db2e431-4f63-4aeb-ab00-3d7d16010a29@goerisch.eu>
-References: <cover.1796635693.git.ralf@mandelbit.com> <023c678a7edc75fc3fbea2fb253f193e1b99e11f.1796635693.git.ralf@mandelbit.com> <31c3a87e-d061-4ea6-bf7e-f2b510dc0d11@goerisch.eu> <20261227131114.296414-1-ralf@mandelbit.com> <5db2e431-4f63-4aeb-ab00-3d7d16010a29@goerisch.eu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,37 +83,67 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jyhXD3kCFzFr1T
 
-On Mon, 28 Dec 2026 15:01:51 +0100, Goetz Goerisch <goetz@goerisch.eu> wrote:
-> [2] updates WKP prefix handling to:
->
-> - CLAT MUST translate non-global IPv4 addresses using WKP unless there 
-> is a configuration option.
->
-> - PLAT MUST translate unless disabled by configuration option.
->
-> Having the filtering separate from ipxlat for PLAT use case, is fine for 
-> me, as long as for the CLAT use case it is always translated.
+ip6_tnl_rcv() selects ip6ip6_dscp_ecn_decapsulate() for every inner
+protocol other than ETH_P_IP. When a tunnel has IP6_TNL_F_RCV_DSCP_COPY
+("dscp inherit") enabled, ip6ip6_dscp_ecn_decapsulate() calls
+ipv6_copy_dscp() on ipv6_hdr(skb) without verifying that the inner
+protocol is actually IPv6. Similarly, ip4ip6_dscp_ecn_decapsulate()
+calls ipv4_change_dsfield() on ip_hdr(skb) without verifying that the
+inner protocol is IPv4.
 
-Yes, that's precisely what I was thinking. With the check removed,
-ipxlat translates non-global IPv4 addressed under the WKP like any
-other, so a CLAT gets that without any configuration, and only a ruleset
-that adds the drop changes it.
+For a non-IP inner protocol, skb_vlan_inet_prepare() does not ensure
+that an inner IP header is present. Copying DSCP through an IP header
+pointer can therefore access data outside the inner packet.
 
-> Please note that an update [4] to RFC7915 is also underway.
->
-> >> [1] https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/
-> >> [2] https://datatracker.ietf.org/doc/draft-ietf-v6ops-nat64-wkp-1918/
-> >> [3] https://datatracker.ietf.org/doc/draft-ietf-v6ops-6mops/
-> [4] https://datatracker.ietf.org/doc/draft-ietf-v6ops-rfc7915-bis/
+IP6_ECN_decapsulate() already switches on skb_protocol(skb, true) to
+skip non-IP inner headers. Apply the same skb_protocol(skb, true) check
+before copying DSCP in both ip4ip6_dscp_ecn_decapsulate() and
+ip6ip6_dscp_ecn_decapsulate(), ensuring DSCP is only written when
+skb_vlan_inet_prepare() has already pulled a matching IPv4 or IPv6
+inner header.
 
-Thanks for the pointer, I'll go through it for v4. The Node
-Identification extension it adopts for errors from IPv6-only sources
-looks relevant to the dummy source limitation in the guide.
+This closes the non-IP inner protocol gap left by commit 8d975c15c0cd
+("ip6_tunnel: make sure to pull inner header in __ip6_tnl_rcv()") and
+commit 81c734dae203 ("ip6_tunnel: use skb_vlan_inet_prepare() in
+__ip6_tnl_rcv()").
 
-Cheers!
+Fixes: 0d3c703a9d17 ("ipv6: Cleanup IPv6 tunnel receive path")
+Co-developed-by: ShiRong Qu <qc_n3ep@outlook.com>
+Signed-off-by: ShiRong Qu <qc_n3ep@outlook.com>
+Signed-off-by: Haoxiang Lin <1328216639@qq.com>
+---
+Note: AI assistance was used during problem analysis and draft preparation;
+all code changes and commit text were reviewed by the authors.
 
+ net/ipv6/ip6_tunnel.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
+--- a/net/ipv6/ip6_tunnel.c
++++ b/net/ipv6/ip6_tunnel.c
+@@ -728,17 +728,19 @@ static int ip4ip6_dscp_ecn_decapsulate(const struct ip6_tnl *t,
+ {
+ 	__u8 dsfield = ipv6_get_dsfield(ipv6h) & ~INET_ECN_MASK;
+ 
+-	if (t->parms.flags & IP6_TNL_F_RCV_DSCP_COPY)
++	if ((t->parms.flags & IP6_TNL_F_RCV_DSCP_COPY) &&
++	    skb_protocol(skb, true) == htons(ETH_P_IP))
+ 		ipv4_change_dsfield(ip_hdr(skb), INET_ECN_MASK, dsfield);
+ 
+ 	return IP6_ECN_decapsulate(ipv6h, skb);
+ }
+ 
+ static int ip6ip6_dscp_ecn_decapsulate(const struct ip6_tnl *t,
+ 				       const struct ipv6hdr *ipv6h,
+ 				       struct sk_buff *skb)
+ {
+-	if (t->parms.flags & IP6_TNL_F_RCV_DSCP_COPY)
++	if ((t->parms.flags & IP6_TNL_F_RCV_DSCP_COPY) &&
++	    skb_protocol(skb, true) == htons(ETH_P_IPV6))
+ 		ipv6_copy_dscp(ipv6_get_dsfield(ipv6h), ipv6_hdr(skb));
+ 
+ 	return IP6_ECN_decapsulate(ipv6h, skb);
 -- 
-Ralf Lici
-Mandelbit Srl
+2.47.0
+
