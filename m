@@ -1,99 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466396;
-	b=R96GFrW+BBFvQAhQwlUiTVaxaqhDVbs6khAWHgz9V1AmKVlMmRRtNI8icJNYj0IzF5V/
-	 3sfPOLNMy6epRWjiADr9v5W7Uziqfi9R21tPtVGFveO2/f+T3X5JtopUl3ZfcFVBi/Fsl
-	 Mck1+uurfXge2TxVLU6FEMEQx7zdUHit1zUcC15Yt1av//ORdJuic095uux/MfmqmoerJ
-	 OqvVrVcb8Yh8RsE3Xe90VnPaivcApLDn9ICZEFEoJihSuuXrfkuewmmhleYUW8EhpEZ4H
-	 DEjw6/aX98izru0hCgI8P9A0omok62vF7NLG8hOLpVtJIhOqg12mShjhbfc5AToIR2A==
+	t=1798466633;
+	b=jIjpp6mylK9CKSxijs1MNqzEv1XUcDaOUG/sypcjxcyEIoU4hBIM2VYR1kKrQrkoKIHf
+	 y5wQ2biwOJoSOfAezejk12u8gZt371jyfJnEbtx19yBjX1z06f5KLb8KiWo4ArMILNy8C
+	 gICCLIjK4K9/hn6JWQbaBmrcwNYBwpSLFEuq14wAFiVkiXi99T2tD2IbAC8WRPmIp9mdl
+	 wE4kf7Ty+LHL8Mg9OUNAJFbDomP3WsxBrNmza2zmfzlZV7gkH68x9B3b2G8Vv3LtLQ9/B
+	 34AV7QFCI41brH8nm/Auq0zzPuHg09AKyyl8UFuqEmhUCdFIWT5J0e7yBCneENshEzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466396;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oAizUtWm+qBQ9u4Z4+q/YnQoVb2FNj1/UlCUuY3H+aw=;
-	b=BrTC3Xn9zwl8ZSzNjLRm1j7LLsWJBFhWw66RvzFpaQzVZiNb6Jc52t/7fpLbESfvy9oB
-	 BoAHbokhW5NAFEtRfC05ib4pafQjRUmvm9zYfmylfIS45sXvc+/5rno4LPjgLgPrQ7ewe
-	 4bpyR/RsrpZLCHb9oVCfI0tuL+ZrXdkGP8A+B5K0WbYoTEdaxezaxu9tvt5XhQ8j7Fjgd
-	 FaWPzujZlAe7w4bk7YcthLnXOLJ1cPcKWMfxc2u4kXyPHODm2U7z9nPnpYzJ271AGODtd
-	 J8NdtcdJJQFT7S4O5VERhGfqChWs6u9fGs7tT7AtM+Gc5CfL6I4USDKsZJjHk44OlhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466633;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
+	 X-Rspamd-Action:X-Rspamd-Server:X-NC-CID;
+	bh=+X9g0clbUrSFB9Wz4DcfjD7dP2Y+pCe0dfRVK5jDGVE=;
+	b=AExrYigCHmq2Rct+y3mQ8pcq9OL3dRp4N96cFWj9/MuMzo19ySlAC3uANjHhVA0wbmjC
+	 aJIItdbRj5nMcDlomtDeGiBoCrTXxouOLry5EVr6EDJyq83Mg8ZgmvYYsmMPAZsmsVZMj
+	 +BsfYUxPeqY4Oq08akEBXa5L1tUHLDgcksicnrZ3PCaU/vsowAsXHr0jW6Y4Ygt4jlGfj
+	 givnjYEUVpDBkJ40z0xbAsD5Fwc7A5ZVVc1uDbEDIqowiFpi259EPr2uvDRFUaAibqoIT
+	 7kap4rUv41CQmFxBDUg2l2mgElg69n+n6OCB82wd+I3o9qR57aiWlbGuUlT+uWPHKug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0LeBPiKE;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goerisch.eu;
+	spf=pass smtp.mailfrom=goerisch.eu;
+	dkim=pass header.d=goerisch.eu header.i=@goerisch.eu header.a=rsa-sha256 header.s=key2 header.b=hN7HajQg;
+	arc=none smtp.remote-ip=46.38.247.119
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F2E606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 13:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61F2E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85DBF606A31F;
+	Mon, 28 Dec 2026 14:03:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85DBF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=goerisch.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goerisch.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0LeBPiKE
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8d1aec63541so2031152b3a.3
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 05:59:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798466396; x=1799071196; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oAizUtWm+qBQ9u4Z4+q/YnQoVb2FNj1/UlCUuY3H+aw=;
-        b=0LeBPiKErg9n47T9goBgF108SM3eJNovcLfE3HXE6l1wYHWGNI+Cl0iYZ+GgaUvHKn
-         hsIkpWILSjy4eRTNbmnz+hibM48os+9rzvuqUP5/libp3sDD0yq2wHd1xal3glj7f/v8
-         KKsIsYSbZ2oBc+elmi79XZCWjW2Iid/tLVo45QYPqr9Uh0Px2x6BJ/DekmRDbCJuIGNz
-         /nQupY1tbbRgu9HxehzSZKzA8OU6pRTxk14Ifzk4KQVo6B8iHzvlBrSwPEwpQMhYm5nV
-         HDKTx0VOi0eJSGn0ljyuYKaBj+x90M90dIzgJEv4vawr9XUtBJ9/rWvlThnEU2QKn8qJ
-         C9uw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466396; x=1799071196;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oAizUtWm+qBQ9u4Z4+q/YnQoVb2FNj1/UlCUuY3H+aw=;
-        b=vopZTMkrA5e5wqG7lhLwizae41XtbY5ma1FRgsirWHzQ9Z8AQZoPFm3UkLjq8A1P1J
-         wNPDyzPNhCrBnCseSssblLi2393SXP13ZLVr+11JpOVDh52VVaQE6Hgm/U0RwAihiWf+
-         fNMWiacly+IqTreYKFs9aNmQY0hLLcJXewK85CDbGoOwrdPNcl+jVLRCtmwH5cCH7M3R
-         bPC+pQE3sSs2bvku/Rg8PwQjfv+nSfnevCShKqzL7JR0uTpXvav+7elGBGJL+ZZnTOi0
-         nlZFEHbAhc+jh0Y44BXqK6JZtlgDvroAh2mVOGLVFfkv7RXEYsKdcWkHIpIBHmDEJZtd
-         FWwA==
-X-Forwarded-Encrypted: i=1; AL+hErF6K9X/lnG6DvkSva5fon5wLRbWoXb+/BnNNgJmGb2bSRRDenWMNGsJ6BcDaC88ZSWbRlzk88U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRWkMdgVP9688Kc+fpP9RxGlLLSte3lT4ZSRBE2QJ2Gy+mjfJg
-	y+6VstUfY7WepJNkO/oTwlUP0cKWW9+crnddxd63p/WkmZRTJslgj7UC
-X-Gm-Gg: AZFdTZdniWtUUfNOPYIVBcbytMWAKBBfbN5njkVVgV+Y6X6W+qHrE3/MjAq7B84uP+n
-	Sbg04BRSsEiBvzt9MY7SjfL6i+FtLl8s7DtJLfNt4uUwuoUpO1t9BVl1wRhHFrLcjdcG3mKmX1L
-	9/I+pkoNOjn3i2lA+9i9ClKpjG2nifCddzKqyvBq6NmcStMCQrMc+7RxAwMMkj+yTvG9YM4CXjz
-	ON3PURqC9qqKGYIbgoP/hksE7B2Ku/Jd9xXg9muS+CdQqjVFuzrn1neZBRB6BrGr9GdqWxgfNNM
-	6gDhJg9vyHfbSo94xEDFxX2sWBgE5uaV2c6Vo98SEistKC4nicCNuA3CRHgxtOlGx34yIFxritq
-	t5Uj0rxxJatOWvwaMdqpgxUxlvAsd/Nn+pozazz9SJH8Lca49VBlDifv+8A4KefrpFtVoLB1KMc
-	JzSyL2IHbIQDameTMJnF0dt4N27L+GowAJxRKta40oCTdjyZpinJpiBOeM0tKogOxs9gPbKBbwa
-	Lwm0piAldH7R3o/oJpGFWnhJTEhQ+raPw4l5a8tGh8cR7C4YW9s0whJfNZhXkv4NYG9QNdBVuTF
-	N8FREjMTFNcTBF7RWdqYeygAaGoKLcYltZaRpPwpde7dzFFF7yzljGrptYWPr0tS3g==
-X-Received: by 2002:a17:902:e891:b0:2f5:47c4:7f7e with SMTP id d9443c01a7336-2f77210a4f6mr165062835ad.5.1798466395545;
-        Mon, 28 Dec 2026 05:59:55 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f76b81967dsm138236605ad.3.2026.12.28.05.59.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:59:55 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: limit the headroom passed to netdev_set_rx_headroom()
-Date: Mon, 28 Dec 2026 22:59:36 +0900
-Message-ID: <20261228135936.1576-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (2048-bit key, unprotected) header.d=goerisch.eu header.i=@goerisch.eu header.a=rsa-sha256 header.s=key2 header.b=hN7HajQg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=goerisch.eu; s=key2;
+	t=1798466547; bh=CIPTxKScgubZWhg6OWRbsmjxYirGSIASVPsrKa3gFnQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=hN7HajQg1cHsIoT4DF98yU4pBsXsDEFKrZy+xfO6fU/yxpnnQ4/0FlU06iDCL90gm
+	 SnTfjV1wwFOqu6LrSQoFmbiXiomaIkGrC6ImQ22W8PJ+DDQ/T+2ldu7Os35fFoEICh
+	 8vxGStlLj7d46+s3HaSUYpdCIfo+DlWdDrDPW3GkIdr0YwuNeKg/EVVIqr5UnHa3Wd
+	 1qdqHnXz2ce4C5oYKtnlEtGen+bcXrrnrj6J4SShbe0MNMoBheQK65tbIAeUnQTK8u
+	 0NTsK04ZE0PKUmZVE3rQK28L+IhVGCqA5jT1OpLoYxCcf49d/racYWk52MxKhLTRlq
+	 a9SN/vRu4BWuA==
+Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jydM75dTbz8J9b;
+	Mon, 28 Dec 2026 15:02:27 +0100 (CET)
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jydLN6wSQz4vyh;
+	Mon, 28 Dec 2026 15:01:48 +0100 (CET)
+X-Virus-Scanned: Debian amavis at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.9
+X-Spam-Level: 
+Received: from mxe80c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jydLT6VHHz8tQ0;
+	Mon, 28 Dec 2026 15:01:53 +0100 (CET)
+Received: from [IPV6:2a02:908:c211:cd18:b34:1c79:af58:76d4] (unknown [IPv6:2a02:908:c211:cd18:b34:1c79:af58:76d4])
+	by mxe80c.netcup.net (Postfix) with ESMTPSA id C39A21C438C;
+	Mon, 28 Dec 2026 15:01:52 +0100 (CET)
+Authentication-Results: mxe80c;
+        spf=pass (sender IP is 2a02:908:c211:cd18:b34:1c79:af58:76d4) smtp.mailfrom=goetz@goerisch.eu smtp.helo=[IPV6:2a02:908:c211:cd18:b34:1c79:af58:76d4]
+Received-SPF: pass (mxe80c: connection is authenticated)
+Message-ID: <5db2e431-4f63-4aeb-ab00-3d7d16010a29@goerisch.eu>
+Date: Mon, 28 Dec 2026 15:01:51 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,82 +78,117 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC net-next v3 15/15] docs: networking: add ipxlat guide
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: netdev@vger.kernel.org, netfilter-devel@vger.kernel.org,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Willem de Bruijn <willemb@google.com>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, coreteam@netfilter.org,
+ linux-kernel@vger.kernel.org, =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?=
+ <toke@kernel.org>, Beniamino Galvani <bgalvani@redhat.com>,
+ =?UTF-8?Q?Daniel_Gr=C3=B6ber?= <dxld@darkboxed.org>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Xavier Hsinyuan <XavierHsinyuan@outlook.com>,
+ =?UTF-8?Q?David_H=C3=A4rdeman?= <david@hardeman.nu>,
+ Alberto Leiva Popper <ydahhrk@gmail.com>,
+ =?UTF-8?Q?Maciej_=C5=BBenczykowski?= <maze@google.com>,
+ ipv6@lists.monostack.org
+References: <cover.1796635693.git.ralf@mandelbit.com>
+ <023c678a7edc75fc3fbea2fb253f193e1b99e11f.1796635693.git.ralf@mandelbit.com>
+ <31c3a87e-d061-4ea6-bf7e-f2b510dc0d11@goerisch.eu>
+ <20261227131114.296414-1-ralf@mandelbit.com>
+Content-Language: en-US, de-DE, en-GB
+From: Goetz Goerisch <goetz@goerisch.eu>
+In-Reply-To: <20261227131114.296414-1-ralf@mandelbit.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179846651333.1953505.3308861878302717531@mxe80c.netcup.net>
+X-Rspamd-Queue-Id: C39A21C438C
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd-worker-8402
+X-NC-CID: EE23vDwlLSy7M06j4CDHsy1rrcCTS/Kcm6DfycXQpCoX
 
-An unprivileged user can raise needed_headroom of a veth device to about
-64 KiB in a user and network namespace:
+Hi Ralf,
+Thank you for your feedback.
 
- - The needed_headroom of a VXLAN device is that of its lower device plus
-   its own encapsulation.
- - A bridge passes the largest needed_headroom of its ports to
-   netdev_set_rx_headroom() for all ports.
- - veth copies this value to needed_headroom of the peer.
+>> draft-ietf-v6ops-nat64-wkp-1918-14 updates RFC 6052 Section 3.1 to lift
+>> this restriction so non-globally reachable IPv4 addresses are reachable
+>> using 64:ff9b::/96 (and public DNS64).
+>> Specifically, the draft mandates that CLATs translate non-globally
+>> reachable IPv4 addresses under the WKP by default, while PLATs must
+>> provide a configuration toggle to allow or drop them.
+>>
+>> Before freezing the netlink UAPI, consider making this behavior
+>> configurable on the ipxlat object (e.g., via an optional flag to allow
+>> non-global IPv4 addresses under 64:ff9b::/96) rather than hardcoding the
+>> drop in the kernel.
+> 
+> Good to know that this limitation is being lifted as it makes ipxlat
+> carry less arbitrary-looking policy, so I'm happy to get rid of this
+> filter in the next revision. What I'm less convinced about, at least for
+> now, is making this configurable through an ipxlat-specific UAPI option.
+> 
+> I see [2] mandates it for PLAT, but the knob can also be synthesized
+> through facilities Linux already exposes, namely nftables rules that
+> reproduce the drop. That is clunkier than a flag, since it needs a set
+> of about 15 non-global IPv4 prefixes but a PLAT is likely filtering
+> bogons already, and RFC 6052 section 5.3 asks that packets to or from
+> IPv4-embedded addresses get the same filtering as those to or from the
+> embedded IPv4 addresses, so the drop becomes part of a filter the PLAT
+> should have anyway. It also keeps ipxlat agnostic of (unsettled) policy
+> and its UAPI smaller, without ruling out such an option later if needed.
+> 
+> This would of course come with documentation, maybe a "Filtering"
+> section showing where translated packets meet the IPv4 filters. With the
+> placement of the PLAT example (6->4 at postrouting, 4->6 at prerouting),
+> 6->4 packets enter IPv4 at LOCAL_OUT rather than FORWARD, so the filter
+> belongs in an IPv4 output or postrouting chain, while 4->6 replies leave
+> IPv4 at prerouting before routing, so they need an IPv4 prerouting
+> filter with a priority before the translation rule's.
+> 
+> Would this work for you?
 
-If the VXLAN device is on top of the peer v1 of a bridge port v0, and is
-itself a port of that bridge, v1 gets the headroom of the VXLAN device. A
-second VXLAN device on v1 starts from there, and the first one can be
-deleted. The nesting limit does not stop this, because the two ends of a
-veth pair are not upper and lower devices of each other.
+[2] updates WKP prefix handling to:
 
-After 780 rounds, needed_headroom of v1 is 65520 and LL_RESERVED_SPACE() is
-65536. The 16 bit header offsets of an skb with this headroom wrap around
-to 0. The neighbour code then calls __skb_pull() with a negative
-skb_network_offset(), which moves skb->data forward by almost 4 GiB, and
-eth_header() writes there:
+- CLAT MUST translate non-global IPv4 addresses using WKP unless there 
+is a configuration option.
 
-  BUG: unable to handle page fault for address: ...
-  #PF: supervisor write access in kernel mode
-  RIP: 0010:eth_header+0x40/0xd0
-   neigh_resolve_output
-   ip_finish_output2
+- PLAT MUST translate unless disabled by configuration option.
 
-With a slightly smaller headroom only the transport header wraps, and
-ip_frag_next() copies memory from almost 4 GiB behind the skb into the
-fragments that it sends.
+Having the filtering separate from ipxlat for PLAT use case, is fine for 
+me, as long as for the CLAT use case it is always translated.
 
-IP tunnels had a similar problem, and their needed_headroom was limited to
-512 for that reason, see commit 5ae1e9922bbd ("net: ip_tunnel: prevent
-perpetual headroom growth"). Use the same limit for the rx headroom. It is
-only a hint: a packet that needs more headroom is reallocated.
+Thank you for considering.
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64: both variants
-of the reproducer run to the end without a warning, also on PREEMPT_RT, and
-pings and a TCP transfer over veth, bridge and VXLAN work as before.
+> Host CLATs may eventually be better served by a different harness of the
+> same engine, e.g. a device, but that's outside this series.
 
-Fixes: 163e529200af ("veth: implement ndo_set_rx_headroom")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-The reproducer is not posted here, I send it to the maintainers separately.
-IFLA_NETKIT_HEADROOM can still set needed_headroom of a netkit device to any
-value up to 65535. A limit for it was part of "net: cap advertised device
-headroom" in July, but was not merged. That needs a separate patch.
+Possibly.
+Currently we have 3 eBPF implementations for CLAT and two out of tree 
+kernel modules. With ipxlat being available they could be potentially 
+replaced.
 
- include/linux/netdevice.h | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> Agreed, I'll note that computing the checksum is the default RFC 7915
+> describes and that the rule is how to get its optional drop (I'd still
+> present it in the doc as a consequence of keeping policy out of the
+> translator rather than as RFC compliance, for the same reason as the WKP
+> point above). The Wi-Fi Calling case is a good concrete example and I'll
+> mention it.
 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index e7a91d3febc..d2626969216 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -2796,8 +2796,16 @@ static inline unsigned netdev_get_fwd_headroom(struct net_device *dev)
- 	return dev->priv_flags & IFF_PHONY_HEADROOM ? 0 : dev->needed_headroom;
- }
- 
-+/* The rx headroom is only a hint that saves reallocations. veth and netkit use
-+ * it as needed_headroom of their peer, and devices on top of the peer add to it.
-+ * Limit it, so that it does not grow every time it is passed on, until the 16
-+ * bit header offsets in struct sk_buff overflow.
-+ */
-+#define NETDEV_MAX_RX_HEADROOM	512
-+
- static inline void netdev_set_rx_headroom(struct net_device *dev, int new_hr)
- {
-+	new_hr = min(new_hr, NETDEV_MAX_RX_HEADROOM);
- 	if (dev->netdev_ops->ndo_set_rx_headroom)
- 		dev->netdev_ops->ndo_set_rx_headroom(dev, new_hr);
- }
--- 
-2.43.0
+Please note that an update [4] to RFC7915 is also underway.
 
+>> [1] https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/
+>> [2] https://datatracker.ietf.org/doc/draft-ietf-v6ops-nat64-wkp-1918/
+>> [3] https://datatracker.ietf.org/doc/draft-ietf-v6ops-6mops/
+[4] https://datatracker.ietf.org/doc/draft-ietf-v6ops-rfc7915-bis/
+
+> Thank you for your interest in ipxlat!
+
+Looking forward ipxlat being available.
+
+Best regards,
+Goetz
