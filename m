@@ -1,62 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798427724;
-	b=BvakWw7ehvbAP6qJYEm/niXCgN+wnkQcGLQURRbPF+lTCZ15cZw1T74GeFhS98QDrTCG
-	 dl9kTct9oY1tGRUMmP988hadBenjyKRok1c7DUUTXKvT6piYBWStz+GGDH0nw5UVTQe2X
-	 sWXIzyibA6mP5o4+atcpQTr4IsZW3PStIOAvUVD8hp2m7bW80/NHlVrtXlSJgVU2Ia1JG
-	 El4ZmkQZSRjkhqBYRuKDjTX8Cm/BqYuI5xrKpgJP1xYtpNTjzoBTefQMRdeAYTqQsf5sU
-	 2/ahMtwC5TvolcL5ZU4mJ7/zd5gcBq/gFkR7sWVVSt7Vx8w1cB//l5yjx+6a9zDjUIQ==
+	t=1798429234;
+	b=HJD9zo1owSxNAmG7Attv4ogDH7iGv9xYkpskVMu2VcsbTI9vHPKVbbP3+DpRzGfywzvu
+	 OznX/NpXlrw1NQ3w+fEq4dKi2mzwRcXOXjB/wLZNsV5o8ygrPof+i+4t5mQOcJJUWh62t
+	 ii2IGFsWWpD294spj8UvSGaNQbTv1sgCfs8A8npbCIEINyCPVouiOFknln4MMfZcWRAA6
+	 g0FeKlzzAApz5wLIox4+VkT/RQHy6mxONcu+h2vUzezAChm8ShlyMfT9WlO9a+sogQE0x
+	 5m/HvbVQ34CbiH6atbw4N9/oDaAPixSTmnUmjkNzRb5gFzAKZWXf4zQ39hNa+oFcMIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798427724;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nyiKI0x1yXX43BUODINHI39/XQw+54Ig8zCwLVoznQQ=;
-	b=l/aJ2oEMZbtJutyw7ChCMudzhOY+lrmKUf6/mxysIaZpaXaRD2X19HV9Eg9fyAvnqKx3
-	 uLRuYg+rzN5+TFGaCpsv65QFQ4SMPn/ScNstrnmWleAkav33XGLxIvJGRuVv1I2DrRRyW
-	 YMypuBxm6eo1NcaYFPu7U7dNpMpnS5EOKO6vC9e+AeBZKQ18AK6O6UlKy9CeFXw7dog9D
-	 TUL44Ymr38aO7vOCUm0HLtlQXz0rlqkGcysxw0QBYp/VSTZoSwP9XRVombGj1ag1+fuHo
-	 jZR/JApT50V8NjCzplKN5JqKyPGv/la5a+QtWmAHqn5u0Z5SpQjKRMu5Ac+lefdGfcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798429234;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=7Gc09nB89PyD7HyE3aq2RjJRwmqFUvHHvw9wFxSqVEk=;
+	b=QKn556FAq4Zpzwcfix91vGuvcpCNQbOK2Q/TinxMbIe8ZHWxRGDNvJRBEgad+3w9r4O5
+	 2n1/AIjTSPj6/wOzouJehzpZes3Ywq9EZR17CCTuFOfONzPlStdTT0oI/Krm7E686KNUV
+	 Dl2zVUkkFjvQ84pI8BeRfyF/sYDu1pAaopNp94OYwRqIsDMUl2SoVHFjweTE0KUM2dwsQ
+	 QIlJDqImoHIPRK6sXdFRf/3lFpCb7kwvE2pF8lD3KZ/fjAva0MxsAXrLkXQBE2xcxYONi
+	 fOT6AFjzE4FZwCUxI8dgS0orTpMPih6COvNlw00zMgdySCvU/OhXDOU+21PLCSrjoXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DI3QovDA;
-	arc=none smtp.remote-ip=95.215.58.21
-Received: from out-21.mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00661606A685
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 03:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00661606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=fRziC101;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=G+MpNDF4;
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C12BF606A31F;
+	Mon, 28 Dec 2026 03:40:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C12BF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DI3QovDA
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=o5Zbg5dOTB+O3A7HnD372xw9pQVTdNN8tULBbxHA8cc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798427721; v=1; x=1799032521;
- b=DI3QovDA0mkWQjKALLz3bb/KjTEPorljDekeEQwGRFfn+dPrVVhQCPgheJDfJNw16iNdDXq2
- 083S0vI+d/fpzvfx7zZS7EhNDVDeKwwl2fHZG0beP6DUCSdG5Gjs+/5NcgbSdmAIX48vM6rg7bj
- TU65yhBdIuWdr1dzNH+ZhdTA=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 88442d0e1367c64a;
-	Mon, 28 Dec 2026 03:15:20 +0000
-X-Mizu-Trace-ID: 88442d0e1367c64a
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 11:15:12 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Qipeng Ding <goodmandqp@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	shuah@kernel.org
-Subject: Re: [PATCH net] selftests: net: udpgro_bench: use IPv6 arguments for
- TCP
-Message-ID: <azHUFJtV2BIYmrjX@fedora>
-References: <20261225093925.1144-1-goodmandqp@gmail.com>
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=fRziC101;
+	dkim=pass (2048-bit key) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=G+MpNDF4
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6BS3do8M004859;
+	Mon, 28 Dec 2026 04:39:56 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 0EB1F121E20;
+	Mon, 28 Dec 2026 04:39:46 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1798429186; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7Gc09nB89PyD7HyE3aq2RjJRwmqFUvHHvw9wFxSqVEk=;
+	b=fRziC101VUVr56bwwamUL3C94o7wFeC5oY9pIIGh+JpUHxqTdSTQn70sPqIawYJ8xWTG9H
+	nDTlw1wUL79UmHAg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1798429186; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7Gc09nB89PyD7HyE3aq2RjJRwmqFUvHHvw9wFxSqVEk=;
+	b=G+MpNDF4wbDVSWq5EnaNeP7PuYJ88pZWUSm6jcExX7ep3VyO5j3NNS5SxeF+9jdy2j+Rwx
+	lqgmPK4DbZr1+iJ7lTNk/wHgDOKDJmlmxBwevnwD3XqSE1NdZpn+NuD34iendegFhwhz43
+	KYuWBmu/ZraRAnGlNWu9FOp0UvLTNN7vauYShz2hC2buysnSqLOkAvDw+uK9XiQBvxomLQ
+	JFgyWGWrQRtjpC3bwmEdFD0PsWSr8Y3pw2GfvKhNqhwgG1KdUo4FunTmF0M5TofeY7UtHL
+	C0iOOHXz3vu2TxxPRX9rT7oRJ5XVGdvbdHueEVEe/JQ602LrG7LPd6feYCK+fA==
+Date: Mon, 28 Dec 2026 04:39:45 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        willemb@google.com, horms@kernel.org, ast@kernel.org,
+        daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+        memxor@gmail.com, martin.lau@linux.dev, john.fastabend@gmail.com,
+        sdf@fomichev.me, stefano.salsano@uniroma2.it, hangbin.liu@linux.dev,
+        Andrea Mayer
+ <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net v2 2/2] selftests/bpf: test local delivery after
+ End.DT6 decapsulation
+Message-Id: <20261228043945.9d110050df1eb28552961576@uniroma2.it>
+In-Reply-To: <20261222190943.162435-2-leegun25@proton.me>
+References: <20261222190943.162435-1-leegun25@proton.me>
+ <20261222190943.162435-2-leegun25@proton.me>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,50 +86,64 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225093925.1144-1-goodmandqp@gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-On Fri, Dec 25, 2026 at 05:39:24PM +0800, Qipeng Ding wrote:
-> udpgro_bench.sh runs TCP, UDP GSO and UDP GSO with GRO benchmarks for
-> each address family. The IPv6 block passes ipv4_args to run_tcp(),
-> repeating the IPv4 TCP run and omitting the IPv6 TCP baseline.
-> 
-> Pass ipv6_args to run_tcp() in the IPv6 block.
-> 
-> Run the original and fixed zero-argument scripts with a stubbed
-> namespace driver recording the arguments. Only the fourth of the six
-> calls changes, from the IPv4 to the IPv6 TCP command. The other five
-> calls are unchanged. This checks dispatch, not benchmark performance;
-> the actual network benchmark was not run.
-> 
-> The issue was identified during data-driven white-box reconciliation
-> of structured protocol data with open-source code using AI. ChatGPT
-> assisted with source review, the fix, the changelog and the isolated
-> dispatch test.
-> 
-> Fixes: e87f53b4fab7 ("selftests: add some benchmark for UDP GRO")
-> Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
+On Tue, 22 Dec 2026 19:10:00 +0000
+Lee Keon-Hyeong <leegun25@proton.me> wrote:
+
+> Add an End.DT6 subtest alongside the existing forwarding test.
+> Verify UDP payload delivery in NS5 after End.BPF decapsulation.
+
+Hi Lee,
+
+>
+> Use a VRF local route because seg6_lookup_nexthop() rejects
+> loopback routes.
+>
+> Tested in QEMU on net/main (8092f60a2062). The new subtest fails
+> on the unpatched and v1 kernels and passes after the fix.
+> The existing forwarding subtest passes on all three kernels.
+
+Nit: "v1 kernels" will not be clear in the git log. It would help to say
+what v1 fixed.
+
+>
+> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
 > ---
->  tools/testing/selftests/net/udpgro_bench.sh | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/tools/testing/selftests/net/udpgro_bench.sh b/tools/testing/selftests/net/udpgro_bench.sh
-> index 54fa482..2efc1cd 100755
-> --- a/tools/testing/selftests/net/udpgro_bench.sh
-> +++ b/tools/testing/selftests/net/udpgro_bench.sh
-> @@ -79,7 +79,7 @@ run_all() {
->  	run_udp "${ipv4_args}"
->  
->  	echo "ipv6"
-> -	run_tcp "${ipv4_args}"
-> +	run_tcp "${ipv6_args}"
->  	run_udp "${ipv6_args}"
+> Changes in v2:
+> - New patch.
+> [snip]
+> diff --git a/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c b/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c
+> index fed66f36a..c550154e9 100644
+> --- a/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c
+> +++ b/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c
+> @@ -425,4 +425,16 @@ int __inspect_t(struct __sk_buff *skb)
+>  	return BPF_REDIRECT;
 >  }
 >  
-> -- 
-> 2.55.0.windows.3
-> 
+> +SEC("end_dt6")
+> +int __end_dt6(struct __sk_buff *skb)
+> +{
+> +	int table = 118;
+> +
+> +	if (bpf_lwt_seg6_action(skb, SEG6_LOCAL_ACTION_END_DT6,
+> +				&table, sizeof(table)))
+> +		return BPF_DROP;
+> +
+> +	return BPF_REDIRECT;
+> +}
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+As Sashiko points out [1], the new subtest does not cover the IP6CB reset.
+It also passes here with that reset removed. It looks reasonable to extend
+the test in v3 to cover the reset too.
+
+[1] https://lore.kernel.org/r/sashiko-outbox-286543@kernel.org
+
+> [snip]
+
+Thanks,
+Andrea
