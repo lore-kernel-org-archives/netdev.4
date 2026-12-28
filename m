@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798421591;
-	b=xe9t+ese7fSIMv/eGqdhR7OvHjUEgg5UDtcCIbb3cpwPLiAyv15e1Neh0NMmz1nIc0Ag
-	 LzQF6WFfS2j3lwcrX1dvRQygpgcFPZ3uA/Q6sU8/Ux03U7EaoLIrVwyUsU0LMUNA5jNiA
-	 0AEZzSePgXoXi0b+QGtwImVxB6Uv7uPujzc4YR5GC1VGF329Lg5ZjRQVBnWecypLVWR0R
-	 BhP+yvGHAaRz7NJgjnaCl6xDeQd8SzK6SvtBmMaU/BWJZa++wrFbJsUfPtTcbyfARBVMF
-	 nwQrjgeg3KYAomZhf4Q0LLdk2wZ7zQ+ZipYmG7/GwOjKpEkW6tQNROGdv2Ntx5WxOmg==
+	t=1798421690;
+	b=NZP4+Hta0fe6gIz6cU/IC3lx9DlF4TzCom8qvM9W03PZW/27rLV4eu7U5PsWqiLIqVc7
+	 bh2dMJI618dWJaL9Y3ttVNe9Qg1anmZW99YCN3jSb0aNJmoyOOXVlelR7Sdb5VdnhwfG3
+	 XortJHceJ3kizG4VnY3arF5ySJnQAjlltg6QqrTEKmJkNkhktIo3YXJmr2P4w4RynWqtT
+	 QOcHqVHajIxCBzG2l36vXey9zbfYf6Ulr3fdwiPM2ULNR/pzDLXGbxUvRSO4X/vFgTBdt
+	 r1Gn6DQN1sLZR2qNn0ixLgGMkUqPcbG6DOVh9GHyiLII/nxiqDDDRP7WSXORz1qAM5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798421591;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mzwPxc/13ET0FmLiOGfgYtoXfon05y7uk7/Gr3BHgSI=;
-	b=QfUPudPC0uJU25a9avYRbygqgGMhM5gE8cL1W2YdpmH4ftcOUKsAhtM9/laPuIMva/Hk
-	 abwgNFIDP9r5+6oFwMu/ri4XGikdU8TLW0svo8Z3+k032OMpPTLB4PQEp//pgv0aixnCr
-	 C7+ZUWa8zbcPpBfcKWKuL5Ml/Mhn5bP/efljsHYQQvzvjFoMdxwPUZOnZuKnC0METsBOv
-	 wf0JiDVZ/tGCoPAZqE3y16ojFwqBkaFWTXHpOlOb7SE6ze5CHw48bZHq5/xPF0mRAoiXR
-	 rtBj0SorondrucG163dGIEwXwiMCeOUM5lqjMbz6nypoxyB/EK0udvau5FvMN36PfpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798421690;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5vGGV4+xkK5jm6jD8HK9ksH2719Db6bnemMwJa7MjTc=;
+	b=Yv99kC/kYf6DwvRzSozENWcfMiOzwubjDQtyIkz7poXT6m7PYxQ8NbDa+8Mw7xk0CU6P
+	 DJpTnP5DOgXCNaD1d1keSf3ZDnINxs9DAGqpJc6SczwAN1u3P3rTe9jjNkr5bPfjzK7Zd
+	 sHEQE9Ln0VTCYH14WmJyarCh7F52tIVPeB8nS7iQArmNT+0WI+bhRvjkTWIIxTV6jhfoy
+	 iQbV06AZK9O7qaBnrGBN2tAzlaC2D/B7TxD/I7Jh4C/01cWd7dhChOh8982U93gARPfZM
+	 u/9/utVGyMeqVhyqnZGrjobMIQfGqIA0KPZ4EtX/SoqRc3BeNTGHSghSDB4UBRJX5Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MZD0Q+c+;
-	arc=none smtp.remote-ip=91.218.175.126
-Received: from out-126.mta0.migadu.com (out-126.mta0.migadu.com [91.218.175.126])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="Ec/djW17";
+	arc=none smtp.remote-ip=185.70.43.102
+Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC93606A32A
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC93606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F289606A32A
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:34:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F289606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MZD0Q+c+
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=qGY1uRYjuZS3rSAPqFElYT2Y5paX7Y+vzbcB8fCs7oo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798421587; v=1; x=1799026387;
- b=MZD0Q+c+ckUshpJaRZEwQ1QQ4dPgxIwLw635CocqA5XkDi0g3H11og/B3kHb+UBoZ3ryAgHZ
- wU/VSykmexmvqn6rFQJ8G+aMvmbsw9aGaY9J39Wk48d1bYbEWzfN3v0YZlh0kfCl5e6XykDBJKd
- E4nUJZmDPjhpk8iPi/YT2kEg=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id d3c7dd3d229c0910;
-	Mon, 28 Dec 2026 01:33:06 +0000
-X-Mizu-Trace-ID: d3c7dd3d229c0910
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 09:32:42 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Qipeng Ding <goodmandqp@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	willemb@google.com, horms@kernel.org, shuah@kernel.org,
-	fmancera@suse.de, kuniyu@google.com
-Subject: Re: [PATCH net-next] selftests: net: fib_tests: preserve failures
- within route count groups
-Message-ID: <azG8OiL4ZLm4ZtL3@fedora>
-References: <20261225073156.968-1-goodmandqp@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Ec/djW17
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798421685; x=1798680885;
+	bh=5vGGV4+xkK5jm6jD8HK9ksH2719Db6bnemMwJa7MjTc=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=Ec/djW17+w/6W/QaTmb6Gjo+mc78G9Rkm+8oOIJiT7U8nhEltEPQcM3LejZpduNds
+	 Ol/ETo0FMMhpPzBYoXAECkX4S8+gKG9pTnAfVQegxF8i2cGy9xJqaNIL+q939c9pUb
+	 ZPQlROEo2QK1GMKgcxa/0gR0tckd7gG7z37f2u1czmsFQPkNocKJLgN25AqtTYuXCX
+	 iOHcqEUfHQTKQ9JcRXzDVu4EFtTqYG1U+cleandhpFUsgaPRpwadDwt7TIvMyQvGkB
+	 Z0YV8X+3PaJkCOsXAOMAVnkZUClLWWy/STBLwWT+hUgCVbj/3n5WClEstOKr7iTHkl
+	 h5dTiVmubBzYg==
+Date: Mon, 28 Dec 2026 01:34:44 +0000
+To: Alexander Aring <alex.aring@gmail.com>, Miquel Raynal <miquel.raynal@bootlin.com>
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: linux-wpan@vger.kernel.org, netdev@vger.kernel.org
+Subject: [PATCH net] ieee802154: hwsim: fix MAC802154_HWSIM_CMD_MAX definition
+Message-ID: <179842167863.2162195.6405559542574195315@proton.me>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: b757ca6f5fd0d89b17d2e7351f1d80d5c7c006a3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,139 +61,38 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225073156.968-1-goodmandqp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Qipeng,
-On Fri, Dec 25, 2026 at 03:31:56PM +0800, Qipeng Ding wrote:
-> check_rt_num() resets RET to zero each time a count matches. Some
-> callers perform multiple checks before logging a single result. A
-> successful final check can therefore hide an earlier failure and
-> make the entire script exit successfully despite a failure message.
-> 
-> Commit 4841fb8f557d ("selftests: fib_tests: use per-test return value
-> in subtests") separated the global exit code ret from the per-test
-> status RET, but it still resets RET inside check_rt_num().
+MAC802154_HWSIM_CMD_MAX references the undeclared identifier
+__MAC802154_HWSIM_MAX instead of the __MAC802154_HWSIM_CMD_MAX enum
+terminator.
 
-`check_rt_num()` resets `$RET` based on its result. The later `log_test()`
-checks `$RET` and stores the result in `$ret` for the exit value.
+The macro is currently unused, so this is a latent compile error for
+any future user rather than a present build failure.  Use the correct
+enum terminator; the command values and ABI are unchanged.
 
-So what is the issue with the reset in `check_rt_num()`?
+Fixes: f25da51fdc38 ("ieee802154: hwsim: add replacement for fakelb")
+Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+---
+ drivers/net/ieee802154/mac802154_hwsim.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks
-Hangbin
+diff --git a/drivers/net/ieee802154/mac802154_hwsim.h b/drivers/net/ieee802=
+154/mac802154_hwsim.h
+index 6c6e30e387..4cd740e3f1 100644
+--- a/drivers/net/ieee802154/mac802154_hwsim.h
++++ b/drivers/net/ieee802154/mac802154_hwsim.h
+@@ -32,7 +32,7 @@ enum {
+ =09__MAC802154_HWSIM_CMD_MAX,
+ };
+=20
+-#define MAC802154_HWSIM_CMD_MAX (__MAC802154_HWSIM_MAX - 1)
++#define MAC802154_HWSIM_CMD_MAX (__MAC802154_HWSIM_CMD_MAX - 1)
+=20
+ /* mac802154 hwsim netlink attributes
+  *
+--=20
+2.56.1
 
-> 
-> Initialize RET before each independently logged group of checks.
-> Do not reset it on a subsequent successful count, so that any earlier
-> failure within the same group is retained. Independent groups still
-> start with a clean per-test status.
-> 
-> The original comparison and logging helpers were run with synthetic
-> integer count fixtures covering all 38 match/mismatch combinations
-> of the eight groups. The fix corrects all 11 mistaken group verdicts.
-> An additional sequence with each of the 14 checks individually
-> failing, plus an all-pass sequence, improves the final status from
-> 9/15 to 15/15 correct. The full networking selftests were not run.
-> 
-> Found during data-driven white-box reconciliation of structured
-> protocol data with open-source code using AI. ChatGPT assisted with
-> source review, the minimal fix, the changelog and the offline tests.
-> 
-> Fixes: d7dbda878920 ("selftests: fib_tests: add fib6 from ra to static test")
-> Fixes: fdd973148a11 ("selftests: net: add ipv6 RA route to ECMP merge test")
-> Fixes: 3e9e84e92c9c ("selftest: net: Add GC test for temporary routes with exceptions.")
-> Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
-> ---
->  tools/testing/selftests/net/fib_tests.sh | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
-> index 84d7b5c..c4239bb 100755
-> --- a/tools/testing/selftests/net/fib_tests.sh
-> +++ b/tools/testing/selftests/net/fib_tests.sh
-> @@ -772,6 +772,7 @@ reset_dummy_10()
->  	$IP -6 address add 2001:10::1/64 dev dummy_10
->  }
->  
-> +# RET accumulates failures within a group. Callers reset it before each group.
->  check_rt_num()
->  {
->      local expected=$1
-> @@ -780,8 +781,6 @@ check_rt_num()
->      if [ $num -ne $expected ]; then
->  	echo "FAIL: Expected $expected routes, got $num"
->  	RET=1
-> -    else
-> -	RET=0
->      fi
->  }
->  
-> @@ -827,6 +826,7 @@ fib6_gc_test()
->  	done
->  	sleep $GC_WAIT_TIME
->  	$NS_EXEC sysctl -wq net.ipv6.route.flush=1
-> +	RET=0
->  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
->  	log_test "$RET" 0 "ipv6 route garbage collection"
->  
-> @@ -845,6 +845,7 @@ fib6_gc_test()
->  	done
->  	# Wait for GC
->  	sleep $GC_WAIT_TIME
-> +	RET=0
->  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
->  	log_test "$RET" 0 "ipv6 route garbage collection (with permanent routes)"
->  
-> @@ -863,6 +864,7 @@ fib6_gc_test()
->  	done
->  	# Wait for GC
->  	sleep $GC_WAIT_TIME
-> +	RET=0
->  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
->  	log_test "$RET" 0 "ipv6 route garbage collection (replace with expires)"
->  
-> @@ -883,6 +885,7 @@ fib6_gc_test()
->  
->  	# Wait for GC
->  	sleep $GC_WAIT_TIME
-> +	RET=0
->  	check_rt_num 5 $($IP -6 route list |grep -v expires|grep 2001:20::|wc -l)
->  	log_test "$RET" 0 "ipv6 route garbage collection (replace with permanent)"
->  
-> @@ -923,6 +926,7 @@ fib6_gc_test()
->  		-r 2001:10::$i -t fe80:dead::3 -p ICMP6
->  	done
->  
-> +	RET=0
->  	check_rt_num 5 $($IP -6 route list | grep expires | grep 2001:10:: | wc -l)
->  
->  	# Promote to permanent routes by "prepend" (w/o NLM_F_EXCL and NLM_F_REPLACE)
-> @@ -975,6 +979,7 @@ fib6_gc_test()
->  
->  	# Wait for GC
->  	sleep $GC_WAIT_TIME
-> +	RET=0
->  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
->  	log_test "$RET" 0 "ipv6 route garbage collection (RA message)"
->  
-> @@ -1591,6 +1596,7 @@ fib6_ra_to_static()
->  	$IP -6 address add 2001:12::dead/64 dev veth1 nodad
->  
->  	# On-link route won't expire anymore, default route still owned by RA
-> +	RET=0
->  	check_rt_num 1 $($IP -6 route list |grep expires|wc -l)
->  
->  	# Send a second RA message with a prefix from veth2.
-> @@ -1616,6 +1622,7 @@ fib6_ra_to_static()
->  	$NS_EXEC ra6 -i veth2 -d 2001:10::1 -R 2001:12::/64#1#120
->  
->  	# Routes are not merged as RA routes are not elegible for ECMP
-> +	RET=0
->  	check_rt_num 2 "$($IP -6 route list | grep -c "2001:12::/64 via")"
->  
->  	$IP -6 route append 2001:12::/64 via fe80::dead:feeb dev veth1
-> -- 
-> 2.55.0.windows.3
-> 
+
