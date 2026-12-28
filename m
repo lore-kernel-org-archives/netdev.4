@@ -1,73 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470697;
-	b=ZXAr73WOnx9q99ic+mrDYJEg9j3bH7rWpP2bazR6YX6zSz1FjunHeZsQyjCiK0d7TQyj
-	 ciU+o9MMgPDkoYIuW2fTbKwcuAgt2jEGqqGSS+gGFq3hIFxJpdjNSRLp1z8NlpDzEyXYr
-	 /yYHrO72HlNN7IZ0f52C+7DKlB67h3g3XtpTsdvnNcoxa1AvBD9AJ5HcdtfqiheHyAo75
-	 aSo2OgbuAgWoevOp9b0EZ7QjAcisikjlUxJid/S/tm4DL9DiqWknlwab/YPCNLeIA17Ab
-	 tuwcMwRC2dKm+KvM+JAoX9CbLwKsYVywsqTeShTKO6ZsyOGd1s54AlFyq8CDwNdl6Eg==
+	t=1798471102;
+	b=y2PP3FmVjL0PrISI4aNvJXhFO0MwkDC2pIXpl4UCPOJq9TMlU1OGnEyTmFoW8Y5420RK
+	 rXXlagqpqMp2biLmr+Rvg4N5R9J01MjFXjKwsNvRlN5nSOs60/R0pXa07T1IQ0Un2ab/1
+	 /dLKZpLxat288xBWUsaZHjyVuabr5xJck2Kiq1wJVMmO7RNfcAB0H5Ge4YDA/WVMJzAga
+	 ZcAzHIZVo/qJG3ss85w6pinkZDuV6aG6nSmVWu4w+0nHzqUorRgfGNRA/vGpwZ74mz7J2
+	 UagzmaTh55a6cP6mzndbeDNcyUyn84xC8NmJ8F/A4evszl2ETi01oN2d5/iySSsgz7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470697;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=OZ0GPR6Ae4yHOWttW5Zrd8Xaj1jRlsoeojhzPp8RY94=;
-	b=GWUdlw4Kar422O6j1eUlAg7hebE039nEsZlX96n7Cm02AeNAmTH8gh0YVScIc1tWIhGO
-	 WtCmZvggD8ax6MXWzhC/u8Axr7/AqyZZisk7chrrL9Svt4k/ueLDtSuieJ7q0r86vsOwW
-	 I8FMTGlXYh1Z+jIYt8nSb6He9OVfVXvzujUnJNIhgSSmkA1U9mw91dygOc5E15h+SAiJ/
-	 YVgcO9ZAROUoraYpQ3i0y0w+yTuQhkhuw+AJqocp+QJC+hqjC5W9l27TOWAF5WCRiIFKz
-	 CSx0+Ne7yzc40DVg/TeXaZVHj0vtyJOW2sGLJy3CSXqy9QdGJB1WwPWsH3KMcm7fU1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471102;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UxIQsd1TQYxKiQQk45zU5HO8GuGcqqcoTJb4+7Y1j0w=;
+	b=hS3xmSIKL5/5OqT1M1/sHqIsoqWe9Lb4bJB1ysWxFY3hHmrn+a0qwBvAimFUcfua9yq2
+	 5NlQaeyb5dBzhmA/XbYy7mJDdFz4O1dJ1NqQ5QR14KhXAw4R6x9E2q+k4CqDBM92pMYEl
+	 co2tKQteWUu0evMdZhKoCKcvNPDEj75Dm4WDFQkxPV36T0t7toGJ6VSTDvDmIi/MwCE/j
+	 cf4uEosSJ1KmcXyKbNktTZkuPiHHQJB5h7m7d9nQW96oNz0hEMUzzOU4maQsKRdOEqZPd
+	 z/qC5RXs3V8Touqb2/GmCTtl0x0KeMv80Ml2alyR0W3XLiFzWu1+bQO3IQHCDqtE8LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPu3OzMR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=DKQ39Ev9;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5FC606A689
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 15:11:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E2C606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 15:18:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3E2C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPu3OzMR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAD611F000DB;
-	Mon, 28 Dec 2026 15:11:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798470696;
-	bh=OZ0GPR6Ae4yHOWttW5Zrd8Xaj1jRlsoeojhzPp8RY94=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=MPu3OzMRunnGc3D/rBuE3UBAE/IUIR2G8jst36bbJ1WHO6UlxT9J2GnEHhMdmE73r
-	 vdkCacsfXPnsN3uIdwsp/9HwPkRKJ4bxzVB9sYTORJvIOqyTiaKUfPpPlkPhcMtw/w
-	 1ubTjQTzeAB5F9eAiUi2YIVorJpb2bufbZi+/gotHQwIDUpRF6XBhh7KSf22nuaoMB
-	 1xK6vEoX/HAXCJ/4x/3ih39NlB8ZiTT76eFR1toybVtlYT7J/iWRzRhncHlaouD8wC
-	 9fW8Epdy9mucYnTUk8NK2gIDiWYmXBUzKkxGwgzNDXcfR76KC3d9ZwADldcMr1BzvH
-	 oBvV3lSbscrmw==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 41DEDF40066;
-	Mon, 28 Dec 2026 10:11:35 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Mon, 28 Dec 2026 10:11:35 -0500
-X-ME-Sender: <xms:J3wya25arNzdVVUvbEwYYbCsX6IHuqd1iAwEK-xZbd_E_ASo0wq0VA>
-    <xme:J3wya6somGtOnY-xzrt_ce4C0mwcrreSKORdFjcOHNijyAuGu4i--zIpvYGQ7avvT
-    KH4DQhb2531zNVAcWiFlSr01hbGuXnI4IoYAl6h6icXfLoZcVbX5U3d>
-X-ME-Proxy-Cause: dmFkZTGYF3JbjWv55JkfUfh/jYASBdk7VNFK1P9Skoin6Up91gQ9OfjqX5QzLj8NWvGxxO
-    +foO/IwnSB42EVYcLuPn26rGm37NdSb0tlXyRSfDTITvEyyG3+AliX0WPfywvP5S8hNKif
-    8alAzBC+TaM1lGzkiVHWEQGVOrnt4OOlzNDG7fDCW6sdt6Bh2IPKNy9xGHuNoiUj1gsNmv
-    rd82oanEP26k9oDCbzKWn/uAvjNIwcgwR9JnbzTyQ7dglzjYypQ3MGwhsoWpPCIlRqWB++
-    hChRPmVtlnx8BxrO6+HXF278n8Qx1yGvtNRj+QwMavRL1wxXHBUNZ+pHb7t9X6tkg6I8mU
-    q4Eq8N/vtkx7TaKEFFE9coD8jUMQLDVYw5qsuUq2ictawGca/N1RV7Aa47eg5f/5m2uT7W
-    O0EKXzm8IJAmB09NhwrMzP5Sh2FV+yNZPlmkbTc8S/1HQY5K/2x9CLGhqBaIqEyiIHLqFu
-    SKK1Pxa9jIBUUyy3VM1s2pBHmlfq5CfZ29cBsu0oUDEfpIMry9+buK2G75h6o2CTBdkNl+
-    jJ3ct+tcTOzSIN5IsINSCnJjj+5qfGPBsWBmNTekrkeQOrkVRodTxUwJwrC4Tra27+btaa
-    Nx7UNHprPhz+tf2w8QN8en1AIFPJXKfjDpZLQsNCZmm0fuw6z+FhJahqmH+Q
-X-ME-Proxy: <xmx:J3wya3I1rV9BxG6gQH4ifqvnjuODysgM_ibzrsTGOZuWPY8aQCl1Nw>
-    <xmx:J3wyaxrNSeHBZO_KjxCjg9omemR2IM6bawIegXsoBN2u7pZE0kSE6w>
-    <xmx:J3wya9u6k3OwywHZk-E3Xqka0l__fHLx2udjelW7gXCnp0s0Sj-Nkw>
-    <xmx:J3wyazKdVSl1yaOOAuz_Og7-js57VQuzJIeJRUNwjAYvwsI8ZIBujQ>
-    <xmx:J3wya0q9tERsbWANatTzFJWM8bknW7GnUdAweCDyXMTuoaykk7c8_uES>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 1CC7D7839B2; Mon, 28 Dec 2026 10:11:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=DKQ39Ev9
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ef23c94113so3424341f8f.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 07:18:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1798471100; x=1799075900; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UxIQsd1TQYxKiQQk45zU5HO8GuGcqqcoTJb4+7Y1j0w=;
+        b=DKQ39Ev92rIL2jThRLhY/pnx9RL8HruDPLttQy1vDv2QPeGaKVBXeLDunNPe7PH2eL
+         mqJ26ddsGyVXNSDDctrdTRGccGf1kkc/1CSqb8ZRD/bwfr7xLYGrpsVIKA5Css4kub8p
+         oR3umRg3tyrf9chjEVF8snVWXMmYoAwud7+WyKBbHpo1HGGydAuLxfRscSKwKjkg1GPO
+         C2z0CxWIX6yUAxz/BVtx7b7quAmRIPOF/6OdmbQ+wmaNCyzg0idAaFIG8mAWyCTGGUpc
+         IA/Nhi2StONTyGsTDC6XHSzNJU3YbjnjCVu32plbjVFJEq8ZmUfds5sou4AmkIDxx89f
+         VdtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798471100; x=1799075900;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UxIQsd1TQYxKiQQk45zU5HO8GuGcqqcoTJb4+7Y1j0w=;
+        b=R9RqLkn6DZPODvnaXTeiT5KDxGGJhL1rxaQKEPzhcNLXWjey4hL/4dm+M+Lkatzwjs
+         l2qKpu/CDuJW2TBvL5JzhbXHOMy4cteCBv3lwaii4AADPEuy6IWjJd4TZ4G6j8+5uALJ
+         Az1RSR6FIbPhzi57mHgIn6t4B67Vrzpe3MQp9pNaI6mj0N5U5s5y3Ky5r8xOhOszOBKb
+         529pbxc1auRLU3Ty7a6KYwm3E5VSGFsg8x18TRF5g1nnoBcSQ7lH+5gqRFayDU2Z0Srj
+         fK1lk0X1LWCW8fPWGv01qLhCr/gf6ObMmLhHQdeK2Bs2vtKA3ecruXIUPN4oy8KI9lRA
+         K5Uw==
+X-Forwarded-Encrypted: i=1; AL+hErGJ76d4uPxHii/F+Oqr0de1/e05QE1Onyv4yj3dqN6eq/0TzAdV7JJsqgI1g5gQ/xFJAJ853A8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8drm9qbCG+boQIL4yJJd1ZIsLxtlJ/wlOYz+a+HLI73SWpGKa
+	65jvy1A0tSYIz+xpcDmAUSVVxC5Bj3JJRC/PstlJ0JbyRipPW183Mckd2+pG0g1+FiY=
+X-Gm-Gg: AZFdTZfOMs9LG4pC9SSKin0jNkDnm4La6KWOlF/GvAwxiFGFTJ9EZVRVQS9bQQO2f1G
+	SqnkADugeWwCxwTeQ5lF4devFgN4rXy+Em9mRH9hI90RvFGxm8+SFsyOoR4IgJoJ17LsPapGj1K
+	z0zC8OcItM5Pz0Qi5pIxS8YON8F1dTXzjS7CIM02m3RAFthdMETPBDcMa/fE46VtmPVYzwD9ww0
+	l/zMXB6TWRZSBulOJX9MFJL99B9odaE0Rgxk68xurghpUFrlYLifElEQMDOB/V60K4wIxRhWXLe
+	3S6MgHwqYRiqPXBpMFgGyVnmjOvGZ883k2dsYOn5hdPN+7lOHN6GYQdktxR7GUSRuFqyKsI8K/y
+	6JMxUsgl/XVede5/8SEN3NxTR7qCXcO+Zy4ad679AvE8tsTD1RJNpGshij3oUeNYVcMwz3oR/Xc
+	jsdLsXDkM6foBqSyLWWv6qpMJpFxyQ9+fwk+FAYx7uT2NNHuTMMTjNGjnixydLHOgXlffZaXxRC
+	F37zqKHCxSRFbKMZ/m96MzbHc/H/etr6UlVq4nHaSwW2xxX6Bayj1wvXanF+kUsuQhCj7qk1ts1
+	nLfLVqw6GQTo6PuYO9ysJvDmJfhvIp/PIsd9l5kcErJzqUFPqBv6jA4=
+X-Received: by 2002:a05:6000:2911:b0:4f0:d6d7:ef9a with SMTP id ffacd0b85a97d-4f0d6d7f2a6mr35424738f8f.12.1798471100034;
+        Mon, 28 Dec 2026 07:18:20 -0800 (PST)
+Received: from [192.168.0.102] ([109.160.72.185])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm63197932f8f.56.2026.12.28.07.18.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 07:18:19 -0800 (PST)
+Message-ID: <e1f905b1-bf12-4897-9158-ff205bdcb3f8@blackwall.org>
+Date: Mon, 28 Dec 2026 17:18:17 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,159 +92,175 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AqVyUWd1heco
-Date: Mon, 28 Dec 2026 10:11:14 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: luob87709@gmail.com
-Cc: "Jeff Layton" <jlayton@kernel.org>,
- "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <50636ef6-5edd-4db4-b96f-57e3b4852a72@slotpi15m67>
-In-Reply-To: 
- <179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4>
-References: 
- <179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4>
-Subject: Re: [PATCH] SUNRPC: serialize socket callbacks with sk_callback_lock in
- svcsock
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 0/4] net: bridge, dsa: track MDB memberships
+ by cookie
+To: admin@wizle.tech, Jiri Pirko <jiri@resnulli.us>,
+ Ivan Vecera <ivecera@redhat.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org
+Cc: bridge@lists.linux.dev, linux-doc@vger.kernel.org,
+ =?UTF-8?Q?Jens_Emil_Schulz_=C3=98stergaard?=
+ <jensemil.schulzostergaard@microchip.com>
+References: <20261227-mdb-pair-v3-0-689979a9b9e6@wizle.tech>
+Content-Language: en-US
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20261227-mdb-pair-v3-0-689979a9b9e6@wizle.tech>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hello, thanks for the report.
+On 12/27/26 12:12, Anatoliy Oleinikov via B4 Relay wrote:
+> A switch whose multicast entries are keyed by MAC address and VID cannot
+> tell apart IP groups that share a MAC address: when a port leaves one of
+> them, its driver removes the port from the entry the other group still
+> needs. Jens Emil Schulz Østergaard showed in a review of the lan9645x
+> driver [1] that the driver cannot count its way out of it, as the bridge
+> also notifies switchdev of changes to an existing port group.
+> 
+> v2 made the bridge notify only when a group is joined or left, and counted
+> the entries in DSA. Nikolay Aleksandrov showed on dsa_loop that a count
+> per MAC address and VID cannot be exact: it cannot tell the failed
+> addition of one group from the successful one of another, and neither can
+> the check that keeps the replay from repeating a queued addition. He
+> suggested to give each membership a cookie, which is what v3 does.
+> 
+> Patch 1 gives each port group and each host join a u64 cookie and passes
+> it in the MDB object. Patch 2 stops the notifications for changes that
+> the MDB object does not carry. A replace still notifies, with the same
+> cookie, so that it retries an offload that had failed. Patch 3 indexes
+> the MDB entries of DSA ports in an rhashtable. Patch 4 makes DSA count the
+> entries on all ports, and hold one reference per cookie: a repeated
+> addition does not take another one, and the deletion of a membership that
+> the port has not accepted does not drop the one of another group. What is
+> left of them when a port leaves a bridge, or fails to join it, is deleted
+> before the drivers are told that it leaves.
+> 
+> Drivers other than DSA see one new field, which they can ignore, and fewer
+> repeated additions.
+> 
+> The fix for the replay of the deletions, which stops at the first one that
+> fails, is sent separately to net: "net: bridge: switchdev: continue MDB
+> deletion replay on error". The series does not depend on it, but both
+> change the lines around the calls in br_switchdev_mdb_replay(), so merging
+> net into net-next will conflict there.
+> 
+> One case stays as it was. When the last port leaves an L2 group that the
+> host has joined as well, br_multicast_sg_del_exclude_ports(), which is
+> meant for (S, G) entries, clears host_joined without a notification. The
+> host entry then stays in switchdev. With patch 4, DSA deletes it when the
+> port leaves the bridge.
+> 
+> Tested in an arm64 virtme-ng VM on net-next (all four patches build
+> cleanly with W=1 individually):
+> 
+> - bridge_mdb.sh, bridge_mdb_host.sh, bridge_mdb_port_down.sh,
+>   bridge_igmp.sh (17/17) and bridge_mld.sh (15/15) all pass.
+>   bridge_mdb_max.sh passes 67/73; the 6 failures are in
+>   test_maxgroups_too_low() on ctl4/ctl6, where the test script itself
+>   calls bridge_maxgroups_errmsg_check_cfg instead of ..._${CFG} on a
+>   control-plane add that has no netlink extack.
+> - On veth with ftrace on switchdev_port_obj_{add,del}: a port group
+>   added, replaced twice (including source_list) and deleted makes 4
+>   additions and 2 deletions; a host join added, replaced and deleted
+>   makes 2 and 1; IGMPv3 EXCLUDE {}, BLOCK {S1}, ALLOW {S2} followed by
+>   delete makes 3 additions and 3 deletions (down from 6 and 3).
+> - On dsa_loop with test-only MDB ops (supporting -ENOSPC injection on
+>   port_mdb_add) and a test-only knob to skip the deletion replay, traced
+>   with dsa_mdb_* events:
+>   - two groups sharing one MAC (239.1.1.1, 239.129.1.1) produce add_hw,
+>     add_bump (refcount 2), del_drop (1), del_hw;
+>   - failed add of G1 (-ENOSPC), successful add of G2 on the same MAC,
+>     then del of G1 leaves G2 untouched (no driver call); del of G2 calls
+>     del_hw;
+>   - failed add of G1 (-ENOSPC), then replace retries and succeeds
+>     (add_hw); a second replace on the offloaded G1 is a no-op (same
+>     cookie); del calls del_hw;
+>   - host join on br0 takes references on the CPU port, host replace is a
+>     no-op, host del drops them cleanly;
+>   - port leave with and without the deletion replay removes both
+>     references, and re-joining and re-adding hits add_hw, with no kernel
+>     warnings.
+> 
+> The code, the changelogs and this letter were drafted with Claude
+> (Anthropic).
+> 
+> [1] https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
+> 
+> Changes in v3:
+> - Identify memberships by a u64 cookie in struct switchdev_obj_port_mdb
+>   instead of counting per MAC address and VID (Nikolay Aleksandrov).
+> - Compare the cookie in the replay's check for queued additions and on
+>   the completion of an offload.
+> - Notify switchdev of a replace again, with the same cookie, so that it
+>   still retries a failed offload, as mlxsw needs. The changes of the
+>   offload flags in v2's patch 1 are gone with that.
+> - Do not pass the host joins that (S, G) entries inherit from (*, G) to
+>   switchdev, neither in the replay nor in a deletion through netlink.
+> - Drop v2's patch 2. The replay stays off while snooping is disabled, as
+>   lan966x and mlxsw need. Its other part, going on past a failed
+>   deletion, is the separate fix for net.
+> - Look up the MDB entries of DSA ports in an rhashtable instead of a list.
+> - Undo an addition on the other switches of the tree and on the conduit if
+>   one of them refuses it, and let a deletion reach all switches even if
+>   one fails it.
+> - Delete the leftovers of a port before DSA_NOTIFIER_BRIDGE_LEAVE, also
+>   when joining the bridge fails, and delete them from the DSA links of
+>   other switches, the CPU port and the conduit too.
+> - Update all comments on the address tracepoints, and dsa.rst.
+> - Link to v2: https://lore.kernel.org/netdev/20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech/
+> 
+> ---
+> Anatoliy Oleinikov (4):
+>       net: switchdev, bridge: add membership cookie to MDB objects
+>       net: bridge: mdb: notify switchdev only on membership changes
+>       net: dsa: index port MDB entries in an rhashtable
+>       net: dsa: track bridge MDB memberships by cookie on all ports
+> 
+>  Documentation/networking/dsa/dsa.rst |  16 ++-
+>  include/net/dsa.h                    |  15 +-
+>  include/net/switchdev.h              |   6 +
+>  net/bridge/br_mdb.c                  |  12 +-
+>  net/bridge/br_multicast.c            |  29 +++-
+>  net/bridge/br_private.h              |   7 +-
+>  net/bridge/br_switchdev.c            |  30 ++--
+>  net/dsa/dsa.c                        |  20 +++
+>  net/dsa/port.c                       | 259 +++++++++++++++++++++++++++--------
+>  net/dsa/port.h                       |   9 +-
+>  net/dsa/switch.c                     | 167 ++++++++++++++++++----
+>  net/dsa/switch.h                     |   8 ++
+>  net/dsa/trace.h                      |  24 ++--
+>  net/dsa/user.c                       |   2 +-
+>  net/switchdev/switchdev.c            |   1 +
+>  15 files changed, 477 insertions(+), 128 deletions(-)
+> ---
+> base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+> change-id: 20261208-mdb-pair-65233035bfbc
+> 
+> Best regards,
+> --  
+> Anatoliy Oleinikov <admin@wizle.tech>
 
+Hi Anatoliy,
 
-> - __udp_enqueue_schedule_skb() invokes sk->sk_data_ready() in softirq
->   context without lock_sock() or bh_lock_sock(),
-> - TCP listening sockets invoke parent->sk_data_ready() from
->   tcp_child_process() without locking the parent socket, and
-> - sock_wfree() invokes sk->sk_write_space() without lock_sock().
->
-> As a result, svc_data_ready(), svc_write_space(),
-> svc_tcp_listen_data_ready(), and svc_tcp_state_change() can read
-> sk->sk_user_data concurrently with svc_sock_detach() and dereference
-> svsk after svc_sock_free() has freed it:
+I think cookies are the right way to count memberships. Hw install
+needs separate tracking though. If two groups share a MAC/VID and VLAN recreation
+clears the hw entry, replacing either group should reinstall it and leave the
+count at two. In v3 the existing cookie makes replace a noop.
 
-None of the three callers listed invokes sk_state_change. Is there a
-caller of sk_state_change that does not hold the socket lock? If not,
-the description shouldn't list svc_tcp_state_change() as affected.
+Failed deletion or rollback also needs to leave enough state for
+cleanup to be retried. The silent L2 host leave needs to retire its
+cookie so repeated joins don't accumulate refs.
 
+I'd keep the current IGMPv3/MLDv2 notifications so state changes can
+still retry a failed add.
 
-> Fixes: 069c225b8820 ("SUNRPC: lock the socket while detaching it")
+Also since patch 3 is a performance change, please include before/after numbers
+for the same cookie implementation with and without the hash table. How long is
+RTNL held during MDB replay and teardown at small and large group counts?
 
-Commit 069c225b8820 added lock_sock() and the sk_user_data = NULL
-store to svc_sock_detach(). The callbacks read sk_user_data without a
-lock before that commit as well, so it narrowed this race and did not
-introduce it. Is there an earlier commit this tag should name?
-
-
-> diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
-> index 48c4c0ad720e..682970e6c737 100644
-> --- a/net/sunrpc/svcsock.c
-> +++ b/net/sunrpc/svcsock.c
-> @@ -345,20 +345,24 @@ static void svc_sock_secure_port(struct svc_rqst *rqstp)
->   */
->  static void svc_data_ready(struct sock *sk)
->  {
-> -	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
-> +	void (*odata)(struct sock *sk) = NULL;
-> +	struct svc_sock	*svsk;
->
->  	trace_sk_data_ready(sk);
->
-> +	read_lock_bh(&sk->sk_callback_lock);
-> +	svsk = sk->sk_user_data;
-
-svc_data_ready() runs each time TCP queues received data on a
-connected socket. Taking a BH-disabled rwlock there costs two atomic
-operations on sk_callback_lock for every call, even when the lock is
-not contended. I'd like to find a way to keep that cost out of the
-socket receive path -- or the patch description / cover letter
-should include measurements that demonstrate the performance cost
-of the patch, as it is currently proposed, is acceptable.
-
-<hand waving>
-
-Notice that the callbacks do not need to exclude each other. They
-need the svc_sock to stay allocated until they return. RCU can
-provide that guarantee without a lock in the callbacks. AFAICT:
-
- - The four callbacks fetch the svc_sock with
-   rcu_dereference_sk_user_data() inside rcu_read_lock().
-
- - svc_sock_detach() clears the pointer with
-   rcu_assign_sk_user_data(sk, NULL).
-
- - svc_sock_free() defers kfree(svsk) until after a grace period.
-   struct svc_sock does not have an rcu_head today, so one would
-   need to be added for kfree_rcu().
-
-rcu_assign_sk_user_data() and rcu_dereference_sk_user_data() also
-order the store in svc_setup_socket() against the callbacks, so the
-wmb()/rmb() pair can still go away.
-
-With RCU, a callback can run after svc_sock_detach() has returned
-and before the svc_sock is freed. Can you check that
-svc_xprt_enqueue() and svc_xprt_deferred_close() are safe to call
-on a transport that svc_delete_xprt() is tearing down? I believe
-XPT_BUSY is still set at that point and svc_xprt_enqueue() returns
-early, but each of the four callbacks needs to be checked carefully.
-
-</hand waving>
-
-Folks on netdev who know the socket callback code better than I do,
-please chime in.
-
-
-> @@ -366,15 +370,20 @@ static void svc_data_ready(struct sock *sk)
->   */
->  static void svc_write_space(struct sock *sk)
->  {
-> -	struct svc_sock	*svsk = (struct svc_sock *)(sk->sk_user_data);
-> +	void (*owspace)(struct sock *sk) = NULL;
-> +	struct svc_sock	*svsk;
->
-> +	read_lock_bh(&sk->sk_callback_lock);
-> +	svsk = sk->sk_user_data;
->  	if (svsk) {
-> -		/* Refer to svc_setup_socket() for details. */
-> -		rmb();
->  		trace_svcsock_write_space(&svsk->sk_xprt, 0);
-> -		svsk->sk_owspace(sk);
-> +		owspace = svsk->sk_owspace;
->  		svc_xprt_enqueue(&svsk->sk_xprt);
->  	}
-> +	read_unlock_bh(&sk->sk_callback_lock);
-> +
-> +	if (owspace)
-> +		owspace(sk);
-
-I wonder if this new logic can lose a wake-up on a TCP socket.
-svc_xprt_enqueue() now runs before the saved sk_write_space callback.
-On TCP the saved callback is sk_stream_write_space(), which clears
-SOCK_NOSPACE:
-
-net/core/stream.c:sk_stream_write_space() {
-	if (__sk_stream_is_writeable(sk, 1) && sock) {
-		sk_clear_nospace(sk);
-	...
-}
-
-svc_xprt_enqueue() -> svc_xprt_ready() -> svc_tcp_has_wspace() tests
-the same bit:
-
-	return !test_bit(SOCK_NOSPACE, &svsk->sk_sock->flags);
-
-__tcp_check_space() invokes sk_write_space only while SOCK_NOSPACE is
-set. So svc_xprt_ready() sees the bit set and declines to enqueue the
-transport, and then sk_stream_write_space() clears the bit. TCP does
-not invoke sk_write_space again until SOCK_NOSPACE is set again, and a
-transport with XPT_DATA set can sit unqueued.
-
-The RCU version does not need to move the saved callbacks out of the
-critical section, so each callback could keep its current order.
-
-
--- 
-Chuck Lever
+Cheers,
+  Nik
