@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457500;
-	b=Mn14juUIfTzpnKhLp5UTu3O+OeuHIvQunOPuOkA/IEWRDwOP89BnMZz0rGlgKqPKlxK2
-	 OH6u9XRpb2O35hFLYgqW+Pk35Sg74mWPAg/n8G3jwgekwJlKfB7tfPxOd0ROk+TUyGhM3
-	 OUROnoPKrRr611myPE3K2aGIffBGlJEPAn+2dbaPjtsFb9lcXyb7LOy2AvGoPzrnyXRZs
-	 zl02WmUBhUCa6azecafTYVLef+YJpCYL4JqLdokhOyLYY/dFGB2ci4J8TlKzcE2XRWyKI
-	 Clg0vHgCliyHg9Kg59st9neetd8pwx1pyJqpJ4PrWYqMMyb/G0n7A0pqXiPlHh9hKDQ==
+	t=1798457857;
+	b=CCtjgy4S7wrUAXV6n7cRp94miuTLdhg+k1qekA2Ynyu7UjHgfowAEoMsTaYqtKqRqCjr
+	 4uZ2ggP3un3iWxKdkkb2igLpEligTiXrq3WZEd5eunux7jt1CJM5ceEehV+srYjQMeViB
+	 /26FzuncKUBuZacVkLHY1pBWYbv0zE5T2YKJTyDEj9jgOakjG3V4agOA3I+aosCXmXldD
+	 79lPKZfH7V+Dl/XKPVWaZMRqXatM9NTqHErwQWeoPV07xMkJcV/oPVDRYYM/6xYb2Afvb
+	 nhLc9st3XLMCK7IX1lO7ca6mqsb3S6Piy27ujubVG+/ZfFALMktW2VRXQCGVeR3sEew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457500;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=McmdDkKIfzQ0mb617T3ZXDrUStJRCpGwTbwl+TL7XQY=;
-	b=oOo3YsclPBJahQCO37IEn9AYXep6ubIvmliCRX0x/Tx/tCWMRQQGIn5Jo6LGL41PO0Dc
-	 Xp0lMU4wmo1wQeGc+koi82JNHyO3dEDHipP7/2DG7cbg4ZubFFTq/ASDFu0sHatfCfrBE
-	 git3WF0N8SSVreDMZ0CXT1Y4IE1RuUE2TVDzsiOwTOwnU8GYE2ofsBSnoTTVuVdDV6amZ
-	 LsIHEu+A+c6Mkp21tXIvLTK2mlua0QGHZOLfjmns93+fPwP2gPy1ZXmyNlc7Li2N65C3P
-	 v2U+4EgRfQNnMhreafy7GpupSMnGph/r3frL7aGi2RkzWaBnGObIzlsgz1s5UhCiQVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457857;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xRYOC6XbibFmt5mh8+lZGL2Ju/ZHzGFsTzUv36yBdXM=;
+	b=gN05YVQkciV6gyPWfb0UUq2Ha8OZ40kPdyjlpbrCK+UEhEF7/TN8Wt7KqD/GCC0G9q6Q
+	 kOIe0c02oV65+PViPBtzkY5V4/svp4qQ8uvooTNfwkYSsQ5/DoqamboodQBG11H+NEnRL
+	 nI3wNk7KzmcaI7k/mCM3JB8ZA0hZxdjrNE7OVBpqb/as1+DosD6gEKF6w59Ang2Vq8dqs
+	 OF1lxWSNnN3BwpR10R2bEm9ipE28+wyqPNEtHVQxl1oWs/ctx7X0QS8ymk2RfltJBbKTA
+	 A+g+Tr6O05wfRHk/1bNYdbBqDgFsLVE/n74qwulZphcEMM+XZ4io1gRiQBtM3ZskLqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TINjReWW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D41606A68E
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 11:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8D41606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4fb73e868aaso5595580b6e.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 03:31:39 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798457498; x=1799062298;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=McmdDkKIfzQ0mb617T3ZXDrUStJRCpGwTbwl+TL7XQY=;
-        b=ecz/JAYzwexaQWYj+Dollp1ftI00ICqfcrSFYo2WzyOrNN5fxrDMb1qjNDmGD1NRUM
-         Pi86fWJp6VeLi709EdJG/xGtlbNTcDjM/wpkEvyYNriryCN9BkYR00dW3yx6jFCmQ3l/
-         Ndi9qrKDIKsshdnWwkgYN0UEemn3jpjcTJX9cqjiar6S2lJBQKURLzTbfAXCarxn0vDM
-         79sjIxk3EKI8fGNwSXlruMzqjg4WUA1Fa9QJJsK4NbBrAsZgqvtQT/UYhFNEovuv9ehN
-         TR7fa4OGiIQj8OEldl12kR1cVvsYhVAH60CIUyNI3JdQvvGEpiwAGb/SbtEDaZJrkdVb
-         pRDg==
-X-Forwarded-Encrypted: i=1; AL+hErGlyInvHM2dGBrLYJ5Tt8nAXIkcPOTqQ7wZ0OQQwa4WadxI+0rLMn1ZQTQ6dWHoKztzJC3qFkE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEj8HFL9RLW1/3j0KDKTEpP5TIMQivkTbakcZ9yLSsV7ZyNCTZC
-	2i7a+8xIsLtDHFIXY0s9I1PBQmsprANKKFfW0seOUb0/OJX6eyY99XmO/xMfg9SL3n/MUx4SW8O
-	bi8Sj3D2ESlg5d334V8l1uRujVTQYekBvJZqbqCNAgpJvmRQ5D6cIP57XgHE=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0ED606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 11:37:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TINjReWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031671F000DA;
+	Mon, 28 Dec 2026 11:37:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798457857;
+	bh=xRYOC6XbibFmt5mh8+lZGL2Ju/ZHzGFsTzUv36yBdXM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TINjReWW3jBLbLsXeOOi31+H6a5IyQP1CoE1vhVjEgb5hulIb3lx0JhMxCUEhhliU
+	 Cs6es6/uGIK81dlWzT85mVsFoxqoDWtq7ATFMM3EDoEq6t+b9HHGXPMq/REEkpNgVd
+	 POsLWZcCoS+XFRUigVJuT+1s/aJE4uT2JsRL9VlF3nCb7DrSYe5vVleAUkXKMeCACQ
+	 WaTCs0NYxPP/V6KjodkR4MJzf9FV5qF7SyhjOm/Jdr4jy5VWYO3KniV3LLnZ8dTc4+
+	 IKaBMSS1OYuC/vsX3wJQUgBP539vGEVQEtsYL4ugp1LKwYeKK4WqkGm561EuWd8798
+	 AWrG+BgYzoxxw==
+Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
+ PM_GENERIC_DOMAINS
+From: netdev-bot+sashiko@kernel.org
+To: shawn.lin@rock-chips.com
+Cc: andrew+netdev@lunn.ch, kuba@kernel.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, marius@psihoexpert.ro, heiko@sntech.de,
+ coiaprant@gmail.com, edumazet@kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Date: Mon, 28 Dec 2026 11:37:36 +0000
+Message-ID: <179845785655.179043.7516493717642353617@kernel.org>
+In-Reply-To: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
+References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,299 +64,150 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3a19:b0:55b:fcf7:61f8 with SMTP id
- 5614622812f47-589a376ae9bmr16227184b6e.40.1798457498733; Mon, 28 Dec 2026
- 03:31:38 -0800 (PST)
-Date: Mon, 28 Dec 2026 03:31:38 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b32489a.c835f8c0.2fdb71.0028.GAE@google.com>
-Subject: [syzbot] [atm?] [usb?] KASAN: slab-use-after-free Read in atm_dev_ioctl
-From: syzbot <syzbot+ced2ff35c2533da6f8e2@syzkaller.appspotmail.com>
-To: 3chas3@gmail.com, baldrick@free.fr, davem@davemloft.net, 
-	duncan.sands@math.u-psud.fr, edumazet@kernel.org, gregkh@suse.de, 
-	horms@kernel.org, kuba@kernel.org, linux-atm-general@lists.sourceforge.net, 
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, 
-	netdev@vger.kernel.org, pabeni@redhat.com, syzkaller-bugs@googlegroups.com, 
-	willemb@google.com
-Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-syzbot found the following issue on:
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-HEAD commit:    742bc5bf1c12 Add linux-next specific files for 20261221
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=14144f73580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=6f08896d5db00402
-dashboard link: https://syzkaller.appspot.com/bug?extid=ced2ff35c2533da6f8e2
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11310d83580000
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The issue was bisected by AI to:
+- [High] The patch removes one trigger of the RK3288 breakage and leaves
+  the cause in place.
+- [Low] The commit message says the affected devices 'fail probe when
+  CONFIG_MODULES=n', which suggests that modular kernels are unaffected.
+- [Low] After this patch, nothing in the PCS_XPCS_ROCKCHIP Kconfig entry
+  says that the XPCS needs a power-domain provider.
 
-commit c59bba75fa500f13ef14215d599ee0d7faa1b954
-Author: Duncan Sands <duncan.sands@math.u-psud.fr>
-Date:   Wed May 11 18:24:03 2005 +0000
+--
 
-    [PATCH] USB ATM: new usbatm core
+net: pcs: xpcs: rockchip: fix RK3288 regression from PM_GENERIC_DOMAINS
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=8077e34b-cf97-4d48-98e5-b5a0ccd7fd7b
+This commit drops the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP, so
+that enabling DWMAC_ROCKCHIP on 32-bit RK3288 no longer turns on genpd when
+no power-domain provider is built. RK356x continues to get PM_GENERIC_DOMAINS
+through ROCKCHIP_PM_DOMAINS.
 
-AI-generated root cause summary:
-In drivers/usb/atm/usbatm.c, usbatm_atm_init() registers an atm_dev via
-atm_dev_register() passing the heap-allocated inline string
-instance->driver_name (offset 16 of struct usbatm_data), which
-net/atm/resources.c:__alloc_atm_dev() stores as a raw pointer in dev->type
-without copying. Because atm_dev_register() exposes the device on the global
-atm_devs list before instance->driver->atm_start() runs, a concurrent
-atm_dev_ioctl() call can look up and hold a reference to atm_dev while
-atm_start() fails. Upon failure, usbatm_atm_init() calls atm_dev_deregister()
-without waiting for external references to drop, and usbatm_usb_probe()
-immediately frees instance with kfree(), leaving dev->type dangling and causing
-a slab-use-after-free in strlen(dev->type) inside atm_dev_ioctl(ATM_GETTYPE).
+Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ced2ff35c2533da6f8e2
+> PSCI. All devices with power-domains then fail to attach to a domain and
+> fail probe when CONFIG_MODULES=n:
 
-AI patch candidate, your feedback is welcome:
-atm: duplicate type string when allocating atm_dev
-https://lore.kernel.org/all/5ddbf1c8-c76d-4d30-a26d-abef7e2201f7@mail.kernel.org/T/
+[Severity: Low]
+This isn't a problem with the code change, but is the failure really limited
+to CONFIG_MODULES=n?
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+ced2ff35c2533da6f8e2@syzkaller.appspotmail.com
+With PM_GENERIC_DOMAINS=y and no provider, __genpd_dev_pm_attach() returns
+driver_deferred_probe_check_state(), which never returns 0:
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: c59bba75fa50 ("[PATCH] USB ATM: new usbatm core")
+drivers/base/dd.c:driver_deferred_probe_check_state() {
+	...
+	if (!driver_deferred_probe_timeout && initcalls_done) {
+		dev_warn(dev, "deferred probe timeout, ignoring dependency\n");
+		return -ETIMEDOUT;
+	}
 
-==================================================================
-BUG: KASAN: slab-use-after-free in strlen+0x57/0x70 lib/string.c:403
-Read of size 1 at addr ffff88807c57a010 by task syz-executor187/6039
+	return -EPROBE_DEFER;
+}
 
-CPU: 1 UID: 0 PID: 6039 Comm: syz-executor187 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- strlen+0x57/0x70 lib/string.c:403
- __fortify_strlen include/linux/fortify-string.h:218 [inline]
- atm_dev_ioctl+0x36f/0x1390 net/atm/resources.c:236
- sock_do_ioctl+0x101/0x320 net/socket.c:1326
- sock_ioctl+0x57a/0x7e0 net/socket.c:1447
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f798bf2884b
-Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
-RSP: 002b:00007f79896ec100 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007f79896ec160 RCX: 00007f798bf2884b
-RDX: 00007f79896ec160 RSI: 0000000040106184 RDI: 0000000000000008
-RBP: 0000000000000007 R08: 0000000000000000 R09: 0000000000000000
-R10: 00007f79896ec160 R11: 0000000000000246 R12: 0000000000000008
-R13: 00007f798bfc8ba8 R14: 0000000000000006 R15: 00007ffdcf300278
- </TASK>
+With CONFIG_MODULES=y the devices first get -EPROBE_DEFER, then -ETIMEDOUT
+once the deferred probe timeout (10 seconds by default) expires. In both
+cases platform_probe() returns before calling the driver's own probe.
 
-Allocated by task 10:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
- __kasan_kmalloc+0x93/0xb0 mm/kasan/common.c:429
- kasan_kmalloc include/linux/kasan.h:268 [inline]
- __do_kmalloc_node mm/slub.c:5601 [inline]
- __kmalloc_noprof+0x366/0x720 mm/slub.c:5626
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- _kzalloc_noprof include/linux/slab.h:1305 [inline]
- usbatm_usb_probe+0x75/0x1db0 drivers/usb/atm/usbatm.c:1024
- cxacru_usb_probe+0x17f/0x220 drivers/usb/atm/cxacru.c:1364
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:400
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
- __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
- device_add+0x7d7/0xb80 drivers/base/core.c:3800
- usb_set_configuration+0x1bad/0x24c0 drivers/usb/core/message.c:2314
- usb_generic_driver_probe+0x8d/0x150 drivers/usb/core/generic.c:250
- usb_probe_device+0x1c3/0x3b0 drivers/usb/core/driver.c:294
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
- __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
- device_add+0x7d7/0xb80 drivers/base/core.c:3800
- usb_new_device+0x9aa/0x1690 drivers/usb/core/hub.c:2714
- hub_port_connect drivers/usb/core/hub.c:5586 [inline]
- hub_port_connect_change drivers/usb/core/hub.c:5739 [inline]
- port_event drivers/usb/core/hub.c:5903 [inline]
- hub_event+0x290f/0x4d80 drivers/usb/core/hub.c:5985
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
- kthread+0x38c/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+Could the changelog describe CONFIG_MODULES=n as the reported configuration
+rather than as a condition for the failure?
 
-Freed by task 10:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:240 [inline]
- slab_free_hook mm/slub.c:2807 [inline]
- slab_free mm/slub.c:6704 [inline]
- kfree+0x1c7/0x650 mm/slub.c:7014
- usbatm_usb_probe+0x17e4/0x1db0 drivers/usb/atm/usbatm.c:1202
- cxacru_usb_probe+0x17f/0x220 drivers/usb/atm/cxacru.c:1364
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:400
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
- __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
- device_add+0x7d7/0xb80 drivers/base/core.c:3800
- usb_set_configuration+0x1bad/0x24c0 drivers/usb/core/message.c:2314
- usb_generic_driver_probe+0x8d/0x150 drivers/usb/core/generic.c:250
- usb_probe_device+0x1c3/0x3b0 drivers/usb/core/driver.c:294
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
- __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
- device_add+0x7d7/0xb80 drivers/base/core.c:3800
- usb_new_device+0x9aa/0x1690 drivers/usb/core/hub.c:2714
- hub_port_connect drivers/usb/core/hub.c:5586 [inline]
- hub_port_connect_change drivers/usb/core/hub.c:5739 [inline]
- port_event drivers/usb/core/hub.c:5903 [inline]
- hub_event+0x290f/0x4d80 drivers/usb/core/hub.c:5985
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
- kthread+0x38c/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+> diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+> index 108d47257bee2..19ae5af2335a9 100644
+> --- a/drivers/net/pcs/Kconfig
+> +++ b/drivers/net/pcs/Kconfig
+> @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
+>  	tristate "Rockchip XPCS controller support"
+>  	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
+>  	select GENERIC_PHY
+> -	select PM_GENERIC_DOMAINS if PM
 
-The buggy address belongs to the object at ffff88807c57a000
- which belongs to the cache kmalloc-2k of size 2048
-The buggy address is located 16 bytes inside of
- freed 2048-byte region [ffff88807c57a000, ffff88807c57a800)
+[Severity: High]
+Does removing this select fix the cause of the RK3288 probe failures, or only
+one way of reaching them?
 
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff88807c57b000 pfn:0x7c578
-head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0xfff00000000240(workingset|head|node=0|zone=1|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 00fff00000000240 ffff88801cc42000 ffffea000094e810 ffffea0000bf2010
-raw: ffff88807c57b000 0000000000080005 00000000f5000000 0000000000000000
-head: 00fff00000000240 ffff88801cc42000 ffffea000094e810 ffffea0000bf2010
-head: ffff88807c57b000 0000000000080005 00000000f5000000 0000000000000000
-head: 00fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5671, tgid 5671 (syz-executor), ts 83952089257
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1893
- prep_new_page+0x22/0xb0 mm/page_alloc.c:1901
- get_page_from_freelist+0x2529/0x2570 mm/page_alloc.c:4030
- __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5577
- alloc_slab_page mm/slub.c:3432 [inline]
- allocate_slab+0x7d/0x5e0 mm/slub.c:3547
- new_slab mm/slub.c:3598 [inline]
- refill_objects+0x339/0x3e0 mm/slub.c:7632
- refill_sheaf mm/slub.c:2962 [inline]
- __pcs_replace_empty_main+0x2d2/0x6c0 mm/slub.c:4871
- alloc_from_pcs mm/slub.c:4947 [inline]
- slab_alloc_node mm/slub.c:5081 [inline]
- __kmalloc_cache_noprof+0x39e/0x610 mm/slub.c:5746
- _kmalloc_noprof include/linux/slab.h:984 [inline]
- rtnl_newlink+0x147/0x1c30 net/core/rtnetlink.c:4150
- rtnetlink_rcv_msg+0x802/0xc00 net/core/rtnetlink.c:7208
- netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2591
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x435/0x5c0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xde/0x100 net/socket.c:2284
-page last free pid 5638 tgid 5638 ts 63486818666 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1435 [inline]
- __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2991
- __slab_free+0x269/0x2c0 mm/slub.c:5996
- qlink_free mm/kasan/quarantine.c:163 [inline]
- qlist_free_all+0x99/0x100 mm/kasan/quarantine.c:179
- kasan_quarantine_reduce+0x148/0x160 mm/kasan/quarantine.c:286
- __kasan_slab_alloc+0x22/0x80 mm/kasan/common.c:364
- kasan_slab_alloc include/linux/kasan.h:258 [inline]
- slab_post_alloc_hook mm/slub.c:4769 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- kmem_cache_alloc_noprof+0x2b4/0x600 mm/slub.c:5107
- alloc_filename fs/namei.c:147 [inline]
- do_getname+0x2e/0x250 fs/namei.c:187
- getname include/linux/fs.h:2604 [inline]
- getname_maybe_null include/linux/fs.h:2611 [inline]
- class_filename_maybe_null_constructor include/linux/fs.h:2635 [inline]
- vfs_fstatat+0x45/0x190 fs/stat.c:382
- __do_sys_newfstatat fs/stat.c:556 [inline]
- __se_sys_newfstatat+0x118/0x3a0 fs/stat.c:550
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+The commit message says "RK3288 has no usable genpd provider because
+ROCKCHIP_PM_DOMAINS depends on HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses
+rockchip,rk3066-smp instead of PSCI."
 
-Memory state around the buggy address:
- ffff88807c579f00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff88807c579f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ffff88807c57a000: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                         ^
- ffff88807c57a080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff88807c57a100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-==================================================================
+The tree does have an RK3288 provider. rockchip_pm_domain_dt_match[] in
+drivers/pmdomain/rockchip/pm-domains.c contains
+"rockchip,rk3288-power-controller", and rk3288.dtsi instantiates that node.
 
+The driver doesn't appear to need PSCI firmware either, since
+rockchip_do_pmu_set_power_domain() skips the SMC call without a conduit:
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+	/* Inform firmware to keep this pd on or off */
+	if (arm_smccc_1_1_get_conduit() != SMCCC_CONDUIT_NONE)
+		arm_smccc_smc(ROCKCHIP_SIP_SUSPEND_MODE, ROCKCHIP_SLEEP_PD_CONFIG,
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+So the provider seems to be missing only because of the Kconfig dependency,
+which can't be met on 32-bit arm when CONFIG_ARM_PSCI=n.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Is that dependency still needed? Commit bc4bc2a16097 ("pmdomain: rockchip: Fix
+build error") added it to avoid an undefined reference to
+arm_smccc_1_1_get_conduit().
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+Commit 6cc03818814a ("firmware: smccc: Provide stubs for
+HAVE_ARM_SMCCC_DISCOVERY=n"), already in this tree, now covers that case:
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+	#define arm_smccc_1_1_get_conduit()	SMCCC_CONDUIT_NONE
 
-If you want to undo deduplication, reply with:
-#syz undup
+With this patch, an RK3288 kernel with ARM_PSCI=n still has no power-domain
+driver. Won't the same probe failures return as soon as something else enables
+PM_GENERIC_DOMAINS?
+
+In a multi-platform ARMv7 kernel, ARCH_EXYNOS and ARCH_OMAP2PLUS both select
+it, and the path is then:
+
+platform_probe()
+  dev_pm_domain_attach()
+    genpd_dev_pm_attach()
+      __genpd_dev_pm_attach()
+        driver_deferred_probe_check_state()
+
+Would it be better to drop the HAVE_ARM_SMCCC_DISCOVERY dependency from
+ROCKCHIP_PM_DOMAINS, or relax it to HAVE_ARM_SMCCC? The RK3288 devices would
+then find their provider, and the select removed here would be harmless.
+
+This alternative comes from reading the source and has not been built or
+booted. COMPILE_TEST on other architectures would need checking if the
+dependency is dropped completely.
+
+>  	help
+>  	  Support for XPCS controller on Rockchip RK356x SoC.
+
+[Severity: Low]
+This isn't a regression, but could the help text mention that the XPCS needs
+ROCKCHIP_PM_DOMAINS?
+
+The binding lists power-domains as required, and xpcs_rk_serdes_phy_poweron()
+fails the probe without genpd:
+
+	ret = dev_pm_genpd_rpm_always_on(dev, true);
+	if (ret) {
+		dev_err(dev, "Failed to power on power-domains\n");
+		return ret;
+	}
+
+On arm64 with ROCKCHIP_PM_DOMAINS=n (or REGULATOR=n) and nothing else enabling
+PM_GENERIC_DOMAINS, the driver still builds but its probe always fails with
+-EOPNOTSUPP. xpcs_rk_create() then returns -EPROBE_DEFER to dwmac-rk, which
+hides the real reason.
+
+The removed select enabled only the genpd framework and not the provider, so
+the XPCS was already unusable in that configuration before this patch.
+Restoring the select would bring back the RK3288 problem, so a sentence in the
+help text should be enough.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224112737.1381154-1-shawn.lin%40rock-chips.com
