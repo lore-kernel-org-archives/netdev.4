@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798422293;
-	b=rTi23wzA8t+9rW87RsgB2I8TUUdvA2DgDEAa9RI4UHDLx9YXNurMIdd2zen3q4bNZXqp
-	 0OdnytqFeEYkKpLPA4WeuicNW5nBmMYvwlq31EGiL0jGFQYviTrF7P5UUncBI5Ozt7vcR
-	 L9e9lk41SXzDdx8w+Gzcm/U6cVTBsq61JA40ckkH0s40WdxNwo0qojlW0wcYHqXYzfad9
-	 wOlClarlnmITvnx/gWXh0t+wbW5i8SLVN7mlmPPd32Q8l11P0PwDPR3vSC/yVaQc4LpGt
-	 wYKr8LxyaDAmIWVnwztOdpT6GBrk2f2+4TttHeikBFRrxrHhG3BaxogiGwATKBOaUbA==
+	t=1798422539;
+	b=TVQt426QhbHpbjbQydi0SREI/AMRUZAOyB8NNrsV69t9UChtjj63fLrfV1heR0z5W99C
+	 vgpHWRRd/MD5APRfBD62nO3cl0eoRQLX8Fka/yY15aaq5WcdKmDZ9599OWpQ3oh5bTJiK
+	 XyzHmD4uxXBDhk/C7Zc2yZJbDLgz2y08DNuW8CLteYcVbQX5jo8PDp6CEci22YwLlzsk9
+	 bRRZ7ebb5267OwMzy7aT19dQ6LdjvmoS5RUpHg4lpIq8oHF4Z5IL7x6239v+wAWCmRV77
+	 48WHThx8dMnbVzQAuvG8aHlBo/SMxLkjUSEBGAZHbHDIyqGU/cZPDbDK3Gl1BOS7+Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798422293;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6MKzqU0dL0BAcVwteyooY00xfjTgenRNVBkqzDZxwoE=;
-	b=g7cSRWv37pet/ftt0+pgsP9Ton3sYCsgvLrDi21Q+PWb6DZGEYlEIgV6IZgYnoPKoA7x
-	 +q/GSKvTN2VT8PCKdyyi9BD2lIUF/iR8lfrJQVbVQnjmwqkJCu9kMMIqEZlbKbhPex2DL
-	 yT2g+vyiJHRab6WeXqW26Si5YTO1rlFwtTpNBBpMvZ/Ck1AN68Gmjt0S7pTfAa++96lU6
-	 6yJUcv8U5vEOIxoEmlS5Ohov869GnXkl9UgWKE6FgXmFWzGZHXVjmdo24A6P0VHeXJJP5
-	 AZFjQq9G+1pNthyUHE4outvKMnVZpbt1buwMoBzo9Vp2UWNoujIGK/0kGWYnvSXkgJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422539;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kN3+5LRuw0HIeKdCNoU5PiPBSM9MQnJfRnluLufKp2E=;
+	b=paBP0s3YTKq08177he8eipQZdcwrJ1WReJETHOIrP3SJ/bCNkR7J883pyaUSqs2hOZyi
+	 h0avBj9kmjp8kyxt6x8cKwrgrA6IeYgLOFyMCPllz/WCQ09U03FkPNL9jSchUtTkMiooB
+	 FTz8Y3vcDz8fTNKf9chYkpBJEq1GJgzDKo/Z3ZT90CfJKKRPynOISQzdvfzK1MLVcTLz3
+	 7f4JHcbazqZVWWHE5pxQBx1lT2Evc7xRz4iFJRaqBw97RZufXxvGRAIVlneoDjZcsBmyR
+	 yfEbk33aTVlA1IvrOqhn3tE2gK8vRfGyAp9ltxK18yzuJpFZveCiNruxg+qTzjkO7/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RQX6v71p;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=O3Pfwj2h;
+	arc=none smtp.remote-ip=185.70.43.100
+Received: from mail-43100.protonmail.ch (mail-43100.protonmail.ch [185.70.43.100])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B661F606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B661F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3142606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:48:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3142606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RQX6v71p
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e647b688a3so2711795b3a.0
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 17:44:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1798422292; x=1799027092; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6MKzqU0dL0BAcVwteyooY00xfjTgenRNVBkqzDZxwoE=;
-        b=RQX6v71ppT1ZLvy5L76tsscp2yc8JmgFoDrlGnxz0Dt/h6P8dH8dLpRk9pNNQTG3Z7
-         Y39ljS21Dy4Sw70qp7dJAu4Tq2YwrYgxRxBBeLG70niYXnxh6lF5vaqF+6n1114z9Eir
-         wfH2+lnUwlIVJY8gIZ13pG1w3rESkHWuvSItpw9IX7klmAf6epsn9LIX1Kb89fNlUUBr
-         hcz+3P4zsTbGHsPm0ySzZYCkFEtJxQ0mIIuhytFxScNlv4wfH7zFBk5bsJJvDmC6l5wJ
-         3IlsM78POWKuHmaL9gmzV26ns2bkC2u9/qpH4Qd8RZsTCOK9onBy4MsZXwq+Q4R3fmO1
-         BSEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798422292; x=1799027092;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6MKzqU0dL0BAcVwteyooY00xfjTgenRNVBkqzDZxwoE=;
-        b=BifnRFpGSW5OwESB+/b4cWxYH5ZdCGTm7TLh5CjqFoxcc8V0jI6SB7Q+cOg+FgEMVH
-         7mvtQZeS6yS0fpifXMhxLO7OkScbz4c+89eg5oePoX+jkmEebwReJK2Ley10X89skO9A
-         mYy61jChxajyd3gdRR//5AFFH9XZu//QU/Nj47xq+IOLRNuhPGHlIFmeF8eCFzoVkVrY
-         4a8kXP+wQpCFMAoySh16xXU9fMF2xBa5Vy13e/Wf8KwcIOTX7RL7Kdn9N3AtlqYdVaUw
-         b7+ct8K2oW7gFlIdFiUDIuBNJXw8hdurjIjpSQPuSzgqi0MBwycju4j8+whIis/Eo+eW
-         IxqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFvAvkNrbie40c1jeXr90CMcoMa/lQUoo17wWqyKLFltzlNNS/psJO9KW4YOzFSxmI56w4MLuc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRaJgJZi78XoptT7KFwqJb1NRjjyzayo6VQiH4K8QSek+2sglS
-	wq2AoXROF7wttgciLAmgyVi+GaXtatTzv71NF4gwjLSGTGhqES2vVzjdojjsqJpPJg==
-X-Gm-Gg: AZFdTZcdvQUTfCAlJyClnyIBNX3t3+ZmKKjPVcY53jd1LahFXg5umtFOqyEN1Hf2sLY
-	VwvKjsyzEMJ79xDENsHtQ8ivuueJEbItdSkA4f2wKTAhdzw7+ZVlgH6efcjC5YgTlsEYFd7mpSr
-	loB2yWa1IeBpGmWw35pwQNF7OEMS55flkoc1RHRsSHX6+VSGJ3PgtISYG/RXW32QMDzgnN4/dy0
-	0LpGdTyWfrpiWK9F0FV3XWJOE9vnUPcUVIVSxM5ZK7daCGCpWVBjo5QiBJZOhXe8ffezFxseqzs
-	YCSbRb/S0Vu/Y+FWg0bwK3M4CtNNQga/V0Pmh8WsgvhcQ8SByA04vfzaG8vCZp4u19mtTVk26oI
-	/F4gykz3dWbaLvBmFDSDUd/cGV+MTOqsVcEEyUi+z8eJ8QfzJDE+EN/TB+fmUM60dbJ7F9EuTx6
-	zzDCjKQ0xHjYLOOLFwzXnri+f11kl96oBr4RxF/ai9G3CMOEDPF0I5OTTWGWT/f0uVI/bCyUZHU
-	6KlUxfl6N5RTSgdHUhkqwkfpsPPYMvIo6xqhdJPj63OFMODDzqoR6kww7lgo2CSMv1zp/k/yuj+
-	Rqj8IWBa72AT6TJWMEfGvLMgxldpbjUjExGSjunkabeWzKO4sUmmMIySrAaEUg61s+pWV6938hr
-	V0hECEQK+slkF/5JU2TibDvpmGZiMjFP8EzQ1SnhWRvlXrWR3SInUXDHkmK+Q
-X-Received: by 2002:a05:6a00:e0e:b0:88d:4241:9fa4 with SMTP id d2e1a72fcca58-8f274dc1b5cmr10827262b3a.11.1798422292014;
-        Sun, 27 Dec 2026 17:44:52 -0800 (PST)
-Received: from cantal.lan ([58.136.73.247])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623bcfasm18817304b3a.18.2026.12.27.17.44.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 17:44:51 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Ahmad Byagowi <ahmadexp@gmail.com>,
-	netdev@vger.kernel.org
-Cc: richardcochran@gmail.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	vadim.fedorenko@linux.dev,
-	julia.lawall@inria.fr,
-	lkp@intel.com
-Subject: Re: [PATCH net] ptp: annotate the EXTTS pin configuration lock contract
-Date: Mon, 28 Dec 2026 08:44:46 +0700
-Message-ID: <20261228014446.762342-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261227-ptp-extts-lock-annotation-ahmadexp@gmail.com>
-References: <20261227-ptp-extts-lock-annotation-ahmadexp@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=O3Pfwj2h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798422536; x=1798681736;
+	bh=kN3+5LRuw0HIeKdCNoU5PiPBSM9MQnJfRnluLufKp2E=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=O3Pfwj2hJvtFTYrY2LGNANCXf/443yOBSJLUkGKsnh/T6hd5WJvjFydJU2ZuS7iyu
+	 +anOqOWGLake2mHMwEa28qLggKeTmyPIDj1kjDbuMpgrrUHuzNi6yQu9+G7gs3RbZK
+	 ZyzZZCX2NvLshw5HM0Z/u4n7HEslvLlIjdFbQJcmoEU7FQb7XvHIf2TurZKaekmLAY
+	 +5DUExymAR6vWy51Kd3MRWTf3IUuMjF06243OI1IHDVQGsbsfo3M0DO5Wgui9Gl7KK
+	 sPmnQB2t1HglCqcwXvBj4arpO7Tc1234O+MRRpOUG3CZzC5JAtR96dCFX/NAOVqoi4
+	 +u9ioExiJerwg==
+Date: Mon, 28 Dec 2026 01:48:51 +0000
+To: Alexander Aring <alex.aring@gmail.com>, Miquel Raynal <miquel.raynal@bootlin.com>
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: linux-wpan@vger.kernel.org, netdev@vger.kernel.org
+Subject: [PATCH net] ieee802154: hwsim: honor LQI when creating a new edge
+Message-ID: <179842252700.2166497.4448128119785460760@proton.me>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: 2d098709b51a66303d0c14453ef50b764a939e79
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,22 +61,75 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 27, 2026 at 12:47:17PM -0800, Ahmad Byagowi wrote:
-> Annotate ptp_extts_enable() and propagate the same requirement through
-> ptp_disable_pinfunc() and ptp_set_pinfunc(). The sysfs and ioctl entry
-> points and event teardown already hold the lock. Keep the lockdep
-> assertion and leave runtime locking unchanged.
+hwsim_alloc_edge() ignores its lqi argument and always stores 0xff, and
+hwsim_new_edge_nl() ignores the optional MAC802154_HWSIM_EDGE_ATTR_LQI
+attribute and passes a hard-coded 0xff.  An edge created with NEW_EDGE
+and a specific LQI is therefore reported as 0xff by GET_RADIO until
+SET_EDGE is called.
 
-I built this on net 38541e187605 with gcc (arm64, W=1) and with clang
-23.1.5 (x86_64, context analysis enabled for drivers/ptp). Neither gave
-any warnings.
+Store the provided LQI in hwsim_alloc_edge() and parse the optional LQI
+attribute in hwsim_new_edge_nl(), keeping 0xff as the default when the
+attribute is absent.
 
-I also removed the pincfg_mux locking in turn from each of the five paths
-that reach these functions: EXTTS and pin configuration through ioctl and
-sysfs, and ptp_disable_all_events(). Clang reported the missing lock each
-time.
+Verified over Generic Netlink that default, 0x00, 0x80, 0xff and 0x42
+are returned by GET_RADIO, that SET_EDGE still updates LQI, and that a
+received frame reports the configured edge LQI via WPAN_WANTLQI.
 
-Reviewed-by: James Clark <jjc@jclark.com>
-Tested-by: James Clark <jjc@jclark.com>
+Fixes: f25da51fdc38 ("ieee802154: hwsim: add replacement for fakelb")
+Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+---
+ drivers/net/ieee802154/mac802154_hwsim.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ieee802154/mac802154_hwsim.c b/drivers/net/ieee802=
+154/mac802154_hwsim.c
+index 056e64b31b..4ec6a36646 100644
+--- a/drivers/net/ieee802154/mac802154_hwsim.c
++++ b/drivers/net/ieee802154/mac802154_hwsim.c
+@@ -558,7 +558,7 @@ static struct hwsim_edge *hwsim_alloc_edge(struct hwsim=
+_phy *endpoint, u8 lqi)
+ =09=09return NULL;
+ =09}
+=20
+-=09einfo->lqi =3D 0xff;
++=09einfo->lqi =3D lqi;
+ =09rcu_assign_pointer(e->info, einfo);
+ =09e->endpoint =3D endpoint;
+=20
+@@ -583,6 +583,7 @@ static int hwsim_new_edge_nl(struct sk_buff *msg, struc=
+t genl_info *info)
+ =09struct hwsim_phy *phy_v0, *phy_v1;
+ =09struct hwsim_edge *e;
+ =09u32 v0, v1;
++=09u8 lqi =3D 0xff;
+=20
+ =09if (!info->attrs[MAC802154_HWSIM_ATTR_RADIO_ID] ||
+ =09    !info->attrs[MAC802154_HWSIM_ATTR_RADIO_EDGE])
+@@ -594,6 +595,9 @@ static int hwsim_new_edge_nl(struct sk_buff *msg, struc=
+t genl_info *info)
+ =09if (!edge_attrs[MAC802154_HWSIM_EDGE_ATTR_ENDPOINT_ID])
+ =09=09return -EINVAL;
+=20
++=09if (edge_attrs[MAC802154_HWSIM_EDGE_ATTR_LQI])
++=09=09lqi =3D nla_get_u8(edge_attrs[MAC802154_HWSIM_EDGE_ATTR_LQI]);
++
+ =09v0 =3D nla_get_u32(info->attrs[MAC802154_HWSIM_ATTR_RADIO_ID]);
+ =09v1 =3D nla_get_u32(edge_attrs[MAC802154_HWSIM_EDGE_ATTR_ENDPOINT_ID]);
+=20
+@@ -623,7 +627,7 @@ static int hwsim_new_edge_nl(struct sk_buff *msg, struc=
+t genl_info *info)
+ =09}
+ =09rcu_read_unlock();
+=20
+-=09e =3D hwsim_alloc_edge(phy_v1, 0xff);
++=09e =3D hwsim_alloc_edge(phy_v1, lqi);
+ =09if (!e) {
+ =09=09mutex_unlock(&hwsim_phys_lock);
+ =09=09return -ENOMEM;
+--=20
+2.56.1
+
+
