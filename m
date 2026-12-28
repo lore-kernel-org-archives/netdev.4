@@ -1,94 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798453596;
-	b=R4j26s3SKDLFOugo4vKWWb4sNtdGHZdjVB8dECjyaeg2wt/y3q1M/27XApnFaYsZqBSK
-	 yZW0eorP7SFg3Y3M9lefoS7GXcakLcY1uCceOScw4pNNy1EtIim4kkgMwu8ODmgH6Jpo5
-	 lB7b4qy4XnowJRIggBLfl0t11PYw4t2DeN4ZhIVwY5ILO7vMStxe0lVlOIUhdOvE9osAs
-	 9Z8YTyKJYNtoeR/c9UTiwJOmtrtvQv18gqU6uNG95G+FFws100CvwbDKt8pPZLOZUbMY7
-	 TDtdD6YXb09R/WWcC+YlN8j54WVq9aiFIpeq/iRGuLy62JvBm1HoDVa4utoAWKn2ahw==
+	t=1798454369;
+	b=JLsqMTnVhedIZUqdpAYuKwu1RBwQWytywJ3YN278yqyBCsdTVb4qsTQy4WsdoxGUtaB5
+	 r2ZTlEDXr3ShENch2mmbGjd3SFbmzGBtvrVEiEwwsf9JywNWWeq3PIXp2ieA3kgh/WLEn
+	 PU6OpmhqjPXEzpm0QnbQQYnRWAdvb48gThdrMnJ47twkK2Lnpc8h51csI/kEKK8ccemEp
+	 9X52Lj2MXXwkcPVE9AWue4tuKBZUbIdV9/tS1NMn7QIldpgkXmtNN62+1SNGMD7mJsjyK
+	 GIPbcwHXWluxqSWQyqqd3iah0eJO7o9f/i6Z108fzlv3aaeQSsKWfaUARqUmpSPy+SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798453596;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=na/nk/htpA9V1o+90bGlvNLRnXsMrK39jk1R7//51xI=;
-	b=K+kAX8CUYwZt3zyb8bEdePRiMjnfAyTeKTAnR1kamt3L8nQNogXTmW3VGKX9RIo0hQxF
-	 kOjH+NIgIx76otu+3hd9L083zjnJPN59udrP+179SxwC4wnVI0L4kEDnnQ673Ne7SozTE
-	 53wWJdcJ5Q/k2f1gr09TWtflTgz/lEqUXB0HjUnExI+dITe3CPhZQ828Meyh1ADX3zYGZ
-	 2gFyczorZcqXBTI5tPf7/sEqTmW94BkGaJQ4oKupIJj/9h/zs3JSWNEyF2P0co2WfK6eD
-	 AruptFLuTeAWD/aEAoRuHgKG80DrL46oRAtIOvRfLrwXEnv8DM7jV0fOVqSjjqNvuaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454369;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PPtL41HT9fzU/NmdvlksIOGKd10pwzDvdKZX/Zhwlfw=;
+	b=qsWLlshVuWBjHvxN53zgT3+r2HG7Kn8+5Qn2uz74vhLNNQPbTdkAkjp87aOaF8lmr4Vj
+	 JR4ooGwS9kIiAHsMi69Cl7/CB95doyiOnneHFS+LFyD1FrDbjzhIgKtgwfRRhqVF1N5ep
+	 Aajs2RO4EHR+Oslj+tvO1qRZnn7QKQEiqGydQ92JpcXWcBeaYXag3HI23/QI9eJqC/cAV
+	 AAl8lWOaazXqEzvf4MrKoHaPGsatIoON3mv+wWWWpoH6Z56vQUOxw0REBUp+NjMA7xfME
+	 l8Myp5O3ATro1AXyk9bTeEDw1fMTypuWCtb2tRfkH89x/Es0JhQXp74oY1sdw44xnbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BAZX2jDw;
-	arc=none smtp.remote-ip=209.85.210.227
-Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dna3mDSx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189B8606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 10:26:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189B8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD03606A31F;
+	Mon, 28 Dec 2026 10:39:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BAZX2jDw
-Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8f24950ad78so2092922b3a.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 02:26:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798453595; x=1799058395;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=na/nk/htpA9V1o+90bGlvNLRnXsMrK39jk1R7//51xI=;
-        b=ukJW0PHMY2citB1ILevnFQ5nJ8BCfF+qpgXAiTXGhqasy5mAF4KVbVZeIf2+LjPPi+
-         NJWfwOEPWIV81NFIOQWiS7E+jAd22f61Yfu/kAlrO3U6HDdDtjvTop/8l9iyxtQu7VSj
-         Vr03VVwDZNIBHqoC/ks08yvEplLqoGj8SdVleAPzqpjmZU0UG3OgEIpFy7/VpS2jMowV
-         JgdqSuQTgTbolJyhzeAVpSt6NTDsyqDi8WXcFVvxTVChv+0qqeHJuyAecHD7FxiyXM7J
-         au2dW97EN4RmqHmMnpwR6nS9FefMopqauLQ1ggsuzermKe15LxWKwY8B5vXxt5agWyTl
-         fx3w==
-X-Forwarded-Encrypted: i=1; AL+hErGqu08CFlL8wn5yErhi1JMONQO45itb+63PhgSLxWQdztNJ5ilRI/aBzL/aLhjW2CuJIb95bmU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFS+DMCp2hPJ/ctJme9ZGCMHyMcG8gHf5LyTRsE2QV5txgseAb1
-	Xo0EZWpqHV4SN4GUwyLWbAHHZui/uTtTeVSGsG/BcgZN+XVZPxPOuP6MoNNgGtU4bZ7bQMgOADX
-	er3yV0XhG6Zbh5CHV7NSwssPsdRO3bjIg7PnwArN43RYiCHgHgrZLhpKJWCOqReRZwgmJNzq8AW
-	TdfHG8gu9vWcbXhcKQ9d50FizhKRDfZaY2JlK4Asyon4WzgDjMpp5qbUs6zoPjf28h46JsUGTFL
-	qkl5l5x1gLZT67DHg==
-X-Gm-Gg: AZFdTZevQt82yzy7EtcpH23L3R6PWK3uByKNV6zQBs8rFTnJB41vhTiQrX15fyqnJX/
-	cTo0EXV6GPI3547TNPrMP1UbGvQ3EPQ5xClS/m60NrnVdTjeumRz1YpBEqvLi7g8F7YAsfJKmku
-	nSZ8HNhphzgLz7va0CxnBWcnuf6rC01Mc8U7lCu9Lb4WGnv/+TDkwREBllDv9DDej55dPIvFKHs
-	X8vRfwjZpAptd4wZsr/4lgoqRjBz0vFSPySfecH/bH11zOjgDC/pvZHpfvzWRfhVZltuG4rMf4K
-	NiDTf8J5eqIkq+m2fqD8XVbQdyru1D7hI3Jtqnc0ARUR0GZoEb4rtD/KzpG2fZWho9xKaMWCT63
-	WVOPEleN3QT2c8KcO8qdeAJmgZF0x7CCnz0P7KGZeBfz+beOajurVdTEedaIYxRa7F8a246en9y
-	OdBR5PbAuwsDYY1PFV84FoW7e6sHhYqS2rKo+aNRgnap9jixWU8w==
-X-Received: by 2002:a17:90b:2f0f:b0:3bb:ff17:fa50 with SMTP id 98e67ed59e1d1-3bbff17fc37mr12819380a91.51.1798453595277;
-        Mon, 28 Dec 2026 02:26:35 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
-        by smtp-relay.gmail.com with ESMTPS id d2e1a72fcca58-8f246273ee2sm739852b3a.7.2026.12.28.02.26.34
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 28 Dec 2026 02:26:35 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38d15a426ccso4384443eec.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 02:26:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798453593; x=1799058393; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=na/nk/htpA9V1o+90bGlvNLRnXsMrK39jk1R7//51xI=;
-        b=BAZX2jDwLjVgsczKjEWEn8eK+6OmA032StSJ7Ye9C82mTpDztLra8erBCF6BzBV2Y3
-         amORT1vBNABWcrRHfIFHtYpenhszcLUfVndVVfe0+sxlvpJOg9wAiD9J12yhSlqIKgCL
-         5IyZ8VUts4sZdOlFwwXdrmmDjVszb563uTLIs=
-X-Forwarded-Encrypted: i=1; AL+hErEpexXft4YwC8dJl4XVqf9y5oiHyuBS4hIV3xfzUAJXck+eaqGVLBpawfDEeZemPwYx6MY4Bqs=@vger.kernel.org
-X-Received: by 2002:a05:7300:5403:b0:36f:4981:da16 with SMTP id 5a478bee46e88-38b1fc8a847mr27911827eec.25.1798453593499;
-        Mon, 28 Dec 2026 02:26:33 -0800 (PST)
-X-Received: by 2002:a05:7300:5403:b0:36f:4981:da16 with SMTP id
- 5a478bee46e88-38b1fc8a847mr27911785eec.25.1798453592878; Mon, 28 Dec 2026
- 02:26:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dna3mDSx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CBE41F000D9;
+	Mon, 28 Dec 2026 10:39:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798454369;
+	bh=PPtL41HT9fzU/NmdvlksIOGKd10pwzDvdKZX/Zhwlfw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Dna3mDSxRPqMtIXaE35rA0XfbFlv0FGFFRUaTAHTc4gRv4WF23sDS4nPxI7UpRsRd
+	 Y9+Wq3QB6nZmklDYU5+H03IjHjrX8G7OFinhlAdw1t1D9i+7KIjuDEhs8VmuV+s5jW
+	 +mtbExMlcja1QhrhtxIHCYdFi5C3rjLdAkar9oW60wsnbenhl6rx+q7DF4NSNr8cxk
+	 3riBHABXzjYKQgCLeV59yiLd2cSPdAKYcEIRMmwvqLKbEcIrY7U2gWzntuV4fAJnko
+	 plGMkMZihS0XdQ3Hee5J7aPNRQfdwxP9Secm+uVe1eJhgh6rKPuDljp3wGdV7BhYN7
+	 2arx7Ln9vB2AA==
+Subject: Re: [PATCH can v4 1/3] can: vxcan: set can_iif and reset the hop
+ counter only across namespaces
+From: netdev-bot+sashiko@kernel.org
+To: benjamin.aregger@kognetwork.ch
+Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, shuah@kernel.org,
+ luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
+ linux-can@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Mon, 28 Dec 2026 10:39:27 +0000
+Message-ID: <179845436762.3130.11372294813878888712@kernel.org>
+In-Reply-To: <20261226213526.238269-2-benjamin.aregger@kognetwork.ch>
+References: <20261226213526.238269-2-benjamin.aregger@kognetwork.ch>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,169 +66,251 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179835550903.179043.14062134097661684885@kernel.org> <179835903826.1302913.2545874710097389826@gmail.com>
-In-Reply-To: <179835903826.1302913.2545874710097389826@gmail.com>
-From: Bhargava Chenna Marreddy <bhargava.marreddy@broadcom.com>
-Date: Mon, 28 Dec 2026 15:56:19 +0530
-X-Gm-Features: Aa3M54rQucQ9ybdYCAdSgxiBVXOaP_3G1zzyc_cUskkJayF5eZw4EgbPHBGyU-o
-Message-ID: <CANXQDtZD7hTN=R70=STX4jL8OOWYLM50a-re3MmZBoeCuEzbTQ@mail.gmail.com>
-Subject: Re: [PATCH net v3] bng_en: add the 800G CR8, SR8 and DR8 PHY types
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: netdev-bot+sashiko@kernel.org, vikas.gupta@broadcom.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000009c19fe0663af1b96"
 
---0000000000009c19fe0663af1b96
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-On Sun, Dec 27, 2026 at 1:40=E2=80=AFPM Alex Guo <alexguo1023@gmail.com> wr=
-ote:
->
-> > Can this mapping make a DR8 port stop reporting 100G NRZ, if firmware s=
-ets
-> > the 100GB NRZ bit (0x20) in its speed masks?
->
-> Yes, if firmware sets that bit for a DR8 module. I do not know whether
-> it ever does.
->
-> 100G NRZ uses 4 lanes, and ethtool has no 4-lane 100G DR mode, so there
-> is no correct entry to add to the table. Before this patch, such a port
-> listed the CR4, SR4, LR4_ER4 and KR4 modes, only because its media type
-> was unknown. None of them describes a DR module, so I left the NRZ entry
-> empty on purpose.
->
-> If firmware can report 100G NRZ for DR8, please let me know and I will
-> handle that case in a v4.
+Critical: 0 · High: 0 · Medium: 2 · Low: 3
 
-Hi Alex,
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Yes, firmware can set the 100G NRZ bit (0x20) in `support_speeds2` on
-a DR8 port.
+- [Medium] On every network namespace crossing, vxcan_xmit()
+  (drivers/net/can/vxcan.c:86-89) now overwrites can_iif with the peer's…
+- [Medium] When both vxcan ends are in one namespace, vxcan_xmit()
+  (drivers/net/can/vxcan.c:86-89) no longer resets can_gw_hops.
+- [Low] The kernel-doc of struct can_skb_ext (include/net/can.h:16)
+  defines can_iif as the 'ifindex of the first interface the CAN frame…
+- [Low] include/uapi/linux/can/gw.h:174-178 documents CGW_LIM_HOPS as
+  limiting the hops 'of this specific rule'.
+- [Low] can: vxcan_xmit() TOCTOU race with netns change while skb is in
+  backlog
 
-1. The patch looks good to me as it is. ethtool has no 4-lane 100G DR mode,
-    so keeping the `[100GB][NRZ][DR]` slot empty is fine.
+--
 
-2. If you respin, please add a short comment above the 100G NRZ rows so the
-    empty slot is clearly intentional, for example:
-         /* No DR entry: ethtool has no 4-lane 100G DR link mode. */
+can: vxcan: set can_iif and reset the hop counter only across namespaces
 
-Reviewed-by: Bhargava Marreddy <bhargava.marreddy@broadcom.com>
+This patch changes vxcan_xmit() to set can_iif to the ifindex of the peer and
+to reset can_gw_hops only when a frame enters another network namespace.
+Within one namespace, both values are now kept across a vxcan pair, so can-gw
+hops are counted through it.
 
->
-> The link partner speed mask issue was there before this patch and would
-> need a separate fix.
+Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
 
-Agreed, that can be fixed separately.
+> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
+> index 51148a81d1d9d..8475e283061a6 100644
+> --- a/drivers/net/can/vxcan.c
+> +++ b/drivers/net/can/vxcan.c
+> @@ -77,11 +77,17 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
+>  		goto out_unlock;
+>  	}
+>  
+> -	/* reset CAN GW hop counter */
+> -	csx->can_gw_hops = 0;
+> -	/* start with new CAN skb UID in the other namespace */
+> +	/* start with a new CAN skb UID for the peer */
+>  	csx->can_skb_uid = 0;
+>  
+> +	/* reset the hop counter and update the incoming interface only
+> +	 * when crossing network namespace boundaries
+> +	 */
+> +	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
+> +		csx->can_gw_hops = 0;
 
-Thanks,
-Bhargava Marreddy
+[Severity: Low]
+This is a narrow race with limited impact, but can the namespace
+comparison here be out of date by the time the frame is received?
 
---0000000000009c19fe0663af1b96
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+vxcan_xmit() compares the two namespaces and sets can_gw_hops and
+can_iif, but netif_rx() only queues the skb on the per-CPU backlog. The
+namespace used for delivery is read later, in net/can/af_can.c:
 
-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
-tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
-2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
-phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
-a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
-ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
-07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
-SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
-rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGqjCCBJKg
-AwIBAgIMFJTEEB7G+bRSFHogMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
-ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
-MDIzMB4XDTI1MDYyMDEzNTI1NVoXDTI3MDYyMTEzNTI1NVowge0xCzAJBgNVBAYTAlVTMRMwEQYD
-VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
-MDExNzERMA8GA1UEBBMITWFycmVkZHkxGDAWBgNVBCoTD0JoYXJnYXZhIENoZW5uYTEWMBQGA1UE
-ChMNQlJPQURDT00gSU5DLjEnMCUGA1UEAwweYmhhcmdhdmEubWFycmVkZHlAYnJvYWRjb20uY29t
-MS0wKwYJKoZIhvcNAQkBFh5iaGFyZ2F2YS5tYXJyZWRkeUBicm9hZGNvbS5jb20wggEiMA0GCSqG
-SIb3DQEBAQUAA4IBDwAwggEKAoIBAQCq1sbXItt9Z31lzjb1WqEEegmLi72l7kDsxOJCWBCSkART
-C/LTHOEoELrltkLJnRJiEujzwxS1/cV0LQse38GKog0UmiG5Jsq4YbNxmC7s3BhuuZYSoyCQ7Jg+
-BzqQDU+k9ESjiD/R/11eODWJOxHipYabn/b+qYM+7CTSlVAy7vlJ+z1E/LnygVYHkWFN+IJSuY26
-OWgSyvM8/+TPOrECYbo+kLcjqZfLS9/8EDThXQgg9oCeQOD8pwExycHc9w6ohJLoK7mVWrDol6cl
-vW0XPONZARkdcZ69nJIHt/aMhihlyTUEqD0R8yRHfBp9nQwoSs8z+8xZ+cczX/XvtCVJAgMBAAGj
-ggHiMIIB3jAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADCBkwYIKwYBBQUHAQEEgYYwgYMw
-RgYIKwYBBQUHMAKGOmh0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5jb20vY2FjZXJ0L2dzZ2NjcjZz
-bWltZWNhMjAyMy5jcnQwOQYIKwYBBQUHMAGGLWh0dHA6Ly9vY3NwLmdsb2JhbHNpZ24uY29tL2dz
-Z2NjcjZzbWltZWNhMjAyMzBlBgNVHSAEXjBcMAkGB2eBDAEFAwMwCwYJKwYBBAGgMgEoMEIGCisG
-AQQBoDIKAwIwNDAyBggrBgEFBQcCARYmaHR0cHM6Ly93d3cuZ2xvYmFsc2lnbi5jb20vcmVwb3Np
-dG9yeS8wQQYDVR0fBDowODA2oDSgMoYwaHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9nc2djY3I2
-c21pbWVjYTIwMjMuY3JsMCkGA1UdEQQiMCCBHmJoYXJnYXZhLm1hcnJlZGR5QGJyb2FkY29tLmNv
-bTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNVHSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAd
-BgNVHQ4EFgQUkiPQZ5IKnCUHj3xJyO85n4OdVl4wDQYJKoZIhvcNAQELBQADggIBALtu8uco00Hh
-dGp+c7lMOYHnFquYd6CXMYL1sBTi51PmiOKDO2xgfVvR7XI/kkqK5Iut0PYzv7kvUJUpG7zmL+XW
-ABC2V9jvp5rUPlGSfP9Ugwx7yoGYEO+x42LeSKypUNV0UbBO8p32C1C/OkqikHlrQGuy8oUMNvOl
-rrSoYMXdlZEravXgTAGO1PLgwVHEpXKy+D523j8B7GfDKHG7M7FjuqqyuxiDvFSoo3iEjYVzKZO9
-NkcawmbO73W8o/5QE6GiIIvXyc+YUfVSNmX5/XpZFqbJ/uFhmiMmBhsT7xJA+L0NHTR7m09xCfZd
-+XauyU42jyqUrgRWA36o20SMf1IURZYWgH4V7gWF2f95BiJs0uV1ddjo5ND4pejlKGkCGBfXSAWP
-Ye5wAfgaC3LLKUnpYc3o6q5rUrhp9JlPey7HcnY9yJzQsw++DgKprh9TM/9jwlek8Kw1SIIiaFry
-iriecfkPEiR9HVip63lbWsOrBFyroVEsNmmWQYKaDM4DLIDItDZNDw0FgM1b6R/E2M0ME1Dibn8P
-alTJmpepLqlS2uwywOFZMLeiiVfTYSHwV/Gikq70KjVLNF59BWZMtRvyD5EoPHQavcOQTr7I/5Gc
-GboBOYvJvkYzugiHmztSchEvGtPA10eDOxR1voXJlPH95MB73ZQwqQNpRPq04ElwMYICVzCCAlMC
-AQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMf
-R2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0EgMjAyMwIMFJTEEB7G+bRSFHogMA0GCWCGSAFlAwQC
-AQUAoIHHMC8GCSqGSIb3DQEJBDEiBCDJPS3DjVJUeyf8EC+qYe9VHA++5vWVeH8svLnBsKwwSzAY
-BgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEyMjgxMDI2MzNaMFwG
-CSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYI
-KoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCGSAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQBbwKee
-X47Bez4y82uZrxsIY4YVR60Shl/6wyrfEVL98f6Alkce6edxs+PQooDc/c7/ftSf2CBfvAMSkfFh
-0XJunVkRf/4Vbml2hcLkOE92B8fUP384LxtKM9oq6LBc3UCk62haQvzq308dYTh5XX4zVCmDgveq
-3QzYQR+VDr7T7GwlVJunU5Mxn/3xqti1Q+6+PqM3Lq2zGK+5hcexOSoN+QFPtVHbymrBhLcVwvOB
-e9MwNeW0wxpYUy2w7vnR5Hb2ivSKvD3tghoBJFAG/tXOAPBMrX0YYlVfxZqCL2judOYZTPLH+1No
-lpRMki1umajDEVPOGzqR1u23oteI/1du
---0000000000009c19fe0663af1b96--
+can_receive() {
+    ...
+	struct net *net = dev_net(dev);
+    ...
+}
+
+The v2 changelog notes say that the peer is closed and synchronize_net()
+has run before its namespace and index change, and that netif_rx() drops
+frames for a device that is not running. That covers new frames, but
+does it also cover an skb that is already in the backlog?
+
+For example, with both ends in namespace A:
+
+CPU0                                CPU1
+vxcan_xmit()
+  net_eq() is true, can_gw_hops
+  and can_iif are kept
+  netif_rx() queues the skb
+                                    __dev_change_net_namespace(peer, B)
+                                      netif_close(peer)
+                                      synchronize_net()
+                                      dev_net_set(peer, B)
+                                      peer->ifindex = new_ifindex
+process_backlog()
+  can_rcv()
+    can_receive()
+      dev_net(peer) is now B
+
+__dev_change_net_namespace() doesn't flush the backlog queues, and
+neither process_backlog() nor can_receive() checks netif_running(). If
+backlog processing is delayed long enough, for example in ksoftirqd, the
+frame enters namespace B with the hop count and can_iif from namespace
+A. A can-gw job newly created in B could then drop or misroute it.
+
+The same can happen when the peer moves from one foreign namespace to
+another, where can_iif holds the ifindex the peer had before the move.
+
+At worst this affects a few in-flight frames while an administrator
+moves the interface, and can_iif could already be stale before this
+patch. The new part is that can_gw_hops can now be stale as well, as it
+was always reset before.
+
+Is this window considered acceptable? If not, where would be the right
+place to close it, in vxcan or in the generic namespace change code?
+
+[Severity: Medium]
+Can this break existing loop-free setups that have both vxcan ends in one
+namespace?
+
+With the default max_hops of 1, consider these two jobs:
+
+    can0   -> vxcan0
+    vxcan1 -> can1
+
+The first job sets can_gw_hops to 1. vxcan_xmit() in drivers/net/can/vxcan.c
+now keeps that value because net_eq() is true, and the second job then deletes
+every frame:
+
+net/can/gw.c:can_can_gw_rcv() {
+    ...
+	if (csx->can_gw_hops >= max_hops) {
+		/* indicate deleted frames due to misconfiguration */
+		atomic_inc(&gwj->deleted_frames);
+		return;
+    ...
+}
+
+Before this patch the unconditional reset let these frames through.
+
+If the first job has a private hop limit of 1, the second job drops the frame
+for any max_hops value, because can_can_gw_rcv() has already raised the
+counter to max_hops:
+
+	if (gwj->limit_hops && ncsx->can_gw_hops == 1)
+		ncsx->can_gw_hops = max_hops - gwj->limit_hops + 1;
+
+The commit message does say that a setup routing on both sides with the
+default of one hop stops forwarding. As the patch is also tagged for stable,
+is it intended that such setups stop forwarding after a stable update, with no
+error reported to the sender?
+
+[Severity: Low]
+Should the CGW_LIM_HOPS description in include/uapi/linux/can/gw.h be updated
+for this change? It currently says:
+
+ * CGW_LIM_HOPS (length 1 byte):
+ * Limit the number of hops of this specific rule. Usually the received CAN
+
+can_can_gw_rcv() in net/can/gw.c applies limit_hops only when the incremented
+counter is 1, that is, on the first can-gw hop of the frame. Since
+vxcan_xmit() no longer resets can_gw_hops within one namespace, a rule behind
+a same-namespace vxcan pair now ignores its configured limit.
+
+For example, with max_hops >= 3 and vxcan0/vxcan1 in one namespace:
+
+    can0   -> vxcan0
+    vxcan1 -> can1     with CGW_LIM_HOPS = 1
+
+The second job increments the counter to 2 and skips the limit, so the frame
+can be routed again after can1. The limit applied here before this patch.
+
+The commit message mentions that the private limit of the second job no longer
+applies. The uAPI text doesn't mention the first-hop restriction, though, and
+the netlink request is still accepted and dumped as if the limit were active.
+The CGW_LIM_HOPS text is also unchanged at the end of the series.
+
+> +		csx->can_iif = READ_ONCE(peer->ifindex);
+
+[Severity: Low]
+This isn't a functional problem, but does the kernel-doc of struct can_skb_ext
+in include/net/can.h still match this assignment in vxcan_xmit()? It says:
+
+ * @can_iif: ifindex of the first interface the CAN frame appeared on
+
+When a frame crosses a network namespace, can_iif is now replaced with the
+ifindex of the vxcan peer. The field then holds the first interface since the
+frame last entered the current namespace.
+
+The uAPI text added later in the series by "can: gw: document
+CGW_FLAGS_CAN_IIF_TX_OK" describes the incoming interface that way, while
+include/net/can.h stays unchanged. Could the kernel-doc be updated to match?
+
+> +	}
+
+[Severity: Medium]
+Does anything still stop a frame that circulates through can-gw jobs in two
+namespaces?
+
+can_can_gw_rcv() in net/can/gw.c uses only can_gw_hops and can_iif to stop
+such a frame, and vxcan_xmit() now overwrites both on every namespace
+crossing.
+
+For example, with vxcan pairs (a1,b1) and (a2,b2) connecting namespaces A and
+B, and these jobs:
+
+    A: a1 -> a2
+    B: b2 -> b1
+
+a single CAN frame sent by a local socket on a2 would do this:
+
+raw_sendmsg() on a2
+    can_iif = ifindex(a2), can_gw_hops = 0
+
+vxcan_xmit(a2), entering B
+    can_iif = ifindex(b2), can_gw_hops = 0
+    job b2 -> b1 passes both checks
+
+vxcan_xmit(b1), entering A
+    can_iif = ifindex(a1), can_gw_hops = 0
+    job a1 -> a2 passes both checks
+
+vxcan_xmit(a2), entering B
+    same state as in the first round
+
+The increment in can_can_gw_rcv() is discarded at the next crossing:
+
+	ncsx->can_gw_hops = csx->can_gw_hops + 1;
+
+netif_rx() requeues the frame each time, so no recursion limit applies and the
+frame circulates until a job or an interface is removed or set down.
+
+Before this patch can_iif kept the ifindex of a2, so job a1 -> a2 dropped the
+frame after one round:
+
+	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
+	    csx->can_iif == gwj->dst.dev->ifindex)
+		return;
+
+Frames entering such a ring from another interface, such as a physical can0,
+could already loop before this patch. The new part is the lost termination for
+locally sent frames.
+
+The commit message acknowledges this:
+
+    Until now the stale index stopped some of them; it no longer does.
+
+Would it make sense to add a replacement bound, for example a count of
+namespace crossings that is carried over in the skb extension?
+
+> +
+>  	skb->pkt_type   = PACKET_BROADCAST;
+>  	skb->dev        = peer;
+>  	skb->ip_summed  = CHECKSUM_UNNECESSARY;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226213526.238269-1-benjamin.aregger%40kognetwork.ch
