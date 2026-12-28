@@ -1,98 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798460168;
-	b=VtuwYL/KkzLLAlioganE32Hv7HRot88ihE+gO3IdbF0aaG9i7vI+QGvtOACEgmjFa8pU
-	 MMRdPPtL0hA7xT0YmFWBA00BrPbbbVfx1wlDByMReJgMpnzp5Bo0sULX2unH/w4Ekdtoh
-	 sdusVrYkFrFI3teH99d8Ml0Kg6FDUu63ld6ccUuYnrh38pAQuYbL644LSWHmcr/7EhNRq
-	 ynaiq47Uol7aFGXgrDLR4BLwgo6BGLbAjVgPUj0M73UT/jAWFy0Y9DJno3uW0dRe/yl7Y
-	 EGwq0GZ3aclk/KGmU3F3o7BxvCiEuNLw2vslVKGIfwVpM9L6QHZye3Wcf164NwJALBQ==
+	t=1798460280;
+	b=aiMqIVADgZCJyraduQisHAfKrdeDhPDgT7v6yA3kVXZ/A/TN7ChtmSyY/33Kmc4IWWpA
+	 jL+3MttaU3okNetZc+UU76mAk4X86hI8fF0kIQjg8yIuf4TwX6ATc5xvaZRVxFXwk1bQc
+	 dAZuK3GMTwc4McPmH/oGqRZYBWfVbiCyXn9RKwcoCwJ358wpQLxaHz+2Q4BabKUSEcioc
+	 t1achdyqRNy15kySSX/y6NTDCuc0+NYA2Uft6HWENXS0THu1Pul9ReSLKg31XgqOb+Zpi
+	 YJPGZYoOr4vbHwgcrMgabVPRCl+noUoSdKSh4tzU2Xn65zbmzZiVLGGwj1DFJaiYqUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798460168;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JMRbjZ4b2PRiN4XcOdYSvFZxLqF37NyxUp82/N4yHMQ=;
-	b=zbMQrtxy9HRrLk1QvDudhsL1owRZ2g2D9j1zY/Y8hiW1uUnRs/dUyhCQqidT8FexXBhv
-	 YLGGNI8Jrax6PmBOI6rMf5bOBoyKjQAYA9mLiAK9sC46PFkAjA1hGDc17saPpuLwk15jx
-	 56+3WxZp4MUSjPOjwheUpopXBb8+jE2w4Wuj0WfpStTtjfHad9baYohzaAuPKby/mSWLR
-	 No6K9ZwtJtKwUGS4zLdvEn4ji5JxCimW35yQ2C+rPtahPpx3yGmSnRMqrzWwk0KVKgXhi
-	 OVzuuMijT/D3ASIcR85HdA5QatsPHfjTXvLcb+PfyKDzv6ibUPhnBXzx+8p0Q1+iHog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798460280;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=jx/zcyVMF16rKeAAWy8qa6OycRGcciHKdc+11F8jJsQ=;
+	b=K8X54u0BhZjY9+NizHKzkP92H0IMsD6ITrmhqn/AP2uSalb4akOf3VcfaEMzx3Az76CO
+	 2Gf8mZ6CaVJzaSlOthTgpTdNKmnzzIXjifsyLYYoTCFP37Z9+/ynKzwiqArzuvI/mjGQl
+	 o/oGx0RZQGeuLiRC/AtctsK3CvsiJoZc48XlEge+4PxWYS+uSYYGLTfp4SR/155m2jQYG
+	 6ZYZ273ljOyx0LfFNDP0lIUBwLZphvyAhc9Lhxgc/2wyugsY5u4337TG7IbWJNVbgPjU4
+	 rDVdLB8uwwbHqoTnpZddJYTUS91wYEFxXMrf9+iOS4AEFZVJ42DQbhDbaef4lTlW4uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wtdmpgZZ;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="X/0XAUw4";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PC8rI813;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE35606A682
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:16:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE35606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5912606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5912606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wtdmpgZZ
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8f2a3f8942aso806858b3a.1
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 04:16:07 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X/0XAUw4;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PC8rI813
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798460278;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jx/zcyVMF16rKeAAWy8qa6OycRGcciHKdc+11F8jJsQ=;
+	b=X/0XAUw4OATP863x31CNn+fYFOXP6sJKEcQsoqMPF3TUb++tvGoqGAEZdIUrEdFR9W8kvJ
+	BwBOBjr7v6wcIbPez7ziXh0iBQCkcoVpe0tmrJt/YZWHNmaW6jGn4JxcqpuSE3dsiSturo
+	zs92CcNiRwSRrv/8K7J8n6BRqybTu8Y=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-688-y5bAhQUGMNinKtMVDlZVkA-1; Mon, 28 Dec 2026 12:17:56 +0000
+X-MC-Unique: y5bAhQUGMNinKtMVDlZVkA-1
+X-Mimecast-MFC-AGG-ID: y5bAhQUGMNinKtMVDlZVkA_1798460275
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4f15400888eso1651240f8f.3
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 04:17:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798460167; x=1799064967; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JMRbjZ4b2PRiN4XcOdYSvFZxLqF37NyxUp82/N4yHMQ=;
-        b=wtdmpgZZXMGtYHHmurzetGPpP5YseFKcd+uTH0x0Lbu6N7wWJLYdAR0t6nrivGg2gm
-         p1NL+yhAa1tkCDy5w6OA8bkIP4k/GkNhOinkUmsCVFNaov2rLo/iihpz3i8i/fvkjhEO
-         Z73ZzceOM5xMODfoAaVK0QpW9527dFSH4b8XaIRd0lzHuHoGP6IIOmn0mdSToZcgeDCt
-         5RKApRkMCshqmFGl63P+nGjEO4ymbXX9/ceRCrE1mDiRGxHvIbp0rn7Fygu2gWkLflnI
-         Yh6xJvPA+kdsWmN7OfQH4c0lrBACofOBaeh9qJIYXDDp9AvM+T/6QQhKGTK+Byr+G8Jt
-         1KQg==
+        d=redhat.com; s=google; t=1798460275; x=1799065075; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jx/zcyVMF16rKeAAWy8qa6OycRGcciHKdc+11F8jJsQ=;
+        b=PC8rI8134Y5NHnb2c/qOp8jXQN/eGuXBhAvOqiIFFCUTty+HULUg7KAIbSce0Hp1Zq
+         QX9ElA0R1AJTOluOfUKVZ173v1gedsrDaVOXJUszbKmt3EaEHd0CLfyTzQ8bNTFhQmUY
+         VjGBWm/7D6U4YV9Chc/YNi6fhnaHiLBCapEFMfrCjRxtHICu2SHNOJc1G2gO7bDbOkaO
+         YhSCiBSCD3/AC9L2tXm7pdjeDC2zrE1wTVehim8StjEMXMmEnBYW8Uxe8/jpBoocWMF7
+         1Q28IO2Fjkvm9njEzlgSCeR60AEjDfn3LUPpBy6YX7xHMaTp08izVTprcRhGQ+Qd4D4z
+         65rA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798460167; x=1799064967;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JMRbjZ4b2PRiN4XcOdYSvFZxLqF37NyxUp82/N4yHMQ=;
-        b=z5qvednkqiEE2o8iQE98ja3vzYtSWWXULo3iOfm6ugK7d6X23D/BDSeK7pXU1gcXat
-         rDDiNnfqgPo4AJfTznR1cC0ccbqn6mWV0kOJKfiT/iPpo9zQ8Vcl2VJEHgI3fu6l+Eoy
-         WPbiAFeDVD/kJuVOB1DgsSCctjWDN8qO9XBFzAK8mTRL4uNInvMAUFhdk9Q8Qt1NFbvw
-         ZUeUIpcOaZ4oIBcRcyCIsbKhnkk6LGVTT+k96Y3rN76Q9WrAdTHiJqJdF2yKcuVAVF4g
-         zdEh/0uIKWjkv8baGVMM92Dh1XNeHayyNXjxprCk/vs3jtKhjbT5ZLu5xeBP0XSzDvHF
-         uniQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqQ23V7OOFkPFZbEqLtQTDNNhWGsbxdelvTBAWaUiz1eRV/SYjBa1mhIFJTjbB+p/sDeedPxM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDAhuVPMloiLnwYyyKpe0yS6WQR7YXoJsaq0bGUzRzK4biBIPU
-	EM2/xcTRCQIv5OAtqHlpHLkrkbpKmBYgReR4x3VSILp8hIMJT/yxisQl
-X-Gm-Gg: AZFdTZe4S3+pBiIxdeASA7FTlHqfxbByyJEBF3A5TTRBFGyznbU/vnMZsTPOVyLqLJl
-	X6aJkx9RlqZNGEU5UP/6t14lPCBJi2bQ0ZGsUKN0DAIuUUA4E42+WEbrXBWvEsnG2zBkT2E/QML
-	JAvUSP1E0nSuABtCAr/R8CG9Y/M1RmTiSrehiqUjjylPJr2SikmckoBQXIAv9/pGwuyiNnwIclG
-	DUVT02zVAIH9BmXeJgfcjKPA55jNAlEDwYDPeOLvkwFUfQy5zv8gLy6N71FfdUUHlmb5KHiiDIt
-	7P/KmpC6eYDdUVrHUaO2V9UguW2Bk6zafGyayhA5x7DbQmtw+M/fCVu+wAiQDPXDEiKGx4caq6n
-	IklWMVKPNVWer4IMf4pce9vAc1Kkjee/7EqvYEzLs3oMFz672kmJ+8HENX+Jr9j9jL8zwuj/iNh
-	eAs/NEU8oE1/pVVd9loyTBydjnS/TZCRUYp7CU/t9QxhTOvWfZjyu/Mz6+S/ERJD2ekA0Kgh+yM
-	A95Mn+jS6kCD5Ty2bm2Ev0vtKg/9Pmx1QkOfZpdHialRLpjkW74bDn8o8iObHnpaD+K/Ss2UyR8
-	kH+vuc3VkAz4wIUKH9ghgEBoWqsPdo+oWsrPIbVMDgDfOZUm+jhmXsY0LbeF1OjMUA==
-X-Received: by 2002:a17:903:1c3:b0:2f7:31f2:4816 with SMTP id d9443c01a7336-2f772325dd3mr175491845ad.38.1798460166999;
-        Mon, 28 Dec 2026 04:16:06 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212449sm181495115ad.25.2026.12.28.04.16.03
+        d=1e100.net; s=20260707; t=1798460275; x=1799065075;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jx/zcyVMF16rKeAAWy8qa6OycRGcciHKdc+11F8jJsQ=;
+        b=p8JpLqcMGZe/8dH3DeA7I6dbW+Afo7ZtYxMaKyXmirOLATXfY79AOAOwQ1QswRtx3R
+         e3KB3vQK4rEscdjiX8bPf3ZkgoioZ4wwsxlp7uh8f6bHL3wlYlI+DtmBrG7v84+4RWwr
+         NDu7LnRMZDYW0fLOa7xjuHGwtBORhZ7ihciln3YyXmrID64tul4T5uWUEhrs5AQ04DsM
+         czQ1vkO1VebXOU48h8WopBtiQIPboOI5Al3f0tj4zMyTHuWfTbzmeI0Tj/KVWNQgjdEk
+         LQtCYdmMRqJFvmkgzRzETEcteg24MAKGteLtQkQrsQzUS2n5c2FsUBH+hnK8OvmsyRz+
+         U3AQ==
+X-Gm-Message-State: AB4q+uGXWsbILMXTA1fNsmBUPiX/zyg6FtP9GxRVb98RYWltVap99hCx
+	6ttWr+PBD+W2gf2ksWjTa78HvUTBNsAaeRp7QnmNUlrhbPabMsh8HBdr0ap+PQwLxqisK608ZqI
+	9gBNTBIV0eLYS4UbhyMTijbICkLJOcj+bBqQh8c69Qerp+SIC1vV0a6eZ0A==
+X-Gm-Gg: AZFdTZfgACd7iauBFYbIjRLQ5y5/Xmdh4m0AG/T3EVh3siMcNROBjfqCigsZqnghKdt
+	gcYqFGZuWJ6LUJiB33K9FvTyt8aSA3Q7hZ5MhmbVlunj0v6/Oqk4ICLoddftc+xhmcaYk5r8wxJ
+	OAAD9g1LQuR5nV+NiXqhHPCKPznpIji+jMGL6Cfz3vrsE4k1Ho4BdUkVLYuO/4DFkI26Ega32SC
+	xWf5yX1QH6Recr4vFaQ8tO6geVbJu4vYAO/TL6m8kqJP61wnquQ1DHTFEHQASMMyf9cLXg/ozpx
+	B2l3Ds9U2DHwPatN2DnKsUMlOAWLJ0YYaC5AQFjt5Rk63wi0+gwAuLP5ZxT4VqGPGZFykBCDCha
+	8A7I7qy3P1LxGeK7oHGZUID7z5MY9hVI0X82z22pjJn3G38yxV6hotg==
+X-Received: by 2002:a05:6000:40cc:b0:4f1:5595:51b6 with SMTP id ffacd0b85a97d-4f15595538amr17050195f8f.31.1798460275155;
+        Mon, 28 Dec 2026 04:17:55 -0800 (PST)
+X-Received: by 2002:a05:6000:40cc:b0:4f1:5595:51b6 with SMTP id ffacd0b85a97d-4f15595538amr17050137f8f.31.1798460274613;
+        Mon, 28 Dec 2026 04:17:54 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a588sm27362726f8f.5.2026.12.28.04.17.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:16:06 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
-	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: qualcomm: rmnet: fix out-of-bounds write in uplink checksum offload
-Date: Mon, 28 Dec 2026 21:15:30 +0900
-Message-ID: <20261228121530.1107-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+        Mon, 28 Dec 2026 04:17:53 -0800 (PST)
+Date: Mon, 28 Dec 2026 07:17:50 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Shahar Shitrit <shshitrit@nvidia.com>
+Cc: netdev@vger.kernel.org, jasowang@redhat.com, pabeni@redhat.com,
+	virtualization@lists.linux.dev, parav@nvidia.com, yohadt@nvidia.com,
+	xuanzhuo@linux.alibaba.com, eperezma@redhat.com, jgg@ziepe.ca,
+	kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+	edumazet@google.com, gal@nvidia.com, tariqt@nvidia.com,
+	jiri@nvidia.com, feliu@nvidia.com
+Subject: Re: [PATCH net 0/2] virtio_pci: Lock admin virtqueue info across
+ driver bind and unbind
+Message-ID: <20261228071731-mutt-send-email-mst@kernel.org>
+References: <20261222153907.3967572-1-shshitrit@nvidia.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,111 +118,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222153907.3967572-1-shshitrit@nvidia.com>
 
-With MAPv4 uplink checksum offload, rmnet inverts the transport checksum
-field in the packet. It looks for the field behind the IP header, with the
-header length from the packet, and does not check that the field is still
-in the linear data. A packet from a tap device with a virtio_net_hdr can
-have any header length, so rmnet can be made to invert two bytes in struct
-skb_shared_info.
+On Tue, Dec 22, 2026 at 05:39:05PM +0200, Shahar Shitrit wrote:
+> This series fixes unprotected access to the admin virtqueue info while
+> a virtio type specific driver (e.g. virtio_net) binds to or unbinds
+> from the PF. It makes every access to admin_vq.info take the admin
+> virtqueue lock.
+> 
+> The admin virtqueue belongs to virtio-pci, but it is set up and deleted
+> together with the other virtqueues when the type specific driver binds
+> or unbinds. The PF stays bound to virtio-pci meanwhile, so
+> virtio_vfio_pci can still send admin commands for its VFs.
+> Commit 4199107e3912 ("virtio_pci_modern: treat
+> vp_dev->admin_vq.info.vq pointer as static") assumed no VF exists in
+> that window, which is wrong.
+> 
+> For example, unloading virtio_net from the PF and then stopping a VM
+> with a VF bound to virtio_vfio_pci sends an admin command to stop the
+> VF. It uses the freed admin virtqueue and crashes the host. With this
+> series the command fails with -EIO instead.
+> 
+> Patch 1 fixes this use-after-free on unbind: clear admin_vq.info under
+> the admin virtqueue lock when the queue is deleted, and check it under
+> the lock before sending a command.
+> 
+> Patch 2 fixes the remaining races with bind and unbind: take the lock
+> when setting up and cleaning up the queue, so a command can no longer
+> read admin_vq.info while it is written, or be left pending on a queue
+> that is about to be deleted.
+> 
+> Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
+> 
+> Shahar Shitrit (2):
+>   virtio_pci: Fix admin virtqueue use-after-free after driver unbind
+>   virtio_pci: Access the admin virtqueue only under its lock
 
-If that is nr_frags, it goes from 0 to 255, and skb_release_data() releases
-whatever is in frags[], which is not initialized:
+Why is this "net" - looks like a virtio core patchset?
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000008
-  RIP: 0010:skb_release_data+0xc8/0x200
-   consume_skb
-   dummy_xmit
-   dev_hard_start_xmit
-   __dev_queue_xmit
-   rmnet_egress_handler
-   rmnet_vnd_start_xmit
-  Kernel panic - not syncing: Fatal exception in interrupt
-
-An unprivileged user can do this in a user and network namespace, with
-rmnet on top of a dummy device.
-
-Use csum_start and csum_offset instead. They were checked when the checksum
-was requested, and for packets from the stack they point to the same field.
-
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64, not with
-Qualcomm hardware: the reproducer does not crash the kernel anymore, and
-valid IPv4 and IPv6 packets with TCP and UDP are sent as before.
-
-Fixes: 5eb5f8608ef1 ("net: qualcomm: rmnet: Add support for TX checksum offload")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-The reproducer is not posted here, I send it to the maintainers separately.
- .../ethernet/qualcomm/rmnet/rmnet_map_data.c  | 34 ++++++-------------
- 1 file changed, 10 insertions(+), 24 deletions(-)
-
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
-index e4867e5829c..03ee595d6a1 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
-@@ -164,16 +164,16 @@ rmnet_map_ipv6_dl_csum_trailer(struct sk_buff *skb,
- }
- #endif
- 
--static void rmnet_map_complement_ipv4_txporthdr_csum_field(struct iphdr *ip4h)
-+/* The hardware wants the pseudo header checksum inverted. Don't look for it
-+ * with the header length in the packet, that can point past the data.
-+ */
-+static void rmnet_map_complement_csum_field(struct sk_buff *skb, u8 protocol)
- {
--	void *txphdr;
--	u16 *csum;
--
--	txphdr = (void *)ip4h + ip4h->ihl * 4;
-+	__sum16 *csum;
- 
--	if (ip4h->protocol == IPPROTO_TCP || ip4h->protocol == IPPROTO_UDP) {
--		csum = (u16 *)rmnet_map_get_csum_field(ip4h->protocol, txphdr);
--		*csum = ~(*csum);
-+	if (protocol == IPPROTO_TCP || protocol == IPPROTO_UDP) {
-+		csum = (__sum16 *)(skb_checksum_start(skb) + skb->csum_offset);
-+		*csum = ~*csum;
- 	}
- }
- 
-@@ -194,24 +194,10 @@ rmnet_map_ipv4_ul_csum_header(struct iphdr *iphdr,
- 
- 	skb->ip_summed = CHECKSUM_NONE;
- 
--	rmnet_map_complement_ipv4_txporthdr_csum_field(iphdr);
-+	rmnet_map_complement_csum_field(skb, iphdr->protocol);
- }
- 
- #if IS_ENABLED(CONFIG_IPV6)
--static void
--rmnet_map_complement_ipv6_txporthdr_csum_field(struct ipv6hdr *ip6h)
--{
--	void *txphdr;
--	u16 *csum;
--
--	txphdr = ip6h + 1;
--
--	if (ip6h->nexthdr == IPPROTO_TCP || ip6h->nexthdr == IPPROTO_UDP) {
--		csum = (u16 *)rmnet_map_get_csum_field(ip6h->nexthdr, txphdr);
--		*csum = ~(*csum);
--	}
--}
--
- static void
- rmnet_map_ipv6_ul_csum_header(struct ipv6hdr *ipv6hdr,
- 			      struct rmnet_map_ul_csum_header *ul_header,
-@@ -229,7 +215,7 @@ rmnet_map_ipv6_ul_csum_header(struct ipv6hdr *ipv6hdr,
- 
- 	skb->ip_summed = CHECKSUM_NONE;
- 
--	rmnet_map_complement_ipv6_txporthdr_csum_field(ipv6hdr);
-+	rmnet_map_complement_csum_field(skb, ipv6hdr->nexthdr);
- }
- #else
- static void
--- 
-2.43.0
-
+>  drivers/virtio/virtio_pci_common.c | 20 +++++++++++++++++---
+>  drivers/virtio/virtio_pci_common.h |  2 +-
+>  drivers/virtio/virtio_pci_modern.c | 23 +++++++++++++----------
+>  3 files changed, 31 insertions(+), 14 deletions(-)
+> 
+> -- 
+> 2.49.0
+> 
