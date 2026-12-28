@@ -1,40 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.99.251.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479651;
-	b=UKiM9eRLgla0WEeQ0yhGVUQSuHY8K1nMTEavkPqQua1QkR/Y34cqcOqZdaY1dn0/+i7S
-	 8kQQMaDNVisFlFSX2OrHtxr8HCR32ni1NJW1xtB4kk/uvtLiqITUHZdUxG4GvaXekA1Gb
-	 ACek/DZTFSbIZGdsP/Blzr0NJFQK71ukGi/qdSe5767zDYoM9QWHyVAeqFx3mkSdQi1+H
-	 EB3VHlGpy0ulcLK1ElG5T255YsPRqvJfMQv+zwaxsVEsDsR+1Fnb/pEZbAv7B1ONLASVG
-	 XLgXC7tAeXk6Ty9MC7lLaZYdhfKU60IvL6eKFXdakscbBMABQsB99Nt07ylgaMkqbxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479651;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=VJ5BwLxgy0GQcIw6NiuTBf96aAaGHEFEvXUmkkx4hgI=;
-	b=5PHv+ZxJ3mL7ounpT4xV5HV6sUhmYrfxNdgGGXEIMj3EecAln+fMrzfG5z9Epx1BpD2l
-	 ag8HGDivQlFW3pLitx9jreEbVKEOZcM5OglL+0A9w0wQI1I3+AK0OCy4aoqR9zAp90bYF
-	 NzYaD6pzGr4tYYlbnKeDI1rDhMkJ+uJS6aCbS77qLf83I1Vqlwqn1ps4NkZFkQ2zZaWsz
-	 oDmTgu+PmAITWmn3B4ESrxubEHAaIwmMkTzCxArRnktTvovEXFwkooC7YtJBBxvQ6vCAT
-	 wrnnRR62X2hQmahTDmYTXi3W55S6KvKW1cU54S+eQmu9xDVyPcBqgKAGrtL8Py15saQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fyffe.ca;
-	spf=pass smtp.mailfrom=fyffe.ca;
-	dkim=pass header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=16hlIA8q;
-	arc=none smtp.remote-ip=192.99.251.43
-Received: from mail.itperspective.ca (mail.itperspective.ca [192.99.251.43])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2E22606A335;
-	Mon, 28 Dec 2026 17:40:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2E22606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fyffe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fyffe.ca
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798479848;
+	b=TH3WQkVDh9FNS5d3cy7S108oUnynsei302xqMIfw8X7G/BZ2qL7DJvqr68k+nrnmUiGh
+	 hB8s0sut2tK0hppzV1DT55kpp/22Z/FzgMKXLHilVDWFzLzVpz3pha6v+fpjyzgnUpgzt
+	 /LvnZvSdWGbl0u/BG8WSpL2WWhbD9alHWLriY/dbP7WpgXsSuNfm50hH5sT9IkSvsTCiN
+	 Izm5ulc6jjf7nZrUS4o3rXYxlDgE3oA+RCq/Wq+/kJWcsuOzOiewz34RiwiBYhCoexdLj
+	 LfIdwCfSWFPN9ZKYjxWPdQWzOh4LgD+7uFvuS+QlcKzj4DncRftO67kIKTMy5DXdwjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479848;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=41X/ALxOWAqQlqaH+XGM+pIqwIM0BpPx7p6SGmo+Mps=;
+	b=lC6MnCxLZDadD6QT8DjSxmGfbXPsuCW8ve63YGZWurwC9mvMDkB0Wh9S2eTUSdqQF0A2
+	 h+1lZNVDtlfQdH5mlK2apTGd+SiBH+2y4KYseNClXLywXP7MlIATZYQVofCB4yCdDWEHB
+	 QGD9guh74uDBYgbtt7BV91SNG8D3L12hyRRuK2acGjgOePf5LgH4UbXnfwILHrrjLI/Vr
+	 jDUUh35wPzXUGjx/rRBqnmej2YXvCXMM/2lcrwLBoLVygRsgFmDdqG5s+Q3PRw/Ba0M+j
+	 sWx/X6jwUqF4GcSOCKwQg+KhZBSEjytZ5n1DfNdEG15PM1ktbDf1kCJJbAYOSgup/qQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Fj/KyavT";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63184606A335
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 17:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63184606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=16hlIA8q
-Received: from [10.10.10.117] (bras-base-toroon0569w-grc-48-174-95-154-24.dsl.bell.ca [174.95.154.24])
-	by mail.itperspective.ca (Postfix) with ESMTPSA id BEDC77FE8E;
-	Mon, 28 Dec 2026 12:40:37 -0500 (EST)
-Message-ID: <52e602d7-ba50-4e93-b42e-cf39dbfc25d2@fyffe.ca>
-Date: Mon, 28 Dec 2026 12:40:37 -0500
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fj/KyavT
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-68253406153so1217691d50.2
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:44:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798479847; cv=none;
+        d=google.com; s=arc-20260327;
+        b=H3l9e0QVXk73vg8E2nO+QYhYg3BP2+Zu9gzvTuF42nERZzCXUNOQARCtqXBfVMYuQT
+         3DYaVUUAODc1BEv2m2y0MACRGK9FzyON8EDhdny+uv1YkbqYuDuKje6lltYsAyzXGVjJ
+         U9FpsVkIci0y4nVM0SDQ85ed8ud2rcHmhHSaQOIVNq5sCi83kJwkQvrElJk8hhDbf5R1
+         WdUiz0/UEIOGUQEdQYqzM80459L3jhAxHC1MNh66Qa8Or4zi4bJI6E6Ezwvj5P5pTaNG
+         4xA0LKi0QDE7GSAMYba1L0nHVxQwps0Ztal1kgCX/9Cs9g1IanUIiSCru+D8I4gcEEoD
+         jh3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=41X/ALxOWAqQlqaH+XGM+pIqwIM0BpPx7p6SGmo+Mps=;
+        fh=egFk1L8/gpsofeOiry4K3SmSd3YETI+zkp4nZk6uCHs=;
+        b=lozAi9nyGJqW1iOtAjYW9aIQ0W7EX5LThrKcxYS0c4f/dRjoSKVcEeBVuCx+RQqz+p
+         pk8QbRslN9qq92r1tI2SkC/6k8iJILXfgXNFcdY91MEb8je8S5Q5vm3UDFH8IXJXEm/+
+         h8Nhl9vZSrP8t4G6d5FaN7r7QogVTERs98YtaYYqbPNyyZxUb8X+0hKBkCfbnLd0wAbG
+         iV3s6w5lmlXOSHrvDlzsmchGB6HeKpU+0yyZtsw4NRMIGEF2j4+i6cTcqh4Tavp0As3f
+         3glulGvQFcgTEQlaGuwMOREifQ6ZKMgvDG1sOV3M9ffWN9njHhgTkcElsrYsfovl8zRB
+         06Ng==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798479847; x=1799084647; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=41X/ALxOWAqQlqaH+XGM+pIqwIM0BpPx7p6SGmo+Mps=;
+        b=Fj/KyavT2tt5pi59pBFbploPRHU0lQXrjVP0jzSLFBzEyKbugSbALrzydoj0jim+Kg
+         TqYwUnT1RWiEoW300hIaRuvXqrEiMgnHxylbdk6LwLcKKyg2gjOMlQIuGkxMebzFp2vL
+         rj7uyEAOhDFPXTHMWXC6ozcCpHF2T7lYqpzolf2JkCjqHiIu7s1/B2A1iNi0wMrHJEpE
+         1JHdc1oMCEBb3ipgQX1mMZ0trxGkjJO7Vza6aYy2PqeSJ15ie6gmldu9KRVESYbfbDta
+         cck3ks8GVN/key/0Pj0JJ3MXOS+UIKksugmdQHOARL8QJVU39jisUPc0zjBwpFgSqu/A
+         HlyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798479847; x=1799084647;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=41X/ALxOWAqQlqaH+XGM+pIqwIM0BpPx7p6SGmo+Mps=;
+        b=k83FMmFGxppKHwGnP8nsnhnXtOdPLC/s5mPFnYhGWaKztIyge4SZPyq+NhUGiFyemP
+         H5NCCH5EhKgoh7GRzcdtVRH0N9ldyKg2bajdmbPlOpMB1bC8ecrzJBEHqvGwn0jXYeP3
+         bkhvG67uTBrL+l7nDW6W6z9BIyzwxk+HEfGhnNlaKKIG1rFJDfFO96CdNc0yjgxIGhv/
+         CUBZECZZMLxGocCoYKVgHpSKtEgFcvinPRvZ+i5TQ6G1DmnDURXu4c+72lq2btgvRudl
+         QAx4I9V0vjcdpFDC8XMkUPTB45OR/ifmx7W5Dpt2d1vSKoabHA5JQfn8CIXSCKkkCYMb
+         pSfQ==
+X-Forwarded-Encrypted: i=1; AL+hErH7mLPd59aZvdxUJVpYOTqat+e2+7X4EKT1EiCP1Wa+1RWL3NSSM/KyRbP357+JGtOnpo0hdp8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEomcYc19ZLuQiOVmFlaqxE0UmPegHQHT21npqR6ZJI5qb8URrg
+	MOJezH6Bg1/IRkC9/gvxvQrzJFeYtBSpzhC0HlxHc5gIXHO0Itehd4RNzeicgnY+8+T+e2dOD+b
+	ZIWtRbg0q9n/+HW0OIR3r776E59afrk0=
+X-Gm-Gg: AZFdTZcapylhM/Yakapfo0i8v5gj21dtfzg78dSVtb7j1AeRvb5UILI/JD+zYRJI/p4
+	GT17MP5yeTJKh0clZ3FOsxnGnGE+3Fg8dHS1+yBnGfNbdg2lpz79kDCCWcYvfupmwlarFtig8p0
+	CTjFyFYXG+AMmgDPT3LPg1IzIvUbzwycMHZHeTOoGF+/124hzQD3cwqi5l26zsaWROwN1FLPy7U
+	KxNNVXmLY1mXY/0/Xg2hKybpf94FA4KMbfRM3OtdeujpIeStXvJgLcyvL+3OHp+4yNWV6ebTgVS
+	J0zHL5PckF1toHMuZ+WbvJ4JG3OPt3mJgEgfzoq4yZwjI/VYSvHewgVKwu0Pn1OUWwznlvyNP87
+	Sh6WENIIGr8TzF01xqKaqRpxY1l57+HgSJjm6d5En21ErUWk/QsbQqB/QU9DDiL2bNEwZRihtHy
+	V6cOIV3MoPahOOvirJ
+X-Received: by 2002:a05:690e:1186:b0:681:ed43:7ed3 with SMTP id
+ 956f58d0204a3-6820eb88fe3mr7337256d50.70.1798479847189; Mon, 28 Dec 2026
+ 09:44:07 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -44,83 +105,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] r8169: suspend and resume phylink during system
- sleep
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, regressions@lists.linux.dev,
- hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, linux@armlinux.org.uk, javen_xu@realsil.com.cn,
- briannorris@chromium.org, linux@leemhuis.info, stable@vger.kernel.org
-References: <20261223024427.8663-1-kernel@fyffe.ca>
- <179834025479.179043.4541627823345900684@kernel.org>
-Content-Language: en-US
-From: Ian Fyffe <kernel@fyffe.ca>
-In-Reply-To: <179834025479.179043.4541627823345900684@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fyffe.ca; s=20180930; t=1798479643; bh=VJ5BwLxgy0GQcIw6NiuTBf96aAaGHEFEvXUmkkx4hgI=; h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding; b=16hlIA8q56cAwStJXM9Jf9QpP/lteykWiwk/8pK05YKnYOWs6bes3Vn42o1sRanqvBQfxRu95dTGZkKzE7M5B2IhGCV32ydnApOaMVINkKZqu7LockI6+0nTfmOZyc00sDBncBL9uHJxQUdQNfY1MnookTcUBQFMbb+HAoBAJiI=
+References: <20261227034553.633508-1-koralilgun@gmail.com> <5ad1b42a-072e-4ca0-9df5-2d1ee724b1d0@blackwall.org>
+In-Reply-To: <5ad1b42a-072e-4ca0-9df5-2d1ee724b1d0@blackwall.org>
+From: koral ilgun <koralilgun@gmail.com>
+Date: Tue, 29 Dec 2026 06:43:55 +1300
+X-Gm-Features: Aa3M54oEMpk9k7OEqYJFFPlmcyxCeA8xg7l-cu1vHYJBtnBNykz1VxMhu8o8AK0
+Message-ID: <CAJaexphxWQkEb0T=VF7Edcdf2F6mm35sdSAQ7fy8TF3ypdpmGg@mail.gmail.com>
+Subject: Re: [PATCH net v2 0/8] net: mscc: ocelot: fix the offload of a
+ bridged LAG
+To: Nikolay Aleksandrov <razor@blackwall.org>
+Cc: Vladimir Oltean <vladimir.oltean@nxp.com>, UNGLinuxDriver@microchip.com, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Ioana Ciornei <ioana.ciornei@nxp.com>, 
+	Ido Schimmel <idosch@nvidia.com>, netdev@vger.kernel.org, 
+	Koral Ilgun <koral.ilgun@adtran.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Some of these are valid, so I'll need a v3. I'm now planning two 
-patches: one to ignore link changes while the PHY is stopped, then an 
-updated version of this one to suspend and resume phylink on system sleep.
+On Tue, Dec 29, 2026 at 3:36=E2=80=AFAM Nikolay Aleksandrov <razor@blackwal=
+l.org> wrote:
 
- > can the PHY state machine and the phylink resolver now race with the 
-MAC teardown in rtl_shutdown()?
+> This really bothers me, how can you send *8* fixes for a hw switch withou=
+t reproducing
+> or even testing any of them? I wouldn't do it unless they are really very=
+ obvious and can
+> prove without a doubt they fix anything.
+>
+> I am not ocelot/dsa maintainer, but IMO these need a real hw verification=
+ before getting merged.
 
-Yes, and v2 introduced that. For v3 I'll do the speed-down after 
-rtl8169_net_suspend() in rtl_shutdown() and rtl8169_runtime_suspend(), 
-so it runs with interrupts masked, as it does in net now. Neither path 
-stops the PHY first, so the speed-down still works there.
+Hi Nikolay,
 
- > Can a LinkChg interrupt race with this phylink_resume() call in 
-rtl8169_resume() and leave the PHY powered down when WoL is disabled?
+You are right, I did not reproduce them. I found them by reading the code,
+and I have no ocelot board to test them on.
 
- From reading the code, yes. v7.3 had the same window, because 
-rtl8169_up() enabled interrupts before calling phy_start(). I haven't 
-seen it happen, but in v3 r8169 will only pass link changes to phylib 
-while the PHY is started.
+I do not want them merged untested either, so I am marking the series
+as changes requested. Perhaps Vladimir or anyone with a VSC7514 board
+could run the series, or suggest someone who can. If nobody can test it, I
+will withdraw it.
 
- > Can this phylink_suspend() call power down the internal PHY on 
-DASH-enabled controllers after WoL has been enabled and then disabled 
-from userspace?
+Thank you.
 
-It appears so, and v7.3 also powered down the PHY in this case. net 
-still does when the interface is closed. The phylink conversion stopped 
-it form happening on suspend, but this patch brings it back.
-
-I don't have DASH hardware, so I can't tell whether it breaks 
-out-of-band management. I'd rather fix the flag separately, unless it is 
-requested for this series.  If so, someone else would have to help with 
-testing.
-
- > Could rtl8169_resume() take rtnl_lock() before calling 
-rtl8169_runtime_resume() and hold it until after phylink_resume()?
-
-Yes, I'll do that in v3, so nothing can open or close the interface 
-between the two. A close from a kernel worker between suspend and resume 
-is still possible. With this patch that would trigger the phy_stop() 
-warning. It would also run rtl8169_down() a second time, which can hang 
-in napi_disable() with or without this patch, so I think it needs a 
-separate fix.
-
- > could the changelog say that runtime resume lost the same 
-phy_stop()/phy_start() pair and is deliberately left unchanged?
-
- > could the comment in rtl8169_suspend() also explain why false is 
-passed when WoL is armed?
-
-I'll add both in v3. I couldn't reproduce the slow link after runtime 
-resume on the RTL8125B. On the RTL8168C, though, 
-rtl8168c_1_hw_phy_config() clears MII_CTRL1000, so that chip may need a 
-separate fix. I don't have one to test.
-
-The other issues are marked as pre-existing, so I'd rather keep them out 
-of this fix: the phylink_suspend() speed-down order, the unchecked 
-clk_prepare_enable(), the RTNL deadlock in runtime suspend and the 
-RTL8127 ATF runtime resume.
-
-Stefano Munari has already posted a patch for the deadlock.
-
-pw-bot: cr
+pw-bot: changes-requested
