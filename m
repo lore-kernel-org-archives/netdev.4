@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498379;
-	b=W5WwW+0UgMWbDMHpmS9HA3AoIVmNBQ4lfaw91kFDLoozgOJvQrZc/fA0CefTmEAMxOXK
-	 qcmy7yMslDpVIyYKAUGjJScLRzhkJX/0rc+vuwYO4US6jkT7Xv+cI7dDVR5Asigr9PJXn
-	 +sXs4BxpUXnmJBXdcmAtNFQVBM57rbwR6kjTDcyr8hIdl6xydIf78DwloNkAUDm5gQ/r5
-	 gzI5eEA9eWg2sSz+6zSMBJq1JN+xt13Gxucv2hyS9h6plcTgK5qA/K49ByQMRtxcrTLhX
-	 xk/VG99bxMGYJssp+zyExIKw7Z6ss3q7Yti3ekalAuixHIwKPtaoPDh4qSLV5V3LRtg==
+	t=1798498611;
+	b=zCEvoo/f+OP5cGEgZ4kt9fKR2fMY5k6NWdf19AAQTajbJ+yHBW/Wa/2hhKstcMc2Bnsd
+	 QdD2PaFDKg56vFrJSmiAaNMbqC2fJ/IJoFvUNSH7RoiUEvYNgNwf5w9sFej3IgSyNPJXO
+	 wDjVKF9uZZCqszS0ljmcC72iuuEPzZDHD8IeOaJZFMjrWKouaitASU2nGqQxvYwqxHoji
+	 kco4wEPci9n8yR9oO4/Lt3pRQxcE5L426jWpfLBToIVW6I9BLxyDucNwHUH5a53xh0L1F
+	 VvXX04hp8X+DPhnmUbUMVoysmL34NRqiUOAn3+Orc44NXBKs5vXr77F0HZ4atR/Brmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498611;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DzzpxZe5AI4urN4EyXhRSYKWkOoHM51CarVNUw1FsfM=;
-	b=1hDsa6Yrqj89lYubnflMAB/SEl+sKHOAJPd15AdhtHSHsdE0cdMIMJSBaIETTFxoqTwR
-	 qzpA7QvtJ9dpQRNDm1yCKh2ujah7KzZ3aZO9+6CAfBa5ttkLSIbtmxvBMqrurWmjabQ6J
-	 /kyShirFb/sqgIerlP6J5M2I1LVdFogOMt7czj2byD8dYkXRchgIV7E+lwevx71uCW/vZ
-	 zFYNHBiaR7ptcfavaCPlmxZ+0+1yc/xVXxyV2JqpNfx4Bir/GbAu9F/3k2lGCGhW5Ig1k
-	 nQzRskvdTtwplqhj5Qls7Nz9J+HKQinUjUn3vMYQpftcl1y/HpIEejvRMT3tnO6XMAg==
+	bh=18M6TwfhgOeWE3CbrGOsza5PWZ4DxmJdBPY7HOBkcEk=;
+	b=quveZjvRlQwAOX+rzVLwsw8wpLaWBwbQY7uaUK1daPEe4ef+kMW9Q539THM6jyk3z63l
+	 ESrNZcrJof1l1rIDKOIUFLM1+6Cn3uhsDLTxiF8MPIipMexS+V6rPlNXUcz+refW0FcaM
+	 feHdtsKKGfRLz5yRByGMDXizj6B50wH2Z6gQ5BVgxUq2jz9duwf/oVfGe6+ECj1TG6zC9
+	 FgR5G/R0BlE2w4TMY7u3igg8FqK+G7bXwe/+kumI98m8CxTAqNlo0Eebjo771aB35ZJ8G
+	 N8KBojSWH0jucga64IovG1tgjgGUEygWeWMJUdILjim2TIQe/dejJIm+66MUwEt+xAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJyGap3a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxJ2LhHl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD257606A335
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 22:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD3A606A31F;
+	Mon, 28 Dec 2026 22:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJyGap3a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8BD1F000DA;
-	Mon, 28 Dec 2026 22:52:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxJ2LhHl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076F61F000D9;
+	Mon, 28 Dec 2026 22:56:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798498379;
-	bh=DzzpxZe5AI4urN4EyXhRSYKWkOoHM51CarVNUw1FsfM=;
+	s=k20260515; t=1798498611;
+	bh=18M6TwfhgOeWE3CbrGOsza5PWZ4DxmJdBPY7HOBkcEk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UJyGap3a9D+cFYU4Cxn6mICpKzdZb/lSOUWwKTKJzT9buuUBo/CSl5JHcB0AhfCxG
-	 eAKvKpDqQE2jbirhvufnTn1DEVzQFyh+Y6fdbQhcTcKsEmjmhPi4CXkDiQnuxZT/Nh
-	 Sc3FcHnI4tbWLw8g42+QzOVqV2HrXeYmqxpp5Sxlmt2IY+pcJdSMsLb/a+gAjIVWF6
-	 z/Oa05TWchwRJ+UsDOiBD79UqQkGqUlQEufrSQ+8qVgcQlB1Jg9mjVPIuRG3XYw90b
-	 Ah+m1OWo0eOyiEyIW7OhVRsK3dazZgXSJgCzJ5oVNk3GGJBhr0wbVdW3Z7+xquSOBK
-	 bZlB9bOabkcEQ==
-Date: Mon, 28 Dec 2026 14:52:58 -0800
+	b=CxJ2LhHlNQ+XatBS/CwGd+LgnwL039ryGGqw2waBJfAPrgwJNMCXK9SKymMKDbL30
+	 fZt1LAnFvLdJhixcC2HbSSYTKXa2qKIDtrViqEIKn3EljYZZKtzyueSV3eL9MVLVxO
+	 2COWVxIn09wVA9WnogeBnID/ly71h7WQgc0M/VQq9Y+pehtVgLhi/JUmJeCVawEs1g
+	 qwGcUhIC8hx4ZW4TIgXRoLDepjOHEXS1BmSMrRh1ae4/x0+xvgNPDplXqUomE1qJih
+	 q7nofYJU3OjRTci2ofwtwMjp2YHmS663/j/8Wx3dEa+YvkfxS9LAVYXQB4hRcRtEjl
+	 8yGrKbuVaLV9w==
+Date: Mon, 28 Dec 2026 14:56:50 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: =?UTF-8?B?w5ZtZXI=?= Mete Kaya <omermetekaya0@gmail.com>
-Cc: David Howells <dhowells@redhat.com>, Marc Dionne
- <marc.dionne@auristor.com>, "David S. Miller" <davem@davemloft.net>, Eric
+To: Michal Luczaj <mhal@rbox.co>
+Cc: Stefano Garzarella <sgarzare@redhat.com>, Bobby Eshleman
+ <bobbyeshleman@meta.com>, "David S. Miller" <davem@davemloft.net>, Eric
  Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
- Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- linux-afs@lists.infradead.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net] rxrpc: Fix bundle leak when a client connection is
- replaced
-Message-ID: <20261228145258.7862ff0b@kernel.org>
-In-Reply-To: <20261228193909.382292-1-omermetekaya0@gmail.com>
-References: <20261228193909.382292-1-omermetekaya0@gmail.com>
+ Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, "Michael S.
+ Tsirkin" <mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net v2 0/5] vsock: fix loopback ns local-mode SEQPACKET
+ permission
+Message-ID: <20261228145650.1d3b96f7@kernel.org>
+In-Reply-To: <46bfbb00-f9db-4f55-bcca-fb290f45995a@rbox.co>
+References: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
+	<46bfbb00-f9db-4f55-bcca-fb290f45995a@rbox.co>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,22 +65,17 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 22:39:00 +0300 =C3=96mer Mete Kaya wrote:
-> Each connection in a bundle holds an active count, which is dropped by
-> rxrpc_unbundle_conn() if the connection is still in its slot. Once it has
-> been replaced, it isn't, so the count is never dropped and the bundle lea=
-ks
-> with its peer, key and local endpoint.
->=20
-> Drop the count when replacing the connection.
->=20
-> Fixes: 3bcd6c7eaa53 ("rxrpc: Fix race between conn bundle lookup and bund=
-le removal [ZDI-CAN-15975]")
-> Signed-off-by: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
+On Mon, 28 Dec 2026 23:39:35 +0100 Michal Luczaj wrote:
+> On 12/17/26 22:33, Michal Luczaj wrote:
+> > Local-mode same-ns loopback SEQPACKET should be allowed.
+> > 
+> > Extend vsock/vmtest.sh to check SEQPACKET connectivity as well.  
+> 
+> Series appears to have been dropped from Suie and PW. Is there something I
+> need to address?
 
-Please don't CC netdev@ on rxrpc patches.
-Send them directly to rxrpc maintainers and leave us out of the first
-round of review.
+It's still in PW, AFAICT. SUIE is less patient but that's fine,
+maintainers are keeping an eye on the tail.
