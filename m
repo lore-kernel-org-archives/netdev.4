@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798450853;
-	b=zv3K/QMHGEIhQXQcyLmlA3Y0PRVJfBFMAWCkztIFdvq/ebWwjMPrzvVuAsAa2HqWd6s8
-	 x/+HRCpa1nFzQbDHDaLr6AN1kFcroDvt01X/5rewdt7VHkqEUSZqMewjt5psVFTuYJlEO
-	 Bo/1Ay/KcFZfIIYlRMqPrIINIQJuA+BRhhECn5wSVNU1XkQMCrghMAxTf1869mx1/36Io
-	 w7ZYIfhw5GNanqY03xY5Hqw1aaTrFJ4hmIX9G3a/WSqZJB2eR+13R7SjVhkQkXi1220Mt
-	 ieaFuOMn7WPfLUYcyTBg5LM4XkxApMv9knfPnk/TE+NMAUbo1oImUfdZrTuiSIGJlWA==
+	t=1798450892;
+	b=gd9RZpAPZ+qw10qIPDrlzVcsuXw/VueIIJjAlNXNJRJ4nmJhdhgADLZjBx9eNZE0nwSH
+	 Tfc7TKRTqFWJgqyzF/bxDg7VWhfVwNe/Vged0lOzgOvHIVDtDOCUVfuEP0RDi7rPmaQew
+	 /PMTcI2OYYuC94nb3XP5NjvmwrUYmufHp8EKIQyJtQdDjT4FWSQhd5zJu7dz4wrXRNtRs
+	 6QXLBdDBDbREvYhgE3ObpFoZkBRg3X1gxlhfpXzvaBwVtlQDZJASuJVhA2FGcQWm1jiNv
+	 EITf/SY8ITnb8I/CbnSB7uv9Rt2qFGOsajzIntgiSQ/lzX/tfrg5cCw4QQvD9rMG0uQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798450892;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=A5Ouf4sd2NiVhjkuYRr/Ahdi8x/lIizHnVcYJuqtZU4=;
-	b=uVTZcIBAXbIrnxrO54ZCFxImqvLDnF1zxgd8tD8tiTabAlroNKXXSMvBEH7P0ms/wUFT
-	 5O5Nl0mVYMCLp4HKuvLOyyE5n/jlus+dNSkhOFHowL9peWk5RSilRr5VGEInfCzhmjzzO
-	 7ogYohaiwiliBeyFRUVyQ6w/S/422hnFEZ/qWo8cSEX85XXHsIt3Igvj/KiUJ8O/Xf/a1
-	 7GtAojMc01ivz7c7ms7ZFmLDmxTNwW+o8CK5eDKT3Z4lmgWVOZhHw8NKN3bZw/INTnSY1
-	 Qwi9JIlvkcQ6ExRssQNbyqDMPNTdVFPSUj/Yju9WN8CFtqu7GPqQFS5HCA40pfqin5A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cSeCFI5nLkxZhTTlWVX8MlznhpYfdpfqm5l6bAvmH3g=;
+	b=PAuPIjSEkhBb03rEuGk1Pfp507Z5aPY4ePkU1xCsyNY2fxGCz9Tf/Xn/ISBygNBpkOmY
+	 GXSjNsAEfjfS0lWqEU6uxA1K2PybieiVLKdia8GHbcPQotZggradKIm9Ic3k5SB0Rkqnk
+	 oN6ugfRW34u+EgQYDmyBmtNkKc5FZrvg9D9xrIfJxoU29w/CHNOZP32dvTkhlD4R8COPX
+	 OiBc+asrmvNxoKe0ccSMJaNRnLSuOwV9VdziiQfcqfpCdAccO4nZmSVJ1+ErX1qI4M8EF
+	 HsXtxDDMRd8sw10H39KGdZA5MXIKoFyeJGgotiUGadH3FmJSqM4RZiVDfIvr87N7svQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=et+hePQI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.52
-Received: from mail-oa1-f52.google.com (mail-oa1-f52.google.com [209.85.160.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyiHklWz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.44
+Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB944606A684
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB944606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291B5606A684
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:41:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 291B5606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=et+hePQI
-Received: by mail-oa1-f52.google.com with SMTP id 586e51a60fabf-475920b9ca2so1500539fac.1
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:40:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798450852; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyiHklWz
+Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-513bdb69fa2so3577089fac.3
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:41:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798450891; cv=none;
         d=google.com; s=arc-20260327;
-        b=XxO2/HV1ucTdylU0AWevZt6lR9u8ICVW3tAgPKO3+ZSGpvAPPPjiDdOeKeM62v+cq2
-         LfXz7wVa5n8wGxj8OekqUGIM3We4D2MP3iXuh5AteEEF1br4JGG+8lBiCvnYNyXgBTPG
-         u3LvdJIaWXZLcN9gDt9f+Wwnd5yDbVewUBfq5lcIQnjhG3ylcWGa3iFIT/JPCDLJYzZ7
-         VzRhV7/SKJBGyA6nczXSBJvQ5z1vsdR+AE5mlEJCEEz4ju/MvZmOicYY9v8pSaWmigNU
-         vCY8IgsYzQ556+aVInygTYdrIwTgKFoP3/kkeeBDO/DdO6ZhQDMvywEFGL4WvDOpae9k
-         36TQ==
+        b=cmoFjc+dS4+YrL8aJ3ZbTPCmasr/Jrn1Y8LK8fyIeBlAmLyxhnOXnJP9KG30jEVKPS
+         VyR16xcenBQthuk6fvyXilfF2MHWhOxbWg55uSUBaINxoqAq7Lt35bQ8qODsmwCLbA2p
+         49pGcny+aafCIhYSaaBYq/5o1rVTiUjYIdKRsutsGsYraQwt5yCcfzS6eebeCdTlgbV7
+         WTb6WkdEsXjISudBunj+TfQpTzV6GZioD+vF6mOVpCvQh+HCb3FjHe+LSh2jogLEZjX1
+         HjqtDYHMtK97EZwCQ1XjTckef+Z+FooPpWWn/Yb8ubwZEKwMXwyfwNvAf6/N3hxa+nIU
+         JoEw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=A5Ouf4sd2NiVhjkuYRr/Ahdi8x/lIizHnVcYJuqtZU4=;
-        fh=QnPsomVv79o8kBGDIU/SM/hWjalkFN5zcp8h0SeM5a4=;
-        b=VX6akBhR1+oZy4J6WjAsqLi2i3DUGr2pMg1wH3YZDb14Eszc55iHl4o6M/IEJXcKGi
-         oriIn5Ih+zSP3y0Ml62e14Yj8he13e/uFdPNaW2HLeFyXytqn3vmMvsmYtsLvofyrpyP
-         so0q6LOm4WomgIVavUYyBYNZQiesqMUKFD7Y6hixXTfH7RbdQ7fbwdXc+FYjVjAe/biV
-         PMtELl/qndvO0gqjY4QuUWV7+qGar1vI7Jx/wvvPI0BtihGwirtZ81BIYQoWkaPZk64a
-         c5lI1vymRK1AbZz+HQEY3SVNPe12L1XdcsIvEVHdsJhqLqYJP0t5c7THjnfjdptc7Tcd
-         qeWQ==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cSeCFI5nLkxZhTTlWVX8MlznhpYfdpfqm5l6bAvmH3g=;
+        fh=aQjK6XyTSzvGS3NxoVT86Dtlnoztm/lCR+LnPsPGYYs=;
+        b=q0B1OCU5BznQRd9TTEtWirSBcKmtcx0eCLTIqEGlexPag4N+7AfDe8X80qclsmQSGY
+         HH8Zq6VOZjJLABeg6e6hi/Sm29Px7RFWL+/ylX1+wjUja+5y7kZMYZ2G5trWHtM/iV7J
+         pNdkhDy26MknExwBeJ3fNRlN21gtLMmI1jGoDmE1RxdcpUjs/wl+GB8xNsn2xDvVp5XG
+         K/pgl7dzpW7SG3VekpIQd2VeMFwl3/WqLNt9TB6IfvwltMOIiipXlRkX+jViC8UCUCnb
+         /EVyZosOwaqgRDOsWgP9ug/gZQJunPySI5gVNTYm7aygzVxuJGdJxU3XTNLVd36vWwBW
+         Dt4g==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798450852; x=1799055652; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A5Ouf4sd2NiVhjkuYRr/Ahdi8x/lIizHnVcYJuqtZU4=;
-        b=et+hePQIObhtERxqf+woO9O0pgaJ19nwGultGoWngAH3NN+hfTSPvSc+qrIjdTIzH2
-         UfV+q3CwipNEJGVs6ulQbkHy+vtuA2idF1hNEUyyD+AMvnV5AQe83UQd9U2XC+62Bi1t
-         51eGO+zjzXh01EZLzwPNI5KNASKH2bxN0Cubu8ice6/yFjixJa45kQFR/kcewa6kHrJB
-         qrTkVImh/3GgAa92InTAkdhq65yhV/s+3Tovyc8ZHGnziA/DNuPJg6pGr+aRxnTraqf7
-         LsnQhXWqSNtlhIbtS9WzXZtFTRqwG6haDvkSdLDLLgREqXTjOCMApzFMdjKO6tUhHvXV
-         J8Yg==
+        d=gmail.com; s=20260707; t=1798450891; x=1799055691; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cSeCFI5nLkxZhTTlWVX8MlznhpYfdpfqm5l6bAvmH3g=;
+        b=UyiHklWzLBV1Db+Jri2TNtxkLKnhEgdzvc4f4v3ohE1E53pEdW4DYIQGJwcpuIlMDK
+         HcFij5uo3sIy9/fJAFjYg8PgNHqFp6GU2SNe2J+rUScKWLMOaUwu0KBH8OWji+EUqQLP
+         mUXglzgKhezYewMemzSn17cMSrprPftQos9IB3vgvuiBc9OCbAJwZXwupiBelVGxeaVB
+         rxlcVcj14PWKRoGw7VpIhQwLk/KAerMvsoLIqLuaGGW/Zqp4I2UYfboIvoTmv9I8u3Ww
+         EPuNc5eNJ6cgf3AXNrDTz9zsFsi+pIY1gzjyQIkA07+3oCQaZL0ZQt3YeV/Dr/9Z3vFF
+         YQUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798450852; x=1799055652;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=A5Ouf4sd2NiVhjkuYRr/Ahdi8x/lIizHnVcYJuqtZU4=;
-        b=kCrrsokVbVAK4g049Az0ARainfWv7Grt5A7mf5Yp0q3nHgwLxzuvgDijDJsW9kEK+f
-         Mzgnfi0AjNfY7iHt61iVsOI1LqdOzaXnbXpBMO3JQZN2fS5UzVCXEy0EM2ADc8nwW20f
-         fkna088kXg5L7aGpKwMd3yld4B4GRalrVs/LH1BwDVl6F+vY6HPWQOlpzWU1NdXDrEob
-         bRu+ZZss2Jz+PEioCftiwTEoQUx13tBgsudxH1EmrJwWoJOixazuw4e5QjzAlotPlx6n
-         iBqnkZTXco8UaUwWP7CSlQlJai24WlEs4LLdmWq5CQejKDHE9W6izBVpQ8uEVCSOvgZ3
-         0GPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiOPyd6nRt9CdebxYhHaxesGWNdoxeRYXsFRcD1Zv7x7k0Ia1b47DTpW8uzalS5dzayHx4E4U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFryFPwGIe+QRpMCVi+JeOhLpRVCYpgXl7TmRaIspOEY8+MjCZd
-	tXjzrDhILh4aquPyhhfNGKFTUkkW87lNZVKYGQiuC631DE6E+QDwIVTbgz+FjxfEVL/U4+Y4WP8
-	2UZmx2Y/RgCGxsE5bRzi1wjEjyvHcAzU=
-X-Gm-Gg: AZFdTZeSb5XMs9xxqNV+1v2812an2sL3IV+RAAurFha7DrivfbgKuyfEXegRKwe0D65
-	4JB0TvuiT0s/3btgBdT4fnDaWQJNhbM1ZMjuteRAGaUzi49xvQ6qOlEiGO00BrAauV/wLNfgr98
-	qZRxGdzySduZozQQBNWA+mYR18Sl5xV4U8by8LiAJEqjkL6jsY1J63F93nXXBQNh2nYIxgtyVy2
-	XhqLiYjidCnUMdjfdMLk2BzMqg/c8Shu2sCfQMgoSA6NPZOT5QvXlb6BQOmfzqtd/+BvW5kCfSj
-	C8jYH0Qk+6w/VLibjiqxH1wmxXlGmonTa2yRnZZfbTsLJRgF2cGvcQyXUs86ypbGq+m9qtwIXhL
-	gMM2wUlhwzhNHoZTQdIqXjiTV7l0aG8eHbkPKdPDSwOGLCZO1UIDeUEP0aw==
-X-Received: by 2002:a05:6870:6b04:b0:4ad:9471:aaf9 with SMTP id
- 586e51a60fabf-51a79795629mr16582414fac.62.1798450851700; Mon, 28 Dec 2026
- 01:40:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798450891; x=1799055691;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cSeCFI5nLkxZhTTlWVX8MlznhpYfdpfqm5l6bAvmH3g=;
+        b=1gnXo/4KlbvOh3hrGyosm/cZAMsTj7/qAcca1zTww67mT/KcDv/5dTRYT6BupDRcEa
+         8Is3FVmvDVUTV2MJIWn+r29ZTIJ+ACujYinAyM9UaD0C8tfk0kRHAxW33661D9hPBjAy
+         n82sowlm2b8ix+LUyduGmpmYGFcR44Vb6c3LHeuHaN8hQca+Bf7Y9y9z05vvV1sPtIfO
+         tuFwf1VUVAVKoODxdI7MY+Q/R3z/465c2uy83BGXpF4ZLVo+dQPFGov9OmEWJZhPsr1n
+         YmHLeHPRejuNd6dv0iHPzq6GyZniNLDZFwDbOBuckAahmMaPeTUV4WPXBrBskSan52ju
+         vyzw==
+X-Gm-Message-State: AB4q+uGD59K7jy6DbBG9lAw1Om+Jt/WTTaCRIMdp0MdG3H7YNaQfeh2k
+	yu0oTaOiVanqUt/CyJ+NCefa5PusLvdtUA4MR4V16+DLVYEDea+2PKWtbfIxIxVTe3TakPMh4Os
+	oTdKd5YBJU8Udsongh456Q4Jx5tvXWu4=
+X-Gm-Gg: AZFdTZc9Iq1rkGfETHLyrW0OHwPTNAa8DSYJpeSdjlxaj1jFw41jloNGZO0BwmNBpbM
+	U+do6y+8EPRA5xESlNhfdG/iSzJTYgagTxJizpO8jbHYadunPnmxKGt4YLJugGCTRozV9WeZiQ2
+	5ENl9XIRDU0/vh6MsJ/Jfjbme2eXRDbq+BkMTawmkvzdtZDen5IVgI+7GYzfzElex2xyQ9piCjZ
+	4QJAF4hLRbjzXCMnX0pooW7hV20v+AyK5gfhhhD3ELXjbXutui8GTcLw8yWoj1cby8Xc3wWk6g4
+	mLC5wel1aeIAIudcrRaCRjiO3AR2JtHjQ0AkGD/iK3cF8sgLkQWthvXTi+YRMGp1DbqzbJPSZld
+	wZV0oM3tZPbdllzrrRyPCx/vGdL2J6c0e0EaOQJAOW6rRVUV9Jq6A8Yanwg==
+X-Received: by 2002:a05:6870:7242:10b0:524:d66d:9d88 with SMTP id
+ 586e51a60fabf-524d66d9fb0mr5712100fac.62.1798450890973; Mon, 28 Dec 2026
+ 01:41:30 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,184 +103,230 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223065811.94575-2-michele.dionisio@gmail.com>
- <179835678220.179043.5561526470899926072@kernel.org> <20261227132622.GA3963093@shredder>
-In-Reply-To: <20261227132622.GA3963093@shredder>
+References: <20261223065811.94575-3-michele.dionisio@gmail.com> <179835678344.179043.15979057747560273080@kernel.org>
+In-Reply-To: <179835678344.179043.15979057747560273080@kernel.org>
 From: Michele Dionisio <michele.dionisio@gmail.com>
-Date: Mon, 28 Dec 2026 10:40:47 +0100
-X-Gm-Features: Aa3M54qHoC9WTcIIkUOBax6WsfTB4GcEyFnB4sAFe_l5ff4qyMML5VBL0dHw5ho
-Message-ID: <CAFwEtmozg0MGoWEAdm6JiMjak4b78byne02H=ssUONsO0CZBQg@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] net: arp: let broadcast replies to our requests
- confirm reachability
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, dsahern@kernel.org, 
+Date: Mon, 28 Dec 2026 10:41:26 +0100
+X-Gm-Features: Aa3M54opEEqqYX0d4Eo3n1UDJx2CHkmDQ_gX17dMLHlpaSk8d_gnyJfjtvPcjRM
+Message-ID: <CAFwEtmoMzTqXrnyRuz3W-uBMbrDYua9pnptnXXqihckVg7xm3w@mail.gmail.com>
+Subject: Re: [PATCH net 2/2] selftests: net: test which ARP replies confirm reachability
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com, 
 	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
 	willemb@google.com, horms@kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> It's a new development, not a regression fix. It shouldn't be
-> backported.
+> Could wait_state() be built on top of ksft_busy_wait(), passing
+> deadline=3DTIMEOUT?
 
-OK, the commit message in v2 will say so.
+Yes, v2 will use it.
 
-> Let's limit to link-local IPs which is consistent with RFC 3927 and
-> limits the damage an attacker can cause given that the gateway address
-> is usually not a link-local one.
->
-> Please update the commit message and the selftest accordingly.
-
-Will do. v2 checks that the sender IP address is link-local, and the
-selftest has a new case: a broadcast reply from an address that is not
-link-local must not confirm reachability.
-
-> Makes more sense to update the confirmed timestamp when the sha matches
-> the current one or when we're going to replace the current one. It's a
-> separate change for net-next. Shouldn't be part of this series.
-
-OK, I will leave it out of this series.
-
-On the remaining points of the Sashiko review: in v2 the comments no
-longer claim that a request was sent, and the commit message mentions
-devices that share a hardware address. The pre-existing issue with
-n->updated is outside the scope of this series.
-
-Thanks,
 Michele
 
-Il giorno dom 27 dic 2026 alle ore 14:26 Ido Schimmel
-<idosch@nvidia.com> ha scritto:
+Il giorno dom 27 dic 2026 alle ore 08:33
+<netdev-bot+sashiko@kernel.org> ha scritto:
 >
-> On Sun, Dec 27, 2026 at 07:33:02AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> > [Severity: Low]
-> > This isn't a code bug, but is this change meant as a fix or as an
-> > improvement? The text describes a user-visible failure, with the entry
-> > repeatedly reaching NUD_FAILED in neigh_timer_handler(), but there is no
-> > Fixes: tag.
-> >
-> > Documentation/process/maintainer-netdev.rst says that for fixes the Fixes:
-> > tag is required, regardless of the tree.
-> >
-> > The skb->pkt_type != PACKET_HOST condition in arp_process()
-> > (net/ipv4/arp.c) dates from the initial git import, so a fix would carry:
-> >
-> > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> >
-> > If this is an improvement that should not be backported, could the commit
-> > message say so?
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+> you want to address the nit picks below when you respin.
 >
-> It's a new development, not a regression fix. It shouldn't be
-> backported.
+> Low priority / nit picks for your consideration:
 >
-> > > This does not make cache poisoning easier: whoever can send us a
-> > > broadcast reply with our hardware address as target can already send us
-> > > the same reply as unicast.
-> >
-> > [Severity: Medium]
-> > Does this hold on 802.11? An associated station that has the shared group key
-> > can forge group-addressed frames that appear to come from the AP, but it
-> > can't forge pairwise-encrypted unicast frames to another station. With client
-> > isolation, it can't get a unicast reply to the victim through the AP either.
-> >
-> > ip_rcv_finish_core() in net/ipv4/ip_input.c already refers to this case:
-> >
-> >        * this is 802.11 protecting against cross-station spoofing (the
-> >        * so-called "hole-196" attack) so do it for both.
-> >
-> > The DROP_UNICAST_IN_L2_MULTICAST check there doesn't cover arp_process().
-> >
-> > Suppose such a station broadcasts a reply with sip set to the gateway, sha
-> > set to any MAC and tha set to the victim's MAC, and the entry was last
-> > updated more than LOCKTIME ago.
-> >
-> > Before this patch, arp_process() in net/ipv4/arp.c replaced the lladdr but
-> > set NUD_STALE, so the new address had to pass a unicast probe after its next
-> > use. With the patch, can the same single frame replace the lladdr and also
-> > set NUD_REACHABLE?
-> >
-> > Repeating the frame would also refresh neigh->confirmed and move the entry
-> > out of NUD_PROBE, so can the failed probes that used to clear the bad entry
-> > be held off indefinitely?
-> >
-> > Would one of these work?
-> >
-> >   - don't let a broadcast reply both change the lladdr and assert
-> >     NUD_REACHABLE
-> >   - require the entry to be in NUD_INCOMPLETE or NUD_PROBE
-> >   - limit the check to link-local sender addresses
-> >
-> > If the behaviour stays as it is, could this paragraph be corrected?
+> - [Low] selftests: net: hand-rolled polling loop in Link.wait_state()
 >
-> Let's limit to link-local IPs which is consistent with RFC 3927 and
-> limits the damage an attacker can cause given that the gateway address
-> is usually not a link-local one.
+> --
 >
-> Please update the commit message and the selftest accordingly.
+> > diff --git a/tools/testing/selftests/net/arp_bcast_reply.py b/tools/tes=
+ting/selftests/net/arp_bcast_reply.py
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/net/arp_bcast_reply.py
+> > @@ -0,0 +1,146 @@
+> > +#!/usr/bin/env python3
+> > +# SPDX-License-Identifier: GPL-2.0
+> > +
+> > +"""
+> > +Test which ARP replies confirm the reachability of a neighbour.
+> > +
+> > +The host under test is a namespace with one end of a veth pair.  The o=
+ther
+> > +end has no IP address: the test itself answers the ARP requests from t=
+here
+> > +with a packet socket, so that it controls the destination of the reply=
+ (link
+> > +layer unicast or broadcast) and its target hardware address.
+> > +"""
+> > +
+> > +import socket
+> > +import struct
+> > +import time
+> > +
+> > +from lib.py import KsftNamedVariant, NetNS, NetNSEnter
+> > +from lib.py import ip, ksft_eq, ksft_exit, ksft_not_in, ksft_run, \
+> > +    ksft_variants
+> > +
+> > +HOST_IF =3D "veth-host"
+> > +PEER_IF =3D "veth-peer"
+> > +HOST_IP =3D "192.0.2.1"
+> > +PEER_IP =3D "192.0.2.2"
+> > +HOST_MAC =3D "02:00:00:00:00:01"
+> > +PEER_MAC =3D "02:00:00:00:00:02"
+> > +OTHER_MAC =3D "02:00:00:00:00:03"
+> > +BCAST_MAC =3D "ff:ff:ff:ff:ff:ff"
+> > +
+> > +ETH_P_ARP =3D 0x0806
+> > +ARPOP_REQUEST =3D 1
+> > +ARPOP_REPLY =3D 2
+> > +ARP_FMT =3D "!HHBBH6s4s6s4s"
+> > +TIMEOUT =3D 5
+> > +
+> > +
+> > +def mac(addr):
+> > +    """Convert a MAC address to bytes."""
+> > +    return bytes.fromhex(addr.replace(":", ""))
+> > +
+> > +
+> > +class Link:
+> > +    """The host under test, and the packet socket on the other end."""
+> > +
+> > +    def __init__(self):
+> > +        self.host =3D NetNS()
+> > +        self.peer =3D NetNS()
+> > +
+> > +        ip(f"link add {HOST_IF} address {HOST_MAC} netns {self.host} "
+> > +           f"type veth peer name {PEER_IF} address {PEER_MAC} "
+> > +           f"netns {self.peer}")
+> > +        ip(f"addr add {HOST_IP}/24 dev {HOST_IF}", ns=3Dself.host)
+> > +        ip(f"link set {HOST_IF} up", ns=3Dself.host)
+> > +        ip(f"link set {PEER_IF} up", ns=3Dself.peer)
+> > +
+> > +        with NetNSEnter(self.peer):
+> > +            self.sock =3D socket.socket(socket.AF_PACKET, socket.SOCK_=
+RAW,
+> > +                                      socket.htons(ETH_P_ARP))
+> > +        self.sock.bind((PEER_IF, ETH_P_ARP))
+> > +
+> > +    def __enter__(self):
+> > +        return self
+> > +
+> > +    def __exit__(self, ex_type, ex_value, ex_tb):
+> > +        self.sock.close()
+> > +        del self.peer
+> > +        del self.host
+> > +
+> > +    def wait_request(self):
+> > +        """Wait for a request for PEER_IP, return its destination MAC.=
+"""
+> > +        end =3D time.monotonic() + TIMEOUT
+> > +        while (left :=3D end - time.monotonic()) > 0:
+> > +            self.sock.settimeout(left)
+> > +            frame =3D self.sock.recv(2048)
+> > +            arp =3D struct.unpack_from(ARP_FMT, frame, 14)
+> > +            if arp[4] =3D=3D ARPOP_REQUEST and arp[8] =3D=3D socket.in=
+et_aton(PEER_IP):
+> > +                return frame[:6]
+> > +        raise TimeoutError("no ARP request received")
+> > +
+> > +    def send_reply(self, dst, tha):
+> > +        """Send the reply for PEER_IP to dst, with target MAC tha."""
+> > +        eth =3D mac(dst) + mac(PEER_MAC) + struct.pack("!H", ETH_P_ARP=
+)
+> > +        arp =3D struct.pack(ARP_FMT, 1, 0x0800, 6, 4, ARPOP_REPLY,
+> > +                          mac(PEER_MAC), socket.inet_aton(PEER_IP),
+> > +                          mac(tha), socket.inet_aton(HOST_IP))
+> > +        self.sock.send(eth + arp)
+> > +
+> > +    def resolve(self, dst, tha):
+> > +        """Make the host resolve PEER_IP and answer its request."""
+> > +        with NetNSEnter(self.host):
+> > +            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as u=
+dp:
+> > +                udp.sendto(b"x", (PEER_IP, 9))
+> > +        ksft_eq(self.wait_request(), mac(BCAST_MAC),
+> > +                "the first request is broadcast")
+> > +        self.send_reply(dst, tha)
+> > +
+> > +    def wait_state(self, done):
+> > +        """Wait until done(state) is true, return the last state seen.=
+"""
+> > +        end =3D time.monotonic() + TIMEOUT
+> > +        while True:
+> > +            neigh =3D ip(f"neigh show {PEER_IP} dev {HOST_IF}", json=
+=3DTrue,
+> > +                       ns=3Dself.host)
+> > +            state =3D neigh[0]["state"][0] if neigh else "NONE"
+> > +            if done(state) or time.monotonic() > end:
+> > +                return state
+> > +            time.sleep(0.01)
+> > +
+> > +
+> > +@ksft_variants([
+> > +    KsftNamedVariant("unicast", HOST_MAC),
+> > +    KsftNamedVariant("broadcast", BCAST_MAC),
+> > +])
+> > +def resolve_confirms(dst):
+> > +    """A reply to our own request makes a new entry REACHABLE."""
+> > +    with Link() as link:
+> > +        link.resolve(dst, HOST_MAC)
+> > +        state =3D link.wait_state(lambda s: s not in ("NONE", "INCOMPL=
+ETE"))
+> > +        ksft_eq(state, "REACHABLE")
+> > +
+> > +
+> > +@ksft_variants([
+> > +    KsftNamedVariant("unicast", HOST_MAC),
+> > +    KsftNamedVariant("broadcast", BCAST_MAC),
+> > +])
+> > +def probe_confirms(dst):
+> > +    """A reply to our own unicast probe makes the entry REACHABLE agai=
+n."""
+> > +    with Link() as link:
+> > +        ip(f"neigh add {PEER_IP} lladdr {PEER_MAC} dev {HOST_IF} nud p=
+robe",
+> > +           ns=3Dlink.host)
+> > +        ksft_eq(link.wait_request(), mac(PEER_MAC), "the probe is unic=
+ast")
+> > +        link.send_reply(dst, HOST_MAC)
+> > +        state =3D link.wait_state(lambda s: s !=3D "PROBE")
+> > +        ksft_eq(state, "REACHABLE")
+> > +
+> > +
+> > +def other_host_does_not_confirm():
+> > +    """A broadcast reply to the request of another host does not confi=
+rm."""
+> > +    with Link() as link:
+> > +        link.resolve(BCAST_MAC, OTHER_MAC)
+> > +        state =3D link.wait_state(lambda s: s not in ("NONE", "INCOMPL=
+ETE"))
+> > +        ksft_not_in(state, ("NONE", "INCOMPLETE", "FAILED", "REACHABLE=
+"))
+> > +
+> > +
+> > +if __name__ =3D=3D "__main__":
+> > +    ksft_run([resolve_confirms, probe_confirms, other_host_does_not_co=
+nfirm])
+> > +    ksft_exit()
+> >
 >
-> [...]
+> [Severity: Low]
+> This isn't a bug, but Link.wait_state() open-codes a polling loop with a
+> time.monotonic() deadline and time.sleep(0.01), which is what
+> ksft_busy_wait() in tools/testing/selftests/net/lib/py/ksft.py already
+> provides. Other Python tests in this directory, such as
+> fdb_notify_portid.py and nl_netdev.py, use the shared helper.
 >
-> > [Severity: Medium]
-> > Can a broadcast reply from one address now confirm a different, cached
-> > address? This looks possible in arp_process() (net/ipv4/arp.c) when sha
-> > differs from the cached lladdr, tha matches dev->dev_addr, and the entry was
-> > updated within LOCKTIME, so override is false.
-> >
-> > arp_process() then passes NUD_REACHABLE without NEIGH_UPDATE_F_OVERRIDE, and
-> > __neigh_update() in net/core/neighbour.c refreshes the timestamp before it
-> > rejects the new address:
-> >
-> >       if (new & NUD_CONNECTED)
-> >               neigh->confirmed = jiffies;
-> >       ...
-> >               if (lladdr != neigh->ha && !(flags & NEIGH_UPDATE_F_OVERRIDE)) {
-> >                       ...
-> >                       } else
-> >                               goto out;
-> >
-> > For an entry with cached address A, the sequence would be:
-> >
-> >   __neigh_event_send()
-> >     NUD_STALE -> NUD_DELAY, neigh->updated = jiffies
-> >
-> >   non-gratuitous broadcast reply from address B within LOCKTIME
-> >     arp_process()
-> >       neigh_update(NUD_REACHABLE, no override)
-> >         neigh->confirmed = jiffies, address B rejected
-> >
-> >   neigh_timer_handler()
-> >     now <= neigh->confirmed + DELAY_PROBE_TIME
-> >     NUD_DELAY -> NUD_REACHABLE, still with address A
-> >
-> > The unicast probe is skipped, and traffic keeps going to address A for
-> > another reachable_time even though the reply came from address B.
-> >
-> > The reply would have to be unsolicited, delayed, or meant for another device
-> > with the same MAC, since no request is normally outstanding in NUD_DELAY.
-> >
-> > The ordering in __neigh_update() is older and already affects unicast
-> > replies. Before this patch, though, a broadcast reply passed NUD_STALE and
-> > left neigh->confirmed alone.
-> >
-> > Should a broadcast reply assert NUD_REACHABLE only when sha matches the
-> > cached address or override is set?
+> Keeping a private copy means one more loop to maintain, and a timeout
+> here is not reported as such: wait_state() silently returns the last
+> state seen and the failure only shows up in the ksft_eq() or
+> ksft_not_in() check of the caller. ksft_busy_wait() would report that
+> the condition timed out.
 >
-> No. A unicast reply with a different sha than the cached one also
-> confirms the cached address.
+> Could wait_state() be built on top of ksft_busy_wait(), passing
+> deadline=3DTIMEOUT? The helper does not return a value, so the condition
+> would have to record the last state for the callers to check. If there
+> is a reason the helper does not fit here, could you explain it?
 >
-> Makes more sense to update the confirmed timestamp when the sha matches
-> the current one or when we're going to replace the current one. It's a
-> separate change for net-next. Shouldn't be part of this series.
->
-> diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-> --- a/net/core/neighbour.c
-> +++ b/net/core/neighbour.c
-> @@ -1455,7 +1455,9 @@ static int __neigh_update(struct neighbour *neigh, const u8 *lladdr,
->         /* Update confirmed timestamp for neighbour entry after we
->          * received ARP packet even if it doesn't change IP to MAC binding.
->          */
-> -       if (new & NUD_CONNECTED)
-> +       if (new & NUD_CONNECTED &&
-> +           (!(old & NUD_VALID) || lladdr == neigh->ha ||
-> +            flags & NEIGH_UPDATE_F_OVERRIDE))
->                 neigh->confirmed = jiffies;
->
->         /* If entry was valid and address is not changed,
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261223065811.94575-1-michele.dionisio%40gmail.com
