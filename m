@@ -1,88 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553460;
-	b=v9mv2DHZhFLJ6KqtTDiJ4CxXVwY3PD/olcvCyWq8trdOw8iGK53JFUeB8W1gqF8ealaT
-	 lE2FC2HupGM45yOlG8BO3pgOAgz2Hw0G1kWBn/lO4tOCoBtckDLJNqBMkFDdcGISyVwmB
-	 i5QVVXA+xYPhZFwZR+DAGPnyeJtmWAq4DQnQ5qK2Wn+bhstL/b5kFcygl0SEG+nEQgj0X
-	 lLCNSFupa5CY9E+0TFZ6FEWbw2WSdUR3bmkHreUUtbQ3fPT8OF49VZGKl+sjIvkmk3YFz
-	 WQoh1YZF2DV3mpAOIbDxYL6QLThk45y7EkySlIe6RL7KuvMSUdXIO0dDeCqQ+WeEXxw==
+	t=1798554088;
+	b=XiG0vIIVfgIp3mBfDXrldUZOb0yaezbIE9M4jDSq8llgzIjpHUUoCKvOPmDUNTZZ/UTz
+	 Oo9cRIfw5K/6sw7WYkSVE520L+FUf2/A7llO+loDxAQ5xhVaAxwJEkLfLlZYkO+SWPaPq
+	 h3eE4Ce1ufWtvso3assjNOWMFo4Z6qeNFbsy8V1HRyRqqDSZPZny7wzkDIZgqm0AYnV34
+	 dVF4z0UHbXnH517ZjcK1alDIAMB4rgfk0b+TLSbKh397BkskALaQbN+3LvyMKbGW5V+gM
+	 ufOYSp9BdH+cHbIpRq/xZl2FaAfs4CAoXWIvc/ZoR4c444jxlldPQeqCkdHfUJ17USQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554088;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DFh9xeoc+LUzdGuYDlrPbcR71GRr/yNTL5u4+l+9l5k=;
-	b=Om8dyDnZMLtEM48bKcfMCzeWKMKnjUb8SgIhARxCmh+QQI0GN1uIrxW1dRvxQTCaeNTS
-	 00Tf8Bk57J4cEOam259osYn0JI8LDGrwfScBRMEiHKQHB208TXVePfZimHZ7A+QduaZ5U
-	 VJVU47Pt92Jdb/2BIowunPMnAk0gsKfQjxf0nVq3ZtIAwXC4CEsnbYWeajgRLvM4Up+G1
-	 NLAA4+DRcB7UVjdu0EtLfOh3DI3xWjpBqcweionstxwPn6BZkKthiHcqUukpOGzKnbHSy
-	 igRiRbVNs4a2i7LcliKtnwiRQSHlnNAPCV4CvsicwJYDG/fR4TJHx4GQKkfHO1VvLWQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=E7SaRaEcUwYUp9OTcLJ4aarq9yycftWQKviNQ7pFtCM=;
+	b=H/fVBXeRDfvL0qtjuyCFZR3spPCVgOLU9roE3plOVtK/7BSOzXKTQzsmdsi1SuaFeVfG
+	 AVZFvLn19CaoexcEoFyvxEK5jxQ6I0sOnf86gHosK6sulu7rEw8aGHnCT4Gd1UcxIXqtu
+	 jhESizCwBJhTJ9/xrZ0O5rIAAhXsVHGgcGD6bElzTImwGajz/Fmc3h8QlvKhAuWTypoWW
+	 VEOWLaRMfcPkBUXQCEGOxLHsbsNplnNFSrjQvMbzWwdheXqRcZdmPMXVvFnOfEaR8sh94
+	 1nH3yBWXOHpDWwbLKcCuO/UlGf7mXMEl1z2RcoJQaUwViiHn/iQMDnC5LfDeZOlw5Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGtZPiUY;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="A/q/N/3J";
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96BD606A335
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 14:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96BD606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71518606A335
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 14:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71518606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGtZPiUY
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f1506ad89cso1930062f8f.1
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 06:10:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A/q/N/3J
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1ded16011so3291844a12.1
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 06:21:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798553458; x=1799158258; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DFh9xeoc+LUzdGuYDlrPbcR71GRr/yNTL5u4+l+9l5k=;
-        b=RGtZPiUYBGIeEMOESfPrYzf45fQTnmmZteW2dVHmQX7J45znP0m983GZ4ThQA0BO2e
-         lSLI9xDjItW3bAyQlVD+BR5eSBnj8ena0uFlhyVMkMka9uL8OH5Yg/ROUeR6vmlo9IqC
-         mPxjyDw4J7ktgmfmCIA3TcHF/1tLvZ/LebJCAj8XCGZBqtj03GrHU8/zXyLRMsYqp52S
-         0b2P0BbB6jBImjUf2wDlDgF9LMGR6csc1KIFQKFge/NRIGdy1Z0wfflBNq0P+5gUkhpZ
-         G13dDbn49Nt8tzDMfopZUibjCqr3IAFpmYx7gas9GQ+apwu3D741goZNDnKC2pEZEOvj
-         eP3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798553458; x=1799158258;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798554088; x=1799158888; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DFh9xeoc+LUzdGuYDlrPbcR71GRr/yNTL5u4+l+9l5k=;
-        b=SvqrsvuOSryjvHMQC10El2kApciPzp9mYBBVELX+FwLDjuEkpkux5vtahS/tWxHJIc
-         zAcw+IfBxM+bi+BJG4r/588BjwGDEwi6RzExwN8vBAROJNwaa/vUnDlvHLfvhClXJkz+
-         iXzUSssZcJFhS1OVL8w9OvUDnchkpTwlPfEFqGq674aWtPdkm+F+DoT5gp7mDdWLzhqK
-         xl624yGSykMh9ntBjXLIEAabVoYSMk7bhQaPR93yVBMPHFxCv50XBwKZRsd/twV2fero
-         caZJww2Ge8kFOwpwEsBbVPRJwt0NWUTeQPRp1fEvr+bwURxyc06LwzzWlpqXHotmSAIp
-         8HMg==
-X-Forwarded-Encrypted: i=1; AL+hErFGEsJXDM7k1pBthmP/Rd0W/gV8NZyD8u3wkxAUcmfBryNROgFat8RFYQRmgLGVQioCCXVT6K8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnUKI7c4DiXERKIT80yEjvzJ3ZmRtMrEJD784sR8RseEOzeDeS
-	pr8HiXXPrW56ywCXlhNKetYqFjW4WjKnz7+ZDhirgexMtv7t6740TC73
-X-Gm-Gg: AZFdTZcPPNSol+USlN624bZpRp4k0lh5CzKEP2gXKY8T4CdE7H0eQn6COu9ssC/0SdZ
-	auGGH/8wvXQQ4dotKK+sOR7fPrNDTpJXiJiharPMJoUPgNqAeXQiW/4DJS+InOl9x7WXl3s1t+m
-	Hsv85Njh7iqsNtG+S6vA/7NuLUUgfYZlt7t0m72IMmLzcdigfakkFhR+rPxG4yBnOLJ+Eh+O82v
-	nJt8k91f4t1JmxuR9O8YBD3i0wa2kE8Ul2R4BUDmW3T+FngouS3b75Tz1DklFPVdFt9Ghj6XK3N
-	vu7t9GsPJRmXFm5q6qzOgH5/sHIP4M+2a8tp5pZaAcydzkSMZBylMDQ28mpWW2qwxkmr2zMk0jd
-	+OWx25c6PaOSDeaSC+DC/oGW6PFrT2dvABszFOFAh8+NkdC99BB1AoVkzLaHT+YspwrKIZBpqc5
-	2ytQD10wTowxy4WFwBp9wWNUu+BGAXWRaejTKfSDWYia4bhbDjBk7OiT9vQdoXQi/OtNwacC5Hl
-	5fIs46LlsvQ4upap8bPxDHgLtPql55Xm1R7iP2/PvLQCjQ56erHQMFHB0wLIqOU7S0WqRWsJtoG
-	grQwjEj7yVaKo/KP/YtXq3ZVkjQoh1txeKO+/2GeC0z/FuJWY7VC1YD+NeMX
-X-Received: by 2002:a05:600c:e554:b0:4bd:c1eb:19a1 with SMTP id 5b1f17b1804b1-4bdcf8cd934mr274955165e9.22.1798553458026;
-        Tue, 29 Dec 2026 06:10:58 -0800 (PST)
-Received: from [192.168.18.21] ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm391774205e9.9.2026.12.29.06.10.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 06:10:57 -0800 (PST)
-Message-ID: <69986266-09e2-4114-951c-865ba9814156@gmail.com>
-Date: Tue, 29 Dec 2026 17:10:56 +0300
+        bh=E7SaRaEcUwYUp9OTcLJ4aarq9yycftWQKviNQ7pFtCM=;
+        b=A/q/N/3J7HHBSAZi8+cG4HuW64r0CSX4PtmhXJ+gK5DJmpTqeZ6oqnaUSIEwjhYH52
+         nrHdNNIC6xRvv8ta+wt8P2GBAD36CuZZjZSmVh3HOEuV6ukIMkfGEvWd6/jH94wficvr
+         ZxkdPXFAiMbP1CtM1OEraXp/aG2s54ZunFot2ltNOLf+OFNdTcTtskQ5tAOSVRHVNRET
+         zHupHf0fSHat53QHvNHIkNerC5KXYFfUu97Kz+UN5Y+GNAC8b71vubtRpR5kbcu8MVx4
+         AVpthd6Bz6ytzUcxgLp7cHQSbpOLh0HjGcWH1BePE4X5QlzabCR0cr5G5N0IrXz5UMEU
+         ZGtw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798554088; x=1799158888;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E7SaRaEcUwYUp9OTcLJ4aarq9yycftWQKviNQ7pFtCM=;
+        b=LZyIgo6vJTkVzoAdpoI3R7tr8q+ApQnnqrx5AnlzqA3cQQqfe0bM/ep8bE40Flnv1p
+         ULaUEGZnDDrHAaOed4qVLNBqzko6EtiZLcAVV8m6EX/iCzxB8471o4WKDOvOu+jPlskb
+         hFyuHh0VSIK+l8OCqFaWfdhQyRxiNqsKS9p2qyxKe9WS1pq0EZiNyuz1WiVYaF5altYX
+         pViLfmodUzOyZ2e6aFlD1iAgm6pIfUTMpzI8z/+cVT1Bx6361CIT0XRlsebivBeyhPEM
+         wYjmIWy0YfWjESVeUBhubA5mOLnOFNagiQDwebEh+RU2iY0qxJwNFpGpfkpF/a658ZG9
+         KgjA==
+X-Forwarded-Encrypted: i=1; AL+hErHN11si0P+O/Pf9vWa9drmkaxXqXCbb9HfOt2zDBx/PLMIunifJIH37dF/u1wHr1hhqV2cxSiw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXeKnuhz2n7qTYtihM/elMWEIyJjFPI+ylUPpAYrgvf+/lzRwv
+	zjXjTmo39yn6+BfvjI+xDiwmlPkedpXT1G4SxH+NM4z9AS0+wz6W1G7e
+X-Gm-Gg: AZFdTZc1aSGMx/KGgk+KvvCRtKGmnQKBfAYwBqbiUTxO5mVZ4hSV8wMPS5i6VEs0TLc
+	TNyM1ZD7M4I9Te3FtfXOJrzXmHt/TFdm4VLW0ekkklYIIiNwl7iJlvSWpCZPfsEXWtKvzeb+xDo
+	+dfWPUSLWjcfFb1sKPUwww4IMK8ii5wA8kS6DbtywXsABl0u/w2wBuNYANDYGyigrEib3Y1HThi
+	4l/osSmDBDs+CdMy4MLcYeDgXgnCEwI67foArKfaUSJszDsM5sxtBVCuuJlqy6LzTcrmUY38kRa
+	kqQNmd5X3kcSJi7VFb7c9VdbcnIM6MxumYV/gT+eHqhCfeYfxKePIySnGu1WsVy/CUceGPeUM1u
+	37bRfLs4ekgcfN9bfafVzv86tIZAXKPB98oEkWthhKGhpliilRjKFSnKvnHgy4Gi8PenelNXITN
+	89EypdcJ2aF5cTPWmg7TRLDqc4X/F10EGiMRqDqf/XpTcwLcYIkd6mqUqtPx2a6RhNMv/4e+XXI
+	B1Qs+j6CvIqU57m7S6KlK664BRma79rrQKM5aq66tMZ0HJ/q5dnXJLhu4v9+VCSm1XKnnPleSRo
+	gS073Y7Bh2ZC4+26oQsOr7kH2Ph3slZNuPVeULhClSbxyL+nKqvciE0+LuKiLsu5qVViViKbOOu
+	bO+HivpTbbXbd2Fhm/TKCrX0N+rQVGqGdsXSW7XUEPKTlJo9TKRIkNma0XeidD+cE8M8q70/ky3
+	4H
+X-Received: by 2002:a17:90b:4fd2:b0:3bb:bd87:d2d7 with SMTP id 98e67ed59e1d1-3bbbd87d42fmr16670121a91.44.1798554087638;
+        Tue, 29 Dec 2026 06:21:27 -0800 (PST)
+Received: from Dangel ([119.67.6.144])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm32090820a91.6.2026.12.29.06.21.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 06:21:27 -0800 (PST)
+From: Hyeonwoo So <sid753855@gmail.com>
+To: ms@dev.tdt.de,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com
+Cc: horms@kernel.org,
+	linux-x25@vger.kernel.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	sid753855@gmail.com
+Subject: [PATCH net v5] x25: call sock_orphan() in x25_release() for every socket state
+Date: Tue, 29 Dec 2026 23:20:27 +0900
+Message-ID: <20261229142027.528-1-sid753855@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221145751.1143-1-sid753855@gmail.com>
+References: <20261221145751.1143-1-sid753855@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,29 +107,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] vhost_net: do not busy poll a virtqueue without a
- backend
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org
-References: <20261228140258.290752-1-omermetekaya0@gmail.com>
- <20261228145114.299232ff@kernel.org>
-Content-Language: en-US
-From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
-In-Reply-To: <20261228145114.299232ff@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+x25_release() only calls sock_orphan() in the STATE_1/STATE_3/STATE_4
+path.  When the socket is in STATE_0, STATE_2 or STATE_5, the function
+jumps to out: and skips sock_orphan().  This leaves sk->sk_wq and
+sk->sk_socket pointing at the about-to-be-freed socket inode.
 
+After x25_release() returns, any path that still holds a reference to
+the sock and later invokes sk->sk_write_space() will dereference the
+stale sk->sk_wq pointer, causing a slab-use-after-free in
+sock_inode_cache.  One such path is x25_kick(), which clones skbs
+charged to the socket via skb_set_owner_w() and hands them to LAPB.
+The clone stays on the LAPB ack_queue until acknowledged; when
+lapb_frames_acked() frees it, the clone destructor (sock_wfree) calls
+sk->sk_write_space() -> sock_def_write_space() ->
+rcu_dereference(sk->sk_wq) on freed memory.
 
-On 12/29/26 01:51, Jakub Kicinski wrote:
-> On Mon, 28 Dec 2026 16:51:19 +0300 Ömer Mete Kaya wrote:
->> Subject: [PATCH net] vhost_net: do not busy poll a virtqueue without a backend
-> 
-> Please don't tag vhost changes as [net] unless you specify a reason why
-> they should go via netdev and not virtio tree.
+Move sock_orphan() before the switch statement so it runs
+unconditionally for every socket state.
 
-Okay I thought net.c should go to net like virtio_net.c, thanks for the
-info.
+Also replace SOCK_INODE(s->sk_socket)->i_ino with sock_i_ino(s) in
+x25_seq_socket_show() to avoid a potential NULL dereference of
+sk_socket by /proc/net/x25/socket readers racing with sock_orphan().
+
+Tested on v7.4.0+ with KASAN enabled.
+
+  BUG: KASAN: slab-use-after-free in sock_def_write_space+0x94/0x120
+  Read of size 8 at addr ffff888006960388 by task swapper/0/0
+  Call Trace:
+   sock_def_write_space+0x94/0x120
+   sock_wfree+0x124/0x130
+   skb_release_head_state+0xa0/0x1a0
+   kfree_skb_reason+0x85/0x1c0
+   lapb_frames_acked+0x65/0xd0
+
+This was found with AI assistance.
+
+Fixes: 4becb7ee5b3d ("net/x25: Fix x25_neigh refcnt leak when x25 disconnect")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+---
+ net/x25/af_x25.c   | 2 +-
+ net/x25/x25_proc.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
+index b15046beb6c..eed6969c2b3 100644
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -710,6 +710,7 @@ static int x25_release(struct socket *sock)
+ 
+ 	sock_hold(sk);
+ 	lock_sock(sk);
++	sock_orphan(sk);
+ 	switch (x25->state) {
+ 
+ 		case X25_STATE_0:
+@@ -739,7 +740,6 @@ static int x25_release(struct socket *sock)
+ 			goto out;
+ 	}
+ 
+-	sock_orphan(sk);
+ out:
+ 	release_sock(sk);
+ 	sock_put(sk);
+diff --git a/net/x25/x25_proc.c b/net/x25/x25_proc.c
+index 7e0dbff8f53..d31bbcdf8a1 100644
+--- a/net/x25/x25_proc.c
++++ b/net/x25/x25_proc.c
+@@ -104,7 +104,7 @@ static int x25_seq_socket_show(struct seq_file *seq, void *v)
+ 		   x25->t21 / HZ, x25->t22 / HZ, x25->t23 / HZ,
+ 		   sk_wmem_alloc_get(s),
+ 		   sk_rmem_alloc_get(s),
+-		   s->sk_socket ? SOCK_INODE(s->sk_socket)->i_ino : (u64)0);
++		   sock_i_ino(s));
+ out:
+ 	return 0;
+ }
+-- 
+2.53.0
+
