@@ -1,77 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798513921;
-	b=z4M154T0OQxnBDSXeWLXJr2Bhz7eMYFiklF0Y2MZnvTW57YGxc2TVyEnut497jhtQ4rS
-	 lHx5v/2GLD5RF1iaLN/m/Sa2gffxgaK8jjhaXgu864VFRTIvz0fnIK6l6MyEo7chK/CC0
-	 DJbKt6RTWIJGCdVGf84DZjngRRC7gjBrEFiae7wDYuFKxbLJMZu2UrlBNn6dX/TCEwtFc
-	 cfmct5Kd8wMod0Eo9Yczk/yX+rLVcrfqLDIuAC+fyk/+wRnvhPAKJcxhiQjAoNIzL5u7G
-	 WTHh1moOKtK8T4kePpvw1xuBZMz2zRBp44gzJsOTSK8E/XuX4fN3Ps2fvguATD+L4uA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798513921;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DXg8CZGZDJi0kC24J2sV/fp6qDe/H8pTaqy7fod1/LI=;
-	b=OUkyjOzgdjiItkVg65h/u82UnYJfcwxODi8vrG6Ijb3965ihdGJ47zYrr5WUcpDYUFZe
-	 8Xx4P2cy/oZlZXm5110R9G/hNaia70BzXskJvAnF4ZptvNJ6rrSlHdxXeeQcB9GIdYcxR
-	 rthMcRmXUvRdIDXz5e3/4Hjro5BnT4Oez0L45QQV2GbfKZG8rj0e2b1cFA6rK2t/XLI3c
-	 V9q3HK5Zo4l3aba9CCoaFsh9au9uJ0J+rIGBoEDJuGbTf6bGP1IFmlvQEFpVQ/uMcl6BR
-	 rjljul3BEtw6bwjOmZKuPPYYWSFxnrT8lWUB9cf6+f97Q0Kt6E9uZCf9BH9NpgmSYyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iFH1a9RO;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37FC9606A690;
-	Tue, 29 Dec 2026 03:11:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37FC9606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798514062;
+	b=1TZplXrU8r0KI/buoPMK62RSNIsaTi4KnvoKoQSNF1xjMo+s/L1LWtu2scmxM6zBJRMc
+	 JNYJF5p/fApaToo6jLpdbtVFS8x3VS7LS0nPXFQpyXmyr0yNLlqqdUWhhv9C12l9ExnC3
+	 0ilcfWKD6dRfKs9umrmOZB4UuOHDTBprVXR8f37FCN1NHaHUftDpxtgZQwiF/8uR9QvNg
+	 CWKZLzjfbL25TudMFoEyiAbHr6d2dXcwtS5LZ12VevSJPmY3VuHg1HrS7QLV7SecqeIsu
+	 w0dxPNWbgWPTs8VWvO5r+m7fwy24bLfNpEljT4fT2lf8ro/xbG/IurhcHq+6XehMmow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798514062;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=P/9N/qL14WeRGm083fCXto/3HiX+tzF7qbSItP/4plo=;
+	b=a74Bej9QRskui3tQgZz4l1VMZcpifrs74efh4XVzLv2IXW28kluwIXM9s5X3+OvWQpcP
+	 SXGzJkYCCj01F/CkSV5mShc2rjMsmO7x6XSO8nHC2woxyFsV4x1DAA/2C2k0bzZMgwuOa
+	 6m16x20f0HRMPlN5arqAbw25YtQT91yfTXj7wnRYmERv6EH+Fi18B639mXm3pcBh5Mb4I
+	 8mFiviJvPndgTo2T/KEZfxaBVP6BteN2Ko/AKHu9hTkVbPyLW+QsuMTruo1CCeUUycfJ+
+	 WLTNf0215zjpYWrhs8k1EcmvSs8lLNMhLXwxqMBQOiWE6k0F5AcUtRonkKu8o2mt8/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFqeEGnU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD87C606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 03:14:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD87C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iFH1a9RO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFqeEGnU
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-682574db753so1915480d50.0
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 19:14:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798514061; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DJa7eX6U9i6RMyviroI5TIO2WSNGpvkNvDu6cFCKQJgt07AhM3jHsXeHSHg9lUfo+c
+         TgK1nRysreHoLbFJRdy7EmRvoWT2RKjVqv2J9jFIt7MB39dN7IBeh7cAL8ipWFfk+8SN
+         XPEZj5tQnZR7yM9gi/ZLiAInPcdufZ8IBEIl94BpAyz/w9aEm3wXNpuRL+XJuQ98t/aF
+         2I8uVqbyiQX7nyoPd7JPTONDZTLjdHZRGG5qQq3eUO1gWwi3HnmHBhKA1NgyTjW7rBYv
+         rfPpX4H/XcXB7QdGw/BrN/5AelPac+MNjaUGhY5f3wTtiEaqQclben0mkjK7J01APu0q
+         yaxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=P/9N/qL14WeRGm083fCXto/3HiX+tzF7qbSItP/4plo=;
+        fh=zaSz+UDKe77gxRdaOQxTAL+mgrDJzsCLWKPAdWA4GNc=;
+        b=EUnMDelCNgf0prT0vUYGXhHoXoylhCYAe+vVW/CHs2rWymj+Au0OUI73iP6u9oNg1M
+         Eg7n0Ojj4x6MipghD++r+GcNJ2d0Fjfzlq2M26qJNtdo7x23EFSISPnKka+cgjAJHTCo
+         8To3ODTMbPRbwmE8/Zy1sNkwh5fHK/SoaIs0G44mZxFplv8eKNEGVCOig22peCQ1msQ9
+         9rChXrctfwbnj7fKFtZdWPo5fr/WL8Mr2dpfuwb0SsbUMRBg3OQxtlgHicDhe95NNvPv
+         2ERg5iNDt3Neeih3J6SA4TByz/yRB+uklAUiDppoZJ/q3ep6z0lNGkRfNtODpksaAaYK
+         vunQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=iFH1a9ROMsHUKjKItIQnaVT4SePu5h3yn0GU67fH6bwUagjygjsLrvh2Dd5at+NB6eyGYoJH8pKPm
-	 cRS4r7fyGIrSGgVcDNQ3D5VvsxhhPmBBlRLp6V/4RKNvc7O9ahl2S0eGPnpMSRUfLz4VBC2QTsj1iZ
-	 VIwQHug0Lezhqr1E=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b3324f8158-7f8a3;
-	Tue, 29 Dec 2026 11:11:52 +0800 (CST)
-X-RM-TRANSID:2ee76b3324f8158-7f8a3
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b3324f2955-96780;
-	Tue, 29 Dec 2026 11:11:52 +0800 (CST)
-X-RM-TRANSID:2ee76b3324f2955-96780
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v7 1/2] virtio_net: restore the MAC address on resume
-Date: Mon, 28 Dec 2026 19:11:46 -0800
-Message-ID: <20261229031147.4958-2-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261229031147.4958-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261229031147.4958-1-yanhaishuang@cmss.chinamobile.com>
+        d=gmail.com; s=20260707; t=1798514061; x=1799118861; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=P/9N/qL14WeRGm083fCXto/3HiX+tzF7qbSItP/4plo=;
+        b=aFqeEGnUlYnzdlTHTTQ5Us+uWbrN+O7s3ncu8Ps5NgEbC4xrntKdt/5LHyoG/M9XyW
+         qzi/fd7ie2BcRDdWZCe/2yOBGZlGTDhaD69k2v3StuOK/8rQIG0EDxfsQ7/Qsd1au2zR
+         YgdWbCymYcQ0Or50HKVDOW0YuksGnYtzkWB5+1lsvbYDY9SMfQGc8kZjRTyRU9s4KHBg
+         Q/SN44SqKnY8soe4HHfEvS80p9a5hf3fva86ywfMyqNxg20eBnlq8c+GePKNomaVnLYG
+         WTcOv7Kx078p3PaB7yFb4ifD+1z7gWULTOBZgGk3VRXWUb2QBTPuOs4q6Itx2/hEgTW7
+         LDeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798514061; x=1799118861;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P/9N/qL14WeRGm083fCXto/3HiX+tzF7qbSItP/4plo=;
+        b=PEA2ZcQ+gEgbTzQgabU/EG1giT5O3/kC6i1TQJTH/fT+LlE5M9JfUxyQ/x/AuAigT/
+         EBjUx73ta7jeAKdx+yd8bpcI5lMeStmeV1PTADsG3V5QPTFI946adFq/2B48N9zSn85k
+         oCzeTGTlC1tig4sKbrlbbg/1wtNydciyxwa58VCCj4SPz1Wv9TaG5KjL0jxVlGVs8GwW
+         R6n4nEpHWEh+jjRKo90oPVHneGt8qrgtaiBTUiPEhuW2CrwOXAQ/v/6AZxElkKFsmlz9
+         Iyj/4s4ocVAdEAoAhsp5EoJI71qS7BvdBq6kd8yvQPICHVGbor04I96YzMujylI+5leP
+         WKSw==
+X-Forwarded-Encrypted: i=1; AL+hErFqGn7hYu8ZuKMOLawyGEqeC6x9zlqFCgbOzr149y3vK0tEzQJ1/YC6JUnAArUqp3dCp09ACxE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGc6eEPYINIKQMZ2MNefWLPWGwDGMDxuUeYgC2XnTOd4zxsX9Ih
+	d5xhBgxiWO09/VCWPhuVtZrxTcmICdo/aq1P6GeTP/hH44xnuj/sGAjVF7axVjhKFXbhBwS1wyq
+	8AkHLspA9QqEMbDPNMsH3besgGNNmtW0=
+X-Gm-Gg: AZFdTZfo+AKcYl43/IXptQxfzywLgKMAi4NdB6of84HyWPnVoaGdnFf+ZesYjAjCvcV
+	3zGWlqqeyoEdcGa4an3ZCRq0kIUaqlmLNkduq8Xdj+s2aESLPSvxRtDgsOxFjghhBGjajTCuJEQ
+	Ad6RvSkemU22DEyYrTX4be+p31ZkVqS5he7O/GnmSIKSlr9P/wrFCrox6GRqUxOtpR+AUl+VNRr
+	ar07bbyF6cOV42EKempTeEwYVXJcv/vNFB/hUh1stKd/Z9vqTpdXYy7EAjzMzH6yJHY7EU/AJbM
+	lPzw4vK3W99tYR/RoT+6MpJBKI8a4vF+ov0aTYiczv3VQ6PFDgZZh26ePfy+AZ/tLrYCQp5ab+O
+	nEkkpiaDrA5OPTQXWuF/vnpaC7QEeuf8dBGhJBnrU397x/hrfhOmhzauNqp+i6S4gNwHpaUct/H
+	vFTivWDIn4LiQMxMw=
+X-Received: by 2002:a05:690e:458f:10b0:682:db7:894f with SMTP id
+ 956f58d0204a3-6820eaffaf0mr4537943d50.11.1798514060799; Mon, 28 Dec 2026
+ 19:14:20 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,136 +105,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261227034717.634666-1-koralilgun@gmail.com>
+In-Reply-To: <20261227034717.634666-1-koralilgun@gmail.com>
+From: koral ilgun <koralilgun@gmail.com>
+Date: Tue, 29 Dec 2026 16:14:09 +1300
+X-Gm-Features: Aa3M54pGCjeW5rCAcg9_mM9DG-2Ha-PHK1e0MCRp5jOFG2m7JY5t98K4wKwwJG8
+Message-ID: <CAJaexpgAUk2rEw63rL2myi07TbRuP7GpwbKBzc29eiwQh9Bmmw@mail.gmail.com>
+Subject: Re: [PATCH net] net: mscc: ocelot: allow a VLAN filtering change on a
+ port with a PVID
+To: Vladimir Oltean <vladimir.oltean@nxp.com>, UNGLinuxDriver@microchip.com, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org, 
+	Koral Ilgun <koral.ilgun@adtran.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Suspend resets the device, which puts its MAC address back to the
-default. virtnet_restore() doesn't send the user's address again, so
-the device drops unicast packets for the interface. Since commit
-123470748205 ("virtio_net: atomically disable rx mode work") this shows
-up right after resume; before, QEMU's device stayed promiscuous until
-the next rx mode update and hid it.
+On Sun, Dec 27, 2026 at 4:47=E2=80=AFPM Koral Ilgun <koralilgun@gmail.com> =
+wrote:
+> ocelot_port_vlan_filtering() returns -EBUSY while a VCAP IS1 filter of
+> the port replaces the VID, because a "tc ... action vlan modify" rule
+> works only on a VLAN-aware port. Since the commit in the Fixes tag,
+> ocelot_update_vlan_reclassify_rule() adds such a filter itself for each
+> VLAN-aware port with a PVID, and deletes it when the port becomes
+> VLAN-unaware. The test also counts that filter, so a VLAN-aware port
+> with a PVID cannot become VLAN-unaware:
 
-Send the address again before the queues are enabled, using a helper
-split out of virtnet_set_mac_address().
+This one was not reproduced or tested on hardware either, like the LAG
+series. I am holding it until someone with a VSC7514 board can run it.
+Vladimir, if you can test it, or know who can, that would help.
 
-Found by code review and reproduced in QEMU: after setting a new MAC
-and an s2idle cycle, unicast ARP requests got no reply. With the fix
-all are answered, also with S3, hibernation and legacy devices with and
-without VIRTIO_NET_F_CTRL_MAC_ADDR. The virtio_net selftest passes.
-
-Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-Tested-by: Kees Cook <kees@kernel.org>
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
- drivers/net/virtio_net.c | 63 +++++++++++++++++++++++-----------------
- 1 file changed, 37 insertions(+), 26 deletions(-)
-
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 5eef2c315963..1fab45cd8c5d 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -3669,45 +3669,54 @@ static bool virtnet_send_command(struct virtnet_info *vi, u8 class, u8 cmd,
- 	return virtnet_send_command_reply(vi, class, cmd, out, NULL);
- }
- 
--static int virtnet_set_mac_address(struct net_device *dev, void *p)
-+static int virtnet_send_mac_address(struct virtnet_info *vi, const u8 *addr)
- {
--	struct virtnet_info *vi = netdev_priv(dev);
- 	struct virtio_device *vdev = vi->vdev;
--	int ret;
--	struct sockaddr *addr;
- 	struct scatterlist sg;
- 
--	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
--		return -EOPNOTSUPP;
--
--	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
--	if (!addr)
--		return -ENOMEM;
--
--	ret = eth_prepare_mac_addr_change(dev, addr);
--	if (ret)
--		goto out;
--
- 	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_MAC_ADDR)) {
--		sg_init_one(&sg, addr->sa_data, dev->addr_len);
-+		sg_init_one(&sg, addr, ETH_ALEN);
- 		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
- 					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
- 			dev_warn(&vdev->dev,
- 				 "Failed to set mac address by vq command.\n");
--			ret = -EINVAL;
--			goto out;
-+			return -EINVAL;
- 		}
- 	} else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
- 		   !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
- 		unsigned int i;
- 
- 		/* Naturally, this has an atomicity problem. */
--		for (i = 0; i < dev->addr_len; i++)
-+		for (i = 0; i < ETH_ALEN; i++)
- 			virtio_cwrite8(vdev,
- 				       offsetof(struct virtio_net_config, mac) +
--				       i, addr->sa_data[i]);
-+				       i, addr[i]);
- 	}
- 
-+	return 0;
-+}
-+
-+static int virtnet_set_mac_address(struct net_device *dev, void *p)
-+{
-+	struct virtnet_info *vi = netdev_priv(dev);
-+	int ret;
-+	struct sockaddr *addr;
-+
-+	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
-+		return -EOPNOTSUPP;
-+
-+	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
-+	if (!addr)
-+		return -ENOMEM;
-+
-+	ret = eth_prepare_mac_addr_change(dev, addr);
-+	if (ret)
-+		goto out;
-+
-+	ret = virtnet_send_mac_address(vi, addr->sa_data);
-+	if (ret)
-+		goto out;
-+
- 	eth_commit_mac_addr_change(dev, p);
- 	ret = 0;
- 
-@@ -5830,13 +5839,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	virtio_device_ready(vdev);
- 
--	if (netif_running(vi->dev)) {
--		rtnl_lock();
-+	rtnl_lock();
-+
-+	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-+
-+	if (netif_running(vi->dev))
- 		err = virtnet_open(vi->dev);
--		rtnl_unlock();
--		if (err)
--			goto err_destroy_pools;
--	}
-+	rtnl_unlock();
-+	if (err)
-+		goto err_destroy_pools;
- 
- 	netif_tx_lock_bh(vi->dev);
- 	netif_device_attach(vi->dev);
--- 
-2.43.0
-
-
-
+pw-bot: changes-requested
