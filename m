@@ -1,82 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519566;
-	b=nok2BpKIcyQJ2wFnzKjWxPT/23n+HJtpXF/SSIh6Hp5LAyFDqRPItbOyTIgTolCHadlx
-	 mJbwpA7+Gsnw1Vadv/Hzy23BFts9W9YJxFWeCkZ6+Bq/SywXXj/GEHeL0aHhq7OPs5E9B
-	 /LOo/pdGudxKtvEY/egp1ISplOyHo9pNV4108x4ATyBVZmllg/lks23H9m5wkjgrqgw5B
-	 H+oPLGW3Nv6nJJR719epHn7GmhUzQ26oatZzG5zFM1A6TIEHlH/gouwAoFYVautKBiJ1b
-	 1sAl9JDACpapJnvuiVSfdZdWkFjuM9zf4IxfnXLD804nRUAFreGp4FNc1/yeRTDWB3Q==
+	t=1798519813;
+	b=JlFWbLC5elUC+6AZCteoQjnT0Bw2Z8hNaO58i+ZtxmtXylitbDCNv8WY13r5d+/dbdL8
+	 56Z/WlksTLTtEsWNa2PYKL1B2rfDKOlFHO7FsfIF2ybC4OD3wz/pCu/YGqgdFGeL2f09j
+	 qpIovPXB9XHP1psCZXFHMeCjo1wSKUmukfBqLWrIjsATDAPAyBx9W2mnUQxPUOksAkX/K
+	 4gdNs16YADDI91809+GufP0qYWH4EQ6ibOnpOsHf4lCYrGq9duzILg8tfFHcoLHS0isBK
+	 INfMMrOkZOUhvhnGKR1GEc7r5hyihZ7KSSbTihUYzk65X1uKdEvW8Nf6MzlSvksw2NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519566;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6BhNPkvlCnbcjoEQaWss1Gz7Fuh1ZNEk5fcMxH+OgkI=;
-	b=GfvMIH/RCozFnVZGU65qyRKrTSaH3NTuQRSs3EgvFbKUCCRXG9nwdZvBss6Ki6giHPFr
-	 zLhSgVJxEClCww+JT4eUqRajQr4QxhihP3Lx4Wr0LwTMMLMneEfBG8Fb2Xru5k/QrVRgw
-	 pHd8+M8765dfOxlYIc/JlALhXji+e4OBJHHv+f8hHFFWmYctLMsIXMnvIpGTTaULbXE4J
-	 KlxnAqRfv7SYjxfhkdj3DvBBMpcfaqAlcUJneSYzXwOcybsLFbBr9/Ct5K6G6Kd3efaqZ
-	 YGN3RIafZdZHSr9tavw13C6tJkKQ0IGj4abWQSWNN5S6rkt3AE6PiViakYKAVDVGY3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798519813;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=LU7K6PynsHb4wuI12bI87HlesVyMbHcPy45iLpGcBB8=;
+	b=CxkOwfZe5O6Ayobomagx44/VScUO+baB+3Ee/IKJoYLTGgNGWMaCExmpkQRqiIIcapJP
+	 pBKcGAeP7CmXyM2RcsNMxgUe85npoZvly5IxiIccgVHBuP7dgrlQWM4l4yEm3/QGG8XVq
+	 2upiaTmwfAdJXqXpUqcyo4qWzqO//9M7nKlpySBxuUdRvUfQMx62MimA2k7pxvm4H14Rn
+	 rNH5nE2r0UGOwFWbiPyAglawMqlsCdRqEYNKdJvyyzkjCeKEB/a4U6Gs+l9ohou5cKBha
+	 0yPf9Bk/uaa81OYpMDC1UuNebr/GCov/bL5Tc1D7MwkDP8NWgLrqrE3kadbqW0fShCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hvJjFOIh;
-	arc=none smtp.remote-ip=162.62.57.87
-Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utl4KTsG;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB480606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 04:46:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB480606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD689606A682
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 04:50:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD689606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hvJjFOIh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798519559; bh=6BhNPkvlCnbcjoEQaWss1Gz7Fuh1ZNEk5fcMxH+OgkI=;
-	h=From:To:Cc:Subject:Date;
-	b=hvJjFOIhua857v2xgxUURHxAkZA7zcUfTF7XE84WnuKCRSJp2SUEipkhdyXpuYfVt
-	 3Rbe3PMqze3fNDiC5YHy3mBGqy8ga+ydX5jr4U3gwRnT/Z5QMl1rXAxIwPOwh0XaIf
-	 rqYRK8uOMXrJNB5VxDguG5lo1jBmP1D0A6OnmrLQ=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id B772ECC8; Tue, 29 Dec 2026 12:45:55 +0800
-X-QQ-mid: xmsmtpt1798519555t95k12urm
-Message-ID: <tencent_DB4E17ABA2494814FE1B4DA565EDF4C5BD05@qq.com>
-X-QQ-XMAILINFO: Mpk1SqVBRfAQWKdqFF6yk/XEsJgoBQjsFGM+eHWgNxp5s1YGhms9mhBTj13xaF
-	 nqPmbiW1JohfJ5pJVazVZZWGiPEkELVKYa1Z/o92VLNsPEuTYvhGrA1LP9max5OW3MziJF5ydtiA
-	 f3C8vBbqW6nMuHjpjaZacJl0j4t9V+ZkuCMUZZtXOJRIHxVmVQ9dfW2Td1BNJfX/BXN8Z7eLfLce
-	 l+9TYxGdV+sde7RwQ7FwybmoForHinOeByNz7u827xoyTc03XO8dkSIkzquWLlAjThi0rIdVMymp
-	 AKWUiql2l3jadcCF334ACqgf6oFMZaWO8Gppj1wRuP9w6P9ZzPrB1hvO6SQiygZDxiSCJK0owilx
-	 C0HXDyZ5/Snvb4Znss/lTsH1vsk5Sdi+Ngbr/vQOH3XVlpX8NmLQeb1CuHTSVJlZflR0hC3mPtXb
-	 Z/bM9wzjkFAyGb1zwhpwaCXzA9MR0xFnipKx/fNuZppuqqbCT4KIHMj425YDHUC4OBWhKL1dprsn
-	 7QS4UHZEZd6ZDWMPlYgy1YvAH5d3RJTRTQRFwwU33jbCWXp2KSDhL1eSob5jdZ5ZI+yJxB2Tm5l1
-	 NuhtaKLfhh0qj6xLe0wH4EW4twUui01HgqQe/T08FdZ46jC1DOVjeQl0CR/DZFUkda1f0x6fyfud
-	 34S/4W0YVaCWPo0u/DeC7LS52mf9+mT/Jak3QOcCENDG7hSUQeUlrxw3Ae8zM9H1adEYhsNDYO1Z
-	 gxOGiD46ddbQBUrgmxbj6xwSKTw0n6wCeEmKRtWC3zDp/ugLvZ0CHFfB8BY+/EB/JEZgMUkaOfFl
-	 YOJTdsZ2S7ZDmaw6elix8d7KbjKv+NQxeGVh6b6wmN2v4zAxum0WVAs83zviF44JctvvG4VngQ1V
-	 PPC490UezRkNgSjqQT0UBUY9nUP/vuzRMbyFmYwPBmFEK3B4Rd0bV0+ThxdFcKYLZRsuofOLLTq5
-	 vstl3G2n3ISjPlmOH/ZNfxNrDHpNjWGZGRBNSBUpZtDbtSxik92OkeQCjZXLy7NFsdvCMEfnreHn
-	 GYp0BupEJVLJLsVukjPbMScjQSMZvAzYcySsbb3iC+sXh82/NskecwOKkdP/Vx8FTt27AdHw==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Jingyi Sun <1045704958@qq.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Richard Cochran <richardcochran@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utl4KTsG
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f2384e6587so2201496b3a.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 20:50:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798519812; x=1799124612; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LU7K6PynsHb4wuI12bI87HlesVyMbHcPy45iLpGcBB8=;
+        b=utl4KTsGU892TOKXgc9I1R8z2UlTz/SQtFRcAxMNwhVVN2nfqiShqCUUf2tmDS7vjI
+         j1JVHvFP81TFCLitu0bMhffPIeQNNHCARF1yUTI7y97LOpkxKXr6g/9cMYBfy7VjGwlj
+         ziV9de1SUbn62xjaZXdnYAKqNT8xxrLSgocqg6hSjBH05UptMfhW+pRJv7qqDt007FWf
+         fIY9Cb/tSoiDrK9fAdrdjDBtM++Hd+DpaBkurKUfM/nOSYyCAQpZ30aTgCTawSASfB7j
+         zVxfmEDGzekkYEjxatORXhUjjimCEqUs+z+eaisAo/MlLmrkocCs3chbXSK93Ov3/6f5
+         cj6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798519812; x=1799124612;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LU7K6PynsHb4wuI12bI87HlesVyMbHcPy45iLpGcBB8=;
+        b=vEp+7mAsFKLHRipkTwOKRiPaR6YqTepnwiW5T8fTIximNm61tkMQF2F2MTMEYBDAIc
+         b224lV1gS4qDQ+Jmzzx/7vY9LLX4W7LY0hOsH8/W+vuDMLMG54No8Jske3gNpfnmDlZm
+         LmJCuGXrq0Bp+/b1LmtOkgHCVmMTh44Mfj9NOyTh6fxhBbqt/kmTNjhE32OFDBMDuA2L
+         oSNk6FWftV27k0ldGOA4oBbOjCSUWJu1HrIhmvjLH6Q+SEhQMdTX07RY4eGdTd7zRH3y
+         JgxH8wa27adZ3arG8CJWiZSFHsWMTzbhYrYfAE804prPX0C9mJ/+qRaCDBPPJlYAVZJ9
+         qTBg==
+X-Gm-Message-State: AB4q+uGzNFLWhC4MgOrnRlv4y1948yiNeWf8kRsGcSgHEOKaL0BARZVU
+	PqccowVr0GbPPxJjaEwqzWuRlwY13sv19Z6gJ8jHKnPThiyBDA7kMtQ9krI1EQ==
+X-Gm-Gg: AZFdTZfLrKwImiOfG2csUdJvPGpgb6PSor7YZSf006VT+dBzQiXa0Fr9SwpV0ilJCrW
+	OqjAXD3zpJVfnUc7FNKKgqtOR9UOK975d7/k7SViIqXfEhojeLcf0WEWwzpYwUD1QsD8NVfrJKr
+	A9zrJn6NbxX77WJNsJXqkiIA+rKN0wXiAUdw6WqD5UY37gQPPvnBWmX23t3KWjbImp5pPKfkY0j
+	x0pfZgYNXEPht4RgswAqiOPAAJuYBDfHzooEk6fXwelugNm+9KkFIWIsJE3YOWF4C5pjMdrNP8V
+	jvUK2DvUMV7CRpbHMAVDFSOpYH7yefGyooOcQAvPuJEuif8z39TsShFfSDIOZN7C7o310mrlkYg
+	DvcMcRlyia14aqin2sIB+9+NceGvQOhln5rUlJDN0enr+cNdGyjuCC9am6pUfrZl5L2pj4oDS1E
+	1rVvJ+niBRQ2u0RwUiiftdt55BCnbu3W8rwCREn65I9POeYZxEWlk/rAM/9bH8IcvqwI6ygXMqj
+	apAqiVaMNaPy/FJ5RghAiQ+Wg67pq9bxsC50/OdwkuFdKJCPfdY/2HnpamAujZS80pof8tx647+
+	128Pu8iggrJ9Zbkxqoy0sQ+6fU5eR1WemhQjL3uoojXo7NVUTBOfMYDSQ+SQmVnYLGkxHMYKsg=
+	=
+X-Received: by 2002:a17:90b:3fcc:b0:3b9:59e3:55ad with SMTP id 98e67ed59e1d1-3bbbb7c6b85mr16589722a91.63.1798519811943;
+        Mon, 28 Dec 2026 20:50:11 -0800 (PST)
+Received: from dell (p79656a1e.kngwnt01.ap.so-net.ne.jp. [121.101.106.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm19497886a91.7.2026.12.28.20.50.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 20:50:11 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>
-Subject: [PATCH iwl-net] igb: use div64_u64_rem() in 82580/i350/i354 PEROUT handling
-Date: Tue, 29 Dec 2026 12:45:47 +0800
-X-OQ-MSGID: <20261229044547.23932-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	stable@vger.kernel.org
+Subject: [PATCH net] net: macmace: free IRQs and DMA rings in mace_close()
+Date: Tue, 29 Dec 2026 12:50:03 +0800
+Message-ID: <20261229045003.2619124-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,121 +100,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In igb_ptp_feature_enable_82580() and igb_perout(), the periodic output
-half-period `ns` (s64) is derived from user-supplied rq->perout.period
-with only a lower-bound check (`ns < 8LL`). Both functions then pass `ns`
-and `ns << 1` as the 32-bit u32 divisor argument of div_u64_rem():
+mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
+and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
+them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
+and dma_free_coherent() for both rings.
 
-	div_u64_rem(now, ns, &rem);
-	...
-	div_u64_rem(now, ns << 1, &rem);
+Removing a device that was never opened frees unrequested IRQs and NULL
+DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
+frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
+mac_mace_device_remove() later double-frees them. Re-opening after close
+also fails request_irq() with -EBUSY.
 
-Because div_u64_rem() truncates the divisor to u32, any period >= 2^32 ns
-(~4.295 s) silently truncates `ns << 1`, and any period >= 2^33 ns
-(~8.59 s) silently truncates `ns` as well. In particular:
-- A period of 2^32 ns (4 s + 294967296 ns) sets `ns = 2^31`, truncating
-  `ns << 1` to (u32)0 and triggering a divide-by-zero exception inside
-  spin_lock_irqsave(&igb->tmreg_lock, flags).
-- A period of 2^33 ns (8 s + 589934592 ns) sets `ns = 2^32`, truncating
-  `ns` to (u32)0 and triggering a divide-by-zero exception on the first
-  div_u64_rem() call.
-- Common multi-second periods (e.g. 5 s or 10 s, well within the 40-bit
-  ~18.3-minute SYSTIM range) compute incorrect remainders and break
-  rising/falling edge synchronization.
+Move the free_irq() and dma_free_coherent() calls back into mace_close()
+and clear the ring pointers after freeing.
 
-Switch `rem` to u64 and use div64_u64_rem() with `(u64)ns << 1` in both
-functions, matching drivers/net/ethernet/intel/ice/ice_ptp.c.
+This issue was discovered by static analysis and verified by manual code
+inspection; it was not dynamically triggered. The fix was compile-tested
+with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
+(`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
+and was not tested on physical Macintosh hardware.
 
-Discovered by a deterministic static analysis scan for 64-bit divisors
-passed to div_u64()/div_u64_rem(), validated by code inspection and
-compile-tested on x86_64, arm64, and 32-bit ARM. Not dynamically tested
-on live 82580/i350/i354 hardware.
-
-Fixes: 1819fc753aca ("igb: support PEROUT on 82580/i354/i350")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/net/ethernet/intel/igb/igb_main.c | 9 +++++----
- drivers/net/ethernet/intel/igb/igb_ptp.c  | 9 +++++----
- 2 files changed, 10 insertions(+), 8 deletions(-)
+ drivers/net/ethernet/apple/macmace.c | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index b2efa0a..667b8a6 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -37,6 +37,7 @@
- #include <linux/dca.h>
- #endif
- #include <linux/i2c.h>
-+#include <linux/math64.h>
- #include "igb.h"
+diff --git a/drivers/net/ethernet/apple/macmace.c b/drivers/net/ethernet/apple/macmace.c
+index 8989506e6..fa44c8ac8 100644
+--- a/drivers/net/ethernet/apple/macmace.c
++++ b/drivers/net/ethernet/apple/macmace.c
+@@ -417,7 +417,8 @@ static int mace_open(struct net_device *dev)
  
- enum queue_mode {
-@@ -6954,8 +6955,8 @@ static void igb_perout(struct igb_adapter *adapter, int tsintr_tt)
- 	    hw->mac.type == e1000_i354 ||
- 	    hw->mac.type == e1000_i350) {
- 		s64 ns = timespec64_to_ns(&adapter->perout[tsintr_tt].period);
--		u32 systiml, systimh, level_mask, level, rem;
--		u64 systim, now;
-+		u32 systiml, systimh, level_mask, level;
-+		u64 systim, now, rem;
+ out2:
+ 	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
+-	                  mp->tx_ring, mp->tx_ring_phys);
++			  mp->tx_ring, mp->tx_ring_phys);
++	mp->tx_ring = NULL;
+ out1:
+ 	free_irq(dev->irq, dev);
+ 	free_irq(mp->dma_intr, dev);
+@@ -437,6 +438,16 @@ static int mace_close(struct net_device *dev)
+ 	mb->imr = 0xFF;		/* disable all irqs	 */
+ 	mace_dma_off(dev);	/* disable rx and tx dma */
  
- 		/* read systim registers in sequence */
- 		rd32(E1000_SYSTIMR);
-@@ -6972,11 +6973,11 @@ static void igb_perout(struct igb_adapter *adapter, int tsintr_tt)
- 			level = (rd32(E1000_CTRL_EXT) & level_mask) ? 1 : 0;
- 		}
++	free_irq(dev->irq, dev);
++	free_irq(mp->dma_intr, dev);
++
++	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
++			  mp->rx_ring, mp->rx_ring_phys);
++	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
++			  mp->tx_ring, mp->tx_ring_phys);
++	mp->rx_ring = NULL;
++	mp->tx_ring = NULL;
++
+ 	return 0;
+ }
  
--		div_u64_rem(now, ns, &rem);
-+		div64_u64_rem(now, ns, &rem);
- 		systim = systim + (ns - rem);
+@@ -742,18 +753,8 @@ MODULE_ALIAS("platform:macmace");
+ static void mac_mace_device_remove(struct platform_device *pdev)
+ {
+ 	struct net_device *dev = platform_get_drvdata(pdev);
+-	struct mace_data *mp = netdev_priv(dev);
  
- 		/* synchronize pin level with rising/falling edges */
--		div_u64_rem(now, ns << 1, &rem);
-+		div64_u64_rem(now, (u64)ns << 1, &rem);
- 		if (rem < ns) {
- 			/* first half of period */
- 			if (level == 0) {
-diff --git a/drivers/net/ethernet/intel/igb/igb_ptp.c b/drivers/net/ethernet/intel/igb/igb_ptp.c
-index 638d824..ef499a3 100644
---- a/drivers/net/ethernet/intel/igb/igb_ptp.c
-+++ b/drivers/net/ethernet/intel/igb/igb_ptp.c
-@@ -3,6 +3,7 @@
+ 	unregister_netdev(dev);
+-
+-	free_irq(dev->irq, dev);
+-	free_irq(IRQ_MAC_MACE_DMA, dev);
+-
+-	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
+-	                  mp->rx_ring, mp->rx_ring_phys);
+-	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
+-	                  mp->tx_ring, mp->tx_ring_phys);
+-
+ 	free_netdev(dev);
+ }
  
- #include <linux/module.h>
- #include <linux/device.h>
-+#include <linux/math64.h>
- #include <linux/pci.h>
- #include <linux/ptp_classify.h>
- 
-@@ -492,11 +493,11 @@ static int igb_ptp_feature_enable_82580(struct ptp_clock_info *ptp,
- 	struct igb_adapter *igb =
- 		container_of(ptp, struct igb_adapter, ptp_caps);
- 	u32 tsauxc, tsim, tsauxc_mask, tsim_mask, trgttiml, trgttimh, systiml,
--		systimh, level_mask, level, rem;
-+		systimh, level_mask, level;
- 	struct e1000_hw *hw = &igb->hw;
- 	struct timespec64 ts, start;
-+	u64 systim, now, rem;
- 	unsigned long flags;
--	u64 systim, now;
- 	int pin = -1;
- 	s64 ns;
- 
-@@ -594,11 +595,11 @@ static int igb_ptp_feature_enable_82580(struct ptp_clock_info *ptp,
- 				level = (rd32(E1000_CTRL_EXT) & level_mask) ? 1 : 0;
- 			}
- 
--			div_u64_rem(now, ns, &rem);
-+			div64_u64_rem(now, ns, &rem);
- 			systim = systim + (ns - rem);
- 
- 			/* synchronize pin level with rising/falling edges */
--			div_u64_rem(now, ns << 1, &rem);
-+			div64_u64_rem(now, (u64)ns << 1, &rem);
- 			if (rem < ns) {
- 				/* first half of period */
- 				if (level == 0) {
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-2.43.0
+2.53.0
 
