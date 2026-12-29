@@ -1,86 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.189.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559410;
-	b=z7uOt8bAgHrnw4p1vex3N/3Ps+z9T9WlIddTbAWjqxaiGQQPJyvmPf4GQwFwbVIt6Pab
-	 Dx40VCvMGTQC2nVZRIpC9BGFUf0shKBtS46j35j4C4razlMTuzGFgBEb8QdTG11ZP5b4r
-	 PX5YuYLJU4q24ir7i6rcNKscKEhjcJnAX30d8rg7FfbFBdVM6iPxYuIJuxmGKS5CQjJlh
-	 tLuDix7cp/hKBpUKMGLQxv1bz1IMqIloYdYDFVxd4wReDvZAi8QRjdKrj/EjAfoKU4dTj
-	 Gf2/oXemn77AEvXXZfDNxNjg8Ou6xxgc1ofC3sUlJjsnFLIdz+3dzilrgWnChihVjyg==
+	t=1798559802;
+	b=XDSIwBMz1QmR0yiebFvuYEWUldZaY3SJd0uTgkDKtMZO23nkHtxn9bg9EIPDTDoaIkDn
+	 Li0w8LrmZVWlAWEOvYVk8lF2fAnsC9ZWszSeFkU/8LNSZf/IHB9Ka/y2ymQLtlrekncrr
+	 c+rmMmszULR2WJusNWz32hbkz3K23BWgsx37KjaENLon/j0D3ufuNKT9y+/9mp0UA04t+
+	 g6/4KjT+Jl1Dt7hGX3ba2lFOqlzkXqVMW0CkK8i1yyz47bBz+T/tmkDnEJj7JiNnpVPKn
+	 GkA1npjVrSZhCsmZUvNY9oAh9bSWrAKpJDJ2kO4oy5yqWLlqdQIx0/5iEOeqTonTijg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559410;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=6451tDhY+0vY4tbYCgQwMeQeC/pZvEz/9E70ShxebUg=;
-	b=KSyy+jrqTuljqe5DOUjEQdaUYD+Hn9/gDtX1Q+jdkKihPx4XDlIsmgAcwYeP9CfHyqiE
-	 8K2inIg4hoNIkv9jtE0XUymqGGIXtkFqVV7f3peRJHWzVXmSaICyJ7/jWF4wpm4LYSdTy
-	 r5TMU+hr7CDZ10pSO0U7JXOi+m1UOs/cuL59Ry5sYpa1WxfD7o73Xc6oSDRHk88DH9XB9
-	 cFGJ+DfJsXPzDpN3nQdkL2PO/8dwlM8I2oMnjGSjK4ixN9oywSVZ/shGnHB3yGcmmChiS
-	 4JlpJ1t9dAroSDumhC1B1INFjzGPJurovHFavvU8BYDVFNWqm4LSaOZmZUWlMYv8/zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559802;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=BQ3jdE2mw7Zh1HqJjXe7uvKClfsnr0mG2sgZQYzzcXs=;
+	b=e/OfANna5x8ItkWcYxfZGMSK1a6810c3S3n1jKQsro19wopAEP4DcvexpI24t+0cyAv8
+	 ESTNObWz3rtKPsylc0yr+GLaYTGNy7PfXShPHYGUyJtZs9fvdUtI5boexvcEn61RfmLws
+	 W/oe+2ZnKNvx1XQj5RpukQoz31+GhPvwCn1gkp38S4PsyWrNRzMfhsjWexdb1F3jA2DOK
+	 dY7TiY8Tl+fvUhSjudacQRg+cUFqLzFVJSrMayQp9pwkVnnA7vrlFPf29Zd8fhvzTlfcp
+	 V9lVrUyvzrcOY7yMXpPzC7h/LJ/29ea1xaMW3WkKzULUo2xO9wYa6JQD1FWcy9a1mfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=K5Ol5kZZ;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=edJ1TSZV;
+	arc=none smtp.remote-ip=66.163.189.83
+Received: from sonic306-21.consmr.mail.ne1.yahoo.com (sonic306-21.consmr.mail.ne1.yahoo.com [66.163.189.83])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5175606A686
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 15:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5175606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25108606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 15:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25108606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=K5Ol5kZZ
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso5814288f8f.1
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:50:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1798559408; x=1799164208; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6451tDhY+0vY4tbYCgQwMeQeC/pZvEz/9E70ShxebUg=;
-        b=K5Ol5kZZViqoCiWsd8J6iAXcGeEYGu4XFtJfGhxhvkf1QGim76SY/X05/KpqbhSasY
-         RLYDn9DVGsJf8VUcC+8iMNWP5Ru+QTn/kj+XVxzHylJq0gPS3vcOiHalj49v+v9GJvZX
-         RZUJNjKQVl5xSGAlFriXUcKj6DdaTpUAF/ZforCHYMKRZJjnQ47gvIUnmDB2bAZyMDN8
-         ML7oAkqKfuLeXw6/rkjknEF3sTUSaa7tuPF9/8gZ1lNR5KGx0By2+8nFKjGVuKMa78tX
-         KZl590nApilrkIO1kAt7bnY6bw0SPaVm2OK7TIXxjGEXzngout2Svx7jLU/ftOo2JZnZ
-         CkQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798559408; x=1799164208;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6451tDhY+0vY4tbYCgQwMeQeC/pZvEz/9E70ShxebUg=;
-        b=PpT2DMuLDhECjv/SQBU9+FwjXUyXfJUWQ6E34YsC3HsnDNBc4STaMVGc8XB497qwR1
-         yNL+lmCpYZPOpLlPDp6FO2cPjnq90eAQuCRnuKHFNG8QpLSxoVeod1sRvm+uw7FP8fQz
-         UnMQYBlibJ36E1cO03OyARfEsIlJX82pSLFPg84i9pdByDf6mSYNJmMkUznFox69cuyR
-         sSlmGwjD16xljZioYkyXRWic6tNNJhjEjGVmZvXTUcXD6IHs7TYsEpWZnRbx5UHRpSf0
-         Q0QvPWiNddFxMvySi59ppdfpMwtag1Uw3gHkhNIisVgo1G4T1C5pROCymE0VZy3k3U3u
-         Ihpg==
-X-Forwarded-Encrypted: i=1; AL+hErGbbukCr/0Mr2XFXDcJ27/ecg/wtR0jR7/lR1rG0NpifFbcd0gImBj5nwNx+VN/MfEpDTCD32Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7XTf6ftTMQq8EjZy6sZv5wO55mAyX6MQlWRX7YXldhbwltXRt
-	9qG8isvNtcw5Cxcbmxf2y6kC5H4xAxSUPiOc7rR2wOIYFujX+PVWv4Tmq0pTD8ozo9Q=
-X-Gm-Gg: AZFdTZeKnU2o3LgsM6QmaMvWyMtuxTW34LU4VwZtpzwf5Y/gxC/Zo3BdDL3gveUL50H
-	McwBzFbOjawj/t1fEohA0vj43y6zPXYWuFzh4qFhqcMBy4UzQ0NEzuF9xIAE1POjvR09BrI8RB6
-	cPYLj3Du9GbtkvBnNZKJBDrvycyr7M1iD/mm3qwCQNTc0D6Bj+s2XAJNU2Slc80+yAIFw+Nc7Jq
-	JW2tFBJdc3hoGV1SizAgi9sKDV6jpaZ1ySAyysJ61WC81RLZ2isi13rkhD72aZCL+TFp5I7Uey7
-	YI7jeQwuLFqyRPaZW/kZt92oLZMhRVTq8xFwwUI+Z9dC+VykIjb3b2YGu+/F++eghy14Il8HxBV
-	T2xuJA33SaBcFULHSqOuYcMz/RUsYZfOIqie1nOf5ttaSfsaxw7B8UWg+kj3kDEvqxOeiarOWyl
-	M+z/LwppYcrgkKgKuphUVEwXBAjSknhCSUCeB884bBk8Z5ydTzv31msVzhWIHSiL9izworHmxyY
-	jFtRNf/6bNLJXFHKndF4Z+3SaMq4SsClXVAOEPsVoSOhSLx0p5LcdkiwZmpPAe0ccPzgB7psVFT
-	lUxPF54LcTCFUIpwdKx3Y+SihbYN3c9bwxJ/Dp2bvMIFK45AXJd2F8QD
-X-Received: by 2002:adf:e70b:0:b0:4ef:dfb5:d64a with SMTP id ffacd0b85a97d-4f00def0886mr29798371f8f.43.1798559408244;
-        Tue, 29 Dec 2026 07:50:08 -0800 (PST)
-Received: from [192.168.0.102] ([109.160.72.185])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm66708490f8f.57.2026.12.29.07.50.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 07:50:07 -0800 (PST)
-Message-ID: <6019f86c-0e05-4bb9-9e02-0c8b41e5e933@blackwall.org>
-Date: Tue, 29 Dec 2026 17:50:06 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=edJ1TSZV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798559801; bh=BQ3jdE2mw7Zh1HqJjXe7uvKClfsnr0mG2sgZQYzzcXs=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=edJ1TSZVBR4X/bWj61c8UDruHZInTRuLIVfaqUKmRvEeUiatx5+0sy2WEHF8D0dA9ldpWwxcpnB
+ pIUOYp+I6yKaVVfEbCqWjWQrcY6JS2DIzkMEQdcijvZXhKnNC1I9Kvvhlinh8KCtSuDVeETtkwo0+
+ BIpYqu0HESwPY7m/xHxc1NQQoegIIXjnIRINeX5SAIdiildoob7KUaM7i0gMrLQ9wyZTiZkS5VCyN
+ y1jojyoRfj1E48m3KF6Z4lqVYBf3wyytcNy6q0XKMY9P4MXgYvBUnx1bZzWgz35Fk8QUiAlW9sZXn
+ AU14hauOFELig9uTxomizn7o+pYKCsR/A8Kg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798559801; bh=qOnD3xp+/d66NlxiF3qzI6HgsIXJ5qCixHVL7Zuv0pe=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=Z+N3cfZfPVpZ8z/EtJUFkzDu4rD
+ dnJH28JTKhgRjPIGl68IIzBgNhL0Jm1Chu+qYU3rMZEkrWotL+8CzOAvwqMAJaEJuOx8AsD5CFs6N
+ EUqrhJM8JQ19/e6DLJWijwvtjXqfGJP/P6/16gsM3tZUHN+PAUEHwdfdRaitsx2etJHwvtI1A4M76
+ Ydadhibfn0R9VS3YLzsgDgVfPIye+urKPgS5YQ1f2tYTdTd9S3DvDld/BqYu/nQEI5jlHON3T8fFF
+ nrqQjzTdNZb6hCT5o5WR2iY7bOPgGyzB4t+tzKvxxj3JEFh8cGlS/ZkPE9hCxCzbC68vMQISQaiz7
+ v6TwMfg==
+X-YMail-OSG: 97Oq4GkVM1m9s3SAa8KUhQqKwqtAbgF9qcK_wqZxlcH7vJ5qjZhIjfJ6KLynGtC
+ 0qYLNY1tUoMbj9amqP9news4WU_8bIzYYjxvXiBjCLgyul9cZBPt.FohysxDlHgO5LVw5hSWW4DJ
+ arb7.XZJmKPsBW79hb2.3d2bBTYZxjvX_cl83l_rII2VVJtf.1fRP20Xt4nLEQjd2L9o6XwprHgx
+ Efq4ZJAoKtkEQmZyAYbSBMTkMxwS9HXCe0BblbuLjkqePzgiW92oGJ4aCyXZnVG.EauvuIwl8nEN
+ dAB9aBcw.AIyb_ByCZFAmYoneSbK3Lp_JDaHQqm3GrxQG3rMVzK.Pj.rGyKGA.2jJyII.Buz4j99
+ Sh2w6bUAyKm9oJi3VgZCvQd13GnXLtsippFgUT3SwJhbUA7FHt2yU3a.cjJJ4LTY3Atgb6J6l6Fn
+ 9etMZ4rrT790YSLSusuqjAzCFnR1KACFakenQfYFUTcD4A7Krjqdol9MqN3INoLUJ2UHNZGq9eR0
+ Zr1nVhAu7E_626LLhGeOnJ.CegH7qehPuM2i77cVksHi66UZYWdjRmZ6VCyD63Gq35_0X6W_NiwF
+ nMkF4EsVZnKtr7Hd9uCcbOGN65KblSZKn73kQM_kjW0mNttrAPCRtnV6M4yRvgIaahSBfkpcqpof
+ zA_HLjlslMbGRtQ06vjoYprEHoMKcsa4TWK68fHqC2GCE_ldb07neOn9Z3JpP1uus9nN4Cf.oBzm
+ AxGqGO5bOFFBT3TlbDWGzYllEYLDZ9KJIEWsSbU8Dq0tRdzyzba1lX5EaaU24wvQWRGp9hKMTtps
+ jf59VlaERsjpNz4EHahd8zTAXeRaRek0EQMbUoBDQu_rBAGRyR00Op6EP_ryAjUvlnhrYTQOdi77
+ fkVne1CHi7Spz57Gf7usbGIVXROoA1qaPRAQ.Yf70ulC_aUOqaYwFXNoFl0Wa7Zh1XnuyZxX3MYI
+ IVazJ.SMuKHxCIZ6X7abhVF5GFuX_axKgAFd3oRrUF8vxrtdG.x29BMV9BnB9j65PkZ_6RR7Znig
+ P6xd_O8eUjw7x1E6PPw.e2m2N3EVKvaAXxfUVf29xKzs61etdRg3C5_JGmCYDRR3AcVL5Xy5a7Jj
+ sYT9yWcEsnYVjgtHXEU54cwJRtH8K5PktCMMG6beHxDJyAZ4lZT4_2o6j8Kl.8PCqiJzc.VmCo2A
+ BJE31N9Zpp005QzsmRxccVO1tWHhO0cxJ_rWjrKkf2Bknu5_u0fZn034Goglcc0KOxWgcXqC6Yc1
+ FvYyQ_1ap.wonEBRZLgnyyYU9RsuEXT9.q7bY4wgX83tsIlmYFfdtitWMYjEoIdjUjMRmOhdscWJ
+ zcrNMKttxSXQ8xjf9HF85ZAKG5js.TK.ZljI.yJc03W.tPDGLLQCRyeDVMjm7pjq0OnXR_hqz2p2
+ sPX6NiT8qJkSCAKG7iu6rETspgu_PTSIuTRKrqG4wVrreL9Iz16KVIGAMDAzbZr9h4m.Xypjkyh4
+ lOK3k9f2m.jbOnqvIduhAmoLU3iBWikfEIjUwquI0HDt5XDdFBzdSESRUTpXi7KiIivj6bmch9BV
+ 8cTtg0VtLHHlcW4SttjUPDKh.1NtEXJ6e9LKya2CJWQDawAt8Dhh3gv2MZFr41MHUnkrGmw_0GiP
+ ML3zoawas0jQ92x33GPfixgIdlCM3JRGoqW6egh1egokmCCEsD_0FK07EdJ6HCYST30qlTKy2p2t
+ 36f2YyBoM.EMXSBjB36p9cw16AOB2_om7.DzR6N_jrx_4yB0Z44LKQyZjM71S.JfNZu7r48ko12b
+ TL2tCE.isteBgJiV4mxcVWtzEx6V9Mvb5UHNuQjxdXOoWU37PljhiBsmUmf8oOGNnLTLgAbA0wtk
+ 9nb7vnPBVgPzVwNpPe3WFgH7Jj6fR50Bp7tr5y1a71EUL2AYLIrSUbMGrFlMVLjlF7CXym_EDjGu
+ 7ZuZZMGyIQ3WxCm7.RYEj8mm5ISFpaj8oJHO1xuId8f15mhBRwJUAW1u2gBrQFOtC6gE97ploMUV
+ Bxrxl04HyryQquCHnqgxtO9PsiUS2uV9MObEqhmfxhpGjvy6YAbim.LQPbwX2EMy3VEIsK0ti4oj
+ DRLVgCEqy4DTZRuBNSvlyn5poCkBe5CI0_he170GpMaP1mq4hZusDbkjNXyHpL2CxMWCj8kyr0oF
+ nfMDpnV3zlV7D.LQhRyC7v9Nu1MVL6YQ_coGZZ2ZGGlS5D9AnUYgc2web4.sZ2D.eieikwP4K34v
+ hF7psis6vUw8KX9ahceksSz3X2KkUYFcWVayjAIf6bSPcOpu7q32KrMTwWSmR.JADSYYdoezrBo_
+ JsL3sbnJEvhbHMvzxz9Q1sR2HTJ7W4EHemD0-
+X-Sonic-MF: <namiltd@yahoo.com>
+X-Sonic-ID: 5352fd4b-1a8b-4c34-a652-1e5590eace30
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.ne1.yahoo.com with HTTP; Tue, 29 Dec 2026 15:56:41 +0000
+Received: by hermes--production-ir2-7c4859dc89-7fxqz (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID f44e112fad9bc76bc8f1ee5e4a80c7b1;
+          Tue, 29 Dec 2026 15:56:39 +0000 (UTC)
+Message-ID: <b47b66bf-4a7c-494c-8a10-99d05c77dc4d@yahoo.com>
+Date: Tue, 29 Dec 2026 16:56:35 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,96 +99,47 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for
- Ethernet devices
-From: Nikolay Aleksandrov <razor@blackwall.org>
-To: Minjun Choi <sbfmt06@gmail.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Ido Schimmel <idosch@nvidia.com>, Jay Vosburgh <jv@jvosburgh.net>,
- Hangbin Liu <hangbin.liu@linux.dev>,
- Shmulik Ladkani <shmulik.ladkani@gmail.com>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
- bridge@lists.linux.dev, bpf@vger.kernel.org, stable@vger.kernel.org
-References: <20261229140106.657-1-sbfmt06@gmail.com>
- <36ff76fb-69af-436c-b0a8-40ef190c60f5@blackwall.org>
-Content-Language: en-US
-In-Reply-To: <36ff76fb-69af-436c-b0a8-40ef190c60f5@blackwall.org>
+Subject: Re: [PATCH net-next] net: dsa: realtek: rtl8365mb: decode jam table
+ magic values
+To: Luiz Angelo Daros de Luca <luizluca@gmail.com>,
+ Linus Walleij <linusw@kernel.org>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
+ <alvin.sipraga@analog.com>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org
+References: <20261229-realtek_jamtable-v1-1-e99fccc08780@gmail.com>
+Content-Language: pl
+From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+In-Reply-To: <20261229-realtek_jamtable-v1-1-e99fccc08780@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-On 12/29/26 17:18, Nikolay Aleksandrov wrote:
-> On 12/29/26 16:01, Minjun Choi wrote:
->> act_mirred can redirect packets from a device without link layer header,
->> for example an ip6gre tunnel, to the ingress of an Ethernet device. The
->> MAC header offset is then the start of the payload. The receive handlers
->> of the Ethernet device take the payload for the Ethernet header, and don't
->> check that it is long enough. Two of them write to it:
->>
->>  - The ebtables targets snat, dnat and redirect, if the device is a bridge
->>    port.
->>  - bond_handle_frame(), if the device belongs to a balance-alb bond that is
->>    a bridge port.
->>
->> With a payload of a few bytes that ends at skb->end, a part of the MAC
->> address is written to struct skb_shared_info. It can overwrite nr_frags,
->> and skb_release_data() then releases whatever is in frags[], which is not
->> initialized:
->>
->>   BUG: kernel NULL pointer dereference, address: 0000000000000008
->>   RIP: 0010:skb_release_data+0xc8/0x200
->>    consume_skb
->>    dummy_xmit
->>    dev_hard_start_xmit
->>    __dev_queue_xmit
->>    br_dev_queue_push_xmit
->>    br_forward_finish
->>    __br_forward
->>    br_flood
->>    br_handle_frame_finish
->>    br_handle_frame
->>    __netif_receive_skb_core
->>    netif_receive_skb
->>    tcf_mirred_to_dev
->>   Kernel panic - not syncing: Fatal exception in interrupt
->>
->> An unprivileged user can do this in a user and network namespace.
->>
->> Add an Ethernet header with zero addresses and the protocol of the packet
->> in this case. The bridge then drops the packet, because zero is not a valid
->> source address.
->>
->> Dropping these packets in act_mirred would break setups that work today:
->> if an L3 tunnel is redirected to the ingress of a dummy device, the packets
->> reach the IP stack.
->>
->> The bug was found, and this fix and changelog were written, with the help
->> of an AI assistant (Claude). It was tested in QEMU on x86-64, with KASAN
->> and with PREEMPT_RT: the reproducers for the bridge and for bonding do not
->> crash the kernel anymore. Ping still works between bridge ports with a
->> redirect to one of them, and from an L3 tunnel that is redirected to a
->> dummy device, with and without a macvlan on it.
->>
->> Fixes: 53592b364001 ("net/sched: act_mirred: Implement ingress actions")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
->> ---
->> v2:
->>  - Fix this in act_mirred instead of the bridge, so that all receive handlers
->>    are covered (Nikolay Aleksandrov)
+On 12/29/2026 2:45 PM, Luiz Angelo Daros de Luca wrote:
+> The current RTL8365MB jam table is composed mostly of raw
+> register/value pairs lifted from the vendor driver, using magic
+> constants with no semantic description.
 > 
-> I did NOT propose this! Stop trying to fix something you and your bot clearly don't understand.
-> Also this only papers over an instance of the real problem, it can still be triggered.
-> Perhaps one way is through rx handler registration and the registrar can request packets
-> to always have ethernet header before the handler is called, but that adds a check in the fast-path
-> and deals only with rx_handler users, there surely are others.
-> Also mirred has egress which needs to be audited, I'm pretty sure the same problems will exist there.
+> Replace the hardcoded values with properly named register definitions
+> and bitfield masks to encode fields explicitly.
+> 
+> Document potential overlap in TX delay configuration between
+> RTL8365MB_EXT_TXC_DLY_REG (jam table) and
+> RTL8365MB_EXT_RGMXF_REG[012] (rtl8365mb_ext_config_rgmii()).
+> 
+> Update RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK() to use the newly
+> added RTL8365MB_DIGITAL_INTERFACE_SELECT_GMII_[012]_MASK definitions
+> instead of shift arithmetic. Return 0x0 for out-of-range interfaces to
+> match RTL8365MB_DIGITAL_INTERFACE_SELECT_REG().
+> 
+> No functional change is intended. The values written to hardware remain
+> identical to the previous implementation.
+> 
+> Signed-off-by: Luiz Angelo Daros de Luca <luizluca@gmail.com>
+Hi Luiz,
+Just a quick heads-up: net-next is currently closed until January 4th, so you'll
+need to resend this once the tree reopens. I'm sitting on a few patches of my own
+waiting for the 4th as well!
 
-What I was trying to say is that it would be good if more people are included in the discussion, there could
-be a better solution that doesn't require the fast-path to pay that check or alternatively we
-might end up with the scattered checks in each separate driver if we can't come up with anything better.
-So I'd stop generating patches about it until some consensus is reached.
-
- 
+Thanks,
