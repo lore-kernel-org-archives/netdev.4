@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798509098;
-	b=rueS02TK2qVjCGeTCoCyBGs1rCkhbENWKpvoyUoWP80tfuSRsjU2M4W2VBf/Qc9KyStr
-	 YsM6R0EMckVPP4DS/3EM+s/21mP8p91lda6TfoXqzhu76p0RXtKV5/XNvNKBp5ctOi1na
-	 EM8pQfIBvfFXg+KyUHQMerg1G21mBPxZ2ddcw44IZt3g3vH8XqDSFBmtwuKwSSlB4ShpF
-	 PwnDGmWQpe8Cj9aSNucY5eLQGXxU5n6mm21a0IRzfiTk3V1KPckdv9j1bGpLze4oB+ZoE
-	 m6Tdc/RFIO937RiVRs2QIpZFzH5ylaxtUkMD/z1TjHccoJ4XxSD3WTNoT5X0/CDmDkA==
+	t=1798509112;
+	b=ILXIaMDSiw+7K7wA9Lv4LZbe7g7LEVfJyG3/yty7DiPjUWe3Et9F6Ezt8Zlr6bcIkgLw
+	 90AXGvIuVJa+Gb1EeMkiiNNJp6qP/K6oHx9YMP/duQOrL761xa9VEQtR1XMuap1ZnpV1p
+	 WZNLmJ69q3LEctFSMEShJNZlUXh8FfOqA/bvupomwvmhg7gYpdnDyZ+Q6GBCI5EiKiMZN
+	 hnDzACs6L3HAYvqmlPYHhxXmOFWOfkOB7ulKGbpVE+CoR+4Ciyn6Ol8YoKTMbem64A4vz
+	 rXGEZnk8lqNLgVWDWcJB8WFwW2H0PgF+dQdMu2OLraCbxpYBkMkuCwSibNuvF1K9UtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798509098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509112;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nU1BWyjaJlqG62asIj0Gr2KMYMeuMMC3YrrUQkaJc/4=;
-	b=5U0T4dy+yekEpdxAjqylz2VhogTA+QBSXi5cgu5MoretftmB5wFWmVn1DsucwDEJakQK
-	 qW6Ne+O7PvyoS+Y6tmFVoR4jDV2eGwsNEXWNKcrGJy3YGXnJP7pNxVdYzFarOV1XGcjAZ
-	 mj9uBwga03KPk6H+XdFywCR5i2rtby/Sd8BrBY9gEGPYeY6No5bq1R+IhzgHqESzLJgKH
-	 h4llaWGsgogzRha/5reO8ELu9wz10/5LJ9rfS2yudNu7rKpq3GcyVXsmQF8x2yz5Du0VQ
-	 doTAsC9sE2SJJ5ToD3e4NidLZ0+AWUjVbtvoJ3AZdxBW5UsIjW/PkhOwOvA/uvF+XmA==
+	bh=YSTMHlZAsJ/3x05J8qEmIMw6pDm2fcU5m7bjffstWrQ=;
+	b=ro0B6eRhAv8GyTbgkQcRI5gFYu8s8PTxLBMP6kOQqFxPIcFEUThrKTEBVC2rqGM70kCh
+	 lImnmOhCobuGxALcYwAD8gnGvd7+ZMS9NG/ENEK1/3y5mBlMjkYc+qM0KvTqj5BDoiGLU
+	 FoTccyczMz9oTGPQWqtFdF6tZH7dcecuxQRAtjlB30kn5g2Vv+TcxlTFezP+xDCCQAR7y
+	 vK8w+1nvAFS5LPXqVtp/WYLQdQoLNnWvwXfcK9ld02bMs8V5BcklTE5sug788/BPe6sSW
+	 /bqE4lDdDuYKPuJbEc1rx6bHYtyU9gfvEdV/GmM9h3cVzAZxD2+cpA4zY7BuodWKpyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="V/QAWlTN";
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BAXV2iHi;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7059606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 01:51:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7059606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A41606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 01:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59A41606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V/QAWlTN
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f59f770a06so32430315ad.1
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 17:51:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BAXV2iHi
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso3190500b3a.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 17:51:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798509097; x=1799113897; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798509112; x=1799113912; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nU1BWyjaJlqG62asIj0Gr2KMYMeuMMC3YrrUQkaJc/4=;
-        b=V/QAWlTNpgPIOrErmikq6WQUW4BcouMIgNN7BicioG39PjnLv8IXnpAa/6awcJH7A5
-         wF8g5oUhcNa+REENLoU5QEQikU/rplbKC1HTkbuukkfTEzcfn3ZLslKK95Dt753hQSCd
-         J/QO5wYN569IdMMrCN+PTu6QSn8WqXKHDhbkGyGe1jpQkYANmMF5LNtzK6lh20zmjZ6n
-         9lJ/DqyKAai7vPtFiDimXCcV9f3s2yv5XXe/z38VaopabprERFlBUXthuIS4QOxY2kym
-         810W55husAGVpShEfDPYYa6nSnAjvHFvsdjP2M7PXOC7kHJZOzk0jlXkwflKQtmnV2Sc
-         Icqw==
+        bh=YSTMHlZAsJ/3x05J8qEmIMw6pDm2fcU5m7bjffstWrQ=;
+        b=BAXV2iHiedAzFB9XQ69SsZ8XsGsh/1ZlecLZPYUhOtiuspkpThJaPaxHTHAWaZrC8K
+         x8Nf5SxlQqGfEuO7TUz1LICGs480bRpC+hoxczCVSOarIYlqH+jzxMSfu0jP6ocLeK2o
+         OyDZrH78QhwWW/2bJcIWcrEM7L/Pd9udp6N9dLehx+K18rzhnUGZM39rkskO+XwRjBIL
+         moukVWmOA4BbhGnhcKVlUl9NO0ulcbRTTBm5fphlfLS4ZkStwuXJSr8cJ3KXdExqgg4e
+         RTMtHWbwssVpYiFTSS6yyIdZpyTc+B1NJbLRgG2zYVzI0Q6bBdIgjY7k4aBull9rbBa4
+         CUoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798509097; x=1799113897;
+        d=1e100.net; s=20260707; t=1798509112; x=1799113912;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nU1BWyjaJlqG62asIj0Gr2KMYMeuMMC3YrrUQkaJc/4=;
-        b=itadtJk/Qe0wxG613QUytqlq7L77WGWwP7ZSQIL+IdzEG9hRrXzPMMsv0Z+iJ9Pwj7
-         lXseT3u/rhAnAarZ4fPlNSUApNCx6svpxEh3WEHEMcf/OzHKyqZwc2gduucYz3zj83gd
-         fnUMY38ykSMI8BhIr/QMubNx3uKOy71b9UQ5YBswOamhKaQdJSW6L6MHfDLhUobmSY22
-         lTjN1T4ohomkKJCK4yYps34ep+TcF73OPWBlvS2tM2O+qlEKd0n5aqsN76TtG3FFvwZc
-         ZAHpazFRPp0pYHYrjVssqVd/fjEYAs5v9cdU0nocNz5I4FAPDRThq1iL34MYqFD5XxtB
-         W9bg==
-X-Forwarded-Encrypted: i=1; AL+hErEx/9zmT/mHSnn6mi/LEDzckilawfLaCmay7BMWX5DfAEcSDxMfHuyErxakgf8TQaHz7sc/U5o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEATLFkuefreHQ5erFpMbGJt1NnoblwBPNkp9c2lJ8DM+yhKyV7
-	HVLtqJTiuMYUZWf08i4R4sAr0b268rBtuhnJ0Gp/4+VRyHhbth6NBosh
-X-Gm-Gg: AZFdTZc2pcuhcuAYFmbSv2jBEKcUuaw7jZIXbasRiAj9y3ffKxWM3Uj3Y2jH1wo5Emq
-	lK94Y1MwRtWd6gh6gW02zJQSWEOd4xKkrPkipfUBr5CUcYSrbh5Xuhik5c0UBTGy8OzJMlaRigX
-	9ZFK5beDiXyo58fr3FVpSgmYmXnGDAiYU0eupEz1MPrQQVF361f5jqeV2pLyimFozXOCPhMLjM8
-	iEprWPJdeRPbcjom5S8o5y/wX2zTKlOVgV7gdVDA8cdTTpK3SmqgUW2HthTpLYBOkOsxKGWYwLN
-	sbkuOzuEvjO2Zs0iSK2Y0NOL4KciFCOpXgzfyqUsrUI3w/B7OHhY3E7e2xxuUnpuOBp1tXacVmo
-	9sFzPz9v0HDsud8UrB06GKUs7umJ3fVULx5ipnORXDLEUyruckmstMq3C3ZkdPWSp/paP4RC6uP
-	tCPsfBET3J6ev5YtoRT+TTy6IAdI46xUNjkmmCN9gXF227xNrAVseOim/FD3HT0kpdB61jT2RVZ
-	/Nv57I7cz0iUlb+jq+xvx0R5Qx6GP3zHUxqg6TVg380HhhycO8cFbvaSuy4L5kJoTKu1WxXr/So
-	HtGmpQIz9uHI5jKdva0hAxhWO1oq2NKtWT6VRou1JhlCe5PARZaToMwjW6+9Pv+WXg==
-X-Received: by 2002:a17:902:e805:b0:2f7:3e9b:c634 with SMTP id d9443c01a7336-2f7721290ccmr149599685ad.36.1798509096979;
-        Mon, 28 Dec 2026 17:51:36 -0800 (PST)
+        bh=YSTMHlZAsJ/3x05J8qEmIMw6pDm2fcU5m7bjffstWrQ=;
+        b=upI9DJoAJM8RgrJ1P4p5MLRI8GSIcUrPqGEuBUN+3y6YVftFfv/MV61fuoSHAgePPT
+         CGzxcIbIXbmiELri6GR7hQ/wJ2nrUQi+1Icf2wfdV2Jxqn7ukizjZ2lBn/CERZyX6l3a
+         q5otHqZQPDKgZMZSTrps15PwvOJZ2lyICyexlM2ZCueYAOSKvPAAioFi9QTJJlL/IH0o
+         n+8S9tGTG2nlsThx7fSG5BDapL11MrzjHl1+/xBqiSjDfPO2/Ec8IixhecIA7IUZTUpI
+         EwiL7q/yq4zVOBA3WdPPV/mJaQY27TUaNmVb9oQXHOV0iDwh0XqSyOxFxYLCSXihRt/n
+         P4zg==
+X-Forwarded-Encrypted: i=1; AL+hErFg2MJzKJ2EjVM0yhS/6yKxj2BsY8vYP5m0mmShiSdA4nGQFwjPaYYMqri/zpNAoVPMROHr6xM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaqdqc9BTMyCPy7wrbCIM3d+hY6WBNx7ss6T0AwntRoSKlgjeB
+	5unQGVmoFILUAoxWSnxx7+YFGc7w4qebPfQWTtf+yEnPgPFMOwznZ26c
+X-Gm-Gg: AZFdTZeLTAUi2AvLEHrW+jfQMidGp70daaaUYBb24rKESqE9l/KQttWlo9Fg29gq7eT
+	Lkpxt3jQn6gM0eCLoKRGx+6egl3/jPuqKdGBi98I/u325Bn66LckV6/oOPdigSv2EYbpt3Rww39
+	+5M0i2WQYjrz1SgqdChtRB/6xuT1P6YIb2DCt0gcXwuVzWVhyuguSqCZnxWpMOv54T+JdX//0H8
+	vEl/0pPHf3a/LtsRUctvXAB7o7BQkdPavI21ONWBtXr6NyvXivv7LhPO5uFIL5E+5djpAhpE7cb
+	aOazJU+ldq6TP++eeyqWQ1L/Tsna3SNYgbSIPP/sPAF3mDU7jrhiUF2O50t9EX0e3Kqyb3fLOu2
+	sHDovL1XQc9ZuCXXTJAk11u1wyk4HbCnQxcygRt86/exf8DQM/h9BeB90bF9d9Nqg7hwPT2ciBW
+	s7gFH+odVeJJIMUrREFOZYL4wn8h1qnwnyjEn5F/ECg5c06PkaubIDDSfDB53eDY7izkaFB4aAD
+	TSA53fzmthNSPlURm7DTWThwFK1JJQmmYqDzQWbyxorrorGNVHv6mdGpGrYIVDhqnZlnKKfIvxR
+	jmTo/eILVCw8LAXIpv+1czP88cFNKfC/CQ8UYBS/I+AUClP4T7bJtdLrT1HTh1RUWg==
+X-Received: by 2002:a17:90a:dfc4:b0:39e:6c68:fd91 with SMTP id 98e67ed59e1d1-3bbbb7d49femr10225883a91.38.1798509111722;
+        Mon, 28 Dec 2026 17:51:51 -0800 (PST)
 Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cbb5sm21660029b3a.38.2026.12.28.17.51.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm30327164a91.2.2026.12.28.17.51.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:51:36 -0800 (PST)
+        Mon, 28 Dec 2026 17:51:51 -0800 (PST)
 From: Minjun Choi <sbfmt06@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+To: Eric Dumazet <edumazet@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
+	Florian Westphal <fw@strlen.de>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
 	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] l2tp: fix use-after-free of the route and device in the reorder queue
-Date: Tue, 29 Dec 2026 10:51:31 +0900
-Message-ID: <20261229015131.152-1-sbfmt06@gmail.com>
+	Minjun Choi <sbfmt06@gmail.com>
+Subject: [PATCH net 0/2] net: fix use-after-free of sockets with IP fragments
+Date: Tue, 29 Dec 2026 10:51:43 +0900
+Message-ID: <20261229015145.221-1-sbfmt06@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -102,65 +105,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The route of a received skb is usually not refcounted. It is only valid in
-the RCU read-side section in which the skb is received. But an skb that
-arrives too early stays in session->reorder_q until the missing one
-arrives. The route can be freed in the meantime.
+Both patches fix a use-after-free of a socket. An unprivileged user can trigger
+them in a user and network namespace. The first bug also reaches the host from
+a container that only has CAP_NET_RAW, if the host sends the packets of the
+container through the ct action of openvswitch.
 
-If the session socket is not bound to a PPP channel, pppol2tp_recv() then
-calls sock_queue_rcv_skb(), and skb_dst_force() writes to the refcount of
-the freed route:
+The IP fragment code assumes that skb->truesize is charged to skb->sk, or
+that the destructor of the skb does not matter. This is not true for skbs
+from AF_XDP, which have their own destructor, and for skbs that went through
+netem, which only hold a reference to the socket.
 
-  BUG: KASAN: slab-use-after-free in __sock_queue_rcv_skb+0x7d4/0xd90
-  Write of size 4 at addr ff11000007d26a40 by task l2tp-reorder-ua/55
-   __sock_queue_rcv_skb+0x7d4/0xd90
-   sock_queue_rcv_skb_reason+0x2c/0x50
-   pppol2tp_recv+0x15e/0x450
-   l2tp_recv_common+0xa59/0x2200
-   l2tp_udp_encap_recv+0x427/0xc00
-   udp_queue_rcv_one_skb+0x6db/0xbc0
+The reproducers are not posted here, I send them to the maintainers
+separately.
 
-skb->dev is not refcounted either. A socket filter can read it after the
-device is freed, and dev_forward_skb() uses it for l2tp_eth.
+The bugs were found, and the fixes were written, with the help of an AI
+assistant (Claude).
 
-An unprivileged user can do this without any capability or namespace, if
-another host sends the packets and the routes change in the meantime. A
-new address on another interface is enough for that. In a user and network
-namespace, the user can do all of this alone.
+Minjun Choi (2):
+  inet: frags: fix use-after-free of sockets in reassembly
+  ip: fix use-after-free of sockets when fragmenting a frag_list
 
-Drop the outer route, nothing needs it any more. Replace skb->dev with the
-loopback device of the same netns, which stays until the tunnel is gone.
-dev_forward_skb() still sees the right netns.
+ net/ipv4/inet_fragment.c | 15 +++++++++++++++
+ net/ipv4/ip_output.c     |  4 ++++
+ net/ipv6/ip6_output.c    |  4 ++++
+ 3 files changed, 23 insertions(+)
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64, on mainline
-and 6.18.71.
-
-Fixes: 9e9cb6221aa7 ("l2tp: fix userspace reception on plain L2TP sockets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-The reproducer is not posted here, I send it to the maintainers separately.
- net/l2tp/l2tp_core.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-index aec84c8893b..f70ff6a9afe 100644
---- a/net/l2tp/l2tp_core.c
-+++ b/net/l2tp/l2tp_core.c
-@@ -983,6 +983,12 @@ void l2tp_recv_common(struct l2tp_session *session, struct sk_buff *skb,
- 	L2TP_SKB_CB(skb)->expires = jiffies +
- 		(session->reorder_timeout ? session->reorder_timeout : HZ);
- 
-+	/* The outer route and the receiving device are not refcounted, and
-+	 * can go away while skb waits in reorder_q.
-+	 */
-+	skb_dst_drop(skb);
-+	skb->dev = tunnel->l2tp_net->loopback_dev;
-+
- 	/* Add packet to the session's receive queue. Reordering is done here, if
- 	 * enabled. Saved L2TP protocol info is stored in skb->sb[].
- 	 */
 -- 
 2.43.0
 
