@@ -1,147 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798516661;
-	b=RUclZHQwkNWtpVYNOG1R7n/k9XOSLPZhYmqgu0OPKn2wLstO5GbRjZoPNyT8bS8rcM6d
-	 OUEUtcI6bqmmS0zbcS6fImyXk1kB8uNhyZx3GMVB938SoX4eR+YJlnF/UK2XA6QKYFjPz
-	 YPjRLLTpzV/JGASO3rKuQwLqM62BvevZDwncvTRCApCSjQb6GJ70fyiTiVrmuWXxv+DVd
-	 TKmB6/ak8xs+HH0O4yy4Ug7cXjhDQ7DvzC/5tZ6+S3cyWgFOdFAKaRKlXhAQdw2A0HgBd
-	 GlMT1gcuY4WcZ6l+6EIEZ4bM2p4HAzWVWjXOWIBcu0FR+IHf8tdXtYiaPgi4y43PaVg==
+	t=1798516861;
+	b=X2Mnm97a7EzFdqTXp1tB9gLahzNc/Jr2k/ppgBzqOsTuoFtsvLvFwHeGGSK9tBFJab2T
+	 y33DXPrNUrXsDoZ5JXLKC9yKiDnfcjVpF4cCPSuJbM57UhCU5dQCTWHyDSsyANh0SHLtN
+	 x/UDgPrBpNx3wdFsxYvwrQv4Vr7AM4oaZPsktAfI6XR13EoNaV5Qx4ytQD3/Ai38vUDwa
+	 fvQ4vmguXlMr0lhdNxLcKjfnY2TiEXnMxIpQP+w+qowQgY21PEgVci9M1Q4KYJ/lHuUgW
+	 Dee8fJTJB21PU69TRJdhj2cYKvoAU6u+r1yd0iTJiIWW7+h0eX8gsZbMAqskzLKGLJQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516661;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vyK5f7q+0q/Z9Y+Uac1TjdhzHE3jooTxZ2MvnOZXmus=;
-	b=RPvs+JzSFQWg1WoAsU4i/pq3PISr9CCafit+HSyjBlqwfybFEAPCraKn8BuwISQU85PU
-	 5P4+gdAiR0HoZnK2iH7DEs0spDwQwMBk1lluw0Dd9pFTnq5NckAOVsXLtCmnJ9Fj1TOJB
-	 a+N5AMgkAvJgcPj1Bxh+tPt8JA2fJmTmzNZkbXxkfcOPXoykr6+9EJEUExyaxYXueB10V
-	 imFsAke0SQcMNLnY7zFnkpNwx1KgAXJnGFvL6Qpqqcr+JHzyOBnN0VcZN/rvbkjTYjOfa
-	 dEBsbLxlwSx7xkg/S79eVPtH5rQRd67jcJz3yxqig2wyEWajY5G8Aq6uNsAZKghYx1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516861;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=2dNdWRl3zQxbRTUmd/G2VNRJRnDC1IZ31mjnSbvYmB8=;
+	b=09Y4o+OKl61R6mk5yBsuxP3TeRkY7ZcweNiMn/z13D3yAtC631jkJjZuvL+xgHnsB0Hm
+	 Jt+BL8M8dkWDBUVsETY3hkaRIoiNK2BeimjtUVo7OUHtIawqzjwYWn2mhRH8Vg9eqp3z4
+	 pKc/VgegGxO7mvdQnUHpHKmANHfp1FO51sGWFCBV1xOBHI8PJuQx9GO7we3hpSbpryfeY
+	 Dkcu3JC7TeTyvivl5qDyeG5PK9qk9aedCP5qIjUXECp2QUtODI8Gg689QHT25Vxvxyuhj
+	 C7iwj4CJA2CUGPNVvKVhgUNhUuJfxYALXFuGAMnKuiKwp8TwmJPyagtY8nTGDTzjWBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=est.tech;
-	spf=pass smtp.mailfrom=est.tech;
-	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=IJ1b6pqY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.47
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012047.outbound.protection.outlook.com [52.101.66.47])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnsV1rTP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D37606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 03:57:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D37606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F595606A31F;
+	Tue, 29 Dec 2026 04:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=IJ1b6pqY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SgIOdJg5/KGVZNvDk0zxYtJkqE+avf9BaF3J2szBHrcVTKD2Kz/N8qexyf9e/qbMCogEnHQ4wIpoMXYT9a2Vc2Dyk6uZ14Cc1FMYdt4mGwwYMQFTHsoNCrYb8nRJiJNbcv2MOJqnKRqLFZXVxVwljQuwT7to9h68Js33x+s+gfClxz6JJOWOSs1j1hmiQKW8DkKy1X/utj9aJ88o3s9HklksydOhjGfcUO6YeQMCEksN5vUZP19HRCtwW9nd2PYd8YUSSSLdMkU11y2rmE7gYYJlgp9rO1x8YpsoNTnMHgnf2vABR5Pwm5vkSecKKmVCyOjCWfqyTngycLoDF9tWkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vyK5f7q+0q/Z9Y+Uac1TjdhzHE3jooTxZ2MvnOZXmus=;
- b=hsGohBeC3ajEKrza5B92/O/NkSK5nycFYfYoCSKf0Qzk3juvLvhvyC72bjVXG5vQDEeU19hynVw+1VGerZ+SlP9BuHNRQwl/ve6ukEA4m75k3TR0vHP501bYYaMK5FtJnSvx93Xk5yGVWtSmsT2x9F4/EhgKs9+tjEkAIixCkrtKbN1RZL2jsOF5JmEL4ElU4ADRjYVC35TYqlp+tcAQv0kM1vCK0nDlNKMOYc5LOhoCR9BRnat/wg3BUyMihIAbAVCPKNLmXvlmLgHeGCXwgB2PrHt/SxV8HUOfHVfHRpaqt7SY32jfVZ3coPvaP1+km/VUEb2QRO91WJ67KewA4g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vyK5f7q+0q/Z9Y+Uac1TjdhzHE3jooTxZ2MvnOZXmus=;
- b=IJ1b6pqY0A17es8oUUaPnDwu+xjMMd7mmNXSX5zOwgF7vRTIgKPH2Ezm/V8JQTY5/w2PYFSxe71Rp26Y+MOdaRptzKpmdXKPMyhaLboumvImq9J5CSL1XTrvmP6qKIAZnIofSYl1qJjkWsuf+E0/5AnnUd7bnZK5bcWNQY4K5DMQwhyKerjd/+hReARUkl1A+Hdh54PNpA4/GMKgWy955ORAK7WXe7EduFn0Yis7aJbXGDG6SspKXhGTjshkVTg8C8OJ7cbzjb8xzR8Yi4blu1a3UOPNJZ8lTYpHEujleT/zHxaGehN7Ob8xph7hiSm+wPtuUKbH84XV0usDKUyKqA==
-Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:472::8) by
- PR3P189MB1146.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 29 Dec 2026
- 03:57:36 +0000
-Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
- ([fe80::9135:8fe0:943e:9ec2]) by DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
- ([fe80::9135:8fe0:943e:9ec2%6]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 03:57:36 +0000
-From: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
-To: Xiaolei Wang <wangxiaolei01@kaihong.com>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"syzbot+d00b329f053c4ed77a7a@syzkaller.appspotmail.com"
-	<syzbot+d00b329f053c4ed77a7a@syzkaller.appspotmail.com>, "jmaloy@redhat.com"
-	<jmaloy@redhat.com>, "davem@davemloft.net" <davem@davemloft.net>,
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"edumazet@kernel.org" <edumazet@kernel.org>, "willemb@google.com"
-	<willemb@google.com>, "horms@kernel.org" <horms@kernel.org>
-Subject: Re: [PATCH] tipc: fix uninit-value read of destnode in
- tipc_skb_dump()
-Thread-Topic: [PATCH] tipc: fix uninit-value read of destnode in
- tipc_skb_dump()
-Thread-Index: AQHdl0dqwfZ636D50kqtgYRmz8AHKbdzYMGA
-Date: Tue, 29 Dec 2026 03:57:36 +0000
-Message-ID:
- <DU0P189MB236939C3A038F7C590A7D4C7C621A@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
-References: <20261229034747.1730864-1-wangxiaolei01@kaihong.com>
-In-Reply-To: <20261229034747.1730864-1-wangxiaolei01@kaihong.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-x-ms-traffictypediagnostic: DU0P189MB2369:EE_|PR3P189MB1146:EE_
-x-ms-publictraffictype: Email
-client-request-id: f6a49d71-31b9-4174-9f66-7a6902fe1237
-request-id: ca1e06f0-8934-40be-fc12-08df655fe004
-x-ms-office365-filtering-correlation-id: ca1e06f0-8934-40be-fc12-08df655fe004
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|261223233116899003|7416014|376014|366016|23010399003|1800799024|5023799004|11063799006|56012099006|261009223027099003|6133799003|38070700021|22082099003|18002099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|10067099003;
-x-microsoft-antispam-message-info:
- dlLSPpYkFZNIs2foHPnTi1ygy7knwmbE1Vg1gBW2ju4CnKfY5pXdaV+MfzzZ/DerrkohOYxeVKRz6tzVrMYKuAIX5K48MgNNQ2O0xK7XFw8XLFLl/b1QZb77MGAioY2a76HMHGcwOQhJTJMYMdTkdYrHS9FqL6A86ozmHQXbtXhyZ6HriVHe6ucOpVVIwgf+DXxiNsYda5Dhqpz2Y2FLSe5qftzRAqz+Lqr+8N7RflKOvmnIxJNBxXw6xrBUy3EC8QKKw9Km3VU5ygcdapWhw0wMbOFhVsp0idj2o0rs/I3dKYbkMCtQzr1i8JZdQcXzSDLq5+sc3BdHZ05Boqi5jI+DHxPWMOPOIteez4KvssmgoPvC/Z59NMTvu4D9MafZI027IuPwpH57xEj7p3h9uGDhpEwSjXzh0C5RQ8wP273udI3mAiU/wXuoitFLfQbUbQttEnRCHT6SaE/8HS0oIP7nqG2ELMqDRIpGd9OSXUjO+ZDYJvGQwViJZj/y/LuvF86lAA6yPdJUVtOwBiVTF1Y38bmJM3SS9t3/TQsRifENpVEA7+2F9Dc8TYtm/mql7UeoxAsSXbeX3fCut+BTwcRbfH3MWH6+7BYR1riBKNHcZiUJhwtn3V8/38V+Jxt6gpKttVSYzpPux6XpnnFQDk9HcGn7+tpZ4fEBEeol1wk=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(7416014)(376014)(366016)(23010399003)(1800799024)(5023799004)(11063799006)(56012099006)(261009223027099003)(6133799003)(38070700021)(22082099003)(18002099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?lo+tfIPYwM+9il52WJzXLDlfEZpWISoxpv3nb8KrEE288HAEYM7GPuWqX2?=
- =?iso-8859-1?Q?n5PPPFL6vPTzEUqXRI+Ab8wObMRLyTF51CBmgsg47y0aKZ3vRpxlZAfWmf?=
- =?iso-8859-1?Q?WwEWvLCQLb+0KNtja39ddzwEYNzjT1X05hwm/XqzVPOp3g2sTzT12e+UCC?=
- =?iso-8859-1?Q?LAneYg8k2XI09dP6yOSmN5ebkoUT8oWliaWJx61cvD57S0VXs9HeWfbOZ4?=
- =?iso-8859-1?Q?2Z2Pcyyl+LdRAmd0yuND8fb7dYVqTFQP6F38OJK8Jup7oJitwXFPLSH9/V?=
- =?iso-8859-1?Q?DZKPyYGXRnCBenyNbyeYLEHw/yfkcHFtqpmBtS/xQlKBAWJou+tbSFxn5O?=
- =?iso-8859-1?Q?kyTAx2S27FB2aC7XC2hXF3ERqi7eCvbT+hND3Hr7yKR0FM27DLcF/dkd/u?=
- =?iso-8859-1?Q?BUOxb/fSSXUNeE1VitkFpdScTbdQtqZlCgXVp97jfCZDPshAvaPXchLC2M?=
- =?iso-8859-1?Q?IsGF/Vap+dWTdTCVtM/+faCXZMzMhgpcHrRyZIpihYCThHUsiQDRfCCk2d?=
- =?iso-8859-1?Q?GivoeLUCUHZVLsrD+AUCTru0xK0BRdjb8tE+guVizLBxFAvPh5dQCeyRaC?=
- =?iso-8859-1?Q?pqsuRxZUoo4NOdIG3VREtIGA8+oeqjWc73egQ6ImHi3SNNqRtBqhKePfvr?=
- =?iso-8859-1?Q?4+FsGh1fN3JxSHvu42NnpdVvo5WUUdbzhixxi95y870TFGVi7ExgjIFAoZ?=
- =?iso-8859-1?Q?Vhh2d7DsNAcX4HO2+WX4lCEBhxkfaKI8/aaK9cYQ3y3L1D0h3cg59TwSLr?=
- =?iso-8859-1?Q?W6TkOF1D4wce+XONHBQnVIC/y5hvUCC81vDq7SfIj3KmC8E+HHZfX3Tc/Y?=
- =?iso-8859-1?Q?0bMw+1LeEtmKeBqRej50GaeuDk6l2ozIcqjfql4C1bH7H6t116jBUwez1/?=
- =?iso-8859-1?Q?+sPPSVRuTSuRvWiaEN1psnDCUZOlx0y0GxIHbWzZFvO7CrVD8Tf4EDDRku?=
- =?iso-8859-1?Q?t07uFxgyIE04aN3HXWOaJwIeVABVseB/naqqRlqWlX+hjHfN5v0lB8/fmG?=
- =?iso-8859-1?Q?BzodCGDllp0oqfgpnUNf/KFLaRoSWAbyzD8ABay+iEnEPgHsL2qsa3rup3?=
- =?iso-8859-1?Q?gMfe7qHWsU3ADKVYUXx1/tuoLiVoEXmCPxChLqywvmMtI9SHwQbOAXMEG9?=
- =?iso-8859-1?Q?hu2ZLjMSVr2C4vkLQ8XgmYqjc7nMFfEkq6WXkzLGVqPtyyRFcZ0kUomsJ3?=
- =?iso-8859-1?Q?JNJ6ITnR//omGa3YYSpFBM335YAx6akNZ9oOfo9LLEpw/l+tY8QhxemJRu?=
- =?iso-8859-1?Q?c1o6noIKihk4mZS0Jiwnb2kB3HTh0YTU9oX0TD/ljTzUyuuWKSyNu+a5m2?=
- =?iso-8859-1?Q?FuEkE/I1AsyUlU9Hm0R+iN1oVb9ykBlO0HAUvfv+f6pwgx2HWUPSqjQKZL?=
- =?iso-8859-1?Q?O2ItG1uEYh2P59A0Mb+NRuvAKZjoy/NewbMgaqDvsMCI6PhLOwClSP9aMU?=
- =?iso-8859-1?Q?WuJsRa1Wmehaz9t/UQTfYoRS3hgErLdlZNUHirAlakzYmkSH80/IfwWqFk?=
- =?iso-8859-1?Q?39dmEGy2fdsa5EgxlyABGl2huqxuslB0pRz+gN9PW2uFiygWYPRYRGJS6M?=
- =?iso-8859-1?Q?3w8uPrxPtelHGugQp1zVt/xjJH/jXFH4byjTCURy8ztimcGsa8lc+WBAJs?=
- =?iso-8859-1?Q?k7hk0xi13XQeRwBH4s84kFqPfsTgQBbUSPkl9qVxvj/LCWmpXJ+JjBjwv3?=
- =?iso-8859-1?Q?cTW8Z70OtRTca58Rd1SM5pOIE1I2AbmEA5u32qOadfEv+HGABXzimmtZU7?=
- =?iso-8859-1?Q?YwCWTmbtZZur42O9xgEFCnZZdxkvmTvZJukRmZ1MLY+yNBh4nYtCELu4vr?=
- =?iso-8859-1?Q?epa6ot1LKw=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnsV1rTP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798516861;
+	b=ErLXx+F2uHn1/s0Z20b/kZsFMMjGCecXVg+PXy4fIMajQSgV4VNuHASlF+QOhIXsYxZv
+	 dgAKyJEVQPmn7Fgc+Sb6rRDB8HHqfMtzAThfwe2ARXiIeroA+gO0h7QdbhpKAX9r6Ys9C
+	 E4klHBu0kGhTxfrxcQCOufH7tago3Dssj/U31B6kugVNyq7OILfgMPqPe0QwF+pxWL9ku
+	 AUKwqSN/raSy0Gf4ZiOvS+ZFzOkW05x5TuwEl/pTH+as7vj8aXhr9vjWvnpgoY7jkY19j
+	 zZ7Q1UGRz11b0tjeiuN40Ezx2zRVWu8iqqE7anuv5rRpCITSnjm7ioO4g6B/ChjOACA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798516861;
+	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=2dNdWRl3zQxbRTUmd/G2VNRJRnDC1IZ31mjnSbvYmB8=;
+	b=NjssPIdVq1zgUubEiBiaCmVDFmuV92ToEtJI2+4Q2Xdtj9qz/5O9Ezyhf2TkqvBr+5CH
+	 XEUQLwT+Msh9qFDv8eOY40nasNcA6ZUIcysaiokr2cVmYMdByHeuxLGtZP0mhPScFYZkS
+	 wWFAZCwA/MuQ2NZfhUsfipyHv4AGk2VfSIijBLi+5uY28Ak4DuXVgfwvP1DGVb/JhGPNA
+	 1jfQHzFaffdpsDwRfZ97CpB2YIISywAbQCCfbnwHLTYGetJyoBbuh9MIYok/NIACgBTeD
+	 tb9Yx2MVFHpNR79FxLWVDbM3mtKpOxkgdrirUxkbkrbRKfXQAOIa4qRCjML1M9Iex7g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2794F1F000D9;
+	Tue, 29 Dec 2026 04:01:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798516860;
+	bh=2dNdWRl3zQxbRTUmd/G2VNRJRnDC1IZ31mjnSbvYmB8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=EnsV1rTPz0dM6Cg12dLH6FXWDf4m9Frt++TA0Q1090L9nOlEu5bB9Wr4+7F9M/vQW
+	 D7A5oWB3JNuwVHDKBuD6iyfDpRq3+hr04yLcxuJNMP77GG7Ypu1yqo2OS1esGMVW7f
+	 GSDC53JUF1IP2fCee8SFwoWgjeWvHuh6B7/9pt3BHyFmnL1k3kRr54iZbQNDQ7hNux
+	 J1iWDVr28lTqJBKoAeE5bBzYDQu35s4Nl5tVUUh91GacIw6rZuvsddikUXd/D+f98Z
+	 u11R87FJTscZVnlPXPpK59NaY/p1rYGjsizhScYYvV3LJDh3SegEOxAC7hhIREciJd
+	 SmU6nKb3zcoMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7CD0C5853E;
+	Tue, 29 Dec 2026 04:00:59 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+Date: Tue, 29 Dec 2026 11:56:54 +0800
+Subject: [PATCH v2] SUNRPC: protect svcsock socket callbacks with RCU
+To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
+Cc: NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
+ linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-ID: <179851685818.406.5988451803327213506.sunrpc-svcsock-rcu-v2@b4>
+X-Mailer: b4 0.16.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -151,88 +90,305 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: ca1e06f0-8934-40be-fc12-08df655fe004
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 03:57:36.4082
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 66M5LZDvbbmB+N+ENktyjxriOn/joNMLfv1z9IkplM1GEH4DuXCwYYOa1PKE7qXRaPor7wGEciyQ/T2UjBS/B0CXCZLXZe9kBbMQixTu3rc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3P189MB1146
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798516858; l=10614;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=xc3sTIX0woc18hCHO2xYqoJU3MjnXRHliDskEGLrd4w=;
+ b=mIEkjssgOi766Ht+4u4wPSca7bZ4eqMQGWe8TamVtIH8AMB6rzxWZAo60wnAEkaoMLvLzktrO
+ AQ4b78qkfT3AW0yIrNc8ULRb38jmk0WeYZHELgvlBDpYnqm+KJJ3UZA
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
-> Subject: [PATCH] tipc: fix uninit-value read of destnode in tipc_skb_dump=
-()=0A=
->=0A=
-> syzbot reports a KMSAN uninit-value on the TIPC tracepoint dump path:=0A=
->=0A=
->   BUG: KMSAN: uninit-value in tipc_skb_dump+0x238b/0x2cc0=0A=
->    tipc_skb_dump=0A=
->    trace_event_raw_event_tipc_sk_class=0A=
->    tipc_sk_filter_rcv=0A=
->    tipc_sk_rcv=0A=
->    tipc_node_xmit=0A=
->    tipc_node_xmit_skb=0A=
->    __tipc_shutdown=0A=
->    tipc_release=0A=
->   Uninit was created at:=0A=
->    kmalloc_reserve=0A=
->    __alloc_skb=0A=
->    tipc_msg_create=0A=
->    __tipc_shutdown=0A=
->=0A=
-> When a connection is still in TIPC_CONNECTING, close() makes=0A=
-> __tipc_shutdown() send a FIN built with SHORT_H_SIZE.  tipc_msg_init()=0A=
-> only initialises the first SHORT_H_SIZE bytes and deliberately leaves=0A=
-> word 7 (the destnode field) alone for short messages, while the skb comes=
-=0A=
-> from __alloc_skb() and its tailroom is uninitialised.=0A=
->=0A=
-> tipc_skb_dump() formats msg_destnode() unconditionally.  Unlike=0A=
-> msg_orignode(), which falls back to word 3 through msg_short(), that=0A=
-> helper is a plain msg_word(m, 7) with no short-message check, so dumping=
-=0A=
-> a short header reads 4 bytes of uninitialised memory.=0A=
->=0A=
-> Only print the destnode field for long messages.=0A=
->=0A=
-> Verified with a KMSAN-enabled 7.4.0 kernel: a short-header FIN sent from=
-=0A=
-> __tipc_shutdown() reproduces the report before this change and produces=
-=0A=
-> no report after it.=0A=
->=0A=
-> Fixes: b4b9771bcbbd ("tipc: enable tracepoints in tipc")=0A=
-> Reported-by: syzbot+d00b329f053c4ed77a7a@syzkaller.appspotmail.com=0A=
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dd00b329f053c4ed77a7a=0A=
-> Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>=0A=
-> ---=0A=
->  net/tipc/trace.c | 3 ++-=0A=
->  1 file changed, 2 insertions(+), 1 deletion(-)=0A=
->=0A=
-> diff --git a/net/tipc/trace.c b/net/tipc/trace.c=0A=
-> index 7d2931521e0eb..d863094ca0380 100644=0A=
-> --- a/net/tipc/trace.c=0A=
-> +++ b/net/tipc/trace.c=0A=
-> @@ -71,7 +71,8 @@ int tipc_skb_dump(struct sk_buff *skb, bool more, char =
-*buf)=0A=
->         i +=3D scnprintf(buf + i, sz - i, " %u", msg_hdr_sz(hdr));=0A=
->         i +=3D scnprintf(buf + i, sz - i, " %u", msg_data_sz(hdr));=0A=
->         i +=3D scnprintf(buf + i, sz - i, " %x", msg_orignode(hdr));=0A=
-> -       i +=3D scnprintf(buf + i, sz - i, " %x", msg_destnode(hdr));=0A=
-> +       if (!msg_short(hdr))=0A=
-> +               i +=3D scnprintf(buf + i, sz - i, " %x", msg_destnode(hdr=
-));=0A=
-=0A=
-This is wrong because it breaks user space tools which always expect dest n=
-ode printout.=0A=
-This is incomplete because there is another place that requires the non-sho=
-rt message=0A=
-check before calling msg_destnode()  as well.=0A=
-=0A=
-I am working on the complete fix.=0A=
-=0A=
----=0A=
-pw-bot: rejected=
+From: Bin Luo <luob87709@gmail.com>
+
+svc_sock_detach() restores the original socket callbacks and clears
+sk->sk_user_data under lock_sock(sk), assuming this prevents callbacks
+from accessing the struct svc_sock before svc_sock_free() frees it.
+
+However, three callback paths run without holding lock_sock(sk):
+- __udp_enqueue_schedule_skb() invokes sk->sk_data_ready() in softirq
+  context without lock_sock() or bh_lock_sock(),
+- tcp_child_process() invokes parent->sk_data_ready() on a listening
+  TCP socket without locking the parent socket, and
+- sock_wfree() invokes sk->sk_write_space() without lock_sock().
+
+As a result, svc_data_ready(), svc_tcp_listen_data_ready(), and
+svc_write_space() can dereference svsk concurrently with
+svc_sock_detach() and svc_sock_free(). Found by static analysis and
+reproduced in a KVM guest over loopback using NFSD netlink listener
+churn:
+
+  BUG: KASAN: slab-use-after-free in svc_data_ready+0xe8/0x3c0
+  Read of size 8 at addr ffff88800b9fc038 by task svcsock_uaf_qa/117
+  Call Trace:
+   <IRQ>
+   svc_data_ready+0xe8/0x3c0
+   __udp_enqueue_schedule_skb+0x9a7/0x12d0
+   udp_queue_rcv_one_skb+0x6cd/0xc50
+   ...
+  Freed by task 108:
+   kfree+0x303/0x530
+   svc_xprt_free+0x216/0x420
+   svc_xprt_destroy_all+0x1c5/0x400
+   nfsd_nl_listener_set_doit+0x5c1/0x3680
+
+Protect sk->sk_user_data with RCU instead of adding a lock to the
+receive path:
+- Read sk->sk_user_data via rcu_dereference_sk_user_data() under
+  rcu_read_lock() in svc_data_ready(), svc_write_space(),
+  svc_tcp_listen_data_ready(), and svc_tcp_state_change() (so all
+  readers follow the same protocol and the wmb()/rmb() pair can be
+  removed), keeping each callback's existing call order intact.
+- Publish and clear sk->sk_user_data with rcu_assign_sk_user_data()
+  after svc_xprt_init() in svc_udp_init()/svc_tcp_init(), in
+  svc_tcp_accept(), and in svc_sock_detach().
+- Free struct svc_sock with kfree_rcu() in svc_sock_free().
+- Call synchronize_rcu() in svc_destroy() before freeing serv and
+  serv->sv_pools so an in-flight svc_udp_has_wspace() that passed the
+  XPT_BUSY check in svc_xprt_ready() just before teardown cannot read
+  serv->sv_max_mesg after svc_destroy() frees serv.
+
+Once svc_delete_xprt() starts teardown, XPT_BUSY stays set permanently
+so svc_xprt_enqueue() and svc_xprt_deferred_close() return early;
+struct socket (sock_free_inode) and struct net are already RCU-freed,
+and cleanup_sunrpc() already calls rcu_barrier().
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+Changes in v2:
+- Switch from sk_callback_lock to RCU (rcu_dereference_sk_user_data /
+  rcu_assign_sk_user_data / kfree_rcu) per Chuck Lever's suggestion to
+  avoid rwlock overhead on the TCP receive path and preserve callback
+  ordering (notably sk_owspace() before svc_xprt_enqueue() in
+  svc_write_space()).
+- Add synchronize_rcu() in svc_destroy() before freeing serv/sv_pools
+  to guard svc_udp_has_wspace() reading serv->sv_max_mesg during RCU
+  grace periods.
+- Drop svc_tcp_state_change() from the list of unlocked callers in the
+  commit message (all TCP sk_state_change callers hold the socket lock).
+- Update Fixes tag to 1da177e4c3f4 ("Linux-2.6.12-rc2") and document
+  how the issue was discovered.
+
+Link to v1: https://lore.kernel.org/r/179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4
+ include/linux/sunrpc/svcsock.h |  2 +
+ net/sunrpc/svc.c               |  1 +
+ net/sunrpc/svcsock.c           | 74 +++++++++++++++++-----------------
+ 3 files changed, 40 insertions(+), 37 deletions(-)
+
+diff --git a/include/linux/sunrpc/svcsock.h b/include/linux/sunrpc/svcsock.h
+index 372a008..1dda087 100644
+--- a/include/linux/sunrpc/svcsock.h
++++ b/include/linux/sunrpc/svcsock.h
+@@ -43,6 +43,8 @@ struct svc_sock {
+ 
+ 	struct completion	sk_handshake_done;
+ 
++	struct rcu_head		sk_rcu;
++
+ 	/* received data */
+ 	unsigned long		sk_maxpages;
+ 	struct page *		sk_pages[] __counted_by(sk_maxpages);
+diff --git a/net/sunrpc/svc.c b/net/sunrpc/svc.c
+index f4ec419..ae23fb6 100644
+--- a/net/sunrpc/svc.c
++++ b/net/sunrpc/svc.c
+@@ -549,6 +549,7 @@ svc_destroy(struct svc_serv **servp)
+ 	if (serv->sv_is_pooled)
+ 		svc_pool_map_put();
+ 
++	synchronize_rcu();
+ 	kfree(serv->sv_pools);
+ 	kfree(serv);
+ }
+diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
+index 5744235..a89c42a 100644
+--- a/net/sunrpc/svcsock.c
++++ b/net/sunrpc/svcsock.c
+@@ -345,20 +345,20 @@ static void svc_sock_secure_port(struct svc_rqst *rqstp)
+  */
+ static void svc_data_ready(struct sock *sk)
+ {
+-	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
++	struct svc_sock *svsk;
+ 
+ 	trace_sk_data_ready(sk);
+ 
++	rcu_read_lock();
++	svsk = rcu_dereference_sk_user_data(sk);
+ 	if (svsk) {
+-		/* Refer to svc_setup_socket() for details. */
+-		rmb();
+ 		svsk->sk_odata(sk);
+ 		trace_svcsock_data_ready(&svsk->sk_xprt, 0);
+-		if (test_bit(XPT_HANDSHAKE, &svsk->sk_xprt.xpt_flags))
+-			return;
+-		if (!test_and_set_bit(XPT_DATA, &svsk->sk_xprt.xpt_flags))
++		if (!test_bit(XPT_HANDSHAKE, &svsk->sk_xprt.xpt_flags) &&
++		    !test_and_set_bit(XPT_DATA, &svsk->sk_xprt.xpt_flags))
+ 			svc_xprt_enqueue(&svsk->sk_xprt);
+ 	}
++	rcu_read_unlock();
+ }
+ 
+ /*
+@@ -366,15 +366,16 @@ static void svc_data_ready(struct sock *sk)
+  */
+ static void svc_write_space(struct sock *sk)
+ {
+-	struct svc_sock	*svsk = (struct svc_sock *)(sk->sk_user_data);
++	struct svc_sock *svsk;
+ 
++	rcu_read_lock();
++	svsk = rcu_dereference_sk_user_data(sk);
+ 	if (svsk) {
+-		/* Refer to svc_setup_socket() for details. */
+-		rmb();
+ 		trace_svcsock_write_space(&svsk->sk_xprt, 0);
+ 		svsk->sk_owspace(sk);
+ 		svc_xprt_enqueue(&svsk->sk_xprt);
+ 	}
++	rcu_read_unlock();
+ }
+ 
+ static int svc_tcp_has_wspace(struct svc_xprt *xprt)
+@@ -775,8 +776,9 @@ static void svc_udp_init(struct svc_sock *svsk, struct svc_serv *serv)
+ 	svc_xprt_init(sock_net(svsk->sk_sock->sk), &svc_udp_class,
+ 		      &svsk->sk_xprt, serv);
+ 	clear_bit(XPT_CACHE_AUTH, &svsk->sk_xprt.xpt_flags);
+-	svsk->sk_sk->sk_data_ready = svc_data_ready;
+-	svsk->sk_sk->sk_write_space = svc_write_space;
++	WRITE_ONCE(svsk->sk_sk->sk_data_ready, svc_data_ready);
++	WRITE_ONCE(svsk->sk_sk->sk_write_space, svc_write_space);
++	rcu_assign_sk_user_data(svsk->sk_sk, svsk);
+ 
+ 	/* initialise setting must have enough space to
+ 	 * receive and respond to one request.
+@@ -808,7 +810,7 @@ static void svc_udp_init(struct svc_sock *svsk, struct svc_serv *serv)
+  */
+ static void svc_tcp_listen_data_ready(struct sock *sk)
+ {
+-	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
++	struct svc_sock *svsk;
+ 
+ 	trace_sk_data_ready(sk);
+ 
+@@ -823,16 +825,17 @@ static void svc_tcp_listen_data_ready(struct sock *sk)
+ 	 * In case of 2, we should ignore it silently and DO NOT
+ 	 * dereference svsk.
+ 	 */
+-	if (sk->sk_state != TCP_LISTEN)
++	if (READ_ONCE(sk->sk_state) != TCP_LISTEN)
+ 		return;
+ 
++	rcu_read_lock();
++	svsk = rcu_dereference_sk_user_data(sk);
+ 	if (svsk) {
+-		/* Refer to svc_setup_socket() for details. */
+-		rmb();
+ 		svsk->sk_odata(sk);
+ 		set_bit(XPT_CONN, &svsk->sk_xprt.xpt_flags);
+ 		svc_xprt_enqueue(&svsk->sk_xprt);
+ 	}
++	rcu_read_unlock();
+ }
+ 
+ /*
+@@ -840,16 +843,17 @@ static void svc_tcp_listen_data_ready(struct sock *sk)
+  */
+ static void svc_tcp_state_change(struct sock *sk)
+ {
+-	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
++	struct svc_sock *svsk;
+ 
++	rcu_read_lock();
++	svsk = rcu_dereference_sk_user_data(sk);
+ 	if (svsk) {
+-		/* Refer to svc_setup_socket() for details. */
+-		rmb();
+ 		svsk->sk_ostate(sk);
+ 		trace_svcsock_tcp_state(&svsk->sk_xprt, svsk->sk_sock);
+ 		if (sk->sk_state != TCP_ESTABLISHED)
+ 			svc_xprt_deferred_close(&svsk->sk_xprt);
+ 	}
++	rcu_read_unlock();
+ }
+ 
+ /*
+@@ -889,9 +893,10 @@ static struct svc_xprt *svc_tcp_accept(struct svc_xprt *xprt)
+ 	slen = err;
+ 
+ 	/* Reset the inherited callbacks before calling svc_setup_socket */
+-	newsock->sk->sk_state_change = svsk->sk_ostate;
+-	newsock->sk->sk_data_ready = svsk->sk_odata;
+-	newsock->sk->sk_write_space = svsk->sk_owspace;
++	WRITE_ONCE(newsock->sk->sk_state_change, svsk->sk_ostate);
++	WRITE_ONCE(newsock->sk->sk_data_ready, svsk->sk_odata);
++	WRITE_ONCE(newsock->sk->sk_write_space, svsk->sk_owspace);
++	rcu_assign_sk_user_data(newsock->sk, NULL);
+ 
+ 	/* make sure that a write doesn't block forever when
+ 	 * low on memory
+@@ -1422,12 +1427,14 @@ static void svc_tcp_init(struct svc_sock *svsk, struct svc_serv *serv)
+ 		strcpy(svsk->sk_xprt.xpt_remotebuf, "listener");
+ 		set_bit(XPT_LISTENER, &svsk->sk_xprt.xpt_flags);
+ 		set_bit(XPT_RPCB_UNREG, &svsk->sk_xprt.xpt_flags);
+-		sk->sk_data_ready = svc_tcp_listen_data_ready;
++		WRITE_ONCE(sk->sk_data_ready, svc_tcp_listen_data_ready);
++		rcu_assign_sk_user_data(sk, svsk);
+ 		set_bit(XPT_CONN, &svsk->sk_xprt.xpt_flags);
+ 	} else {
+-		sk->sk_state_change = svc_tcp_state_change;
+-		sk->sk_data_ready = svc_data_ready;
+-		sk->sk_write_space = svc_write_space;
++		WRITE_ONCE(sk->sk_state_change, svc_tcp_state_change);
++		WRITE_ONCE(sk->sk_data_ready, svc_data_ready);
++		WRITE_ONCE(sk->sk_write_space, svc_write_space);
++		rcu_assign_sk_user_data(sk, svsk);
+ 
+ 		svsk->sk_marker = xdr_zero;
+ 		svsk->sk_tcplen = 0;
+@@ -1528,13 +1535,6 @@ static struct svc_sock *svc_setup_socket(struct svc_serv *serv,
+ 	svsk->sk_ostate = inet->sk_state_change;
+ 	svsk->sk_odata = inet->sk_data_ready;
+ 	svsk->sk_owspace = inet->sk_write_space;
+-	/*
+-	 * This barrier is necessary in order to prevent race condition
+-	 * with svc_data_ready(), svc_tcp_listen_data_ready(), and others
+-	 * when calling callbacks above.
+-	 */
+-	wmb();
+-	inet->sk_user_data = svsk;
+ 
+ 	/* Initialize the socket */
+ 	if (sock->type == SOCK_DGRAM)
+@@ -1697,10 +1697,10 @@ static void svc_sock_detach(struct svc_xprt *xprt)
+ 
+ 	/* put back the old socket callbacks */
+ 	lock_sock(sk);
+-	sk->sk_state_change = svsk->sk_ostate;
+-	sk->sk_data_ready = svsk->sk_odata;
+-	sk->sk_write_space = svsk->sk_owspace;
+-	sk->sk_user_data = NULL;
++	WRITE_ONCE(sk->sk_state_change, svsk->sk_ostate);
++	WRITE_ONCE(sk->sk_data_ready, svsk->sk_odata);
++	WRITE_ONCE(sk->sk_write_space, svsk->sk_owspace);
++	rcu_assign_sk_user_data(sk, NULL);
+ 	release_sock(sk);
+ }
+ 
+@@ -1739,5 +1739,5 @@ static void svc_sock_free(struct svc_xprt *xprt)
+ 
+ 	page_frag_cache_drain(&svsk->sk_frag_cache);
+ 	kfree(svsk->sk_bvec);
+-	kfree(svsk);
++	kfree_rcu(svsk, sk_rcu);
+ }
+
+
