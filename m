@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562468;
-	b=aVhFUKA7yyEZPw1bX03qc1hT/MivAIVr2DfY2AxIQnMSIUZMnajjDo4sXtfZ4e7Ahb4/
-	 jcGxmQChyLUIVNcYWFZxrk+j+QVAGBLEFZZjom0ceH42MgbcWeKMrTJ21XaYM+LrVtdPO
-	 ujT8IdAdDXdjwCOnTolS+H4kmghCjCdSySaDnxSpqbQApaS7ot0Z0n3cXWaD4ZVbKMCRa
-	 qlaXaiMOgKgpx8rYcWMO1CbbkAEHizhX5m+ua3cOJAw8GbgFUJa3dHB03rq//3BMHmeU6
-	 VMANKhFtvn61wdxU8od8C8pBaQjWml5oT3jlPB2l3XX9lSld4EqmMfiPzUnbvDJpVvA==
+	t=1798562469;
+	b=Lb+dtfp5LwCS/1UpnD+nWwq/A6K0uOOMhenO0nrXy7sryJ3ABDgI1tFD45AwKHCKHvNP
+	 IpSdGg/D60dvjJrZB5i7tm69hTeo13CP+S6jZfsaxo3I9uexVxe53hQJIphZChLmh/DCM
+	 zFAzplCDs1BbtwZXNGJDVlcBgSZwS9vH0wl/uSo+Fbk34s2yBesPYSs4ydfXPM8Ccsu67
+	 h97OYFmm6ens4RTjgDmlf2JCEfXemsuvwbLI2tUbTmiOGfAE00N5vNLIvfmDcnipak5z3
+	 JCG/4CLW1Yj2LTMzKtST0EXFQ6AXxWGXRl7mv2F51D+yZgdw2mA1pcNilr909Bo4Aiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562469;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=7Stg4vvOX3DaxvOYd0KMryWKFmqaTeprpRiQi8Ba08g=;
-	b=ydZ0RrIHfGSmIUcLZLy+mlUSZhHO1bXU2R0+BJ4qUX+DT3pPK1DOPoBwc/xXIZ/q3NCv
-	 9qXc0yK8DzRuPZ3sVC4+6eZ7Ets0Khu4j9SgKFp8fQf2oAy0g9upFae2lQgOD+iuOe/Tq
-	 W1pzXXOJWR/lR7k58dr5Vvz/QqAXj/KtiaRnELzqZ0QEbM8QZ6dHZtVgyK/f95Lx1DsbK
-	 iekIbuqw9Wsfj91qnQp3Nqz3vC5Bj5bMSrGXipSopoq5xQGwjrEDqTkjLRzMiEYG5cutn
-	 JhflqVgfrID9LjRgo547gkn/vRqWIvDeVZZSAqvEu9pivLtYiShbHf84zXtWYKNFK9g==
+	bh=eH2HHa+ifR11WKiLHndvsk2GHh1+81p3LDq4/JllQp4=;
+	b=oY6rrzuZdJY7KI7F+2N1SolXwJUeEFw/Wq7jUwSPuSzAyGSgXpnytviYfYyASGpFHYWL
+	 fmyrBPPIVhS1VS4akWiEJRrjc3tTbw0NWKAZvgrPBB1tAGou6dIkWiA3AeWv6UzqzlJCF
+	 lGMGrsluVOusg8INoPNvw+Seb51eNtgYuWcyqd34g5nUfwXippkFYxs5ReOVLIfsRIE6k
+	 u8xrGGHwZN2zfzMuBWSxFJRWOV1EXYMOTs97ApvLgZ1QJl7lVVgG/4uW1/39GifZ9pZSE
+	 gnvmS5v1c/UVqR4Gv1TlLUEy/hiHy4S2Ao2jakUVEc6kClVYgDDRL4uwR4vv3uc8mKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EuPTKwaI;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="gq/hpFwB";
+	arc=none smtp.remote-ip=209.85.160.197
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133BD606A689
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 16:41:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 133BD606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCD7606A692
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 16:41:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BCD7606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EuPTKwaI
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-91256a7b7b3so75780706d6.2
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 08:41:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gq/hpFwB
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55eae7c48b3so93753391cf.3
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 08:41:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798562467; x=1799167267; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798562468; x=1799167268; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7Stg4vvOX3DaxvOYd0KMryWKFmqaTeprpRiQi8Ba08g=;
-        b=EuPTKwaITf/9V3haZ+Q96JDR2weZep9r6/5hosKzPWM9h9l0GkUPUun3z8Phk6dVIV
-         /3Lyn8KAVs7uWKryv7vMlS3TA3vKO5HXBSHjiLNoR2XPhKzc+gEfrdEwOq5dcatpnfH9
-         IaeNihYOzzGS6Fbv9qVvfo2D0uGVXet4KcgzzPifSgfJvY7nfPXvberc+mM5x2kDfePG
-         pgoCQL8gy/tjEop1Op+ooOqSf98sMxYLEUB9ZjxBQN6vsg+kSo7CTMOvKaDr9FSUOdo4
-         +8F0/6hXzWAAlYUUAd9K+k6MTyOpg+8c9dnnYp88nMd204lttxO/w+MRiHB9tmc6Izaj
-         5DVQ==
+        bh=eH2HHa+ifR11WKiLHndvsk2GHh1+81p3LDq4/JllQp4=;
+        b=gq/hpFwBP2z2mb+GzrGL+/jcqtKMazUQti6LGA8POI+CyXghXNCAz75AaBKjcJ5eGZ
+         9oPq6GwFNiuwit8g67DGqwtIK7odFzO1GudbTb/6RjANrpn2INz9LLqmFr0HPRs8exkq
+         rmJ8nj5ev+eb7MlMjWIeVTmTQcoVtHuGRLsUrs93o+NhwAtbMpY9Ex0dU0Lkta7d5Im6
+         9f8zW0o8ZYczkvWmf1YPSaWAbg7xyAAeDtqojtOiLs4ap0AZHlWGKxjG+SYJNkJf4FOs
+         TIL4ArlkHKSUukfjC4sGgy0zMc9K7J+/8Sr6WHtMBpkg5Z580GUY39S1KIOs8V/6XkQn
+         I/8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798562467; x=1799167267;
+        d=1e100.net; s=20260707; t=1798562468; x=1799167268;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7Stg4vvOX3DaxvOYd0KMryWKFmqaTeprpRiQi8Ba08g=;
-        b=HOU4sjwPqlBeBMlnRS9wi5Igp8VQf8uTpxtwjdF2KqQxpWK27396kB2XXJBpbCRDhQ
-         quPzmw9VzUEHx2xdKAzWx6e+9L9I739Rxui6sIadaJj1snNPEyh7GgDRYP6QHW66yfL1
-         B67RdzeER2m041thtMzHGWLMEdZ9II85BGRB6KwOxTAc5pWuRk50S7ByebuWb80CHZuy
-         H4biXwI0MdlrX1o6ifCPf8Xq4GCDx4v693XXqrART4/oqwA9FujbkhQXapTG54JePAQx
-         6K2be2eOZcj5tLe8PGeyofBazTjJ7GyW2Hvohx9tYuDtHLFhRYqDDTwiBp0Ufn8T1Ggz
-         V1NQ==
-X-Gm-Message-State: AB4q+uHxq2/XD9LtwNs6hvZEcVrhm3PjCyLiKF3aUBbAfH+Bslbj84YM
-	8YSA9zSlzK2lOONUzPNE2kic2liw2j5rdew7DmS4UgvyVdDzT6H8aXETGcTPI4mY5tVS1+8mxr1
-	xk7doPLxgh9aK2F8brH69f+Q3IbzR5fMpcSRbDj/zEHMZpCO5xuNsQo1F4Ds/H3Gw2CVNr2IzoI
-	qas42nSeoLe4XGsNt1hP45+Sd8mG9H2c6Rl1oyiUXE9A==
-X-Received: from qvbim14.prod.google.com ([2002:a05:6214:246e:b0:926:88e7:afc9])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:19cb:b0:924:9c19:c687
- with SMTP id 6a1803df08f44-9249fc724dcmr402386696d6.19.1798562466476; Tue, 29
- Dec 2026 08:41:06 -0800 (PST)
-Date: Tue, 29 Dec 2026 11:36:37 -0500
+        bh=eH2HHa+ifR11WKiLHndvsk2GHh1+81p3LDq4/JllQp4=;
+        b=NXkhNu9zwPM6VXKuMznfAgeaNpGmJFcvzKpBFEar+0Lf78p/DUHCb2IAaitOKcVV+t
+         tFlVGOz3QQdT3i611PaAQeahddw8uOAgzMY9RHVhQlUcFwbv8gXsQMKqX4uvmeW1q4qP
+         Quu0GNhc7L6j+CeU4TNvOflgFhZeoAIK3rhz3Z6lvDhICThkGokglFNgkvgYuXawfNDu
+         RrxfqBt5U0CS7V/I4OJ95mK0VJA5Z+2jFmYab+STCJeIG611U8vYzs5W69GyVWtPsECq
+         OUTyuXEscRxF5GEnR0yA4tAWIBQQR4CzhJVbokOWyU0NpXvEbC60ch8ilc5D09rzE1xc
+         ebvw==
+X-Gm-Message-State: AB4q+uF7f3uIfDgCbbDJqnKgUXYp7Wj87ubb1+csM24ScLFunRuautgP
+	oII03WZ/n77cYrKonu4r0c3ZoDBZrq9Mkdv6S/Frg8sbaZbiDs8YDk6RfvF9S9w+0puXrNhOJNu
+	LfT2SsLnGeU8caYg5IVqKKJSyhyGJxBBhVPzQP55mkoVToBVX5oFuz2kpYE7O39L2jkD9ksjDZA
+	16I8yYPoMtxf5jGiKqvbbpkP+1XBNgalsKhHz3KvDSEg==
+X-Received: from qtpd1.prod.google.com ([2002:ac8:6681:0:b0:538:3ce0:ecd2])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5a41:0:b0:560:70d0:99a5
+ with SMTP id d75a77b69052e-5608f42f253mr391557681cf.5.1798562467609; Tue, 29
+ Dec 2026 08:41:07 -0800 (PST)
+Date: Tue, 29 Dec 2026 11:36:38 -0500
 In-Reply-To: <20261229164035.659440-1-willemb@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -80,176 +80,66 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261229164035.659440-1-willemb@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229164035.659440-2-willemb@google.com>
-Subject: [PATCH net 1/3] packet: hold device reference in packet_sendmsg_spkt()
+Message-ID: <20261229164035.659440-3-willemb@google.com>
+Subject: [PATCH net 2/3] packet: validate TX header length against snapshotted hard_header_len
 From: Willem de Bruijn <willemb@google.com>
 To: netdev@vger.kernel.org
 Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>
+	Willem de Bruijn <willemb@google.com>, stable+noautosel@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-packet_sendmsg_spkt() looks up the device under RCU, drops RCU to sleep
-in sock_wmalloc() and memcpy_from_msg(), then retries the lookup by
-name.
+The af_packet TX paths lay out skbs using a snapshotted hard_header_len,
+but dev_validate_header() re-reads dev->hard_header_len. On concurrent
+updates (e.g., GRE key changes), this can leak uninitialized linear bytes
+in tpacket_fill_skb() or leave network_header past tail in packet_snd().
 
-If the name moves to another device across the retry, the skb headroom,
-tailroom, and network header layout match the old device rather than the
-one being transmitted to.
+With AX.25 and CAP_SYS_RAWIO zero-padding gone, compare directly against
+hard_header_len instead, paving the way to remove dev_validate_header().
 
-Hold a reference with dev_get_by_name() / dev_put() instead, and drop
-the retry loop. This brings it in line with packet_snd() and tpacket_snd().
+Found by Sashiko AI review; reproduced with GRE/netem/userfaultfd and
+tested with af_packet selftests.
 
-Half the line changes are just un-indenting the former if (!skb) block.
-
-Found during an LLM analysis and verified with a custom repro that stalls
-memcpy_from_msg() via userfaultfd, renames spkt0 from tun (hhlen=0) to veth
-(hhlen=14) and resumes.
-
-Fixes: 1a35ca80c1db ("packet: dont call sleeping functions while holding rcu_read_lock()")
+Fixes: 21b5953e7494 ("packet: use consistent hard_header_len in TX_RING send path")
+Fixes: 03390aa32e66 ("packet: use consistent hard_header_len in non-ring send paths")
+Cc: <stable+noautosel@kernel.org> # drops dev_validate_header(); older LTS trees still have AX.25
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 ---
- net/packet/af_packet.c | 78 +++++++++++++++++++-----------------------
- 1 file changed, 36 insertions(+), 42 deletions(-)
+ net/packet/af_packet.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 5aa539d04eaa..019e4d11db70 100644
+index 019e4d11db70..22e644798070 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -1994,11 +1994,13 @@ static int packet_sendmsg_spkt(struct socket *sock, struct msghdr *msg,
- {
- 	struct sock *sk = sock->sk;
- 	DECLARE_SOCKADDR(struct sockaddr_pkt *, saddr, msg->msg_name);
--	struct sk_buff *skb = NULL;
-+	struct sk_buff *skb;
- 	struct net_device *dev;
- 	struct sockcm_cookie sockc;
- 	__be16 proto = 0;
- 	int hard_header_len;
-+	unsigned int hhlen;
-+	size_t reserved;
- 	int extra_len = 0;
- 	int err;
+@@ -2074,7 +2074,7 @@ static int packet_sendmsg_spkt(struct socket *sock, struct msghdr *msg,
+ 	if (err)
+ 		goto out_free;
  
-@@ -2019,12 +2021,9 @@ static int packet_sendmsg_spkt(struct socket *sock, struct msghdr *msg,
- 	 */
- 
- 	saddr->spkt_device[sizeof(saddr->spkt_device) - 1] = 0;
--retry:
--	rcu_read_lock();
--	dev = dev_get_by_name_rcu(sock_net(sk), saddr->spkt_device);
--	err = -ENODEV;
-+	dev = dev_get_by_name(sock_net(sk), saddr->spkt_device);
- 	if (dev == NULL)
--		goto out_unlock;
-+		return -ENODEV;
- 
- 	err = -ENETDOWN;
- 	if (!(dev->flags & IFF_UP))
-@@ -2043,58 +2042,53 @@ static int packet_sendmsg_spkt(struct socket *sock, struct msghdr *msg,
- 		extra_len = 4; /* We're doing our own CRC */
- 	}
- 
--	/* Keep the allocation-time header length across retry. */
--	if (!skb)
--		hard_header_len = READ_ONCE(dev->hard_header_len);
-+	hard_header_len = READ_ONCE(dev->hard_header_len);
- 
- 	err = -EMSGSIZE;
- 	if (len > dev->mtu + hard_header_len + VLAN_HLEN + extra_len)
- 		goto out_unlock;
- 
--	if (!skb) {
--		size_t reserved = LL_RESERVED_SPACE_EX(dev, hard_header_len);
--		int tlen = dev->needed_tailroom;
--		unsigned int hhlen = dev->header_ops ? hard_header_len : 0;
--
--		rcu_read_unlock();
--		skb = sock_wmalloc(sk, len + reserved + tlen, 0, GFP_KERNEL);
--		if (skb == NULL)
--			return -ENOBUFS;
--		/* FIXME: Save some space for broken drivers that write a hard
--		 * header at transmission time by themselves. PPP is the notable
--		 * one here. This should really be fixed at the driver level.
--		 */
--		skb_reserve(skb, reserved);
--		skb_reset_network_header(skb);
--
--		/* Try to align data part correctly */
--		if (hhlen) {
--			skb->data -= hhlen;
--			skb->tail -= hhlen;
--			if (len < hhlen)
--				skb_reset_network_header(skb);
--		}
--		err = memcpy_from_msg(skb_put(skb, len), msg, len);
--		if (err)
--			goto out_free;
--		goto retry;
-+	reserved = LL_RESERVED_SPACE_EX(dev, hard_header_len);
-+	hhlen = dev->header_ops ? hard_header_len : 0;
-+
-+	err = -ENOBUFS;
-+	skb = sock_wmalloc(sk, len + reserved + dev->needed_tailroom, 0,
-+			   GFP_KERNEL);
-+	if (!skb)
-+		goto out_unlock;
-+	/* FIXME: Save some space for broken drivers that write a hard
-+	 * header at transmission time by themselves. PPP is the notable
-+	 * one here. This should really be fixed at the driver level.
-+	 */
-+	skb_reserve(skb, reserved);
-+	skb_reset_network_header(skb);
-+
-+	/* Try to align data part correctly */
-+	if (hhlen) {
-+		skb->data -= hhlen;
-+		skb->tail -= hhlen;
-+		if (len < hhlen)
-+			skb_reset_network_header(skb);
- 	}
-+	err = memcpy_from_msg(skb_put(skb, len), msg, len);
-+	if (err)
-+		goto out_free;
- 
- 	if (!dev_validate_header(dev, skb->data, len) || !skb->len) {
+-	if (!dev_validate_header(dev, skb->data, len) || !skb->len) {
++	if (len < hard_header_len || !skb->len) {
  		err = -EINVAL;
--		goto out_unlock;
-+		goto out_free;
+ 		goto out_free;
  	}
- 	if (len > (dev->mtu + hard_header_len + extra_len) &&
- 	    !packet_extra_vlan_len_allowed(dev, skb)) {
- 		err = -EMSGSIZE;
--		goto out_unlock;
-+		goto out_free;
- 	}
- 
- 	sockcm_init(&sockc, sk);
- 	if (msg->msg_controllen) {
- 		err = sock_cmsg_send(sk, msg, &sockc);
+@@ -2658,7 +2658,7 @@ static int tpacket_fill_skb(struct packet_sock *po, struct sk_buff *skb,
+ 		err = skb_store_bits(skb, 0, data, hdrlen);
  		if (unlikely(err))
--			goto out_unlock;
-+			goto out_free;
+ 			return err;
+-		if (!dev_validate_header(dev, skb->data, hdrlen))
++		if (hdrlen < hard_header_len)
+ 			return -EINVAL;
+ 
+ 		data += hdrlen;
+@@ -3132,8 +3132,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+ 	if (err)
+ 		goto out_free;
+ 
+-	if ((sock->type == SOCK_RAW &&
+-	     !dev_validate_header(dev, skb->data, len)) || !skb->len) {
++	if ((sock->type == SOCK_RAW && len < hard_header_len) || !skb->len) {
+ 		err = -EINVAL;
+ 		goto out_free;
  	}
- 
- 	skb->protocol = proto;
-@@ -2110,13 +2104,13 @@ static int packet_sendmsg_spkt(struct socket *sock, struct msghdr *msg,
- 	packet_parse_headers(skb, sock);
- 
- 	dev_queue_xmit(skb);
--	rcu_read_unlock();
-+	dev_put(dev);
- 	return len;
- 
--out_unlock:
--	rcu_read_unlock();
- out_free:
- 	kfree_skb(skb);
-+out_unlock:
-+	dev_put(dev);
- 	return err;
- }
- 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
