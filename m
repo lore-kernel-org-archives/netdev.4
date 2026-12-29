@@ -1,78 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798533567;
-	b=P5bzsyvFtkejt7y5Y2xwt3QqAokqKEPRh+tfSmiFU5HoxnZUY8L4Iaj3bhPajPFNSWGs
-	 uV8mT592kGWrxOrBwXM/hpXpPkaBu0+5P6/IfRgX+hkgE21rJIi/7KwomG8mvJbHQfqif
-	 tgYZAsEm8MLyYJ9JZ6qDYpDEZXR4rxqGqQ3iXjAAvnU6nWbvx6yLnnqtdMboRz71tQWrb
-	 5p/GlmyksJunMcrLT3juaMKYAOPATeLk2I3P0Vztg/eTH2E3SVLDaRQVKRIIG5dHsClHb
-	 8BoqjuLFQZ4njzkoOnOXu2Zcvrruw/mZENU7b4y2eCsBHeYV9vSEYO48pVlIH8Y0HlA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533567;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=86TldcRbGDoN4yTNIGlXSATgalWx1Sa8zz69y4TPCEk=;
-	b=cAlXT+/HqMHU8YzIEve2GdFjwdZPqbiaOd5yJ8cQUajQ9zqV/lgWjelZaPvyK+sXEKps
-	 4CBsm0s+JpWNj+HeAIQBzV1WM7o38ONDCSSmS70blctNJ3SfHLH3/29+c0J8NTM0qDjwX
-	 3bXEiDzAOvaBJ3FH/0uxMBt5v789HjiQwNtMeB2ZH6eK5hoevSMhnFhW4D2YLcOxJSoS0
-	 KrF2FsFY6uVGza5QbTI6w6lk0pKqo3ZS+twMIlTwgzD54KTAwirZE+KLUmRfIoYlmrAmf
-	 RIx6gSzFAaQkwn7KdROf7awrCKq7DxhD+RYwGmuQWfcBsNnZqlAlvvQTn5ZVCu73T7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXMgfnEk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B105606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 08:39:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXMgfnEk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798533567;
-	b=N70opeRGsbwaidldJNwqPjxsPOvOSNsrmYkcwKizhmsQU3fjkITWFhusDlLdid0DtrLY
-	 vpHg7lbvtC84Llen/8qbXneJ9Wu0pRhNHrl5y3C1hnsTicmMDSoI4P+7JS+4v5EBj2RRJ
-	 m0m/5II1175jwODYT4fyacEO8c/JWgyZQoMdVGJKeRmksRoAWwpRUuqUG2uKzZQ29zq09
-	 uWTVPNy0r7qGvN1wIyM2dh1h1z8ubnYWrLQSqZpSVxpECbz03TAHt4GQEfY1czZ1LXbO9
-	 zXCVvvEQLMtLk6i1uEcB/YPlk303YC+dA0khofRuY1u86/Li8ahTcvJVh06IKKWSxNw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798533567;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=86TldcRbGDoN4yTNIGlXSATgalWx1Sa8zz69y4TPCEk=;
-	b=uCCTS92Nvv+8v65tPDMuXZS636CwqaRCKb2iLWzCRhaBRib4OmTKQjoPLPp6AnSwcRUs
-	 FdtOC2Gjmtx/ljT5PE+B5+S/oozdQfvpnWyccEZ47qAenLtxwViCS2mva8VCiDFqNZHPV
-	 B9pp0QUjyTCFjNzvE0K3UkUMDZHOGyznBkXZyjsQXAJ0vgrR5YkADl4H1P1mM0uotqSEv
-	 88cnGYaUGvOfDQv+YBN+MYavTm8gG7SSPJ3LjDlpBdrdzfcpMVChm8Gq9AtjamuS9lbf+
-	 YRDhyxkDLk0P7t+itiU9/QZRujaMY8fvdxFxCDPWYy7Tx7NFDTokh+wd5XFP0ibB0/w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798533975;
+	b=h0mLNX+iBnUZWnUGA5DCXnI8auw9IHEi5irEtu3zPY/OuSfN99XqILb+us4nCgZAA1KX
+	 tkXii2avb0Q6+VVgryhKWgE0NGpd+uNjruO4rozaww8Vgo7UXmM5r0iE4rMqLTByk7aQv
+	 boQyALWMFLs4jjQRFng/T2JipD+jKeB5vg6b30dDhxaNx2KA3jljo9CYI78DtKU5eAVul
+	 6MuXWuBQgIXWyAljs+nkaWumMtOopPgRkat37+5qRVYVRTXcb1txSm5d9TsZiC8Mt3FpJ
+	 14YysauRMNipM37ow97Acd0gUV4yGhVnm2Pp7k909YNb5DKnKquRisnd+HITdyM6jlA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533975;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MDEgoPepVd9ih3nUNExmKfHnJwrNRTiwVopGVjGuam4=;
+	b=EhN6HA17f3d5cV+Mm31j7HI/4Sgk94O9A8AuFsRXBBV3TQsSZIwah2kRz9BDDG6wVUUb
+	 yOPypZmopD/oBI80Rfl/QRXsXDIi9fKQ7wZGJo2XOa1Pa2qRGA/iXz5lqA4CpVwcnaUDv
+	 /wn2cVQo4eeqPmAAqYCi3sqwGCHMWVkW90k8x2O//dr3LIw0IGug7jpN1f+XUZL/q96td
+	 Vu01XCc9ictl6GX4gt2ni+rM9HGJMqpcDhfMd3pG0YQOn936QSvhHOG/CZ8P1xrXpiALN
+	 pvG8xkDLltZImbCvv6AAsWBFD0ahS9LcONTos+uMFfWQ0PDNTN+SyNmaOK1DkjDrZ4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adKYqUTn;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8FF6F1F000D9;
-	Tue, 29 Dec 2026 08:39:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798533567;
-	bh=86TldcRbGDoN4yTNIGlXSATgalWx1Sa8zz69y4TPCEk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=GXMgfnEk50cNpLN8g0LCq4/sahQJqq3XrtDP96cprrpyzgCjqZf0wyGWNlBhk5vZ2
-	 eKxxZa2On49gbsz9vkFE7Z4BloE2AGBLxyCl9UG2uX0kykWsaUrbGyC5LOf4Oy3nrJ
-	 UHjV7pyITRmQ91p2FzinMmaBEcz+qlXJ7OI18wMK0juD9c2CQ3ytAIYJwCSDfDZosM
-	 AyeY7moBf+n2BndWMJ3sJXwSkwziNoXvPJXizevj0POgRZDe1yZV2QRP6TrxuPNaK7
-	 eEy54e3XFJ8vv58FVSSeiaREsO42jAzde3TvO8rOZ5WDyBQ5y+uMBxIZeb7jDttwjP
-	 VuNuWKUxi2qQw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E9CC5585C1;
-	Tue, 29 Dec 2026 08:39:25 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 16:39:25 +0800
-Subject: [PATCH net] net: eql: look up the slave in the netns of the master
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E99B606A330
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 08:46:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E99B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adKYqUTn
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-387486ad5abso11416354eec.0
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 00:46:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798533974; x=1799138774; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MDEgoPepVd9ih3nUNExmKfHnJwrNRTiwVopGVjGuam4=;
+        b=adKYqUTnvYoFx4AOGgHY3QOEwhuOpmUl/cUy0xV9Hs1QV/feAlaLJylttSQ/jZ8d8r
+         JPQdPk3UebWL6IjQQkjAhKMcMIumkI6P47FnkW5dcY+d45WQqa4+fNfENchfIzihxOKg
+         gXgXVwczDYLa6J0FRK3LOlzJckc9tDfcdG3vegigoJ6VakEvP5+IcctTNtGqok3Yt0/o
+         JGuj3efVm5LjT4GLD3rbQW/LFYeNt8lmn9QU9Efk30tYK3C0iWTu+5rUCOAEQBtQpgqj
+         c6Gn6kSORjkABPeu6doDKObXb2zwu3DS3QwtVdMjj8Cucjbx5gdcapDloun10X88Gbmt
+         fJYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798533974; x=1799138774;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MDEgoPepVd9ih3nUNExmKfHnJwrNRTiwVopGVjGuam4=;
+        b=Lfrgu5C3viO2+Gh3eSEY22w21bLss1TYu96wN1SmLtwWHrgn8G2xvn6r5Fxj7mdf3m
+         /msaX2eeYINECvjRCcF+O8J8XWjg4ezKKpw+Geasbb7+yQ2KUKRUoKVb/I4EBXYx/3am
+         TR0JycGcjmehQI0/PuLspQZ/ImQDNYrfo+1SHnN14kmEccEhC24csiG6gipIAXFMVhYR
+         ar6hZ0NECx75+1Y+nFsc3zxd70fHE1K1s1JburBFa33JMAtmkHVko9ndqqPb0Dfi8PFg
+         PBCt/1BZkdJIjEsGu78pf+rZACsYGwwBCIjnTnQ7jLDhPnsvYbZQp8bLVO0Mcw66QsWg
+         JYTg==
+X-Forwarded-Encrypted: i=1; AL+hErHfvUHHiPr9DVgkARma1lPOMLXxvT9awYZkRhQvs52BEof/f0lxJKA2iOCT5BfzeWB7pO1RNPM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmpL7HQY5zBz5gJCGyDTfLtFEnzbiuvrP7i00cDz4cuBtVQpfq
+	rVcUxYc3vSMvnj3QU8fJB4GTTUB9sJVMvU3SxQ3Nxnke2JYJYT5nckNn
+X-Gm-Gg: AZFdTZe6M2rpYH2fZ5AFqLQoFjRTkAhR//17SZZ8ZH343r3j+ix9wI7k1dRU9TbbYLu
+	vqXRoxzxqNLmYLkrUI9ecESDQf6KpHaF3yeLUZ0EMogw2Mq3rYK/ezZq8r4jpLv/n9N+zxrOpzu
+	HLXgF0ZSmCdL9xS4Ia6yL2qTDW8c7U9uwxIPE1P/fT6efmYJgj273dUwUBiNsE3AUWxiE407y1B
+	qBQecVvB5CDF00dLnt4nVeWTlq0xhq4AGn8KhN/+rL2SpmbGuuMge8fbHiUKNXsrFn2BEIa00/y
+	7VNQGU0LqAGg0whVNDfO5ZMf3FB12XLFPTPbkQQs+ZABvspqkB/pnacBMwCwr/KKqzIvVQtIITJ
+	U3HrpPTb32mMYGjC1Vef9FO2fRUTb+caymykd18PQYOxMIjr74lv8ponuNfHzObt16Fu8V8FdU7
+	9z0XR4H5yvTgUwuBxPy1x86/dGhttGBDVr+JEmYdNUHATMiEYGqFR2HmzLgNv4hSASUktBTbL+t
+	kFtQUB5R1LaA4cexRCn5OBSb7MaTwaS4cDZSY2ZTtP52Wk6/eddZrQeW3KXwX4SrvrWfX+sLqMS
+	d/a7tz8FwWctZYixNz7mFQC+ocp0xidN+1y02rHKzCVxW9a0cebNFa0=
+X-Received: by 2002:a05:7300:fe0b:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-38b27880f0dmr31991455eec.31.1798533974064;
+        Tue, 29 Dec 2026 00:46:14 -0800 (PST)
+Received: from yyh-VMware20-1.. ([45.32.131.238])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm73427816eec.3.2026.12.29.00.46.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 00:46:13 -0800 (PST)
+From: Yanghan Ye <yyh94306@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	Yanghan Ye <yyh94306@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH nf] netfilter: flowtable: trim packets to declared IP length
+Date: Tue, 29 Dec 2026 00:46:07 -0800
+Message-ID: <20261229084607.887461-1-yyh94306@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,103 +99,142 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-eql-slave-netns-v1-1-bffd2d1b47f5@gmail.com>
-X-B4-Tracking: v=1; b=H4sIALxxM2sC/12MwQrCMBBEf6Xs2QUbtVB/RTxs4sRGyqrZWoTSf
- zfRm8eZefMWMuQEo2OzUMacLN21hHbTUBhEr+B0KZnc1nWtcz3jObKNMoMVkxpH8V3cx152OFB
- 5PTJien+NJyoInX+lvfwNYaquinkxsM+iYajVv7XOtK4fqfgwG58AAAA=
-X-Change-ID: 20261229-eql-slave-netns-fab6f4f9a3e5
-To: Andrew Lunn <andrew+netdev@lunn.ch>, Paolo Abeni <pabeni@redhat.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>
-Cc: "Eric W. Biederman" <ebiederm@xmission.com>, netdev@vger.kernel.org, 
- Maoyi Xie <maoyixie.tju@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798533564; l=2729;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=7GYUCN5DzcKCtCOyoDkTEUyF5FT6MdoD5JE4DmaxYlk=;
- b=a05itoBXbi7K5tHwDO9iFHuXYqvczbs+VuuHII6ypRlKkqTehcCKiWSyeJYeTad+hcMf50Qs6
- YONQke51O3tDwsT5jD9lOP+/V4LBRa+f9gNxPH9BbbIeDIg80tJPZxt
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+The ordinary IPv4 and IPv6 receive paths (ip_rcv_core() and
+ip6_rcv_core()) validate the declared IP length against skb->len and
+strip trailing link-layer padding via pskb_trim_rcsum(). The software
+flowtable ingress hooks nf_flow_offload_ip_hook() and
+nf_flow_offload_ipv6_hook() bypass those receive paths and forward skbs
+without trimming.
 
-The eql ioctls look up the slave by name in init_net, even when eql is in
-another netns. A container that owns eql does not find its own devices.
-EQL_GETSLAVECFG needs no capability and shows which device names exist on
-the host. The other three need CAP_NET_ADMIN in the initial user namespace
-and act on the device of the host with that name.
+This was discovered at runtime when forwarding wired LAN traffic through
+an nftables flowtable to an ARPHRD_NONE TUN device used by EasyTier
+v2.7.2 on Linux 6.18.68. With the 14-byte Ethernet header removed from
+60-byte minimum Ethernet frames (excluding FCS), 40-byte IPv4 TCP ACKs
+without TCP options arrived with skb->len == 46 (an IPv4 total length of
+40 bytes plus 6 trailing zero bytes) and were delivered untrimmed to the
+TUN device once offloaded. Because EasyTier v2.7.2 rejects packets whose
+buffer length differs from the IPv4 total length, it dropped the padded
+ACKs in the affected transfers and stalled TCP downloads after ~50-110 KB.
+By code inspection, the same omission can also affect 44-byte IPv6/GRE
+packets over Ethernet when CONFIG_NF_CT_PROTO_GRE is enabled, and
+untrimmed trailing bytes can also be included in outer header lengths
+written by nf_flow_pppoe_push(), nf_flow_tunnel_ip_push(), and
+nf_flow_tunnel_ip6_push().
 
-Use the netns of the eql device.
+Validate the IPv4 total length or IPv6 payload length of the IP header
+selected for forwarding (accounting for encapsulation headers in
+ctx->offset) before pulling transport headers in nf_flow_tuple_ip() and
+nf_flow_tuple_ipv6(). Keep the full skb when the length field is zero on
+a TCP GSO skb, and fall back to the slow path for invalid lengths or
+other GSO length mismatches. Trim the skb with pskb_trim_rcsum() after
+the forwarding eligibility checks and before skb_ensure_writable() and
+flow_offload_refresh().
 
-Commit 680451326592 ("ieee802154: look up the wpan_phy dump ifindex in the
-caller's netns") fixed the same kind of lookup.
+Runtime-tested on hardware running Linux 6.18.68 with the equivalent fix
+and software/hardware flowtable offload enabled: packet captures on tun0
+showed 40-byte IPv4 TCP ACKs instead of 46-byte padded packets, and
+previously stalled EasyTier v2.7.2 TCP transfers completed cleanly.
 
-Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in QEMU on an unmodified kernel, with eql in another netns. The
-fix was tested with the same reproducer.
-
-Fixes: 881d966b48b0 ("[NET]: Make the device list and device lookups per namespace.")
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+Fixes: 97add9f0d66d ("netfilter: flow table support for IPv4")
+Fixes: 0995210753a2 ("netfilter: flow table support for IPv6")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 ---
-I used an LLM to help write the reproducer and this patch.
----
- drivers/net/eql.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Notes:
+- Rebased onto netfilter/nf main (commit 4fce10a18a46, where
+  net/netfilter/nf_flow_table_ip.c also matches netdev/net main
+  commit 38541e187605).
+- This rebased nf patch was compile-tested with W=1 KCFLAGS="-Werror"
+  under both CONFIG_IPV6=y/CONFIG_NF_CT_PROTO_GRE=y and
+  CONFIG_IPV6=n/CONFIG_NF_CT_PROTO_GRE=n; runtime hardware testing was
+  performed with the equivalent fix on Linux 6.18.68 (not directly on
+  an nf.git kernel).
 
-diff --git a/drivers/net/eql.c b/drivers/net/eql.c
-index 06083b9841ba..ab87ac1afd46 100644
---- a/drivers/net/eql.c
-+++ b/drivers/net/eql.c
-@@ -418,7 +418,7 @@ static int eql_enslave(struct net_device *master_dev, slaving_request_t __user *
- 	if (copy_from_user(&srq, srqp, sizeof (slaving_request_t)))
- 		return -EFAULT;
- 
--	slave_dev = __dev_get_by_name(&init_net, srq.slave_name);
-+	slave_dev = __dev_get_by_name(dev_net(master_dev), srq.slave_name);
- 	if (!slave_dev)
- 		return -ENODEV;
- 
-@@ -461,7 +461,7 @@ static int eql_emancipate(struct net_device *master_dev, slaving_request_t __use
- 	if (copy_from_user(&srq, srqp, sizeof (slaving_request_t)))
- 		return -EFAULT;
- 
--	slave_dev = __dev_get_by_name(&init_net, srq.slave_name);
-+	slave_dev = __dev_get_by_name(dev_net(master_dev), srq.slave_name);
- 	if (!slave_dev)
- 		return -ENODEV;
- 
-@@ -490,7 +490,7 @@ static int eql_g_slave_cfg(struct net_device *dev, slave_config_t __user *scp)
- 	if (copy_from_user(&sc, scp, sizeof (slave_config_t)))
- 		return -EFAULT;
- 
--	slave_dev = __dev_get_by_name(&init_net, sc.slave_name);
-+	slave_dev = __dev_get_by_name(dev_net(dev), sc.slave_name);
- 	if (!slave_dev)
- 		return -ENODEV;
- 
-@@ -523,7 +523,7 @@ static int eql_s_slave_cfg(struct net_device *dev, slave_config_t __user *scp)
- 	if (copy_from_user(&sc, scp, sizeof (slave_config_t)))
- 		return -EFAULT;
- 
--	slave_dev = __dev_get_by_name(&init_net, sc.slave_name);
-+	slave_dev = __dev_get_by_name(dev_net(dev), sc.slave_name);
- 	if (!slave_dev)
- 		return -ENODEV;
- 
+ net/netfilter/nf_flow_table_ip.c | 34 ++++++++++++++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
 
----
-base-commit: a786e9f71866ac875e994e166e555e1da57042c4
-change-id: 20261229-eql-slave-netns-fab6f4f9a3e5
-
-Best regards,
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index f120de02e..8ff2e8364 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -150,6 +150,7 @@ struct nf_flowtable_ctx {
+ 	__be16			ether_type;
+ 	u32			offset;
+ 	u32			hdrsize;
++	u32			pkt_len;
+ 	struct {
+ 		/* Tunnel IP header size */
+ 		u32 hdr_size;
+@@ -213,6 +214,27 @@ static void nf_flow_tuple_encap(struct nf_flowtable_ctx *ctx,
+ 	}
+ }
+ 
++static bool nf_flow_may_pull_l4(struct nf_flowtable_ctx *ctx,
++				struct sk_buff *skb, unsigned int base,
++				__be16 len, unsigned int needed)
++{
++	unsigned int end = base + ntohs(len);
++
++	if (unlikely(end != skb->len)) {
++		if (skb_is_gso(skb)) {
++			/* BIG TCP may leave the IP length field zero. */
++			if (len || !skb_is_gso_tcp(skb))
++				return false;
++			end = skb->len;
++		} else if (end < needed || end > skb->len) {
++			return false;
++		}
++	}
++
++	ctx->pkt_len = end;
++	return pskb_may_pull(skb, needed);
++}
++
+ static int nf_flow_tuple_ip(struct nf_flowtable_ctx *ctx, struct sk_buff *skb,
+ 			    struct flow_offload_tuple *tuple)
+ {
+@@ -253,7 +275,8 @@ static int nf_flow_tuple_ip(struct nf_flowtable_ctx *ctx, struct sk_buff *skb,
+ 	if (iph->ttl <= 1)
+ 		return -1;
+ 
+-	if (!pskb_may_pull(skb, thoff + ctx->hdrsize))
++	if (!nf_flow_may_pull_l4(ctx, skb, ctx->offset, iph->tot_len,
++				 thoff + ctx->hdrsize))
+ 		return -1;
+ 
+ 	switch (ipproto) {
+@@ -502,6 +525,9 @@ static int nf_flow_offload_forward(struct nf_flowtable_ctx *ctx,
+ 		return 0;
+ 	}
+ 
++	if (pskb_trim_rcsum(skb, ctx->pkt_len))
++		return -1;
++
+ 	if (skb_ensure_writable(skb, thoff + ctx->hdrsize))
+ 		return -1;
+ 
+@@ -1065,7 +1091,8 @@ static int nf_flow_tuple_ipv6(struct nf_flowtable_ctx *ctx, struct sk_buff *skb,
+ 	if (ip6h->hop_limit <= 1)
+ 		return -1;
+ 
+-	if (!pskb_may_pull(skb, thoff + ctx->hdrsize))
++	if (!nf_flow_may_pull_l4(ctx, skb, thoff, ip6h->payload_len,
++				 thoff + ctx->hdrsize))
+ 		return -1;
+ 
+ 	switch (nexthdr) {
+@@ -1127,6 +1154,9 @@ static int nf_flow_offload_ipv6_forward(struct nf_flowtable_ctx *ctx,
+ 		return 0;
+ 	}
+ 
++	if (pskb_trim_rcsum(skb, ctx->pkt_len))
++		return -1;
++
+ 	if (skb_ensure_writable(skb, thoff + ctx->hdrsize))
+ 		return -1;
+ 
 -- 
-Maoyi Xie <maoyixie.tju@gmail.com>
-
+2.43.0
 
