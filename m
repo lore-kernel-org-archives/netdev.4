@@ -1,87 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547096;
-	b=BXtWMDh4mPivqgeFiVot4Vo+TZsS4zpk57i2Cak+OSgERu5W2YIQ+YjRgV9etkpyu5o2
-	 gRYjxklKWMWoIIvibM51kTO+ht9QlNRjf+E4bJwUnKVJMbYtGm7eRz9LjTuKiwIyUG/oV
-	 ByCDCrXZg5OKh3oUDSthfvasO+SGHsbJYRMYOComdGTwSIpCJuP9wG+EjOfXTrCOCAOlw
-	 1QObErCRUE5qmG5Gii63ExzjvJ6/miR0ceEWZp7NDyfj+hrQIW4h9Hye+tFnqa3X9CG5x
-	 zvqBqrU6aBEKT3IIki3/ENPItCdpOGqwy7GehChqw2AG1ZbQd6vrcUoe3Y068G/c2hg==
+	t=1798547182;
+	b=cKBigKsUug+JZxxzwMdKBGyIHy/5PyMTfxzN/dL2dUz7sxRJFZIB3WS0qykgXRCG+UiU
+	 gWHrqvZCcnEs83qCMW0fv5Kqc7ye+LnT7967QOW0az4tAn/6jI8C2DSvhTRKoABqUNCg6
+	 xTKzYVrakWA2D1bk+/FiNPAFyzWdoDONWlRRnLwn2Kq0BuASSi9wO33xfEDFXmpM4S15Q
+	 HbdKsJV9GimasZoBOxL02cboPTtqrIqzsrOZLCmbw/4Ao4m09xPj2hn5+WQkeqyim9cMw
+	 0HoS3KdBs1fu/7sJWBskxMs/6X9EfIMczPM3O6yiPc9y8KIV9T/a5XDNwCBap/upy7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547096;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=oFNHAT/kd9xlHKGV0W+2W/CVN24FR9FAHUTW1phLHco=;
-	b=bUN1kUlG/ciTs5CIh3Cjknkheq0vaOT+dzy2Ov3uNGxGpPz46LWO3+WbcmDd9ZHHC3/D
-	 63Ykoe5DzW2RqrNmjDRIKRKyVuxmNW9yVRIRJV1g7xQpq+TePds3Rcw/9dONTMGkzeua/
-	 2OZPgKW+eaH3JopHdyQCu0QN4jVhBJ7Gh0NjngUnpUrAj62Ssl2yvA1a1+DBAyiQsCF9/
-	 lVZAE39O2jV4JYNwPn6qPf4cSrFmwKoxPOYalWnwNiD+tY4pZecl5G/P55lXHiAYXdB4Q
-	 dcWgIkRMyLFnMCyF/xKM+bcAM1H5KWN4UQUuTXGbrRgSTcMmxeceQJlR3S6peHB7i5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547182;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=LRGnG4xZSdwuQG1DET3OC+Na7nxW4k3v5fK3Wvtey8o=;
+	b=hVHE3Xwy9AYtQTh0OZEYzl0WNmjQuvhLrEnG/AcOMSdDMr6esGA9VMGCqwOAi4glEr7F
+	 H2O8+P8bTCh98m8CocdWxF78I41Fe9VuePAVJrDYVvmTys7ifyPtjngAJVGOo5QcyqVUx
+	 QzaGxoKDdMd/dhPMwobB2E5P9wWZki9JMl/GqIHUHg0A50V4PpWGuMqiQ8llhzNKc8WpH
+	 aJU3zMK9J+CupVbinic8/Mcyg7tApATK/FGRxJ8eJEoIqvao/kNIM3NBaVkCXkY6DKre9
+	 C6u6sDBNRPeUfdkkGHjlZjp036d4xnhjjjNKKfCuNp3t2b0XljuX87Dzz9xcPxdEmpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=DcNHXWVb;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTc4p6NC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775B5606A31F;
-	Tue, 29 Dec 2026 12:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 775B5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03276606A335;
+	Tue, 29 Dec 2026 12:26:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=DcNHXWVb
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BTCORNx83276125, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798547067; bh=oFNHAT/kd9xlHKGV0W+2W/CVN24FR9FAHUTW1phLHco=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=DcNHXWVbXAuV14sTnHJTRHwyNOxIBdy03DSu8cRBZJBE40IA+393xyfTnyDp+zCSc
-	 N6sFkq40iAJTepqq21c5ahW7tmadeplaMNY2LjGO7FZvGYe8bA9/8J9bXSZ7xMVIr5
-	 9lOqKwX+WpnyBsygyu+p5l937gGhSwPLowBShQId3YGInvF6V3dax4yyNlKXNRLvHx
-	 pO8hk4iueNzHRBuNGijiVozzztsusDM8YxMZ2mPKjuGaS/cnmEywPIZWE6BTboBlDC
-	 XT4GEOC17tOaPgIsQH/euPmoU1eyakpDMZNun1yfGu5sHUDfosY3NqNdbQjjC7E3+p
-	 f5F9SoAUztczA==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BTCORNx83276125
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 29 Dec 2026 20:24:27 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 20:24:27 +0800
-Received: from RTKEXHMBS03.realtek.com.tw (10.21.1.53) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 20:24:26 +0800
-Received: from RTKEXHMBS03.realtek.com.tw ([::1]) by
- RTKEXHMBS03.realtek.com.tw ([fe80::8451:22aa:4043:1ecd%9]) with mapi id
- 15.02.2562.058; Tue, 29 Dec 2026 20:24:26 +0800
-From: Hayes Wang <hayeswang@realtek.com>
-To: Linmao Li <lilinmao@kylinos.cn>, Vladimir Timofeenko
-	<vladimir@vtimofeenko.com>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, nic_swsd <nic_swsd@realtek.com>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: RE: [REGRESSION] r8152: RTL8156B never gets carrier after "r8152: Use
- BMSR to detect the link state"
-Thread-Topic: [REGRESSION] r8152: RTL8156B never gets carrier after "r8152:
- Use BMSR to detect the link state"
-Thread-Index: AQHdjzm11UK4GnHbM0WQDMOKjbY9S7dmRF8AgA26mOA=
-Date: Tue, 29 Dec 2026 12:24:26 +0000
-Message-ID: <1c40ab689d4142c1a47a7593ec9998e9@realtek.com>
-References: <7069e172-9bbb-4043-9474-fabb27681101@vtimofeenko.com>
- <24a45d2b-36fb-4a74-90b4-e73e558cc456@kylinos.cn>
-In-Reply-To: <24a45d2b-36fb-4a74-90b4-e73e558cc456@kylinos.cn>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTc4p6NC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53E601F000D9;
+	Tue, 29 Dec 2026 12:26:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798547181;
+	bh=LRGnG4xZSdwuQG1DET3OC+Na7nxW4k3v5fK3Wvtey8o=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JTc4p6NCi+p+REci6sM5iENq/3uRE6dRknL058hu3SyVKktMHjF2BzjwaS/OmEGGA
+	 Mz7np/QKuopC6svEekoGJd+HlLgW8Erry1i47KtiRCNiTYSksN8VeidPG9CimzRoJG
+	 FRW7UBFRdgLX8Nmn5D4zHXx463nfCpN/zv9n2YqaNhqauc9xs4XuCg/zJ0Yy5pKVXR
+	 I9w6NNtQessLK4+xf00UYV16MnzUJRZGFbYNkR3Z3o+UZR+DUzqV3QAbtgsh6zB55s
+	 JWo+AmAomP5fcROiLxPQxx8bwZhduatj5WYUzbmRLJCyT1EJAVYd02ZYMwQaqhXFhS
+	 eRyIsrjD5CoEg==
+Subject: Re: [PATCH net v2 1/4] net: pse-pd: pd692x0: check the firmware state
+ in get_pw_limit
+From: netdev-bot+sashiko@kernel.org
+To: github@szelinsky.de
+Cc: kory.maincent@bootlin.com, o.rempel@pengutronix.de, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 29 Dec 2026 12:26:20 +0000
+Message-ID: <179854718083.2435140.7088393810085366674@kernel.org>
+In-Reply-To: <20261226122442.3990221-2-github@szelinsky.de>
+References: <20261226122442.3990221-2-github@szelinsky.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,24 +64,245 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-TGlubWFvIExpIDxsaWxpbm1hb0BreWxpbm9zLmNuPg0KPiBTZW50OiBNb25kYXksIERlY2VtYmVy
-IDIxLCAyMDI2IDEwOjM5IEFNDQpbLi4uXQ0KPiBUaGFua3MgZm9yIHRoZSByZXBvcnQgYW5kIGZv
-ciB0ZXN0aW5nIHRoZSByZXZlcnQsIGFuZCBzb3JyeSBmb3IgdGhlIGJyZWFrYWdlLiBJDQo+IHdp
-bGwgc2VuZCBhIHJldmVydCBvZiA4NWI0YmM3OWRkZTcgdG8gbmV0IHdpdGggQ2M6IHN0YWJsZSwg
-c2luY2UgcmVzdG9yaW5nIHRoZQ0KPiBsaW5rIG1hdHRlcnMgbW9yZSB0aGFuIHRoZSBzcGVlZCBy
-ZXBvcnRpbmcgaXQgZml4ZWQuDQo+IA0KPiBUaGUgcGF0Y2ggb25seSB0dXJucyB0aGUgY2Fycmll
-ciBvbiB3aGVuIEJNU1JfTFNUQVRVUyBpcyBzZXQ7DQo+IFBMQV9QSFlTVEFUVVMganVzdCB0cmln
-Z2VycyBhIHJlY2hlY2suIElmIEJNU1Iga2VlcHMgcmVwb3J0aW5nIGxpbmsgZG93biBvbg0KPiB0
-aGlzIGRldmljZSwgdGhlIGNhcnJpZXIgbmV2ZXIgY29tZXMgdXAsIHdoaWNoIGZpdHMgd2hhdCB5
-b3Ugc2VlLiBZb3VyIGV0aHRvb2wNCj4gb3V0cHV0IGFsc28gc2hvd3MgIkF1dG8tbmVnb3RpYXRp
-b246IG9mZiIgYW5kDQo+ICJEdXBsZXg6IEhhbGYiIGV2ZW4gb24gdGhlIGdvb2Qga2VybmVsLCB3
-aGljaCBjb21lIGZyb20gQk1DUiwgc28gdGhlIFBIWQ0KPiByZWdpc3RlcnMgbWF5IG5vdCByZWZs
-ZWN0IHRoZSBsaW5rIGhlcmUuDQo+IA0KPiBUbyBjb25maXJtLCBjb3VsZCB5b3Ugc2VuZCB0aGUg
-b3V0cHV0IG9mICJtaWktdG9vbCAtdnYgcGh5LWxhbiIgd2l0aCB0aGUgY2FibGUNCj4gY29ubmVj
-dGVkIG9uIGJvdGggdGhlIGdvb2QgYW5kIGJhZCBrZXJuZWxzPyBJZiBpdCByZXBvcnRzICJObyBN
-SUkgdHJhbnNjZWl2ZXINCj4gcHJlc2VudCIsIHBsZWFzZSBpbmNsdWRlIHRoYXQgb3V0cHV0IHRv
-by4NCj4gDQo+IEhheWVzLCBpcyBCTVNSX0xTVEFUVVMgcmVsaWFibGUgb24gdGhlIFJUTDgxNTZC
-LCBhdCBsZWFzdCB3aXRob3V0IHRoZQ0KPiBydGw4MTU2Yi0yLmZ3IGZpcm13YXJlIHBhdGNoPw0K
-DQpJIGNhbid0IHJlcHJvZHVjZSB0aGUgaXNzdWUgd2l0aCBvciB3aXRob3V0IHJ0bDgxNTZiLTIu
-ZncuDQpJIHdpbGwgZG8gbW9yZSB0ZXN0IGFib3V0IHRoaXMuDQoNCkJlc3QgUmVnYXJkcywNCkhh
-eWVzDQoNCg==
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 (5) · Low: 0 (1)
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+New issues:
+- [Medium] At this commit, the pd692x0_fw_unavailable() check added to
+  pd692x0_pi_get_pw_limit() does not exclude a firmware update that…
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  pd692x0_fw_prepare() sets priv->fw_state = PD692X0_FW_PREPARE and then…
+- [Medium] This problem wasn't introduced by this patch, but
+  pd692x0_setup_pi_matrix() calls pd692x0_save_user_byte()…
+- [Medium] This problem wasn't introduced by this patch, but
+  pd692x0_fw_prepare() unconditionally clears priv->cancel_request.
+- [Medium] This problem wasn't introduced by this patch, but the err_out
+  path of pd692x0_fw_prepare() ignores the return value of…
+- [Medium] This problem wasn't introduced by this patch, but
+  pd692x0_recv_msg() ends with 'return pd692x0_reset(priv)' after all…
+- [Low] This problem wasn't introduced by this patch, but
+  microamps_show() in drivers/regulator/core.c passes the result of…
+
+--
+
+net: pse-pd: pd692x0: check the firmware state in get_pw_limit
+
+This commit adds a pd692x0_fw_unavailable() check to
+pd692x0_pi_get_pw_limit(), so that reading the PI regulator's current limit
+during a firmware update no longer sends a command to the controller. The
+commit message notes that the check still races with the start of an update,
+and that a separate commit fixes that.
+
+> diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
+> index 665c1aaea9815..f405511efd3a9 100644
+> --- a/drivers/net/pse-pd/pd692x0.c
+> +++ b/drivers/net/pse-pd/pd692x0.c
+> @@ -1355,6 +1355,10 @@ static int pd692x0_pi_get_pw_limit(struct pse_controller_dev *pcdev,
+>  	struct pd692x0_msg msg, buf = {0};
+>  	int ret;
+>  
+> +	ret = pd692x0_fw_unavailable(priv);
+> +	if (ret)
+> +		return ret;
+> +
+
+[Severity: Medium]
+Can a firmware update still start right after this check in
+pd692x0_pi_get_pw_limit() passes?
+
+pse_pi_get_current_limit() calls this op with pcdev->lock held, but at this
+commit pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c changes the state
+and sends the download command without that lock:
+
+CPU0
+pse_pi_get_current_limit()
+  mutex_lock(&pcdev->lock)
+  pd692x0_pi_get_pw_limit()
+    pd692x0_fw_unavailable()      sees PD692X0_FW_OK
+
+CPU1
+fw_upload_main()
+  pd692x0_fw_prepare()
+    priv->fw_state = PD692X0_FW_PREPARE;
+    pd692x0_sendrecv_msg()        sends PD692X0_MSG_DOWNLOAD_CMD
+
+CPU0
+    pd692x0_sendrecv_msg()        sends PD692X0_MSG_GET_PORT_PARAM
+
+The re-sends and the reset in pd692x0_recv_msg() do not recheck fw_state, so
+they can also reach the controller while it enters programming mode.
+
+The commit message mentions this race. It is resolved later in the series by
+"net: pse-pd: pd692x0: set the firmware state under the PSE lock", together
+with "net: pse-pd: hold the PSE lock when a PHY gets a PI".
+
+[Severity: Medium]
+This is a pre-existing issue, but can fw_state get stuck at
+PD692X0_FW_PREPARE when pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c
+fails early?
+
+Two error paths return directly instead of going through err_out, so
+last_fw_state is never restored:
+
+	priv->fw_state = PD692X0_FW_PREPARE;
+	...
+			ret = i2c_master_send(client, c, 1);
+			if (ret < 0)
+				return FW_UPLOAD_ERR_RW_ERROR;
+	...
+		ret = pd692x0_sendrecv_msg(priv, &msg, &buf);
+		if (ret < 0) {
+			...
+			return FW_UPLOAD_ERR_RW_ERROR;
+		}
+
+The first is a failed send of an "ENTR" byte, and the second is a failed
+PD692X0_MSG_DOWNLOAD_CMD exchange.
+
+fw_upload_main() skips ops->cleanup() when prepare fails. Every PI op gated
+by pd692x0_fw_unavailable(), now including pd692x0_pi_get_pw_limit(), would
+then return -EBUSY although no update is running.
+
+A previous PD692X0_FW_BROKEN state is lost as well, so a retry would send the
+download command instead of "ENTR".
+
+This is resolved later in the series by "net: pse-pd: pd692x0: restore the
+firmware state when prepare fails".
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should the err_out path of
+pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c look at the result of
+pd692x0_fw_reset()?
+
+err_out:
+	pd692x0_fw_reset(priv->client);
+	priv->fw_state = last_fw_state;
+	return ret;
+
+pd692x0_fw_reset() can fail through an I2C error, the 10 second timeout, a
+controller error or a status saying the firmware is not operational.
+
+In those cases fw_state can go back to PD692X0_FW_OK while the controller is
+still in programming mode. pd692x0_fw_unavailable() then lets normal protocol
+messages through, and the next upload uses the download command instead of
+"ENTR".
+
+[Severity: Medium]
+This is a pre-existing issue, but can pd692x0_fw_prepare() in
+drivers/net/pse-pd/pd692x0.c discard a cancel request that userspace saw
+succeed?
+
+pd692x0_fw_prepare() clears the flag unconditionally:
+
+	priv->cancel_request = false;
+	last_fw_state = priv->fw_state;
+
+cancel_store() in drivers/base/firmware_loader/sysfs_upload.c accepts a cancel
+whenever progress is not FW_UPLOAD_PROG_IDLE. That includes the window after
+fw_upload_start() has queued the work and before prepare runs:
+
+fw_upload_start()
+  queues the upload work
+
+cancel_store()
+  pd692x0_fw_cancel()
+    priv->cancel_request = true;
+
+fw_upload_main()
+  pd692x0_fw_prepare()
+    priv->cancel_request = false;
+
+The update would then go on to erase and program the controller flash. The
+flag is also written and read from these contexts with no common lock.
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but what happens in
+pd692x0_setup_pi_matrix() in drivers/net/pse-pd/pd692x0.c when the driver
+probes with fw_state set to PD692X0_FW_BROKEN or PD692X0_FW_NEED_UPDATE and
+cfg_saved is false?
+
+pd692x0_hw_conf_init() returns 0 without programming anything in those states:
+
+	if (priv->fw_state != PD692X0_FW_OK &&
+	    priv->fw_state != PD692X0_FW_COMPLETE)
+		return 0;
+
+pd692x0_setup_pi_matrix() then saves the user byte regardless:
+
+		ret = pd692x0_hw_conf_init(priv);
+		if (ret)
+			goto err_of_managers;
+
+		ret = pd692x0_save_user_byte(priv);
+		if (ret)
+			goto err_of_managers;
+
+If the controller accepts PD692X0_MSG_SET_USER_BYTE, is a configuration that
+was never written now marked as saved?
+
+If the controller does not answer, which seems possible with broken firmware,
+the error propagates through devm_pse_controller_register().
+pd692x0_i2c_probe() then returns before firmware_upload_register(), so the
+interface needed to recover the firmware is never registered.
+
+[Severity: Low]
+This is a pre-existing issue, but do the -EBUSY and -EOPNOTSUPP values
+returned here reach userspace as a successful sysfs read?
+
+pse_pi_get_current_limit() passes negative values through unchanged, and
+microamps_show() in drivers/regulator/core.c prints whatever it gets:
+
+	return sprintf(buf, "%d\n", _regulator_get_current_limit(rdev));
+
+Reading /sys/class/regulator/.../microamps while fw_state is not
+PD692X0_FW_OK would then return "-16" or "-95" as text. The ABI document
+describes this attribute as a current limit in microamps.
+
+The sibling microvolts_show() returns negative values as errors:
+
+	if (uV < 0)
+		return uV;
+
+Could microamps_show() do the same?
+
+>  	msg = pd692x0_msg_template_list[PD692X0_MSG_GET_PORT_PARAM];
+>  	msg.sub[2] = id;
+>  	ret = pd692x0_sendrecv_msg(priv, &msg, &buf);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can pd692x0_sendrecv_msg() in
+drivers/net/pse-pd/pd692x0.c return 0 here when the controller never answered
+the request?
+
+After all retries fail, pd692x0_recv_msg() ends with:
+
+	return pd692x0_reset(priv);
+
+A successful reset is therefore reported as a successful reply, with buf still
+zeroed. pd692x0_sendrecv_msg() then only compares the echo bytes:
+
+	if (msg->echo != buf->echo) {
+
+Each re-send takes a new echo value, and 0 is a valid one. If the third and
+last transmission carries echo 0, the comparison passes and the lost request
+is treated as answered.
+
+pd692x0_pi_get_pw_limit() would then pass data[0] = 0 to
+pd692x0_pi_get_pw_from_table(), which matches the class 8 entry and returns
+90000 mW.
+
+In the same situation pd692x0_pi_enable() and pd692x0_pi_disable() would
+record an admin state the controller never acknowledged.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226122442.3990221-1-github%40szelinsky.de
