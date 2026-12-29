@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543897;
-	b=2OeR2kcehhhN7DAttFAGHq9i0dTgYgwZk3kwuq7NdmPJ9+8KOouMagw9ebWL+anN9t81
-	 I4VJqiCv9Lx+dlJcgQpEC8ETsS2okumSXMQpN+0+MQK5NYEpjiDI2fhepf8SL9Arcv/ru
-	 vhbnuvazrpbLQ/91R7cYSModRWxLcKq3qWxq2R/Ab5ltlxVjn5u5tfD912MJyTlXMV8vG
-	 JZGr8DeQD3IeBzNmiP+omfL+N5t25WRXAsZ9E+rFALqkYuME1qrpGh1Vr9ZWdYpzvXPqy
-	 08Z/c7b3b35TGbgaONUsZf0rGbAbP7sHxvlHi/fb+nBasIuaycpO+msPIwxxvJXcm5Q==
+	t=1798543915;
+	b=0lCHv5qJPGbUNoCLjU0ET9+cm99cUzU/zq1kLVyTU11WjG2vu/kehTyGT6strcOg5Nb2
+	 ARpU/XWyXmw8cZwl7aNlN9EB8Qd6ZfV31Yqtn8k/BgKS3ICXzeZU2VZ6QKILrLZ0TxTDu
+	 oLX8Yti1q3wz9mcDkDQ9EKEZAVs5x476uP2hqdG7qo/O+9+IlHEjPrIYzVURjEOTBmFuz
+	 utw2eOOmS2wI7XHtgK0Tm033oGLXFYERB8btHvts7dzUKd86kUrlFafxgWmMCus9bKFx+
+	 ImSc/IKn9pP3sfGS4zijLI1Z1c6kMnecq7eqnvU+AGCvuS2YJZbgmgXqK48rfBBtLxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543897;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=FXB2+j+66sDhVgTcWaC801uR/kV2I5AopEs1Kh4/dAw=;
-	b=nQ/Zv/JTs4S1QJSHrcHJH1xM/UTXJXQFYE4pu3l55veRvny79oM8G9D5mjVrd6YlLeqM
-	 Fi0+cZ/HZInrWYY1Y02e7a3H0wtySFiTRYjAUHGj0SerJftCioT5xfcQ5zNMNkqTjYJ2y
-	 zo4CJIViS89Jc0e/dU6lKPRUF7hwyvRHpNZubhPA7BwR6KSZUzVk4yHbl6V7upoTpIk5z
-	 lsJJtnc73wqdqMRUzCn+c8qTWFCZj20nGuCvWnvllsQld9Id8q4ifaa3alYKCAOrwSuie
-	 ZTovy41e0K20h4XQO0MwicVYyiHZjS46eyWoocXpIjo+cyd8B8xF3rgwgynt7l1x08A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543915;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=UqMfNKl0bWen8qvnK58Vp7yKhEmGq2dTzX8u1hTZYTE=;
+	b=cSs+EqfCGl35OkbVppiCWza2CEZmsvOOP+L6haOmuqOYBx3gOuk4zOxhheVsiAdswonl
+	 5Qxy0tgFJaNPxxJxmxMdNxw6bhdZnLOlFD6v0aQR4xxfGNcc7csGJq/jHWi7w317Ol3zv
+	 AXDToXOkoSm0D8gSoUQaHml5PCJLuEpLdLYYVEwleB4nOjckNpwDC8OkVEO17v62Y1Yp9
+	 UXHf7nMZy0zrkrvuu+FXzyHxGBqE21SpJT30ImmFTK5+F8lMX1ohIcqw9dAeVyoWVMhAW
+	 CsfnO2T0/mKE9LgKfgZVLXezn6WHWgEmGD7kIPvtMZk3HZ4G7ZMpO+B66V6ORpDRkvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxnM023t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="CTGrA/Pj";
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 422E0606A335
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:31:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F8F606A683;
+	Tue, 29 Dec 2026 11:31:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1F8F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxnM023t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E87A1F000D9;
-	Tue, 29 Dec 2026 11:31:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798543896;
-	bh=FXB2+j+66sDhVgTcWaC801uR/kV2I5AopEs1Kh4/dAw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZxnM023tpE6BHcDY1mAUbqsJ1FX9o+C5UE71Dfsd2KYKdebfar2dHfeMJiii4nxAn
-	 nk4hEDt94WHwP0DOxFPbEyqYkbrengruB9hJM74qo0de/Uvxk8qABQoGiTTw8v9zW8
-	 /UEnUmKPWhqRL5AVjyiimg6MPbLvRJWmUh7J1rCnCyEAjKT5UYEOv1oGOskb9emCCF
-	 Z+Eg/JB0wpl+BInSSK+LmjN7ky5kCBw0LiQcfrrSU4Qs6qwcWL5t8AzQTsJUEFZ04q
-	 FH9yNOlNkClje9GbA7erjllucLfiscQ9Wes5GfBppMADxOYhfcwXvAfrUF4V7Ms6fr
-	 WdWsv41qDJWDA==
-Subject: Re: [PATCH net] i40e: map RDMA vector zero to its head register
-From: netdev-bot+sashiko@kernel.org
-To: shawnq1@163.com
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- jacob.e.keller@intel.com, aleksander.lobakin@intel.com,
- maciej.fijalkowski@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-Date: Tue, 29 Dec 2026 11:31:35 +0000
-Message-ID: <179854389557.2435140.12750843374456587669@kernel.org>
-In-Reply-To: <20261225110719.158631-1-shawnq1@163.com>
-References: <20261225110719.158631-1-shawnq1@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CTGrA/Pj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Uq
+	MfNKl0bWen8qvnK58Vp7yKhEmGq2dTzX8u1hTZYTE=; b=CTGrA/PjlVB7aaacI0
+	mxdZpAY21PTYs5XtcpoW/5+pP8S3Qg+qjIXGNlW8vHW/nAgeWleq07fmdk5FCxGZ
+	vYSULuxRSsG1RW90yhjQPHWD02hPFoifdr7KrmT/6ITbajZJgVC6OrHrwGy2Yel8
+	/Rfd22KVcGEzUR/BzFtxciSOQ=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgDXlh0LmjNrSgsdNw--.40747S2;
+	Tue, 29 Dec 2026 19:31:23 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net] net: qrtr: bound transmit flow state per node
+Date: Tue, 29 Dec 2026 11:31:20 +0000
+Message-Id: <20261229113122.3637381-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,349 +65,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgDXlh0LmjNrSgsdNw--.40747S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuF43Xw15ZF1xXF47KrW5Awb_yoW5CFy7pF
+	WUK3yYyr4DJrnxWay8t3W8Wryjqa18CrsxAFyxGw4FvFn7Z3ZIgFyDK3yqqFW3CrWxJ3yr
+	Xw10gr1jy3WUC37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjlksUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0A1RX2szmg3aUAAA3W
+
+Code review found that qrtr_tx_wait() creates and retains a flow object
+for each distinct destination node and port until node teardown. A local
+sender can therefore grow the per-node xarray by sending to distinct ports.
+
+Bound the number of tracked flows per node. Once the limit is reached, use
+the existing confirm_rx fallback so packets to new destinations still pass
+without allocating persistent state.
+
+A QEMU test using the existing qrtr-tun device confirmed the issue. An
+unprivileged sender (UID 1000) sent 10,000 one-byte datagrams to distinct
+ports. The baseline kmalloc-32 active count rose from 1,020 to 10,980; with
+this change it rose from 1,020 to 1,980. All sends completed, and a follow-up
+send through an existing flow succeeded. No QRTR-specific kernel selftest is
+present in this tree; the userspace reproducer was run on both kernels. The
+test required no test-only kernel changes or error injection.
+
+Reproduction material: https://gist.github.com/shaos26/9ce56059e65f261fa94da65a662a0030
+
+Fixes: 5fdeb0d372ab ("net: qrtr: Implement outgoing flow control")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+
+ net/qrtr/af_qrtr.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
+index 45cb8e8c36ca2..ce528c2e7b85a 100644
+--- a/net/qrtr/af_qrtr.c
++++ b/net/qrtr/af_qrtr.c
+@@ -121,6 +121,7 @@ static DEFINE_XARRAY_ALLOC(qrtr_ports);
+  * @nid: node id
+  * @qrtr_tx_flow: xarray of qrtr_tx_flow, keyed by node << 32 | port
+  * @qrtr_tx_lock: lock for qrtr_tx_flow inserts
++ * @qrtr_tx_flow_count: number of entries in qrtr_tx_flow
+  * @hello_sent: hello packet send successful
+  * @hello_rcvd: remote has sent a hello packet
+  * @rx_queue: receive queue
+@@ -135,6 +136,7 @@ struct qrtr_node {
+ 
+ 	struct xarray qrtr_tx_flow;
+ 	struct mutex qrtr_tx_lock; /* for qrtr_tx_flow */
++	unsigned int qrtr_tx_flow_count;
+ 
+ 	bool hello_sent;
+ 	bool hello_rcvd;
+@@ -158,6 +160,8 @@ struct qrtr_tx_flow {
+ 
+ #define QRTR_TX_FLOW_HIGH	10
+ #define QRTR_TX_FLOW_LOW	5
++/* Bound persistent state created for user-selected destination ports. */
++#define QRTR_TX_FLOW_MAX_ENTRIES	1024
+ 
+ static int qrtr_local_enqueue(struct qrtr_node *node, struct sk_buff *skb,
+ 			      int type, struct sockaddr_qrtr *from,
+@@ -277,6 +281,10 @@ static int qrtr_tx_wait(struct qrtr_node *node, int dest_node, int dest_port,
+ 
+ 	mutex_lock(&node->qrtr_tx_lock);
+ 	flow = xa_load(&node->qrtr_tx_flow, key);
++	if (!flow && node->qrtr_tx_flow_count >= QRTR_TX_FLOW_MAX_ENTRIES) {
++		mutex_unlock(&node->qrtr_tx_lock);
++		return 1;
++	}
+ 	if (!flow) {
+ 		flow = kzalloc_obj(*flow);
+ 		if (flow) {
+@@ -285,12 +293,14 @@ static int qrtr_tx_wait(struct qrtr_node *node, int dest_node, int dest_port,
+ 					    GFP_KERNEL))) {
+ 				kfree(flow);
+ 				flow = NULL;
++			} else {
++				node->qrtr_tx_flow_count++;
+ 			}
+ 		}
+ 	}
+ 	mutex_unlock(&node->qrtr_tx_lock);
+ 
+-	/* Set confirm_rx if we where unable to find and allocate a flow */
++	/* Set confirm_rx if flow allocation failed or the table is full. */
+ 	if (!flow)
+ 		return 1;
+ 
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (1) · Medium: 0 (6) · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix is incomplete: an RDMA-enabled VF can still overwrite
-  another VF's queue-list head through the same message, using ceq_idx…
-- [Low] The commit message describes a live cross-VF isolation bug, but
-  no in-tree configuration of this kernel can reach the modified code,…
-- [Low] The commit has no Signed-off-by line.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the virtchnl
-  message handlers, including the RDMA qvlist configure and release…
-- [Medium] This problem wasn't introduced by this patch, but
-  i40e_release_rdma_qvlist() unlinks CEQs in the order they were pushed…
-- [Medium] This problem wasn't introduced by this patch, but a second
-  VIRTCHNL_OP_CONFIG_RDMA_IRQ_MAP without an intervening RELEASE…
-- [Medium] This problem wasn't introduced by this patch, but
-  i40e_config_rdma_qvlist() validates and programs entries one at a time…
-- [Medium] This problem wasn't introduced by this patch, but
-  vf->qvlist_info is leaked when VFs are torn down.
-- [Medium] This problem wasn't introduced by this patch, but the RDMA map
-  handlers race with VF resets started from host ndo callbacks.
-- [Medium] This problem wasn't introduced by this patch, but the CEQ and
-  AEQ interrupt causes enabled by i40e_config_rdma_qvlist() are never…
-
---
-
-i40e: map RDMA vector zero to its head register
-
-This commit adds i40e_vc_vpint_lnklist_reg(), which selects VPINT_LNKLST0
-for vector 0 and VPINT_LNKLSTN for nonzero vectors. The RDMA qvlist configure
-and release paths now use it, so v_idx=0 no longer underflows into a register
-belonging to another VF.
-
-> A VF with RDMA client support can send VIRTCHNL_OP_CONFIG_RDMA_IRQ_MAP
-> with a valid CEQ and v_idx=0. The vector check accepts zero, but the RDMA
-> path computes the VPINT_LNKLSTN index with vector_id - 1. For VF 1 with four
-> MSI-X vectors, unsigned underflow maps vector 0 to register 0x25008, the last
-> LNKLSTN entry belonging to VF 0. A VF can therefore alter another VF's
-> queue-list head while configuring or releasing an RDMA interrupt map.
-
-[Severity: Low]
-Can any in-tree configuration of the current kernel reach this path?
-
-i40e_vc_rdma_qvmap_msg() in i40e_virtchnl_pf.c rejects both configure and
-release unless I40E_VF_STATE_RDMAENA is set:
-
-	if (!test_bit(I40E_VF_STATE_ACTIVE, &vf->vf_states) ||
-	    !test_bit(I40E_VF_STATE_RDMAENA, &vf->vf_states)) {
-		aq_ret = -EINVAL;
-		goto error_param;
-	}
-
-That bit is only set in i40e_vc_get_vf_resources_msg() when
-i40e_vf_client_capable() returns true, which needs the registered client to
-provide a vf_capable() callback.
-
-The only in-tree i40e client, in drivers/infiniband/hw/irdma/i40iw_if.c, does
-not provide one:
-
-	static const struct i40e_client_ops i40e_ops = {
-		.open = i40iw_open,
-		.close = i40iw_close,
-		.l2_param_change = i40iw_l2param_change
-	};
-
-The path was reachable in older kernels. The i40iw driver in v5.13 registered
-.vf_capable = i40iw_vf_capable, and no vf_capable callback exists under
-drivers/infiniband/hw/ in v5.14.
-
-Could the commit message say that the bug was reachable with the old i40iw
-client, and is latent or needs an out-of-tree client on current kernels?
-
-> Fixes: e3219ce6a775 ("i40e: Add support for client interface for IWARP driver")
-
-[Severity: Low]
-There is no Signed-off-by line in this commit message; Fixes: is the only
-trailer. Documentation/process/submitting-patches.rst requires a sign-off from
-the patch author. Could the patch be resent with one?
-
-> diff --git a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
-> index 74b6c0ed8480e..3072d7828036d 100644
-> --- a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
-> +++ b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
-> @@ -296,6 +296,17 @@ static inline bool i40e_vc_isvalid_vector_id(struct i40e_vf *vf, u32 vector_id)
->  	return vector_id < pf->hw.func_caps.num_msix_vectors_vf;
->  }
->  
-> +static u32 i40e_vc_vpint_lnklist_reg(struct i40e_vf *vf, u32 vector_id)
-> +{
-> +	struct i40e_pf *pf = vf->pf;
-> +	u32 msix_vf = pf->hw.func_caps.num_msix_vectors_vf;
-> +
-> +	if (!vector_id)
-> +		return I40E_VPINT_LNKLST0(vf->vf_id);
-> +
-> +	return I40E_VPINT_LNKLSTN((msix_vf - 1) * vf->vf_id + vector_id - 1);
-> +}
-
-[Severity: High]
-This is a pre-existing issue, not introduced by this patch, but can vf already
-be freed when it is dereferenced here?
-
-i40e_vc_process_vf_msg() takes a raw pointer into pf->vf[] with no lock or
-reference, and i40e_free_vfs() frees that array without flushing or cancelling
-the service task:
-
-CPU0 (service task)
-i40e_vc_process_vf_msg()
-    if (local_vf_id < 0 || local_vf_id >= pf->num_alloc_vfs)
-        return -EINVAL;
-    vf = &(pf->vf[local_vf_id]);
-    i40e_vc_rdma_qvmap_msg()
-        i40e_config_rdma_qvlist()
-            vf->qvlist_info = kzalloc(size, GFP_KERNEL);  <- may sleep
-
-CPU1 (sysfs SR-IOV disable)
-i40e_pci_sriov_configure()
-    i40e_free_vfs()
-        pf->num_alloc_vfs = 0;
-        kfree(pf->vf);
-        pf->vf = NULL;
-
-When CPU0 resumes, it uses vf->qvlist_info, and this helper reads vf->pf and
-vf->vf_id to compute an MMIO offset.
-
-i40e_free_vfs() and i40e_pci_sriov_configure() take __I40E_VFS_RELEASING,
-__I40E_VF_DISABLE and __I40E_VIRTCHNL_OP_PENDING, but the message path tests
-none of them.
-
-i40e_remove() in i40e_main.c also calls i40e_free_vfs() before
-cancel_work_sync(&pf->service_task). Should the service task be drained or
-excluded before pf->vf is freed?
-
-[ ... ]
-
-> @@ -503,13 +514,13 @@ static void i40e_release_rdma_qvlist(struct i40e_vf *vf)
->  			next_q_type = FIELD_GET(I40E_VPINT_CEQCTL_NEXTQ_TYPE_MASK,
->  						reg);
->  
-> -			reg_idx = ((msix_vf - 1) * vf->vf_id) + (v_idx - 1);
-> +			reg_idx = i40e_vc_vpint_lnklist_reg(vf, v_idx);
->  			reg = (next_q_index &
->  			       I40E_VPINT_LNKLSTN_FIRSTQ_INDX_MASK) |
->  			       (next_q_type <<
->  			       I40E_VPINT_LNKLSTN_FIRSTQ_TYPE_SHIFT);
->  
-> -			wr32(hw, I40E_VPINT_LNKLSTN(reg_idx), reg);
-> +			wr32(hw, reg_idx, reg);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but what happens here when two
-qvlist entries share the same v_idx?
-
-i40e_config_rdma_qvlist() pushes each CEQ at the head of the list, while
-i40e_release_rdma_qvlist() walks the entries in the same forward order. With
-entries A and B on one vector and an original queue Q:
-
-after configure:    head = B, B.next = A, A.next = Q
-release A:          head = Q
-release B:          head = A
-
-That leaves the released CEQ A at the head of the vector's list instead of Q.
-
-The comment in include/linux/net/intel/virtchnl.h says multiple CEQs are never
-attached to a single vector, but neither virtchnl_vc_validate_vf_msg() nor
-i40e_config_rdma_qvlist() enforces that. Should duplicates be rejected, or the
-entries released in reverse order?
-
-[Severity: Medium]
-This is a pre-existing issue, but where are the CEQ and AEQ interrupt causes
-disabled again?
-
-i40e_config_rdma_qvlist() sets I40E_VPINT_CEQCTL_CAUSE_ENA_MASK and
-I40E_VPINT_AEQCTL_CAUSE_ENA_MASK. The release path only rewrites the list head
-for entries with a valid ceq_idx. It leaves both cause-enable bits set and does
-not handle AEQ mappings.
-
-i40e_free_vf_res() also resets only the list heads, and i40e_register.h lists
-both control registers as reset by CORER rather than VFR:
-
-	#define I40E_VPINT_AEQCTL(_VF) (0x0002B800 + ((_VF) * 4)) /* _i=0...127 */ /* Reset: CORER */
-	#define I40E_VPINT_CEQCTL(_INTVF) (0x00026800 + ((_INTVF) * 4)) /* _i=0...511 */ /* Reset: CORER */
-
-Do both causes stay enabled and routed to the old vector after a successful
-release, and across VF resets?
-
->  		}
->  	}
->  	kfree(vf->qvlist_info);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but is vf->qvlist_info leaked when
-a VF configures an RDMA map and never sends VIRTCHNL_OP_RELEASE_RDMA_IRQ_MAP?
-
-The buffer is freed only here, on the next configure, and in the configure
-error path. When SR-IOV is disabled or the PF driver is removed,
-i40e_free_vfs() calls i40e_free_vf_res() and i40e_disable_vf_mappings() for
-each VF, and then does:
-
-	kfree(pf->vf);
-	pf->vf = NULL;
-
-Neither helper frees vf->qvlist_info, so this drops the last pointer to it.
-
-> @@ -571,12 +582,12 @@ i40e_config_rdma_qvlist(struct i40e_vf *vf,
->  
->  		vf->qvlist_info->qv_info[i] = *qv_info;
->  
-> -		reg_idx = ((msix_vf - 1) * vf->vf_id) + (v_idx - 1);
-> +		reg_idx = i40e_vc_vpint_lnklist_reg(vf, v_idx);
->  		/* We might be sharing the interrupt, so get the first queue
->  		 * index and type, push it down the list by adding the new
->  		 * queue on top. Also link it with the new queue in CEQCTL.
->  		 */
-> -		reg = rd32(hw, I40E_VPINT_LNKLSTN(reg_idx));
-> +		reg = rd32(hw, reg_idx);
-
-[Severity: Medium]
-This is a pre-existing issue, but can this read return the same CEQ that is
-about to be linked?
-
-i40e_vc_rdma_qvmap_msg() calls i40e_config_rdma_qvlist() without releasing or
-rejecting an existing map, and the old record is simply replaced:
-
-	kfree(vf->qvlist_info);
-	size = virtchnl_struct_size(vf->qvlist_info, qv_info,
-				    qvlist_info->num_vectors);
-	vf->qvlist_info = kzalloc(size, GFP_KERNEL);
-
-If a VF sends the same v_idx and ceq_idx twice with no release in between:
-
-first message:   head = CEQ0, CEQ0.next = Q
-second message:  head = CEQ0, CEQ0.next = CEQ0
-
-The CEQ then points at itself and the link to the original LAN queue list is
-lost. A later release writes CEQ0 back as the head.
-
-Vectors omitted from the new map also stay linked with no record left to
-release them. The same applies to all of the old vectors if the replacement
-kzalloc() fails.
-
-Should an existing map be released, or the request rejected, before the record
-is replaced?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but what serializes this
-read-modify-write of the list head against a VF reset started from a host ndo
-callback?
-
-i40e_vc_rdma_qvmap_msg() tests I40E_VF_STATE_ACTIVE once without a lock. The
-following can then run concurrently and write end-of-list to the same
-registers:
-
-i40e_ndo_set_vf_mac()
-    i40e_vc_reset_vf()
-        i40e_reset_vf()
-            i40e_cleanup_reset_vf()
-                i40e_free_vf_res()
-
-The ndo callbacks take __I40E_VIRTCHNL_OP_PENDING, but the message path never
-does. The delays in the reset path narrow the window without waiting for a
-running handler.
-
-If the final wr32() in i40e_config_rdma_qvlist() or i40e_release_rdma_qvlist()
-lands after i40e_free_vf_res(), does the freshly reset VF keep a stale CEQ or
-queue as its list head? With this patch, vector 0 targets the VF's own LNKLST0,
-so that register is now part of the race.
-
-[ ... ]
-
-> @@ -591,12 +602,12 @@ i40e_config_rdma_qvlist(struct i40e_vf *vf,
->  			(next_q_idx << I40E_VPINT_CEQCTL_NEXTQ_INDX_SHIFT));
->  			wr32(hw, I40E_VPINT_CEQCTL(reg_idx), reg);
-
-[Severity: High]
-Can a VF still overwrite another VF's queue-list head through this write, using
-ceq_idx instead of v_idx?
-
-i40e_config_rdma_qvlist() validates only v_idx. The VF-supplied u16 ceq_idx is
-compared only with I40E_QUEUE_INVALID_IDX and then used as a register index:
-
-	reg_idx = (msix_vf - 1) * vf->vf_id + qv_info->ceq_idx;
-
-With the configuration from the commit message, VF 1 with four MSI-X vectors:
-
-ceq_idx = 4093
-reg_idx = 3 * 1 + 4093 = 4096
-address = 0x26800 + 4096 * 4 = 0x2a800
-
-That address is I40E_VPINT_LNKLST0(0), the list head of VF 0. A ceq_idx of
-4095 reaches LNKLST0 of VF 2.
-
-Smaller out-of-range values reach the CEQCTL entries of higher-numbered VFs,
-and larger ones reach AEQCTL, QINT_RQCTL and QINT_TQCTL.
-
-i40e_release_rdma_qvlist() then reuses the stored ceq_idx for an equally
-unbounded rd32() of I40E_VPINT_CEQCTL(reg_idx), and programs the result into
-the VF's own list head.
-
-Since the patch aims to stop a VF from altering another VF's queue-list head
-through this message, should ceq_idx also be checked against the VF's own
-CEQCTL range before it is stored or used?
-
->  
-> -			reg_idx = ((msix_vf - 1) * vf->vf_id) + (v_idx - 1);
-> +			reg_idx = i40e_vc_vpint_lnklist_reg(vf, v_idx);
->  			reg = (qv_info->ceq_idx &
->  			       I40E_VPINT_LNKLSTN_FIRSTQ_INDX_MASK) |
->  			       (I40E_QUEUE_TYPE_PE_CEQ <<
->  			       I40E_VPINT_LNKLSTN_FIRSTQ_TYPE_SHIFT);
-> -			wr32(hw, I40E_VPINT_LNKLSTN(reg_idx), reg);
-> +			wr32(hw, reg_idx, reg);
-
-[Severity: Medium]
-This is a pre-existing issue, but what undoes this write if a later entry in
-the same message fails validation?
-
-i40e_config_rdma_qvlist() validates and programs entries one at a time. If
-entry 0 is valid and entry 1 has v_idx >= num_msix_vectors_vf, the function
-jumps to err_free after CEQCTL, the list head and possibly AEQCTL have been
-written for entry 0:
-
-	err_free:
-		kfree(vf->qvlist_info);
-		vf->qvlist_info = NULL;
-
-The VF receives an error, but entry 0's CEQ stays linked and enabled. A later
-release cannot remove it, because i40e_release_rdma_qvlist() returns early:
-
-	if (!vf->qvlist_info)
-		return;
-
-Could all entries be validated before any register is written?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225110719.158631-1-shawnq1%40163.com
