@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567561;
-	b=stRQKN1WpYJ4q1sXuMf7om6Kh8ownq9bAwyh15oT+7hYPWkZxAbh0pVI7uPJUjZWqDcU
-	 5wYtaVZN+gERiwzvgTnQnAj6SLhWk4uGc8BrZ8JGCjV8VN6lSIchVWHBKacIqFJSwGICi
-	 swo6Yj0NjjSFdcEpkq71MMQY/+Zh9ajV42ew3bBhRJTI4IveRAt7KP/NjAvzXGvkb+ZxA
-	 aIjgFl1QlXXWyboY3aEKuRQCou8S2V6JDOmUCx4izWx8vfXz0+0njZr/alu9Bc2FTONXt
-	 eilScN+B8n6Hi84SWye2EeVCGBZu7TK1MWvfhzFACaDkJjL0orOidBu33+wLzu3YKQg==
+	t=1798567566;
+	b=CCTP9GtznhyGCBOuUReif4n1OpqEQzeURpHGGhJ84QunTmTCFsf/qQvb3ANzIkN2cfKQ
+	 8Kz4xGCws50mlMNOAwYHmqouPHm5lli+vnEyAGWMPTyy4zF7NnB/As5gdg95gtRbI4Wdz
+	 PcM8hc0fjBLhCIW95Qx9K0tKIW3w2khgVc/Hu0nxww3IlzuLisJaZHgY6YhVC6RYUeGtC
+	 tGeDSKblv5KbL85oHYMdxZynAmuTpb6YyTFRrFwOU3m3UciOj6QSHKBVnhpWD1dbo0y/q
+	 gp5VEHDik/IqMRdaORiOikNAvzYnKwyljfjcy6ARVx3kb51dMeBjSrHo7NFspFdMmgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567566;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0dC7cqNq/HceO2UQH1oIb3+D+pg+3su7Lyclkgk00Vc=;
-	b=XeEBKygaQBYVYPqBORCQdih30R3VT6Hp5Xd3MNYirUtS1Ts+uuqO4PnBmAjdoEnKpTAm
-	 Oglei68KFuV1eYx2CRtF+k3pQe57kxQNl7eh6R4WaVzh+T5Cj5Y03qTfmDBCHKylAFazv
-	 jn8Xti3mTibZm/2fPggeDyot5squkf+lhqu8RxDUWfXf7RuGy0D7JBD59RAJwmp3F16tu
-	 0DMjYCJrez+ZuUzwRG2v3Nim25UlC5fPmwzl6dOzWZ07Fr82gJ4B6R0tfN8BZzI/sp9/K
-	 UbuitKJzixcvw2y9ZF1/49xhTOVac4SRwH0rMxRIiVfjw4ESOZ7PknPsMVR9c7HjMOA==
+	bh=FwEK4buTYAIVmxGKcXwJd2UViaOeLuhEYQhc3zMmIgI=;
+	b=utv87e2ig60wnpPqv+QRHdVD/WYfhSu2PZgQtVS3XwTMIxXJQJLk1SVhCPrLGsySWiOC
+	 WPr8e0an/doSilHuSNIb1wb7y2/3LA6+b44cJosFohnegz1rcMwPAYhvgSvjBB+dQeXMF
+	 T0JjRG1x22ckNnTDkh33CB06Rq9nQVSrTJ4PxKfZt4/dRlphQ3fjVeq9HuQA1PjTE5gBG
+	 eHZbIHO4mGFI4YkMb46HXL/6r6Y2HYPMefm4Zn7ztxVz1wLabaDGVsVlikwnwfgLc6nI6
+	 cF2XIfPdjmj2mDYSlGYcwzvSRhkdKBe1uvlBv+C1cBilaEczuuSqC3kodFI+GQWrBmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MLcpOj/q";
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fHoIOgtD;
 	arc=none smtp.remote-ip=209.85.128.43
 Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FA6606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 18:06:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1FA6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D596F606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 18:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D596F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MLcpOj/q
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so60154525e9.1
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 10:06:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fHoIOgtD
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so44004435e9.3
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 10:06:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798567559; x=1799172359; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798567564; x=1799172364; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=0dC7cqNq/HceO2UQH1oIb3+D+pg+3su7Lyclkgk00Vc=;
-        b=MLcpOj/q0KEelRqltXqxQ+xZa9EpLOzvZXK85jrmQo2LYpS70ICf5Rsj518Wj3+e3v
-         cHfbN989xsJckz6L7LWs+NKE6hS9B8mjkI7jt/6bWbxHae1eBJp5RFvnVgnp2WFZBVhu
-         EmF87z6KHjAYuqptrKdHvgqgHW5EoW9dMdW+gNIfcnDVpIEuqaTh8mIfhpCN+Hkn4gG7
-         ypXlaWKx/3VR623nkm3+gv0rWCqIT3K3fW3n8wFl6JrTWpft23bqe6e0WXYWGuvnifBu
-         6wJAW9WZkYudClKsCPiCayqkv7MNLgr+50LCiIghbMJuf1RrEh/zvVLdrAAxkT07ZuAW
-         hrjQ==
+        bh=FwEK4buTYAIVmxGKcXwJd2UViaOeLuhEYQhc3zMmIgI=;
+        b=fHoIOgtDk0nana0ttTG7182L8TpowKpPGP4e7aWMZ9bVobUtYMWFJ4MB+765xflhis
+         Gab4+tYRoyeyMPi0KUonknz/aP/cu6DH6MlooYjYg5Tft2SThyXhtF/F5WXT8DXKCu4v
+         DW3i7fPS3osAmSJdIt2Jg+xDHKK6FFa0WVCNn24P8neifUHQ8jEmJMPhjSnH/p1ijvTm
+         Tl1UGEaWVhuI0yCqfsecpGYHdtZ+McN+0Fkj9Qt+g24J0xKDThMbGve6OCq9E2yPhcWo
+         AIOvU/jqBqgTPbxfJRS1+zVGYUpLCIqJ2iozYdYFd4l08us6vibJpHr7oGY/hQK/yjRt
+         TXxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798567559; x=1799172359;
+        d=1e100.net; s=20260707; t=1798567564; x=1799172364;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0dC7cqNq/HceO2UQH1oIb3+D+pg+3su7Lyclkgk00Vc=;
-        b=g4sfkuenTeiaFhi5m94VYN4/GnFCaImrUaiP6Ka5zdPSRqKoSaq1wx1/vtMAEIBY6m
-         CM2r9c5PXdaHFPnh/oeGojqpOId/2sStabFsCol+JEc+SjU9c84er4kiGAZhGc0cLN9I
-         Sr9JDuoM7DRYfoAkHTkb0CaTODULxK1Rwl8MRAmwOiPjAHlM8p9xRfZ3amxulhqnd3Ff
-         jr5aIsk/1k6JkkyCoVjm1sBMJ5WC9BUQ122WRbZJnNMwmEJXX7gLgCTHcBH9fApgPs5r
-         UebDI6oEGfqy9w5xgo8leO1LjGcGuKbM0TLV4TDd3fQYbC63Q1yf2G62QqZEe9qpcQfF
-         cQKg==
-X-Forwarded-Encrypted: i=1; AL+hErHYC6bGhxHtCLKv7kiHrIrP6ETSecWBtA94F4r6b3IhVSet93USr8vw7Oyi1t0yztudBjeAqBw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0OjXH5RMzpLfIk09DSYTzqU16qv+bU0zH3C6VZgD3A4QUHqIx
-	RycrfjGH47BEjj0C2YRsVGpZvXkIPiRlGyZpDPKooQaijZ+/pHRqIgPn
-X-Gm-Gg: AZFdTZcIzXkCepHXQHz6DORRlSeq3L61im1p0ykiQ8E7Jc6NPTVMfjWaf2Lc0pVO+Lb
-	10C5kEBUMB33XQz9X3qnCBepaJK78cUMgHQwq8VhUeHOJbvKTDU5Pve7W8QQpe01sevPGSxz9eB
-	+ZNMpBPsz/ZqI6iWd0FpM99sVAaxPHTzW0WxONry1OxkZF3OcbC7Q/87/32tXHRtO7L2LlNrgCi
-	X158icuZLqYZYg0aX8yA0McHDiPlMvl5szqhdmmZjHF3/yfxRWdqxs9vX/+jprV/DdCGv2iS4Wq
-	wakOLD1onuWULxfkXJh0ZPdpHUVhjivqxvjDCLX739Tu8MagfqWQqg07Z68gD89gQ/n9ZxfEJpN
-	D1kWjQWRAJQo9A9gmm3gCt92/x5oxjjFAQan14ulYgPnonUfr8GE/wRDIbQVFemYcbvCc/AINC1
-	FWDgybJhediuSh7sWe/X1hnw4k9uBu1zxOu7QhH2WFYDwwrRvlEuDHyXbEo2t5+mIg1u3VmQJl0
-	fpGMAPK3CPPSE9H8TqXWewu1+7NtJQaUk8TDivb2HbFyEYeESauIqFxj5mL7k8o7lUVoRUQoyqA
-	DG622bzjfcLkxnwQX1qyvoDmv8cXbCJXwcPTyiCLx9aEGWz+
-X-Received: by 2002:a05:600c:34d6:b0:4bd:cc46:866b with SMTP id 5b1f17b1804b1-4bdcf896c32mr376079745e9.12.1798567558874;
-        Tue, 29 Dec 2026 10:05:58 -0800 (PST)
+        bh=FwEK4buTYAIVmxGKcXwJd2UViaOeLuhEYQhc3zMmIgI=;
+        b=1QRn/6UuSNKuRPz5YnQ6+z0VgIj88yIlPC/hXI1EGkM6GT+y50Ilvy6ykxKipF6/PH
+         NkA/C5BPi4NRDK1qpHCrXgC7Mxk1/3mYQqzmCuYbFRaaLzQjy8zmQYwz1LVe45pr6Sbi
+         O+o5I3uENR8cpawbeQ5KUbM+09mnqg6ugJvrvTBjifhM9DOR+km9E3kVhLr5myTlT6yD
+         tGwlIGFfLES5jYd3v98lvS+6ScJCHfu3CXllE3+azU/HJJBKQsszkvTre+DtqIl6NqL+
+         im3MzrQok+m9BEg3xzO689s4iCFf6/hgIOnsYwSuKdVADSvqoKWY7hTPOPYEMZK82/sl
+         mqDA==
+X-Forwarded-Encrypted: i=1; AL+hErHLX5hh91GWRAtYRzS27uxB+i5OQ1vaIo3KYBu1sqArMqM4g5q1jSlTRAAXhAULVAcGjEgSYHw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwnZjIaJOHN/mU3XQxfbOeQutBTUZsUbPDDbsAKNOFswJkprIr
+	KVXM/SazEHq+6l03OXzr3qGuA/IT8Omeih8UvzT+kPU5OnP6rECmrCPV
+X-Gm-Gg: AZFdTZec19TjlVwxsuT+xmZ0NT+h/7xCPk8x3kC4s2ocARiBQznmmwGx7TH6l2wWsFf
+	BIEEwl9rK1XC2os8ZYNiG9SrTExduyG1+tszzFeKRziRaiiO4eIOVS7dpUGUZxHgsQa0rb5XdxL
+	CfFuf+95/lhe8zdKIu9+egr3d0nRlfmUk36JA3j8fvwepGyvAuQd/6i7tMY2i4EIe0YT3U0NGqX
+	xkGusyURrxLaO4Ivbg47UrQPDO4CEN/7GrxjLYQQ7tt+mSVGXX2ZCWRn8pN31L7TSOXd/+fHK9m
+	vYxNIQ1YNbWRdj+hjzhe25LyQEaDepZmsn/P8dk2Dcp1n0TIQRh53YlHkMTHq1BCf1Ai8ptColP
+	J+met5AR3+VfFI3momb8CAfrggmukkjjBqoKWTFdqXeIQRRsTz5QztLYlijwIaIoiGwmmENv15W
+	i2SbP+HmpmM8qL/2pMp8LadacXzEV1Rrl78Rdsj75tDYtGKFFs7dZH5YOZDevBFG3HUmNE/5V6U
+	7Ww1ImFqAxeAggBWRNKs4qLB44hqeqYKCwi5kW9lgkuW72nKzVEE0ekJaWuwbOXm91cOVh/tNx7
+	CfKAl7WpW269TymdqqHMfItR/rgw04vQNZRcAchW5GdqRCV4
+X-Received: by 2002:a05:600c:468a:b0:4bd:c197:b827 with SMTP id 5b1f17b1804b1-4bdcf8b7635mr399718275e9.25.1798567564135;
+        Tue, 29 Dec 2026 10:06:04 -0800 (PST)
 Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm815619485e9.4.2026.12.29.10.05.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm815619485e9.4.2026.12.29.10.06.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 10:05:58 -0800 (PST)
+        Tue, 29 Dec 2026 10:06:03 -0800 (PST)
 From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
@@ -94,9 +94,9 @@ Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
 	intel-wired-lan@lists.osuosl.org,
 	netdev@vger.kernel.org,
 	Ashish Shah <ashish.n.shah@intel.com>
-Subject: [PATCH iwl-net 1/2] i40e: only enable and disable queues owned by the VF
-Date: Tue, 29 Dec 2026 20:58:25 +0300
-Message-ID: <20261229180318.585680-4-omermetekaya0@gmail.com>
+Subject: [PATCH iwl-net 2/2] i40e: check the number of queue pairs a VF configures
+Date: Tue, 29 Dec 2026 20:58:26 +0300
+Message-ID: <20261229180318.585680-5-omermetekaya0@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229180318.585680-2-omermetekaya0@gmail.com>
 References: <20261229180318.585680-2-omermetekaya0@gmail.com>
@@ -112,80 +112,39 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The queue bitmaps in VIRTCHNL_OP_ENABLE_QUEUES and
-VIRTCHNL_OP_DISABLE_QUEUES may have any of the first I40E_MAX_VF_QUEUES
-(16) bits set, but a VF gets 4 queues by default. The queue number is
-added to vsi->base_queue without a limit, so a VF can start or stop
-queues that belong to other VSIs, for example to its neighbour VFs.
+i40e_vc_config_queues_msg() accepts up to I40E_MAX_VF_QUEUES entries and
+checks that each queue ID is valid, but not that IDs are unique. A VF can
+repeat an ID to get vsi->num_queue_pairs set to a value above its
+allocation. i40e_vsi_stop_rings() uses that number for the Rx queues, so
+the next reset of the VF also stops queues of other VSIs.
 
-Limit the walk to the queues allocated to the VSI. With ADq enabled the
-other channel VSIs were only covered because of this overrun, so stop
-their rings explicitly, like i40e_vc_enable_queues_msg() starts them.
+Reject requests with more queue pairs than the VSI owns.
 
-Found by Sashiko during a source review. Compile tested only.
+Found by Sashiko. Compile tested only.
 
-Fixes: d0fda04d7e31 ("i40e/i40evf: take into account queue map from vf when handling queues")
+Fixes: 5f5e33b69709 ("i40e: set num_queue_pairs to num configured by VF")
 Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
 ---
-How to test: two VFs, send DISABLE_QUEUES with bitmap 0xffff from one, traffic of the other must not stop.
+How to test: send CONFIG_VSI_QUEUES with 16 duplicate IDs from a VF, expect an error; reset it and watch the neighbour VF.
 
- drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
-index f0c896df3152..dc71f11f795a 100644
+index dc71f11f795a..81316b04977d 100644
 --- a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
 +++ b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
-@@ -2549,11 +2549,12 @@ static int i40e_vc_config_irq_map_msg(struct i40e_vf *vf, u8 *msg)
- static int i40e_ctrl_vf_tx_rings(struct i40e_vsi *vsi, unsigned long q_map,
- 				 bool enable)
- {
-+	u16 num_q = min(vsi->alloc_queue_pairs, I40E_MAX_VF_QUEUES);
- 	struct i40e_pf *pf = vsi->back;
- 	int ret = 0;
- 	u16 q_id;
- 
--	for_each_set_bit(q_id, &q_map, I40E_MAX_VF_QUEUES) {
-+	for_each_set_bit(q_id, &q_map, num_q) {
- 		ret = i40e_control_wait_tx_q(vsi->seid, pf,
- 					     vsi->base_queue + q_id,
- 					     false /*is xdp*/, enable);
-@@ -2572,11 +2573,12 @@ static int i40e_ctrl_vf_tx_rings(struct i40e_vsi *vsi, unsigned long q_map,
- static int i40e_ctrl_vf_rx_rings(struct i40e_vsi *vsi, unsigned long q_map,
- 				 bool enable)
- {
-+	u16 num_q = min(vsi->alloc_queue_pairs, I40E_MAX_VF_QUEUES);
- 	struct i40e_pf *pf = vsi->back;
- 	int ret = 0;
- 	u16 q_id;
- 
--	for_each_set_bit(q_id, &q_map, I40E_MAX_VF_QUEUES) {
-+	for_each_set_bit(q_id, &q_map, num_q) {
- 		ret = i40e_control_wait_rx_q(pf, vsi->base_queue + q_id,
- 					     enable);
- 		if (ret)
-@@ -2680,6 +2682,7 @@ static int i40e_vc_disable_queues_msg(struct i40e_vf *vf, u8 *msg)
- 	    (struct virtchnl_queue_select *)msg;
- 	struct i40e_pf *pf = vf->pf;
- 	int aq_ret = 0;
-+	int i;
- 
- 	if (!i40e_sync_vf_state(vf, I40E_VF_STATE_ACTIVE)) {
- 		aq_ret = -EINVAL;
-@@ -2707,6 +2710,13 @@ static int i40e_vc_disable_queues_msg(struct i40e_vf *vf, u8 *msg)
- 		aq_ret = -EIO;
- 		goto error_param;
+@@ -2372,6 +2372,10 @@ static int i40e_vc_config_queues_msg(struct i40e_vf *vf, u8 *msg)
+ 			aq_ret = -EINVAL;
+ 			goto error_param;
+ 		}
++	} else if (qci->num_queue_pairs >
++		   pf->vsi[vf->lan_vsi_idx]->alloc_queue_pairs) {
++		aq_ret = -EINVAL;
++		goto error_param;
  	}
-+
-+	if (vf->adq_enabled) {
-+		/* zero belongs to LAN VSI */
-+		for (i = 1; i < vf->num_tc; i++)
-+			i40e_vsi_stop_rings(pf->vsi[vf->ch[i].vsi_idx]);
-+	}
-+
- error_param:
- 	/* send the response to the VF */
- 	return i40e_vc_send_resp_to_vf(vf, VIRTCHNL_OP_DISABLE_QUEUES,
+ 
+ 	vsi_id = qci->vsi_id;
 -- 
 2.43.0
 
