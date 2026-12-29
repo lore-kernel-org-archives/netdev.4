@@ -1,99 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573156;
-	b=yf9OEhp7RxuAS6TVDBItYb/uWWiJBCAbPymJ/glbR5QR8AlAFZbGwJFukXZUf8L+dCA6
-	 jz5lVL68OBnEVvTdCpxku4lrJyFE3JhIB6iYt/5aWOb27JDDOp3AF6NWOp59VntHC9UZd
-	 oO1Izo47FLwC7X24xbVRRp130wqO6wqRxvgsz0pCLCdQtgO8umS4rsrcwyFsLCWMQ/GYK
-	 Smtv3S1TJbX/W7U6L2W/EuQqN5k0aNurFRVHf//h334STn5r79RFX7WwFRxjAKTHPVNOd
-	 mhZCy/sZYdDkEuE1FopVQs7rmULBYYdIhOx0qR5a2NwFNX/GMRDi0ZN9TZ29SwEU2vA==
+	t=1798573223;
+	b=efmTgoje+/YrfEaMY1ODkUWY2fJFSDqxEv3NEgL5005cMqcslU7N9JpSo8bqMv7A4+1S
+	 p2Pl9R5FPiGVonX8EvFSzl0BrsFeCMcleVv7O1RI19KOb+r1+iJSfjF0cgeNIn5LG2Z8z
+	 UQYEoNmnF3Kul/0q2QpUa2L8zynU2sdGXefOeJq8zPT44ziL9QqvGqVq0F+KthiPgNxQk
+	 rV/gZPU0l86ni7Xz9rB6NQtuyAT0g28dNt75hwbRrZLPMgrCmUOPwWrpLkMCrOgU16Wo1
+	 TYwOLIkB1UCvMWiawzwBZtTa15U6AjfHyxmao0PVqjXnUNCcenv1mHkBR6JqNHmM0xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573156;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=soQUniZ7SnswCLOFKdMKXppL7ED0R73bcEB8gmpja58=;
-	b=G09ZdYVfaCS8bkOL1GxIPz3ZQfk5B3OA673LaFHKF1tOlMF+4Kajem5zUY/7fVPi7S9d
-	 9jSNlywX8GvkzSM+kd2C+I8vKU7yPQJshjMJg2xTbx8pSbY3T6z1Xro8lCexijeGifr3a
-	 4m2C53BQePk15/D5QO5NlZbd3L1dQ6OzfoG6FMopLRyZnJqEgbYsBC+VMG1Jx7znBUwRb
-	 bQBV6y/Z4/O1SFPlaBHtqFJldEGmquQbFeYDS0sECtMqj6UXcPE3txEoN0d5Y0GH/Jp6+
-	 eko7lagPfTiWJ5uHZcbmxoyW3qthkz1XDPnL2C5e/QEbieRaDwqqo3ms3fa1oxnzaIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573223;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=L/+9xUJkkHlmhugbH2aB4ZsNrUkilQQdXIXoyJq6tNo=;
+	b=fU3MI2KpXwkbaSPH0uXQgwahXeO23xm5gZAJmZ9UaJ6kP9f81gZGXa70vtU0V2j0UMBX
+	 TLO+QrYYhbTVKrIY5FGtq7TOZccPpu3m6YAHaDUP/tTqLQoZYlSD8mMh0ibAw4fAEiUOu
+	 xMtevfJFJfrTdmbbSTQs3AUMr9tFrIQR+Y5/vvZdG5s9b3ECzbuncX+SL1X35erMspBY6
+	 LnV0655XBW+6//fP+rJi5jtDeCPvpsVy5RYo2izks+yEBKi9WMw/Dk6yXIBB7i0YKXQ89
+	 2D5gEocrAae219ecBpIxVLhQ+tKzHpp2ICwEpZgvyc2tptmVvPF62Mk5Ocmc0yObvxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=pass smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=mZaZ6PcJ;
-	arc=none smtp.remote-ip=209.85.219.44
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ZRSee68c;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18230606A335
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 19:39:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18230606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF5F606A31F;
+	Tue, 29 Dec 2026 19:40:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF5F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=mZaZ6PcJ
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-92106d5371dso90654726d6.1
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:39:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene.com; s=google; t=1798573155; x=1799177955; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=soQUniZ7SnswCLOFKdMKXppL7ED0R73bcEB8gmpja58=;
-        b=mZaZ6PcJfmM2wZE8aQiteNnQTrSgF+pTqYe3GadVPlwv6NCaqD83XjUiQikj1LJSox
-         t5XpUX5aPUcUH7vl85OLaL0XCjHt5BrpJck9bTEPuQoI6J2vrMNNwBM/XDtU1xlFVYlH
-         T/EKmxA3dwQwQxV5Co0TRC4wIG04EizzL4KgPnSuXmB4LcWBq+NydVVSvgVQCszk913e
-         eVpYkRZ0MsIXOmMztklbwv+ViFq5pLvsXZlEtEt6WJdFTtAkZCTC7bkUal2VW00ZPTZP
-         y28+fU2QZzU5ac4LyNEm7TP1tvZ8W3UdDFY6JW+BueezaUV+B1Ic7YUYzEzCxquJMK8q
-         uW6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798573155; x=1799177955;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=soQUniZ7SnswCLOFKdMKXppL7ED0R73bcEB8gmpja58=;
-        b=e//c+80Q88+Ms5EOozK3kCmGXVeY6qDdiiHL0FXaRf4JOdRM10DE1mpjzY/7Q5IFGT
-         hAHAPdOnbrZwsoWDkz30FBR6D/nNC1iTWQ9f3qFYn4y4OlL2AIQ+3+L049iUTa8w4Cud
-         EaQ9zSg4oCrdJINJ1Cy25e9eavC2ZUgvSwqwiPvEJkADaqXmWR/IXEO6ul6rN9Ha0Hsi
-         dzOyhrBcEq1nCI7cnCIc2qsG5ic86nZM6zsENNJXqfSfV7BWkbJscvC/GpOQkQ1P/hZd
-         aintOghpGOTter8g1nox1Fa3ZwcEx10cT26VYREkAjMNTV46613pwb4Cc1PvSSH4mYEb
-         MVog==
-X-Forwarded-Encrypted: i=1; AL+hErHgj5QfMAnMha/C/18HPJX1Aeu+QuL64BIpI2LA+R2Aa10UHH6qbUn37m/bmcCNXn6FODymYDI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHw1MldMQfTBSMx0qC+Fb52eQY8fNJ8T+n/oLbRKOPOYG1WEdOO
-	Zr6hQ0lwia7yX0xTKinm35uu9MWYYB4JiGkDvHVCi3eLXJYFNz49c0Qt2ay54yilWtU=
-X-Gm-Gg: AZFdTZetpet1ElZw9mGWgmrCVfv+hUXf83oXO71qOWpcKT9sih/3JvNjeyfwwKUKuI/
-	tfQbhQqoP0IKu45vy7Qa2Jf3qlDjez8ASJECG+vYNrRLdpr+WpIqKvGGlSbhK+c9XbL4VLcIhQP
-	2bbqetF3sE67ii8z+SUFo7s9dHkK6PgJLWzEYA6QX/6Wvg7AgR0BUJ1atRKwb0l2L9dj23MfNrg
-	kaXLm2ZzdzpQ1DUMwLAbzWG2X34+sMzD/ojntyIx3cGCs1U3JWLRrpiUKC5Zyi4g3Cfd6Wrt5Xl
-	K9f+dSYXIY1x/z1UEcMYtDZLVjWwZMAnA2iwtaiJNw071AzHgZaFq/zZfGgxjWGrz5pY8hTvXQX
-	40torkOPnfGfqaiSPGVQY34jsosyeoY8paLN7PyNsoPzQvAdwX6IkzN2cW5AnOK2+LIiLg0hvaf
-	DrrnaC8wEwqKPgikQReaOt3qlm9epJHyGBkKvdPU5vgdEZNikHmPbUfNXwkJpG+hTGyFEXXBOOi
-	eFPFh8Reo5bE7abOcSKtbDtPgUxniF+vggUlVtSnGX++8YVIupfm80eRkFDu/BhltOATYFwpgnc
-	lLp4+WLAX159qu54lo37l5smCNINSe2GqN31SWT25PifsNwdqI3oOi45Q6rHVaYcWoC0AcwzwOh
-	El583H5ZsY3JrKpGKyZ00Z90cWEZ4AzhQ9LMs3QOzFefPsA==
-X-Received: by 2002:a05:6214:20ef:b0:924:7d82:f1a2 with SMTP id 6a1803df08f44-9249fe0246fmr421480556d6.19.1798573155065;
-        Tue, 29 Dec 2026 11:39:15 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:293d:1bd9:c315:80d9])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef40935sm261883366d6.40.2026.12.29.11.39.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 11:39:14 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH ipsec] xfrm: espintcp: avoid blocking when flushing pending IKE data
-Date: Tue, 29 Dec 2026 14:39:13 -0500
-Message-ID: <20261229193913.71776-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ZRSee68c
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=L/+9xUJkkHlmhugbH2aB4ZsNrUkilQQdXIXoyJq6tNo=; b=ZR
+	See68ct7L5O2uQ9IFWKx49JvW6qr4X2uxgK9KPj9JoAVDdv2IIWnLXOGhk8dXtJZVYuxa6Zn1Ygfw
+	f7S7KoYi9Ptej+FFjwLzIYkQ6J31D9VEw6bUHlVethy6Q7LkrLMWotT6U/ZmDB4AxawbZ08hQhH8O
+	4bY5Gv7NR0pg6O8=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xid3L-007V5q-ID; Tue, 29 Dec 2026 20:40:11 +0100
+Date: Tue, 29 Dec 2026 20:40:11 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: YAMAUCHI Hiroya <Hiroya@hotmail.co.jp>
+Cc: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"jiri@resnulli.us" <jiri@resnulli.us>,
+	"ivecera@redhat.com" <ivecera@redhat.com>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>,
+	"willemb@google.com" <willemb@google.com>,
+	"horms@kernel.org" <horms@kernel.org>,
+	"razor@blackwall.org" <razor@blackwall.org>,
+	"idosch@nvidia.com" <idosch@nvidia.com>,
+	"olteanv@gmail.com" <olteanv@gmail.com>,
+	"dsahern@kernel.org" <dsahern@kernel.org>,
+	"shuah@kernel.org" <shuah@kernel.org>,
+	"bridge@lists.linux.dev" <bridge@lists.linux.dev>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: Re: [RFC net-next 0/3] net: bridge: propagate port FDB flushes to DSA
+Message-ID: <ba5b72b6-2df1-4c7d-90db-1b88eab5d1ad@lunn.ch>
+References: <TYRPR01MB12901B5719343C7DDF3A78AFD9223A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
+ <8de22951-0430-42c2-a019-bb07a6498d5a@lunn.ch>
+ <TYRPR01MB12901F905B94686749D16C14F9221A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,45 +78,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <TYRPR01MB12901F905B94686749D16C14F9221A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+On Tue, Dec 29, 2026 at 05:45:02PM +0000, YAMAUCHI Hiroya wrote:
+> Hi Andrew,
+> 
+> > I don't know RSTP too well. If there has been a topology change,
+> > shouldn't there be a call to port_fast_age() anyway? Or does it
+> > operate differently to STP?
+> 
+> The key point is that a topology change can occur elsewhere in the
+> network while the local bridge ports remain in Forwarding state.
+> 
+> In the current DSA implementation, dsa_port_set_state() triggers fast
+> ageing when a port transitions from Learning or Forwarding to Disabled,
+> Blocking or Listening.
+> 
+> However, receiving an RSTP BPDU with the Topology Change flag set does
+> not necessarily involve such a state transition.
+> 
+> For example, I used the following configuration in my hardware tests.
+> 
+> - Port 3 — old path to the destination
+> - Port 9 — new path to the destination
+> - Port 13 — traffic source
+> 
+> All three ports belong to the same hardware-offloaded bridge.
+> 
+> 1. The switch learns the destination MAC address on port 3.
+> 2. Unicast traffic addressed to that MAC continuously enters port 13.
+> 3. Port 9 receives an RSTP BPDU with the Topology Change flag set,
+>    simulating a topology change on a neighbouring bridge.
+> 4. The userspace RSTP daemon requests an FDB flush on port 3 via
+>    brport/flush.
+> 5. Both ports 3 and 9 remain in Forwarding state.
+> 
+> The flush request succeeds, but no state transition occurs to trigger
+> port_fast_age(). The stale entry therefore remains in the hardware FDB.
 
-espintcp_push_skb() flushes a pending IKE message with flags 0 while the
-TCP socket spinlock is held. If the send buffer is full,
-sk_stream_wait_memory() calls release_sock() and deadlocks on that lock.
-Pass MSG_DONTWAIT to that flush. If the message still can't be sent, the
-ESP packet is dropped with -ENOBUFS.
+Thanks for the extra detail. I think the commit message could be
+better worded e.g. you said:
 
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
-OpenAI GPT-6 (Codex) and Claude Sonnet 5.6; I reviewed both of them.
+> This series passes explicit port flushes from brport/flush and
+> IFLA_BRPORT_FLUSH to switchdev
 
-Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-Tested on mainline a79543c10b20, arm64 QEMU, KASAN, DEBUG_ATOMIC_SLEEP,
-SO_SNDBUF=65536: a stalled peer gave an RCU stall, none with this patch.
-A reproducer is available on request.
+When in fact your are actually implementing:
 
- net/xfrm/espintcp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  This series adds the missing offload of brport/flush and
+  IFLA_BRPORT_FLUSH to switchdev and down into switch drivers.
 
-diff --git a/net/xfrm/espintcp.c b/net/xfrm/espintcp.c
-index 8412dc8eeed7..ab1c4a733d8e 100644
---- a/net/xfrm/espintcp.c
-+++ b/net/xfrm/espintcp.c
-@@ -292,7 +292,7 @@ int espintcp_push_skb(struct sock *sk, struct sk_buff *skb)
- 	offset = skb_transport_offset(skb);
- 	len = skb->len - offset;
- 
--	espintcp_push_msgs(sk, 0);
-+	espintcp_push_msgs(sk, MSG_DONTWAIT);
- 
- 	if (emsg->len) {
- 		kfree_skb(skb);
--- 
-2.53.0
+What you are describing are the symptoms, where as this describes the
+cause. And then it becomes more obvious the change is probably
+correct. The symptoms are useful, but they are secondary.
 
+	Andrew
