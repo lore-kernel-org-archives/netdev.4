@@ -1,74 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571673;
-	b=4aQjPAtJBomFBDGq4wHD4AtNiTBFtlbsSvN7lDvJdNceP44Rwb0dmo5MrwCEfiWY5KHr
-	 ZcenbMF9rxC3y6MUW6iiLDbK47exq4p3j9QnNqDLLCbVFsMklW44iJuCaqrC51j+ZXgh/
-	 M2vqLHr4aOw6XMYNogiqkzm6Pp45JfXMnrmEUGBe4KvWEgNkLLme2UdMgvpuUrts6Q6yd
-	 NkRjIOE7gu5cXXQtwAYTSJEhKVHivpHfNeanPhovv/jGd27GZDesdx4A2wLj82hRyUI7F
-	 HFE8AiXjEMybBIS1xde7pCS8/Chdsoww2qD6ZhoUifztZeLfEONo1wcMZupAvNu2umQ==
+	t=1798571791;
+	b=0wrVIhyK2w9FI3odCIAw6kEu6HygBgJpuNMMotzqWQxuIilGkfn7YtVp3zIgF0iqdJ2p
+	 TzwejFFLxyUXKKp65VJEoPSE4loPmxn1jPqMyPIMp/yjfkDfQ6c76NtsjEDTVuUFLX1+N
+	 N/vm2i3QRI2KQJadYbl/wS55jI590UhYCA8sVg6KkVF4fX08/3uRKG1L0g2Q42Q0DxnCA
+	 nWOlzZkCMDWD1G8tqGVRw8cNAVlSLRMHQ4OV7rcA31F6GJF+dgM9bx2zmlVLvzbJBtcrp
+	 fs2uYivOgoJMvvz5otrhER4QJikwcLMtfDCrtjaDDi7UhBTZtWsheWaIFKk0ZivVeWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571673;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=a6qMowyZbCcwR2xNUVmFAstjFqjG2bAyFErNXxlq7x8=;
-	b=3FcDUS+akEdjGLFem3WZdUaEUDQkqZ+3hSIvcYlXSnkbgdNwZPjcEEX6buZmX1i0e0yt
-	 CSusHmi75BDERBYvcQyYJMThK7qut0yj3rZuG8tXk/w4ysN3SMnBWRThLUW+mWHw8mvON
-	 qxt1ILrhw0EJpTnV9lp368p4rGE8X+FA/Yw2dDI/jyweH/K+VPebEwBp0DyGgF+MOzcL7
-	 IIi0qR/Q6jtYGb7OsA2Wg334uZ4Af9RsVLcLCfyUFVflOocEWzHUaEK2PRbnmlO4Ex63k
-	 ezIiYh0PkXCZR5vYUJ7cLtJLytMAMv5RDYPDU5LETixnXL9OCCAfTR32LxMa7r2cjFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571791;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=PV9JDfhQ0xvFLQFahBIFOHlWCqLg+4jMULONjEr9Bec=;
+	b=3EfCINpBTOkGr4o/zGodYmSTMBakDGNFnnVNWiIFJwYsxXWpiHVd3UNnl8ti/5sW0QjR
+	 wogluvtL+I7TzYkzy36RttclRovWC6x+oeZvDywflyYp2SavNIWsNzouW4N+uvQdCLBNo
+	 q5+r8ZeYcO/u57L4LaU96VLMH5cSt4POTnJKYapb5qScvwot8oo9bKOt4pi0iFwKbZ8tz
+	 2QwUatPPliVKIwwcQ6rNmpvn9Zzw+BI49ySwhiCQ0ct5INFVs9jIPEa9QSQrKriHmeoQK
+	 GMy161ekzZQjqOMeW7tTtycThMIwfGK80r1hI4VdN2HP1/gWILIQB4b4dePn46nEEHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W5zUWdSc;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=wX0Bm2wz;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC3F606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 19:14:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC3F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7CE606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 19:16:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D7CE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W5zUWdSc
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-92481e59299so10014456d6.2
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:14:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798571672; x=1799176472; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a6qMowyZbCcwR2xNUVmFAstjFqjG2bAyFErNXxlq7x8=;
-        b=W5zUWdScE2cnKo3qnskETZqN4Ax6YR+77crvqhvFP+az/EeOh9YnHciriQNaph2aVV
-         sgMlVF1K+ydl7L92iqD86S7KLWJUxe9bhbNG+mD42Xcn1+qgML+DtzXHoNXOdoJDT9B1
-         LTz2F7Qhwgl4N9v6LFqzZa5xcJU87Uj3/xiKF6LZunvXbH/dJYkw53QOGkHafsDL8MKo
-         SKcDJp+yQhFXm6dI6OKrTDAKUpiz3b+xsyc9JM+LB9Zz1wn12sovJDvTJAvwje232mIb
-         jlA8UCXwFPKqPWqQlc4dgyGFHjFPUSD9Civ9gOTTRtKjVjbsAQ1FcB8UXPFF0yQP0Kq6
-         /tTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798571672; x=1799176472;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a6qMowyZbCcwR2xNUVmFAstjFqjG2bAyFErNXxlq7x8=;
-        b=g+9fFkduP9iqoi319ypNIhIa0xfuSEWORNOjmUbcLcmpB0kSn0ArS0w/pUIbm2L425
-         iSwhD6I3VFzc4KieQoA8vtG4UbsPFyt7TYo+MbofPn9UCl5Xy9uBQbsAO55tWMaGlyIM
-         mQzgenNTJ8K+OAYMck4Zsg/xq7ieY5nbv2Fx5xLaqg/9FdY5V8hpSFOR8DMVNpaLRIfL
-         ghZa6xcyFai+gtcGIpb6GxX9q8Vd+oPqZJGVEk3X1vVi+iL3iBC+G6Ls52aEyOoqQ4Y3
-         nVS9nXa8+r6aAlxVJDC0vujx/F0BHrwAMxhtQe8cbMh0bzm/bcFoh1jcwrL8iGlLn0/B
-         g9nQ==
-X-Forwarded-Encrypted: i=1; AL+hErHomkTdESNXI4ov4Kgj9sotNEF88/av/X0T2gDl1oYFfF+VhliaBb6ZFjv6jzU+z+mhdoJ6h6k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNZLDgIGuNnqeg2b+dHDzKfohFeVHbCVQI5qX9f3CCegNoZukw
-	fA66xQM2B96UarawZnhrUCuNbo3CkWV2P+G7sMkyfhp6yhf1yq3YGvvZsaifYYLHZvCM1Qd8P2Y
-	BTM6NNOhPYg==
-X-Received: from qvjg3.prod.google.com ([2002:a0c:d7c3:0:b0:926:5ea6:f3f7])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:310c:b0:926:508e:78f8
- with SMTP id 6a1803df08f44-926508e79e7mr405257906d6.26.1798571671702; Tue, 29
- Dec 2026 11:14:31 -0800 (PST)
-Date: Tue, 29 Dec 2026 14:14:31 -0500
-In-Reply-To: <ayTeBgM2CFKaeW-7@fedora>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=wX0Bm2wz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=PV9JDfhQ0xvFLQFahBIFOHlWCqLg+4jMULONjEr9Bec=; b=wX0Bm2wzcRuztb0k4ohUP5ZWrP
+	4eBxgfsDE4LBq5xbL/xw3bNM8SFcHCE7Ph7a4VKl9hjax4Dmr73/8SISQyh0f70SFN2Ed1vzeE03i
+	DiEbEA5obzqBHh8Yx+rK+Ao0+9LEQM20/qqVO6ODGkNpICCpAdGTn5TKACBhJUDnqYoE=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xicgB-007Uyn-0C; Tue, 29 Dec 2026 20:16:15 +0100
+Date: Tue, 29 Dec 2026 20:16:14 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
+Subject: Re: [PATCH iwl-net] e1000: fix RTL8201N 100 Mb/s detection on CE4100
+Message-ID: <153132a2-fd3c-4760-a38a-f8a2b1899e73@lunn.ch>
+References: <20261228-e1000-rtl8201n-100mbit-v1-1-824037771309@telaak.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,55 +68,48 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261218015817.2859365-1-baoli.zhang@linux.intel.com>
- <20261218015817.2859365-3-baoli.zhang@linux.intel.com> <ayTeBgM2CFKaeW-7@fedora>
-Message-ID: <willemb.52c5fd72e915@google.com>
-Subject: Re: [PATCH net v4 2/2] bonding: cancel the slave notify work before
- putting the slave
-From: Willem de Bruijn <willemb@google.com>
-To: Hangbin Liu <hangbin.liu@linux.dev>, Baoli Zhang <baoli.zhang@linux.intel.com>
-Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Jamie Iles <jamie.iles@oss.qualcomm.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
-	Simon Horman <horms@kernel.org>, Hangbin Liu <liuhangbin@kylinos.cn>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228-e1000-rtl8201n-100mbit-v1-1-824037771309@telaak.dev>
 
-Hangbin Liu wrote:
-> Hi Baoli,
-> On Fri, Dec 18, 2026 at 09:58:17AM +0800, Baoli Zhang wrote:
-> > Commit b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before
-> > freeing struct slave") moved the cancel of slave->notify_work into
-> > slave_kobj_release(). With CONFIG_DEBUG_KOBJECT_RELEASE that release is
+On Mon, Dec 28, 2026 at 05:58:00PM -0500, Joseph Telaak wrote:
+> e1000_config_mac_to_phy() reads the RTL8201N's BMCR into a u16 and
+> tests it against RTL_PHY_CTRL_SPD_100, which is 0x200000. No bit of a
+> 16-bit register matches, so the MAC is always forced to 10 Mb/s. When
+> the PHY negotiates 100 Mb/s, the MAC and PHY disagree on the speed and
+> no frame gets through, though the link is reported up at 10 Mb/s.
 > 
-> CONFIG_DEBUG_KOBJECT_RELEASE is a very corner case. I think this series
-> should be target to net-next.
+> The RTL8201N updates the speed and duplex bits of BMCR with the
+> negotiated result: it reads 0x3101 at 100 Mb/s full duplex, 0x3001 at
+> 100 Mb/s half duplex and 0x1101 at 10 Mb/s full duplex. The duplex test
+> already uses bit 8. Test bit 13 (BMCR_SPEED100) for the speed.
+> 
+> Tested on a CE4100 board with an RTL8201N: the link comes up at
+> 100 Mb/s full duplex and passes traffic.
+> 
+> Fixes: 5377a4160bb6 ("e1000: Add support for the CE4100 reference platform")
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+>  drivers/net/ethernet/intel/e1000/e1000_hw.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.h b/drivers/net/ethernet/intel/e1000/e1000_hw.h
+> index 95cdd17134e5e..278233e3fded7 100644
+> --- a/drivers/net/ethernet/intel/e1000/e1000_hw.h
+> +++ b/drivers/net/ethernet/intel/e1000/e1000_hw.h
+> @@ -2902,7 +2902,7 @@ struct e1000_host_command_info {
+>  #define RTL8211B_PHY_ID    0x001CC910
+>  #define RTL8201N_PHY_ID    0x8200
+>  #define RTL_PHY_CTRL_FD    0x0100 /* Full duplex.0=half; 1=full */
+> -#define RTL_PHY_CTRL_SPD_100    0x200000 /* Force 100Mb */
+> +#define RTL_PHY_CTRL_SPD_100    0x2000 /* Speed.0=10Mb; 1=100Mb */
 
-Good point. Since it's before rc1 I will apply the first patch to net.
+I know these old intel drivers like to be a world of their own, but
+can you try using the defines from mii.h. That will avoid silly errors
+like this.
 
-Baoli, do respond to reviewer questions and optionally resubmit this
-patch as standalone
- 
-> > delayed, and by the time it runs the bond may have destroyed bond->wq.
-> 
-> 
-> After kobject_put(&slave->kobj), the slave_kobj_release() will still
-> be called even bond->wq is destroyed, right?
-> 
-> > 
-> > __bond_release_one() queues the notify work while holding RTNL, so the
-> 
-> Do you mean the slave->notify_work, can you explain where it is called in
-> __bond_release_one?
-> 
-> > work fails rtnl_trylock() and re-arms itself with a one jiffy delay.
-> > destroy_workqueue() in bond_destructor() does not wait for a delayed
-> > work whose timer is still pending, so the timer can fire later and try
-> > to queue the work on the destroyed workqueue, which triggers the
-> > "cannot queue" warning in __queue_work().
-> 
-> Honestly, I don't think this warning needs fixing. It only appears
-> when CONFIG_DEBUG_KOBJECT_RELEASE is enabled. And the notify_work will
-> eventually be canceled in slave_kobj_release().
+    Andrew
+
+---
+pw-bot: cr
