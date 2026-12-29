@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566684;
-	b=h5OIhIdcwrdKDxyfWgesE7deITvWUfmj/qtnI5k7LRKcX2QFzXjp7ZjNZZzsmWyhpmlt
-	 s9POzo455wTXsVP61Ju6r3U+kiJR/M8M7jDYHz5tfj7ZnKglqIHO4Esjs0ihTbQFoox4N
-	 0QxXhRT9eRqh9SQPpteM9BZB1vVHjwi6aYwkAI0DU7i88NIfG5PoOGZnCCqHhS6NuQJsF
-	 85mmnxldZPhrM2P9q0/sSjJD9gIKGCLQzv16X3nou/LFPDDJR3M9HGr688csjBvXvx8K6
-	 /rYxyitFt4NasQVWCn3qQ5J9eN06ng+qV/AcuyrZ2JflAI4jd0j0J1koI37hlH3YA2Q==
+	t=1798566690;
+	b=wSpycmHlFP0S1FIfrZrPO0nVhSE44ic35TtjWRcmOe4+vUhP8mdpeiCjTY6/TlpWoXHI
+	 sOLxj30nFQxjtNpbFi5cTUZZy/z/gz35hSR0FaWlpqbGlTIivMBFaWPlo7JtGIlNlsHJQ
+	 LAvJUEcTikVB23wD2fljGRXsbAVMcQMZJGMMqhYvPhtqY+vP6m+jjvLOex9c3IKDtR3ZH
+	 rzSDA0doibzhfROScLFjkfBOEzUiPUff4Cq19N68FDz6OFz5Yxj3f4ZDluFliw0ACbu5v
+	 aaSYt3uPHh9iVW8iNA7aWc9OyXXLfNpvryKw/lKogRhEyVOk9nKRygjisxslI4aiE2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566690;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/h3uRwr7LAna6RsuuKS671sQIJ7c6XRkd6v0hX5tCfk=;
-	b=XtNm/1mdfZa1Lxu1u3nPRNYSiHQkessraVtyVVKRgZ2+kWHa5V+nFB3IjeNcDZAj6zcu
-	 w2NwweIf+WcoCPueLLvGn9VLoKDGuYBEj2qaRCVe64VskTe1S/ITo3jKSpHBktTG1XU6H
-	 B/5yhl+CuoNVY1zvsBuPuoNULFKhxiVSZWBbRPME4BvidZ/DnhtMeTUxgWJ5JSNDdBslE
-	 6BCi1wxyjpE1Fr2ESws2Xtq3uBT5Y3uPTxzw/4sxVddazxBXLuDANtUN438xbOyOp3ORt
-	 /ftOhC/vxKC5dTQ8/XCIgN7RJp+5A0Z3f3jBR5AkssLQooXQcSL4u2mJyw3Bc3bjehg==
+	bh=g88JeKb9xmNo+2o9g95DoCUpgNQG/hCL+LGfUv2P+yM=;
+	b=bFbcDRFyiyeXkpAiy/vj+0/XzODPi9Zcvvh47fvEFrcbQUsTTKehk1JaM3Io6WoYkpPE
+	 fB6XHy01FphzdmpbMnD7NP7BaOCJ2IK9i+vbDuLCSwqR8LPvuDdk2nt+sErJa+T5fS0Cf
+	 4n5enkiEFgVV71WUBj/pCEMK3m9u2NtqBt6+8yQjlwkI7tuI5VFCv4KdjGSPDkxP63Uwh
+	 ShsoLcQ9txEAqhKJ2EX8wk6vgBQH3avxBD8u1Ic5lQOjRvz+7OegN8LHU+iDD4uL5w79G
+	 junfxhTkWtDQ/NYna6iVOSIwoS58UuvcZD8vqkL7C6Ldk3CVWKS5NVupcVCoPVlJ0xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDSoigdm;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nA4kaBMC;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4493606A335
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 17:51:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4493606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1787606A683
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 17:51:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1787606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDSoigdm
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f16c8604f0so1082728f8f.2
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 09:51:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nA4kaBMC
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f16f23042fso1016109f8f.0
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 09:51:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798566682; x=1799171482; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798566688; x=1799171488; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/h3uRwr7LAna6RsuuKS671sQIJ7c6XRkd6v0hX5tCfk=;
-        b=rDSoigdmzV2K8cNn2455g9UDBFJTzO989YGf/zn5nK5ViidFM0VFbOpe8dHedlbKWb
-         QeeLnb2037AnEeAlgcHAiCrj1jDo8lZaITIxXN76RZXGZacLAXEMZ0LGUVtB0tQPrrzW
-         2TPOqX3fnqrOh4gMF9bWOQFlzgTal33IXjkntBUNqCimu/Q+7TmH7HnznwZ1d+tftV0r
-         g5+0OTGV3hkfK0o2u2g1F8zk5oYTWpiu6k3Nm8D3kvQLsd/5KFG98OZq0nS4CYhWju/5
-         PqS+XnsV/5ioq3tT4Bmck0DMJ01LJr+erklXifVT2tlTXv/7PsjO9IgUX75taDGARg26
-         /F3g==
+        bh=g88JeKb9xmNo+2o9g95DoCUpgNQG/hCL+LGfUv2P+yM=;
+        b=nA4kaBMCSXZvmMIIS4ofGcn743OPCFBg33jsYKYE4xeCCuNPowx8U9zOHwmxfe6eZr
+         M5KYnIsih/ntGjI+ppFdkP9X+OTu9tYRvAT5tDEp+mEsG2I5kcQa60YHUk5vXumznn2d
+         8K80aCTS/mQql0rPVSKKDMbFb2m3WPS/59ApHMkUWvumGyNewAMM/r+4k128Rvdd62oc
+         4KLSJF/Z89BDYVfl+WVvBgWTtiYP0kwbBE+QVp3LtL/ggIXIXAPusd/UcWsOKMFVXFZB
+         s+2x6ZJONkQcUbGIHq3J6rdAvUUhSG6L8abT9UMFu6nIFjSiZoz+J9733x0H6gB91oS1
+         HMqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798566682; x=1799171482;
+        d=1e100.net; s=20260707; t=1798566688; x=1799171488;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/h3uRwr7LAna6RsuuKS671sQIJ7c6XRkd6v0hX5tCfk=;
-        b=mjn/G4Bvym5Az8XJBv5z3IVloh8rTujKnZeF8ByqiufqsycB5EMe32PuEVM0/xR6AB
-         8az8ympcHLZP95AeExXeI4ifrzUZWJYO48KA7wuUCBmv2OW6UMJ/mXd++fUZGBGAIW05
-         tTiG+YJoHqSmdt9d7Gr07JK3IDICDaO7qaf61imV1HAxw3Li2H6/w5Kgo7FIjTfJGfGq
-         A4H9+lt5UNO5FyQUmj2GzQTbdXp3qyxynTzsNmzwLwxstw9UAicD1QTMtEGmiH2DcRrw
-         ClkMswOp7clMIQ7+bIaG7OMxpA1Ex2grDTU1Xr2Qwcuva2HbIKiuzdPTJQXH6qxqq2Zu
-         ENsQ==
-X-Forwarded-Encrypted: i=1; AL+hErEhlqyLETczQ0tXBIqgFJsrnGQnDCip0Nx2izrTJnj5FlgpKxNBHG4eCMwvX3s8dSr8GLVePnk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2q08m3UPWUET7GAbB3QkQdyTZf1r4CWL1037oHljpzut7xK9S
-	xUS67mu6FtHe+dpNxHSyP1XWhStPrZ27vZAxiPn64IqaAvgTohGxz8pP
-X-Gm-Gg: AZFdTZf5PIWummFkO/RzvUREjKWJbGI0VRIq9PB8kMj8BBgsV986lFz/I0wsexOx2et
-	sPIkvgygnZev6gvjCqSVu5mbxTldko7i7IqqBUAheWrPBIJrVniagXQah+LbNB5rX1odNbui/Me
-	0uhPCKgy1v/1iIYhwXzAJhGuh6IMZeR4O43FkpXo02m0cRdFOz2G8GIsVmxbnVKUBCIeP7UkZu0
-	2dJXtPWgNeb2TAmVGUxAjAMv0+gsPBjNiTxi9nayh4Ary8+g1fAiWFw8uKwTf6x6/DKPrgdiVy0
-	y3KVAyOgqZFUoqVZHDH7BDPdQqPro0HQNd/DonbjIrph8AzIOkcusbua/aRXqB7XVN8LIEc7duD
-	M5iEAdi7TRqWx89ApYnJzdt60U/lwdIEkZt5KH+OLsgU8o9r6o8GXdoxIHaqzWjCCiolzpFDVkh
-	P+ojZy0bWVmo0FnLl92wmzBcHZDCSdfsHgv85O1Rrh3qH1HQhg8BFXykP4jqV1d8iJsvVYMlsoa
-	g/K1cyl0NGpb6VLTH+WyJOlDQQytSj4TFey4XuNJCvKUD89nNr57i3Q2pdwtVTa29bR5/kAtTpl
-	fHnB0H8ZWt4P4acvnS+LyIWHOmPIiNT46wQXEUTOdE2gXD+L
-X-Received: by 2002:a05:6000:2510:b0:4f1:6d65:c3c6 with SMTP id ffacd0b85a97d-4f16d65c7fdmr11885369f8f.50.1798566682176;
-        Tue, 29 Dec 2026 09:51:22 -0800 (PST)
+        bh=g88JeKb9xmNo+2o9g95DoCUpgNQG/hCL+LGfUv2P+yM=;
+        b=odk3POsq5SL5JiyBuac7oAMHSzsjTMNdFj38HwWB9SgdI/IWhz/r0QA73jUJ7kxnse
+         0TgW7fQu3f9R+TO3yW7wIGqbWkcH21TkAvnZ6pIxCsCftaEUl/QUNDjsOJT0B8yznPmN
+         wruToNAdz07VMMoJW8ozjjTGBFOH8HdDz8EYVm3i37UuVtTSyE9tbKAJnfAECUmwU1N1
+         43jSQjSYPyVr33494FiLgykG92Qg1s1K1ZNqw0SvpbHmi4+KDJMlODmGon203jMJBBFD
+         nx7t8YWM4qkj/K/xloOyyCeKCDCudrXKe+/BpTrUYeSGm04yGpnFg0yLx3l19vdXXuNS
+         MA9A==
+X-Forwarded-Encrypted: i=1; AL+hErFFWuWpk54q4uZxIZ/HewxIt7bpWzf4e6EJIB4452xBc+6ce0zKhXJccNYYrrf3l2SAVbzjWsM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOoyNyN5uuTvuP9CZXvjruZBTC7EV/jvbDpCcGAyWyyxRti5Tg
+	HAAZX01F1Wt57ekE42VxRzlBVzTD/nwEZCLB9/FyNAdgTQUy4zxbR6Hq
+X-Gm-Gg: AZFdTZcY/h/zMzjccXn0nRoepbFtYo7jv9xa+EnM6TUdVIB73K9aoKnQ+zhYEjZ1b65
+	Gwvgsad7lTm4N5KMOQqjjZzTK73gmCSW08ibdozVhgwIn8moFfxE0s1p3cd+obV33WjUNqF8raf
+	OqlMSfvOzzBLOdVT7rS4GzfQkyENnQezF/lsIkauJ+ge1/BCAq+s9s25JK6/XeGppb4VJiklkve
+	IQiogxtz1cJ9nP3+0rkMdA4Y5PKMd3VvScK+e7cV2a4DHwr1tsDxJB6KG43HZ00/qYhRYycrALd
+	sz3auztf1I0i5HGG9RZJFUxMkNgE71de9W3t6mq6vIyPsfBWl9TwQRtFv1GB+aRsdQUvPiiAkRd
+	hBuH6b1FIDgeAGnjLYEzVKn/XB+DOzeim+QxaVRXc3lLRTmA2yGBTq7lQHmZfpszzWU0bSOfLmb
+	xvK+aTPYasWI/lsJ5+LYKP9X440QRfP0/Ue3oofzGxLPp3JCtOkmqcIu2mVvrFTZ1WX2vQMAmpc
+	pXPwBSLTTN5gfdFsjebRsP9bXEMCVVUDdmrimaj6KKjXQUwF+Tz5b9I+DXH7k/70RBBh++Hf9m3
+	91caMdX1iaHi2UDGTffzlToecc1nymI8sL9Cx3CgqzFruPDf
+X-Received: by 2002:a05:6000:4387:b0:4f1:6ddc:e1dd with SMTP id ffacd0b85a97d-4f16ddce514mr9095213f8f.11.1798566688065;
+        Tue, 29 Dec 2026 09:51:28 -0800 (PST)
 Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm13267393f8f.22.2026.12.29.09.51.20
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm13267393f8f.22.2026.12.29.09.51.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 09:51:21 -0800 (PST)
+        Tue, 29 Dec 2026 09:51:27 -0800 (PST)
 From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
 To: "Michael S. Tsirkin" <mst@redhat.com>,
 	Jason Wang <jasowangio@gmail.com>,
@@ -99,9 +99,9 @@ Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
 	virtualization@lists.linux.dev,
 	bpf@vger.kernel.org,
 	Dust Li <dust.li@linux.alibaba.com>
-Subject: [PATCH net v2 1/2] virtio_net: do not count XDP queues without VIRTIO_NET_F_MQ
-Date: Tue, 29 Dec 2026 20:47:53 +0300
-Message-ID: <20261229175058.577998-2-omermetekaya0@gmail.com>
+Subject: [PATCH net v2 2/2] virtio_net: fix out-of-bounds send queue index for XDP
+Date: Tue, 29 Dec 2026 20:47:54 +0300
+Message-ID: <20261229175058.577998-3-omermetekaya0@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229175058.577998-1-omermetekaya0@gmail.com>
 References: <20261229175058.577998-1-omermetekaya0@gmail.com>
@@ -117,60 +117,59 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A device can offer VIRTIO_NET_F_RSS and several queue pairs without
-VIRTIO_NET_F_MQ. virtnet_set_queues() then returns 0 without changing
-curr_queue_pairs, but virtnet_xdp_set() still sets xdp_queue_pairs.
+When there are not enough queues for XDP, xdp_queue_pairs is 0 and XDP
+has to share the regular send queues. virtnet_xdp_get_sq() instead
+checks curr_queue_pairs > nr_cpu_ids, which can also be true in that
+case. It then picks sq[curr_queue_pairs + cpu], past the end of the
+array, and does so without the tx lock.
 
-is_xdp_raw_buffer_queue() then takes regular send queues for XDP queues.
-They are not cleaned from the RX NAPI and stall: attaching XDP and sending
-regular traffic triggers the netdev watchdog on queue 0. The next patch
-selects the XDP send queue by xdp_queue_pairs and would then also skip the
-tx lock or index sq[] out of bounds.
+Test xdp_queue_pairs, which says whether dedicated queues exist.
 
-Share the regular queues if the number of queues cannot be changed.
+Found by Sashiko. Reproduced in QEMU with 8 queue
+pairs, 2 CPUs and XDP_TX: KASAN reports slab-out-of-bounds in
+__free_old_xmit() without this patch. With it, XDP_TX works and KASAN is
+quiet.
 
-Pointed out by Jiaming Fan and Sashiko in review. Reproduced in QEMU with
-mq=off,rss=on, 8 queue pairs and 2 CPUs under XDP_TX, XDP_REDIRECT and
-regular TX load: the watchdog fires without this patch and stays quiet
-with it.
-
-Fixes: c7114b1249fa ("drivers/net/virtio_net: Added basic RSS support.")
+Fixes: 97c2c69e1926 ("virtio-net: support XDP when not more queues")
 Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
 ---
-New in v2.
+No code change in v2.
+v1: https://lore.kernel.org/netdev/20261228145343.299794-1-omermetekaya0@gmail.com/
 
- drivers/net/virtio_net.c |   10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/net/virtio_net.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 5eef2c3159..8c805c1f3f 100644
+index 2b58b7e4f059..ac87a87574ef 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -6110,7 +6110,7 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 	unsigned int max_sz = PAGE_SIZE - room - ETH_HLEN;
- 	struct virtnet_info *vi = netdev_priv(dev);
- 	struct bpf_prog *old_prog;
--	u16 xdp_qp = 0, curr_qp;
-+	u16 xdp_qp = 0, curr_qp, max_qp;
- 	int i, err;
+@@ -1589,7 +1589,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
+ 	return 0;
+ }
  
- 	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
-@@ -6140,10 +6140,14 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 	if (prog)
- 		xdp_qp = nr_cpu_ids;
- 
-+	/* virtnet_set_queues() cannot add queues without VIRTIO_NET_F_MQ */
-+	max_qp = virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ) ?
-+		 vi->max_queue_pairs : curr_qp;
-+
- 	/* XDP requires extra queues for XDP_TX */
--	if (curr_qp + xdp_qp > vi->max_queue_pairs) {
-+	if (curr_qp + xdp_qp > max_qp) {
- 		netdev_warn_once(dev, "XDP request %i queues but max is %i. XDP_TX and XDP_REDIRECT will operate in a slower locked tx mode.\n",
--				 curr_qp + xdp_qp, vi->max_queue_pairs);
-+				 curr_qp + xdp_qp, max_qp);
- 		xdp_qp = 0;
- 	}
- 
+-/* when vi->curr_queue_pairs > nr_cpu_ids, the txq/sq is only used for xdp tx on
++/* when vi->xdp_queue_pairs is not zero, the txq/sq is only used for xdp tx on
+  * the current cpu, so it does not need to be locked.
+  *
+  * Here we use marco instead of inline functions because we have to deal with
+@@ -1603,7 +1603,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
+ 	typeof(vi) v = (vi);                                            \
+ 	unsigned int qp;                                                \
+ 									\
+-	if (v->curr_queue_pairs > nr_cpu_ids) {                         \
++	if (v->xdp_queue_pairs) {                                       \
+ 		qp = v->curr_queue_pairs - v->xdp_queue_pairs;          \
+ 		qp += cpu;                                              \
+ 		txq = netdev_get_tx_queue(v->dev, qp);                  \
+@@ -1621,7 +1621,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
+ 	typeof(vi) v = (vi);                                            \
+ 									\
+ 	txq = netdev_get_tx_queue(v->dev, (q) - v->sq);                 \
+-	if (v->curr_queue_pairs > nr_cpu_ids)                           \
++	if (v->xdp_queue_pairs)                                         \
+ 		__netif_tx_release(txq);                                \
+ 	else                                                            \
+ 		__netif_tx_unlock(txq);                                 \
 -- 
 2.43.0
+
