@@ -1,59 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548478;
-	b=JxyD2yyMPH3QiVngaLdkmT3abK0WHZTUJQADaXRroLIhuR1ibExluqCd+zRDnERr/i2B
-	 T5DSEDDX6jPQHhuA3mbiOTFNtq/XBrareMu+SgxTTAefge46AbwpCaFVeYPiVnChghxlj
-	 KYT+OXu4NxodMQLnyNFD6+BhNcjV+hzGKB4LBlZeu+VvYhFqZVA64BQSr6aKXTJLKT8t7
-	 iUm20ATmxqioLtWVDcyZWC3IzDRb3b4CFg0ilyM/wV256Y8AJCPVKlGL49oudB6R3nmHR
-	 33eYzmnEOGYpE0hWca+sbW38WMyOLdKb8ABSNIkTLpTlmhmy1nbw9g0QYYdVjMtSaWA==
+	t=1798548531;
+	b=0SMY9aIwNZybSrdnA4iqyHPcInBKHjd5dyfysuaGU/a7Y4XjnQDmaTNyqYER0hYogy5e
+	 kW+08EAfsCWWz4g3pjh3v16/JVmLsl3KiACHyk6HtHXBeYyAsMCQvQF19TrYOJqDnVQiQ
+	 QC+InpxvQJNbYxVPAVQugK0cjcvTBEIyHMPQp7B0LQkIVTE5M+WdsTvbFsOGpJPCawATq
+	 4G+9sVRxMNRLp1akDScOlVFsELUgkXWMMa50Hau83LCAuwEOWDd3Bo6NcLy014/2PuvYt
+	 lagpuGlSI6TxPYJ3f6JvoAvz7yjiTOC6G4Nakk/ymet2PXLnlGTOIVd1UhmFZNPrn1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548478;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=myFZZIE/bHBDIzjgG7aRdq3OLljNtQb683BNfLeXaok=;
-	b=cXCNUyRcCd/oGxrzUN4Dv/pDXqec+/uCpEa6fmCV4NudtjGw8D0aDzqPPXC7x4xOi9Dm
-	 fZzULC789zt580F8witXZ5WjZ7Tpx1thmmb8C22lzjiXUvEqkYvEzMFVDaCUuY+NnV7cX
-	 WZ9KbYwRCGHq8s5iwprQwtU9pcqIcQcjxgZSmel5Pb5hwuvG6Qwh04cUZQ359QwaBA9V6
-	 6C5FQOkpzH1U2O1F7gYXMofHG+/bmAGoroM+W/PQOLiIlyMQWDHMGJjEsHZaZOZ6bZtne
-	 6eHeYuoMGLsBxA1j67FVz/RpFRp2IPsf66o+nUZvJg+r5xTgW1FsQVVnKQ1/GzQeUdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548531;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
+	 X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
+	bh=qH71G9d8Jcnvv2TejFT4rWIHhWP6DlNiP6cHLjKF+ts=;
+	b=mJ3pOWUcfqGAIWUdhDZBZgxfd5/ebVQWPfcpZ5LWHgAIFzdKbHRg+sevF3avJMrhX/eB
+	 AwzyRRAA8jCoaQPH+q+9TEhkIAvgtVoVCD2ERrXV4dMrFjYloGOV6bahgRoLEcepKE7DQ
+	 cRdh+NB/dMeANzz0VDtErCg/8UKtuJ0qQ8oGqtdF7yyS32QQvnywQq8KZzPw5VEsFJHPG
+	 8Xf/PK/Wedy25Mtt8BjZ5yHVVQLPLSgyN1UOCbk3lsCD2xYBBw+jT4G8tlqkMKVlRogFU
+	 bmFVpO8BK13re7tFVcYM6ixGonVv2IQ3TdWcpmuf7LIHbRmvWIxdXY8gfpbPerqmJGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNcchINH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=phwe.de;
+	spf=pass smtp.mailfrom=phwe.de;
+	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=TFUX79gi;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9D9606A335
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 12:47:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B609606A330;
+	Tue, 29 Dec 2026 12:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B609606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNcchINH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875F61F000DB;
-	Tue, 29 Dec 2026 12:47:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548478;
-	bh=myFZZIE/bHBDIzjgG7aRdq3OLljNtQb683BNfLeXaok=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KNcchINHvWxVv5nIop2+iar0mdKBR6kS91c721cRwLTVuSUGGwYr6qae7YYg0eVRP
-	 GHsaGYibJZZ9X6ZGRuBDYHeYmIhM1mWIuB/tqETlhCaktAhgHMWloGAKOz6ZgrOsrT
-	 7zPrxpMebwpT/x5prtHFjeHrl6UMgigE+fRCR3khSjx2gpSZsGrRI/UaIJx7Etd8S8
-	 PABKqvGl2+WT2sGvX8uag4e+1/Bpr9ZxgBu43bb3gid/Vy8489qnUAWiDgYS6U5S06
-	 IBe+1U7dghGiSxgDVOdrq0Y4QGl08Fs9MLz0ej7oqKjQ2PJZd1hvCdO49DOsYOqq96
-	 QwzTuRGnS70ZA==
-Subject: Re: [PATCH net] net: mscc: ocelot: allow a VLAN filtering change on a
- port with a PVID
-From: netdev-bot+sashiko@kernel.org
-To: koralilgun@gmail.com
-Cc: vladimir.oltean@nxp.com, UNGLinuxDriver@microchip.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- andrew+netdev@lunn.ch, netdev@vger.kernel.org, koral.ilgun@adtran.com
-Date: Tue, 29 Dec 2026 12:47:57 +0000
-Message-ID: <179854847708.2435140.10152569459945826519@kernel.org>
-In-Reply-To: <20261227034717.634666-1-koralilgun@gmail.com>
-References: <20261227034717.634666-1-koralilgun@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=TFUX79gi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
+	t=1798548528; bh=wQBM4R7t+KBbEmfqGThJgrYkuty2lxCst+CwuKxgOU0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=TFUX79giJawLDgaV4xGnM0MtjsJSRPmppPl0nim+jBMY1k8rp86Bys7u/eQw2QQv/
+	 ZPSNe1UUmn28B7SxzpHjJLJB72kepta2x9q6QbL7admz9FhFxk2OKc48fdZfV0eWdk
+	 oDCubfp/QKPXKDhvrVJscl0UpE8YuCvMwsNJ6M8j6+YcidPCd86re6DODa6SFjsjHm
+	 fwkPXk0x4cxMzyMQ67N6EjzJFJZ6/9d1gb+qW2PmbyI5sLS9eJKQudfmdZOCXa5iqa
+	 Hhyj1bWGcgvRw5p3Zkp9kCBuFyWotCgdkUGja2Ep8sr64h22n1KIjPmmDOKgct4OfE
+	 2am5awBZJmpOg==
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzCgh4znyz4PDm;
+	Tue, 29 Dec 2026 13:48:48 +0100 (CET)
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzCgh4DJFz4P1l;
+	Tue, 29 Dec 2026 13:48:48 +0100 (CET)
+Received: from mxe95c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzCgg2ymDz8sc6;
+	Tue, 29 Dec 2026 13:48:47 +0100 (CET)
+Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
+	by mxe95c.netcup.net (Postfix) with ESMTPSA id 31D3280189;
+	Tue, 29 Dec 2026 13:48:42 +0100 (CET)
+Authentication-Results: mxe95c;
+        spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
+Received-SPF: pass (mxe95c: connection is authenticated)
+From: Philipp Weber <kernel@phwe.de>
+To: Subash Abhinov Kasiviswanathan
+ <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: qualcomm: rmnet: Queue the acknowledgment of a MAP
+ command
+Date: Tue, 29 Dec 2026 13:48:32 +0100
+Message-ID: <20261229124837.393465-1-kernel@phwe.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,300 +87,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 2 (1) · Medium: 1 (3) · Low: 0 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] ocelot_netdevice_bridge_leave() in
-  drivers/net/ethernet/mscc/ocelot_net.c returns early when…
-- [High] ocelot_vcap_block_remove_filter() in
-  drivers/net/ethernet/mscc/ocelot_vcap.c frees the list entry that…
-- [Medium] The patch makes a partly applied VLAN filtering change
-  reachable on felix.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the changelog
-  names it and leaves it in place.
-- [Medium] This problem wasn't introduced by this patch, but
-  ocelot_bridge_num_put() in drivers/net/ethernet/mscc/ocelot_net.c…
-- [Medium] This problem wasn't introduced by this patch, but an ocelot
-  switchdev port that leaves a VLAN-aware bridge stays a member of the…
-- [Medium] This problem wasn't introduced by this patch, but vcap_cmd()
-  in drivers/net/ethernet/mscc/ocelot_vcap.c discards the result of…
-- [Low] This problem wasn't introduced by this patch, but
-  tools/testing/selftests/drivers/net/ocelot/tc_flower_chains.sh does…
-
---
-
-net: mscc: ocelot: allow a VLAN filtering change on a port with a PVID
-
-ocelot_port_vlan_filtering() refuses a VLAN filtering change while a VCAP IS1
-filter on the port replaces the VID, but it also counts the reclassify filter
-that the driver itself adds for each VLAN-aware port with a PVID. This patch
-restricts the check to filters added by tc, which have id.tc_offload set, so
-that such a port can become VLAN-unaware.
-
-> diff --git a/drivers/net/ethernet/mscc/ocelot.c b/drivers/net/ethernet/mscc/ocelot.c
-> index 90d57eb6e4198..b8d20e12bfd87 100644
-> --- a/drivers/net/ethernet/mscc/ocelot.c
-> +++ b/drivers/net/ethernet/mscc/ocelot.c
-> @@ -756,6 +756,7 @@ int ocelot_port_vlan_filtering(struct ocelot *ocelot, int port,
->  
->  	list_for_each_entry(filter, &block->rules, list) {
->  		if (filter->ingress_port_mask & BIT(port) &&
-> +		    filter->id.tc_offload &&
-
-[Severity: High]
-Can this now lead to a read of a freed filter in
-ocelot_vcap_block_remove_filter()?
-
-With the new condition, vlan_filtering 0 on a port with a PVID gets past this
-check and reaches the deletion of the driver's own reclassify rule:
-
-ocelot_port_vlan_filtering(vlan_aware = false)
-  ocelot_port_set_pvid()
-    ocelot_update_vlan_reclassify_rule()
-      ocelot_vcap_filter_del(ocelot, filter)
-        ocelot_vcap_block_remove_filter(ocelot, block, filter)
-
-The filter passed down is the list member itself, as returned by
-ocelot_vcap_block_find_filter_by_id(). The loop frees it and then keeps using
-it as the comparison key:
-
-drivers/net/ethernet/mscc/ocelot_vcap.c:ocelot_vcap_block_remove_filter() {
-    ...
-	list_for_each_entry_safe(tmp, n, &block->rules, list) {
-		if (ocelot_vcap_filter_equal(filter, tmp)) {
-			ocelot_vcap_filter_del_aux_resources(ocelot, tmp);
-			list_del(&tmp->list);
-			kfree(tmp);
-		}
-	}
-
-	block->count--;
-}
-
-On a bridge with two or more such ports, the first port's rule is followed by
-the next port's rule, so the next iteration reads the freed filter->id.
-
-If that memory was reused or zeroed, could the stale id also match and remove
-a second rule? block->count is decremented only once, so
-ocelot_vcap_filter_del() could then get NULL from
-ocelot_vcap_block_find_filter_by_index() and pass it to vcap_entry_get().
-
-The loop itself predates this patch and was already reachable by deleting a
-PVID, but before the patch this command returned -EBUSY and did not get here.
-
-Would a break after the kfree(), or a copy of the id taken before the loop,
-be appropriate as part of this change?
-
-[Severity: Medium]
-Does this make a partly applied VLAN filtering change reachable on felix?
-
-Take a bridge with vlan_filtering=1 and the default PVID, where swp0 has no
-tc rule and swp1, visited later, has a tc action vlan modify rule. On
-vlan_filtering 0:
-
-swp0: ocelot_port_vlan_filtering() now succeeds. It adds the port to the
-      reserved VID, clears VLAN_AWARE_ENA and VLAN_POP_CNT, programs the
-      reserved PVID and deletes the reclassify rule.
-swp1: ocelot_port_vlan_filtering() returns -EBUSY.
-
-__switchdev_handle_port_attr_set() in net/switchdev/switchdev.c stops at the
-first hard error and does not undo swp0. br_vlan_filter_toggle() in
-net/bridge/br_vlan.c only restores its own option:
-
-	br_opt_toggle(br, BROPT_VLAN_ENABLED, !val);
-
-The command fails and the bridge reports vlan_filtering=1, while swp0 is
-VLAN-unaware in hardware. Setting vlan_filtering to 1 again does not repair
-swp0, because br_vlan_filter_toggle() returns early when the value is
-unchanged.
-
-Before the patch, swp0's own reclassify rule caused -EBUSY before any
-register was written.
-
-Could all ports of the bridge be checked for tc vlan modify rules before any
-of them is programmed?
-
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch, but could
-the selftest check the command that is being fixed here?
-
-In tools/testing/selftests/drivers/net/ocelot/tc_flower_chains.sh, both
-test_vlan_ingress_modify() and test_vlan_egress_modify() end with:
-
-	ip link set br0 type bridge vlan_filtering 0
-
-	log_test "..."
-
-There is no check_err after the command, so RET depends only on the earlier
-tcpdump grep. The script passes with or without the new
-filter->id.tc_offload condition.
-
-There is also no test that attempts the change while a tc vlan modify rule is
-installed and expects it to fail.
-
-For ocelot switchdev ports, checking the exit code would not be enough,
-because ocelot_port_attr_set() drops the error.
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but should
-vcap_cmd() in drivers/net/ethernet/mscc/ocelot_vcap.c report a timeout?
-
-It returns void and discards the result of the poll:
-
-	read_poll_timeout(vcap_read_update_ctrl, value,
-			  (value & VCAP_CORE_UPDATE_CTRL_UPDATE_SHOT) == 0,
-			  10, 100000, false, ocelot, vcap);
-
-If a command times out, ocelot_vcap_filter_del() has already removed the
-software rule and still returns 0.
-
-If the command that timed out was the one invalidating the last entry, could
-the switch keep the IS1 reclassify entry of a port that became VLAN-unaware,
-while ocelot_port_vlan_filtering() reports success?
-
-This comes from reading the code only. There is no evidence that the command
-times out on working hardware.
-
->  		    filter->action.vid_replace_ena) {
->  			NL_SET_ERR_MSG_MOD(extack,
->  					   "Cannot change VLAN state with vlan modify rules active");
-
-[Severity: High]
-What happens when this -EBUSY is returned during a bridge leave? It is still
-returned for a port with a tc action vlan modify rule, and
-ocelot_single_vlan_aware_bridge() can also fail if two bridges are VLAN-aware.
-
-ocelot_netdevice_bridge_leave() then skips the rest of its teardown:
-
-drivers/net/ethernet/mscc/ocelot_net.c:ocelot_netdevice_bridge_leave() {
-    ...
-	err = ocelot_switchdev_unsync(ocelot, port);
-	if (err)
-		return err;
-
-	ocelot_port_bridge_leave(ocelot, port, bridge);
-	ocelot_bridge_num_put(ocelot, bridge, bridge_num);
-    ...
-}
-
-__netdev_upper_dev_unlink() in net/core/dev.c ignores the notifier result, so
-the port leaves the bridge anyway while ocelot_port->bridge still points to
-the old bridge net_device.
-
-If that bridge is then deleted, does the next join on any port read freed
-memory?
-
-ocelot_port_bridge_join()
-  ocelot_single_vlan_aware_bridge()
-    br_vlan_enabled(ocelot_port->bridge)
-
-The early return predates this patch, but the second scenario in the
-changelog starts from this failed-leave state:
-
-  "A port is in that state after a bridge leave at which a tc vlan modify
-  rule made the VLAN filtering change fail."
-
-If the old bridge was deleted in the meantime, the rejoin reads the stale
-pointer before it reaches the check changed here.
-
-Since the leave cannot be refused, should ocelot_netdevice_bridge_leave()
-finish its teardown even when the VLAN state change fails?
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but should
-ocelot_port_attr_set() propagate this error? The changelog mentions that the
-error is dropped, and the patch leaves that in place:
-
-drivers/net/ethernet/mscc/ocelot_net.c:ocelot_port_attr_set() {
-    ...
-	case SWITCHDEV_ATTR_ID_BRIDGE_VLAN_FILTERING:
-		ocelot_port_vlan_filtering(ocelot, port, attr->u.vlan_filtering,
-					   extack);
-		break;
-    ...
-}
-
-The result is not assigned to err, so the callback returns 0 and
-br_vlan_filter_toggle() does not roll back. Two cases remain reachable after
-the patch:
-
-a) With a tc action vlan modify rule on the port, vlan_filtering 0 succeeds
-   in the bridge while the port stays VLAN-aware in the switch.
-
-b) With br0 already VLAN-aware, vlan_filtering 1 on a second bridge br1 with
-   ocelot ports succeeds. The ports of br1 stay VLAN-unaware in hardware and
-   forward without VLAN filtering.
-
-After b), ocelot_single_vlan_aware_bridge() fails for every port. A later
-leave from br1 then aborts in ocelot_netdevice_bridge_leave() and leaves a
-stale ocelot_port->bridge pointer, which the next join dereferences if br1
-was deleted.
-
-ocelot_switchdev_sync() and felix_vlan_filtering() both propagate the same
-error. Could the result be assigned to err here as well?
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but does
-an ocelot switchdev port that leaves a VLAN-aware bridge stay a member of the
-reserved VID?
-
-ocelot_netdevice_bridge_leave() calls ocelot_switchdev_unsync() while
-ocelot_port->bridge is still set, so ocelot_port_vlan_filtering(false) adds
-the port to VID 4095 - bridge_num:
-
-	else if (ocelot_port->bridge)
-		err = ocelot_add_vlan_unaware_pvid(ocelot, port,
-						   ocelot_port->bridge);
-
-ocelot_port_bridge_leave() then skips the matching delete, because the bridge
-is VLAN-aware:
-
-	if (!br_vlan_enabled(bridge))
-		ocelot_del_vlan_unaware_pvid(ocelot, port, bridge);
-
-If the port later joins a VLAN-aware bridge with a different bridge number,
-only the reserved VID of the new number is deleted.
-
-The stale entry also has the port's untagged bit set, and
-ocelot_port_find_native_vlan() does not skip reserved VIDs. When the port has
-one untagged VLAN and some tagged VLANs, can it pick the stale VID and
-program it into REW_PORT_VLAN_CFG_PORT_VID?
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but is the
-test in ocelot_bridge_num_put() inverted?
-
-drivers/net/ethernet/mscc/ocelot_net.c:ocelot_bridge_num_put() {
-    ...
-	if (!ocelot_bridge_num_find(ocelot, bridge_dev))
-		clear_bit(bridge_num, &ocelot->bridges);
-}
-
-ocelot_bridge_num_find() returns -1 when no port uses the bridge, and a
-bridge number >= 0 when one does.
-
-When the last port leaves, !(-1) is false, so the bit in ocelot->bridges is
-never cleared and the number leaks.
-
-When a port leaves bridge number 0 while other ports remain, !0 is true, so
-number 0 is released while still in use. A new bridge can then get number 0
-as well.
-
-If both bridges are VLAN-unaware, ocelot_vlan_unaware_pvid() gives them the
-same reserved VID 4095, and their FDB entries are no longer separated.
-
-Should the condition be ocelot_bridge_num_find(ocelot, bridge_dev) < 0?
-
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: 
+ <179854852253.3232092.16083336056264551671@mxe95c.netcup.net>
+X-Rspamd-Queue-Id: 31D3280189
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Action: no action
+X-NC-CID: 3VcJEt9KixYl2VrKhi9snE0ZtTZpruqNoS4hgrZpKQ==
+
+rmnet_map_send_ack() passes the received skb to ndo_start_xmit() of the
+lower device. If the driver has recorded the receive queue, the queue
+mapping of the skb is still the number of this queue plus one. Drivers rely
+on the core to only pass queues that exist.
+
+If the command was received on the last of 256 queues of a tun device, this
+is beyond the array of queues, and tun_net_xmit() uses an invalid pointer:
+
+  BUG: KASAN: user-memory-access in do_raw_spin_lock+0x58/0xa0
+  Write of size 4 at addr 0000010100000704 by task rmn/45
+  Call Trace:
+   do_raw_spin_lock+0x58/0xa0
+   tun_net_xmit+0x9ef/0xd00
+   rmnet_map_command+0x1e3/0x200
+   rmnet_rx_handler+0x23f/0x330
+   __netif_receive_skb_core.constprop.0+0x96c/0xd60
+
+An unprivileged user can trigger this from a user namespace. If the tun
+device has only one queue, the acknowledgment is sent to queue 1, which
+doesn't exist, and is lost.
+
+The modem drivers ipa, mhi_net and qmi_wwan don't record the receive queue.
+The queue mapping is 0 there, and the acknowledgment is sent.
+
+Use dev_queue_xmit(), which selects a valid queue. The acknowledgment now
+goes through the qdisc of the lower device. It waits there if the device is
+stopped or busy, and can be dropped if the queue is full. Clear the state
+from the receive path that has a different meaning for transmission. Set
+the network header, since packet sockets on the lower device expect it.
+
+This was discovered by manual code inspection. It was reproduced in QEMU on
+an unmodified x86-64 kernel with rmnet on top of a tun device. With the
+fix, commands from the last of 256 queues and from the only queue are
+acknowledged. Not tested with Qualcomm hardware. The kernel selftests don't
+cover rmnet.
+
+Fixes: ceed73a2cf4a ("drivers: net: ethernet: qualcomm: rmnet: Initial implementation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Philipp Weber <kernel@phwe.de>
+---
+Tested with KASAN and lockdep, as an unprivileged user in a user namespace.
+
+A reproducer is available on request.
+
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
+index d334727e1f52..22f95807aa41 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
+@@ -52,7 +52,6 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
+ {
+ 	struct rmnet_map_header *map_header = (void *)skb->data;
+ 	struct rmnet_map_control_command *cmd;
+-	struct net_device *dev = skb->dev;
+ 
+ 	if (data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4)
+ 		skb_trim(skb,
+@@ -64,9 +63,11 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
+ 	cmd = (struct rmnet_map_control_command *)(map_header + 1);
+ 	cmd->cmd_type = type & 0x03;
+ 
+-	netif_tx_lock(dev);
+-	dev->netdev_ops->ndo_start_xmit(skb, dev);
+-	netif_tx_unlock(dev);
++	/* The skb can still carry state from the receive path */
++	skb->ip_summed = CHECKSUM_NONE;
++	skb_clear_tstamp(skb);
++	skb_reset_network_header(skb);
++	dev_queue_xmit(skb);
+ }
+ 
+ /* Process MAP command frame and send N/ACK message as appropriate. Message cmd
+
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227034717.634666-1-koralilgun%40gmail.com
+2.53.0
+
