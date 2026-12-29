@@ -1,94 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529488;
-	b=mKoXsAxZ+cE6S5voqLxcuSBSoJ13H/fxrQUDLO9ZhDAv7BIAGMKs67GispKGFgSi8Mml
-	 fR0yF7mJV+3B6vENawyvWTxaZA5PRix1eoOgGsoIK+JpAEhNGIrgypOsNR/lf91VSAoz1
-	 qguDl8BsEpRBAY6dfyoibidNWMYjUzKZA/1XoSNk1ZA/8eEnK6+kq+DZLbtD4oiR+BxTV
-	 o6akwbO0OuD1rujTMUrwarn28DN+crRQYuAbrL0JPXahfBAfsnO1X43Z9TbL+G6h8QQz7
-	 tVpfY4ueOJWWTtkcBwY93DpFqAMv0j85MAXxhcEkSAUW2JSmt0cvxRtzRaRviebzvTQ==
+	t=1798530021;
+	b=44r/5B5FItX5rxl3esBRp2MULImxljqEtQDIO4aNp1HYhNx/koZGO2bSSG7RP2303iXG
+	 z6Pbavws3TnSj4L+pGoXpayBucuwSe/g1JQBu1xFN0EadU03XhnKCxQXCT617ikSrdatj
+	 ax3ragNI7w8nKF9H+IZi+ELAQw99naw5UGtBY9EMYH/oeZCornn/qVW97FF8I/e0JorTW
+	 FyA3NxzRHSPQ8eP12gPZzQ3ag+L+tT4xsL2f9BxCjATovk+mxaze7unQSB5XZm6ixoVtJ
+	 /VyOSk/7Xl168a+1T2YiU6TKjFMBm58/t1cLscPq3lFAToB6YRRqt9Y1gK42wGWy4CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798530021;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
 	 Content-Type;
-	bh=UsVT/RSOZa5hPlVFmZx4g2IiC3XMVjaktRLTPR9VPn8=;
-	b=eHutvdc5kWxqzcP1MyPZEco7Yk8XmekA0rpYNN7brMAgjmkFZs8hrojJbLnWrw8uhYMR
-	 AxIu8oOK7kg8ibwsZsVjf9m0oAQFOkJyzwOpmW/1FmF1XvqQuvc7BwnONwtSCqeA3S007
-	 zZLZ2BcDsYuOi0Vq0WfFtA3DdE14fGUft9J0zMF7NhKzrMsOJuHGn0Bel6K1snLVtopk/
-	 RnEMqZrYEoBIzEdsypb9KhSqXXKGQk9aXXZ+haIT0eyWJ5eLT9HQZTPtigf+60o26kFL2
-	 2NW81r8238D4Z0Hm5W4z5oAWTM5cX74ZLCD2/ResIhTIOPazQvU/A6Yek+AelsPrW/Q==
+	bh=uzKnG0Qh6VvuFhn1EehNagS1HGFta25y5PfkpvCtxtA=;
+	b=5GN9xg7jcoeGkREXZ+Sc0YceRGL0hRMnQnBWBm07XB5QMKIMVlffKkVM0tGzXHAKP8UD
+	 7IwiD6yyyoz6RjsIgOFXAfAIbfX+frnbEPEMHZzfOIb41mMMKPhmuHg1VySm7G18OoWjQ
+	 kvOkD4WDzD4eL7txDbjQz7QzReVyi331sPHF9MlYvctX4IWWxPw4RF0I7ZSZvv7boqsaN
+	 G6aF2BSsDWgqRn00fn4Am9tqEPszLnmDVCL2kF+4GPtrsazu2+YPKDiex5dU6lSv9+JHg
+	 xf2yp1VnYGPJ5rBeK1M5vaqJIGr5G+wHBmMtHX22usAVuwPNW6gh4rkw0eZ0rU+DcTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=MJ0Hz4+Y;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="LWKp/5qz";
 	arc=none smtp.remote-ip=209.85.216.98
 Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF2F606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBF2F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2176606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:40:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2176606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=MJ0Hz4+Y
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so3889967a91.1
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 23:31:27 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LWKp/5qz
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3bbf590f4fdso2101912a91.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 23:40:20 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798529487; x=1799134287;
+        d=1e100.net; s=20260707; t=1798530020; x=1799134820;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UsVT/RSOZa5hPlVFmZx4g2IiC3XMVjaktRLTPR9VPn8=;
-        b=YiuldVfqt0PjkimIppOZdmrhMVrozjs/p37SD8mQgc8ZthvVROeieY5Dn58iny3JIE
-         eokVQMhKDuerHYsYca63Mpj5cJWw42awoHHKa4y4X6YtnlV3nn/osxiRETCmcdvcqGWS
-         ljPi9/BesspIZLrLGhpCgbZQrKex8LrHKu7/ZgKncS5Y95JpZ3fHf4O97xWCqhv8top0
-         NIqlt1QXvRrcx4g02fUUS2NeBVrn8YYtnrt/1/50U8x9s2vUXnrh8vxwKYgCit1R9jy1
-         C1kh00NNJhCgqB6cRlszYsyDfdGCmntKR4FaVpqsqsCnKa5RiM+Mb2Pkw9LIp728ErDl
-         JVqw==
-X-Forwarded-Encrypted: i=1; AL+hErFJ3Yj0XniOfBe2bcGm2S3tMpIatN9OhEtdZZSXSEsrt/mUJ1HPr03X6itDTVjImG71stLhpm0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBO/lHp+xB9ZRM1H6YX6tGBC+5LMjmVV1WAdwasbisCIHN1axV
-	nw1ILcHWbnrq8z+AqFRAWebFQ7yWIeLIFuhrIUL24Vr6PgkzlSRaxzzdfXNrwdRTVxPkVBVI1wV
-	BK6nkwLFbCo3QipnUC8K0MrmaTfPwpfPzCPjPEK5KkYKACmTiRKhCHiBN2Gz8/7gZOTV5VP5DzT
-	CXfmIUYu1r/zCgdP7gu+hlI/ib9PwcwtLej1gY6ejXRLBRPX4MkiKkjtzwWJ1Y299IzcGhYrZ+r
-	2rHy3eF5bg=
-X-Gm-Gg: AZFdTZcgE+i76X212qWJIThNz9tsv57NKZefLeXPOK8P9k8VXRMg7NqcSAp0sza87oQ
-	eak/+1bfeTuws8leGFJiiB0BjoAByHxDdSaCKwFi9Ze52zcwgTHTHZT6DSl10hhA7FkerBsktYl
-	L8iAkSDT6Pf1yOEMRkSSU1UAqfkIT4vhi2gucJ6/doy8GbCIrtrfWwY6beIHpCWpk2OOVxfU4Mr
-	gZUy5d06tBBYkcdHQp4QxuKf/lZPagN8Ce1vv4avDT+vpR+S8yEDgjJLVvYQ3DcbHnOIl72m9Zs
-	t+M/jrVxIpMVA0O8sJdrrqOM1hufGkwTyhtK4mYCnATZrfZ63pj3ZrZLFZe59tRxZ03Us2Fu9YC
-	qVKL4wHb+kKZfRqw5VOIQeL2vGL09xq57bnSQC3eZsqOMQEZRNvmHe9ZsukgSxksuFDcfoS32u7
-	mViPZlPqfYJf91tOKjKwxEGkOgGJDBDZxILKBAxKj8DafPkz8R
-X-Received: by 2002:a17:90b:2804:b0:3bb:e342:9753 with SMTP id 98e67ed59e1d1-3bbe3429b84mr14301924a91.33.1798529487043;
-        Mon, 28 Dec 2026 23:31:27 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c8beb564sm21202241a91.2.2026.12.28.23.31.26
+        bh=uzKnG0Qh6VvuFhn1EehNagS1HGFta25y5PfkpvCtxtA=;
+        b=x5YSEUADdYknpN2G3G1xDuqvB14eYzxMw2pvZ6SKQypII4pl9VbXBq3xYB8TNMQUwW
+         EnYz6kMi0mqm6B3P2w9gOZZCf1datK5ntAleekF6w1pCtEIT9hhqHF8RJhyP9AH27OaF
+         zksfKfZabfdBwSpEeS5yRjL2ohwQw8f9x1ysHI7WOtMtLdCNg+feJo45mrV3eptXlmg1
+         2ti4MKXBNYWCcRE3UfAoUIZoa8mqxJJOKS9tnl0tsOOBac0+UZxEunj2kTO/F3jQcriQ
+         oF/ZZ/LyA0BKJeMqKghTsbKPQ2JpM30gf8BoDmekpAdYTIi4UTnKiSM5zyQ1pHX3logh
+         ck2A==
+X-Forwarded-Encrypted: i=1; AL+hErGrqrgsjU6SYcAaJCmV22QExv109G0o0hkgijSI+01X/aM9s+n8Q1trYlGHIjlqeLrPKcesvoc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKD/A8wirp02g6mlJj3ap9QGE1COTUoqiPI8pqeikxdszL1CD1
+	io8pK8PLxC32yrMIKHhdbGuZZ7Wp1GahJATtb4WGFvRyX1wvdZoTl80xtbjv2yi0fO77XnClPUg
+	hf8UaRdnCC5ZRAU2bF9b44UsaWDTRTJGrgzGVwYVFgLA9CrBPOug/PhqYeSffiQZsCj7AkoPU1n
+	/jvEbMMN/t963GEvzVSeW8Qi9O/Lu+uVYHjhhCmL595zpoYqoxZytjUpYK5B9nBVYoZWwh+nazd
+	EFDCsGiSiU=
+X-Gm-Gg: AZFdTZd+OHH0aOi//+uHvnn3h61H2IiJm817EmNF3G4IRn1i151FdPYLEud5qcuvIde
+	7VZN1/QIFPm1kc4Pi6eySG7Wjp8Ubc1bpPo2eysUccQsobTd8CLR8P7qaAHe05Fwp913bIKnf1N
+	vCdwTPiEVEg2CEppMsO6Y04GY+putgHnYi3ynR9tDMCs3DHpgHG9ILQivCKZpjXrZFH7jXT2nFn
+	UD2gdug/o9e/smEil5YUfudkLmXV6xbXNltoITJcYv8E01endXVcxRIDbaxnrsU3tBl4cNslA02
+	+mX3G/e2ChiZFdSYHzaLqXMATGrLitf1wS+0OF7Zg8ZrGf1EL5bX7IFhTaIDGdMRRZVyTnPQlJZ
+	fU9I8+Mcd9pE7fPVBLds4K38F00PtsF53RQ3mszrQyZl91zG0z+AMDeZRtTdaPjFJKQYRuTbQus
+	GoP4gsUaHd70vlATxyK9IrTB9W86X3L7W9c/DW0G7oJ09n+Q==
+X-Received: by 2002:a17:90b:5344:b0:3bc:97c2:463c with SMTP id 98e67ed59e1d1-3bc97c247e7mr3383917a91.36.1798530019999;
+        Mon, 28 Dec 2026 23:40:19 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bc7a442e6asm2273344a91.4.2026.12.28.23.40.19
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 28 Dec 2026 23:31:27 -0800 (PST)
+        Mon, 28 Dec 2026 23:40:19 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b5e3b5daffso7827259b3a.2
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 23:31:26 -0800 (PST)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0a705db8dso6561860b3a.3
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 23:40:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798529485; x=1799134285; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1798530018; x=1799134818; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UsVT/RSOZa5hPlVFmZx4g2IiC3XMVjaktRLTPR9VPn8=;
-        b=MJ0Hz4+YjkVrDPlhL9gMEYdprimd/IooWEcUD7prUMESnw+ziELHPJtISYqSz5sMby
-         +uHy4+hDC/keb/O3i1zLsL9MsiEUbYNh89kG4cOsXwUr4hRP0CZRH3yAUdfsSJ4YR9d5
-         8uZGj7r+bk3FXsVl5wP6gHU48eMFh1KPy5sMo=
-X-Forwarded-Encrypted: i=1; AL+hErGh0rA8EHpiuNpHif0bYv76odNv+AJmf5L9+pXmDUYdoOFIoLV2TmJ215/QTCakdVr1lV6kWvU=@vger.kernel.org
-X-Received: by 2002:a05:6a00:430b:b0:8e1:bab1:bb7 with SMTP id d2e1a72fcca58-8f274e393fcmr16563060b3a.46.1798529485211;
-        Mon, 28 Dec 2026 23:31:25 -0800 (PST)
-X-Received: by 2002:a05:6a00:430b:b0:8e1:bab1:bb7 with SMTP id
- d2e1a72fcca58-8f274e393fcmr16563051b3a.46.1798529484806; Mon, 28 Dec 2026
- 23:31:24 -0800 (PST)
+        bh=uzKnG0Qh6VvuFhn1EehNagS1HGFta25y5PfkpvCtxtA=;
+        b=LWKp/5qz6alBjC2y0Pe1dggFTPjXaD+DZ34Znx4ou9t4Zda4d8GOOBuLdQIXaL+rjQ
+         Duhu6EhD00x3Tuup5sZvdKdwzdqqP3F1OeOa5pCGfBsdz27kImxiAp1QSdz3mcpgVV3e
+         Nu/rW+vTyG2DDeWOYvX2FNvafwJ9DUpdQ+rvI=
+X-Forwarded-Encrypted: i=1; AL+hErFDaNs/KkwrmLCiCIMc9FmXh3ZmvsZ6fgrZv84QfQaJTQA3J28lXLt0QooNu0MZ+AuakubY3sg=@vger.kernel.org
+X-Received: by 2002:a05:6a00:6c85:b0:8e0:cc88:c39e with SMTP id d2e1a72fcca58-8f274c64e52mr16253400b3a.10.1798530018095;
+        Mon, 28 Dec 2026 23:40:18 -0800 (PST)
+X-Received: by 2002:a05:6a00:6c85:b0:8e0:cc88:c39e with SMTP id
+ d2e1a72fcca58-8f274c64e52mr16253382b3a.10.1798530017657; Mon, 28 Dec 2026
+ 23:40:17 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,33 +98,33 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261225054647.2304552-2-pavan.chebbi@broadcom.com> <179852427233.2435140.18349612548017427030@kernel.org>
-In-Reply-To: <179852427233.2435140.18349612548017427030@kernel.org>
+References: <20261225054647.2304552-3-pavan.chebbi@broadcom.com> <179852427339.2435140.2087743440232502059@kernel.org>
+In-Reply-To: <179852427339.2435140.2087743440232502059@kernel.org>
 From: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Date: Tue, 29 Dec 2026 13:01:13 +0530
-X-Gm-Features: Aa3M54ppIfUqSV4-saOV-Ch3RhhkDWWY9MUEiBTWRSKySpREsmTJHuGl7v_0SvQ
-Message-ID: <CALs4sv1TPh7L+_uVE8xESZTdN9N5ndciVArYg98rCUy4E9TKMg@mail.gmail.com>
-Subject: Re: [PATCH net v4 1/4] bnxt_en: Stop DMA if a ring free times out in
- queue stop
+Date: Tue, 29 Dec 2026 13:10:06 +0530
+X-Gm-Features: Aa3M54prbHx_4m1dQPdf3x6HuuJjh17zrL_9sAuW9G7uYTfT2vAqx3vR6RU_x2A
+Message-ID: <CALs4sv3J-qCYRtPh+1OZb7wk0aNjSLPyA45YEYY=0K3TAbS5yA@mail.gmail.com>
+Subject: Re: [PATCH net v4 2/4] bnxt_en: Unwind queue start instead of closing
+ the device
 To: netdev-bot+sashiko@kernel.org
 Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch, 
 	andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org, 
 	netdev@vger.kernel.org, pabeni@redhat.com
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000001b40920663c0c76a"
+	boundary="000000000000de4af20663c0e608"
 
---0000000000001b40920663c0c76a
+--000000000000de4af20663c0e608
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Tue, Dec 29, 2026 at 11:34=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wr=
 ote:
 >
-> Thank you for your contribution! Sashiko AI review found 5 potential
+> Thank you for your contribution! Sashiko AI review found 13 potential
 > issue(s) to consider.
 >
-> Critical: 0 =C2=B7 High: 4 =C2=B7 Medium: 0 (1) =C2=B7 Low: 1 (1)
+> Critical: 1 =C2=B7 High: 5 =C2=B7 Medium: 4 (2) =C2=B7 Low: 3 (2)
 >
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -134,72 +134,101 @@ k
 y
 > (one such reply per series is enough).
 >
-
-Most of the findings on v4 are outside the changes made since v3. Many are
-pre-existing, carried over from earlier reviews, or repeated across the
-patches, and several are about intermediate commits where a later patch in
-the series already fixes the issue.
-I've answered each below and also for the remaining patches. But kept the
-pushback consistent with the v3 version.
-
-However, there are a couple of valid new comments like the patch
-order, the commit
-message and comment wording, and one Fixes tag.
-
-I will send a v5 for that.
-
 > New issues:
-> - [High] At the target commit only: after bnxt_queue_stop() stops DMA it
->   still returns 0, so netdev_rx_queue_reconfig() calls=E2=80=A6
+> - [High] In this patch, bnxt_set_vnic_mru_p5() ignores the return value
+>   of bnxt_hwrm_vnic_update() and returns 0.
 
-Ok, yes. v5 will put "bnxt_en: Unwind queue start instead of closing the
-device" before this patch, so the netif_close() path is gone by the time
-DMA can be stopped here.
+As noted in the review itself, this is fixed by the next patch in the serie=
+s,
+"bnxt_en: Propagate MRU update errors in queue stop and start".
 
-> - [High] The new checks in bnxt_queue_stop() and bnxt_tx_queue_stop() act
->   only on -EBUSY.
+> - [High] After a double failure, bnxt_queue_start() re-enables NAPI with
+>   in_reset =3D true and rx_next_cons =3D 0xffff so that leftover completi=
+ons=E2=80=A6
 
-As in the earlier review, this follows the close-path handling from commit
-a21be382802e ("bnxt_en: stop DMA before releasing rings the firmware did
-not free"), which also stops DMA only on -EBUSY. Changing that belongs in
-a follow-up for both paths.
+This needs both the new and the saved queue to fail to start, with a TPA
+backlog pending. Before this patch, a failed ring allocation in the first
+start already ended in netif_close() and a NULL dereference of
+bp->rx_ring when the core restarted the saved queue. As discussed in the
+earlier review, hardening the window before the reset runs is a larger
+piece of work, better done separately in net-next..
 
-> - [High] At the target commit only: once DMA is stopped,
->   bnxt_queue_start() always reaches err_reset and calls netif_close()=E2=
-=80=A6
+> - [High] Without TPH, bnxt_queue_stop() neither frees nor clears the RX
+>   completion ring.
 
-Same as the first one, will be fixed by the reorder in v5.
+This is not specific to the rollback. Every queue restart without TPH
+starts the new queue with rx_next_cons =3D 0 on a completion ring that
+bnxt_queue_stop() did not clear, so a successful restart has the same
+exposure. Before this patch, a failed VNIC update left the new queue
+running while the core restarted the old one on top of it.
 
-> - [Low] Two statements in the commit message do not match the code being
->   patched.
+> - [High] The new unwind in bnxt_queue_start() treats bnxt_queue_stop() as
+>   proof that the hardware rings are released, but bnxt_queue_stop()=E2=80=
+=A6
+
+As in the review of the DMA stop patch, this follows the close-path
+handling from commit a21be382802e, which also stops DMA only on -EBUSY.
+
+> - [Medium] bnxt_tph_update() now breaks out of the loop on any
+>   netdev_rx_queue_restart() error.
+
+A stale steering tag only affects cache placement, not correctness, while
+continuing after a queue was left without rings would program it into the
+VNICs. Stopping at the first failure is the safer choice here.
+
+> - [Medium] The new saved-queue block in bnxt_queue_start() first frees
+>   every buffer the saved queue held.
+
+The freed buffers go back to the same page pool, so the refill normally
+gets them back, as the review also notes. A short ring is handled the same
+way as in bnxt_rx_ring_reset() and on open, which use the same helpers.
+
+> - [Medium] bnxt_en: deferred page_pool_destroy() causes zcrx DMA use-
+>   after-unmap
+
+Same as in the earlier review. This needs both starts to fail. Destroying
+the pool here would need every user of rxr->page_pool, and the reset, to
+handle a queue without a pool, which is more than this fix should take on.
+
+> - [Medium] bnxt_en: queue start error paths allow doorbell writes to
+>   freed CQ rings
+
+Same as in the earlier review. The old err_reset path also enabled NAPI
+and armed the NQ before calling netif_close(), and the longer window only
+follows a double failure.
+
+> - [Low] The commit message describes the old HWRM-failure path only as
+>   hitting the RTNL assertion in __dev_close_many().
+> - [Low] The new comment in bnxt_queue_start() says the driver will post
+>   the saved queue's buffers again from index 0.
+
+Both updated in v5.
+
+> Confirmed issues, not fixed yet:
+> - [Critical] The rollback enabled by this patch can leave a provider-
+>   backed queue live after an io_uring zcrx close.
+
+Restarting the saved queue when the new one fails is what the queue API
+expects from ndo_queue_start(), and netdev_rx_queue_reconfig() does it for
+every driver. io_close_queue() ignoring the error from
+netif_mp_close_rxq() and unmapping anyway is not specific to bnxt. The
+core already WARNs when the close fails, and devmem checks the result
+before unmapping.
+
+> - [High] When the saved queue also fails to start, bnxt_queue_start()
+>   leaves its RX ring with fw_ring_id =3D=3D INVALID_HW_RING_ID until the=
+=E2=80=A6
+
+Same as in the earlier review. This is only reachable after a
+back-to-back double failure, which the core already treats as
+unrecoverable
+
+> - [Low] The new comment in bnxt_queue_mem_free() says "A failed start
+>   zeroes the clone" and that the driver keeps the ring memory.
 
 Will be fixed in v5.
 
->
-> Confirmed issues, not fixed yet:
-> - [High] The DMA stop added to bnxt_queue_stop() and bnxt_tx_queue_stop()
->   does nothing when a firmware fatal condition or a pending firmware=E2=
-=80=A6
-
-Same as the -EBUSY one. These come from bnxt_stop_dma() and apply equally
-to the close path. As discussed when that commit was reviewed, hardening
-them is a larger piece of work..
-
->
-> Pre-existing issues:
-> - [Medium] This problem wasn't introduced by this patch, but
->   bnxt_resume() calls pci_set_master() without checking=E2=80=A6
-
-this is pre-existing since commit a21be382802e and is not changed
-by this series.
-
-pw-bot: cr
-
-> - [Low] This problem wasn't introduced by this patch, but the comment in
->   bnxt_queue_stop() says NAPI is disabled after freeing the rings=E2=80=
-=A6
-
---0000000000001b40920663c0c76a
+--000000000000de4af20663c0e608
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -292,13 +321,13 @@ eIj4fd2b29HwMCvfX78QR4JQM9dkDoD1ZFClV17bxRPtxhwEU8DzzcGlLfKJhj8IxkLoww9hqNul
 Md+LwA5kUTLPBBl9irP7Rn3jfftdK1MgrNyomyZUZSI1pisbv0Zn/ru3KD3QZLE17esvHAqCfXAZ
 a2vE+o+ZbomB5XkihtQpb/DYrfjAMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
 ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
-MjAyMwIMClwVCDIzIfrgd31IMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCBQ7YPT
-hrlBobOp2kEW4YoQ1znW4vbwODt+HTeDEkjdtDAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
-CSqGSIb3DQEJBTEPFw0yNjEyMjkwNzMxMjVaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
+MjAyMwIMClwVCDIzIfrgd31IMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCBc6/y7
+lybl+P9umTjuzD6NNO23AyY6Er0g2A5sT89FHzAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
+CSqGSIb3DQEJBTEPFw0yNjEyMjkwNzQwMThaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
 MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
-SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQBMmHn4iaUVCus/WYcKbdYyJ8RfJ3Uuz5nOuaNkqjMz
-wf5rCckX6Fm46tYw8LsoGYJdH/BqAhuUwixMY6xrAVBXMNBVm8Txx13T/X1DBbf6MybEsQB5V4hi
-H7JtKN59VxoRhjPNTL6V1hDuR56vUj36DE8qygaZlRQaRFqvTHplU6uQaJFUaRaFL3Y69w1arpRw
-RUy+32S+fqIeLHgyxH97T1lXOyDQ509Onruhi88duZPc7pLOhCl9lApC9EEHwonolsSl1v85S+2L
-Vt5Mb+X8kbw2OqVrS6/koOI76p2GwUQ9ALkZIU6NbVvBCV5AeIGE7lU8MVwr6/QdZ3HFpTN7
---0000000000001b40920663c0c76a--
+SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQCCI9JYmjRJ+kn/mmyX8czvLdcXB31Qt/Qw6q1s9dBn
+Cfrgi2EFKneKVDdC2y0L5MTi44RRxwckmu4DH6JH1VBwXpprBmj7hg+tkpcHfyfTnqjakjqgeXuW
+9EPp4oo/dVLcTsTVtmE8JzAk5MKxYRaDh5+TtBD628W70K+yIKrQMqGh0yFJQBxBUPHOSl6hmrc0
+vPMVoxr+j8lJ8us3Pyacxr/y4Jr1bkuwjOGdQKW6MCNg/2Ek5YxPjMIqNxKKGmOzEl9+Il7Mnz4G
+OHDSgGNKdwoCOOWi9Te6R25oCUxBjCo27u08wmmbXxj0hA0VN+38u8Rrjw+l6i2AUpqjBRhY
+--000000000000de4af20663c0e608--
