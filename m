@@ -1,89 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563800;
-	b=J2ALTiOwhl8yEX6QStm/sWnXWDUNULtGjdkUOvCNu0iKp0x0dQ8MXfTGw4mO0L/2MqnV
-	 vS5JEYf+VdRxGk9pqoaBo5n3lbpP23y7qsCwNWZZbhPrVkf5G1AiOOwkptqeBiN1J4OXa
-	 bFnkq3gDDPJFtkdL43P6XBBY/qdvK/2cH4aAtHQSeBjG28f+QO4Rvh8b55aOtI8QEgsvp
-	 c3NUmjvGtZDV87tZq5m4Aj/p9/JAzdB/CNuUN3mC2r7d5Hk8Re+xgXfJfrTxZTbjNimt5
-	 RC2cturqxa+zVHQIOD1fFkgvaz4r1b/fu6W7Y0U0pD/sklobN0iweq5vgUbzNi9qqQQ==
+	t=1798564169;
+	b=XlFla/IWi3mnx0pH9rG38Z33VRCKvqunUqPnHQ7jMi8asDBZ7Q0WAcFEXfXW+HqL4GiA
+	 TsEwUUJGjk6EkEKx1bVxSbrDZvzBVf1gEFE77zzc4fJod37c0XAnoNhYTp2uXBK1gKT/l
+	 N7zzDXF6uJe/KIZI81WfLyAdVXBO0PLnFj3q+qBYEh4Zct9M80bfaWN41Pn7ujRdlN2OA
+	 2HxqSLeECs38Csksmj2YiROgqplAXoPsQha/EdWNshiFfaWoHd55GIpvSlyCWzjyn8J5g
+	 GM6Q5CUhf2CChc2WOux7xREuyPOPrXGqFb2aL+RBcvCELD1Hg4m14VBcRmJqqc+p9Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563800;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=92+be1p5Dv9FgwVMwsiB1zUPLVVYdbZIYtrZ6DQaNr0=;
-	b=OcwRBuYJSCtC1C/G7f2/ZHtKCOn2he2HHlBJPHNjBhMRO20gJZVD4524wPPrL1sO0Nko
-	 OKYlOvPqNmCQI8oJMc7U2KyRS8EWeRmRuv13gn56zjs6FxLevlxoI5mt9vctTmC2Ybexa
-	 2+ZGAYS80FVK78qdIMLh+Ej2q0gs0bW6qrCBz5ru8lenkBcLXJlQL2vx3nwP+u6Ap/ME0
-	 ytuerLAVwQgF4cJAJxPwbdhWVazJXtEondWLQQNWNzlp68KFXZ9HsNC8LM2WlSZiCF8Y9
-	 JeexySmObDusylE9Fy9VLl8J6YoEd1j27GxOQV8rlt2FOK/za63aGIA83BDQMpTsvFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798564169;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Srz34Q/VNsFBznc0NNjU1ahlZFNuFGcEP9MrbaY7+Co=;
+	b=zvgUYzume6O93G7GENvtAQcP5U6eiO7s60BIdhT+XDA5Iv1MrEz3AV0V7rNKO++g0duZ
+	 xG4uIhyppRzQxYOeiNqa0h16/cq6FHLaUsLVqjavGTzSX/jp45ZaGnsmmIotId+1bKjLQ
+	 KtqcKoqHPK51aylrG5Q/WQzXehdZTUyhMvLl/wcsiczRGrvcT4Ew4WKnrlYovgISK6n+F
+	 UMM6l11jRr8pz83rSGPDgq4/nEFJO6KuRgsrw5bKv2K/jfFfwv7c8hYIcbq1xZwqkgJyG
+	 hQda1xG2iY+5Md7P/7IOwRqCa71QQJvdXZgNUb1wL+JmmBWD8hVzjoyg2xaFE2qFyog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XN0X6XP/";
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=qiB4qqPk;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F72606A335
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 17:03:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F72606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83616606A31F;
+	Tue, 29 Dec 2026 17:09:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83616606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XN0X6XP/
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38adaf3b69aso6854886eec.0
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 09:03:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798563799; x=1799168599; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=92+be1p5Dv9FgwVMwsiB1zUPLVVYdbZIYtrZ6DQaNr0=;
-        b=XN0X6XP/azwGSs1zXknZkZoJXOhJkaaT3yqfDrUzBt8uEjBt0Gt+ZDFYcme8nSHEha
-         qZT5Ehi00yDBSBIeRJ0ymCwu2CONxQa0TsqWqbEvqfc4m7hjX5E8QlSbN9qSKQmMlQ7A
-         cxeDAm7hMIbLVZXf9ggn1yJuZUMC1TEM7TcbdeeeIcovPGUKQJkYZtuZYPXUBdHlg9JT
-         NGqZZxI9C8jT23rg4YMobVFFF38bMXcBIw2tyGRD9TYacsT20sbCjffMzDU1RxWwOKII
-         Q0oxksNwCeSJb7Jvy1b4ba4Ipwc+Tyds4AXA3K/V2D+mY1S/eM56vkoV1XyJPG8g0nvy
-         3iOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798563799; x=1799168599;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=92+be1p5Dv9FgwVMwsiB1zUPLVVYdbZIYtrZ6DQaNr0=;
-        b=F01XHgmT4g4RQ2c1xhxlCh2FvxeHDqPfKUbirmUB5xHpNbNDSjMZK6DDTo9mjpaeR/
-         d/NXz3eY6Dfvqe1hfHzuNs+x/kXafvMK/w7he2ktrogrSfgkvmjHtOa4nnRzzr/XymM+
-         /ywn38+C/muPlCqk5aC6pGnp/zhCERtbYVYs8KgKwGyACTvpgB7M919QooEd409sMyAX
-         /vY43gj8gL5kcycTbdyYe/8pUXt5qA0suCxqJZFT6Rmt1cnB80NN0mTtEFcTWZtYenEK
-         n+H2G9FVkG9DC4Y2WhhZo5yUTb5U2vn6bL0CsXeDeU8YvbYJKg6vPWNOHTxmGM6PbhGo
-         22dg==
-X-Forwarded-Encrypted: i=1; AL+hErF5GfbMydJzinL5JSJq0mgJ8kvE1k1+TNqUziUTrCALhAoTDRg98F/KLzJEMVSdJQuD31NgNO0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJfHQaYkD22zDovsfkcsuGD0vw3pdc5vaotOt+FDhDQDGvWgDt
-	qEWAeFMWtkxGW8OWY3BVz75AJw18UVaCfHnVBUw1Fwjc/Kv8dSNDeFRI
-X-Gm-Gg: AZFdTZdgRS3jz1IUeDKLsohnvMW+PuXUZuV4aV3NEbm+TiiN8Nfl+/QGtA9FV8xzCi6
-	DcybksHuMuwJuFikE3/GxPTxj5D0RgljzvVvbc9srdvShBhC+Kq8mioJwExGx98GbcTzhmsJatp
-	GGwAMbqd9A+pnbnBoJzeVQJHe2Jb//84oBg7kjOKLHypIZGOpxLHZcrSHsxiryXwesT3BbAd+il
-	bpqEO+BDqRcKD9mXVHqUc2qt7sRLyPEgdAaqv5Cr6Zz3+LDzRNTl3RYon8ctavEODyVW+wNHfl6
-	9cs0qwStqkEb+uUiq/k+TxOdW107QsO4TFNGh61XtTyYc5aoLHayOgV1WC3WoRSbGYZfYIXAeb4
-	loBwaW24mS4seR4AGdkSppBLIRYqjTzBCJotAN+MPfMFJOGFtu5nh/us/LKmYqum/977OzFS8ft
-	NksQMYfB/AonG31SQs3EvUYz0KqbQqcMAlaB+bvwOmjJSuJR/RJt6L46GvadKs6uegY290N3+0T
-	vAh3lQWEJbg0Z/gShUfnaVWmPNUHl4pnGBtubTVRCN+/s5bNBiRcpTPxSoOHdemMUXNbaXtd4Hj
-	pOl2uoSJ7K0aCGdzH9gob8qoNFCAA9D7IEHKdSvy2F9ZjBhqtvdQhd03KokmYho/cElHsY2tH0i
-	qKJppTNG5rZvj
-X-Received: by 2002:a05:7300:3241:b0:386:c960:278 with SMTP id 5a478bee46e88-38b182ab6e1mr36384970eec.17.1798563798954;
-        Tue, 29 Dec 2026 09:03:18 -0800 (PST)
-Received: from ?IPV6:2620:10d:c085:21c1::11d5? ([2620:10d:c090:400::4:aafc])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm73062561eec.16.2026.12.29.09.03.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:03:18 -0800 (PST)
-Message-ID: <16c3add0-e39a-4ec3-8128-aa089ff02da6@gmail.com>
-Date: Tue, 29 Dec 2026 09:03:16 -0800
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=qiB4qqPk
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=Srz34Q/VNsFBznc0NNjU1ahlZFNuFGcEP9MrbaY7+Co=; b=qiB4qqPkDP3Nc6KnkJizA4jEk8
+	VOIuOifUK3uOCiZRhKsEWQaSqlwiDumuPpwF8MRRGsNWFNCt9t3++pdU/GuYG4eolLk7IS2dF1NhA
+	8BDFtLcJZ6Ge3gwOm8l/QMgyEG9dpKvEBZczme/RkaYauOOrbamB+zV9q82Y0Yc5pQTc=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xiahD-007UFC-Pm; Tue, 29 Dec 2026 18:09:11 +0100
+Date: Tue, 29 Dec 2026 18:09:11 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: YAMAUCHI Hiroya <hiroya@hotmail.co.jp>
+Cc: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"jiri@resnulli.us" <jiri@resnulli.us>,
+	"ivecera@redhat.com" <ivecera@redhat.com>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>,
+	"willemb@google.com" <willemb@google.com>,
+	"horms@kernel.org" <horms@kernel.org>,
+	"razor@blackwall.org" <razor@blackwall.org>,
+	"idosch@nvidia.com" <idosch@nvidia.com>,
+	"olteanv@gmail.com" <olteanv@gmail.com>,
+	"dsahern@kernel.org" <dsahern@kernel.org>,
+	"shuah@kernel.org" <shuah@kernel.org>,
+	"bridge@lists.linux.dev" <bridge@lists.linux.dev>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: Re: [RFC net-next 0/3] net: bridge: propagate port FDB flushes to DSA
+Message-ID: <8de22951-0430-42c2-a019-bb07a6498d5a@lunn.ch>
+References: <TYRPR01MB12901B5719343C7DDF3A78AFD9223A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,70 +75,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 1/4] veth: reset a verified checksum when XDP changes
- the header length
-To: Valentin D'Emmanuele <valentin@devling.xyz>, netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
- Toshiaki Makita <toshiaki.makita1@gmail.com>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org
-References: <20261228224107.3297441-1-valentin@devling.xyz>
- <20261228224107.3297441-2-valentin@devling.xyz>
-Content-Language: en-US
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <20261228224107.3297441-2-valentin@devling.xyz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <TYRPR01MB12901B5719343C7DDF3A78AFD9223A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
 
+On Sun, Dec 27, 2026 at 12:27:18PM +0000, YAMAUCHI Hiroya wrote:
+> Hi,
+> 
+> When RSTP reports a topology change, the old port can remain in
+> forwarding state. If a station moves to a different port and stays
+> silent, ustpd can successfully flush the old bridge port while the
+> switch keeps forwarding frames for that station only to the old port.
+> 
+> This series passes explicit port flushes from brport/flush and
+> IFLA_BRPORT_FLUSH to switchdev. DSA calls the driver's existing
+> port_fast_age() on each port offloading the bridge port. The bridge
+> still cleans up its software FDB. No UAPI changes are needed.
 
+I don't know RSTP too well. If there has been a topology change,
+shouldn't there be a call to port_fast_age() anyway? Or does it
+operate differently to STP?
 
-On 12/28/26 2:41 PM, Valentin D'Emmanuele wrote:
-> GRO or a NIC can mark a packet as CHECKSUM_UNNECESSARY. If an XDP program
-> on veth then removes the outer header, the mark stays, and the stack
-> accepts a wrong inner checksum.
-> 
-> Reset it when the header length changes, as bpf_skb_adjust_room() does. A
-> header replaced by one of the same length goes unnoticed. Other drivers
-> still have this bug [1], and so does generic XDP.
-> 
-> This patch was written and tested with the help of an AI coding
-> assistant; I reviewed it.
-> 
-> Link: https://lore.kernel.org/20260721183256.6f49d6e1@kernel.org [1]
-> Fixes: 948d4f214fde ("veth: Add driver XDP")
-> Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
-> ---
->   drivers/net/veth.c | 2 ++
->   1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> index 482100bce2..9dcc723b07 100644
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-> @@ -904,6 +904,8 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
->   		__skb_push(skb, off);
->   	else if (off < 0)
->   		__skb_pull(skb, -off);
-> +	if (off)
-> +		__skb_reset_checksum_unnecessary(skb);
->
-
-Thinking out loud, should we handle the checksum complete case in 
-similar manner?
+	Andrew
