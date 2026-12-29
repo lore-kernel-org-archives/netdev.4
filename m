@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506602;
-	b=gXC6eulP0HhOdnY26WTr9tWvJDRRaUax4BZipg9zH/6TBueZHte6vn1idnobpIkPzEB0
-	 Ad/pQqDD1k9WoztVI8m0Ng3ag4g5wueC74B+ROuqdMfMI4zAcaiuapfAgRaCthlUBSQDp
-	 aLBDOHhD1eOaONphhf17TaaUwULfqTis/MbqVIt8PNPYQK3lkYB143VtmeEgKNDHFPRPV
-	 jRYGcRwEeisbT1mzL4f1niv5ZHnMOwjPZEznGyOrdrcIymzK7NUkYyYlvrYNa5OF2h2mH
-	 5quoSb6ZCCutyk+Y62Zjgw2gyNGiIhxhClWDHaj27500SkAp9OyrK+SFR6mpTWj5hww==
+	t=1798506606;
+	b=In7MfPGCWhndjuvix3PJZ57Wq4vBsc865ypAgWsM3chz+ZN5DH7C1TO65G6FZn392wvh
+	 3PpgndFRbDY3+qCn8TYh3t8cXzrS/eLDDItOcuz3F6RamwXyrucTmTW/aPWqUBKk7JIn7
+	 bUbTvs8MqN3mfaW449EyL3dWe/A7QYXZa2EYg+cJtPXlV2dUYpM/AN/ZgiH73PAdSqJin
+	 JDUfUtfmBzobqnlKhABzud+AjWRiRFbXkvW/SUZI7aWSBMMwwqkYb4HtBS7FvAMtysZ6E
+	 4IjrTzhyURk9IyLBRkB1I7Q+p+x8UuZ+DP6mW0vMCZTAqUs1XPt+56DHrhLUMC3uMQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506602;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=a/M2zFy4ecws7w5SbCHHFJE76Mr1dLOp1D3i8Aolji0=;
-	b=y6To0mRmVbTkgroW9MpLWXJb983HiY+rZ3Th7Y4A4hldPb/iUd8ec9wYs75mdeorxIza
-	 kkhyPmR6tH7u56wtchuYVjugBCCTKZ35yo38BoEQUv9lUVE8/sB7q7KVu72EFYqcUXclZ
-	 /9GPgOGEE9pfY2rHrAvLZsYwkjpMBkUZq6T4lkCws0OVo2D5fvcEhsqyzUPcrGydh41Lk
-	 ysEs93mLxvBKm16rpPkPyHEJBKd+6LAROAomLhq3CAfL30T3HjzuZmPsZPRq6je8JifYJ
-	 Fjj1a4Ql6PTtY594MUKhDjZ1j6XpQAg4+ZeqLkOGcPqhIMC4ZkdKC3LyHUbSsuHpUXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=ArLhQLpnMweyaXsXhw1jMyfc1/EfJ3pKqFGfLGbweYI=;
+	b=P1jRRCc3MST8+FNUVSmI+lbNApUmmJYyFFkuVmCOijasPV4z9jmb6aLbLK++7fY1ryAh
+	 BipjBTQNxKHzYjE/sNd0qrfyZea90gRBOKmHQ9HwDovoqrsuAHGNmXXW77d3RtFtBQXss
+	 yX17BiF8+htvPgNDCaGRS9+XEEm8/lPWWh99vqoD9Rpd4xzOapsqTX0BuRVlQw/I1gou2
+	 OqOSxkOUxQxqD9IPbFpvCZ41x+w7S498gZEgBLgcTZPb7ICLWD6ADtKjyBy3bw3kmmZ50
+	 qKFz1jBrvIHyJf5S0bNLCxD/28x91qQ435ju27O0+YUT4+7dZC2CYiuEz/gPwS+Sa9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3TiOBnD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMQaWjfJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E9D606A31F;
-	Tue, 29 Dec 2026 01:10:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777D8606A330;
+	Tue, 29 Dec 2026 01:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3TiOBnD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DC441F000D9;
-	Tue, 29 Dec 2026 01:10:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMQaWjfJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CF7B1F000D9;
+	Tue, 29 Dec 2026 01:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798506601;
-	bh=a/M2zFy4ecws7w5SbCHHFJE76Mr1dLOp1D3i8Aolji0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=j3TiOBnDDT1ojj2i+rqkw4Cs+rktTaRFMHrv67fqEH++xZ7CLp8UjKnhMcdfmFOuQ
-	 1PpaCYJS8jm/nWRv6bww2bySQgtpDFcbJ9mKTypFA//6YUU2wzYLu75ujrDA5SQvAb
-	 04Xbqu2LATLqfLp3WXQyMC2G95UwjVuiAumckVv4QCGAt99kW6ws1rpfSm+5dbdix6
-	 2asZdtwViN++ptRHHIKnmhiFCS3SWNjEqh4UVBNQXYKF3wKXYB4Y8C2QJAeoYbT9in
-	 q8fNs04x4gE8sWqbqu6/U8TQNgikxmk6jMzZA7hBWJUJIHDjMs50ckoQ7itd3Wmnqp
-	 078cXQmKERYDg==
-Date: Mon, 28 Dec 2026 17:10:00 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Oliver Neukum <oneukum@suse.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-usb@vger.kernel.org
-Subject: Re: [PATCH net] net: usb: usbnet: clear EVENT_LINK_CHANGE before
- reading carrier
-Message-ID: <20261228171000.07db10e3@kernel.org>
-In-Reply-To: <20261218085733.3906240-1-william@wkennington.com>
-References: <20261218085733.3906240-1-william@wkennington.com>
+	s=k20260515; t=1798506606;
+	bh=ArLhQLpnMweyaXsXhw1jMyfc1/EfJ3pKqFGfLGbweYI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=kMQaWjfJuagj3Pj3wIBAoQx8YA77UUIg1HJML0H3tIFAr+sNH5OTeuXe0cykOFKmu
+	 vjJuJUR6UqIHwow4S+Psa2KnP93iid/tgp4nBnNrRdty6syojrkvE8Bm23zhoEXros
+	 iYR3iin3uIIKyi1/80hzsuf+EJToU9vnf5PtKqxYlBXNkgIF8i7ypqL6WpfGJD40wO
+	 8uf3b9ZA+XzxaPdOA0m3p/jL7vrqAlYauwozAb/ACrWaFT3zHJc7MYOus6Xc+xYKXC
+	 /eoj/5YOxiv73iNimbTQ79a5Jmdb1No7fm/wKQrub8Mb+TuOhvZUlbEDQM0TDVjW6w
+	 8QMLgpU7p0UuA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3CE5393106A;
+	Tue, 29 Dec 2026 01:10:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,18 +53,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] tun: drop packets when vnet header is too small for
+ tunnel offload
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179850660454.2096291.14883738769114371691.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 01:10:04 +0000
+References: <20261216145847.10537-1-yanhaishuang@cmss.chinamobile.com>
+In-Reply-To: <20261216145847.10537-1-yanhaishuang@cmss.chinamobile.com>
+To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Cc: willemdebruijn.kernel@gmail.com, jasowangio@gmail.com, pabeni@redhat.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-On Fri, 18 Dec 2026 08:57:33 +0000 William A. Kennington III wrote:
-> __handle_link_change() clears EVENT_LINK_CHANGE at function exit rather
-> than before checking carrier state. If usbnet_link_change() updates
-> carrier state, sets EVENT_LINK_CHANGE, and re-queues dev->kevent while a
-> prior pass is already running, the trailing clear_bit() erases the new
-> flag and skips the follow-up carrier handling (such as RX URB unlinking or
-> carrier-on recovery).
+Hello:
 
-Sashiko reply looks legit, either commit msg or the code needs
-adjusting.
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Wed, 16 Dec 2026 06:58:47 -0800 you wrote:
+> After TUNSETOFFLOAD enables UDP tunnel GSO, tun_put_user() expects a
+> 24-byte header, but vnet_hdr_sz can still be 10. __tun_vnet_hdr_put()
+> then writes 24 bytes and computes sz - parsed_size, which underflows,
+> so iov_iter_zero() clears the rest of the reader's buffer before
+> read() fails with -EFAULT.
+> 
+> Return -EINVAL when the header is too small, as the comment in
+> tun_put_user() intends.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] tun: drop packets when vnet header is too small for tunnel offload
+    https://git.kernel.org/netdev/net/c/972ea14176d2
+
+You are awesome, thank you!
 -- 
-pw-bot: cr
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
