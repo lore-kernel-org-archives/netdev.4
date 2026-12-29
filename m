@@ -1,94 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798530021;
-	b=44r/5B5FItX5rxl3esBRp2MULImxljqEtQDIO4aNp1HYhNx/koZGO2bSSG7RP2303iXG
-	 z6Pbavws3TnSj4L+pGoXpayBucuwSe/g1JQBu1xFN0EadU03XhnKCxQXCT617ikSrdatj
-	 ax3ragNI7w8nKF9H+IZi+ELAQw99naw5UGtBY9EMYH/oeZCornn/qVW97FF8I/e0JorTW
-	 FyA3NxzRHSPQ8eP12gPZzQ3ag+L+tT4xsL2f9BxCjATovk+mxaze7unQSB5XZm6ixoVtJ
-	 /VyOSk/7Xl168a+1T2YiU6TKjFMBm58/t1cLscPq3lFAToB6YRRqt9Y1gK42wGWy4CQ==
+	t=1798530122;
+	b=qQlqUXXCG+xMHReL4p+it5JoiD1hXWfY1S7rYpxkQemCbzLhXCdUDMa6/Isbgy78naH7
+	 HtT/EpjNRBDsKQFvvX6o8smwzQtIh8NKIpF5lBvfOwJCM8rujisivNNfgc91Bb65ELyfm
+	 J9z8BjrcTK1jqkPa/F7yPQM7M4Zmqhp3N75+stMJfBQ0Zv78a+kqh+uoO7VF++XRbcN0k
+	 17uezWnOSqdGX5ElwWnvuc6l6qqPDUqZHpcI/7NZRhGJLDQKI6xpWULxcyocXxHd2XC+t
+	 53HAvl2Z/ilDdzz/j0otrCCMdUFW9MbcBvDr9KwDrXYhlQtGl0G8X60WX2B+0O7iPwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798530021;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=uzKnG0Qh6VvuFhn1EehNagS1HGFta25y5PfkpvCtxtA=;
-	b=5GN9xg7jcoeGkREXZ+Sc0YceRGL0hRMnQnBWBm07XB5QMKIMVlffKkVM0tGzXHAKP8UD
-	 7IwiD6yyyoz6RjsIgOFXAfAIbfX+frnbEPEMHZzfOIb41mMMKPhmuHg1VySm7G18OoWjQ
-	 kvOkD4WDzD4eL7txDbjQz7QzReVyi331sPHF9MlYvctX4IWWxPw4RF0I7ZSZvv7boqsaN
-	 G6aF2BSsDWgqRn00fn4Am9tqEPszLnmDVCL2kF+4GPtrsazu2+YPKDiex5dU6lSv9+JHg
-	 xf2yp1VnYGPJ5rBeK1M5vaqJIGr5G+wHBmMtHX22usAVuwPNW6gh4rkw0eZ0rU+DcTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798530122;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=FgZGZKu/AwsNOs0xMtJ5193ecQSh7/fHH2f5aqQ/j58=;
+	b=SUsbXzURIDipY0TPLROthCI/AKjyIgGrabIUR+jdOAqoRG9zaYjIJVdyhAE75oCRkur9
+	 ex+r4ownDSNLpky0Ktdu4q+u3h2tLJFqXsTYtHt3DLhi9UIrX4jmZ7E21LedVJmDCV6g7
+	 4hsucrJSK00CZ4ZlukEKWeiWmcIh3UfwSmDAnRClVI44fTH5txyv/RpZGSUP0xOI2khKN
+	 JL2qqnO/ON9FqwGkadXhfPbQepuWWA4hwu5/EpFFn+94XjDO+/8nOrPMfcWjDvNs4d7lf
+	 Z00eL7KVsp9te7nb6q3dj/ZkQ3epG8RYlCvnl+PxqG9TGtg3IxIfnZAyreE4oAEHnyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="LWKp/5qz";
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=irPC+epK;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FitzYM9q;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2176606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:40:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2176606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1384606A68A
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:42:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1384606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LWKp/5qz
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3bbf590f4fdso2101912a91.1
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 23:40:20 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798530020; x=1799134820;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uzKnG0Qh6VvuFhn1EehNagS1HGFta25y5PfkpvCtxtA=;
-        b=x5YSEUADdYknpN2G3G1xDuqvB14eYzxMw2pvZ6SKQypII4pl9VbXBq3xYB8TNMQUwW
-         EnYz6kMi0mqm6B3P2w9gOZZCf1datK5ntAleekF6w1pCtEIT9hhqHF8RJhyP9AH27OaF
-         zksfKfZabfdBwSpEeS5yRjL2ohwQw8f9x1ysHI7WOtMtLdCNg+feJo45mrV3eptXlmg1
-         2ti4MKXBNYWCcRE3UfAoUIZoa8mqxJJOKS9tnl0tsOOBac0+UZxEunj2kTO/F3jQcriQ
-         oF/ZZ/LyA0BKJeMqKghTsbKPQ2JpM30gf8BoDmekpAdYTIi4UTnKiSM5zyQ1pHX3logh
-         ck2A==
-X-Forwarded-Encrypted: i=1; AL+hErGrqrgsjU6SYcAaJCmV22QExv109G0o0hkgijSI+01X/aM9s+n8Q1trYlGHIjlqeLrPKcesvoc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKD/A8wirp02g6mlJj3ap9QGE1COTUoqiPI8pqeikxdszL1CD1
-	io8pK8PLxC32yrMIKHhdbGuZZ7Wp1GahJATtb4WGFvRyX1wvdZoTl80xtbjv2yi0fO77XnClPUg
-	hf8UaRdnCC5ZRAU2bF9b44UsaWDTRTJGrgzGVwYVFgLA9CrBPOug/PhqYeSffiQZsCj7AkoPU1n
-	/jvEbMMN/t963GEvzVSeW8Qi9O/Lu+uVYHjhhCmL595zpoYqoxZytjUpYK5B9nBVYoZWwh+nazd
-	EFDCsGiSiU=
-X-Gm-Gg: AZFdTZd+OHH0aOi//+uHvnn3h61H2IiJm817EmNF3G4IRn1i151FdPYLEud5qcuvIde
-	7VZN1/QIFPm1kc4Pi6eySG7Wjp8Ubc1bpPo2eysUccQsobTd8CLR8P7qaAHe05Fwp913bIKnf1N
-	vCdwTPiEVEg2CEppMsO6Y04GY+putgHnYi3ynR9tDMCs3DHpgHG9ILQivCKZpjXrZFH7jXT2nFn
-	UD2gdug/o9e/smEil5YUfudkLmXV6xbXNltoITJcYv8E01endXVcxRIDbaxnrsU3tBl4cNslA02
-	+mX3G/e2ChiZFdSYHzaLqXMATGrLitf1wS+0OF7Zg8ZrGf1EL5bX7IFhTaIDGdMRRZVyTnPQlJZ
-	fU9I8+Mcd9pE7fPVBLds4K38F00PtsF53RQ3mszrQyZl91zG0z+AMDeZRtTdaPjFJKQYRuTbQus
-	GoP4gsUaHd70vlATxyK9IrTB9W86X3L7W9c/DW0G7oJ09n+Q==
-X-Received: by 2002:a17:90b:5344:b0:3bc:97c2:463c with SMTP id 98e67ed59e1d1-3bc97c247e7mr3383917a91.36.1798530019999;
-        Mon, 28 Dec 2026 23:40:19 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bc7a442e6asm2273344a91.4.2026.12.28.23.40.19
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 28 Dec 2026 23:40:19 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0a705db8dso6561860b3a.3
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 23:40:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=irPC+epK;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FitzYM9q
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3mGSA3220712
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:42:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=FgZGZKu/AwsNOs0xMtJ519
+	3ecQSh7/fHH2f5aqQ/j58=; b=irPC+epKQtxKeii7HDy+bWIWcJ+uzBT8NX/cLb
+	mcwMEwdzoNPjP1fiGv63cOWEpzSk6SdOH5y7OZ1R+mK+xBg+uc0vyAiBB+s6uIdx
+	nyzbxkfnEdY5hnHzp3hceBrxlzm7J65Y4r+ecVhG6JJWxF2oDgNz62RnxbDD5+FF
+	VZrYzs3NCBDqUxJxrW7OdFbuMRvnL+kh6UhuYOvKwLKwCeJ4bfLojeGhFXyHIrjq
+	hqXmHS1zSKTRNs26yvVzZ3vi8nFNwrdxIjGvhmDndQyhAoeDfup0Wy1UbIc26zYs
+	84Dt2T8U1fW/5ZBRSov3TINF7dF7/Sa70tnhbtPWF9cESztw==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jupgn34uf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:42:00 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce13c91257dso4366623a12.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 23:42:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798530018; x=1799134818; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uzKnG0Qh6VvuFhn1EehNagS1HGFta25y5PfkpvCtxtA=;
-        b=LWKp/5qz6alBjC2y0Pe1dggFTPjXaD+DZ34Znx4ou9t4Zda4d8GOOBuLdQIXaL+rjQ
-         Duhu6EhD00x3Tuup5sZvdKdwzdqqP3F1OeOa5pCGfBsdz27kImxiAp1QSdz3mcpgVV3e
-         Nu/rW+vTyG2DDeWOYvX2FNvafwJ9DUpdQ+rvI=
-X-Forwarded-Encrypted: i=1; AL+hErFDaNs/KkwrmLCiCIMc9FmXh3ZmvsZ6fgrZv84QfQaJTQA3J28lXLt0QooNu0MZ+AuakubY3sg=@vger.kernel.org
-X-Received: by 2002:a05:6a00:6c85:b0:8e0:cc88:c39e with SMTP id d2e1a72fcca58-8f274c64e52mr16253400b3a.10.1798530018095;
-        Mon, 28 Dec 2026 23:40:18 -0800 (PST)
-X-Received: by 2002:a05:6a00:6c85:b0:8e0:cc88:c39e with SMTP id
- d2e1a72fcca58-8f274c64e52mr16253382b3a.10.1798530017657; Mon, 28 Dec 2026
- 23:40:17 -0800 (PST)
+        d=oss.qualcomm.com; s=google; t=1798530120; x=1799134920; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FgZGZKu/AwsNOs0xMtJ5193ecQSh7/fHH2f5aqQ/j58=;
+        b=FitzYM9qnoW89qTRJeGEkPgP68Vr4cFT2oWBgEA536gaVz7bOz6pNu6QQRQPculBNP
+         CY57qB3eVD7KbnLTfJDDcAooDfjIqRw9trYMyPBPiaJUg/HQYkxSqs6XX31mcIQb1Rdl
+         PLUtj/E8eSZ0PHwAGV+VH8A/AoVGmyJv1YqpidF9YZyXBO+tley6E/LUHAHfJx10pD55
+         lzohvMDHD/q2kJ1JxrcwhZdiHhQRh9PCLY7MIAoZKMLktXPaR/r1HMwHrKWj4WibEzkN
+         81T7ivpV5kVcCoqct8PnQZ7XOtXbOlLe8e4IOTpvZvij48O5SPkKinnPryajJvv6CDcB
+         DC+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798530120; x=1799134920;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FgZGZKu/AwsNOs0xMtJ5193ecQSh7/fHH2f5aqQ/j58=;
+        b=aPyNpjVIuUr5a30hXiCxJG6KvxqHrxKeYaAQ2yVXsSTRRA5F6naQpUw9b1LNQaN3GP
+         Lu7+e+tE+BteAay8VWjiaIEV+1enAhCTkrFCZdzCsaWBy1a2hciB97c0+ncHyjxtxwcJ
+         RA+XsD/MPWaReBmyHkDSukGVPtlFaVeO6v9M4nLkPs/TP4d6C6eBo0qeEdk9aCoZKdtl
+         kEpLn23Ol3mcF/6BG6ybpxrXs0dHNHd4lJ1S0S3dVJNVA83yJ8cyedwIg/lsoaukJMli
+         nf5edxs5rLTd60+75BC9PE/1Ujc1lsMJKsNDGyytyoXyNOIGbhTgBKqvi1KQLaCsllY7
+         KWqQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9rTRI68QlbZB6h1lKnNpv195vzYX9ojlc+6QxHWc7V18cMaxcrTpxm7m6Ft1tlvDb18DWU0w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxKlQi2dNrWUbCRjHHcFHNCmMWjd+H1RGN0SMVURcZM7/U5otR
+	L13XPw0gzoU/YC3DjcQbjn/TwdZR9LUdif5LYZPaQJEyqydSjKxqiMyEXDy5vHCKqp8fbq703Oa
+	jGJrdbeJ44gvQzmFY1bajoLONpFeZC7QUpBZnBlFaPHwsIoZjl2koJiwQNYQ=
+X-Gm-Gg: AZFdTZeo6hmF/zeeue4Uu9Ze564oRFp7T27n3rmjFrVWNcUwY0GlqDa1uhafq1BGXCd
+	QSDOOeMXZ4tWylVypb65MYzWWl0GyICFhp/4ADE+AWBZ2zKpGFq4uE5ILV6R1uMa8yeyfVs5iKY
+	6ahzpJNPkOJiNxZ83apnV/cwqvjFRrc/7VdRXtQB67JYAVMDt2lF8I8xhKcaK2ayCSjdqvAjPAb
+	xLNk7IYo1SsvpuMJMc0asXfqjgRdUdkfHYFwvGtE+SYm3AFf0x6gwh2oF83tmzEMtY8khZzLvwx
+	AwOT5vPpFdetJlBLxbKVPwbSB2mWyA1JiWHqDEzkdym7uoWzEqyHm/vNifZt+Nowx4VHWWJjzwc
+	gvz6wDLO5mGmV1EpS0C0qlJSV1E9McIb5yFxxPcHVyR2YXTdV+gAn5pKPbWI89KZE1nGlSKMfPB
+	rjSxNZT1KQcB51lV9Z
+X-Received: by 2002:a05:6a00:1789:b0:8f2:3e45:5059 with SMTP id d2e1a72fcca58-8f274d9dd2fmr18241694b3a.30.1798530119380;
+        Mon, 28 Dec 2026 23:41:59 -0800 (PST)
+X-Received: by 2002:a05:6a00:1789:b0:8f2:3e45:5059 with SMTP id d2e1a72fcca58-8f274d9dd2fmr18241658b3a.30.1798530118748;
+        Mon, 28 Dec 2026 23:41:58 -0800 (PST)
+Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm22274831b3a.44.2026.12.28.23.41.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 23:41:58 -0800 (PST)
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Subject: [PATCH net v10 0/2] net: stmmac: Fix regressions from dedicated
+ safety IRQ support
+Date: Tue, 29 Dec 2026 15:41:46 +0800
+Message-Id: <20261229-stmmac-safety-fixes-v10-0-c83c5d9a2db0@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,236 +116,255 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261225054647.2304552-3-pavan.chebbi@broadcom.com> <179852427339.2435140.2087743440232502059@kernel.org>
-In-Reply-To: <179852427339.2435140.2087743440232502059@kernel.org>
-From: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Date: Tue, 29 Dec 2026 13:10:06 +0530
-X-Gm-Features: Aa3M54prbHx_4m1dQPdf3x6HuuJjh17zrL_9sAuW9G7uYTfT2vAqx3vR6RU_x2A
-Message-ID: <CALs4sv3J-qCYRtPh+1OZb7wk0aNjSLPyA45YEYY=0K3TAbS5yA@mail.gmail.com>
-Subject: Re: [PATCH net v4 2/4] bnxt_en: Unwind queue start instead of closing
- the device
-To: netdev-bot+sashiko@kernel.org
-Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch, 
-	andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org, 
-	netdev@vger.kernel.org, pabeni@redhat.com
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000de4af20663c0e608"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADpkM2sC/33OwW7DIAwG4FepOJcqJoXATnuPaQcCpqVqki2m0
+ aoq7z43u+SQ7mIJY3+/H4JwzEjibfcQI06Z8tDzA6r9ToSz708oc+SGUJUyoKCRVLrOB0k+Ybn
+ LlH+QZNM6wASuNQCCN79GXD548UP0WMTnX5Nu7QVDeXrPsXOmMoz3JXwyy/C/MZORlUzeA0Z7V
+ Enh+0B0+L75axi67sBlCZqaNWW3qYap2rpgKx3rGuEFZVeUUtuUZaplCYx2Mer4gnJrSm9Tjim
+ tjzoa9CGpravmef4FI2U7rbYBAAA=
+X-Change-ID: 20261217-stmmac-safety-fixes-7b91ef19b611
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+        Clark Williams <clrkwllms@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Russell King <linux@armlinux.org.uk>,
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        Jesper Dangaard Brouer <hawk@kernel.org>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        Serge Semin <fancer.lancer@gmail.com>
+Cc: Choong Yong Liang <yong.liang.choong@linux.intel.com>,
+        Wong Vee Khee <vee.khee.wong@linux.intel.com>,
+        Andrew Lunn <andrew@lunn.ch>, netdev@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+        bpf@vger.kernel.org, Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798530110; l=9229;
+ i=hongmei.xu@oss.qualcomm.com; s=20261217; h=from:subject:message-id;
+ bh=X08RayfwIc2oj4sxob35Zoh+qFHqQDyjAhatAydBgmE=;
+ b=qEn/MlUYhSzMv7drpFxNxcx3mY/u/gtK0E3xVwyqhWn0vTGz2rSwjQjVCxg+KgZq2OoPEge6A
+ 3fSOjkoMVucBGyOdgZid6AvDeRsN50rtjeXB2OkGF1Ops+OC7kBok94
+X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
+ pk=rqnNBxkrL56yI2aoxg/FO85i7+bfMvJ7L9H6/wWidic=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAzMCBTYWx0ZWRfXxPi9mMYRakFJ
+ gTn7Xq4gV9RyXlm3YGYsGts2aY2vHLcGSeptAAeqWW6ordVhNgRUjfYL3jQydm1kSjsadpeVvja
+ qWGZ0YDRMP44TuVppkMknrtLdTR0V4g+vWH9xOiTCIGMlxZOeObv1YRxVPwJt7e9DS07QVGh2hC
+ XDpHNszy9SVe4ya8UkAh9vf/8LPd58CNc8wCWcWsAnJBpKUptue8+gYtrezgAbQGky0Z6Puz/9m
+ Wi8tAd6gAnJAcqeuiN44wHk5pj/LEs0A1lrvF7DyEnk4NaOwV6bcOP9mBDY+CBYNR+BeNmE3duF
+ Eh9fE5PO2wS6md1iz1C7hARDcqwqF/kh8J4vgDTRItyyoMYsvD50k71bwPeBTf75qXIv0EYP+an
+ 6/vOlhd91oZAVTyMv1OLZVW4xHR4PNcHFhJd4p4ZovfowNcYi1n0mdsvde1l1IJ5U5VL8keYxN2
+ LEcKnwXrcVKcECgrrVA==
+X-Proofpoint-GUID: 9oYZlO4r6XRVQtBoecq7hBBdsJ6P9xyB
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAzMCBTYWx0ZWRfX4NePf0DMrtO6
+ BTJfD72O2O6HLsoFsbavLjvJJkt4wmXuKU1A58ugnxxTZCY4urL+75/wEVfAXpnNPisEbK4c3SO
+ 5mOegU/sE4v3DlpCBiDEgtrJBFnb4vE=
+X-Proofpoint-ORIG-GUID: 9oYZlO4r6XRVQtBoecq7hBBdsJ6P9xyB
+X-Authority-Analysis: v=2.4 cv=W96txhWk c=1 sm=1 tr=0 ts=6b336448 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=ue2jlbql-e6wSx74InsA:9 a=QEXdDO2ut3YA:10
+ a=O8hF6Hzn-FEA:10 a=bFCP_H2QrGi7Okbo017w:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_01,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0 suspectscore=0
+ clxscore=1015 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290030
 
---000000000000de4af20663c0e608
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+This series contains 2 patches, both fixing regressions introduced by
+commit 5c2215167d12 ("net: stmmac: Add driver support for common safety
+IRQ"), which added a dedicated sfty_irq line to the stmmac driver.
 
-On Tue, Dec 29, 2026 at 11:34=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wr=
-ote:
->
-> Thank you for your contribution! Sashiko AI review found 13 potential
-> issue(s) to consider.
->
-> Critical: 1 =C2=B7 High: 5 =C2=B7 Medium: 4 (2) =C2=B7 Low: 3 (2)
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> New issues:
-> - [High] In this patch, bnxt_set_vnic_mru_p5() ignores the return value
->   of bnxt_hwrm_vnic_update() and returns 0.
+Patch 1 fixes a DMA soft reset timeout in dwmac-qcom-ethqos. Commit
+3c466d6537b9 enables the SGMII loopback before the DMA reset only at
+probe and on runtime resume. Safety error recovery does
+dev_close()/dev_open() back to back, so no runtime resume happens, the
+loopback stays disabled from the last mac_finish, and the reset runs
+while the PHY has not yet recovered its CDR lock. Add a pre_reset hook
+that enables the loopback before every DMA reset.
 
-As noted in the review itself, this is fixed by the next patch in the serie=
-s,
-"bnxt_en: Propagate MRU update errors in queue stop and start".
+Patch 2 fixes a watchdog crash on PREEMPT_RT kernels caused by an IRQ
+storm on the dedicated safety IRQ line. The FuSa checkers are enabled
+by default at power-on and keep reporting errors until the link is up,
+so the safety IRQ fires as soon as it is requested in stmmac_open(),
+and each error triggers stmmac_global_err() -> dev_close()/dev_open()
+again. The fix keeps the checkers and their interrupts disabled from
+stmmac_hw_setup() until link up, and disables them again on link down.
+The issue was reported on a Qualcomm SA8797P device during a reboot
+loop test.
 
-> - [High] After a double failure, bnxt_queue_start() re-enables NAPI with
->   in_reset =3D true and rx_next_cons =3D 0xffff so that leftover completi=
-ons=E2=80=A6
+Note for dwmac-intel: safety_feat_cfg fields set to 0 are now actively
+disabled instead of being left at their reset value. This matches the
+intent of commit 5ac712dcdfef ("net: stmmac: enable platform specific
+safety features").
 
-This needs both the new and the saved queue to fail to start, with a TPA
-backlog pending. Before this patch, a failed ring allocation in the first
-start already ended in netif_close() and a NULL dereference of
-bp->rx_ring when the core restarted the saved queue. As discussed in the
-earlier review, hardening the window before the reset runs is a larger
-piece of work, better done separately in net-next..
+Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+---
+Changes in v10:
+- Rebased on latest net.
+- Patch 2: drop the XGMAC per-field safety_feat_cfg gating and the new
+  mrxfee/hdmaee fields; the XGMAC enable path is now unchanged from
+  upstream (including writel(0) to MTL_ECC_CONTROL, superseding the v7
+  RMW change), and per-field gating goes to net-next (Maxime, Sashiko).
+- Patch 2: do not enable XGMAC_RXFCEIE, which has no
+  dwxgmac3_mtl_errors[] entry (Sashiko).
+- Patch 2: clear XGMAC CPEN in the disable path, so CSR parity is also
+  off until link up (Sashiko).
+- Patch 2: use memchr_inv() to detect the all-zero disable cfg instead
+  of a field-by-field check (Sashiko).
+- Patch 2: update the commit message to match.
+- Link to v9: https://patch.msgid.link/20261225-stmmac-safety-fixes-v9-0-5545d6eacf21@oss.qualcomm.com
 
-> - [High] Without TPH, bnxt_queue_stop() neither frees nor clears the RX
->   completion ring.
+Changes in v9:
+- Rebase onto the latest net tree
+- Patch 1: reword the commit message and the pre_reset comment to
+  describe why commit 3c466d6537b9 does not cover a back-to-back
+  dev_close()/dev_open() (loopback left disabled by mac_finish, no
+  runtime resume in between), and the scope of the hook. No functional
+  change.
+- Patch 2: drop the RCWE check on MAC_DPP_FSM_INT_STATUS. The
+  unconditional write-back clears it in both clear-on-read and
+  write-1-to-clear modes.
+- Patch 2: revert the new RXFCES, SCES, SAMS, SUES, RXFAMS and RXFUES
+  entries in dwxgmac3_mtl_errors[], they belong to net-next. Keep
+  mrxfee and hdmaee in struct stmmac_safety_feature_cfg, as the
+  per-field gating in dwxgmac3_safety_feat_config() would otherwise
+  leave RXF and HDMA ECC disabled on enable.
+- Patch 2: drop the !dma_cap.asp early return in
+  stmmac_safety_feat_interrupt(). It was added to skip the spinlock,
+  which has since been removed, and has no functional effect.
+- Patch 2: document in the commit message that the
+  stmmac_xdp_set_prog() path predates this series and is not covered.
+- Patch 2: reword the root cause (checkers keep reporting errors until
+  link up) and list all code changes in the commit message.
+- Document that a safety_feat_cfg field of 0 now means "disabled",
+  which affects dwmac-intel (raised in the v7 review).
+- Cc dwmac-intel developers for the safety_feat_cfg semantics change.
+- Link to v8: https://patch.msgid.link/20261222-stmmac-safety-fixes-v8-0-b9c81659dd5d@oss.qualcomm.com
 
-This is not specific to the rollback. Every queue restart without TPH
-starts the new queue with rx_next_cons =3D 0 on a completion ring that
-bnxt_queue_stop() did not clear, so a successful restart has the same
-exposure. Before this patch, a failed VNIC update left the new queue
-running while the core restarted the old one on top of it.
+Changes in v8:
+- Remove !stmmac_xdp_is_enabled(priv) guard in stmmac link down and up
+  before doing safety configuration.
+- Add target tree name in the subject.
+- Link to v7: https://patch.msgid.link/20261218-stmmac-safety-fixes-v7-0-389c805d33e1@oss.qualcomm.com
 
-> - [High] The new unwind in bnxt_queue_start() treats bnxt_queue_stop() as
->   proof that the hardware rings are released, but bnxt_queue_stop()=E2=80=
-=A6
+Changes in v7:
+- Use read-modify-write for XGMAC_MTL_ECC_CONTROL in both disable and
+  enable paths to avoid clobbering unrelated control bits
+- Remove safety_lock spinlock: in single-IRQ mode safety and DMA share
+  the same IRQ, the lock adds overhead to every TX/RX interrupt; the
+  drain/read race it protected against only risks missing one safety
+  event which is acceptable
+- Update commit message to accurately reflect all ABI changes: add
+  missing hdmaee field, full list of new ethtool -S counters, XDP gate,
+  and per-field safety_cfg gating; fix "zeroed safety_cfg" description
+- No changes in patch 1, resent for completeness
+- Link to v6: https://patch.msgid.link/20261217-stmmac-safety-fixes-v6-0-faa1ed842f2e@oss.qualcomm.com
 
-As in the review of the DMA stop patch, this follows the close-path
-handling from commit a21be382802e, which also stops DMA only on -EBUSY.
+Changes in v6:
+- Rebase onto latest net tree
+- Add Reviewed-by tag for patch 1
+- Link to v5: https://patch.msgid.link/20261216-safety_fix-v5-0-29d639b506a1@oss.qualcomm.com
 
-> - [Medium] bnxt_tph_update() now breaks out of the loop on any
->   netdev_rx_queue_restart() error.
+Changes in v5:
+- All changes are in patch 2, no changes in patch 1, patch 1 got
+  reviewed-by tag from Bartosz Golaszewski
+- Update bits 16,17,18,20,21,22 in dwxgmac3_mtl_errors[]
+- Add hdmaee to stmmac_safety_feature_cfg structure and guard HDMA ECC
+  error enablement
+- Skip safety configuration for stmmac_xdp
+- Move safety_lock to its own cacheline
+- Link to v4: https://patch.msgid.link/20261214-safety_fix-v4-0-46e0555123c9@oss.qualcomm.com
 
-A stale steering tag only affects cache placement, not correctness, while
-continuing after a queue was left without rings would program it into the
-VNICs. Stopping at the first failure is the safer choice here.
+Changes in v4:
+- Change in patch 1:
+  1. Replace fix_soc_reset with a new pre_reset hook in
+     plat_stmmacenet_data structure. And assign callback in the Qualcomm Ethqos
+     glue driver. The glue driver previously called stmmac_do_callback() via
+     fix_soc_reset, which is a core-internal macro not intended for platform
+     drivers. The pre_reset callback now only performs pre-reset setup, leaving
+     the DMA reset to the core.
+  2. Call pre_reset in stmmac_reset().
+- Change in patch 2:
+  1. Add drain of MAC_DPP_FSM_INT_STATUS in dwmac5_safety_feat_config() when
+     asp > 0x1
+  2. Add early return in stmmac_safety_feat_interrupt() when !dma_cap.asp to
+     skip spinlock acquisition on non-FuSa devices.
+  3. Remove unbalanced phylink_stop() from irq_error: in __stmmac_open(),
+     introduced by moving phylink_start() to after stmmac_request_irq().
+  4. Move safety_lock next to sfty_irq in stmmac_priv structure.
+- Link to v3: https://patch.msgid.link/20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com
 
-> - [Medium] The new saved-queue block in bnxt_queue_start() first frees
->   every buffer the saved queue held.
+Changes in v3:
+- Update commit message for both patches with detail changes
+- Add disable and drain logic for dwmac5_safety_feat_config()
+- Add XGMAC_DCEIE back
+- Add a IRQ-safe spinlock to serializing safety status registers
+  accessing to avoid race between draining and hwirq safety reading
+- Move safety config call before phylink_start() to avoid safety being
+  re-enabled before IRQ registration.
+- Link to v2: https://patch.msgid.link/20261209-safety_fix-v2-0-4412819ed6ef@oss.qualcomm.com
 
-The freed buffers go back to the same page pool, so the refill normally
-gets them back, as the review also notes. A short ring is handled the same
-way as in bnxt_rx_ring_reset() and on open, which use the same helpers.
+Changes in v2:
+- Rebase onto net incorporating commit ed3135d0881a ("net: stmmac: program
+  the FSM timeout timer") and 9c9863f9b9f1 ("net: stmmac: re-enable on-chip
+  parity checkers for XGMAC ASP 0x2")
+- Change in patch 1:
+  1. Call stmmac_do_callback() directly in qcom_ethqos_dma_reset() instead of
+     dereferencing priv->hw->dma->reset
+  2. Remove plat_dat->core_type check before assigning the fix_soc_reset
+     callback
+- Change in patch 2:
+  1. Change error status clear to be based on RCWE
+  2. Add mrxfee field to struct stmmac_safety_feature_cfg and guard
+     XGMAC_RXFCEIE enable on mrxfee
+  3. Disable MTL_ECC_CONTROL in the XGMAC safety disable path
+  4. Enable MTL_ECC_CONTROL based on safety_cfg settings in the XGMAC safety
+     enable path
+  5. Add early return in dwmac4 safety config when safety_feat_cfg is non-NULL
+     but all-zero
+  6. Remove stmmac_safety_irq_configuration(); HW-level FuSa interrupt masking
+     ensures no spurious IRQ fires before requesting irq
+  7. Check asp in xgmac safety disable path, skip DPP/FSM settings if
+     asp = 0x4 to align with enable path
+- Link to v1: https://patch.msgid.link/20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com
 
-> - [Medium] bnxt_en: deferred page_pool_destroy() causes zcrx DMA use-
->   after-unmap
+---
+Hongmei Xu (2):
+      net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
+      net: stmmac: fix MAC safety IRQ storm before handler registration
 
-Same as in the earlier review. This needs both starts to fail. Destroying
-the pool here would need every user of rxr->page_pool, and the reset, to
-handle a queue without a pool, which is more than this fix should take on.
+ .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 18 +++++++
+ drivers/net/ethernet/stmicro/stmmac/dwmac5.c       | 35 +++++++++++-
+ drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |  7 +++
+ .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    | 55 ++++++++++++++++---
+ drivers/net/ethernet/stmicro/stmmac/hwif.c         |  3 ++
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 63 +++++++++++++---------
+ include/linux/stmmac.h                             |  1 +
+ 7 files changed, 150 insertions(+), 32 deletions(-)
+---
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+change-id: 20261217-stmmac-safety-fixes-7b91ef19b611
 
-> - [Medium] bnxt_en: queue start error paths allow doorbell writes to
->   freed CQ rings
+Best regards,
+--  
+Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-Same as in the earlier review. The old err_reset path also enabled NAPI
-and armed the NQ before calling netif_close(), and the longer window only
-follows a double failure.
-
-> - [Low] The commit message describes the old HWRM-failure path only as
->   hitting the RTNL assertion in __dev_close_many().
-> - [Low] The new comment in bnxt_queue_start() says the driver will post
->   the saved queue's buffers again from index 0.
-
-Both updated in v5.
-
-> Confirmed issues, not fixed yet:
-> - [Critical] The rollback enabled by this patch can leave a provider-
->   backed queue live after an io_uring zcrx close.
-
-Restarting the saved queue when the new one fails is what the queue API
-expects from ndo_queue_start(), and netdev_rx_queue_reconfig() does it for
-every driver. io_close_queue() ignoring the error from
-netif_mp_close_rxq() and unmapping anyway is not specific to bnxt. The
-core already WARNs when the close fails, and devmem checks the result
-before unmapping.
-
-> - [High] When the saved queue also fails to start, bnxt_queue_start()
->   leaves its RX ring with fw_ring_id =3D=3D INVALID_HW_RING_ID until the=
-=E2=80=A6
-
-Same as in the earlier review. This is only reachable after a
-back-to-back double failure, which the core already treats as
-unrecoverable
-
-> - [Low] The new comment in bnxt_queue_mem_free() says "A failed start
->   zeroes the clone" and that the driver keeps the ring memory.
-
-Will be fixed in v5.
-
---000000000000de4af20663c0e608
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-MIIVWQYJKoZIhvcNAQcCoIIVSjCCFUYCAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0BBwGg
-ghLGMIIGqDCCBJCgAwIBAgIQfofDCS7XZu8vIeKo0KeY9DANBgkqhkiG9w0BAQwFADBMMSAwHgYD
-VQQLExdHbG9iYWxTaWduIFJvb3QgQ0EgLSBSNjETMBEGA1UEChMKR2xvYmFsU2lnbjETMBEGA1UE
-AxMKR2xvYmFsU2lnbjAeFw0yMzA0MTkwMzUzNTNaFw0yOTA0MTkwMDAwMDBaMFIxCzAJBgNVBAYT
-AkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBS
-NiBTTUlNRSBDQSAyMDIzMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwjAEbSkPcSyn
-26Zn9VtoE/xBvzYmNW29bW1pJZ7jrzKwPJm/GakCvy0IIgObMsx9bpFaq30X1kEJZnLUzuE1/hlc
-hatYqyORVBeHlv5V0QRSXY4faR0dCkIhXhoGknZ2O0bUJithcN1IsEADNizZ1AJIaWsWbQ4tYEYj
-ytEdvfkxz1WtX3SjtecZR+9wLJLt6HNa4sC//QKdjyfr/NhDCzYrdIzAssoXFnp4t+HcMyQTrj0r
-pD8KkPj96sy9axzegLbzte7wgTHbWBeJGp0sKg7BAu+G0Rk6teO1yPd75arbCvfY/NaRRQHk6tmG
-71gpLdB1ZhP9IcNYyeTKXIgfMh2tVK9DnXGaksYCyi6WisJa1Oa+poUroX2ESXO6o03lVxiA1xyf
-G8lUzpUNZonGVrUjhG5+MdY16/6b0uKejZCLbgu6HLPvIyqdTb9XqF4XWWKu+OMDs/rWyQ64v3mv
-Sa0te5Q5tchm4m9K0Pe9LlIKBk/gsgfaOHJDp4hYx4wocDr8DeCZe5d5wCFkxoGc1ckM8ZoMgpUc
-4pgkQE5ShxYMmKbPvNRPa5YFzbFtcFn5RMr1Mju8gt8J0c+dxYco2hi7dEW391KKxGhv7MJBcc+0
-x3FFTnmhU+5t6+CnkKMlrmzyaoeVryRTvOiH4FnTNHtVKUYDsCM0CLDdMNgoxgkCAwEAAaOCAX4w
-ggF6MA4GA1UdDwEB/wQEAwIBhjBMBgNVHSUERTBDBggrBgEFBQcDAgYIKwYBBQUHAwQGCisGAQQB
-gjcUAgIGCisGAQQBgjcKAwwGCisGAQQBgjcKAwQGCSsGAQQBgjcVBjASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBQAKTaeXHq6D68tUC3boCOFGLCgkjAfBgNVHSMEGDAWgBSubAWjkxPioufi
-1xzWx/B/yGdToDB7BggrBgEFBQcBAQRvMG0wLgYIKwYBBQUHMAGGImh0dHA6Ly9vY3NwMi5nbG9i
-YWxzaWduLmNvbS9yb290cjYwOwYIKwYBBQUHMAKGL2h0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5j
-b20vY2FjZXJ0L3Jvb3QtcjYuY3J0MDYGA1UdHwQvMC0wK6ApoCeGJWh0dHA6Ly9jcmwuZ2xvYmFs
-c2lnbi5jb20vcm9vdC1yNi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUAA4IC
-AQCRkUdr1aIDRmkNI5jx5ggapGUThq0KcM2dzpMu314mJne8yKVXwzfKBtqbBjbUNMODnBkhvZcn
-bHUStur2/nt1tP3ee8KyNhYxzv4DkI0NbV93JChXipfsan7YjdfEk5vI2Fq+wpbGALyyWBgfy79Y
-IgbYWATB158tvEh5UO8kpGpjY95xv+070X3FYuGyeZyIvao26mN872FuxRxYhNLwGHIy38N9ASa1
-Q3BTNKSrHrZngadofHglG5W3TMFR11JOEOAUHhUgpbVVvgCYgGA6dSX0y5z7k3rXVyjFOs7KBSXr
-dJPKadpl4vqYphH7+P40nzBRcxJHrv5FeXlTrb+drjyXNjZSCmzfkOuCqPspBuJ7vab0/9oeNERg
-nz6SLCjLKcDXbMbKcRXgNhFBlzN4OUBqieSBXk80w2Nzx12KvNj758WavxOsXIbX0Zxwo1h3uw75
-AI2v8qwFWXNclO8qW2VXoq6kihWpeiuvDmFfSAwRLxwwIjgUuzG9SaQ+pOomuaC7QTKWMI0hL0b4
-mEPq9GsPPQq1UmwkcYFJ/Z4I93DZuKcXmKMmuANTS6wxwIEw8Q5MQ6y9fbJxGEOgOgYL4QIqNULb
-5CYPnt2LeiIiEnh8Uuh8tawqSjnR0h7Bv5q4mgo3L1Z9QQuexUntWD96t4o0q1jXWLyrpgP7Zcnu
-CzCCBYMwggNroAMCAQICDkXmuwODM8OFZUjm/0VRMA0GCSqGSIb3DQEBDAUAMEwxIDAeBgNVBAsT
-F0dsb2JhbFNpZ24gUm9vdCBDQSAtIFI2MRMwEQYDVQQKEwpHbG9iYWxTaWduMRMwEQYDVQQDEwpH
-bG9iYWxTaWduMB4XDTE0MTIxMDAwMDAwMFoXDTM0MTIxMDAwMDAwMFowTDEgMB4GA1UECxMXR2xv
-YmFsU2lnbiBSb290IENBIC0gUjYxEzARBgNVBAoTCkdsb2JhbFNpZ24xEzARBgNVBAMTCkdsb2Jh
-bFNpZ24wggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCVB+hzymb57BTKezz3DQjxtEUL
-LIK0SMbrWzyug7hBkjMUpG9/6SrMxrCIa8W2idHGsv8UzlEUIexK3RtaxtaH7k06FQbtZGYLkoDK
-RN5zlE7zp4l/T3hjCMgSUG1CZi9NuXkoTVIaihqAtxmBDn7EirxkTCEcQ2jXPTyKxbJm1ZCatzEG
-xb7ibTIGph75ueuqo7i/voJjUNDwGInf5A959eqiHyrScC5757yTu21T4kh8jBAHOP9msndhfuDq
-jDyqtKT285VKEgdt/Yyyic/QoGF3yFh0sNQjOvddOsqi250J3l1ELZDxgc1Xkvp+vFAEYzTfa5MY
-vms2sjnkrCQ2t/DvthwTV5O23rL44oW3c6K4NapF8uCdNqFvVIrxclZuLojFUUJEFZTuo8U4lptO
-TloLR/MGNkl3MLxxN+Wm7CEIdfzmYRY/d9XZkZeECmzUAk10wBTt/Tn7g/JeFKEEsAvp/u6P4W4L
-sgizYWYJarEGOmWWWcDwNf3J2iiNGhGHcIEKqJp1HZ46hgUAntuA1iX53AWeJ1lMdjlb6vmlodiD
-D9H/3zAR+YXPM0j1ym1kFCx6WE/TSwhJxZVkGmMOeT31s4zKWK2cQkV5bg6HGVxUsWW2v4yb3BPp
-DW+4LtxnbsmLEbWEFIoAGXCDeZGXkdQaJ783HjIH2BRjPChMrwIDAQABo2MwYTAOBgNVHQ8BAf8E
-BAMCAQYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUrmwFo5MT4qLn4tcc1sfwf8hnU6AwHwYD
-VR0jBBgwFoAUrmwFo5MT4qLn4tcc1sfwf8hnU6AwDQYJKoZIhvcNAQEMBQADggIBAIMl7ejR/ZVS
-zZ7ABKCRaeZc0ITe3K2iT+hHeNZlmKlbqDyHfAKK0W63FnPmX8BUmNV0vsHN4hGRrSMYPd3hckSW
-tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
-2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
-phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
-a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
-ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
-07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
-SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
-rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGjzCCBHeg
-AwIBAgIMClwVCDIzIfrgd31IMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
-ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
-MDIzMB4XDTI1MDYyMDEzNTM1MloXDTI3MDYyMTEzNTM1MlowgdcxCzAJBgNVBAYTAlVTMRMwEQYD
-VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
-MDExNzEPMA0GA1UEBBMGQ2hlYmJpMQ4wDAYDVQQqEwVQYXZhbjEWMBQGA1UEChMNQlJPQURDT00g
-SU5DLjEiMCAGA1UEAwwZcGF2YW4uY2hlYmJpQGJyb2FkY29tLmNvbTEoMCYGCSqGSIb3DQEJARYZ
-cGF2YW4uY2hlYmJpQGJyb2FkY29tLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB
-ANGpTISzTrmZguibdFYqGCCUbwwdtM+YnwrLTw7HCfW+biD/WfxA5JKBJm81QJINtFKEiB/AKz2a
-/HTPxpDrr4vzZL0yoc9XefyCbdiwfyFl99oBekp+1ZxXc5bZsVhRPVyEWFtCys66nqu5cU2GPT3a
-ySQEHOtIKyGGgzMVvitOzO2suQkoMvu/swsftfgCY/PObdlBZhv0BD97+WwR6CQJh/YEuDDEHYCy
-NDeiVtF3/jwT04bHB7lR9n+AiCSLr9wlgBHGdBFIOmT/XMX3K8fuMMGLq9PpGQEMvYa9QTkE9+zc
-MddiNNh1xtCTG0+kC7KIttdXTnffisXKsX44B8ECAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
-oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
-Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
-BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
-IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
-FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
-hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
-BB0wG4EZcGF2YW4uY2hlYmJpQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
-HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUxJ6fps/yOGneJRYDWUKPuLPk
-miYwDQYJKoZIhvcNAQELBQADggIBAI2j2qBMKYV8SLK1ysjOOS54Lpm3geezjBYrWor/BAKGP7kT
-QN61VWg3QlZqiX21KLNeBWzJH7r+zWiS8ykHApTnBlTjfNGF8ihZz7GkpBTa3xDW5rT/oLfyVQ5k
-Wr2OZ268FfZPyAgHYnrfhmojupPS4c7bT9fQyep3P0sAm6TQxmhLDh/HcsloIn7w1QywGRyesbRw
-CFkRbTnhhTS9Tz3pYs5kHbphHY5oF3HNdKgFPrfpF9ei6dL4LlwvQgNlRB6PhdUBL80CJ0UlY2Oz
-jIAKPusiSluFH+NvwqsI8VuId34ug+B5VOM2dWXR/jY0as0Va5Fpjpn1G+jG2pzr1FQu2OHR5GAh
-6Uw50Yh3H77mYK67fCzQVcHrl0qdOLSZVsz/T3qjRGjAZlIDyFRjewxLNunJl/TGtu1jk1ij7Uzh
-PtF4nfZaVnWJowp/gE+Hr21BXA1nj+wBINHA0eufDHd/Y0/MLK+++i3gPTermGBIfadXUj8NGCGe
-eIj4fd2b29HwMCvfX78QR4JQM9dkDoD1ZFClV17bxRPtxhwEU8DzzcGlLfKJhj8IxkLoww9hqNul
-Md+LwA5kUTLPBBl9irP7Rn3jfftdK1MgrNyomyZUZSI1pisbv0Zn/ru3KD3QZLE17esvHAqCfXAZ
-a2vE+o+ZbomB5XkihtQpb/DYrfjAMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
-ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
-MjAyMwIMClwVCDIzIfrgd31IMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCBc6/y7
-lybl+P9umTjuzD6NNO23AyY6Er0g2A5sT89FHzAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
-CSqGSIb3DQEJBTEPFw0yNjEyMjkwNzQwMThaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
-MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
-SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQCCI9JYmjRJ+kn/mmyX8czvLdcXB31Qt/Qw6q1s9dBn
-Cfrgi2EFKneKVDdC2y0L5MTi44RRxwckmu4DH6JH1VBwXpprBmj7hg+tkpcHfyfTnqjakjqgeXuW
-9EPp4oo/dVLcTsTVtmE8JzAk5MKxYRaDh5+TtBD628W70K+yIKrQMqGh0yFJQBxBUPHOSl6hmrc0
-vPMVoxr+j8lJ8us3Pyacxr/y4Jr1bkuwjOGdQKW6MCNg/2Ek5YxPjMIqNxKKGmOzEl9+Il7Mnz4G
-OHDSgGNKdwoCOOWi9Te6R25oCUxBjCo27u08wmmbXxj0hA0VN+38u8Rrjw+l6i2AUpqjBRhY
---000000000000de4af20663c0e608--
