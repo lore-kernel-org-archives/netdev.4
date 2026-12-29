@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561888;
-	b=b5e4YJPPwLE9PIpHsGFq+vfmjJFZc+FqWU6FLU7MNLw2qOyBjRlBID6cbZqa+5TNMlxy
-	 sdDj1664WKn+NL6gyqNHuAF3dnnZfF1+lVDFR+ReZDC8X5EraagxDvbyz4U3YWpnMZtPu
-	 rJJ3dAeaJbhABZqGvZPfnM6e3qwFdoWW85LWvm7c9QnHfz+N+tx1vP6ZyJ01FEuVGsX46
-	 +CGgNPHsCq4I+9OHnhhcy3igVTg9ImwSCx8gK2whQ17dn/5PNMKut5toOL8fqe8VSNVbw
-	 XDeihr/IT1ntddImIJw8DKavM3wDkZURlsLm0pMFNjIpL9vU9JuqX7rSefawrUgv0Pg==
+	t=1798562128;
+	b=qUwn7VMvEto+9AHzV90YwJ5AC6ZGK1TxAj11eRzulI3APqVUCMk32M7pH/aq13ncJbA0
+	 cmmn4UMNsJiMA77ivW3IFrtCHWc82lXE/ALI5+5zqOGWEpIsaEd3R+90Or5PDKvql22rh
+	 GTngQ++kclwRT+S5BxCPA2UtZ+uk+Gq3J3XDD8YAmqq14ayjOxV2xi5drLPa9fl55umwg
+	 fbyZOaNZKAhp3fxZC5cwpZtBBeQPMBHjmlRKF6hb+Ar+JOEMdu+TGDaiwur6uiLX0Fw+H
+	 B8vZNryLkFsAGXmrRVJMItBbNCT5dPkCYh3QWaP8XARHszdXl1I3zt5W+0a6qOGotOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562128;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=z2qoO7r2J89FigYmf6+9GeDJWNKVfTvL63uU/a96GtU=;
-	b=z/Rk1wGSPTqhPVwkVTgCsqTSvBQnwo1wZxQQfiSFhSCNBLc10CDfoHxpJTBGXqhqKaVa
-	 EIPfDoyGXEzjDGX3gNc4wxNZi8DolE7X8Egm/PTQwggvZvmZ+hdhyokPRvqS85hxVt7uz
-	 pNCdL5DYf1g8yN26jebUWpJJ/nLcd3S9h7S3nRwltBBp/57PEUd977mM05hTCspil49MN
-	 mk4I9OOr/ICMf43KvqDnAaqgrkqJweYPKKbWX7ljSy3LDZjDxuxU8VPOAyS+hB00Jgzbp
-	 ruGHghLOvRsuhYAKRMdpi91UbAYBB9+CxjnOkvK9HwAmKXAyf7A9OaDlIFv6DGgAp0Q==
+	bh=1dwoMoj0gS0eL7JS60C7a/0dWphQ3C5BDjTd4iGotv0=;
+	b=34WSo+5GIOKhnmJ2cAV8iI4b3MLrSmbOOq93GhKx91b5brPEg1SLJzIXmPf0f7vgvRoO
+	 6q1C0/w/6vlveaIl9Ma0QH3tSdQZBYyx7ymwJMWvVX53OKVtqe/KZrRyRNA0VHPSDjq6s
+	 mcMe5j2HkbGgyQlCamUWa2VE2PXJQ51h/m2TFpiR4NmEv8Wokt+zdOcT3QA6B1Hk94ylI
+	 VKlUMbmPQGFVohlS7tKQqdEg1ItgGzH2fMASWneGfFK2YCVMejnf87ynGArPVBWp8vtKt
+	 OemRqGnS+x2Z17FqDoxUV272CFMOrpmWcqzYfxjHkYDVJUOessoAxF2UfTennMpog+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lunn.ch;
 	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5YF8fPMM;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=g4CYDT0w;
 	arc=none smtp.remote-ip=156.67.10.101
 Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F3A606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 16:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5F3A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB9C606A31F;
+	Tue, 29 Dec 2026 16:35:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CB9C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5YF8fPMM
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=g4CYDT0w
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
 	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
 	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=z2qoO7r2J89FigYmf6+9GeDJWNKVfTvL63uU/a96GtU=; b=5YF8fPMMEWwiWJqn6N+8AnQBYN
-	MeUZR8UVTfKtNMH6QYS0ODypg8lo9wvjx/ATCKjTbwxvJ0IAxThsGKjyyzNU0KvrrPzLKOspqIkLj
-	/4qtKk3jaDPbYrhvBKn0e7vaUx7M+BB+lS9CFCoHM46nBjq1OzxvbpvujDKqGNHENeZM=;
+	bh=1dwoMoj0gS0eL7JS60C7a/0dWphQ3C5BDjTd4iGotv0=; b=g4CYDT0wQh+9hua0zzMItZDJhp
+	Lme9qLnmCYlF6jq/riOzPWwT3vyYrYbiEv7rjtKAyGmLkEzS6gmXuSeRrj3hZOhv7a/3BteY1x1Qe
+	VrN8QVAkrnrfGQVDE5aZvuj/s8ns6OAyWUN5Sd3XgpMmHuFh8Ur1VRkpgH2VBEf+Yfe8=;
 Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
 	(envelope-from <andrew@lunn.ch>)
-	id 1xia5i-007Tzx-Eu; Tue, 29 Dec 2026 17:30:26 +0100
-Date: Tue, 29 Dec 2026 17:30:26 +0100
+	id 1xiaAS-007U3H-B9; Tue, 29 Dec 2026 17:35:20 +0100
+Date: Tue, 29 Dec 2026 17:35:20 +0100
 From: Andrew Lunn <andrew@lunn.ch>
-To: github@couchlock.de
-Cc: Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Russell King <linux@armlinux.org.uk>, Jiri Pirko <jiri@resnulli.us>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: dsa: keep hw-tc-offload on while a port has
- rules in hardware
-Message-ID: <d0912cfc-cbc5-42f4-8ecc-cadda48ba5d4@lunn.ch>
-References: <20261228-offload-off-v1-1-034ee45b9919@couchlock.de>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: krzk@kernel.org, olteanv@gmail.com, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	linusw@kernel.org, luizluca@gmail.com, alvin.sipraga@analog.com,
+	robh@kernel.org, conor+dt@kernel.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] dt-bindings: net: dsa: realtek: require the mdio
+ node on MDIO switches
+Message-ID: <908a95cb-e4ff-434c-a4fa-ec11ff30ba2b@lunn.ch>
+References: <4f7a5e450a6191302547c1118cf10e5a645cb217.1798035621.git.julius@bairaktaris.de>
+ <72aafd2e-9742-4b07-9d9f-54e748e9a867@kernel.org>
+ <20261229131939.6748-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,21 +69,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261228-offload-off-v1-1-034ee45b9919@couchlock.de>
+In-Reply-To: <20261229131939.6748-1-julius@bairaktaris.de>
 
-On Mon, Dec 28, 2026 at 12:00:05PM +0100, ehb beh via B4 Relay wrote:
-> From: ehb beh <github@couchlock.de>
+On Tue, Dec 29, 2026 at 02:19:39PM +0100, Julius Bairaktaris wrote:
+> On Tue, 29 Dec 2026 09:53:33 +0100, Krzysztof Kozlowski wrote:
+> > > I found this with dtbs_check on OpenWrt's boards with such a switch. With
+> > > the change dtbs_check of the E54C is clean and dt_binding_check passes.
+> >
+> > No, stop using downstream arguments for upstream changes.
+> 
+> I will drop that sentence in v2. The user is in mainline: the dtbs_check
+> error in the commit message is from
+> arch/arm64/boot/dts/rockchip/rk3582-radxa-e54c.dts.
 
-German is my second language. Ehb Beh does not fit the usual patterns
-for a German Name, at least to my limited knowledge. Is this your real
-name?
+Please also look at it from the other direction. You need to confirm
+it does not create any new warnings from other boards in mainline.
 
-There is a section in this document about names:
-
-https://docs.kernel.org/process/submitting-patches.html
-
-> Signed-off-by: ehb beh <github@couchlock.de>
-
-Since Signed-off-by: is a legal statement, you need to use a real identity.
-
-	Andrew
+   Andrew
