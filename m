@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798534456;
-	b=Ysn7vhmK1jexmcalrfMCYmoUFVpywpi9CU2ul9FiFgRme/uPXJNePrlzJh9G1dYSVb0Z
-	 Y6oKheY7EDmW74MtLjn9OYImr7Q23vvGmytRRjnGHYBKC0eMS+/p02Tm9T8/cFtLWm68o
-	 kxDTGH4OXjvjwLYTAc08hTTQFI1PYSYnB4wJ0QFOjIU3cbrJAcd2n+qUur9v63q2AM5O4
-	 NJiKJYXGz4gpzTEid2MWWcDioPAp1ciD5V1yYNPMxpcE22039Pobb2DznR/XalJJ1JSeS
-	 rEc0qU5rt4ZndA8/+fLFdkdl4mwB5rpWmGsb/N54OLylax164w484eb6fPM2PpREuXA==
+	b=Na+NFQHecnhTWV5qfMdjP2yf7rTwSjPB6OThGRAkCbh2R8MtllzPWGkdqR5KVUkGo1Bh
+	 B2+lqaLtl5D0oeJM09OW+7WM12/pVvCJPGO//7d/lRIqT5sF+AC1o6JFGIrLt7FKV5/jG
+	 21irJG3MXpNdB6FT1zfIHLqbdtnGcr6x4Xtl5wK/diyEWKHJmBFlQfwf+8DJHa6WgqmNZ
+	 z8gfbMSXltSF86SxxOifELCH5cvqgLD2pTsfoprqJ2/GqidvOTun9y+rw4067dqJnqjUP
+	 3PIBH4YzeESSv1KuD5nSejOSk0NS4yeaUKuVVVJeph2Hox3jK6GHALaYeA0S0xF8HEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798534456;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=/kPTqhu+UgfEDK6vVOV3YdzMucsDOHPZ4BFnBILoVLY=;
-	b=Sj+jN9NCjftlLe7D4ATx0ybECAjBLfV7uMwdvQ+eSjXcEEf7rnq8wbSG4wCM4G2vADVn
-	 y5g91RjFS7OOiFN609mK9LJBphXvyKXvOh5k7kEaSxxZrSotHsFahziN0Ab+yl5zD6I7C
-	 RcHdrSIF6ZLwhQOMF28gX+EpUgJZP3LPYsJI23mUOl0fgb3hDEc2IDTkJJkRrXPAqbMDc
-	 ICXv700H/cBZqq5BCKH2goJBVxZoAOc/MqafcIYC+9XgEXdDIDyByR9iSC2hb2zyZEPHM
-	 znEuNXalv/VmwRDjIxUckEZ2uJCwe4tM1FmvuE7nFZcMqGZz4SXhsIu2BKukI87ojFQ==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=E8axhJ0J/TPNVnU3/VXKwS/iSUMKVorVXINeY9WHnEc=;
+	b=fjX1tD19hAVP4ht9RIZaYl2Z6JD4IBEDSmH241u9svAidnGhsr7sGjo2BdEkHiLRgzTU
+	 y5h8quhUJy+BCUigcg8IIH7VI9oAaWUW4g9f/PX4jRpvivcKfe+pzEXKVktS1eg9mimeL
+	 ClcX/F+VEiD3xlmnQ7yNZLC9VgtNVjIgDA1vziOZT9ZPmxeQRIu+iLdLVW8wxNJPH2LSL
+	 TNJs8L3yERhhTCRXLEtde9kBXluKvVFHq1NeSozFd5oNzNW5iKty8edorxbJvX1mPsp0w
+	 8AOU06PEg70YgWHkNX6NDbdE8/gfeCxDSCibvgJ1CW8P9/9Tq/KCnZBSaC21DlUVntA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SiKstjMn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejkn0B0b;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1695E606A682
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 08:54:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF77606A692
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 08:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SiKstjMn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejkn0B0b
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798534455;
-	b=UpzuI9f9SIYSS0X73BQYKFzJCBZUgMaouFCWxmp+m7DB6gukPHGKXq07dz5TL7mC6e5+
-	 XAvBxkVd6w9Jer/eHTs64vtONduYUmh9b2l7rrjHSJLyL65b8eLIneJhgq4GXegDUwVDc
-	 7V988ZXt/FdgDGB/Pl01NDqQN3Bi8xUlHhgVoMHUXV9M3+up03cfJIwRIpLmcsDCb9uOt
-	 bTHk98hx5tvWin78uU36duTL+Tl4stzvRZ8NzfckO5O/F4HsxHnRa5mdVe8HPuqK6viK5
-	 7OfsnWcYtuYmQGq2vTCG5Qe1vsnVwrdqa7Ad5sSl6HM9U40IuBn56x1x5nXVWiQMetA==
+	t=1798534456;
+	b=F3v+1h8ohYXNFCXM2FjoiR/eWpzOq/GM24HxOULZ6qsHcu8locpLW+N8k9HpBoUOPE9T
+	 jfw39oE0crDM1AqVXuBlSAI9OyJRcf0P6vRrm5L4YHmPcxD/k2oRHU4fYaO9wIuaozsmY
+	 GKVvGjQAJq3NZidv/BSaOdLR2od7gIbBI/o+u41KtDU80JSx/jGF1mHuYeBFcaBxpjauq
+	 mEMRYnhsv3hrMIX3zVz4lPLctOY+dnu0JgSyI7HBjI/abeJsGglppS8soo1nYbQps75VI
+	 OmG3g+1GgEu/dr1sFFIcX1l876nOD9aHmzzOOAJ7fDhNpH8uiAaIODDM94/3y+siI4Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798534455;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=/kPTqhu+UgfEDK6vVOV3YdzMucsDOHPZ4BFnBILoVLY=;
-	b=L2tUzn9+f6rFmyq8XbdxKmMCibYpjw5nlPA/9Zxp70VJROE9LK044afWhcmPnJSaiPkh
-	 b2AtzxG2ID0MsQQpdn9PjZPvKYkZ9NmTyqOBqEz+/p3L2ywz/6Zso7GH5dexfS6XxYzBd
-	 1GBRTFMbaj1Sw7hS/ViybUMolCMkoZBaoClJDHxfgl1B6SAVb/5v0tPlatgnjb2q4mK6w
-	 AtXJ4YQ+63UEE9xE0X2Lg2mW7knrktdutsjSX3OZTtJCezDMZeX/mavZcD/ZIavPB2VeR
-	 c5qs88SDt/Wx1L+mWo0C/RNsRKs304cjtSpCNHP0OFLZlP/5pXQwkDOhSPO3W7P+rLw==
+	c=relaxed/relaxed; t=1798534456;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=E8axhJ0J/TPNVnU3/VXKwS/iSUMKVorVXINeY9WHnEc=;
+	b=00HSu7zothThBkQPk3lcdtmdGOC1uLAn1X2R8CVrAISz6gJuBuQoIfl3fB1CQUU3jAT3
+	 3w0pjbX42yIQXZbrchRS7K8/EcQXiCsAa3+BOZ/+zEIrNwDwk89zAz3dadOU59S1tjPTm
+	 p5OmOIfhP4SLdGnjdwnwIv0DJVsBusNDyROS+mmlXBZ2t3SyfSjPB1P5QJg+/bSihWsAb
+	 R4/YKJPHw7YG+rjOEWh9yE3aNSyGOIVXRSanVWq4OGU6fuqLFFgKo7PoavPzVbxo8G6ce
+	 77rAQvdqxOVwzrChVh6qa5CM7UyhnE9DWS8uW/ybOAZmQKiKXHShd/dCVZsWVWlxdxQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4FC7D1F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id 80A3F1F000DA;
 	Tue, 29 Dec 2026 08:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534455;
-	bh=/kPTqhu+UgfEDK6vVOV3YdzMucsDOHPZ4BFnBILoVLY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=SiKstjMn0m/Kw5bTwUk8ZO4Q1rnbpFrQCHcxS6wUR4v2F1r9gct4HRU9oRUEgNXud
-	 aeRtE2gekaOovtSTGFzl0TnIBcd83Y7CsNzSYCt3WanImmOIihfAWBkM71Kjb8186x
-	 3vHCew5ujAbjqH7bqpUdX24uwtz/Od6WIePU0mruuszo/8UOLV3LvrO6d3lE4fXJWH
-	 23Er8SnCcg8ls5ubdCmyMeGB4R/ogz3z2537SfW0Ueh7GPjEYpJJPQhzToAdLgYTey
-	 hBrrifd99NhpFCa3tSWp6fH+bnjWLGbzukaoXi1qtZOZVmgmK4Rs2u4lQSs1XCzkHp
-	 92rmPe60Jl7Bw==
+	s=k20260515; t=1798534456;
+	bh=E8axhJ0J/TPNVnU3/VXKwS/iSUMKVorVXINeY9WHnEc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ejkn0B0b4gIXG1DEpJ4IVI8XV/dS19RlUJMiK2C2UGu9pcz17spq/VtpgrcWrM4GT
+	 UYxegL43+OkBl7Q9633cE4DbQaNS4OrYuOaycy7aYOySxXEOMYFbrK8K52QlRhFfNM
+	 bArWxRSeXIy2jdtMSoYJsks3K0hoRhJjLi5XHqZJrRUyOWr7CrP/hhhNmGa2kgnQpa
+	 gIwg2/b1SgXbgylvxcOPKugW2RjVGVzrl2rvKbvRFlvecffE3OEexbPUTYiqDEmQtV
+	 Lc6OlMKXRCiTGoNcnGzcVQFokHizzF2pvurGyfGv+eNmFSdAn/P3ExDiR0LQZw9R+b
+	 yNLX1C2FBEMgA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 913FD585D3;
-	Tue, 29 Dec 2026 08:54:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 00808585CD;
+	Tue, 29 Dec 2026 08:54:15 +0000 (UTC)
 From: Maksim Kukuruza via B4 Relay <devnull+cyeteam.proton.me@kernel.org>
-Subject: [PATCH net v2 0/2] net: wwan: t7xx: Fix TX release and raw IP RX
- headers
-Date: Tue, 29 Dec 2026 12:54:13 +0400
-Message-Id: <20261229-b4-t7xx-fm350-s1-v2-0-ec45ade0692a@proton.me>
+Date: Tue, 29 Dec 2026 12:54:14 +0400
+Subject: [PATCH net v2 1/2] net: wwan: t7xx: Skip TX release when no DRB is
+ done
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6CMBBEf4Xs2TV0wRY4+R+Gg8Wt1ISWtJVgC
- P8u4NnjTN68WSBysByhyRYIPNlovdsCnTLo+rt7MtrHloFykoIEoS4xqXlGMxSXHKNAU1EtK60
- q1RFsszGwsfOhvIHjBO2vjG/94i7tsh3rbUw+fI7jSRzw/49JYI6qKIwpJclayesYfPLuPDC06
- 7p+ASGpFYfHAAAA
-X-Change-ID: 20261212-b4-t7xx-fm350-s1-f82968b787c2
+Message-Id: <20261229-b4-t7xx-fm350-s1-v2-1-ec45ade0692a@proton.me>
+References: <20261229-b4-t7xx-fm350-s1-v2-0-ec45ade0692a@proton.me>
+In-Reply-To: <20261229-b4-t7xx-fm350-s1-v2-0-ec45ade0692a@proton.me>
 To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>, 
  Liu Haijun <haijun.liu@mediatek.com>, 
  Ricardo Martinez <ricardo.martinez@linux.intel.com>, 
@@ -104,64 +100,66 @@ Cc: netdev@vger.kernel.org, Willem de Bruijn <willemb@google.com>,
  Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>, 
  Maksim Kukuruza <cyeteam@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798534453; l=2259;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798534453; l=2209;
  i=cyeteam@proton.me; s=proton; h=from:subject:message-id;
- bh=XEgAjoRw0B3DP7+VsGQiMvt5+DzJxQmRE6TvOAiIP7o=;
- b=x2wr78QhE/wXCRtlPEcv+Zb/gtoBb86GtdOU0m85VGe4agqCiDY5TE2E2YhJieFxIukm6yDuF
- rakBz96l3WoCDsYmz6Pv9kXQC1Y11k7HhhBroFljpLYHq0viLN8bEI+
+ bh=pUSMzdb0pGL0BIuYYL8GdCVpuDpuoiAJlj6qP2rn5XQ=;
+ b=d6oeNP56NobxrflfNPqzy4wDjc6+ItnEQL7L0SlWkBiazgs50N1f12i0qJcCufDGRjNUk3i0d
+ fENLo9/UZhfD9v+3YGdfRaA48sqXnNXMW/Hk1g2rNwyN6r4omKFYxMP
 X-Developer-Key: i=cyeteam@proton.me; a=ed25519;
  pk=uUJG+WREb5BxI+5gcvuWh+gdI+boUQNjJ4NhBkL1ptI=
 X-Endpoint-Received: by B4 Relay for cyeteam@proton.me/proton with
  auth_id=1847
 X-Original-From: Maksim Kukuruza <cyeteam@proton.me>
 Reply-To: cyeteam@proton.me
+Content-Transfer-Encoding: 7bit
 
-This v2 replaces the nine-patch v1 series with two small, independent fixes
-for the MediaTek T700 data path: skip TX buffer release when hardware hasn't
-completed any descriptor, and set the MAC header before handing a raw IP
-packet to GRO.
+From: Maksim Kukuruza <cyeteam@proton.me>
 
-Both bugs showed up on my Fibocom FM350-GL, which had TX stalls and an RX
-panic on an out-of-tree driver carrying a larger set of fixes. I haven't
-booted this exact two-patch series on hardware. Instead, I tested the pair,
-each patch on its own, and the unpatched baseline in x86-64 QEMU with
-instrumented KUnit builds on 38541e187605. The TX test used fixed ring
-indices without DMA, and the RX test checked IPv4 and IPv6 skbs at the GRO
-call. The net_core KUnit suite passed in all four builds. After rebasing
-onto net/main (a786e9f71866), I also built t7xx with GCC and Clang at W=1.
+When the release and read indices match, rel_cnt is zero and
+min_not_zero(budget, 0) returns the budget instead of zero. Because the
+only caller passes the full ring size (6144), the release loop runs 6144
+iterations with nothing completed. It can unmap and free buffers the modem
+still owns, then repeatedly log "DRB check fail, invalid skb".
 
-Claude helped track down both bugs and wrote the original patches. Codex
-reviewed the series, changed the TX expression to preserve zero-budget
-callers, ran the local checks, and drafted the v2 commit messages.
+Cap the release count at rel_cnt even when rel_cnt is zero, while keeping a
+zero budget meaning no limit.
 
-Changes in v2:
-- Rebase onto current net/main (a786e9f71866) as Willem de Bruijn requested.
-- Trim the series to v1 1/9 and 8/9 as 1/2 and 2/2, replacing all of v1.
-- Use a conditional minimum in TX release so a zero budget still means no
-  limit. Leave the RX diff unchanged and update the test notes in both
-  patches.
-- Drop Cc: stable@vger.kernel.org.
-- Hold v1 3/9 and 4/9 for a separate polling series.
-- Drop v1 2/9, 5/9, 6/9, 7/9, and 9/9 while reworking credit accounting,
-  suspend handling, queue wakeups, and empty fragments after Sashiko's
-  review.
-- Link to v1: https://lore.kernel.org/netdev/20261212-b4-t7xx-fm350-s1-v1-0-733ff4626976@proton.me/
+I hit these TX stalls on a Fibocom FM350-GL in an ASUS VivoBook S14 M433IA,
+with invalid skb messages and DMA unmap warnings in the log. Reading the
+code with Claude turned up the empty pass, and an instrumented out-of-tree
+driver reproduced it by rejecting a simulated bad read index.
 
+In a local KUnit test with fixed indices and no DMA (on 38541e187605), an
+idle pass raised the free count from 6 to 14 on an eight-entry ring before
+this fix and kept it at 6 afterward. Partial release, wraparound, and the
+net_core KUnit tests all passed. The modem ran an equivalent early return
+inside a larger out-of-tree patch, not this exact commit, and I
+build-tested this rebased version with GCC and Clang at W=1.
+
+Claude wrote the original fix. Codex revised the expression and commit
+message and put together the local tests.
+
+Fixes: d642b012df70 ("net: wwan: t7xx: Add data path interface")
 Signed-off-by: Maksim Kukuruza <cyeteam@proton.me>
 ---
-Maksim Kukuruza (2):
-      net: wwan: t7xx: Skip TX release when no DRB is done
-      net: wwan: t7xx: Set the MAC header of RX packets
-
  drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c | 2 +-
- drivers/net/wwan/t7xx/t7xx_netdev.c        | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
----
-base-commit: a786e9f71866ac875e994e166e555e1da57042c4
-change-id: 20261212-b4-t7xx-fm350-s1-f82968b787c2
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Best regards,
---  
-Maksim Kukuruza <cyeteam@proton.me>
+diff --git a/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c b/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c
+index 236d632cf..3fee2925a 100644
+--- a/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c
++++ b/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c
+@@ -143,7 +143,7 @@ static int t7xx_dpmaif_tx_release(struct dpmaif_ctrl *dpmaif_ctrl,
+ 	rel_cnt = t7xx_ring_buf_rd_wr_count(txq->drb_size_cnt, txq->drb_release_rd_idx,
+ 					    txq->drb_rd_idx, DPMAIF_READ);
+ 
+-	real_rel_cnt = min_not_zero(budget, rel_cnt);
++	real_rel_cnt = budget ? min(budget, rel_cnt) : rel_cnt;
+ 	if (real_rel_cnt)
+ 		real_rel_cnt = t7xx_dpmaif_release_tx_buffer(dpmaif_ctrl, q_num, real_rel_cnt);
+ 
+
+-- 
+2.98.0
 
 
