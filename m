@@ -1,89 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798580674;
-	b=hJfa+9gvb7LMzP926RsvTZnrDzTBI+PfvMkBapVUujvKapaFYXSglJNIQ/oo3f1yC4CD
-	 cf4TbGK4Vo2ZrFNPPOjjjQImGhBsczQK34yhd7JZr/b9u73xwVetfuR5yBZA5E2rhyPae
-	 Kpia8rQ/TDAgzG+qa3rHKrpASLXrHB0qo1GKv7KI61zbioGECrDyN8WblNMB1/0eOWpiQ
-	 aNKT8j7Ipls4o8AZnnvondel8Sfb9JmddseW5J2wN4zT170hOJJMb+8BfONo87G/FhkyI
-	 pSIYSaUj03CH1qkkJmE6ovqLk2QN3RXG+FiZKfDJj/ZIf8oD3Ldg1Rm7Fn4QMQew1TQ==
+	t=1798581667;
+	b=E6txaFZM0999I09zwrWyp0JO2Z/1Rrg8oyh7Gi/KXWzifNBlEAMLIeRgjUQHxY0ms7CR
+	 PxbiRFoN9ZHoh8gjx9YP7CPlObLzuzmMEZRAIAL9Cnat8yoJ1a+oJbLF8JNApXCdTHJnm
+	 EiZ6dY/C8vjL1l2Ap1t4j9synpnL8OzZSRnfRELKL7NZzG8P3Fe67RmCwJ5HQjWmxMsRT
+	 wEBLiEXsW5DF03kP8gBIQBIYNW9WFmiBx6rYrYoNvc+ewG9iykwWPHiBIbzO7sw7mSuof
+	 +GS1CdN+209/BB0SK5/TjVZuV6Sj72z6qBuzDsE+CMKGpFJT6e5Uk868B6bGSFEOdQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798580674;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Y3EviZE6KMCvFMEggB8JHRKTEMxym8pl8ZXZsMZF+OE=;
-	b=ucsCrJX00yNnC2GwF5JCJkNEtgd4I4rS3GYZLvTHifta25vgzQuEixML3AUSVBXbhhcQ
-	 ZJcND+HbCUncg7WaGiYCpGdrrmNDsWXRub8a8y8WSiKx5uGip+YQHaz5zjzscJ8TjmenW
-	 YSIDODXeWwwp2OkzShD3kwVxAcVi44xy68n4wEZBkYgzm2BkvBnNfsAPfOjea5loKTT/Y
-	 8SxdLfscvG1etvNBw5fAJ6j3aRVFXH+l14SeMMFKfb4i2BE1VcURucK2744W4ZjO8H4BH
-	 Uxamrb6d1OL1o6Sc3Hz+fBsgRX0lu6bYOhbxrE7VCPYL9vlQ/RLnohpghrABPVkSNFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798581667;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=v0auxhXmavTshGzaWfd2IUgSlNolPCgZkc1kD38homQ=;
+	b=TYNPfIKv2lCjLxQEDRwEVQArMYGvmHFVb5E4Gyoz9qxjErtmh/wDop5uvEMBIb+NykSP
+	 GJ+qIlWxcU55DtaFC6ZsFpFGPHl6xn/dSnqXZJOht+QlbQ8bU7jsTAhlL4fFvr1iX1Wk1
+	 y3pYGI99eGmVjfNaapG4JmCRYnxKmrTm/axtSlDUMyN8VD96Rdd304ua/4GvNEF3YmzuR
+	 e98OFxFuTPkskFGj02UczJK98m3tQVSJi9WkRgE/8dFNiE+zArXpjKx2xaiRhCTN3zi1J
+	 OtTO8FVURxpH2LtekgaegslnFJEw7u6+KD9gC64fMot1qQXjbOd3gyn4xNeDh4CTq5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eSYQf9Jw;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luG+cZLI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38356606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 21:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38356606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2FA606A31F;
+	Tue, 29 Dec 2026 22:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eSYQf9Jw
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a2761c69fbso13086564c88.0
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 13:44:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798580672; x=1799185472; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y3EviZE6KMCvFMEggB8JHRKTEMxym8pl8ZXZsMZF+OE=;
-        b=eSYQf9Jwpm77IAcYvOaYyukROXPsHLYwo3OkwtlPOatYu1ojtU6PjeEqkS2MoLNdvc
-         oP+N/WvGDBvAksCjJfJGQ31vDZpA8xsOoZG1YkdDQrNS+/TMl4yIbz4IqkZoyXoUe5kr
-         Gr43gX3IwrUG6hrjaWsxzPqvu6+zrF3CrsFDwn1hhFPEMarAHX8KlKrlCzh3HBOA2Y8o
-         nWp1Ap3TxPbNoGaPCOz/uxF0AeVpyuEeyPdp++8le1XR3eEzVVijhe5k6C1fvI6xU0z+
-         I3wQnN3V/H8BlZBrtDmJSQejnboe2NTwUMCECSw5R5SWov48SorbhC5ciShtnn3x2kyi
-         MAcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798580672; x=1799185472;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y3EviZE6KMCvFMEggB8JHRKTEMxym8pl8ZXZsMZF+OE=;
-        b=ThbBJrSn9gEUfuOfOGQzlbUPLTta9e3VeM9wr6JNATFpObsdex7jEDDaI7IIz8DMoX
-         y+ro1FRMzSenmU7tAEHExtpOlbGJqoU3vgevfjHqk/UpqJMgfW+A20SWq6f6oXXg/nrJ
-         vihmlHbUAOTvdKmXTcn/+hW6b61MOwd9sfW2KKIMtIUJ6cyrdXV5/TLjjE9tSz4YPXGS
-         WzydyiCngiKag5lxR7cgvQdyeaNolvzT0vvVGG1uLF8B7kdQXFRy50mz3I3qjvKpVlY4
-         Zbl63M5KL8oh0WDvGkzN2Ra/m9y8oNz11RNZtds/l+UXgb0EPjDptTJ683yAoMOt+meE
-         YD5w==
-X-Forwarded-Encrypted: i=1; AL+hErF0J08BmdrpmONJ/f3nmaAqunPnBLTeVdQaHLdSBoEH3/n5CzRTyKE+jLHdbQcWtEUZiOFtpWA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUjUGwDvntGEWjCBBzsafpvC9Cyf/p7bWiDm3U12e6KZ+9fW/Q
-	/v+FSxFI+H1X5xch9GAC5riKF0GWBbS+TztIZAw0VmnbRhUJ9khBImnNk5KgVm06jLQ=
-X-Gm-Gg: AZFdTZdPgR3QWarkQWaK/8FpK0Yga36cQDkfEe7Qkfugwj91E5dgjuklVASiwsqhWkJ
-	QabxQaLS7difKsDvq30ho/FFKaUQDwb43EOizm3ougqZfnibF6fTvhxmJqp4/8hQSiDYbBuYgeJ
-	DSSydcCanDkVBAaltHj/HcbQci43cOG86Fw93caKeq+2dTda6GfHf49vqtPRMaBrl/H3KBMxHYM
-	wo5rrQvk28JLsk7L97K/vwCF5P0Bc6c5K1dNb8kXXLPZ1S4uQbgu2BOnUG7ecoUuOnkOF1lR2IF
-	F5tFPqZiwetguHndqUmX4vf3h4hmPJGWPQbvCMZ7LRr5ECDzrU8LYpZNRkhJD64cPqQPT4w+3CQ
-	Aeytjss3kC5QKuk70+m54LOm+SF2cEkmSTev1ilHcaza+yb3KtddP79dA/n6qLz7lXRD4wigANl
-	IUXt0JxtyRBmfFKipc/iB3P4qN0gF4PJxa2cqhfewTkvAz479Dr8Zb7hkIUYRznB4tnKgKEQwJw
-	ml0qrkQXxQj+UFcPrvnk8mlxhRfquhiQcoWVg7wZGqaYKBnBATZlK/a2dSwIisD0SeuTtCYiGi4
-	0Kclzi7IG+xPi36HdscR34j6y8DD6sFEqlkAUVxXEFxi0SQU25oltngSL38wR1a9VC+eXyok49d
-	xnBOZUxNLWTotONMWOm02ylxkMZCXiVSxs6kkpt086EVJDuSeyTk1wfTYY/uVMLMrZpaae/jthw
-	==
-X-Received: by 2002:a05:701a:cb91:20b0:1bb:388e:31be with SMTP id a92af1059eb24-1c9b669b4dcmr23136929c88.7.1798580672231;
-        Tue, 29 Dec 2026 13:44:32 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm90841462c88.12.2026.12.29.13.44.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 13:44:31 -0800 (PST)
-Message-ID: <837d65eb-a93b-4a34-9d48-818909a496d6@kernel.dk>
-Date: Tue, 29 Dec 2026 14:44:30 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luG+cZLI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BBB51F000D9;
+	Tue, 29 Dec 2026 22:01:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798581667;
+	bh=v0auxhXmavTshGzaWfd2IUgSlNolPCgZkc1kD38homQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=luG+cZLID19hmZ9HQgsZqWB3LRJnUKy7u3uaz5GdN5/XbOgyhjOkBsQe1IdUSyuUh
+	 lHWlVv3pnA8P4j+41JuvJVN2c4DxokdlziMDBGvgUoaCxw3lP9QTfmZeky9GgXM70D
+	 k7MiXGcadh798oPb7eiaDeojr4t3pAjXJpZHjJD7HDH5nJQoxhzWrl088sgfETkWzY
+	 K2QfuZt4zZ+IGgL5CpFle3RPF1VnYVJDumNvo297e7CVIFPlLvH8IwAvrI1SZUz8Yd
+	 yXzgfqvQsIbzg7NRdjQfv1ZN0x7kZl6WqLL1ARrtKzBmqi+S4eIno8l0BYWHxfIBtz
+	 vqZPSRFLmrPGg==
+Subject:
+ Re: [PATCH] Bluetooth: SMP: reject out-of-order Pairing Confirm in SC mode
+From: netdev-bot+sashiko@kernel.org
+To: dowens@arescorporation.com
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com, linux-bluetooth@vger.kernel.org,
+ netdev@vger.kernel.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kuba@kernel.org
+Date: Tue, 29 Dec 2026 22:01:06 +0000
+Message-ID: <179858166615.2435140.4738879935870175859@kernel.org>
+In-Reply-To: <PH1P110MB1363ED7015408FF732B405E6DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+References: <PH1P110MB1363ED7015408FF732B405E6DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,64 +63,273 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [syzbot] [io-uring?] general protection fault in sock_from_file
- (2)
-To: syzbot <syzbot+55a5a97d1dfcca64c9d9@syzkaller.appspotmail.com>,
- davem@davemloft.net, edumazet@kernel.org, horms@kernel.org,
- io-uring@vger.kernel.org, kuba@kernel.org, kuniyu@google.com,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- syzkaller-bugs@googlegroups.com, willemb@google.com
-References: <6b3423bc.00b9346b.be1cf.076b.GAE@google.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <6b3423bc.00b9346b.be1cf.076b.GAE@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/29/26 2:18 PM, syzbot wrote:
-> Hello,
-> 
-> syzbot found the following issue on:
-> 
-> HEAD commit:    7fb701e686ca Add linux-next specific files for 20261229
-> git tree:       linux-next
-> console+strace: https://syzkaller.appspot.com/x/log.txt?x=15c298f3580000
-> kernel config:  https://syzkaller.appspot.com/x/.config?x=63a20815b6d17cb3
-> dashboard link: https://syzkaller.appspot.com/bug?extid=55a5a97d1dfcca64c9d9
-> compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-> syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=16fb2f83580000
-> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1319585b580000
-> 
-> Downloadable assets:
-> disk image: https://storage.googleapis.com/syzbot-assets/d43eb1c3332b/disk-7fb701e6.raw.xz
-> vmlinux: https://storage.googleapis.com/syzbot-assets/7316fc74252e/vmlinux-7fb701e6.xz
-> kernel image: https://storage.googleapis.com/syzbot-assets/cad9938f4918/bzImage-7fb701e6.xz
-> 
-> The issue was bisected by AI to:
-> 
-> commit e53149d853859d3c3ca9d0b1a12e1c7a6aa923ab
-> Author: Jens Axboe <axboe@kernel.dk>
-> Date:   Tue Dec 22 20:06:10 2026 +0000
-> 
->     io_uring/net: pass on the wakeup when a polled accept fails
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-This should fix it:
+Critical: 0 · High: 1 · Medium: 1 · Low: 4
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index f154fb18b36f..e3115ff462af 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1777,6 +1777,8 @@ void io_accept_fail(struct io_kiocb *req)
- 	struct poll_table_struct pt = { ._key = EPOLLIN };
- 	struct socket *sock;
- 
-+	if (!req->file)
-+		return;
- 	if (!(req->flags & REQ_F_POLLED))
- 		return;
- 	sock = sock_from_file(req->file);
+- [High] The security outcome that the commit message claims to prevent
+  is still reachable in the default (non SC-only) configuration.
+- [Medium] Removing fixup_sc_false_positive() in net/bluetooth/smp.c
+  breaks LE pairing with the legacy-only peers it was added for, and the…
+- [Low] The patch claims to fix a remotely triggerable security problem
+  and is marked Cc: stable@vger.kernel.org, but it has no Fixes: tag.
+- [Low] The commit message misstates when the removed fallback succeeds.
+- [Low] tk_request() in net/bluetooth/smp.c still contains the comment
+  "If this function is used for SC -> legacy fallback we can only…
+- [Low] The new comment in smp_cmd_pairing_req() (lines 1841-1845) is
+  inaccurate in two ways.
+
+--
+
+Bluetooth: SMP: reject out-of-order Pairing Confirm in SC mode
+
+This commit removes fixup_sc_false_positive() and makes
+smp_cmd_pairing_confirm() return SMP_UNSPECIFIED when a Pairing Confirm
+arrives in SC mode before the remote Public Key. SMP_CMD_PAIRING_CONFIRM
+stays armed so that the responder answers with Pairing Failed instead of
+silently dropping the PDU.
+
+> If an out-of-order Pairing Confirm arrives before SMP_FLAG_REMOTE_PK is
+> set, smp_cmd_pairing_confirm() invokes fixup_sc_false_positive(), which
+> clears SMP_FLAG_SC and restarts pairing using legacy TK=0 Just Works
+> when the local device has HCI_IO_NO_INPUT_OUTPUT and the peer did not
+> request MITM protection.
+
+[Severity: Low]
+Is the "and the peer did not request MITM protection" condition accurate?
+
+With a local HCI_IO_NO_INPUT_OUTPUT device, smp_cmd_pairing_req() in
+net/bluetooth/smp.c picks BT_SECURITY_MEDIUM regardless of the peer's MITM
+bit:
+
+	if (conn->hcon->io_capability == HCI_IO_NO_INPUT_OUTPUT)
+		sec_level = BT_SECURITY_MEDIUM;
+
+So unless pending_sec_level was already BT_SECURITY_HIGH or above, a MITM
+request is not rejected there.
+
+In tk_request(), a peer that sets SMP_AUTH_MITM goes through
+get_auth_method(), which also ends in JUST_WORKS for a local
+NoInputNoOutput device. It looks like the removed fallback succeeded in
+that case too.
+
+The JUST_WORKS branch in tk_request() also calls
+mgmt_user_confirm_request() and sets SMP_FLAG_WAIT_USER, so legacy pairing
+could not continue until userspace accepted it.
+
+Could the commit message drop the MITM condition and mention the user
+confirmation step?
+
+> This allows an active MITM or rogue initiator
+> to strip ECDH passive-eavesdropping protection while still reporting
+> BT_SECURITY_MEDIUM to userspace.
+
+[Severity: High]
+Is this outcome still reachable after the patch in the default, non SC-only
+configuration?
+
+If the same initiator sends a Pairing Request with SMP_AUTH_SC cleared,
+smp_cmd_pairing_req() in net/bluetooth/smp.c takes auth from the
+unauthenticated req->auth_req and only rejects the missing bit in SC-only
+mode:
+
+	if (hci_dev_test_flag(hdev, HCI_SC_ONLY) && !(auth & SMP_AUTH_SC))
+		return SMP_AUTH_REQUIREMENTS;
+
+Otherwise the sequence appears to be:
+
+smp_cmd_pairing_req()
+  build_pairing_cmd()
+    authreq &= ~SMP_AUTH_SC;      SMP_FLAG_SC is never set
+  sec_level = BT_SECURITY_MEDIUM  for local NoInputNoOutput
+  tk_request()
+    memset(smp->tk, 0, sizeof(smp->tk));
+    smp->method = JUST_WORKS
+
+That gives zero-TK Just Works at the same reported security level, with no
+out-of-order PDU needed.
+
+The removed fallback already refused to run under HCI_SC_ONLY, so that mode
+does not seem to gain downgrade protection from this change either.
+
+The negotiation code predates this patch, and the specification permits
+negotiating legacy pairing, so rejecting all non-SC requests by default is
+not an obvious fix.
+
+Should the claim here, and the matching one in the new comment in
+smp_cmd_pairing_confirm(), be narrowed to the mid-pairing fallback? Or is
+there another reason to treat the out-of-order Confirm route differently?
+
+> Cc: stable@vger.kernel.org
+> Reported-by: Daniel Owens <dowens@arescorporation.com>
+> Signed-off-by: Daniel Owens <dowens@arescorporation.com>
+
+[Severity: Low]
+This isn't a runtime bug, but should there be a Fixes: tag here, given the
+Cc: stable?
+
+fixup_sc_false_positive(), its call in smp_cmd_pairing_confirm() and the
+early arming of SMP_CMD_PAIRING_CONFIRM in smp_cmd_pairing_req() all come
+from one commit:
+
+Fixes: 19c5ce9c5ff8 ("Bluetooth: Add workaround for broken OS X legacy SMP pairing")
+
+> diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+> index 3d914da84d6fa..681c21a330085 100644
+> --- a/net/bluetooth/smp.c
+> +++ b/net/bluetooth/smp.c
+> @@ -1838,10 +1838,10 @@ static u8 smp_cmd_pairing_req(struct l2cap_conn *conn, struct sk_buff *skb)
+>  
+>  	clear_bit(SMP_FLAG_INITIATOR, &smp->flags);
+>  
+> -	/* Strictly speaking we shouldn't allow Pairing Confirm for the
+> -	 * SC case, however some implementations incorrectly copy RFU auth
+> -	 * req bits from our security request, which may create a false
+> -	 * positive SC enablement.
+> +	/* Pairing Confirm is only in order for a legacy pairing, but keep
+> +	 * accepting it for the SC case as well so that a peer sending it
+> +	 * out of order is answered with a Pairing Failed instead of having
+> +	 * the PDU silently dropped by smp_sig_channel().
+>  	 */
+>  	SMP_ALLOW_CMD(smp, SMP_CMD_PAIRING_CONFIRM);
+
+[Severity: Low]
+Is this new comment in smp_cmd_pairing_req() accurate for all SC methods?
+
+Pairing Confirm is also a normal in-order PDU from the initiator in SC
+passkey entry. smp_cmd_public_key() arms SMP_CMD_PAIRING_CONFIRM for both
+DSP_PASSKEY and REQ_PASSKEY.
+
+An out-of-order Confirm in SC mode also seems to get a Pairing Failed only
+if it arrives before the Public Key. The bit set here stays set across a
+normal Public Key exchange, so with Just Works, numeric comparison or OOB a
+later Confirm reaches the responder like this:
+
+smp_cmd_pairing_confirm()
+  test_bit(SMP_FLAG_REMOTE_PK, &smp->flags) is true
+  sc_check_confirm()
+    return 0;
+
+In that case the PDU is accepted silently and pairing continues.
+
+Could the comment be limited to a Confirm received before the Public Key, or
+should the later case be rejected as well?
+
+>  
+> @@ -2043,47 +2043,6 @@ static u8 sc_check_confirm(struct smp_chan *smp)
+>  	return 0;
+>  }
+>  
+> -/* Work-around for some implementations that incorrectly copy RFU bits
+> - * from our security request and thereby create the impression that
+> - * we're doing SC when in fact the remote doesn't support it.
+> - */
+> -static int fixup_sc_false_positive(struct smp_chan *smp)
+> -{
+
+[ ... ]
+
+> -	if (tk_request(conn, 0, auth, rsp->io_capability, req->io_capability)) {
+> -		bt_dev_err(hdev, "failed to fall back to legacy SMP");
+> -		return SMP_UNSPECIFIED;
+> -	}
+> -
+> -	clear_bit(SMP_FLAG_SC, &smp->flags);
+
+[Severity: Low]
+This isn't a bug, but does removing this call leave dead code behind in
+tk_request() in net/bluetooth/smp.c?
+
+	/* If this function is used for SC -> legacy fallback we
+	 * can only recover the just-works case.
+	 */
+	if (test_bit(SMP_FLAG_SC, &smp->flags))
+		return -EINVAL;
+
+This was the only caller that ran tk_request() with SMP_FLAG_SC still set.
+The two remaining callers, smp_cmd_pairing_req() and smp_cmd_pairing_rsp(),
+both return from their SMP_FLAG_SC blocks before reaching tk_request().
+
+Could the comment and check be removed along with the helper, or reworded as
+a purely defensive check?
+
+> -
+> -	return 0;
+> -}
+> -
+
+[ ... ]
+
+> @@ -2102,17 +2061,22 @@ static u8 smp_cmd_pairing_confirm(struct l2cap_conn *conn, struct sk_buff *skb)
+>  	skb_pull(skb, sizeof(smp->pcnf));
+>  
+>  	if (test_bit(SMP_FLAG_SC, &smp->flags)) {
+> -		int ret;
+> -
+>  		/* Public Key exchange must happen before any other steps */
+>  		if (test_bit(SMP_FLAG_REMOTE_PK, &smp->flags))
+>  			return sc_check_confirm(smp);
+>  
+> +		/* A Pairing Confirm before the Public Key means the peer is
+> +		 * not following the SC procedure it asked for. Fail the
+> +		 * pairing rather than clearing SMP_FLAG_SC and restarting as
+> +		 * legacy: nothing about the peer is authenticated yet, and
+> +		 * the only legacy method such a restart could complete is
+> +		 * zero-TK Just Works, so the SC protection being negotiated
+> +		 * would be surrendered on the say-so of an unauthenticated
+> +		 * PDU.
+> +		 */
+>  		bt_dev_err(hdev, "Unexpected SMP Pairing Confirm");
+>  
+> -		ret = fixup_sc_false_positive(smp);
+> -		if (ret)
+> -			return ret;
+> +		return SMP_UNSPECIFIED;
+
+[Severity: Medium]
+Does this unconditional failure in smp_cmd_pairing_confirm() regress LE
+pairing with the legacy-only peers that fixup_sc_false_positive() was added
+for?
+
+Commit 19c5ce9c5ff8 ("Bluetooth: Add workaround for broken OS X legacy SMP
+pairing") records that OS X 10.10.2, and possibly older versions, does not
+support LE Secure Connections but copies all auth_req bits from our Security
+Request into its Pairing Request.
+
+With such a peer the sequence would be:
+
+smp_conn_security()
+  authreq |= SMP_AUTH_SC;         sent in our Security Request
+smp_cmd_pairing_req()
+  set_bit(SMP_FLAG_SC, ...)       from the echoed bit
+  return 0;                       waits for a Public Key that never comes
+smp_cmd_pairing_confirm()
+  return SMP_UNSPECIFIED;         peer sent a legacy Pairing Confirm
+
+With a local NoInputNoOutput device outside SC-only mode, the old code could
+recover here and complete Just Works pairing. Now the peer gets Pairing
+Failed, and each retry that starts from our Security Request fails the same
+way because smp_conn_security() sets SMP_AUTH_SC whenever SC is enabled.
+
+These peers also did not really ask for SC, so is "not following the SC
+procedure it asked for" correct for them?
+
+The commit message does not mention this trade-off, and both in-tree
+comments describing the affected peers are removed. Since the patch is
+marked for stable, could the changelog describe the loss of the workaround
+and why it is acceptable?
+
+>  	}
+>  
+>  	if (test_bit(SMP_FLAG_INITIATOR, &smp->flags)) {
 
 -- 
-Jens Axboe
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/PH1P110MB1363ED7015408FF732B405E6DA25A%40PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
