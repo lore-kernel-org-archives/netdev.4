@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798586929;
-	b=xTTyoGaYQrVfyIQARao3VWR50EFwNgE3S0u3DQWYPqUXLa0N5ocxcJgwdFKbxGhKm0mu
-	 tHgou+O4ID3wn5f0YllagTQ/PT82T5zuGyUa9D1cCnCp2F9Ic7NZcEjeX8qlR0nErxURq
-	 ZSDhnXOkVcqHk/xUxoo6OaRWBE3EKqjf+fxbBdIWnECCf4pmTfe0P3pGKT/i9Hfe8FRcm
-	 Wi/VF2GOj6YOhr0aCL8Gs//tVz/BqUDVS/LrP6nvIA71iou3/aPpNZk8JR6aWZ4xFeAOB
-	 4YLeSSgcBqmO+PYJiMpig6V2rvHIn+ltNKaBRgVa9xHWisSVcRw8sagwClnJbnoV4dQ==
+	t=1798586921;
+	b=ofkM8/GDDTk5i6nSq0sF23Xobk0lwt8B0wGu6uEuI/H7CXcXoQ63oOxiN/tMuPgObCaQ
+	 DL8iJAw+fE3e9C4Mu9J+V6s5CYDOKfhDWHHSOpUTTd8/Cn5RIxIzRAXHdEBhhPl7txVZ7
+	 DnfWOEesw9/4vqf+QtUDXi4buySEO/zK4kEABCyYlUcOTCJ7Ouwdn7gexKXwpgRPHiN9k
+	 QvNDhnVmL/27aiPY58RicCal3BA04SlThlnDmlSNoIeK+f2KNodr6tovy2ghT2SKQq1eo
+	 L9LiKJfi1azSLikwFK4VBi7vFHjzNLP72fvbeK7PuRok77B0d/l0dRkqTyxjcg9vUJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798586929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798586921;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=XoxAObOpJ3hFzwt7r9Z4R4EZml6Jd9vtDU6P5jrQtyo=;
-	b=y7b4eIwNGFHkykShX27ujsk5cW78PmggShx2XsDO6etGSXeb/ktrIrN6WicVJAprMHF+
-	 WT34t76c3doFX/PqMvMQUipC9A9Ezb2zIhjICJlstLcqh02qSV3+A4LbQAIS9b6by6mIj
-	 ic2sd+o/ttC4YB2p25aEu8GhvzxsjDWPLkllny+9yO0ARIzKq2nuByVAGR11Qh7S9gE1G
-	 m+g4yYtULIGWw/tzXUqvvT5uOm7C3rw0HYUVFPeZ6g36hWM5QQ5xgqRZmuD1xieBAdeQD
-	 acmupTbNMcPrBmh6IF/o6eAj5icdw92mW6E8ynjkHLUw7EjIoxz2hcEr7Z1WOUxnyRg==
+	bh=lNGTT5wnO4P0OxWYNcBfDHUFdXxFXLeFp4EaQwAbdyo=;
+	b=UamZiZU1w+YpjsRRjGDaE/wOho73+GZzmdoGD3IbV+nEwHD/SHGIcxOxWLBWHiJRbz5d
+	 1c/XW6Y4ViGq2Tsj6Iwu6G9yvcR0AXOrQBpJothK8RFT2IsczMhCScbmKaUAlaUW41NdK
+	 KoM4sDsOjoPQGvdZplygo4zujhk8pOqOrcvNe4fzBvJl4vQwxR3v3g/6/B2zVRUUvSX7V
+	 w/lbqBmFBFfxEC0DZBMD90vms0xI1MZPw2HaHD98rd43RBfjGsyPyMAHeMr08fo96o/45
+	 DRXPVA1dkC1mGs8Cvs81Vsm8GYlpDwZhiBwX2ZJBuXLS1t5LfWGbqC/c2Re0hdHVDIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlbADPMF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4QsOw1c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85767606A68A;
-	Tue, 29 Dec 2026 23:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C007B606A31F;
+	Tue, 29 Dec 2026 23:28:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlbADPMF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 217B41F000DA;
-	Tue, 29 Dec 2026 23:28:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4QsOw1c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2431F000DC;
+	Tue, 29 Dec 2026 23:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798586929;
-	bh=XoxAObOpJ3hFzwt7r9Z4R4EZml6Jd9vtDU6P5jrQtyo=;
+	s=k20260515; t=1798586921;
+	bh=lNGTT5wnO4P0OxWYNcBfDHUFdXxFXLeFp4EaQwAbdyo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=RlbADPMFVuuPgKq3ip9evoXayqAI1Up/Gp1XCsHZ4cD4B1cZoS7nNl04IBd5tvpt4
-	 HHfUg1gw/u/QMxNrjaMVqnTkuH+cQ1pKZZ3xLXodFATm1WHOpVc3gMYp3qFSpkwRrx
-	 Xl5PYhT7GCWxPYrtKljTADAG3sNo6XLOAz5qna8nqZw2Zc30S1QYTq193evU4UFSHY
-	 iT+UVh9xkzpIq59792KYlfVC5+JFtgZUnJL6uQdijYIZNKvWXpE5lz79sJ58a0dQ/U
-	 nhOdtGagzLYtqnVtvCG2cA5FMC4qJbs8MAo2JXp6NZMqufKBfp/keRBdjgN9sEcVOS
-	 FO1BFLBskZstw==
+	b=l4QsOw1cS0mBHja6sheYczHD9oHJk0AVCX4CtSFByS6/lj1b2SE1vEfSQPjMmX00g
+	 M9w+RoXDbn8hDOlamXfEtRTMUaJf4y8ucPQKVLidSXR0DPvOb3P3o7vUcw4lZDxPFP
+	 QpDUpSW2UQMCsRxG5pJgOvQfJrhWPvr0dZZ81KcBO+misy2ydy/vT9F+jTFB8txCX/
+	 yMukNk3YA9nZ9STA1Ze2Q0rHM7tL187rS1hp34sONjVtuq2zamSYDk0JHU1P03KhsL
+	 XhH2dJilAW2X0h5qBSnOKPUFdwv7VzLeJ0MqDXi8h3SpldEshRle8ekJc5Rj8WVMXD
+	 fnZcthM4rpWvA==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 30 Dec 2026 00:28:14 +0100
-Subject: [PATCH net 06/11] mptcp: close subflows closed while in the join
- list
+Date: Wed, 30 Dec 2026 00:28:11 +0100
+Subject: [PATCH net 03/11] mptcp: forbid fallback when queuing an MP_JOIN
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-6-ab56669a26ee@kernel.org>
+Message-Id: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-3-ab56669a26ee@kernel.org>
 References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
 In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -66,86 +65,104 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3260; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=ksJDhP9pG7xHaL9QWO0H9eCBy1dpdk5BhREVozw5erA=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNnCTqV7HMW9j19H66Wmb/D5UUg/qiuKIToW5blk79M
- 9/6V25LRykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwEQkuBgZVnKpMlTeXTR7anfR
- 1kOlC4/eejh/aXpPdPOfQuNlq//tPcrwz0brnm2Rw9L5U6p6jkjK7lojarHA+fZtofW1G1UW5B7
- 4wQoA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3816; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=dRlK7XYl8tUwrmlC4E9QGYqY4tFG6104Q/2I3O41HFw=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNnETXrKxy9Nv5OSXinvNdY989mQv/vU2cF7bfRO/8z
+ PSfjRnnO0pZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACayt5bhF3OR/63Ct/IV3iIL
+ LVU9k8ySBe1SRLddfneihv390l/X4hkZvu28riMWEf2zQSnrZeaid6IWX+yu/HhjrcS1d1bqO/0
+ sRgA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-If a passive MP_JOIN subflow gets established while the MPTCP socket is
-owned by the user, it is added to a list, flushed when the socket is
-released. If this subflow is closed in between, e.g. reset by the peer,
-the worker is scheduled to close it. But if the worker is the owner of
-the MPTCP socket, it can process this event before the flush, without
-seeing this subflow: it is then not closed, until another subflow is.
+A fallback to TCP, or an MP_FAIL without reset, is only possible on the
+initial subflow, and if no MP_JOIN subflow has been established. But if
+a passive one gets established while the MPTCP socket is owned by the
+user, the fallback is only forbidden when this socket is released.
 
-This subflow is then still counted by the path manager. If the other
-subflows had been closed before, the close timeout is also stopped when
-this one is added: the connection is then kept without usable subflow,
-until the application closes it.
+In between, data can be received on this MP_JOIN subflow: without DSS,
+the connection falls back to TCP because of it, and with a bad checksum,
+a warning is triggered. A peer can then try to trigger it on purpose:
 
-To fix this, schedule the worker again when such a subflow is added, as
-done when a subflow is closed, but also when it is refused: the reset is
-then skipped.
+  WARNING: net/mptcp/subflow.c:1422 at mptcp_subflow_data_available+0xffe/0x1030, CPU#3: packetdrill/252
+  Call Trace:
+   <TASK>
+   subflow_data_ready (net/mptcp/subflow.c:1637)
+   tcp_data_queue (net/ipv4/tcp_input.c:5791)
+   tcp_rcv_established (net/ipv4/tcp_input.c:6982)
+   tcp_v4_do_rcv (net/ipv4/tcp_ipv4.c:1903)
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2310)
+   (...)
 
-This issue has been found by an AI code review agent, while reviewing
-other patches, and confirmed with a debug patch keeping the worker busy
-once, and a Packetdrill script: in the meantime, an MP_JOIN subflow is
-established, then reset. Without this patch, it was still counted:
+To fix this, forbid the fallback when queuing this subflow, as it was
+done before the commit mentioned below. Also reject it at that time if
+it would be rejected when the socket is released, e.g. after an MP_FAIL
+on the initial subflow, or if the socket is being closed.
 
-  mpj_join_list_reset.pkt:33: error executing `ss -HMni | grep -q "subflows:" && exit 1 || exit 0` command: non-zero status 1
+This issue has been found by AI code review agents, while reviewing
+other patches, and confirmed with a debug patch keeping the MPTCP socket
+locked in recvmsg(), and Packetdrill scripts: in the meantime, an
+MP_JOIN subflow is established, and data with a bad checksum is received
+on it, causing the warning above, or data without DSS. Without this
+patch, the subflow was then not reset:
 
-Fixes: 3e5014909b56 ("mptcp: cleanup MPJ subflow list handling")
+  mpj_join_list_no_dss.pkt:30: error handling packet: live packet field tcp_rst: expected: 1 (0x1) vs actual: 0 (0x0)
+
+Note for the backports: before commit e777a7fb06b1 ("mptcp: grafting MPJ
+subflow earlier"), in v6.19, mptcp_sock_check_graft() was not called
+here: do not add this call.
+
+Fixes: 55b47ca7d808 ("mptcp: fix active subflow finalization")
 Cc: stable@vger.kernel.org
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Note: a subflow in TCP_CLOSE_WAIT with an incomplete mapping is still
-not closed when the checksums are used. This is not new, and only a
-misbehaving peer can cause that, on its own subflow.
+Note: if an MP_JOIN is refused while a disconnect resets the PM
+counters, a warning can still be triggered when decrementing
+extra_subflows. This is fixed by "mptcp: pm: tolerate extra_subflows
+reset on disconnect", later in this series.
 
-Note: an MP_JOIN queued while the worker is handling an MP_FASTCLOSE is
-refused, and reset, but it is only removed from the list when the
-application closes the MPTCP socket. This is harmless: the connection is
-already closed.
-
-Note: "mptcp: drop an empty FIN received with a DATA_FIN" is going to be
-sent to -net later. It fixes get_mapping_status(), keeping an empty FIN
-with a DATA_FIN in the receive queue: the subflow is then not closed
-after a reset.
+Note: two other issues with the join list are fixed by the next patches:
+"mptcp: keep mapping when flushing the join list", and "mptcp: close the
+subflows from the join list" for the disconnect case.
 ---
- net/mptcp/protocol.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ net/mptcp/protocol.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 4e6cb43b234b..23bed4a200b0 100644
+index 47860d6ac74d..ee6710348ab0 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -1083,6 +1083,7 @@ static void __mptcp_flush_join_list(struct sock *sk, struct list_head *join_list
- {
- 	struct mptcp_subflow_context *tmp, *subflow;
- 	struct mptcp_sock *msk = mptcp_sk(sk);
-+	bool closed = false;
+@@ -4299,14 +4299,24 @@ bool mptcp_finish_join(struct sock *ssk)
+ 			mptcp_sock_check_graft(parent, ssk);
+ 		}
+ 	} else {
+-		sock_hold(ssk);
+-		list_add_tail(&subflow->node, &msk->join_list);
+-		__set_bit(MPTCP_FLUSH_JOIN_LIST, &msk->cb_flags);
++		/* its data can be received before flushing the join list */
++		spin_lock_bh(&msk->fallback_lock);
++		ret = inet_sk_state_load(parent) == TCP_ESTABLISHED &&
++		      msk->allow_subflows;
++		if (ret)
++			msk->allow_infinite_fallback = false;
++		spin_unlock_bh(&msk->fallback_lock);
  
- 	list_for_each_entry_safe(subflow, tmp, join_list, node) {
- 		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
-@@ -1091,8 +1092,14 @@ static void __mptcp_flush_join_list(struct sock *sk, struct list_head *join_list
- 		list_move_tail(&subflow->node, &msk->conn_list);
- 		if (!__mptcp_finish_join(msk, ssk))
- 			mptcp_subflow_reset(ssk);
-+		if ((1 << ssk->sk_state) & (TCPF_CLOSE | TCPF_CLOSE_WAIT))
-+			closed = true;
- 		unlock_sock_fast(ssk, slow);
- 	}
+-		/* In case of later failures, __mptcp_flush_join_list() will
+-		 * properly orphan the ssk via mptcp_close_ssk().
+-		 */
+-		mptcp_sock_check_graft(parent, ssk);
++		if (ret) {
++			sock_hold(ssk);
++			list_add_tail(&subflow->node, &msk->join_list);
++			__set_bit(MPTCP_FLUSH_JOIN_LIST, &msk->cb_flags);
 +
-+	/* the close event might have been consumed while it was queued */
-+	if (closed && !test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
-+		mptcp_schedule_work(sk);
- }
++			/* In case of later failures, __mptcp_flush_join_list()
++			 * will properly orphan the ssk via mptcp_close_ssk().
++			 */
++			mptcp_sock_check_graft(parent, ssk);
++		}
+ 	}
+ 	mptcp_data_unlock(parent);
  
- static bool mptcp_rtx_timer_pending(struct sock *sk)
 
 -- 
 2.55.0
