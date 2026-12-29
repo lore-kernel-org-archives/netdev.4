@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573883;
-	b=tpP9VcymaDLQHsazU+mX1YM4rSL7g5h69YLcVgBxB0Go+H0if6M4GShrgMCs91ig209K
-	 M2hACKPYTj//4bSu6pjSnTeJr9QAVqLhiACLMA7OQF91n52goF0cI4qxdDqOIYN6MP1YB
-	 rhrMRmn3eFwIxRuRC/GksO6VRzEw//6VN8P0fgg0xWUSxfVrTIXESzkgKNptTkCUswXZR
-	 /LetPPq8e1Z1IaMz94eZ7kUZcUnZZhO9nI+KDWh+GBpetdZrof6f82hWkdBTUx9DhEMlS
-	 6jAFsm3fYNjgdRJjAJTlU0Fg25BaJoG976XWiZW95dzDGzMLBcdoIvk5Vl8+9FsarGw==
+	t=1798574249;
+	b=RGSNXUGz5E7bXxnsqe3Sxcnb8kt/FGSi48CC0G16y7433XBrVfpZPXLYbFg5Sd95Z/I+
+	 6xvqwl0EZEq0z7j5OSNAfa59Q1UkGi3mjmfyvSFDXTo44xxSyglFmeVsg8JVDVbkYMIL/
+	 oEZltdWH5BACEkBbx1H4Jxcq2DOIcGc1bZRMtQGNgwm1ECNpKgDueKl3kYFi2KNxl+eeT
+	 l2qkHkT2csKRDaZBtubx+0niVxI8ohGtMdCTnAEvtNfGnd14Fvmd4zLr7euWlSaPf3Zwp
+	 GIv70ghDLMgMs3eOpXUtcGB9nVd4w/JmBhiC8R2mp+acHcYyHiVf+nnm/WWUfXAh9Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
-	b=aGfUhRIauNjevbJhhPoNb144c1NlH7/kMamU69+nOxmyZEcGR777KidsXaXjg+IE7wqL
-	 lTBshoKY6perAhpqwxdP0rCAuaPoYawwyiAIN6CAAw5KzkFfj1AbjVFEcMBUCrqDDykFi
-	 qS7+5cgoj3Fcc7T2mQ1Z2aPDLUVUexcD18p7j832LFj5t70+q0uwCzv7HtHCLV9N8R/vx
-	 U7Pk0vHmhDOrMkoxHMM0zeVpXaGyema9sTU1c4Zvxj70k8TdN8ysl/loJGMkQ5Leu9+9U
-	 GtJS/cASesPLJV2jkL6dd5tKTiOe6xRVrCTalKTxNur1C3TFHeyqGlPNOXs/N59o57A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=qcVnsDKD3KMPEfbVgqq1Wn2gx3ozpdKYWbUf7SckZLo=;
+	b=w2MeTZ/e3hK6Woz2tXGLX2l/0Xh5E/qTUhvfH6uAf0PAR3MRK9etNW+Bo8myTyg4VDdE
+	 6kONSvNgdbywrDaS0Pz3t/v7G99r8ajPEAxi/XM8mJqfdjUPi6ZUTo1S4nP4hss3q1/iX
+	 txybGQr8B0jFGJN0yMYxQrqTCHIzgc+jkALZQWFPRVTzNlAmyooIY+zzstIlDz2Zq9Tj3
+	 a5o8PNAFrborYbHhN1AhAdIey95lvxSDUDd1IcY194eJjgJ1rBqEhY6sjcyRFjQPlnSD2
+	 Q8P0EbsX8opBYNHg8B+wqBzE74xuKyLfDlmDnYKA54dDC5s4YHJCR+nnv9xQhyrtcng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la2mz8W1;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eWTdzbCK;
+	arc=none smtp.remote-ip=74.125.229.134
+Received: from mail-dl2-f6.google.com (mail-dl2-f6.google.com [74.125.229.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDB4606A335
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 19:51:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDB4606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BA0606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 19:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92BA0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la2mz8W1
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38acbc73b74so6343109eec.0
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:51:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eWTdzbCK
+Received: by mail-dl2-f6.google.com with SMTP id a92af1059eb24-1b5ed0cb6c7so3957775c88.0
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:57:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798573882; x=1799178682; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
-        b=la2mz8W1uml7NZeMLmO6D3pZjf5MgJYkrNNnVnW0ZyzWdkr7s0K4XpfHuhOxOmSrPj
-         FotZ1VZZHhJP+gk6n8EK6zv2gGeIEjLJ4jgQA7FsANJfUaEgFmMvT+K7edkkdIX0kgN0
-         wUqWH9qYSt9QRMJ1kOuVcMDP3G5UrXpX5mflPWdvjUN4+p8xZ3cpdTYzRt+givEkNxfi
-         FkWUq3iAZ18DiXiGKuAEfYHrlxYaejZ4MzzCXy73RGUo4oiTXSNovAckAp1gV3aUrDuH
-         2HoKO2UKV4T6XHaODWQIuqpRQBp+g7DrFGiIOyJ1ZezKMzeWZQM4zfM/QzZZGWdOaIwH
-         7zYw==
+        d=gmail.com; s=20260707; t=1798574248; x=1799179048; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qcVnsDKD3KMPEfbVgqq1Wn2gx3ozpdKYWbUf7SckZLo=;
+        b=eWTdzbCKv9Wdx0j8MVG8VWeZJovjNYaLcgEt/DryZJaLFCa36hgUAE6OaJ/hyqp93L
+         dz6zI6jrciBtPG8So8h/YWKN8eoS9J10BlDDoEtlB+uWvpNgRzO6m+nU72JIjknipeFl
+         n3FLMdIxvyH07n6fe1v7Ufk3clBW0ZIOsJM/AeXE9d8mPp+QGNjzo6oTAMNqhh52LJxY
+         Ddzd1/cLi/b6E3JufDkrW0fsfU30/ADNuYzJhP8g+JyVK3lPi+v5CzHuY0KSgQo5kGSq
+         GBvdTI8yL+n8UA+QSyHjRJiZNVoSC/WVLrhmbQEqlX+6r8fsjoR0lGxMXMKIvaeIO8Nl
+         jyHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798573882; x=1799178682;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
-        b=BvsitjRzF6AKgfMLP37fAG3xfXZ2OhZIFO9e5kaaKfU2WMUCnr9VNE3BHJ63Jkk0ed
-         S9vMv5Fe3p0FLb7hMy3xSQjZlBhJlfUb/W+xmpUne31hYYUy2lWSRisqTeB5C9BOI3v0
-         o3kt+kESKTIV5LDJiN4TvKEUfFfFBjon37RA0m/2cXNbdN5oZNT63PjRfYrSLM06Ma8w
-         uxxAV+8EWAF8UPURyxinKLNSymUUnNv0pGgr7w4h1bBHR+rf8zQn+bmAO7pyzAgiPqDQ
-         xXb2zOip5raWkaU7zgohzUEhF3G57mby1TkgQH7EAerZMg7yc5o6p84bs7Ff87HL3oXv
-         s0cw==
-X-Gm-Message-State: AB4q+uEH0Lj2NNwXTzu1kjYYdVtK0nQJLmfjcQUaa5FVPu+4542e2jJz
-	3U5HuyMX2qT+1i9my8cr88mrFEHxcPY4p9IhEwVlHChpy3hYoOjx1Xjr
-X-Gm-Gg: AZFdTZeCtyvw9KHt+guOqy2cEA8R+ithG6o+A61SOGDgPwXLwn8pFg+TCkO+G9vsSwn
-	OEX728gqd3/4VA6B5oL/MMX11MXxpp7bnKpQMLj52BAbZZ6NeS28DQMXJ6lki8z1rMJRpZbh8s9
-	TbaKilUc1kFj9EK+H1mQPOncdRqW3e42h/8Zsd2CqY0JGYcd8S071J6LGDouVQin9tEq49ISRu5
-	CqO51V0h2xsJj+11qhr2Iu6DLnuHqPpZzYR45dhdBFtgEyPvo1xiJTwAeqjCSSADk3iDYbWRFhX
-	OYOggEC8Qq1LtZdIFcJJ9f0nL+s318v0rwUynfwvA57HiugdgJ0JNu5NLX4r5xfqA7NSGhmTO2P
-	6zI2pMto/+TF7qSrcgTZi0jQBjp7KYRgZVNnQdXIDeFTTWsWse3c7ZyiFz6CJhI/A1Z5ydRYLU9
-	EZern5gvzaKQT3ZVlM3f4YvQDLGrfcof54+ylwL6Z/kPWAv5mZNzRi2Dj5nzEhgcUjB+4onKCAG
-	D+Pai2UXU5231vorO5bRgGxKRxYXJO3QuUDPzloc2AjTvqM8B9lhxdNrlKf1z6bJBB3FuxJvtSc
-	HKOOZKY28KHo8USN99dLTAyi5Rs57+htMhzjocSavmaxznL0iO/q2hSqyzvP7CgKInrVaSvMtVs
-	I/VezmEE=
-X-Received: by 2002:a05:693c:2202:20b0:38a:b07b:555 with SMTP id 5a478bee46e88-38ad4a4976bmr27785457eec.4.1798573882298;
-        Tue, 29 Dec 2026 11:51:22 -0800 (PST)
-Received: from ?IPV6:2620:10d:c085:21c1::11d5? ([2620:10d:c090:400::4:aafc])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm95699754c88.5.2026.12.29.11.51.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 11:51:21 -0800 (PST)
-Message-ID: <c7eee567-abf7-435a-96bc-f640751283d6@gmail.com>
-Date: Tue, 29 Dec 2026 11:51:19 -0800
+        d=1e100.net; s=20260707; t=1798574248; x=1799179048;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qcVnsDKD3KMPEfbVgqq1Wn2gx3ozpdKYWbUf7SckZLo=;
+        b=gnFuNT4UFvmsQ1Qf+k2umQD743oFWszx3doKqMOjngaFSpGyheILaOIE6NPzCELKyu
+         04eq2S6hcMbqDqdLIMFW9Ji0Eorqzcw7vATmRcxHmPYomO44xnJHRsbRTAMpywtAEaHQ
+         k6h9r8psP+sP0TzW4a9vCMC2piSsasvv38eWCUlivse2BwmEpqzxnx6BVreYsrYZGBQ6
+         FJ0DMpvgkSMNGGH5L2HljGr1rZcJBtBkzO+13qG6/y9LooUBApxPKdE/IJUgdd2zdSTy
+         cDrf2GwcPryu/zYZqETQVAuc+x1MafLYw6RZE3geNOAHBPrelbXLKVFrxxYqzVcqQkgU
+         K+ew==
+X-Forwarded-Encrypted: i=1; AL+hErEYPSe23qXXJTtejp43Kdn31SYWp+Z6YvGE/oeOlUhQUnNIuXRJxaySGCglFt0JxrX/jOEigBo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfORAD4dFtvhFkGBJAjUOHRJXOoT/KPBY0Y2Ux3RgZZvS934w+
+	t0yM8/ROQknPuxgi5QM5c/AgYmsjiURtcJ14dCnRfzxYTQxoYmeiP7rp
+X-Gm-Gg: AZFdTZfMt6BZ5TG87g/Xy3hQFv9j0KYouEWkaw81uV4w2aVbz4xY/h5/05Y7MS4Ianv
+	i5iw03HFvaPcAfHwaPzXEqaful/Oslgt7X6wt8b6LMoKUVt0At+AP5Mrmn031YR3RCIP1d4ssaa
+	XQrmQNAD1RFA/NLsZ4haH1nn2+aydWeMrRiDoZEpWVCD4S2Bnzo+4tJDrG3MoMF2uVxVL7C8U3U
+	E6+zbKSKkclbU5JNvsALRmSBPDzGd13vPktXi6Xqeehd8gmIEzySUABttYcRwGAMbjD6jHyAlXq
+	iro4bR5JVMY554MwNCET4r0Huscbcju2BQ97djx5BkaJY542+LATvXFFfQe6Z0GxxJw6pXNl3jV
+	cXN5le0C36DaX6UKIdVI+d3On2bzEl7Wxe0P2nEwyB4BgmQSN7IQ3YuZgHX8zvY2egEqmrD59I7
+	61p9/MxuwGstVkVoB70F//cepxgkNJVu3EpLew8XPM4JA2B8Pi/PYXyu9pYLvuakTvF8NGqmvZJ
+	JE02RGrMdEFu6BS9U+wZvNsqnNrkUSGFsAggmiO26ETRMy3h+7ct5preEpK5vnYxuYMB3HfSiTE
+	8i7/C8YVNrPxFfG6LMFYqTQ/kD3RpIrCw8EA743KXRyt
+X-Received: by 2002:a05:701b:4583:20b0:1b6:15cc:b7ef with SMTP id a92af1059eb24-1c9b8c2a1d4mr22703909c88.25.1798574247408;
+        Tue, 29 Dec 2026 11:57:27 -0800 (PST)
+Received: from localhost ([2a03:2880:9ff:45::])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm106470458c88.11.2026.12.29.11.57.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 11:57:27 -0800 (PST)
+Date: Tue, 29 Dec 2026 11:57:21 -0800
+From: Stanislav Fomichev <sdf.kernel@gmail.com>
+To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Cc: "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	Simon Horman <horms@kernel.org>, Sridhar Samudrala <sridhar.samudrala@intel.com>, 
+	Sabrina Dubroca <sd@queasysnail.net>, Cosmin Ratiu <cratiu@nvidia.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Faicker Mo <faicker.mo@gmail.com>, linux-kernel@vger.kernel.org, 
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v3 0/2] net: fix self-deadlocks syncing features to a
+ locked lower device
+Message-ID: <azQPhj54yxrCfHyJ@devvm16445.scu0.facebook.com>
+References: <20261229011252.4163902-1-eva.kurchatova@virtuozzo.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,73 +102,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 3/4] veth: turn off the peer's checksum offload while
- XDP is attached
-To: Valentin D'Emmanuele <valentin@devling.xyz>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
- Toshiaki Makita <toshiaki.makita1@gmail.com>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org
-References: <20261228224107.3297441-1-valentin@devling.xyz>
- <20261228224107.3297441-4-valentin@devling.xyz>
- <0135039f-8bd9-4db4-b5eb-52a062254fb6@gmail.com>
- <20261229190618.1144434-1-valentin@devling.xyz>
-Content-Language: en-US
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <20261229190618.1144434-1-valentin@devling.xyz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261229011252.4163902-1-eva.kurchatova@virtuozzo.com>
 
+On 12/29, Eva Kurchatova wrote:
+> An upper device that lacks LRO disables it on its lower device under
+> the lower's instance lock. Two notifications can get there from a task
+> that holds that lock already: NETDEV_FEAT_CHANGE of the lower, and then
+> NETDEV_REGISTER of a net_failover primary. Originally triggered by
+> enabling mlx5 LRO on a host with VM macvtaps on top of it, an identical
+> syzbot report was found. Does not reproduce with the series applied.
+> 
+> Tested in QEMU with lockdep and KASAN, netdevsim as the lower device.
+> The net_failover runs had Runyu Xiao's net_failover fixes applied [1],
+> without which lockdep turns itself off as the failover device registers.
+> 
+> [1] https://lore.kernel.org/netdev/20261220102809.4083760-1-runyu.xiao@seu.edu.cn/
+> 
+> Changes in v3:
+> - Skip the lower's lock when the notifying context holds it, instead of
+>   a trylock with the job deferred to netdev_work, which runs without
+>   RTNL since commit 5a81c72ef9ad ("net: run netdev work under the
+>   ops-compat lock"). The feature is disabled synchronously again.
+> - New patch 2: the same deadlock from NETDEV_REGISTER of a net_failover
+>   primary, which v2's trylock also covered.
+> - Rebased on net.
+> 
+> Link to v2: https://lore.kernel.org/netdev/20261027140121.1192299-1-eva.kurchatova@virtuozzo.com/
+> 
+> Changes in v2:
+> - Send no NETDEV_FEAT_CHANGE when disabling the feature fails, the upper
+>   deferred the job again and the recursion overflowed the stack.
+> - Run the deferred job on a detached device too, instead of dropping it:
+>   before the patch the caller waited for the lock and then disabled the
+>   feature regardless of the presence.
+> - Correct the kernel-doc of netdev_features_change() that it may disable
+>   features, and explain its locking.
+> 
+> Link to v1: https://lore.kernel.org/netdev/20261023000951.237641-1-eva.kurchatova@virtuozzo.com/
 
+Sorry for coming late to the party, but have you considered a direction
+similar to commit cd1c188db109 ("vlan: defer real device state propagation
+to netdev_work"): make the upper's FEAT_CHANGE async.
+We'll have to fix each particular upper (including your example with
+macvlan), but at least it is gonna be consistent with the direction
+in cd1c188db109?
 
-On 12/29/26 11:06 AM, Valentin D'Emmanuele wrote:
-> On Tue, 29 Dec 2026 09:27:13 -0800, Mohsin Bashir wrote:
->> I was wondering that the software cost (as you noted) may be too high
->> for certain use-cases which may work fine without this fix such as
->> XDP_PASS. Should this patch be sent as RFC?
-> 
-> Hi Mohsin,
-> 
-> True, a program that only returns XDP_PASS works today and just gets
-> slower. But with XDP_TX or XDP_REDIRECT these packets are dropped, TCP
-> doesn't even connect! And if the program removes an outer header before
-> XDP_PASS, a wrong inner checksum can be accepted. veth can't know the
-> verdict when the peer sends, so the patch does it for every program.
-> 
-> The other way is to complete the checksum in veth, just before the program
-> runs. With XDP_PASS in a KVM guest, compared to net:
-> 
->                            this patch    in veth
->    sendfile(), MTU 1500       -41%         -16%
->    sendfile(), MTU 9000       -32%         -13%
->    send(), MTU 1500            -3%         -11%
->    send(), MTU 9000           -16%         -18%
-> 
-> send() gets a bit slower, but the worst case is much better. I'm happy to
-> switch to that one, or to resend as RFC if the maintainers prefer. What do
-> you think?
-> 
-> Valentin
-
-Hi Valentin,
-
-Thanks for sharing the details, this is informative. But the original 
-patch is more aligned with the current design where veth already turns 
-off GSO on the peer. I'll wait for other reviewers/maintainers to chime in.
+Also, you mention the reproducer, would be nice to have it in the
+selftests tree.
