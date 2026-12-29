@@ -1,61 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798583057;
-	b=wigMF0RvMB5w6e5vuQ0Eqcx7XcFBu3imzMcwyfP3RgqKG/Nv02Ndxheew2kYhEJSaRO+
-	 N48lr1FHtf9qxywgDQ/E68yaqoDgf42v3iFRK8TpMMfJFaNpbAXTNzve675nhtpYIbp1+
-	 4rfuJ2uv6vpuEIvlKzj6AG2mJONBteiuUe+MlMKlw6FsOeSm+tO4jXcQ2L+Og7XCqmyZt
-	 5Yhk1p3HN8yyUW4s/PVibuxnpE5At+50OPnw8BOISOfmM9PGFbmIiOp/thBeD569BXg77
-	 AKm5rXxIIXL1W6tbAosgsan+m96HWgmJ0Lois3kipM+Rg2/wXs4BmZcN4FRTX/chk5w==
+	t=1798583081;
+	b=KMEPZbjX8iPeQXaxmPKbaX+itQuEvXmEGQmLrw+q6LyU306dV5yzWQ16P59Yk3HvIftf
+	 OfoYUI2GD+ckTlf1GFmycKF6FwwAbp5mCs1GxgYsgvBXk4vW9pBR5kKg6qVJBWIX20/bH
+	 vMUxZNXhLnUxFbGs4UilBfrSOrVAPLXiKt/vX1ZOUSakz6oICCksIqYG5OgIUDNxehqVL
+	 H+VmihUkvlrO4Z2JUzKP3D9TGlrbOC2W4b0CGIeXgCxFELA0SWQO4TqoUxEw8wpwXS0CS
+	 Wje5nbwRMzIqCaMQbv7syZNxvDiZckzTM3PdoOtqscd0JOnHkBPBDJVoMiJSpabxOaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798583057;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KqiUY4VSBRMcPSJjwRKhEKsKYD8SNzysRrBlq5je8/k=;
-	b=yWkSM4BytmFWg9zvmH2OhC8MWdmT7EzMNBtuDDucpkMGyE1kfmy/YQJl58C0RiT37zYZ
-	 KfSwfoFPd7x/K+LoHc6GO5WXzXOkq7HV6fGi9/FVirBVXKPntlSQw8XyjC9GMnnznlFm8
-	 euCjZkm8xfv6rTQtVg7AF7Vd+IsJ1yA3gLz0aElaUpcZV54ZQ0VYB4EjszhlPc98B+2Yp
-	 ZJ+iZWeclVmwy3llzPmEF6OlcEplVgm3DrvR6nCyE+59HO2akpV3ZR12z2tAuI5h8zkj0
-	 TCnjb7561Igr1Oescz3NPuHnCERQTHOxTwN28LOdedGzNEFkTdUkSgy22zpxP2enK5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798583081;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=qXCYNZrig84fz8qVOmiKFCCLUYZXn5VuoHgl3CpXCIo=;
+	b=OGAaHFfJenWTvomWhXjGaFRZaZ4dXk97WfWtyYRaEF6KebVP3jC2jBMPXFgPdRtfcQ6v
+	 rC8jqeH4v9goXWwARtkUUKqjJ/5w1KNWL0zVQ8F9hO6XZ1GdcbfOFMdqZEfpM2HeufHQv
+	 HmJItxdmkWqPmJQWly2jVmqv+DXNST+ozg7XMDLv7UaWdwto5Kg4+b74dm0c+6c6ygBpy
+	 Gfo2+HPKnXfvYQ/Wj9awUffBAq7iw0lp+Wj5zbPvOeI0RCz2P3ztisfE+9bBATDZbBelb
+	 2DjMVbQn5pGV9Nak9XjvC0Cagj2k1ePbWVMqC++bqSgFxJVorhGHy2OspzLKuzJJIXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="azA/Dq5G";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=sxEgQkZU;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57199606A31F;
-	Tue, 29 Dec 2026 22:24:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428A0606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 22:24:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 428A0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azA/Dq5G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827CD1F000D9;
-	Tue, 29 Dec 2026 22:24:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798583056;
-	bh=KqiUY4VSBRMcPSJjwRKhEKsKYD8SNzysRrBlq5je8/k=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=azA/Dq5G9SPT0ttHKshllsRHIz3yp196tz72I1MV8yPinFraoI5abyudQlYogxn8X
-	 9unOC/pLKy5dgSLO2aqSZjpspc6yaIef8TcMxhdnmiURtb+Z22FD6Gpf0D1gtIHmU1
-	 0S0Vu/KIu084aqJK2WnBy+uctL50sjrKWr0Uub9Eln8Hs4wBU5xRARYX/V/aVmjrtZ
-	 07LhQuFwkYXPGwyCCwYB+czqoLtH3n1JGcGuG9WrUGWLaCKDhe4VF6EIn3e+4T+V+d
-	 V+B9ZA23dKNKp1yjNDrvP4GYFzUlAbDDixJOMe9AWIYyWobQZPfStlYt/2GOqhKsNb
-	 Qtib4AWhP0hTg==
-Date: Tue, 29 Dec 2026 14:24:15 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Stanislav Fomichev <sdf.kernel@gmail.com>
-Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, Sridhar Samudrala <sridhar.samudrala@intel.com>,
- Sabrina Dubroca <sd@queasysnail.net>, Cosmin Ratiu <cratiu@nvidia.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Faicker Mo <faicker.mo@gmail.com>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net v3 0/2] net: fix self-deadlocks syncing features to
- a locked lower device
-Message-ID: <20261229142415.47ce61da@kernel.org>
-In-Reply-To: <azQPhj54yxrCfHyJ@devvm16445.scu0.facebook.com>
-References: <20261229011252.4163902-1-eva.kurchatova@virtuozzo.com>
-	<azQPhj54yxrCfHyJ@devvm16445.scu0.facebook.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=sxEgQkZU
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=qXCYNZrig84fz8qVOmiKFCCLUYZXn5VuoHgl3CpXCIo=; b=sxEgQkZUKq2MtGf5KB1ILBvmeO
+	FEPcNoDK06nYQ/a4umDxQBAYZZ3Kl+q1Z00ttXc++Fom9KTM/BruheAfcKI3PZmFGJWsk5lIwv/Ld
+	pQqkG/YBB2AokwMzbSRuFidTJaLY5ifRQkoSMWaQkEf+t14E2Rh/kPONL0gGO121eMzw=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xifcO-007Vy7-F0; Tue, 29 Dec 2026 23:24:32 +0100
+Date: Tue, 29 Dec 2026 23:24:32 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Kel Modderman <kelvmod@gmail.com>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com,
+	netdev@vger.kernel.org, Javen Xu <javen_xu@realsil.com.cn>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Stefan Lippers-Hollmann <s.l-h@gmx.de>
+Subject: Re: [RFC PATCH net-next] r8169: stop phylink on shutdown
+Message-ID: <13491649-5246-4e1f-a914-8158e5ebbcc9@lunn.ch>
+References: <20261229211358.1123976-1-kelvmod@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,56 +63,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229211358.1123976-1-kelvmod@gmail.com>
 
-On Tue, 29 Dec 2026 11:57:21 -0800 Stanislav Fomichev wrote:
-> On 12/29, Eva Kurchatova wrote:
-> > An upper device that lacks LRO disables it on its lower device under
-> > the lower's instance lock. Two notifications can get there from a task
-> > that holds that lock already: NETDEV_FEAT_CHANGE of the lower, and then
-> > NETDEV_REGISTER of a net_failover primary. Originally triggered by
-> > enabling mlx5 LRO on a host with VM macvtaps on top of it, an identical
-> > syzbot report was found. Does not reproduce with the series applied.
-> > 
-> > Tested in QEMU with lockdep and KASAN, netdevsim as the lower device.
-> > The net_failover runs had Runyu Xiao's net_failover fixes applied [1],
-> > without which lockdep turns itself off as the failover device registers.
-> > 
-> > [1] https://lore.kernel.org/netdev/20261220102809.4083760-1-runyu.xiao@seu.edu.cn/
-> > 
-> > Changes in v3:
-> > - Skip the lower's lock when the notifying context holds it, instead of
-> >   a trylock with the job deferred to netdev_work, which runs without
-> >   RTNL since commit 5a81c72ef9ad ("net: run netdev work under the
-> >   ops-compat lock"). The feature is disabled synchronously again.
-> > - New patch 2: the same deadlock from NETDEV_REGISTER of a net_failover
-> >   primary, which v2's trylock also covered.
-> > - Rebased on net.
-> > 
-> > Link to v2: https://lore.kernel.org/netdev/20261027140121.1192299-1-eva.kurchatova@virtuozzo.com/
-> > 
-> > Changes in v2:
-> > - Send no NETDEV_FEAT_CHANGE when disabling the feature fails, the upper
-> >   deferred the job again and the recursion overflowed the stack.
-> > - Run the deferred job on a detached device too, instead of dropping it:
-> >   before the patch the caller waited for the lock and then disabled the
-> >   feature regardless of the presence.
-> > - Correct the kernel-doc of netdev_features_change() that it may disable
-> >   features, and explain its locking.
-> > 
-> > Link to v1: https://lore.kernel.org/netdev/20261023000951.237641-1-eva.kurchatova@virtuozzo.com/  
+On Wed, Dec 30, 2026 at 07:13:58AM +1000, Kel Modderman wrote:
+> Since commit 8a3c76523e44 ("r8169: add support for phylink") the PHY is
+> no longer stopped on shutdown, only on close.
 > 
-> Sorry for coming late to the party, but have you considered a direction
-> similar to commit cd1c188db109 ("vlan: defer real device state propagation
-> to netdev_work"): make the upper's FEAT_CHANGE async.
-> We'll have to fix each particular upper (including your example with
-> macvlan), but at least it is gonna be consistent with the direction
-> in cd1c188db109?
-> 
-> Also, you mention the reproducer, would be nice to have it in the
-> selftests tree.
+> On a Radxa Dragon Q6A (RTL8168h) the card is then missing after a warm
+> reboot, until the board loses power. Call phylink_stop() in
+> rtl_shutdown() too.
 
-Could you get or generate a repro and take over perhaps?
-This is v3 and it's not converging so let's drop the human proxy 
-from the LLM discussion.
+Did you test WoL?
+
+Also, why is the PHY missing? What does phylink_stop() actually do
+which causes it to be found?
+
+    Andrew
