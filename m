@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798505409;
-	b=Qz8v5+16BWGWVH/ZUEV5rR0RL1UHkWy6yf3+WX23lqDb3ISUNVEeFL9OVlpPR1H8lifX
-	 IXBNGOqFBRDY+uEProavBHyVUcjFRrEN2K5seplYnj1UVyfTMlf0b4//FLumT18RXtx9L
-	 tctJN84s8AeOXb0alMhDtW98Pil8lGIOnWwBzY5Gy1WtWuZCfyyRsFVPCKp/S7J/za4T2
-	 dA5VAgXz+nGHddOK4wCwt9GU4K1Yx2aGt4v15jclMei1NJD0AMTzrDUb2wCWVlTppFmDB
-	 jKbQvV3XYHhrACLLSaSaRlOjx83AesxjMV5UPjA2pykY88nfebCkMDzp15fpcEyayxg==
+	t=1798505426;
+	b=VpvjPlz1w6v6Wel6GjaI6dDEdyh6OVr4PBq8MjtSuFotrAYAEvvdcwBkIiDpysbiBmr+
+	 k/NJC0wV6s3uNro6QaUR9g0Dn3GWdpyjYFXXTHZgzovn7IR1iCwU93q6pvV3l7ziiQOU2
+	 0viMiXSLwMBzeqhYH9oTT65U5ECiu8ItvaQr3/ueqg87IKOBoyN+40v+VO8flDqEbUqzP
+	 BhDEiNNttfoZofsRblxJF7BtazkIMAgIqtl5XI4//BIKkUtLP2lPuudWj64CPqA0Uwf0k
+	 UbdkNidYcBIVtdWE3k7odM2yJ/jz6gsX1shGQkuHUTT4QzsLlLoBYFQecOAjZFyew2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798505409;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=98urrrcOdKMGD2RxPeOzKQSLhn/MjzBOZgN7ICZPv4A=;
-	b=Y6sqmK4/xTGCxzlA1egXC3+jACUwm31Rh3q49jp8D83q1lCmaUCArsjqspSrmH5qGXTK
-	 QNOMfMERu9WCkyOl3kqcvSyHCYyvI0mDTRrUtoaqXnLmfDeeyFQokOrdLR5wixvFW6kos
-	 0qFDeoP1O5H5Hb544XK6bxNdNjDRLhsefQgDH8FsQX5DdeWYv9GqiDc0f1NLPipoqV3rp
-	 B6kcKwGtSR2XzEYdoty5eEos4VkRUapvkzaaTsk0Pgn70IwXVYt63Ao9Ysnxr/AzSdbn4
-	 wt0Gi3PQB+FyMaVk2tRADy8BwCnCV/4KiZu/1FqcvFRWsW/yhcXgJeDvntVOSAJqo6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798505426;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=biGM/c32IB71jlqQhqukEUMQXEbCUEsddMRzI6HPpas=;
+	b=av/pJT7zQ4aMjhMgLMuAGSgGRSIN/cNkKTKHIhvxo6Qnf8w88EYbfX1iV0UBblrOOTdw
+	 /y/NSIOvieyjs6F4KXzWRU+awlPPo5BgMEixInlSUEQpMb8uwrBrhL+Qqv7EQubKCvUZU
+	 PVUwds5Jx7n+Wo/8baOYz1eBMi6saQHwLytGhCNBaH96sTwovkFTBDnDLPluaz1B7PWUq
+	 XPiNNW97oRbAgcMWCXBfs+UzhWCRsG5s4yFQLX6ixBitggEdFuM3BdaXgXB0NsKJ5b0OV
+	 1eShgU7w4yUz80htNWflaIzM08ommbn387vzcXEhi3MtX58Dt1sgHUUiO03Sg/Eqlcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLmct7SM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEbHHijg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE53F606A68A;
-	Tue, 29 Dec 2026 00:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C470606A31F;
+	Tue, 29 Dec 2026 00:50:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLmct7SM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 847C31F000DA;
-	Tue, 29 Dec 2026 00:50:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEbHHijg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F95A1F000DA;
+	Tue, 29 Dec 2026 00:50:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798505409;
-	bh=98urrrcOdKMGD2RxPeOzKQSLhn/MjzBOZgN7ICZPv4A=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DLmct7SMTmu6EqnuD8eVo6ZfNa49Xb6OQzgoBjMOK4oPgxH28DQ1zE1Wb3zjCYw/e
-	 YFB/GsAgEyWaM/UbWNnxxkf0qdlk2vI+Vpa/hcHV3xowjjWILTjsqao8iTQDeB2uKD
-	 v5hNuGSZS9H82yup15TKvp3X/yDSAsaBwEVhoT1Xeesht2u0oZQDcaX3GFHJdX8xKG
-	 XcgKzDsNPktd6WxzmC5LzybL9TB2Z1DC4nmGai+oIYVrZhCsncUgIqoZJahex+1mdh
-	 kUObG49scBxezzvWyeCFmmZlVBVya1qa+DW7Ce0Cb4dXcgnRnJb1BmCipN+bCFYkrT
-	 u/XubCGTYxq4g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79BE5393106A;
-	Tue, 29 Dec 2026 00:50:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798505426;
+	bh=biGM/c32IB71jlqQhqukEUMQXEbCUEsddMRzI6HPpas=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=MEbHHijg6LPGVYCId605/HeJLOgc1VRmaaYnsQ+vG39ekiQXS4cnHaukdrh6VYIsh
+	 0KydgzMriFnT9ADT31ZzVq8bKCxjSw9Zd3uDZ3xwN1A+CWAxdDJhiQzfnWmXJp+vFW
+	 Jo+JPJsEXE9O2BpGrK86mS3RGmTGDObHGFq4ggifNJww6a7VzzLHrXzOIWV0q9Nmdy
+	 rHk8cM69rOI8omvhw7kD40VhWa3cOtdJogcrkb4cLQmY2t/vBpkHuDpuHmSpb5n/R6
+	 l2dEziqCisk+wTPeBUWgcaxgzCq68bsWIOp4ZAQj7X6Lbt9n97OFN5WzaHTAxM4br8
+	 WtnuEg90piARg==
+Date: Mon, 28 Dec 2026 16:50:25 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Cc: netdev@vger.kernel.org, Russell King <linux@armlinux.org.uk>, Andrew
+ Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, "David S .
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, stable@vger.kernel.org, Jiacheng Zheng
+ <jc.zheng@seu.edu.cn>, Jianhao Xu <jianhao.xu@seu.edu.cn>
+Subject: Re: [PATCH net] net: phylink: Stop PCS polling synchronously during
+ reconfiguration
+Message-ID: <20261228165025.7d80ab5e@kernel.org>
+In-Reply-To: <20261217072748.2026120-1-runyu.xiao@seu.edu.cn>
+References: <20261217072748.2026120-1-runyu.xiao@seu.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,42 +62,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/packet: clamp macoff to the frame size for
- TPACKET_V1/V2
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179850540804.2088784.4453557342802264695.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 00:50:08 +0000
-References: <20261217045418.3747867-1-xmei5@asu.edu>
-In-Reply-To: <20261217045418.3747867-1-xmei5@asu.edu>
-To: Xiang Mei <xmei5@asu.edu>
-Cc: willemdebruijn.kernel@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, co+8a042b878f695f2b@bugs.sh
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Thu, 17 Dec 2026 16:27:48 +0900 Runyu Xiao wrote:
+> A test module switched virtual MDIO, PHY and PCS devices from polled
+> SGMII to non-polled 2500BASEX in QEMU/KVM. A one-shot 160 ms delay in
+> phylink_fixed_poll() widened the race window. In the 2.4 seconds
+> starting 200 ms after the switch, the new PCS received two
+> pcs_get_state() calls before the fix and none afterwards. No physical
+> hardware was tested. No kernel selftests were run.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+I'm not a PCS / phylink expert but it's far from obvious to me why
+this extra pcs_get_state() call is a bug. Please explain in the commit
+msg.
 
-On Wed, 16 Dec 2026 21:54:18 -0700 you wrote:
-> tpacket_rcv() places the packet at macoff, which includes alignment
-> and a 16 byte gap that packet_set_ring() does not account for when it
-> validates tp_frame_size. So macoff can point past the end of the frame.
-> TPACKET_V1/V2 then set snaplen to 0 but keep macoff, and the dcache
-> flush loop walks h.raw + macoff beyond the ring block, handing a bogus
-> page to flush_dcache_page().
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] net/packet: clamp macoff to the frame size for TPACKET_V1/V2
-    https://git.kernel.org/netdev/net/c/9cde7d8602e3
-
-You are awesome, thank you!
+Otherwise I think not waiting for the timer is intentional.
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: cr
