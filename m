@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507207;
-	b=oo3zbvAYEGah34oyaH8Km8ozaeOB0irNM3AmmLGUmVR2pro4YBtxPlyfRoHZTwqa3ijs
-	 gU3RCMU2cnqsaCXPRO/nyPmNO0CQOQ+oLznUy0j2b7v1ILxu0YnbMDpbvZdKYXylbnKPw
-	 R7CC9+GQX4Www0F0LRThRfF5zNqWI4LKP33XM1H7x0b9tug1nCvAVZAz3NOf67tqOt9ye
-	 JBRsiQsE/5ZJqiWyKmsDUHOhMDKboJnD6ehNLm0Z+XJQ3vreNw11raJ290a/4V42UXPEp
-	 /SW4rYzI0YXQuMhtiV+5b1CnMB7//1WxdZcCd9uR42ogJqmevy4sJDUdvsEH/mu4N0g==
+	t=1798507208;
+	b=CK+P10q1rhZoxw/kfnm8hP8XHLkqcJcji0pGBvJ5pK+PbekyVA58go6J51amF0lo0gCn
+	 Mlv4l0qCY/Po+X6U+g1V1M0EcB/rBnPyEdfYOQtgDezvq+lRoE6utJh+uB+AO9fg2EO6/
+	 5a7MDPeHG8JgC98Tu0+FkNov5CnvIZpvA5lrItVlia35lyuRqspvG+u/9WEPfeYr7SIrE
+	 6ti9BHhaoBFPbBQ31zHP/mhQbizGK1bn1Zc1WKA8cLX1C7OiESGg/YsjeBNF+wmgIG8ng
+	 eONq0qm1g4IXWVJHqpL4lkQxe9T8EDzGrgcFlJ8t0LpdTHEF/Nn8a33r6rnU8+XXcwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507208;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=z582PexI3mGFa9W+jU2W84JjqgVcb95xTlZusho4O1I=;
-	b=nZGXPT4kVbi2GeNKHBo+XSm+/EwWcj2a0cdhGt91mO12+Qfb/WEN0cQ/Oi52KYnM26U5
-	 Jais4MJnxd2GmyAatnLcGCH1IgV2pFYnxSeOSFwifKw+Jt73socA9iHYv8mnevrmC1FTS
-	 9YdjqmfunZVe2yINs7+aL5MQ1KdO/s9D8TnHAi1LTr8JLaxIoECNIlFwMthfm2w+h65QS
-	 bXgSSgrGC3qMi3ODG2aI1QzpcZHGR7B0C8HTCGnvy0buR4Mgg7WpwItkLcw7z8yIQKlZv
-	 8Hni6JJ3EDKbSCAppH8T388Yn9gsdxj5GcobKpJxxRg1Y9HYf8MDVW8BtucNCA/kMog==
+	bh=JmatoMWaJ6LYAdyJWuhzTMQqgir7AgFSRG/vayLRQMY=;
+	b=aV0R30g+7ndR/ttynwIND/OQBRYI1eJrk1S0JIMl3+/3+ciWc5q6OlrCoAmXFbXaKD4A
+	 C8vfrMYvnwvFdtkfnAYhrmZkOO3lyqgcTT8PUN/C1MCpPzAOsRpVM23I5NPS6hm7dDllJ
+	 +q5qpGuBYy5QLUuLcwcEg4ztKmIxCx2aHy/JNI8WZmro92Rvw13BHS6bFjMVqyyb2yN59
+	 jGZvetzi4fN7TJN2BuTjteFKZ7mSrkSV+alFE054vBJ/8ynWZd1I35GDimobTtqVjDqId
+	 aLNX3eTYfvrH/zoiYwXZYjioCPJcslUksm7llJlMxoH2nRw9mxl7d8jBZzGT1nq8uBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K3/krFq3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDK3UZkt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4164606A31F;
-	Tue, 29 Dec 2026 01:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2D6606A335;
+	Tue, 29 Dec 2026 01:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3/krFq3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854AE1F000DA;
-	Tue, 29 Dec 2026 01:20:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDK3UZkt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090111F000D9;
+	Tue, 29 Dec 2026 01:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507206;
-	bh=z582PexI3mGFa9W+jU2W84JjqgVcb95xTlZusho4O1I=;
+	s=k20260515; t=1798507208;
+	bh=JmatoMWaJ6LYAdyJWuhzTMQqgir7AgFSRG/vayLRQMY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=K3/krFq3CdJZIuUAVdnKqf3PRFa/w7VelUV7yULOgMm+XrKdUfCDYYXQHdTxTvQ4a
-	 FRZIbB2ELab5g+cLVx2SFhHnQZZqgoFHVDzeKYxgWTAVCjR92Df6OJt7NRuRYnioKy
-	 rpBWuRdf0KPH9TcXkqrh4HuiVNKLdYkDGAgeQ664lYCkRsRdwqCtQ1Xbl+iVBeW+yn
-	 fzaPILKYtf8BOAQ/ESiEcn+lVaLsYgUNdb7OQf3P8xXMUhSUzrTyO7Sbd0eZxsouym
-	 n8+VANPSOjDlkPaVddkpA6yL/ynHE66Vc4+kAMojXO54GMenxR/w/XzaS3STDaDfC+
-	 s+YDgOR0tebCg==
+	b=NDK3UZktcrtvYutbnK2pPRYucZmfYafzgrJSh57Zvy9bPl0KLWcxaDy9DEbhjwT1a
+	 3EZ23xEmnmGYGDp2VAPzo+C0osAMRheMJTeLOIj0hJEIpoeG5kWyu2Rp2J5ZReHWSW
+	 +VjxjZ+Q5LWRgzjcPudE/pDfknC+xDJ7vys6IlB90rIeVTCN48oH5R2h5TEHL8XAuW
+	 nu9tlA0BDCCrE573I7JJcA5mzxd2Fcts/pN21OdBbBdmph6MrLk3SyFtk9wkbjRvE2
+	 7rR5F2Mp6pfNk7C76ACw2HDtUKfNi91UU5545W/2czRh9igj/WsScQuEimOTSA5Bbm
+	 ZQbT2Moz1qd9w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79D54393106A;
-	Tue, 29 Dec 2026 01:20:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3DA7393106A;
+	Tue, 29 Dec 2026 01:20:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,37 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net/x25: keep the call when a signal interrupts a
- blocking connect()
+Subject: Re: [PATCH net] net/sched: act_gate: check octet limit before
+ updating
+ counter
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179850720504.2099459.6456947229535474956.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 01:20:05 +0000
-References: <20261217-x25-connect-signal-v2-1-5af259e9302b@dev.tdt.de>
-In-Reply-To: <20261217-x25-connect-signal-v2-1-5af259e9302b@dev.tdt.de>
-To: Martin Schiller <ms@dev.tdt.de>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- linux-x25@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+ <179850720654.2099459.15672602729187016926.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 01:20:06 +0000
+References: <20261218130844.619751-1-jbt24@mails.tsinghua.edu.cn>
+In-Reply-To: <20261218130844.619751-1-jbt24@mails.tsinghua.edu.cn>
+To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ Po.Liu@nxp.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Thu, 17 Dec 2026 09:22:02 +0100 (CET) you wrote:
-> x25_connect() sends the CALL REQUEST and then waits in
-> x25_wait_for_connection_establishment(), which returns -ERESTARTSYS as
-> soon as a signal is pending. x25_connect() treats that like a failed
-> call: it drops the neighbour, sets x25->neighbour to NULL and resets
-> x25->state to X25_STATE_0. sock->state and sk->sk_state stay as they
-> are, and so does the call on the peer's side:
+On Fri, 18 Dec 2026 21:08:44 +0800 you wrote:
+> When s32 current_max_octets >= 0, tcf_gate_act() adds qdisc_pkt_len(skb)
+> (unsigned int) to u32 current_entry_octets before checking the limit
+> without rolling it back on overlimit drops, allowing current_entry_octets
+> to overflow u32. Within a single open interval, continued overlimit drops
+> can wrap it modulo 2^32 back into [0, current_max_octets], allowing the
+> wrapping packet (and, when current_max_octets > 0, subsequent packets) to
+> bypass the limit.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net/x25: keep the call when a signal interrupts a blocking connect()
-    https://git.kernel.org/netdev/net/c/c6b69df66516
+  - [net] net/sched: act_gate: check octet limit before updating counter
+    https://git.kernel.org/netdev/net/c/d31d8d23c352
 
 You are awesome, thank you!
 -- 
