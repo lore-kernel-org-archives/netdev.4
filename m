@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798555460;
-	b=ldsI3OT7MxhxdQs5QhlVkJdERPXrXGDd2PIyVy90qS02x5b/geMZ0xxnjQJF1lnxhxh6
-	 sjYz8QOdDvwFSE3WJqr2OHXD8tAyhs5gcY4bd0xew66IxUlhjVYb1s5rq2D04TBctJy06
-	 sg+ei/0mX8DMQRaM2GaguEZJsr+M/C+tzdf8dh8rDiuAbdzqfLULFqWgaRyNIrSXO+e3T
-	 M+f6WaZXv2QcJsK1EQ3J9rQNlUw55zo16psAteuHBp2AJvnsmRyGHSkHHmaG0XJFULuOv
-	 ksyMoIbaWedUUrH7KE2trL/BqvG9mL3IiRBOAhfI5KxYnU8QvQxzuwCr6WtF5BTaJCg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555460;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BxYXyw1CllwsRQJHYkkYQN9BAoQhAfZ74Am0DGXI6I4=;
-	b=fbr5SdDvmN1TPZs5WQ3E18rvzyER5OTStXoeIFlpKoD6oyyLvNBvuZp7iDVA6fF1wyRM
-	 7ArRjpD8MfbGtQ8/b7d1/AfMRyUQ6QHM/9BrQk4paaOek37LhE4BdQrRJAH0USbAh7pFs
-	 uspYitysdsIHSWcKDBaWnac1NrcjC2bQP8itN5Wflz16Z6ZJhKIEOVTpHYNQxhg+UXFWt
-	 P4C0relYInGpluq2YI9GfDjkk1wXPH8Wc0fTRL7huXQnS0Kzu8XoScIhxxy1EFKawBdch
-	 BihEN6xgfEXAu7/Ao9nEo1qcSlcNhjmBmIEtLuTcBE9owqiSqnyx6buftSJv9r/pv3w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FV0fbkGP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798555471;
+	b=GivZY26s2Lbysv8N9Dvkg7V+jhOl9WE2tJe9SFPoi8DUrfTZ1NUNI91qsOLJmxnxvFBN
+	 MNQbx4Jxzr/CkMDSnasAD7wdfLIHqlJSO+1GINgAL6K4hbCoF2kXViJFdp648WwdYu/Z2
+	 HO5HJOdjCCMFWzVUrj8+gtxYPfCmMMe9B1CXugRmPYxgyNNCV86MgKuQZOjyAUeM3FcCS
+	 A0UJvYuIy1UJJA1Ixi4qRTQvKazb7QjKRPztPnZGvdwT+q8VOc7wE1sVwhAF1nKSbXfAn
+	 K8rxGAP5WO5UpvHOzCVy6nxGZdhRZYAZ3kWMfGMs8UAEP0Dno1wzMDfnv66NtZujvIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555471;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=c1WqHah67xFhi6ujutmc7er4p7G44HYDwXDiPx/ToEM=;
+	b=xtHdknulwQIESVUjpDmpgMb3AD6LqwhGcMr+B5AgxGeB7QSrMfOfF0KmWSLFQO582Fw1
+	 6GTOUadQcOA7wCZsZKd1WVG+UYaSAtizbXsEdxQFILuTUoBMe7itgW4PoX1Vs4Ql8xP80
+	 O7W5jK/X3sF9RZLNfUzJkLcZ4qOJo4qh1jcRG5c27Wo9GXKS9JdwF6N9/bVpbTijPi6/o
+	 Y1EHh+K19EspbSH6PQYZZrJG4HJ9xu+ZG50NLf4bUnJgseUoXjCYGxHBEpY6pHCjtdUQW
+	 dtoFMPJb2nskbJHZ0IqRM4dGXSeObCedEry5HWLUfdwT4LMzuJu5KfwsJ9nMtUp5pJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=A6MmbiTf;
+	arc=none smtp.remote-ip=162.62.58.69
+Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BAF606A31F;
-	Tue, 29 Dec 2026 14:44:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB4B606A335;
+	Tue, 29 Dec 2026 14:44:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB4B606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FV0fbkGP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798555459;
-	b=B0kbbCji1DW74Wd67wWwvZ7cj6wHyHALg20BOqzAp9R7Ad2y6h0ojj1eqKKH9yev116o
-	 8s15w+T1npfD8lcKqm3AjAL5HiC641xags7PbTm0yfyw8TqACkzl4MM1nlfXsZ9rf3Xmm
-	 a5MJMtUOJr60xTmzUwXLfsv/MjaemfGoZo10+o/qMpk2BymwG/I9ASQm5Y4/TQquao73p
-	 q0eWWKN0+13/Ka8efbVnBuhcw7r/UhcCDh6hw/EoP/bRkgJulSsO8xVQRBF3IDQ+DsAiM
-	 OtbvZZVpciDaF+s9VawOkRkgk3g2BISsod22eE2hEAlFuvtVXKsjmAno0pCY/agRpxg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798555459;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BxYXyw1CllwsRQJHYkkYQN9BAoQhAfZ74Am0DGXI6I4=;
-	b=iaiEJ2H7qigPZlMjICKmSRs5+kvpghZgJKSYXB30jbSmds2yeI0sZgLIeiu2DaUoxYQ+
-	 U8YJE8EqQ3ntfsZAW8FbpgOnjZpY/bfvM6se78NZU4xEOaOcpCyMp8DsoHsyfPSrrUDN9
-	 hukUtG2ef/4KYC+B6cf0pZUjT60GcUzXHi642bvIWZeUxxQLpIIxMLC0bbVSm7LPlwTpy
-	 B8vY8+2UjsUcBCJUjehNBGD9MUXTjoFhx9UkLLPLpAopao7wvaemHgxVR5/2a1MxaJW7P
-	 0Ug+01N7XiE9KMo/8U3MTF1vxWAkbvvDVB4zrTD3Of8/aouvcd97I6QP9fa4jEfKKRQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EC1CE1F000D9;
-	Tue, 29 Dec 2026 14:44:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798555459;
-	bh=BxYXyw1CllwsRQJHYkkYQN9BAoQhAfZ74Am0DGXI6I4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=FV0fbkGPh2L+1lTEW5t90RwMSOOYJHrCpga5X3WbRr/pb5GiewkcC9Sp1cdfQGxII
-	 SbZyd7C7zE1PvHblNP+FNUcZmxPpdpIPc03EAxf9rqpyNWeOSVl+U5ioZbyt7xYFav
-	 K8oDCVgL2IBGGHhLtkaE2BPEn3tPBNfnk2/RXNPJRmM/PwyCc2B1/8lvu7Tf3Atcey
-	 xj7EXPgDOnZhzIsgVV3TgYIg+ZBPEbFVf3RPPiz3v+G0T3u8nwvKDIVv8nF+AVoGl1
-	 eZ+h8nAut++P4tsmX1ljxyraKBtif5/kfJAsdJThf0Q4g9MkpEtgOTQORONO0pLhW2
-	 C3p8wogJ13MKg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7C361586EC;
-	Tue, 29 Dec 2026 14:44:18 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Tue, 29 Dec 2026 14:44:17 +0000
-Subject: [PATCH net v2] net: gro: do not inflate truesize of socket-owned
- skbs
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=A6MmbiTf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798555466;
+	bh=c1WqHah67xFhi6ujutmc7er4p7G44HYDwXDiPx/ToEM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=A6MmbiTf++oSWJ8sV1DO0eCHhfwS4Ymzt4uLb1aOuCWNZDhU+AdadQxQNHD/cb4po
+	 FFmz4gUIAcX6DNLd7gvOdJByEnC1AdfoySHyg8EoYMG7RCRWsbH0QtptLAQ19KloNH
+	 dcqCC+nO3dWO2s959Y5K56LuLKbCQdDIcRjp9afA=
+Received: from [192.168.3.119] ([2406:280:1003:cdea::a7f])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id B13918C2; Tue, 29 Dec 2026 22:44:19 +0800
+X-QQ-mid: xmsmtpt1798555459tv30llszr
+Message-ID: <tencent_E25F16C4E231B7D2FBB7AAC6AB3B5A0ED308@qq.com>
+X-QQ-XMAILINFO: M6MOvlMxPlGaasaiQZYBToT8GSK0SGZRoLJ0Pn9XF0A0z2l3dd+yEaFOtU2bdn
+	 nJ0K4nClD+q4LFDXvLXNH4Ns3bAe/hdcLZvhNBEffhVEPTelEbe/KhJ1ikJjDki2nu3wk0u5NuQE
+	 HT5k/hO7kEpMe7x9DNjc6iMziHkSIpNLwgFhAmwvblQYUlPYnQH8UKofGcSyH8FzGV5xK7wzxv2q
+	 k+0aAn4BbcYkjpVS3Otpbb+IuUyD2DVHIuywRLKpma6vxBnVCJQ7Hj+kJrcv5dN0/7Hg9KIJnl4Z
+	 TFTG0zMjkCT1XkJQPQbkSed+zibQJpR/yzQNwuUiQVaY0GxzDFkU3OJlZn45eYdAq7yAuVOiBtso
+	 mgN0Zf3R3mXYSX0oIUysGYId91Mx3DPtMcbGb3wkvkuN6leXkKj+a/DmT6FNgRiS6HQ5eiqA1BAB
+	 SBhdYzpNfzrSe20QggXUe2y8dQarpcp97as8lOCsSUt2jSxyE1sKEUQibQ4DnQ/o9+TsJs9qN7+k
+	 0Cp799A43UeK11mtSzf68PQDmOC1wweNUgnbdEuMIkmxvoAf3/g10ayxwvdPGXW2cwrFJOvBB6jP
+	 uPfT7tvcalluLB4HZwHPjBeWJ+ppdGDJtzK+fdV58tadDqi736S+NDlvzYrHVPpeowfGDYEuloQ2
+	 wfkmoUXfZOy4OJ6+NiI78acObCwrtqpq1DjQxFUzvqTiZH0bD2ZNpOJJVlFekIUQH2USTFpTztMz
+	 FAw/g3JHD6YBBCb2QwPVPwgFK180u9uLMQ4aWRA+OPk8EsRlNJjtpHYdYJ2JABn64RdiuELPCkTD
+	 EpbilAZuV2JrS2MHfA59xLPIVCdPqUbHrZUQ+Z33pJKPiEQsyOtJyyEynUIyAizHyddlRTTfEFtG
+	 Wd8uRjXxVv9NixTwmtBetfzagJo6/KzIRSCDV4MIVWaa+EeCnDXhNAskVVVjDIHAByaXyOqzjUH0
+	 yjRSiM0WHaZm3jD2E2/cAtnvLfnoPnsojtblvnvQsbyCGg3YNJD3ywDHR958U9VAjsdmWPLPZH1P
+	 yUsXssP/2L/KZhn7MDV0XSQdL4kznZz7wmVz+jzgKgF++mG6401FvTakmCWbH7NRyJY5HICzNxCm
+	 WT1WzbpAt7F+9eOqdAqn3RFyQyPt4i323Uk8o/MKF4A3Uwef0MyrOHAq9dt+x+0wXHJhqCaG+peU
+	 Be2zzg93yUXHLGa6c2WOj81I4XSuvwOkTpjYCICY+eKZUCtKWvWWZePApUtmv6uAes/V/bbSlCKI
+	 I1tA==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-USESPAMBG: true
+From: Hao Chen <pikaball@foxmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Victor Nogueira <victor@mojatatu.com>,
+	Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Hao Chen <pikaball@foxmail.com>
+Subject: [PATCH net v4 1/2] net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
+Date: Tue, 29 Dec 2026 22:44:21 +0800
+X-OQ-MSGID: <20261229144421.87dd0ad6-1-pikaball@foxmail.com>
+In-Reply-To: <tencent_C04E4758648883DD6AED07A946AC726B350A@qq.com>
+References: <tencent_C04E4758648883DD6AED07A946AC726B350A@qq.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,174 +95,148 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-gro-truesize-v2-1-b507997b07dc@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NwQ6CMBBEf4Xs2RK6IAZP/ofhUMsWipGabkGR9
- N8FvHqcyZs3CzB5SwznZAFPk2XrhjXgIQHdqaElYZs1A2ZYSkQUrXci+JHYfkhQnheqIqPlUcI
- 6eXoy9r3rrjBQgPpX8njrSYdNtGGd5eD8vJ9Ocof/+ycppChl0RhdmeyEdOnVg5jVayafapeOd
- 6hjjF9LV3bGxwAAAA==
-X-Change-ID: 20261222-gro-truesize-e334a9efc151
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555458; l=5849;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=GoJX838PSUOFuz1o1jmb6ao88VMHJ0TjYgkHlEH7GmI=;
- b=JvSZkh/KkXCrOZuVd23Ej5F1rXqVVHuCNew373KbNeDQwh+IfViVSOipjyJ4AAkIotWsDHzh8
- d+GFaZOzYz4AxhKzFvaYJKLr6DBDYb2TSFVfnxaFx7YoZSSg932QfTa
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+qfq_dequeue() caches q->in_serv_agg before calling qfq_peek_skb(). If
+the active child qdisc drops its last packet during ->peek() (e.g.
+sch_netem feeding a zero-limit child) and calls
+qdisc_tree_reduce_backlog(), qfq_qlen_notify() synchronously deactivates
+the class and aggregate and already selects a new q->in_serv_agg via
+qfq_choose_next_agg().
 
-Since commit 5e10da5385d2 ("skbuff: allow 'slow_gro' for skb carring
-sock reference"), skbs that still carry a sock_wfree() owner can be
-aggregated by GRO, and the GRO engine is expected to leave the owner's
-sk_wmem_alloc unchanged. When skb_gro_receive() steals the frags of
-such an skb, it sets
+When qfq_peek_skb() returns NULL, qfq_dequeue() continues with its stale
+in_serv_agg pointer and calls qfq_choose_next_agg() a second time:
 
-	new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
+1. If another aggregate is eligible, it overwrites q->in_serv_agg and
+   strands the previously chosen aggregate (already unlinked with
+   LIST_POISON2). Later class or qdisc deletion enters qfq_slot_remove()
+   and faults in hlist_del():
 
-and moves skb->truesize - new_truesize onto the aggregate.
+  [    5.827915] Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000024: 0000 [#1] PREEMPT SMP KASAN NOPTI
+  [    5.830230] KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
+  [    5.832782] RIP: 0010:qfq_deactivate_agg+0x1a3/0xc40
+  [    5.842289]  <TASK>
+  [    5.842538]  qfq_qlen_notify+0x1b8/0x260
+  [    5.843489]  qdisc_tree_reduce_backlog+0x13f/0x440
+  [    5.844013]  qfq_delete_class+0x24a/0x530
+  [    5.845912]  tc_ctl_tclass+0xf5e/0x1230
+  [    5.851647]  rtnetlink_rcv_msg+0x37a/0xab0
 
-That assumes skb->truesize covers the skb head. It does not when GRO
-had to pull headers into the head first: pskb_expand_head() only
-updates truesize when !skb->sk (or for sock_edemux), so for a
-socket-owned skb the head can grow well past what was charged to the
-socket. An IPv6 packet carrying a few KB of extension headers, sent
-from an AF_PACKET socket with a 14 byte linear part over a veth with
-GRO enabled and a jumbo MTU, gets its extension headers pulled by
-ipv6_gro_pull_exthdrs() and hits this. A debug print in this branch
-showed, at MTU 65535:
+2. If no aggregate is left, qfq_choose_next_agg() returns NULL and
+   qfq_peek_skb(NULL, ...) dereferences NULL.
 
-	truesize=37760 new_truesize=65792 skb_end_offset=65216
+A similar issue exists for nested qfq because qdisc_qlen_dec() runs
+before agg_dequeue(): if inner agg_dequeue()'s qdisc_peek_len() drops
+the last remaining packet, inner q.qlen transiently hits 0 before the
+dequeued packet is placed in gso_skb. That prematurely deactivates the
+outer class and aggregate before outer agg_dequeue() moves the class
+back onto agg->active, causing the same LIST_POISON2 fault on teardown.
 
-delta_truesize then wraps. The freed skb uncharges 65792 bytes from a
-socket that was charged 37760 for it, and the aggregate's truesize is
-reduced by the same amount. Whenever sk_wmem_alloc is small enough
-when the freed skb is released, the refcount underflows and
-saturates:
+Retry from the top of qfq_dequeue() if q->in_serv_agg changes or the
+peeked class becomes inactive across qfq_peek_skb(), warn with
+DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) if qfq_choose_next_agg() returns
+NULL, and defer qdisc_qlen_dec() until after agg_dequeue() succeeds.
 
-  refcount_t: underflow; use-after-free.
-  WARNING: lib/refcount.c:37 at refcount_warn_saturate+0xad/0xe0, CPU#0: napi/vv-65/221
-  Call Trace:
-   sock_wfree+0x1cb/0x490
-   skb_release_head_state+0x13c/0x1a0
-   __napi_kfree_skb+0x1a/0x70
-   gro_receive_skb+0x7ba/0xaa0
-   veth_xdp_rcv+0x6d0/0xb20
-   veth_poll+0x201/0x7d0
-   __napi_poll+0x9d/0x4a0
-   napi_threaded_poll_loop+0x508/0x6d0
-   napi_threaded_poll+0x253/0x300
-   kthread+0x2cd/0x3a0
-   ret_from_fork+0x3b6/0x5e0
-   ret_from_fork_asm+0x1a/0x30
-  refcount_t: saturated; leaking memory.
+Discovered by an AI code review agent. Reproduced and tested in QEMU
+(KASAN, CONFIG_DEBUG_NET) on an unmodified kernel without error
+injection using the tdc tests in the next patch (all qfq.json non-scapy
+cases pass).
 
-A saturated sk_wmem_alloc never reaches zero, so the socket is never
-freed and it pins its network namespace. User namespaces let an
-unprivileged user create the netns, veth pair and packet socket
-involved, so this can be triggered repeatedly by an unprivileged user
-where unprivileged user namespaces are allowed. In a test that created
-and deleted 20 network namespaces running the trigger, about 18 were
-never freed.
-
-The wrap is the extreme case. If the head uses up only part of the
-charge, delta_truesize is positive but smaller than the payload that is
-moved, and the aggregate is undercharged. When TCP coalesces it,
-skb_try_coalesce() warns about delta < len.
-
-When the charge does not cover both the head and the payload, fall back
-to the frag_list merge path. It hands the skb's whole truesize and its
-socket ownership to the aggregate, as it already does when the frags do
-not fit, so sk_wmem_alloc stays balanced. Socket-owned skbs with a normal
-head are not affected.
-
-Reproduced on net-main (v7.4-rc7) and on v7.0.14 with KASAN, both as
-root and from an unprivileged user namespace, and on a stock Ubuntu
-7.0.0-48-generic kernel as root. With this patch the reproducer gives no
-refcount warning and no KASAN report, TCP trains of such packets no
-longer trigger the skb_try_coalesce() warning, and a GRO fuzzer still
-sees aggregation with all stream data verified. A reproducer is available
-to the maintainers on request.
-
-The bug was found with a custom GRO/reassembly fuzzer. The analysis,
-fix and testing were done with an AI coding assistant (Claude); I
-reviewed and tested the change.
-
-Fixes: 5e10da5385d2 ("skbuff: allow 'slow_gro' for skb carring sock reference")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR cost")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hao Chen <pikaball@foxmail.com>
 ---
-The patch only covers packets that GRO merges. A single packet whose
-headers GRO pulls while a socket still owns it keeps a truesize that is
-too small, and TCP then still triggers the delta < len warning in
-skb_try_coalesce(), with or without this patch. That comes from
-pskb_expand_head(), which leaves the truesize of socket-owned skbs alone.
-I left it out because it needs a different fix. Suggestions are welcome.
+Changes in v4:
+- Drop the non-crash agg->budget and q->V accounting reorder from
+  agg_dequeue() so it can be handled separately after merge, and remove
+  the redundant cl_is_active() check in agg_dequeue() (Victor Nogueira).
+- Carry Victor Nogueira's Reviewed-by tag on patch 2/2.
 
-v2 was tested on v7.4 with KASAN. The namespace leak test was only run
-with v1.
----
+Link: https://lore.kernel.org/r/tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A@qq.com [v3]
+
+Changes in v3:
+- Move qdisc_qlen_dec(sch) after agg_dequeue() so a nested qfq does not
+  transiently reach q.qlen == 0 during agg_dequeue()'s qdisc_peek_len()
+  while still holding a dequeued packet (Victor Nogueira).
+- Add tdc case 7e33 in patch 2/2 covering the nested-qfq agg_dequeue()
+  scenario and assert setup preconditions across 7e31-7e33.
+- Use real name for Author and Signed-off-by (Jakub Kicinski).
+
+Link: https://lore.kernel.org/r/tencent_DFF54D075A84892BDDBEEF67AA16AD4E680A@qq.com [v2]
+
 Changes in v2:
-- Also take the merge path if the remaining charge is smaller than the
-  payload (Sashiko).
-- Drop the claim that the truesize of the aggregate stays accurate.
-- Link to v1: https://patch.msgid.link/20261222-gro-truesize-v1-1-614dfc9f072e@jamessawyer.co.uk
----
- net/core/gro.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+- Add DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) before returning NULL when
+  qfq_choose_next_agg() returns NULL (Victor Nogueira).
+- Add tdc regression tests (7e31, 7e32) in patch 2/2 (Victor Nogueira).
 
-diff --git a/net/core/gro.c b/net/core/gro.c
-index c093fe388dfe..a529d2dbec94 100644
---- a/net/core/gro.c
-+++ b/net/core/gro.c
-@@ -135,6 +135,16 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
- 		if (nr_frags > MAX_SKB_FRAGS)
- 			goto merge;
+Link: https://lore.kernel.org/r/tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com [v1]
+
+ net/sched/sch_qfq.c | 29 +++++++++++++++++++----------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/net/sched/sch_qfq.c b/net/sched/sch_qfq.c
+index 3e2b40b..7f6805e 100644
+--- a/net/sched/sch_qfq.c
++++ b/net/sched/sch_qfq.c
+@@ -1104,17 +1104,24 @@ static void qfq_schedule_agg(struct qfq_sched *q, struct qfq_aggregate *agg);
+ static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
+ {
+ 	struct qfq_sched *q = qdisc_priv(sch);
+-	struct qfq_aggregate *in_serv_agg = q->in_serv_agg;
++	struct qfq_aggregate *in_serv_agg;
+ 	struct qfq_class *cl;
+-	struct sk_buff *skb = NULL;
++	struct sk_buff *skb;
+ 	/* next-packet len, 0 means no more active classes in in-service agg */
+-	unsigned int len = 0;
++	unsigned int len;
  
-+		/* all fragments truesize : remove (head size + sk_buff) */
-+		new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
-+
-+		/* pskb_expand_head() does not grow the truesize of a socket-owned
-+		 * skb, so what is left for the frags can be less than their size,
-+		 * or even negative. Keep the skb and its whole charge then.
-+		 */
-+		if (unlikely(skb->truesize < new_truesize + len))
-+			goto merge;
-+
- 		offset -= headlen;
- 		pinfo->nr_frags = nr_frags;
- 		skbinfo->nr_frags = 0;
-@@ -148,8 +158,6 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
- 		skb_frag_off_add(frag, offset);
- 		skb_frag_size_sub(frag, offset);
++retry:
++	in_serv_agg = q->in_serv_agg;
+ 	if (in_serv_agg == NULL)
+ 		return NULL;
  
--		/* all fragments truesize : remove (head size + sk_buff) */
--		new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
- 		delta_truesize = skb->truesize - new_truesize;
+-	if (!list_empty(&in_serv_agg->active))
++	len = 0;
++	skb = NULL;
++	if (!list_empty(&in_serv_agg->active)) {
+ 		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
++		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
++			goto retry;
++	}
  
- 		skb->truesize = new_truesize;
-
----
-base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
-change-id: 20261222-gro-truesize-e334a9efc151
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
+ 	/*
+ 	 * If there are no active classes in the in-service aggregate,
+@@ -1151,20 +1158,22 @@ static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
+ 		 * choose the new aggregate to serve.
+ 		 */
+ 		in_serv_agg = q->in_serv_agg = qfq_choose_next_agg(q);
++		if (!in_serv_agg) {
++			DEBUG_NET_WARN_ON_ONCE(sch->q.qlen);
++			return NULL;
++		}
+ 		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
++		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
++			goto retry;
+ 	}
+ 	if (!skb)
+ 		return NULL;
+ 
+-	qdisc_qlen_dec(sch);
+-
+ 	skb = agg_dequeue(in_serv_agg, cl, len);
+-
+-	if (!skb) {
+-		qdisc_qlen_inc(sch);
++	if (!skb)
+ 		return NULL;
+-	}
+ 
++	qdisc_qlen_dec(sch);
+ 	qdisc_qstats_backlog_dec(sch, skb);
+ 	qdisc_bstats_update(sch, skb);
+ 
+-- 
+2.98.0
 
