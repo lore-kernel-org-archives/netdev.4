@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.82.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528668;
-	b=YetI8INXCQKVFBgPxC/KVQp/tpB89rFGVraFwX+BNVeTEi7iw0QKLsWnwh//SJ7p6EAH
-	 XGtSGJE50fRyNCtjuP9PNfM7eN7eF4uzM6+7mUxhPR52JMeB7CScdek/ScMv7d2Br/nfI
-	 J8748vpI8PQuzFfFck57bmIL3H2L2lq9O47WjTLzUmi4O0+UnfIMMn6GtSvLZW988LLBp
-	 q9VYFQvUVGe6KTekypO7ybpFOl4sELDse+AMWNX0onw0jB0p/vd6VrBnl9+7arjKMiIaS
-	 l1ZrZtdTqYyURfkwP295IOxRRid5SQ+I7vGZWwcsfdw+xVJXKR6OS6xDrDzmG6G/NSw==
+	t=1798528822;
+	b=YJ8El8zQnE6XFq9NcgWvPl2qRTO83ji3wy7Qgb87/SXfKyHormq08mDfrOKhZrBgR34O
+	 DSR7wuA1PiuUvH9kDuLlwIGhTwXa1D+4PyuT7MF14sCT9TNVg/BCeXavaynzTxu+2xL5X
+	 QwqLcfESZkYRiqyKe6rDwowVYOuweJHMmnomZVqEz9qtWUy1W7Ozg4krRR1FTvosshJe2
+	 F0w9LUg3D/DZiDY3JXaWTS0c1WgaswkSoYRmEYQ52WQ7KYcVi7MRMqeRhJ+vW/uD3X1A9
+	 gRqnnSEy3RcuYtSDcp837LpqP6DuHXlMezglsD+YzUKdDs5xMw0jCI5TZSeD6JAwt/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528668;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
-	bh=Pza52DNILz/KD4GXqJy75bO5stUI/+UBOmnB4nY0kRM=;
-	b=UnUOwCRbxTO16dKqV0YfG5PSfsejIlsR3Qy1KOszyamvw2yhyN3qL7B/t3v4ajIsKeQ9
-	 4g3z9mFZvqZh5U5u4bWmRIjRoVrvKrjRLh5QkXJZF7YLtoKxJgEIr1E6ypQesVFtWPVsy
-	 Aze0PJax4jvQuuVdGo1RBZCCum2XHT5jHoeGWV/yUuaNFLY5ZYLIXJ4y0/ArQQr08LrDA
-	 t/aLdJxe2f/ljqM6KmsWq6Ie0MUh7uDuzjYdMZ87mDc8lqZtB/jsQJguLyTkXz+z9Li6f
-	 /R0weQuDFKbrB643ufGcwxbAC7F8K/qD3y4N6/VmqpqigO7zrEF2cm7Lih7MRldTrUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528822;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OinnEA/xxoiL/3MORdHIwrUDFsSbX6m2qSrv0w6vFs8=;
+	b=xuT8w+bRnH+MJnRfnN5JbyCyejvC3zk9ah13GQD747fMqKqDJ+FYLRw5whnEFe8n5xpT
+	 0N0rIHm2c/QbtyBQqWNHRx8BKVQi5PfsCgsK5YclbbognkMFRwOIEToNmYUx64FpTkof/
+	 AujpPYtWLKzPX8LM6ef4f4WYAQ2tH/4cfOGPmnbBKizpFdrOmsvENfi+GoPvaGYY5wZIX
+	 LwLFMlIDzHX+QYCHUtEuC/j/GXwbPzG851SCGAamfo9DfMrl6cuddL3/qhe1/DHsD1g6o
+	 WWOwTOIMjJjmMIHAWwU53TN3B+jGzDwdaCb9z2WaeIj/azjpJJDyUmp67VreVrskjDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qwerdf.com;
-	spf=pass smtp.mailfrom=em1458948.qwerdf.com;
-	dkim=pass header.d=qwerdf.com header.i=@qwerdf.com header.a=rsa-sha256 header.s=s1458948 header.b=HydSJqRl;
-	arc=none smtp.remote-ip=158.120.82.124
-Received: from a4i636.smtp2go.com (a4i636.smtp2go.com [158.120.82.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6mKDM1W;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94161606A684
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94161606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=qwerdf.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1458948.qwerdf.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653D2606A682
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:20:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 653D2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qwerdf.com header.i=@qwerdf.com header.a=rsa-sha256 header.s=s1458948 header.b=HydSJqRl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qwerdf.com;
- i=@qwerdf.com; q=dns/txt; s=s1458948; t=1798528667; h=from : subject :
- to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=Pza52DNILz/KD4GXqJy75bO5stUI/+UBOmnB4nY0kRM=;
- b=HydSJqRln4GdbqWz724UUAeNE2P/bLtv6gnHPbqtdeORNc+VWhTaYWMLwvbHKHv0eU94c
- Ku9FNy3+qyNCCDkxeNbADF0JO7Cc1c5TSQkR9ggisPptG3gCBWltqjg8jLVNPTTmqU3IJS3
- IK3YZRyS6/92D8Ooo201vlJa5dnfZyOWP2Phe5hj74aY8fTbhLudW8xn59Cfpc3DMjbRJo+
- 0ZHCTFr5KGW+C+UlflLRDkY74oRS6Gl+ourA8+AgkA+1qkRYi1uAN3eNa2ZiJ5Y6mhy+JuG
- qhR5dikyI302+s41aDe9ZyJyPe6J+t8jdBtWpxYO+KQBkRDpp6GCv2ePOM1g==
-Received: from [10.190.253.92] (helo=qwerdf.com)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <oss@qwerdf.com>)
-	id 1xiRSa-AIkwcC8qW5A-KNRT;
-	Tue, 29 Dec 2026 07:17:29 +0000
-From: Xiaozhong Zhou <oss@qwerdf.com>
-To: Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6mKDM1W
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f76bb5e893so49862995ad.2
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 23:20:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798528822; x=1799133622; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OinnEA/xxoiL/3MORdHIwrUDFsSbX6m2qSrv0w6vFs8=;
+        b=T6mKDM1WBCQDZPVBgT9/2sTGnjzZVgB4WtuQLXBzHDp9U7xlhCi1ryzKz/H3jf2vj2
+         YFj2py6XeZRjSjQsdP2Zr4OEztiipj1HoNQ1P9nCzCYqG4P13fkqJybIrLXKASMCxaTp
+         sm761Wbzq1d0Zf552VTTwtjkbxHdcnTMurdBxCj2hbf3C6/rB5bXFRUMg6krhgKWAPhs
+         LOZSktBPaFHH+g6hvWC3eD//O3DGGau5s9109yFdZjNCQHlUVUnj00wcc9vXKNXpuBCg
+         OXCi4GiyPlTPAB+22U/3Pi8Jw0+PLUlkyAOLnMtaTw3XKB0oqinUfMPB71x2J+23PNia
+         yHbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798528822; x=1799133622;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OinnEA/xxoiL/3MORdHIwrUDFsSbX6m2qSrv0w6vFs8=;
+        b=bzum6IqyF7BoB8pHKEhFd22gFnOzSTB0qnQZW+JzNziIMiDFs5gLYvJxierphaiaDT
+         oUwQnMlFP7QW9lGgCj+L4cxzmi8cQMIba1mhTIqEZWf3VLClEVBGbDZQwlslThLt37QW
+         MHoD5ehVz8FsGF3twWgZ3Kj8Jo8yD1HR9Ifrz7I8s8Vre/zAsneA4Bv76uZJP8HSkFGB
+         pi5ARbxu1N8LBnNSX/LDPks7YRNUCnJ7FmVHF7ft6Z6Xgs4h1c9mQ6O0ei7K9Ya/8JbL
+         MfAfpQqE7Ev25/qgSo22gUws6uYAEjiRTMQpgaBh4DuuimoJvBJrw7UYyxe2yg1Kw6OA
+         FzUA==
+X-Forwarded-Encrypted: i=1; AL+hErFdh/aH9s7Ifd3rWdafZ8x0NZhbMf7DxnoTWBlJMSN8R4/l1pAcESbigoxe3nJThszPMjnBHuU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDz1J5H7QqEqkW7mC6MjmMLMdFzB7IroOV+vsjNFnem8R8lglh
+	PziUGXZ+x2ynYqndv01FZd3NebhwgFO/dCA7PoFrlGoIs2Fizveni/sY
+X-Gm-Gg: AZFdTZfr2OX/6ul0URKHTDGQomfXgdGmehlTXW6TyR2FHpG602ZHVhIMyb1yOUt3zau
+	AUnzGD791EUxu7xmQ07KWPtjN9M1b68wd7V46OkgEGuwjZNo5op6jcj5DtjJlIN2tIdTLGvvUPt
+	f9COLvfa/CB+vVOCOQygn13z95v99xHpJ4Pp7JzEyk8j9XJEXxFQzocjWZapBpSGMzkyReH9FvD
+	0+mMDJ1UaqfHafUlQHvO88HW/AzY89ORrJXw2zf8Idu2DuBQ5FXJhuOx3sUebn+yIlJGWggMljl
+	MOfN6s4SV4aTDVbfUtHBFkb42HAujtCzgXXbyISwujGTMbiZKGa9tnlgmreaYLVzgktjiGkImKX
+	fKSowoVj9RZrwhfzsKU/PQU6be16XZnulh1ZAD30TOeGQhyGdzIPRM2rrBjoyf867Fyomc7CSbI
+	Hm3oJg1tzXk1GUd1Z1gmHPpdi5p7idOTq3hnG2a0YSnJ9K0x/D5YjQ8C8Xefpvblj2RwB5mbV4k
+	E9F2C4yRUzH1Xa72YrWW4Zsqha9zWL8CpMMsRTiTMyiQz1QDcYUb3ZGT8KY3GPYH/Ikbp6vwCyF
+	1ESgt/87M2EWiREa60dzJ0v/EVY1VnoIsbGT/4+RZgNZtzK3PNPXSLM73Eyac6X9Rw==
+X-Received: by 2002:a17:902:d4c3:b0:2f7:296e:9fd8 with SMTP id d9443c01a7336-2f77238452dmr191937325ad.48.1798528821628;
+        Mon, 28 Dec 2026 23:20:21 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7c58b880fsm82071825ad.15.2026.12.28.23.20.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 23:20:21 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Eric Dumazet <edumazet@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Aleksander Jan Bajkowski <olek2@wp.pl>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>,
-	"Chester A . Unal" <chester.a.unal@arinc9.com>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>
-Subject: [PATCH net] Revert "net: phy: mediatek: enable interrupts on AN7581"
-Date: Tue, 29 Dec 2026 07:17:13 +0000
-Message-ID: <20261229071713.226007-1-oss@qwerdf.com>
-X-Mailer: git-send-email 2.43.0
+	Florian Westphal <fw@strlen.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>
+Subject: [PATCH net 0/3] net: fix double free of shared conntrack extensions
+Date: Tue, 29 Dec 2026 16:20:10 +0900
+Message-ID: <20261229072014.143-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,105 +104,44 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1458948m:1458948axAZ4Xe:1458948sk2gY__-A9
-X-smtpcorp-track: YkgD6mHL8TVT.XousPajPeYVw.m741EgeILvB
 
-This reverts commit 2e229771543b2b20e1fe29da00df80c917469449.
+All three patches fix the same mistake as commit 3b06e1686f15 ("macvlan:
+drop the conntrack entry of source-mode clones to fix a double free") and
+commit 81da8512a8c6 ("macsec: drop the conntrack entry of delivered clones
+to fix a double free"): several packets share an unconfirmed conntrack
+entry, are received on different CPUs, and the extension area of the entry
+is freed twice. An unprivileged user can trigger each of them in a user and
+network namespace.
 
-That commit enabled interrupt handling on MTK_GPHY_ID_AN7581 assuming
-internal switch PHY interrupts behave like MT7988. Unlike AN7581,
-sibling PHYs EN7528 and AN7583 in mtk-ge-soc.c remain on polling.
+Patch 1: clones that a VXLAN device sends to several local remotes. It also
+stops the conntrack state and the mark of a packet from crossing into
+another network namespace.
 
-Discovered in real use on a Nokia XG-040G-MD (Airoha AN7581) running
-an OpenWrt-based Linux 7.4 kernel (with unmodified mtk-ge-soc.c and
-unmodified mt7530 IRQ handling) and an out-of-tree OpenWrt device tree
-declaring "airoha,en7581-switch" with interrupt-controller per
-Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
-(mt7530-mmio with REGMAP_IRQ, GIC_SPI 31 / GICv3 INTID 63,
-IRQ_TYPE_LEVEL_HIGH). Observed with the external lan1 PHY admin-down,
-link-change interrupts on the internal gigabit ports (lan2-lan4) stall:
-after link-down the interface retains carrier=1, and after link-up
-(with the link partner at 1000Mb/s Full) the port stays stuck in
-NO-CARRIER with 100% packet loss.
+Patch 2: ICMP errors that VXLAN and GENEVE build for a flooded packet that
+is too big. With it, a stateful firewall also recognizes these errors.
 
-Reproducer and register observations on lan3 (gsw_phy3, interrupts =
-<3>) with lan1 admin-down:
-- Bring lan3 link down or up while monitoring /proc/interrupts and
-  /sys/class/net/lan3/carrier: GICv3 INTID 63 does not increment and
-  carrier does not update.
-- MT7530_SYS_INT_EN (0x7008) reads 0x0000001c. MT7530_SYS_INT_STS
-  (0x700c) persistently reads 0x00080000 at idle (bit 19, masked in
-  0x7008 and unmapped in mt7530_irqs[]) and becomes 0x00080008 when
-  port bit 3 latches during a lan3 link change.
-- An explicit W1C write of 0x00080000 to 0x700c leaves bit 19 stuck at
-  0x00080000 and does not prevent subsequent link-flap stalls.
-- Reading port registers outside the 0x7000 system-control block
-  (MT7530_PMSR_P(), MT753X_PMCR_P(), MT7530_PCR_P()) does not wake
-  GICv3 INTID 63, whereas a single 32-bit CPU read of MT7530_SYS_CTRL
-  (0x7000), MT7530_SYS_INT_EN (0x7008), or MT7530_SYS_INT_STS (0x700c)
-  immediately delivers GICv3 INTID 63 and updates carrier (on 0x700c
-  the read returns 0x00080008 before regmap_irq_thread() clears bit 3
-  back to 0x00080000). That immediate delivery also rules out misrouted
-  GIC_SPI 31 wiring or inverted IRQ polarity in DT.
+Patch 3: packets that a qdisc duplicated or split on the loopback device.
 
-Because MT7531_PHY_IAC (0x701c) sits in the same 0x7000 system-control
-register block, periodic MDIO polling of another active external PHY on
-the switch MDIO bus may mask this stall during casual testing, though
-that interaction was not directly A/B tested.
+Patch 3 also covers the case of "netfilter: nf_dup_netdev: fix double free
+of shared conntrack extensions", which I sent to netfilter-devel, but only
+when the duplicate goes to the loopback device.
 
-Reverting in mtk-ge-soc.c is preferred over skipping mt7530_setup_irq()
-for ID_EN7581 because existing device trees declare interrupt-controller
-on the switch and per-PHY interrupts, which would cause
-fwnode_mdiobus_phy_device_register() to hit -EPROBE_DEFER without an
-irq_domain; mt7530.c also cannot suppress it via bus->irq[] because
-fwnode_mdiobus_phy_device_register() overwrites phy->irq from the
-per-PHY DT interrupts property. Since MTK_GPHY_ID_AN7581 is an
-AN7581-internal PHY whose removed callbacks only defer IRQ management
-to the parent switch IRQ controller, cleanly reverting it avoids adding
-a new mt7530 quirk for a regression fix and lets phylib fall back to
-PHY_POLL in phy_probe() (matching EN7528 and AN7583) while keeping
-device trees intact until the switch IRQ delivery issue is understood.
+The reproducers are not posted here, I send them to the maintainers
+separately.
 
-Hardware validation on Nokia XG-040G-MD (same Linux 7.4 kernel) verified
-PHY_POLL operation by removing the gsw_phy2-4 interrupts properties in
-DT: lan2-lan4 attach with irq=POLL, GICv3 INTID 63 stays at 0, and lan3
-recovers automatically across 3/3 consecutive link-down/link-up cycles
-with 0% packet loss and unchanged load average (0.00). Dropping
-.config_intr and .handle_interrupt produces the same runtime PHY_POLL
-state: fwnode_irq_get() maps the virq, then
-phy_probe()/phy_attach_direct() overrides phydev->irq to PHY_POLL
-without calling phy_request_interrupt() or unmasking MT7530_SYS_INT_EN.
-This driver-level revert itself has not been separately boot-tested on
-the device.
+The bugs were found, and the fixes were written, with the help of an AI
+assistant (Claude).
 
-Fixes: 2e229771543b ("net: phy: mediatek: enable interrupts on AN7581")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiaozhong Zhou <oss@qwerdf.com>
----
-Notes:
-- Coordination with net-next: Christian Marangi's pending v8 series
-  splitting Airoha PHYs into drivers/net/phy/mediatek/airoha-ge-soc.c
-  currently copies .config_intr and .handle_interrupt onto
-  AIROHA_GPHY_ID_AN7581; Cc'ing Christian so v9 does not re-introduce
-  them.
+Minjun Choi (3):
+  vxlan: drop the skb state when the encapsulation is bypassed
+  tunnels: drop the conntrack entry of the packet from PMTU replies
+  loopback: drop unconfirmed conntrack entries
 
- drivers/net/phy/mediatek/mtk-ge-soc.c | 2 --
- 1 file changed, 2 deletions(-)
+ drivers/net/loopback.c         | 17 +++++++++++++++++
+ drivers/net/vxlan/vxlan_core.c |  6 ++++++
+ net/ipv4/ip_tunnel_core.c      |  2 ++
+ 3 files changed, 25 insertions(+)
 
-diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediatek/mtk-ge-soc.c
-index 026ac20d..35d5a495 100644
---- a/drivers/net/phy/mediatek/mtk-ge-soc.c
-+++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
-@@ -1572,8 +1572,6 @@ static struct phy_driver mtk_socphy_driver[] = {
- 	{
- 		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7581),
- 		.name		= "Airoha AN7581 PHY",
--		.config_intr	= genphy_no_config_intr,
--		.handle_interrupt = genphy_handle_interrupt_no_ack,
- 		.probe		= an7581_phy_probe,
- 		.led_blink_set	= mt798x_phy_led_blink_set,
- 		.led_brightness_set = mt798x_phy_led_brightness_set,
 -- 
 2.43.0
 
