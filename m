@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798540338;
-	b=WcE3orCSCPdtf3vZLLRAnwnskek5o7JBqe1fjrUrILeY219LaLeMIYxMcOF21d+pCUaq
-	 QjIRIXhfBbs7hWm8hAdySeXeyChgpUFRIZpvhM1qlmrtwFtqS2ypYILg4om1v6asCAOsH
-	 myeeYgFooufJXSYZZa+zLXlw4DPMITxBiksDNyGmykxWoAlk8XGT4Xh/n3QELYB99z31t
-	 CY/qPEXMeFpX7dcqlbR9ldCfz7n2tdPyLpaXIMr+6MwHY4J1GelGqvZa89aaYPfzTgQ+t
-	 kGvGwopDsC6seoAeKdaHU2AjNVuAKAmpWdtFj6dofkUc4ucltIKvlsU2jfdcQy+Hgxw==
+	t=1798540739;
+	b=VrolwVkcnNm9OkVpp88FtkPEL5e8ZmDdPXhN2wqtpo3mG1Y7fHNWn7vepsOUOJ5L2ndj
+	 +rG1yMs5OVWLD73JaPrHil749i+wmdFlzdWIgO19Sns2goqr+7WYqtCOwgcYT8Yskw7DQ
+	 wzwT9kvgp26WIWrCW6A1BGE7k1kAm1cH8DWyN1i1GMdMMrI8zmvyZpWxAHy3cbi2Aj4Ak
+	 7mG3bCraKVB/qkzkahRy//lkku8FYrzenKBbUxOyX00wdtWwIERXkGpTL5z+/sdQqCxu/
+	 8nGfHM7jjywlwpepj5veyuKdJ2kDV/7n254wHxKzraufmEeC3x0+DqyTfKi8GWpVEKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798540338;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=tldJ0O0plEJdK5XkBzBb5gtKChMW8bAZPgH00e1DP4o=;
-	b=nRg9gX7iS+FVIeGFbUrx01PHfGyzCEwtQB3AIVE+yf8hqqPseijL42+0LO/SPTBIgx/J
-	 G5KYl2KsE8XGmqLKAmORlgtYtPPRSICaNBpZO0h7Z6FvWDyf/5DBklftGfuRgedd9lbhN
-	 u/U9bmzCUYpvB3Jvl6YuU+GUaa+E4tGYWfY9vbP2y2PQRq11XU24t5XUTgckhndaUZNEb
-	 U3qAMybqUYdUjIuKPi9a5V2sOmdb4pddko/x6uEA4vk0npUglSOm1UjQb/TuSHwPlbF0r
-	 iLi2HXOb/DkzKUvl/WG81gDbqE0g6TePjMdtTr7m53n5OQiwJdJt83ZwxHY6kmNtT2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540739;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=B6/ksrnpJEHsaSmhKFjvizecq0kaGJeOqMSctADW10w=;
+	b=gP7amX9FX4sOE1aOHHDKuZHCAQfV8QVtmHVdosdG1DWwojXF0UQzL2z74AgNmSr4L6yn
+	 Oopth75MDgXxD8kcpD1p0hFLXUaMccMRPiPNwoGkcxiWcD4Ziw8ILiX1t1qelYzygw4tW
+	 WvI4QVqCFjmiTuTnzuY5UBJQqzFipbB42QP3n0HsxJHyWlz3Tm9/38CKIRB3h173yf+E4
+	 Kb2CsuHu5DQwiJ6VdytX32Y5a+HzgVM29HdRJMkSivRjaF+zy3eua8pEMVRwlYiH16XWj
+	 XB/JO3HHHNXl9smIlFIzrelk+GyL7boGEIWlU0DO8/AoA0EP456WZzt/QVbyz3dZCJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=MR3B4tzG;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SiCv/ab7";
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EEA606A31F;
-	Tue, 29 Dec 2026 10:32:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28EEA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30542606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 10:38:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30542606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=MR3B4tzG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798540331;
-	bh=tldJ0O0plEJdK5XkBzBb5gtKChMW8bAZPgH00e1DP4o=;
-	h=From:To:Cc:Subject:Date;
-	b=MR3B4tzGUPByuaLhWCSxJh2PhGGqZeWZTHzqIr7tWM55cAJIbC/Kv50X0NAnFvEOc
-	 2JVFYrlOyc+flKm8rx9FXqe6kwVi8zp+mdCbySuBcSdmk3smB5GKs00WJuIiiUxRU+
-	 nclN5m0Selk7xReRk2g2GJW7C3ZIyQPnn+y8EtZA=
-Received: from BROOKSLI-MC5.tencent.com ([14.116.239.60])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 8082C40C; Tue, 29 Dec 2026 18:32:08 +0800
-X-QQ-mid: xmsmtpt1798540328t8kkjmorv
-Message-ID: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
-X-QQ-XMAILINFO: M7eYf+upE0QRrxGaGfG5Cc++emeNmQ7mq8481lEfFfKwWpKf1l6MgnrMqb6LsM
-	 FN/Nqel0EG0ZAUpo/7pb+oNq+i95QNssnfeLM1aPmd1WEk3ceSbRuDogK/qa4UwAeGTtiVMvb3NF
-	 a3iTHXYE28+70Qb5LHexp3CD/rY9zLLbBll4Q1pXraWADbj7NDbKtrI+C8ZXb45LnDLJuQ2YL21a
-	 Bmo79WFbE9KyRm7nY9KqW1IiyO83mTmE6qc9psybj7TFZatlZLBHhFaCtVKRLYyfRatHHmXBlNBC
-	 iGxxpTvHK0BAn26tEZsGJrptc1sJ82s2lbF5r6Xl4ss+ABDf4saY8QY6zCp4XHXMAo+urp7kggY4
-	 XSthijPs1PBi7IKQJMPxUrw0sD1hIGnaxD0tzfljlmH0GSKelDcPvrJ6asnzi+F574W7mreEm7Mx
-	 pMZyWDowH23gD80LQtcNOX0RcYWNIv5yt1gH8QYX6XGy5u1B9jwAb38ZHm6DD/txFDt/MfaNg/n8
-	 F6JEpjD2lFrAJGnbsMkHVxi28naGCOUSNVInVt6FsRuGJNVA+50xAvolkc9MPldhSdLZ6qidfptq
-	 OeKtAFu/s3kBd8gR8xMSGisHtznf733r14hngfU06KU97u5Oiciiem+E3PMqKmrAQlUI+b6+k7F9
-	 ZFs8Nyiwu7qLV1/yUUBHrRrtiJ6v/OdE/qsqtgx0UxzQ7ofW6YEUzWmsPj0iPKCBiOStYj/lfCfu
-	 CTBht8mwD0F+R7ZE0ZiTtG67v1DOYTaZrYfBG6V9OsEGJoIvP1X8cSopa8wDrIpzroIucoT88yZf
-	 1Q06KpVNfZPiWq3+tTTwHi2Q2QBnr8KQdFcnn+2wI8C/Kgjbs7nPvvUsQhYs7qOFI+FBwFc7xFKb
-	 d20Y76Inz7PRGmTHUxnwzYwT85ILU78rO0BWMpZwq0kv00fvZa3wcfiViu/S4dWWejnOhRjWswuK
-	 MPI0/aF6SesGROEC/TVTFVHRRf7GokfOTL7fAwuf3OI3jibcOZfHqgIaPrncNFUehWvhsCDlIzsM
-	 I+THbUtJKV1X8mfjaoKl8jYfS6rBmsZHv/UmY6lDcneAoOmMsk+l3iOxn0HjZkiaIMdwM7X5UJAB
-	 RWC55t92w/x7TbJnC5xOvGRDEk5u2lsR/3RwSsv6kpNh5Qg2k0KWhOO5cPb2gztCq2KVczLKPZAC
-	 t0orsg6KQh94pXydHGWomfLuh/U1Q0QEPevnJIkrfMQkMcRA==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Conley Lee <conleylee@foxmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SiCv/ab7
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cd69954c755so4718387a12.3
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 02:38:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798540738; x=1799145538; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B6/ksrnpJEHsaSmhKFjvizecq0kaGJeOqMSctADW10w=;
+        b=SiCv/ab75+JQovNGiyrBLOV2DSWo8HCJYWLqc7549OWqpdhXhXAGJe+m5+olr+XSdd
+         Rwn/fBJAun3Qq6yz/k77bb2X6l8WWahyPab5te/XlOpmsuwe231e876T0HEQX4biJpHL
+         uIjrYkSt/MNi/PnEyTKPyiZ8z8zZ4O4rP+qykK3Hyt5Cgspe490E81X5xVGtnUSe93TH
+         wF5jZfSiv/gVLAjsDsmEI56x8/7Gips5GgnVDa+KYV8SLVHDGlPCCjYB15HMABNo6Cq4
+         Ip8hPJrR1ELJN34C5l5XHzCLRK2ZPxZ3UUqCWTb6tnuQ5HXKOlpAttYRk8OVFqrkbkn7
+         ed5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798540738; x=1799145538;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B6/ksrnpJEHsaSmhKFjvizecq0kaGJeOqMSctADW10w=;
+        b=0Q1zXt2twfI9CDThsgQS3UNoJoCTPbFYI2OuWuaSuwtLaLiCQ5vukikXWWBhkA0bbS
+         crfIoah48fOmECMFy7Tb3B+A+YzSdzHeYYf3OBvy2783mpaKFnKmkpz4JpC9AiRU5snT
+         Q5zPsHZWitduNYC70C7tnWlEBcYICAFPA8E+0ajWR2RWIj3Mu5xWvPfU82y42AV0+eDq
+         4Nb8SLN/mKjyy+u7L8QB7Qb10dJeK/DH19DZonjMiF+2LBcmML4RSMKTjnsMg2eyiuOM
+         AjqrOYhNtF2b4vXyPAVYcW7IXjhhOdpyVaEoLmwiOkD4KFocD28w2l4Lstp6/WhwEGK6
+         et7w==
+X-Forwarded-Encrypted: i=1; AL+hErFFU0MU/xorH7yPAzyyp+EvmCcQ5GgMXWHeTBmCHsQblLdk4ECHL3wXzRT0ejNp9Xp0TNQFD0Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtKHfhUd/RAypZT078EKRhk/gRViSzW0uw+GynQBhI96Sdyc/X
+	jTGf3WgMWK2fagD1yK8Mv9lfb+qQDqVuPWukmqI9ur2z0mAo2gNK0+bD
+X-Gm-Gg: AZFdTZc0FJ/onTa20f3bUXy6IlpV5LzgDlEzBhM3AfWFBi2EJUUFA2CpZV13Dbf98ug
+	qiqMDQb+cI2LKGb/mRBpUqeZrMKAxgHeAsjdorsi/gu5TFhkuFM70BmLX6HiqmAw20tGEMrNszl
+	KLZomXMcAmz7Dtmq7FQBHWQLPDUVEai4ZAIzpmUtd4Jh3EriQQK91vPv9yx0Xe17sf0KK/kVITp
+	2s+0oUwhwZuiQARI6UKbMlUeqHsUrXKIv5q+GUcbyMsv8pZKq7GShvXIpmcp8ThSLRYJm1qz6Uh
+	tywS9ygXbfD1Ak+pxfZB9tytYzlF1eKYkvRue2M9t7MH4cv6FD7AOVsMpLhLjnjuc8rPnsqjYeN
+	p0HAZ6NJFfgLiM6OhZb/35awdfO/wE7kNC0qdE6wFxakp3OTzeWG1zB6l//rsMjG1VBVfbKDPxl
+	Nz1UnDBRum/1WRyBqNLYBCf79kTn0Kou15cIzo99XWSiHsnQI4t2JuFAFEVKnlU51AuToSGdlAD
+	kjx/+Rw5L71jZyZdCu0g769kA1EHUHY1UZ2svlfdyCuSZ6hgmWGOrY5h23xN1NeLniUuKvaJvyE
+	EDVnIRx/pk70uLAWJFplw1q7qGo/6QYFsgsScNR6y6M/d61E69GEHCeBzv7i7Cg+K0iL36v0nL0
+	aXHEx3PcPxZxwhSPxGerK
+X-Received: by 2002:a17:90a:ae15:b0:3b9:b9e6:9915 with SMTP id 98e67ed59e1d1-3bbbb7d5402mr13545393a91.54.1798540738193;
+        Tue, 29 Dec 2026 02:38:58 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm48831200a91.8.2026.12.29.02.38.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 02:38:57 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Jon Maloy <jmaloy@redhat.com>,
+	Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	Corentin Labbe <clabbe.montjoie@gmail.com>
-Subject: [PATCH] net: sun4i-emac: add TX DMA support
-Date: Tue, 29 Dec 2026 18:32:07 +0800
-X-OQ-MSGID: <20261229103207.44010-1-conleylee@foxmail.com>
-X-Mailer: git-send-email 2.54.0
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net,
+	David Lee <david.lee@trailofbits.com>,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH net v2] tipc: prevent re-arming node timer after node deletion
+Date: Tue, 29 Dec 2026 18:38:51 +0800
+Message-ID: <20261229103851.487726-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,646 +106,190 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add TX DMA support to the Allwinner sun4i EMAC driver and enable the
-RX/TX dedicated DMA channels in the sun4i-a10 device tree.
+tipc_node_check_dest() gets its node from tipc_node_create(), which
+returns an existing or a newly created node with a reference held,
+after tn->node_list_lock has been released.  Before
+tipc_node_check_dest() takes tipc_node_write_lock(n), the node can be
+unlinked from tn->node_list and tn->node_htable by a concurrent
+TIPC_NL_PEER_REMOVE (tipc_nl_peer_rm(), via tipc_node_delete()) or, for
+a node that has been down for longer than NODE_CLEANUP_AFTER, by
+tipc_node_cleanup() from the node timer.
 
-The hardware TX DMA sequence is:
-  - enable EMAC_TX_MODE_DMA_EN
-  - submit DMA_MEM_TO_DEV to EMAC_TX_IO_DATA_REG via DRQ6
-  - issue EMAC_TX_CTLx[0] from the DMA completion callback
+When tipc_node_check_dest() subsequently acquires tipc_node_write_lock(n),
+it does not verify whether the node was already deleted.  It installs a
+new link (incrementing n->link_cnt from 0 to 1) and calls
+mod_timer(&n->timer, intv) + tipc_node_get(n), leaving an unlisted node
+with an active keepalive timer.  The same orphaned timer can also occur
+if tipc_node_check_dest() wins the node lock while tipc_node_timeout()
+is already running on another CPU and about to delete the node in
+tipc_node_cleanup(): mod_timer() returns 0 for the detached running
+timer, re-queues it, and takes an extra reference.  Because the node is
+no longer on tn->node_list, tipc_node_stop() misses it during network
+namespace teardown; after cleanup_net() frees the namespace's
+net_generic array, the orphaned timer fires in tipc_node_timeout() and
+triggers a use-after-free in net_generic().
 
-The minimal fix required to make TX DMA work on A20 MarsBoard is to
-restore CPU TX mode after issuing EMAC_TX_CTLx[0] by clearing
-EMAC_TX_MODE_DMA_EN. Leaving this global bit set after the DMA TX
-request leaves the EMAC TX state machine unstable; clearing it makes
-the TX DMA path work.
+The race was found by automated analysis of the node deletion paths
+and then reproduced with KASAN on v7.4-rc5+ (d14d00a5fea1).  The test
+kernel carried out-of-tree tracing hooks that were built in but
+disabled at runtime and do not touch net/tipc; reproducing the bug did
+not need delay injection, a helper module, or fault injection.  The
+reproducer sends peer discovery frames over a veth L2 bearer while
+TIPC_NL_PEER_REMOVE runs, in a network namespace that is then torn
+down:
 
-Additional robustness and small bug fixes:
-  - initialize req->dir for correct DMA error-path unmap
-  - align TX DDMA transfer length to 4 bytes while keeping
-    EMAC_TX_PLx as the real packet length
-  - check TX DMA submit return value and fall back to PIO on failure
-  - gate TX queue wake on TX RAM availability and TX DMA completion
-  - terminate RX/TX DMA on watchdog timeout and reset driver state
-  - remove per-packet dev_info logging (dev_dbg instead)
+  BUG: KASAN: slab-use-after-free in net_generic+0x13a/0x240
+  Read of size 8 at addr ff110000109408e8 by task swapper/0/0
+  Call Trace:
+   <IRQ>
+   net_generic+0x13a/0x240
+   tipc_node_timeout+0x20a/0xd90
+   call_timer_fn+0x18f/0x550
+   __run_timer_base+0x657/0x920
+   </IRQ>
+  Freed by task 53:
+   kfree+0x13c/0x500
+   net_passive_dec+0xcc/0x2a0
+   cleanup_net+0x9dd/0xa80
 
-DTS: enable EMAC RX DMA DRQ 7 and TX DMA DRQ 6 for sun4i-a10.
+Add a deleted flag to struct tipc_node, protected by n->lock, set by
+tipc_nl_peer_rm() (before clearing links), tipc_node_cleanup(), and
+tipc_node_delete() (which also covers tipc_node_stop()).  Bail out of
+tipc_node_check_dest() when deleted is set so it neither installs a link
+nor touches the timer on a deleted node.
 
-Link: https://lore.kernel.org/linux-sunxi/tencent_E4BA4D6105A46CCC1E8AEF48057EA5FE5B08@qq.com/
-Signed-off-by: Conley Lee <conleylee@foxmail.com>
+Shut down n->timer permanently on deletion using timer_shutdown_sync()
+in tipc_node_delete() and non-sync timer_shutdown() in
+tipc_node_cleanup() (which runs from the timer's own callback).  In
+tipc_node_check_dest(), replace the mod_timer() + tipc_node_get() pair
+with mod_timer_pending(&n->timer, intv): tipc_node_create() already
+arms n->timer with its single timer reference before publishing the
+node, so for any non-deleted node the timer is either pending or
+currently running in tipc_node_timeout().  Using mod_timer_pending()
+shortens a pending timer without re-queueing a running timer or taking
+a duplicate timer reference; reading n->link_cnt under
+tipc_node_read_lock(n) in tipc_node_timeout() allows a link added
+before the loop to be seen when recalculating keepalive_intv.
+
+Fixes: b34040227be7 ("tipc: add peer removal functionality")
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
- arch/arm/boot/dts/allwinner/sun4i-a10.dtsi  |   3 +
- drivers/net/ethernet/allwinner/sun4i-emac.c | 366 +++++++++++++-------
- 2 files changed, 246 insertions(+), 123 deletions(-)
+Changes since v1:
+- Call timer_shutdown(&peer->timer) in tipc_node_cleanup() and replace
+  if (!mod_timer(&n->timer, intv)) tipc_node_get(n) in
+  tipc_node_check_dest() with mod_timer_pending(&n->timer, intv) to
+  close the tipc_node_cleanup() orphaned-timer race and avoid taking a
+  duplicate timer reference when tipc_node_timeout() is running.
+- Read n->link_cnt under tipc_node_read_lock(n) in tipc_node_timeout().
+- Clarify the @deleted kernel-doc description in struct tipc_node.
+- Drop Cc: stable until the fix has been run against the reproducer.
+- Rebased onto netdev/net main (a786e9f71866).
 
-diff --git a/arch/arm/boot/dts/allwinner/sun4i-a10.dtsi b/arch/arm/boot/dts/allwinner/sun4i-a10.dtsi
-index cabf619c2e21..1d4924913752 100644
---- a/arch/arm/boot/dts/allwinner/sun4i-a10.dtsi
-+++ b/arch/arm/boot/dts/allwinner/sun4i-a10.dtsi
-@@ -314,6 +314,9 @@ emac: ethernet@1c0b000 {
- 			reg = <0x01c0b000 0x1000>;
- 			interrupts = <55>;
- 			clocks = <&ccu CLK_AHB_EMAC>;
-+			dmas = <&dma SUN4I_DMA_DEDICATED 7>,
-+			       <&dma SUN4I_DMA_DEDICATED 6>;
-+			dma-names = "rx", "tx";
- 			allwinner,sram = <&emac_sram 1>;
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&emac_pins>;
-diff --git a/drivers/net/ethernet/allwinner/sun4i-emac.c b/drivers/net/ethernet/allwinner/sun4i-emac.c
-index 09b2abdfc9e8..6935a257f383 100644
---- a/drivers/net/ethernet/allwinner/sun4i-emac.c
-+++ b/drivers/net/ethernet/allwinner/sun4i-emac.c
-@@ -80,6 +80,7 @@ struct emac_board_info {
- 	u16			tx_fifo_stat;
- 
- 	int			emacrx_completed_flag;
-+	int			emactx_completed_flag;
- 
- 	struct device_node	*phy_node;
- 	unsigned int		link;
-@@ -88,15 +89,20 @@ struct emac_board_info {
- 
- 	phy_interface_t		phy_interface;
- 	struct dma_chan	*rx_chan;
-+	struct dma_chan	*tx_chan;
- 	phys_addr_t emac_rx_fifo;
-+	phys_addr_t emac_tx_fifo;
- };
- 
- struct emac_dma_req {
- 	struct emac_board_info *db;
--	struct dma_async_tx_descriptor *desc;
-+	struct dma_chan *chan;
- 	struct sk_buff *skb;
--	dma_addr_t rxbuf;
-+	void *buf;
-+	dma_addr_t mapped_buf;
- 	int count;
-+	enum dma_data_direction dir;
-+	int channel;
- };
- 
- static void emac_update_speed(struct net_device *dev)
-@@ -217,9 +223,9 @@ static void emac_inblk_32bit(void __iomem *reg, void *data, int count)
- }
- 
- static struct emac_dma_req *
--emac_alloc_dma_req(struct emac_board_info *db,
--		   struct dma_async_tx_descriptor *desc, struct sk_buff *skb,
--		   dma_addr_t rxbuf, int count)
-+emac_alloc_dma_req(struct emac_board_info *db, struct dma_chan *chan,
-+		   struct sk_buff *skb, void *buf, dma_addr_t mapped_buf,
-+		   int count, enum dma_data_direction dir, int channel)
+Note: the separate pre-existing UDP bearer teardown race in
+tipc_udp_disable() / tipc_net_stop() is outside the scope of this patch.
+
+v1: https://lore.kernel.org/netdev/20261223021437.1864601-1-zong.carry@gmail.com/
+Earlier related thread:
+https://lore.kernel.org/netdev/20260714070611.1700456-1-david.lee@trailofbits.com/
+
+ net/tipc/node.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/net/tipc/node.c b/net/tipc/node.c
+index d066fd95c..e30354d14 100644
+--- a/net/tipc/node.c
++++ b/net/tipc/node.c
+@@ -92,6 +92,7 @@ struct tipc_bclink_entry {
+  * @action_flags: bit mask of different types of node actions
+  * @state: connectivity state vs peer node
+  * @preliminary: a preliminary node or not
++ * @deleted: node is being, or has been, deleted (protected by @lock)
+  * @failover_sent: failover sent or not
+  * @sync_point: sequence number where synch/failover is finished
+  * @list: links to adjacent nodes in sorted list of cluster's nodes
+@@ -125,6 +126,7 @@ struct tipc_node {
+ 	struct list_head list;
+ 	int state;
+ 	bool preliminary;
++	bool deleted;
+ 	bool failover_sent;
+ 	u16 sync_point;
+ 	int link_cnt;
+@@ -636,9 +638,12 @@ static void tipc_node_delete_from_list(struct tipc_node *node)
+ static void tipc_node_delete(struct tipc_node *node)
  {
- 	struct emac_dma_req *req;
+ 	trace_tipc_node_delete(node, true, " ");
++	tipc_node_write_lock(node);
++	node->deleted = true;
++	tipc_node_write_unlock_fast(node);
+ 	tipc_node_delete_from_list(node);
  
-@@ -228,10 +234,13 @@ emac_alloc_dma_req(struct emac_board_info *db,
- 		return NULL;
- 
- 	req->db = db;
--	req->desc = desc;
-+	req->chan = chan;
- 	req->skb = skb;
--	req->rxbuf = rxbuf;
-+	req->buf = buf;
-+	req->mapped_buf = mapped_buf;
- 	req->count = count;
-+	req->dir = dir;
-+	req->channel = channel;
- 	return req;
+-	timer_delete_sync(&node->timer);
++	timer_shutdown_sync(&node->timer);
+ 	tipc_node_put(node);
  }
  
-@@ -240,7 +249,7 @@ static void emac_free_dma_req(struct emac_dma_req *req)
- 	kfree(req);
- }
+@@ -773,9 +778,12 @@ static bool tipc_node_cleanup(struct tipc_node *peer)
  
--static void emac_dma_done_callback(void *arg)
-+static void emac_dma_rx_done_callback(void *arg)
- {
- 	struct emac_dma_req *req = arg;
- 	struct emac_board_info *db = req->db;
-@@ -249,20 +258,17 @@ static void emac_dma_done_callback(void *arg)
- 	int rxlen = req->count;
- 	u32 reg_val;
+ 	tipc_node_write_lock(peer);
  
--	dma_unmap_single(db->dev, req->rxbuf, rxlen, DMA_FROM_DEVICE);
-+	dma_unmap_single(db->dev, req->mapped_buf, rxlen, DMA_FROM_DEVICE);
+-	if (!node_is_up(peer) && time_after(jiffies, peer->delete_at)) {
++	if (!peer->deleted && !node_is_up(peer) &&
++	    time_after(jiffies, peer->delete_at)) {
++		peer->deleted = true;
+ 		tipc_node_clear_links(peer);
+ 		tipc_node_delete_from_list(peer);
++		timer_shutdown(&peer->timer);
+ 		deleted = true;
+ 	}
+ 	tipc_node_write_unlock(peer);
+@@ -803,8 +811,8 @@ static void tipc_node_timeout(struct timer_list *t)
+ 	struct tipc_node *n = timer_container_of(n, t, timer);
+ 	struct tipc_link_entry *le;
+ 	struct sk_buff_head xmitq;
+-	int remains = n->link_cnt;
+ 	int bearer_id;
++	int remains;
+ 	int rc = 0;
  
- 	skb->protocol = eth_type_trans(skb, dev);
- 	netif_rx(skb);
- 	dev->stats.rx_bytes += rxlen;
--	/* Pass to upper layer */
- 	dev->stats.rx_packets++;
+ 	trace_tipc_node_timeout(n, false, " ");
+@@ -825,6 +833,7 @@ static void tipc_node_timeout(struct timer_list *t)
+ 	 */
+ 	tipc_node_read_lock(n);
+ 	n->keepalive_intv = 10000;
++	remains = n->link_cnt;
+ 	tipc_node_read_unlock(n);
+ 	for (bearer_id = 0; remains && (bearer_id < MAX_BEARERS); bearer_id++) {
+ 		tipc_node_read_lock(n);
+@@ -1198,6 +1207,8 @@ void tipc_node_check_dest(struct net *net, u32 addr,
+ 		return;
  
--	/* re enable cpu receive */
- 	reg_val = readl(db->membase + EMAC_RX_CTL_REG);
- 	reg_val &= ~EMAC_RX_CTL_DMA_EN;
- 	writel(reg_val, db->membase + EMAC_RX_CTL_REG);
+ 	tipc_node_write_lock(n);
++	if (unlikely(n->deleted))
++		goto exit;
  
--	/* re enable interrupt */
- 	reg_val = readl(db->membase + EMAC_INT_CTL_REG);
- 	reg_val |= EMAC_INT_CTL_RX_EN;
- 	writel(reg_val, db->membase + EMAC_INT_CTL_REG);
-@@ -271,59 +277,139 @@ static void emac_dma_done_callback(void *arg)
- 	emac_free_dma_req(req);
- }
+ 	le = &n->links[b->identity];
  
--static int emac_dma_inblk_32bit(struct emac_board_info *db,
--		struct sk_buff *skb, void *rdptr, int count)
-+static void emac_transfer_to_phy(struct emac_board_info *db, int channel)
-+{
-+	u32 reg = channel == 0 ? EMAC_TX_CTL0_REG : EMAC_TX_CTL1_REG;
-+
-+	writel(readl(db->membase + reg) | 1, db->membase + reg);
-+	netif_trans_update(db->ndev);
-+}
-+
-+static void emac_maybe_wake_tx(struct emac_board_info *db)
-+{
-+	u16 channel = db->tx_fifo_stat & 3;
-+
-+	if (channel == 3 || !db->emactx_completed_flag)
-+		return;
-+
-+	if (netif_queue_stopped(db->ndev))
-+		netif_wake_queue(db->ndev);
-+}
-+
-+static void emac_dma_tx_done_callback(void *arg)
-+{
-+	struct emac_dma_req *req = arg;
-+	struct emac_board_info *db = req->db;
-+	struct sk_buff *skb = req->skb;
-+	unsigned long flags;
-+	u32 reg_val;
-+
-+	spin_lock_irqsave(&db->lock, flags);
-+	emac_transfer_to_phy(db, req->channel);
-+
-+	reg_val = readl(db->membase + EMAC_TX_MODE_REG);
-+	writel(reg_val & ~EMAC_TX_MODE_DMA_EN, db->membase + EMAC_TX_MODE_REG);
-+	spin_unlock_irqrestore(&db->lock, flags);
-+
-+	dma_unmap_single(db->dev, req->mapped_buf, req->count, req->dir);
-+	dev_dbg(db->dev, "emac xmit with dma done: channel = %d, len = %d\n",
-+		req->channel, req->count);
-+	emac_free_dma_req(req);
-+	dev_consume_skb_any(skb);
-+
-+	spin_lock_irqsave(&db->lock, flags);
-+	db->emactx_completed_flag = 1;
-+	emac_maybe_wake_tx(db);
-+	spin_unlock_irqrestore(&db->lock, flags);
-+}
-+
-+static int emac_dma_submit_request(struct emac_board_info *db,
-+				   struct sk_buff *skb, void *buf, int count,
-+				   enum dma_transfer_direction dir, int channel)
- {
-+	int ret = 0;
- 	struct dma_async_tx_descriptor *desc;
- 	dma_cookie_t cookie;
--	dma_addr_t rxbuf;
-+	dma_addr_t mapped_buf;
-+	enum dma_data_direction data_dir;
-+	struct dma_chan *chan;
- 	struct emac_dma_req *req;
--	int ret = 0;
-+	dma_async_tx_callback callback;
-+
-+	if (dir == DMA_DEV_TO_MEM) {
-+		data_dir = DMA_FROM_DEVICE;
-+		chan = db->rx_chan;
-+		callback = emac_dma_rx_done_callback;
-+	} else if (dir == DMA_MEM_TO_DEV) {
-+		data_dir = DMA_TO_DEVICE;
-+		chan = db->tx_chan;
-+		callback = emac_dma_tx_done_callback;
-+	} else {
-+		dev_err(db->dev, "emac dma transfer direction must be "
-+				"DMA_FROM_DEVICE or DMA_TO_DEVICE\n");
-+		return -EINVAL;
-+	}
- 
--	rxbuf = dma_map_single(db->dev, rdptr, count, DMA_FROM_DEVICE);
--	ret = dma_mapping_error(db->dev, rxbuf);
-+	mapped_buf = dma_map_single(db->dev, buf, count, data_dir);
-+	ret = dma_mapping_error(db->dev, mapped_buf);
- 	if (ret) {
--		dev_err(db->dev, "dma mapping error.\n");
-+		dev_err(db->dev, "dma mapping error\n");
- 		return ret;
+@@ -1303,8 +1314,7 @@ void tipc_node_check_dest(struct net *net, u32 addr,
+ 		tipc_node_calculate_timer(n, l);
+ 		if (n->link_cnt == 1) {
+ 			intv = jiffies + msecs_to_jiffies(n->keepalive_intv);
+-			if (!mod_timer(&n->timer, intv))
+-				tipc_node_get(n);
++			mod_timer_pending(&n->timer, intv);
+ 		}
+ 	}
+ 	memcpy(&le->maddr, maddr, sizeof(*maddr));
+@@ -2315,6 +2325,7 @@ int tipc_nl_peer_rm(struct sk_buff *skb, struct genl_info *info)
+ 		goto err_out;
  	}
  
--	desc = dmaengine_prep_slave_single(db->rx_chan, rxbuf, count,
--					   DMA_DEV_TO_MEM,
--					   DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
--	if (!desc) {
--		dev_err(db->dev, "prepare slave single failed\n");
-+	req = emac_alloc_dma_req(db, chan, skb, buf, mapped_buf, count,
-+				 data_dir, channel);
-+	if (!req) {
-+		dev_err(db->dev, "alloc emac dma req error.\n");
- 		ret = -ENOMEM;
--		goto prepare_err;
-+		goto dma_unmap_exit;
- 	}
- 
--	req = emac_alloc_dma_req(db, desc, skb, rxbuf, count);
--	if (!req) {
--		dev_err(db->dev, "alloc emac dma req error.\n");
-+	desc = dmaengine_prep_slave_single(chan, mapped_buf, count, dir,
-+					   DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
-+	if (!desc) {
-+		dev_err(db->dev, "prepare slave single failed\n");
- 		ret = -ENOMEM;
--		goto prepare_err;
-+		goto free_dma_req_exit;
- 	}
- 
- 	desc->callback_param = req;
--	desc->callback = emac_dma_done_callback;
-+	desc->callback = callback;
- 
- 	cookie = dmaengine_submit(desc);
- 	ret = dma_submit_error(cookie);
- 	if (ret) {
- 		dev_err(db->dev, "dma submit error.\n");
--		goto submit_err;
-+		goto free_dma_req_exit;
- 	}
- 
--	dma_async_issue_pending(db->rx_chan);
-+	if (dir == DMA_MEM_TO_DEV) {
-+		db->emactx_completed_flag = 0;
-+	}
-+	dma_async_issue_pending(chan);
- 	return ret;
- 
--submit_err:
-+free_dma_req_exit:
- 	emac_free_dma_req(req);
--
--prepare_err:
--	dma_unmap_single(db->dev, rxbuf, count, DMA_FROM_DEVICE);
-+dma_unmap_exit:
-+	dma_unmap_single(db->dev, mapped_buf, count, data_dir);
- 	return ret;
- }
- 
-+static int emac_dma_inblk_32bit(struct emac_board_info *db, struct sk_buff *skb,
-+				void *rdptr, int count)
-+{
-+	return emac_dma_submit_request(db, skb, rdptr, count, DMA_DEV_TO_MEM,
-+				       -1);
-+}
-+
-+static int emac_dma_outblk_32bit(struct emac_board_info *db,
-+				 struct sk_buff *skb, int channel)
-+{
-+	return emac_dma_submit_request(db, skb, skb->data, ALIGN(skb->len, 4),
-+				       DMA_MEM_TO_DEV, channel);
-+}
-+
- /* ethtool ops */
- static void emac_get_drvinfo(struct net_device *dev,
- 			      struct ethtool_drvinfo *info)
-@@ -493,9 +579,9 @@ static void emac_init_device(struct net_device *dev)
- 
- 	spin_lock_irqsave(&db->lock, flags);
- 
-+	emac_reset(db);
- 	emac_update_speed(dev);
- 	emac_update_duplex(dev);
--
- 	/* enable RX/TX */
- 	reg_val = readl(db->membase + EMAC_CTL_REG);
- 	writel(reg_val | EMAC_CTL_RESET | EMAC_CTL_TX_EN | EMAC_CTL_RX_EN,
-@@ -518,18 +604,32 @@ static void emac_timeout(struct net_device *dev, unsigned int txqueue)
- 	if (netif_msg_timer(db))
- 		dev_err(db->dev, "tx time out.\n");
- 
--	/* Save previous register address */
--	spin_lock_irqsave(&db->lock, flags);
-+	if (db->tx_chan)
-+		dmaengine_terminate_all(db->tx_chan);
-+
-+	if (db->rx_chan)
-+		dmaengine_terminate_all(db->rx_chan);
- 
- 	netif_stop_queue(dev);
--	emac_reset(db);
- 	emac_init_device(dev);
-+
-+	spin_lock_irqsave(&db->lock, flags);
-+	db->emacrx_completed_flag = 1;
-+	db->emactx_completed_flag = 1;
-+	db->tx_fifo_stat = 0;
-+	spin_unlock_irqrestore(&db->lock, flags);
-+
- 	/* We can accept TX packets again */
- 	netif_trans_update(dev);
- 	netif_wake_queue(dev);
-+}
- 
--	/* Restore previous register address */
--	spin_unlock_irqrestore(&db->lock, flags);
-+static void emac_set_packet_len(struct emac_board_info *db, int channel,
-+				int len)
-+{
-+	u32 reg = channel == 0 ? EMAC_TX_PL0_REG : EMAC_TX_PL1_REG;
-+
-+	writel(len, db->membase + reg);
- }
- 
- /* Hardware start transmission.
-@@ -540,53 +640,57 @@ static netdev_tx_t emac_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 	struct emac_board_info *db = netdev_priv(dev);
- 	unsigned long channel;
- 	unsigned long flags;
-+	u32 reg_val;
-+	int len = skb->len;
-+	int ret = 0;
- 
-+	spin_lock_irqsave(&db->lock, flags);
- 	channel = db->tx_fifo_stat & 3;
--	if (channel == 3)
-+	if (channel == 3 || !db->emactx_completed_flag) {
-+		netif_stop_queue(db->ndev);
-+		spin_unlock_irqrestore(&db->lock, flags);
- 		return NETDEV_TX_BUSY;
-+	}
- 
- 	channel = (channel == 1 ? 1 : 0);
- 
--	spin_lock_irqsave(&db->lock, flags);
--
- 	writel(channel, db->membase + EMAC_TX_INS_REG);
-+	emac_set_packet_len(db, channel, len);
-+
-+	if (db->tx_chan) {
-+		reg_val = readl(db->membase + EMAC_TX_MODE_REG);
-+		writel(reg_val | EMAC_TX_MODE_DMA_EN,
-+		       db->membase + EMAC_TX_MODE_REG);
-+		ret = emac_dma_outblk_32bit(db, skb, channel);
-+		if (ret) {
-+			netdev_err(dev, "TX DMA submit failed (%d), fallback to PIO\n",
-+				   ret);
-+			goto pio_fallback;
-+		}
-+		/* Stop the queue until the DMA callback frees this request. */
-+		netif_stop_queue(dev);
-+		dev_dbg(db->dev, "xmit with dma: channel = %lu, len = %d\n",
-+			channel, len);
-+		goto dma_done;
-+	}
- 
--	emac_outblk_32bit(db->membase + EMAC_TX_IO_DATA_REG,
--			skb->data, skb->len);
--	dev->stats.tx_bytes += skb->len;
-+pio_fallback:
-+	/* Restore CPU TX mode before PIO fallback. */
-+	reg_val = readl(db->membase + EMAC_TX_MODE_REG);
-+	writel(reg_val & ~EMAC_TX_MODE_DMA_EN, db->membase + EMAC_TX_MODE_REG);
-+	emac_outblk_32bit(db->membase + EMAC_TX_IO_DATA_REG, skb->data, len);
-+	emac_transfer_to_phy(db, channel);
-+	dev_consume_skb_any(skb);
- 
-+dma_done:
-+	dev->stats.tx_bytes += len;
- 	db->tx_fifo_stat |= 1 << channel;
--	/* TX control: First packet immediately send, second packet queue */
--	if (channel == 0) {
--		/* set TX len */
--		writel(skb->len, db->membase + EMAC_TX_PL0_REG);
--		/* start translate from fifo to phy */
--		writel(readl(db->membase + EMAC_TX_CTL0_REG) | 1,
--		       db->membase + EMAC_TX_CTL0_REG);
--
--		/* save the time stamp */
--		netif_trans_update(dev);
--	} else if (channel == 1) {
--		/* set TX len */
--		writel(skb->len, db->membase + EMAC_TX_PL1_REG);
--		/* start translate from fifo to phy */
--		writel(readl(db->membase + EMAC_TX_CTL1_REG) | 1,
--		       db->membase + EMAC_TX_CTL1_REG);
--
--		/* save the time stamp */
--		netif_trans_update(dev);
--	}
- 
--	if ((db->tx_fifo_stat & 3) == 3) {
--		/* Second packet */
-+	if ((db->tx_fifo_stat & 3) == 3)
- 		netif_stop_queue(dev);
--	}
- 
- 	spin_unlock_irqrestore(&db->lock, flags);
- 
--	/* free this SKB */
--	dev_consume_skb_any(skb);
--
- 	return NETDEV_TX_OK;
- }
- 
-@@ -594,10 +698,9 @@ static netdev_tx_t emac_start_xmit(struct sk_buff *skb, struct net_device *dev)
-  * receive the packet to upper layer, free the transmitted packet
-  */
- static void emac_tx_done(struct net_device *dev, struct emac_board_info *db,
--			  unsigned int tx_status)
-+			 unsigned int tx_status)
- {
- 	/* One packet sent complete */
--	db->tx_fifo_stat &= ~(tx_status & 3);
- 	if (3 == (tx_status & 3))
- 		dev->stats.tx_packets += 2;
- 	else
-@@ -606,7 +709,8 @@ static void emac_tx_done(struct net_device *dev, struct emac_board_info *db,
- 	if (netif_msg_tx_done(db))
- 		dev_dbg(db->dev, "tx done, NSR %02x\n", tx_status);
- 
--	netif_wake_queue(dev);
-+	db->tx_fifo_stat &= ~(tx_status & 3);
-+	emac_maybe_wake_tx(db);
- }
- 
- /* Received a packet and pass to upper layer
-@@ -630,7 +734,6 @@ static void emac_rx(struct net_device *dev)
- 
- 		if (netif_msg_rx_status(db))
- 			dev_dbg(db->dev, "RXCount: %x\n", rxcount);
--
- 		if (!rxcount) {
- 			db->emacrx_completed_flag = 1;
- 			reg_val = readl(db->membase + EMAC_INT_CTL_REG);
-@@ -789,7 +892,6 @@ static irqreturn_t emac_interrupt(int irq, void *dev_id)
- 
- 	if (int_status & EMAC_INT_STA_TX_ABRT)
- 		netdev_info(dev, " ab : %x\n", int_status);
--
- 	/* Re-enable interrupt mask */
- 	if (db->emacrx_completed_flag == 1) {
- 		reg_val = readl(db->membase + EMAC_INT_CTL_REG);
-@@ -833,7 +935,6 @@ static int emac_open(struct net_device *dev)
- 		return -EAGAIN;
- 
- 	/* Initialize EMAC board */
--	emac_reset(db);
- 	emac_init_device(dev);
- 
- 	ret = emac_mdio_probe(dev);
-@@ -905,56 +1006,71 @@ static const struct net_device_ops emac_netdev_ops = {
- #endif
- };
- 
--static int emac_configure_dma(struct emac_board_info *db)
-+static int emac_configure_dma_channel(struct device *dev, const char *name,
-+				      phys_addr_t fifo, struct dma_chan **chan)
- {
--	struct platform_device *pdev = db->pdev;
--	struct net_device *ndev = db->ndev;
--	struct dma_slave_config conf = {};
--	struct resource *regs;
--	int err = 0;
--
--	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
--	if (!regs) {
--		netdev_err(ndev, "get io resource from device failed.\n");
--		err = -ENOMEM;
--		goto out_clear_chan;
-+	int ret = 0;
-+	struct dma_slave_config conf = {
-+		.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES,
-+		.src_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES,
-+		.dst_maxburst = 4,
-+		.src_maxburst = 4,
-+		.device_fc = false
-+	};
-+
-+	if (!strcmp(name, "rx")) {
-+		conf.direction = DMA_DEV_TO_MEM;
-+		conf.src_addr = fifo;
-+	} else if (!strcmp(name, "tx")) {
-+		conf.direction = DMA_MEM_TO_DEV;
-+		conf.dst_addr = fifo;
-+	} else {
-+		dev_err(dev, "emac dma channel must be rx or tx\n");
-+		return -EINVAL;
- 	}
- 
--	netdev_info(ndev, "get io resource from device: %pa, size = %u\n",
--		    &regs->start, (unsigned int)resource_size(regs));
--	db->emac_rx_fifo = regs->start + EMAC_RX_IO_DATA_REG;
--
--	db->rx_chan = dma_request_chan(&pdev->dev, "rx");
--	if (IS_ERR(db->rx_chan)) {
--		netdev_err(ndev,
--			   "failed to request dma channel. dma is disabled\n");
--		err = PTR_ERR(db->rx_chan);
--		goto out_clear_chan;
-+	*chan = dma_request_chan(dev, name);
-+	ret = IS_ERR(*chan);
-+	if (ret) {
-+		dev_err(dev, "request dma channel %s failed, ret = %d.\n", name,
-+			ret);
-+		*chan = NULL;
-+		return ret;
- 	}
- 
--	conf.direction = DMA_DEV_TO_MEM;
--	conf.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
--	conf.src_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
--	conf.src_addr = db->emac_rx_fifo;
--	conf.dst_maxburst = 4;
--	conf.src_maxburst = 4;
--	conf.device_fc = false;
--
--	err = dmaengine_slave_config(db->rx_chan, &conf);
--	if (err) {
--		netdev_err(ndev, "config dma slave failed\n");
--		err = -EINVAL;
--		goto out_slave_configure_err;
-+	ret = dmaengine_slave_config(*chan, &conf);
-+	if (ret) {
-+		dev_err(dev, "config %s dma slave failed, ret = %d.\n", name,
-+			ret);
-+		dma_release_channel(*chan);
-+		*chan = NULL;
- 	}
- 
--	return err;
-+	return ret;
-+}
- 
--out_slave_configure_err:
--	dma_release_channel(db->rx_chan);
-+static void emac_configure_dma(struct emac_board_info *db)
-+{
-+	struct platform_device *pdev = db->pdev;
-+	struct device *dev = db->dev;
-+	struct resource *regs;
- 
--out_clear_chan:
- 	db->rx_chan = NULL;
--	return err;
-+	db->tx_chan = NULL;
-+
-+	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!regs) {
-+		dev_err(dev, "get io resource from device failed.\n");
-+		return;
-+	}
-+
-+	dev_info(dev, "get io resource from device: %pa, size = %u\n",
-+		 &regs->start, (unsigned int)resource_size(regs));
-+	db->emac_rx_fifo = regs->start + EMAC_RX_IO_DATA_REG;
-+	db->emac_tx_fifo = regs->start + EMAC_TX_IO_DATA_REG;
-+
-+	emac_configure_dma_channel(dev, "rx", db->emac_rx_fifo, &db->rx_chan);
-+	emac_configure_dma_channel(dev, "tx", db->emac_tx_fifo, &db->tx_chan);
- }
- 
- /* Search EMAC board, allocate space and register it
-@@ -999,8 +1115,7 @@ static int emac_probe(struct platform_device *pdev)
- 		goto out_iounmap;
- 	}
- 
--	if (emac_configure_dma(db))
--		netdev_info(ndev, "configure dma failed. disable dma.\n");
-+	emac_configure_dma(db);
- 
- 	db->clk = devm_clk_get(&pdev->dev, NULL);
- 	if (IS_ERR(db->clk)) {
-@@ -1039,6 +1154,7 @@ static int emac_probe(struct platform_device *pdev)
- 	}
- 
- 	db->emacrx_completed_flag = 1;
-+	db->emactx_completed_flag = 1;
- 	emac_powerup(ndev);
- 	emac_reset(db);
- 
-@@ -1091,6 +1207,11 @@ static void emac_remove(struct platform_device *pdev)
- 		dma_release_channel(db->rx_chan);
- 	}
- 
-+	if (db->tx_chan) {
-+		dmaengine_terminate_all(db->tx_chan);
-+		dma_release_channel(db->tx_chan);
-+	}
-+
- 	unregister_netdev(ndev);
- 	of_node_put(db->phy_node);
- 	sunxi_sram_release(&pdev->dev);
-@@ -1118,7 +1239,6 @@ static int emac_resume(struct platform_device *dev)
- 	struct net_device *ndev = platform_get_drvdata(dev);
- 	struct emac_board_info *db = netdev_priv(ndev);
- 
--	emac_reset(db);
- 	emac_init_device(ndev);
- 	netif_device_attach(ndev);
- 
++	peer->deleted = true;
+ 	tipc_node_clear_links(peer);
+ 	tipc_node_write_unlock(peer);
+ 	tipc_node_delete(peer);
+
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
 -- 
-2.43.7
+2.49.0
 
