@@ -1,99 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798517788;
-	b=SfJ7CcFIXfj50b5FN0gOMIOfPKOWG+iwSnM6HlJBUjd6Jmevb+Wc9fmU3ko/R+8Y4sSm
-	 tKKnlFzMeyM8tcDVCHgFZ6KFfChh10yCDN8qotlmdETyqt04qrrCFBYDvmJNEKngzcCgj
-	 2sVp2s0uYQi9aPMUt0Sbj6rl4gqW/KizsMAAqzGJuZ7syAz85Lmk68IC6ZSZ8AOsTuGea
-	 k6kBCaQ3PvG2HvbElvg138hEQ4nbtNkyxkV81tXPmyaZcz9F5hjD6ZVmXa8iZA0iPcT5g
-	 mLE457f+SgBygNXTf0Gyp7I4onzMSX4KXnj2JzzhhkDZE1cJpFyArFHn4lljbXw0qHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798517788;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-	b=bcMWUEbA6hxzctrZljFcT+MG98Ss5JH1R0tw2ZtqrZi9xpHs6B3Dky8DxKfAxquVzZlM
-	 j/xSFPwrt/OlaXxDHyq5Alc55ch1wHxTnMlAs3awOU6XN8FCV3lrsn3Owp6H+KT11A/3z
-	 kMw83Zcc72EpdJJDSJ/ZEkbXLoMMWa0hurdeCp/7G1L62QZNId5B2VWIm0RtTBj9yRIlq
-	 g/EZAwVSXumytOEk/LmjleVvc9W7gw1YhzRNuIG3Sxjba1Mz2TAzMemKlIhftxZDUeFYM
-	 Y791XXGnuE2Z8Dg4jdsFTvZ0SpveldB1MzPCFe/odZc8VadrWcYkeq2eZfMdcYu1Ojg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cd0BmITk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798518041;
+	b=ivRdv9FEsHnB3jjkuqRPXUrIuIKECEjRz5Yw9yEyPxDlu+mwgthtHbUCHE2GjwyTn/ra
+	 5hXYunUmK0D1zE07qYGp5Uz53l/s+Vxl4zYdAc1hY4B1JD3fbtOGwezAS45tGKLbCpwdd
+	 FN9flkSXgC+9rOKFqb6L20LipL44YPH0WNbMxri0g+sOwujhdz8A4COy6/GzfVcEcwi/0
+	 hdhE9C7V9tR2wG9JUr2AQjgZe/gULXWoDBGfv1VEEGF5aDwAAGJEVu+QnZidcxsNEULR/
+	 C0iqcBJw/FOXx9W0+PH/I+JqZJIOo6D3mKPvTK1MSPX1g+YDmoNPNjWmRBxppN4z+Vg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798518041;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=P863IhJzgyy0N7+EiM8nztN27xvzgjkFUfSdaD4iegM=;
+	b=hWHpuba2MJ4nraGVMgGjIly9+gLAOPMopNDoIlAN3Yh4U3+EwWvV/jmmLb6RRGaSyLon
+	 PLO3Mcr0q0FpV4bTk+ym73H3BnYdLjlAMHPSpyZMDhk03kCLuHNlV6HTMNxayoDXtKigX
+	 Sugz7SjWCRsShiactOJ0hjEx22cS6gR0PckYmGcYuZNWo7bYR3yIKQyRsrD8uteMSnupy
+	 10gqG/IBVY7jc5xG6jCyiJANjHv7sOYusEM+rQ8yQUmRG5jMky9axq+FzIRwybIQOcufV
+	 HovFNXKAhev3MNyMa3U33Uqiv0B5crExUQ35+AFJrKlS3/V/wauJUtC2BEGoJ4+uppw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PilIfjJe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E6C606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 04:16:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E6C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB31606A31F;
+	Tue, 29 Dec 2026 04:20:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cd0BmITk
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6de3cd256a3so1258685a12.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 20:16:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798517786; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aLhZOTUYPmlN3w7aLQnXbXHq66Smn91lj6JBifrChoPUQFWJhf44lxGtxX9H7dJs7U
-         cvMgddJeIxMV9pRyQQ37HD3nCa+FfpHmkBrGaEu2sLhvpqlBliP9x6cLwVi51hZw6lue
-         zbNNV157HSWhRoqJ2uyKIGeqAGvbe+S20c+nKHliAWY+4t2j46nqCwF8mjTq2JZFfnYB
-         mtH+mWIOcJAazr4YVSnelIevKmr/5XFFHgtr2VDaB4b1yHQGBi5ZLr8E6oOFtHEIzEUm
-         YVCTxR2t73dTSU4qHuX0Y0lpaBcfCbQT/kxcgKOWVPeEO+wpyye4mqJoZ2lsYnrNUFBF
-         UUdw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-        fh=kTcsrOishRT45Uk3GcDjgCRw0WGRQQBl2jkYmACoaHg=;
-        b=Ez18OfbLsKjemO0kZWA2Tm4JbUwarKm/dT0gtub+Rb3PwAtDMBq3GCqTOjzLoscWdx
-         Pmv/KTWtGrfENhhEO9PPlKc7ldNsTrxnqT6UVJj/TGcAczo/fkCamG6TLR7n68J3r+bV
-         PdW8dmI2vDB9PdGML+N0JCbJf4H3/VcWLf21P0/b3mpyjDcMtgDaYhFfq92AUr5QNuT9
-         WocG+LtOVwiYUBtT6iYx7WkVMYovGW8yjryhoFMpmfIigBk6sEtLGGWkmN3TeIZa14P9
-         fbR7g4QrQF45CdOJdIk2dfWSJ4F+8nv3ck4oAKiB03LideIywUuxriw2097f01B08lRB
-         ebqA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798517786; x=1799122586; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-        b=Cd0BmITk5RKZNyams2cRPjMcKNXBPZhZu+dJ5GkF7Oa5sbIKd5rBiViE+E4AHcVb4r
-         yYnjj4lsWD2W/FmFsfey4nW6hLTRhm/sw+TLpcUCf129SOlsxG+c7wxxUQ7/Xemn37ML
-         XPP9I+9zvLmQo9KOpPJw6uz8h9OK6koGCwvMh1P2olTtJCSvIVziMdc1Rqc+/v4jkPeh
-         cYYNYil6ko8KwZf/b6udPha8TEU8jSVMf+XGLEqt+NDUA0pmykY45Q1KYsXZXi/GTYAV
-         uAr4eidD2b+009qovQcRjvXJA8C/G7aSYeWbVAoLvGERODRZ0OVPYFcc4eGdecEpiZXb
-         sbUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798517786; x=1799122586;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-        b=srBQ1Hday+bfxFU3n0mPbenPDMlbeFzbXc7dO66LhvkB23VS1y3DLMmNVyUxbNNj95
-         AdCKm0bDjC4EGfJE/fsNqjXbmZDAXekepfutzk64VhIihKPxEftoQycThPvkO2sIg8FA
-         jP6DLhDaBLjbyPH6QeXWDv7EujqAaR0BLt6JRQ389NledcnpGIPv0Xsb++6NDBVSvUJq
-         aoHRkH3V/VSzsyRFpAdG2VMdSOJ01vrtcJeAfErZZlVkcYyfvFnQxLBDKi13/VY3Cwsn
-         GHLIX0JOQWhIV+ADQxhb3QHxWCoXnFnV/znhM9jli6lA7l38jcTIjFyT14DK6gr6kJ4Q
-         6zlw==
-X-Forwarded-Encrypted: i=1; AL+hErHf6UBl6m68VlGSo/EfzqzbGs/baiE3fiNSQqckj8SiGi7QwGHoFNODgzdc5tdBUrsSI0F+btk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHE51ynknbd49yIAcf/Q4eMo/tLKSSdu4h7fmcPYzZg+nF1eLuh
-	P2yqF8asvOEbrqhDTbDXHceWRIV0HK70N+AEdnj5qv196aq35Mfw1yFkoxYfcUlebU1tHAWlp8M
-	vE6k9wDzwK2RJ1lXZbe05v+2N8C46cPw=
-X-Gm-Gg: AZFdTZcmJRt7z5D9PUbrkNtzmaWRQwqaKHz59kdhaQhflVdlOpBNbGsMkWiRt+6BWit
-	msx4ySJn4EtwlCawprEJU4VxMAOceiBHN5U8PM9o7esngkb6QFjE9tNTP1oYtKaN/MM22rFqEs/
-	gSXjhQM8pcWMtW/FcdQvHCTOsktpdE0xdnMOTgnBK9P0TVHK2dnZmxU/01/pj59AGsyGN6sPlog
-	6Yj9+zvJ2OnbqlYQZYzBWJiuFHbaNJY7wRzudyEByTyBjTc96dU15K0W54hIVZ2rl8viyq8fnRl
-	YDm65y8hyzLm26IG1APfvdXD3wgH/HhT75XC1ldMcCTIbmrdmOIaHv75jq+5LHzuWQYvPKChONo
-	M88qERhqcnkkoG8LOxqvSylHNVyVYQPyERs4hRtuVgCWGEvwNVXNKRir6ucw=
-X-Received: by 2002:a05:6402:1f06:b0:6d6:bf01:e293 with SMTP id
- 4fb4d7f45d1cf-6d6bf01e600mr6085366a12.37.1798517785806; Mon, 28 Dec 2026
- 20:16:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PilIfjJe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4008D1F000D9;
+	Tue, 29 Dec 2026 04:20:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798518040;
+	bh=P863IhJzgyy0N7+EiM8nztN27xvzgjkFUfSdaD4iegM=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=PilIfjJegicqdhLUYhxPzpN6f6++dZ7MLEItioMObBUcBAZOmleA/n36wp3Z3UkLy
+	 Gm9tTTXThsy4n91kYCLS8fZQqeWjBRkbMrvfWF4DOvgyejLtgCrl5ZwpOYn9na1dqt
+	 HUfM235E27z3wqLn6Ei0uj7Hy1Odf3zyoCD8kbmhTVW5L6yHKhhwaOJv8wygPtT+zG
+	 F4GAUeelANtkJ6zGYTLUgtWl5JXqr9iM5+cF+SYcapXzTgiSlJwamHj4cgy1tig3Qy
+	 uJv4fbBDLbHdZs13emr7F87YVjOoVVDtMVb/85rR5LYtQ5cShTk1kuU6+wuE68f04J
+	 dwmW5j4fHiXEQ==
+Content-Type: multipart/mixed; boundary="===============8355989027495959687=="
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,155 +49,91 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223212209.39051-1-juanagusnicco@gmail.com>
- <willemb.3230431235903@google.com> <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
- <willemb.2ff2257b5b6f8@google.com>
-In-Reply-To: <willemb.2ff2257b5b6f8@google.com>
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Date: Mon, 28 Dec 2026 23:16:14 -0500
-X-Gm-Features: Aa3M54pF0x0i1VWDujSRkRTvn52u45UQsFPHK5wSYHoF76f6HlfDWM_GpGpPOHo
-Message-ID: <CACQ4Acg=Hc51VHeqMJtY49mVMVs8HKKU6QzohjBduMuJJfW2QQ@mail.gmail.com>
-Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
- confusions in 14 subsystems
-To: Willem de Bruijn <willemb@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
-	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
-	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>
-Content-Type: text/plain; charset="UTF-8"
+Message-Id: <bf4fe410fbad46f638b7fbe58358021bd34f2016ac8dd5a1e111781d38af0df9@mail.kernel.org>
+In-Reply-To: <20261229-patch-fix-kern2-bpf-dpath-tailcall-v1-2-c4e6a5139a95@gmail.com>
+References: <20261229-patch-fix-kern2-bpf-dpath-tailcall-v1-2-c4e6a5139a95@gmail.com>
+Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test tracing helper permissions across tail calls
+From: bot+bpf-ci@kernel.org
+To: pavee.zheng@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,kpsingh@kernel.org,matt@bobrowski.net,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,willemb@google.com,horms@kernel.org,shuah@kernel.org
+Cc: bpf@vger.kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,netdev@vger.kernel.org,linux-kselftest@vger.kernel.org,pavee.zheng@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue, 29 Dec 2026 04:20:37 +0000 (UTC)
 
-Willem de Bruijn wrote:
->
-> Juan Agustin Niccolini wrote:
-> > Willem de Bruijn wrote:
-> > >
-> > > Juan Agustin Niccolini wrote:
-> > > > A packet can carry a route of the other IP family, because code that sets
-> > > > the packet's type does not drop the route it already has.
-> > > >
-> > > > 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
-> > > > HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
-> > > > and ovpn.
-> > > >
-> > > > I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
-> > > > kernel BUG [1]. An unprivileged user can reach 36 of them through a
-> > > > user namespace. There are both reads and writes.
-> > > >
-> > > > Fix this by dropping a route whose family does not match the packet's
-> > > > type. Do it once for every received packet, in __netif_receive_skb_core(),
-> > > > and wherever the type changes on a path that can send the packet without
-> > > > going through there.
-> > > >
-> > > > Link: https://github.com/agusnicco/very-confused [1]
-> > > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> > >
-> > > This combines a lot of code in a single fix.
-> > >
-> > > Can it be split up, a patch per root cause.
-> > >
-> > > > Cc: stable@vger.kernel.org
-> > > > Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-> > >
-> > > > @@ -6299,6 +6300,9 @@ another_round:
-> > > >
-> > > >       __this_cpu_inc(softnet_data.processed);
-> > > >
-> > > > +     /* A device may have changed the type of a packet that has a route */
-> > > > +     skb_dst_drop_wrong_family(skb);
-> > > > +
-> > > >       if (static_branch_unlikely(&generic_xdp_needed_key)) {
-> > > >               int ret2;
-> > > >
-> > >
-> > > This patch introduces checks in the hot path. It is preferable to detect
-> > > and address issues at the root. I think the patch includes a few of those
-> > > already, such as in OVS.
-> >
-> > I don't think the same mistake in 14 different subsystems has 14
-> > different root causes. The root cause fits in one sentence, it is in
-> > the commit message. It looks like one flaw with no clean fix to me.
->
-> There are a discrete number of causes of a previously correct
-> skb_dst becoming stale
->
-> - tunnel devices that decap but fail to drop the cached route
-> - TC actions that rewrite
-> - BPF programs that do the same
->
+--===============8355989027495959687==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-I think that works. I will go with something like this on v2. I am
-thinking of a 3-5 patch series covering everything.
+> selftests/bpf: Test tracing helper permissions across tail calls
 
-> These should drop the cached dst. The skb->protocol no longer
-> matching is a strong hint.
->
-> The exact number and locations of these possible spots is indeed
-> hard to establish.
->
-> But we try very hard to avoid adding tests in the main hot path
-> like __netif_receive_skb_core, adding cost to every packet, for
-> such extremely rare edge cases.
->
-> One option may be to keep such a test, but on if CONFIG_DEBUG_NET.
-> For instance in a DEBUG_NET_WARN_ON_ONCE.
->
-> Or instead where these structs are being cast, e.g.,
->
->     #ifdef CONFIG_DEBUG_NET
->     #define dst_rtable(_ptr) ({                        \
->         const struct dst_entry *__d = (_ptr);                \
->         DEBUG_NET_WARN_ON_ONCE(!IS_ERR_OR_NULL(__d) &&            \
->                        __d->ops->family != AF_INET);        \
->         container_of_const(_ptr, struct rtable, dst);            \
->     })
->     #else
->     #define dst_rtable(_ptr) container_of_const(_ptr, struct rtable, dst)
->     #endif
+TL;DR: Test issue: the tailcall_tracing_dst_prog subtest may fail in the GCC
+BPF test_progs flavor, since it loads tailcall_bpf2bpf2 (LD_ABS in a subprog),
+which is denylisted elsewhere. Denylist it or use another program?
 
-I had not thought of that. syzbot may be good at hitting these edge
-cases and flagging them.
+> diff --git a/tools/testing/selftests/bpf/prog_tests/tailcalls.c b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
+> --- a/tools/testing/selftests/bpf/prog_tests/tailcalls.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
 
->
-> > Also, is the code diff really that big? It adds a new function and
-> > puts it in a bunch of places. It does touch a hot path but it is only
-> > 4 extra instructions on the common case, and I tested L1 or L2 cache
-> > hit rate to be 99.9%. It is not the most elegant, that's for sure.
->
-> It's less the size than the precedence of adding a branch to the hot
-> path for a rare edge case. That is death by a thousand cuts. We've been
-> here before and usually can find a way to avoid it.
->
+[ ... ]
 
-That makes sense. I can see how adding small checks can add up.
+> +static void test_tailcall_tracing_dst_prog(void)
+> +{
+> +	struct tailcall_tracing_helpers *caller_skel = NULL, *callee_skel = NULL;
+> +	struct tailcall_tracing_helpers *caller2_skel = NULL;
+> +	struct bpf_program *callee_prog = NULL;
+> +	struct tailcall_bpf2bpf2 *skel_tc = NULL;
+> +	struct bpf_link *link = NULL;
+> +	int err, key = 0, map_fd = -1, tgt_prog_fd, callee_fd;
+> +
+> +	skel_tc = tailcall_bpf2bpf2__open_and_load();
+> +	if (!ASSERT_OK_PTR(skel_tc, "tailcall_bpf2bpf2__open_and_load"))
+> +		return;
 
-> > A serious option I have been thinking of is to add some quick and
-> > dirty padding to rtable so it is the same size of rt6_info. This would
-> > reduce the impact of most of these into a crash at most. I have been
-> > finding these type confusions all around.
->
-> Interesting. Yes everything I wrote above is only _detection_.
->
-> > > Additionally, the current checks only detect type confusion when the L3
-> > > protocol switches between IPv4 and IPv6, which is a subset of the class
-> > > of bugs of stale routes.
-> >
-> > True
-> >
-> > Let me know your thoughts.
->
->
+[ ... ]
 
-Thanks a lot for the feedback
+> @@ -2138,4 +2459,10 @@ void test_tailcalls(void)
+>  		test_tailcall_bpf2bpf_fexit_links();
+>  	if (test__start_subtest("tailcall_large_stack"))
+>  		test_tailcall_large_stack();
+> +	if (test__start_subtest("tailcall_tracing_d_path"))
+> +		test_tailcall_tracing_d_path();
+> +	if (test__start_subtest("tailcall_tracing_sk_storage"))
+> +		test_tailcall_tracing_sk_storage();
+> +	if (test__start_subtest("tailcall_tracing_dst_prog"))
+> +		test_tailcall_tracing_dst_prog();
+>  }
+
+Will tailcall_tracing_dst_prog fail in the GCC BPF flavor of test_progs?
+
+test_tailcall_tracing_dst_prog() starts with
+tailcall_bpf2bpf2__open_and_load().  progs/tailcall_bpf2bpf2.c calls
+load_byte() (LD_ABS) inside the static subprog subprog_tail(), and under GCC
+bpf_legacy.h maps that to __builtin_bpf_load_byte(off), which relies on R6
+already holding the skb.  That is not true on entry to a subprog.
+
+The tree already records this in progs/plain_c_tailcall_bpf2bpf2.c, which
+marks the same classifier_0 -> subprog_tail program with:
+
+    __skip("GCC does not keep the skb in R6 for LD_ABS")
+
+Also, every existing subtest that loads tailcall_bpf2bpf2.bpf.o is listed in
+ci/vmtest/configs/DENYLIST.test_progs-bpf_gcc (tailcall_bpf2bpf_2,
+tailcall_bpf2bpf_fentry, tailcall_bpf2bpf_fexit,
+tailcall_bpf2bpf_fentry_fexit, tailcall_bpf2bpf_fentry_entry and
+tailcall_bpf2bpf_fexit_links).
+
+If the object fails to load there, tailcall_bpf2bpf2__open_and_load()
+returns NULL and the subtest fails on every run.  The denylist has no entry
+covering tailcall_tracing_*, and this series does not touch it.
+
+Could the subtest target a program that GCC can load (for example
+tc_bpf2bpf / subprog_tc, as the tailcall_freplace* subtests do), or should
+tailcalls/tailcall_tracing_dst_prog be added to
+DENYLIST.test_progs-bpf_gcc together with this series?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52443289753
+--===============8355989027495959687==--
