@@ -1,86 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547705;
-	b=PJOki9f37/f4XmbVlZvPBfmtZfWSaUezwgcOTpHno9x3emRSjzmP0CTM2xq5N+I2GwiM
-	 lNgxIP8xQvK9MdvztUWbGkXEWtOLWNVbv+Bi6rmV78Yh4qfD7AlfwgXLABQo+g4Mc2KHJ
-	 NwyBQcfEfg39JWWwAa/95xvu3obbw7606huqohvnwyVIV20cT4Bf9fFMcUPAuAuR6PDhA
-	 Rv7T5b3j7aE6jc0wyMyVmVIHD112mRvEe7ZpJ3bEOavfOWFnKNnxP8LsqW9A6QjMdkV/g
-	 keTcNLz/qro2iBF66nec+oOgGItsGvv4MQ2lRJSYEmNDsPXGBtvV48AfOC+9wsuHIHw==
+	t=1798548184;
+	b=C+xVeGTLTWL2ge6IpQWcQXKWjGYD8jPl+byG4peTGj/EIOozKG2Vxp6Zj3T21bcVQhpp
+	 nS80QL45KriHm9XWRG7NtoBSZcWVIXyFVYQjkbGr47ZngSaPrNiKWvx1BWrk3JsBm3ISp
+	 mY08a7Ng6+Nuvmpqu0A7qfOPhGiktH779vDjZkMv1XyXbwzSWN+2tKBTF0xnLWESothXf
+	 g3FRicuCVH4KS693DrzMVE1y9EXZ78c2xXEtSxUFLpcDKhAZYGRC25tlS033mIXPr5DrA
+	 4zS1k9oL+jK2qXO1nuev0OxYaOsnOAows0f63pl0M43j9Im6pr4weJum4n1FIkfslVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547705;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
-	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=j1rdwCfDJ4tmFI4VcLogjA8yg6AmTZO5w0VpUpTwuZk=;
-	b=dsFr72LGoSdzvNEM9c/WjRxLC4LJ+VjJz7wI/2QUoTh+OO0P5xxp2WvZHaNS/DxoAw7c
-	 1A1y/k/rt8v6WW82Z2TK2pG9RdaZJt3I2Ys2CeTxP1G//bWXK3EdxtbwDJ29BfeEbXHpw
-	 yP9J5vaxt/7U+sbMeMiZifKO3AlvqLhRNKQpXPDW2r0Wk6JnmaxbNCk04VW1aL38KEw8M
-	 +s00MTlHBeJLXSdHyrrEzj7D34hlxPQwl1NtQvtRq1js1FSdHOkwMB+K/q4Fz4qO29VeF
-	 P37jLPKOyMQofcTRNxRq7VUSjzTk3mdeVioK6wU2KcDS406NRDVNBJcfy/cfaNsR/fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548184;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CqAvHaXCVsQHjtgOSFayrbpHJiEQ+1k6m2VvKBwonQE=;
+	b=MOsVIj4cv+PdgzzXFljdsFYP/1Lf8kfNlQE2KQG3VRUJBZXbzD7ONOmtQ28asF9+wXpK
+	 krQK22BKsKn0WquPI0Tyh0DZoc7C32N2qgMGQqgdgBD9Xm5RaEI0omeX35LvPWsiCjtg9
+	 LmOmoWm2m/5oluJbU+OcxmuhycJrVJw76HQHSWCfMWCmmegLd8LUorirI5oGps2BuvbOU
+	 aKriomzogWcNgtjR5itUS4zAfTUyd4EsGyioErK/jiNdLogLjwhoDatXzbPU+l1eQJTlu
+	 zkxH9WkNOfw4LLaPgom9Td9AFC2IvMcNcJfzge+3jJ25cPXuSyzfLIOzhIVwnwse1tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=DCI7hCNv;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wmtA+DLO;
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00537606A686;
-	Tue, 29 Dec 2026 12:35:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00537606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40763606A330
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 12:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40763606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=DCI7hCNv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798547701; bh=j1rdwCfDJ4tmFI4VcLogjA8yg6AmTZO5w0VpUpTwuZk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=DCI7hCNvIure155DR1v15bumPfOXJUeX2dwpDuP8Liqu045OryqTkVk8SUuJ3W+UU
-	 7hOOk6Y6eSRZDWBNcWxNkHzjkgpl+AFG1Ncvv5rWsT2dfFZAJU6FiuTIFNDq0z7dbv
-	 Y8Z6GCl+aalTQ8oYrFcdGAlL6DW7XTUA9YIuVmhPOZ7N4RC31XCkyPBK/nzFwmDx2E
-	 UcZIuKPMqEOw8A3Ag/6HBm1WqQkVJf3b9jcoNZY7kmLskkGcbSEYNvbC8+V4FFndUH
-	 VK5UmPvFjbVG6ecw7zrYs61kIkYSIdnl7+pJsDqi2aYv48PAVQR33Jwfg45vRYs/Ce
-	 Y3rht7r9U5yDQ==
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jzCMn01Slz4S12;
-	Tue, 29 Dec 2026 13:35:00 +0100 (CET)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jzCMK4Hvmz4W3Q;
-	Tue, 29 Dec 2026 13:34:37 +0100 (CET)
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzCMJ5Xp4z8sZN;
-	Tue, 29 Dec 2026 13:34:36 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id AB85C801D0;
-	Tue, 29 Dec 2026 13:34:35 +0100 (CET)
-Authentication-Results: mxe95c;
-        spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Minjun Choi <sbfmt06@gmail.com>
-Cc: Subash Abhinov Kasiviswanathan
- <subash.a.kasiviswanathan@oss.qualcomm.com>,
-	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wmtA+DLO
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3be89e2dd94so42965651fa.0
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 04:43:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798548182; x=1799152982; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CqAvHaXCVsQHjtgOSFayrbpHJiEQ+1k6m2VvKBwonQE=;
+        b=wmtA+DLOgRS/3/+ZS88BmLiKv1NAbjnEoLJgD3cNv9FQdKkG8kEDrmZLCNh+OVdJmg
+         r1z15AMxLjffOKB/Rhp+kBGkBDFxFwY0POn9dWTxpvAC7ye/S2WoRzYuOf83wTEa22/L
+         4FF3cGTHomwtxw07hmvn3ruMynwYk20vdp5YgM9UrHoV+lNRo4MUbxAJ0YRSio9CV5rK
+         FToNntVsnLwg5eLlHSheWusSlvWL8V06i5gGHwVSsqifWWyBJIPZPIBFbNJuz32v87HW
+         TpNRFUEZF+sdOlkFnM2RkBzB6s5bectRJz5/d3OAd6e1wbwhP4s6zvZwInMzrJ8h4EiM
+         PzKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798548182; x=1799152982;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CqAvHaXCVsQHjtgOSFayrbpHJiEQ+1k6m2VvKBwonQE=;
+        b=E0V0YjYgevr3J3jE+tF6T4bN8vfrrdwMnXmZ3EEk8JsOMDwr1aQp35W9+3u6+bQjaY
+         rFogJX4QojI6C5q9r+QwbG5e7/IodrZ5ECD6W6zxI9JMFTH0MiTp906xhpnZy2lPs5Pq
+         KROblqQtzVmfczIahqF1dcX02mhx1JBwD8qcpYFtDFPODDJVXCKcsj5b1Cuk7zPe3BYy
+         n7YvM3Di+98OM/FVdP7y3Xp/MUtauei2ssgC4xxiF/7DMQNdlWo1uvSMNRVzDsCP3ndd
+         Pf6y9X4p0lQ42JlxkQH/BVNfE5367pbp22/BbblEMXJFbmUEulVM2OQ67Vgy52o7p74G
+         IEFQ==
+X-Forwarded-Encrypted: i=1; AL+hErEasqYGvZy/RmralvghLDiuXMIGcOZQLJJ5vDAr0tKpfj4Yd5n/lAjBrNa+22DF9LgL4fTHZ/Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnziBEww2/CWFVvaZrcxMpavAa7+4sC+iqN0sjLTOrg4IUTpru
+	RKxFbC86f0VlBmF5RNYMCOTqPC69bhxn14XazCI0GQ7Zf9VDhmYF6J5N
+X-Gm-Gg: AZFdTZerseQgavWEnpnh046d8g/3IIBB7aplhPrj2QjN/AM/NkAAg1fCs/wIpozEc1r
+	oD1niFcJTiLPxA0Me6L6h1jfIZO9RWRNJTntlLl6WFFwQWpDrrrm9gTgQPX/UYCLLHqK3Inhjf4
+	slK647lSfAl409XqEImUcu/GV7g69JaF8D6wmbBmjg3jVQD/md0iHS+qIgruF0uTS9EIQHZlWr1
+	RDYUAr4ZSNvSSPnvfHESBFZCjU1V416p0JOaEt/cUGkTjEpKdWqQlsIPr5heDDLlmcbahFTYf5n
+	EvXaFBMmVLUOtrcZL3VFYsq+wsbNa3BxyZ6T6hlmQOJYeynlOkSylxvCIkQg/Cf5t06aWGA3gDy
+	ld2iPJdljsChipxqTdNpqGc9AiCkf3Ea1HZ9V/khuU9Itxx23jlGg4qxUbfPbzH2tfdgTHvN9bv
+	TpjYM27uJv8NYG+igq90A8ukYE/wxnZkDQXHT3RbZkCZ8/QE/RPTV24jDpPkoVK3/Im0p0Y7vUR
+	HOK0wNEBOkmUYOI2WPCGV/gKjoL6IK4r1rvX9C5WrX4UV3mGRRAS+cr7QZwTTf6IbwAmlvu4N7F
+	qL3Ng63qZmB5kxcUKnimtlNLf81RvR/5qdDouJuCiWGeUek=
+X-Received: by 2002:a05:6512:3a8c:b0:5c1:5978:863e with SMTP id 2adb3069b0e04-5c5a40138edmr8022496e87.61.1798548182151;
+        Tue, 29 Dec 2026 04:43:02 -0800 (PST)
+Received: from pop-os ([185.229.191.36])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5cef219dasm3266557e87.57.2026.12.29.04.42.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:43:01 -0800 (PST)
+From: Dmitry Bulakh <kudras3rdev@gmail.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] net: qualcomm: rmnet: fix out-of-bounds write in
- uplink checksum offload
-Date: Tue, 29 Dec 2026 13:34:29 +0100
-Message-ID: <20261229123430.390764-1-kernel@phwe.de>
+	linux-doc@vger.kernel.org
+Subject: [PATCH iwl-next] ice: document minimum Rx and Tx ring sizes
+Date: Tue, 29 Dec 2026 15:42:25 +0300
+Message-ID: <20261229124226.74812-1-kudras3rdev@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228121530.1107-1-sbfmt06@gmail.com>
-References: <20261228121530.1107-1-sbfmt06@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,40 +109,60 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179854767615.3132547.10124934346319445751@mxe95c.netcup.net>
-X-Rspamd-Queue-Id: AB85C801D0
-X-Rspamd-Server: rspamd-worker-8403
-X-Rspamd-Action: no action
-X-NC-CID: EZLQOzrhzZnBeoxiYQnD44GyinQu4de6JU7Kze2RRA==
 
-Hi Minjun,
+While validating network configurations on an Intel E810, I found
+that ethtool -G rejected a request for 20 descriptors. Neither
+ethtool -g nor the ice documentation provides the minimum ring
+size, making it difficult to validate configurations before
+applying them.
 
-I ran my tests for this bug with your patch, and the crash is gone.
+Document the 64-descriptor minimum for each Rx and Tx ring and explain
+how ice rounds requests up to a multiple of 32. Show how to query the
+maximum and update the section title to cover both directions. Keep
+the old section anchor so existing links still work.
 
-On Mon, 28 Dec 2026 21:15:30 +0900, Minjun Choi wrote:
-> Use csum_start and csum_offset instead. They were checked when the checksum
-> was requested, and for packets from the stack they point to the same field.
+On an E810-C running ice 6.12.105-tk.373-default, ethtool -G rejected
+63 for both Rx and Tx. For each direction, ethtool -g showed 64 after
+requesting 64 and 96 after requesting 65.
 
-There is one case where they are not valid anymore. This is a bug in the
-ingress handler of rmnet, not in your patch. The handler trims a packet to
-the length in the MAP header with skb_trim(), but leaves ip_summed at
-CHECKSUM_PARTIAL. If the packet is then forwarded to a second rmnet device
-with uplink checksum offload, csum_start can be behind the end of the
-packet.
+Built the networking documentation and checked the rendered section.
 
-Your patch then inverts two bytes behind the end of the packet. They are
-still inside of the buffer, because csum_start was valid for the longer
-packet. The packet is also broken without your patch, because the hardware
-gets the same wrong position. So I don't think that your patch has to
-change.
+I used Codex to review the ring size checks in ice and draft the
+documentation and commit message. I verified the behavior on an
+E810-C using ethtool.
 
-I have sent a fix for the ingress handler [1]. It can be applied before or
-after your patch.
+Signed-off-by: Dmitry Bulakh <kudras3rdev@gmail.com>
+---
+ .../device_drivers/ethernet/intel/ice.rst          | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-All of this was tested in QEMU, not with Qualcomm hardware.
+diff --git a/Documentation/networking/device_drivers/ethernet/intel/ice.rst b/Documentation/networking/device_drivers/ethernet/intel/ice.rst
+index 928ebd6c8..9acc941a3 100644
+--- a/Documentation/networking/device_drivers/ethernet/intel/ice.rst
++++ b/Documentation/networking/device_drivers/ethernet/intel/ice.rst
+@@ -1197,8 +1197,18 @@ optimization is required, we recommend experimenting with the following
+ settings.
+ 
+ 
+-Rx Descriptor Ring Size
+------------------------
++.. _rx-descriptor-ring-size:
++
++Rx and Tx Descriptor Ring Sizes
++-------------------------------
++The ice driver requires at least 64 descriptors per Rx or Tx ring.
++To check the maximum ring sizes for the interface, run::
++
++  # ethtool -g <ethX>
++
++If a requested ring size is within these limits and is not a multiple of 32,
++the driver rounds it up to the next multiple of 32.
++
+ To reduce the number of Rx packet discards, increase the number of Rx
+ descriptors for each Rx ring using ethtool.
+ 
 
-[1] https://lore.kernel.org/netdev/20261229-rmnet-ingress-trim-v1-1-kernel@phwe.de/
+base-commit: 2d73360eb25127100aa6067cec588800b6b83b67
+-- 
+2.34.1
 
-Thanks,
-Philipp
