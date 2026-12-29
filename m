@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798510813;
-	b=0GdIyUVAP5RURGexr/SAsL8IGTTs8yUL6OrBtb3WJpi/3xBhqY7S5CqSpkrcq2zoW3ez
-	 s6gqbqBLzdXt1zmH2A3g0wOv1k9hUjsMT3TSz6MgcFOlGSF5IeMyCTW6J6lTUXnly0z4T
-	 HauaA78fo+U/a01WGjRE5DZqwSYsuYKZtUMqKYo/28L+l2Onjg+siRYp98wRWYqWChqCe
-	 3OIH0SG0Tu7iKExULSzlNW16XS79Bh6DCtLdpf9I56GfQNYy04MIUHuRWHieqHZC/vgPo
-	 cP8oMTr06p9tbnWBYBn7tXEr5K0l051fB7+TYRB77eaU6k9r2/YAJ+ijo4SLHC2toEw==
+	t=1798511077;
+	b=xyHy0gAIr2C0vdt3LICiIZFTJC79KGsita7z/CndQ7jcxU6zkKeYpbi+eXmjX60zWi6Z
+	 riw3Dx59+URBC9PJwnNCTpCiFptgPbPX3oahcBdFCDXPLPQgfATh0YQwgvs+0e9XUPLh8
+	 n0262wJkoWH6xHmG01sEEZRfPoD8aPjro7bvIvx24ChlbwcyTZhF4TSQ98WRi2UFyOHcS
+	 z7inn1h2CyQcBR4VAuguBk1Tjy4Hl/CWLhof9a0d6h5O2YeCHMxuVrtKGtaxHTLFg2rif
+	 kMt/Bhpsf0N/hzrkZW9kuqNbIMPcXamrncqL66le2xFdBF0n8MICXtLX1SngcTruPUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510813;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=u0ztOh3ykql4tCbrc5MBtTfhWTY5adm8HvIShSqHT88=;
-	b=jXFALicK+UV6g7lhi4giXt7Tr5oV7viaEpmsA/M/7KiMd83bZbgcbaf0WqDE30xkl5oG
-	 ib/Qf6xf94J3+0u+1JkIZiYWPASsfryDaDMtnFny1JHgDBARnfP3M8MLnvGxC1lPtSUDa
-	 q3GwZ7ZRnxP8KtcDAbmgt3WbGtZ6qNoyhqV06FbIh8BPO0AX7r3mj2hxUtNrpXXVwFqOV
-	 +lhWTZe3k6Pb7lIhgaEtzszNI5KllcLv+HeT07f8WyerTyQmukdzYuqCtyWYtAHdTRTdS
-	 x2ybjDMoXz6oSfXwjgpfhbgB9Ppv8aHOMjuMcU6hc/CVtQq9A+8JVcYm7bxhws3RBxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511077;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rTezZGTXQ0sQ5g/5eN387IjzbKiJQGL9k2Ndejs6Wlw=;
+	b=pL7WpOOOEmSh0QwYQpHY3sN1cqQmpnbp7rmM4to73HE1KdlqXBvG11o9KZwme0P86fJc
+	 9CGkREbQ4JFxzvY6KVwfIQgV4y8jeEAwwO95tgY+zfJVbwsDd/r2Kw4W6M/wcGtrZl7rr
+	 fkiMwqgztY+9e4y8C+WD/ExKz15ULQDRUxlv4tjv6BunnZu0QAANMIymnmgZA6Hcc/uJj
+	 ARfbuzo4a3Y+bmYUekqv6XkY4i1R9u1uEdyBCKFx2+rZUaRjASjxZW3ykTZ+8n7NmOgZI
+	 voJ1Y3oIRyV5oRrlWZsUJUgAFKQ2vuwvXJatm2UUMh6ZI195MDkeKiyH4pkCE/lhqlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLlFnOyi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vnuY5oQh;
+	arc=none smtp.remote-ip=95.215.58.89
+Received: from out-89.mta1.migadu.com (out-89.mta1.migadu.com [95.215.58.89])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED63606A682;
-	Tue, 29 Dec 2026 02:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B515A606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 02:24:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B515A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLlFnOyi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D481F000E7;
-	Tue, 29 Dec 2026 02:20:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798510813;
-	bh=u0ztOh3ykql4tCbrc5MBtTfhWTY5adm8HvIShSqHT88=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gLlFnOyiJt7MTS3MYudXkexW8HMfvfCWgYc3rn178tADODyTC8SutZfC8nz5Ym4ye
-	 PfENoA/ecjd4LjIonOR9UL6wR7FWbpFv5sHINGH42RAvYBy2ilOqqfltdAZe+N9ydx
-	 kyRvP6P+QUnDLRsfff+qrWqD8cPXcdlC3xeUJ9AnTAd9BQBU7QzRgPL8Dy112Rtkv7
-	 KybMWDQzeh6/elEEbXQRngTlWiVPu/nLuX7Iq5dGNKD7TlMdQIxEMm2JgIOymd/zsf
-	 iRrhmOS2cSSDTqXxm8bIf6pC7E9qGYOGcjQSYf2CsVbGy9q16thqDQHFQhQ7cBW3op
-	 J0aFvYxsBZs3Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D7B0393106A;
-	Tue, 29 Dec 2026 02:20:13 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vnuY5oQh
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=O3K0b3wGXt3xYbVDt0HqeH9OeMoeG/YlaZdBnZnC3EU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798511073; v=1; x=1799115873;
+ b=vnuY5oQhw3edsodwVGGxoVUiYYpfv0+gyKF7gKpbtpuLpn+DMvVvxNd/Z3mNAN1i11521ulH
+ s9hIKIf+5vhWrpxLPXZd7IlSjanenGoskahL28aG1X3tYngLiGE7V6rTbSnFCUTG4kbZBwjSoRB
+ UZfApzR/7yAfwAGiu6P9czAI=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 89aa404193cd6c27;
+	Tue, 29 Dec 2026 02:24:33 +0000
+X-Mizu-Trace-ID: 89aa404193cd6c27
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <c32c9b95-f303-428f-aefb-99a644036747@linux.dev>
+Date: Tue, 29 Dec 2026 11:24:26 +0900
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,46 +58,150 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: pcs: xpcs: wait for USXGMII rate adapter
- reset
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179851081178.2124538.568998487185192660.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 02:20:11 +0000
-References: <20261218032700.1024695-1-zhangfei.gao@oss.qualcomm.com>
-In-Reply-To: <20261218032700.1024695-1-zhangfei.gao@oss.qualcomm.com>
-To: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
-Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, Jose.Abreu@synopsys.com,
- maxime.chevallier@bootlin.com, shengchao.guo@oss.qualcomm.com,
- bartosz.golaszewski@oss.qualcomm.com, linux-arm-msm@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3 2/2] selftests: net: add CBS link change notifier
+ test
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Cc: victor@mojatatu.com, jhs@mojatatu.com, jiri@resnulli.us,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org,
+ Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org
+References: <cover.1798346362.git.zhiqizhangg@gmail.com>
+ <3c7c6d4b97652599d4a1012b14f006e31ae26724.1798346362.git.zhiqizhangg@gmail.com>
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+In-Reply-To: <3c7c6d4b97652599d4a1012b14f006e31ae26724.1798346362.git.zhiqizhangg@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Fri, 18 Dec 2026 11:27:00 +0800 you wrote:
-> xpcs_link_up_usxgmii() sets USRA_RST and returns immediately.  The DWC
-> XPCS databook 3.41a, section 7.6, step 18, requires software to wait for
-> this bit to self-clear before continuing the USXGMII link-up sequence.
+On 2026/12/27 at 13:41 Zhiqi Zhang wrote:
+> Add a CBS regression test that creates two software CBS qdiscs below
+> a prio root on a TAP device, changes the advertised link speed, and
+> measures the shaped throughput after NETDEV_UP and NETDEV_CHANGE.
 > 
-> Without the wait, the PHY and PCS can report a valid link while the rate
-> adapter data path is not ready.  This was observed with an AQR113C on
-> Qualcomm Nord: the link came up at 100Mbps/full duplex, but the receive
-> counter remained at zero and traffic failed.
+> Compare the notified rates against the rates after reapplying the same
+> CBS parameters, which refreshes the cached port rate through the normal
+> change path. Check that both refreshed rates are within 20% of the
+> 50 Mbit/s idleslope, so a link speed change that never took effect
+> cannot make the comparison pass at the old rate. Keep an unrelated CBS
+> instance on a second TAP device to verify that notifier traversal skips
+> other devices without changing their cached speed.
 > 
-> [...]
+> Register the standalone binary in TEST_GEN_PROGS so kselftest runs it.
+> Skip only when prerequisites are missing. Probe qdisc availability
+> through rtnetlink to distinguish missing kernel support from a failed
+> test command; runtime errors and timeouts fail the test.
+> 
+> This covers the bug fixed by the previous patch, where only the newest
+> CBS instance attached to a device was refreshed on link changes.
+> 
+> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
 
-Here is the summary with links:
-  - [net,v2] net: pcs: xpcs: wait for USXGMII rate adapter reset
-    https://git.kernel.org/netdev/net/c/8ac3646fd403
+> +static double measure(const char *dev, int tap, int band, const char *phase)
+> +{
+> +	struct sockaddr_ll addr = {
+> +		.sll_family = AF_PACKET,
+> +		.sll_protocol = htons(0x88b5),
+> +	};
+> +	struct sender tx = {};
+> +	struct pollfd pfd = {.fd = tap, .events = POLLIN};
+> +	unsigned char buffer[65536];
+> +	uint64_t first = 0, last = 0;
+> +	unsigned int priority = 0x10000 | band;
+> +	pthread_t thread;
+> +	double seconds, mbps;
+> +	int n = 0;
+> +	ssize_t len;
+> +
+> +	while (poll(&pfd, 1, 0) > 0)
+> +		if (read(tap, buffer, sizeof(buffer)) < 0)
+> +			fail("drain TAP");
+> +	tx.fd = socket(AF_PACKET, SOCK_RAW, htons(0x88b5));
+> +	if (tx.fd < 0)
+> +		fail("socket");
+> +	addr.sll_ifindex = if_nametoindex(dev);
+> +	if (bind(tx.fd, (struct sockaddr *)&addr, sizeof(addr)))
+> +		fail("bind");
+> +	if (setsockopt(tx.fd, SOL_SOCKET, SO_PRIORITY, &priority, sizeof(priority)))
+> +		fail("SO_PRIORITY");
+> +	memset(tx.frame, band, sizeof(tx.frame));
+> +	memcpy(tx.frame, "\x02\x00\x00\x00\x00\x02"
+> +	       "\x02\x00\x00\x00\x00\x01\x88\xb5", 14);
+> +	if (pthread_create(&thread, NULL, send_frames, &tx))
+> +		fail("pthread_create");
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+nit: as Sashiko noted in v2, pthread_create() returns the error number
+directly instead of setting errno, so fail() will print a stale errno
+here.
 
+> +static int run_scenario(bool change)
+> +{
+> +	double notified[2], refreshed[2], control_before, control_after;
+> +	int tap, band, monitor = -1, control;
+> +	const char *phase;
+> +	struct utsname uts;
+> +	bool pass, control_pass;
+> +
+> +	uname(&uts);
+> +	ksft_print_msg("kernel=%s machine=%s event=%s\n",
+> +		       uts.release, uts.machine,
+> +		       change ? "NETDEV_CHANGE" : "NETDEV_UP");
+> +	if (unshare(CLONE_NEWNET))
+> +		fail("unshare");
+> +	tap = open_tap(DEV);
+> +	require_qdisc("prio");
+> +	require_qdisc("cbs");
+> +	CMD("ip", "link", "set", "dev", DEV, "txqueuelen", "1000");
+> +	CMD("ethtool", "-s", DEV, "speed", "10", "duplex", "full", "autoneg", "off");
+> +	/* The CHANGE case never changes IFF_UP once CBS instances exist. */
+> +	if (change)
+> +		CMD("ip", "link", "set", "dev", DEV, "up");
+> +	CMD("tc", "qdisc", "add", "dev", DEV, "root", "handle", "1:",
+> +	    "prio", "bands", "3");
+> +	configure_cbs("add", 1);
+> +	configure_cbs("add", 2);
+> +	control = open_tap(CONTROL_DEV);
+> +	CMD("ip", "link", "set", "dev", CONTROL_DEV, "txqueuelen", "1000");
+> +	CMD("ethtool", "-s", CONTROL_DEV, "speed", "10",
+> +	    "duplex", "full", "autoneg", "off");
+> +	CMD("ip", "link", "set", "dev", CONTROL_DEV, "up");
+> +	CMD("tc", "qdisc", "add", "dev", CONTROL_DEV, "root", "handle", "1:",
+> +	    "prio", "bands", "3");
+> +	CMD("tc", "qdisc", "add", "dev", CONTROL_DEV, "parent", "1:1",
+> +	    "handle", "10:", "cbs", "idleslope", "5000",
+> +	    "sendslope", "-5000", "hicredit", "750",
+> +	    "locredit", "-750", "offload", "0");
+> +	control_before = measure(CONTROL_DEV, control, 1, "unrelated_before");
+> +	if (change) {
+> +		monitor = link_monitor();
+> +		set_carrier(tap, monitor, false);
+> +	}
+> +	CMD("ethtool", "-s", DEV, "speed", "100", "duplex", "full", "autoneg", "off");
+> +	if (change) {
+> +		set_carrier(tap, monitor, true);
+> +		close(monitor);
+> +	} else {
+> +		CMD("ip", "link", "set", "dev", DEV, "up");
+> +	}
+> +	phase = change ? "after_NETDEV_CHANGE" : "after_NETDEV_UP";
+> +	for (band = 1; band <= 2; band++)
+> +		notified[band - 1] = measure(DEV, tap, band, phase);
+> +	control_after = measure(CONTROL_DEV, control, 1, "unrelated_after");
+> +	configure_cbs("change", 1);
+> +	configure_cbs("change", 2);
+> +	for (band = 1; band <= 2; band++)
+> +		refreshed[band - 1] = measure(DEV, tap, band, "after_identical_tc_change");
+> +	pass = true;
+> +	for (band = 0; band < 2; band++) {
+> +		/* Allow 20% scheduling jitter around the 50 Mbit/s idleslope. */
+> +		bool rate_ok = refreshed[band] > 40 && refreshed[band] < 60;
 
+This passed cleanly in my arm64 VM tests, though I agree with Sashiko's
+v2 concern about timing jitter here: a 40..60 Mbit/s window over ~48 ms
+(~400 hrtimer wakeups) looks tight for slow/debug CI runners (e.g.
+KASAN/lockdep), especially without KSFT_MACHINE_SLOW handling. Since a
+stuck 10 Mbit/s port_rate caps throughput below 9.1 Mbit/s, widening
+the lower bound (e.g. > 20 Mbit/s) or handling KSFT_MACHINE_SLOW would
+be safer for TEST_GEN_PROGS.
+
+Otherwise looks good to me, thanks!
