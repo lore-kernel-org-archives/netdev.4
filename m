@@ -1,45 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548339;
-	b=cJMv17HCCB4jW23Y/QdBBirNa2eK71NusNzSmy/cxnHeHXhYCvFYEhpu6IgZSaNBzcWY
-	 zjssoYLIz3l15loZTekpiUV9eKW4uzeybtTxYD0qLffhbokctv/yWjjI9WKEJm9P/jckd
-	 zkA/V5D5pNgTpIvLW2o/hK9WrZyY3MS1+TAjcTKEFnLNKsgz1ufNrZhqww+uXa1LmwjIv
-	 bc4pSTweipC5270entZDtvT8JyN5t7HO83FRE3lZars5/GLPSok7sKBpIwzxa2O1V5FUP
-	 4+MrkQG0mDCo3gmwCcfxNkEVQYzItAZCFGHhDNGG3SsAEUxorPT98CPmko2gwFYKTHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548339;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=NSyhkPtAsJH2bA+TRc3F7iZytD2YxSkLwMZI6MM6BwQ=;
-	b=uSH4TqX901iFUMAZ0Cb47D+wVIknvCcRQvDLiF78WOIDEb610FrE/9i+dwphw6MVRGLy
-	 0JhKsgU5SDX8Bzgr2RGiV5aoTcFX5ei82xGWCtX0AQBm7Yug5nf93OMrskAwqC6c0LsTv
-	 dd1qNVbWSXpylZPP0Ap+mi95nkhbAJUqMkQUlG5Io+t/BT9BUZTDg04utSXtTS9VY19x3
-	 SsRXpeiWTuYUIQGjycIfsU3lietrgECgYlPhOaFImVNeLVp4Onfw/5K42J1a4xg9sIMWS
-	 ck9zhtbQYh6C0ef78vJLIVYz3cpbr70uM6tgbDE4xBYmV3M8oEekaL4daC06yJJd4EQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3XmrXN5;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798548440;
+	b=VGYSOyPXvuuZ6PwwFQgYREgMMFIz5FF4c+v0yBc7sjjiKTJuzPRdIO8Wjj4WhAcFkX9l
+	 ka5KUBI2Nu1C2A9OGkmwyabL6NHw2MmNiaB8xp+jVmL2oUToGHvzD/XiYQNFU1FyVwmuG
+	 3qIrNDnwKLyhP72ygzTMB3iahODsYn2fGDBZFuzuwQ1LSJ+wBWthH77BSEfxhJSQY5kkz
+	 3GBXmaTDA5vJMbvN5D95nsk0ITKw+ocn2GaWPQ9KfV1rtdxb3xWa6H4KkSXi4bkYdeVvu
+	 pekXwPjPWN8LKS/YGWMkYkrBiq7C9aPZiz/6iHXUcQ+DSOHGXnxX074+omj2c/yr35w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548440;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=t7UTCfMl4gfcergY31Fgs4fZN0m6E9Tdy4a6Mdn+udM=;
+	b=WOH7tSKtne+O7CiEvexFUGxlgYufFtjuHCqKMuUFl94+Aw5yrHhXdHrZ/m7K87v8r9fr
+	 RrV0WZPY0IxD2tVWlXGbuyewQqQ+LDkmcnVu3K3jXep4GgHB/L/GHHt9i/OOvw8mxm9WP
+	 /Xmj7xGqDKXd2/n1Zozoj9GMfGT5xIEc/BuTQk6d1hKecnBMtguTPSveG4uow3UD+/mPd
+	 vvtiqWYBgMHi0iJjuLQO/e3QIw0RpwMDPpDTlEFAP25zhCUsea4O7mtMKrooUV0gb2d70
+	 we0nsU5xEoZKml54azj3MFg1zaC+TgrNz1+kisABOt4A+UyuSWo/Qy1GjCGjJuDwyEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="emwue/g2";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BA0606A31F;
-	Tue, 29 Dec 2026 12:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0461606A330;
+	Tue, 29 Dec 2026 12:47:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3XmrXN5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1151F000D9;
-	Tue, 29 Dec 2026 12:45:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emwue/g2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798548440;
+	b=NZCTh/R/vn1qaGJxOSG5ThwTb0xIh43aTkXArgpkzuYjrpkJvCJnWoy9YG1QoOXfEn5C
+	 97hbXvLbt/ZcKpl7gexoqBtpC4hjseY4CHikQkoXz/xqV6mwavAKWugj8izlN1talripu
+	 yrWr4lAP0tEKsKfv3nsf61JUenBp5bpWSaobsYcxehim8EV/q2HWrTpBpeKMk64ph8coG
+	 iBxawxXTtJV+aOM7Q/x96/6GWfDx/H5nKC5k+n4FKw6xWt8lCKK/vDAvbECXO9ctO83GP
+	 y1j/nrw9ChSo8IMULJx9zGShiIu3OPqufaxjAiIzqsC8qVz0MBIEmtLGA9jn3OgTKUw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798548440;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=t7UTCfMl4gfcergY31Fgs4fZN0m6E9Tdy4a6Mdn+udM=;
+	b=aIL/RUoNDiXufkngrXb80VUiPe17gqRzLSx6sBo2Z5vrYiovcEIhWEq2+0g56gV5OCs5
+	 1xrK66/VbNsN3PC1gilaKLNhqSNeG/mbieVNmbvV6bYh1vVsfHtKqE+x1ArxhiUDTdpLP
+	 pyebwrHqK8ASHaW021dWzs5AKXW/yjyCHDU+r4iU5rgpCe6Kp/d5nXx3Ye7HwWnzzDd45
+	 B6WNj8vhUCVmpxb+lDwD5sEoVdAaPCmyL9yR/OBcc0TLhsXcZFmy7USPsvDG74AexQ3ej
+	 LgwIWaaV2kQ4/mV8ReGxVbfiZsrXdeP4YDmNjES6suRZa4aNHzTPVcKwXXxHQTeKLUg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2BA581F000DA;
+	Tue, 29 Dec 2026 12:47:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548339;
-	bh=NSyhkPtAsJH2bA+TRc3F7iZytD2YxSkLwMZI6MM6BwQ=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=R3XmrXN5sdIB1Mpu+jVj6DzI181rOCkj1f/13if6+W/dK5pwQNeK7jlZaSteajDk8
-	 qypI0fc3cNlU/RMSyZf7rAryh4MS5J7CofgqecRPq9jJq6ZpHNcam8xGPLZN1nO1h4
-	 dLgX0vrd0nlnSpV+u6beWuKzhPog7906dQyteK2wVIfy6VI8OAKz2znGTbMlTgyTgq
-	 YrFlY+Qy2wPQjHtmJ6moloT2AnTCuL04g8fcAgeyiEF5MW1tgf4CxCSFngdwcE7kiG
-	 JitmmHv7yzZJgEtOmIatDTJNgZZOMG8rjjQnxJlFH0rrwLpjk/DJJYUfs3OC03l7r/
-	 yQY1azTuqltxQ==
-Content-Type: multipart/mixed; boundary="===============3551767729034503736=="
+	s=k20260515; t=1798548440;
+	bh=t7UTCfMl4gfcergY31Fgs4fZN0m6E9Tdy4a6Mdn+udM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=emwue/g2Ci5+BzHetWidSaazw6OkfhswAuX0uDwJt70OwlTUInUUQuHAT0dv5FKqE
+	 PGqTH3Xw6E1w9YfUtfc49I/FWD/ySAxDtMFqdHcS1N58LkYmVymB+Ji6YikS6K4IOu
+	 oujVHTn0nXcwZxr+kNOGN+vFjyVa9rq01jw9bW+YKvqlFoUBQoAqM9zhdD/asgATPO
+	 tXZBsZMgxGUmnBwzlX5n+CoRY6q5J95HzEH6Sc925y9L4vKxYQIlmm0NEsPtJRUFqm
+	 svI+1uh+ik/N7Tlb7PyL6JJkBLwnGLEAwsQGkKbrcWByEfxhFo4IxkVLEtiYvdprFh
+	 BnIY/aeaiw4yg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 804365865C;
+	Tue, 29 Dec 2026 12:47:19 +0000 (UTC)
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Tue, 29 Dec 2026 14:47:18 +0200
+Subject: [PATCH net] ppp: look up PPPIOCBRIDGECHAN target in the channel's
+ netns
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -49,55 +83,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <a764f1e070ef7f29c805a9e31029da27e6abdb58e074477b3762d0aee31bc939@mail.kernel.org>
-In-Reply-To: <20261229120758.854973-1-utkuerol71@gmail.com>
-References: <20261229120758.854973-1-utkuerol71@gmail.com>
-Subject: Re: [PATCH bpf] bpf, arm32: Mask the shift count for register shifts
-From: bot+bpf-ci@kernel.org
-To: utkuerol71@gmail.com,bpf@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org,netdev@vger.kernel.org,linux@armlinux.org.uk,puranjay@kernel.org,illusionist.neo@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,stable@vger.kernel.org,utkuerol71@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue, 29 Dec 2026 12:45:36 +0000 (UTC)
-
---===============3551767729034503736==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-p-22-v1-1-77aac5437420@akamai.com>
+X-B4-Tracking: v=1; b=H4sIANWrM2sC/yWMQQqDMBQFryJvbaD5gaJeRVwYfba/iyiJiiDe3
+ bRdzjDMicSoTGiKE5G7Jp1DBlsWGN59eNHomBnykKcVqcxiRAxZ+cm72vXWI6dL5KTHb9MicEX
+ 3l2nzHw7rd4DrugEW8EuEbQAAAA==
+X-Change-ID: 20261228-p-22-ee8bfb393a1b
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Tom Parkin <tparkin@katalix.com>
+Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
+ Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
+ Shahak Morag <smorag@akamai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548437; l=2310;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=rKyz9MwWW4Z+1lXWIFNlbh5v6+46NjH71R18CWKVMnA=;
+ b=Le8Zr/8ZRZcfYVKM+IDXwW1t7DqEGkyPHXr6gp0JmATx4nrePQehtGgd+iGTQaLTeaDJbxNqe
+ IRAOB722gASCmfHmNqKJDaAJFRcq1hnqg54HBKa6Syfxh7YRkZLekhv
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
+Reply-To: smorag@akamai.com
 Content-Transfer-Encoding: 7bit
 
-> bpf, arm32: Mask the shift count for register shifts
+From: Shahak Morag <smorag@akamai.com>
 
-TL;DR: Commit message only: the rationale for masking at call sites
-(emit_alu_r() can't tell 32-bit from 64-bit shifts) looks inaccurate, since
-64-bit shifts use separate helpers; the review asks for the real reason or
-dropping it.
+PPPIOCBRIDGECHAN is issued on a /dev/ppp file that is already attached
+to a channel, so it never reaches the CAP_NET_ADMIN check that
+ppp_unattached_ioctl() does for the target namespace. It still looks
+up the target channel in current->nsproxy->net_ns.
 
-> bpf, arm32: Mask the shift count for register shifts
+A user with no privileges in the initial namespaces can attach a
+channel in its own user and network namespace, pass the file to a
+process in the initial namespace and bridge it to a host PPP channel
+that is not yet connected. It can then read and inject traffic on that
+session, and the owner can no longer connect the channel.
 
-[ ... ]
+Look up the target in the channel's own namespace, as
+ppp_connect_channel() does for PPPIOCCONNECT.
 
-> The mask is applied at the call sites because emit_alu_r() is also used
-> for the 64-bit ALU operations, so it cannot tell a 32-bit shift from a
-> 64-bit one.
+Found with an AI-assisted code review.
 
-Is this rationale accurate?  emit_alu_r() has a single caller,
-emit_a32_alu_r64(), and build_insn() sends the 64-bit register shifts to
-their own helpers:
+Fixes: 4cf476ced45d ("ppp: add PPPIOCBRIDGECHAN and PPPIOCUNBRIDGECHAN ioctls")
+Cc: stable@vger.kernel.org
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
+---
+Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
+reproduces without this patch and does not with it.
+A reproducer is available to the maintainers on request.
+Tested in QEMU with the reproducer (PPPoE over veth, unprivileged user
+namespace); not tested with pppd or L2TP daemons.
+---
+ drivers/net/ppp/ppp_generic.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-    case BPF_ALU64 | BPF_LSH | BPF_X:
-            emit_a32_lsh_r64(dst, src, ctx);
-            break;
-
-so the BPF_LSH/BPF_RSH/BPF_ARSH cases in emit_alu_r() are only reached for
-32-bit shifts.  The is64 argument passed to emit_alu_r() also selects the
-flag-setting add/sub form rather than the BPF operand width.
-
-Could the paragraph state the actual reason, for example that emit_alu_r()
-has no scratch register to mask src without clobbering a live BPF register,
-or could it be dropped?
-
+diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+index 040f7f216037..430f82780ec3 100644
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -765,7 +765,11 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 			if (get_user(unit, p))
+ 				break;
+ 			err = -ENXIO;
+-			pn = ppp_pernet(current->nsproxy->net_ns);
++			/* Only bridge to channels of the network namespace
++			 * this channel belongs to (and was authorised in),
++			 * not of the caller's current namespace.
++			 */
++			pn = ppp_pernet(pch->chan_net);
+ 			spin_lock_bh(&pn->all_channels_lock);
+ 			pchb = ppp_find_channel(pn, unit);
+ 			/* Hold a reference to prevent pchb being freed while
 
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-22-ee8bfb393a1b
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52520334583
---===============3551767729034503736==--
+Best regards,
+--  
+Shahak Morag <smorag@akamai.com>
+
+
