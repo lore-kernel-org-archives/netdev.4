@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506084;
-	b=Jk1ANplWFb/F8EwN2cBuP8vaAHmC0P/342svfbJansTGfybo5jMiDqxTvHTuBVncKVGn
-	 MPQJtpQaJy9xiGpRm1WTvjilYCjV7g2msEjlTT+tUTXkViNVY6Qv5J2EfLKj2or6e44se
-	 wam8QbNvvY6Q0ed91H87TKfb/YT3I4jRBHd2rfpFZVQx6Rb8W1T90gayggCa4wnhvftCR
-	 NHxqf9LXrf78cSDp4h76KGUwaIvh80xW+8tX0NTJljfXqWfphD82FgKfwE1iogpOaa0Y6
-	 W6JWejPVUDBpIhRwJ+VpueMQbElamlo7pOgtM7585+l3Q6tCQPsRzzK5jOrp1EF0vTQ==
+	t=1798506130;
+	b=SS9KV1HO4kEEBAnWfBl1ZxzRALrjHnXPTb2zZgv6wr1Q6aqetgeS7SAds7O0YVNhBTj2
+	 TK4Ywi2t85K665JwDGIALGTuYkuPkMuc1puBvO0oxdeHICio14MVqp1M5Nbbv2t6CMvWK
+	 G0bHULzrhiMPfMqtLx515MylvpFEiE65XEMiyVjGFZ77MZX7i80seeVCeDiIcwlE/cCU4
+	 bZGJFXX98D6/Q3QgyYfa/N1rjuKdHvpFUd84WHyVpteuw8Ow9Tc2HWQI1JyCkk05h0d8k
+	 ATCWzNj0NHHzprbbIMj6Zm+BZcREb31wKPmWfN93XtgpMjctTmJLhRlkJP+DekIFelg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506130;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=v4kSb6Wa/7DSPZE7Q9Gxy+510oWGnDeTJdccsnV9DqE=;
-	b=LldnIEOXiXkU6vCmN10aS3v/NmQeGoJPkKwsvOqq4X7/lZgpaC+33GxElEpakalSwUbC
-	 nglamidxO9rMo+DK/3RkIH1U/nnb3YC3+rCkdgwYelc06Udww8rfgHCAio9uChbQk0rWc
-	 KMZ81HJyqv1Ns1l9Wc1Hr5vwapFWp4SjzLV8Y5b9iF1IfON43d+kDdisVYwndOT7ufizY
-	 RBaFSctk0ezI+8j9G2I4+JMkpBBqOsq8Zo3zXrtJmHQhf553q0voIKAwonhCF9dbBRC5v
-	 VDNk+Su6rXimOQGTN+T5IWrzIuCG1hTqgRsiCi5NlMRn2U61+suD1w1leZs27FaHc0A==
+	bh=enPJIOHF32JhCtQPVQr5Y7OhlIolZc4ul57lLAi47qI=;
+	b=UBv4rP32wV9T7Q9IksRKvmT5xNtLGfW4h0lill5YviO4a/a54XJETjapQVXB4GaSFBaa
+	 WeC4i1xAhbfjwUP1DSw1Io8RhawlUE37leGFGa38gp+NrOZcWPfT/BUm7lJDv0NhIP1CG
+	 O5QRdGXBKj45CWlexkUSNPOEvLt10V5rFxuSdcPON9AxfgoKqPvLK/2VGqqlz3IYwImfi
+	 NFLLg7xSOzlOFaW/8NzawwsV0XtjmH+3iqSbjJy7DCfuMHq51+az2WtBkx7+Lq5nSC72U
+	 gAuZxdbLO2WOF6e0Ge/H7XFTo0aQ4NMMaTvvU2vZQJ5uWrQWloS6gktx7BzTNMENKBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLMT6UlQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDa+pI20;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9838606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 01:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A2F606A6AB
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 01:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLMT6UlQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23C3C1F000D9;
-	Tue, 29 Dec 2026 01:01:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDa+pI20
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B3C1F000DE;
+	Tue, 29 Dec 2026 01:02:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798506084;
-	bh=v4kSb6Wa/7DSPZE7Q9Gxy+510oWGnDeTJdccsnV9DqE=;
+	s=k20260515; t=1798506130;
+	bh=enPJIOHF32JhCtQPVQr5Y7OhlIolZc4ul57lLAi47qI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=gLMT6UlQqgQoKWhFD65vKIYVoCDVkVGzeEZ9QHL+ezMrEmEzbI+8kBjrlPhzNOmYp
-	 NkprYD3TML3QaN+4RQvL4m8/jyWUvpWWkF/EjIBwOojrZrJeS2KXOabsrzlKtphPaf
-	 lfugMNL3k36f8ojYCS4vxrE4+YD8009LGtJdAc5TsKr+GC5QdNDC6OXEl6wQ0omu7L
-	 xkAskko4jOuPhUTI8eK7Zd0V68TQHMEuNp1hCm22pckka+kQsXQ2DAJelSXmrswqDe
-	 UqS0OXPwUwbeCKwdzRXFtcju842oG7O6G5MczoamaM9yGgVcv3myCh39MlCPQxwqjH
-	 /61Ze4ebBNbzw==
-Date: Mon, 28 Dec 2026 17:01:23 -0800
+	b=PDa+pI201kJW0QVC6+qCvpuK9N1iBhZUSWNkbx4VcHeXjcTUQCvr9KMDjxfVclR9q
+	 pdVDPe5Err/7dCsSsTjpq1SUPwjezq3aV34jdJ+rkq8xXivSz6NFZFM5m3qyZvxKT0
+	 63CR6P8Yhseg/5H5vol365iwcEZaiFxsdPUZKa6iKHCAAIO1dfjnTmKY6sETRzekzk
+	 IkHh/clElat8Hkonx5/H1jX9PtBHsgZug7E/LIYhdAFFTeNyJlbOVXf2Va0Fa0tOKl
+	 07xPKuskDXqt7TUBOyfFgZm2A24VGeTv3Oz/JKJv06qexIs3yyyjj+Y9szoG35sdFA
+	 t6eVvzWFq0Dyw==
+Date: Mon, 28 Dec 2026 17:02:09 -0800
 From: Jakub Kicinski <kuba@kernel.org>
 To: Runyu Xiao <runyu.xiao@seu.edu.cn>
 Cc: Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>,
  "David S . Miller" <davem@davemloft.net>, Eric Dumazet
  <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Kery Qi
- <qikeyu2017@gmail.com>, Simon Horman <horms@kernel.org>,
+ <qikeyu2017@gmail.com>, Simon Horman <horms@kernel.org>, Scott Feldman
+ <sfeldma@gmail.com>, Ido Schimmel <idosch@mellanox.com>,
  netdev@vger.kernel.org, Jianhao Xu <jianhao.xu@seu.edu.cn>, Ziwen Wang
  <ziwenwang@seu.edu.cn>
-Subject: Re: [PATCH net 0/2] rocker: Fix OF-DPA FDB timer and port lifecycle
- issues
-Message-ID: <20261228170123.3c67ab36@kernel.org>
-In-Reply-To: <cover.1797520957.git.runyu.xiao@seu.edu.cn>
-References: <cover.1797520957.git.runyu.xiao@seu.edu.cn>
+Subject: Re: [PATCH net] rocker: Annotate concurrent accesses to FDB ageing
+ intervals
+Message-ID: <20261228170209.750ab185@kernel.org>
+In-Reply-To: <20261217152713.2521186-1-runyu.xiao@seu.edu.cn>
+References: <20261217152713.2521186-1-runyu.xiao@seu.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,16 +67,13 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 00:26:44 +0900 Runyu Xiao wrote:
-> KASAN reported a use-after-free in ofdpa_fdb_cleanup() during PCI
-> removal on a QEMU Rocker device. Patch 1 drains FDB users before freeing
-> a port. Patch 2 initializes ageing_time before arming the FDB cleanup
-> timer.
+On Fri, 18 Dec 2026 00:27:13 +0900 Runyu Xiao wrote:
+> ofdpa_fdb_cleanup() reads the switch and port ageing intervals to
+> schedule the next cleanup and check when learned entries expire.
+> Bridge configuration can update these intervals while the timer
+> callback is running.
 
-Sounds like Sashiko thinks that the fix in patch 1 is not complete as
-is. Please try to address the race it pointed out (possibly as a
-separate patch). rocker is a test harness so this is not urgent.
-And the maintainer (Jiri) is likely on a holiday break.
-So please do not repost until January 11th.
+Same story as on your 2-patch series.
+You're probably better off making these a series.
 -- 
 pw-bot: cr
