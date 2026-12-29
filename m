@@ -1,151 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.63
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798513668;
-	b=RXLUk/ynKZPPFlZxvIHePvGVyMNV1c9grwJTNVA0vGU8pSdr7SzD/5U5+cvhnaXYATKE
-	 SWP3jIEy2Bnkp5GFv70/ap92IALHT7xSRAAYCnQjfQx3fZzE3He6+NEVputKKZ42xOEB1
-	 I/9/7vzrt/xUtB332MMu1n/CScnTx+EQe58hvh0bgxLza60vAhvkS4m5JzEeVpa96Y634
-	 9z/uLlVQ18TF4ooAv9q/kDBZWbfuTPwGynUC7VJup4w4PgtIBUqhUPvxiIKau2DncfFXL
-	 rjdib8uTOIqzTZy09C/jTvZSInnFKP80NPMlt/D1ISefyv/90sYPx03P11NJSKaHj9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798513668;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ssTytFtu+wG/BWWG+Bt5CE7ugKz6xVOcJveOUYvzfAw=;
-	b=0tJgFj73AE93CUsqwjN+Kg2XPQAR+jMLMrydVqmKGKOzg4YsOJsbP+6JMRO/00EopVRW
-	 SWUk10gXxKJiUPS+MM99jQ0IEkaPgNkxJjcCsfo2nuAJMu5wTfKQizC7l+84FNck7TDAu
-	 s3K7K68w/Jxzzudv1vnSdVNFglPq+GBE1G46z+fCco3s8Ga01GI0lTTQ7crDWnK52PN45
-	 JWeD7EQgXS+POb8bSeqqSS9U0qf02B7qmePatU2kqc05KwVEDUFsfNhYBYn9Vj4qq3Qn0
-	 0SLjA/DCbjzjdtrNcxxygMDJOUrOG+XdFLoRjc7GpbrjMzouhTbFavt68X1bEiVpMpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tesla.com;
-	spf=pass smtp.mailfrom=tesla.com;
-	dkim=pass header.d=tesla.com header.i=@tesla.com header.a=rsa-sha256 header.s=selector1 header.b=DosEWohD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.63
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012063.outbound.protection.outlook.com [40.107.200.63])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798513900;
+	b=xlzRF9tt5kNEQU86WdylqBEf5s/Bq/xGoXlnSaYJ3vPZQXdDBVQaxrSWuk1qP54cyl3L
+	 VbwGGywHoEibE0mo2cTa3e6uNUfoH3y4f6VGWOPfAik5s/kRv8ULYBshVcLob338zPX5w
+	 fZ/++LeWyYnlAwhjAGb/yHeBnO5kNtPPxakbDHPRDdxLHYkLSkAdHDUnV9N8bo2d8WyUt
+	 2sPctN2Y0tgh62SDJj9pL02uKJSu/YtGDuodB/mlG6Q/ocB1/fYz7dEAac39VP2Yv69aa
+	 zh94kIE9paQFbmRx94EaKX+IGJdCG+NMbrpSZ56fntVulx0BknElaZOmYePZiXl6kOw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798513900;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=mMjjUnKQI0ps23C/9t1lGOhRHt9em8YS0sq0UfpgyCA=;
+	b=OdR5VPNjv9+BL8GI21/XX4JVqSUfwXqkwKyqkPQs6k31A/W2bi/5sNNYea63sj7Z4Jir
+	 Sm9jI0sT6pSVsmmYBRHw0up4oA7MaaJjhjRzQ9rjarGEyIQ5awckwv7KYyHx1NgiNWusC
+	 w0GRn+YOzc6Dv78LOO7NGSgHD0pGn616MSIm9dWADAWKG7zSK+KI4avzFlV7nV1R2WkzZ
+	 7hmQCsIM1THEzFkMG9wrEYVZfwqg5QvV4LVMHFJCRS7kvfF5bK/2z26K3RI5KuIsO034N
+	 UsGdXChflyQk2TVvDOSSYEEDbgtITP0O0JSTwQ9je6MpLszyUHrmsTyxBiy6bUzWc/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqZ2qOXX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14347606A682
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 03:07:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14347606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tesla.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tesla.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1CE606A31F;
+	Tue, 29 Dec 2026 03:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tesla.com header.i=@tesla.com header.a=rsa-sha256 header.s=selector1 header.b=DosEWohD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=S12xZzn4Ai4lpASNXlRyXe+kice3EZmjeFuxcNjgaIUkoE4pCB8wPSg/p3k/FcT6VUpUmQqjMR5cyU3YVcIBl3O4h3liIkHyP38Zko8Owsp1POwn8M6hGItjq/61N8C2WOZHg1qEKMbV8FxbeNprp+sYL4pX7IsPU0WGh205/av5IzYgmOEhjPhh4jjCo//6XwH9c0bFEPQUtmq+KWbbSV4GbNAjS3fHOiuZJnlYpb/6o7B9K5hns3W9TVbk78hcKiVw1AAZExCIk/980bnKuwEIJ4La4c6a6921Ee9gcLNfsvX4J1rp+hxpy7ZV4NfR43cd9kHZVTz690oTke6CNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ssTytFtu+wG/BWWG+Bt5CE7ugKz6xVOcJveOUYvzfAw=;
- b=XUj5f1xzAnhp3mqHdeVy3oxKtCf6BB1IG6PHAFlF4/aG1sfhRYP1fBEcW38nSZMO3G52l4AINhYa21DXumLYjUBYxz/LEOPdHTpM7cTSCIhgp/uNs41amRrUsk+WHQxFTk457LISDduvm0A7yDj8qr759mm5YFVtKFkYLKOL66Pr/aZovpfk+suS6I7zZqNeGJeWi20/Rb3fJh8EEbO6vxMT6vKyX7nEWf8Ia+mCnE/NZUOYicTEF+RcjLOlEpSztR1/CNsMaotSN2o+8aiaAVCuU1wrRh42IK/9bG2FiNx14GGF8k0gSF1kof+aej0+AyatcWUHdtE1sIQAaHOcVg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=tesla.com; dmarc=pass action=none header.from=tesla.com;
- dkim=pass header.d=tesla.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tesla.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ssTytFtu+wG/BWWG+Bt5CE7ugKz6xVOcJveOUYvzfAw=;
- b=DosEWohD3XIM82o+ejB+Vlqmms7L3GRBvH+2Ai3olxJjHcm1p5HtrbM4oZR5LoMOxGPzKHsusteA+H2SGZGQEAblCKI4mFPw56t2rPhynCI9RTiZLbXxvXYDh7Xzb64yT0q3o+s65A+g+l+6tMKVwMHkVxwoRjRRZeIXc/CLTf0=
-Received: from SJ5PPF0B811DB11.namprd16.prod.outlook.com
- (2603:10b6:a0f:fc02::ac7) by SJ0PR16MB4721.namprd16.prod.outlook.com
- (2603:10b6:a03:429::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 03:07:44 +0000
-Received: from SJ5PPF0B811DB11.namprd16.prod.outlook.com
- ([fe80::63c2:7bf1:b4dd:fd4f]) by SJ5PPF0B811DB11.namprd16.prod.outlook.com
- ([fe80::63c2:7bf1:b4dd:fd4f%2]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 03:07:44 +0000
-From: Charlie Jenkins <charjenkins@tesla.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-CC: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin
-	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Sasha Levin <sashal@kernel.org>, Johan Alvarado <contact@c127.dev>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>, Christian Marangi
-	<ansuelsmth@gmail.com>, "Nazle Asmade, Muhammad Nazim Amirul"
-	<muhammad.nazim.amirul.nazle.asmade@altera.com>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-stm32@st-md-mailman.stormreply.com"
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH] net: stmmac: skip end-of-burst TX IC while the TX timer
- is pending
-Thread-Topic: [PATCH] net: stmmac: skip end-of-burst TX IC while the TX timer
- is pending
-Thread-Index: AQHdkpi967ALgVfgFkWefe9s4a6dlbdqcnMAgAjr44A=
-Date: Tue, 29 Dec 2026 03:07:44 +0000
-Message-ID: <azMj_XBWnBpxETun@LUSHFWLN903JX.teslamotors.com>
-References: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
- <4667e6e5-410f-42d3-bd69-99060647f0ee@bootlin.com>
-In-Reply-To: <4667e6e5-410f-42d3-bd69-99060647f0ee@bootlin.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=tesla.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SJ5PPF0B811DB11:EE_|SJ0PR16MB4721:EE_
-x-ms-office365-filtering-correlation-id: 0f876808-c3d1-4a97-2fa2-08df6558e8a3
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|261223233116899003|366016|23010399003|376014|7416014|1800799024|11063799006|56012099006|4143699003|261009223027099003|6133799003|4133799003|38070700021|22082099003|18002099003|261026130827099003|261022115727099003|261026121527099003|261021135927099003|261028144727099003|261022105027099003|261021130227099003|261022113327099003|261021121427099003|261021123027099003|261022075727099003|261026135527099003|261021133027099003|261026140227099003|261102123227099003|10067099003;
-x-microsoft-antispam-message-info:
- LL6B1nj3aL3jlRhHzfSs+E9NWa6g27QDSEKH8rxV6Paroq5DdT+1uZ0xgqrJL5pqM75DjMME/KMkOIDizEAYk/xOBR49Hbay35MIEAFTeEViGUzEPD2xlbvJiqrR2vk13SshOJlnzZM1kMUOZOoIQe8n40z6hAwczS44IMhFz8NuFXbuZSpa7ihI++3ik4rzmiPRUsYxucTGqV97639lCz4rpFvdMYZ6C8R2ONwPi8XHi1+1Q7JGraQTfTd2vX3Afbv1yIYe2tUL4RcziEJWh0c1wIkZYAW+QBLLBSceU3ZW0IM9WsGNiD8+/RQqP/D3D3tMwnIcmEtZtKfCVXYuSIZWBbcvtaHlCX+a4zm7hJAd+HWdA0B956JszB0MFtHGxlXy0f1AnGmL49cP1gXy5f4fAs/WcO4vjRBS3VHivWIOCY7XymxtwTQixj5k9brTB3sQvpAji/Sxdx2XbXJugChs0Sbs4tQrIBCNK6iNhFmUbvEh1dOh35qXMllUwfuc6JViTuxMaCuU2eTdVGSp7TFXr4v5FN2pjiXGU/VgttCKApoWmKCcbYYWrLhqLS5q4zU1sPTmk0TddDhviJGb7FAlgl7XQSDswKDM5ovTQy+a82h3PUXHLD/L45WJkK0ZakR7mqwxDq/VEaDcZK7BMehMfk/CBeZ8/A5E3fXs+Ns=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ5PPF0B811DB11.namprd16.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(23010399003)(376014)(7416014)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(6133799003)(4133799003)(38070700021)(22082099003)(18002099003)(261026130827099003)(261022115727099003)(261026121527099003)(261021135927099003)(261028144727099003)(261022105027099003)(261021130227099003)(261022113327099003)(261021121427099003)(261021123027099003)(261022075727099003)(261026135527099003)(261021133027099003)(261026140227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?EX5vbib5EvCqrhfjvlhog4sRm/tUacxJfjti6A1ifxSGbNfNBDKvsgSWA1?=
- =?iso-8859-1?Q?oNccB44WSx4VstsmRbBUx+/aa8Te73v+/ItNNK3ciR1n4SwvAFcePBeYFW?=
- =?iso-8859-1?Q?/s3fj+5MjaFtyO04WWPRQnPN5zHsE2ISJhv9u5jbcR5XGuWzuE9EmzqfxX?=
- =?iso-8859-1?Q?ynXq+K5toLGrHm8FqYjNm93hd77l38K8FNREj1xBvR1DW591ddrORFXW1F?=
- =?iso-8859-1?Q?QXOp9UEmKckTFbJzl3jDTeZeElsLZtp0NzXnBu78rIUplhylltq90Q3nvj?=
- =?iso-8859-1?Q?aPUB0nCZS+g40AfERJK7dZPdF0rA+3RnZk9Nu+8LPcuOaT3KRWHMEhlD0T?=
- =?iso-8859-1?Q?uAv0P+4+lVjzGL+j9KUhvK62WyDgXPf9cMmqn7s+VOYBIjLoKoG/Z9Upzj?=
- =?iso-8859-1?Q?oFq4NtlqftXi9ncJrKRUU1v+ZJ2bQVbfdvH/x1bMWA48+kWB0uRjpev3eN?=
- =?iso-8859-1?Q?b3rcl2TxFii3c7tgBI6uopK5QKLRjs9M0Vy8HdPJbs+Z83pdDa5uHETvKS?=
- =?iso-8859-1?Q?5xM7MsMRZYJ//qK7XOZWwReY62N8L5c4BrnNwpOAnprzQSedK987IbD4jq?=
- =?iso-8859-1?Q?Mc6KS7FEXx5mh3BskSarV/kdEoGtQGdIQpIypz6Q/6/l7gL3nVnbjv+k87?=
- =?iso-8859-1?Q?e+Bx7yWitCO762Oxm6LRSAnsVcMPwE5Dd5Wnm0zfRk+13U2PN/imICSWYd?=
- =?iso-8859-1?Q?gsb8Ze8nNB9WlDyw9oC0eHw+N7cglo5Vvtd0GKQmGOMAwbtKQB/FroWcgu?=
- =?iso-8859-1?Q?J7kEP3x/AuuIwp8Y/knj4n5ojIlEOV0LKUo6yWqJkPkKbbUWdJOcpYQRKB?=
- =?iso-8859-1?Q?BUD28WQ0qL/7hbaQIIg6dppC4X+MjPXrM1fyVTvAVAiR1EVxwnAD9GRn80?=
- =?iso-8859-1?Q?c/DTsKAIqwYY+S+KsrMAi692r79/6OW5eXIsWGAQzHAspoauM/Z79D01nX?=
- =?iso-8859-1?Q?v9s+3ZLu48KS0AmigmiqAQOoFHp/JaM0FWfyUtwgZk/8Uad0dx+qfraqp0?=
- =?iso-8859-1?Q?dESeIcPO0TYhMwMO3qQiSNINzlviwFw2yUBLsndTWBBcMAzfl4iObwuZ34?=
- =?iso-8859-1?Q?mi2cvmBTNWlfjClG2kfhqyY/V8yyCV1IqE0dz3vvFd7xBA6F2xfKWRUgGN?=
- =?iso-8859-1?Q?/hRJwThNdRC6MhWkwvfgPYoa+6mFMRPaFOUg9ExZsGlQoF4VSCKY90jN4y?=
- =?iso-8859-1?Q?3PBeIKK8c9h1IEHalGab+48/FmiEzh9wby1XbLtmN1tg4E8DiDoF2f8HAE?=
- =?iso-8859-1?Q?LjD67QLw5ylMrxTDcnqx8zANTXtn4oXY15nKwl10In2moTybJ2vLM/E/lp?=
- =?iso-8859-1?Q?QNwuS2sl0jyOZr/+bTJvdmf6O2ksV0XzWDKj92cV/3s5IdCeHIIt7oaET5?=
- =?iso-8859-1?Q?I//g9fd3YNQSvknnMIOIaDQrIWqt+yfoJbBvWRUXAX0b29FeyNHxOMqNu6?=
- =?iso-8859-1?Q?iUH1Ds9+U4WX852lgakOxYx/z0Och/PWBu6AsvoSJGGdBvLdA7wx8P9zD/?=
- =?iso-8859-1?Q?QKGfqnJXy/QY1lExOAdLJOf+/KfzTLp9p0t7fEXBKkpYgL/1eNKozi1GcZ?=
- =?iso-8859-1?Q?h87MBpov8+byhoCS5SdEch/Rj7w5gjl1xfOXELnH++3Gwfadk0gD7pgHJz?=
- =?iso-8859-1?Q?bJibnqajho0+pvXBaxTFWeasb7uNzhZo+DjAwIn/UBMnt1IFl9DKp//vTa?=
- =?iso-8859-1?Q?C0YLDAxNF2rjJS6uA9Ed56FjvA4xKKRfohJSvoMcaoEJ2JwAi9UIj+pLlr?=
- =?iso-8859-1?Q?Pot0X+ptNw4JVeH09zSxbR/19CbcjCDw625SkCngXdbZKF?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-ID: <E7A70F70FECAB944A16772B5A86D9F7D@namprd16.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqZ2qOXX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37C5B1F000D9;
+	Tue, 29 Dec 2026 03:11:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798513899;
+	bh=mMjjUnKQI0ps23C/9t1lGOhRHt9em8YS0sq0UfpgyCA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VqZ2qOXXU0u5HOSjbK6wiD6LKfRsobIZQqCkN5ncrYjdrBNh9SiSlhsOBBBpooLTL
+	 kbBYIGO7xur7HwwaJGOD0yGmEFBdrK015JBPU2KQnZHIeRhuhdf5ipD/vXEMI4VpVd
+	 afpnpzeZGziQlpl1Adu3rKHGHct/F5B2iKHb65MDeq0JOjYUTsavXdWSzFjvvct5A0
+	 VxauBF7umsXIyEwGdMHVAFOfykfbesj5mSsMNjILqnsPxNavd3WB/EwLt13XEYTv51
+	 Z+qLSwAS0JFXeILe2jQv4zQqEmed1dVkfabEvhCmGDpQe2et4IZzeZsbhIvClm32xN
+	 BUILuOzMCbCpQ==
+Subject: Re: [PATCH net] net: airoha: ppe: track PPE flow slot ownership
+From: netdev-bot+sashiko@kernel.org
+To: yyh94306@gmail.com
+Cc: lorenzo@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Tue, 29 Dec 2026 03:11:38 +0000
+Message-ID: <179851389875.2435140.12674135006298494347@kernel.org>
+In-Reply-To: <20261225025725.103374-1-yyh94306@gmail.com>
+References: <20261225025725.103374-1-yyh94306@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -155,183 +63,496 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: tesla.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PPF0B811DB11.namprd16.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0f876808-c3d1-4a97-2fa2-08df6558e8a3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 03:07:44.3942
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 9026c5f4-86d0-4b9f-bd39-b7d4d0fb4674
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 2mQRS+66EFzWSNqWZ1M6zCXUWJqmsyh8UE8QWybZOxvTLGT+av0zVktZCJPqawjU/e6SCo7Pz/FuxlD3Z1xG9Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR16MB4721
 
-On Wed, Dec 23, 2026 at 11:53:20AM +0100, Maxime Chevallier wrote:
-> Hi Charlie,
->
-> On 12/23/26 05:47, Charlie Jenkins via B4 Relay wrote:
-> > From: Charlie Jenkins <charjenkins@tesla.com>
-> >
-> > Commit d21a374995df ("net: stmmac: raise TX completion interrupt at the=
- end
-> > of an xmit burst") sets the IC bit on the last frame of every xmit burs=
-t.
-> > Traffic that is sent one frame per xmit then gets an IC on every frame =
-and
-> > tx-frames coalescing no longer has any effect. Without coalescing, thes=
-e
-> > extra interrupts can start starving other processes.
-> >
-> > If the TX coalescing timer is already pending, a TX clean is guaranteed
-> > within tx-usecs, so the end-of-burst IC is not needed. Only set it when=
- the
-> > timer is idle. A frame sent after an idle period will complete immediat=
-ely.
-> >
-> > Fixes: d21a374995df ("net: stmmac: raise TX completion interrupt at the=
- end of an xmit burst")
-> > Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
-> > ---
-> > On my hardware with a udp/tcp mixed workload:
-> >
-> >                                pkts/irq   pkts/ic
-> >   Before d21a374995df           24.20      24.41
-> >   After d21a374995df            2.22       2.11
-> >   After this series             8.23       6.18
-> >
-> > Before commit d21a374995df ("net: stmmac: skip end-of-burst TX IC while=
- the
-> > TX timer is pending"), the IC rate was close to the default tx-frames
-> > setting of 25. After it, every burst raises its own interrupt, one for
-> > every ~2 packets here, and one per packet for traffic that is never
-> > batched.
-> >
-> > This series is a middle ground. Packets sent while the TX coalescing ti=
-mer
-> > is already pending are coalesced, while a packet sent after an idle per=
-iod
-> > still raises an interrupt and completes promptly.
->
-> There's still the possibility that this regresses the BBR use-case that
-> d21a374995df fixed though ?
->
-> If we want to even things out even further, I think we could lower the de=
-fault
-> value for the tx coalescing to something like 1ms now.
->
-> The value of 5ms that was problematic for Johan came from another perform=
-ance
-> regression on ipq806x, reported by Christian [1]. However, this problem h=
-as
-> been solved since then by Nazim [2], I tested on ipq806x and indeed the p=
-erf
-> regression is gone on ipq806x even with a 1ms coalescing timer.
->
-> I haven't tested BBR with this series though, but it'd make sense to lowe=
-r
-> the default timer to 1ms alongside this change.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-Yes the 1ms default seems reasonable alongside this patch. I don't appear t=
-o
-get the BBR slowdown on my hardware (Tesla FSD SoC) so if you can test it t=
-hat
-would be great.
+Critical: 0 · High: 0 · Medium: 5 (1) · Low: 1 (2)
 
->
-> [1]: https://lore.kernel.org/netdev/20231018123550.27110-1-ansuelsmth@gma=
-il.com/
-> [2]: https://lore.kernel.org/netdev/20260529064659.32287-1-muhammad.nazim
->
->
-> Side note, you're missing the tree name in the patch, please follow this =
-:
->
-> https://docs.kernel.org/process/maintainer-netdev.html
->
-> net-next is closed for now, it'll re-open in 2 weeks, please re-send at t=
-hat moment.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Oops, I will resend in two weeks with the tree name in the patch, thank you=
-!
+- [Medium] The stale-subflow retirement that this patch extends in
+  airoha_ppe_foe_insert_entry() is dead code.
+- [Medium] Unreported L4 counter deltas are discarded on every path that
+  rebinds, moves or displaces an entry.
+- [Medium] airoha_ppe_foe_remove_flow() still discards the return value
+  of airoha_ppe_foe_commit_entry() when it writes INVALID, although the…
+- [Medium] airoha_ppe_foe_insert_entry() can select an L4 target of a
+  different packet type, and the new migration path then invalidates…
+- [Medium] net: airoha: order-7 devm_kcalloc() for foe_owner in
+  airoha_ppe_init()
+- [Low] The patch changes user-visible L2 flow accounting without stating
+  it.
 
-- Charlie
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  airoha_ppe_foe_entry_get_stats() builds each 64-bit counter from a…
+- [Low] This problem wasn't introduced by this patch, but
+  airoha_ppe_entry_idle_time() reads e->data.ib1 after…
+- [Low] This problem wasn't introduced by this patch, but
+  airoha_ppe_foe_get_entry() returns a pointer into the shared PPE table…
 
->
-> Thanks,
->
-> Maxime
->
-> > ---
-> >  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 20 +++++++++++++++=
------
-> >  1 file changed, 15 insertions(+), 5 deletions(-)
-> >
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index 296ada1990f90..2b6c91dae3b71 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > @@ -3372,18 +3372,24 @@ static int stmmac_init_dma_engine(struct stmmac=
-_priv *priv)
-> >     return ret;
-> >  }
-> >
-> > +static struct napi_struct *stmmac_tx_napi(struct stmmac_priv *priv,
-> > +                                     struct stmmac_tx_queue *tx_q)
-> > +{
-> > +   struct stmmac_channel *ch =3D &priv->channel[tx_q->queue_index];
-> > +
-> > +   return tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
-> > +}
-> > +
-> >  static void stmmac_tx_timer_arm(struct stmmac_priv *priv, u32 queue)
-> >  {
-> >     struct stmmac_tx_queue *tx_q =3D &priv->dma_conf.tx_queue[queue];
-> >     u32 tx_coal_timer =3D priv->tx_coal_timer[queue];
-> > -   struct stmmac_channel *ch;
-> >     struct napi_struct *napi;
-> >
-> >     if (!tx_coal_timer)
-> >             return;
-> >
-> > -   ch =3D &priv->channel[queue];
-> > -   napi =3D tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
-> > +   napi =3D stmmac_tx_napi(priv, tx_q);
-> >
-> >     /* Arm timer only if napi is not already scheduled.
-> >      * Try to cancel any timer if napi is scheduled, timer will be arme=
-d
-> > @@ -4707,7 +4713,9 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff=
- *skb, struct net_device *dev)
-> >             set_ic =3D true;
-> >     else if (!tx_coal)
-> >             set_ic =3D false;
-> > -   else if (!netdev_xmit_more())
-> > +   else if (!netdev_xmit_more() &&
-> > +            (!hrtimer_active(&tx_q->txtimer) ||
-> > +             napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
-> >             set_ic =3D true;
-> >     else if (tx_packets > tx_coal)
-> >             set_ic =3D true;
-> > @@ -5014,7 +5022,9 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *sk=
-b, struct net_device *dev)
-> >             set_ic =3D true;
-> >     else if (!tx_coal)
-> >             set_ic =3D false;
-> > -   else if (!netdev_xmit_more())
-> > +   else if (!netdev_xmit_more() &&
-> > +            (!hrtimer_active(&tx_q->txtimer) ||
-> > +             napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
-> >             set_ic =3D true;
-> >     else if (tx_packets > tx_coal)
-> >             set_ic =3D true;
-> >
-> > ---
-> > base-commit: 8092f60a2062c617212ef365fc78259a89286a02
-> > change-id: 20261221-stmmac_burst-de28b76f9d71
-> >
-> > Best regards,
-> > --
-> > Charlie Jenkins <charjenkins@tesla.com>
->
+--
+
+net: airoha: ppe: track PPE flow slot ownership
+
+This commit adds a ppe->foe_owner[] array that records which software flow
+entry owns each hardware PPE slot, and checks it under ppe_lock before
+invalidating, updating or reading a slot. It also moves L4 counter collection
+under ppe_lock, invalidates the old slot when an L4 entry moves to a new hash,
+and checks eth->npu before modifying the hardware entry.
+
+> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
+> index e1f7a90ec5607..ee1550a2342e8 100644
+> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
+> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+
+[ ... ]
+
+> @@ -804,6 +813,61 @@ static int airoha_ppe_foe_commit_entry(struct airoha_ppe *ppe,
+>  	return err;
+>  }
+>  
+> +static int airoha_ppe_foe_invalidate_old_slot(struct airoha_ppe *ppe,
+> +					      struct airoha_flow_table_entry *e,
+> +					      u32 new_hash)
+> +{
+
+[ ... ]
+
+> +	ppe->foe_owner[e->hash] = NULL;
+> +	e->hash = 0xffff;
+> +
+> +	return 0;
+> +}
+> +
+> +static void airoha_ppe_foe_set_owner(struct airoha_ppe *ppe,
+> +				     struct airoha_flow_table_entry *e,
+> +				     u32 hash, bool stats_reset)
+> +{
+> +	struct airoha_flow_table_entry *prev;
+> +
+> +	lockdep_assert_held(&ppe_lock);
+> +
+> +	prev = ppe->foe_owner[hash];
+> +	if (prev && prev != e)
+> +		prev->hash = 0xffff;
+> +
+> +	ppe->foe_owner[hash] = e;
+> +	e->hash = hash;
+> +	memset(&e->stats, 0, sizeof(e->stats));
+> +	if (e->type == FLOW_TYPE_L4 && !stats_reset)
+> +		airoha_ppe_foe_entry_get_stats(ppe, hash, &e->stats);
+> +}
+
+[Severity: Medium]
+Can this lose L4 counter deltas that have not been reported yet?
+
+In airoha_ppe.c, only airoha_ppe_foe_flow_entry_update() collects the
+difference between the current counters and e->stats. If an L4 flow ages out
+of BIND before the next FLOW_CLS_STATS and the same tuple is then bound again
+in the same slot, the sequence looks like this:
+
+airoha_ppe_foe_insert_entry()
+  airoha_ppe_foe_invalidate_old_slot()
+    returns 0 early, e->hash == new_hash
+  airoha_ppe_foe_commit_entry()
+    airoha_ppe_foe_flow_stats_update()
+      resets npu->stats[index] and ppe->foe_stats[index]
+  airoha_ppe_foe_set_owner()
+    clears e->stats
+
+The packets and bytes counted since the last poll appear to be dropped here.
+
+The other rebind paths look similar:
+
+- When the entry moves to a new hash, airoha_ppe_foe_invalidate_old_slot()
+  releases a slot that may still be in BIND and counting, without reading its
+  counters.
+
+- A displaced L4 prev gets hash = 0xffff, so airoha_ppe_foe_flow_entry_update()
+  later takes the early exit and never reports the remainder.
+
+- In airoha_ppe_foe_flow_entry_update(), the exits for an SRAM read timeout
+  (hwe_p is NULL) and for a tuple mismatch skip collection too. The previous
+  code still read the counters after an SRAM read timeout.
+
+Could the outstanding delta be saved in the software entry before the slot is
+reset or released?
+
+> +
+>  static void airoha_ppe_foe_remove_flow(struct airoha_ppe *ppe,
+>  				       struct airoha_flow_table_entry *e)
+>  {
+> @@ -811,10 +875,15 @@ static void airoha_ppe_foe_remove_flow(struct airoha_ppe *ppe,
+>  
+>  	hlist_del_init(&e->list);
+>  	if (e->hash != 0xffff) {
+> -		e->data.ib1 &= ~AIROHA_FOE_IB1_BIND_STATE;
+> -		e->data.ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
+> -					  AIROHA_FOE_STATE_INVALID);
+> -		airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash, false);
+> +		if (ppe->foe_owner[e->hash] == e) {
+> +			e->data.ib1 &= ~AIROHA_FOE_IB1_BIND_STATE;
+> +			e->data.ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
+> +						  AIROHA_FOE_STATE_INVALID);
+> +			airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash,
+> +						    false, NULL);
+> +			/* Always detach owner before the caller frees e. */
+> +			ppe->foe_owner[e->hash] = NULL;
+> +		}
+
+[Severity: Medium]
+What happens in airoha_ppe_foe_remove_flow() if the write of the INVALID state
+times out?
+
+The commit message lists "its callers ignore commit errors" as something being
+addressed, but the return value is still discarded here. For SRAM slots,
+airoha_ppe_foe_commit_sram_entry() returns -ETIMEDOUT when no ACK arrives:
+
+airoha_ppe_flow_offload_destroy()
+  airoha_ppe_foe_flow_remove_entry()
+    airoha_ppe_foe_remove_flow()
+      airoha_ppe_foe_commit_entry()
+        airoha_ppe_foe_commit_sram_entry()
+
+foe_owner[] is then cleared and the entry is freed. If the write did not take
+effect, would the slot stay in BIND with no software owner, so that hardware
+keeps forwarding the flow after teardown?
+
+airoha_ppe_foe_insert_entry() skips slots in BIND, so the driver would not
+reclaim it while traffic keeps it alive. airoha_ppe_foe_invalidate_old_slot()
+keeps ownership on the same failure, so the two paths are inconsistent.
+
+There also seems to be a related path after a BIND commit times out. If
+airoha_ppe_foe_flow_entry_update() reads the slot before the write lands, it
+sees a non-BIND state and drops ownership without writing INVALID:
+
+	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe.ib1) !=
+	    AIROHA_FOE_STATE_BIND) {
+		ppe->foe_owner[e->hash] = NULL;
+		e->hash = 0xffff;
+		goto unlock;
+	}
+
+If the BIND write then completes late, as the commit message says it may, does
+anything still invalidate that slot at teardown?
+
+Whether hardware behaves this way after a missed ACK is not something the
+source documents.
+
+>  		e->hash = 0xffff;
+>  	}
+>  	if (e->type == FLOW_TYPE_L2_SUBFLOW) {
+
+[ ... ]
+
+> @@ -923,8 +998,21 @@ static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
+>  	index = airoha_ppe_foe_get_entry_hash(ppe, hwe);
+>  	hlist_for_each_entry_safe(e, n, &ppe->foe_flow[index], list) {
+>  		if (e->type == FLOW_TYPE_L2_SUBFLOW) {
+> -			state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
+> +			struct airoha_foe_entry *sub_hwe;
+> +
+> +			if (e->hash == 0xffff ||
+> +			    ppe->foe_owner[e->hash] != e) {
+> +				airoha_ppe_foe_remove_flow(ppe, e);
+> +				continue;
+> +			}
+
+[Severity: Medium]
+Is this FLOW_TYPE_L2_SUBFLOW branch in airoha_ppe_foe_insert_entry() ever
+reached?
+
+The loop walks ppe->foe_flow[index], but the only insertion into foe_flow[] in
+airoha_ppe.c is in airoha_ppe_foe_flow_commit_entry(), for L4 entries:
+
+	e->type = FLOW_TYPE_L4;
+	e->hash = 0xffff;
+
+	spin_lock_bh(&ppe_lock);
+	hlist_add_head(&e->list, &ppe->foe_flow[hash]);
+
+Subflows are linked only on the parent list, in
+airoha_ppe_foe_commit_subflow_entry():
+
+	hlist_add_head(&f->l2_subflow_node, &e->l2_flows);
+
+The commit message describes this retirement as functional:
+
+"In airoha_ppe_foe_insert_entry(), check slot ownership and the subflow's own
+hardware slot state before retiring a stale subflow"
+
+When a subflow's slot ages out of BIND and is bound again,
+airoha_ppe_foe_set_owner() only sets prev->hash = 0xffff on the displaced
+subflow. It is neither unlinked from l2_flows nor freed.
+
+Do these airoha_flow_table_entry objects then accumulate on the L2 parent, one
+per age-out and rebind cycle, until the parent gets a FLOW_CLS_STATS request
+or is destroyed? For tc flower, stats are fetched only on filter dumps, so
+that can be a long time.
+
+Could airoha_ppe_foe_set_owner() unlink and free a displaced subflow, since it
+is known there under ppe_lock?
+
+> +			sub_hwe = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
+> +			if (!sub_hwe)
+> +				continue;
+
+[ ... ]
+
+> @@ -934,13 +1022,19 @@ static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
+>  		if (!airoha_ppe_foe_compare_entry(e, hwe))
+>  			continue;
+>  
+> -		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
+> -		commit_done = true;
+> -		e->hash = hash;
+> +		target = e;
+
+[Severity: Medium]
+Can target end up being an entry of a different packet type than hwe?
+
+airoha_ppe_foe_compare_entry() in airoha_ppe.c checks the UDP bit but not
+AIROHA_FOE_IB1_BIND_PACKET_TYPE, and the compare length comes only from the
+software entry. For an IPv4 entry it covers just the 12 bytes of orig_tuple,
+which overlay src_ip[0..2] of an IPv6 hardware entry.
+
+IPv4 and IPv6 rules also share the same foe_flow[] buckets, because
+airoha_ppe_foe_get_entry_hash() does not mix in the packet type.
+
+If an IPv6 packet has its first three source address words equal to the source,
+destination and ports of an offloaded IPv4 flow, and it hashes to the same
+bucket, the IPv4 entry would match. The new code then does:
+
+airoha_ppe_foe_insert_entry()
+  airoha_ppe_foe_invalidate_old_slot()
+    writes INVALID to the active slot of the IPv4 flow
+  airoha_ppe_foe_commit_entry()
+    writes the IPv4 entry into the IPv6 slot
+
+This needs a deliberately constructed address rather than a chance collision,
+and it has not been confirmed end to end that hardware learns such an entry.
+
+The missing type check is older than this patch, but previously a false match
+left the original slot in BIND. Should airoha_ppe_foe_compare_entry() compare
+the packet type as well, now that a match can invalidate a live binding?
+
+>  	}
+>  
+> -	if (commit_done)
+> +	if (target) {
+> +		bool stats_reset;
+> +
+> +		if (!airoha_ppe_foe_invalidate_old_slot(ppe, target, hash) &&
+> +		    airoha_ppe_foe_commit_entry(ppe, &target->data, hash,
+> +						rx_wlan, &stats_reset) != -ENODEV)
+> +			airoha_ppe_foe_set_owner(ppe, target, hash,
+> +						 stats_reset);
+>  		goto unlock;
+> +	}
+
+[Severity: Low]
+This is a pre-existing issue, but can a rebind here race with a debugfs reader
+and produce a mixed record?
+
+airoha_ppe_foe_get_entry() in airoha_ppe.c returns a pointer into the shared
+PPE table after dropping ppe_lock:
+
+	spin_lock_bh(&ppe_lock);
+	hwe = airoha_ppe_foe_get_entry_locked(ppe, hash);
+	spin_unlock_bh(&ppe_lock);
+
+	return hwe;
+
+airoha_ppe_debugfs_foe_show() in airoha_ppe_debugfs.c then dereferences hwe
+repeatedly without the lock, and samples the counters separately through
+airoha_ppe_foe_entry_get_stats().
+
+If the slot is rebound from RX softirq in between, one output line can combine
+the tuple of one flow with the state or counters of another. The table is
+device-managed memory, so this only affects the diagnostic output.
+
+Would copying the entry and its counters under ppe_lock be an option?
+
+>  
+>  	airoha_ppe_foe_set_bridge_addrs(&br, eth_hdr(skb));
+>  	e = rhashtable_lookup_fast(&ppe->l2_flows, &br,
+
+[ ... ]
+
+> @@ -1062,12 +1165,30 @@ static void airoha_ppe_foe_flow_entry_update(struct airoha_ppe *ppe,
+
+[ ... ]
+
+> +	airoha_ppe_foe_entry_get_stats(ppe, e->hash, &stats);
+> +	f->stats.pkts += (stats.packets - e->stats.packets);
+> +	f->stats.bytes += (stats.bytes - e->stats.bytes);
+> +	e->stats = stats;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can the 64-bit values returned
+by airoha_ppe_foe_entry_get_stats() be torn when the low word wraps?
+
+That function in airoha_ppe.c takes the high word from DMA memory and the low
+word from NPU MMIO, with no check that the high word stayed the same:
+
+	u64 packets = ppe->foe_stats[index].packets;
+	u64 bytes = ppe->foe_stats[index].bytes;
+	...
+	memcpy_fromio(&npu_stats, &npu->stats[index],
+		      sizeof(*npu->stats));
+	stats->packets = packets << 32 | npu_stats.packets;
+	stats->bytes = bytes << 32 | npu_stats.bytes;
+
+If the 32-bit low word rolls over between the two reads, the result is about
+2^32 too small. The unsigned subtraction in airoha_ppe_foe_flow_entry_update()
+would then underflow and report a very large delta for that poll, with the
+following poll compensating.
+
+The new baseline snapshot in airoha_ppe_foe_set_owner() uses the same read.
+
+Could the high word be re-read after the low word, retrying if it changed?
+
+> +
+> +	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe.ib1) !=
+> +	    AIROHA_FOE_STATE_BIND) {
+> +		ppe->foe_owner[e->hash] = NULL;
+>  		e->hash = 0xffff;
+>  		goto unlock;
+>  	}
+> @@ -1078,9 +1199,10 @@ static void airoha_ppe_foe_flow_entry_update(struct airoha_ppe *ppe,
+>  }
+>  
+>  static int airoha_ppe_entry_idle_time(struct airoha_ppe *ppe,
+> -				      struct airoha_flow_table_entry *e)
+> +				      struct airoha_flow_table_entry *e,
+> +				      struct flow_cls_offload *f)
+>  {
+> -	airoha_ppe_foe_flow_entry_update(ppe, e);
+> +	airoha_ppe_foe_flow_entry_update(ppe, e, f);
+>  
+>  	return airoha_ppe_get_entry_idle_time(ppe, e->data.ib1);
+
+[Severity: Low]
+This is a pre-existing issue, but should e->data.ib1 be read under ppe_lock in
+airoha_ppe_entry_idle_time()?
+
+airoha_ppe_foe_flow_entry_update() has already released the lock at this
+point. RX softirq can concurrently rebind the same L4 entry through
+airoha_ppe_foe_insert_entry()->airoha_ppe_foe_commit_entry() in airoha_ppe.c,
+which updates the timestamp in two steps:
+
+	e->ib1 &= ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
+	e->ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
+
+A reader that sees the cleared timestamp would compute a wrong idle time,
+giving one wrong f->stats.lastused value until the next poll.
+
+Could the idle time be computed inside the existing critical section?
+
+>  }
+> @@ -1289,17 +1411,9 @@ static void airoha_ppe_flow_update_stats(struct airoha_eth *eth,
+>  					 struct flow_cls_offload *f,
+>  					 struct airoha_flow_table_entry *e)
+>  {
+> -	u32 idle = airoha_ppe_entry_idle_time(eth->ppe, e);
+> +	u32 idle = airoha_ppe_entry_idle_time(eth->ppe, e, f);
+>  
+>  	f->stats.lastused = jiffies - idle * HZ;
+> -	if (e->hash != 0xffff) {
+> -		struct airoha_foe_stats64 stats = {};
+> -
+> -		airoha_ppe_foe_entry_get_stats(eth->ppe, e->hash, &stats);
+> -		f->stats.pkts += (stats.packets - e->stats.packets);
+> -		f->stats.bytes += (stats.bytes - e->stats.bytes);
+> -		e->stats = stats;
+> -	}
+
+[Severity: Low]
+Could the commit message mention that this changes the counters reported for L2
+flows?
+
+Before this patch, airoha_ppe_flow_update_stats() in airoha_ppe.c reported the
+counters of PPE slot 0 for every FLOW_TYPE_L2 parent.
+airoha_ppe_foe_l2_flow_commit_entry() never sets e->hash to 0xffff, so it
+stayed 0 from allocation and passed the check removed here.
+
+With the collection moved into airoha_ppe_foe_flow_entry_update(), L2 flows
+leave before reaching it:
+
+	if (e->type == FLOW_TYPE_L2) {
+		airoha_ppe_foe_flow_l2_entry_update(ppe, e);
+		goto unlock;
+	}
+
+L2 rules therefore always report zero packets and bytes, and the subflow
+counters are not aggregated into the parent.
+
+Dropping the slot 0 values is an improvement, but the commit message describes
+the problem only as a race:
+
+"e->hash is read without ppe_lock and without verifying ownership (or
+FLOW_TYPE_L4), so concurrent slot reassignment can attribute a replacement
+flow's counters or read an invalidated sentinel."
+
+The slot 0 case happens on any FLOW_CLS_STATS request for an L2 rule, with no
+race needed. Is it intended that L2 flows have no hardware counters after this
+change?
+
+>  }
+
+[ ... ]
+
+> @@ -1625,6 +1739,11 @@ int airoha_ppe_init(struct airoha_eth *eth)
+>  	if (!ppe->foe)
+>  		return -ENOMEM;
+>  
+> +	ppe->foe_owner = devm_kcalloc(eth->dev, ppe_num_entries,
+> +				      sizeof(*ppe->foe_owner), GFP_KERNEL);
+> +	if (!ppe->foe_owner)
+> +		return -ENOMEM;
+> +
+>  	ppe->foe_flow = devm_kzalloc(eth->dev,
+>  				     ppe_num_entries * sizeof(*ppe->foe_flow),
+>  				     GFP_KERNEL);
+
+[Severity: Medium]
+Does foe_owner need to be physically contiguous?
+
+On EN7581, num_ppe is 2, so ppe_num_entries is 32768 and the array is
+exactly 256 KiB with 8-byte pointers. devm_kcalloc() does not allocate
+that size, though. check_dr_size() in drivers/base/devres.c first adds
+the devres header and then rounds up:
+
+	if (unlikely(check_add_overflow(sizeof(struct devres),
+					size, tot_size)))
+		return false;
+
+	/* Actually allocate the full kmalloc bucket size. */
+	*tot_size = kmalloc_size_roundup(*tot_size);
+
+The header pushes the request just past a power of two, so with 4 KiB
+pages kmalloc_size_roundup() turns it into 512 KiB, an order-7
+allocation. Nearly half of that is never used, on every boot.
+
+This is also well above PAGE_ALLOC_COSTLY_ORDER. At early boot it will
+normally succeed, but on a deferred probe or a module reload with
+fragmented memory it can stall in reclaim and compaction, or fail and
+make airoha_ppe_init() return -ENOMEM.
+
+foe_owner[] is only accessed by the CPU and is never handed to the
+hardware, so it does not look like it needs contiguous pages. Would
+kvcalloc() work here, with kvfree() called through
+devm_add_action_or_reset() or from the existing teardown path?
+
+The existing foe_flow allocation just below has the same size and the
+same rounding, so this patch adds a second allocation of this kind.
+Converting that one could be a separate cleanup.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225025725.103374-1-yyh94306%40gmail.com
