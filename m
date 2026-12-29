@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567311;
-	b=hVstu/H010dAoXBf62MWBdWyC9MFyKYqJ3SVVleW1Poz7LFfTW0ygFBCRNvnHrohIQmQ
-	 VFVMkHVUfdL3BlsPKn0kaPUp6yVCS0EH72ypR9ggufXAbOJ94Nbs4SH6XP/DMm5TZD0fO
-	 hr06rPB7fbZJul/6Dj/+dUyDWdpNxcJ7PfYk5XuMaOdoZdmlu/guDPRVcekGCCBKrrTWM
-	 R2EqSPgGDyJxrMa2X1ZgeNW+/zLUh4AEq8ftEC1uSHnciwUqpRT10xqan/vQk5QVq1OVJ
-	 JbfCwMGthMe9Z/206A3ZKgPWP7FlLO/Pre6PSRbmWbXV4n5IB32o77FVmEltbnE31rg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pTtJ3nfuko++MNOv5ohTFBDYSp7Aq3hB/lAR1vFz4+M=;
-	b=fr+zwdhOyDYvqs1OeU0LCNCB+mD2AdGW+a6BEsh/w9cfw8wYhsuYvPb73GrtJJhvHDqr
-	 mBZAJyWPfaXKHxp6pVCWX1jvTgI+R+uSkP9HjhAFxXekSDJM0cVWIy4AchTW546ui2eoT
-	 GDrJ+kZ/1lhaw668F4CbEO/DRBXLypAaIodSHPgqrQMIMz45xG8N2yr9q/tRNaDdHKKfO
-	 ToXK5fibsoK9BLqhfnuqPabxyfnTMlMAZXYDJvggnW51WXLRRYvcOrJWGF6M9hAs1Ua6F
-	 vGaDtpEpV+qtTAD+e298M3VaSucLk8yBMpQRJfwenPQh2N4yhexXCeYmZWqUCRfeysg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=AYNCSf+b;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798567456;
+	b=o20ejGeC7S8Wqw5BUXp8nKhIwrEOupQKVA2IarZryzyzY37AsdQ819eRZqvL8mHpM4j7
+	 ykx0rz/vz/xrEYOvslLU6s0ydmMUB9g3dj2gr7vJvVecc+0Fx/og0igBC/3arDgZaLBO9
+	 O1euVPNLJTr44eAJsvC1T0rr/2kmIdrcy8F4nnluW1O5OCI9Bf00Jy5kq3KuraDavKPHy
+	 xiHzfaJ1jR2NiDcsBVq4BtkpYUSWQHVCSUs2RmoFzPnnZ3CIh7Oz61EUAHef3ijjERcZx
+	 mbWdnbx9Fd/caLIlEzQZMMSLCISiRdGTuRRd0mRTy46y/rOXTv++BVwCQQx2y7GldMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567456;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vgciJ/IP//kXIGm7t3k/cOOjtZBNFgXLGB2riCaL7Hw=;
+	b=Nu2qSd8ljQq4mgBJMkl1yZ9+4YKDE7xjOKFqywNyqRyd29HqBwVVSAABcSYE/uU7LgyF
+	 S2IiTyMuEB3so6pznVrdTDzyYO5yeiLG6RewceuP60ZILkseTCI93avNnY+PKP83U1lZg
+	 qehqQ9YHxSF5555dr2viXHlrYMFU3+/G/P+vLPWN3e275c6/l7p38abcVW/idcsbECA3L
+	 hlyBtLKDxti8sNVvoTNuIRQ2w+oPeA5qDZjwT+F3ovCc8ULMXarHx6QnqTgwP0Wm/Jd5i
+	 rOlkN7ds3GxuIHP+1vmfDgNY91swYmNcx/0BJOm771WB/WXwPYYkbXGDuVWZT13rIvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NcKMsx2/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F03E606A31F;
+	Tue, 29 Dec 2026 18:04:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcKMsx2/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798567456;
+	b=qa7XO2jMROfxWIbXdNMXmwBeBLbYyYvrNf+ErafsNKl5eqsYUX3Dg8uWRRnYjutea5Yt
+	 qOiqw7kyzteRwbGquUl5cii22WRE6Lf1bNnsf4TE3/+ikfFgPIUxsdUJI1P+0N8bE4iBG
+	 ijM+BHzLiJ/Nyd0Zo4cK1SW75vOuxLvTmKffFzf+yCDIKjS0EjhBR15SG2yUStUA+wIZp
+	 LRiZ4bhRETkR9+0LA/WJVAk7nGKuqz6Xw9kiCzcYriW4xw628mWbAff8eXqDKnCejgr86
+	 9THIhY77FJkdN2IspzuZORq/t8EhkgbkbsQGXpZfubVXlpGgWB7tzvaR1ZMjTz2zk2w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798567456;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vgciJ/IP//kXIGm7t3k/cOOjtZBNFgXLGB2riCaL7Hw=;
+	b=m93T7wKnSdJ61s81R03YPx1mN9XN8Y1Y8Ku+C0fZZuZpm2bDMIkfqRv3+JWLEQwXFoPz
+	 v17wP28wi4UL5ZtkIBoizWdWQoSVPcTrl+cIzIfa37/+37sTRgzXGrOYP3Au/s1HSdz1w
+	 X6XV/KCUsGzg9Zx5kvWMVx1sWKPHZk7DWxmhUufv2RRvqtYW5HUt+lD3tN9x4po10Yfy5
+	 WxsSG2/hanIpH+HeDKQzQpWUYWbntdUA5JduV0yNSjvrblwxC/rt4nmACUHEmgSOQyOME
+	 DLA9UCAecMBhH3G+SDQKVBgrA3nFJqDpCOmU6VTC7GJjm/HRhSxkn6SuDKeRa8y2z0w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA02606A682
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 18:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA02606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=AYNCSf+b
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94c71ef500aso522650685a.2
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 10:01:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1798567310; x=1799172110; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pTtJ3nfuko++MNOv5ohTFBDYSp7Aq3hB/lAR1vFz4+M=;
-        b=AYNCSf+bop9JVUiFYvpzxOCZ3+j9hDqPUsHMq4m6T+UZZ+2/kQDtbqpFsi3e9V8bNF
-         dVNcpEVL44aRDEFS514jIaVYOgJCyWlT+p0+w2pdnxUanYP8/TzQWr/EgQbvZyhi4oMf
-         Nrf1usWb3LA71raGqegw6KxyrK4ceyDYblB3M=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798567310; x=1799172110;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pTtJ3nfuko++MNOv5ohTFBDYSp7Aq3hB/lAR1vFz4+M=;
-        b=wXVKkHe6VRqVPHi3xZkMGSy5Z+652akL1v3v+7nhCIWBb/7jw/53Q4tXtrIDMs3JdD
-         I6gnvSJ0hflVlsKPbfBRwMkxXe1aIl9HZBgaScMs2DEYSRLZcTC1igkMpIoYcqqZb7H7
-         wyGlW5+Z6nALTwsQwaLuRHbOq84dH4sDLV59Kzp7Dy/8EdJpxWHRn9+wjxxhUDuOjCIN
-         80DiFgO2Ku2BG/dkZYcZ8KfAaJHXBO1GYsX8zXMUMy6qrEdU5i7yic0ZFDjyoob+x9W1
-         RRwld3Cq16ytH3yT7mISjb8Q428L52FuD68jUPGbCdmHUwAODbpjL3vPcXOseDO7xV7/
-         Lm4g==
-X-Gm-Message-State: AB4q+uFubJh3aZd6u76/DlJ6x+lgPTi0f3RCQcrWzf72TeBhVSjcQ6xp
-	Tihya6O8p5U99RjpiOFjaCmY0QAM/O1tQvAjcuTVY19cfgzoX2w65HNL5ji3sE7uPIEhzptwT5c
-	vI+8=
-X-Gm-Gg: AZFdTZelN+gFq79f3gSviT8sC2rflBCXq5BICVanjbCLtHmKgeTQZ9ht4hUW65tzhvg
-	TSC8IIOSstYq9tcH1yoMt33+rPtEt4NZOyAbVPhDFN4m1O3oCvpeGt2v5SDi8dVkiP8WKGZFBFG
-	RAEEaZ1IlkroXs5pz9Yb0WVJ2I15EAHbVx2atEcpd9mwe7bkgFu4OIjnSYqmBc7CmjOwxbsT8Xh
-	eAPwMwfUWhhcWSeYrqFcJ0N+IzSdqtySzIuWeNmYXJ5nei3jiyR7JdMDMZZzBfll/2OM6SiOUV8
-	/NQjulOQWKpkzg2Uei++zh78HozmpBQVVtQGP4DqpFuUasutPTW90LPAumGs5zoDsbKtTNB4DJG
-	VgDqP5fYJyCbsZQwekvctopso2E9LMK0HK6UWqaySeE9MMnS1P2QOPbiVG8pWNlbmGUtAjjm2oP
-	5IwobFbYqc9Av3RoI+txpiE5TtrYdPiU/HAuveryr84m8gykNBvsZ+BEezHHkSb7PevmhmMBIsI
-	4CmKYlqanwk9w4D4gRGDQGxN+ctCsQMhqnMYjRzASeDACUqo0J55DNVOliVFRxSxGnw7ISA4Z0E
-	ldnqJqskdCaFtbiCWdUtaFx1LfpDpeRvTprrX/tAWG/AkNgZH7pNatBwxJZ+KIHEPR8mTpCE8d6
-	0gtMiWrKSfc5WoQQ8eOSV9Wp5fC9v4RRHaIP0i5gdVIr8NThy4eQ4ypUIW6iBxSw40PZOD8cX9Z
-	BS+FMlE2A9WUMyR+oz+CUB
-X-Received: by 2002:a05:620a:2981:b0:954:10e9:d9a1 with SMTP id af79cd13be357-9562d278effmr4271402685a.18.1798567309606;
-        Tue, 29 Dec 2026 10:01:49 -0800 (PST)
-Received: from tg.tail33bf8.ts.net ([174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc34bdb9sm2352427385a.6.2026.12.29.10.01.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 10:01:49 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Victor Nogueira <victor@mojatatu.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-	stable@vger.kernel.org,
-	syzbot+9744ccaabe337c6fb123@syzkaller.appspotmail.com,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH net v2 2/2] net/sched: reset the replaced qdisc before unlinking it
-Date: Tue, 29 Dec 2026 13:01:21 -0500
-Message-ID: <SER-QDTR.v2.r0.20261229113907-2@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <SER-QDTR.v2.r0.20261229113907@mojatatu.com>
-References: <SER-QDTR.v2.r0.20261229113907@mojatatu.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D3B91F008B0;
+	Tue, 29 Dec 2026 18:04:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798567456;
+	bh=vgciJ/IP//kXIGm7t3k/cOOjtZBNFgXLGB2riCaL7Hw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=NcKMsx2/+XxyKMqQahJnqzB+nTJtXpo+V1DDZoHE4pKJup2TfyVnqDsRaqSAi/2N5
+	 UfMnFLCopAjs8u/IKiMYugKrF9OJMWMzBhWdeeR5gsP1u7nJfO2ZsCXtn5hngcSn2W
+	 ey6Gd0tBJXx8iY+8BI0Qyf4BLkdvl+Pf4pdCjn0FmQLwMa6TqYbsZe5bWLbe1jH9iF
+	 pePjgNB+AoTgxkTo8vpc6Jzrko4ZLJ7v0D8982S2+54/cmLnHxGdTSgOEJ0LPFAEJz
+	 SPl49qsREg+yCeF1d4TLkh6grCNi7eebNV6ePLlrKNJxJxgQdcXev9HTq7+HbFERZn
+	 Ah7bZUvSWvsWw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0EA33587FF;
+	Tue, 29 Dec 2026 18:04:15 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Tue, 29 Dec 2026 12:04:15 -0600
+Subject: [PATCH RFC net-next] net: ipa: Halt the channels of the modem when
+ it stops
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,150 +83,193 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-ipa-modem-halt-v1-1-e9ce647e61c6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAB72M2sC/yWMQQrCMBREr1L+2g8mmIJuBQ/gtriIzcR+sWlJ0
+ lIovbupLt8w762UEAWJLtVKEbMkGUIBdaio7Wx4gcUVJn3UtdL6zDJa7geHnjv7yWyUMfXJWeX
+ hqUhjhJflF2zofrvuW0DmgCXT439I0/ONNu9Z2rYvAF9KIYMAAAA=
+X-Change-ID: 20261229-ipa-modem-halt-515564da1fef
+To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798567454; l=6374;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=GsercoEv4E4QsEW6c7tsttomo9pBlqBGGGFiem4bsjE=;
+ b=MltvgBu7flKgrB7pF8vFIsvhV/covW+m8YKp9d9RRaCgzOmQ6/2xbHhbykmTv0AAvP54MG3XC
+ OeMSGcK4o2zC3iGbDsy9f9g05hzxYwX5Su66ds0SRTpbTcHp1ExMGg9
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This is a followup of commit 47e8dbb6e763 ("net/sched: do not reset queues
-in graft operations") as reported by Sashiko.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-The issue:
-Since then a replaced qdisc is unlinked while it still holds packets, and
-is only drained later by __qdisc_destroy() without its tree lock. A child's
-timer, e.g. sfq_perturbation(), can then rehash while an ancestor is being
-reset, or walk its parent handle into a qdisc that has been removed or
-replaced.
+When the modem stops or crashes, the driver resets the tables and the
+memory of the modem, but leaves its GSI channels as they are. Only on
+IPA v4.2, where the AP allocates the channels for the modem, are they
+halted, and only when the driver is torn down.
 
-The Fix:
-This partly restores the reset that commit 47e8dbb6e763 ("net/sched: do not
-reset queues in graft operations") removed, scoped to transmit root
-replacement, where every queue is being replaced anyway, and to the one
-replaced child. Other bands keep the benefit of 47e8dbb6e763, and an
-ingress/clsact replacement does not reset transmit queues.
+The vendor driver halts all channels of the modem at each stop, from IPA
+v4.0 on. On older versions it halts only those that carry data from the
+IPA to the modem.
 
-Drain the qdisc being replaced under its sleeping-root lock before it is
-unlinked. Transmit root replacement resets the per-queue roots through
-dev_deactivate(), which also resets the empty ingress/clsact queue;
-ingress/clsact replacement leaves transmit queues untouched. mq, mqprio
-and taprio graft reset the old child under the same root lock before
-swapping it out.
+Do the same as the last step before the modem is shut off. On an SDX72
+(IPA v6.0) five of its ten channels were still running at this point.
 
-A software taprio child is reset under the taprio root lock, because its
-tx queue points to the root. The root's own qlen and backlog still count
-the dropped packets, as they already do after a graft today; that is left
-to the software-taprio accounting follow-up.
-
-HTB offload is not covered: htb_graft_helper() unlinks the leaf without
-resetting it, then qdisc_replace() or htb_delete() purges the leaf before
-it is unhashed, so its children can still find it. The perturb_lock added
-for sfq_reset()/sfq_perturbation() in this series protects the SFQ lists
-against that purge.
-
-Conditions to recreate the bug:
-Use a KASAN kernel booted with panic_on_warn=1 and nohz=off. Open 1024
-NETLINK_ROUTE sockets subscribed to RTNLGRP_TC to widen the notification
-window in qdisc_graft(), then on four dummy devices add a TBF root (rate
-100kbit burst 4k limit 100m) and an SFQ child (perturb 1 flows 1024
-divisor 1024 depth 127 limit 100000), queue 40000 UDP datagrams across
-1024 destination ports, busy wait 150-350 ms pinned to one CPU per device,
-and delete the root qdisc. The SFQ perturb timer fires after the old root
-is unlinked and before its child reset, reaching
-qdisc_tree_reduce_backlog() with the parent gone. This needs
-CAP_NET_ADMIN (root, or netns-local CAP_NET_ADMIN in a user namespace).
-
-Fixes: 47e8dbb6e763 ("net/sched: do not reset queues in graft operations")
-Reported-by: syzbot+9744ccaabe337c6fb123@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9744ccaabe337c6fb123
-Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261106161455.2412769-1-edumazet%40kernel.org
-Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261106161455.2412769-1-edumazet%40kernel.org
-Link: https://lore.kernel.org/netdev/20261106161455.2412769-1-edumazet@kernel.org/
-Link: https://sashiko.dev/#/patchset/SER-QDTR.v1.r0.20261224151213-2%40mojatatu.com
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-QDTR.v1.r0.20261224151213%40mojatatu.com
-Link: https://lore.kernel.org/netdev/179849185414.2435140.11426003585430629905@kernel.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
-v1 -> v2:
-- Replace the leaf-identity check in qdisc_tree_reduce_backlog() with
-  resetting the replaced qdisc under its sleeping-root lock before it is
-  unlinked, covering the root, mq, mqprio and taprio graft paths. The
-  detached child is drained while its root lock still protects the timer,
-  so no class lookup runs under RCU.
-- Drop the mq/mqprio rtnl_dereference() and purge-before-repoint changes.
-- Transmit root replacement resets the per-queue roots (and the empty
-  ingress/clsact queue); ingress/clsact replacement does not reset them.
-  Graft paths reset the replaced qdisc with dev_reset_queue(), and
-  software taprio resets the replaced child under the root lock.
-- Considered comments from Sashiko on the v1 posting
-  (gemini: https://sashiko.dev/#/patchset/SER-QDTR.v1.r0.20261224151213-2%40mojatatu.com
-   nipa: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-QDTR.v1.r0.20261224151213%40mojatatu.com):
-  the RCU class lookup and the rtnl_dereference() from softirq are removed
-  together with the leaf check.
+net-next is closed at the moment. This is an RFC and not meant to be
+applied yet.
 
- net/sched/sch_api.c    | 2 +-
- net/sched/sch_mq.c     | 1 +
- net/sched/sch_mqprio.c | 1 +
- net/sched/sch_taprio.c | 5 +++++
- 4 files changed, 8 insertions(+), 1 deletion(-)
+It is an RFC because the change was not tested alone, and not in this
+form. All tests were on one device, an Inseego FX4200 (SDX72, of the SDX75
+family), with 6.18.68 started from RAM by the vendor kernel and with
+test-only changes, among them the support for its IPA v6.0, which is not
+upstream:
 
-diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
-index c3ea91560b90..7c4a7332ac57 100644
---- a/net/sched/sch_api.c
-+++ b/net/sched/sch_api.c
-@@ -1198,7 +1198,7 @@ static int qdisc_graft(struct net_device *dev, struct Qdisc *parent,
- 		}
+ - Without the change: the second start of the modem in one boot reset the
+   whole system, in 2 of 2 tries.
+ - With this change and the one in the remoteproc driver named below: no
+   reset in 2 of 2 tries, but only one of them says something about it.
+   In the first, the secure world refused the image of the modem with
+   -EINVAL at the second start, so the modem did not get to the point where
+   the reset came before. The cause is not known.
+   In the second, the second start worked: the modem registered, carried a
+   small data session, ran for 60 s and stopped cleanly.
+
+The other change is "remoteproc: qcom: pas: Hand the extra memory over at
+each start", sent to linux-remoteproc as an RFC as well. Which of the two
+is needed is not known, they were only tested together. The two do not
+depend on each other to apply or to build.
+
+The tested code is the same change made in 6.18, except that it waited 1 to
+2 ms between the tries of a halt command; this version does not. This
+version is compile tested only, for arm64 with W=1.
+
+Not tested: a crash of the modem, and any other version of the IPA. This
+patch does change what happens on those: from IPA v4.0 on all channels of
+the modem are halted when it stops, before that only the ones towards the
+modem.
+
+As far as I found it on 2026-12-29, "firmware: qcom: pas" (v4) touches only
+ipa_main.c of this driver, and this patch does not change that file.
+
+This work was written with Claude, an AI coding assistant, from the
+analysis to the text.
+---
+ drivers/net/ipa/gsi.c          |  2 +-
+ drivers/net/ipa/gsi.h          |  9 +++++++++
+ drivers/net/ipa/ipa_endpoint.c | 18 ++++++++++++++++++
+ drivers/net/ipa/ipa_endpoint.h |  2 ++
+ drivers/net/ipa/ipa_modem.c    |  6 ++++++
+ 5 files changed, 36 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ipa/gsi.c b/drivers/net/ipa/gsi.c
+index 624649484..6d4852695 100644
+--- a/drivers/net/ipa/gsi.c
++++ b/drivers/net/ipa/gsi.c
+@@ -1822,7 +1822,7 @@ static int gsi_modem_channel_alloc(struct gsi *gsi, u32 channel_id)
+ 				   GSI_GENERIC_ALLOCATE_CHANNEL, 0);
+ }
  
- 		if (dev->flags & IFF_UP)
--			dev_deactivate(dev, false);
-+			dev_deactivate(dev, !ingress);
+-static void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id)
++void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id)
+ {
+ 	u32 retries = GSI_CHANNEL_MODEM_HALT_RETRIES;
+ 	int ret;
+diff --git a/drivers/net/ipa/gsi.h b/drivers/net/ipa/gsi.h
+index 9d8e05d95..7b902a12d 100644
+--- a/drivers/net/ipa/gsi.h
++++ b/drivers/net/ipa/gsi.h
+@@ -198,6 +198,15 @@ int gsi_channel_start(struct gsi *gsi, u32 channel_id);
+  */
+ int gsi_channel_stop(struct gsi *gsi, u32 channel_id);
  
- 		qdisc_offload_graft_root(dev, new, old, extack);
- 
-diff --git a/net/sched/sch_mq.c b/net/sched/sch_mq.c
-index 5a6b14557d85..2bebf199fc25 100644
---- a/net/sched/sch_mq.c
-+++ b/net/sched/sch_mq.c
-@@ -216,6 +216,7 @@ static int mq_graft(struct Qdisc *sch, unsigned long cl, struct Qdisc *new,
- 	if (dev->flags & IFF_UP)
- 		dev_deactivate(dev, false);
- 
-+	dev_reset_queue(dev, dev_queue, NULL);
- 	*old = dev_graft_qdisc(dev_queue, new);
- 	if (new)
- 		new->flags |= TCQ_F_ONETXQUEUE | TCQ_F_NOPARENT;
-diff --git a/net/sched/sch_mqprio.c b/net/sched/sch_mqprio.c
-index 6ced7008ef5c..01b3d2e42d60 100644
---- a/net/sched/sch_mqprio.c
-+++ b/net/sched/sch_mqprio.c
-@@ -471,6 +471,7 @@ static int mqprio_graft(struct Qdisc *sch, unsigned long cl, struct Qdisc *new,
- 	if (dev->flags & IFF_UP)
- 		dev_deactivate(dev, false);
- 
-+	dev_reset_queue(dev, dev_queue, NULL);
- 	*old = dev_graft_qdisc(dev_queue, new);
- 
- 	if (new)
-diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-index 9902a87c28fa..0eaaa1446a17 100644
---- a/net/sched/sch_taprio.c
-+++ b/net/sched/sch_taprio.c
-@@ -2392,11 +2392,16 @@ static int taprio_graft(struct Qdisc *sch, unsigned long cl,
- 	 */
- 	*old = q->qdiscs[cl - 1];
- 	if (FULL_OFFLOAD_IS_ENABLED(q->flags)) {
-+		dev_reset_queue(dev, dev_queue, NULL);
- 		WARN_ON_ONCE(dev_graft_qdisc(dev_queue, new) != *old);
- 		if (new != &noop_qdisc)
- 			qdisc_refcount_inc(new);
- 		if (*old && *old != &noop_qdisc)
- 			qdisc_put(*old);
-+	} else if (*old && *old != &noop_qdisc) {
-+		sch_tree_lock(sch);
-+		qdisc_reset(*old);
-+		sch_tree_unlock(sch);
++/**
++ * gsi_modem_channel_halt() - Halt a GSI channel of the modem
++ * @gsi:	GSI pointer returned by gsi_setup()
++ * @channel_id:	Modem channel to halt
++ *
++ * A channel that is not running is left as it is, without an error.
++ */
++void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id);
++
+ /**
+  * gsi_modem_channel_flow_control() - Set channel flow control state (IPA v4.2+)
+  * @gsi:	GSI pointer returned by gsi_setup()
+diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoint.c
+index 0bd9b9fbb..5ec12f637 100644
+--- a/drivers/net/ipa/ipa_endpoint.c
++++ b/drivers/net/ipa/ipa_endpoint.c
+@@ -596,6 +596,24 @@ void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable)
  	}
+ }
  
- 	q->qdiscs[cl - 1] = new;
--- 
-2.43.0
++/* Halt the GSI channels of all modem endpoints; only RX before IPA v4.0 */
++void ipa_endpoint_modem_halt_all(struct ipa *ipa)
++{
++	u32 endpoint_id = 0;
++
++	while (endpoint_id < ipa->endpoint_count) {
++		struct ipa_endpoint *endpoint = &ipa->endpoint[endpoint_id++];
++
++		if (endpoint->ee_id != GSI_EE_MODEM)
++			continue;
++
++		if (endpoint->toward_ipa && ipa->version < IPA_VERSION_4_0)
++			continue;
++
++		gsi_modem_channel_halt(&ipa->gsi, endpoint->channel_id);
++	}
++}
++
+ /* Reset all modem endpoints to use the default exception endpoint */
+ int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa)
+ {
+diff --git a/drivers/net/ipa/ipa_endpoint.h b/drivers/net/ipa/ipa_endpoint.h
+index e7d8ae6c6..c2aca9a0e 100644
+--- a/drivers/net/ipa/ipa_endpoint.h
++++ b/drivers/net/ipa/ipa_endpoint.h
+@@ -173,6 +173,8 @@ void ipa_endpoint_modem_hol_block_clear_all(struct ipa *ipa);
+ 
+ void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable);
+ 
++void ipa_endpoint_modem_halt_all(struct ipa *ipa);
++
+ int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa);
+ 
+ int ipa_endpoint_skb_tx(struct ipa_endpoint *endpoint, struct sk_buff *skb);
+diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
+index d84c1dbd3..ff4544329 100644
+--- a/drivers/net/ipa/ipa_modem.c
++++ b/drivers/net/ipa/ipa_modem.c
+@@ -444,6 +444,12 @@ static void ipa_modem_crashed(struct ipa *ipa)
+ 	if (ret)
+ 		dev_err(dev, "error %d zeroing modem memory regions\n", ret);
+ 
++	/* Flow control is off again.  Drop what the IPA still has for the
++	 * modem, then halt the modem's channels, before it is shut off.
++	 */
++	ipa_endpoint_modem_hol_block_clear_all(ipa);
++	ipa_endpoint_modem_halt_all(ipa);
++
+ out_power_put:
+ 	(void)pm_runtime_put_autosuspend(dev);
+ }
+
+---
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+change-id: 20261229-ipa-modem-halt-515564da1fef
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
