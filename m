@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506812;
-	b=i55Cix1+QfTvU61lbJim6UuUkN8+NMb+JiATg+Pp8dtP/S8G3D1ZffUFbe9FQ7bBz/My
-	 LRbwSrg3bbeQX84m731tuKTMokOERyvxonHgxwNlx8uHd0m9NCqEJj3vMtR6uH0ukusKA
-	 zMOmPo7klSfQdZadPXFcbss/DtJE+5c6eDYLXhEBFs95sQn3hPrpbNPCvYYa5LPYbMUZR
-	 0vCxtk40cHqvMSsU41c+4M2NToks3DrTS6whtxsDjnG9YFpDuIvp1R8Pj3j/Rf0hlJRGb
-	 lC4z1GVS/Xcp6eey9bw2lLtdug0N07xtG1FZAJbnvIYRlpvwcobjwXCohSlUaIs4y7w==
+	t=1798506944;
+	b=YqwtL6bacKbEaKQU+zgE3fYibY48jo+5IxV21PsRXmmVHSzAFUFXLpK3zIGmOQXkn1Nk
+	 Do+zAhPCYnfJxf3AzmlgtnunqXLODYoCk7XFJEIhzw0SF6Svf17UQAiBgXCuKZXa3AIj0
+	 35jwKi2EG31SSSo2dknwsAeTB9t7/nYGA4s1/3iLOBnIKJC6E71vAlf+6YiiGosJgMVrB
+	 lHvouL0hKBY1Q+qqNLG4XfOMtJMzHZlCZ08GMaKzAGseRAvmo7gqP4H9z/6spIdjd8Lf8
+	 EhxsndKEEaG3J7YpWgMRROaknQeEmrWOxlxq/V6eeRxcz0mZyPS0wtFTbD+QtFIDD8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506812;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506944;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=GWIMJo1JaA4la7EstElvGljXfoNGWoQ/bpHa1FTsPiM=;
-	b=lSw5yewvq6MeRr3YXjcYLI8iyNxXfUcZNqgZEV/EnZ671sbFWjAosvzo8UxjmmP7S2OS
-	 mtGXjDrjux0GLXMV5t9rgow8zlvqaaWKwte4HNkHgpi1NKVMDALHnPniboqARS+tkuARN
-	 7K8uD/y8DtaHhxCHf8eTdogdI+ZCvWDRVErXNO4nq+xH+Vm0qPe6wGJlkJjX+9mlZUBsa
-	 KwiprbC3GXndirzhg9GW0a1goBtAQNvt8/4fVco1Onz4N/9TauJBWTIA65MvO4AemTIte
-	 wyr2dDkWENv85ewRByHvFdN2UYf3GIl7GkFI0NVXkipZNA2A+TARWacBF+Khsr1Ddmg==
+	bh=WnTYDzxinunP7ZStVXHlAHVOe4wPVs5R5aoRW6dGZVQ=;
+	b=DRRKC07TiRSeKeN46KZMa9mWOnjJlkI3Fq7G1bqPFQY/Z7VuzW/81/5ikXuGYVd4RkyJ
+	 OmWhuG7xaMTzAcoPe4izhZS7eVh3CvBR3BK3aa7CJq5Wq9WJzVO5hLo3StFqiviYNJu+I
+	 2mSaLvjB4cOXSppWrSO2+8ca+E7MxrQYvswZ76A6DHTO90tY5mXUcu7Kl3MDQflx3E9eN
+	 hO8TgSA4r6MCMXKiSFkpfGwQXo92Es0bFUaAWvWW0JEPnI3T841uBEpkGvbmvwAck0bnX
+	 YKEAJMO03UpZQg3GZ0YwZ2FDaTDM8sNNXcze70VgSpfOTpyXUYoqfAKh/B27mmHjW7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=R3PzLK9u;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
+	dmarc=pass header.from=luke.archi;
+	spf=pass smtp.mailfrom=luke.archi;
+	dkim=pass header.d=luke.archi header.i=@luke.archi header.a=rsa-sha256 header.s=protonmail3 header.b="wYjtjPw/";
+	arc=none smtp.remote-ip=79.135.106.105
+Received: from mail-106105.protonmail.ch (mail-106105.protonmail.ch [79.135.106.105])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E1C606A330;
-	Tue, 29 Dec 2026 01:13:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E1C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1160606A686
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 01:15:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1160606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=luke.archi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=luke.archi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=R3PzLK9u
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=GWIMJo1JaA4la7EstElvGljXfoNGWoQ/bpHa1FTsPiM=; b=R3PzLK9ue8vL
-	Fpei/+We4vxL/oU41A79ESbR3estFHOM/jDezEuIDSw3DlLs+PtE14n5kqWuECJ4QSBzCdG3dPoOx
-	LQ8QhqA73yyPvXhvH+SJUTZJrVlYXbbDaED1Gj8H3PYiaXQ3EGcnBsppoeVc9wqhRFNmP+M21rax4
-	0ObOY9zJoyZyOtVmGiZYFanLvk6/zaFgelnocSxKw4+aKO6CkSkyFCKCPO1KKFwwn1Bk6QM7WbcKg
-	WimbL91ApTvl7orFSG9Ie02+bCa//m7cG5VMq70d2ZngeGZjC1LSIdiEdvMFREzocds8x3iJUG/aF
-	xACKZfX3InZDeYLoCvAf1A==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xiLls-00BcSS-2O;
-	Tue, 29 Dec 2026 02:13:11 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Sridhar Samudrala <sridhar.samudrala@intel.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Faicker Mo <faicker.mo@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Subject: [PATCH net v3 2/2] net: fix self-deadlock syncing features to a device being registered
-Date: Tue, 29 Dec 2026 03:11:57 +0200
-Message-ID: <20261229011252.4163902-3-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229011252.4163902-1-eva.kurchatova@virtuozzo.com>
-References: <20261229011252.4163902-1-eva.kurchatova@virtuozzo.com>
+	dkim=pass (2048-bit key, unprotected) header.d=luke.archi header.i=@luke.archi header.a=rsa-sha256 header.s=protonmail3 header.b=wYjtjPw/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=luke.archi;
+	s=protonmail3; t=1798506938; x=1798766138;
+	bh=WnTYDzxinunP7ZStVXHlAHVOe4wPVs5R5aoRW6dGZVQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=wYjtjPw/a5LYnB6PRogFHfjfz/RNkasfLuMUE6Fdutl/e+FA5jGBQlgmHXuHAywA2
+	 9n5SLDwHJHdT7u9lUmqu3ZkEg8LJ8VvmwXBvmAMhZz7/2WPzxCTpv8omgIbeciW3SW
+	 8YNfaTWlI1AZywJcjg0ETMulYPO9Km12P9qh/noofykkuOzfNn9cjzE9eQSI43mhgL
+	 kuQXon5ViBCddOzJ9Kk9LxTMkZQ0Vo7oW/iUgP7RoU3KwnpbA5TXbOtw7eBI8vfMTK
+	 FBl36jCbbiHvzeD/rgUK/zvZSkgYEYmNOectOHQMsFyf0L/O79cJIDf2Nj7d1xwRuQ
+	 yoMUKNbmPaLLg==
+Date: Tue, 29 Dec 2026 01:15:29 +0000
+To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: "Jinyuan (Luke) Lu" <t@luke.archi>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, James Sawyer <jamessawyer@outlook.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, linux-rt-devel@lists.linux.dev, Thomas Gleixner <tglx@kernel.org>, Sahil Chandna <chandna.sahil@gmail.com>
+Subject: [PATCH bpf 0/2] bpf: Do not hold up RCU during BPF_PROG_TEST_RUN
+Message-ID: <20261229011511.24743-1-t@luke.archi>
+Feedback-ID: 108370102:user:proton
+X-Pm-Message-ID: 828e76579c7008f97fb174daee8adb741ca76d69
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,127 +61,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Registering an ops locked net_failover primary that has LRO, while the
-failover device has it off, hangs in register_netdevice(). net_failover
-links the primary from NETDEV_REGISTER and syncs the failover device's
-features down to it, and netdev_sync_lower_features() then waits for
-the primary's instance lock, which register_netdevice() holds across
-that notification since commit 4c975fd70002 ("net: hold instance lock
-during NETDEV_REGISTER/UP").
+BPF_PROG_TEST_RUN with a large repeat count can stay in one RCU read
+section for as long as it runs, because preemption can clear need_resched()
+before the loop checks it. Normal RCU grace periods that need this reader
+then wait for the test run.
 
-The same happens when the primary moves to another namespace, and in
-failover_existing_slave_register(), which takes the lock itself since
-commit b84c5632c7b3 ("net: net_failover: Fix the deadlock in slave
-register").
+Patch 1 also leaves the section when a jiffy has passed. Patch 2 adds a
+selftest for skb programs.
 
-Put the device on the list of devices locked by the notifying context
-in these three places, as netdev_features_change() does.
+Tested on x86-64 in KVM guests with HZ=3D1000:
 
-Reproduced in QEMU with netdevsim as the primary of a virtio-net
-standby, the PCI check of net_failover relaxed for the test.
+- New selftest with KASAN and lockdep, 2 CPUs, preempt=3Dfull and lazy: all
+  40 runs fail without patch 1, all 40 pass with it.
+- New selftest on PREEMPT_RT with lockdep: with 2 CPUs it passes with and
+  without patch 1. With 8 CPUs and without patch 1, the first run hung in
+  all 3 boots I tried. Each time, RCU reported a test runner blocking the
+  same grace period for more than 4 minutes. With patch 1, all 40 runs pass=
+.
+- test_progs with the BPF CI config, KASAN and 8 CPUs, without the tests on
+  the BPF CI denylist and res_spin_lock_stress: only
+  memcg_proactive_reclaim fails, before and after.
 
-Fixes: af5f54b0ef9e ("net: Lock lower level devices when updating features")
-Fixes: b84c5632c7b3 ("net: net_failover: Fix the deadlock in slave register")
+Not tested: other architectures, kernels without PREEMPT_RCU, nohz_full,
+and waiting for RCU during live XDP, flow dissector and sk_lookup test
+runs.
 
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
----
- net/core/dev.c      | 8 ++++++++
- net/core/failover.c | 6 ++++++
- 2 files changed, 14 insertions(+)
+James Sawyer reported on 23 December that a single run of a program can
+last very long, as the verifier now accepts loops via scalar evolution [1].
+That is a separate problem. This series only helps between two runs.
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 541aa28b1de7..f602a53d7122 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -1653,12 +1653,14 @@ void netdev_notify_lock_push(struct netdev_notify_lock *nl,
- 	nl->outer = netdev_notify_locks;
- 	netdev_notify_locks = nl;
- }
-+EXPORT_SYMBOL_NS_GPL(netdev_notify_lock_push, "NETDEV_INTERNAL");
- 
- void netdev_notify_lock_pop(struct netdev_notify_lock *nl)
- {
- 	WARN_ON_ONCE(netdev_notify_locks != nl);
- 	netdev_notify_locks = nl->outer;
- }
-+EXPORT_SYMBOL_NS_GPL(netdev_notify_lock_pop, "NETDEV_INTERNAL");
- 
- static bool netdev_notify_locked(const struct net_device *dev)
- {
-@@ -11802,6 +11804,7 @@ static int netdev_check_ops(struct net_device *dev)
-  */
- int register_netdevice(struct net_device *dev)
- {
-+	struct netdev_notify_lock nl;
- 	int ret;
- 	struct net *net = dev_net(dev);
- 
-@@ -11947,7 +11950,9 @@ int register_netdevice(struct net_device *dev)
- 
- 	/* Notify protocols, that a new device appeared. */
- 	netdev_lock_ops(dev);
-+	netdev_notify_lock_push(&nl, dev);
- 	ret = call_netdevice_notifiers(NETDEV_REGISTER, dev);
-+	netdev_notify_lock_pop(&nl);
- 	netdev_unlock_ops(dev);
- 	ret = notifier_to_errno(ret);
- 	if (ret) {
-@@ -13129,6 +13134,7 @@ int __dev_change_net_namespace(struct net_device *dev, struct net *net,
- {
- 	struct netdev_name_node *name_node, *tmp;
- 	struct net *net_old = dev_net(dev);
-+	struct netdev_notify_lock nl;
- 	char new_name[IFNAMSIZ] = {};
- 	int err, new_nsid;
- 
-@@ -13301,7 +13307,9 @@ int __dev_change_net_namespace(struct net_device *dev, struct net *net,
- 	/* Add the device back in the hashes */
- 	list_netdevice(dev);
- 	/* Notify protocols, that a new device appeared. */
-+	netdev_notify_lock_push(&nl, dev);
- 	call_netdevice_notifiers(NETDEV_REGISTER, dev);
-+	netdev_notify_lock_pop(&nl);
- 	netdev_unlock_ops(dev);
- 
- 	/*
-diff --git a/net/core/failover.c b/net/core/failover.c
-index 4c3894a02cb7..6410247bed76 100644
---- a/net/core/failover.c
-+++ b/net/core/failover.c
-@@ -15,6 +15,8 @@
- #include <net/netdev_lock.h>
- #include <net/failover.h>
- 
-+#include "dev.h"
-+
- static LIST_HEAD(failover_list);
- static DEFINE_SPINLOCK(failover_lock);
- 
-@@ -216,6 +218,7 @@ static void
- failover_existing_slave_register(struct net_device *failover_dev)
- {
- 	struct net *net = dev_net(failover_dev);
-+	struct netdev_notify_lock nl;
- 	struct net_device *dev;
- 
- 	rtnl_lock();
-@@ -224,7 +227,9 @@ failover_existing_slave_register(struct net_device *failover_dev)
- 			continue;
- 		if (ether_addr_equal(failover_dev->perm_addr, dev->perm_addr)) {
- 			netdev_lock_ops(dev);
-+			netdev_notify_lock_push(&nl, dev);
- 			failover_slave_register(dev);
-+			netdev_notify_lock_pop(&nl);
- 			netdev_unlock_ops(dev);
- 		}
- 	}
-@@ -315,3 +320,4 @@ module_exit(failover_exit);
- 
- MODULE_DESCRIPTION("Generic failover infrastructure/interface");
- MODULE_LICENSE("GPL v2");
-+MODULE_IMPORT_NS("NETDEV_INTERNAL");
--- 
-2.98.0
+[1] https://lore.kernel.org/bpf/DU4P194MB2971C07C8BC80D8936112D98A727A@DU4P=
+194MB2971.EURP194.PROD.OUTLOOK.COM/
+
+Jinyuan (Luke) Lu (2):
+  bpf: Leave the RCU section of a test run after a jiffy
+  selftests/bpf: Test RCU grace periods during BPF_PROG_TEST_RUN
+
+ net/bpf/test_run.c                            |   9 +-
+ .../selftests/bpf/prog_tests/prog_run_rcu.c   | 125 ++++++++++++++++++
+ .../selftests/bpf/progs/test_prog_run_rcu.c   |  19 +++
+ 3 files changed, 151 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/prog_run_rcu.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_prog_run_rcu.c
+
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 
