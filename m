@@ -1,98 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798542396;
-	b=ShO99ujSKF8fgFCXDK6g1Uq9/7X/vQhWmzeHsr4D67b2zxIIIbajefI2jrnK1C1fGk1D
-	 XO0SvFI3b39k9SibTVhHZE/onl2EQQ3JHbszbk+alCi8OSBgT9aMI4LL1CQeb581rI+BY
-	 1IhdJGHwmLzmh0jpEMyhGZpyzfKEUObPsDhv6ytp3QzNBkgfHEOuHykjVYF8KraSTlhHO
-	 8unBjuPLvunl9lQ6z6E/KNtGE5nfcZGpSTImiNZS7DI5/aYo4zcGdLF9+84xsFrnfWSG1
-	 jDm9ZrZm+9+ldi49GTMjQPh4L7Vfh2XrZ7pkFtV1Umbbm24NsKSsSqRhASRbdsUXzyw==
+	t=1798543282;
+	b=ja9bC2dkWXo9k46nVnQi+Y3S/sMWVGAWzg4jOIpapZsXeM/Myuz9LWUauJYxeU5iUjRg
+	 PYXy/qjLdkbtaBqsdXsMR1pVZDJiDm2khbXDV7I5b2Le0Z7s/zRhYTVm8LrVwqOs09Cr/
+	 +Hk9eLLjPS2MJZ4Er9J3uprEQCrPLOgBDzqDEV7eAowmYOsUReDSZybCyj3jCBaGn0mQa
+	 Zcx84TLS7j90RBR6EgPswHFet4MBAm6+bTsCszsAbDTMsN06Djy/vWru2f1q1DCobIe+X
+	 T4pSQd+dAI+ZY13aXNEWdnHuobrOvQD3rc3uhaJnN4J0x16HczWvaNHC3lICwGZdg/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798542396;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VgpwYXBsnqKzjzoE8uZJi0oRzm6pjyCxa7b+kHx26s8=;
-	b=WuE/3sv995RU9Bb36E+zVKt//8nI9KFn4A8ZF5YoUT/UBNUgZMuL/R30/Orayg1Z5f5k
-	 +Kn+XDuZmB4A7OUtOX/H0SwHq6RvYs4XgtNuyBFWWFsVIr/IYA4GlV2VP4kDs6/+cG0xI
-	 Lyx+sVRKg3Aa5BeJTZvCb8DDWUm57i7Mwt8lpPlxTKOH5kx7ePPI1IbchAA/gFV741K8E
-	 osjWatCd6mTnt+p5a2g1Xk8auKUcm92dXFuxLZRa2EjmbCjGYY+Res+PuQXHT0qA6LWhE
-	 +sVGR6Nt325/TklIyAmDCE7+DygYMnpsdB1L3H4Qu/ekoKtiu27dPocqFFwwIEDvkNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543282;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=IkhNls96dK0wCRIBLLwZ3wgfHI36BobO6bAlxGd0F+E=;
+	b=Q/ALWUDKmHyulLmG/BEKXPTNtlzJsMzp0eQU1Z6tmUPQdoS8+s7T7J45avcgJz0qMVzs
+	 a9TH79P4x83WWucNfylYz3kpKbjet58f4LzTnZ4THxa7I+GQVYa4jz0XNObZeqs/pYpos
+	 gZoAthcfm3DCx8YoeAxCL4nOFsp7mAk9IwA6dYXBpYcXb5AUGng0SFyJYuEt3s0Td/rG0
+	 Y9FCuf2i2bTtvd5NhWB9Uz+vZAeotwskKOaL7SD1wPavkVovq6YJArwGx4wPdojMrfwMg
+	 NYDeTz1PditntFO1RW/xaoTw2V9+V3xmOwGHlz6pRx+hURvhnMqKDbczmpmNmD+ltpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a11D65g8;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jn6P7KBl;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D9tSKWSN;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE4E606A682
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:06:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FE4E606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 552A6606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:21:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 552A6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a11D65g8
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c59fa9b695aso846551166b.0
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 03:06:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jn6P7KBl;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D9tSKWSN
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT7kZ8G3492459
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:21:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=IkhNls96dK0wCRIBLLwZ3w
+	gfHI36BobO6bAlxGd0F+E=; b=Jn6P7KBliS49pcfRCLDNgfkuscap4tJDUwrfzW
+	yIa+xg/H0ZXvenmXes1YiEx/aFw0N9cCGxkBmIPSpQTM/KkOg7MFxY6kZFhVnnLw
+	cnRWeFWY8xwaDxnlGA0EL0OWqmqqtLlRqFRvPV36uST5EpWHewD9RNYRbX17SjIq
+	6yeO/BeCSw2drwhZQZskLQRoln0mqeJMjY0eSSDC/I/CPglbkXqjzv/GKnf7o+74
+	ISxwdk4dXWdQO3ObOqrvGGOzRhyif58ilNnby1VQGy+DreSBzai7FcD1felQsX8q
+	rkKQrL4zHoKfkI4kMmMvigyeOl5TXc4KJVKeBS1gbtP1Vbog==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4justrb41h-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:21:21 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f400b34631so88845375ad.2
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 03:21:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798542395; x=1799147195; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VgpwYXBsnqKzjzoE8uZJi0oRzm6pjyCxa7b+kHx26s8=;
-        b=a11D65g8HEgfwuASmPIx9huAvoNk9bU3IpKlChqvBxH7JbgF7WakAcJ5jZl0g43mAL
-         JPovlDzD+AJrPFCP6JX2eFEvIITBvoPoSyAyNaTXmDO9XqJRmgmXPzPTTrwaiITExe0u
-         1LPvlo3KpGbDLAXGlt/bhkgdoBXHZBPG/cHZNQXuXC/GsD1N++RQG2CK293YyXv/Urv7
-         YrfzgGEB9cepM6RBIEh5sqNZZUoRSAXPIrdofawrFUm0spUcmeIQa9+oCc/8srLiInFB
-         de54/UbHsSEu4+R1Uzw6GO8d5FEX5/LJjD8Fehs1dQqYQ/AWoTRI4mLGShW23Y6IKOxf
-         8vpA==
+        d=oss.qualcomm.com; s=google; t=1798543280; x=1799148080; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=IkhNls96dK0wCRIBLLwZ3wgfHI36BobO6bAlxGd0F+E=;
+        b=D9tSKWSN12CS6KXVKlXYcoCUHOX0HFPVFeJ7Dk7z5UkMF7lQVFChmYHYJA8pBUBcKl
+         t7GDmbY5jy65NZTtr+hA1mStWUFpTIFPPP/FzqQIcnWmY5WX0gekPokS3dv8W3ECq79j
+         8SkGEyyKftjubw5S08hRyOnVxuj9XXIPXDajINyi/iLER0UJZ3/hcYEEkzhlgjBUiRcP
+         q00ZL0DhXIPCenUEhaqpCtLdiKaRbccqb0fmBXvu5qiCXrAfslhQZeS6PDT1lunSza2U
+         InpryxnuYzIyf+A1UdZbeMKkiAFu0EQ3c27ucACKXALAa0gaat+U3CfWkIjVYNKTaMTi
+         ExjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798542395; x=1799147195;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VgpwYXBsnqKzjzoE8uZJi0oRzm6pjyCxa7b+kHx26s8=;
-        b=2M4fRCZHkeSWQ35ZK592rrICP7Je+xjKLBzgcdQvjVnAB2BNOZQkO1B1Hk5ujMSqyl
-         ZJsIfRv97C1iDC3QYt5WIW8UN+Vvf/pvdIyqa3jzZmWdfKpa61pcdVMW5+kEz4FTghmk
-         uX6T7BzHGS0ykaTzw0FOqknooy1UTAOXwxfZBkmRAr/raaTbB+X158Iqc2wAikIELaZg
-         ePk7tsguASxmrOL/HlaqXOZ+B7IlhfxhM7kV/LTnA+cXXpAV9U5kGjR5ywWLsK0InVTu
-         d1rck8eehcvCaGr6PoQGYAFMa+UrHHE1BbsiUL7BAEPMYZQdWPKQ5k0DfVLv1oougss6
-         Zg5g==
-X-Gm-Message-State: AB4q+uF2tsoWHNykTsZX3UAAHUPIEXgRSkt/Nu1dc9mPjUR0koJ/ut5c
-	SUON79wKsNs1EKGK3NRFFdNB14pd42BzIb1Q7+dKVvxn+ylBzFH3wD0ERAFjQZtwbPk=
-X-Gm-Gg: AZFdTZeg6m/nsvA6EfUyHgoCllrIRYcF0x8v51BPQMHvZFkZwmeqGZxNNP6UVHGmV84
-	57Gd4rmtS4atMcAYalo42+OozEnfLNVE+8eR27u7CyO/yDLTrSgujIANnif0t14ZEiexOBzD+zv
-	W8ROl4cWqxciX8R5fZglgnWswKb4SjESFCKrnfsgvac3u3SbyBX41QkCxxukUnhLRHAeVVu7+sA
-	rS6KMR9U24WPVth/tDM2FNVGaZiUT3/tg+7pQs5mUQQ4lNTK6laiou06pS3zeL69KR69UDMM4/T
-	Ik+yvP2rTbRR7LAarXOcZYpm+jpTJH7VSqijvpP7DjZidwddFdRfDZrfTJnBS6LXsuniecjjEzF
-	6RHyWPKGI/TMqBlNwdTphOUrxT5Gt8VXGDqCg16k/2oGI3nYwtaAAO1FXrx50W0GEkWVSdYQL7K
-	5UkJpUDGuuZnjHN48wMRdSbNDHcB2k+mzgWPP5Wk6Mg+KjHUd53a2rCzmGXXeeZXmhyBYb4/Zeo
-	oHpFMd+yIAibjr9YqXN/vhk9wGCACCRcWyS1aWWdT/Iu3B1oBOov8S2bTTdAeMfwKY3Ed3Z18vX
-	uhre5OGMPbVe+ymyvEIo7WUKDA9+TKMtMJ10m0IrKmLyFK2nNI6FAY6NvheT4wT1xuYe455sPcA
-	8
-X-Received: by 2002:a17:907:2d1f:b0:c56:6eb3:e06b with SMTP id a640c23a62f3a-c59ea7be77amr1406701266b.13.1798542394235;
-        Tue, 29 Dec 2026 03:06:34 -0800 (PST)
-Received: from kordpc.lan ([80.248.138.39])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632c41sm853359166b.52.2026.12.29.03.06.33
+        d=1e100.net; s=20260707; t=1798543280; x=1799148080;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=IkhNls96dK0wCRIBLLwZ3wgfHI36BobO6bAlxGd0F+E=;
+        b=DWKlviTnNXkBFPXlSf7z8rzz/ws45YVKIJ9+kIbD7/cjXAYtycswg9mv6zHsJ3KLmd
+         /avxpZtez0aO2cPTC2L0cgIWWz6ba3sJDKTU5ff2iERdH4e79aTf8fPOk4MCAtD84fcV
+         1yAbFvHZEmklidNuGO90FmMLp45MMSBs9jklI+/q/FretJ7bt2RSYz7wlISJRutKrJ8A
+         zCj/eEuJahrfsL909xHmjKzXOTDHV8ZGkFBES//B9DIsXkHgaD3KIdtevTAze53KiPjo
+         cXvuU+y/YL5e7MGsKGU8via9tChfP2PlfLAVpUu145o1Pz8KLPVz7YgREIScA4Y5RUUq
+         E0yw==
+X-Forwarded-Encrypted: i=1; AL+hErF32MUZZPs/QZD17zFvCtJ9dq7sYAZUU2EmMFV4SETZYz1nAxFLIxCkDeUyRuKZGpBV+TipULA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuwx+Msjgcu+U9mMyKoSmfFMMvMiiR8hEeuUCjt3PYk2hoxlCJ
+	cYAoDS6QM9eYY5BfYLrhNz/M9SqH3+2YGt8V2JZuamR236apeiXetPgbvpXSVbk7uEyfoEaxniN
+	Xupd0eWjkunVBYV2A43la9Nb6dmgcbK7sfHgQPb0cS2OIOsE5XdvAPZvWqZE=
+X-Gm-Gg: AZFdTZf+XADUWG/E3OEmEC0R5o2vthNYf27eS9XEd728Ge1UID7fT9e8mNzlaHipFbV
+	ve4gwdv32rG7706bhXdvpAGShIEP3FfQ2U0aWq/+X1bG5cF4Q7FlTdTTbw508Wro5hj7Uv5hWR2
+	ZdE6Z0oSsDsO94jin1cy3cMyKhoMdKqsQqxffSMytFPEImnClYgMQLBSFVSxJZ6B+I5fgKg3xas
+	zuJ7eo2F3bz/zV9EFvv+pZzy5Iqf9pFyhReZ6Skv/uMDtf+muYbr/94UubiI5qHHR0yCm1f9Op7
+	R4UbO5ZTQzHiGm/VmmbCDaS3PdefQy4RTVwh/HTbYDmon3bjqRzfOnJMh70+4+ySMFq4S6GW34n
+	Cv1ecn51dfuc58tCODSrFM03l7iI5wlgPCmtYLzskjCbnFJ89GzQnc9WljFk+iLve20+UTzbAe2
+	36RUnTo++9+5PuLkuO
+X-Received: by 2002:a17:903:46cf:b0:2ed:8bce:aa38 with SMTP id d9443c01a7336-2f77210dd4emr195863365ad.3.1798543280216;
+        Tue, 29 Dec 2026 03:21:20 -0800 (PST)
+X-Received: by 2002:a17:903:46cf:b0:2ed:8bce:aa38 with SMTP id d9443c01a7336-2f77210dd4emr195863085ad.3.1798543279747;
+        Tue, 29 Dec 2026 03:21:19 -0800 (PST)
+Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7a4f45381sm113590845ad.14.2026.12.29.03.21.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:06:33 -0800 (PST)
-From: Kordian Chmielewski <kudzo51@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3] net: dsa: b53: enable assisted learning on the CPU port
-Date: Tue, 29 Dec 2026 12:06:32 +0100
-Message-ID: <20261229110632.660606-1-kudzo51@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        Tue, 29 Dec 2026 03:21:19 -0800 (PST)
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Subject: [PATCH net 0/2] net: stmmac: fix tc offload RX stall and gated
+ register access
+Date: Tue, 29 Dec 2026 19:21:10 +0800
+Message-Id: <20261229-stmmac_tc_fixup-v1-0-d3f8e69453ed@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,142 +116,104 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKaXM2sC/yWM0QqCQBBFf0Xusws6ZFm/IiHrNOYEbrKzRiD+e
+ 1s9nns5Z4NJVDFcig1RXmr6DBnqsgBPPtzF6S0zqKJjTXR2lubZc5+4H/W9Lq4h37TVYTgxj8j
+ WEiUfv2KHIAnX/2jr8BBO3xb2/QNrmZeZeAAAAA==
+X-Change-ID: 20261229-stmmac_tc_fixup-52a5804b7ccf
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Jose Abreu <Jose.Abreu@synopsys.com>,
+        Richard Cochran <richardcochran@gmail.com>
+Cc: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, netdev@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org,
+        Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
+        Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798543275; l=2059;
+ i=hongmei.xu@oss.qualcomm.com; s=20261217; h=from:subject:message-id;
+ bh=HmtOIKyADeMbsV2bRodwjMmZ/pWe/vtheFhzjz4Ip+4=;
+ b=0Pb6kELZnfjC/ioXggpckKA1Ky587Kfbfrsc9aJXVHtQLnZpv+MY48fEP3O1/voSAeO13L5Ok
+ hi9thJUfnsSAoGDjCA/jMtGgQoWdvLVuqgvQmsF9+CY6v44ITe0jmqO
+X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
+ pk=rqnNBxkrL56yI2aoxg/FO85i7+bfMvJ7L9H6/wWidic=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0NSBTYWx0ZWRfXzUCFeTGc6mrC
+ 8GXbrZ5cxjUe4+kGOXIQfRAlV38LD2V4ybbZyrcfGD8xR1i2fISZ201VxclCAzwc0Qy9CNduLkO
+ aGjH3j1QGmoW91d3EL/PsaxFANpqJgM=
+X-Authority-Analysis: v=2.4 cv=OojaWC/t c=1 sm=1 tr=0 ts=6b3397b1 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=ffGvJXY-v4IQiLLo8H4A:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-ORIG-GUID: jAGxD_KemRYmIw_HZNp6aGFfi8LQ4mTB
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0NSBTYWx0ZWRfX26yeYp4H3Dwj
+ grDDPz+J70S53Y8CjYBeEzYlZB4YGECMFoY52TbAPa+JlhoCicaqQNq2E2TYDMW/PkUwdsxCNzS
+ 8EwUb3XF1nTlWKKxdiJVW36xnb/9sniScdoZvNRYteOZOQkAu4x9LkKpHHfD0kEL+r0Zsxb4MCK
+ 9ANGagZSoJYpWDUXbxmhtDwwN4ET+P2TtGWhNBLpUNA/arbqwRIZodk9S1iGTnNNP0BSUD4Qa5d
+ fi9CWAf6YaGgElZFSbhRjZjcTkb/FvlbVOs33VP8NwXnzWnK3XFl/0hMHBOO490jixY7g8SVzbx
+ +rsP9tGRmwJdeZFIweF5wl9i3Vz4NbS3KRibKoWaPgQTAPEWkZLH6QSgMUD0PICloijaaBGtvQL
+ e97weCTzoQxrzERR1u3WeUxaLybeKrQ3fsnENMsolvV5jeYSOEs6DD71rw+NNd0Laj9FyQvh6T2
+ epLQNDjyoXyR4y+tEMg==
+X-Proofpoint-GUID: jAGxD_KemRYmIw_HZNp6aGFfi8LQ4mTB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
+ malwarescore=0 priorityscore=1501 impostorscore=0 bulkscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290045
 
-The switch does not learn addresses from the frames that the CPU sends.
-b53_setup_port() turns learning off on the CPU port, but turning it on
-is not enough: with the bit of the CPU port in the Disable Learning
-register cleared by hand, a BCM4908 still flooded the frames for a
-station behind the CPU port.
+This series fixes two independent bugs in the stmmac tc offload paths.
 
-So when a station moves from a LAN port to an interface of the same
-bridge that is outside the switch, for the switch it stays behind that
-port, as long as the link of the port stays up. This is what happens to
-a client that roams from an access point behind a LAN port to the Wi-Fi
-of the router itself: the bridge knows where it is now, but frames from
-the LAN do not reach it until the old entry ages out, which takes five
-minutes by default. Commit d5f19486cee7 ("net: dsa: listen for
-SWITCHDEV_{FDB,DEL}_ADD_TO_DEVICE on foreign bridge neighbors")
-describes the same case.
+Patch 1 fixes an RX stall after tc block (flower/u32) programming.
+stmmac_setup_tc_block_cb() disables and re-enables NAPI around the
+filter update. If an RX poll uses its full budget while napi_disable()
+is pending, the core completes the NAPI instance and the driver never
+unmasks the channel's DMA RX interrupt. After napi_enable() nothing
+schedules the poll again, so RX stays dead until the interface is
+reset. Adding and deleting a flower filter in a loop under line-rate
+UDP traffic reproduces it.
 
-Let DSA put the addresses that the bridge learns on such interfaces into
-the address table, as static entries towards the CPU port. DSA removes
-such an entry when the bridge sees the station on a LAN port again. This
-also stops the switch from flooding the frames for Wi-Fi clients to all
-LAN ports, which it did because it did not know their addresses.
+Patch 2 stops ndo_setup_tc() from accessing MTL/EST registers while
+the device is closed or suspended and its clocks are gated. On some
+SoCs such an access causes a fatal bus error. It happens on CBS qdisc
+teardown after dev_close(), and when it races with stmmac_suspend(),
+which gates the clocks outside RTNL. A new stmmac_hw_accessible()
+helper, called under priv->lock, guards the register writes:
 
-Set assisted_learning_on_cpu_port in b53_switch_alloc(), which bcm_sf2
-uses as well, and clear it in b53_setup() for the BCM5325 and the
-BCM5365, and for a switch without Broadcom tags. According to Jonas
-Gorski, the first two cannot turn learning off, so their CPU port should
-learn by itself; I could not test that. In the bridge setup that
-Documentation/networking/dsa/b53.rst has for a switch without tags, a
-VLAN interface on the conduit is a port of the bridge, and the bridge
-learns the stations behind the LAN ports on it. DSA would add them all
-as entries towards the CPU port, and they would lose their connection. A
-switch without tags keeps the old behaviour, including the problem above.
+  - CBS: if the hardware is not accessible, only the cached queue
+    config is updated. stmmac_hw_setup() applies it on the next
+    open/resume.
+  - TAPRIO: REPLACE returns -ENETDOWN. DESTROY still clears the
+    software EST state, so the TX path does not keep enforcing a
+    stale max_sdu[] after reopen. It skips the EST/FPE register
+    writes, because the controller reset on open/resume clears them.
 
-This was found by chance in the driver code, while working on OpenWrt
-support for the TP-Link Archer AX6000 v1 and analysing the feedback of a
-user on GitHub. It was then reproduced on that router, which has LAN
-ports on a BCM4908 (bcm_sf2) and on a BCM53134 (b53). A station moves
-from a LAN port to a TAP interface in the bridge, with the same MAC
-address, and is then pinged from the port it left. Without this patch,
-none of 15 pings was answered on the BCM53134, and on the BCM4908 the
-first answer came about five minutes after the move. With it, all 15
-were answered on both.
-
-The kernel was Linux 6.18 with out-of-tree patches. One of them lets b53
-use Broadcom tags on the BCM53134, which is behind a port of the
-BCM4908; mainline does not use them there. With the tags off and the
-bridge set up as in b53.rst, a station on the BCM53134 reached the
-router with this patch (15 of 15 pings), but not with the flag set for
-every switch (0 of 15). No selftests were run.
-
-Fixes: 12f460f23423 ("net: dsa: bcm_sf2: add HW bridging support")
-Fixes: 7edc58d614d4 ("net: dsa: b53: Turn on Broadcom tags")
-Suggested-by: Jonas Gorski <jonas.gorski@gmail.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 ---
+Hongmei Xu (2):
+      net: stmmac: re-enable DMA IRQs after tc block setup
+      net: stmmac: don't touch gated MTL regs from ndo_setup_tc
 
-Notes:
-    v3, from Jonas Gorski's review:
-     - leave out the BCM5325 and the BCM5365, which cannot turn learning off
-     - the comment in b53_switch_alloc() says that the driver turns it off
-     - dropped the part about opcode 1 from the description. It says now
-       only what I measured: turning learning on for the CPU port of the
-       BCM4908 is not enough. So the Fixes tags still name the commits since
-       which the CPU sends tagged frames to a bridged switch, and not
-       f9b3827ee66c, which turned learning off on the CPU port of b53.
-     - tested again on both switches, with the same results
-    The BCM5365 part is only from the review. b53_port_set_learning() and
-    b53_br_flags_pre() skip just the BCM5325 today; that would be a separate
-    patch.
-    v2: https://lore.kernel.org/netdev/20261226201728.857489-1-kudzo51@gmail.com/
-     - set the flag in b53_switch_alloc(), which covers b53 and bcm_sf2,
-       instead of in bcm_sf2 only (Jonas Gorski)
-     - do not set it for a switch without Broadcom tags
-     - tested on a BCM53134, too
-     - dropped Florian's Reviewed-by, because this is a different patch
-    v1: https://lore.kernel.org/netdev/20261222124254.362678-1-kudzo51@gmail.com/
-    
-    I could test only these two switches. On net this is compile-tested only.
-    Jonas, if you have a BCM5325 or a BCM5365, could you test this there,
-    with a station that moves from a LAN port to a bridge port outside the
-    switch? I would like to wait for your Tested-by before this goes in.
-    
-    In the first test on the BCM53134, the kernel without this patch had v1,
-    so the flag was set for the BCM4908 only.
-    
-    When the conduit is a port of another DSA switch and is in the bridge
-    itself, without a VLAN interface, the flag did no harm in my test. It
-    even solved the problem there: after the move, 15 of 15 pings were
-    answered with the flag, and 0 of 15 with v2. v3 does not change that; I
-    did not run this setup again. b53 cannot tell these setups apart, so it
-    is off for all of them.
-    
-    bcm_sf2 does not use b53_setup(), so the flag stays set there. Its CPU
-    port gets Broadcom tags.
-    
-    On the BCM63xx each hash bucket holds one entry. If another station is
-    in it, b53_fdb_add() returns -ENOSPC, DSA prints an error and the switch
-    keeps flooding, as before.
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h      |  1 +
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 30 +++++++++-
+ drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c   | 67 +++++++++++++++++------
+ 3 files changed, 78 insertions(+), 20 deletions(-)
+---
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+change-id: 20261229-stmmac_tc_fixup-52a5804b7ccf
 
- drivers/net/dsa/b53/b53_common.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index 686d5eaf0bbe..3c01f271c649 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -1406,6 +1406,15 @@ static int b53_setup(struct dsa_switch *ds)
- 	 */
- 	ds->untag_bridge_pvid = dev->tag_protocol == DSA_TAG_PROTO_NONE;
- 
-+	/* Without tags, the conduit or a VLAN interface on it is a port of the
-+	 * bridge, which learns the stations behind the user ports there. Do
-+	 * not let DSA point them to the CPU port. The BCM5325 and the BCM5365
-+	 * cannot turn learning off, so their CPU port should not need this.
-+	 */
-+	if (dev->tag_protocol == DSA_TAG_PROTO_NONE || is5325(dev) ||
-+	    is5365(dev))
-+		ds->assisted_learning_on_cpu_port = false;
-+
- 	/* The switch does not tell us the original VLAN for untagged
- 	 * packets, so keep the CPU port always tagged.
- 	 */
-@@ -3479,6 +3488,9 @@ struct b53_device *b53_switch_alloc(struct device *base,
- 	 */
- 	ds->vlan_filtering_is_global = true;
- 
-+	/* b53_setup_port() turns learning off on the CPU port */
-+	ds->assisted_learning_on_cpu_port = true;
-+
- 	mutex_init(&dev->reg_mutex);
- 	mutex_init(&dev->stats_mutex);
- 	mutex_init(&dev->arl_mutex);
-
-base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
--- 
-2.98.0
+Best regards,
+--  
+Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
