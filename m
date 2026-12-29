@@ -1,81 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548206;
-	b=UtLvHHWlfmxlJTWEyzTnZ7uQ5prQb8x/+rUaP8rx9l9o4pVde1dMoGl2KEFgUIo2f4rw
-	 0tGsh3lcO/fV6URKgyY+PKX+RWRc2JPCX93Ok8odf53pMYjlaJ5ANJs+OIWpY5JMqBiE9
-	 gq3UfaykPoEl6lPJlSP12qI6/nPHukSxBW4+vSWpe4Wab1BXDey4BE8rip99D3umYKhTu
-	 kdAyHNMZZbTNgwvdt/TKyEfIXh6grScbBRj6nCAFsqUdD1sm4Y5RyDj7kNcfbw25MIe0c
-	 mYQ+I1/gG6apYFyNHQ+uaiIcX/obaUHw7CGPlop2fTGys1pDh1MOaD78eYs8s3lXchA==
+	t=1798548278;
+	b=OWk/+cmnCrtVja6nTVuhgV1V0cZcrgXIlSRrsMN7IxahWa0C9gWDqKZQ8znUDFVDCHE4
+	 CSatxLgyoY15vbJ5QIYPT93L87AM19K5DSQYtJHoz6w4ccDQjLa7uOYz/MPOlxKiPJNz6
+	 Y4A08KzMC+jRRjWNhHh9vzNGlPMtN7rtg1zG5PvkUlFCoSOwhjKQlDq88ZET5ytGSqGub
+	 YPqLhyWJIhCgE5EPemnWuOaYBivESA6yVXpclbvdObuKnTpGQjHF8ieyfxPCxMIzFYUNj
+	 X82VUFC+5tH/wytpZXed8SuMajAY5piPfDV0VvI78CIcZ9pZImXxfzw+rKUJY5I3LWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548206;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=jUWUvRk6NP/grvE6H87b0NhzpE+7KSsEeg3S+VX0Dao=;
-	b=hu8ojmjePskefM3Ezcj8AM6QYJJsknT5mB+IhS3DK4fe1Wi7qKoeXo+plYmjQeWyvqsN
-	 u704QU7iianAC3QupCeLRIlZqB2i84bY1uwEUZLnJ4peGc4pfticVrdKxbIggkpcBmxTV
-	 ydqsKzwlf+BiL9Tm1GHBgIOv9uWzVUnqT683/ZQwbYAdoIwR8Z01M3JeP0guuDQDCBJa1
-	 SG1L56s6YitVdcTcOopEVvpTm7flueoBIrSEtzTluG4rY9N/IkqQCN88VUXvx1ivLV9ac
-	 HOP/ioyyIUun8e6SrLMimpJtXPtrxZ0mHEVjKuZ3PFYEqnbdG0AgGmi0ZyU58syxhzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548278;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gKTY5Ndeaj/X+vHKetWiFpSVCMexYLt9bRMeL2tSdPo=;
+	b=F11FfqZD0Aiej44c10Nm2Bx2jajHdzAt8VDDBpRCh9nJ7zAYOerPkolO6IAOAoFDSpa+
+	 m5eAakb9Q5PWZ0zSDMSDiqZgcL+fL4FDIqf9V3q1sZQkmhIHqmdEmFhGNGSx2RSEBwsUJ
+	 k7XfpYUeNbp2PjDkBwvMDAnVxZ8lzhq0lZtQ+YmORnRTBmtWciTG/aYKkx5Gf0fEiMWrJ
+	 fTAGVijO4gbY9dSbKO82MgOWSkLxO7GKeTxA+omrBwu2BhH6tRFMm5sOJXFZFpJJFLrhv
+	 Zm50GKCImkhUGoNx48vgUTEafAh+secuDpHL4zlRdwFobYXeYxg68Mnf1CzgeRHVMvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=CTIUicJb;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJvK7k3G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C36606A31F;
-	Tue, 29 Dec 2026 12:43:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61C36606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A0D606A335;
+	Tue, 29 Dec 2026 12:44:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=CTIUicJb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798548206; x=1830084206;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=jUWUvRk6NP/grvE6H87b0NhzpE+7KSsEeg3S+VX0Dao=;
-  b=CTIUicJbUfHN10SgdHVTpnSszcjic2pYVJxetojZMPe1x52fLGED3xBS
-   8pmG83frtKWD3O7MS7ihENkHd2Akuvr9hQDu4/67Ey5xFF+4pfmOJqY2R
-   YNiqDjl1r244I+vKUQcYU53/6OFyusZ/frF4FViZejHgBs6kVQf/IS29D
-   6rGetqnqmiQTX+v3AX/su5h4MhA/unzbTavkX1IK2QgrAzYBMPH1er4xn
-   SGsoSpD4qeBeix4qdK26n5ZlZmIT1LEZWqKJ54u37LdjBqHjaVQuoNR44
-   yd+h3V/4o7YaysdoAesh8u044XKEjoYL81o4jCWKMvAPqjaoQfq9P1UYw
-   w==;
-X-CSE-ConnectionGUID: zmsVzrKiQFmiP6OmI583bA==
-X-CSE-MsgGUID: 2hAnAaS/SdeuPVMskfHdTg==
-X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
-   d="scan'208";a="38253183"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 12:43:23 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:3762]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.171:2525] with esmtp (Farcaster)
- id b6579bf1-54bb-42ba-b1b4-49aea9810cd2; Tue, 29 Dec 2026 12:43:23 +0000 (UTC)
-X-Farcaster-Flow-ID: b6579bf1-54bb-42ba-b1b4-49aea9810cd2
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Tue, 29 Dec 2026 12:43:22 +0000
-Received: from dev-dsk-abuehaze-2b-13cf4e67.us-west-2.amazon.com
- (10.189.118.42) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Tue, 29 Dec 2026
- 12:43:22 +0000
-From: Hazem Mohamed Abuelfotoh <abuehaze@amazon.com>
-To: <netdev@vger.kernel.org>
-CC: <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <horms@kernel.org>, <willemb@google.com>,
-	<almasrymina@google.com>, <kuniyu@google.com>, Hazem Mohamed Abuelfotoh
-	<abuehaze@amazon.com>, <stable@vger.kernel.org>
-Subject: [PATCH net] net: only defer napi_consume_skb() frees of skbs from a remote node
-Date: Tue, 29 Dec 2026 12:42:45 +0000
-Message-ID: <20261229124245.94843-1-abuehaze@amazon.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJvK7k3G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93BEF1F000D9;
+	Tue, 29 Dec 2026 12:44:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798548278;
+	bh=gKTY5Ndeaj/X+vHKetWiFpSVCMexYLt9bRMeL2tSdPo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WJvK7k3GQCBv02kRF2PuiRv1Vj1RsRAaGggejROWrPbHBncA0mSHmZOfMccaz9Yj9
+	 o2E5Z2x7DAew1J/8IR4pnBOMAgkluAGkLs+qqRwtCH9vTaNZeKKqVPkb+ZptTqySr/
+	 z5+n8N9jx5ATCHOcBlxwIYcxbeztHpphzPxBlwizxgH9w2N/BHB+UjDPefVIR0GxJC
+	 Bs4FX/DtkYIL7hAC0HGfUxmGlbu15G/BkvTB1vLGxAYLj4bQ76jgzDHf/3L0tfaGYb
+	 mSDBnKxh/O0CgH+KIXWg7LIV2AyZnaqD/Yl1jxIPUQWXy0EpXpJZemH7lWH80HJY0o
+	 PlccPJB9vMwMw==
+Subject: Re: [PATCH net 1/4] net/mlx5e: TC, Set the mod header action for the
+ extra split
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, cjubran@nvidia.com, cratiu@nvidia.com, gal@nvidia.com,
+ jianbol@nvidia.com, leon@kernel.org, linux-rdma@vger.kernel.org,
+ mbloch@nvidia.com, roid@nvidia.com, saeedm@nvidia.com, shshitrit@nvidia.com
+Date: Tue, 29 Dec 2026 12:44:37 +0000
+Message-ID: <179854827714.2435140.1577429620424223604@kernel.org>
+In-Reply-To: <20261228124217.1137271-2-tariqt@nvidia.com>
+References: <20261228124217.1137271-2-tariqt@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,106 +65,136 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Commit e20dfbad8aab ("net: fix napi_consume_skb() with alien skbs")
-hands every skb whose alloc_cpu is not the current CPU to
-skb_attempt_defer_free(), so that the allocating CPU frees it. That
-removed SLUB lock contention on TX completion, measured before SLUB had
-percpu sheaves.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Since commit e47c897a2949 ("slab: add sheaves to most caches"),
-skbuff_head_cache has percpu sheaves. slab_free() and
-kmem_cache_free_bulk() put a same-node object into the freeing CPU's
-own sheaf, whatever CPU allocated it (can_free_to_pcs() checks only the
-node). A same-node alien skb is therefore as cheap to free locally as
-on its allocating CPU, and deferring it only adds the cost of the
-deferral: the shared defer_count/llist cache lines and a kick IPI to
-the allocating CPU. Remote-node objects still bypass the sheaves, so
-returning those to their own node remains worthwhile.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-Only defer when the allocating CPU's memory node differs from the
-current one. cpu_to_mem()/numa_mem_id() follow the same nearest-memory
-node that can_free_to_pcs() uses. Bogus alloc_cpu values still go to
-skb_attempt_defer_free(), which warns about them.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Drivers that free completed TX skbs with napi_consume_skb() pay this
-cost whenever TX completion runs on a different CPU than the one that
-allocated the skb. That is common for TCP when GSO segments in software:
-skb_segment() allocates every segment on the CPU that transmits it, and
-the completion runs on the CPU that services the TX queue.
+- [Medium] Setting MLX5_FLOW_CONTEXT_ACTION_MOD_HDR in
+  extra_split_attr_dests() makes VLAN-push-only split flows attach a…
 
-Measured with the ENA driver, which calls napi_consume_skb() on TX
-completion, TSO off, iperf2 TCP, skb_defer_max=128. Each value is the
-P50 of the per-second total PPS over a 60 s run, averaged over the runs
-listed.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  makes it reachable for VLAN-push-only flows.
 
-c8gn.24xlarge (Graviton4, single NUMA node), P50 PPS averaged over the
-6 combinations of 64/128 streams and MSS 96/192/340, 3 rounds:
+--
 
-                 Mpps (CV)        vs v7.4   call-function IPIs/round
-  v7.4           22.74 (1.8%)       -       30.3M
-  v7.4 + patch   24.45 (0.6%)     +7.5%     1.2M
+net/mlx5e: TC, Set the mod header action for the extra split
 
-c8gn.48xlarge (Graviton4, two NUMA nodes), NIC IRQs on node 0, iperf2
-on node 1, same 6 combinations, 3 rounds:
+extra_split_attr_dests() moves internal and external destinations to a post
+action rule and adds a mod header action that sets the id this rule matches
+on. This commit also sets MLX5_FLOW_CONTEXT_ACTION_MOD_HDR there, so that the
+modify header is attached for flows whose only header change is a VLAN push.
 
-                 Mpps (CV)        vs v7.4   call-function IPIs/round,
-                                            node 0 / node 1
-  v7.4           22.31 (1.4%)       -       23.5M / 4.1M
-  v7.4 + patch   23.82 (0.8%)     +6.8%     0.07M / 4.5M
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> index 3635579717327..cc19931b3a53c 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> @@ -1841,6 +1841,7 @@ extra_split_attr_dests(struct mlx5e_tc_flow *flow,
+>  	if (err)
+>  		goto err_post_act_set_handle;
+>  
+> +	attr->action |= MLX5_FLOW_CONTEXT_ACTION_MOD_HDR;
 
-Fixes: e20dfbad8aab ("net: fix napi_consume_skb() with alien skbs")
-Cc: stable@vger.kernel.org # 7.0+
-Signed-off-by: Hazem Mohamed Abuelfotoh <abuehaze@amazon.com>
----
- net/core/skbuff.c | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+[Severity: Medium]
+Can this leak a reference on the mlx5e_mod_hdr_handle when an unready
+multipath flow is retried?
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 8ac7ad1378a1..63af031cee4e 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -1503,6 +1503,27 @@ void napi_skb_free_stolen_head(struct sk_buff *skb)
- 	napi_skb_cache_put(skb);
- }
- 
-+/*
-+ * Only hand an alien skb back to its allocating CPU when that CPU is on
-+ * another memory node. A same-node free goes to this CPU's percpu slab
-+ * sheaf as cheaply as it would on the allocating CPU, so deferring it only
-+ * adds the remote kick. A remote-node object cannot use the local sheaf
-+ * and is still worth returning to its own node.
-+ */
-+static bool skb_alloc_cpu_on_remote_node(const struct sk_buff *skb)
-+{
-+	unsigned int cpu = skb->alloc_cpu;
-+
-+	if (cpu == smp_processor_id())
-+		return false;
-+
-+	/* Let skb_attempt_defer_free() handle, and warn about, bogus values. */
-+	if (unlikely(cpu >= nr_cpu_ids))
-+		return true;
-+
-+	return cpu_to_mem(cpu) != numa_mem_id();
-+}
-+
- /**
-  * napi_consume_skb() - consume skb in NAPI context, try to feed skb cache
-  * @skb: buffer to free
-@@ -1525,7 +1546,7 @@ void napi_consume_skb(struct sk_buff *skb, int budget)
- 	DEBUG_NET_WARN_ON_ONCE(!in_softirq());
- 
- 	if (!static_branch_unlikely(&skb_defer_disable_key) &&
--	    skb->alloc_cpu != smp_processor_id() && !skb_shared(skb)) {
-+	    skb_alloc_cpu_on_remote_node(skb) && !skb_shared(skb)) {
- 		skb_release_head_state(skb);
- 		return skb_attempt_defer_free(skb);
- 	}
+With this bit set in extra_split_attr_dests() (en_tc.c), post_process_attr()
+now attaches a modify header for flows that only push a VLAN. If a later step
+in mlx5e_tc_add_fdb_flow() fails, such as alloc_flow_attr_counter() or the
+rule installation, nothing on the error path detaches it.
+
+For a flow on the unready list, the worker then keeps the same flow object
+and tries it again on the next port affinity event:
+
+mlx5e_tc_reoffload_flows_work()
+	if (!mlx5e_tc_add_fdb_flow(flow->priv, flow, NULL))
+		unready_flow_del(flow);
+
+On that retry the split is not repeated, because out_count was already
+reduced, but attr->action still has the bit set. mlx5e_tc_attach_mod_hdr()
+would run a second time:
+
+	WARN_ON(attr->modify_hdr);
+	attr->modify_hdr = mlx5e_mod_hdr_get(mh);
+	attr->mh = mh;
+
+This triggers the warning and takes another reference on the same handle.
+mlx5_free_flow_attr_actions() detaches only once when the flow is deleted, so
+would the handle and its hardware modify header object ever be freed?
+
+The missing unwind already affected flows that had the bit set before this
+patch, but the modify header attach is new for flows that only push a VLAN.
+
+The patch "net/mlx5e: TC, Free the mod header actions of every flow attr"
+mentions an unwind added later, but it does not appear to be in this series.
+Should the modify header, and the other state acquired by the failed attempt,
+be released when mlx5e_tc_add_fdb_flow() fails for a flow that is kept?
+
+>  	esw_attr->out_count = split_count;
+>  	attr->extra_split_ft = mlx5e_tc_post_act_get_ft(post_act);
+>  	flow->extra_split_attr = attr2;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does the extra split rule ever
+get updated when the encap state of its destinations changes? Flows with a
+pedit could already reach this rule, and this patch makes it reachable for
+flows that only push a VLAN.
+
+extra_split_attr_dests() (en_tc.c) copies the destinations by value,
+including the encap flags and the pkt_reformat pointer, and offloads the rule
+once:
+
+	for (i = split_count, j = 0; i < esw_attr->out_count; i++, j++)
+		esw_attr2->dests[j] = esw_attr->dests[i];
+	...
+	err = mlx5e_tc_post_act_offload(post_act, handle);
+
+attr2 is then stored only in flow->extra_split_attr and is not on
+flow->attrs. The handlers in en/tc_tun_encap.c, mlx5e_tc_encap_flows_add(),
+mlx5e_tc_encap_flows_del(), mlx5e_invalidate_encap() and
+mlx5e_reoffload_encap(), update the attr from mlx5e_tc_get_encap_attr() and
+re-offload only flow->attr and the attrs on flow->attrs.
+
+Consider a flow that mirrors, pushes a VLAN, then forwards to a plain uplink
+and a tunnel device.
+
+If the tunnel neighbour is unresolved when the flow is added, the copy lacks
+MLX5_ESW_DEST_ENCAP_VALID, and esw_setup_dest_fwd_vport() programs the
+destination with no reformat and no error. When the neighbour resolves,
+mlx5e_tc_encap_flows_add() restores the main rule, which forwards to
+extra_split_ft.
+
+Would the tunnel copy then be lost or sent without encapsulation?
+
+If the neighbour was valid and its MAC or state changes,
+mlx5e_tc_encap_flows_del() removes the main rule and the post actions on
+flow->attrs, then releases the reformat:
+
+	mlx5_packet_reformat_dealloc(priv->mdev, e->pkt_reformat);
+
+The extra split rule is still installed and still uses that reformat.
+mlx5e_invalidate_encap() has the same sequence.
+
+Once the flow returns to the fast path, can packets go out with the stale
+encap header? With HW steering the header slot goes back to a shared pool, so
+from reading the code it looks like another tunnel could have reused it by
+then.
+
+The later patch "net/mlx5e: TC, Reject encap destinations in more than one
+flow attr" does not seem to cover this, as all the encap destinations here
+are parsed into a single attr.
+
+Could these handlers unoffload the extra split rule before the reformat is
+released, and offload it again with the updated destinations?
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228124217.1137271-1-tariqt%40nvidia.com
