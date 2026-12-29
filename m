@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524274;
-	b=OO0gURuS31EMiQSDGC8IXfCG88PHnmscucgNNP6wD30xoixb6ecEvuv8eEFiLyL6FpVa
-	 U0eFBNcn1CjUkqH25d14Z/ljzh1EncJlytERNBxRfJUvAHPosXoJP+2Tkl+OtR69WTazF
-	 tH/bH8/p+LqtMtG7yGA91CWdAE2t4CCC5i7zx6Cvmtnni8KPqKKtG3cAvwAjtoSPXyyLp
-	 5wcLGAs2RUEx8AbS7TXu1aV+JXoRMMaUMfhl8sKL4NRpe6YFdVChlxEHLnnWGjDS8AhxA
-	 P2Tnf6/9ktiO1n38iBgsR+z6J0o/rUhXTYsZwxjTpcVEPjAsswNADgCD2fwf7TRo7jQ==
+	t=1798524275;
+	b=bB7QIlezP8ELn4Gm4lwZiMKImUO5rItfPnYLAxWbr86SR/UfQJmBdLUwwSrR9P0uBKcb
+	 hYbimhZWZJt3gl0GEswN2MmHD/45lD24LSWn3Rnv5cbvuqDyIwTKX8NDjyo/RKB8nKrhV
+	 DzYrE8db+ROSWbGXUaIwW9GXVosCiQ3MrTqDM/3sRrzDM8x/AbDoLCPDIrNjZAYj+T2SU
+	 zYKQPRihKzIDxy3WdlImBZ0YU6Z53PBK0YGoXXkKYbpGU71sQ/7LhW7E8kh2qCrU8Q5Hc
+	 KTzEOKuHmk7iPQt5+51mxRryqRwUXxejs8KRjgDyovvjQZnBkTZKDY/CsbJzGj/V6mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524275;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=TpNFz+vDxWeEzI4CSQ8OJuyoQzaKhoa6WAL5/Pobpmo=;
-	b=xDRhZqG5ykvBVd7To5fzX/2HPKk9eTUAEUJ7vRBGECDry/Ch5URh0tXZ+fW8R6RpRgbI
-	 I3ia0ksH0oDeqeE4ySD3omrOpHAKUm7OsVuEcp5fxRmjODCo+bdIu7f3F8tQ7KDNCaErf
-	 Bu4KzyOfUHLpvFH6ebXk6BuFbRbeSJfdnb6r/gyWirgOOwlHGyH3NLkUhhfPvE7dLybRk
-	 15wdTGJ8U+oh6c+GsyDjPXvwxNkiMtbnmIt8V7CbKxj0jUwxQuKUAr67u3CPTExKseJsU
-	 FzlLrWykjwPRAamFXz5tq4uWuEL8Tal6tAbAJKmGWXHplUl+fdNYM9FWriU9vAQYRPg==
+	bh=p7CQMrnH1t0FRcz3HwPI0ja/Rq/kuuTY7ZpDhZ0rlZo=;
+	b=0xdGx1bcLjUCp0h09tYFKk5bR+G+hm24pLMj06HbYXorTJ99oLd4kLqnp0YVg1zTGnld
+	 PczwsdCUR+nsJp+7FoV923H0wdmnQjf+h47B52eupr8n+4lcMkPou4gR5MUuJL/wcfB5V
+	 jfUwnGjjNri1pNMKC8abbE6pqo2i+EEqrE2/2NglnHTT8VSP314AA79cZBOh3aXrqdztq
+	 j5++syewsTA/M3jwsTKvJqjorv6PjO52K/XS9fx3cS2G/QFWI1w17VXUr9ZSs/E0aEG5h
+	 HFKLRIWzbTFzUQA1aTb1gFc0K+hxFgj+TJc+sCNwbmXUvyQ4I5lsrf82PUsZHejZ2pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHbAl52L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUhg3SlQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA28B606A689
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 06:04:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF945606A683
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 06:04:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHbAl52L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D360F1F000DA;
-	Tue, 29 Dec 2026 06:04:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUhg3SlQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 197051F000D9;
+	Tue, 29 Dec 2026 06:04:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798524274;
-	bh=TpNFz+vDxWeEzI4CSQ8OJuyoQzaKhoa6WAL5/Pobpmo=;
+	s=k20260515; t=1798524275;
+	bh=p7CQMrnH1t0FRcz3HwPI0ja/Rq/kuuTY7ZpDhZ0rlZo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YHbAl52LFRnWrg5j18JCk5S7lVNtCXDG17b5lpJW82jihcfMXUYDQHzYJhpGXfRkj
-	 XRTeMKg+TLKzLQmYXAWqh1oMGfceyeQD3YLSJTPl9SjTJ0wnRKjShnrLcvtSArwfb2
-	 cUwLiOlGkbn9xDa4I1c+DtuhtjIBcT7wEybV1kjia7BWRO6ZyoZ2l8VGN4T64zyxI0
-	 fFQ+9yzjQVkHswhlps4/wiDVQ8af9AFWubjl1IZupRxx1ZFOX/BMKUz4hkvHu9I0ti
-	 KbVgOaN1+77H/SJnzXL+H/2oFTun4I84/UqNSzbXXvFsn9n8Vuj0QV2bOa0WGBt2dC
-	 4fGsrkr0QS2kg==
-Subject: Re: [PATCH net v4 2/4] bnxt_en: Unwind queue start instead of closing
- the device
+	b=TUhg3SlQhjborRO1TzkksktQxAyPmq0PrLjd/gEy+ZbYYRK5jln4Qhi6Gxs6LxVRk
+	 rGFAy7njsTOpsRqcRzxR2//OPpIYawJbHl4AzbF1B0LxpaqAj8Y2yubmGbhctryJAC
+	 l35DAQZLY+YLeP4fbBO9Jlo9evhRD/XznGZBAOebI/QY+BveDDczzHUZa8BhWgqOYG
+	 RHJQ9Pmpl6dVarBVcvgCTKBrFZ56GTs/7pX879amrVH2EnDkPMWPRiPgy+wtStZlmJ
+	 yPHLBzSayWRg9IFMNrsJaCxTeMONMtbxq905nU8RNpqIL8l5aiY5VCxo9dgRBFJmxK
+	 Bo1jznylX2EQA==
+Subject: Re: [PATCH net v4 3/4] bnxt_en: Propagate MRU update errors in queue
+ stop and start
 From: netdev-bot+sashiko@kernel.org
 To: pavan.chebbi@broadcom.com
 Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
  andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, pabeni@redhat.com
-Date: Tue, 29 Dec 2026 06:04:33 +0000
-Message-ID: <179852427339.2435140.2087743440232502059@kernel.org>
-In-Reply-To: <20261225054647.2304552-3-pavan.chebbi@broadcom.com>
-References: <20261225054647.2304552-3-pavan.chebbi@broadcom.com>
-X-sashiko-severity: Critical
+Date: Tue, 29 Dec 2026 06:04:34 +0000
+Message-ID: <179852427461.2435140.11265935870371514301@kernel.org>
+In-Reply-To: <20261225054647.2304552-4-pavan.chebbi@broadcom.com>
+References: <20261225054647.2304552-4-pavan.chebbi@broadcom.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issue(s) to consider.
 
-Critical: 1 · High: 5 · Medium: 4 (2) · Low: 3 (2)
+Critical: 0 · High: 2 · Medium: 3 (2) · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,650 +76,385 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [High] In this patch, bnxt_set_vnic_mru_p5() ignores the return value
-  of bnxt_hwrm_vnic_update() and returns 0.
-- [High] After a double failure, bnxt_queue_start() re-enables NAPI with
-  in_reset = true and rx_next_cons = 0xffff so that leftover completions…
-- [High] Without TPH, bnxt_queue_stop() neither frees nor clears the RX
-  completion ring.
-- [High] The new unwind in bnxt_queue_start() treats bnxt_queue_stop() as
-  proof that the hardware rings are released, but bnxt_queue_stop()…
-- [Medium] bnxt_tph_update() now breaks out of the loop on any
-  netdev_rx_queue_restart() error.
-- [Medium] The new saved-queue block in bnxt_queue_start() first frees
-  every buffer the saved queue held.
-- [Medium] bnxt_en: deferred page_pool_destroy() causes zcrx DMA use-
-  after-unmap
-- [Medium] bnxt_en: queue start error paths allow doorbell writes to
-  freed CQ rings
-- [Low] The commit message describes the old HWRM-failure path only as
-  hitting the RTNL assertion in __dev_close_many().
-- [Low] The new comment in bnxt_queue_start() says the driver will post
-  the saved queue's buffers again from index 0.
+- [High] A transient VNIC_UPDATE failure while a memory provider is being
+  removed can put the old provider-backed queue back into service after…
+- [High] After a failed MRU clamp, bnxt_queue_stop() releases the queue
+  on the stated basis that this stops the ring from posting the caller's…
+- [Medium] The second cancel_work_sync(&cpr->dim.work) in
+  bnxt_queue_stop() does not guarantee that DIM work can no longer be…
+- [Medium] bnxt_set_queue_vnics_mru() returns at the first VNIC whose
+  clamp fails, and bnxt_queue_stop() then frees the RX and AGG rings…
+- [Low] The commit message says a failed clamp schedules "a reset that
+  restores every VNIC", and the comment in bnxt_queue_stop() says the…
+- [Low] The comment above synchronize_net() in bnxt_queue_stop(), "Make
+  sure NAPI sees that the VNIC is disabled", no longer matches the code.
 
 Confirmed issues, not fixed yet:
-- [Critical] The rollback enabled by this patch can leave a provider-
-  backed queue live after an io_uring zcrx close.
-- [High] When the saved queue also fails to start, bnxt_queue_start()
-  leaves its RX ring with fw_ring_id == INVALID_HW_RING_ID until the…
-- [Low] The new comment in bnxt_queue_mem_free() says "A failed start
-  zeroes the clone" and that the driver keeps the ring memory.
+- [Medium] In this patch, the second cancel_work_sync(&cpr->dim.work) in
+  bnxt_queue_stop() can drop DIM work that is queued but has not run,…
 
 Pre-existing issues:
 - [Medium] This problem wasn't introduced by this patch, but
-  bnxt_queue_stop() cancels the DIM work only once, while NAPI is still…
-- [Medium] This problem wasn't introduced by this patch, but
-  bnxt_queue_mem_alloc() clears the running queue's page pool NAPI…
-- [Low] This problem wasn't introduced by this patch, but
-  bnxt_queue_stop() calls page_pool_disable_direct_recycling() before…
-- [Low] This problem wasn't introduced by this patch, but
-  bnxt_tph_update() writes the new steering tag to the PCIe ST table…
+  bnxt_queue_stop() adds another instance of it.
+- [Medium] This problem wasn't introduced by this patch, but without TPH
+  bnxt_queue_stop() does not drain or clear the RX completion ring…
 
 --
 
-bnxt_en: Unwind queue start instead of closing the device
+bnxt_en: Propagate MRU update errors in queue stop and start
 
-This commit makes bnxt_queue_start() release the queue with bnxt_queue_stop()
-on any failure and return the error, instead of returning with NAPI enabled or
-calling netif_close(). The core can then restart the saved queue, whose ring
-is refilled from index 0. If the saved queue also fails to start, the driver
-keeps the ring memory, releases the buffers and schedules a device reset.
+This commit returns VNIC_UPDATE errors from bnxt_set_vnic_mru_p5() and
+restores the cached MRU when an update fails. Queue start unwinds on such an
+error, while queue stop logs it, schedules a reset and still releases the
+queue. It also cancels the DIM work a second time once NAPI is disabled, and
+annotates the lockless accesses to the cached MRU.
 
-> An earlier HWRM failure calls netif_close(), which needs RTNL.
-> netdev_rx_queue_reconfig() holds only the netdev instance lock, so a
-> caller that binds a memory provider, such as devmem bind or io_uring
-> zcrx, hits the RTNL assertion in __dev_close_many().
+> Stop at the first failed update, when
+> clamping as well as when restoring. A failed clamp schedules a reset
+> that restores every VNIC, and if firmware has stopped responding, each
+> further VNIC would wait for its own command timeout.
 
 [Severity: Low]
-This isn't a bug in the code, but could this paragraph also mention the crash
-that follows the assertion?
+Is it accurate that the reset restores every VNIC when firmware has stopped
+responding? The new comment in bnxt_queue_stop() makes a similar statement
+("which the reset recovers").
 
-In the old err_reset path of bnxt_queue_start() in
-drivers/net/ethernet/broadcom/bnxt/bnxt.c, the RTNL assertion only warns and
-the close goes ahead:
+In that case the HWRM_RING_FREE commands that follow the failed clamp also
+time out with -EBUSY, so this code runs:
 
-netif_close()
-  __dev_close_many()
-    bnxt_close()
-      bnxt_close_nic()
-        __bnxt_close_nic()
-          bnxt_free_mem()
-            kfree(bp->rx_ring);
-            bp->rx_ring = NULL;
+drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_queue_stop() {
+	...
+	if (stuck)
+		bnxt_stop_dma(bp);
+	...
+}
 
-netdev_rx_queue_reconfig() then calls ndo_queue_start() with old_mem, and
-bnxt_queue_start() writes through &bp->rx_ring[idx] with no NULL check. This
-also happens for callers that hold RTNL.
+bnxt_stop_dma() sets BNXT_STATE_DMA_STOPPED, unless a firmware reset or fatal
+condition is already flagged. The scheduled reset then closes the NIC and
+cannot reopen it:
 
-As written, the text describes only the assertion.
+bnxt_reset_task()
+  bnxt_open_nic()
+    bnxt_check_dma_stopped()   returns -ENODEV
+
+No VNIC is restored and the driver has to be rebound.
+
+Could the commit message and the comment describe the reset as best-effort
+recovery instead?
 
 > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index e0a6fc5cf5e0c..291a4182247f4 100644
+> index 291a4182247f4..d7bd136366a9d 100644
 > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -14878,7 +14878,7 @@ static void bnxt_tph_update(struct bnxt *bp)
->  		if (err) {
->  			netdev_err(dev, "RX queue restart failed: err=%d\n",
->  				   err);
-> -			continue;
-> +			break;
->  		}
-
-[Severity: Medium]
-Can this break in bnxt_tph_update() leave the remaining rings with stale
-steering tags when the failed queue is still healthy?
-
-netdev_rx_queue_restart() also returns an error when nothing was stopped, for
-example when the replacement memory can't be allocated:
-
-net/core/netdev_rx_queue.c:netdev_rx_queue_reconfig() {
-    ...
-	err = qops->ndo_queue_mem_alloc(dev, qcfg_new, new_mem, rxq_idx);
-	if (err)
-		goto err_free_old_mem;
-    ...
-}
-
-It returns an error as well when the saved queue was restored successfully.
-In both cases no reset is scheduled, but the rings after this one with a
-pending irq->new_tag are skipped.
-
-bnxt_sp_task() has already cleared BNXT_TPH_UPDATE_SP_EVENT by then, so
-nothing appears to retry them until another IRQ affinity change.
-
-The commit message justifies stopping only for a queue left without rings.
-Could the loop stop only in that case?
-
->  
->  		irq->tag = tag;
-
-[Severity: Low]
-This is a pre-existing issue, but can irq->tag get out of sync with the
-steering tag table in bnxt_tph_update() when a restart fails?
-
-The table is written before the restart result is known:
-
-	if (pcie_tph_set_st_entry(bp->pdev, irq->msix_nr, tag))
-		continue;
-
-	err = netdev_rx_queue_restart(dev, irq->ring_nr);
-
-If the restart fails and the saved queue is restored, the table holds the new
-tag while irq->tag still holds the old one.
-
-If the affinity later moves back to the previous CPU, wouldn't the
-irq->tag == tag check skip the update and leave the wrong tag in the table?
 
 [ ... ]
 
-> @@ -16729,6 +16735,7 @@ static int bnxt_queue_mem_alloc(struct net_device *dev,
->  	clone->rx_sw_agg_prod = 0;
->  	clone->rx_next_cons = 0;
->  	clone->need_head_pool = false;
-> +	clone->saved_queue = false;
->  	clone->rx_page_size = qcfg->rx_page_size;
->  	clone->rx_agg_bmap = NULL;
->  	clone->rx_tpa = NULL;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can a failed
-bnxt_queue_mem_alloc() leave direct page pool recycling disabled on the
-running queue?
-
-The function copies the live ring into the clone and then calls
-bnxt_reset_rx_ring_struct(), which writes through the shared pool pointers:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_reset_rx_ring_struct() {
-    ...
-	rxr->page_pool->p.napi = NULL;
-	rxr->page_pool = NULL;
-	rxr->head_pool->p.napi = NULL;
-	rxr->head_pool = NULL;
-    ...
-}
-
-If bnxt_alloc_rx_page_pool() or a later allocation then fails,
-netdev_rx_queue_reconfig() goes to err_free_old_mem without stopping or
-starting the queue.
-
-Nothing calls bnxt_enable_rx_page_pool() for the running queue after that, so
-does it stay on the slower recycling path until the next restart or reopen?
-
-> @@ -16810,6 +16817,12 @@ static void bnxt_queue_mem_free(struct net_device *dev, void *qmem)
->  	struct bnxt *bp = netdev_priv(dev);
->  	struct bnxt_ring_struct *ring;
->  
-> +	/* A failed start zeroes the clone. Driver has kept that ring
-> +	 * memory and the reset will free it.
-> +	 */
-> +	if (!rxr->page_pool)
-> +		return;
+> -static int bnxt_set_rss_ctx_vnic_mru(struct bnxt *bp, u16 mru, int rxr_id)
+> +static int bnxt_set_queue_vnics_mru(struct bnxt *bp, u16 mru, int rxr_id)
+>  {
+>  	struct ethtool_rxfh_context *ctx;
+>  	unsigned long context;
+> -	int rc;
+> +	int i, rc;
 > +
-
-[Severity: Low]
-This isn't a bug, but should this comment in bnxt_queue_mem_free() say "a
-failed restart of the saved queue" instead of "a failed start"?
-
-When a new queue fails to start, bnxt_queue_stop() copies the live ring state
-back into the clone and bnxt_queue_start() returns before the memset():
-
-	if (!saved) {
-		...
-		return rc;
-	}
-
-In that case page_pool is still set, and bnxt_queue_mem_free() must free the
-memory.
-
-[ ... ]
-
-> @@ -16918,6 +16934,17 @@ static int bnxt_queue_start(struct net_device *dev,
->  	bnapi = rxr->bnapi;
->  	cpr = &bnapi->cp_ring;
->  
-> +	/* The saved queue was stopped with its ring partly consumed, but the
-> +	 * new hardware ring starts at index 0. Post its buffers again from
-> +	 * index 0.
-> +	 */
-
-[Severity: Low]
-This isn't a bug, but is "Post its buffers again" accurate for what
-bnxt_queue_start() does here?
-
-bnxt_clear_one_rx_ring() calls bnxt_free_one_rx_ring_skbs(), which returns the
-saved buffers to their page pools. bnxt_alloc_one_rx_ring() then allocates new
-ones.
-
-Could the comment say that the buffers are freed and reallocated, so that it
-is clear this step depends on memory allocation and can fail? The commit
-message uses the same wording.
-
-> +	if (clone->saved_queue) {
-> +		bnxt_clear_one_rx_ring(bp, rxr);
-> +		rc = bnxt_alloc_one_rx_ring(bp, idx);
+> +	for (i = 0; i < bp->nr_vnics; i++) {
+> +		rc = bnxt_set_vnic_mru_p5(bp, &bp->vnic_info[i], mru, rxr_id);
 > +		if (rc)
-> +			goto err_reset;
+> +			return rc;
 > +	}
 
 [Severity: Medium]
-Can bnxt_queue_start() report the saved queue as healthy here when its ring is
-short or empty?
+Can this early return leave more VNICs than necessary pointing at a ring that
+is about to be freed?
 
-bnxt_clear_one_rx_ring() has just freed every buffer the saved queue held. The
-refill helpers bnxt_alloc_one_rx_ring_skb() and
-bnxt_alloc_one_rx_ring_netmem() return void, and they only warn when they stop
-early:
+If the clamp of vnic_info[0] fails, bnxt_set_queue_vnics_mru() in bnxt.c skips
+the ntuple VNIC and all the RSS context VNICs. A failure on one RSS context
+likewise skips the later ones. bnxt_queue_stop() then frees the RX and
+aggregation rings anyway, while the skipped VNICs keep their full MRU and RSS
+tables that still reference the queue.
 
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_alloc_one_rx_ring_skb() {
-    ...
-	netdev_warn(bp->dev, "init'ed rx ring %d with %d/%d skbs only\n",
-		    ring_nr, i, bp->rx_ring_size);
-	break;
-    ...
-}
+Before this patch bnxt_set_vnic_mru_p5() returned 0 for every clamp, so both
+loops always finished.
 
-bnxt_alloc_one_rx_ring() still returns 0 in that case. Only a TPA data
-allocation failure returns an error.
+The commit message explains the early stop by the cost of one command timeout
+per VNIC when firmware is unresponsive. When firmware answers a single
+VNIC_UPDATE with an error, __hwrm_send() returns promptly, so that cost does
+not apply.
 
-If page pool allocation fails before any buffer is posted, there would be no
-RX completions to make NAPI refill the ring, and no reset is scheduled. Should
-the number of posted buffers be checked here?
-
-A completely empty ring looks unlikely, since the freed buffers normally go
-back to the same page pool. Before this patch, though, the saved queue kept
-its buffers and this path didn't depend on allocation.
-
-[Severity: High]
-What happens to completions left behind by the failed new queue when the saved
-queue is restarted here in bnxt_queue_start()?
-
-Without TPH, bnxt_queue_stop() neither frees nor clears the RX completion
-ring, because that is done only under this check:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_queue_stop() {
-    ...
-	if (bp->tph_mode) {
-		...
-		bnxt_hwrm_cp_ring_free(bp, rxr->rx_cpr);
-		bnxt_clear_one_cp_ring(bp, rxr->rx_cpr);
-	}
-    ...
-}
-
-Suppose the new queue enables NAPI and one VNIC, and a later VNIC or RSS
-context update fails while traffic is arriving. Any completions still pending
-when NAPI is disabled are then processed against the refilled saved ring, with
-rx_next_cons = 0.
-
-bnxt_rx_pkt() compares only the index:
-
-	cons = rxcmp->rx_cmp_opaque;
-	if (unlikely(cons != rxr->rx_next_cons)) {
-
-On a mismatch, bnxt_sched_reset_rxr() schedules a full device reset on P5+
-chips, which defeats the rollback.
-
-On a match, or for a stale TPA_END, can the driver pass up a buffer that the
-hardware hasn't filled and still owns?
-
-bnxt_clear_one_rx_ring() also leaves the old tpa_info->len, agg_count, agg_arr
-and agg_id_tbl values in place. The double-failure path below discards pending
-completions, but this path doesn't seem to.
+Would it work to record the first error and continue when clamping, and stop
+early only on -EBUSY? The unwind in bnxt_queue_start() goes through the same
+function via bnxt_queue_stop().
 
 [ ... ]
 
-> @@ -16962,21 +16988,47 @@ static int bnxt_queue_start(struct net_device *dev,
->  
->  		rc = bnxt_set_vnic_mru_p5(bp, vnic, mru, idx);
->  		if (rc)
-> -			return rc;
-> +			goto err_release;
->  	}
-
-[Severity: High]
-Will this goto in bnxt_queue_start() be taken when the MRU update itself
-fails?
-
-At this commit bnxt_set_vnic_mru_p5() drops the firmware status:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_set_vnic_mru_p5() {
-    ...
-	vnic->mru = mru;
-	bnxt_hwrm_vnic_update(bp, vnic,
-			      VNIC_UPDATE_REQ_ENABLES_MRU_VALID);
-
-	return 0;
-}
-
-If bnxt_hwrm_vnic_update() fails while restoring the MRU, the queue is
-reported as started while RX stays dead on that VNIC.
-
-If it fails while clamping the MRU to 0 in bnxt_queue_stop(), the rings are
-freed under a VNIC that is still active.
-
-This looks to be fixed by a later patch in the series, "bnxt_en: Propagate MRU
-update errors in queue stop and start". Should that change come before this
-one, or be folded into it?
-
-> -	return bnxt_set_rss_ctx_vnic_mru(bp, mru, idx);
-> +	rc = bnxt_set_rss_ctx_vnic_mru(bp, mru, idx);
-> +	if (!rc) {
-> +		bnxt_enable_rx_page_pool(rxr);
-> +		return 0;
-> +	}
-> +	goto err_release;
->  
->  err_reset:
-> -	netdev_err(bp->dev, "Unexpected HWRM error during queue start rc: %d\n",
-> -		   rc);
+> @@ -16982,15 +16997,7 @@ static int bnxt_queue_start(struct net_device *dev,
 >  	napi_enable_locked(&bnapi->napi);
 >  	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
-> -	netif_close(dev);
-> +err_release:
-> +	saved = clone->saved_queue;
-> +	bnxt_queue_stop(dev, qmem, idx);
-
-[Severity: Medium]
-In TPH mode, can enabling NAPI and arming the NQ here in
-bnxt_queue_start() cause a doorbell write for a completion ring that
-has already been freed?
-
-bnxt_queue_stop() has just freed rxr->rx_cpr and, with shared rings,
-each txr->tx_cpr:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_queue_stop() {
-    ...
-		bnxt_hwrm_cp_ring_free(bp, rxr->rx_cpr);
-		bnxt_clear_one_cp_ring(bp, rxr->rx_cpr);
-    ...
-}
-
-Neither call touches cp_db.db_key64, which still holds the old ring
-id, and nothing drains the NQ. If a CQ notification was still unread
-when NAPI was disabled, the poll that follows would process it:
-
-bnxt_poll_p5()
-  __bnxt_poll_work()        sets cpr2->had_work_done = 1
-  __bnxt_poll_cqs_done()
-    bnxt_writeq()           uses the stale cpr2->cp_db.db_key64
-
-__bnxt_poll_work() sets had_work_done even when the ring is empty, and
-__bnxt_poll_cqs_done() doesn't check for INVALID_HW_RING_ID the way
-bnxt_disable_int() does. Setting in_reset and rx_next_cons doesn't
-help, because they only affect how RX completions are handled.
-
-The doorbell would then arm a CQ id that this queue no longer owns.
-Could firmware have given that id to another ring by then?
-
-The err_reset label has a similar window. It enables NAPI and arms the
-NQ before calling bnxt_queue_stop(), when some of the completion rings
-may not have been allocated again yet. That ordering was there before
-this patch.
-
-Would it be better for __bnxt_poll_cqs_done() to skip rings with an
-invalid fw_ring_id, or for bnxt_queue_stop() to drain the NQ before
-NAPI is enabled again?
+>  
+> -	mru = bp->dev->mtu + VLAN_ETH_HLEN;
+> -	for (i = 0; i < bp->nr_vnics; i++) {
+> -		vnic = &bp->vnic_info[i];
+> -
+> -		rc = bnxt_set_vnic_mru_p5(bp, vnic, mru, idx);
+> -		if (rc)
+> -			goto err_release;
+> -	}
+> -	rc = bnxt_set_rss_ctx_vnic_mru(bp, mru, idx);
+> +	rc = bnxt_set_queue_vnics_mru(bp, dev->mtu + VLAN_ETH_HLEN, idx);
+>  	if (!rc) {
+>  		bnxt_enable_rx_page_pool(rxr);
+>  		return 0;
 
 [Severity: High]
-Is it safe for this unwind in bnxt_queue_start() to assume the hardware rings
-are gone once bnxt_queue_stop() returns?
+Can returning the VNIC_UPDATE error here put a provider-backed queue back into
+service while its memory provider is being removed?
 
-bnxt_queue_stop() stops DMA only for one error value:
+__netif_mp_close_rxq() in net/core/netdev_rx_queue.c clears the provider
+configuration and then reconfigures the queue:
+
+	memset(&rxq->mp_params, 0, sizeof(rxq->mp_params));
+	netdev_queue_config(dev, rxq_idx, &qcfg[1]);
+
+	err = netdev_rx_queue_reconfig(dev, rxq_idx, &qcfg[0], &qcfg[1]);
+
+Suppose the clamp succeeds, one VNIC_UPDATE fails while restoring the MRU for
+the replacement queue, and the retry on the old queue succeeds:
+
+netdev_rx_queue_reconfig()
+  ndo_queue_stop(old_mem)      succeeds
+  ndo_queue_start(new_mem)     fails in bnxt_set_queue_vnics_mru()
+  ndo_queue_start(old_mem)     succeeds
+
+In the last step bnxt_queue_start() reinstates the saved page_pool and
+head_pool and refills the ring through bnxt_alloc_one_rx_ring(). Nothing there
+checks that the provider is still attached, and no reset is scheduled because
+the start succeeded.
+
+io_close_queue() in io_uring/zcrx.c ignores the result and unmaps the areas:
+
+	if (ifq->if_rxq != -1)
+		netif_mp_close_rxq(netdev, ifq->if_rxq, &p);
+
+	scoped_guard(mutex, &ifq->pp_lock)
+		io_zcrx_unmap_areas(ifq);
+
+Does the NIC then keep doing DMA to buffers whose mappings are gone, with
+recycled buffers posted using a DMA address of 0?
+
+Before this patch the VNIC_UPDATE status was discarded, so for this error the
+replacement queue stayed in place and the provider was detached.
+
+> @@ -17033,16 +17040,20 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
+>  	struct bnxt_rx_ring_info *rxr;
+>  	struct bnxt_tx_ring_info *txr;
+>  	struct bnxt_cp_ring_info *cpr;
+> -	struct bnxt_vnic_info *vnic;
+>  	struct bnxt_napi *bnapi;
+> -	int i, stuck = 0;
+> +	int i, rc, stuck = 0;
+>  
+> -	for (i = 0; i < bp->nr_vnics; i++) {
+> -		vnic = &bp->vnic_info[i];
+> -
+> -		bnxt_set_vnic_mru_p5(bp, vnic, 0, idx);
+> +	rc = bnxt_set_queue_vnics_mru(bp, 0, idx);
+> +	if (rc) {
+> +		/* Release the queue even so. A caller that is tearing down a
+> +		 * memory provider unmaps its buffers as soon as this returns,
+> +		 * so the ring must stop posting them. Firmware may still steer
+> +		 * to the released ring, which the reset recovers.
+> +		 */
+
+[Severity: High]
+What happens if the ring free that follows a failed clamp fails with something
+other than -EBUSY?
+
+Releasing the queue anyway relies on the ring frees having worked, but only
+one error value is acted on:
 
 drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_queue_stop() {
-    ...
+	...
 	if (bnxt_hwrm_rx_ring_free(bp, rxr, false) == -EBUSY)
 		stuck++;
 	if (bnxt_hwrm_rx_agg_ring_free(bp, rxr, false) == -EBUSY)
 		stuck++;
 	if (stuck)
 		bnxt_stop_dma(bp);
-    ...
+	...
 }
 
-hwrm_ring_free_send_msg() can also fail with a firmware error, or with -ENOMEM
-from hwrm_req_init() before any command is sent. In those cases
-bnxt_hwrm_rx_ring_free() still sets fw_ring_id to INVALID_HW_RING_ID, so the
-ring can't be freed later.
+These helpers can also return -EAGAIN (firmware busy or hot reset in
+progress), -ENOMEM (the command was never sent) or -EIO. bnxt_stop_dma() is
+then skipped and bnxt_queue_stop() returns 0, so the caller frees or unmaps
+the ring memory and buffers.
 
-The memory is then released by bnxt_queue_mem_free() for the new queue, or by
-bnxt_free_one_rx_ring_skbs() below for the saved queue.
+In the -ENOMEM case the ring is still allocated in firmware. For the error
+replies, the driver code does not show whether firmware left the ring active.
 
-If the MRU clamp failed as well, which is plausible because it also uses
-hwrm_req_init(), can the NIC still do DMA into that freed memory?
+If the ring is still active, can the unclamped VNIC steer packets into the
+released memory?
 
-In TPH mode, bnxt_hwrm_cp_ring_free() also discards its error before the
-completion ring is cleared.
+The helpers also set ring->fw_ring_id to INVALID_HW_RING_ID whatever the
+result, so the later reset does not retry the free.
 
-The -EBUSY check in bnxt_queue_stop() predates this patch, but the new error
-handling now relies on it.
+Ignoring these ring free errors predates this patch, but the new release path
+depends on them. Should bnxt_stop_dma() be called for any ring free error that
+does not prove the ring is gone, at least when the clamp also failed?
 
-> +	if (!saved) {
-> +		netdev_err(bp->dev, "queue %d: start failed rc: %d, released the new queue\n",
+> +		netdev_err(bp->dev, "queue %d: MRU clamp failed rc: %d, releasing anyway and scheduling reset\n",
 > +			   idx, rc);
-> +		return rc;
-> +	}
-
-[Severity: Critical]
-Can this return in bnxt_queue_start() leave a provider-backed queue running
-after an io_uring zcrx close?
-
-If the replacement queue fails to start, the core restarts old_mem, whose page
-pool is still the zcrx pool:
-
-net/core/netdev_rx_queue.c:netdev_rx_queue_reconfig() {
-    ...
-	if (qops->ndo_queue_start(dev, qcfg_old, old_mem, rxq_idx)) {
-    ...
-}
-
-bnxt_alloc_one_rx_ring() then posts that pool's niovs again and the VNIC MRU
-is restored. When this succeeds, no reset is scheduled and the original error
-is returned to the caller.
-
-io_close_queue() ignores that error and unmaps the area anyway:
-
-io_uring/zcrx.c:io_close_queue() {
-    ...
-	netif_mp_close_rxq(netdev, ifq->if_rxq, &p);
-
-	scoped_guard(mutex, &ifq->pp_lock)
-		io_zcrx_unmap_areas(ifq);
-    ...
-}
-
-Would the NIC then keep doing DMA to IOVAs that have been unmapped and may be
-reused by another mapping?
-
-__io_zcrx_unmap_area() also sets each niov DMA address to 0, and
-io_zcrx_refill_slow() doesn't check whether the area is mapped. Could later
-refills write address 0 into the RX descriptors?
-
-devmem checks the return value and skips the unmap. Before this patch, the
-same failures ended in netif_close() or the BUG_ON() rather than in a live
-restored queue.
-
-> +	/* The core has no queue left to restart. The ring memory stays with
-> +	 * the driver, so clear the core's copy to have the reset free it
-> +	 * once. Release the buffers now, as a memory provider may unmap them
-> +	 * as soon as this returns, and discard any completion still pending
-> +	 * for them. Enable NAPI again, as the reset disables it.
-> +	 */
-> +	memset(clone, 0, sizeof(*clone));
-> +	bnxt_free_one_rx_ring_skbs(bp, rxr);
-> +	bnapi->in_reset = true;
-> +	rxr->rx_next_cons = 0xffff;
-> +	napi_enable_locked(&bnapi->napi);
+> +		bnxt_queue_sp_work(bp, BNXT_RESET_TASK_SP_EVENT);
+>  	}
 
 [Severity: Medium]
-Can the page pool kept alive here in bnxt_queue_start() still be used
-after io_uring zcrx has unmapped its area?
+This is a pre-existing issue and was not introduced by this patch, but this
+adds another instance of it. Can the reset queued here prevent automatic
+firmware recovery?
 
-Clearing the clone makes bnxt_queue_mem_free() return early, so
-page_pool_destroy() is left to the reset. The comment says the buffers
-are released now, but for the agg ring they only go back into the
-pool's own caches:
+bnxt_queue_stop() in bnxt.c queues BNXT_RESET_TASK_SP_EVENT after any clamp
+failure. That includes the case where BNXT_STATE_FW_FATAL_COND is set and
+__hwrm_send() returns -EBUSY without sending the command.
 
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_free_one_rx_agg_ring() {
-    ...
-		page_pool_recycle_direct_netmem(rxr->page_pool, netmem);
-    ...
-}
+bnxt_sp_task() handles this event before BNXT_FW_RESET_NOTIFY_SP_EVENT and
+BNXT_FW_EXCEPTION_SP_EVENT. If both kinds are pending in one run:
 
-The cached netmems reach io_pp_zc_release_netmem() only when
-page_pool_destroy() runs page_pool_scrub(), which is also what turns
-off pool->dma_sync.
+bnxt_sp_task()
+  bnxt_reset()
+    closes the NIC
+    bnxt_open_nic() fails, firmware access is still blocked
+      netif_close()
+  bnxt_fw_reset()
+    BNXT_STATE_OPEN is clear, so nothing is done
 
-Meanwhile, io_close_queue() ignores the error and unmaps right away,
-under the same netdev lock hold, so the reset can't run first:
+bnxt_force_fw_reset() has the same BNXT_STATE_OPEN check, so the device would
+stay down.
 
-io_uring/zcrx.c:io_close_queue() {
-    ...
-	netif_mp_close_rxq(netdev, ifq->if_rxq, &p);
+bnxt_tx_timeout() already queues the same event without checking for a fatal
+condition, and so does the failure path in bnxt_queue_start().
 
-	scoped_guard(mutex, &ifq->pp_lock)
-		io_zcrx_unmap_areas(ifq);
-    ...
-}
-
-__io_zcrx_unmap_area() sets every niov DMA address to 0. If the pool
-has dma_sync enabled, would an skb or user buffer returned after that
-end up in __dma_sync_single_for_device() with address 0?
-
-The netdev lock is also dropped before the reset runs. If the queue is
-reconfigured in that window and rolls back to old_mem, could
-bnxt_alloc_one_rx_ring() refill from this pool and write address 0
-into the RX aggregation descriptors?
-
-This needs both starts to fail, so it is separate from the case where
-the saved queue is restored successfully. Should the page pools be
-destroyed here instead of being left to the reset, or is this better
-handled in io_close_queue()?
-
-[Severity: High]
-Are leftover TPA_AGG completions discarded in this state in
-bnxt_queue_start()?
-
-bnxt_rx_pkt() calls bnxt_tpa_agg() before any in_reset or index check, and
-that function has no such check of its own:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_tpa_agg() {
-    ...
-	BUG_ON(tpa_info->agg_count >= MAX_SKB_FRAGS);
-	tpa_info->agg_arr[tpa_info->agg_count++] = *rx_agg;
-}
-
-Both places that reset agg_count are skipped here:
-
-  - bnxt_tpa_start() returns early on the index mismatch forced by
-    rx_next_cons = 0xffff
-  - bnxt_tpa_end() returns early on in_reset
-
-bnxt_free_one_rx_ring_skbs() doesn't clear agg_count either.
-
-On a non-TPH system with TPA enabled, bnxt_queue_stop() leaves the RX
-completion ring uncleared. If both starts fail with a TPA backlog pending, can
-two aggregations that map to the same index push agg_count up to MAX_SKB_FRAGS
-and hit the BUG_ON()?
-
-> +	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
-> +	netdev_err(bp->dev, "queue %d: start failed rc: %d, scheduling reset\n",
-> +		   idx, rc);
-> +	bnxt_queue_sp_work(bp, BNXT_RESET_TASK_SP_EVENT);
->  	return rc;
->  }
-
-[Severity: High]
-What prevents another queue from being restarted between this
-bnxt_queue_sp_work() call in bnxt_queue_start() and the reset?
-
-The commit message says that until the reset runs, "RX stays clamped on every
-VNIC that steers to the queue". The dead queue's fw_ring_id is now
-INVALID_HW_RING_ID, and bnxt_fill_hw_rss_tbl_p5() copies it without a check:
-
-	ring_id = rxr->rx_ring_struct.fw_ring_id;
-	*ring_tbl++ = cpu_to_le16(ring_id);
-
-If any other queue sharing a VNIC is restarted, bnxt_set_vnic_mru_p5() writes
-that table and then raises the VNIC MRU again.
-
-The new break in bnxt_tph_update() covers only failures seen in that loop. A
-multi-queue devmem bind seems to get here without a race, when queue N fails
-both its new start and its saved start:
-
-netdev_nl_bind_rx_doit()
-  err_unbind:
-  net_devmem_unbind_dmabuf()
-    netif_mp_close_rxq()          for each queue already bound
-      netdev_rx_queue_reconfig()
-        bnxt_queue_start()
-          bnxt_set_vnic_mru_p5()  mru != 0
-
-This all runs under the same netdev lock hold, so the reset can't run first.
-
-Depending on how firmware treats a 0xffff ring id, would this either steer
-traffic to a ring that doesn't exist, or fail both starts of a healthy queue
-and take it down too?
-
->  
->  static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
->  {
-> +	struct bnxt_rx_ring_info *clone = qmem;
->  	struct bnxt *bp = netdev_priv(dev);
->  	struct bnxt_rx_ring_info *rxr;
->  	struct bnxt_tx_ring_info *txr;
-
-[Severity: Medium]
-This is a pre-existing issue, but can the DIM work be scheduled again after
-bnxt_queue_stop() cancels it?
-
-The only cancel happens while NAPI is still enabled:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_queue_stop() {
-    ...
-	cancel_work_sync(&cpr->dim.work);
-    ...
-	napi_disable_locked(&bnapi->napi);
-    ...
-}
-
-If the queue isn't in the first VNIC's RSS table, that VNIC stays active and
-bnxt_poll_p5() can call net_dim() between the two calls. The work could then
-race with completion ring teardown and restart.
-
-Cancelling a queued work item also leaves dim.state at DIM_APPLY_NEW_PROFILE,
-because only bnxt_dim_work() sets it back to DIM_START_MEASURE. Does that
-freeze adaptive coalescing on the queue?
-
-Both parts look to be fixed later in the series, by "bnxt_en: Propagate MRU
-update errors in queue stop and start" and "bnxt_en: Restart DIM after
-cancelling its work".
+> -	bnxt_set_rss_ctx_vnic_mru(bp, 0, idx);
+>  	/* Make sure NAPI sees that the VNIC is disabled */
+>  	synchronize_net();
 
 [Severity: Low]
-This is a pre-existing issue, but is it intentional that bnxt_queue_stop()
-calls page_pool_disable_direct_recycling() before napi_disable_locked()?
+This isn't a runtime bug, but does this comment in bnxt_queue_stop() in bnxt.c
+still match the code?
 
-That order looks like it could trigger the WARN_ON() checks in
-napi_assert_will_not_race(). They don't appear reachable on the current paths,
-because page_pool_disable_direct_recycling() returns first:
+When VNIC_UPDATE fails, bnxt_set_vnic_mru_p5() now restores the old non-zero
+MRU:
 
-net/core/page_pool.c:page_pool_disable_direct_recycling() {
-    ...
-	if (!pool->p.napi)
-		return;
+err_mru:
+	WRITE_ONCE(vnic->mru, old_mru);
 
-	napi_assert_will_not_race(pool->p.napi);
-    ...
+bnxt_vnic_is_active() then keeps returning true after synchronize_net(). The
+VNIC also stays active when the queue is not in its RSS table and the clamp is
+skipped.
+
+The new comment above the second cancel_work_sync() describes these same
+exceptions, so the two comments contradict each other. Could this one say that
+NAPI observes any MRU change made above?
+
+>  	rxr = &bp->rx_ring[idx];
+> @@ -17067,6 +17078,11 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
+>  	 * after seeing the completion.
+>  	 */
+>  	napi_disable_locked(&bnapi->napi);
+> +	/* The first VNIC can stay active, either because its clamp failed or
+> +	 * because the queue is not in its RSS table, so NAPI may have
+> +	 * scheduled the DIM work after the first cancel.
+> +	 */
+> +	cancel_work_sync(&cpr->dim.work);
+
+[Severity: Medium]
+Is it possible for the DIM work to be scheduled after this second cancel in
+bnxt_queue_stop()?
+
+bnxt_poll_p5() releases NAPI ownership before it runs the DIM code:
+
+drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_poll_p5() {
+	...
+			if (napi_complete_done(napi, work_done))
+				BNXT_DB_NQ_ARM_P5(&cpr->cp_db,
+						  cpr->cp_raw_cons);
+			goto poll_done;
+	...
+poll_done:
+	...
+		net_dim(&cpr->dim, &dim_sample);
+	...
 }
 
-For the core caller, bnxt_queue_mem_alloc() has already cleared p.napi on the
-live pools through bnxt_reset_rx_ring_struct(). For the new unwind in
-bnxt_queue_start(), bnxt_enable_rx_page_pool() hasn't run yet.
+napi_disable_locked() waits for ownership to be released, not for the poll
+method to return, as described in Documentation/networking/napi.rst. With
+VNIC 0 still active:
 
-So there is no functional problem today, only an unusual call order. Would it
-be worth moving the calls after napi_disable_locked()?
+CPU1                                CPU0
+bnxt_poll_p5()
+  napi_complete_done()
+                                    bnxt_queue_stop()
+                                      napi_disable_locked()
+                                      cancel_work_sync()
+  net_dim()
+    schedule_work()
 
-[ ... ]
+With tph_mode, bnxt_queue_stop() goes on to free and clear the RX completion
+ring. Could bnxt_dim_work() then send a coalescing command for a freed or
+invalid ring ID?
+
+Would calling net_dim() before napi_complete_done(), or adding a
+synchronize_net() between the NAPI disable and this cancel, close the window?
+
+[Severity: Medium]
+Can this cancel also leave adaptive RX coalescing frozen on the queue after it
+is restarted?
+
+net_dim() in lib/dim/net_dim.c sets dim->state to DIM_APPLY_NEW_PROFILE before
+it schedules the work, and makes no progress while in that state. At this
+commit, only bnxt_dim_work() in bnxt_dim.c moves it back:
+
+	dim->state = DIM_START_MEASURE;
+
+If the cancel in bnxt_queue_stop() drops work that is queued but has not run,
+cpr->dim.state stays at DIM_APPLY_NEW_PROFILE.
+
+This appears to be fixed later in the series by "bnxt_en: Restart DIM after
+cancelling its work", which sets cpr->dim.state to DIM_START_MEASURE right
+after this cancel and also resets it in bnxt_cancel_dim().
+
+Should that reset be part of this patch, so the state is correct at this
+commit as well?
+
+>  
+>  	if (bp->tph_mode) {
+>  		/* With the NAPI disabled, nothing else uses the TX rings
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but can
+stale RX completions survive a queue restart when tph_mode is not set?
+
+bnxt_queue_stop() in bnxt.c only clears the RX completion ring inside this
+branch:
+
+		bnxt_hwrm_cp_ring_free(bp, rxr->rx_cpr);
+		bnxt_clear_one_cp_ring(bp, rxr->rx_cpr);
+
+The ring frees pass close_path as false, so they use INVALID_HW_RING_ID and
+the driver polls for the firmware response. They do not wait for a completion
+on the RX completion ring, and napi_disable_locked() does not guarantee that
+pending descriptors were consumed.
+
+bnxt_queue_start() then installs rx_next_cons from the new queue, starting at
+0, and NAPI is enabled again with the old entries still in the ring.
+
+bnxt_rx_pkt() discards most leftovers and schedules a ring reset:
+
+	if (unlikely(cons != rxr->rx_next_cons)) {
+
+If a leftover index happens to match the expected one, could a buffer that the
+hardware has not filled be passed up?
+
+A failed clamp makes leftovers more likely, since traffic continues until the
+ring is freed.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225054647.2304552-1-pavan.chebbi%40broadcom.com
