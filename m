@@ -1,49 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507809;
-	b=Y3DGrotjqf83yDYOEjgr4S+RZwQ5UBM34pVsXTplPX3hqRIEDtcbWU/iHldJQTrQWZUz
-	 utfpQK+9qnMaumVYNNrxEJJIbQ5lEW0ALXOK3ocwm9OiR3SOhDMRrAi9ecCOnzHSEvGXv
-	 X1Exgcs8jsE1OpzMnd66O9PIDlhRyz4fxXa/n4ZIfDG7meuXX03PgbhjWSP/lg4l2Vl/V
-	 q6tpMgVV4XmEHTxUHlaVyLxksZGpQYUb9DfCrY29Cn6jTE1pk4hctEFf3P3+hEawArZWG
-	 7Ii99OfFL3mSiayG5zBhQh0yJOk0I5Vm9F0XWGEIUrpH831KpEP0zY+lGQ/l829QO+g==
+	t=1798508341;
+	b=QmNZH5RrnLZEICLkr/kaPKsNumqUNdRPLvqZAN1/CvIDxppuaN64biWCn5rsPNaIHcuU
+	 TtZ0d6zEukI9zDUUeJQfqLhbIPstWEuusDBYQSIGMKbq6PRQGQ5kpomTwpqMfKUtAebiI
+	 Sk0U5a7BObN6DEs6YjtV+vaI/qZtXYq5ptj3QMu5UPZJ7vNOI0yuZ4B8Cken5yX6kVz7i
+	 LmWaw7ZKwVPYWEx0nQTuWQlnw3BGQeNXMj5rLG3myCy5QpbigZlDNdbeZ1cbOvPA8ut1/
+	 ptFxUMK2/405fl57F3SRJqeJaVRWrv4Mx+S2KCv+oWNrOmaZwcEZNEVXJX7fP/TnCrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507809;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=1Egk9Zew07F1SRVzhsrkpFKb4RrGa8SKUnafoIETuZE=;
-	b=4Cae6ButAZOgOCyMbi6a7yJVv08MlOa2koxb2IVLdfSAiVd+1P6MX+k/z0/Tvs3TS5TO
-	 jjojzStPfzaM6/FJdafK4ukUOosC1cM/hUWPi29IX3JDAMP1NZa9D2skSYnuSqPHXEaYK
-	 4CyFZjATuWeLjhYocp+Ual77luIaWOWPVurSKUgG4bOeXCA60h3zqDgH39Xfp6Y99jv4x
-	 xGUi8NhEk1ktsJ1onIceboyfu3iLIhjzpHERyU1tZYOvIP2JTuh52jWxAZ8WCcQhJCFve
-	 8mAPjG0FBcfCZ7KXQtoCn7FCAR9vrv9ZwoR/pWkPMNyhFd1a9icJ7VVGsoq3yjt2RFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798508341;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tkl8RtOsdgCjUuTVDhS0lKiqTOjoHrPxDS1dMKdlqcQ=;
+	b=Ty7zFVfH+F2ejN403AOOh1yYFEoeSoPGlNst+EKyrNKeJY2p73QVtJSU0jHERCn9GDtQ
+	 VsN/5apwOfPFFJbqM6XP3MD4n3DhDiewq9sdYRZkByzzp4C+e80V2fiDp53kRjsODv7OJ
+	 p+SyKa0JTY62G0OymDSmyQ2Wt5ULtWt2KC0jFF5wzEyAcvL06POdDNLMpKOow3cCM1+hO
+	 ZdfiETGP/M/cUTmRAPNwplufUhh8qqB7LJu850eQnAzfXqHMDM/mIOaQNF7KdbkzLUr5x
+	 YZJaQ0oclEDoVNM8cIqfFo9ZWkEittYv2ILim95H6ik1jogoxGp/PWNRj7vqMcxLsjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiGqQm3e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WX3DmM5b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0621606A330;
-	Tue, 29 Dec 2026 01:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAE7606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 01:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiGqQm3e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881801F000DA;
-	Tue, 29 Dec 2026 01:30:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WX3DmM5b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D143F1F000DB;
+	Tue, 29 Dec 2026 01:39:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507808;
-	bh=1Egk9Zew07F1SRVzhsrkpFKb4RrGa8SKUnafoIETuZE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=GiGqQm3eb6GfLbd2x+4XIXc/pa/T8PtHrMRAdDiyvlhvr9r72XuhWrVzloj/iMPyo
-	 5jML+0mQxHDQ2xt46HtZRLTZWs746CndqqCHYNN1b5e79MVhpepgo7vZhFR/CGk0mv
-	 8qCiQsyA2AWF+YYix/sJeNsspAb+T6DYjFA/GVAhljfk3j5TYyuysvPV6cKVjJojHu
-	 hby7qbAspotFoj+6AbmhMfcBnZMijatWPmpUU+X7ZPyXimCsQsLe9tZdl1PbtKJiUJ
-	 aZBNblTclGZSU/TWj5/FEn+kjycKztUTMb3dguhPFGAISgbeZGNAsGLRp+y0fIp974
-	 uKGAbwWZDu9Wg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79BC4393106A;
-	Tue, 29 Dec 2026 01:30:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798508341;
+	bh=tkl8RtOsdgCjUuTVDhS0lKiqTOjoHrPxDS1dMKdlqcQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=WX3DmM5b6IGaSAT8TgzTzFpdWR/6KMYfP1J2X0zaj6+gI/CWV1y7sBGBD3zruNgdE
+	 ForkYSch4gtNdksFIdv0jjcN6MAHlfJHXXER1lgo8Go9TEfKubLuNzsWRorGQFLBaN
+	 K4aETythbLVTWA+IrIM4E0xJet+rfy29c0hTkgm2V9OosDGTwPrHAv+qpEGLpeowFC
+	 vS4x7KCVKIwANiMs3Wmb701P9HnEz2ddZsNNVUf5epteBL5NRyuU3YoM6lYiapr1MZ
+	 svxxUntnjjNot8kFn7maQ2TOROKiZkE1aiZyJGIJanQIdRB9zUBAr6PFbR7KNUFwKQ
+	 okDp3YhnT1gow==
+Date: Mon, 28 Dec 2026 17:39:00 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Cc: dickson.wu@certik.com, netdev@vger.kernel.org, John Fastabend
+ <john.fastabend@gmail.com>, Sabrina Dubroca <sd@queasysnail.net>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
+ Horman <horms@kernel.org>, Vakul Garg <vakul.garg@nxp.com>, Jiayuan Chen
+ <jiayuan.chen@linux.dev>,
+ syzbot+ca1345cca66556f3d79b@syzkaller.appspotmail.com, Neal Cardwell
+ <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>
+Subject: Re: [PATCH net v6] tls: avoid blocking sends from workqueue context
+Message-ID: <20261228173900.234401cc@kernel.org>
+In-Reply-To: <20261217-tls-close-nowait-v6-1-d07151fc657c@certik.com>
+References: <20261217-tls-close-nowait-v6-1-d07151fc657c@certik.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,44 +64,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] net/mlx5: Destroy the completion EQ if
- xa_store()
- fails
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179850780730.2102887.15381251789212366021.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 01:30:07 +0000
-References: <20261217111001.3839958-1-fuwh1120@163.com>
-In-Reply-To: <20261217111001.3839958-1-fuwh1120@163.com>
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shayd@nvidia.com, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Thu, 17 Dec 2026 19:10:01 +0800 you wrote:
-> If xa_store() fails, the completion EQ is not added to table->comp_eqs.
-> Therefore mlx5_eq_table_destroy() cannot find it, leaving the EQ in
-> firmware and leaking its buffer.
+On Thu, 17 Dec 2026 11:54:05 +0000 Dickson Wu via B4 Relay wrote:
+> tx_work_handler() can inherit flags from a blocking send. With a peer
+> holding its window closed, it can sleep in sk_stream_wait_memory() while
+> holding the TLS TX lock. A huge finite SO_SNDTIMEO still permits that
+> wait. A timeout precheck could race with a later TCP read: each
+> tcp_sendmsg_locked() call samples the timeout again. Add MSG_DONTWAIT
+> whenever the worker pushes records, preserving saved MSG_EOR, MSG_MORE
+> and MSG_NOSIGNAL flags. If a nonblocking push gets -EAGAIN with empty
+> TCP queues, retry one tick later because TCP's synchronous write-space
+> callback runs while TLS is splicing pages. Foreground send and splice
+> flushes rearm the retry if they consume it and also get -EAGAIN. All TX
+> work queuers use system_percpu_wq, so close waits for the worker.
 > 
-> Call destroy_unmap_eq() under a common destroy_eq label if either
-> mlx5_eq_enable() or xa_store() fails.
+> The last file reference can be dropped in delayed_fput or during task
+> exit. io_uring cancellation can drop it before PF_EXITING is set;
+> PF_POSTCOREDUMP already marks that early exit path, even without a core
+> dump. SQPOLL and io-wq threads have PF_IO_WORKER rather than PF_KTHREAD.
+> On every close with software TLS TX from a kthread, io_uring worker or
+> exiting task, use zero for the pending-writer wait. After pending
+> asynchronous encryption finishes, make one ordinary MSG_DONTWAIT attempt
+> to hand ready TLS records to TCP. Request abortive TCP close only if a
+> partial or queued encrypted TLS record must then be discarded. An
+> unfinalized MSG_MORE open record alone is freed as on base, and TCP can
+> send FIN after dropping that tail. A skipped pending writer alone does
+> not request a reset. Pass zero to lower TCP close in these contexts, so
+> positive SO_LINGER does not wait for the peer. Zero linger is also
+> requested when encrypted TLS data remains; TCP's close rules still
+> decide whether a reset is sent. Ordinary task close, hardware TLS TX and
+> receive-only close retain their existing behavior and timeout.
 > 
-> [...]
+> The ordinary nonblocking TLS drain can allocate TCP send memory and
+> enter reclaim, but does not wait for peer window or socket send memory.
+> It uses TCP's existing send-memory checks and adds no forced allocation
+> or separate reserve. TCP can still allocate a FIN or RST during its own
+> teardown. An abort can also discard data already queued in TCP. Ordinary
+> close may still discard records, including on crypto error, and then
+> send FIN. An io_uring synchronous completion fput in an ordinary task
+> can still wait in the TLS close flush while holding uring_lock and delay
+> the CQE. This patch does not change that path.
 
-Here is the summary with links:
-  - [net-next,v2] net/mlx5: Destroy the completion EQ if xa_store() fails
-    https://git.kernel.org/netdev/net/c/4d0b6f9470cc
+This commit message is complete slop. I read Jiayuan Chen's patch you
+linked to and it's immediately obvious what the problem is. Please try
+harder to make commit messages readable or don't submit code to Linux
+kernel.
 
-You are awesome, thank you!
+Regarding the change itself is seems like a lot of complexity to address
+a harmless syzbot hung task report. I don't think it's worth it.
+
+For commit message at the very laest:
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: cr
