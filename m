@@ -1,74 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798577511;
-	b=SxVl5CiL81R+aNzRvt9mwYG+B6AgbRpZsS20+g685Nk663jvrLC6CEwrsHvQXdY+7nVV
-	 /mgOBy+Etw1mYIzsrQBHXacxJaMe/umeCrlE0njjNBHeLwgUSQ3UbzH4ABVnizZ+xL6ZV
-	 ccSwBrECyvoodhTlIEWor6rXQDhwISp1lFYYWau7jWD38SaotBA3gkOSq6/HR9JL2nzQ0
-	 pi1Lt04JpPlKnJm7r60zCQY8oOQbIOoWapEi9vFxfosujkMlSoxGB3i/qLEaWjf5cN8IN
-	 Wn2B6uUK6S4qXxpDdhrrLUa7xkDryTPyJ/4jTfqPQo7ndY8jT+LHyu+nVFTkHEjtKpg==
+	t=1798578042;
+	b=FlsY+LZ/nY6452Kp0BlAWIcGVCofGKtYTSuJeXZKoJyy3tnQrEduoWhGztEBKiQDm6EN
+	 jUq2rlmtQe0xyuRz9mk/dvIcp2q0+0mEDUFzCX/bV1NIKKhOsy9/y7U8aCA2h8s7w6fdv
+	 zxg+SjwUe7YbkMPm7VM1M85KvO+QCMsez38K/+zW3aouaNnRBjNowFU9Sdn9iJn1a7G0e
+	 gKiNdmCm3FHwY0412UG9se4QFqgXiK6XYERfGCFekBxSmC0rbuKPvdIauoT3xOk6KptC+
+	 nDYRYWfGQ11AJZk0JIJ76zELqycY3zrHkGK7tSt6y4/VJMst/Yh6JRuOrKlygZaGnYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798577511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798578042;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=e1vtRYKxiZdYBhMT5W+KXH8co8Oi8d/1sibFThaCI6Q=;
-	b=bbDSjzxVj//WI3Yau8FBgsrXEOLaMfBFSMIvlCT6UzgaZNjnzHRktQjnJ5XQ58z11yX1
-	 ppti8Tw/F8CgPnmkwpRSQmhAceKPMRYQCSNWnYdFwFUbtD8IjOxYMfnkMhl/ing08l2QL
-	 a9omJoIPF8YJ6Ysn3A/oYKOHx9E74xinhUiGd1RrCenRPA7AkCo9NGVsjcwGPNO/EBVxN
-	 msKlo4VaySA1y4P5krpDjxqOcKuaZoF7tjsJysEodAqPnz/HlkjKlas6YVQHLIIW1FksO
-	 eK4gcJ08bvzjIyhiZ5BNF4IKz3kPN441upBMFG/W/2+cMHuVpWOqb3hmzOTlelPl0vg==
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
+	b=DQ46xcQtOw0lE1+swHLygCSPmi5YiV3s2oWr5GsMy47sslPwN+gWay2q59ah/1j4x6NV
+	 RsvtZAqK3rpFjdrJ0tdARppx5HrzekgcjFHdD+YX4zThM8RaruI845kCLIt/p4BLhS9B7
+	 4yea69IMyXXRx3v8ymXHmKCPUuKuyW48QSEY+xFbF3vhyvH5S+hC0R6SuQ/K7P/B44JKD
+	 eiJb3ziMkxnEu4LqPErEDcPkjoUqd0zrZJAIOgAiQWstbeNvGEfUL/t2KZD0QFqL7C0ry
+	 4IsniRd0Tp+aQwK3nXrWfIARf3PjSnL2vcoDsKUZpzZos+/SV25Qhh+enUSMo1PcWIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="LDdul/Hg";
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z8c1MLxt;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E414606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 20:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E414606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D094606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 21:00:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D094606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDdul/Hg
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95370f75f10so1286876485a.3
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 12:51:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z8c1MLxt
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9249fad1d57so117435586d6.3
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 13:00:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798577510; x=1799182310; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e1vtRYKxiZdYBhMT5W+KXH8co8Oi8d/1sibFThaCI6Q=;
-        b=LDdul/HglJLVoqiCoQ0ixAW4Dj6civt5YNGsbLY6ygtzsZQz5Fwr8Hb/Uj25oCPG6T
-         704CwBe6hx4Sr7fh+SmuDCOmFiyG67Ic7svxZu+nx0DW83HtWd85Rh1GXJatxEjxaulK
-         BLc0U8Y/TP9zz5V1S1oGbMoUvtmc2Ic4qATyHhE9b1kuGuDwGK6s0QjKuFtTh8izwsd3
-         zLDKCLRpFiVKWmkxKGD3BjIJsvRaGzJIQ7hvCRlmLfJYH/KvKhLQb8F5VMPJCc0WW2Zr
-         0thCVJtpcDptLzLwKgkKoRTmYl9PlYyHirxXrB0dSX/qOiNtxi/6EiaC5B5sdwaoOqw2
-         QM3A==
+        d=google.com; s=20260707; t=1798578041; x=1799182841; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
+        b=Z8c1MLxtQnp+TVDstwlcpRyccDkHHQBYaWTlvxP1LmOAbgO91ihkFlBgAle8Mq/Irm
+         m23/jxldluJ6lkKLjQgwzBzwjPKT+Jewh7IajwEvncghAjVTwiPPNODai61+BdGEl8Po
+         51/frmZFPhgR7kPG6slp+6olKxqk7TCw8EoA1yHBeH5kc2DjASNKjS5GaQPMU4XLsDZb
+         khjHg2XEeNqPfrrqcy1RfEX5wTPjSBJJBm3uZp0J/GLoz0DIVp75crdYa9YxuQ3QRa4w
+         530RGuqNdCE74rkvwL3TLOU3jmSBFkur09DPF/Jz66FwYCn9ajaJXtWboExZrtf1HWfv
+         JYZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798577510; x=1799182310;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e1vtRYKxiZdYBhMT5W+KXH8co8Oi8d/1sibFThaCI6Q=;
-        b=Xgx/bhlJTQc68PgyD21wTC2auq8v2tFR+7lRK4QJalaxDChoKZrUb0KkHeRJ7o4ehc
-         SSKy3fn6dyRkbHQDzv/hCwZ0LLak6sEntRul+bOuB2MoEkY7TrMdjYqTXpDzU/84aTJg
-         JeGk3kN9U9WZEyOo2BYoXVH2NTAVb0qrsZfNh001HgmfcfUnU8hcckGxx9V8k2/P954j
-         CPGiGScJWTPuo3fzE9uFEJnBk/8X96OoPZBumkBm7a0pjgxVCYhDdEuqtSEoUkKpeThU
-         XfIPHjN00GJ1Ie1yQ3cnA0qrqeubShqrGej3P6LcSw4QYTqe4WWN/oIYAXGH3Va2q+3/
-         I8vA==
-X-Forwarded-Encrypted: i=1; AL+hErFCw7F8cJcKiuR4L48heADjZCK2+ti+blkJ5OXonccmgZVIPLl+s4BWSu9oAV741hlKiD+XTmQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzsuuxyRfprSzkPg7HnBU0wiGbvneWFbzkPlfYOYazfJn4HKuF
-	OoMjcTwJNfwfgamgWXmBToyWz/OaUv33hu9LhSFIgMntfv0xhz1kgyW8BV/04mbzhI60FWLbY3B
-	LmlDTbiWZww==
-X-Received: from qkaz13.prod.google.com ([2002:a05:620a:a30d:b0:953:28ba:d0b1])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3726:b0:953:67dd:8f12
- with SMTP id af79cd13be357-9562c7c7f06mr4169523485a.31.1798577509811; Tue, 29
- Dec 2026 12:51:49 -0800 (PST)
-Date: Tue, 29 Dec 2026 15:51:49 -0500
-In-Reply-To: <20261218173931.653590-1-26031212468@stu.xidian.edu.cn>
+        d=1e100.net; s=20260707; t=1798578041; x=1799182841;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
+        b=ua2n2D94+IjiNRQglVL8wmz77Wd7j6ANehWRwYuaUxciYeBFGA3vbwi+8csIpqMwgX
+         Gr7p0hn6Ae1HG2EaGdHADUlh/GkiM+vKvFSLOoEZxrM6A67VhmaqZnd7SouXabKTqEBi
+         tGvw0JeGb+P4eArAcbKlISvykJQ6e5KRandeueldzXZewA9pWmSzpPYYXmoE2Iy+KUaH
+         Dfstqq27+9J9C79AKoHJ/i7u0+KK303+F7jhUzL9O6gHft5pN25AHqYQnerR3p0jbm8f
+         Y3Vo3kMFJUwreie/GPKJwpbsTaU1PSf0ZTRNyw90pBgQ4k2Vza0cJDnClIAPtF+ap6bM
+         8n+g==
+X-Forwarded-Encrypted: i=1; AL+hErFsfS1k8EejXdFTF7s8tV2mrPfDaYjUZuljCWst6MJmi7HOixi2WRNEym9seOsdRahQw4D/pEs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErMF40GOBtrEskvYgC6LFVJgPvM+zpPqRiqM/Kf7+t+UeUoOhr
+	EWQTaLNC9KNRX7QQUwxugy0q+1JYvOONeHov2D9573OCUKWr20DTgpwqAe9xjdalrGGvIe6Mi7m
+	JLQk6E/rvpA==
+X-Received: from qvos13.prod.google.com ([2002:ad4:500d:0:b0:91e:98d5:c2ae])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5763:0:b0:924:92e2:4a29
+ with SMTP id 6a1803df08f44-9249fe5de5bmr462514326d6.35.1798578040975; Tue, 29
+ Dec 2026 13:00:40 -0800 (PST)
+Date: Tue, 29 Dec 2026 16:00:40 -0500
+In-Reply-To: <179794135370.3133.15088519853826572418@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,57 +80,174 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261218173931.653590-1-26031212468@stu.xidian.edu.cn>
-Message-ID: <willemb.10229ab1eec15@google.com>
-Subject: Re: [PATCH net v3] ppp: serialize channel operations with unregister
+References: <20261219010612.580663-1-tristmd@gmail.com> <179794135370.3133.15088519853826572418@kernel.org>
+Message-ID: <willemb.154affa27042d@google.com>
+Subject: Re: [PATCH v3 net] net/sched: cls_flow: pin file with get_file_active
+ before reading f_cred
 From: Willem de Bruijn <willemb@google.com>
-To: Haoli Zhang <26031212468@stu.xidian.edu.cn>, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com, 
-	25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn, julius@bairaktaris.de
+To: netdev-bot+sashiko@kernel.org, tristmd@gmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, brauner@kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	tristan@talencesecurity.com
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Haoli Zhang wrote:
-> The channel unregister path disconnects a channel before clearing
-> pch->chan. A concurrent PPPIOCDISCONN can clear pch->ppp before removing
-> pch->clist and waiting for network readers. Unregister can then see a
-> disconnected channel and clear pch->chan while readers may still use it.
-> 
-> Serialize PPPIOCCONNECT and PPPIOCDISCONN with unregister using chan_sem.
-> Hold it in unregister across disconnect and clearing pch->chan, so an
-> in-flight disconnect completes list removal and synchronize_net() before
-> the channel driver can release its ppp_channel.
-> 
-> Bridge setup updates both endpoints in stages and can race with unregister.
-> Serialize bridge and unbridge control operations with the teardown state
-> transition using ppp_bridge_mutex. This global mutex keeps a bridge setup
-> from being interrupted between its endpoint updates; it is only used by
-> bridge, unbridge and teardown control paths, not packet forwarding.
-> 
-> Under all_channels_lock, mark the channel dead under upl and remove it
-> from the lookup lists as one transition. A PPPIOCATTCHAN lookup therefore
-> either takes its reference before the dead mark and list removal, or can
-> no longer find the channel. Bridge setup checks both endpoints under upl
-> and fails if either is dead. A bridge either completes before teardown and
-> is removed by unregister, or sees the dead state and fails.
-> 
-> Fixes: 6a196e83a1a7 ("ppp: disconnect channel before nullifying pch->chan")
-> Reported-by: syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=6b18da3ef22e33061add
-> Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-> Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-> ---
-> Changes in v3:
-> - Avoid nested channel mutexes for bridge setup.
-> - Mark channels dead as they are removed from the lookup lists.
-> - Drop the redundant chan_sem around PPPIOCUNBRIDGECHAN.
-> - Explain why bridge control operations share a global mutex.
+netdev-bot+sashiko@ wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [Medium] flow_get_skuid() and flow_get_skgid() in net/sched/cls_flow.c
+>   now take a short-lived file reference (get_file_active() then fput())=
+=E2=80=A6
+> - [Low] flow_get_skuid() and flow_get_skgid() previously did only plain
+>   loads.
+> - [Low] The patch adds #include <linux/fs.h> to net/sched/cls_flow.c for
+>   get_file_active(), declared at include/linux/fs.h:1317.
+>=20
+> --
+>=20
+> net/sched: cls_flow: pin file with get_file_active before reading f_cred
+>=20
+> This commit changes flow_get_skuid() and flow_get_skgid() in two ways. Th=
+ey
+> now take a READ_ONCE() snapshot of sk->sk_socket, and they pin the socket
+> file with get_file_active() before reading f_cred, dropping it with fput(=
+)
+> afterwards. This addresses a possible stale credential read since the fil=
+e
+> slab became SLAB_TYPESAFE_BY_RCU.
+>=20
+> > diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
+> > index 2ef449706638b..6ff6f2064b35f 100644
+> > --- a/net/sched/cls_flow.c
+> > +++ b/net/sched/cls_flow.c
+> > @@ -17,6 +17,7 @@
+> >  #include <linux/ipv6.h>
+> >  #include <linux/if_vlan.h>
+> >  #include <linux/slab.h>
+> > +#include <linux/fs.h>
+>=20
+> [Severity: Low]
+> This isn't a bug, but linux/fs.h is added for get_file_active(). The new
+> code also calls fput(), which is declared in include/linux/file.h, and th=
+at
+> header isn't included directly. It builds today only through indirect
+> includes.
+>=20
+> Should linux/file.h be included here as well?
+>=20
+> >  #include <linux/module.h>
+> >  #include <net/inet_sock.h>
+> > =20
+> > @@ -208,10 +209,21 @@ static u32 flow_get_rtclassid(const struct sk_buf=
+f *skb)
+> >  static u32 flow_get_skuid(const struct sk_buff *skb)
+> >  {
+> >  	struct sock *sk =3D skb_to_full_sk(skb);
+> > +	struct socket *sock;
+> > +	struct file *filp;
+> > =20
+> > -	if (sk && sk->sk_socket && sk->sk_socket->file) {
+> > -		kuid_t skuid =3D sk->sk_socket->file->f_cred->fsuid;
+> > +	if (!sk)
+> > +		return 0;
+> > +
+> > +	sock =3D READ_ONCE(sk->sk_socket);
+> > +	if (!sock)
+> > +		return 0;
+> > +
+> > +	filp =3D get_file_active(&sock->file);
+>=20
+> [Severity: Low]
+> This isn't a bug, but the old code here did only plain loads. Every
+> classified packet now does two atomic RMWs on file->f_ref:
+>=20
+>   get_file_active()->__get_file_rcu()->file_ref_get()
+>   fput()->file_ref_put()->atomic_long_dec_return()
+>=20
+> A filter keyed on both skuid and skgid pays for two get/put pairs per
+> packet.
+>=20
+> When several CPUs transmit for the same socket, the f_ref cacheline would
+> bounce between them. It would also contend with fdget()/fput() from the
+> owning process's own threads.
+>=20
+> The commit message doesn't mention this fast-path cost. A lockless check
+> would avoid writing shared memory on every packet: read f_cred under RCU,
+> then re-check sock->file after a read barrier.
+>=20
+> > +	if (filp) {
+> > +		kuid_t skuid =3D filp->f_cred->fsuid;
+> > =20
+> > +		fput(filp);
+>=20
+> [Severity: Medium]
+> Can this fput() end up dropping the final reference on the socket file?
+>=20
+> flow_classify() runs with BH disabled. It uses rcu_dereference_bh(tp->roo=
+t)
+> and is reached from __dev_queue_xmit() or softirq. The problem case is wh=
+en
+> the owning task's close() runs between get_file_active() and this fput():
+>=20
+> CPU0                              CPU1 (BH disabled)
+>                                   flow_get_skuid()
+>                                     get_file_active(&sock->file)
+> close(fd)
+>   fput()
+>     file_ref_put() /* not last */
+>                                     fput(filp)
+>                                       file_ref_put() /* last */
+>                                       __fput_deferred()
+>=20
+> Because in_interrupt() is true, __fput_deferred() skips task_work and
+> instead does:
+>=20
+> 	if (llist_add(&file->f_llist, &delayed_fput_list))
+> 		schedule_delayed_work(&delayed_fput_work, 1);
+>=20
+> The whole release chain
+> __fput()->sock_close()->__sock_release()->ops->release() then runs in the
+> shared delayed_fput kworker, not in the closing task. close() returns to
+> userspace before the socket is released, and its address and port stay
+> bound until the work runs.
+>=20
+> Take a TCP socket with SO_LINGER: inet_release() passes sk_lingertime to
+> tcp_close(). Wouldn't tcp_close()->sk_stream_wait_close() then sleep insi=
+de
+> the delayed_fput worker, where no signal can interrupt it, and hold up
+> every other deferred fput behind it?
+>=20
+> The same thing can happen inside __get_file_rcu(). On a pointer mismatch =
+it
+> calls fput() on a recycled, unrelated file from BH context:
+>=20
+> 	if (file =3D=3D file_reloaded_cmp)
+> 		return file_reloaded;
+>=20
+> 	fput(file);
+> 	return ERR_PTR(-EAGAIN);
+>=20
+> That put could be the final one for someone else's file.
+>=20
+> The previous lockless read never took a file reference, so it could never
+> become the final fput. Would a lockless approach work here instead? For
+> example, read f_cred under RCU, then re-check that sock->file is unchange=
+d
+> after an smp_rmb().
 
-The patch does not apply cleanly to net. Please rebase and resend.
+PTAL at this finding
 
 pw-bot: cr
