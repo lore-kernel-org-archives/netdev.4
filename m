@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798508962;
-	b=C5YW53feohZT5SuhXMs+/1mcF8ooyGrUvNu14HTFYikX8hznOwcHHPe1hf0CZJTJqj7s
-	 Ldj8J6k9NJ2J736B27wRfkrdheTXg2sPmRAUtG+OrGYoFi/ZzLdv9Nqg/MNWMRb7m5zhs
-	 +lVmrscM28Z4RQg8aEQ8eZTbGsjEGNuNPD9R/8GBcViAgg9hLG4wIe1K3TFGJ10SRP3/L
-	 pMfhKU2J1jfvtO1lsLZ8akXNL6DhQPlCgVSd7g/3Wi9WAvu6ZnhLGUcgmfR8D2ZwY2Qp6
-	 9fQLdf7TPT/nBZds1NFNEhiBjYJoKBgbko9IYiTyxw3oLRkpehaP33xUIDvjsTksfqg==
+	t=1798509008;
+	b=qMdhTplybjuQLaIhQ7jPj6CDlwrBH2m9lE01cBN6CP1GdJpxtkkbcOt0yRAKCCzAlsSs
+	 p75B64yrSDLj8ukk+lB1moe0em/IIHrIBW+vNeZmSxf6Xyo6ZnzzJ+l+a4Wi/+r64A4Rv
+	 h+DVet0NvFcaOobsd2c/S5uURo4AEAZdB7/VDMN9RV42N+kAFcbYOQUqupPnPo4PZ7K/3
+	 mCjF1DtSInDRTqKvGhMKDvWQ41NwnbCA3eGDGdedoa3c6gw3FY+B6+UfHa8lmQ1ZoRGYP
+	 u/ECdHS+xZqKUEezq4jmDOgBeWzKAgRhOuTQoWKsVuhUGSz/zqkHIvlhWHHovZqJFiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798508962;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vAOjv+tVauKr/k+buIkA9oJjhaSVe9MMYBq+ajyZ7cU=;
-	b=BfH2MJAr1NXfS7HzPj0ahwoetedr3Q1W5n9VL2h7IAqf8i/vDt+iyT9tpIGK4S9pq8qV
-	 pLYtYSUwzIlLJvzBUCw3RSL5lTz4zWAaHWjvMHd0cge/Zlee8Gjh70UAGBqE3J45dhlQv
-	 MOVAdwgZbK9IGyGYsC/MSRF0aDIEt3zd/V/Lpx68zeT2N3T16r66NA+tXLRywcqO+BdKz
-	 pSKZ71kLZcXlCVrwc5ydgycHRnim75iGPDmt4EStJlWv3sPrrAIRM43GYR5rP2lvKwa/4
-	 ubNygbIhp2pTdqUkktvNpYjc3uCf1yCaH4U8Tl/Lew1wkI/KNtmOa5iYMnPUGZb5oqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509008;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=7AWyzbY8ePvKf0LoK/IROsBLqKAGznsh1XTdj7FacYU=;
+	b=tTqwniMpcNr0Bpa8nLJVYzql42d42LwIPGxlECHeg+i7XUvMf0OLs/D3yZqKbf/cYaNo
+	 yMiBlNuXq2ifeIrGpncyqlLtYvYFbbasw4TF3pmf5erNoCEIcPYI/3lC0zSZLz1gk7jYa
+	 vNnI5whu8lD82/004V0uPlhXWv8z4Q+kjILobagDaXHxM2jqd3MvV8IbKGisC2mzhcDfJ
+	 H3dw+ROFyWvyT5hBTXLeYov1h00T5rhnuWgs05apjhURGZdlibX1Q3kPjvofUAvDKwmVA
+	 7DNWoRGwJMuBdbEir5HcuzNronriCXHy8pfNmQMhIJy7/z6QBu8jFVBaEtVerwFFH1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fdAiQQJk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZhOUpq3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD2A606A31F;
-	Tue, 29 Dec 2026 01:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3150F606A31F;
+	Tue, 29 Dec 2026 01:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fdAiQQJk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9D91F000DA;
-	Tue, 29 Dec 2026 01:49:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZhOUpq3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C27F11F000D9;
+	Tue, 29 Dec 2026 01:50:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798508962;
-	bh=vAOjv+tVauKr/k+buIkA9oJjhaSVe9MMYBq+ajyZ7cU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fdAiQQJkQ6g5mzp+NGN/AwrVau21blfEilqzYe9k7dLtIu/A14uukoY7TvSRnAayu
-	 BCK+7O0erHEBBeTnQuFM4tNgO9tION+wgaVszRShD/cjGtv9x5RWbf8rrtn3Ib2kR/
-	 Ls5cxorvvmOhEjjeUBVcIhtYJDitUj7G71IlO2bMe7KFxrscCKhhWANbNiFsLpRDtr
-	 NKr8TpbyV6nHkwBQEXOorNAUutJPOJ2bGiGzmjFwKSh6ivO7EgTF5W6NG3LBjgF55R
-	 XUMhUjD4B3nuGZ8s6vK4x6gVsPNN9Tj96Fwxpy2sfWKpA3AzzqJN/F9V/BZMqsX6uN
-	 7PQWaCDNKz60A==
-Date: Mon, 28 Dec 2026 17:49:21 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: javen <javen_xu@realsil.com.cn>
-Cc: <hkallweit1@gmail.com>, <nic_swsd@realtek.com>, <andrew+netdev@lunn.ch>,
- <davem@davemloft.net>, <edumazet@google.com>, <pabeni@redhat.com>,
- <horms@kernel.org>, <netdev@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net v3] r8169: use new Tx descriptor format for TSO on
- RTL8127A
-Message-ID: <20261228174921.1cb36ef7@kernel.org>
-In-Reply-To: <20261218033916.588-1-javen_xu@realsil.com.cn>
-References: <20261218033916.588-1-javen_xu@realsil.com.cn>
+	s=k20260515; t=1798509007;
+	bh=7AWyzbY8ePvKf0LoK/IROsBLqKAGznsh1XTdj7FacYU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=aZhOUpq3aOaXsuJ4ZpRGMp50sINXniJOlwjeysasmBMkYTCnasg4Do0eavkkjYh1T
+	 CHtWEM86fMjOjY4I7+en5wSND3RVwsHe/xNCnLrp6b+IDw+ayVyLD4WtzaBvIRLiuC
+	 0v1BawzQL+Krf6mecBk3+Nxpco8IsoWAclUt+DslzsxaD2I9wxIJDb+RkIGovsT5De
+	 7eYuY0AFlxxQsPiByZ1dqRWv5Foh7Kn875pz8s2SEQId1Uf1jwVTLoKLgFmCvOc6mU
+	 h18MPC1dydzLoHo43lRmRI9QFlY7PZyGZ3mPAu8BGYm0y+okUff7EG0Cy1nWGKEN3y
+	 aCUhQ3wPSd2Xw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C8B393106A;
+	Tue, 29 Dec 2026 01:50:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,20 +53,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 0/2] ppp: fix the stats ioctls racing with state
+ changes
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179850900629.2112970.17696501760224676669.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 01:50:06 +0000
+References: <20261217090528.3993062-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261217090528.3993062-1-zhangjiayi1014@gmail.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kaixuan.li@ntu.edu.sg,
+ norbert@doyensec.com, qingfang.deng@linux.dev, linux-ppp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-On Fri, 18 Dec 2026 11:39:16 +0800 javen wrote:
-> Running iperf3 with the legacy TX desc format caused heavy TCP
-> retransmissions and abrupt system hangs/shutdowns under 10G load with
-> ASPM enabled. Switching RTL8127 to the new TX desc format resolved
-> the issue by setting MAC OCP register 0xeb58[1:0] to 0x02.
+Hello:
+
+This series was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Thu, 17 Dec 2026 09:05:26 +0000 you wrote:
+> The two PPP stats ioctls read compression state that other ioctls can
+> free at the same time. Norbert Szetei reported both races in June with
+> one patch that took the transmit and receive locks in the stats paths:
+> https://lore.kernel.org/all/CF6F0CC7-C448-406B-8E24-2025AD585D18@doyensec.com/
 > 
-> Also disable TSO in rtl8169_features_check() when gso_size exceeds
-> TD_MSS_MAX so the 11-bit MSS field cannot overflow into the opts2 TSO
-> flags.
+> Paolo Abeni did not want statistics to block those paths, suggested
+> RCU, and asked for two separate patches:
+> https://lore.kernel.org/all/f81d25c6-4b14-4e48-a230-2d41a036a065@redhat.com/
+> 
+> [...]
 
-Like sashiko says - you seem to be fixing two separate things in one
-patch, please split
+Here is the summary with links:
+  - [net,1/2] ppp: serialize SIOCGPPPCSTATS with compressor changes
+    https://git.kernel.org/netdev/net/c/0989fcc689ce
+  - [net,2/2] ppp: free the old VJ state after an RCU grace period
+    https://git.kernel.org/netdev/net/c/10ded160fdbb
+
+You are awesome, thank you!
 -- 
-pw-bot: cr
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
