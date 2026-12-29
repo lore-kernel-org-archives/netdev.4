@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576386;
-	b=KZuHBwGFIFoQ5dppsSzUznOgei8kmClZZ6MUfaYXLkkDd3t7/VAcKpJrJZZT1UDSbZW7
-	 Ik6w63GAmfJdX+IGzxvZQbGAdEqqrctgQd2R2c2MlbkQrYk6c6gj4Sl5Ljy5ITr65sAGd
-	 cLXJqZfd4lB9PSwUskT6xLdH5BSWJO/5UiMAABk5QBWHtcx9jsfZ5R9yppbcUVG15GLCa
-	 muP+99CFWxU+Q6ffk4ts3tDZt8SrENY/D+3yWQ4SEXOXMtbxVfGkRKbJ5hi7i2XoxG3Ak
-	 NAETGln+iMblOCwAl1AFJHvVHAVQS+RG4y6/Szk7gOUKcSNmQpv3X3+BXVBkLkA/iWA==
+	t=1798576704;
+	b=W+T2dKs55o1OLdAwmml1NuqJcUakoT4iuosIxrVcn0PRzFxlPGOO5EHXx0M1AQni5VdO
+	 H2nWsNiDB+yPqXUSDxUBJNF5oAErn6Z8oIQhXLIgmI/iIi3Pse0No2v8gxo9CJm3P/atz
+	 QNwAbHS/6yrUSizZvslRBnfz+oYKdWzA3fGqZj70lOgoWBAAKtB/NP9Q0JB1b3Tj1OtxB
+	 RpfbQvm+8PnkkvF6CpDJ5HTVihEI3nGWs4KbXp3+gK/aMtvZAFZmitIKkNm6+W6VrzxCp
+	 arhbtjsIg0Pe+iNW5olfkoSkbVyrtXW9sdfQKJH0RIAlE4ZIBre5BKiJ/m8uBIJkXog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576386;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=AU5pU8DCLADWvaSMSqVQ6Xq8VCmhmdatFIcbVrdZALY=;
-	b=qJJYoPh2wmDNnVXhKap/jBtGx/75hpJ6bzCq3iqxe4C8NfZsokgaxUmCVZU3aqsl/fPs
-	 7clAz0+WddtEviSEYW1iVGLR/gvNaQ4HDduzRzycbgcTWwPZ5O+sopgXhdt0jjyAbGI+B
-	 b8UWcEpsA5WU5TcsPU8wCzHygytpp/Xdqs2I+VbESYLXzyuSDielOMDBBg6vrn9KGMwQt
-	 PM+bxNAEyGJhfn6Uc0MQu8e/8V4kwpMWC7V42XG77H6JQwhQEmskvku3kZ8WsjO/WyEmI
-	 ecbdG5lB8VcDysonEuHwfK1FiX7VFdhDeEJqwtxYXVucE7F/dLwszKA5bvz2oYyhHag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576704;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=kuYfZ4Rrk4xDAL/RSm5pOgiiAHFuDBCtCyN8qhB9NYU=;
+	b=v2j/wwUmLMWzYlWYM4IyTCAc4AdUUUbcw4m2a6JV/NhOzxpjYguD5ReyzDrnr6pzJ+mf
+	 +onA24l/Vh+mlTCSJ3k5gul7SlS+dMFcAnG/GUJScU0cY9LT/QBk4JMPwBEWRFx2mEsDU
+	 O8lpPsWRb4KRvNoxuL6DOwO2IlNPEKwwCsnakpLBuUY9yHu8Ao8/VMJB0Lq/dLFVls6o3
+	 S3OV1GRgV+OjKOPUWZjGxKaCddNkLJ7eLLwaXGXZxwI5YwO5STmxTPZ/N8t4q/wnI4jFH
+	 Z0F4irSy6Axw1P3PvBbaFV6luhTdhGUuDqP/AzrIsdDZVACvsDwwnXlVl8tScW933AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=S4L9saU0;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6FE4606A685;
-	Tue, 29 Dec 2026 20:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6FE4606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=oVI7IAn9;
+	arc=none smtp.remote-ip=66.163.184.43
+Received: from sonic317-32.consmr.mail.ne1.yahoo.com (sonic317-32.consmr.mail.ne1.yahoo.com [66.163.184.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3908606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 20:38:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3908606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=S4L9saU0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=AU5pU
-	8DCLADWvaSMSqVQ6Xq8VCmhmdatFIcbVrdZALY=; b=S4L9saU0r8h1iXrWJ/Y1H
-	OOrV2LwDy8SA/llCx2kMbgYHmTZWvl12aiJ1CfyEDCFZ+EtIxWGivixep+Lbn3x6
-	yGd6pWGU5Aq54vT+BVCv7UWrTKB4PdT+J85axXOyVJGLy4lMZexE8WaLhsPeoWeq
-	LKl83reAPoeur6qBHzUN1s=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQB3RTnzGDRrNshIAA--.40197S2;
-	Wed, 30 Dec 2026 04:32:51 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Michael Chan <michael.chan@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Moshe Shemesh <moshe@nvidia.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] bnxt_en: avoid devl_lock self-deadlock in bnxt_fw_diagnose()
-Date: Wed, 30 Dec 2026 04:32:49 +0800
-Message-ID: <20261229203249.96167-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=oVI7IAn9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798576702; bh=kuYfZ4Rrk4xDAL/RSm5pOgiiAHFuDBCtCyN8qhB9NYU=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=oVI7IAn9fuPX+czRWuQreLlSrZ7haimo+JB8WooNESdcH3oipB1iYnldrS0tbX6WIZnl21ldHGq
+ 3a6yxu03ljvr3tlBzCXBf9gNNX/6hNIcmr7lT77OFPX5QJ/DzBYOfSsuqh06VhQqDOB7xKZNNw2Hv
+ SQTSZAoItDuBBcbtDGvAgE56hChiXSHC1CEmnxmeDUG8vbeOgn55hgV6zXMbFzcOPBB1uodwQWu9f
+ b/0EErb/ml3xIfVwLiJQb7bPUMs1F7YrUAkeuohVExBIOrpjJprN8nDqNAqogeFTvxDpd21Mpbs9V
+ cS54LZqO8x7d9GdGvfUwWugmP9OQ88I5+Kgw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798576702; bh=kACyqy18yGx8bXJX+T/Ozcq+WIjoDbUhswHDj8rFzMO=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=CJRLlUZoxhp6uTDOsP27Xgn0keQ
+ vgU9To36J3s2uwLDmL9VosGM+qJBs78k5HCq2x6gtPZ/PXkJ0pvq57fahxYieG/P0qJi7Di+0k3ag
+ 5Ku8SsntjhcQMDkGB1l+oOCJAqYZAoghBH0uVenhvYoqO8xuTpsyjQs8TYFrMMDQYL5M3xnAx2Ug0
+ ZqZdsH4KJhsHPidqMkOtMeI2JFL7276Sxk/89zEzUQwAwcep2MFLMDteMpE228gFvVVXk6etSwxgt
+ l1SFHPMG6k9deei83qM31sQsd9RjbsiTcZEHQATsDQO0nVS8eCtRJ0orZ/YowUziTU3KycWlGIW1F
+ FtYyA3Q==
+X-YMail-OSG: r.ImZVYVM1kUESwoEkzsIKbczzTx5CfnMUejuIA23KUUnWHoHdEqZVN7lWSb8BT
+ 1n9S21jZclIb_n3JSnK1YiU947EJCqSBq49ShZ6Mda4dDUKaFzbUb5IVwRyoR.dc8gTfaMQYih2C
+ zqBsd.gtpi4yIOz3o9K.N9iPtau79TXxya1Z8dL_HFc49E.cvz9dK.jzp8GGwSLXCSvGBpJbUc_e
+ ZPO1J.aqUEIc5UFgRRF2cppWjThcOgvb9rDAivWFIP9vIWIjJJFmXGZjGvzn8ezbsAd0jZK3W3yO
+ vOZ1DDBH.H9yPHCmulolgQBiLZefjNp2pXkpXFjgN0SZCNI1W23ZePul_5bmxBiCbNno6D1oubBm
+ .OFjWpYZICMRB1et.y7YsHdG..WTagQ0vfT9Vup2is1balHJ5KtfEhe8EdsnQwm7OkElGkpw6Smm
+ Xz9UoMvC8zjfSsQoQWn1aK5SidZPE2pRlPJVonU4sdsFFjghjYEg0G4dAmQ2VtugTiTD4L0vHYz6
+ HhOYh9CDO7Y7wkcToKN9rprDBlyHAySPsOyhXqesFMXCRzAZ0h8ZYfVS.HuCwWq.Q0TszXk8oKCM
+ eoRw9YjnUBLIO21XxZp3ZfI7UWYxryCC1FLf8Cno1FcmwAHVGFY8wkEzwMvwDcJBVI2qH10SBi7J
+ mn_.4ruV5k6vuJ7ihg2LSvM8j9E5azPyqSKIj6frIQ9LE80IstNXOFOdXcclgKQ2vmrL5t7OQtWl
+ du88f1muyxfOaHb_Q1h38VvAODjJAzJoqGoYQXF5Elqon_MhX6vZK1TZUVHMzdKs6hhx3_M..rWh
+ soa9NzVXzZGXZ2kwAqdqcGRI6YIqNw3Moh15NfoeHCo6uXd_c4PA0MnMUcG7ToOyGaWXCeDKA9iS
+ hxvBzdfbeQEDum0fuuFcc1eoyvqEICsjkc20kNmW2PSWGYIau6SuStni0A9TAu6QK3jLMf6Lsmkg
+ khEK0PHWYJW0WnDVZKzlFKb0mTXp0dxOK.ynvrAwW16iVDU9IfFlNUvVQ576suz6lW4UKYLfbaI6
+ AOKJj00dzFfJoHPLLSOwG4KNucF_F01OyiMQL2XkOtIyknXN7s2TVviBxNZTncmGBeSRIs3iPrxm
+ 8HGvRn3gYgld8kwhFXwAMySn0Pt4EfwI0YxbvPUnhKHaq5qfctgjfWTCrw_UK9rbJ651Y3CbcW9B
+ OIJS_IuUwrz0.7leOWtivNHoxbeLS8RpoLzv4kY7XGVZR7CsBWZrCWmVoD_ONFRlQ3gS7a2iacyK
+ jUCUPP4Vvjw1LDSF3ojUZExG8SVkwTiXvTrMW2Bq6yHWvCloQkAPHy3Hls6OM.sU5znxo.5qQhyO
+ 4D7aqcRPwCge3pKA8HaT.BBCq6Dw6Hgq1IkAzbYyStvgB2OR9TJx4S0QnlpkRzJ80tvc6rkLAHE4
+ Y2dZ4UHzt7ZLXuQppKTLx5eUjrPsWfocjK9fhbUXvcHi0hlhrkgaUH2mSHy4gxu_Tm7U3o2wiOES
+ 20mStJrNB80PwndOkVyNQecZO40d7L2IhV9q0xyyq2VYOjINBUvz8w4p9SLwuHsBDn_piktc8nQk
+ aJ9BY.RQ0wTlhra1_AthbVxlD00Ma.0ZJgB2AEwBk0OzEezuTB1K1pVXF.muqUr6jnJ5zSn3fQCp
+ 8UEoVYd1kmDaXGWW5lv.hK8wPMyrbJwPlfaAq.JSDYM.OpPkQsJF3hKrlggLFxYVXHfbYFfzL.m3
+ X8puw3qNUI6_Vb.JwFkJLoi4gAh62eT.I5yqo7Yzsh8DJx96.fr_IlI52Twgz.5bUNayHbrS6g1A
+ 5mIEctemlzlbkxTKK62LtAaRLZChuW.gYJQTeMDaCOzFHUB9PruokRPd9LYUK4T7hXtom8.ovrJE
+ QXJmiUAVVq7VF8fjXXyzrc7r474McBm0pK2mxxQFjsZepyY_8fcu5jV7ThaR_Wai9uhJwrD20pJU
+ S7wxz8PhPZiTIbL2X4M8cZTC9qvab87UGEnbW7xjcjaVWNuxOSGA9isnf4hdVtoyU.8_H4JNRvRH
+ mNdOKsCYO8npR3lCwjrV_kphbG9aLOWLsoXACZFI6p57O03YS0dBwPB0B8dYG6L2u9Md8_PqpPpj
+ U1Y435DFt4joqHie6AWVkbEW0yaF3NGFfZdXAwS7gdRSaUioSswg5gGJNiueXMHaag7K59e0REug
+ DJuw6JLkycsPvKmbA9yrkVhpNgI5Kw6ulZCCf1p3oJVw6CdhwrP_T494AkDDkfc25kz7hv.PfIEY
+ z.nrrkYsDx4kmCp0awm9MgAJ2bt_5Hf_JjD993LTs4_X3VDsV4R_7KOJ4ucrV7YTFRHHUiv.IRph
+ VkwATT0FyjfJC30eS8mgmDEuXLpgpeif423go2X4-
+X-Sonic-MF: <namiltd@yahoo.com>
+X-Sonic-ID: 0baad743-82ef-4b14-91b9-f8694234ed60
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.ne1.yahoo.com with HTTP; Tue, 29 Dec 2026 20:38:22 +0000
+Received: by hermes--production-ir2-7c4859dc89-jbbfn (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 81264e18cb43ec58006d0d4dd463dc61;
+          Tue, 29 Dec 2026 20:38:20 +0000 (UTC)
+Message-ID: <8420d72b-d98b-4233-ad6b-43a974f9eb7a@yahoo.com>
+Date: Tue, 29 Dec 2026 21:38:16 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,98 +98,88 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQB3RTnzGDRrNshIAA--.40197S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxAw43KFW7CF4xur4fKryDKFg_yoWrWFWkpF
-	WUCas8KrWxtrWYqa47ZrWUZrsxt3ZxJa48JFWfCw13Z3W8Jr1ktr1ktasIqFs09rZ7Gr97
-	tr4qvF98ZF9rZ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
-	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6F
-	1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
-	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7V
-	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42
-	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUyKFCUUUUU
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQYQCWszurdG6gAEsj
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v25 02/15] net: dsa: realtek: rtl8365mb: add chip
+ family infrastructure
+To: Luiz Angelo Daros de Luca <luizluca@gmail.com>
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
+ <e84831c7-96a4-4410-956b-27012342bd7f@yahoo.com>
+ <CAJq09z6Bw23C7TckoUTo6LJ8BYzEu6Rr9YHMLnL=HPHY+MSr3Q@mail.gmail.com>
+Content-Language: pl
+From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+In-Reply-To: <CAJq09z6Bw23C7TckoUTo6LJ8BYzEu6Rr9YHMLnL=HPHY+MSr3Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-DEVLINK_CMD_HEALTH_REPORTER_DIAGNOSE holds devlink->lock before invoking
-the reporter's .diagnose callback bnxt_fw_diagnose().
+On 12/29/2026 9:06 PM, Luiz Angelo Daros de Luca wrote:
+>> Add enum rtl8365mb_family and struct rtl8365mb_family_info, which holds
+>> the data shared by all chips of one family: the family id and the init
+>> jam table. Fold rtl8365mb_init_jam_common into the family C init jam
+>> table (renamed to rtl8365mb_c_init_jam) and drop the separate common
+>> jam loop from rtl8365mb_switch_init(), as family D does not use these
+>> writes. struct rtl8365mb_chip_info now points to the family info through
+>> a family_info member, and all existing chips use the RTL8365MB_FAMILY_C
+>> instance. rtl8365mb_get_family_info() and rtl8365mb_is_d() are declared
+>> in a new rtl8365mb.h so that the VLAN code can use them too.
+> 
+> Merging both jam tables makes sense, as we've never had chips in the same
+> family needing different device jam tables (and I also never understood why
+> the device-specific table came before the common one). Please just keep a
+> comment at the boundary indicating where the old device-specific values
+> start.
+> 
 
-When bnxt_fw_diagnose() detects an unhealthy firmware status with
-!h->severity, it sets SEVERITY_FATAL and calls devlink_health_report().
-Because bnxt_dl_fw_reporter_ops provides .dump and .recover callbacks,
-auto_dump and auto_recover default to true, causing
-devlink_health_report() to call devl_lock(devlink) and self-deadlock on
-the non-recursive devlink->lock while holding h->lock.
+Agreed, I will add comments clearly marking the device-specific and
+common sections in rtl8365mb_c_init_jam.
 
-In devlink_health_report() context, bnxt_fw_dump() already returns
--EOPNOTSUPP when priv_ctx is non-NULL, and bnxt_fw_recover() returns
--ENODEV for SEVERITY_FATAL. Replace devlink_health_report() in
-bnxt_fw_diagnose() with devlink_health_reporter_state_update(), matching
-bnxt_dl_health_fw_status_update(). Unlike devlink_health_report(),
-devlink_health_reporter_state_update() transitions the reporter state to
-ERROR and emits a DEVLINK_CMD_HEALTH_REPORTER_RECOVER notification on
-the state change without incrementing reporter->error_count or firing
-trace_devlink_health_report (which remain reserved for asynchronous
-health reports in bnxt_devlink_health_fw_report() from bnxt_sp_task()),
-while h->diagnoses continues to record diagnosed fatal errors and
-subsequent .diagnose calls remain gated by h->severity.
+> I still don't think rtl8365mb_is_d() is the right abstraction.
+> rtl8365mb_get_family_info() and rtl8365mb_get_family() are fine,
+> whereas every rtl8365mb_is_d() call risks becoming churn/deprecation bait
+> as soon as a family E device shows up.
+> 
+> I'd also double-check every family conditional to make sure we aren't
+> forcing a shared helper where a per-family function (or op) would be
+> cleaner. Some of the places mentioned in the commit message changelog
+> already point
+> in that direction.
+> 
+> Where a small per-family difference is needed, I prefer switch over
+> boolean helpers so grouping families stays obvious:
+> 
 
-A static concurrency/deadlock analysis tool flagged the devl_lock
-self-deadlock in bnxt_fw_diagnose(), and we manually reviewed
-drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c,
-drivers/net/ethernet/broadcom/bnxt/bnxt.c, and net/devlink/health.c.
-This issue has not been observed organically on physical Broadcom NIC
-hardware or production workloads; it was reproduced in a 5-vCPU SMP QEMU
-VM (CONFIG_PROVE_LOCKING=y) using an out-of-tree kernel test module
-invoking bnxt_fw_diagnose() under devl_lock() on an unhealthy firmware
-status register, triggering a lockdep recursive locking warning on
-&devlink->lock_key and hanging the caller permanently.
+Right now only two families (C and D) are supported in the driver, so a
+simple boolean check keeps the diff smaller and easier to follow across the
+already tested patches. Converting those call sites to switch
+(rtl8365mb_get_family(priv)) is completely mechanical and can be easily
+done whenever a third family is actually introduced. Unless you consider
+this a blocker for landing the series, I would prefer to keep
+rtl8365mb_is_d() for now to avoid unnecessary churn at v25.
 
-Not tested on real Broadcom bnxt hardware (and hardware kselftests were
-not run without physical NIC hardware); tested with W=1 and sparse (C=1)
-builds, checkpatch.pl --strict, and 5-vCPU SMP QEMU
-(CONFIG_PROVE_LOCKING=y) regression runs verifying initial .diagnose
-transition to ERROR, repeated .diagnose calls preserving ERROR with
-unchanged error_count, and direct bnxt_devlink_health_fw_report()
-error_count increments without deadlock or lockdep warnings.
+> Also, I've lost count of how many times I started reviewing this series and
+> had to stop because a new version arrived. Large, fast-moving revisions
+> make it hard to keep track of open feedback and force restarting from
+> scratch. Splitting this into smaller series (or standalone patches where
+> possible) would go a long way toward landing things with less churn.
+> 
+I understand how frustrating the rapid respins have been, and I appreciate
+your patience. However, since this series is already at v25, thoroughly
+tested on real hardware, and very close to being ready, I would prefer to
+keep it as a single 15-patch series and see it through to completion rather
+than splitting it up and starting the review cycle over again. Functional
+support for the new chip family only becomes usable once the final patch
+enables it, so keeping the series together makes testing and history
+cleaner.
+I will not send v26 until after January 4th, so v25 will remain stable
+while you review the remaining patches. If you have any further comments on
+the rest of the series before then, I will incorporate them into v26.
 
-Fixes: c90005b5f75c ("devlink: Hold the instance lock in health callbacks")
-Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
----
- drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c
-index eb17a3454b4c..7ce3936cabc5 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c
-@@ -98,6 +98,7 @@ static int bnxt_fw_diagnose(struct devlink_health_reporter *reporter,
- {
- 	struct bnxt *bp = devlink_health_reporter_priv(reporter);
- 	struct bnxt_fw_health *h = bp->fw_health;
-+	enum devlink_health_reporter_state state;
- 	u32 fw_status, fw_resets;
- 
- 	if (test_bit(BNXT_STATE_IN_FW_RESET, &bp->state)) {
-@@ -119,8 +120,9 @@ static int bnxt_fw_diagnose(struct devlink_health_reporter *reporter,
- 			h->severity = SEVERITY_FATAL;
- 			h->remedy = REMEDY_POWER_CYCLE_DEVICE;
- 			h->diagnoses++;
--			devlink_health_report(h->fw_reporter,
--					      "FW error diagnosed", h);
-+			state = DEVLINK_HEALTH_REPORTER_STATE_ERROR;
-+			devlink_health_reporter_state_update(h->fw_reporter,
-+							     state);
- 		}
- 		devlink_fmsg_string_pair_put(fmsg, "Status", "error");
- 		devlink_fmsg_u32_pair_put(fmsg, "Syndrome", fw_status);
--- 
-2.25.1
-
+Best regards,
+Mieczyslaw
