@@ -1,39 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798510086;
-	b=bbKxZCbJonFddghguOTqT8kUWCFjoA7FGqrvLxWTzb9+bx0tjtCGMgCsVhPVZ1SHMBP3
-	 1SA+QJvx0ycE1w+DvghMXcndG89HWv3J5hYF+L/cVgTxO4Lzl2UpnmS9AE1KBlQZN7LBi
-	 xNx5fvSmwpY9DwYgkB+JLQSVOJyPTCql7h4tbAljzq428A+ii3nQPB8UT7b4oMclCLt8o
-	 HexL5OjjvCmGvt14Za2aQ+1ZD1pj79JR+psIq9drGRm0AUAME8P83vfkALVtGwHiwg5EM
-	 vt58cRQFOxq90x5DGTtWU8Dps4pK/EB2yBqLHFCz9w4XIAb4vKZ7ib86UWsrYL+viVQ==
+	t=1798510095;
+	b=Xag/l5oFkXXIwZlHHqK352A4vSE2CywOptxKj+z08a6kkR1kWlLa3/yeO51hHVVWNZeo
+	 2Fn7R5mvSxNeleiY4wYd8qwqM+evW8fQmtTONTLr/Jr/NQxOC+BYzCqxWgYd+qrkejqrj
+	 1iHRa27LF//3YAxLDao412lnzsD0uWjUhZnKVG9t1U56co/EfOvMfPw2Iumj7YokrR/AH
+	 HCaBnzi+7wFjMvRZmn9c79Mnh5PoisQN++swQplme9aEXknDo4GCEseoySoUDZOV0yup2
+	 3L6DaUIfBPbvRmSEdlPdlA6EAPQrknH/Yr1Ha11YoguKiRRgGrGxeuMEssJEgb/hTTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510086;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Mime-Version:
-	 X-Original-From:X-Mailer:X-Lms-Return-Path:Cc:Subject:Received:
-	 Content-Type:To:Date:Content-Transfer-Encoding:From:Message-Id;
-	bh=GAyKZF1Ek2RFMpYXCzie3evB12O8ckA+6dKsjF2EQnA=;
-	b=W8e3j6P3W/rhRitPr/0vtjpgaKCNiLXQOzhmLBiJNv77yQ0hU6Dr3JlUqHyDHRKeSu+3
-	 SA29INBa3t0LJc5wws3guzoAFSyL/aKbxQHYoqMIZVeSiphbYiZ13J/KyS7LcApFlKjuM
-	 56GTubYxDPdRizNp8tup4XPAt3QFYT5xP3pHHqtxgSGz/+cGBoBxHngr6EATuY+o9oATl
-	 9lsi9fgUxVYzmXrwdnax2yr4S1SzFDyLRoBb0yK+oYziD84Ef6fCxwpaDXHsoxfAgUXlO
-	 YQVSmdLlyVcZ5F6G0R/UCuRNgEIaWUp1Xc8tpZfemlJTHaug6z3OfkgQny/mt3lEdOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798510095;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xILL763aThSPLeKIA8cZJ8pMOBe8KJvJC7mqgvnL+f0=;
+	b=q96Ocdka3FKt1Lad3bTnXcdB9tSEvT9n94f+YVEZXd6B9ceUteWZClqB0Qln+uWmCmTI
+	 meaxoUJE3waFklOEYT8A9kZeh2vpzdyi0knTs1IVIStwp/eBWWwGNiATpv7wz5rZx26OX
+	 IrRZYhXoEuCCoPOHctOB8eY33hYejcrq8kgb9ooOkgql0sogFey9zjbNWB1YONSkqBnDj
+	 EXGQVDz4nUHFK62UAgxbU0i7UClpd2M5dj2HyUabcCw/XPXldzpOb+0MrYwr0fedXdGgk
+	 i3Yva12SBdPJTg7meiVhEVySyJ6TO20LyDpAR/7UHqbB7naFKR38qP7dQh0wQ1CGRXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.5
-Received: from out28-5.mail.aliyun.com (out28-5.mail.aliyun.com [115.124.28.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcBVBuJO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCCB606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 02:08:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABCCB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00728886-0.00272402-0.989987;FP=11444962843968456183|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=haoruiqiang@kaihong.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kY3DIkp_1798510073;
-Received: from localhost(mailfrom:haoruiqiang@kaihong.com fp:SMTPD_---.kY3DIkp_1798510073 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 29 Dec 2026 10:07:54 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96453606A31F;
+	Tue, 29 Dec 2026 02:08:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcBVBuJO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D50FB1F000DA;
+	Tue, 29 Dec 2026 02:08:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798510095;
+	bh=xILL763aThSPLeKIA8cZJ8pMOBe8KJvJC7mqgvnL+f0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=TcBVBuJOLsyVAiFiquTOAelqt9edXgaOuV4xsqNrbzTCTiKiT7z4igPsq5TKf3T6l
+	 sE/Se3Z4OecGBzbxyWEreIOQrOK5v+S6F86DpRqwj6g01gT+FyVWsmKLlC/3kNGEWg
+	 XFKJmJczoAToVzSiYSYVRLfVU16PiVspKoFJ/9Fvd8YrST6eo6d5ZiD2xOJe1crR0S
+	 rWyr7PpCFIIuGQN1Ws87cv+L/yCE6gWWM3Rs+uZmn9CL3nZz8nXbhnextOqKSDb0ro
+	 ERDSsYC+gHQiLsXIj5K4ckTNXrl3f7Fm9Sj2EBSwBpkHi9mGhVb5QhLtXfxQzMCgdS
+	 6B7nwmH//bGQw==
+Date: Mon, 28 Dec 2026 18:08:14 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Jimmy Chen <chunchichen@linux.microsoft.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ "David S . Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Jamal Hadi Salim
+ <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, Meagan Lloyd
+ <meaganlloyd@linux.microsoft.com>, Thara Gopinath
+ <tgopinath@linux.microsoft.com>, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: sched: fix lost TX wakeup race in
+ net_tx_action()
+Message-ID: <20261228180814.69191706@kernel.org>
+In-Reply-To: <20261218060752.360161-1-chunchichen@linux.microsoft.com>
+References: <20261218060752.360161-1-chunchichen@linux.microsoft.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -42,145 +62,42 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Ruiqiang Hao <haoruiqiang@kaihong.com>
-X-Mailer: git-send-email 2.43.0
-X-Lms-Return-Path: <lba+26b3315f7+58f23d+redhat.com+haoruiqiang@kaihong.com>
-Cc: "Kuniyuki Iwashima" <kuniyu@google.com>, 
-	"David S . Miller" <davem@davemloft.net>, 
-	"Jakub Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, 
-	"Willem de Bruijn" <willemb@google.com>, 
-	"Simon Horman" <horms@kernel.org>, "Tim Fuechsel" <t.fuechsel@gmx.de>, 
-	"Lukas Prause" <lukas.prause@ikt.uni-hannover.de>, 
-	"Ruiqiang Hao" <haoruiqiang@kaihong.com>
-Subject: [PATCH v2] tcp: roccet: fix pre-init path and initial pacing
-Received: from ubuntu24-dev.. ([111.204.253.98]) by smtp.feishu.cn with ESMTPS; Tue, 29 Dec 2026 10:07:50 +0800
-Content-Type: text/plain; charset=UTF-8
-To: "Eric Dumazet" <edumazet@kernel.org>, 
-	"Neal Cardwell" <ncardwell@google.com>, <netdev@vger.kernel.org>
-Date: Tue, 29 Dec 2026 10:07:47 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-From: "Ruiqiang Hao" <haoruiqiang@kaihong.com>
-Message-Id: <20261229020747.2605965-1-haoruiqiang@kaihong.com>
 
-roccet_control() can run before roccet_init() has initialized the private
-area.  On active open the SYN-ACK is processed by tcp_ack() before
-tcp_finish_connect() runs tcp_init_transfer(), so the control path sees
-zeroed state and trips the curr_min_rtt == 0 warning:
+On Fri, 18 Dec 2026 14:07:52 +0800 Jimmy Chen wrote:
+> net_tx_action() clears __QDISC_STATE_SCHED with clear_bit() and then
+> runs the qdisc. For a locked qdisc, the dequeue path then checks
+> whether the TX queue is stopped. clear_bit() does not imply a memory
+> barrier, so that later load of the queue state can be satisfied
+> before the SCHED clear becomes visible to other CPUs.
+> 
+> netif_tx_wake_queue() is the mirror image: it clears
+> __QUEUE_STATE_DRV_XOFF and then calls __netif_schedule(), which tests
+> SCHED with test_and_set_bit(). Both of those are fully ordered.
+> 
+> With only one side ordered, the following store-buffering outcome is
+> allowed:
+> 
+>   CPU0 (net_tx_action)              CPU1 (TX completion)
+>   clear_bit(SCHED)                  test_and_clear_bit(DRV_XOFF) == 1
+>   qdisc_run()                       __netif_schedule()
+>     queue stopped (DRV_XOFF == 1)     test_and_set_bit(SCHED) == 1
+>     -> nothing dequeued               -> no reschedule  
 
-    TCP ROCCET: Recorded curr_min_rtt is 0
+Looks legit but our favorite pattern is to pay the cost of the barrier
+only after we found that DRV_XOFF, and do a re-check.
+Can we change qdisc_maybe_clear_missed() like this instead?
 
-Put the pre-init check in tcp_cong_control() before invoking
-->cong_control(), rather than adding a ROCCET-local check.  This also
-protects other ->cong_control users such as BBR from running on zeroed
-state.
-
-The early return must not leave sk_pacing_rate uninitialized.  ROCCET
-enables SK_PACING_NEEDED in roccet_init(), but never sets sk_pacing_rate
-there; core TCP skips its generic pacing update for ->cong_control.
-Initialize the rate in roccet_init() from the initial cwnd and mss, with
-a 1 ms RTT fallback when tp->srtt_us is zero.
-
-Other ROCCET callbacks can also run before ->init():
-- ->pkts_acked records RTT samples that roccet_reset() later replaces;
-- ->set_state(TCP_CA_Open) and ->ssthresh see the zeroed LAUNCH state;
-- ->set_state(TCP_CA_Loss) calls roccet_reset();
-- ->cwnd_event_tx_start has a slow-start-after-idle branch that can
-  rewrite snd_ssthresh, snd_cwnd and ca->state without checking
-  epoch_start.
-
-Only ->cong_control drives the per-ACK state machine and updates the
-pacing rate, so it is the callback that must not run before ->init().
-
-Reproducer:
-
-    setsockopt(fd, IPPROTO_TCP, TCP_CONGESTION, "roccet", 6);
-    connect(fd, loopback, ...);
-    transfer data
-
-Before: dmesg logs "TCP ROCCET: Recorded curr_min_rtt is 0" once.
-After: the message is gone and the first data flight is paced.
-
-Fixes: 819d59638796 ("tcp: Add TCP ROCCET congestion control module.")
-Signed-off-by: Ruiqiang Hao <haoruiqiang@kaihong.com>
----
-v1 -> v2:
-- Put the pre-init check in tcp_cong_control() instead of adding a
-  ROCCET-local icsk_ca_initialized check.
-- Initialize sk_pacing_rate in roccet_init() to avoid an unpaced
-  first data flight.  Use a 1 ms fallback RTT when tp->srtt_us is zero.
-- Update commit log.
-
-Link to v1: https://lore.kernel.org/all/20261215054147.3563120-1-haoruiqiang@kaihong.com/
-
- net/ipv4/tcp_input.c  |  7 +++++++
- net/ipv4/tcp_roccet.c | 15 +++++++++++++--
- 2 files changed, 20 insertions(+), 2 deletions(-)
-
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index ac236ec958a8..60e6af3a43f7 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -3909,6 +3909,13 @@ static void tcp_cong_control(struct sock *sk, u32 ack, u32 acked_sacked,
- 	const struct inet_connection_sock *icsk = inet_csk(sk);
- 
- 	if (icsk->icsk_ca_ops->cong_control) {
-+		/*
-+		 * The private area is zeroed until ->init() runs.  ACKs can
-+		 * reach this path before that, for example the SYN-ACK before
-+		 * tcp_finish_connect().
-+		 */
-+		if (!icsk->icsk_ca_initialized)
-+			return;
- 		icsk->icsk_ca_ops->cong_control(sk, ack, flag, rs);
- 		return;
- 	}
-diff --git a/net/ipv4/tcp_roccet.c b/net/ipv4/tcp_roccet.c
-index 0366da7cb678..cdf7d16e3fd3 100644
---- a/net/ipv4/tcp_roccet.c
-+++ b/net/ipv4/tcp_roccet.c
-@@ -241,6 +241,8 @@ static void param_precompute(void)
- 	do_div(cube_factor, bic_scale * 10);
- }
- 
-+static void roccet_update_pacing_rate(struct sock *sk);
-+
- static void roccet_reset(struct sock *sk, struct roccettcp *ca)
- {
- 	/* Save previous state for parameters that should not be reset */
-@@ -294,6 +296,11 @@ static void roccet_init(struct sock *sk)
- 	if (initial_ssthresh)
- 		WRITE_ONCE(tcp_sk(sk)->snd_ssthresh, initial_ssthresh);
- 
-+	/* The control path does not run before ->init() has finished, so the
-+	 * pacing rate for the first flight has to be set here.
-+	 */
-+	roccet_update_pacing_rate(sk);
-+
- 	cmpxchg(&sk->sk_pacing_status, SK_PACING_NONE, SK_PACING_NEEDED);
- }
- 
-@@ -1248,6 +1255,7 @@ static void roccet_update_pacing_rate(struct sock *sk)
- {
- 	struct roccettcp *ca = inet_csk_ca(sk);
- 	struct tcp_sock *tp = tcp_sk(sk);
-+	u32 srtt_us;
- 	u64 rate;
- 
- 	/* set sk_pacing_rate to 200 % of current rate (mss * cwnd / srtt) */
-@@ -1276,8 +1284,11 @@ static void roccet_update_pacing_rate(struct sock *sk)
- 
- 	rate *= max(tcp_snd_cwnd(tp), tp->packets_out);
- 
--	if (likely(tp->srtt_us))
--		do_div(rate, tp->srtt_us);
-+	/* Fall back to a nominal RTT if no sample is available yet, like
-+	 * bbr_init_pacing_rate_from_rtt() does.
-+	 */
-+	srtt_us = tp->srtt_us ? tp->srtt_us : USEC_PER_MSEC << 3;
-+	do_div(rate, srtt_us);
- 
- 	/* WRITE_ONCE() is needed because sch_fq fetches sk_pacing_rate
- 	 * without any lock. We want to make sure compiler won't store
+  -       if (!netif_xmit_frozen_or_stopped(txq))
+  -               set_bit(__QDISC_STATE_MISSED, &q->state);
+  -       else
+  +       if (netif_xmit_frozen_or_stopped(txq))
+                  set_bit(__QDISC_STATE_DRAINING, &q->state);
+  +       else if (q->flags & TCQ_F_NOLOCK)
+  +               set_bit(__QDISC_STATE_MISSED, &q->state);
+  +       else
+  +               __netif_schedule(q);
 -- 
-2.43.0
+pw-bot: cr
