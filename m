@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798517120;
-	b=Y/kpiKFaNWLA21aFVyHYQnDSC4NIeAN3f4WYTTYiid08ZfeFy647zHgI8n6OeOXgEOtM
-	 LMsU3qwnrlpFaJUlKwJW4O6lt0Bf943s/axkGodeAGQVyYLu0JLmtgLT8C58Hoz1ibNmc
-	 a3b4JmExLV+ry9SHgGJ8OOO4xxoAiMf5aiw+Ko7WVq//jD8LBzTzF6aF53iNlL/I2y2GK
-	 oorIgDZ56nuzXOQmShRDuK0Q4M42dtsItEtmnoI5KYdgV7N4XAOwxrt96JyIt8Z/SefeK
-	 mq5K7C2at27dlvRtqFmBfluMQV9lq7ze6pKLv39kZbp/3mI6UPy85zE3UtFU1UpConQ==
+	t=1798517145;
+	b=07QdTkTUr9RdG1ViAetLQDCONCD7qigmLQ/bo9Jqj2HJeKmZygWl9ut5FB7niiU/ko8l
+	 EuP9CMfgo/zJgJzAZAjs0g2r7ItaJEu2BQhwZ18DBnTipl8VFWHYMlGILTTs2rCEt4LAc
+	 DTzIxBLZ/kry8BoH937iMXQby91o1EqYK1htQefgJEj3hOwh0g1v1QDoH8fPOVprTIuRt
+	 4ygP2mjIeHO40sdj7PdwYsXB2qgxWjfKnJRi7pyXeyNYNdvSW9hfneO8vfUX5lhomiFIT
+	 JInc0cYjqHzmxWfer7GnEnt9YUAecYD3TimwcQs81sXzMP+uDduTaRO8sv4D15SGyiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798517120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798517145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3QRA2SHd2sv9CX0aMoNWIQEaVMIW39Qpzt3/zyWw1w8=;
-	b=vU4Y/EgPYxE5mI2Heozj1nzQyAuaPreaGxe1UeOpBQZ000g/V76n8I6bGCh+2jNvjt/4
-	 sgkh0/+nUf1h6buDafqY+rCyIpjDlWOwhxR8DYwKuTBW++97FE2bQYiemjf+M03EBAJ9K
-	 NTtb0Y7+iAU8dKMdBLcvBJ6/BH+1DUM5YYuPQk2Dtv078puHW5OtI3Qu4oKQbYAwgG288
-	 wAbPL+aq+UFPQUGbFOzE8IyC8cra3qV4cgDhYpxamYVux+WManayrNjGh/kRIiZV4yVq7
-	 zflIgOypIKi90MHM0adI40Fp5CHSUnppxZz9dGV+0fiMs1D/6v7p7sgTQzCXsWArvxg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=v+rxQILdNygKBNxchfH1yyes4ycanGpZiStJOZ4Jx6w=;
+	b=faE4WlVDPcGmuoB2QXnp+R3Y9haQDv1+VSf6q4HiHyrqT8tR5vQzCWc21EIyId+x/OsV
+	 Fv9GQ09CQhO+8cCZ2W1uU7PiKIFMLP5XpwpbDftJTg1Q1QiYaIDBwPWJK9Cl6gWIxVtbr
+	 ovwnqK706P84cZ3qLQ0wiZupovvDXCgIjuC0NTDICdr3UT0RegjHMveCzFGh8cyKm7VHL
+	 1W7ZuwTCy6zgHKtFQTAfeSjk9g6N7vlRxfkumpheLyn78YpfWITihw3XVj72SlOC1idm+
+	 HNK7x9G+iBO3UpLuMhysWl0/eiRtH14TzTkjtuMEf8mG+m3EkMYiy394ImUdPo5p8xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kMA4qfa3;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0oQ3QjL;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1905606A330
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 04:05:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1905606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AA37606A335
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 04:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AA37606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kMA4qfa3
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b2f59de176so4087046b3a.2
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 20:05:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0oQ3QjL
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso40496735ad.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 20:05:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798517119; x=1799121919; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3QRA2SHd2sv9CX0aMoNWIQEaVMIW39Qpzt3/zyWw1w8=;
-        b=kMA4qfa38VmxgvN2WHDOzToknatRzHkJecTet+4eM7o+xrMSJK8BLJymOzi5jWRVfe
-         Fi5zwbNN3gPJt7aCEGsmsZG0+aHj1vhh9M5B+LlMerP3oVZ3Er4sPNfTDkAUSNwx07m0
-         48RH+IpQREdhAx/U+ujVzvgfigN+JCUpYe0lw/6y5ndoZqfUPS7AKK0OosNzI9zlAQ8v
-         q2K14EmXDODnxGawwqOMDWQhnrWF0XwOo3E+2GdDqBQtgTKFec45T3ix4PgCXtysTXcz
-         QzcvmYCi+Gux6VYynEYGktJKcX60blGN2xL/pcG7Rr0Dk+zU2kAto7DzuwxqDHDiWibk
-         JPFQ==
+        d=gmail.com; s=20260707; t=1798517144; x=1799121944; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v+rxQILdNygKBNxchfH1yyes4ycanGpZiStJOZ4Jx6w=;
+        b=G0oQ3QjL65/1BYTaJ/fNkKwZwnVsqLWjpTwZxMKYkwjRf9u6k8K+DWME+CJmd6QO15
+         kweeETSaUgj8k6IG+hrps+yvtqtdPKH4Usx9eSugvpJvq5Db1b0Qoef+Okswxn45eWNs
+         wc8kUKXw4my8Ykwc/NOdebBx5A/54uPstZuy0Kjt9CvOrzjz7i4kvXnw0e/dfC7LqDKh
+         B94YiikB/R513DSHDiuOP15X0k2srr0KmWempds+u2SOaUyOdDOEU9L1YKYu92O/+g6X
+         jNJCqgU2dtmrS58phT6+b3n1gIDu+6sW0fZLqs+1ZGzahBECp8I/ty7wnqOVr87HsYQ0
+         jR4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798517119; x=1799121919;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3QRA2SHd2sv9CX0aMoNWIQEaVMIW39Qpzt3/zyWw1w8=;
-        b=VLFZaJK8i7G/q3CEvFQwB95JNOuKoJjfnxVfOnTgGhi5O2zI0B9HWaG7S95sE6Q1Ac
-         LdvMfXUCnj9qo0wkiLDnLO0e8iLcCJ/U26wH9J/ULVNGRf2F+heD7eoDKPoCCQi/rk49
-         oYHy3P0vdseyNNBPgvD1zKbTgUSgfXRWrvIRXhUOB+fgAWdkNajE+8p9U2Il+UVOyBUv
-         xXaArnGOv0VlZR25qU81gsgZOYylXhaMGMWi0mBAHS0805TfaiaM+u5B1O9iTvqNGLqY
-         XylLwxm1zNySQbHf5XrAIF5D53cT+CtZJiwbHVuydNJsNI/TLeAACcjFTGe71czFFrFC
-         DOwA==
-X-Forwarded-Encrypted: i=1; AL+hErHqfWlmu+DCjIp2qrbeBtOkVXBsYialnXeCE5QQmaYz0sVCl9Zwh772gYO13cRkpECAAn0+bbc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHARIZzYO19prwMFqT5/YcW7VECifihX2IfAsdu3Io+PFfH5t7Q
-	6aQ2o6P7/M1dnmDBTnwf1Nn1IpJ5PQhvI7jplyP76WwbDSMxPEgoLexr
-X-Gm-Gg: AZFdTZd8HwaGHVFfV+svsWD1pMO9OGeQXoq3Mltc7MLfRl+jiFnhJtrbbupoHYOOxiN
-	TdjWA4fRo2HtwRcj3Vk0kjnhAFOFok+TVchJgXls2riJPSnL5tdU4px8b4vnHP+qLGWN3SApjy7
-	wfg2geD8Oa6IvuG/AYET/l29llaqV96f6jW1VajF7YI55gHTGQlR8By2TD4RCuASSDw4VjOLNGL
-	a7mFq41ZsA7wXHUKXBI3K7vmX8pYb/q07Esizh2TtOZlTYQdpvZVjM59DH7fdXjmiJhRLca49Te
-	r4KLDfE4isJZ+HLz1kkAbYtrc7OVVBoM/tIWpSrTqKSOkNj0Ut6RzIqLi0ABVngbhdgirPbbEQZ
-	ihcLN6BwPL+L+BDxhfk9MXogMNzFMv2yDtb9QtWcW/9JaJFdM7w1Nyv7xFYBn/lLD0Rw2SoYcY8
-	xJGZ0P79Q34+7dRfxROmjkcWXcv1ywWOARK4Wm+s99mS6yvyc9jsrBbxynqn0TM5grxmRTYvO9W
-	gvWAuBb7wyD1nrhCwvHN7NOZifwf5sL6zN9zn3JVG9rYJSxH8z+a0NkTd/VXNUBaY6w+CCSJ+1H
-	DXUUhmQivd08Et3N8DOs+pwkiioPHEevHgENydHFqiPi5FEP9ZsgEB5EoGFjg5gLPBAJvpYEkRa
-	yw63uGQ==
-X-Received: by 2002:a05:6a00:3306:b0:8e3:8df6:2d82 with SMTP id d2e1a72fcca58-8f274e02533mr16474222b3a.27.1798517118764;
-        Mon, 28 Dec 2026 20:05:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798517144; x=1799121944;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v+rxQILdNygKBNxchfH1yyes4ycanGpZiStJOZ4Jx6w=;
+        b=KmkdAdY6MNKnPuPCcHMLmML6BYOwGPLp7WBHUyfGC80yYd4nFRiWRwjebB8XJmI3U6
+         gm10YfWPFiV8bexUAuGE89Ojh+xHsPQozZRDEC3utn1cUfy+XtF1SNz+6azA7D58bf2D
+         S0+qTfX0mhtyUzh8/fir2ceP4UyXMoxt3adRQk2rjUFiO4JoXuNH/hlUfT+Sr5HB4TXo
+         jgl8hCjKq6f8Fb+LiC34gToRTkIbhvcYO/+wf9l/45atxKZxAfZNc4kw4gEvccq4BJlT
+         fZPVPOglJfgv62pLIGSxSs/lJ+JUKbgzUQ8j9mxPu/Dx2VCkon7OXML2VMIN3WxjMWNQ
+         eDJQ==
+X-Forwarded-Encrypted: i=1; AL+hErHab2RnxvNbI/h7hTOFkfxtFs335njvtj9un3UQtOVcwp2BGDyNLHnCVVRVAc/JxUijZ60duvc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2jv1fwOhxtcQ3htwsu+tQt/XPRFrkbuVLIU/3zIDEoqAMKATA
+	pO/6E/qqIKUALvxSXIBs2leMjF4KbruaK6x9R+z75OQrgqJSyWCrgi6J
+X-Gm-Gg: AZFdTZdU47QJAkz3zrUf/d8kCzlbPW5/6C8yqePTj68HfHmPgtd6rZ4eFvHIJKfUKCY
+	e+00lQJVrbcrbmqpHD2S6QE9O2mkVQH4mgzb0UgJpmpqKx4Xtt0PRwz5IScM8iTMQtRsCpKM35B
+	xyRsmOnZ7eo11LRZm8PA4GbCl0zizxpKnROxwQH8PlzjKKRKXQtWPl+Ny4vFOYgN44Cj/oNP9Dv
+	m6A/szczmNzGqE5MlTpAsEtWUoWAaOkWftA1PEd6P0Mm47MAMVTqNt6fvjz8GtF7eO/kWK86xJp
+	gacxajn7kCTAKndM9g+j5i5qCs/IEj+PewbCjh5i3s9j4njOvorIxTjH7L5GJfFkawB61Jf3NWa
+	2d0OEk6YYgp0QtSC/5MYtAsrddFyxLBX9CAELDkxfOKQFkVeBAtaGdM0URhNwo4gL/BQbxPqtnM
+	GV0PQT+aby9AnO1JxIkhQoMyzmYsZIg54nYjl2IPWDHmvk9bPeG449kp2DSv1aXuCrtZSzzhjEf
+	tqfHS2TLXFruAhcKPZBh5pYJfGe8F5cgGUx6yumq/5+3J98kZPs5Snn5pMpgfj3+c5bAjn9P3m7
+	V+RRW5quH2poCLN/OTbd5opxr4r2QbB1gV4guEoHWGGHKO/YXQUr/HK0Jb6c4hU4LaEqUIbOIXI
+	cRuzN
+X-Received: by 2002:a17:902:e5c7:b0:2ef:e864:e0fd with SMTP id d9443c01a7336-2f7720fd023mr186864045ad.5.1798517144083;
+        Mon, 28 Dec 2026 20:05:44 -0800 (PST)
 Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462a0efesm21222609b3a.56.2026.12.28.20.05.15
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f840ff1855sm12807465ad.51.2026.12.28.20.05.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:05:18 -0800 (PST)
+        Mon, 28 Dec 2026 20:05:43 -0800 (PST)
 From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Simon Horman <horms@kernel.org>,
+To: Jakub Kicinski <kuba@kernel.org>,
+	Simon Horman <horms@kernel.org>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Baowen Zheng <baowen.zheng@corigine.com>,
+	Louis Peens <louis.peens@corigine.com>,
 	oss-drivers@corigine.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: Re: [PATCH net] nfp: flower: fix qos_stats_work deadlock
-Date: Tue, 29 Dec 2026 12:05:12 +0800
-Message-Id: <20261229040512.184927-1-xyangxi5@gmail.com>
+Subject: [PATCH net v2] nfp: flower: fix qos_stats_work deadlock
+Date: Tue, 29 Dec 2026 12:05:38 +0800
+Message-Id: <20261229040538.185120-1-xyangxi5@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261226155038.0c55e9a8@kernel.org>
-References: <20261218060909.55086-1-xyangxi5@gmail.com> <20261226155038.0c55e9a8@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,21 +107,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 26, 2026 at 03:50:38PM -0800, Jakub Kicinski wrote:
-> Why is `_sync()` necessary here? At a glance the work will not request
-> any meter if the hash table is empty.
+nfp_flower_setup_meter_entry() holds meter_stats_lock while
+nfp_flower_del_meter_entry() calls cancel_delayed_work_sync() on
+qos_stats_work when qos_rate_limiters drops to zero. If
+update_stats_cache() is running and waiting for meter_stats_lock,
+deletion deadlocks waiting for the worker.
 
-Right, _sync() isn't needed on deletion (the meter walk and removal both
-hold meter_stats_lock). The problem with just switching to
-cancel_delayed_work() is that update_stats_cache() currently rearms
-itself unconditionally, so a running worker can keep polling after the
-count hits 0, and VF/meter paths touch qos_rate_limiters under different
-locks.
+Synchronous cancellation is not needed on deletion (meter table walks
+and removals use meter_stats_lock, VF representors use RCU, and removals
+while other limiters remain already race with stats requests), while
+nfp_flower_qos_cleanup() still drains the work on teardown. Since VF and
+meter paths update qos_rate_limiters under different locks, switch both
+to cancel_delayed_work() and protect qos_rate_limiters and the workqueue
+start/stop/rearm under qos_stats_lock so an in-flight worker cannot
+rearm while the count is zero.
 
-I'll send v2 using cancel_delayed_work() and protecting
-qos_rate_limiters and the workqueue start/stop/rearm under
-qos_stats_lock.
+Found by static analysis and verified with lockdep in QEMU using a
+synthetic driver harness, which reproduced the deadlock before the fix.
+Not tested on physical NFP hardware.
 
-Thanks,
-Yangxi
+Fixes: 776178a5cc67 ("nfp: add process to get action stats from hardware")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+---
+Changes in v2:
+- Switch deletion to cancel_delayed_work() instead of dropping
+  meter_stats_lock (Jakub Kicinski), and protect qos_rate_limiters and
+  workqueue start/stop/rearm under qos_stats_lock.
+- Fix Fixes: tag to 776178a5cc67, add testing details, and Cc blamed
+  commit authors.
+
+v1: https://lore.kernel.org/netdev/20261218060909.55086-1-xyangxi5@gmail.com/
+
+ .../ethernet/netronome/nfp/flower/qos_conf.c  | 43 ++++++++++++-------
+ 1 file changed, 28 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c b/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
+index 8c7d838..ccaf3a3 100644
+--- a/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
++++ b/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
+@@ -161,6 +161,25 @@ static int nfp_policer_validate(const struct flow_action *action,
+ 	return 0;
+ }
+ 
++static void nfp_flower_qos_stats_get(struct nfp_flower_priv *fl_priv)
++{
++	spin_lock_bh(&fl_priv->qos_stats_lock);
++	fl_priv->qos_rate_limiters++;
++	if (fl_priv->qos_rate_limiters == 1)
++		schedule_delayed_work(&fl_priv->qos_stats_work,
++				      NFP_FL_QOS_UPDATE);
++	spin_unlock_bh(&fl_priv->qos_stats_lock);
++}
++
++static void nfp_flower_qos_stats_put(struct nfp_flower_priv *fl_priv)
++{
++	spin_lock_bh(&fl_priv->qos_stats_lock);
++	fl_priv->qos_rate_limiters--;
++	if (!fl_priv->qos_rate_limiters)
++		cancel_delayed_work(&fl_priv->qos_stats_work);
++	spin_unlock_bh(&fl_priv->qos_stats_lock);
++}
++
+ static int
+ nfp_flower_install_rate_limiter(struct nfp_app *app, struct net_device *netdev,
+ 				struct tc_cls_matchall_offload *flow,
+@@ -277,10 +296,7 @@ nfp_flower_install_rate_limiter(struct nfp_app *app, struct net_device *netdev,
+ 		}
+ 	}
+ 	repr_priv->qos_table.netdev_port_id = netdev_port_id;
+-	fl_priv->qos_rate_limiters++;
+-	if (fl_priv->qos_rate_limiters == 1)
+-		schedule_delayed_work(&fl_priv->qos_stats_work,
+-				      NFP_FL_QOS_UPDATE);
++	nfp_flower_qos_stats_get(fl_priv);
+ 
+ 	return 0;
+ }
+@@ -314,9 +330,7 @@ nfp_flower_remove_rate_limiter(struct nfp_app *app, struct net_device *netdev,
+ 	}
+ 
+ 	memset(&repr_priv->qos_table, 0, sizeof(struct nfp_fl_qos));
+-	fl_priv->qos_rate_limiters--;
+-	if (!fl_priv->qos_rate_limiters)
+-		cancel_delayed_work_sync(&fl_priv->qos_stats_work);
++	nfp_flower_qos_stats_put(fl_priv);
+ 	for (i = 0 ; i < NFP_FL_QOS_TYPE_MAX; i++) {
+ 		if (i == NFP_FL_QOS_TYPE_PPS && !pps_support)
+ 			break;
+@@ -458,7 +472,11 @@ static void update_stats_cache(struct work_struct *work)
+ 	nfp_flower_stats_rlim_request_all(fl_priv);
+ 	nfp_flower_stats_meter_request_all(fl_priv);
+ 
+-	schedule_delayed_work(&fl_priv->qos_stats_work, NFP_FL_QOS_UPDATE);
++	spin_lock_bh(&fl_priv->qos_stats_lock);
++	if (fl_priv->qos_rate_limiters)
++		schedule_delayed_work(&fl_priv->qos_stats_work,
++				      NFP_FL_QOS_UPDATE);
++	spin_unlock_bh(&fl_priv->qos_stats_lock);
+ }
+ 
+ static int
+@@ -591,10 +609,7 @@ nfp_flower_add_meter_entry(struct nfp_app *app, u32 meter_id)
+ 		return NULL;
+ 	}
+ 
+-	priv->qos_rate_limiters++;
+-	if (priv->qos_rate_limiters == 1)
+-		schedule_delayed_work(&priv->qos_stats_work,
+-				      NFP_FL_QOS_UPDATE);
++	nfp_flower_qos_stats_get(priv);
+ 
+ 	return meter_entry;
+ }
+@@ -613,9 +628,7 @@ static void nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
+ 			       &meter_entry->ht_node,
+ 			       stats_meter_table_params);
+ 	kfree(meter_entry);
+-	priv->qos_rate_limiters--;
+-	if (!priv->qos_rate_limiters)
+-		cancel_delayed_work_sync(&priv->qos_stats_work);
++	nfp_flower_qos_stats_put(priv);
+ }
+ 
+ int nfp_flower_setup_meter_entry(struct nfp_app *app,
+-- 
+2.34.1
+
 
