@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798510810;
-	b=SkSNp7hyOJCIYjs/AEy1EzwJGYzDfNx25PCafspoRz+GczWnoeXlV+CT4vO4IGRAuKOo
-	 ZitVJecKrC4Z1GdsMSay+FITCxeqGFU37PDNLbzDSD6tgA2tiBTTRVBotBBlWkLw9eWWH
-	 KuhTFdOPli+mXmP4DrgkZl03IOt0dCY1JxcVBmebRcd5rpNr3Vtx+c3j+AnnFH5x/8EBR
-	 oyjJsjuroqXXIgWCYFfFSL1SpD63LaDiXT/H3/NykfdhuVpctQpMG9tI2W1+NXuwCDGRE
-	 4M3Rbj09+mEZzawk/EQA6/kz+WMLLvy9cfceupI4ASkgvFaApc8V+5IqO8EzU6Gre1A==
+	t=1798510815;
+	b=ZEnGhFIMyV2vR1MIvwdi4+NBNYRVyd22bBdZ/RaIhVzB34csLQuCZx90UDy3/806gg1f
+	 a656+tf2emfhvyngwzmuafpyrT+jWGldDOzaDFBrG7PDphJx8m3kEi5Dg+2KxUj8r3LmF
+	 rEhEEZqjaRbh2m/4ZPlWaIpqKPFbbC8ZdSwurXGBFAWBBY4wt+BZe0wOrPPofF6MWSBwn
+	 6WElWLVMphcUxdjkB66xBewXuRlfz3yLGQtQ5kqlnEaQa1ZDnIwc53I2xkj4XnRf2QTTi
+	 vrVJDz/Pu3mrCNVJyNJff96pg2XAJ2TSXlNUNDXO1XWzsjvRVlXGkM+iwxED64ggtKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798510815;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=W2czezM0T3S4bxrgJdhFqnoHhuBDRJzirCWXxIlc1IU=;
-	b=siXFSdAY1COVKRE9wSI82kHr7uKMBZQP2HNspiTJsKoPRQJDcjBqFfe7F4th1qw75Gb6
-	 lTDEduzjep8pMMKdQ4iZkxLH0gZDslHnAsqC6Iv4AJIm5O1oy2VqVVLWPlRTc5Mq3GUGQ
-	 6GUKP2MKtMIn+kVNZh9XKiy9Ozzja+L+/z7zSvFRHhoaplMRNcvOdh5krzhqk4y2MwQdk
-	 yFsLoXS1+OZKPB/UaM92IOa6gFAgaYY8vewZ6o3r18+uxPEtKWUzeZs+/aHxw985d+CQv
-	 ZoHHXW/Q728IJOk4Y7kV+LL1ZkQSY5UA6tfv56C4fpaL2O/lJyTwGA40cRO86dZeOiw==
+	bh=Br4otpQDQq9E1dTS4yZK+gQTCxl2M37lN462viuNr20=;
+	b=J2cdAXytfojJWc2/qRJG27TRIj05sMTgMUR+kH0hRGL9U7eutU07Q0gN/697OUhaVvMB
+	 Eb0zpHcSZisTEWXjSmoAEX/42a8IbrfXa+0mWRObaR13Cx0c1VSf5l3/OJFpbnEBvfmDk
+	 Jg8ncUgJpG+Abdar9Awtp4N6ZV9cE5ftPnk01Y6QMvKuPXA/5aH5w9Ux5Ey9GKKTdj/XV
+	 FTDrLjqQo7r/Sq4QEd3NiM9aJ4pEir7opjiM18Rj2UIyl7KmZuwCZ/YGesMhrRNlnieiw
+	 33n2xLstIdqJzdDw0lIOxXukzABamT+VqX7tfra5+OqamMCBPA4KGJ/8apaxzC/3Lgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mboQfllA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YATp2ZLB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E965606A68D;
-	Tue, 29 Dec 2026 02:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E777606A68B;
+	Tue, 29 Dec 2026 02:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mboQfllA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46B7E1F000DA;
-	Tue, 29 Dec 2026 02:20:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YATp2ZLB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0ED81F000E7;
+	Tue, 29 Dec 2026 02:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798510810;
-	bh=W2czezM0T3S4bxrgJdhFqnoHhuBDRJzirCWXxIlc1IU=;
+	s=k20260515; t=1798510814;
+	bh=Br4otpQDQq9E1dTS4yZK+gQTCxl2M37lN462viuNr20=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=mboQfllA366cP50bUwHrBiSVntrvUfSYiUjOU/rs8j2qBHrNWkuCK7J0Kx1lUykoH
-	 SxJ5+fB6JsU1WQvSToWtKaZGVkROhigZOMlyrtqoZmNGffEKrx5WbP4a8gfokDFFM2
-	 t3neB+qxAZBd5/MwNS3nguMhLTY7OVBjoN92V5Xh1XxEHyMsNnK817IhQvwjUH8mPb
-	 XAo9fKwAQMGeiPiadcL05WWjrxwrs9A+Nr65dTvI1sT5+Mb/jlVvR6l9odOPt9mNDr
-	 2DQMP7XZLOzAmsOppFdi7BJloqG7p87fXrB3q+4HwP8NslIqc9o+UmFmdtVyOsiQqJ
-	 KyujjfgTeqrVg==
+	b=YATp2ZLBVDiY8oYr7mJ0cdfBkISIVvxuAtzAIxter1f/a9lgtY8s4JV3IZ7xQWZc0
+	 7ie2Ma4UtF0EPca6Apsbol/j0wH+RC9iC0bKRoTl9BmZMF2UowurmhClnvdAIkfDJb
+	 R0zIwPAXkQOriNnK42Pypp6hX7x3KFuM2MrmUJ1SBMKU4JP0hbVQuuLyjvzgq7EfXJ
+	 9t2XHIgUqdcY8rT1JAZC+9WCc/Kh5Z9n9RunVFxjMCRD0pQEWalaHESSAKU1vKgM+B
+	 r1lSea8GSbmlJTTVyjReQaA/Paf270YxDLx90BgWQ/g46q/ataaG43zPLIalxTuFi1
+	 mkC/WXDnlcXXA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CEE5393106A;
-	Tue, 29 Dec 2026 02:20:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D11393106A;
+	Tue, 29 Dec 2026 02:20:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,37 +54,46 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] ptp: idt82p33: avoid deadlock cancelling extts_work under
- lock
+Subject: Re: [PATCH net] net: wwan: t7xx: fix FSM command leak in
+ t7xx_fsm_append_cmd()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179851080878.2124538.6871930583581952446.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 02:20:08 +0000
-References: <179790680528.243262.10256152203091994006@whu.edu.cn>
-In-Reply-To: <179790680528.243262.10256152203091994006@whu.edu.cn>
-To: Keqin Zhang <2024302183046@whu.edu.cn>
-Cc: richardcochran@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179851081329.2124538.11172364755844118063.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 02:20:13 +0000
+References: <20261218-t7xx-fsm-cmd-leak-v1-1-5e95454fe62b@compal.com>
+In-Reply-To: <20261218-t7xx-fsm-cmd-leak-v1-1-5e95454fe62b@compal.com>
+To: Jeff Chang <jeff_chang@compal.com>
+Cc: chandrashekar.devegowda@intel.com, haijun.liu@mediatek.com,
+ ricardo.martinez@linux.intel.com, loic.poulain@oss.qualcomm.com,
+ ryazanov.s.a@gmail.com, johannes@sipsolutions.net, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ jinjian.song@fibocom.com, netdev@vger.kernel.org, yj_lee@compal.com,
+ robert_yu@compal.com, JackBB_Wu@compal.com, stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Tue, 22 Dec 2026 10:33:25 +0800 you wrote:
-> idt82p33_gettime(), idt82p33_adjtime(), and idt82p33_adjtime_workaround()
-> acquire idt82p33->lock and call _idt82p33_gettime() ->
-> idt82p33_extts_enable_mask(..., false), which calls
-> cancel_delayed_work_sync(&idt82p33->extts_work). Meanwhile,
-> idt82p33_extts_check() acquires idt82p33->lock, deadlocking if extts
-> polling runs while ToD is read or adjusted.
+On Fri, 18 Dec 2026 10:41:48 +0800 you wrote:
+> From: YJ Lee <yj_lee@compal.com>
+> 
+> Commit 4f619d518db9 ("net: wwan: t7xx: Fix FSM command timeout issue")
+> added a kref to struct t7xx_fsm_command, but t7xx_fsm_append_cmd() takes
+> one reference too many:
+> 
+> 	kref_init(&cmd->refcnt);		/* 1 */
+> 	if (flag & FSM_CMD_FLAG_WAIT_FOR_COMPLETION) {
+> 		init_completion(&cmd->done);
+> 		kref_get(&cmd->refcnt);		/* waiter's reference */
+> 	}
+> 	kref_get(&cmd->refcnt);			/* FSM thread's reference */
 > 
 > [...]
 
 Here is the summary with links:
-  - ptp: idt82p33: avoid deadlock cancelling extts_work under lock
-    https://git.kernel.org/netdev/net/c/0b625e570aad
+  - [net] net: wwan: t7xx: fix FSM command leak in t7xx_fsm_append_cmd()
+    https://git.kernel.org/netdev/net/c/442d9ea071fa
 
 You are awesome, thank you!
 -- 
