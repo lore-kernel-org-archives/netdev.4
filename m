@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555431;
-	b=5eARuGWXqaUHo2JZVgzbOmdeUhTbIUfRsmjxHO+5O6+HhCkZ82D5YuuCqmuRspSlhJRw
-	 zN9hvseu/lU1VR5OTr/hiFeQe41nNrUnWMbmdMAZxAxVdbszV2HA+oJVn4BlPsTG8mtqr
-	 UMbZ0ZuArvz2AjU/9q/mhxpiIpCPMqLIELcmBp+pkiTMKePskAShnOtVmmo7ALG2aWt8o
-	 aMfeltePiLN/QM9yt9zWpr5CK/Xnfeim4Hl5hygJnYzN5Pg67l2VtqT9Cv+iCK73WdXq0
-	 a9CWmarKI4mZBT3UaUb6REHcOKZer/UgnABLFamKAXBLYXEm38QxTEuvsyJCNhWbg8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555431;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
-	 X-OQ-MSGID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=eC0DataF9oSWpz7bJKfS2gpAzH+eXHoCpqe2dNFnlwQ=;
-	b=cx6hJCxFYRYWeNU/ge/nfFfUb5OGsJZOAiCUpmzqchi7TFKYmh+rYvV+vXVcMH/j48x+
-	 7OYDPPqHNLsORjwxCEyqYaV3g5Mp+VnjsWIqKbkds1kYUOgrH0dwqSi7B1W/yFLtWjRaY
-	 VdXyqkaQO4zfwH5pTFOmoHBXwCdooH6vXFJc+4OQT6Pb1c61kcDiYTFqmE8E5O+f3iIlw
-	 2a0+rFfQDwjTglkHwfOuDR6IUsMh72JAjEDZL41vDgqFJ2WTYBxhuLxJj3FEE7b3XEDgJ
-	 8kMSx1D8RqH9d1zgL1/3sUmmGrTSUBhGUHShCu3XDUMSXqlzCPIyWussLvJd5x3nriQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TKygyCYU;
-	arc=none smtp.remote-ip=162.62.58.69
-Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798555437;
+	b=y1x/z5Ga4rhkPiv0IvRR3C9n6OQ+2YmAcxxJ2ELwEoFnoWUAkKO6azkhRRcJd0sAT6Ye
+	 T78B8oO2M6HTd+e/dCMGv5vZHoazN10fSAhC7tQm+CYMEmc4dBGaZnAHvMsEBK64hKRCN
+	 SGx4QR75nNWWaRwLJGJVcUkfKeMxpc0NNAaIBJqDDonnvZmv7NR6INjGgm+6pSxAguYam
+	 wbwL1mCxAUNqAik+sHC5NqIYDpB5H8yxn989aVfxrduQxC5aj0L0Uvcdbx0EKptE6g4It
+	 aFcKHeYOjCnDZw40VcnlasnwK+BoVDLK8ZezjYwQdvO2dPK+bPQqwfaQxl+OO4oYfXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555437;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ucDIJe7eFI86XecyeLAKERS8MRtkekiLwbF4DPOnAsk=;
+	b=pRC9cBsWnpz+Klm61NrhTBxh4zyocUAR5RNxsJfHksVnsHWKkvLtfoiXNJyvqFC6KrLl
+	 +l+uMV7fgvRoMnnGQbRgl+kPgbDxB5214y4hYAXgj1QBmkjthZO45KAftn4cF6b0/qKoq
+	 b56LhnN6EXzEOBV2GDXuGBntZK3BS0qXCliEO5jQx2U4F3304wstypL7q+jl34Nyhhkhz
+	 qYehjVU5KizNs7jvC8BNu/OvxP9OZ/LV3aZF+LFh8w6NuWMMisw20HlMy9GgrIVJk7ruX
+	 68yIr6j53FpUGah276s3AIE5V2wwUxR3BHqiSlyo2PMC/XHxmcwiU3S8Um5XLdd7I3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bs/BY0Hj";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDAE606A31F;
-	Tue, 29 Dec 2026 14:43:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEDAE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67036606A685;
+	Tue, 29 Dec 2026 14:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TKygyCYU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798555417;
-	bh=eC0DataF9oSWpz7bJKfS2gpAzH+eXHoCpqe2dNFnlwQ=;
-	h=From:To:Cc:Subject:Date;
-	b=TKygyCYUPn3qzHZnjCWCebO83QWd0W4Bgi35dCiTXOqq3/lEQ/VTzctQuPECpHIAU
-	 U8a52F8QI4QxrG2C1WPxyOrwKBjuYwxhxMgKq3rHJvRNVlg5Sre1Aqz5CEgWMmf3af
-	 qEXHn7umZ+O7dXzb05MITAgZxhwl6O3DCISWBOsg=
-Received: from [192.168.3.119] ([2406:280:1003:cdea::a7f])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id AE11F649; Tue, 29 Dec 2026 22:43:33 +0800
-X-QQ-mid: xmsmtpt1798555413tmelf4fqe
-Message-ID: <tencent_C04E4758648883DD6AED07A946AC726B350A@qq.com>
-X-QQ-XMAILINFO: N7h1OCCDntujjvYbp+xSb8clRiCI+CpDQU9+oldisWSn6UHvnw5lBIaxglbQZH
-	 tjPvx0p4tStr4vxQHk7VnhU8tLv6kHGHUvlWHTDQpkQ5C9Uzc9yMoyRL+hsI6ewPRLgIo+nH7qlh
-	 IaeBxx2LP32kygwET6dEWsqN3MHpmcyEZBvcGk79B/TM1NMC5oN0KWLbU/K8bOVhWodiMPxmokPh
-	 one1mTaIp4jsYobgbWUNbEzVtBVGDdjY7zoYwumlmBsXJeGIAGSMbp5+hcPH86caeT+tYhI2QQ0x
-	 8Zt+8B2wYjZ1Y9mjoW4k1/bJZGcZFh2+1U1a8WU1+wH/85Z9Lv6G9HhUyZ3ZbWYda2oEOQqd5K2D
-	 cpIF5yUYkQjd3rj9YDkPGTQAUFeWFKBVbNm5KqCEyaVR+1r2yTKZpQw3z8HPwjNY0crNW3tkrQQC
-	 EC2BguNKv2fkKwpIaZVWlO2qYzF5wZtC9TMfwv8wdiaBaG+AGn2Xs6BVpzkBCQhcMEziITclVuk/
-	 EAA/4dHUUECWfXSFHPaZKUot8I0Pvu04eHkv+Bf4Y0XbxqLk8HmVGO55kvHP4wOCZlQLbialN8Ga
-	 382HzPv4GtUE6mGBH+XeuKSxpgfuE7btWhLPvhmL4m/ctQuDqhUEbO01VQKAuMDSpVUrQXWV3bLL
-	 00ybqPIT+rfuPGOTzwLHl1hUgz/axeU3ghz8boEhNUjch0np0fHVciWiPRF5A5I/tTZeEmu+dXVS
-	 CDQewpTJMgfiWIkNclaxwBwcFhV2SHJ1KL0z4379nACMASGzxWEs3pp3wUOerSFf7LgjtvFzGGL2
-	 qLkOxA+crIzkqR/gGaswMzets7UXZe/Jn5Co/7cvE90N+2FjBtkXHPMh9MLM4JCxBERCDVv7Cfmd
-	 HHkBN4zb5FPRf33y+u5qmO2nqC+w+gswKpgJbmzS8b9yo7cpgU1B476LZEqdhK4P44EX7lzuwyiy
-	 ZsJUOlDtsr6IUjmNiAy731UcOeQ+ZISafv+XtbKDKbADtPZTa3sqBlJM+RWgJpjFLUTnsMQt60xr
-	 8fDkXsyM0ajW50y0yqD8Nb1EkY3QKwyKxOJf/BehF44mmaOkef8QE2rwHE9B1nO6ewqiHaNHwRol
-	 ctmFW7DoKFocBwGn2AtXxpBOcMGF0FjZWuQflhlnNQt5xgZ9jxXbRfUy45jq/lYjd4BXNq/SGe5K
-	 hs78u4wH0ZQX/cY1LjV/VZLpmU
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-USESPAMBG: true
-From: Hao Chen <pikaball@foxmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
-	Hao Chen <pikaball@foxmail.com>
-Subject: [PATCH net v4 0/2] net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
-Date: Tue, 29 Dec 2026 22:43:33 +0800
-X-OQ-MSGID: <20261229144333.e35d2328-0-pikaball@foxmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bs/BY0Hj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798555437;
+	b=h8VKFJ6FtBUw8jK3cMm9ShjxUu1Pv6LlAcYmzywSNhljluwCxDxgg3agZ+Lsoj5IlpIR
+	 dRcFx8QoPrhlpTz+Sdl+iH/NQJaAMqdu9RbkOeG533TJbXjc4oswnyRcGFyJ+KohDmZlN
+	 PWhSlv47ADGx+mz9ZcvE/orx4w8RK50TpRRQAksKL5pNVOnqVVwqklvr3r5xyZS8pCmX2
+	 N2TQf07zDFjInfGV22KeSUr4MxTEY8uQDUmQ/and99pD0zVXdNhCgHJLpNEgxIiDsy1OK
+	 Qe/El5boNGXtdtoCjNQ3sMIYxCo4LEDARhfZYvhfkFc6KJN3NW1GdN82A2e2gJH6Slg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798555437;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ucDIJe7eFI86XecyeLAKERS8MRtkekiLwbF4DPOnAsk=;
+	b=aoLGm8OomQzjxY8EKqLd5vWYsHa45ufn2whZ+WQZuGEcF31g480SpEQuAFH5BEi5cVsD
+	 XWI1Ckznkb7YHPL+C+eqd9clGmeyRhtf/cr1s77Nn69WITbF1gAEtHV46Wb5t3+jkxE0f
+	 QcPCjClMs5deT7w84/sjV4c78VrSlKiHNQEmE9OQHemsxsVInZ75d2Od6R5tK+miwidsi
+	 scoAOMz70O2ddCLgfHemCLDOcMLTXPCpsYMAV3aT1uI62QeSdDtDK1/AKUI1py6g/45sp
+	 b42PGu1OgZApAcgntWtqszhVFSEPc60RL9A1o0F9Y3TpaGLcuN1oK99LoUyx0iIgDkQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9A7831F000D9;
+	Tue, 29 Dec 2026 14:43:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798555437;
+	bh=ucDIJe7eFI86XecyeLAKERS8MRtkekiLwbF4DPOnAsk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=bs/BY0Hjz+kj4oG7xHZ7a+8rPD1ywUiHtls1aeuyP5B9umel92regGGpqUPUbe5EZ
+	 wyRX7XAkRaLaK9sFDvtvQiMn6F1dKcM8WnN3b+poRSNZwroib+5kc+0AZ8uJqwyoIG
+	 362T0fy3VTFotUtyJT/5Pfv7It0V1JJ+7OjG29VKxVovre2Tn1uqbmoFj5u+tn/QxS
+	 KRuOOypa9cDTvP68lNPd1gKtIC9aUrdJttgC8aQJeudbSKecLopQhoLGkunEBucAd5
+	 TTym+C5LuCkP0UO5k9+EIww2UJRdW3h9/5pQXD8Tg3DJT4cpBHm4mcwwzO4CTM4S7T
+	 muJMrVG0gjGUw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2CB03586EF;
+	Tue, 29 Dec 2026 14:43:56 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Subject: [PATCH net v2 0/3] gre: fix GRO and GSO of packets with a checksum
+Date: Tue, 29 Dec 2026 14:43:52 +0000
+Message-Id: <20261229-gre-gro-csum-v2-0-5ce71096ac65@jamessawyer.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,48 +83,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NwQ6CMBiDX4X8Z0fcIoqefA/DYYwOhoGZ/YASw
+ rs78Oqhhzbt14UYwYHpliwUMDl2vo9GHRIyje5rCFdFT+qozlKpk6gDorwwPHbCWptBAhqoKE5
+ eAdZ9dtyDegxU/EIeyxZm2EBbrXE8+DDvp5Pcy//5kxRSZCZX14vKK23Le6s7MOv3jJAan45PK
+ tZ1/QLyppddxwAAAA==
+X-Change-ID: 20261224-gre-gro-csum-fff5e1eeaeed
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, 
+ Alice Mikityanska <alice.kernel@fastmail.im>
+Cc: Alexander Duyck <alexanderduyck@fb.com>, 
+ Brad Fitzpatrick <bradfitz@tailscale.com>, netdev@vger.kernel.org, 
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555435; l=1590;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=BSFkJ7417MK538Q9co9KYF2jOpRzCILr/YFvHKfOyAQ=;
+ b=qQ1XDdEHWZetADt35X/DKso4rG+0B+A5B8NZZQH/h9Qc8OX+vE/EPrrCdrHNBknvBKxoJsjyB
+ aG1v6jGdKvPDljFfCUCKduPOwez0rU66rdNqSCJyblI+m0mYGOF4puP
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 
-This series fixes state-desynchronization bugs in sch_qfq's
-qfq_dequeue() caused by synchronous reentrant qfq_qlen_notify() during
-child peek operations (both in qfq_peek_skb() and in agg_dequeue()'s
-qdisc_peek_len() for nested qfq), and adds tdc regression tests covering
-all three crash paths.
+Patch 2 is v1 of this series. Sashiko pointed out that it breaks forwarded
+UDP on NICs with NETIF_F_GSO_GRE_CSUM in gso_partial_features, such as ice
+and mlx5. The cause is in gre_gso_segment(), and patch 1 fixes it first.
+Patch 3 fixes a separate bug in the GRO flow check.
 
-Changes in v4:
-- Drop the non-crash agg->budget and q->V accounting reorder from
-  agg_dequeue() so it can be handled separately after merge, and remove
-  the redundant cl_is_active() check in agg_dequeue() (Victor Nogueira).
-- Carry Victor Nogueira's Reviewed-by tag on patch 2/2.
+Note for stable: patch 2 needs patch 1 on kernels that have commit
+5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment").
+With rx-gro-list it also needs commit ab5b219a7340 ("net: gso: fall back
+to skb_segment when fraglist cannot satisfy checksum"), for which I found
+backports to 6.1 and later only.
 
-Link: https://lore.kernel.org/r/tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A@qq.com [v3]
+Tested in VMs on v7.4. Partial GSO was tested with a dummy device that
+advertises the features of ice, not on real hardware, and I did not check
+the inner UDP checksum that such hardware produces.
 
-Changes in v3:
-- Move qdisc_qlen_dec(sch) after agg_dequeue() so a nested qfq does not
-  transiently reach q.qlen == 0 during agg_dequeue()'s qdisc_peek_len()
-  while still holding a dequeued packet (Victor Nogueira).
-- Add tdc case 7e33 in patch 2/2 covering the nested-qfq agg_dequeue()
-  scenario and assert setup preconditions across 7e31-7e33.
-- Use real name for Author and Signed-off-by (Jakub Kicinski).
-
-Link: https://lore.kernel.org/r/tencent_DFF54D075A84892BDDBEEF67AA16AD4E680A@qq.com [v2]
-
+---
 Changes in v2:
-- Add DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) before returning NULL when
-  qfq_choose_next_agg() returns NULL (Victor Nogueira).
-- Add tdc regression tests (7e31, 7e32) in patch 2/2 (Victor Nogueira).
+- Patch 1: new, so that patch 2 does not break partially segmented UDP
+  (Sashiko).
+- Patch 2: no code change; limit the stable tag to 6.1 and later.
+- Patch 3: new (Sashiko).
+- Link to v1: https://patch.msgid.link/20261224-gre-gro-csum-v1-1-5c829728dafb@jamessawyer.co.uk
 
-Link: https://lore.kernel.org/r/tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com [v1]
+---
+James Sawyer (3):
+      gre: fix the checksum of partially segmented UDP packets
+      gre: set SKB_GSO_GRE_CSUM when completing GRO
+      gre: compare the key, not the checksum, in gre_gro_receive()
 
-Hao Chen (2):
-  net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
-  selftests: tc-testing: add qfq reentrant qlen_notify tests
+ net/ipv4/gre_offload.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+---
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+change-id: 20261224-gre-gro-csum-fff5e1eeaeed
 
- net/sched/sch_qfq.c                           |  29 +++--
- .../tc-testing/tc-tests/qdiscs/qfq.json       | 118 ++++++++++++++++++
- 2 files changed, 137 insertions(+), 10 deletions(-)
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
 
--- 
-2.98.0
 
