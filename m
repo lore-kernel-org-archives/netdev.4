@@ -1,59 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585048;
-	b=f8LfM3ZrKL9Dq2wVS41CS6rH21lv0q6bTmCOtiKcCQ6FFPPT1PGt1dGe8RqoY8ASJSux
-	 Zxq1WITgdpBpICCPTqS9a+6exrG0tmSk+tmRKIHl485IZf9opEH8OhQaj7zVlia3Hh502
-	 GSWYpmqT3nESnObNMXpU4DgbNU4RSir33XWPeX4UKnTxHsJha4Z/JNQs8YvbLX5Cclcz8
-	 w9iSJ27yvvnzT3sqLIXLrRgcVYLTob503B3vWSLKqL0ZWygc4WvdABlYrNbtVD5XYR7EP
-	 ziS51/29edrhkMH/2SUsrTDNJdoIl/Sg6wKCvii845C7bHO7bXMbls6J2Fs16jOQGNQ==
+	t=1798585208;
+	b=zrwgAVq1sOkvKHGgzrqN8/z8YHC/rouw4cYG+Do0Qq4gW6UbpZSGurs8YMZO4Oy3bSu8
+	 6Q5UByqluy/hCt15YLiAunn45au4ZNY18qe5Ge6tRnEhJ9z+O5QE+lRdOuA+/i7YDXnCY
+	 SCwBFd5e/OFAYp2GABT2dRJYF91dYpUXm58SRWyCPHJ/HwvZUhQbETEjMk1eytg2CXGcg
+	 NpXUv+nBrMKAZVsVNp81VRjufkeJlHAHQ5P6oXNKpKpS3pJIT9wqzrY79O8QMeTbWzFAn
+	 aQe4rySfU3heBzvQW7yNYWZIlRxi8iIfzG3auIAyOz9Z9GPaYiIVOMtsn24mE+Y52MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585048;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=w04vwBn/MqZZmlkK4ivUE9mT4Hmf0vpJNBXABHpfglQ=;
-	b=S5LP6E0d/yNKIKuoJXCjAxZp5fLP3XkdM+CteVnqt4o9WRagoqJM2+qK7Odu0sQ+Wd1M
-	 3kML6RFin1Mppkqo72tXH3XAd3tU2kE1fq84HiQBpd5+C9o+CVnvIodg7SHu7hmQMtYLh
-	 vMXBBVASNk9k3I9XostXr9y3BZZlCaVTWyxZLq88MyK3kXZzqf28btf3tm4X617PkTW96
-	 71SrSgk/IvaQJLxHAkIhMDmxVdD0j/oGyvT4URuSD1t5QfzGg3eCkgz8afNeRA4LXcNgf
-	 /UFmp87KYUi77zxt8I10UEulkT7Ju2lRxSOaKLfnyAwSK30hCx4jP1K+NenlOjwYAwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585208;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=ziLPATSx5ajZWnDm3Zc5LrPxf0N5e/OKAB5wDSan4t4=;
+	b=PC5EAC+KhQqtxuf5Rmrbi8A279iBFn9bFjyA6tGzH4KZ9SvP5cCyY6Ce+3qkHGnb1ujN
+	 uJ/A6BqG4vbka5ItluicgZHmIns2ev0vOX/MiJJHicQ8PW1MyPgjqn3DUkbsUfMVcLRfr
+	 QgTZf8ZqQ7UQrEc2FrsphUIkzMveQF5jaHpLEzEDYUH7v4emhGOjxewna35EYIgIGULTJ
+	 QdpzabmSIin190l9a0quUjFkNndEZP7y9XWX63S0KMOrMz0SHa9gXArGrETxDvW5lV9cR
+	 1zkoqYElNbHTqJ84mh/GRKjrvHa7OmxTNtsHdWaOyAvLncnhFoFh0sbwAJxtm7gV6gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5EewNhd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGVfYAe6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EE7606A682;
-	Tue, 29 Dec 2026 22:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35264606A695;
+	Tue, 29 Dec 2026 23:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5EewNhd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5CD1F000E4;
-	Tue, 29 Dec 2026 22:57:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGVfYAe6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0AA31F000D9;
+	Tue, 29 Dec 2026 23:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798585048;
-	bh=w04vwBn/MqZZmlkK4ivUE9mT4Hmf0vpJNBXABHpfglQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J5EewNhd3kB+iOOuccGxtSqsb7jItz4gzR4eqLO0gHA+A1VREnvQCerT2oJoTonYh
-	 nH4uZZWGNYsHZDXqa7itiP8WOrQ2YOFeW2cTm64d7Sj5XAuE3Tf2WcZTPY8NVn5U9U
-	 79+QStxEayoV+9L/bqG0obGT9UH8VmfJ+DisY/pTRoKLT2ctSGBeps+Va/DrhkLou9
-	 X+phh+6umDbOVRLTUdHM6xbRPA42e1O/rnJNPWtRNOiOelvIuJc6PCCllW7W9EcSrh
-	 l05l21ZMuvaDKlwKWBz+pZ00tpPYLZBA3xo7U05G+ITZeICGNv8aHqIfunPOVg6VXo
-	 RrypHuIIgTe1A==
-Date: Tue, 29 Dec 2026 14:57:27 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org,
- xuanqiang.luo@linux.dev, victor@mojatatu.com, jhs@mojatatu.com,
- jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, shuah@kernel.org,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v3 2/2] selftests: net: add CBS link change notifier
- test
-Message-ID: <20261229145727.1f0b5f9f@kernel.org>
-In-Reply-To: <3c7c6d4b97652599d4a1012b14f006e31ae26724.1798346362.git.zhiqizhangg@gmail.com>
-References: <cover.1798346362.git.zhiqizhangg@gmail.com>
-	<3c7c6d4b97652599d4a1012b14f006e31ae26724.1798346362.git.zhiqizhangg@gmail.com>
+	s=k20260515; t=1798585207;
+	bh=ziLPATSx5ajZWnDm3Zc5LrPxf0N5e/OKAB5wDSan4t4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=CGVfYAe6LoscWov494iCwxYRoCzvjQXYh3Mld5o7iRY1eNZpwTD7QiBYbr3w2ks2v
+	 0rn4FTvsnJHSwzCLS++zQxsSUq2negOfigmr+CcPefmpSPMu946Fmiu/dTchdqW0fa
+	 8CnjMQV7UASj31rdaQS9CXHji+/iQDYNavXQT1Ftom9Fc5sR0/VBjFk3GqEL9Nc0jW
+	 DbOsTu1iyAQr9DZANxNs2HHa0q5fYaTwbF2u9qurDCrtyRw4gJH3UCr1RhCdjRHF4A
+	 VBq2xztbyaZ0w96JqBiLO0gExUf4BrI4+zzln8Qwud5iFBG776gzU2zDcNqXaOoZEE
+	 32CMorpxUBtIQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6E78380820F;
+	Tue, 29 Dec 2026 23:00:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,28 +53,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] RDS: IB: fix missed wakeup in
+ rds_ib_flush_mr_pool()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179858520646.3100008.362142282997368404.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 23:00:06 +0000
+References: <179810094455.2581819.15978526428757422545@otcaix.iscas.ac.cn>
+In-Reply-To: <179810094455.2581819.15978526428757422545@otcaix.iscas.ac.cn>
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com,
+ linux-kernel@vger.kernel.org
 
-On Sun, 27 Dec 2026 12:41:16 +0800 Zhiqi Zhang wrote:
-> Add a CBS regression test that creates two software CBS qdiscs below
-> a prio root on a TAP device, changes the advertised link speed, and
-> measures the shaped throughput after NETDEV_UP and NETDEV_CHANGE.
-> 
-> Compare the notified rates against the rates after reapplying the same
-> CBS parameters, which refreshes the cached port rate through the normal
-> change path. Check that both refreshed rates are within 20% of the
-> 50 Mbit/s idleslope, so a link speed change that never took effect
-> cannot make the comparison pass at the old rate. Keep an unrelated CBS
-> instance on a second TAP device to verify that notifier traversal skips
-> other devices without changing their cached speed.
-> 
-> Register the standalone binary in TEST_GEN_PROGS so kselftest runs it.
-> Skip only when prerequisites are missing. Probe qdisc availability
-> through rtnetlink to distinguish missing kernel support from a failed
-> test command; runtime errors and timeouts fail the test.
-> 
-> This covers the bug fixed by the previous patch, where only the newest
-> CBS instance attached to a device was refreshed on link changes.
+Hello:
 
-Why is this 500 LoC of C and not (much fewer) lines of bash or python?
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Thu, 24 Dec 2026 08:29:04 -0000 you wrote:
+> In rds_ib_flush_mr_pool(), a caller with a non-NULL ibmr_ret retries
+> mutex_trylock(&pool->flush_lock) in a loop and sleeps on
+> pool->flush_wait when another task holds the lock. However, after
+> prepare_to_wait(&pool->flush_wait, &wait, TASK_UNINTERRUPTIBLE), the
+> waiter only checks llist_empty(&pool->clean_list) before calling
+> schedule(), and never re-checks pool->flush_lock.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,v2] RDS: IB: fix missed wakeup in rds_ib_flush_mr_pool()
+    https://git.kernel.org/netdev/net/c/60622e426885
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
