@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798541099;
-	b=3koUc77uoW/wi4LuLBkJby0JXchH+GcARPp30McZsEUDi0l8AsnIGc6cFET1XZUMDKDP
-	 DPKRDJQjOy2lasOaG2+0B25fgmf0c7EvN8Qkl9NoA272v9lOC+983tHIzmEPYGDeWXwVL
-	 28ZCBInUJ6AoYg7LW9SpHjYqhOxz6aBkFeGjjj3CEq0nKG/9ujhV5eLPrlEMQ4G9uGEk8
-	 JRBIHiFuuoC/SStWpuLffT3s7gnUQ5cTXukaDb7A4BjlY0ZBcFez4vyXA1CLdkW299fjA
-	 05iTRAVcd7MRu+E/lb4dODv0oxfdSCagEb4rJqRd7E8Ov3j9KoEb/hvJDqf0mDq+88g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798541099;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VdyunuhGGMXWDUF++PDkqsd67QvDLiT4IEkMhpsE7v8=;
-	b=Acih8VdUPAtP71LwOwykg+a3UaY+1nKtPp/0hwXhKhQ/FU4PPZfETBAhZ7Tc6xkPyZxL
-	 2ft5ymYyTEowPCu3O7mwYsmAkGxUj65yobmpKpHmQMmYepao+aI3Y1ZVKePeVDVCRgP/X
-	 cI1bJ4uffoUc3GtJYjjGRk/fBXVa5gDaPXZgxiABBJdck3B4HbvgR7A+1lumC6NPK1W1J
-	 PrD484zREonOz9EgWeItBZTluF7qdjTMMA5psms+eyRTLLGKn0F1hGuSs82pK0WvaqPtB
-	 X9oo5qj/VuD+9g4pnC+SMR6+N/p8dxXQeN25S6sa7LN6v9wRURRi5+CeVFQCEzzQsMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=joGNqGhZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.10
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010010.outbound.protection.outlook.com [52.101.85.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798542388;
+	b=evY88muKU62wA24myPpb5mYwlflv8JP1DBzHcYqf4MIfRlE34t3D7zyIQ8ZPEijILM/L
+	 J5t4DIZjJrnahDk2TgQAIOKgrGTSRtCnu+iby2lHFX9ZTdYIv1OdYeyiuNnIn8+53h0fm
+	 dRCy7Bv/Xumnz2hlIPk+W0xKZ2Ih02ahr/y0+YLUsWd3g2TagwymJonhS+YnHT7Rs1vPj
+	 UH3Ep0L7PsvGYmH8S2J+beAUal8Cw4nDmkzEf5rVEZu2PxpHlmhSLfyF1HpFjz3hUOlu2
+	 vjDVCr546GVIvi0adqbLzR4R7fo5T5IwsGMR5mFrDuutFMK6RJQ3Rg95GFAUzmf8lUw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WktHvTFi/RXWOrikfyceJSbN/osAYuHAMCxCEKb1TxI=;
+	b=xRJtibjk8nEE2pslVMAfR83UfaZm169eCrrAcGS6XcJ0LAHIBasXSjVMYi2+VzW/0hEg
+	 CocXja18McDSLBYz/q+Croa4g/cJVj4HS2EezRbQr88SSesm3zRu36M/ZcE6Vd4BAt5Gv
+	 7K8BE/YTEUOB7A21hle6M9EyvrTaRkjte+hd1DAw1bILXgCaH+Ajxf3Cnkwtg+gvOyS9D
+	 5LcbdeK3S5yJjvfZXgjeVCacnlGVqCBo6K33ZF3lEdguq6eIzsCSsRxve0duQXtvm5ahv
+	 lO1LcqAlI/gyi7XQJVVNmhxm0hab9Tg0HCAiuTxOJSf48m+ii2zDgXhJ+L10+O1ms5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWF31A2p;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29ED6606A31F;
-	Tue, 29 Dec 2026 10:44:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29ED6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04652606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04652606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=joGNqGhZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FeF2Ydumeds9RlvfuCA14LOHHErtdghKLr3gGRvmZJU/rLYSTtRuwKC9hp3J0LdItS0r5O8MtlrOxQsTrsNMK97tU0rDhQ0lRPZWG1ksPz2ULGWpgrCrOH0fQVr4tNY08bHZqZVsmSil2NVkv1JDjqfLPHwgL471wa5A+Y690wBZQ/NcKfCLwZCsan8IliO5N+uT5tT5D60p89BD40DleBYkNk7MycT1E8PV+qL5YQ6FbEhiCyGoEKDsntfQyybcPBTuJVEmiQYv+3q61ain1R+4uGjcl6cr5ZV2YhSqh39D1q3IJ0jJGjDSIBoCp0eBarf1m9WSNsZsiZ0zgEpb9g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VdyunuhGGMXWDUF++PDkqsd67QvDLiT4IEkMhpsE7v8=;
- b=qcj9BUBPGCBkEniydPwKjn5g+GneKHwdYnsRShVNpB7rU9HFQklRdLWx60iruGY30v5bU4xiM4xOrhQd5qcw3zzn53vqAjMh8zfrFevUbxP3+9klqffYJzhZrKSWuJln2eRRG4O15vHrTUykyeKVftHXoq1NlPbOFjPEpq/5xJQDr2KYroXBQexNEXqRgFfg4svrjzNPK2fLmpg1+bwpxRVr8XSgHX939500ZbbmwygEs7GHmZ2Loy68YPo3SlQZoeBSlM/x4yBXRpLkfv4dZycNFmLqItl9dmrKLLBSo2nmUm6PKaHBacJ2oOG9CiOQmeC/PfuaSlhdl0lsRTZ48w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VdyunuhGGMXWDUF++PDkqsd67QvDLiT4IEkMhpsE7v8=;
- b=joGNqGhZnb63Ctr5PvZA2GrQYIVJBfxFcZIZqX/snLCDpGnQMFEg1T2cLp8XZaKLghr7WQBg9XtDQNTWbgwlHE6B/qTd/6XCv6JriDV1jKg5YilQ9Fr4QcYNP3mYUVW4A0PH0s+R9t4GS60s6q8TrOednpNskLla5mneueB3k/ACDyICcTJbCtyuypoQB8RmiVjUkjMjpu5YWRRyTfKHYUc9ndTBTBQFkI1vONDXlHv72Bi4Ve/X/UYWNEC2GVxuVjlLOfnIJA2H8R7o/aVgpJfQnGbqjuNx1SIn6yqzGMbKSUW0+aPZSlxa3pyp0rxEWzpjOtLFgDzFy2vkdwxZ9Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by IA4PR12MB461082.namprd12.prod.outlook.com (2603:10b6:207:10f::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Tue, 29 Dec
- 2026 10:44:56 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 10:44:56 +0000
-From: Ido Schimmel <idosch@nvidia.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	willemb@google.com,
-	horms@kernel.org,
-	dsahern@kernel.org,
-	petrm@nvidia.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	dev.kurt@vandijck-laurijssen.be,
-	Ido Schimmel <idosch@nvidia.com>
-Subject: [PATCH net] selftests: rtnetlink: Fix address proto test with new iproute2
-Date: Tue, 29 Dec 2026 12:44:03 +0200
-Message-ID: <20261229104403.734220-1-idosch@nvidia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWF31A2p
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55ca0025c1so951407466b.0
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 03:06:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798542386; x=1799147186; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WktHvTFi/RXWOrikfyceJSbN/osAYuHAMCxCEKb1TxI=;
+        b=sWF31A2p2vTJS7QrCnldbSet+G6C7vhq2qpCPS+R+W0tIMNq8PbbKiuqGxlCctnCwp
+         rD9LGm6YEtLZA1Yb8j6NU/cwihoHnufVMNIa3hDQB6ssRHY/+2lW7mhlVvOTgTxcKVpW
+         /MPdmfYJkwIjpLVhk4M9H1kF91L8rHfi04KXrC1/L2aNQOAYHsQjyvR6ll0DWBL1fWL5
+         jVtEAooA71lXVIVW5wJFRd4ZAOCTaMnlAHe3/cNoTynHC8dJ7/nhVrxJ/2wW89EewyUT
+         FwhOckdCNDByl3aD0V0nv/scdFq6tt/7RUT6QZLgAwz4fpDaruocDF1g+aeX/wFHCenJ
+         9oYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798542386; x=1799147186;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WktHvTFi/RXWOrikfyceJSbN/osAYuHAMCxCEKb1TxI=;
+        b=nlSpQLSiIhi0Q6wqVKFRCEkuKjuycNnORH9HzAGy+GsFP5LFDT1gLOqvBwAc3dE2tl
+         ShQ9VAl4QnUKf52L0hs11CA/P3uxHPZ06jqCqQDikbqkJKlC0l26pANg1D6ELwP1HJiS
+         /7KpKtTj/Qw247r3VRoenv2ulO30jCCvmOUfHwNPJ30ueYvaM9sJpEtt/zoupNeJPXGM
+         L4g/LphDZaghmqnNteJhvd7+d8zeNOTAL0PBd/clQS7hiqETT69CnCJVifC4x6hHnfMY
+         T1vil8MiDgNVyiHG7a8CEmEmRE8FJsL9y+sJsWRO3pjn1X33sEpWAvKaZavzuzBRGQNr
+         OBeg==
+X-Gm-Message-State: AB4q+uGD7QxzepdvXPq8xTIHeb/g4B5n7Ki5Lzl6akYcLvubM+4uUJo+
+	67bELOyEKsOCB/2byM4rb8AinXmFMpDQjS+Ld1U6p+dWBplhmAZsQgsA
+X-Gm-Gg: AZFdTZdEkwBTh/i5XyB5DE/eiEg91W3CLPFxaJ1ouDzJe+ToCxIk5DvoS9y5lq/z9HP
+	fTNbb/UfMwCeMce/1eXeG0HlvNcRJdGsRZy0c9OGCXJnLLdS73+IGWqZnFrMfiLqdQWxboJSZG6
+	hr7GSzObutIveCfrq17g+QOLVFpPLsczmqioF21Bva6ePXE9ALvU92Y+lz2jf4DI0LoXdXKYTVU
+	iBdCxIK8gMnT/2HJ+gVM8kaAkuRyFvSTMALCsqwQw4y6FYDW9SXQzGMgBVDBeC1ONpYZEyv2Tff
+	qmuhAjbY5F1G2Gm4NpkqigYZnm5fzZXEhRRpqAFNlBSiHI/zkyhCw2jmCBoNDL5+oJuJk2NYPh4
+	sjG7a1RBolpmXWEb65aTX/cwY0Ew0HOFyX4pk3wb8JYGBoTRZZMKsvGQHko7Q2TIq5A2SeVrKGY
+	Fewd7nAwiQd+n/aIcdgga6icfJRpbQ6c7488dpOmZwhMozyuHyRJsQ2om3b2WRvgu6ocrPRRH6/
+	qZXN6nLpPIgs0p3u+0NbQVF1B5exnXowO4Z3pYg5e0hkYFbhpzBrYEJbEOv5bTkT4M4jSrumq+w
+	DEJfp1NBElFKNpzSuccvcu88yw03oCS6XnJ8dF6onMbqBOwnGrMMPGHrD1iDdEbdEOmdbHp2SPW
+	N
+X-Received: by 2002:a17:906:c141:b0:c50:79a1:2a9f with SMTP id a640c23a62f3a-c59ea82c134mr1393857166b.38.1798542386141;
+        Tue, 29 Dec 2026 03:06:26 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cc84csm852786366b.27.2026.12.29.03.06.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 03:06:25 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: Jonas Gorski <jonas.gorski@gmail.com>
+Cc: netdev@vger.kernel.org,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] net: dsa: b53: enable assisted learning on the CPU port
+Date: Tue, 29 Dec 2026 12:06:23 +0100
+Message-ID: <20261229110623.660447-1-kudzo51@gmail.com>
 X-Mailer: git-send-email 2.98.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL2P290CA0019.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::14) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+In-Reply-To: <CAOiHx=ngwdu6G9fPw_t9ihsaT2q5fvC0tBTH0MQ3NJyW8500Hg@mail.gmail.com>
+References: <CAOiHx=ngwdu6G9fPw_t9ihsaT2q5fvC0tBTH0MQ3NJyW8500Hg@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,152 +106,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|IA4PR12MB461082:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8b6ae382-07c8-4fe5-3623-08df6598c6fa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|261223233116899003|1800799024|23010399003|366016|11063799006|56012099006|6133799003|3023799007|18002099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261021123027099003|261102123227099003|261009223027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	YDEMwuP8p3ugE+Rk6rLwn5MpszziR36iD3/6AOcf99iwGS527tEmXvv+lOCpwVeMJYDw3olaNJaekydlTnRXQg3zLuIz9V0eZDkCVSil6oNwmmUiMwV9A7vr4F0p5F38gFRUVyE6ayPyAgdwz435MD6v5mAhExKGQeV4u7rBikSyiOLKCsXXwKPqSkRG/RzlEXogvcqT0taO7RGRawUWYDxMdqRlQXWE6LlPrordet+WcCP4qtJiIpIUKKII0lyrZdCv425dSsnnyyyDWE5T4xKyohS9igrpRREEDLXLOhorVuRTWuTGcRzvq5jYNNQ5GEADZZy4MAaQZWfLBz5cY1/RrI2be1ZL9ImaukcMtcrNjxo21IQdFk6Lyo1c2g2mKZvCsjanxt+QSpdInw8IVsgqlw+gbJm9EQTwdSK4Zw8Gn9za/ckNFV9z3JBvlY4AY93sfEYeXvSuOtT4OK3GnIUkWQAWzYstRUQdqvZ6S/oIKNqiWEBz8pyXplk4wbkCz3xM3mADitdjcDj2U4lCzWmlBb6jgWy6Hvvn4VCcoYIGxqeZOaolZnO0bEgWeDBCdXHYAt96owPeWQ39ceBqubztmOBP8I5ElNVoxGYd6fX4+D9OSG/r98m7pelB9eGoLmNKrGD6YfxjrdhoFNc64fZywgoomIDhnpwUFiDILHw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(261223233116899003)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(6133799003)(3023799007)(18002099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021123027099003)(261102123227099003)(261009223027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?4CMvMIlCfoVR3BWqaasN3nvHrtiK2LMmwlNkO6AngHlnfgtM9iYs6TB23lDj?=
- =?us-ascii?Q?rdFeptrsvLGqwRPVwEOBH4A6VPXlXkq/rFDRFT68eNbn8+Xd3YDGXQesu1A4?=
- =?us-ascii?Q?TL4lbh8Dne+VyrZBfYlFqGQ3Wf3TWtHu1aWM6iesb1DXN2Q/KRGS3/kvyMvw?=
- =?us-ascii?Q?Sxe4Ngb1pFi0LWvcRp4dnsY+uyDlo04JOCgMwQN3PMBh/UEa3YZmwAohI5WQ?=
- =?us-ascii?Q?y/a6a0bn1IcpgCrNY0vMcNi0WlQuCykDJtqviKdIvfwz+2p5NWbQnxMw82of?=
- =?us-ascii?Q?WhnoR8vIez0OFBJANJSXcG6vTha5LbTptTe3+9DG1wp+MQ+KZHKwY1bMMsf4?=
- =?us-ascii?Q?i/sxYEH2E7qk3+QiMukuY6ufLVmEzE5vz/L0MSZzL8NUkyRGeg9FcD2gtwWy?=
- =?us-ascii?Q?4+Hwk30nYc1umlr3ZJ6dz7/oqhlpoqeB57pvtL5Hy6yKGCpdnvFyJpxDmfqJ?=
- =?us-ascii?Q?Ex/VxxKUH8gmUGFuFMIRAx6AApy/flkGPBtx1lChLNQEhdBLa92A7i2yJZO9?=
- =?us-ascii?Q?fOftyP7t96shoxJNoSg9soDFm6jguQiGabh75sePXWGkz9xVuOH8yt7sqyqm?=
- =?us-ascii?Q?c3Zu6HtYwLc3vNjajMaMnkVhu8gxoq8ZMeSDaw4M8VhaEXBZ4KPHrIqIORvC?=
- =?us-ascii?Q?SrxCDfd9PEyOFnIDH0hNGYwZN7l7jeoAqMhufucGvUrC02vYLaWiFdL6W6kN?=
- =?us-ascii?Q?5zjCt1qeS7xoRTM6u5SsRWqoWqYzYbuwDqE5dKjoZYeDha+XMxu7qK84VSeI?=
- =?us-ascii?Q?lU1oL8AsJBt3h5DHIrEiNe+x7t7ZMwH4P0PdcAJSaEO04YP+ah1Nij/8RQZT?=
- =?us-ascii?Q?XRzn+UMvIKCmgJkplIZ9t5feWbqLO/NmvfGZIZDNj0VV8um9fHLKhLS9KyHs?=
- =?us-ascii?Q?9f1GJu9cAb2AYl90J/fW82ji8vG6ErrifhkjzjP6ETeSy0baCCSoUVajZpof?=
- =?us-ascii?Q?ztI3ukkCX2Z4EWEtGniiLXAWH8K5jNrBlDvMv0o2fxtx+tu4VvcJ9yuLAziJ?=
- =?us-ascii?Q?E/NYNBaCJA8ByPb5faK2YV2Mci8TNSw/X73GZkuXbQn3WRjk+R3h1yzqgrqS?=
- =?us-ascii?Q?bnt2MOLQpCw2JJrpOTJdiDGpQdY54fFAZceReSHuEiBFOQz2sqNmdTst2QEc?=
- =?us-ascii?Q?WjqPjtUxiDDvp8h/UxsRHulQsmcoyX2C6n3cPxkKJos6jkgRMegleItEnzQY?=
- =?us-ascii?Q?YxBxBWjN1j7Wsmu3Q7lUgVlQSjf7cgIHWysbgAjsavdxMvJsBBLNuOs+6di3?=
- =?us-ascii?Q?1obizxSjm76MV1d2RSZ1apWePEsHd1P1kq0WaOvkXhe+KCMPZeeEut3WOgXj?=
- =?us-ascii?Q?GXNyh1EXtqcgSnm1B3a1Gq738/IFTzZozurrIg52QwFAoOpKfrZnl9o6Nnwg?=
- =?us-ascii?Q?9l/zh9L7klsFb0g/vSCjILz/qtM9Ce6G0fXMYzO6XiJbg0wK1qqMRKBB/G3D?=
- =?us-ascii?Q?V3t7sV5HqxMvOjxMfy5NAsEBr/UiEkqFlXuKlYetSYS6kJnExmQWy+Z0qEDH?=
- =?us-ascii?Q?6lWeYUTDQe5dNLUrpErAFp5qflAh1MZhzl/zdYCriwdgyEm90o/z+LFNSlKH?=
- =?us-ascii?Q?+O5u7i6yEqmnajR6bvF3yI9HQv1sZqdZUZ9zY6K6LGNBm0wofmJtdfYEDaiY?=
- =?us-ascii?Q?zyjPAhUidLcS0EZ/hdzTNeum5pbYVxwb0m0DRc4EceOw2z5skKllsW569atu?=
- =?us-ascii?Q?YA22j83SMSheSmtpJL35LdVGHXgBgM5/2oJAvO2d49ts27aQ?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8b6ae382-07c8-4fe5-3623-08df6598c6fa
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 10:44:55.8622
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9Q+AoAS4TQHHWpwepl9cNnm+jL3ZNWER/I/D/vLCL3Kbvi2wrQHuUzDbgcYoCZEfLHbAFoHZ2ASavnkI2DnksQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB461082
+Content-Transfer-Encoding: 8bit
 
-The test counts the addresses that are returned when filtering by
-protocol. The expected values rely on iproute2 always returning
-addresses without a protocol, regardless of the requested protocol.
+> Nitpick: sending frames with opcode 1 is unrelated, as they only
+> ingress on the CPU port, so the CPU port wouldn't be valid forwarding
+> destination anyway.
 
-This is no longer the case since iproute2 commit 1df57655998f ("ip
-address: proto filters rejects items without proto"), resulting in test
-failures.
+Thanks for the review. I'll drop that part in v3. I meant learning
+there, not forwarding: I had cleared the bit of the CPU port in the
+Disable Learning register of the BCM4908 by hand, and it still flooded
+the frames for a station behind the CPU port. Florian explained the
+opcode in 2020:
+https://lore.kernel.org/netdev/6a86a756-51c8-51a1-b782-5dee7baf9b77@gmail.com/
 
-Fix by adding the address without a protocol only after filtering by the
-protocols of the other addresses. This way the result does not depend on
-the iproute2 version. Delete the addresses in reverse order, so that
-deleting the primary address does not delete the secondary ones.
+> It's not that the switch can't learn, but we explicitly disable
+> learning when b53_setup_port() is called for the CPU port(s) (as you
+> wrote in the commit message).
 
-Before:
+You're right, I'll fix the comment.
 
- # ./rtnetlink.sh -t kci_test_address_proto
- FAIL: address proto IPv4
- FAIL: address proto IPv6
+> Neither BCM5325 nor BCM5365 support disabling learning, so their CPU
+> port is learning and thus they don't need this.
 
-After:
+I'll leave both out in v3. I don't have either of them, though. If you
+do, could you test v3 there, with a station that moves from a LAN port
+to a bridge port outside the switch? I'd like to wait for your Tested-by
+before the patch goes in.
 
- # ./rtnetlink.sh -t kci_test_address_proto
- PASS: address proto IPv4
- PASS: address proto IPv6
+b53_port_set_learning() and b53_br_flags_pre() skip only the BCM5325
+today. Should they skip the BCM5365, too? I can send a separate patch
+for that.
 
-Fixes: 6a414fd77f61 ("selftests: rtnetlink: Add an address proto test")
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
----
- tools/testing/selftests/net/rtnetlink.sh | 28 ++++++++++++------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
-
-diff --git a/tools/testing/selftests/net/rtnetlink.sh b/tools/testing/selftests/net/rtnetlink.sh
-index 4843d474538f..a377b8137d6e 100755
---- a/tools/testing/selftests/net/rtnetlink.sh
-+++ b/tools/testing/selftests/net/rtnetlink.sh
-@@ -1396,12 +1396,6 @@ do_test_address_proto()
- 		return $ksft_skip
- 	fi
- 
--	ip address add dev "$devdummy" "$addr3"
--	check_err $?
--	proto=$(address_get_proto "$addr3")
--	[[ "$proto" == null ]]
--	check_err $?
--
- 	ip address add dev "$devdummy" "$addr2" proto 0x99
- 	check_err $?
- 	proto=$(address_get_proto "$addr2")
-@@ -1420,29 +1414,35 @@ do_test_address_proto()
- 	[[ "$proto" == 0x11 ]]
- 	check_err $?
- 
--	count=$(address_count)
-+	count=$(address_count proto 0x11)
- 	check_err $?
--	(( count >= 3 )) # $addr, $addr2 and $addr3 plus any kernel addresses
-+	(( count == 1 )) # just $addr
- 	check_err $?
- 
--	count=$(address_count proto 0)
-+	count=$(address_count proto 0xab)
- 	check_err $?
--	(( count == 1 )) # just $addr3
-+	(( count == 0 ))
- 	check_err $?
- 
--	count=$(address_count proto 0x11)
-+	ip address add dev "$devdummy" "$addr3"
- 	check_err $?
--	(( count == 2 )) # $addr and $addr3
-+	proto=$(address_get_proto "$addr3")
-+	[[ "$proto" == null ]]
- 	check_err $?
- 
--	count=$(address_count proto 0xab)
-+	count=$(address_count)
-+	check_err $?
-+	(( count >= 3 )) # $addr, $addr2 and $addr3 plus any kernel addresses
-+	check_err $?
-+
-+	count=$(address_count proto 0)
- 	check_err $?
- 	(( count == 1 )) # just $addr3
- 	check_err $?
- 
-+	ip address del dev "$devdummy" "$addr3"
- 	ip address del dev "$devdummy" "$addr"
- 	ip address del dev "$devdummy" "$addr2"
--	ip address del dev "$devdummy" "$addr3"
- 
- 	if [ $ret -ne 0 ]; then
- 		end_test "FAIL: address proto $what"
--- 
-2.98.0
-
+Kordian
