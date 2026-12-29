@@ -1,76 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798578042;
-	b=FlsY+LZ/nY6452Kp0BlAWIcGVCofGKtYTSuJeXZKoJyy3tnQrEduoWhGztEBKiQDm6EN
-	 jUq2rlmtQe0xyuRz9mk/dvIcp2q0+0mEDUFzCX/bV1NIKKhOsy9/y7U8aCA2h8s7w6fdv
-	 zxg+SjwUe7YbkMPm7VM1M85KvO+QCMsez38K/+zW3aouaNnRBjNowFU9Sdn9iJn1a7G0e
-	 gKiNdmCm3FHwY0412UG9se4QFqgXiK6XYERfGCFekBxSmC0rbuKPvdIauoT3xOk6KptC+
-	 nDYRYWfGQ11AJZk0JIJ76zELqycY3zrHkGK7tSt6y4/VJMst/Yh6JRuOrKlygZaGnYw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798578042;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798578515;
+	b=R1wFnseYLUJj2iVPvntYs0ir+s72kdNaesgf9RCoxQ8kL7YdJkWi0+oEj6qLJjSuw62d
+	 a0G5XhJ0QcDXROhdTwCCOtq93qzqg0ddPsVD9fa54O3qRJclZiWq4v3GexrIdSN+IVNhZ
+	 nzry5IFvXSWvkSWfdPB4o1H1aFsogUgGPFk1i8m36LCdVhhzGD/toHDXe+9O5ESccJKC5
+	 4es4daFTrWbr+s/WZ9rJnCj7re/YOj4oZfBKF8tzw1Ph8DdGTAcrzqv6vSIrXhQ0MLfaI
+	 mZzGYIFid3tKvSIKJm9vufqoBk2hu3bqJHRXVhWgxhCjSvVmaxeJ08FBQVccex6Cpdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798578515;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
-	b=DQ46xcQtOw0lE1+swHLygCSPmi5YiV3s2oWr5GsMy47sslPwN+gWay2q59ah/1j4x6NV
-	 RsvtZAqK3rpFjdrJ0tdARppx5HrzekgcjFHdD+YX4zThM8RaruI845kCLIt/p4BLhS9B7
-	 4yea69IMyXXRx3v8ymXHmKCPUuKuyW48QSEY+xFbF3vhyvH5S+hC0R6SuQ/K7P/B44JKD
-	 eiJb3ziMkxnEu4LqPErEDcPkjoUqd0zrZJAIOgAiQWstbeNvGEfUL/t2KZD0QFqL7C0ry
-	 4IsniRd0Tp+aQwK3nXrWfIARf3PjSnL2vcoDsKUZpzZos+/SV25Qhh+enUSMo1PcWIw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z8c1MLxt;
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=C8ZbFSkpZtHvjBduivkTnKBO6Fe9W39+3sNQrCGE+60=;
+	b=2WpfpIhAiFbXWCSDeZjz10/j+6b0JA/yE4IkEIGqSOI77BPrZjxFCA1VvA+DkTQZzoxu
+	 0Jze9doGdCp0oiC3PMiz9F4MCQo8Goq65U7P7jiDHEYsc253fZEVuKcmL0+xvu2RbWnic
+	 RTp5XZ3es2cBbEdKItoNx77DPCkdbf4BgNvBTICgVitiq/gB4S1ID6WjjZG8yjq+es4Wa
+	 Yx1By0axCoC5zrR4wn1CT2lBjwrruTIzQyb8dEnIXx6oGy7+gxn9A2tYiOlGU9ynGvJ93
+	 UAR/XwO+HbkRIbBabRhIQXmDcyd5KrGWCv9MLJOWTHpgF5FtQA+SOK6JIRJURrdTXEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WetzQdBs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D094606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 21:00:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D094606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F192606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 21:08:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F192606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z8c1MLxt
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9249fad1d57so117435586d6.3
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 13:00:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WetzQdBs
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b8f7e93005so56859997b3.1
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 13:08:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798578514; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VQOKz2MuAJ8FdZVYyRVR9K1a4MLYfxPQkCmEfUoRV6j0gHJFeEdiJM6t1lZCUCki+E
+         3sx39P7FLUBHIoOLgJuijw9BkUhbe6+Mn/XzP776W2jmsdIQiIbi9Ppte3CBT+u3wRhR
+         pp8rdDD+Rug85FYJuMFsiUH48qU5k2mR//lYj/iZ8hmBcow71thjMltKi7E/Mdl45gGt
+         SWraMmM9xSNIghnRsC4Z8DrZMbjKvaPKiaC4i0m4hbadBmkOyZb7LnquGd1UejV8r2ZS
+         rb6kIP+w8r/1+3bji8hGq5Axpmd8U7k5Zwla60cUMIbCGXkcRM803fziizaXIwYdIqtD
+         Z+Lg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=C8ZbFSkpZtHvjBduivkTnKBO6Fe9W39+3sNQrCGE+60=;
+        fh=K/w+DP1FcDBTJ1W2SpORRd1RZ42lMzHc8B/1ms8d8ik=;
+        b=BPrbeRbMluX7K1fmvq6ylEeSZaAn9DnH/jsY6l9kTrEy9uJD2Gh2ismR6Q9en+Hocn
+         oB6qonrVge5hWi+agvFtOUu794fn/uje5gqRVks3bfg0HvBXJ9cyKHj9w9g0JIZXmfsa
+         EQQ7tDMx1CBaBTCsGf2E++t4/mW532u1B+2hzMHXAS2y2flEcGkrxOWVezqRBAFje7lc
+         JAELcVaMg91aXSMn+P37lwqxT9rH0UiTRLqHSxgbvpciHyvOtU1djLWlof/9XM0Dgp0C
+         mY1kgxubyL0ufAEB9Nhqvw7XkXAS3JOvokPG43rLnysaLdGa+0TlP89I2GxyK4Zql9t2
+         5XVg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798578041; x=1799182841; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
-        b=Z8c1MLxtQnp+TVDstwlcpRyccDkHHQBYaWTlvxP1LmOAbgO91ihkFlBgAle8Mq/Irm
-         m23/jxldluJ6lkKLjQgwzBzwjPKT+Jewh7IajwEvncghAjVTwiPPNODai61+BdGEl8Po
-         51/frmZFPhgR7kPG6slp+6olKxqk7TCw8EoA1yHBeH5kc2DjASNKjS5GaQPMU4XLsDZb
-         khjHg2XEeNqPfrrqcy1RfEX5wTPjSBJJBm3uZp0J/GLoz0DIVp75crdYa9YxuQ3QRa4w
-         530RGuqNdCE74rkvwL3TLOU3jmSBFkur09DPF/Jz66FwYCn9ajaJXtWboExZrtf1HWfv
-         JYZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798578041; x=1799182841;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=bairaktaris.de; s=google; t=1798578514; x=1799183314; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
-        b=ua2n2D94+IjiNRQglVL8wmz77Wd7j6ANehWRwYuaUxciYeBFGA3vbwi+8csIpqMwgX
-         Gr7p0hn6Ae1HG2EaGdHADUlh/GkiM+vKvFSLOoEZxrM6A67VhmaqZnd7SouXabKTqEBi
-         tGvw0JeGb+P4eArAcbKlISvykJQ6e5KRandeueldzXZewA9pWmSzpPYYXmoE2Iy+KUaH
-         Dfstqq27+9J9C79AKoHJ/i7u0+KK303+F7jhUzL9O6gHft5pN25AHqYQnerR3p0jbm8f
-         Y3Vo3kMFJUwreie/GPKJwpbsTaU1PSf0ZTRNyw90pBgQ4k2Vza0cJDnClIAPtF+ap6bM
-         8n+g==
-X-Forwarded-Encrypted: i=1; AL+hErFsfS1k8EejXdFTF7s8tV2mrPfDaYjUZuljCWst6MJmi7HOixi2WRNEym9seOsdRahQw4D/pEs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErMF40GOBtrEskvYgC6LFVJgPvM+zpPqRiqM/Kf7+t+UeUoOhr
-	EWQTaLNC9KNRX7QQUwxugy0q+1JYvOONeHov2D9573OCUKWr20DTgpwqAe9xjdalrGGvIe6Mi7m
-	JLQk6E/rvpA==
-X-Received: from qvos13.prod.google.com ([2002:ad4:500d:0:b0:91e:98d5:c2ae])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5763:0:b0:924:92e2:4a29
- with SMTP id 6a1803df08f44-9249fe5de5bmr462514326d6.35.1798578040975; Tue, 29
- Dec 2026 13:00:40 -0800 (PST)
-Date: Tue, 29 Dec 2026 16:00:40 -0500
-In-Reply-To: <179794135370.3133.15088519853826572418@kernel.org>
+        bh=C8ZbFSkpZtHvjBduivkTnKBO6Fe9W39+3sNQrCGE+60=;
+        b=WetzQdBsc8JhUt/dE/zP9xplMcoZkS5hhrv0s4IVTKuMAyaiCG8k93GUHg4pmi2Xkv
+         byauSjWE1fEMxBq6fKHrv7/0bf0bA6bcA8Ej4ZMwYowKR2Auf78yEhp1kx2Lq0qiz1fF
+         a/SVflHZUDjkTofBGmMfZmraGKNfh+eV9MX0ZfFWV8AnhyzwagwfmRREwwCty2ILlylN
+         6nNfKafMxbUltkt0l3/18ecL4v9tHDWb4dvS6JyN2+q6TJ5K3nWukM0Ke7AOTavFwYRo
+         yf8TPNzebRU3dtcDKrXg5KA1hNaJNjMxSMR6s0TeYvj+W1NJaOJfc83GFtSIPxAnjnDq
+         Lmmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798578514; x=1799183314;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=C8ZbFSkpZtHvjBduivkTnKBO6Fe9W39+3sNQrCGE+60=;
+        b=qmKwYoCEqme11uAxTliEJ9GmTfe9s76SqEtcUpvnLoN0MY/v5O2+Uu75Fno7D57BvB
+         +PINB9X2ClaKSH1dkPnIDLgmkDxuxRk6lFKu2k0xedVbJHt6KsLeSgYBP6egFrTNQH0V
+         JgExqC8rU4tJjzHUmJCGrWcP3pnupCga6+Pv5Sk0Rz3C2szNo9CPZB1bWqOH+zqf2MZB
+         WbnbxqaT+ydcYsZPcqZ6i7fu5R8aCWIxjlaG2nDw40e8yH8Qir3wW8ZgzYnnD3rptrZI
+         FRgImWLkL30x8BhdP/niDWjgxZOdHUMxNmmnU1AFzY8eRMNOoYAoWvLl3FW/D4Q645yC
+         XJTA==
+X-Gm-Message-State: AB4q+uFZKs3iluTpciy1WhrSfV7SUwmMUuHauH1qzzgXxyWlMo/RntxE
+	FVppELynVuQUzEiMCfbHvnr3K2ZgFyjS5Wj8GZsrZOWCT0B+RoU26dFylm6JhNpZd8bH0B8T7vz
+	wIAT58Ta+aw8OaIatpLBkDGOgUjZbZNE7KqdGLddl
+X-Gm-Gg: AZFdTZeW9T2lFScZj9vme8VUNdHCgGc2MA+iVoKfkvP/CYhm2GfP5kz/37MJdMrnjoh
+	ef2P1YUsK89eoBQHw0PoCjvvO8qRC4KedyMrL2T5vH7/OfUd0cd2Wde6+wVCK5+UHhvDxI2JgVV
+	nJTG62n4YRTWWflmpaV2yd3njnrYhjBxIfS+tdioAs2MnwzhhmI3V/WQLdQA/ZeTX+X7Vm5AOU0
+	NT83tGVvXeIrVvTDSt/w1wrsuoXzv9gB5AexeTlCwCWY2E4I1cM/WM3G04+KRLe87nC20rHAuUk
+	J4PXO2VInZ/mj/3GEunEXKWsIe7Mf4HlTXInl2I74WH6rjjjuOjIxY2cuydYucJ5RyDDwyaKu1r
+	KUD+6n+9LQ44QOCd+xH0EsWSiUVtAD00odWBxZZEXwOiwZGrGu+bKmbuDgXR6c2OhfV3YvDxTAH
+	SpKRo5bjxuVCpi9+uXXyKZNeoeiJxczpiKLyH3IFsmUyK46tPfr4zWQfGz8ZY+Eff+9M0yTwmV/
+	GstSiwjVNEESrl/jEvuHkLbSDteAZC3XZl9MfkcY9m4weX3gwlhiyQOb9STjkWhx98jUdfPbX/6
+	6f0+3WLLswx+O/naeNPucJzq3EY41ZeEH1yMWQp7uhfM3w/sEBUzzN1QYxD57YwSgVbk6BCvElY
+	bdCAEnYgZr9sTVDYQKKQ=
+X-Received: by 2002:a05:690c:f05:b0:8b9:74eb:6b2f with SMTP id
+ 00721157ae682-8b974eb6e3emr17378397b3.51.1798578513984; Tue, 29 Dec 2026
+ 13:08:33 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,175 +105,39 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261219010612.580663-1-tristmd@gmail.com> <179794135370.3133.15088519853826572418@kernel.org>
-Message-ID: <willemb.154affa27042d@google.com>
-Subject: Re: [PATCH v3 net] net/sched: cls_flow: pin file with get_file_active
- before reading f_cred
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, tristmd@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
-	horms@kernel.org, brauner@kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	tristan@talencesecurity.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+References: <20261218102241.3268842-1-julius@bairaktaris.de> <179857740754.3055600.1532059384588519377.git-patchwork-notify@kernel.org>
+In-Reply-To: <179857740754.3055600.1532059384588519377.git-patchwork-notify@kernel.org>
+From: Julius Bairaktaris <julius@bairaktaris.de>
+Date: Tue, 29 Dec 2026 22:07:55 +0100
+X-Gm-Features: Aa3M54qF5ZGxs3x-0x2_qZF7f_xIt2JQTaWyggYnCnk7DuEhzfFzI8ONUu5a1l0
+Message-ID: <CAC1t37JZ1JbH5vb7nwW7EBMNDsyZHmrHb5DQ6r+zPm_Qw3TNXg@mail.gmail.com>
+Subject: Re: [PATCH net-next v8 0/3] net: keep the TCP fixed-ID flags on the
+ header they describe
+To: willemb@google.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
+	alexei.starovoitov@gmail.com, ast@kernel.org, daniel@iogearbox.net, 
+	bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] flow_get_skuid() and flow_get_skgid() in net/sched/cls_flow.c
->   now take a short-lived file reference (get_file_active() then fput())=
-=E2=80=A6
-> - [Low] flow_get_skuid() and flow_get_skgid() previously did only plain
->   loads.
-> - [Low] The patch adds #include <linux/fs.h> to net/sched/cls_flow.c for
->   get_file_active(), declared at include/linux/fs.h:1317.
->=20
-> --
->=20
-> net/sched: cls_flow: pin file with get_file_active before reading f_cred
->=20
-> This commit changes flow_get_skuid() and flow_get_skgid() in two ways. Th=
-ey
-> now take a READ_ONCE() snapshot of sk->sk_socket, and they pin the socket
-> file with get_file_active() before reading f_cred, dropping it with fput(=
-)
-> afterwards. This addresses a possible stale credential read since the fil=
-e
-> slab became SLAB_TYPESAFE_BY_RCU.
->=20
-> > diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
-> > index 2ef449706638b..6ff6f2064b35f 100644
-> > --- a/net/sched/cls_flow.c
-> > +++ b/net/sched/cls_flow.c
-> > @@ -17,6 +17,7 @@
-> >  #include <linux/ipv6.h>
-> >  #include <linux/if_vlan.h>
-> >  #include <linux/slab.h>
-> > +#include <linux/fs.h>
->=20
-> [Severity: Low]
-> This isn't a bug, but linux/fs.h is added for get_file_active(). The new
-> code also calls fput(), which is declared in include/linux/file.h, and th=
-at
-> header isn't included directly. It builds today only through indirect
-> includes.
->=20
-> Should linux/file.h be included here as well?
->=20
-> >  #include <linux/module.h>
-> >  #include <net/inet_sock.h>
-> > =20
-> > @@ -208,10 +209,21 @@ static u32 flow_get_rtclassid(const struct sk_buf=
-f *skb)
-> >  static u32 flow_get_skuid(const struct sk_buff *skb)
-> >  {
-> >  	struct sock *sk =3D skb_to_full_sk(skb);
-> > +	struct socket *sock;
-> > +	struct file *filp;
-> > =20
-> > -	if (sk && sk->sk_socket && sk->sk_socket->file) {
-> > -		kuid_t skuid =3D sk->sk_socket->file->f_cred->fsuid;
-> > +	if (!sk)
-> > +		return 0;
-> > +
-> > +	sock =3D READ_ONCE(sk->sk_socket);
-> > +	if (!sock)
-> > +		return 0;
-> > +
-> > +	filp =3D get_file_active(&sock->file);
->=20
-> [Severity: Low]
-> This isn't a bug, but the old code here did only plain loads. Every
-> classified packet now does two atomic RMWs on file->f_ref:
->=20
->   get_file_active()->__get_file_rcu()->file_ref_get()
->   fput()->file_ref_put()->atomic_long_dec_return()
->=20
-> A filter keyed on both skuid and skgid pays for two get/put pairs per
-> packet.
->=20
-> When several CPUs transmit for the same socket, the f_ref cacheline would
-> bounce between them. It would also contend with fdget()/fput() from the
-> owning process's own threads.
->=20
-> The commit message doesn't mention this fast-path cost. A lockless check
-> would avoid writing shared memory on every packet: read f_cred under RCU,
-> then re-check sock->file after a read barrier.
->=20
-> > +	if (filp) {
-> > +		kuid_t skuid =3D filp->f_cred->fsuid;
-> > =20
-> > +		fput(filp);
->=20
-> [Severity: Medium]
-> Can this fput() end up dropping the final reference on the socket file?
->=20
-> flow_classify() runs with BH disabled. It uses rcu_dereference_bh(tp->roo=
-t)
-> and is reached from __dev_queue_xmit() or softirq. The problem case is wh=
-en
-> the owning task's close() runs between get_file_active() and this fput():
->=20
-> CPU0                              CPU1 (BH disabled)
->                                   flow_get_skuid()
->                                     get_file_active(&sock->file)
-> close(fd)
->   fput()
->     file_ref_put() /* not last */
->                                     fput(filp)
->                                       file_ref_put() /* last */
->                                       __fput_deferred()
->=20
-> Because in_interrupt() is true, __fput_deferred() skips task_work and
-> instead does:
->=20
-> 	if (llist_add(&file->f_llist, &delayed_fput_list))
-> 		schedule_delayed_work(&delayed_fput_work, 1);
->=20
-> The whole release chain
-> __fput()->sock_close()->__sock_release()->ops->release() then runs in the
-> shared delayed_fput kworker, not in the closing task. close() returns to
-> userspace before the socket is released, and its address and port stay
-> bound until the work runs.
->=20
-> Take a TCP socket with SO_LINGER: inet_release() passes sk_lingertime to
-> tcp_close(). Wouldn't tcp_close()->sk_stream_wait_close() then sleep insi=
-de
-> the delayed_fput worker, where no signal can interrupt it, and hold up
-> every other deferred fput behind it?
->=20
-> The same thing can happen inside __get_file_rcu(). On a pointer mismatch =
-it
-> calls fput() on a recycled, unrelated file from BH context:
->=20
-> 	if (file =3D=3D file_reloaded_cmp)
-> 		return file_reloaded;
->=20
-> 	fput(file);
-> 	return ERR_PTR(-EAGAIN);
->=20
-> That put could be the final one for someone else's file.
->=20
-> The previous lockless read never took a file reference, so it could never
-> become the final fput. Would a lockless approach work here instead? For
-> example, read f_cred under RCU, then re-check that sock->file is unchange=
-d
-> after an smp_rmb().
+Hi Willem,
 
-PTAL at this finding
+thanks for applying this. The Sashiko reviews of v8 found regressions
+that I had fixed for a v9 and held back while net-next is closed.
 
-pw-bot: cr
+Two put wrong IDs on the wire:
+- geneve with GRO hints: the nested IPv4 header of a decapsulated TCP
+packet repeats its ID also when DF is clear.
+- bpf_skb_adjust_room() with BPF_ADJ_ROOM_NET: when the program keeps the
+old header in front, the fixed-ID flag applies to the new header behind
+it.
+
+The others only cost time: a second expansion of the head in
+xfrm_output() for a device with needed_tailroom, and software
+segmentation of some packets that the device could segment.
+
+I will send fixes on top of net. No revert is needed.
+
+Julius
