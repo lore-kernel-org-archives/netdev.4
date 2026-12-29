@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798514414;
-	b=sPapkPQP+I87F5h+9Rs3ncHNXvTIC20z2aF35Z2i4qla7+qAkY3XCXNeU2T++xxdBeI1
-	 ksNbSy2n0RXi9qQ60XYJ+OYaXQ66FZSSWKDEXY+aCB0v37MvAVBYWiozMHBO1H6s+uj6h
-	 FXpshRO9h8zuIuZN/pes6oLRY2ideLI3DXe0KFl74UuGeuqg6pR8SSbz6fMirIjTildNj
-	 XbN7RVCzcG9lOKiL1PIcKPv3LlIhr8XxflMIzUtZ+ZjSkWTTmidKw7o0loWxc2mUGEDKB
-	 BhcKHWUdf7vf2jrc+9FMSOuhN9Q5QbJ/pB3mNBLIv3D05KlOKVPWNUNB2CrDu9CpkCA==
+	t=1798515342;
+	b=nFi+/81ts9W4UXOl4f88IEgPGZU1WvWmdeQPAeVSuWlKHGfBXFEB7gsf8SL0GjpAV+i9
+	 0VmzXWnqyZMOcFjM6fGLH9uHPlowyBQ6+rBd8Z5kfEKm8eV54LdhQDBTJr9UMdJ+VCefg
+	 HS/En5XpQ/MnitLJAt0zLneqkxscRYyNPQiof94/jW+fLHMd/0XYyMUzbHAHYzyRnBNSQ
+	 1O7yS40Bo4tsnqNoztyqh+o7n0QxiuBan7NDYHMjVRm53ccSXfQtYKPzDlN6ZBni0rjn+
+	 w3nM7qEERoNJk7hVtdjWQFyP7GKltkIEqbyYgWB/Fx7pJ7FVLrKqLllasRrTSPhLeVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798514414;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=1e/JQ86e+x7c4v2ACaeGK3oVjrPxu2bOqhKb8xOiYgY=;
-	b=iBhsEwmGceeKqzsvKMErFzdD86mCr0hktEm9TKrVhUZWQ6VQ+JEuLC+l7INuCBcCBFsI
-	 P3ceBj0EscYYr/eLwGKsOHSwAkYY5IEPuY9lx5n2xWO+uiMb7whVgQilWcLqBRqrJ3B8v
-	 Lvp2nbGfvlPmroPvO6FGUrRaTk7/8h6BsmIcLxqDgENAA1urZ8r5ZfBySHlzRob1XdDy5
-	 Obcm/GpGkYTLeuohVJYYlt6KsMowUN/DOaxmuTOQZyjgo+i3+u8nQBWf4nbpmF67DspUq
-	 nFWc3rRloNkeKVFViti2aqByxtmwJ/5oFLCoY9NAFtF0sEb4bwQAm2mEk3d9JtjPPqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798515342;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=okwmJm9ji6FFMArIFQDWcd4Fvnb9YmHkRsRvpUUP1g0=;
+	b=O1j/VkuwZobQ0XQDJzpximmas6eStwUUUBpiqaKbiYly9hqXANLaXxs+RbeUtCZhNS+x
+	 L5KHWDG5DsBWjYAPY3gJgZUYPAB3iB38Sw+qOThWojBKkkbuzNYQKTzGHoJVV9dKZjGdA
+	 x7wU9L2nH1LfCFWQfE2phWMATqjPD2K3ouxv+IQm6jtaFtaQUafr8VQlX1d1bei9PTF6g
+	 2zl5JYIgtOyCZ7U2AItDZTQdGGj4Jx5dxUx7WCbQlPayhleXMxOklQGsf5DHKdbMLQkE6
+	 bHyYxoWTFWZWakguIBBAw9UB/hpP27MEODOVzfzfrKOwCPrpeDl4Yup0Zdbi6QBID5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm1hD5YS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aHrnYsPI;
+	arc=none smtp.remote-ip=91.218.175.12
+Received: from out-12.mta0.migadu.com (out-12.mta0.migadu.com [91.218.175.12])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1066606A6A9;
-	Tue, 29 Dec 2026 03:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2BB606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 03:35:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB2BB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm1hD5YS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7161F000D9;
-	Tue, 29 Dec 2026 03:20:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798514414;
-	bh=1e/JQ86e+x7c4v2ACaeGK3oVjrPxu2bOqhKb8xOiYgY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Jm1hD5YS3/VsSIJCSSCV5eO9csQacMgQOZt52WsYDiM76Bfl2aBZDqnN1kVxP+Tra
-	 5cF4wEjYjIIFoprmjyu/xyajGvuqvW2/2YAg6LS2H8ORMsZKjpA6uuE71NszwylM6q
-	 R5Z8PtE4F/3plZMQqEQORbzQ7DJHBpV88JhDBAO7wdd3ost0aiLheg+7QyFaTJC8gy
-	 QKkNeMnd/2DqSg45dMwC4FSRfnevCxnEUV4tfsMqNz8EHwD3dclI7a4id81DcJ61Do
-	 0fx30dIp774RG4FSAL1pe4qPr3g5VSrEJfL1lBO8+ExwLZYlxJo7txK4dXzvRzIlKP
-	 6a+tWU+X3eRyw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 45F84393106A;
-	Tue, 29 Dec 2026 03:20:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aHrnYsPI
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5sup2rK0gB3ZjbmCAICUeRxt7kTKKOpg1ktAoasWWvw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798515338; v=1; x=1799120138;
+ b=aHrnYsPIRH0LXUFAUeYDd0zvcC8ds5OKPcv8lHjqLglQ5bFmhnEOfo7QO2ym8cjgA3tm70Wj
+ KYQwBHiutEFjC+egF3v6Aj4NTyGg8TOdHgNR8lySw1UqUZ0hykULODrlM3wEUxYzca2hoGP8aRU
+ SkT0Lot09ggf6S4KeVMd8vJE=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 04bf5c2f937095e6;
+	Tue, 29 Dec 2026 03:35:37 +0000
+X-Mizu-Trace-ID: 04bf5c2f937095e6
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f5c8ef37-381f-4895-9812-1048e47c0053@linux.dev>
+Date: Tue, 29 Dec 2026 11:35:29 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,49 +58,88 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: fix KASAN out-of-bounds read of
- alloc_skb_for_msg() headers
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179851441303.2143782.3473361760404488293.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 03:20:13 +0000
-References: <20261222030252.588102-1-piyus@presceralabs.ai>
-In-Reply-To: <20261222030252.588102-1-piyus@presceralabs.ai>
-To: Piyus Kedia <piyus@presceralabs.ai>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, netdev@vger.kernel.org,
- horms@kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
- sd@queasysnail.net
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] tcp: roccet: fix pre-init path and initial pacing
+To: Ruiqiang Hao <haoruiqiang@kaihong.com>, Eric Dumazet
+ <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ netdev@vger.kernel.org
+Cc: Kuniyuki Iwashima <kuniyu@google.com>,
+ "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
+ Lukas Prause <lukas.prause@ikt.uni-hannover.de>
+References: <20261229020747.2605965-1-haoruiqiang@kaihong.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261229020747.2605965-1-haoruiqiang@kaihong.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello:
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 22 Dec 2026 03:02:52 +0000 you wrote:
-> When a stream message starts in an skb that has a frag_list, such as a
-> TCP segment reassembled from IP fragments, strparser wraps that skb in
-> a new empty one from alloc_skb_for_msg().  __copy_skb_header() gives
-> the wrapper the header offsets of the first skb, but they are offsets
-> from skb->head, and the wrapper's head does not hold those headers.
+On 12/29/26 10:07 AM, Ruiqiang Hao wrote:
+> roccet_control() can run before roccet_init() has initialized the private
+> area.  On active open the SYN-ACK is processed by tcp_ack() before
+> tcp_finish_connect() runs tcp_init_transfer(), so the control path sees
+> zeroed state and trips the curr_min_rtt == 0 warning:
 > 
-> espintcp then pulls the message into the wrapper and hands it to
-> xfrm4_rcv_encap(), so the "IPv4 header" that xfrm finds there is
-> stream data from the TCP peer.  It is used for the SA lookup, and when
-> its ihl is larger than the room before skb->data, esp_input_done2()
-> wraps the transport header and xfrm4_transport_input() calls memmove()
-> with a length of -65476:
+>     TCP ROCCET: Recorded curr_min_rtt is 0
+
+
+Is there any harm besides the message itself? If not, can we just drop
+the pr_err_once() and fix the comment?
+
 > 
-> [...]
+> Put the pre-init check in tcp_cong_control() before invoking
+> ->cong_control(), rather than adding a ROCCET-local check.  This also
+> protects other ->cong_control users such as BBR from running on zeroed
+> state.
+> 
+> The early return must not leave sk_pacing_rate uninitialized.  ROCCET
+> enables SK_PACING_NEEDED in roccet_init(), but never sets sk_pacing_rate
+> there; core TCP skips its generic pacing update for ->cong_control.
+> Initialize the rate in roccet_init() from the initial cwnd and mss, with
+> a 1 ms RTT fallback when tp->srtt_us is zero.
+> 
+> Other ROCCET callbacks can also run before ->init():
+> - ->pkts_acked records RTT samples that roccet_reset() later replaces;
+> - ->set_state(TCP_CA_Open) and ->ssthresh see the zeroed LAUNCH state;
+> - ->set_state(TCP_CA_Loss) calls roccet_reset();
+> - ->cwnd_event_tx_start has a slow-start-after-idle branch that can
+>   rewrite snd_ssthresh, snd_cwnd and ca->state without checking
+>   epoch_start.
+> 
+> Only ->cong_control drives the per-ACK state machine and updates the
+> pacing rate, so it is the callback that must not run before ->init().
+> 
+> Reproducer:
+> 
+>     setsockopt(fd, IPPROTO_TCP, TCP_CONGESTION, "roccet", 6);
+>     connect(fd, loopback, ...);
+>     transfer data
+> 
 
-Here is the summary with links:
-  - [net,v2] net: fix KASAN out-of-bounds read of alloc_skb_for_msg() headers
-    https://git.kernel.org/netdev/net/c/be197119dba7
+[...]
+> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+> index ac236ec958a8..60e6af3a43f7 100644
+> --- a/net/ipv4/tcp_input.c
+> +++ b/net/ipv4/tcp_input.c
+> @@ -3909,6 +3909,13 @@ static void tcp_cong_control(struct sock *sk, u32 ack, u32 acked_sacked,
+>  	const struct inet_connection_sock *icsk = inet_csk(sk);
+>  
+>  	if (icsk->icsk_ca_ops->cong_control) {
+> +		/*
+> +		 * The private area is zeroed until ->init() runs.  ACKs can
+> +		 * reach this path before that, for example the SYN-ACK before
+> +		 * tcp_finish_connect().
+> +		 */
+> +		if (!icsk->icsk_ca_initialized)
+> +			return;
+>  		icsk->icsk_ca_ops->cong_control(sk, ack, flag, rs);
+>  		return;
+>  	}
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+
+This is a lot of change just to silence a pr_err_once().
+It also changes the behavior for BBR and BPF CCs
 
 
