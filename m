@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798534456;
-	b=rUOARiYY6QlrAbOai+G82l86NmvLRXpch+gmU3eKSKhQJccoiCIFtWV3lB75IK6FlgFz
-	 sP8z9i/eTM4gnumGKV2hs7J76gN0W8is4PpJQNmEpxFSnQQJ0P9gxL1IMzQcVHjKt82ez
-	 nJ8MEpdg3QdGZ2UyPqNcN3ZTsBdMcsnLbvzfNqeKj2OK+08t3AOYBxptlTjVUSdQWHGhd
-	 6eM5DYKVVrhkzm6ADbmMTmspzMAAY4/aSaBBSOxhsVYzRc/JzYKi5fzqrVQMk+dZSwro+
-	 7nlLCO5tHvflEYoO75uqLadBSctiq8WHExqM8oNwW5zKc6uk/mV/OOSmkYU6xxlBVEw==
+	t=1798534463;
+	b=Vpnr+BjGABMnLS95TKVQWYROV8BY/xLBWGodKjUIefAQWVgViT1IIcNGoWnMUcplbH9U
+	 ufWiHGHktUd/AcplEPIqPshdjs9xuXyP5HQ4+doV6lf4dbFSAZqUvylJ2c70oGyj185y8
+	 8655y/cWCoWuoKTHCgVIMLNvLyUkIxkeE6XP0HVpYQ0wkyhRONI/VXV7jxuMUe+iRW4U2
+	 0Xandc+4Z2DN5Xh11wXn0VNPNiqdnib4OWGZWPgWrOxWbjV+yzC1TDkL1ixo8ZW32owAw
+	 GAqzRt3iDC3IGDjW2s0SMmJjT7xB7x2VPY+s7vVnKZ13+to+5UGlnA5TrlFD9sZlhqQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534463;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p3A7iBTA5bYS6e2/ohjDjz6XQen6CbfdFrGapWvUK5A=;
-	b=Fc0qGkChQgMJasyTxh4NUCcTMtYNPP7s/JY3iy8Cg6lW496N+vzN58dAkIGDu4tgITEf
-	 NUDcOUlRChGsu/zzwrgdBlMJ/48EPf+jEzwGnKuJdy1Ews4T41cV4GKEiGkkpH1Vhk8Mb
-	 6UgB/fjX5T6L5UZBFAjT+ii4uVaoD7n4GcXaw6DKKqzkIxDUlETI8f8oLFS0ellRFgY/5
-	 pFongaNLX5wuzxEXYpLGWi7qsRiIkAjogFkViAJKd0iCwvrwoEBbT8dcb+R7FKyPAaZmz
-	 mR3Jx2RcB/GN5MiGJ++wWwBpIFjPViGPIWzcMlKZW2DShJXThKCAqW4xMBiBenr+gaw==
+	bh=2THeJ90pcasB63HxizYl09W1mEjrINsg2SNu9Oc3zBg=;
+	b=Ys4kj8Jj3chnk4mVO6qGNVsXZLxkv72Mk7c1GbavbgFBVZ3IhTERWXO7zEQzJcr8ufD0
+	 u5zXNkB80Ko0+gnLcE7Y9k49xAgdSDY4f2444pTayt8xbH6ThxignHJCmwvPz7E52EhBe
+	 jm4Rdfmku1WuAH4/Tpej1D7UsUprlqyMDx3v36oNqr47riWnSsro5dNGTrhLNPHgDOnV5
+	 Jf7RKiplXVilouYFoM+Us3qseheqUVcn7q1UCY6vtn2owycT04MjFnjRxEdPSbLiAJXk1
+	 Feqq+M1x+9xW9C8dyhzNO9/baskxHhS/4G5bFk3rW1vMQq8ZT1P+kAwM7xB2U/a69Dw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKyKiuoo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lo8PpO+C;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96EFF606A699
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 08:54:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171F9606A696;
+	Tue, 29 Dec 2026 08:54:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKyKiuoo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lo8PpO+C
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798534456;
-	b=WnRproLeHy4i9cpP6Adq5ryT77qmX+xitbMN7sFi8Jsw4IQs30YdIivcbsIu0ZrMgdD5
-	 F4N626uj/WVYVbfYhiGj8Js29fr+j4yacGpGSbMxAoMWlKCwuaBmWRlP5zb70wPNv/hW5
-	 u1hbGeeqhqVCZZBXuS8t6WX3QNZ0+1Pm3JCgifaVsvcY4wGOgarbA7s3+l0zvhBIuiVv4
-	 ejnP9CiqCetZ6DLid4PG2WYmfe0gn/lJft32FyLUd4m4SJ6VHSQXjrxeX/FR69y89BQnQ
-	 CLeps4xC31fTQlbFbao137H2h6WK/lxdV4Uu54LDQrQgH5CtUIGgIQwsshQV3aR5/1w==
+	t=1798534462;
+	b=tLvcKI3RLbfsee/d7p4X6q2y0b+pPkSdY2G9NsYkdNoirYaj3/9wkUVbl2Ti+72zYeXp
+	 zgO+b60mCo5fmANyaKYz+kbg1gT0rDE8ko0woNbhCwQ8CZ+DuSJq+wrFO9YgRgTDru4TG
+	 lpAmWT5QFbxdAMKhhorp+uSAnMl/GY0DhMkExQTvfybOzUalPcJfKWiFItphFVZmlpGK3
+	 RY8Qhgc/8gg+41YgGcuRjpKO4s6DXESkVroA3FbMB9prnr/g2zNPmNCWAdBCNYrwD0gl2
+	 3qwZLKtlWKf286Y8hBg+vD8LJnwUDsGoI5pWFnEk3kFccY0MY+1Irt6mlu3oEMvOMTA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798534456;
+	c=relaxed/relaxed; t=1798534462;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p3A7iBTA5bYS6e2/ohjDjz6XQen6CbfdFrGapWvUK5A=;
-	b=q4chXQDrf+qa1Kz2OHdfTlV0C34mbDxE+DfxhzbP6CXXhIEutzfGJFEDl8gAJOH+pu06
-	 KLwWdTIf7e/3jjgo8ZnA/Yj5khJTOrCxtkMwmFsRZsrvjRKHNYRtw1thNYv4xGInZmW4P
-	 GabxsqyWXscAs34yPSIE0Twijp8e9ANBmK7lw2K+8Vc/F9h2uOf4x7GKuSeXameVJTc1d
-	 UkM1mdyvZ4/RTlxlW8BJMwFkqcPZ3+KFOHSsrUsEeUmI2QiFSBtf8+PAVVN0KebadhnGE
-	 FaAkCFivr/nmWiolCFoNv6uq0Ew8H/j3uvPTN7WZ03ngRemjz2Sb1GGvBi+UXc+gggw==
+	bh=2THeJ90pcasB63HxizYl09W1mEjrINsg2SNu9Oc3zBg=;
+	b=Jst0yBuu16XFJ9kgfMOilV0/susfDIHVBs5XAgH8YEysjJnXJYnw6pXK4Jc6imy1eAef
+	 gzQBVgfohxaS4jptZvhi1CjQVHEalYls+Ch3fAqs/apgSfi5/I8kc/IzUwkRKupLZjH+h
+	 Wrlsgx0aW1uPt7PIGUvHHsuaOZ+VP+p812i9AiuO32cX3etqJqKaWfOIjCCJ8TTm37UwK
+	 2fztPLW5iMuB17T76iNFtKBCtFzpsmrQ+1TjcnzXgJmlYWgQ6S1fDTXfjfu7ZjeyeWJ7s
+	 qw7M1jTbUMMXf3pOhz2CNL279d/DRTNcMVz31nzbmhxsoPsuwzIDKaFzvP3zmJKv8gg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CF9661F000DB;
-	Tue, 29 Dec 2026 08:54:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 667BF1F008B0;
+	Tue, 29 Dec 2026 08:54:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534456;
-	bh=p3A7iBTA5bYS6e2/ohjDjz6XQen6CbfdFrGapWvUK5A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KKyKiuoocRs3WtDPF5a65to4zv/MnYZKwzfF/C0pLuwHSWBp1pzW59FR2LyDA8wfY
-	 dNYHFuhRjKH9QZkN07xE2nm1dsYt+wehwowxQNg8SeAxEm68AQllesx43ILJY5lyM6
-	 9VDmdtA0iTtEXluGtj0x0CwSsJ4CMy3Q2iZbwAJWZXOs1aMJIOyGGNePPkNe/Nn3b6
-	 15ceTwcDr8Ft6sGeOYyz0xIFsj/SzXxoOjLHC5CNLStl8s26lQT0lNU1qQlT6WYe4m
-	 nxMF4Tqdeg036Nrk3fiu24VFL4gjHqePPChQOGK5AxPvrADRMlrLVUk+0QSLa1Acym
-	 8+09RbQmau2Bw==
+	s=k20260515; t=1798534462;
+	bh=2THeJ90pcasB63HxizYl09W1mEjrINsg2SNu9Oc3zBg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lo8PpO+CNYthR1Z8b94sRoFe1JkeY505evK9lauXjZM1ate9B53xxLg2UVyRjFe3e
+	 kFzap/BJ0qh6SOzgEWJriwxMEIL97/z7Pql/PJJlv7OCReQsIVza/tCHfX9nG7YWnn
+	 wxIOKXWlyv/1GmC8bWD5bv6ve3Ja3GqYHMyTOJ35JtLJ/yYAaBLzxjiHcdaODt9pKp
+	 BYKqp952H+b9K6CtRpzZ78G9KWBMTspKDVbr9VzWn++ksYQ/Za3GyUTVrysQnF/7VV
+	 7T6LOoVS37GzfsE/PyItZW00FUJfFLpRh9e8z1ItahdnJkHJij42TySBgtrk+mKXqA
+	 V7Qzk/WLXAIKQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 58121585D7;
-	Tue, 29 Dec 2026 08:54:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EB24B585AC;
+	Tue, 29 Dec 2026 08:54:21 +0000 (UTC)
 From: Maksim Kukuruza via B4 Relay <devnull+cyeteam.proton.me@kernel.org>
-Date: Tue, 29 Dec 2026 12:54:15 +0400
-Subject: [PATCH net v2 2/2] net: wwan: t7xx: Set the MAC header of RX
- packets
+Date: Tue, 29 Dec 2026 12:54:22 +0400
+Subject: [PATCH net] net: usb: r8152: Avoid adding an empty RX fragment
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,27 +83,22 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-t7xx-fm350-s1-v2-2-ec45ade0692a@proton.me>
-References: <20261229-b4-t7xx-fm350-s1-v2-0-ec45ade0692a@proton.me>
-In-Reply-To: <20261229-b4-t7xx-fm350-s1-v2-0-ec45ade0692a@proton.me>
-To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>, 
- Liu Haijun <haijun.liu@mediatek.com>, 
- Ricardo Martinez <ricardo.martinez@linux.intel.com>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
+Message-Id: <20261229-r8152-empty-rx-frag-v1-1-0a07934d8b4a@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQqDMBAFf0Xe2YVkwWL7K+LB2tVuoVE2sSjiv
+ zetxxmY2RHFVCJuxQ6Tj0adQgZfFuifXRiF9JEZ7Pjima9kta+Y5D2njWylwbqRnHMeuZhNBl3
+ /twZBEtpTxuX+kj79PjiOL3oSGRZ0AAAA
+X-Change-ID: 20261229-r8152-empty-rx-frag-0001
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, Willem de Bruijn <willemb@google.com>, 
- Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>, 
- Maksim Kukuruza <cyeteam@proton.me>
+Cc: Hayes Wang <hayeswang@realtek.com>, linux-usb@vger.kernel.org, 
+ netdev@vger.kernel.org, Maksim Kukuruza <cyeteam@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798534453; l=1994;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798534461; l=2187;
  i=cyeteam@proton.me; s=proton; h=from:subject:message-id;
- bh=HWosOQu0WQVFohIM3/13Z0dcn702wQYybQdvNYu3xLM=;
- b=W3O2/aAjqHiPOaiyCDsO9gxFWMYxk15y9CA3MkBCYyGnt9GvlLSNdf3tgPr4pSKdetE0yu7vl
- bsz6sT9jxfvB4CAMMQCMscXgORJiY2TKqpm2zXwAB7cBGIbLZ76aac1
+ bh=6Xh1DNoZFeO0TW9JS2+L82vd/DwiwrJDcpiBrUYzcrs=;
+ b=gRvMIhMyTYvO6Sc3BWHlDt0Nb3LG3B/XFETIYeeflG63h+smvJA+F5LKzDwaOxZ3NgWyRH3fA
+ OkIX2dOZYDBCI65Z0YjHdC5yMrjS+2dWo9jnfjaXrGquFqTqsuKdulB
 X-Developer-Key: i=cyeteam@proton.me; a=ed25519;
  pk=uUJG+WREb5BxI+5gcvuWh+gdI+boUQNjJ4NhBkL1ptI=
 X-Endpoint-Received: by B4 Relay for cyeteam@proton.me/proton with
@@ -115,54 +109,63 @@ Content-Transfer-Encoding: 7bit
 
 From: Maksim Kukuruza <cyeteam@proton.me>
 
-t7xx_ccmni_recv_skb() hands raw IP packets to napi_gro_receive() with the
-MAC header unset. On Debian 6.12.118, redirecting ingress traffic from
-wwan0 to an IFB produced a bogus MAC length of 129 and panicked on the
-first packet:
+When an aggregate runs past the NAPI budget, rx_bottom() copies
+tp->rx_copybreak bytes into a fresh skb so the driver can queue it in
+tp->rx_queue. If a spare aggregate is available and the frame is exactly
+tp->rx_copybreak bytes long after stripping FCS, that copy consumes the
+whole frame and leaves len at zero.
 
-  skbuff: skb_under_panic: ... len:213 put:129 ... dev:wwan0
-  skb_push.cold
-  tcf_mirred_to_dev
-  tcf_mirred_act
-  __netif_receive_skb_core
-  t7xx_dpmaif_napi_rx_poll
+Commit 788d30daa8f9 ("r8152: use napi_gro_frags") removed the remaining
+length check before skb_add_rx_frag() and get_page(). As a result,
+rx_bottom() attaches a zero-length fragment and holds an extra page
+reference on agg->page until the skb is freed.
 
-Since commit 1e4033b53db4 ("net: skb_reset_mac_len() must check if
-mac_header was set"), the core sets mac_len to zero here and warns when
-CONFIG_DEBUG_NET is on. Reset the MAC header to the start of the IP packet
-so it lines up with the network header.
+Only attach the fragment and take the page reference when len is non-zero.
+Leave the strict tp->rx_copybreak > len check alone, since a frame of
+rx_copybreak bytes still belongs on the napi_gro_frags() path when NAPI
+budget is left.
 
-I hit this crash on an ASUS VivoBook S14 M433IA with a Fibocom FM350-GL.
-Claude traced it from the saved crash log and wrote the fix, and the same
-change then ran with ingress redirection inside a larger out-of-tree driver
-on Debian 6.12.118 and 6.12.121 without panicking again.
+I checked the extracted branch in a host C test built with GCC and Clang
+for 255, 256, and 257 byte frames across budget and spare-buffer states,
+including allocation failure, and build-tested r8152 with GCC and Clang at
+W=1. This was not tested on USB hardware.
 
-Codex revised this message and tested the receive callback in QEMU with a
-local KUnit hook at the GRO call (on 38541e187605). The MAC offset was
-unset before the fix and matched the start of data afterward for both IPv4
-and IPv6, and the net_core KUnit tests passed. I also build-tested this
-rebased patch with GCC and Clang at W=1.
+OpenAI Codex assisted with the patch, host test, and commit message.
 
-Fixes: 05d19bf500f8 ("net: wwan: t7xx: Add WWAN network interface")
+Fixes: 788d30daa8f9 ("r8152: use napi_gro_frags")
 Signed-off-by: Maksim Kukuruza <cyeteam@proton.me>
 ---
- drivers/net/wwan/t7xx/t7xx_netdev.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/usb/r8152.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wwan/t7xx/t7xx_netdev.c b/drivers/net/wwan/t7xx/t7xx_netdev.c
-index ddafc1111..37504c71c 100644
---- a/drivers/net/wwan/t7xx/t7xx_netdev.c
-+++ b/drivers/net/wwan/t7xx/t7xx_netdev.c
-@@ -438,6 +438,7 @@ static void t7xx_ccmni_recv_skb(struct t7xx_ccmni_ctrl *ccmni_ctlb, struct sk_bu
- 	else
- 		skb->protocol = htons(ETH_P_IP);
+diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+index 0cbcee527..6bf3b3bb4 100644
+--- a/drivers/net/usb/r8152.c
++++ b/drivers/net/usb/r8152.c
+@@ -3080,10 +3080,12 @@ static int rx_bottom(struct r8152 *tp, int budget)
+ 								       netdev);
+ 				}
  
-+	skb_reset_mac_header(skb);
- 	skb_len = skb->len;
- 	napi_gro_receive(napi, skb);
- 	net_dev->stats.rx_packets++;
+-				skb_add_rx_frag(skb, 0, agg->page,
+-						agg_offset(agg, rx_data),
+-						len, SKB_DATA_ALIGN(len));
+-				get_page(agg->page);
++				if (len) {
++					skb_add_rx_frag(skb, 0, agg->page,
++							agg_offset(agg, rx_data),
++							len, SKB_DATA_ALIGN(len));
++					get_page(agg->page);
++				}
+ 			} else {
+ 				memcpy(skb->data, rx_data, len);
+ 				skb_put(skb, len);
 
--- 
-2.98.0
+---
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+change-id: 20261229-r8152-empty-rx-frag-0001
+
+Best regards,
+--  
+Maksim Kukuruza <cyeteam@proton.me>
 
 
