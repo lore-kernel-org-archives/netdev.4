@@ -1,60 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798521727;
-	b=stSpoPS/7cDcu7duPeXL8cp832WUA+i0r3YCODk5Bj+wJSav68T9JUkbsbHkoM1xvnTZ
-	 XY+NlDRSWOD040I+yydVnqXcPZcM6n35oCSwumHd6PVhpHsyoB/MMVOa8VA51Gso0+J06
-	 4BWdo/vkuzYsIE0+0blyVhn+cSWDYZJwqUx0DIT6gCx2XdzaT6s2EZDv8HKs/EPsLycL7
-	 trvakF6lGveEyEVxCz/edG1orA52w9a/KEwhU5ZOGnvxaxKrm20JjdGFsY75aDkNRTh3F
-	 I+odvgKItgCRNyg5m3dwAe7ZLIs2xw3w2GNg5fPW4oYI6U8DgoxOvJ53O4vJe7LvFng==
+	t=1798523738;
+	b=GB/ka+cePNq0TI1aO6Gj4+kE9YBt7Oyu1Ee2Zy310uAL0KD4x/HqOm9/a/1nkhkNFeXd
+	 aabt4ZJmWUR4dC8TdETjJMJ0U/A0nL+Jdr1X3A/Jyz8F7hdJh6tpgf8GFNcMZ3i9ZYYa1
+	 lcmXrInkv/7ITL2q360KKmFwkjgzJlz48oZWvx0m4OOHumvyAb9/MKniM5baSEb/75qjk
+	 Us0siztmS0eDGjQj4DecpxZ284gmFo/bntZ+qLf8ICUBYvPOC5pFro3MKQcAQmt8wzwkb
+	 lxbQulQ87BNM2nBKgh8/oQRT3v6043xS/UtrjCtxnedGwjTV66tVbjlkiy+kRoOv4qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798521727;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HZxYnmxnh7q/3akoCih9u+7fH6qA4EIfZBNm2TpwGD4=;
-	b=UjO5MWKcY7gKvypo8V43gdEaUkOiMXSXc7HjNmon65WOl7v+8GpUt05Dl1n8c2m8aacm
-	 99Iy0QqZ5taXJNrt4I2kbfz/nYPmuhPCKNmpIOLZZPZCHrmYpDy6OFGNUvvchgnnt5nRM
-	 SlFiE3MQONHzv/JRVMiiWgDIQE/nRYvpkl49jK7wSFer4iEWNlQ796DU1jLY2sGrk7W+5
-	 cctEJhSA+s5CyX3x6P0iMaSDXdyUGVD7xjAKvO6Sre7D50kSAloULYLV7rKklmpGlA+Uz
-	 86lQ52KLJOqSg5Qf4xjl4pDRC7ix1+3Hv2LxeD/e8M58YBGULfjlW8cjd1CVsWfMWKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798523738;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=HBrdj3KbR2EUjJuxYWGqN6FgazAq/er+SMD8d2MGpoc=;
+	b=FUNgZpaSk5SsJnIutaZa+jssL0WRMsXNLGNnKqjgZcknGJEeVWpr/I5Bx40Vx8LxRsja
+	 UIfVzDmAEZ4K5/rVLjm7lVlgs+bbHYrfWrNxMrMZ7HJWSr6T0rM+pEdBxbJM141n4U+Ll
+	 kiN/8rW3ucsGcS9l68NwbrnjmFHF8L4oiMs28dnhWExh3+AbFZemIhHPdauWTMoW/ABMI
+	 il2d+870IdRhhWeTRZ7PNF5kqXxtgiM+QgtRaLyZZMUzqTxH80feLefInrWesVXoLss6p
+	 ROZ+8JYuCKfP+wx4i3FbQxH+SUAcxy3fbEouE01wC2VDkrXPxb8CBy6LBwLy7G+ADvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OM5u7AHw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=bJARFnyF;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578D7606A31F;
-	Tue, 29 Dec 2026 05:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F67606A31F;
+	Tue, 29 Dec 2026 05:55:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11F67606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OM5u7AHw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6621F000D9;
-	Tue, 29 Dec 2026 05:22:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798521726;
-	bh=HZxYnmxnh7q/3akoCih9u+7fH6qA4EIfZBNm2TpwGD4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OM5u7AHwUAnBKXdPVcxJm3c0S6CIl3uPZo/rNDrRKaOuUiU7lyF/YV14Zhr8Ih+n4
-	 JVT2N3Wn8/KlUSfwPUPOMyV+U3ZdOazKkLVOfZ4J7SV7KWrzWbM1/Wm/csXbByC07m
-	 +gBMWOQSUYhn1Yh/xBnz8D8r2fMs7KE/wG4BDesZQB8IgFC64YtLrTvjCA2da4Bd8M
-	 +M3IvW2XFvDtmC0NdVtQ1Y/sXnUq4zMPRKA6sihw5CZ/dSfR7q5d7HDTmdKU9VhMGs
-	 ouGiwvNiSlcOXfWk2OrRPxZhEHnWDxEV0MRqoR+15RoRDuKbbT2TpIoyqknXID4NWf
-	 ISsUUp+joSfXA==
-Subject: Re: [PATCH net v2] atm: add sock_orphan() and protect sock lifetime
- in pop callback
-From: netdev-bot+sashiko@kernel.org
-To: sid753855@gmail.com
-Cc: 3chas3@gmail.com, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Date: Tue, 29 Dec 2026 05:22:05 +0000
-Message-ID: <179852172587.2435140.7615990554760551165@kernel.org>
-In-Reply-To: <20261225051100.564-1-sid753855@gmail.com>
-References: <20261225051100.564-1-sid753855@gmail.com>
-X-sashiko-severity: High
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=bJARFnyF
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BT5tXrjD3033165, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1798523734; bh=HBrdj3KbR2EUjJuxYWGqN6FgazAq/er+SMD8d2MGpoc=;
+	h=From:To:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=bJARFnyFFwbAtIsUJ2LUHDgjcSSpyEnhRnNztUHDW9mia32lE1rPOZbp/m+nU/AXs
+	 3GijmQC65F+9ssD5QHhqvvNMocRuVZQJPUQaHQwdES4XEUu9DRToFSbOu62cXeYV7b
+	 oRfm9SE5GmmPz0ly/vBq7umq13uUVWQi9sd3XRKnLXMqemUmRnvjdFlranb0qON5QM
+	 6VAs61Xojj0jb4gwYNqk+jB434VA+GVtPPkd7NEiMlsOxTgZJO8vuf5AltmYtYqSIQ
+	 gEmuS3KIHA30etcgFAQy4JfthZqllgcj2VkS32R/vWyd1Qbfh0bigdLFrbnJvkpBed
+	 PfQkxptPfpd1w==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BT5tXrjD3033165
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 29 Dec 2026 13:55:33 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 29 Dec 2026 13:55:34 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 29 Dec 2026 13:55:34 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Tue, 29 Dec 2026 13:55:34 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: =?utf-8?B?0JzQsNGA0Log0J/QtdGC0YPRhdC+0LI=?= <midimaxicraft@gmail.com>,
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [BUG] wifi: rtw88: RTL8822CE initialization holds RTNL mutex for
+ over one second
+Thread-Topic: [BUG] wifi: rtw88: RTL8822CE initialization holds RTNL mutex for
+ over one second
+Thread-Index: AQHdk6N3XJztC9L+ckiVsWNTJJThzLdzihzw
+Date: Tue, 29 Dec 2026 05:55:33 +0000
+Message-ID: <840381d3d8484a3f81e08d95f59757ff@realtek.com>
+References: <CAKRcyWBDs_CZpUUGNzCEuLv4GKQ+k-Bv0CLLuQYK-jMLb=0d4A@mail.gmail.com>
+In-Reply-To: <CAKRcyWBDs_CZpUUGNzCEuLv4GKQ+k-Bv0CLLuQYK-jMLb=0d4A@mail.gmail.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,224 +88,18 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 2 (1) · Medium: 0 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-Unanswered issues:
-- [High] atm_pop_raw() in net/atm/raw.c now calls sock_hold(sk) without
-  owning a sk_refcnt reference.
-- [High] When a TX skb outlives vcc_release(), the struct sock/atm_vcc is
-  never freed, and this patch leaves that lifetime bug in place.
-- [Low] The commit message does not say how a pop callback can run during
-  or after vcc_release().
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but br2684 has its
-  own late TX completion bug that the new protection in atm_pop_raw()…
-
---
-
-atm: add sock_orphan() and protect sock lifetime in pop callback
-
-This commit calls sock_orphan() from vcc_destroy_socket() so that sk->sk_wq is
-cleared before the socket inode is freed. It also adds a sock_hold() and
-sock_put() pair around the body of atm_pop_raw(), with the intent of keeping
-the sock alive across the sk_write_space() callback.
-
-> vcc_destroy_socket() does not call sock_orphan(), so sk->sk_wq
-> remains set after the socket inode is freed.  atm_pop_raw() then
-> dereferences the stale pointer through sk->sk_write_space().
->
-> Also, atm_pop_raw() drops sk_wmem_alloc before calling the
-> callback, allowing a concurrent sock_put() to free the sock.
->
-> Add sock_orphan() in vcc_destroy_socket() and sock_hold/sock_put
-> in atm_pop_raw(), matching sock_wfree() pattern.
->
-> Tested on v7.4.0+ with KASAN.
-
-[Severity: Low]
-This isn't a bug in the code, but could the commit message say how
-atm_pop_raw() ends up running during or after vcc_release()?
-
-vcc_destroy_socket() in net/atm/common.c calls vcc->dev->ops->close(vcc)
-before the socket is orphaned and released, so the problem depends on a driver
-leaving a TX skb outstanding once its close handler returns.
-
-usbatm_cancel_send() in drivers/usb/atm/usbatm.c pops every queued skb and the
-current skb for the VCC, so that path looks drained.
-
-pclose() in drivers/atm/solos-pci.c appears to leave an skb in flight only
-when alloc_skb() fails:
-
-	skb = alloc_skb(sizeof(*header), GFP_KERNEL);
-	if (!skb) {
-		dev_warn(&card->dev->dev, "Failed to allocate sk_buff in pclose()\n");
-		return;
-	}
-
-or when this wait expires:
-
-	if (!wait_event_timeout(card->param_wq, !skb_shared(skb), 5 * HZ))
-
-Is one of these the intended trigger?
-
-The message also mentions testing with KASAN. Could it include the KASAN
-report or a reproducer, and say whether a completion after close was
-exercised?
-
-[ ... ]
-
-> diff --git a/net/atm/raw.c b/net/atm/raw.c
-> index 87d136c7554b4..fd6cfb0bd42f6 100644
-> --- a/net/atm/raw.c
-> +++ b/net/atm/raw.c
-> @@ -36,9 +36,11 @@ static void atm_pop_raw(struct atm_vcc *vcc, struct sk_buff *skb)
->  
->  	pr_debug("(%d) %d -= %d\n",
->  		 vcc->vci, sk_wmem_alloc_get(sk), ATM_SKB(skb)->acct_truesize);
-> +	sock_hold(sk);
-
-[Severity: High]
-Is there anything that guarantees sk_refcnt is still nonzero when
-atm_pop_raw() in net/atm/raw.c calls sock_hold() here?
-
-An in-flight ATM TX skb only pins the sock through sk_wmem_alloc. From
-atm_account_tx() in include/linux/atmdev.h:
-
-	refcount_add(skb->truesize, &sk_atm(vcc)->sk_wmem_alloc);
-
-It does not take a reference on sk_refcnt. If solos-pci pclose() returns with
-an skb still in card->tx_skb[port], vcc_release() can do the final sock_put()
-before the completion arrives through:
-
-fpga_tx()
-  solos_pop()
-    atm_pop_raw()
-      sock_hold()
-
-In that case sk_refcnt is already 0. Wouldn't sock_hold() then report
-"addition on 0; use-after-free" and saturate the counter, or hit BUG() with
-CONFIG_BUG_ON_DATA_CORRUPTION?
-
-Can the use-after-free described in the commit message also still happen? If
-the completion lands between the two decrements in the release path:
-
-CPU1                                  CPU0
-vcc_release()
-  sock_put()
-    sk_refcnt 1 -> 0
-                                      atm_pop_raw()
-                                        sock_hold()
-                                          increment from 0, saturates
-                                        atm_return_tx()
-                                          sk_wmem_alloc drops to 1
-    sk_free()
-      sk_wmem_alloc 1 -> 0
-      __sk_free()
-                                        sk->sk_write_space(sk)
-                                          sk already freed
-                                        sock_put(sk)
-
-The commit message says this matches the sock_wfree() pattern, but
-sock_wfree() in net/core/sock.c does not use sock_hold(). It keeps one unit of
-sk_wmem_alloc across the callback:
-
-		WARN_ON(refcount_sub_and_test(len - 1, &sk->sk_wmem_alloc));
-		sk_write_space(sk);
-		len = 1;
-	}
-	...
-	if (refcount_sub_and_test(len, &sk->sk_wmem_alloc))
-		__sk_free(sk);
-
-Could atm_pop_raw() do the same instead of using sock_hold() and sock_put()?
-That would mean returning acct_truesize - 1, calling sk_write_space(), and
-then dropping the last unit in a way that completes the deferred free, for
-example with sk_free().
-
->  	atm_return_tx(vcc, skb);
->  	dev_kfree_skb_any(skb);
->  	sk->sk_write_space(sk);
-> +	sock_put(sk);
-
-[Severity: High]
-When a TX skb outlives vcc_release(), does anything ever free the struct
-atm_vcc and its embedded sock?
-
-After the final sock_put() in vcc_release(), sk_free() only drops the
-sk_wmem_alloc bias and leaves the rest to the TX completion side:
-
-	/*
-	 * We subtract one from sk_wmem_alloc and can know if
-	 * some packets are still in some tx queue.
-	 * If not null, sock_wfree() will call __sk_free(sk) later
-	 */
-	if (refcount_dec_and_test(&sk->sk_wmem_alloc))
-		__sk_free(sk);
-
-For ATM the completion side is atm_pop_raw()->atm_return_tx(), which only
-passes the "reached zero" result to a warning:
-
-	WARN_ON_ONCE(refcount_sub_and_test(ATM_SKB(skb)->acct_truesize,
-					   &sk_atm(vcc)->sk_wmem_alloc));
-
-The sock_put() added here doesn't seem able to finish the free either. With
-sk_refcnt already at 0, sock_hold() has saturated it, so
-refcount_dec_and_test() returns false.
-
-The missing free predates this patch, but the commit message says
-atm_pop_raw() now matches the sock_wfree() pattern, and the final __sk_free()
-is part of that pattern. Holding back one sk_wmem_alloc unit and freeing when
-it reaches zero, as suggested above, would cover this case too.
-
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can a late TX completion also
-oops in br2684_pop() before it ever reaches atm_pop_raw()?
-
-br2684_regvcc() in net/atm/br2684.c sets atmvcc->pop to br2684_pop, and
-br2684_close_vcc() never restores it:
-
-	brvcc->atmvcc->user_back = NULL;	/* what about vcc->recvq ??? */
-	brvcc->atmvcc->release_cb = brvcc->old_release_cb;
-	brvcc->old_push(brvcc->atmvcc, NULL);	/* pass on the bad news */
-	module_put(brvcc->old_owner);
-	kfree(brvcc);
-
-If solos-pci pclose() fails its allocation or times out with a br2684 skb
-still in card->tx_skb[port], fpga_tx() later calls solos_pop() and enters
-br2684_pop():
-
-	struct br2684_vcc *brvcc = BR2684_VCC(vcc);
-	...
-	brvcc->old_pop(vcc, skb);
-
-	/* If the queue space just went up from zero, wake */
-	if (atomic_inc_return(&brvcc->qspace) == 1)
-		netif_wake_queue(brvcc->device);
-
-With user_back cleared, brvcc is NULL and the brvcc->old_pop load faults.
-
-If br2684_pop() instead loaded brvcc just before br2684_close_vcc() freed it,
-wouldn't the old_pop, qspace and device accesses touch freed memory?
-
-pppoatm_unassign_vcc() in net/atm/pppoatm.c does restore the callback:
-
-	atmvcc->pop = pvcc->old_pop;
-
-Doing the same in br2684_close_vcc() would address the NULL dereference. The
-race with a concurrent completion would also need synchronization or a
-deferred free of brvcc.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225051100.564-1-sid753855%40gmail.com
+0JzQsNGA0Log0J/QtdGC0YPRhdC+0LIgPG1pZGltYXhpY3JhZnRAZ21haWwuY29tPiB3cm90ZToN
+Cj4gTXVsdGlwbGUgYmxvY2tpbmcgZXZlbnRzIHdlcmUgb2JzZXJ2ZWQgZHVyaW5nIFBIWSBjb25m
+aWd1cmF0aW9uLg0KPiANCj4gUmVwcmVzZW50YXRpdmUgc3RhY2s6DQo+IA0KPiAgICAgX19zY2hl
+ZHVsZQ0KPiAgICAgc2NoZWR1bGUNCj4gICAgIHNjaGVkdWxlX3RpbWVvdXQNCj4gICAgIG1zbGVl
+cA0KPiAgICAgcnR3X3BhcnNlX3RibF9waHlfY29uZA0KPiAgICAgcnR3X3BoeV9sb2FkX3RhYmxl
+cw0KPiAgICAgcnR3ODgyMmNfcGh5X3NldF9wYXJhbQ0KPiAgICAgcnR3X3Bvd2VyX29uDQo+ICAg
+ICBydHdfY29yZV9zdGFydA0KPiAgICAgcnR3X29wc19zdGFydA0KPiAgICAgZHJ2X3N0YXJ0DQo+
+ICAgICBpZWVlODAyMTFfZG9fb3Blbg0KPiAgICAgaWVlZTgwMjExX29wZW4NCj4gICAgIF9fZGV2
+X29wZW4NCj4gICAgIF9fZGV2X2NoYW5nZV9mbGFncw0KPiAgICAgbmV0aWZfY2hhbmdlX2ZsYWdz
+DQo+ICAgICBkb19zZXRsaW5rDQo+ICAgICBydG5sX3NldGxpbmsNCg0KSSBzZW50IGEgcGF0Y2gg
+WzFdIHRvIHNlbGVjdCBjb3JyZWN0IHBhdGhzIGZvciB0aGUgREFDIGNhbGlicmF0aW9uLCB3aGlj
+aA0KcmVkdWNlcyB0aW1lIHRvIGRvIGNhbGlicmF0aW9uLiBQbGVhc2UgdGVzdCBpZiBpdCBjYW4g
+aW1wcm92ZSBpbiB5b3VyIHNpZGUuDQoNClsxXSBodHRwczovL2xvcmUua2VybmVsLm9yZy9saW51
+eC13aXJlbGVzcy8yMDI2MTIyOTA1NTAzMy4zODM0OS0xLXBrc2hpaEByZWFsdGVrLmNvbS9ULyN1
+DQoNCg0KDQo=
