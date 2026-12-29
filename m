@@ -1,74 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562470;
-	b=xxfQjTmI9ml8gm+7SmeJrtYwdo51LJvsTZoNr9ui+4xgzSvKDR20B21ds92KIlB4S981
-	 HjSs+2MMibZ7bXOnjdg/RhXGtdhOiPn/YPhmj5qeLZSSNFiCd9N2tjgVgfaIuzGdaKE5c
-	 UUExi5Tc/b3txsf7SuOrNfSFdW4uovYN9dCM+pOoyY9sVIJAtJxZYHtF+xdwjIXe6wf+p
-	 pe9P4Lx/wDyUBvJEc6Afu880rdke0vQ2nwcre4RyIrNhm7IbEaS5cfsua31Zfeotrc3Ks
-	 fJNJYro/LcLkzW+nG4Bd5fgGapq1IydWOZDAhlZ2NOxoYBZktYxLRhP8/+anNbBcZew==
+	t=1798562760;
+	b=t18+XV8V5lRpJsv09Nt1BIU1nMxWScbdIsEfXtVZzkluGG4Izn0MitNyiJ1VK3lsTYZY
+	 vXpuWsu23PhJH8+FkeWf3Kv4EXoQrnmxbITmztUsa+UXG1IDacvizmcj9H5JJidVMld5L
+	 gDtqkYxdXCaPSsYmZr8LoQaqt7NmF1ioZdeDhP3gBLbBaD6mgjNlGF07tgsg16llAPkic
+	 NksYywqQ4w8JqI4Sx+o5BNBXSqhUGUJ0I0pnglRAXPH9g5NFME4CgYKL3yq/XL+gUwZ7h
+	 E1XCXm7sJQh/q1OeDmU24WAtXFN5yjrFxaufb6h1KhRJ7HoFL2t6ouInYu4Ibbsv6uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562470;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=muFwC7GdsiueW0EpCrI/aTVypELhw1H6Wi5/GTgVwu4=;
-	b=eoh3z0AXG4BnFYrisIOSpEljA//DZyQ81F8EUI74zEdBKrf4ikRm7G6hvkAxa/I3Gq6y
-	 hfaQJchgWeuGGtQYHLdsE8RzT+63k75TFnHQmsHdIf3F+9jdCPKdLDHKG2c2U2E5p12i+
-	 1E6W+AvRdqAILw2X3Pz2vhRFbQse0wrYvck1yW+lBkRzIiQW2QeNOBU07QHP04N9JgXBN
-	 Bq6r1M0aBPPJ9Tx7w2Lf/p5zhZ3EhOBnu1NV3k8FvyzHR6Bg6H1Q0/mO1Ki7wuTH0uS4g
-	 bBf9OAjr1pAn5bU0MHaYvDjBSYQtsuy0raifn5YRA9/xMmNpotc3obY1jqpKYx0CbnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562760;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=CbliwWEgs6xGVI+MqxQMmYYD5Tt3MAQ1AyNzNBA94qc=;
+	b=ef3jDbB+AqR3WgijnsDk9rFQwqSfFq4Pguw/kw9SprZcG5z4OhDbZEVamjJLZqV5P8/+
+	 f323X3z3gLT1d51jy0GKVcuZQ6dX7WiAKdbvU2iXT7I4+GW8y5XbL+gaHaQQJb13Hr7zQ
+	 cmi4IRhdaLGf9Cm5epdA/TH2JntzQAPyXO1V+GA8QUxTfCtNhBrX73l4V7GmzVllejZEE
+	 /vAZbK4efTn8KfVRokj6ToPhtwfwzL1UqSiReAzWJFxobMQCNuvz0JUUD1fypVo6x6NiS
+	 MK7t2jNqx+2jZIBMsS1bk2/HtD+iTbwYjqA4B6GTabwKMhpE7WnFX4d4KdyRJpWMwag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mxe05R17;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=HNbnFy4w;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 405BD606A689
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 16:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 405BD606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF4F606A31F;
+	Tue, 29 Dec 2026 16:45:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF4F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mxe05R17
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95370f75f10so1251824185a.3
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 08:41:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798562469; x=1799167269; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=muFwC7GdsiueW0EpCrI/aTVypELhw1H6Wi5/GTgVwu4=;
-        b=mxe05R17qBOXNhA0pxdxSOi9qbps8n1rAJ/mf75SL1QOE1eUHtAbmagip9iS7sEFbo
-         TQBIJHY0hl5nMc9Moz4nMaVV5EkHw3wGeD5fSnINu4QKGRttRl0f/PwjnuzwpMvOG/ay
-         s0TsrI7PX0sJBz2S1R5wsWTJvvw9GcWNnd+umXydiKngvp6+BCsfPFa8sRi1jrh6dhm0
-         T+2Hi5yjWE3Cih/6gn7fXE5a6EWCABOWqp80TwdSAfAU47qlXiQ9v4vs5/YOh9fottZ/
-         cT6qlbi1liF8ErYfAyHiTPQuwl4wYq7xnKK0iRQIA6/vE2kd/MI+46Dy0pdCGAzUhJnh
-         HC1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798562469; x=1799167269;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=muFwC7GdsiueW0EpCrI/aTVypELhw1H6Wi5/GTgVwu4=;
-        b=MRRCvgaMr3Y4Em4BsqINN1LRMY98TblJeC13GGf0rWDwmFenC4SycnsL4vG33QZb6O
-         FbZTRkanKdPGYDHISJcLr3zHYXZsj0LwYSbEA8gqtSubRYf+Wh/p7oFWHGMaAzvXNgMh
-         IusVl8bBZuoUZmVVaYD+N7puLdpU8ndqrvDYGk3glsEZlOdNHLJitb+pRUxCFGAtE6vg
-         PWvyWFd5pycRskVVGkeq62RgjbTh0JIkO+LFAV/9VyvuxqeOV0U8FVmmjKrRXRDZFT3M
-         ycVbo0L0KO9kDbC9l4kAjakPPIXuFwgxrIvSaD68SyXcRLR22PsYFlwaswo5Ohr9kMV8
-         7Hyw==
-X-Gm-Message-State: AB4q+uGQ9OVQsN6LD3hckXrP8HpHZ7nJ3UERlokl4wiEem2i0T5tfK7B
-	Rr15s9NVexpK2VsZUuGOBj69ZgV+KhyQiv1PgsnBH/tZZW4zpSUHKPrWHcVxuuYxAoB5cumaJb9
-	gYjXxQBvn4cvGKdUD/eKpuzl9GLr05adcP6+PASrXq5SQ6jhpskQQpkBWk5wCXcMteFkq62OmHf
-	ybvbIs59OCT7f7jlop+XuOsasBC1JDStfr/gnKWtmLSQ==
-X-Received: from qtii6-n1.prod.google.com ([2002:a05:622b:286:10b0:54d:80db:e558])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5f4b:0:b0:560:2dfc:148b
- with SMTP id d75a77b69052e-5608f48d99emr407120041cf.46.1798562468663; Tue, 29
- Dec 2026 08:41:08 -0800 (PST)
-Date: Tue, 29 Dec 2026 11:36:39 -0500
-In-Reply-To: <20261229164035.659440-1-willemb@google.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=HNbnFy4w
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=CbliwWEgs6xGVI+MqxQMmYYD5Tt3MAQ1AyNzNBA94qc=; b=HNbnFy4wYEE4GZsEBUgiF+aaLg
+	KdWFT5+RjFlAeP7eLA2Xzc7gfCQkT7BAueiMMMC9+j2bAhni4VqczLK5mcMawYm9rLcTX+fKYcvFq
+	LEIG4ntIW3D4Znh0Du8MMgxpWt8/23mWsGROaeWKGytDHPbeFr5hJSUOqMcl0zLuVRAk=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xiaKB-007U7V-AY; Tue, 29 Dec 2026 17:45:23 +0100
+Date: Tue, 29 Dec 2026 17:45:23 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Runyu Xiao <runyu.xiao@seu.edu.cn>, netdev@vger.kernel.org,
+	Russell King <linux@armlinux.org.uk>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	stable@vger.kernel.org, Jiacheng Zheng <jc.zheng@seu.edu.cn>,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>
+Subject: Re: [PATCH net] net: phylink: Stop PCS polling synchronously during
+ reconfiguration
+Message-ID: <ac8f34fd-4bfb-4cbe-a4e0-62684d1ab42e@lunn.ch>
+References: <20261217072748.2026120-1-runyu.xiao@seu.edu.cn>
+ <20261228165025.7d80ab5e@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,172 +67,28 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261229164035.659440-1-willemb@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229164035.659440-4-willemb@google.com>
-Subject: [PATCH net 3/3] packet: fix VLAN TCI extraction on SOCK_DGRAM
-From: Willem de Bruijn <willemb@google.com>
-To: netdev@vger.kernel.org
-Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228165025.7d80ab5e@kernel.org>
 
-vlan_get_tci() locates the outer 802.1Q/AD header by checking
-dev->min_header_len == dev->hard_header_len. This not a sound
-predictor of VLAN tags.
+On Mon, Dec 28, 2026 at 04:50:25PM -0800, Jakub Kicinski wrote:
+> On Thu, 17 Dec 2026 16:27:48 +0900 Runyu Xiao wrote:
+> > A test module switched virtual MDIO, PHY and PCS devices from polled
+> > SGMII to non-polled 2500BASEX in QEMU/KVM. A one-shot 160 ms delay in
+> > phylink_fixed_poll() widened the race window. In the 2.4 seconds
+> > starting 200 ms after the switch, the new PCS received two
+> > pcs_get_state() calls before the fix and none afterwards. No physical
+> > hardware was tested. No kernel selftests were run.
+> 
+> I'm not a PCS / phylink expert but it's far from obvious to me why
+> this extra pcs_get_state() call is a bug. Please explain in the commit
+> msg.
 
-The function returns zero on failure and callers unconditionally set
-TP_STATUS VLAN valid flags.
+My brain is a bit fogged with a cold, but i don't see an obvious
+reason why an extra poll would cause an issue.
 
-As a result,
-- Headerless devices (e.g., tun, rmnet) may read payload[0] as TCI
-- Ethernet devices with hard_header_len != ETH_HLEN (e.g., smsc95xx,
-  rndis_host) may report TCI 0
-- So can non-Eth devices, truncated frames, and zeroed TP_STATUS_COPY skbs
+As Jakob said, if there is something hiding in the fog, please
+describe it.
 
-Instead,
-1. Check ARPHRD_ETHER / ARPHRD_LOOPBACK at offset ETH_HLEN directly
-2. Return bool so callers only set valid flags on success
-3. pass sll_hatype in packet_recvmsg() without an RCU lookup
-
-Found by inspection and Sashiko AI review; reproduced on tun and tested
-with af_packet selftests.
-
-Fixes: 79eecf631c14 ("af_packet: Handle outgoing VLAN packets without hardware offloading")
-Signed-off-by: Willem de Bruijn <willemb@google.com>
----
- net/packet/af_packet.c | 65 ++++++++++++++++++------------------------
- 1 file changed, 28 insertions(+), 37 deletions(-)
-
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 22e644798070..278e1b7fd496 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -547,34 +547,25 @@ static void *packet_current_frame(struct packet_sock *po,
- 	return packet_lookup_frame(po, rb, rb->head, status);
- }
- 
--static u16 vlan_get_tci(const struct sk_buff *skb, struct net_device *dev)
-+static bool vlan_get_tci(const struct sk_buff *skb, unsigned short type,
-+			 u16 *tci)
- {
- 	struct vlan_hdr vhdr, *vh;
--	unsigned int header_len;
- 
--	if (!dev)
--		return 0;
-+	if (type != ARPHRD_ETHER && type != ARPHRD_LOOPBACK)
-+		return false;
- 
- 	/* In the SOCK_DGRAM scenario, skb data starts at the network
- 	 * protocol, which is after the VLAN headers. The outer VLAN
--	 * header is at the hard_header_len offset in non-variable
--	 * length link layer headers. If it's a VLAN device, the
--	 * min_header_len should be used to exclude the VLAN header
--	 * size.
-+	 * header is at the ETH_HLEN offset from the MAC header.
- 	 */
--	if (dev->min_header_len == dev->hard_header_len)
--		header_len = dev->hard_header_len;
--	else if (is_vlan_dev(dev))
--		header_len = dev->min_header_len;
--	else
--		return 0;
--
--	vh = skb_header_pointer(skb, skb_mac_offset(skb) + header_len,
-+	vh = skb_header_pointer(skb, skb_mac_offset(skb) + ETH_HLEN,
- 				sizeof(vhdr), &vhdr);
- 	if (unlikely(!vh))
--		return 0;
-+		return false;
- 
--	return ntohs(vh->h_vlan_TCI);
-+	*tci = ntohs(vh->h_vlan_TCI);
-+	return true;
- }
- 
- static __be16 vlan_get_protocol_dgram(const struct sk_buff *skb)
-@@ -1025,13 +1016,17 @@ static void prb_fill_vlan_info(struct tpacket_kbdq_core *pkc,
- 			struct tpacket3_hdr *ppd)
- {
- 	struct packet_sock *po = container_of(pkc, struct packet_sock, rx_ring.prb_bdqc);
-+	u16 tci;
- 
- 	if (skb_vlan_tag_present(pkc->skb)) {
- 		ppd->hv1.tp_vlan_tci = skb_vlan_tag_get(pkc->skb);
- 		ppd->hv1.tp_vlan_tpid = ntohs(pkc->skb->vlan_proto);
- 		ppd->tp_status = TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID;
--	} else if (unlikely(po->sk.sk_type == SOCK_DGRAM && eth_type_vlan(pkc->skb->protocol))) {
--		ppd->hv1.tp_vlan_tci = vlan_get_tci(pkc->skb, pkc->skb->dev);
-+	} else if (unlikely(po->sk.sk_type == SOCK_DGRAM &&
-+			    eth_type_vlan(pkc->skb->protocol) &&
-+			    vlan_get_tci(pkc->skb, pkc->skb->dev->type,
-+					 &tci))) {
-+		ppd->hv1.tp_vlan_tci = tci;
- 		ppd->hv1.tp_vlan_tpid = ntohs(pkc->skb->protocol);
- 		ppd->tp_status = TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID;
- 	} else {
-@@ -2289,6 +2284,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
- 	__u32 ts_status;
- 	unsigned int slot_id = 0;
- 	int vnet_hdr_sz = 0;
-+	u16 tci;
- 
- 	/* struct tpacket{2,3}_hdr is aligned to a multiple of TPACKET_ALIGNMENT.
- 	 * We may add members to them until current aligned size without forcing
-@@ -2467,8 +2463,10 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
- 			h.h2->tp_vlan_tci = skb_vlan_tag_get(skb);
- 			h.h2->tp_vlan_tpid = ntohs(skb->vlan_proto);
- 			status |= TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID;
--		} else if (unlikely(sk->sk_type == SOCK_DGRAM && eth_type_vlan(skb->protocol))) {
--			h.h2->tp_vlan_tci = vlan_get_tci(skb, skb->dev);
-+		} else if (unlikely(sk->sk_type == SOCK_DGRAM &&
-+				    eth_type_vlan(skb->protocol) &&
-+				    vlan_get_tci(skb, dev->type, &tci))) {
-+			h.h2->tp_vlan_tci = tci;
- 			h.h2->tp_vlan_tpid = ntohs(skb->protocol);
- 			status |= TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID;
- 		} else {
-@@ -3617,7 +3615,9 @@ static int packet_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
- 	}
- 
- 	if (packet_sock_flag(pkt_sk(sk), PACKET_SOCK_AUXDATA)) {
-+		const struct sockaddr_ll *sll = &PACKET_SKB_CB(skb)->sa.ll;
- 		struct tpacket_auxdata aux;
-+		u16 tci;
- 
- 		aux.tp_status = TP_STATUS_USER;
- 		if (skb->ip_summed == CHECKSUM_PARTIAL)
-@@ -3636,21 +3636,12 @@ static int packet_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
- 			aux.tp_vlan_tci = skb_vlan_tag_get(skb);
- 			aux.tp_vlan_tpid = ntohs(skb->vlan_proto);
- 			aux.tp_status |= TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID;
--		} else if (unlikely(sock->type == SOCK_DGRAM && eth_type_vlan(skb->protocol))) {
--			struct sockaddr_ll *sll = &PACKET_SKB_CB(skb)->sa.ll;
--			struct net_device *dev;
--
--			rcu_read_lock();
--			dev = dev_get_by_index_rcu(sock_net(sk), sll->sll_ifindex);
--			if (dev) {
--				aux.tp_vlan_tci = vlan_get_tci(skb, dev);
--				aux.tp_vlan_tpid = ntohs(skb->protocol);
--				aux.tp_status |= TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID;
--			} else {
--				aux.tp_vlan_tci = 0;
--				aux.tp_vlan_tpid = 0;
--			}
--			rcu_read_unlock();
-+		} else if (unlikely(sock->type == SOCK_DGRAM &&
-+				    eth_type_vlan(skb->protocol) &&
-+				    vlan_get_tci(skb, sll->sll_hatype, &tci))) {
-+			aux.tp_vlan_tci = tci;
-+			aux.tp_vlan_tpid = ntohs(skb->protocol);
-+			aux.tp_status |= TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID;
- 		} else {
- 			aux.tp_vlan_tci = 0;
- 			aux.tp_vlan_tpid = 0;
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+       Andrew
