@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.249
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.82.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528557;
-	b=sGN19FFvUmZjI3lxw8DNvvKb8OTBlTrR5warhnElmMlQ3lljRJWDTq8u7hFnBK75L+2g
-	 RcM9cALXWZZ3Nscs/iwzEUTiaShJBduNP0F47OC7qzLV4igiWC4fGAM7LiSEPuxXFvm9V
-	 tHsqSUEGKczrcxmEjM7soWnLOPy84EkRvevhZ6fEegJqie2ukrGuw9fuin+yzeOmCBF5j
-	 Dq1cJLi7FGj8L8jQ96gkdJydQJ2DQrOu5lgOQ8mLYp2ofxN9q9cEhAiWJWOtfXgRAL90C
-	 Xr19gtB2V6WoSA+WhSQ9kKg1Qwn7CFBywLG1EpKY55E7fkYQbVSTTATKFZpHi4Fm4Eg==
+	t=1798528668;
+	b=YetI8INXCQKVFBgPxC/KVQp/tpB89rFGVraFwX+BNVeTEi7iw0QKLsWnwh//SJ7p6EAH
+	 XGtSGJE50fRyNCtjuP9PNfM7eN7eF4uzM6+7mUxhPR52JMeB7CScdek/ScMv7d2Br/nfI
+	 J8748vpI8PQuzFfFck57bmIL3H2L2lq9O47WjTLzUmi4O0+UnfIMMn6GtSvLZW988LLBp
+	 q9VYFQvUVGe6KTekypO7ybpFOl4sELDse+AMWNX0onw0jB0p/vd6VrBnl9+7arjKMiIaS
+	 l1ZrZtdTqYyURfkwP295IOxRRid5SQ+I7vGZWwcsfdw+xVJXKR6OS6xDrDzmG6G/NSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528557;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=264TU9+ZqU8+voF5YlWEMe89grFyj9Rnow/33ex3B68=;
-	b=a+8PwH2cQwVCGhwlyzUU7w1M5phANrmuGlKjZzB4H6l44Bk2hSQpI0TOscwdhpJ/uKon
-	 +eRAuZdppP9A0grucQJfT849Qivr040VMZR6iMi7vPC89ZTBuRWSwJAFF6Wf7JHzsBmsK
-	 9D3Sl/7oCvwgu0h0RDoWM9EtIjnjsAg0hFESGSJsghBjSOUSbuZcDeIvvGb2Cm9+JM81Z
-	 ai0vUXxIm/EGk0kg0gVby/r/2nna/+yHvadGmEFYoZDymzRwY3JcR0ce0Dphj+aQ3Sa+H
-	 wZdiKHKJXOET5NBkHcWtMHa9BlIQsvmzuO4MOmqmk9XXmSPTH8AmYJzooIs4PulBpvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528668;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
+	bh=Pza52DNILz/KD4GXqJy75bO5stUI/+UBOmnB4nY0kRM=;
+	b=UnUOwCRbxTO16dKqV0YfG5PSfsejIlsR3Qy1KOszyamvw2yhyN3qL7B/t3v4ajIsKeQ9
+	 4g3z9mFZvqZh5U5u4bWmRIjRoVrvKrjRLh5QkXJZF7YLtoKxJgEIr1E6ypQesVFtWPVsy
+	 Aze0PJax4jvQuuVdGo1RBZCCum2XHT5jHoeGWV/yUuaNFLY5ZYLIXJ4y0/ArQQr08LrDA
+	 t/aLdJxe2f/ljqM6KmsWq6Ie0MUh7uDuzjYdMZ87mDc8lqZtB/jsQJguLyTkXz+z9Li6f
+	 /R0weQuDFKbrB643ufGcwxbAC7F8K/qD3y4N6/VmqpqigO7zrEF2cm7Lih7MRldTrUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QMsanHbr;
-	arc=none smtp.remote-ip=91.218.175.249
-Received: from out-249.mta0.migadu.com (out-249.mta0.migadu.com [91.218.175.249])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qwerdf.com;
+	spf=pass smtp.mailfrom=em1458948.qwerdf.com;
+	dkim=pass header.d=qwerdf.com header.i=@qwerdf.com header.a=rsa-sha256 header.s=s1458948 header.b=HydSJqRl;
+	arc=none smtp.remote-ip=158.120.82.124
+Received: from a4i636.smtp2go.com (a4i636.smtp2go.com [158.120.82.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E16B606A330
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:15:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E16B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94161606A684
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 07:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94161606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=qwerdf.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1458948.qwerdf.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QMsanHbr
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=rL35xmaKw9TFSjFVxLbANDh5Eq4jv8vag+USQ3HKkvU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798528554; v=1; x=1799133354;
- b=QMsanHbr93s6XLaX3CXl7RjK0zBsKebxwXaSUT02r/2dhwmswaEf0mPjn8+73EOX5tV4ShD9
- ebppc4d1X3cJddLvDcFGJLK/0163I3rIlSbRYKFertU5XYEtsVFdEvdFK3JPQd2d06mbXHed9eO
- iHwBivjqbrYCoNJFU3MIYCCc=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7241f7463c6000ec;
-	Tue, 29 Dec 2026 07:15:53 +0000
-X-Mizu-Trace-ID: 7241f7463c6000ec
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Junzhe Yu <junzheyu1@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key, unprotected) header.d=qwerdf.com header.i=@qwerdf.com header.a=rsa-sha256 header.s=s1458948 header.b=HydSJqRl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qwerdf.com;
+ i=@qwerdf.com; q=dns/txt; s=s1458948; t=1798528667; h=from : subject :
+ to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=Pza52DNILz/KD4GXqJy75bO5stUI/+UBOmnB4nY0kRM=;
+ b=HydSJqRln4GdbqWz724UUAeNE2P/bLtv6gnHPbqtdeORNc+VWhTaYWMLwvbHKHv0eU94c
+ Ku9FNy3+qyNCCDkxeNbADF0JO7Cc1c5TSQkR9ggisPptG3gCBWltqjg8jLVNPTTmqU3IJS3
+ IK3YZRyS6/92D8Ooo201vlJa5dnfZyOWP2Phe5hj74aY8fTbhLudW8xn59Cfpc3DMjbRJo+
+ 0ZHCTFr5KGW+C+UlflLRDkY74oRS6Gl+ourA8+AgkA+1qkRYi1uAN3eNa2ZiJ5Y6mhy+JuG
+ qhR5dikyI302+s41aDe9ZyJyPe6J+t8jdBtWpxYO+KQBkRDpp6GCv2ePOM1g==
+Received: from [10.190.253.92] (helo=qwerdf.com)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+	(Exim 4.100.3)
+	(envelope-from <oss@qwerdf.com>)
+	id 1xiRSa-AIkwcC8qW5A-KNRT;
+	Tue, 29 Dec 2026 07:17:29 +0000
+From: Xiaozhong Zhou <oss@qwerdf.com>
+To: Daniel Golle <daniel@makrotopia.org>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	Simon Horman <horms@kernel.org>,
-	Andrey Ignatov <rdna@fb.com>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH bpf v2] bpf: Fix family mismatch between socket and address in bpf_bind()
-Date: Tue, 29 Dec 2026 15:12:23 +0800
-Message-ID: <20261229071224.326765-1-jiayuan.chen@linux.dev>
+	Aleksander Jan Bajkowski <olek2@wp.pl>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>,
+	"Chester A . Unal" <chester.a.unal@arinc9.com>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>
+Subject: [PATCH net] Revert "net: phy: mediatek: enable interrupts on AN7581"
+Date: Tue, 29 Dec 2026 07:17:13 +0000
+Message-ID: <20261229071713.226007-1-oss@qwerdf.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -86,93 +85,105 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1458948m:1458948axAZ4Xe:1458948sk2gY__-A9
+X-smtpcorp-track: YkgD6mHL8TVT.XousPajPeYVw.m741EgeILvB
 
-bpf_bind() picks __inet_bind() or __inet6_bind() only by the family of
-the address passed by the prog, and never checks it against the socket.
-bind() from userspace can't do that, since it goes through the ops of
-the socket.
+This reverts commit 2e229771543b2b20e1fe29da00df80c917469449.
 
-An AF_INET socket with an AF_INET6 address crashes, since inet6_sk(sk)
-is NULL and __inet6_bind() writes to np->saddr:
+That commit enabled interrupt handling on MTK_GPHY_ID_AN7581 assuming
+internal switch PHY interrupts behave like MT7988. Unlike AN7581,
+sibling PHYs EN7528 and AN7583 in mtk-ge-soc.c remain on polling.
 
-KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-RIP: 0010:__inet6_bind+0x9d8/0x1a50
-Call Trace:
- <TASK>
- bpf_bind+0xc7/0x1b0
- bpf_prog_0740b31a883f364c+0x4e/0x59
- __cgroup_bpf_run_filter_sock_addr+0x423/0x950
- tcp_v4_pre_connect+0xd4/0x140
- __inet_stream_connect+0x2fd/0xf90
- inet_stream_connect+0x52/0xa0
- __sys_connect+0xfc/0x130
- __x64_sys_connect+0x6d/0xb0
- do_syscall_64+0x10b/0x5f0
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
- </TASK>
+Discovered in real use on a Nokia XG-040G-MD (Airoha AN7581) running
+an OpenWrt-based Linux 7.4 kernel (with unmodified mtk-ge-soc.c and
+unmodified mt7530 IRQ handling) and an out-of-tree OpenWrt device tree
+declaring "airoha,en7581-switch" with interrupt-controller per
+Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
+(mt7530-mmio with REGMAP_IRQ, GIC_SPI 31 / GICv3 INTID 63,
+IRQ_TYPE_LEVEL_HIGH). Observed with the external lan1 PHY admin-down,
+link-change interrupts on the internal gigabit ports (lan2-lan4) stall:
+after link-down the interface retains carrier=1, and after link-up
+(with the link partner at 1000Mb/s Full) the port stays stuck in
+NO-CARRIER with 100% packet loss.
 
-An AF_INET6 TCP socket with a non-wildcard AF_INET address and a
-non-zero port is broken too. __inet_bind() leaves sk_v6_rcv_saddr as ::,
-so the socket is added to the bhash2 bucket of ::. The connect() then
-goes on to a v4-mapped address, sees inet_saddr set, skips
-inet_bhash2_update_saddr() and only changes sk_v6_rcv_saddr.
-__inet_put_port() later locks the wrong bhash2 bucket, the same kind of
-mismatch as in commit 1ab3fb564f20 ("tcp: Don't clear saddr before
-->put_port().").
+Reproducer and register observations on lan3 (gsw_phy3, interrupts =
+<3>) with lan1 admin-down:
+- Bring lan3 link down or up while monitoring /proc/interrupts and
+  /sys/class/net/lan3/carrier: GICv3 INTID 63 does not increment and
+  carrier does not update.
+- MT7530_SYS_INT_EN (0x7008) reads 0x0000001c. MT7530_SYS_INT_STS
+  (0x700c) persistently reads 0x00080000 at idle (bit 19, masked in
+  0x7008 and unmapped in mt7530_irqs[]) and becomes 0x00080008 when
+  port bit 3 latches during a lan3 link change.
+- An explicit W1C write of 0x00080000 to 0x700c leaves bit 19 stuck at
+  0x00080000 and does not prevent subsequent link-flap stalls.
+- Reading port registers outside the 0x7000 system-control block
+  (MT7530_PMSR_P(), MT753X_PMCR_P(), MT7530_PCR_P()) does not wake
+  GICv3 INTID 63, whereas a single 32-bit CPU read of MT7530_SYS_CTRL
+  (0x7000), MT7530_SYS_INT_EN (0x7008), or MT7530_SYS_INT_STS (0x700c)
+  immediately delivers GICv3 INTID 63 and updates carrier (on 0x700c
+  the read returns 0x00080008 before regmap_irq_thread() clears bit 3
+  back to 0x00080000). That immediate delivery also rules out misrouted
+  GIC_SPI 31 wiring or inverted IRQ polarity in DT.
 
-Make bpf_bind() follow bind() and reject an address whose family does
-not match the socket. A prog that wants an IPv4 source address on an
-AF_INET6 socket has to pass a v4-mapped address, as userspace does.
+Because MT7531_PHY_IAC (0x701c) sits in the same 0x7000 system-control
+register block, periodic MDIO polling of another active external PHY on
+the switch MDIO bus may mask this stall during casual testing, though
+that interaction was not directly A/B tested.
 
-This also rejects an AF_INET address on an AF_INET6 socket in the cases
-that worked before, e.g. a connect4 prog running on an AF_INET6 UDP
-socket, which happens when connect() is called with a sockaddr_in.
-bind() rejects it too. The prog can check ctx->family and pass a
-v4-mapped address.
+Reverting in mtk-ge-soc.c is preferred over skipping mt7530_setup_irq()
+for ID_EN7581 because existing device trees declare interrupt-controller
+on the switch and per-PHY interrupts, which would cause
+fwnode_mdiobus_phy_device_register() to hit -EPROBE_DEFER without an
+irq_domain; mt7530.c also cannot suppress it via bus->irq[] because
+fwnode_mdiobus_phy_device_register() overwrites phy->irq from the
+per-PHY DT interrupts property. Since MTK_GPHY_ID_AN7581 is an
+AN7581-internal PHY whose removed callbacks only defer IRQ management
+to the parent switch IRQ controller, cleanly reverting it avoids adding
+a new mt7530 quirk for a regression fix and lets phylib fall back to
+PHY_POLL in phy_probe() (matching EN7528 and AN7583) while keeping
+device trees intact until the switch IRQ delivery issue is understood.
 
-Also copy the address first, as bind() does. It can point to a map
-value that is changed concurrently, so sa_family can change after the
-check above. __inet6_bind() also reads sin6_addr more than once, and a
-v4-mapped address that turns into :: in between leaves inet_saddr set
-and sk_v6_rcv_saddr as ::, the same state as above.
+Hardware validation on Nokia XG-040G-MD (same Linux 7.4 kernel) verified
+PHY_POLL operation by removing the gsw_phy2-4 interrupts properties in
+DT: lan2-lan4 attach with irq=POLL, GICv3 INTID 63 stays at 0, and lan3
+recovers automatically across 3/3 consecutive link-down/link-up cycles
+with 0% packet loss and unchanged load average (0.00). Dropping
+.config_intr and .handle_interrupt produces the same runtime PHY_POLL
+state: fwnode_irq_get() maps the virq, then
+phy_probe()/phy_attach_direct() overrides phydev->irq to PHY_POLL
+without calling phy_request_interrupt() or unmasking MT7530_SYS_INT_EN.
+This driver-level revert itself has not been separately boot-tested on
+the device.
 
-Fixes: d74bad4e74ee ("bpf: Hooks for sys_connect")
-Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
-Reported-by: Junzhe Yu <junzheyu1@gmail.com>
-Closes: https://lore.kernel.org/all/20261227193857.311091553-1-junzheyu1@gmail.com/
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Fixes: 2e229771543b ("net: phy: mediatek: enable interrupts on AN7581")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiaozhong Zhou <oss@qwerdf.com>
 ---
-Changes in v2:
-- Copy the address before using it (Sashiko).
-v1: https://lore.kernel.org/bpf/20261228084543.312148-1-jiayuan.chen@linux.dev/
----
- net/core/filter.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Notes:
+- Coordination with net-next: Christian Marangi's pending v8 series
+  splitting Airoha PHYs into drivers/net/phy/mediatek/airoha-ge-soc.c
+  currently copies .config_intr and .handle_interrupt onto
+  AIROHA_GPHY_ID_AN7581; Cc'ing Christian so v9 does not re-introduce
+  them.
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index a89c777a3da6..51e0af200b61 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -6266,6 +6266,7 @@ BPF_CALL_3(bpf_bind, struct bpf_sock_addr_kern *, ctx, struct sockaddr *, addr,
- 	   int, addr_len)
- {
- #ifdef CONFIG_INET
-+	struct sockaddr_storage sa;
- 	struct sock *sk = ctx->sk;
- 	u32 flags = BIND_FROM_BPF;
- 	int err;
-@@ -6273,6 +6274,11 @@ BPF_CALL_3(bpf_bind, struct bpf_sock_addr_kern *, ctx, struct sockaddr *, addr,
- 	err = -EINVAL;
- 	if (addr_len < offsetofend(struct sockaddr, sa_family))
- 		return err;
-+	addr_len = min_t(int, addr_len, sizeof(sa));
-+	memcpy(&sa, addr, addr_len);
-+	addr = (struct sockaddr *)&sa;
-+	if (addr->sa_family != sk->sk_family)
-+		return -EAFNOSUPPORT;
- 	if (addr->sa_family == AF_INET) {
- 		if (addr_len < sizeof(struct sockaddr_in))
- 			return err;
+ drivers/net/phy/mediatek/mtk-ge-soc.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediatek/mtk-ge-soc.c
+index 026ac20d..35d5a495 100644
+--- a/drivers/net/phy/mediatek/mtk-ge-soc.c
++++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
+@@ -1572,8 +1572,6 @@ static struct phy_driver mtk_socphy_driver[] = {
+ 	{
+ 		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7581),
+ 		.name		= "Airoha AN7581 PHY",
+-		.config_intr	= genphy_no_config_intr,
+-		.handle_interrupt = genphy_handle_interrupt_no_ack,
+ 		.probe		= an7581_phy_probe,
+ 		.led_blink_set	= mt798x_phy_led_blink_set,
+ 		.led_brightness_set = mt798x_phy_led_brightness_set,
 -- 
 2.43.0
 
