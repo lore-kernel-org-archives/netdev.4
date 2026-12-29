@@ -1,61 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543915;
-	b=0lCHv5qJPGbUNoCLjU0ET9+cm99cUzU/zq1kLVyTU11WjG2vu/kehTyGT6strcOg5Nb2
-	 ARpU/XWyXmw8cZwl7aNlN9EB8Qd6ZfV31Yqtn8k/BgKS3ICXzeZU2VZ6QKILrLZ0TxTDu
-	 oLX8Yti1q3wz9mcDkDQ9EKEZAVs5x476uP2hqdG7qo/O+9+IlHEjPrIYzVURjEOTBmFuz
-	 utw2eOOmS2wI7XHtgK0Tm033oGLXFYERB8btHvts7dzUKd86kUrlFafxgWmMCus9bKFx+
-	 ImSc/IKn9pP3sfGS4zijLI1Z1c6kMnecq7eqnvU+AGCvuS2YJZbgmgXqK48rfBBtLxw==
+	t=1798543948;
+	b=sTCUIMfif5AkS5+oxz7sFSalBCrq6swkq2tY2pOz5hy0/qC/dKVZP9pUCoXJ8SVHu3tJ
+	 0QPJSmnOuIoaP19kZBgCnevL+ihjafodNVxbnVSjFztwERBQmbpU54oKsGwxf91IMKXRd
+	 SGglrPX6sgZgAM5o/u5K94fdf7rydAynvLZrUjTp9QSxTQ7lSx4bUwJg0sfu4J6HFcFSO
+	 OUYTJjn2qckcs4OtQQrMXY92R22o1sq9ZR/aZv8JbSLfNQj27H2ZErtQLjrkFm8TyvoAl
+	 xIt/mU+3vN66kq/9Sb9SdpqodqZAG3tGIGKQpBBKPG8DCpfNb0Ik7pQmweSWT4NYjIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543915;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=UqMfNKl0bWen8qvnK58Vp7yKhEmGq2dTzX8u1hTZYTE=;
-	b=cSs+EqfCGl35OkbVppiCWza2CEZmsvOOP+L6haOmuqOYBx3gOuk4zOxhheVsiAdswonl
-	 5Qxy0tgFJaNPxxJxmxMdNxw6bhdZnLOlFD6v0aQR4xxfGNcc7csGJq/jHWi7w317Ol3zv
-	 AXDToXOkoSm0D8gSoUQaHml5PCJLuEpLdLYYVEwleB4nOjckNpwDC8OkVEO17v62Y1Yp9
-	 UXHf7nMZy0zrkrvuu+FXzyHxGBqE21SpJT30ImmFTK5+F8lMX1ohIcqw9dAeVyoWVMhAW
-	 CsfnO2T0/mKE9LgKfgZVLXezn6WHWgEmGD7kIPvtMZk3HZ4G7ZMpO+B66V6ORpDRkvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543948;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=/3EMM4qgg71pzKP/q1ikqeS49sGb3UdBw4CNmKtejOI=;
+	b=j1PaTefVO7Ng6HdQ+Day2DDoqU026k0nasFzj7cUXkqe1hEeN1oGONiKD/pn3tndlNOJ
+	 +wruwH86AgwvD106cvwYsWWlKORcoIsaoeeKqzyZ6fQloVeT7A5YegVlj+6fKmV/jjdnS
+	 6pjoLiB76RSkJt0RQmhnbVam8X7jJcS7j+t5Uj750F+ryuwjlVfyyr0fR6CJ268uV+LgO
+	 jHsD0Md7Zciygu5DIrudTQQLwEDpWPMS8V79oM7t6FNziScYGIFsunUuuYTHtnlpBta1s
+	 vo2J/Xi6iBDBSFwYzpFB55m1i1CirnHbdMrIlBkr2QW3JOGyeRH7H7+kOY/ePgN+vSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="CTGrA/Pj";
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=kLs0Ak9e;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F8F606A683;
-	Tue, 29 Dec 2026 11:31:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1F8F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A85606A31F;
+	Tue, 29 Dec 2026 11:32:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1A85606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CTGrA/Pj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Uq
-	MfNKl0bWen8qvnK58Vp7yKhEmGq2dTzX8u1hTZYTE=; b=CTGrA/PjlVB7aaacI0
-	mxdZpAY21PTYs5XtcpoW/5+pP8S3Qg+qjIXGNlW8vHW/nAgeWleq07fmdk5FCxGZ
-	vYSULuxRSsG1RW90yhjQPHWD02hPFoifdr7KrmT/6ITbajZJgVC6OrHrwGy2Yel8
-	/Rfd22KVcGEzUR/BzFtxciSOQ=
-Received: from shaos.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgDXlh0LmjNrSgsdNw--.40747S2;
-	Tue, 29 Dec 2026 19:31:23 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net] net: qrtr: bound transmit flow state per node
-Date: Tue, 29 Dec 2026 11:31:20 +0000
-Message-Id: <20261229113122.3637381-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=kLs0Ak9e
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jz9zX1lyvz9smx;
+	Tue, 29 Dec 2026 12:32:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1798543944;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/3EMM4qgg71pzKP/q1ikqeS49sGb3UdBw4CNmKtejOI=;
+	b=kLs0Ak9eW20YC9NIu4sgHPtxZXAwZTs92hdXzt1HIdkqo13Dlj62tfEPieZJkhUBYA0UHc
+	WYVmtnHL4ePsABLzq1EbCbya5yuWD/HKkCVD7jnakqfM+BM0iWvrNu2vr58pKkiCmg+3yh
+	GZAx/Wisr/G3WRc/OXUv3Zxck6tIHqYptq5HS12eNNL/nxf2/R/MVCwmpG5koiLXGB/bX6
+	bXNutF5/M6G1U5A45MWhdog4adu1lp3eSqYl+wxA+lxtY+Afzg36znVMMHFPm7KrUMzUDK
+	gRclGMlXZQgBQ07RTexJbXdTXNnUUhwWtyDw49A3oJ+FGEFrFt5OYsqIUZYAPQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: lvjunyu <lvjunyu@cmss.chinamobile.com>
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	horms@kernel.org,
+	pablo@netfilter.org,
+	netfilter-devel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH RFC net-next v3 2/5] docs: checksum-offloads: add a short note on LCO checksum rewriting helpers
+Date: Tue, 29 Dec 2026 12:32:13 +0100
+Message-ID: <20261229113214.374068-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229091148.1522972-3-lvjunyu@cmss.chinamobile.com>
+References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261229091148.1522972-3-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,92 +81,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgDXlh0LmjNrSgsdNw--.40747S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxuF43Xw15ZF1xXF47KrW5Awb_yoW5CFy7pF
-	WUK3yYyr4DJrnxWay8t3W8Wryjqa18CrsxAFyxGw4FvFn7Z3ZIgFyDK3yqqFW3CrWxJ3yr
-	Xw10gr1jy3WUC37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjlksUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0A1RX2szmg3aUAAA3W
+X-Rspamd-Queue-Id: 4jz9zX1lyvz9smx
 
-Code review found that qrtr_tx_wait() creates and retains a flow object
-for each distinct destination node and port until node teardown. A local
-sender can therefore grow the per-node xarray by sending to distinct ports.
+On Tue, 29 Dec 2026 17:11:45 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
+> Point to skb_csum_is_seed() from the LCO section, where the helpers tell
+> a complete outer UDP checksum apart from a pseudo-header seed and update
+> it in place.  The seed rule and the caller contract on zero checksums
+> live in the kernel-doc of skb_csum_is_seed().
+>
+> Cc: Ralf Lici <ralf@mandelbit.com>
+> Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+> ---
+>  Documentation/networking/checksum-offloads.rst | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>
+> diff --git a/Documentation/networking/checksum-offloads.rst b/Documentation/networking/checksum-offloads.rst
+> index d4ded890011b..2411606abc70 100644
+> --- a/Documentation/networking/checksum-offloads.rst
+> +++ b/Documentation/networking/checksum-offloads.rst
+> @@ -116,6 +116,14 @@ This does mean that the 'middle' header will get summed multiple times, but
+>  there doesn't seem to be a way to avoid that without incurring bigger costs
+>  (e.g. in SKB bloat).
+>  
+> +LCO and checksum rewriting helpers
+> +----------------------------------
+> +
+> +For locally generated encapsulated packets carrying a complete outer
+> +UDP checksum (LCO), inet_proto_csum_replace*() uses skb_csum_is_seed()
+> +to tell that checksum apart from a pseudo-header seed and updates it in
+> +place.  See the kernel-doc of skb_csum_is_seed() for the seed rule and
+> +the caller contract on zero UDP checksums.
 
-Bound the number of tracked flows per node. Once the limit is reached, use
-the existing confirm_rx fallback so packets to new destinations still pass
-without allocating persistent state.
+No strong opinion on whether this needs its own note, looks fine to me
+(just update the last sentence if you trim the zero-checksum part from
+skb_csum_is_seed's kdoc in 1/5).
 
-A QEMU test using the existing qrtr-tun device confirmed the issue. An
-unprivileged sender (UID 1000) sent 10,000 one-byte datagrams to distinct
-ports. The baseline kmalloc-32 active count rose from 1,020 to 10,980; with
-this change it rose from 1,020 to 1,980. All sends completed, and a follow-up
-send through an existing flow succeeded. No QRTR-specific kernel selftest is
-present in this tree; the userspace reproducer was run on both kernels. The
-test required no test-only kernel changes or error injection.
+Reviewed-by: Ralf Lici <ralf@mandelbit.com>
 
-Reproduction material: https://gist.github.com/shaos26/9ce56059e65f261fa94da65a662a0030
-
-Fixes: 5fdeb0d372ab ("net: qrtr: Implement outgoing flow control")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-
- net/qrtr/af_qrtr.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
-index 45cb8e8c36ca2..ce528c2e7b85a 100644
---- a/net/qrtr/af_qrtr.c
-+++ b/net/qrtr/af_qrtr.c
-@@ -121,6 +121,7 @@ static DEFINE_XARRAY_ALLOC(qrtr_ports);
-  * @nid: node id
-  * @qrtr_tx_flow: xarray of qrtr_tx_flow, keyed by node << 32 | port
-  * @qrtr_tx_lock: lock for qrtr_tx_flow inserts
-+ * @qrtr_tx_flow_count: number of entries in qrtr_tx_flow
-  * @hello_sent: hello packet send successful
-  * @hello_rcvd: remote has sent a hello packet
-  * @rx_queue: receive queue
-@@ -135,6 +136,7 @@ struct qrtr_node {
- 
- 	struct xarray qrtr_tx_flow;
- 	struct mutex qrtr_tx_lock; /* for qrtr_tx_flow */
-+	unsigned int qrtr_tx_flow_count;
- 
- 	bool hello_sent;
- 	bool hello_rcvd;
-@@ -158,6 +160,8 @@ struct qrtr_tx_flow {
- 
- #define QRTR_TX_FLOW_HIGH	10
- #define QRTR_TX_FLOW_LOW	5
-+/* Bound persistent state created for user-selected destination ports. */
-+#define QRTR_TX_FLOW_MAX_ENTRIES	1024
- 
- static int qrtr_local_enqueue(struct qrtr_node *node, struct sk_buff *skb,
- 			      int type, struct sockaddr_qrtr *from,
-@@ -277,6 +281,10 @@ static int qrtr_tx_wait(struct qrtr_node *node, int dest_node, int dest_port,
- 
- 	mutex_lock(&node->qrtr_tx_lock);
- 	flow = xa_load(&node->qrtr_tx_flow, key);
-+	if (!flow && node->qrtr_tx_flow_count >= QRTR_TX_FLOW_MAX_ENTRIES) {
-+		mutex_unlock(&node->qrtr_tx_lock);
-+		return 1;
-+	}
- 	if (!flow) {
- 		flow = kzalloc_obj(*flow);
- 		if (flow) {
-@@ -285,12 +293,14 @@ static int qrtr_tx_wait(struct qrtr_node *node, int dest_node, int dest_port,
- 					    GFP_KERNEL))) {
- 				kfree(flow);
- 				flow = NULL;
-+			} else {
-+				node->qrtr_tx_flow_count++;
- 			}
- 		}
- 	}
- 	mutex_unlock(&node->qrtr_tx_lock);
- 
--	/* Set confirm_rx if we where unable to find and allocate a flow */
-+	/* Set confirm_rx if flow allocation failed or the table is full. */
- 	if (!flow)
- 		return 1;
- 
-
+-- 
+Ralf Lici
+Mandelbit Srl
