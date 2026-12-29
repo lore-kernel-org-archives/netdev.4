@@ -1,165 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798566309;
-	b=aehqRBqciXojtRBzirfWs94Pu/y7WAZgdlKK7rMb919HAzmH/NgKcYJsiqV0UNLPZkD5
-	 wWORYb00wuPhrjfoHU94Q8nEPUU+rIil4LZ4su4ioL9kjnONN6MU5x3kcjeK25zkUyT02
-	 efnOhfA9Y43FU7nxJ4ebuyqkSMSmABjhR/y9aj6wrpK7F+Uj/JoxV0KyrkGsh9cS3lQ0O
-	 3awNYjPhz40p5Wqe1GdMCkDkK/4h60nPnT/yglaB+MU+KIQBFQB7FoGWG9GDcdl9nTrhw
-	 P+29EaPDkOkIeaK/W13hel2AfGQgN3QUxknJluTQ+BKRIxlHAdYUIn5CnIExdQhxJ1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566309;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hqtoEEQdi0bbSVQb+cGEvKP3gPlcEmhRP8cxm/J7Gqk=;
-	b=NAwOAypTLdBOZGK5Zh5+UfUiOuWcenMRFO/WVauRN9UVRaFxm+5iRYTLlAE0mNb9N+UA
-	 15dLJHZTMyxX5FLYLZ1NPqCmuKWfDZhEK07HNuWDNYA+/hBFYY5l0p+aYWqIfiDvRMgy0
-	 wHWeWN3c5VU1iHxNMFifIc8A9+C0NtIxlxVx4COiavM64JI7M0R3zLBxsF66vg9X2CPef
-	 vq0aS7YazsH6TwM2lMbdFuixZVPyLI0KHW14XLdWIAVn4DJnWfo6s4Skt+0z40SfKLzIR
-	 3EcMAzXrAjQMt7QOAxalSjdsuKx3HB74uFCnjhVMw6ulQ6o5cAYYuPxIaoopfYns+dQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.co.jp;
-	spf=pass smtp.mailfrom=hotmail.co.jp;
-	dkim=pass header.d=HOTMAIL.CO.JP header.i=@HOTMAIL.CO.JP header.a=rsa-sha256 header.s=selector1 header.b="k6wA+/c9";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.22
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010022.outbound.protection.outlook.com [52.103.43.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798566359;
+	b=m5MR9hOQDlov0CarFPPnOOpkeQPtgx4xUAK/6GPXF26nYU5LIy+OQieBRgfCOrA9jhcw
+	 tcTwMIjIBFE9rVPTrloVKod9Fsrgojlj9COEEmuh3AjnQY5TnQkHGZcaNeDUvHRndy4rg
+	 myH1xz2xX5J3AI374IQuIPlxQjGJUgXj5nlM2PR+gUumYSRaG59yXRrngew90LJMa0qGE
+	 x5ADeNtG+DMBCXvJ6SLE0R27MTpF4GbIb6spyYvoqgWRqefPdcFAPVtASUayvcF67YeZx
+	 4jm2juO4zJ9Mht/zWcMoNwpf220/Z310uyPBzdi9+d5riIoomq42pf75vXAh85RPi+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566359;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WMR5JqyvyFOzIJMLzsroi2cwZxOv0fLnJ08jLNHIUHo=;
+	b=nqmEIjT8LWA8CyFDIp92NT7JLH5UhtiGBep8prADshQ9B5aWkjuS+4qPPD+Bm/G51I1p
+	 nQPvAvYwv3HD610wr0nodJMX06jG6SP8HxrzQy4zwQXQWjAkKkEIf2HhG6WEzj75gvUN+
+	 K2N0MY/S6B2XM4qwf23Kt/cv+WXsuseDJRwDZMW91bMuicLOFvRs92nhuR3nr39RJBkGt
+	 jWFjLJJsBxTb33H4ZuTlD2F5AzVujwle80JeElR3+sRgbsFrVUGirhYbnSsIafnmjg2pr
+	 dPVZSJ7BeifuHhiEZYB5h0OqdC1EMKicD3PIqy2ErmGROC7l6rSpaItiRHj8VZLxC8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xnhaKMM1;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F083F606A682;
-	Tue, 29 Dec 2026 17:45:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F083F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFE8606A683
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 17:45:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FFE8606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=HOTMAIL.CO.JP header.i=@HOTMAIL.CO.JP header.a=rsa-sha256 header.s=selector1 header.b=k6wA+/c9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ctzl5gIpxL5q7cOvowHhx717W9A7GsfjejVQt9as4wXKEgHDsagqywTmGUW70MBKzdfLMchmZm9pesyeeERSDi0PlDs7nrIDqEQNE3TJ3cLw/Gvj/LcgNgGrUuAiGvaczuUl41B1he0O1oa2LOiZLonIolPLV4rPTF2Dk2Zd9sNPLOiK0om/ps/WknFMIYsZDzkbzKvtt9asqY+O/Z1qBmdGYATN0SbfeVJYQc4Ycu0LK/FvpqclAdh6oLmLkGsR8oxXguEs5WdrdI+mPb2N3KawYAjA2FwPwcOwnJE/rVY/P05pLWcWiK7qd8voLYD8jHBdERhs6nL+clQ2/ajm6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hqtoEEQdi0bbSVQb+cGEvKP3gPlcEmhRP8cxm/J7Gqk=;
- b=oFwzBkSBbb9Q4OYEbF1kNyuDOYQZnQF85Pk4Q9tVrtXEYzjGXIyYjn11DYjsc4V9I6mt7C0+4kseYVx11R7jOF4Cdx6xIj+CCafS8gumeuBj8ZTe9DF/jOnlwUpceNAvcD+tDQKEkewhKnzIoI8pyqvKw1CawSW4f/OyYnJ3EdwFxpfWr5c562GuXiEBtJDkO4q0t00Z7T7vr3fJDQGmrJn4YXIsCSEg+tR1wWTS8UlpFhZfvUwb3hsN6nMlwdqw2Oa9xSIY52Hzu/snDu+7uyr1plq3WAJ6bjyonx126aLWlO43pBmVMCM32K7da8DfkdVmUJInowi+VGGaupbbsA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=HOTMAIL.CO.JP;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hqtoEEQdi0bbSVQb+cGEvKP3gPlcEmhRP8cxm/J7Gqk=;
- b=k6wA+/c9wfrgPieclrbCmJZdGV3PtHSdvFnALadQ3AOw6qRLD1gBm6qrgRIVTuV930pQbotUYukKThJZtG17aDWItRM0lKL56OKKOeESUjdMONyR3gTZrj9T+ncS+hefArnpcA/dp9ZgQEKZ+wEEUD9/y+Mq7sUMZTCUNTN+6hVFedgLYzNQ5s3WUmVyabGoMD2kfnNLw0QHcCL+hadc2/D4za4okOavWkNA3YC6JunSqOggHXiYqi8Si6uaPLcx75krcOT9gFCl52vb6ta86TZCMm0w48OtFR+XtGZpujxFuqzP+M4aCfwsv61i8ze4r22YGYtuLm3cCDtx6jeKUQ==
-Received: from TYRPR01MB12901.jpnprd01.prod.outlook.com
- (2603:1096:405:1b1::10) by OSOPR01MB302911.jpnprd01.prod.outlook.com
- (2603:1096:604:518::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Tue, 29 Dec
- 2026 17:45:03 +0000
-Received: from TYRPR01MB12901.jpnprd01.prod.outlook.com
- ([fe80::aa9e:3896:8dc9:d9bf]) by TYRPR01MB12901.jpnprd01.prod.outlook.com
- ([fe80::aa9e:3896:8dc9:d9bf%5]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 17:45:02 +0000
-From: YAMAUCHI Hiroya <Hiroya@hotmail.co.jp>
-To: Andrew Lunn <andrew@lunn.ch>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "jiri@resnulli.us"
-	<jiri@resnulli.us>, "ivecera@redhat.com" <ivecera@redhat.com>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "willemb@google.com"
-	<willemb@google.com>, "horms@kernel.org" <horms@kernel.org>,
-	"razor@blackwall.org" <razor@blackwall.org>, "idosch@nvidia.com"
-	<idosch@nvidia.com>, "olteanv@gmail.com" <olteanv@gmail.com>,
-	"dsahern@kernel.org" <dsahern@kernel.org>, "shuah@kernel.org"
-	<shuah@kernel.org>, "bridge@lists.linux.dev" <bridge@lists.linux.dev>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
-Subject: Re: [RFC net-next 0/3] net: bridge: propagate port FDB flushes to DSA
-Thread-Topic: [RFC net-next 0/3] net: bridge: propagate port FDB flushes to
- DSA
-Thread-Index: AQHdlfzu0Kgbk4hjiEyFgAN2gBbqfbd0QquAgAAJc1o=
-Date: Tue, 29 Dec 2026 17:45:02 +0000
-Message-ID:
- <TYRPR01MB12901F905B94686749D16C14F9221A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
-References:
- <TYRPR01MB12901B5719343C7DDF3A78AFD9223A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
- <8de22951-0430-42c2-a019-bb07a6498d5a@lunn.ch>
-In-Reply-To: <8de22951-0430-42c2-a019-bb07a6498d5a@lunn.ch>
-Accept-Language: ja-JP, en-US
-Content-Language: ja-JP
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYRPR01MB12901:EE_|OSOPR01MB302911:EE_
-x-ms-office365-filtering-correlation-id: 928cb35f-dde6-4829-821f-08df65d3779a
-x-ms-exchange-slblob-mailprops:
- JXe7TI5Vt+wYF1Du72KGLTOOts9Bq9cVc+B+u56fgg6NWcThHz25OlF2xY56KRGL7vYMOM69EAp2aAKvf5AwouyafTM2I5oDe+c7MKGVyNy2QeOUuMvoPsc53lF9egsi4+p+V1islhvjQlqWNLiJjd9h0Brg+QCbcAo5WA40A8HdJB6KLM6nbavfe60wJmmqOWZGcxdF6835cxGoCUo98xZ02yoJOkSPtvWPP4HONhifipkSWMmdaNz1bAm/tSIv26EIKyn9UJh6JjvBoiOchAy64K8YG5BnKq69LOptNAD8MySynmvSrJhUhrcYouymgomue2x0FIQvT52C0hXhIORVUosp2Yaa2zHN2bMEoqG7ULcnmgAS5RWLn3tfWVofMvtRxW/RRyMMd6MGtVCuCzwR95WbM+raeOHFcJnyai99FgBeLSwDN4FKiuYaFDgWC0BxhaGTjds878FfsxOkZDA3NoE+RBIm0n2Lb/lvNQAo7s2NeQVPqGXrJO2ea2lH/ztwpXJNDutoZ1uRsjrhFAlx1MPjyDCVN8ugpA3+7d7iJPA0PpkJrSijPa3e92XZqUQWg2GFMTqPGrtojaEmz7Cap4/UThEWmw0GMnuU8+6xmIx7V1aTYeDrmRc6Hk5hxMPsgmZPHP8aS7AwEi+KWoWuSZ82jh2aRrrvPo0ejKF1aDZd3zEtomTdyA+GlQJ3sOjheIcIYiYmWb4LvYEU2wzFDeBxNpwSakFSNS/ltOI=
-x-microsoft-antispam:
- BCL:0;ARA:14566002|51005399006|15080799012|4040399003|15030799006|19110799012|31061999003|8062599012|8060799015|41001999006|24121999003|22091999003|261223233016899003|24021099003|40105399003|3430499035|26121999007|102099032|3412199025|440099028;
-x-microsoft-antispam-message-info:
- =?Windows-1252?Q?NSGI8KKz9CHX4ZSxiitD0Xk4JeqjtK713XTVCBL2FjTGJ+A4PD7NeRxa?=
- =?Windows-1252?Q?2qoWaUbQKkXsfdhVkXFPMbYw8dJrgh6oDMix9dKArkFhz3C6Rw599ERl?=
- =?Windows-1252?Q?qaLv0aY5xMg7Lz+jcucRh2NN/xDhk/BGFquRj/JbPmjdP9P96D0qo1w6?=
- =?Windows-1252?Q?WKRRqDuC/BvZGTxc0rXBPrO1zk4deynOEKul/eQT06UzO+xIbdTynIhQ?=
- =?Windows-1252?Q?OE0fk0GM1rG5Jf/9SXY/fb678DYb0C+27pHDXuTuBJ8Yr+WM7HznufEB?=
- =?Windows-1252?Q?SGEaTkdyx76Lw+bVf+RF55JO1JkfN6jxTiB86GSyVJ01yYB++5NA9IdD?=
- =?Windows-1252?Q?vVjjKxuVFAmdoCFEMdLxE5Y9FEgJW9grd6ORqab5K5OtwlMOxPElAJIG?=
- =?Windows-1252?Q?y8NX3AtcElehISlykAJTYx0rQmfVni8ICGHrcs8xLs3OqzHYWNNzqbF7?=
- =?Windows-1252?Q?psWnCxIDj0EiZoCf8oIJaiKDmKtXTdXp5pXvWrhz5tQFY7kfCXNfIm9C?=
- =?Windows-1252?Q?G5x/pcmCxJxNqS9JxNwNLMQOlr0b1DK7zVaeOQQdbB7DzPq/tw0R43SE?=
- =?Windows-1252?Q?npAAIq0ytp7DozcaqF8SgR/i+fFIIbT5v/Bt6D6mP1TMiHMSaYD60c41?=
- =?Windows-1252?Q?dx6CB3OKrVeVdaPfnBEXveaTDodQLEt7sB7BQZ915ywh1syR2pxTZdyc?=
- =?Windows-1252?Q?WaaEiz/venel1dl67G2him5XPm4xgJjExr8BXIxKlGIrLzT4LR175S5t?=
- =?Windows-1252?Q?STBoHxURe2n0KCJ/tuu2sM4y9jJm9rvj4VaGjJz16gr/JJYe/KFOiTYG?=
- =?Windows-1252?Q?qcS3fOcQfVtHtrh1o8MKoHZhy1BmWIwglu+SwqI84ACaXYAzZe05WO7z?=
- =?Windows-1252?Q?iQN7n+oGasgRnGKUBFv3lqs4H0rVjcPCC5LjJQ06girWgugj02b55up1?=
- =?Windows-1252?Q?c+HlTYu9/vZe4Mi5ldaPeQtmafscq5cTfnDIPx+rxx3ICWFH78Md1WBg?=
- =?Windows-1252?Q?oio5I69IwgUbRKyf/sGnT7rs49vNVx87VdNzLIhIPIhZXWPlVoxSnvXW?=
- =?Windows-1252?Q?vxLW9k7CJ1+rfPoKkk/qpNpLb3PClwbpt2fDkrVXHp2eZA9fjDIFWGPX?=
- =?Windows-1252?Q?VtIzKNq1nV65JXNH87iC55VP2MWbuAL4pWDKMzamchrxsV2fczC77tcW?=
- =?Windows-1252?Q?Go0dWpNjZhQ=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?Windows-1252?Q?gNx/tCvA1EjimcpbFHt5Evn02+40dQ49pUIGBSDt9S6+d8tGg6gcT7zo?=
- =?Windows-1252?Q?ZcNY5Iz3PGML+Dne8hT2FERxB7cphRo6r1A3gETj4Q/vLeOE6RjPGiOw?=
- =?Windows-1252?Q?5WUKV95YD/zrpFiV3D3R9+LWtKIr53OsppTU68TFLtTDmMWwY6tKS8hQ?=
- =?Windows-1252?Q?fXR2wp//GtztEFJ5yhXm6/MKqoKZDOZtY9gO3FU+hc8+/alF+9Ho/yk2?=
- =?Windows-1252?Q?xftxxanRN9617epAqj0f7hvGz3KjOwPE6itaB1Wm03SzetFKi/dyixSO?=
- =?Windows-1252?Q?l4P1Ilw0nr+C8mf6cTeR9T1FS66aT+ucfeMEp+CD3m6r0lc2haPIdhx2?=
- =?Windows-1252?Q?KCyvsxYyTQisPr2tJpVZZM1rzIUoCCMUu2zcu0l3+R1A4tO2vtObvPC4?=
- =?Windows-1252?Q?P0MMjBskWvxHVJou+Z8lAP/T2DOOiflXHxZ04M2uFel8hERtwEkcZx3C?=
- =?Windows-1252?Q?NrL/iHJNk5lx8eI3U0jcvcuxopyIQx8/ZEqt7wzH+Vp6s+aMGFYulbVy?=
- =?Windows-1252?Q?hHKHOUaT7hc9tDMLItJyyzuYrGrJs1tr2Ur3Za9pW7OeR/by5m5ZQgK4?=
- =?Windows-1252?Q?ODUJVJQCEQTgM3wfHTkNPQZJwopAu3oNkpvVNx/oZ7Ahth4qAyqYQ7Gp?=
- =?Windows-1252?Q?829VKmPtAnxZfRF5OZX7/aEBIyldzauhzRv705rGgdB9IMGVUN9Tqa4K?=
- =?Windows-1252?Q?88YfuEgd9X457rkzWDhdFjmlmIjnFwdDWPz61uu38gDs5X5wpFhwAlnf?=
- =?Windows-1252?Q?fj6T3eGuTHN7EOWS6JWGitoK+iclHw6y1GKgCJN47ZIXX+7caAkbO1md?=
- =?Windows-1252?Q?CiSgvyEHVucwPthSd2oe1pFuOLfmeaCD4mbWVdEAmLnYUI9B7rzepEhJ?=
- =?Windows-1252?Q?KU7LUZuaq8dYWBKFWp6+YAGgnyw7lCDBmy4INxB4CMFNugQYUIygcrUS?=
- =?Windows-1252?Q?tOFRa8zzAm2uEEhfMp4b/sGwETovNCMm7Rw+Xkn1JwxGgW4VrLt9d3tS?=
- =?Windows-1252?Q?X6WJIH4Bj3KrtN9h0dVgVQ7K37MNl38gULnoR9B/W5hpRM0UotyfIkVH?=
- =?Windows-1252?Q?2Y9NMbfksefACoa/lqFe4VYFaMWHsTrC2qn7GbRkS8WmTpNIFchXZRvE?=
- =?Windows-1252?Q?nLcLwZ8httHVz5zztS6vMU5LFIPCEfVSs1Y+30RKshnm/YA/7H8xOSE4?=
- =?Windows-1252?Q?IfSsBgJDgWZfQoKmlNUnkbiUwhZP9fWuQ4d0AVTGtlVkC1hzkdIgQEcj?=
- =?Windows-1252?Q?lqFsRe2WNjz39EksP13YlpSb9gi4ThWRRigrBKZ7JUrcrkdbI+R6F0gy?=
- =?Windows-1252?Q?D/SfhYpGXlaeJ3sCJMUh8iLBSZj2Z+t+jXaNIoXTgK8awtHO5cMPyOTN?=
- =?Windows-1252?Q?p2wtRk9xwQeSo+ZJi1q4aPEvQM2NbZqBEa3+Sx07Ss3QnCVF2ACtWdHt?=
- =?Windows-1252?Q?7z3cQPv6tJ0y1HS9fuxEuTsyNws57MDEpIe589mGSGg=3D?=
-Content-Type: text/plain; charset="Windows-1252"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xnhaKMM1
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so4471460f8f.2
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 09:45:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798566357; x=1799171157; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WMR5JqyvyFOzIJMLzsroi2cwZxOv0fLnJ08jLNHIUHo=;
+        b=xnhaKMM1iiShB7y0yjoAqQRM+P+2jBtUyeCdp7UKDs5spD9y4XNAv+D7N0kk6GKwQ7
+         4uy/YuMf9lcvI28xFE4G3QzZJPOOP8smmWwqdvkXHxgtU7qALXpyNPM17003MpNB2Q0+
+         4ctk+maChz6nrbjowlg9/KZXTz1euPlYSelZZaC2E7jdA5Lcv4vf+TXV+1Dg/3T+winC
+         LMDyx9gGLA1WpKDC95CzUREv8icLbm/BtjVq+5HVxxPZ5QS9csYISxXWux92im8H5KAo
+         TzEQAwqPI3zZExAYzTAOTyyKw6nslMMW6sDdJd1JeChMBKKgEBZgt160d1SLUpADXtFP
+         HbdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798566357; x=1799171157;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WMR5JqyvyFOzIJMLzsroi2cwZxOv0fLnJ08jLNHIUHo=;
+        b=ND8BNRVR7H4jXEZW2TY9VdLxAKacPOpIRFg9Vdv4foAltIMHKCqupe/eg31WwWvVyP
+         BVWkSJJWh0RQk1PZJ/rX0YWqMWRvghAJM7zMfA7VDUWYZkoj0Qrg7hUynoKPC6BUsCpe
+         nEhGIMZBMsUy/rrN6f7BvyCbkWx4X+VY+zBdcQHSr/BypebymjoDC3SJKNSmBSZzuGMs
+         OhKwTG4t17hYNLVFYSxd0i+fAPcz2CB785RwVCQoZKKZ0AvO36FmbOLNtM95MxR6bcL/
+         2yGMylauPRfdiYPAmiLVwF8KvZKG96Xwnlozc3SoajkzdkSRVS6DL3o8ExRwETdZm6pR
+         efog==
+X-Forwarded-Encrypted: i=1; AL+hErE66DCtqhzNkZLqDxHrTtJ0Htky/4REr8ELfVRYIwgcF3ZGA3xq4AfpCueWHY9/sfHfHfOG8jY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGaBj7/TA9PiSwY3Dc5gHKBT0JMzI2ODbSe1Y/kzE85/Q7wXrSU
+	uUcsxCVnhqthXavGA/1yJTEEkYIy3//ZgMlll1ZWEDGkf4QZlaLP+/c8
+X-Gm-Gg: AZFdTZdo3/PxSO+EYvvAEfXko6JwZOfFyAorXa83GAeK6S0Xz2xRMq4F9LHhooZRhqQ
+	SxMlMHzRL7+AGosV5/hf3603nrn16fzN2eydfc5lyuzOt8L8YkYh9qJ44gsIkANgJFfTR6gqclR
+	qP07N7bmQgEUgtTbjUHcHULx/EFBFV9Q4mbgIOFPKabK26hLVH7YOLa2HhEGl3Ibguo+vgKJO+n
+	hRp4UIb4yF8y2ZQXkdS63KhKqC3gHrMpyiOIvSTOaYNFc5YRHcTytyzZZrXH/BCFRJpbYRrJAle
+	lSuJFuakCKU4uXNT3MqAE3IpF+XfoWdXJ8d51sW6D3IcylcrYvSEH/qejb/8kQoj7KIsXW/18xr
+	S7A0C1wEd30Uoye8OVnGq8LwkBLtb0DOIJ8kjtNdtQk9timpAzy7K9K4Hw/x0/9oi0pP7txwKMr
+	cODzG+NwDcjRJ8GAU/JWYzWi6k+TS5Uk7JoPIxzmv3wmae5Ik5RgHAIoB2c19eZYzYnH6RjyKga
+	QeEP4MMxbfvCXv9WL7RXAfVD7xxCZiUGrd60HxLrKSfgSE8oJILyybaM4+mQj+HyanFNZMwc3Ma
+	9K0QCs/jyXunH39Ue1I7kbhwl58wUhMFaJ6tddKaooOi/CuD
+X-Received: by 2002:a05:6000:240f:b0:4f1:5b83:6e2e with SMTP id ffacd0b85a97d-4f15b8370e1mr22112499f8f.6.1798566356547;
+        Tue, 29 Dec 2026 09:45:56 -0800 (PST)
+Received: from metepc ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm50055262f8f.48.2026.12.29.09.45.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 09:45:56 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: [PATCH v2] vhost_net: do not busy poll a virtqueue without a backend
+Date: Tue, 29 Dec 2026 20:41:41 +0300
+Message-ID: <20261229174537.576145-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -169,74 +98,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYRPR01MB12901.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 928cb35f-dde6-4829-821f-08df65d3779a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 17:45:02.8555
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSOPR01MB302911
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Andrew,=0A=
-=0A=
-> I don't know RSTP too well. If there has been a topology change,=0A=
-> shouldn't there be a call to port_fast_age() anyway? Or does it=0A=
-> operate differently to STP?=0A=
-=0A=
-The key point is that a topology change can occur elsewhere in the=0A=
-network while the local bridge ports remain in Forwarding state.=0A=
-=0A=
-In the current DSA implementation, dsa_port_set_state() triggers fast=0A=
-ageing when a port transitions from Learning or Forwarding to Disabled,=0A=
-Blocking or Listening.=0A=
-=0A=
-However, receiving an RSTP BPDU with the Topology Change flag set does=0A=
-not necessarily involve such a state transition.=0A=
-=0A=
-For example, I used the following configuration in my hardware tests.=0A=
-=0A=
-- Port 3 =97 old path to the destination=0A=
-- Port 9 =97 new path to the destination=0A=
-- Port 13 =97 traffic source=0A=
-=0A=
-All three ports belong to the same hardware-offloaded bridge.=0A=
-=0A=
-1. The switch learns the destination MAC address on port 3.=0A=
-2. Unicast traffic addressed to that MAC continuously enters port 13.=0A=
-3. Port 9 receives an RSTP BPDU with the Topology Change flag set,=0A=
-   simulating a topology change on a neighbouring bridge.=0A=
-4. The userspace RSTP daemon requests an FDB flush on port 3 via=0A=
-   brport/flush.=0A=
-5. Both ports 3 and 9 remain in Forwarding state.=0A=
-=0A=
-The flush request succeeds, but no state transition occurs to trigger=0A=
-port_fast_age(). The stale entry therefore remains in the hardware FDB.=0A=
-=0A=
-I confirmed this behaviour on both NETGEAR switches described in the=0A=
-cover letter.=0A=
-=0A=
-Hardware FDB entry removed=0A=
-=0A=
-                 Before    After=0A=
-GS316EP (RTL8382)   0/6      6/6=0A=
-GS750E  (RTL8393)   0/6      6/6=0A=
-=0A=
-Without the patches, no traffic reached the new port during the entire=0A=
-eight-second observation period while the destination remained silent.=0A=
-=0A=
-With the patches, traffic reached the new port through unknown unicast=0A=
-flooding, with a median time to first reception of approximately 10 ms=0A=
-on both switches.=0A=
-=0A=
-The underlying issue is that an explicit bridge port FDB flush request=0A=
-is not propagated to DSA. This can affect any userspace application=0A=
-relying on this interface, independently of the spanning tree protocol=0A=
-in use.=0A=
-=0A=
-Thanks for looking into this!=0A=
-=0A=
-Hiroya=
+vhost_net_busy_poll() disables and enables notifications on the paired
+virtqueue without checking that it has a backend. When polling from the RX
+path it also reads the avail ring of the TX virtqueue. The ring addresses
+are only validated when a backend is set, so vhost can access a ring that
+is not in use or was never validated.
+
+Leave the paired virtqueue alone if it has no backend and keep polling the
+active one.
+
+Found by Sashiko. Tested in QEMU with a backend on
+one queue only, in both directions. used->flags of the idle ring is
+overwritten in 30 of 30 runs without this patch and in none with it. With
+only a TX backend, busy polling still picks up a descriptor that was
+queued without a kick.
+
+Fixes: 030881372460 ("vhost_net: basic polling support")
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+Changes in v2:
+- Keep polling the active virtqueue when the paired one has no backend,
+  v1 returned early (Suggested by Jiaming Fan)
+
+ drivers/vhost/net.c |   16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+index 2adfe3678f..7c09dac23d 100644
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -558,6 +558,7 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+ 	unsigned long endtime;
+ 	struct socket *sock;
+ 	struct vhost_virtqueue *vq = poll_rx ? tvq : rvq;
++	bool has_backend;
+ 
+ 	/* Try to hold the vq mutex of the paired virtqueue. We can't
+ 	 * use mutex_lock() here since we could not guarantee a
+@@ -566,7 +567,12 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+ 	if (!mutex_trylock(&vq->mutex))
+ 		return;
+ 
+-	vhost_disable_notify(&net->dev, vq);
++	/* The ring of the paired virtqueue is only validated when a backend
++	 * is attached. Without one, poll the active virtqueue alone.
++	 */
++	has_backend = vhost_vq_get_backend(vq);
++	if (has_backend)
++		vhost_disable_notify(&net->dev, vq);
+ 	sock = vhost_vq_get_backend(rvq);
+ 
+ 	busyloop_timeout = poll_rx ? rvq->busyloop_timeout:
+@@ -583,7 +589,8 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+ 
+ 		if ((sock_has_rx_data(sock) &&
+ 		     !vhost_vq_avail_empty(&net->dev, rvq)) ||
+-		    !vhost_vq_avail_empty(&net->dev, tvq))
++		    ((!poll_rx || has_backend) &&
++		     !vhost_vq_avail_empty(&net->dev, tvq)))
+ 			break;
+ 
+ 		cpu_relax();
+@@ -591,11 +598,14 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+ 
+ 	migrate_enable();
+ 
++	if (!has_backend)
++		goto out;
++
+ 	if (poll_rx || sock_has_rx_data(sock))
+ 		vhost_net_busy_poll_try_queue(net, vq);
+ 	else if (!poll_rx) /* On tx here, sock has no rx data. */
+ 		vhost_enable_notify(&net->dev, rvq);
+-
++out:
+ 	mutex_unlock(&vq->mutex);
+ }
+ 
+-- 
+2.43.0
