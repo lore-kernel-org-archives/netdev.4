@@ -1,105 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.27
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798531614;
-	b=JqG4GLIUk/W7EeWWe2J0PP9MQhb4E/HsUzx/yrnv66AxCjWJPbunkH8pTmBCHFdKIWDE
-	 etBUxx17Yj3wwSY1wB/wc5D0f4rXYRGmHN948M/HnicA9uYoG0N9KJlVIkV7BBmw43+N1
-	 YuLeLP4B8OIMzyxHRLN4mbcg+WwW0zUQ+PLl3mjWf/GRASsA5ogvmygIU0Ror8HpL44s+
-	 GlN9dSFNpbz4BM+AAVH11NywOXTluZTTjzouvd7NS/4tQ/sYO523X4kYmJN6Ql6jAU0m2
-	 YDiHMFqCekgHRukOdyVrnU3S1/Xs34TdMU2oKJASYWZOFR74bYv7A6VNWB50psknTjA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531614;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NpyvfqSbP3lyOcVwj0F2AlWJleMU73pEyBBAy+ez574=;
-	b=1Qd4Z0z1F005IHsl7yf1uDndvwRHBanxic8LTecqBe/2lUy+A+UlQ+MS6zSM0xZtampC
-	 /+eEK8O2+/bJhTGQgGTceN8emkIDzQDXV7SBYMmJnGIwRCXBtkJbfIY/WgT6+KTBXNufz
-	 UR/VII/mUT5HVAMx9j3Z6HQpnKqYP3EZMlJ3UmuaZQCHguU223qAd1221Hv26oXMPtgFT
-	 7V6Jwrj4Lv5B7yFsSqBX03g9C58ZjnhCbkCOqtBJzoeo0PKNjwC5sncEH/Fz+leu3bHGa
-	 On4gv/14uVYC4EMdpdeghbQxpXfhRDm2+Yeh2XzIadzBhFHPWBuaOoA487Mwfopjrdw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=twWBt+tc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.27
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012027.outbound.protection.outlook.com [52.101.48.27])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798532120;
+	b=2s+J1bmlVGZF2irvUKahl3CnwaH53155jWFl6TPnPYaYY9YUW3tpJKmQGcws+xrh1JmW
+	 AlgD6AzhN9n0fi2WVHCXUwztMCS98cr8xlui2zhIT8et0YXTQB4T3kdPiyiHrunxgktfs
+	 X72ZDBCTlkZEPT1BgiM059thtmU3/C2kZrN7PBqycd3t7RnwWDynDxV5JwEcWIqmjN5Mz
+	 XQCpOogqkYGnF/mykkdBXN1gZYPNABCKAMjzyKZZCBizjBIEXj0sFvSr5mFP3+lCafAcR
+	 YEKvZMf+v21ccej97BytZ2AKug7hbq8kn5EJWfICebdnkuzZP22H3yJuN3ywL5CeWJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532120;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SkruLO5rdEqBM73q0QEO/X0eVCSvfmk/WGtpBKsmpYU=;
+	b=eoL+zOg8jXw+6/fSLJMkRCoHkXWvGPrr/no6OoI65agoen68iJaHKSz6yMWb4tAscQYz
+	 7evFrO3N2Fd91SmManOzfrpOqW8KEV0gG60BIdZ/zJqE6TRmsoKY/eXSxN7yNWfxFdWWb
+	 YwuOQwwPAG+fKT9vY8/Zr4lQbEZLMNRXkj2tEi7pg1Q6V3Fi+dck3nf6JkeYe2MhPsYKj
+	 JboaL8IDkpH/0nCe8RQ0WOS46Y7FHz0+zv+uEjoQom6AL/3XrTm6CMQAOW4WNCQCXBlOf
+	 BwO6ClHpZumoSB1xRB2dSbsk1IcdobegfjA+4994D1vgwN1WZdFqUXXHizbzotpg6Xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6GaMSdv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9E4606A31F;
-	Tue, 29 Dec 2026 08:06:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9E4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4B2606A330;
+	Tue, 29 Dec 2026 08:15:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=twWBt+tc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=w8iKIKHran81n/edinGdWTEcVhM91BLYCfTypiFq7mWf2tkASQ+lwSCg5nRI5Ntd8knjTXZ7hQPv6xVKChcyuQHXiAZFF0W3DfFa2GKpKJW6+63RIXjQ5xtYQFmQC7xccgSVAH0ZYqC3n9n72FAB2XjW6HPGy29JU48rBujbsV5QfB+RvV8spHslYOTRro2JotiPp6REleuE5QPS8yxj/es1oON5WHc2gatYuijWzcacqYqDRSQE1UQmEpH1zAdc8T+nW8mxaZ27leeddaF9KAH+3tLESQCu44/tEAvbZn+TwUsUrfF1HsO6j5VDHhA4oyiucA345YW6akJpAet9lQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NpyvfqSbP3lyOcVwj0F2AlWJleMU73pEyBBAy+ez574=;
- b=BqK2DKoi8QN5V538k2Jw6LEQI6ZjWjtomMtLW6Q9yKaiord6wxbgCi0SYVjpoTD0ykyFDnlhT4Duc6yfLiwcJAOQ3j9v5KJ92d4IBIsuwxeIxN9f3NDQQ0AOWfPdGVxkGgoKw7TDV/0sY0zjfZElPQaSs+QIXeRbei+kpxhzAXE/p9rBSa0slTQAa4S3jaP9ybETbEVfVjubbfsq2iWLkhPalUOm+sR07n2WN6aCVKkH3ULgI5z+kLwuyOgTbdtNWAIbvoo0xecqwtOKp+cTjN5voUMdNcoSFtiMorgTdMxA56R0yR7T17e/bqIlBXEk+oEJV+dLTZdhHvkZM7tQTw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NpyvfqSbP3lyOcVwj0F2AlWJleMU73pEyBBAy+ez574=;
- b=twWBt+tcnuauoUnhd9ziJt/NSELTcImkTlTomUV3h43hxjE3j2qvhfI/ZZlEhw4GgW5ycw1Pq39ToSi5PYbl+H6T8q5NZm0uMaYvy2+6uuCD4uOnS3HNNHs4MTtuPPT/9B7Lh0ZN6cqhgKJJOOh/i1QmSLjG/zj43RKL2bKWyDdqQERTf/pjrbSuZrFkQLSk7R2627fpZmzNZlmumiR6CeF6MGtXroXgC8NCOT89Y5YRY8Cfv+qsg2v+azBjqof3UITPKG72i9FkykctP7OZ+7DhZ9qJmD5d2EZclzhXtqFoSus+dBdPr+AUB3JKMeEtcZGJlRhy0w8oeUAVzLfdLg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by BL1PR12MB5852.namprd12.prod.outlook.com
- (2603:10b6:208:397::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 29 Dec
- 2026 08:06:50 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%2]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 08:06:49 +0000
-Message-ID: <150cadbf-a9c4-4639-9a67-6dd62c6cc87e@nvidia.com>
-Date: Tue, 29 Dec 2026 16:06:40 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 2/2] net/mlx5e: IPsec, fix oops on xmit with the SA
- of another device
-To: Alexandre Cassen <acassen@corp.free.fr>,
- Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Cosmin Ratiu <cratiu@nvidia.com>,
- Boris Pismenny <borisp@nvidia.com>, Dragos Tatulea <dtatulea@nvidia.com>,
- Gal Pressman <gal@nvidia.com>, Carolina Jubran <cjubran@nvidia.com>,
- Willem de Bruijn <willemb@google.com>, Jarod Wilson <jarod@redhat.com>,
- Jay Vosburgh <jv@jvosburgh.net>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org
-References: <20261228143421.2496980-1-acassen@corp.free.fr>
- <20261228143421.2496980-3-acassen@corp.free.fr>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <20261228143421.2496980-3-acassen@corp.free.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TP0P295CA0034.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:910:4::19) To SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6GaMSdv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259D21F000DD;
+	Tue, 29 Dec 2026 08:15:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798532119;
+	bh=SkruLO5rdEqBM73q0QEO/X0eVCSvfmk/WGtpBKsmpYU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=P6GaMSdvB/em93Ub9k+FQrMqHvnMd2hJ2rk60kS8e47lc6Z/lX53erVACPporowXp
+	 e+HvBrbh/l95PI/qV498EGYzkJdO6UZCKtOtlcATxX62fw3iw2ZqXsFIJlvBlJh/U7
+	 IjEMTObrDPnrPRNj214jF2XxqztiGq32Ehre4gmJj6+WpLmaVUl6WpNwD3qCQLnPBz
+	 4cs8V28xqigtCh/0ewUokUWfUPpI247G6rdEr3Dv5egSoEksWgZcDWNoZzf1oPuliK
+	 CcVA4qnA6iDXV3Lbewh7Zf7CsY5RFJcR/ftmq9jCQvRUiq+G0NWzYRNF47PX3XWtnE
+	 LxiOKglji9sCQ==
+Subject: Re: [PATCH ipsec] xfrm: limit recursion in esp4_gso_segment() and
+ esp6_gso_segment()
+From: netdev-bot+sashiko@kernel.org
+To: malhyuk97@gmail.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev
+Date: Tue, 29 Dec 2026 08:15:18 +0000
+Message-ID: <179853211868.2435140.3532076876822866228@kernel.org>
+In-Reply-To: <20261225080419.201388-1-malhyuk97@gmail.com>
+References: <20261225080419.201388-1-malhyuk97@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,91 +64,212 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|BL1PR12MB5852:EE_
-X-MS-Office365-Filtering-Correlation-Id: 203eb730-fd02-4a88-7bbd-08df6582b0ac
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|23010399003|261223233116899003|1800799024|376014|4143699003|56012099006|11063799006|22082099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|18002099003|10067099003|41080700001;
-X-Microsoft-Antispam-Message-Info:
-	EpPx9qhzZ8NrH9v3gMHHPSg4WYjPCVbuBIDeZrnpeTjBYzn+XQM9g0ZSsrbnwQECZhqtsRdLUfBhDGmGEKd4gXfNFBi96LMm7FG0VxbbpR3Ju68ZP2G2cq/1yu/IJrTUaeX3q8QDar4AK69yxK6LUZubXVxh2cXItu1fnZoo1d8fV0YZMPxfP6P+x1poVQca/av9NtnJYdWEaHFADgReXl1nDJFz+bj4btVguvI9799pPPs0irVuDzqPZKRHUOQM3B2zBIzMGy1n83E7275tIHi2IMNZ340nGkf4Nv8zmVa9UTXcbCXppgAWogV7eyBmnCyaXuF0fW0jjT+x9uOxjuf+TakUB1L8FfinO/ftlvrM/0j6iunNnigaCf0igjuTojNugnpDib91QMEFg3Zn6Fty+RuL7plG7eYyAe3HmM/4Hp1nkWJrhm5sJ90ehXBrAcX1YNsmUOhjvAmvMVdRA1ShMKwsBZZu79oHDDvPf+J4JMpCTEgmEWAwl3iK42l5YZKJ5kZ8WPx1Kc8CnJM7Va8HsY3tOgmK0HTZdyRJEyGhGFRx1mZnE6SUx2q+FK4IqJKO5EdxeS2gNvUow5u6VRSni865VnPw0lFVxzNenwZoCPrnKKDBYC1DebIjaE8W7hsnzxlIXxbwCvI4HwASwUSo7hE326OVF56gEcfmpcYAnCxUgClvTMXeUGFmwd6O3aAhJfCan/NN6YhemJCmEihIXDG/jGpfdNTv9iOTBsI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(23010399003)(261223233116899003)(1800799024)(376014)(4143699003)(56012099006)(11063799006)(22082099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(18002099003)(10067099003)(41080700001);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bDVYUFFaLzNWaWRCTDgzeFUySWkyTVFnQWdXYzlBRFhSSk1TbVlrdVRCOVg5?=
- =?utf-8?B?UUdSbzRXY2RBZ1U1cDRnY3NaYXRBbHFSeWJQK3NDaVh4R1lET0ZacGNFcXlz?=
- =?utf-8?B?SzJ6dDQvWFFhMHlrWFNJd2dFMjBWTk83OEtPRG15ZFhnVXFKU2pmb2NsK1NO?=
- =?utf-8?B?UGNCbWgxallBWGxINDZVanZJaXkwemZMVnd4Uk14YkhpU1dWZUg0b1hpWXRP?=
- =?utf-8?B?MnN1VDZBd0h2L2F2TGIwL2lFV0VrZjRJK3dDVW5aNk41b2IvLzBHUTdWK3BW?=
- =?utf-8?B?dFNrbFZkemN1Nk9KL1ZtVW01SjJzUytpU3gyWVBpZGRyd3Yrb1k4Qnc3a3RX?=
- =?utf-8?B?bm9CY1dYMDlHaDdEMU1SQU5qOG5LR1JrOWJTV0h1aVp0WGZ0dzFMekxWZXVK?=
- =?utf-8?B?SjE3dnVPSnNrMEtWUEd0VFk5bTRWWkNwVkhlTjlHS2pVMzlYVzlnc2toMmZ3?=
- =?utf-8?B?ZFRWYko0aE9wUDA5UzVrQ2RDemFwZXNLRVNWZ1hRd0djbTJpekYxQmM0aVVy?=
- =?utf-8?B?Tlh5UnpPa1BiZjQ1Qi9hbmthUDhCVjNIZThJcVBRS05CM0lxbkR1L2Y2cG51?=
- =?utf-8?B?RDUrcUpnNSs3b3hTdEZidmVZRmpaUkx4WFdvTW1VcENWTnJ6N2o5UndsTWVv?=
- =?utf-8?B?clYrN0xLbndIR25DWU5GQlVwa2Y1dWlIaVdzaVdoVldXV0pQa21VZ3NybTJs?=
- =?utf-8?B?M0ttelIzSEJFcnovbk5kUDRidDRmekNJMEtHUGdEV1YzVzJIaThFc2xyb1gx?=
- =?utf-8?B?bGJrQVdMa0h5VENNM0J2WTB2KzBtcEI2NzdwOGxrVWJPU2hSV082S0xhNUdp?=
- =?utf-8?B?TzJPNmdMV2NpQjlMY3pacS9lUkhUNm8ybXJOaDQ5UmVmMTM5azVMN1ROOWkv?=
- =?utf-8?B?T1NBcGd4OFRITk4xUU1HT25McDhvYStiWTU0Vm9PYmpqME1VbURTQUVjbFh3?=
- =?utf-8?B?NUsyRWdNMjNJR1J1SDNzdlhxK1pEd2R2TlBDeXp1U29iNThRL2NSRk1mSm9F?=
- =?utf-8?B?TE5Cc3lxNU1WcmR5Yk9mTkpreUd3bUJ2Ti8yZ0RFRFE1MVRjWS9QZmpqOXd0?=
- =?utf-8?B?ZGYxcXJaNXNQYkUrckFCS3FRclF1WUdOR2RiUWxTdWFTdWo1cTIrRXg2TjJY?=
- =?utf-8?B?QldHOE1TSHNMYkIxUC9mcndKcHc5SXhYeGlBQ25NN0ZNdytsL2grUjFXbkdP?=
- =?utf-8?B?bEgvKy9ZNlFBcXlGSEVXYklralNjNDRVNHFkMnVkOVp0bm5kdkkrUXE4RVZz?=
- =?utf-8?B?UkxMbmdpS1Y0b1ArVk9jNTdSMXZPK1RXU2ttd0N2YjBnVmtTTnAvMTRkRElt?=
- =?utf-8?B?UHZjeWVDQTJvOWloQy9jTHBhdkJhNmZ2RXpoaU1UZUxSblNiQThybVhubTY1?=
- =?utf-8?B?dWh4UWRrTU1TODhRWGkxU3ozSTVDbWxjSE1la00vOU5UV2x2WUgvbXVDY1d1?=
- =?utf-8?B?eVd2NTJTbUJSSXc1RHE5czluUFhGSHRsTVQ2YUl1V3JTT3AwUS9VK25LK0lx?=
- =?utf-8?B?UTFIMG5uUzNSOWVrMDVGZHRHR0FNaGQxazB3QTFMZm02bzg5VDJnVkJGRWQ2?=
- =?utf-8?B?MTlMMnhYd2NCcFBSMG5MYjlJSDlGZFU2R3Z2aklZTG1WSmxrbjB4VlZJTnpJ?=
- =?utf-8?B?YitLVlhHQmQxQnBVVFVmZDJoSFd4cmd1Q0luaWRCaEhjVlJvVTNCNWZsck1u?=
- =?utf-8?B?anJwZm1OVUpkanpxNmR0cnF0WGFHN1EzaEcyTlNINVpnRFlFUERiQVVHRjkr?=
- =?utf-8?B?UHRCTExLQlM2alA5aU5Hc09EL2pSU0o4YUFOZTJFM1FaMkxObnliZjVVbW1E?=
- =?utf-8?B?SGFJQmptTW5Kb3R6SjJweXFBYjd2cndmTndkUGUwTm1UUGZxZVBteTJkV2Uy?=
- =?utf-8?B?bUlkUFBvY0xxWjY0a3c1RmtZb0ovSnk1MHlvbEJGZ1c2R1dobTVGVzFzZXFs?=
- =?utf-8?B?Nmt0THg2d0dzam5oR2lMWVRkdDdsNmtVR3hSZW8rOUh1KzNwc3NvemlERzlw?=
- =?utf-8?B?Q2tOZ1pvVU9lT1IxT01XS3FUdnJJODA3SnovL0Z5VHBCbDhzQXlRNXNTbzQv?=
- =?utf-8?B?N0xRcEVlYjdEc3R0VnNiRFFhWU5LRmhlREJlZnNzbDBaZWdXYys0ZHltcFpm?=
- =?utf-8?B?dnB5ZFYzRmZkQnRIcGVhN29uVjdLVC94cjIrZmw2akhRRDRtWFVpcDNXWUNO?=
- =?utf-8?B?QVQwTUlrRHRsWkZldjdXM3lzNzQrVDFqREx1Q2UwblpwZkdkU0JxMTJEa2hY?=
- =?utf-8?B?UHVML0UyQmVpMi9MZFNOcDU1SlM3bWZJNjg2a0IyT25RamY0WEU1WnFhcHdE?=
- =?utf-8?B?bjl5RS9wRjFmYTRHOTVrOVVBQWJ6MlhJR2g3aDNDU3BIRmphOW5Ddz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 203eb730-fd02-4a88-7bbd-08df6582b0ac
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 08:06:49.5132
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tpzqauXmK9LxKs2MEDmTXmLDEx95W10FGoggYLNtByryqMqTPRuyo7hwF881KuWv7ONw6wsukJFSsh+KeMcBCw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5852
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 2 (1)
 
-On 12/28/2026 10:34 PM, Alexandre Cassen wrote:
-> TX data-path casts the handle of the SA in the secpath to an mlx5
-> SA entry and calls its set_iv_op. xfrm sets XFRM_XMIT on a packet at
-> the bonding device of an offloaded SA. validate_xmit_xfrm() returns a
-> packet with this flag as it is, on any device. A TC egress filter of
-> the active slave can then redirect the packet to an mlx5 netdev.
-> A bonding failover also frees the mlx5 SA entry while the old slave
-> can still have packets of this SA in its queue.
-> 
-> For a TX crypto offload SA, set_iv_op only depends on the ESN flag.
-> Test this flag on TX and remove set_iv_op. The device has no SA for
-> the redirected packet and sends it without encryption (focus here is
-> to fix the oops, the drop is proposed in validate_xmit_xfrm() [2]).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I think we should get the XFRM fix in first. Otherwise, applying
-or backporting this patch alone could turn the oops into a silent
-plaintext leak.
+- [High] The depth limit still lets esp4_gso_segment()/esp6_gso_segment()
+  process nested ESP headers, and one nested header is enough to crash…
+- [Low] The comment on `recursion_counter` in `struct skb_gso_cb`
+  (include/net/gso.h:23) reads "Number of IPv4/IPv6/NSH GSO handler…
+- [Low] The changelog does not say that the ESP check consumes the budget
+  of 5 shared with the IPv4, IPv6 and NSH GSO handlers.
 
-But with the proposed XFRM fix, do we still need this patch?
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  xfrm4_beet_gso_segment() and xfrm6_beet_gso_segment() pull past…
+- [Low] This problem wasn't introduced by this patch, but
+  esp4_gso_segment() and esp6_gso_segment() compare `esph->spi` with…
 
-Thanks!
-Jianbo
+--
+
+xfrm: limit recursion in esp4_gso_segment() and esp6_gso_segment()
+
+This commit makes esp4_gso_segment() and esp6_gso_segment() call
+gso_recursion_inc_test() with IP_TUNNEL_RECURSION_LIMIT, so that a GSO packet
+with many nested ESP headers is dropped instead of overflowing the stack. The
+counter is the one already used by the IPv4, IPv6 and NSH GSO handlers.
+
+> On commit 19ccdec18fd3 my reproducer panics the kernel in 2 of 2 runs. With
+> this patch the packets are dropped and packets without nested ESP headers
+> are still segmented. I only tested the IPv4 side, esp6 has the same code.
+
+[Severity: Low]
+Does "packets without nested ESP headers are still segmented" hold for every
+such packet?
+
+recursion_counter is shared with the IPv4, IPv6 and NSH handlers, so one
+ordinary ESP header now uses one of the five entries. Take a GSO packet with
+an outer IPv4 header, one transport mode ESP header and four further nested
+IPv4 headers:
+
+  inet_gso_segment()       recursion_counter = 1
+  esp4_gso_segment()       recursion_counter = 2  (new with this patch)
+  inet_gso_segment()       recursion_counter = 3
+  inet_gso_segment()       recursion_counter = 4
+  inet_gso_segment()       recursion_counter = 5
+  inet_gso_segment()       recursion_counter = 6, returns -EINVAL
+
+Before this patch the total was 5 and the packet was segmented. The check in
+esp6_gso_segment() uses up an entry in the same way.
+
+Could the changelog say that the counter is shared, and what that means for
+ESP combined with stacked IP tunnels?
+
+> diff --git a/net/ipv4/esp4_offload.c b/net/ipv4/esp4_offload.c
+> index 2309468cfc3d4..261c599ec50cc 100644
+> --- a/net/ipv4/esp4_offload.c
+> +++ b/net/ipv4/esp4_offload.c
+
+[ ... ]
+
+> @@ -220,6 +221,10 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+>  	if (!(skb_shinfo(skb)->gso_type & SKB_GSO_ESP))
+>  		return ERR_PTR(-EINVAL);
+>  
+> +	/* The inner protocol can be ESP again. */
+> +	if (unlikely(gso_recursion_inc_test(skb, IP_TUNNEL_RECURSION_LIMIT)))
+> +		return ERR_PTR(-EINVAL);
+> +
+
+[Severity: High]
+Can a single nested ESP header still crash the kernel with this check in
+place?
+
+The limit allows re-entry until recursion_counter exceeds 5, but nested
+entries reuse the outer packet's only xfrm_offload and xfrm_state.
+
+Consider a BEET mode SA with a non-IPv6 selector, and an inner IPv4 packet
+that has IP options and protocol ESP. xo->proto is then IPPROTO_BEETPH, which
+describes only the header built by xfrm4_beet_encap_add():
+
+  inet_gso_segment()             recursion_counter = 1
+  esp4_gso_segment()             recursion_counter = 2
+    xfrm4_beet_gso_segment()     reads the real ip_beet_phdr, proto = ESP
+      esp4_gso_segment()         recursion_counter = 3, check passes
+        xfrm4_beet_gso_segment() xo->proto is still IPPROTO_BEETPH
+
+On the second pass, skb->data points at sender-controlled payload, which is
+again read as a struct ip_beet_phdr:
+
+net/ipv4/esp4_offload.c:xfrm4_beet_gso_segment() {
+	...
+		if (proto == IPPROTO_BEETPH) {
+			struct ip_beet_phdr *ph =
+				(struct ip_beet_phdr *)skb->data;
+
+			skb->transport_header += ph->hdrlen * 8;
+			proto = ph->nexthdr;
+	...
+	__skb_pull(skb, skb_transport_offset(skb));
+	...
+}
+
+ph->hdrlen can move transport_header by up to 2040 bytes, and __skb_pull()
+then pulls up to 2048 bytes with no pskb_may_pull().
+
+If the linear area is shorter than the pull and the skb has page frags, does
+this hit the BUG() in __skb_pull()?
+
+If the skb is fully linear and shorter than the pull, does skb->len wrap, so
+that the handler selected by ph->nexthdr runs on memory past the packet?
+
+esp6_gso_segment() and xfrm6_beet_gso_segment() in net/ipv6/esp6_offload.c
+follow the same pattern. This comes from code inspection and has not been
+reproduced.
+
+Since a nested ESP header can't be segmented correctly with one xo and one
+state, would it be better to reject any re-entry into the ESP handler rather
+than allow it up to a depth? Should the BEET handlers also validate the length
+before reading ph and before the final pull?
+
+[Severity: Low]
+This isn't a functional problem, but should the comment on recursion_counter
+in struct skb_gso_cb be updated as well? esp4_gso_segment() and
+esp6_gso_segment() now increment this counter, while include/net/gso.h still
+says:
+
+	/* Number of IPv4/IPv6/NSH GSO handler entries for this packet. */
+	u8	recursion_counter;
+
+Could ESP be added there, or the wording changed so that it doesn't list
+protocols?
+
+>  	sp = skb_sec_path(skb);
+>  	x = sp->xvec[sp->len - 1];
+>  	aead = x->data;
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but can the SPI comparison just
+below this hunk in esp4_gso_segment() read past the linear data?
+
+	esph = ip_esp_hdr(skb);
+
+	if (esph->spi != x->id.spi)
+		return ERR_PTR(-EINVAL);
+
+	if (!pskb_may_pull(skb, sizeof(*esph) + crypto_aead_ivsize(aead)))
+		return ERR_PTR(-EINVAL);
+
+On the first entry the ESP header was pushed by the xfrm output path and is
+linear. On a nested entry it comes from packet payload, and the previous level
+only guaranteed its own ESP header plus IV.
+
+If the linear area ends there, esph->spi reads 4 stale or uninitialized bytes
+past skb->tail. esp6_gso_segment() in net/ipv6/esp6_offload.c uses the same
+order.
+
+Would it make sense to move the pskb_may_pull() check above the comparison and
+load esph after it? Rejecting nested ESP would also avoid this.
+
+[Severity: High]
+This is a pre-existing issue, but can xfrm4_beet_gso_segment() pull past
+unvalidated IPv6 extension headers? It is reached from esp4_gso_segment(), and
+for a BEET SA with an IPv6 selector it does:
+
+net/ipv4/esp4_offload.c:xfrm4_beet_gso_segment() {
+	...
+		skb->transport_header +=
+			ipv6_skip_exthdr(skb, 0, &proto, &frag);
+	...
+	__skb_pull(skb, skb_transport_offset(skb));
+	...
+}
+
+ipv6_skip_exthdr() only checks that each 2-byte option header is readable. It
+then adds the packet-supplied length without comparing the result to skb->len:
+
+net/ipv6/exthdrs_core.c:ipv6_skip_exthdr() {
+	...
+			hdrlen = ipv6_optlen(hp);
+
+		nexthdr = hp->nexthdr;
+		start += hdrlen;
+	...
+}
+
+With an inner IPv6 GSO packet carrying, for example, a destination options
+header with hdrlen 255, does __skb_pull() hit BUG() when the linear area is
+shorter than the pull and page frags exist?
+
+If the skb is fully linear and shorter than the pull, skb->len would wrap and
+the next GSO handler would run on memory past the packet.
+
+This happens at the first ESP level, so the new recursion check does not
+affect it. xfrm6_beet_gso_segment() in net/ipv6/esp6_offload.c has the same
+unchecked pull. This also comes from code inspection and has not been
+reproduced.
+
+Could both BEET handlers call pskb_may_pull() for the computed offset before
+the __skb_pull()?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225080419.201388-1-malhyuk97%40gmail.com
