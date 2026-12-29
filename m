@@ -1,61 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798558147;
-	b=KbZW8qwWQynF2iy62Y781O6WZ4A6mfAZtPPkLYhjLipxp0cv+1o442az/HxoS0ZOaEGb
-	 GXq0/NmBSX4mvZFMPDyBnbk6MFEyILZa9aa3xkMHVX4aywry9AFZhjveGN3frfvaRfQ2D
-	 Rm2wf8TA7U+x6oYA/x6qGX6QTVdZGIZ0U05w7He2NA7VbwA9va+GbRFliQ0lGu3cCoRZD
-	 SemoybNpNVaJFVvLXf5mhiBIlo8THfcZMakRNWbJ7FAyKBx2MxmTLNMo735/xwsPOBlBF
-	 1mYnzFVbl6oVUpsuUalG2YFLLMPLYQjbAXwjV3EOVfxIVSDY+29i6gNHarWMn6iNXJw==
+	t=1798558195;
+	b=WYL3pqPk6ZN69amhNZSXoBKn+68QaU98UmkfBU2wm/KOx/Z70BdrAilHkVs2AXdI6Rho
+	 218ZF4GTqLp5oqELmaopnLn8as+k2XPQVwx0H/n0u0Xnol0WXoOrGWBNSoeY4PIRw45si
+	 ANoBP+DaSBYLDk2rDi+KspYMoKhcj5p3ETQAmzZ2khIMIqPgH0KEAt9LPFKUumJyjufuu
+	 OGr4YZon3kBMuDrXQoTbqKjyNqXkieDR+AVObsLuxdlNT5nO9VOGoZskpGOCqoV9ipRV4
+	 BPSzrHFb7h8dMwugVQo7ZsoAmgdjphL1KAf2i48oflZsC4Q1xXFOPk9YhqpLWfs37Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798558147;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YmroQ/TtKArBAICvBiXxnONJiRYTMqzq3T3Nj/yadWA=;
-	b=B8PI9Npzo1mAcmOLkZQTFK1HsZ6r3lLUOQYiUjzujzehUrsD56lPEumhPvb1qAbrGMf3
-	 Ip4anhOS1SwOn/e59M4mEI1WbJeNLed0W8CHjL24n6zuDtw97M09J9exYmG/VL/QaNL1o
-	 oQeJ+buSKmF3cIhUCxLKlobWlKOQObAWr1yycHl7VNuYI6VC6xrPJcwW3vMiboO2pM2Z/
-	 NK/wVT04ZNjt37BuFtLCHW7ca2F7YoppD4F/BUJk3wFuwYILtFqXTxcnnUI3p/8SuucQa
-	 Y1vxU2DWNPiugHcdJe//IqN6w+ijX6bNV7c/AEBmDlU/ZvRx/+FV80aPLayTipJm+iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798558195;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Content-Language:To:Cc:Autocrypt:Organization:Subject:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3jUccCFvF9M+tVbzJNBodLWoSradUU0bj12NzvLk1xY=;
+	b=S0MeCrIJyafefUERCREhoLR40RMZ4oQhSEIzBKWitGjaHtqogIoM5TKtVzt69+EKaWjC
+	 5812OMx2nardrmraDrr0GV9+CPH9gviwknU5VaZ4DCZOkoi3QdjTBirmtXuhKJfUMvHOQ
+	 MmgRYi0pFPg1wkmJya5zUVb6RErKoLN/3sLzen+SQqoe9eBUFOhG7AI2RN4UGBlp+yrhF
+	 +DUhoEzAglbSGlZ36uqR6YhC2KhsBXDZzUi3cF/kUxq7z1AO6aG2KQ15QKnpDhA+08t1X
+	 mZdInCOe5k4y8Q3cYD8zIuAHuwGHdWpS/zvPa1USIMiX8xhisIthKMJXjpMyXvTjzRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8Lplike;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CanM7NMk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C11606A31F;
-	Tue, 29 Dec 2026 15:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2BD606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 15:29:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8Lplike
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292D61F000DA;
-	Tue, 29 Dec 2026 15:29:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CanM7NMk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68B8E1F000D9;
+	Tue, 29 Dec 2026 15:29:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798558146;
-	bh=YmroQ/TtKArBAICvBiXxnONJiRYTMqzq3T3Nj/yadWA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=d8Lplike7XARj/Vvf2eYVpKcUUutA8e6CGwkk7PufSQgsYJrje2cjrBQYP4NjK1uJ
-	 nYLUEMHnh2yx0JGWqckkjZ3FPNQFwIGc6QTYbhsXxrO8YWqupKmBTXyUZWNVo/KjQS
-	 72ZK9CFO/S6EnutXn/65kkxkjD1pjTh8nwedYIE6A6+gpWcUApO/JEJv80CxuZGhPN
-	 x4qE90jMNNLyFV2vAEASn8ZoGTdpiJtsJyor9qAP3BeUR+lSmEqjyp+vKbiARh/toi
-	 uYI9hVEIuRjK/F60ASYb8iuFf3Kx1WsajwA91F3T98Vf0Tku2u0xuyo+KgQVD7BUdt
-	 beVTabPMaURqg==
-Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
- netlink policy
-From: netdev-bot+sashiko@kernel.org
-To: bestswngs@gmail.com
-Cc: daniel@iogearbox.net, razor@blackwall.org, idosch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, bpf@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
- stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
-Date: Tue, 29 Dec 2026 15:29:05 +0000
-Message-ID: <179855814569.2435140.6550107355122681933@kernel.org>
-In-Reply-To: <20261227092827.19088-2-bestswngs@gmail.com>
-References: <20261227092827.19088-2-bestswngs@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798558194;
+	bh=3jUccCFvF9M+tVbzJNBodLWoSradUU0bj12NzvLk1xY=;
+	h=Date:From:To:Cc:Subject;
+	b=CanM7NMkgsCDVm7zJf2FnIs9cjSC8QkGQiNS1g463GxVYVTB+ikVhrVNx4J+uGNuj
+	 8FPIUle3s+Kggu0Do+/yKmCYRXjHyp8HxXI06WVh5U1IgpjL8OVSZQe4FhxAPqSdNR
+	 q+zvtSBcO8iaPARQ1c1S96aIJK8YlQf8HdT/Zy243+SNoNw0Z73neqrkpSuxx4DAsb
+	 DUIwQBNWV3hsj9154IucZ1i6U8uTQKGeD3n6Oc4TydvR8MpeT5DvIdQzctaGrMk9R1
+	 pjAUnlU0QiGPGd+SH9ENKTnQ6fzCN4gMeD+cVgnc9UTdSRId+X8sTZdrOjS+1ZQQmc
+	 rWHPXLhbfTMKg==
+Message-ID: <d23dcad2-0829-4a71-b69f-d08207cbbfc4@kernel.org>
+Date: Tue, 29 Dec 2026 16:29:51 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,180 +51,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+From: Matthieu Baerts <matttbe@kernel.org>
+Content-Language: fr
+To: Adrian Pielech <adrian.pielech@intel.com>,
+ Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>
+Cc: Netdev <netdev@vger.kernel.org>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Jakub Kicinski <kuba@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
+ YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
+ c7SPFMpMesgpcu1xFt0F6bcxE+0ojRtSCZ5HDElKlHJNYtD1uwY4UYVGWUGCF/+cY1YLmtfb
+ WdNb/SFo+Mp0HItfBC12qtDIXYvbfNUGVnA5jXeWMEyYhSNktLnpDL2gBUCsdbkov5VjiOX7
+ CRTkX0UgNWRjyFZwThaZADEvAOo12M5uSBk7h07yJ97gqvBtcx45IsJwfUJE4hy8qZqsA62A
+ nTRflBvp647IXAiCcwWsEgE5AXKwA3aL6dcpVR17JXJ6nwHHnslVi8WesiqzUI9sbO/hXeXw
+ TDSB+YhErbNOxvHqCzZEnGAAFf6ges26fRVyuU119AzO40sjdLV0l6LE7GshddyazWZf0iac
+ nEhX9NKxGnuhMu5SXmo2poIQttJuYAvTVUNwQVEx/0yY5xmiuyqvXa+XT7NKJkOZSiAPlNt6
+ VffjgOP62S7M9wDShUghN3F7CPOrrRsOHWO/l6I/qJdUMW+MHSFYPfYiFXoLUZyPvNVCYSgs
+ 3oQaFhHapq1f345XBtfG3fOYp1K2wTXd4ThFraTLl8PHxCn4ywARAQABzSRNYXR0aGlldSBC
+ YWVydHMgPG1hdHR0YmVAa2VybmVsLm9yZz7CwZEEEwEIADsCGwMFCwkIBwIGFQoJCAsCBBYC
+ AwECHgECF4AWIQToy4X3aHcFem4n93r2t4JPQmmgcwUCZUDpDAIZAQAKCRD2t4JPQmmgcz33
+ EACjROM3nj9FGclR5AlyPUbAq/txEX7E0EFQCDtdLPrjBcLAoaYJIQUV8IDCcPjZMJy2ADp7
+ /zSwYba2rE2C9vRgjXZJNt21mySvKnnkPbNQGkNRl3TZAinO1Ddq3fp2c/GmYaW1NWFSfOmw
+ MvB5CJaN0UK5l0/drnaA6Hxsu62V5UnpvxWgexqDuo0wfpEeP1PEqMNzyiVPvJ8bJxgM8qoC
+ cpXLp1Rq/jq7pbUycY8GeYw2j+FVZJHlhL0w0Zm9CFHThHxRAm1tsIPc+oTorx7haXP+nN0J
+ iqBXVAxLK2KxrHtMygim50xk2QpUotWYfZpRRv8dMygEPIB3f1Vi5JMwP4M47NZNdpqVkHrm
+ jvcNuLfDgf/vqUvuXs2eA2/BkIHcOuAAbsvreX1WX1rTHmx5ud3OhsWQQRVL2rt+0p1DpROI
+ 3Ob8F78W5rKr4HYvjX2Inpy3WahAm7FzUY184OyfPO/2zadKCqg8n01mWA9PXxs84bFEV2mP
+ VzC5j6K8U3RNA6cb9bpE5bzXut6T2gxj6j+7TsgMQFhbyH/tZgpDjWvAiPZHb3sV29t8XaOF
+ BwzqiI2AEkiWMySiHwCCMsIH9WUH7r7vpwROko89Tk+InpEbiphPjd7qAkyJ+tNIEWd1+MlX
+ ZPtOaFLVHhLQ3PLFLkrU3+Yi3tXqpvLE3gO3LM7BTQRV4/npARAA5+u/Sx1n9anIqcgHpA7l
+ 5SUCP1e/qF7n5DK8LiM10gYglgY0XHOBi0S7vHppH8hrtpizx+7t5DBdPJgVtR6SilyK0/mp
+ 9nWHDhc9rwU3KmHYgFFsnX58eEmZxz2qsIY8juFor5r7kpcM5dRR9aB+HjlOOJJgyDxcJTwM
+ 1ey4L/79P72wuXRhMibN14SX6TZzf+/XIOrM6TsULVJEIv1+NdczQbs6pBTpEK/G2apME7vf
+ mjTsZU26Ezn+LDMX16lHTmIJi7Hlh7eifCGGM+g/AlDV6aWKFS+sBbwy+YoS0Zc3Yz8zrdbi
+ Kzn3kbKd+99//mysSVsHaekQYyVvO0KD2KPKBs1S/ImrBb6XecqxGy/y/3HWHdngGEY2v2IP
+ Qox7mAPznyKyXEfG+0rrVseZSEssKmY01IsgwwbmN9ZcqUKYNhjv67WMX7tNwiVbSrGLZoqf
+ Xlgw4aAdnIMQyTW8nE6hH/Iwqay4S2str4HZtWwyWLitk7N+e+vxuK5qto4AxtB7VdimvKUs
+ x6kQO5F3YWcC3vCXCgPwyV8133+fIR2L81R1L1q3swaEuh95vWj6iskxeNWSTyFAVKYYVskG
+ V+OTtB71P1XCnb6AJCW9cKpC25+zxQqD2Zy0dK3u2RuKErajKBa/YWzuSaKAOkneFxG3LJIv
+ Hl7iqPF+JDCjB5sAEQEAAcLBXwQYAQIACQUCVeP56QIbDAAKCRD2t4JPQmmgc5VnD/9YgbCr
+ HR1FbMbm7td54UrYvZV/i7m3dIQNXK2e+Cbv5PXf19ce3XluaE+wA8D+vnIW5mbAAiojt3Mb
+ 6p0WJS3QzbObzHNgAp3zy/L4lXwc6WW5vnpWAzqXFHP8D9PTpqvBALbXqL06smP47JqbyQxj
+ Xf7D2rrPeIqbYmVY9da1KzMOVf3gReazYa89zZSdVkMojfWsbq05zwYU+SCWS3NiyF6QghbW
+ voxbFwX1i/0xRwJiX9NNbRj1huVKQuS4W7rbWA87TrVQPXUAdkyd7FRYICNW+0gddysIwPoa
+ KrLfx3Ba6Rpx0JznbrVOtXlihjl4KV8mtOPjYDY9u+8x412xXnlGl6AC4HLu2F3ECkamY4G6
+ UxejX+E6vW6Xe4n7H+rEX5UFgPRdYkS1TA/X3nMen9bouxNsvIJv7C6adZmMHqu/2azX7S7I
+ vrxxySzOw9GxjoVTuzWMKWpDGP8n71IFeOot8JuPZtJ8omz+DZel+WCNZMVdVNLPOd5frqOv
+ mpz0VhFAlNTjU1Vy0CnuxX3AM51J8dpdNyG0S8rADh6C8AKCDOfUstpq28/6oTaQv7QZdge0
+ JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+Subject: [TEST] Intel ICE remote seems broken
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi Adrian, Przemyslaw,
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
+I hope you are doing well.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+It looks like the Intel ICE remote for NIPA is broken:
 
-New issues:
-- [High] The fix caps headroom only when it is supplied through
-  IFLA_NETKIT_HEADROOM at device creation.
-- [Low] The commit message says an unbounded tailroom "forces up to 64
-  KiB of tailroom reservation on every locally generated skb".
-- [Low] netkit_policy now rejects IFLA_NETKIT_HEADROOM and
-  IFLA_NETKIT_TAILROOM values above 1024, but the netlink spec was not…
 
---
+https://netdev.bots.linux.dev/flakes.html?min-flip=0&br-pfx=net-next-hw&ld-remote=intel-ice
 
-netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
+Either a command fails (ip --json addr show to 192.168.1.10) or no
+results are sent, e.g.
 
-This commit caps IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes
-through NLA_POLICY_MAX() in netkit_policy. The goal is to stop an oversized
-needed_headroom from truncating skb->network_header, which leads to an out of
-bounds link-layer header write in neigh_resolve_output().
 
-> IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
-> U16_MAX and store it directly in dev->needed_headroom and
-> dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
-> tailroom reservation on every locally generated skb, and when
+https://netdev-ci-results.intel.com/ice-results/net-next-hw-2026-12-29--08-00/ice-E810-XXV4/toeplitz.py/stdout
 
-[Severity: Low]
-This isn't a bug in the code, but is "every locally generated skb" accurate
-here?
+I just disabled the remote on NIPA. Do you mind looking at that and ping
+me when it is fixed, please?
 
-The common IPv4 datagram path, __ip_append_data() in net/ipv4/ip_output.c,
-does not read dev->needed_tailroom. It sizes the allocation from
-LL_RESERVED_SPACE(), the extension header length and the dst trailer length:
-
-	alloc_extra = hh_len + 15;
-	alloc_extra += exthdrlen;
-	...
-		alloc_extra += rt->dst.trailer_len;
-
-dst_init() in net/core/dst.c sets trailer_len to 0, and only the xfrm bundle
-code later sets it to something else, based on the xfrm state.
-
-The cost applies to paths that do read dev->needed_tailroom, such as
-raw_send_hdrinc() in net/ipv4/raw.c, ARP, IGMP and AF_PACKET.
-
-Would "on locally generated skbs in paths that honor dev->needed_tailroom" be
-more precise?
-
-> LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
-> IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
-> skb_reset_network_header() truncates the 16-bit skb->network_header
-> offset and leaves skb_network_offset(skb) negative (-65536).
-
-[ ... ]
-
-> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-> index 0753c0b531c61..edc07d646e1ed 100644
-> --- a/drivers/net/netkit.c
-> +++ b/drivers/net/netkit.c
-
-[ ... ]
-
-> @@ -1254,8 +1257,8 @@ static const struct nla_policy netkit_policy[IFLA_NETKIT_MAX + 1] = {
->  	[IFLA_NETKIT_MODE]		= NLA_POLICY_MAX(NLA_U32, NETKIT_L3),
->  	[IFLA_NETKIT_POLICY]		= { .type = NLA_U32 },
->  	[IFLA_NETKIT_PEER_POLICY]	= { .type = NLA_U32 },
-> -	[IFLA_NETKIT_HEADROOM]		= { .type = NLA_U16 },
-> -	[IFLA_NETKIT_TAILROOM]		= { .type = NLA_U16 },
-> +	[IFLA_NETKIT_HEADROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_HEADROOM_MAX),
-
-[Severity: High]
-Can needed_headroom still grow past NETKIT_HEADROOM_MAX through
-netkit_set_headroom()? The policy only covers values supplied through the
-netlink attribute, while the ndo_set_rx_headroom callback has no upper bound:
-
-drivers/net/netkit.c:netkit_set_headroom() {
-	...
-	if (headroom < 0)
-		headroom = NET_SKB_PAD;
-	...
-		headroom = max(nk->headroom, nk2->headroom);
-
-		peer->needed_headroom = headroom;
-		dev->needed_headroom = headroom;
-	...
-}
-
-The bridge calls this through br_add_if()->update_headroom() with the largest
-headroom among its ports, and OVS does the same in ovs_update_headroom().
-
->From reading the code (this was not reproduced at runtime), one L2 netkit pair
-nk0a/nk0b looks sufficient to ratchet the value up:
-
-  1. enslave nk0a to br0
-  2. create a vxlan device on top of nk0b
-  3. enslave the vxlan device to br0
-  4. repeat steps 2 and 3 with a new vxlan device
-
-In step 2, vxlan_config_apply() in drivers/net/vxlan/vxlan_core.c adds to the
-lower device's value without a limit:
-
-	needed_headroom = lowerdev->hard_header_len;
-	needed_headroom += lowerdev->needed_headroom;
-	...
-	needed_headroom += vxlan_headroom(flags);
-
-For IPv4 that is 64 bytes more than nk0b. In step 3 the bridge pushes the
-result into nk0a, and netkit_set_headroom() copies it to the peer nk0b, so
-each round raises nk0b by 64. vlan_dev_init() allows steps of 4 in the same
-way, and macsec_set_head_tail_room() also adds to the lower device's headroom.
-
-Older vxlan devices can be deleted along the way. del_nbp() in
-net/bridge/br_if.c only recalculates the headroom when the removed port holds
-the current maximum:
-
-	if (netdev_get_fwd_headroom(dev) == br->dev->needed_headroom)
-		update_headroom(br, get_max_headroom(br));
-
-Once nk0b's needed_headroom reaches 65506 or more, LL_RESERVED_SPACE(nk0b) is
-at least 65536. For example, starting from an allowed value of 40, 1023 rounds
-give 65512.
-
-Isn't that the same condition the commit message describes, where
-skb->network_header is truncated, skb_network_offset() goes negative and
-neigh_resolve_output() moves skb->data out of bounds before
-dev_hard_header() writes the link-layer header?
-
-	__skb_pull(skb, skb_network_offset(skb));
-
-The steps are link creation and bridge enslavement, so they need the same
-userns CAP_NET_ADMIN as the original trigger.
-
-As a side effect, netkit_fill_info() reports dev->needed_headroom as
-IFLA_NETKIT_HEADROOM, so a dump can return a value that the new policy would
-reject as input.
-
-Should netkit_set_headroom() clamp the value as well, or should an over-large
-offset be rejected where it is consumed?
-
-> +	[IFLA_NETKIT_TAILROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_TAILROOM_MAX),
-
-[Severity: Low]
-Should the netlink spec be updated along with these two policy entries?
-
-In Documentation/netlink/specs/rt-link.yaml, linkinfo-netkit-attrs still
-describes both attributes as plain u16 with no maximum:
-
-      -
-        name: headroom
-        type: u16
-      -
-        name: tailroom
-        type: u16
-
-A client that follows the spec and sends headroom=2048 in RTM_NEWLINK is now
-rejected, and the published description does not explain why.
-NETKIT_HEADROOM_MAX and NETKIT_TAILROOM_MAX are private to
-drivers/net/netkit.c, so the limit is not visible in
-include/uapi/linux/if_link.h either.
-
-Could a "checks: max: 1024" entry be added to both attributes, similar to what
-the same file already does for txqlen?
-
->  	[IFLA_NETKIT_SCRUB]		= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227092827.19088-2-bestswngs%40gmail.com
+Cheers,
+Matt
