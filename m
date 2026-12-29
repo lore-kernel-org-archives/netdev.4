@@ -1,113 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546054;
-	b=ZzZ0AXJLAJWabC+HmQOFT2vobXl+9wi1gUb/JGR+wxpGkKA+yfODJTsGDX7SWuWSgybp
-	 ytBTVHpKPgkST7jwjzuR1tHkWAluP27n2Br8ouBYF/cYZIvTOvBexl127v3wOeOhFaFpx
-	 J0M3eRvKUJTtfK9R28D1amIxItule77ccZTu12b0YwolIOvCwR87qd9XqrSgoZjxVAX3d
-	 oKT1z6i/lK1OpHJQQ9zwmpvcpyEMDmdVDXT6kBqsj4N6uRk3g//vSsB0I8Ue5P2/NI+Vw
-	 5+5heyegePYz7r9SEkYsQjQAITJA8Y96Erz7GhW3O0dwQ1IdClLmSbKoESLSXR0MrXQ==
+	t=1798546087;
+	b=xCnTh95WnqxSw5Mfcrg8ZGhSxQkPraWlJeWy6Brq8/czTEBv5cQW3qIz8mkuPU8ODquG
+	 4eHqV6LmUPFCACJViSfySthP3KOvHt77uYRB+QlROuM7/MmwiWtZmXUZflAnuBoVFeK4g
+	 hWCiHYmC4LTxa4daCOybDlg+7kTcME5OaRBSNuV7C2aNdYUxNV7Z3Tl2yYewRFVf1LL5v
+	 c5W7nowYmZ5YNr0gOdhW97Eti8WVfY6UX9iTL7Q/HnpvfjD5COEc5VXI4z4avWAy90oER
+	 pVeCmCRRtl04eYpzorEOL2v05KajaRxmAHSSe0otMSRNObVM0aEKDkH8nGPi015OY/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546087;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+YdIu+oXaKsm5/Tu0rWHtUV1Ic+pH3TQKzKTLN+FMOk=;
-	b=i0FJM55Rk8PXTKsmHK6m2zSbDggr2ROXXP+7zg/QTD4lJjQuDQydFyizlsZqqlbDLMgB
-	 54oYbnZ4F5z6Azx1/zE1JIMzPRySlsFXh4jtesIPO7NyOujvxgNjN4QnevP2+fngLrP88
-	 9gt3q3/wne5M2seqqA0l846WcYQVFTsSoMMxJnzU4XWVJrlKBkFSf8apb0aiUdcWYvmjS
-	 bHrcJ4Yu41kqyRu4vt3BLw5bnLde+IJm7pG4z5cyKAgwEU59JOGkVQShbcxbmIqBNkOtl
-	 ETHa1SoPHL6N6H2NNsiuqqoLVNnroeDhzZMjQ3gWBFag66LS3uF9zJzzVF5kmE5a8aQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
+	b=AUJW8ccQLU6KEZf9g7U92Ls142ApeagNgQz5l45LqT3Cw2dlX14nL3+a0AUBdRxlBGM+
+	 56d5VkxU9RRbUKwrctqkNx0G+2i8flG6hdyX/RsHZgpX7Yyh5hTedK6hXn0HDT15m4wdo
+	 rIkULUcvpueluieNzc3dJCqOQuFKFuJGe7um304ldwZKOyUK/bCWjUXHZ3khapURoJ32a
+	 wRk7voDMhlRyHDM4az8xupSEAxo7fdxIEC9Dmtk9+triVtg8q6oUn0zL5Z3wFNy1xr352
+	 En74AiUhhNwn1zW1WEEMjN8s83UllDXR6tEoxFKgl4plnknLrIOa8keoUxo0cFZajFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YKeclBYI;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="frGB/Aio";
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43162606A6A2
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 12:07:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43162606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BFA606A335
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 12:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7BFA606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YKeclBYI
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d60183f9so4829157c88.1
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 04:07:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=frGB/Aio
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c59fa9b695aso853026666b.0
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 04:08:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798546053; x=1799150853; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+YdIu+oXaKsm5/Tu0rWHtUV1Ic+pH3TQKzKTLN+FMOk=;
-        b=YKeclBYIXhzSMmcvCwsVjkazJIbvVferiQk5OuYT5eJJC/+i0lqpztgTa6d+xX4FJI
-         zyD7qMsxCJ/sVTWShHlZvRevd3r4RQQoMlIhaKOHugZAg+QQVgkcWPvvQv6Ly74RLAdW
-         aoTMN1siE1gzK062iv8mu1f3XrjM/1LYdzsOoWxg2heDntIg273Hg8qBaDLD5WEvgRix
-         QG7zfStjuEu84PXSKHV0NILQ9+tpVxDk7tyI4uzO772UNCrFLXyrdEFvM05lxfd7w4LJ
-         ie5yQqFsdPod0r1lu8BENvotQV7X/gEIMmFzoi42Lqi/89J54zk4uMl6Z+55OINPOoCb
-         8b2g==
+        d=gmail.com; s=20260707; t=1798546085; x=1799150885; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
+        b=frGB/AioUP12pJXRt1XxFwPu5KknfAE6wwLfnj63Cxa/RURNmIIgT9mdlP/5zqqRim
+         R+JusbXwIivddRFS3s0x4elJU/+2ArakGFIB/ApwZ5uekMMwM7lIJ3n5+2okKPb5rslk
+         1pIE2BABitCejVlQFc6qCk+iibhz7HyCd4VyLkLfa15a3ZJSb7Mh3RzbVlP6vXPIGAlN
+         0ggAw41PHTHu84PixJ/XXjZKaOSTWQAauSL5/dvc1WiM89C5hblSd81pn2lO1Ek7wX8A
+         ZKw7De1GXWwM+gx6+KZBqb1mBKY89dAseFybP2GoODvqgdgtJnATj8xxGBQnfpRv2mG4
+         IEJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798546053; x=1799150853;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+YdIu+oXaKsm5/Tu0rWHtUV1Ic+pH3TQKzKTLN+FMOk=;
-        b=wNDVBpJqdy1R0QchStLoDy6cC0hqFn1RDHeIVkG6dCNrzjYOAz6qU+J+AQDN3dFF8r
-         2AehyPk3JKLl5sTY37u0ErQ+MuiMlD15DTUb4I3hXAsrnH/CMV7voYJMa7Dkik3UjGm8
-         SIcf8719wlFSYnOfkOaoys/CvI5j3Byulbe63Bwb/ZTMxy8bWlQg55jAosMG60SAuuDe
-         sbVbEcev61x+X3oEgbHLghrEGo1Tl5BSqv32bzeUu27MS75VO/MDFP5CvXDZe0/lghVW
-         zky1NPORgZ61o8IPC36m6GJzA8LY/MxwAIIAFM9o6ls+BphKznuu0bRzl6RQvFagxV+z
-         2XeQ==
-X-Gm-Message-State: AB4q+uG5RJAPutdnu7NA5YSDgWfqTfLZrGmoDa9KhJ2mPzQWH9K9HRcu
-	fYi5i8+/TxSLNR0eLq50VphgOFs8vE0zra/uXktp8E5AhDGEgBweyxXK
-X-Gm-Gg: AZFdTZfsra9JPqkhSXN+QvABd+RDm72usTW5M51Ji+w783VGTgVjFTfkNbct+wwJhjx
-	9atDfFNdmN83F0UPXxc/vq++cr6ZTo9GBBtQOb0u3rn+JYskMqGgizzDilsfg/FPUJ9nHdRGyUX
-	EFg6wxtLENSKkVZhpTGfohkKhx/utEV8kiAgs9wtCWUY7NICM83DykEUPN582Wt+qJJfpqy3TWW
-	qA0ScDtgyWaB5aasP2wN2F6Jz3BHBDlLKOMDReY0+E1GvwZERLzv7OzMr+MKwLMUKZh27CqY+9z
-	b31VxB6Ln/RWTa8/H8SEMv76fNNyVvWtHLbQS3fXuUuvBgxF2S3lZWKsA24PI+t4rN/75isepbR
-	Ri1ReF3lIxLT3NIpeY5ZGWNPo/pRWpaNHwj/J7jjDvJasMUj4W0MKUKp2CRfzq4Nq4PYy5+Y5Dn
-	25Mh/xBRwpoMyD0sHkf+XhxKyYSqBvVO3FY53u/1QhC/n4oaYXkPo/aLjAdXWuMqtUvT5Aatjs0
-	E9KDQENCBjCK6IiAFb/6guKaUOBIVxmKltTJiITbY+ewx/hD1Rv9PIgV1UtuwHxfv4sWMfnKNoi
-	U0JEazcmYfu2VoOsHvKhpVaLnvI34airsp/DczKlLcAf2m9t0YGTex1SZPhSHI+6Hi+c3QoYzW5
-	SOhJWaTKf8QDv5S8sjq6fh9FYRZYkbX6t4g+4kaolDjPYEpda5DzpfJlfG2njhwC6v8/Z1O4Ijb
-	x0g7m4h3NEhc4YQh75Tkyi8MkPpAFx6v7CVp9Yz1KVqrnIUbnod1vIknXPYtUTvd/Nga7k3R9x+
-	NM9avbGpuwFGeWj8L9j7bo8ook+WpyWjDM0wzZPuLtCxdQr7n83ImCEW8HBhDbLeOgxzTItlCoH
-	oIW+VxHsnplHr8y/hw==
-X-Received: by 2002:a05:7023:c9d7:20b0:1c2:7fa8:3186 with SMTP id a92af1059eb24-1c9b96cbd2bmr20051105c88.30.1798546053353;
-        Tue, 29 Dec 2026 04:07:33 -0800 (PST)
-Received: from apollo.localdomain ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm100891236c88.8.2026.12.29.04.07.31
+        d=1e100.net; s=20260707; t=1798546085; x=1799150885;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
+        b=UBL8uQ3zHTbEKrnklFqCHzz0oAgq54Dsg1yrQtCxN5NcaAEGTnLuJzip1flL0AZFRL
+         U78i2R4JkCehMwv4ycUSA39lcjAMlM1Hfzq1m4XgZmIm9hurjAFty0ivoCTJA21mmQ4v
+         nj+jK0pUfcEa3y3yPCZTOiba2PL0fJdgVqQCTPbPkOzPy06C+MeiN3wOAttl4uSSjVc3
+         zX/9hVG0k29acMJtLdHR2BUr7BpaTKa2CgWVgdSr/Ktev0F+3QW3oD7+R/3/Abnkn62s
+         TuLd1x6Q4j8L71cYtwn+ogE56HUTX7Wj+JuKphkXssPtYakg8iTEWVg5rFFVPL0PW3RY
+         azFQ==
+X-Forwarded-Encrypted: i=1; AL+hErFTQGRe4+yruW4MLxTaY4iEdaWTR1Ax+z80UznMVNuS638cnf19NzEQv46gNdlgdON2eDppQD8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSkozj96qDTWtijOPzPa1wouN1as3C1x5LpmiTgR6SHf4y5+K5
+	Zy/ZMrm8ybFN97hK9/FlGwONkG5Q3VWrZR6vYa9tB16wJAa7zZCDCIzUbNHIiyrAcM8=
+X-Gm-Gg: AZFdTZdIhjRYKaA4o0Mme8dDCYGZYemg0+4+BK87eCB6QYbXPKhVwB8nQ3AEgfDKJmU
+	vqNzCujUuIC+DnGfIkxdtDr/Wbz4tvJaX54WgudDo8nQpEhGP5qv1m3Jykj+uxtVDIUtFfQw6se
+	ug1nSuOMUn9gmMIccm+6PjO2LowxNB3L7G6Cf/HxpReFn8TBm9Vc+ZRDM21cyT7L4NMn4McnEQe
+	wibIsPr6XjmT2hxoTmnsbDjny7KFnkhq7bjUFgd377R22wbYImHJDh1ewaz4aH5msWFiMC0oalV
+	4Zw5kETFE27ZQ62fyrXaDHbYq4/LnANRvfPAOUKogKl5Axg+DHMqHF8pPbwrI49weDBfBiUlnRR
+	MrqJFpobXNuC71bqZ1Nkn0cwRaxhLt9ApW6skIRNtFspvmG4JTNk8rEZc28ifIispItYJCzrPnD
+	mizNEkV7JKij4WBJHp9dzLupfIF1rFuT2u7Mz7v29ziFCfG+qWBngBkbDGC1YJwx+wkq3X4n16h
+	YYYK7nl3+Ofrg48zHBhxJ3ep6V8M/QQeaulgSU6K1CrmYcRKRJL3W8wvt1EDOvv9OFiWFNR+ZWK
+	xHc68bPbYJu2J2HNnW7S6Jb/5SQ2sA2HXjSWH/DD8HSeybvU2oDucBE2aruG81lrO0poAZ3B64l
+	83YAYUzzjmDwEXqh/0YjkEhb7RsIufplHMYosEPNU1EYLKJLv5uvZlujwyATivoTvLanHCGD4NS
+	sTGwT9rGy2aKtps4CWgBVXjB1VTXewkD/97r3tMI9U
+X-Received: by 2002:a17:907:3d55:b0:c52:490d:70e0 with SMTP id a640c23a62f3a-c59ea80ee3cmr1261498066b.37.1798546084860;
+        Tue, 29 Dec 2026 04:08:04 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a3f4116b2sm305632966b.69.2026.12.29.04.08.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 04:07:32 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: Thomas Karpiniec <tom.karpiniec@outlook.com>
-Cc: netdev@vger.kernel.org,
-	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Choong Yong Liang <yong.liang.choong@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Coia Prant <coiaprant@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 2/3] net: stmmac: advertise integrated PCS interfaces to phylink
-Date: Tue, 29 Dec 2026 04:07:30 -0800
-Message-ID: <20261229120730.1510570-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <SJ2PR11MB8401D53F5519472525156BA9E4872@SJ2PR11MB8401.namprd11.prod.outlook.com>
-References: <SJ2PR11MB8401F5C3A075DE2A0013E063E4872@SJ2PR11MB8401.namprd11.prod.outlook.com> <SJ2PR11MB8401D53F5519472525156BA9E4872@SJ2PR11MB8401.namprd11.prod.outlook.com>
+        Tue, 29 Dec 2026 04:08:04 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: bpf@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux@armlinux.org.uk,
+	puranjay@kernel.org,
+	illusionist.neo@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	stable@vger.kernel.org,
+	Utku Erol <utkuerol71@gmail.com>
+Subject: [PATCH bpf] bpf, arm32: Mask the shift count for register shifts
+Date: Tue, 29 Dec 2026 15:07:58 +0300
+Message-Id: <20261229120758.854973-1-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -119,18 +114,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Sep 18, 2026, Thomas Karpiniec wrote:
-> On qcom-ethqos with 2500BASE-X selected by firmware, this leaves SGMII
-> out of the supported interface bitmap, causing phylink to remove the
-> lower-speed modes of a switching PHY such as QCA8081.
+The ARM shift instructions take the count from Rs[7:0], so a count of 32
+shifts everything out and a count of 64 shifts by 64, while BPF requires
+the count to be masked with 31 for 32-bit and with 63 for 64-bit
+operations. The JIT passes the count through unmasked, so the result
+differs from the interpreter.
 
-I see the same problem on an Arduino VENTUNO Q (QCS8275, QCA8081) with
-qcom-next-7.4-rc4-20261213, connected to a 1G switch. The PHY advertises
-only 2.5G, MII_CTRL1000 reads 0, and the link never comes up.
+For example, with the classic socket filter
 
-With this patch the link comes up at 1Gbps/Full and traffic passes. I
-applied only 2/3, and I could not test 2.5G because the switch is 1G.
+    ldi #1
+    ldx #32
+    lsh x
+    ret a
 
-Is a new version planned?
+the interpreter returns 1 and the JIT returns 0. The filter was attached
+as uid 65534, so attaching it needs no privileges. ARSH leaks the sign
+bit instead: 0x80000000 arsh 32 gives 0x80000000 in the interpreter and
+0xffffffff on the JIT.
 
-Tested-by: Khem Raj <khem.raj@oss.qualcomm.com>
+The upper half of a 32-bit result is already correct, bpf_jit_needs_zext()
+is true and the verifier inserts the zero extension, so this is a wrong
+value and not an out-of-bounds access.
+
+Mask the count with 31 in the 32-bit path and with 63 in the 64-bit
+helpers.
+
+The mask is applied at the call sites because emit_alu_r() is also used
+for the 64-bit ALU operations, so it cannot tell a 32-bit shift from a
+64-bit one.
+
+The same bug exists on powerpc64 and powerpc32; fixes for both are on the
+list:
+
+https://lore.kernel.org/bpf/20261228182723.664809-1-utkuerol71@gmail.com/
+https://lore.kernel.org/bpf/20261229001500.742424-1-utkuerol71@gmail.com/
+
+This was found by differential testing of the JIT against the interpreter
+after the same problem was found on powerpc32 and powerpc64, and fixed
+with the assistance of an AI coding tool (Claude Code). Tested under
+qemu-system-arm with BPF_JIT=y and BPF_JIT_ALWAYS_ON=n, over three boots
+each. On a battery of 1152 32-bit ALU programs, 31 differed before and
+none after. On 6075 programs with 64-bit shifts by register, 954 differed
+before and none after.
+
+Fixes: 39c13c204bb1 ("arm: eBPF JIT compiler")
+Cc: stable@vger.kernel.org
+Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+---
+ arch/arm/net/bpf_jit_32.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
+index 16ae9c435c61..72bf82fa9ab1 100644
+--- a/arch/arm/net/bpf_jit_32.c
++++ b/arch/arm/net/bpf_jit_32.c
+@@ -829,6 +829,13 @@ static inline void emit_a32_alu_r64(const bool is64, const s8 dst[],
+ 
+ 		rs = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+ 
++		/* Rs[7:0] is the shift count, BPF requires count & 31 */
++		if (BPF_OP(op) == BPF_LSH || BPF_OP(op) == BPF_RSH ||
++		    BPF_OP(op) == BPF_ARSH) {
++			emit(ARM_AND_I(tmp2[0], rs, 0x1f), ctx);
++			rs = tmp2[0];
++		}
++
+ 		/* ALU operation */
+ 		emit_alu_r(rd[1], rs, true, false, op, ctx);
+ 		if (!ctx->prog->aux->verifier_zext)
+@@ -984,6 +991,12 @@ static inline void emit_a32_lsh_r64(const s8 dst[], const s8 src[],
+ 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+ 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
+ 
++	/* Rs[7:0] is the shift count, BPF requires count & 63 */
++	if (rt != tmp2[1])
++		emit(ARM_MOV_R(tmp2[1], rt), ctx);
++	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
++	rt = tmp2[1];
++
+ 	/* Do LSH operation */
+ 	emit(ARM_SUB_I(ARM_IP, rt, 32), ctx);
+ 	emit(ARM_RSB_I(tmp2[0], rt, 32), ctx);
+@@ -1008,6 +1021,12 @@ static inline void emit_a32_arsh_r64(const s8 dst[], const s8 src[],
+ 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+ 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
+ 
++	/* Rs[7:0] is the shift count, BPF requires count & 63 */
++	if (rt != tmp2[1])
++		emit(ARM_MOV_R(tmp2[1], rt), ctx);
++	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
++	rt = tmp2[1];
++
+ 	/* Do the ARSH operation */
+ 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
+ 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
+@@ -1033,6 +1052,12 @@ static inline void emit_a32_rsh_r64(const s8 dst[], const s8 src[],
+ 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+ 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
+ 
++	/* Rs[7:0] is the shift count, BPF requires count & 63 */
++	if (rt != tmp2[1])
++		emit(ARM_MOV_R(tmp2[1], rt), ctx);
++	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
++	rt = tmp2[1];
++
+ 	/* Do RSH operation */
+ 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
+ 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.34.1
+
