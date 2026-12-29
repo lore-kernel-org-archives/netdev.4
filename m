@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563572;
-	b=It+C2eKwmwrJbV9bMrQRD9Q65BJ/wxHh/Sp0tcakRUURXxjJDOGz+ZSo9Tugqz0f3nvI
-	 HD5DhqWr2/Isp0bSCUBEKFg7x9xT950Jv5msLxr4f2WmVD71bZsJ9x4RrQCKK54vKB5qp
-	 75rVwFeTrKwXfSDSkYGGe1MhszVcEKx/ei+DASdGiRnlmt/HD01JMtzEKEG6H3axFwSqI
-	 EOrsm0U6oSGjBb4biHWGkFbMEM6JnQG7C+0+42FBVEhMcmMMmcAtgyQj5ex3Looj07WLJ
-	 sp0JHb/skcXe983NajOwQ9rN/+poJ0dQBaXF10plSn3RnxSp69AsEVpSwqUgtY9ciNg==
+	t=1798563800;
+	b=J2ALTiOwhl8yEX6QStm/sWnXWDUNULtGjdkUOvCNu0iKp0x0dQ8MXfTGw4mO0L/2MqnV
+	 vS5JEYf+VdRxGk9pqoaBo5n3lbpP23y7qsCwNWZZbhPrVkf5G1AiOOwkptqeBiN1J4OXa
+	 bFnkq3gDDPJFtkdL43P6XBBY/qdvK/2cH4aAtHQSeBjG28f+QO4Rvh8b55aOtI8QEgsvp
+	 c3NUmjvGtZDV87tZq5m4Aj/p9/JAzdB/CNuUN3mC2r7d5Hk8Re+xgXfJfrTxZTbjNimt5
+	 RC2cturqxa+zVHQIOD1fFkgvaz4r1b/fu6W7Y0U0pD/sklobN0iweq5vgUbzNi9qqQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563800;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gQJhuBT15mBUC/8HCv6slUEd998sXsPjvpDXpre7pEg=;
-	b=M80wc5Wyx8vAQdlx4z8uNoZ9WzZKjnt2UOxGmT10vWJW88458hX3cOVU6jJTMAeTk/u+
-	 87wPeI+TgIhQyZg21OjhqJoGLHobSx2hDKfM1/jiDNMLeZzsxAofDbOnJL8o30Fw5HTlo
-	 K3ASxOHK1nW57OOrh/SRr0RWuOBz9zAGs3ZmQrWSJm1ogB0b5ZkzzRti2MDiD4sRGlYWR
-	 ZFzLaYJNQJZIpyqj+7VIU262CxqIpHRLniPsCBL7CAh3tCqtX3eaS6QtDWCFKIygE6i/X
-	 NKSlfKhNXTHEUSxNoknE+dPO4kn/5Q2ulcDkWXSV2Tvuqjv0yJI1rsRUlRkmGzRuRZQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=92+be1p5Dv9FgwVMwsiB1zUPLVVYdbZIYtrZ6DQaNr0=;
+	b=OcwRBuYJSCtC1C/G7f2/ZHtKCOn2he2HHlBJPHNjBhMRO20gJZVD4524wPPrL1sO0Nko
+	 OKYlOvPqNmCQI8oJMc7U2KyRS8EWeRmRuv13gn56zjs6FxLevlxoI5mt9vctTmC2Ybexa
+	 2+ZGAYS80FVK78qdIMLh+Ej2q0gs0bW6qrCBz5ru8lenkBcLXJlQL2vx3nwP+u6Ap/ME0
+	 ytuerLAVwQgF4cJAJxPwbdhWVazJXtEondWLQQNWNzlp68KFXZ9HsNC8LM2WlSZiCF8Y9
+	 JeexySmObDusylE9Fy9VLl8J6YoEd1j27GxOQV8rlt2FOK/za63aGIA83BDQMpTsvFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nebusec.ai;
-	spf=pass smtp.mailfrom=nebusec.ai;
-	dkim=pass header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=ECxWZ+pt;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XN0X6XP/";
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D40606A683
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 16:59:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D40606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nebusec.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebusec.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F72606A335
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 17:03:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F72606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=ECxWZ+pt
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bba3b1ef79so3411184a91.2
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 08:59:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XN0X6XP/
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38adaf3b69aso6854886eec.0
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 09:03:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nebusec.ai; s=google; t=1798563571; x=1799168371; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gQJhuBT15mBUC/8HCv6slUEd998sXsPjvpDXpre7pEg=;
-        b=ECxWZ+pt0fanCxsr9jamHg8p3zzV3vPgwggFEt1J855EtLeQQY5OxIG+5JLqBQ0hLd
-         mXrrbEPXC/Xl4gCbojW5s2RPzL7yB/QEw0Daqf25R4xdOAtIr90fYKsE2AQp+UglYF1X
-         tPEAj852UP12OZ4V9XutBmrL4IL7wGxbZLHfEGsIlXQatUURAijewUJQI1jdAN5RgEZ3
-         VBwyav/c33d9hmwZ9l6zt1tf5xOaN+Ojr9EENZJGUYeV5DKqFm+Y3Tuxzmm1oMf594Gy
-         eHokIPVYC0iTBlF8oXWLLNQgsSZXSa5xz4LsSdTiv6HEn5FbxCFRNzOiPdJuqDhcsxWA
-         xTGQ==
+        d=gmail.com; s=20260707; t=1798563799; x=1799168599; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=92+be1p5Dv9FgwVMwsiB1zUPLVVYdbZIYtrZ6DQaNr0=;
+        b=XN0X6XP/azwGSs1zXknZkZoJXOhJkaaT3yqfDrUzBt8uEjBt0Gt+ZDFYcme8nSHEha
+         qZT5Ehi00yDBSBIeRJ0ymCwu2CONxQa0TsqWqbEvqfc4m7hjX5E8QlSbN9qSKQmMlQ7A
+         cxeDAm7hMIbLVZXf9ggn1yJuZUMC1TEM7TcbdeeeIcovPGUKQJkYZtuZYPXUBdHlg9JT
+         NGqZZxI9C8jT23rg4YMobVFFF38bMXcBIw2tyGRD9TYacsT20sbCjffMzDU1RxWwOKII
+         Q0oxksNwCeSJb7Jvy1b4ba4Ipwc+Tyds4AXA3K/V2D+mY1S/eM56vkoV1XyJPG8g0nvy
+         3iOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798563571; x=1799168371;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798563799; x=1799168599;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gQJhuBT15mBUC/8HCv6slUEd998sXsPjvpDXpre7pEg=;
-        b=qwDcAu8S3xokvdBPLLPBLGReMJL97sheCWbOxp4M7qC1DlsZLo7Vba5u8toCl/d3rR
-         zouYPuZrOiKfEMLTmMhAb6WLb0Uea2baWmmSrbVVs5csSvLQiX9kmnoAcn3P+kf5gCZr
-         18L7zcgQd8HzmUZHayUUv9TKoVP7dhgmzVtozdJMS8cw5ARGwtlhc0qTBOHFXCnHVKMb
-         uZIGpcX1fYhJBaKhnKv5c3yqBUXx+5J9UKk8hxHrhpdrErZAhSjzB/VMeUVbT1g7nFCk
-         +RYeIWYD+YDkRCoKeMR8A7zR2KfLrwxDemFjyj2jCXRmj46kAAP56sVEauNE1+mbhw7t
-         cvog==
-X-Gm-Message-State: AB4q+uGcBfEivaevLp+rs8ou0Qk1RDh/9mwr39od36cXx6x4u3e4fx/V
-	+xm6lu2nzbBC1A5mbdRJbCCoRpUn4TA+v10cbI05hsJhUt/NDpwCw4VsczFE6ZFBT0LyeW4NiJE
-	JaneECiGF
-X-Gm-Gg: AZFdTZdqFvGYoRM2Wbwj00a6QjzfpD73ZqdLWo8LIlpBsNUNcdJs2p/W0d5+/3cDx3j
-	X67q+hRP7XycV/QIa0EgJz2wy/x+YPaGjbUgIzP3V4Ki2h1uoWfqVAm64VXGv6xJjhF6siGija3
-	Q4602AVKTNf8mGO3DdWgTYyDY5N0Cjomhl6o5ISknk2uHX85LZRdR8gXBqVCmBQ5wx22FixpmqA
-	3DBEcHmOA/fbGICHK0E9NDG3MZ5fU21XYpvlvJoGaxPxffr8iuQIXxmELtJJYEnkbtdVicauyxf
-	Rm8zDRpZdbLJPoAuazrRuBlAOaK8HXvN/QmEJgg5+UsZHVGr5d34d2ZCtmJYSTNfZfqj+c+Dlii
-	F9I4Re18k+60pTTyf2xEdZvS71KoJcMGLWDB1nfyGBWGTvUNg3TA9bRG3S2oGfy8IClbxpbhCkw
-	GxoTQg+1hobp33JOazD4InFBCE/IL1l5i4DyjzRiuQ1DLD9cgGlWyWi0CM0eMpAir6qX76PtPlF
-	d3vXfWpxEpyMO8LxBEecHo5Eq5EuCpYe/PByNyd4Yrv+QwU6mfjY8gC6RJJ5719ITRKcHeUNlld
-	OPlv4yxhnn0z0s5Fx6hLE6vpntD2Qnksct9JPj3C/ldycege/LoHZ/2SGlA=
-X-Received: by 2002:a17:90b:1c09:b0:3b8:95c9:c467 with SMTP id 98e67ed59e1d1-3bbbb6b9a25mr20303461a91.42.1798563571207;
-        Tue, 29 Dec 2026 08:59:31 -0800 (PST)
-Received: from enjou-Legion-Y7000P-2019 ([202.8.105.119])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba3ab9bf0sm26074698a91.2.2026.12.29.08.59.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:59:30 -0800 (PST)
-From: Ren Wei <weir@nebusec.ai>
-To: netdev@vger.kernel.org,
-	idosch@nvidia.com,
-	dsahern@kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	code@timstallard.me.uk,
-	vega@nebusec.ai,
-	zzyy19904204639@163.com,
-	weir@nebusec.ai
-Subject: [PATCH net v2 1/1] ipv6: icmp: set selectors before preferred source lookup
-Date: Wed, 30 Dec 2026 00:59:22 +0800
-Message-ID: <3b0369ef74252f6fb1952d4d998a17455d93f171.1798307349.git.zzyy19904204639@163.com>
-X-Mailer: git-send-email 2.53.0
+        bh=92+be1p5Dv9FgwVMwsiB1zUPLVVYdbZIYtrZ6DQaNr0=;
+        b=F01XHgmT4g4RQ2c1xhxlCh2FvxeHDqPfKUbirmUB5xHpNbNDSjMZK6DDTo9mjpaeR/
+         d/NXz3eY6Dfvqe1hfHzuNs+x/kXafvMK/w7he2ktrogrSfgkvmjHtOa4nnRzzr/XymM+
+         /ywn38+C/muPlCqk5aC6pGnp/zhCERtbYVYs8KgKwGyACTvpgB7M919QooEd409sMyAX
+         /vY43gj8gL5kcycTbdyYe/8pUXt5qA0suCxqJZFT6Rmt1cnB80NN0mTtEFcTWZtYenEK
+         n+H2G9FVkG9DC4Y2WhhZo5yUTb5U2vn6bL0CsXeDeU8YvbYJKg6vPWNOHTxmGM6PbhGo
+         22dg==
+X-Forwarded-Encrypted: i=1; AL+hErF5GfbMydJzinL5JSJq0mgJ8kvE1k1+TNqUziUTrCALhAoTDRg98F/KLzJEMVSdJQuD31NgNO0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJfHQaYkD22zDovsfkcsuGD0vw3pdc5vaotOt+FDhDQDGvWgDt
+	qEWAeFMWtkxGW8OWY3BVz75AJw18UVaCfHnVBUw1Fwjc/Kv8dSNDeFRI
+X-Gm-Gg: AZFdTZdgRS3jz1IUeDKLsohnvMW+PuXUZuV4aV3NEbm+TiiN8Nfl+/QGtA9FV8xzCi6
+	DcybksHuMuwJuFikE3/GxPTxj5D0RgljzvVvbc9srdvShBhC+Kq8mioJwExGx98GbcTzhmsJatp
+	GGwAMbqd9A+pnbnBoJzeVQJHe2Jb//84oBg7kjOKLHypIZGOpxLHZcrSHsxiryXwesT3BbAd+il
+	bpqEO+BDqRcKD9mXVHqUc2qt7sRLyPEgdAaqv5Cr6Zz3+LDzRNTl3RYon8ctavEODyVW+wNHfl6
+	9cs0qwStqkEb+uUiq/k+TxOdW107QsO4TFNGh61XtTyYc5aoLHayOgV1WC3WoRSbGYZfYIXAeb4
+	loBwaW24mS4seR4AGdkSppBLIRYqjTzBCJotAN+MPfMFJOGFtu5nh/us/LKmYqum/977OzFS8ft
+	NksQMYfB/AonG31SQs3EvUYz0KqbQqcMAlaB+bvwOmjJSuJR/RJt6L46GvadKs6uegY290N3+0T
+	vAh3lQWEJbg0Z/gShUfnaVWmPNUHl4pnGBtubTVRCN+/s5bNBiRcpTPxSoOHdemMUXNbaXtd4Hj
+	pOl2uoSJ7K0aCGdzH9gob8qoNFCAA9D7IEHKdSvy2F9ZjBhqtvdQhd03KokmYho/cElHsY2tH0i
+	qKJppTNG5rZvj
+X-Received: by 2002:a05:7300:3241:b0:386:c960:278 with SMTP id 5a478bee46e88-38b182ab6e1mr36384970eec.17.1798563798954;
+        Tue, 29 Dec 2026 09:03:18 -0800 (PST)
+Received: from ?IPV6:2620:10d:c085:21c1::11d5? ([2620:10d:c090:400::4:aafc])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm73062561eec.16.2026.12.29.09.03.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 09:03:18 -0800 (PST)
+Message-ID: <16c3add0-e39a-4ec3-8128-aa089ff02da6@gmail.com>
+Date: Tue, 29 Dec 2026 09:03:16 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,83 +93,70 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 1/4] veth: reset a verified checksum when XDP changes
+ the header length
+To: Valentin D'Emmanuele <valentin@devling.xyz>, netdev@vger.kernel.org
+Cc: bpf@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
+ Toshiaki Makita <toshiaki.makita1@gmail.com>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org
+References: <20261228224107.3297441-1-valentin@devling.xyz>
+ <20261228224107.3297441-2-valentin@devling.xyz>
+Content-Language: en-US
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+In-Reply-To: <20261228224107.3297441-2-valentin@devling.xyz>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Darong Lu <zzyy19904204639@163.com>
 
-icmp6_send() probes for a route preferred source before it has populated
-the flow with the reply mark, output interface, UID, ICMP type, and ICMP
-code. The partially populated flow can result in the kernel sending the
-ICMPv6 error with the wrong source address.
 
-Populate the routing mark, output interface, ICMP selectors, UID, and
-multipath hash before probing for a preferred source. If the route selected
-by the probe has a preferred source on a different VRF master, ignore that
-source and fall back to selecting one from the ingress device. Keep the
-socket's output interface and flowlabel handling at their existing stages.
+On 12/28/26 2:41 PM, Valentin D'Emmanuele wrote:
+> GRO or a NIC can mark a packet as CHECKSUM_UNNECESSARY. If an XDP program
+> on veth then removes the outer header, the mark stays, and the stack
+> accepts a wrong inner checksum.
+> 
+> Reset it when the header length changes, as bpf_skb_adjust_room() does. A
+> header replaced by one of the same length goes unnoticed. Other drivers
+> still have this bug [1], and so does generic XDP.
+> 
+> This patch was written and tested with the help of an AI coding
+> assistant; I reviewed it.
+> 
+> Link: https://lore.kernel.org/20260721183256.6f49d6e1@kernel.org [1]
+> Fixes: 948d4f214fde ("veth: Add driver XDP")
+> Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
+> ---
+>   drivers/net/veth.c | 2 ++
+>   1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+> index 482100bce2..9dcc723b07 100644
+> --- a/drivers/net/veth.c
+> +++ b/drivers/net/veth.c
+> @@ -904,6 +904,8 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+>   		__skb_push(skb, off);
+>   	else if (off < 0)
+>   		__skb_pull(skb, -off);
+> +	if (off)
+> +		__skb_reset_checksum_unnecessary(skb);
+>
 
-Fixes: b93cfb9cd3af ("net: icmp6: do not select saddr from iif when route has prefsrc set")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Darong Lu <zzyy19904204639@163.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
----
-
-Changes in v2:
-- Move only the routing selectors and multipath hash before the preferred-source probe.
-- Keep the internal socket output-interface and flowlabel handling at its original stage.
-- Reject a preferred source whose route device belongs to a different VRF master.
-- Drop the zero-hash validity flag and retain the existing fib6 zero-hash behavior.
-- v1 Link: https://lore.kernel.org/all/3399b09dad4771fa705c6b8488e78dfe7bcfb990.1797827831.git.zzyy19904204639@163.com/
-
- net/ipv6/icmp.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
-
-diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
-index 9fe95a4774fc..38d189e64fff 100644
---- a/net/ipv6/icmp.c
-+++ b/net/ipv6/icmp.c
-@@ -246,10 +246,13 @@ static bool icmpv6_rt_has_prefsrc(struct sock *sk, u8 type,
- 	dst = ip6_route_output(net, sk, fl6);
- 	if (!dst->error) {
- 		struct rt6_info *rt = dst_rt6_info(dst);
-+		int l3mdev = fl6->flowi6_l3mdev;
- 		struct in6_addr prefsrc;
- 
- 		rt6_get_prefsrc(rt, &prefsrc);
--		res = !ipv6_addr_any(&prefsrc);
-+		res = !ipv6_addr_any(&prefsrc) &&
-+		      (!l3mdev ||
-+		       l3mdev_master_ifindex_rcu(dst_dev_rcu(dst)) == l3mdev);
- 	}
- 	dst_release(dst);
- 	return res;
-@@ -752,6 +755,12 @@ void icmp6_send(struct sk_buff *skb, u8 type, u8 code, __u32 info,
- 	memset(&fl6, 0, sizeof(fl6));
- 	fl6.flowi6_proto = IPPROTO_ICMPV6;
- 	fl6.daddr = hdr->saddr;
-+	fl6.flowi6_mark = mark;
-+	fl6.flowi6_oif = iif;
-+	fl6.fl6_icmp_type = type;
-+	fl6.fl6_icmp_code = code;
-+	fl6.flowi6_uid = sock_net_uid(net, NULL);
-+	fl6.mp_hash = rt6_multipath_hash(net, &fl6, skb, NULL);
- 	if (force_saddr)
- 		saddr = force_saddr;
- 	if (saddr) {
-@@ -768,12 +777,6 @@ void icmp6_send(struct sk_buff *skb, u8 type, u8 code, __u32 info,
- 			dev_put(in_netdev);
- 		}
- 	}
--	fl6.flowi6_mark = mark;
--	fl6.flowi6_oif = iif;
--	fl6.fl6_icmp_type = type;
--	fl6.fl6_icmp_code = code;
--	fl6.flowi6_uid = sock_net_uid(net, NULL);
--	fl6.mp_hash = rt6_multipath_hash(net, &fl6, skb, NULL);
- 	security_skb_classify_flow(skb, flowi6_to_flowi_common(&fl6));
- 
- 	np = inet6_sk(sk);
--- 
-2.53.0
-
+Thinking out loud, should we handle the checksum complete case in 
+similar manner?
