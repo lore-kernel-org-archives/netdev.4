@@ -1,58 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798588161;
-	b=hs6L4VDpuAw5iGH5oLVToHkM6RPl5fu4hkUADIYVcw6vhxfSE4Ug8e3uOMpnhvZu1gSE
-	 /7zeaeFmgawKYGL3EbA/W9hucJ6/ljQoCu0oI87CW6oP8CqURxR1yKOBcr6rM7/gZk7Jz
-	 rJqAYXlTP3LnL/pCIh47LODBYx6LCUn2X1lf7xarBeUgRmD0sEBDb1IUb74T54WjarXxb
-	 XjhJAFooZS3mSsnyVTuUXoswtcxvjnAjo/4mfYkJNI885hLXUMbLURpckzPRIFG0J7tvb
-	 v1ByyQFzMK1LvxCimB4X6zpP1D7TrOQXA4q0n+DpD3P9TGyGORxSwVXLJ4xKO9EmW1A==
+	t=1798588211;
+	b=jUjIJUr/g6VvdAgtnSmQA3ZbfxWbImp03PBIop0dvK1KCJOp3psz7GlJHjJUOayIqw0/
+	 r+B2VZI5dudpZPFs32tJ/6qUd3WXIjx91oU3t093Wt92qHzK1PfBhDd3w77Pe177TGEpo
+	 jXUNMKZgbaIhsA1kWeEZPH0H6Beu+5CJRbzPb4kuW6WBTevUy4RvzAWx4agBlIQ1vYaYv
+	 fwOWACbLoX4yqke7pJq0H6QzEIjRV5ksQQuQKsikbgj2SM2/7eeDOeNadHMKC+6X3LaX/
+	 Rh2fTa7JMgteVHClQjS/1bvCykoxYK6aS+HW4w520wd2OVpGca9aA7wHGwKmFRbCwBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798588161;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=a5Te0b6+VEn1EBVJDZTJI8t/OrAx3uLGcyuxcf/LPRY=;
-	b=U5lkZWDH2eI1Ld0EfuKJvWjyk6aqKSvr9NKksxP9+lY4US33zmbmqbdyf+iRuPtm6ltG
-	 uNu13SElV/26f6TNty9KqNmPE5NQhyF7+tUwigAtQyJuWZt16nJ6xgKPo2NFizo8QoTZk
-	 DQ8G4LEkup7b1YzOMmJySV9O5yK7y2jCi0oYXr6pXXSlHneQPd6248guZF4d6lf8X3HlY
-	 6r3PLJKHEVHPqGZQyaj+mddQzKrFbWM9CZIXt0AWuYABmR9VA370XMNb+rN+hITn/9HTJ
-	 yF5e42ZNVbc1AbdmTEgfPwac+Qy/A4GTozr/OhEt2hmrAYAbuLyB0JKD9hbqpunLyEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798588211;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=vbjinawQwxB9VYr3dcHU++P67FD1LhYkPxDElp9X2Eo=;
+	b=LoqqJYqN2OBlQW6BxBoRuZPDwBaMV4/BPkV7KAQt6SuTy2YW4VsnlHLE2YbqrV9XuITH
+	 0Kv7gdCVKCKdHsbgOXOn4kdbh+XB444+focIFVed7zG5e3YcWYrPhNYOkcjGolrsdiVpO
+	 I05DqDCc4Y0KkyHPw23HuoBa4ZWdYv3DvxUyiDdG9yKgJIclP99mocJXDk6Um9ZYlIvQa
+	 gHUzftQ9gMDewyN/gYpTlOve3nXHni+D3uPMBfgyzXbIXxCDKfgRZPumi6UF9QthmDq57
+	 WJtq/6fLxVqcSvr6VX/Nrru+ufIFhMtHqbTT23NqBHx35boyiGtFL/KTFoM0fW2FvoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeXfAU21;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsfsBwC6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D79FB606A31F;
-	Tue, 29 Dec 2026 23:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E50E1606A68B;
+	Tue, 29 Dec 2026 23:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeXfAU21
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D00E1F000D9;
-	Tue, 29 Dec 2026 23:49:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsfsBwC6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEC8F1F000DD;
+	Tue, 29 Dec 2026 23:50:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798588161;
-	bh=a5Te0b6+VEn1EBVJDZTJI8t/OrAx3uLGcyuxcf/LPRY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aeXfAU21/I6xsgfQbAeZxbtFHumd8QVqo8wItzzDeRnyGG07U04sRx0QZA7Oz2VXs
-	 9nasm2RLurEsY0zY5HpvZ9Fs1OckcfCMB0ghARGwoES17fACVSP02YA7ZXffhb3+JO
-	 Q6s62EGp8Ixuxq0FfXxQwsUkOV0Mqd5fDvqjSvwRY6yjeS4nt/HVbzYl5oJiM3Rwoh
-	 ffYjJpksD267InPsytjn74q5+t3QipTX3JSgk2eZ3D2nGLfzbsp08opj/g5KrsivIh
-	 IjIOrXWI/b83i5ZRrdRkEWuFG7CfUW8dUwtDCiApk5/8ulLL3aXTiM2HBC4g9XTGNv
-	 p3/XCsaYBetrw==
-Date: Tue, 29 Dec 2026 15:49:20 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Liu Chao <liuc63@xiaopeng.com>
-Cc: Ion Badulescu <ionut@badula.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Lin Qiaojie
- <linqj@xiaopeng.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH net] net: starfire: reject receive descriptors with an
- out of range entry
-Message-ID: <20261229154920.5a586dd0@kernel.org>
-In-Reply-To: <20261220060917.1694293-1-liuc63@xiaopeng.com>
-References: <20261220060917.1694293-1-liuc63@xiaopeng.com>
+	s=k20260515; t=1798588210;
+	bh=vbjinawQwxB9VYr3dcHU++P67FD1LhYkPxDElp9X2Eo=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=TsfsBwC6Qx9sC3BHLuK3ceKZf+bF85aDWx3rPzb4LLhDpikxmNrGc7s3p9Rm9+pb/
+	 rRm9fgHFywTdxA4sqgiU2mIik83iIskOxAa+/me0Jb0EBVYPr9U1tc2VceR14g4KCG
+	 fHfctTyiGepadpXbSayvXLlAlx/uPtdXVYQwdQvOtQqHXMf2GFEEyaROVowlyHHDkB
+	 pFROFhgQncncqIx8UP1VBYVCGysXegxc3iDZqnomjyIgKTELOR4QFbM8UnmElSlP0i
+	 WF3Qc5h5oaezd7JJvfELLthGcgk5SXMZpsmqsY0CKyMp1klfR118MZWUOrzf5oO5T+
+	 ERz30Ac6zNAFw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D72380820F;
+	Tue, 29 Dec 2026 23:50:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,25 +53,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net/sched: act_mirred: orphan a prefetched socket
+ before redirect
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179858820929.3116484.14807210341904392001.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 23:50:09 +0000
+References: <20261219195947.111145-1-shirzady.1934@gmail.com>
+In-Reply-To: <20261219195947.111145-1-shirzady.1934@gmail.com>
+To: Nima Shirzady <shirzady.1934@gmail.com>
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, daniel@iogearbox.net, razor@blackwall.org, ast@kernel.org,
+ netdev@vger.kernel.org, bpf@vger.kernel.org
 
-On Sun, 20 Dec 2026 14:09:17 +0800 Liu Chao wrote:
-> __netdev_rx() takes the buffer index from the completion descriptor the
-> device wrote:
-> 
-> 	entry = (desc_status >> 16) & 0x7ff;
-> 
-> which spans 2048 values, while rx_info[] has only RX_RING_SIZE (256)
-> entries.  The index is then used to read rx_info[entry].skb and
-> .mapping, so a descriptor with the upper bits set makes the driver
-> dereference whatever follows the array as an skb and hand it to the
-> network stack.
-> 
-> Drop the descriptors whose index does not describe a ring entry, in the
-> same way as the other error cases in this loop.
+Hello:
 
-Ancient + PCI device. We can assume it's both not used by anyone
-and also not malicious in the first place
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Sat, 19 Dec 2026 23:29:47 +0330 you wrote:
+> bpf_sk_assign() can attach an RCU-borrowed listener to an skb at tc
+> ingress. Such a socket is held without a refcount and is only valid
+> within the RCU read-side section.
+> 
+> act_mirred reinserts the original skb, rather than a clone, when the
+> redirect action can be reinserted (dont_clone); that path is always at
+> tc ingress. tcf_mirred_forward() can then queue the original skb past
+> the current RCU section: dev_queue_xmit() for an egress target, or
+> netif_receive_skb() for an ingress target, which can defer it (e.g. via
+> enqueue_to_backlog()). The queued skb, and its sock_pfree() destructor,
+> can then run after the borrowed socket has been freed, i.e. a
+> use-after-free.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,v2] net/sched: act_mirred: orphan a prefetched socket before redirect
+    https://git.kernel.org/netdev/net/c/47a06e426ed8
+
+You are awesome, thank you!
 -- 
-pw-bot: reject
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
