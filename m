@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798579811;
-	b=aSVmdYj8QuekmJVTJ4FKUdx5atF1sce160OS+kf6GVbXBBLwuk7IZSnPMfxDTR9Z5f60
-	 0e8YuzWJom0SHb9UtAuVYJTjXqA4FWSDlSwn8XVo7MVbMx60+UbCL7IhLo7nFJaXGjDGM
-	 u80Ck1OFg2pwdRUNJq6YVfb9jLXgouAnAC7QPRCElmdj0RIJQobdfJxwQw3QOC1aP782l
-	 3YyTI5Eh1pRdCZZ4LbG4xCC3jHuuNOQuI/PgX7jq+XwAK2ptk0pphq2Kbob+8HQLqOtkc
-	 USNhqii7/XA/rqArOCWffZ0GpxCpb3wuDcS0LSZ2ZLhBaN+mdTxkZaHVPOmbz6QducA==
+	t=1798579814;
+	b=UadDEjMCoXtbY50uAsCEMzQv3S6c0RQ5rqpgvfQdBJ3NU3Jzhoz1kJ3k4fSoobQ6S7Eg
+	 t/bHpmiqkX7FVvVGwIVhJkL2yc4PEXiP6B+WbVaxGmVdN0AWe6PUkVW70gnH1uQnIMCE5
+	 RfrNLMmOcNzXGPrdcEMNj8ln0e8iPbkQZswz/eGZn/MX6ki4NQQLFBANCp6hMD6YLbFY5
+	 QXLG5pS+v4hVaDrz1X7GMVQCROax/Farv7gVCCftnNlV+LJxILaCC+taS/JuBCUSvz56j
+	 N0cZJdZyv5pbrnlXhabVx1mcfwqNgt1PDSZWYxdjE3CFAIeZCRrwh2E3MxBkEZEJz8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798579811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798579814;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=SsHn3WMa0ReGgc2036YYBr9pHa6WJmihyopXqH34D50=;
-	b=VwY7X5m9eduuuDZJXEauoA7LVFp/XTdI/mkZfkkBvpkI7DXdXyZ5XfWx/CbMYvvccnlK
-	 sp8JVKTmMbf81qWuM4t6VS/aW32JbHRfTcKoy1cq/I24zkf8n4rnzt396Glxy6brqB0uW
-	 3acsphMjXHAgofMZPh9rLk/+0UoklaHjjnOAVhV5KV4oCMQeV7Ub2nZDK9zGgPcF9CE1a
-	 Wm4QY+2vd6cP6pzwEIXBCZza8JC0064L4mBZLXiJkppez/YZ/DEkE/l9TRV3tG6VkFNnk
-	 XTHxUCdjLmK8aKQaKuf3qsLjO2eqnZj6uYPlcYCc8H1IX8+QzCu9dRW+89H+uM3ezrw==
+	bh=jL8vTYEO/1tScGT5mL7bdPqnkKf614M4FnCZRzvio9Q=;
+	b=fiYbLU+oAf+KYxAL1DqSJCTYfjztQTI69hLmZK5ASowJP2sBXcfbW4E365XDpDHlFGt3
+	 5TjIUumKaVG01ToM8HcY+z7fsfrN5Poq0vSzy5zfOmFMpZWglqWe4H6Tw/eDDyG89zjKV
+	 5wgFt/vZzZadJwYaNLJyGpG1dsWDn2XHRogpvzvtbQmg6tfNSo8d42hNRaxlC8ElbAiIA
+	 37JiZPS31736jRwLOiEwfxXgYAxfBVmWM8+0G4c86L5fUYsb12pUPG5Yzh5BCPkGK+5mI
+	 Auxxw49OlkVmNFoTft+FUV/GbYGwIMw5LUbuMHBiEERu+byduH7D2DyLlPkCAxUPMIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MSP/WYRE";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzpMz8RO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 265E3606A6A4
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 21:30:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50918606A68D;
+	Tue, 29 Dec 2026 21:30:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSP/WYRE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEBBA1F000D9;
-	Tue, 29 Dec 2026 21:30:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzpMz8RO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C25191F000DA;
+	Tue, 29 Dec 2026 21:30:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798579810;
-	bh=SsHn3WMa0ReGgc2036YYBr9pHa6WJmihyopXqH34D50=;
+	s=k20260515; t=1798579813;
+	bh=jL8vTYEO/1tScGT5mL7bdPqnkKf614M4FnCZRzvio9Q=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MSP/WYREMCQoeShdkPVWXXgMy6sf6sB1p4OhfwqDSatQcQsZs8A5RMIOlOQ3UZR4I
-	 c4ywCv40vNb+XdmkXcV1eLRm3DMRBNGKxtDdHjhVMDAVLurdbkibU4Z+byCFBapCA9
-	 6ALW5JXzlhqaMKaRv79i+4wW3OhPVE1rMhH25v1WQPeUUcJmZDumyHlJ4VQcIk1o1o
-	 GdiGJDrlmn6U9JFw+ELXXK8D9kiOeudkDvGuyk2IOApH5PQdoQrQAN9a1keEeUngIz
-	 1QaFXE02z4DVWaQpfSXhnpA5jVf4yrWrigx98t/d1cLn28cjox9t0UfBuCxMgRSfCa
-	 Z4Q7O7cLN+LMw==
+	b=XzpMz8ROa3K7ypJ35k1eMNlvYh434V0C74Z4rFc0kBAv7m4aQ0qThXe+/uDKmDLKw
+	 XppR44EMnY6+DP1j7zslMYA5MBO9d2AuzRxQnxDDnpIPQYB8t/3resc26ljegOvrb+
+	 bwMXohkFkFUuHhzcoC80fzbWtvu6bMGwXfyHws/zZZ0Vp030vmILtQPYoCcP3+fCQ0
+	 MsFR95hsAmsjvHFUqBCkahO+kDBeObvmkzFMEW1pkLWP4xme41jbR2QIyKc6ylu2Gd
+	 a+VBI4qczDHoExSJwimEMxTQX7QzDPsFASH3GEMBCYfMgq2RWbSr+9x8tlCHOgl682
+	 uJ8n14hSabyhw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C4A380820F;
-	Tue, 29 Dec 2026 21:30:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D0B380820F;
+	Tue, 29 Dec 2026 21:30:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,36 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] ila: copy skbs before input locator translation
+Subject: Re: [PATCH net v2] net: wwan: t7xx: Serialize FSM notifier callbacks
+ with
+ unregistration
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179857980929.3068366.12827387298853683334.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 21:30:09 +0000
-References: <20261218150455.250657-1-foresthhys@163.com>
-In-Reply-To: <20261218150455.250657-1-foresthhys@163.com>
-To: Forest Huang <foresthhys@163.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, tim.bird@sony.com,
- michael.bommarito@gmail.com, netdev@vger.kernel.org
+ <179857981228.3068366.13063531558431931955.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 21:30:12 +0000
+References: <20261219015834.255461-1-guomin16600@163.com>
+In-Reply-To: <20261219015834.255461-1-guomin16600@163.com>
+To: XinCheng Wang <guomin16600@163.com>
+Cc: chandrashekar.devegowda@intel.com, loic.poulain@oss.qualcomm.com,
+ ryazanov.s.a@gmail.com, haijun.liu@mediatek.com,
+ ricardo.martinez@linux.intel.com, johannes@sipsolutions.net,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org, byu@xidian.edu.cn,
+ 23159100078@stu.xidian.edu.cn
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 18 Dec 2026 23:04:55 +0800 you wrote:
-> ila: copy skbs before input locator translation
+On Sat, 19 Dec 2026 09:58:34 +0800 you wrote:
+> fsm_state_notify() drops notifier_lock before invoking a callback.
+> This allows another thread to unregister the current notifier while
+> the callback runs. When the list walk resumes, it can follow the
+> next pointer poisoned by list_del().
 > 
-> ILA input translation changes the IPv6 destination locator and may
-> also adjust transport checksum or identifier fields.  A receive
-> skb may already have a queued AF_PACKET clone sharing those bytes,
-> so translation can change the captured on-wire destination.
+> QEMU Q35 fuzzing triggered this fault during modem shutdown. If the
+> wait for FSM_CMD_PRE_STOP times out, t7xx_md_exit() proceeds to
+> t7xx_ccmni_exit(), which unregisters the CCMNI notifier while the
+> FSM thread may still be running its callback.
 > 
 > [...]
 
 Here is the summary with links:
-  - ila: copy skbs before input locator translation
-    https://git.kernel.org/netdev/net/c/563ac32611f0
+  - [net,v2] net: wwan: t7xx: Serialize FSM notifier callbacks with unregistration
+    https://git.kernel.org/netdev/net/c/811201f08a69
 
 You are awesome, thank you!
 -- 
