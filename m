@@ -1,113 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543291;
-	b=qAgSFkwkYTr8IevRcOxP+QPI9BFjQfmXzlUqKZV9abL+e7SHC7+QcxxdvfSLrS7mEa5l
-	 Vt/iPeA4VRSI19/r/Ij4qWPRZwv4rgTcs54Y5kj8fN67VTFqRq7SALpppRmjlL3rrJD3+
-	 3hxckPJh6jPVWlEBbNvZcJP5ql/ABeTvniTJiEgxLZREL1ZjZSvOf8dAz4qd4YWEN9YVr
-	 fcY/jX4cluGQ2sg57ABI4DHQekPE4bCX/cNxJpaHeC/HG8nSzO1uN7feCrydAOyUirPVt
-	 53TH7Lv9O7mQXbhUqpt2P9xRGo/qeALZxARQKkOfp7nXE7aArKVZ4bXEVkt5zQurgkg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543291;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=0apYsn0dtiv9ALfk1qpiRh2KSYyspTxoaPLXrRy0e6c=;
-	b=AmrvZCIYcqDDHBCWh9z17RUlgVlo9dO/hfscCh7l6Pm5PidIJ5opGIrprAJ+1ZkJ8KoY
-	 XNL4ywLvpdhnrrl0KiNHt5F/KxqgtGuXM1/Oj3JwwnzrEQNpwKn0fMPhSdAnTiah69DK0
-	 RUx04tCgsrkSvBbhAlJyxGr/Swt/XghOgBKbZrXt62AGaVIidPd99lWTm0G2pM8oxglA/
-	 qh5gspHt3nyGC74SO6+m+yPhn7YVirTHxNDT1tAeYTQuCwhW6yreugHnxjmdeAXW75OfK
-	 dR8YkkO3hcHj4d+Ii3T+7et83+MpMy4sql4f+Eu+tSUUMrxeFni9ks3FMnfZx0Tx+kw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ifAlS9pb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X5UychCn;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798543596;
+	b=3sLMXMStQuSM7jOna3XiVgu7+kWYuOA3MvSqx2JiZDhQ/XKkYOUcLOERea+Cz54NGpc5
+	 F2tLS9L0MEfwbojdEldqzDHxlsnP1s6zV+/37kcSHYxoMwBpq1ZEtZO3rMrTRFKfT67qZ
+	 vJzAxb3rYb5kPDPBEqX2mE//lD1X4Iqj2FYECO6cLt0qiMXcNS5H+1I2sP7mZdUYklgYx
+	 78FYogRWhJJqjAK/Pg6fOqQEDRTS38uaQu4SG4GFmNy5vs9g8MXLcr6NWdkNSIcZuQJL3
+	 5hUbjGBqVHDNFS4/OQtPx4pf2n7+KUcVGBS4yUdQSiQrUz8CQ+AWWgYCLhnrssQbCpg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543596;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=iwqwhFCGIXKII++AMjxboWX6vS8RC3aLIs+A6tAcl+o=;
+	b=CGbtX+BkZze38Ejq7d9lKDgJ2jdMxaGzcO0pHF9Ka1y3b6vfHo4Ond1raLlLMwgxAl2I
+	 hrAPoP/vxxVNHp6f3IsR0ArtqRmUgRcmwh/YFg3RMpd2CIYm1Xp3Co1+WxOSrTkfDKV2n
+	 tcgI9+FsMVMY6faLO7+c83CJssUOBAnWP/ayUtADzMCB0jpKjkk3aPHr/9AZ2/9X19TKI
+	 BXHa/evDo4pvR0rx0bGJ/t2N/6H/AlpJnIldUH3CF6cNwGkBYaMpdnIJPy2BW190vb5Qx
+	 JQoUY4Vccf9ZPfeKGQ5dhmCBmGjdd17Ro3Si88C9ooKafjH1W/ycxvt1WT1X9C0QpgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="m44a73g/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.15
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012015.outbound.protection.outlook.com [40.93.195.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F115606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F115606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73643606A31F;
+	Tue, 29 Dec 2026 11:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73643606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ifAlS9pb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X5UychCn
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT7kpeO2405860
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:21:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0apYsn0dtiv9ALfk1qpiRh2KSYyspTxoaPLXrRy0e6c=; b=ifAlS9pb2nIfi24u
-	AELOCGw9MRDuTXPqV0MLV9VxqGM4XKpZdgIi52Nl+psxYQ34Gb4+/NO/XxKhgFXu
-	uzTQyNNp9SGgZaezVnAUY1MNbJpOnZ2u4dIqrCNho8i9DVwqEkNXt2aRTd350Phr
-	C8PSNmQwNZR4PndNJxs9K40QWupL0eKihCuL0aHipzatuH1j2+xqTlYD1Jx+VW6O
-	q6kqOe3/4VmHRJ4ZyUnBQScNqUZM28SqadJL504R4M1gmCwKJewGhPLKQMg0vd2C
-	GLS0nsE1Gg8stt9aA/aqJN33qwyw52IzVSdlmVGIRjM89CjW1ZuKED1nYY68zj/Y
-	RegybA==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juy4qj4up-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 11:21:30 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f586c53ab6so60763585ad.2
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 03:21:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798543290; x=1799148090; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0apYsn0dtiv9ALfk1qpiRh2KSYyspTxoaPLXrRy0e6c=;
-        b=X5UychCngk5FQd6rYw9ZOzyst6qO1bEqAYPjxre1t4qxSI0ImTs3MZkls+/7hHjgfj
-         N4rMdZlG4T/MRZ7wXYameh2gLgBSsq8r3LPnDLxgqzxbm+MEMMVIWPPNHhbcm0g70eSq
-         uCeSeRnK4xBwfvhU/OSB71g/fjTa/Og2QUI9CknlYXBXWvy9rB+SIz7sJxbbufsQ9Xp+
-         4iT8gD2x5RqOaL2XrWvjRpzIJFn5ROPKhlyrvR3LnLAwPHZgJ4qgdafx4aWIJeuSeJDb
-         jS3m30OkYGksU0khKemgWOQY3WlTG7ngCBdupYN1bd8WMdfYET+ZAw2+glpatMKWlxQX
-         YrTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798543290; x=1799148090;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0apYsn0dtiv9ALfk1qpiRh2KSYyspTxoaPLXrRy0e6c=;
-        b=ymyzW0ivrhOBaf68YD4EG92b2dPj9YzTEu8IeCkxJ58NFVv8afO7Ye1njFQ3PjpPJp
-         EipSjOSBWSGZFXELvLpqqyd6aa2L9JjPsYShlZSTsta86QIKsQK0TUyAUBCXMrf9vL0j
-         up0pOpkeHQH8HZOEkcTF6Xjc3mHq+qK2bEkbNj+xlopRW21YklB4g5K6n7OTQ3qA6qOi
-         UXN908RxXW8TD9F6F1eDchJB/aVgpwM0IR95Na92uDUP6BEA9mTwBmT+LMUC21zKxgcW
-         TzCFC3k3eyEq+uurE7bLhtPGIHwCl6qd87DHpjG6g2UPikLWf+kKPSD+Tuv9uoMBSqBC
-         yCnw==
-X-Forwarded-Encrypted: i=1; AL+hErHBP5cVQYSI7EgmZFOaviUZJJawzxPSJ0Xyqu8DntQVtqw4F9KaCJ1T8/eA+JhjjMJuyDD2suI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOpzgucOSJQWSAZFKobXexJF0a+7Vhq/1J5ZXTsIDP7DRlGUuv
-	qABobebeGM3xeDuZgq1N0E6vQ3U6Tiws3ax3YMpgAJ+ZKLxfC7HF6BraX/jlIfPYrTgtRTViZIa
-	oSdDiZMPQBA+Goe0G16mcHcJmyFa5JhQJmMbUrS9xDxhvA7HLnfLGQSYM0nE=
-X-Gm-Gg: AZFdTZf6y3BKYyHvN3lNN90L4fvlLnYeZSxAjkNJN6KtbdWKP9KjhFhhA1cOjanyQf7
-	oCoCYlqNiGtM7+8ioSptpEsMn6G/88EqT1tDraW+wr6l56V1HGV0z6OBzm35KFSe+xgOO0lxFi4
-	hEpYxgo/+j1XkJ3gfUKy2iriTRoKXEMlvhmlIkL4Z0i3sSzN6R3M75npRnFCe+gCXwEV1G2W08S
-	GISHwtn4KnvfDUnBLn+tK8snfazmf3YTC6/v4ahRSdIGn3fdlTsXCUzGhQoaTciuaoh/hNoIrds
-	N/mayav7fr0ZAPZs5WgxAQHyepvVIjgn2FIzFfoA4lMPcVR/jnz/wlntv/w/FvcCzoC/4VbYZdO
-	YjAnSPOMIroxnAlHNmQzhzg9sEtbiJHMsYzuNHwpz17bY+yEC0A5oL8EFxzAIHM5c+lN/ljC7u8
-	88GusAG8g6XR8N2rtn
-X-Received: by 2002:a17:902:ec81:b0:2e8:c331:fc30 with SMTP id d9443c01a7336-2f77226ec88mr171756845ad.69.1798543289608;
-        Tue, 29 Dec 2026 03:21:29 -0800 (PST)
-X-Received: by 2002:a17:902:ec81:b0:2e8:c331:fc30 with SMTP id d9443c01a7336-2f77226ec88mr171756525ad.69.1798543289038;
-        Tue, 29 Dec 2026 03:21:29 -0800 (PST)
-Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7a4f45381sm113590845ad.14.2026.12.29.03.21.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:21:28 -0800 (PST)
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 19:21:12 +0800
-Subject: [PATCH net 2/2] net: stmmac: don't touch gated MTL regs from
- ndo_setup_tc
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=m44a73g/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GmYBNG7ZDiLPsL6KovVhSC7QTj/MthvYkh8z3gFEZNPC/MSPqpWxIvnBzUXsVov0dU6G6bRIgnmqhxC31VKe0Z6vpQBNyJ3Hdz4gamIMFuTOtcXqPo+FXauVFlDnOspkYBNVvaF/C/1ooYlfR+0PzXBTy+Yi3WsqwowWlDQFVSABdjEafBriNq1yyQemNaDOr4By5Zy/4sHhFAu6Jgw08wXZDR6aRXAYVVC8GikfcoPxNYSWkmI/MU/p1FklfsU1xkLeNUXHzMtPgfVtKmvb7IUTmPDd71IwKCc9nrdcAaavqAgeNbAAmUEkTQ8pmgV56lKTXsLM3Lqd9+OP/Vz7hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=iwqwhFCGIXKII++AMjxboWX6vS8RC3aLIs+A6tAcl+o=;
+ b=MkZlO/E0Xloi/FsZubQmm6gYqVhEBR4Azv3Pvoq1+O097YLyA3z8VK9EL/y43RXxE355UVGCSsFRI9HKK0npxni7aH8Igleeqhrp+m6i4yeg1g2njY4CAC0/0VIPYBM9qjiAbPlQz7MWv1kk+E/fezwz/RmuNYplYPdoC2Rz6wNv5XdPPzccHSke3IxkTkP7gp47coyq/p/Nd6QfUri8laQlM1TstrDxv/elzZrV3B1NdH8AaHA7krlOPu0m9dLR9LKzPxDcJMsUZQbmdIC8wUFahQSp/qmJhp1nL9A9gRcN6wM3d48xn5JzU6zDUgQTwL/1e897EuJv2nSq/yTelA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=iwqwhFCGIXKII++AMjxboWX6vS8RC3aLIs+A6tAcl+o=;
+ b=m44a73g/fQFD3OcfEpoQGCFX9FJ5n3sXO/cHV4vyPZxW48ng2+rb9WSKjC8x1k5ubuLdtjONUV4P+FcIaem6yMLLY+ncL4No9hsOMthzjRfdIM0Q5WkB8mTs34Jq0V4x/ddrkGYltkbkys5hYSFINt83yC4Dms0qRJHB8G61JFE3dVpg1DFKqlup/gA050U6k72kbqjZ9bleY6wDAlic+lKxpoqunc2gpeXBxwXv9vFgJUu5Q4c1ehq6k3Zv5fI1vXiZUPuRegNW9M5CB0GEUxSJZMrJuWiBx1Vl3lV4XsUmc27wR+183DSUOk9JQxHx9u1rAep3jVQUdwGWiV5KKg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by MN0PR12MB6032.namprd12.prod.outlook.com (2603:10b6:208:3cc::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
+ 2026 11:26:30 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 11:26:30 +0000
+From: Ido Schimmel <idosch@nvidia.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	willemb@google.com,
+	razor@blackwall.org,
+	horms@kernel.org,
+	jiri@resnulli.us,
+	bridge@lists.linux.dev,
+	karol@lacina.io,
+	Ido Schimmel <idosch@nvidia.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] bridge: Pass STP and LLDP frames through the LOCAL_IN hook
+Date: Tue, 29 Dec 2026 13:25:49 +0200
+Message-ID: <20261229112549.769437-1-idosch@nvidia.com>
+X-Mailer: git-send-email 2.98.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL0P290CA0009.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:5::6)
+ To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,299 +103,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-stmmac_tc_fixup-v1-2-d3f8e69453ed@oss.qualcomm.com>
-References: <20261229-stmmac_tc_fixup-v1-0-d3f8e69453ed@oss.qualcomm.com>
-In-Reply-To: <20261229-stmmac_tc_fixup-v1-0-d3f8e69453ed@oss.qualcomm.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Jose Abreu <Jose.Abreu@synopsys.com>,
-        Richard Cochran <richardcochran@gmail.com>
-Cc: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, netdev@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
-        Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798543275; l=9412;
- i=hongmei.xu@oss.qualcomm.com; s=20261217; h=from:subject:message-id;
- bh=YJFGDwNapvazYki+gqEdQFNUPtx8HtoyocFMpthH7uI=;
- b=CuH7NMw8uieHwgZiN0scnEaP6PQYqWohDk+Povdp0yUoaLiJoVwuNiYoAEETY8yNunzfYy1lS
- 4t9kqe4TJRpAGfHYOgERLejw0SVZxorIYIeRNjPs7SIBX4ZqpuEwrNK
-X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
- pk=rqnNBxkrL56yI2aoxg/FO85i7+bfMvJ7L9H6/wWidic=
-X-Authority-Analysis: v=2.4 cv=Sq8Fe/O0 c=1 sm=1 tr=0 ts=6b3397ba cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=OHck3LJs7ZpJWnvbrAEA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-ORIG-GUID: aJ2YKcvoXqIsSNj6lBCgFzPBbOLCGSXc
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0NSBTYWx0ZWRfXxKSee2Ei9JwE
- CoNQsbe652IDtt2QEjIXn01bYwatEXu5vndCOU49qfobxiCzUyqt1BqPpqo29RUZtCG4J0ean4i
- 0jbCWbykpx1FsmfF0xQiI/HzzeARxJJsweqm/i00aXtDUpbi27ITBY+jg2cimbpSuUD0ZNE9oDC
- d/mQBH1gMvWJ9M00kezoY7b4kQs6JGg42+ETbY587STJbplnRmmGX743VC8nlizKQWcT4B2VOtl
- D03eXuSIaP2ezkFmLjhGOAEOPdeCt/n58nq7prF+DrIKy0dPtsI+Cm56CDTP/1T0lDbjE8PkZ4B
- oq8eUtu0i59loTcjsdt5JEIiis60MsNYiiMIt7039dVE+IQ9X8Odq/BF+ucThAKML6zTy7GJWzw
- f53AARzGsMdbheX412KplgHPkzUp01pF4pgTkn7NHikQq7B2iS+TrCbDBWplUnhV+5BRAgf6Br8
- NFA8ao6qPO3LqWN5ibQ==
-X-Proofpoint-GUID: aJ2YKcvoXqIsSNj6lBCgFzPBbOLCGSXc
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0NSBTYWx0ZWRfX47esWWzCsK5T
- 7iCwS7tJjka8Ozyl2B92y/h0ddXwO5oD4QbNr7a86T+pjJ4hVR6UDADiF5fJScB0QExRv/HnbZ+
- yx1OFHQWZiiMnaK7+LB6wktUFSa76LQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0 suspectscore=0
- adultscore=0 clxscore=1015 phishscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290045
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|MN0PR12MB6032:EE_
+X-MS-Office365-Filtering-Correlation-Id: c33bc046-ac26-470b-5de4-08df659e95a1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|376014|7416014|366016|23010399003|1800799024|11063799006|56012099006|261009223027099003|3023799007|18002099003|261026121527099003|261022105027099003|261022075727099003|261102123227099003|261028144727099003|261021123027099003|261021121427099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	AwzD/nqOTgEMFgBvRhPD6dFu8nNle4TiFaTBVjRsEATpt5v4CVbNqQpv6Cyo6sO8W5Kt3DQNwbqdxdfb5f+yUC5/EqnUeQho/anfvXRszKMVGMGnGAvjTctzZtqkx3H3j/ebGWdDrpaW43Uc675qqLnISLArjNzDnraaL7XCUctUh98GMualVFDegChS2StZm87eszDi+skICECwW9UIZ5hhaaS+RNv5r6Qf6cS2ajFZIxi7i0yrMRIs107UG/QcIr/kcnUB1rmvuub9J9x7THr0sAoLqwX0MZKtaCcDuhuGIWKAA1ZFtumcKCgxvTPw2DGwez/Fsp/XTwOwwnbrqmOC3obd4MiLJRoUzchwTkUpCp4J8WMhnz6EyKn0act5AhurwqXS6Kj6pV+uo6OYLg0eZ6Mmy+xKHvxSbIpF1xNB+ZQFeRsH9EWyI6Ldc26dEBPkLAx1psAtq89ES+2Fy+UiXZG1CKU4UK1DFBu5b1tVL4zflD2L5+wdGTR7k5+4e0f2bhLioYOZjEUQfhRMa1ON3yDAnqlsE91fM6f+3YpyPnXRykp8Kq5LjifWo1nfUh6+8iaBMSpnBQ44swexeJIm2jtckXcWLyuSm0tz2nn6AMMfZoFspet/qKn8M0SL5rBxSoUPWq16x8n/WvLbOue8Z/moWHRq5uTo4ApCcI8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(3023799007)(18002099003)(261026121527099003)(261022105027099003)(261022075727099003)(261102123227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NmI4eVdNazFaUzg4dHlUUGtIM3I5eGxmazJZMXBTeUQzV3dJU0hSMkNRMUxr?=
+ =?utf-8?B?STVFUStrL0lRY0xIWjdpdWxQOUg5Yzc1SkVIUDdIY0NaWmZJMnRPYkpaOFl5?=
+ =?utf-8?B?OWkzUnZ3UENpWC9XcEZBMnYvaEdGczVuRlBOTVAxN3p4ODhPSXJ5ZUFZTk1Y?=
+ =?utf-8?B?NWNpQXlzNURrNnQvc2lPWnpWUHQ0WmwvL0dZS0tScFNUME5FbHdPeXE0bGFN?=
+ =?utf-8?B?eklqZExYRGpqYlF0RnpYaDcyS3NlREJxUGZtYXNIekRPOWRRUlhuZnd3VWpr?=
+ =?utf-8?B?RWJ3WjYvaW9WbHhSNXk1R2ErK0IxTk9GS2VIKzhmdDN0VTR6eDJWODRjY3li?=
+ =?utf-8?B?am92Q1lJWTIyUGM1WkZ3aWtIT1Z6MGlHWWJVVjE0R1M0Z3ljZHB6MU04QTFM?=
+ =?utf-8?B?eC9yZGtxcTgxSHhWNnFOOTZJQnRPWVpPRW82SkJtbXlsZ0xKMlN0VS90dXhQ?=
+ =?utf-8?B?YVgxaGlQOWh0dURIdkJYV1RmeGdtZElWb3QyWWFMbWtGcGx0dmNlVVY3OTE4?=
+ =?utf-8?B?RGxwNC80OFJWdU5aUWdsbGNLbHlIUExuKzd1RWxUNkRhaGhReGJzQjdUSktn?=
+ =?utf-8?B?akFwVTByTFNKWmNzcHBXb2pNbEZrZWk0dTVQS2lCeGVzNWNIVmR3MVZ4V3R1?=
+ =?utf-8?B?bDI1ZmFPQnpXUHBIUU5ySlMzMGFjc2RJZC9HdE1RYjVnV2VJdVNkUVZKekVv?=
+ =?utf-8?B?ZkVzUkh0RjdaVkU4dXQ1dkNJNEtqczhPTk9vNjRwY2w4MTcrK01qWTVKaWxq?=
+ =?utf-8?B?b0U4dlhyMkdCQ2Z2OVRrS0ZTUGk4SFhWZXdCanZqRTdOSzRFdG9mbzJHUTdJ?=
+ =?utf-8?B?ZW15enZVZDV2WVd0OGtyRE5WVmgyeTZyaWhCTURkL2NxSVpwOHRjVDF3YUtZ?=
+ =?utf-8?B?RlU0aU9mV0grams5dHozU3pLVkdvRFhHNnFQTVNPak44OURSOFhVVDJXd1N5?=
+ =?utf-8?B?QURCWktQcE1TMlk5SUxkeWk1a0VRb3FNR1F1bXVTUkJVSEZLQkpiank0cUEr?=
+ =?utf-8?B?UUIrOEg1RW1UVXRGZ2JydU11YWFQN2UybEwwSHJoaSt5STgzRDZxdUZqRHhJ?=
+ =?utf-8?B?bVM3N3FxWmdvMFJQaFd2Z1JoRHg2RFBLRmdNRk8vNDRxQWpublB0eDdzSlAr?=
+ =?utf-8?B?eVBvb2o3c2xXNGs0SnRGTExOUzhNYjdzb0FvaHJHRXJxNnB1L0JmUU9WdHpX?=
+ =?utf-8?B?cDBnd21UVDVmV1A0a0Foc3dzeDFKMVQvWGxJS0ZTY1hCSmJpQTlGQmNwYjA5?=
+ =?utf-8?B?d2NhaWZtRDVzOWtZa1dvcnJaRHF5d21EMnlDemVhWTZILy91YzJJVU10WFpW?=
+ =?utf-8?B?Z0QxTTlaWTVCdFRYYWh6UlpVa0ZyODlHUUJkMmdFZGxNcEZrZVZ1NnJaSXk2?=
+ =?utf-8?B?SkNTN3RzdGdDelRGbjhjbmY4S2Q3OXhZdlN4L3BKeEt5c1lOYnFDVG9UekVJ?=
+ =?utf-8?B?TFl2U3hhbVVTbDltT2FKbVlDU1p2a1dQd3NQdzVzaVBGL2xrdk9WNXFvdlBD?=
+ =?utf-8?B?ZzQ3cVdULzJodk5iTHpIWXppU0NVeG5pcTFNUjk3aVF4djN4b29LSDI3cjhz?=
+ =?utf-8?B?RHYxL2lkeitwNXFyV0Z4Y2NJVlduOXBULzdOMlhRVFF1MEVZMWVySS9NUDQ3?=
+ =?utf-8?B?SVpRN3NHM2kzRW1reVB4Y2YrczNlR1JrYXR4WXM5dGdhZmRNRWtMSnNWMDBM?=
+ =?utf-8?B?UlA0QW0reUNPdUpsaHlwWkNYN2xNODdaQnc1T1hkdjVtRFVSVHgxWkZFYnFG?=
+ =?utf-8?B?QTVwR0pMdFBTSVNIMVhXODV0VkJMZlpIdXBkeHlKZmZ5NXNQSFdzaHd2SFpG?=
+ =?utf-8?B?NUxzUFNWMUUxdXppZU9uMWdObXpvK1J4RjErcEZrdzJQOW4xOWx3dlUwNnho?=
+ =?utf-8?B?Tyt2Y2l5THhyMElwSUFDSWNNWUpxb0c5azdSenFnWjV4R3V6Nm1FVGUyeHVL?=
+ =?utf-8?B?RE85UlY4RDhlZHJsdGN4M1pNdGhxaUVoOExvdTV0dFZkaDIvQytqN1FXU2x5?=
+ =?utf-8?B?Yy9aN0cxamtScWY3L1VKZmNyS2lVWGdPdFFoQ0pacFBCcWppNm5kZG9ydDcw?=
+ =?utf-8?B?L0RJV3JXMER5MDQySG1TR0VaZDdhTWhEK0JrZEdrN0FyL2lkWnAzMk8yVm1u?=
+ =?utf-8?B?MHBOOVRIcmlmV1JiaStFZ3pQeGE4Z05wVm1oKzlrQW5kbTNQMmJTWlZEVmpL?=
+ =?utf-8?B?eVdaY2UrRTFBcHlsMkoxNVdpTHgwLzkydjJBSlF1ejFBSTVpQ0F4RTZHRENB?=
+ =?utf-8?B?ZlZYUC90aUpneHhqdXFTdzdrcHFBVTJ4SFlZNGZEdTVVMjQ5c0NNZ3gxN3Zi?=
+ =?utf-8?Q?W1yB6JOXxuR4gxVtyG?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c33bc046-ac26-470b-5de4-08df659e95a1
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 11:26:30.0399
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4YEjx+NB5Q6QtxbqRMjrpatxA265TEg8tU03NgsZb9a7SZiVit9CZotjujEtDfqr0Ifp9kent3wtXLPth8N4Cw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6032
 
-ndo_setup_tc() can be called while the netdev is closed or being
-suspended, when the EMAC clocks/power domain are gated. The CBS offload
-path then does a readl() of TXQ_OPMODE via dwxgmac2_qmode(), which
-times out in the ps_eth NIU and raises a fatal NoC error:
+Frames sent to the LLDP address or to the Bridge Group Address (when STP
+is enabled) are passed up the stack on the bridge port without
+traversing the bridge's LOCAL_IN netfilter hook. Only the destination
+MAC address is checked, so any frame (e.g., IPv4, ARP) can bypass the
+rules configured in the input chain by using one of these addresses.
 
-  opcode = Incremental read, errcode = Slave error, time-out detected
-  initiator = chm_apps, target = ps_eth_0
+These frames did traverse the hook until the commits cited below. At the
+time, frames accepted by the hook were re-injected to the Rx path with
+skb->dev set to the bridge device, which broke the kernel's STP and
+lldpad. This is no longer the case since commit 3b2e2904deb3 ("net:
+bridge: fix per-port af_packet sockets"), which made the bridge pass
+such frames up the stack on the bridge port.
 
-This is hit by qdisc teardown (cbs_destroy() -> cbs_disable_offload()
-with enable = 0, including dev_shutdown() after dev_close()), and can
-race with stmmac_suspend(), which gates the clocks outside RTNL. This
-was observed on a Qualcomm SA8797 SoC during link down/up stress
-testing.
+Fix by restoring the original behavior and passing these frames through
+the hook, like the rest of the locally delivered link-local frames.
 
-Add stmmac_hw_accessible(), which checks netif_running() and
-netif_device_present(). stmmac_setup_tc() now holds priv->lock around
-the CBS and TAPRIO cases; stmmac_suspend() detaches the netdev under
-the same lock before the clocks are gated, so the check cannot go
-stale while the lock is held.
+Note that BPDUs and LLDP frames are now subject to the rules in the
+input chain and need to be accepted by rulesets that drop or queue by
+default.
 
-- CBS: when the hardware is not accessible, only the cached
-  tx_queues_cfg[] is updated. stmmac_hw_setup() already programs the
-  queue mode and CBS slopes from that cache on the next open/resume.
-  The disable path also skips the register access when the queue is
-  already MTL_QUEUE_DCB.
-- TAPRIO: a new schedule (REPLACE) returns -ENETDOWN when the hardware
-  is not accessible. DESTROY still clears the software EST state
-  (est->enable, per-queue counters) so the TX path stops enforcing the
-  stale max_sdu[], but skips the EST/FPE register writes; those blocks
-  are reset by stmmac_hw_setup() on the next open/resume.
-
-Fixes: 1f705bc61aee ("net: stmmac: Add support for CBS QDISC")
-Fixes: b60189e0392f ("net: stmmac: Integrate EST with TAPRIO scheduler API")
-Co-developed-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
-Signed-off-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
-Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Fixes: 56fae404fb2c ("bridge: Fix incorrect re-injection of STP packets")
+Fixes: baedbe55884c ("bridge: Fix incorrect re-injection of LLDP packets")
+Cc: stable@vger.kernel.org
+Reported-by: Karol Łacina <karol@lacina.io>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac.h      |  1 +
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 29 +++++++++-
- drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c   | 67 +++++++++++++++++------
- 3 files changed, 77 insertions(+), 20 deletions(-)
+ net/bridge/br_input.c | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index a3701a803460..95bd88626532 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -435,6 +435,7 @@ int stmmac_reinit_queues(struct net_device *dev, u8 rx_cnt, u8 tx_cnt);
- int stmmac_reinit_ringparam(struct net_device *dev, u32 rx_size, u32 tx_size);
- int stmmac_set_clk_tx_rate(void *bsp_priv, struct clk *clk_tx_i,
- 			   phy_interface_t interface, int speed);
-+bool stmmac_hw_accessible(struct stmmac_priv *priv);
+diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+index 74f8436dd905..1eb5ab5f7a28 100644
+--- a/net/bridge/br_input.c
++++ b/net/bridge/br_input.c
+@@ -401,22 +401,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+ 			if (p->br->stp_enabled == BR_NO_STP ||
+ 			    fwd_mask & (1u << dest[5]))
+ 				goto forward;
+-			*pskb = skb;
+-			__br_handle_local_finish(skb);
+-			return RX_HANDLER_PASS;
++			break;
  
- struct plat_stmmacenet_data *stmmac_plat_dat_alloc(struct device *dev);
+ 		case 0x01:	/* IEEE MAC (Pause) */
+ 			reason = SKB_DROP_REASON_MAC_IEEE_MAC_CONTROL;
+ 			goto drop;
  
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index afa5b9e0a495..f4b5195ec497 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -6645,10 +6645,29 @@ static int stmmac_setup_tc_block_cb(enum tc_setup_type type, void *type_data,
- 
- static LIST_HEAD(stmmac_block_cb_list);
- 
-+/**
-+ * stmmac_hw_accessible - check whether MAC/MTL/DMA registers may be touched
-+ * @priv: driver private structure
-+ * Description: the register space may be clock/power gated while the netdev
-+ * is closed (stmmac_release() drops the runtime PM reference) and once
-+ * stmmac_suspend() has detached it. On some SoCs a CPU access in that state
-+ * results in a bus error.
-+ * Must be called with priv->lock held: stmmac_suspend() detaches the netdev
-+ * under that lock before the clocks/power domain are gated, so a true result
-+ * stays valid until the lock is dropped.
-+ */
-+bool stmmac_hw_accessible(struct stmmac_priv *priv)
-+{
-+	lockdep_assert_held(&priv->lock);
-+
-+	return netif_running(priv->dev) && netif_device_present(priv->dev);
-+}
-+
- static int stmmac_setup_tc(struct net_device *ndev, enum tc_setup_type type,
- 			   void *type_data)
- {
- 	struct stmmac_priv *priv = netdev_priv(ndev);
-+	int ret;
- 
- 	switch (type) {
- 	case TC_QUERY_CAPS:
-@@ -6661,9 +6680,15 @@ static int stmmac_setup_tc(struct net_device *ndev, enum tc_setup_type type,
- 						  stmmac_setup_tc_block_cb,
- 						  priv, priv, true);
- 	case TC_SETUP_QDISC_CBS:
--		return stmmac_tc_setup_cbs(priv, priv, type_data);
-+		mutex_lock(&priv->lock);
-+		ret = stmmac_tc_setup_cbs(priv, priv, type_data);
-+		mutex_unlock(&priv->lock);
-+		return ret;
- 	case TC_SETUP_QDISC_TAPRIO:
--		return stmmac_tc_setup_taprio(priv, priv, type_data);
-+		mutex_lock(&priv->lock);
-+		ret = stmmac_tc_setup_taprio(priv, priv, type_data);
-+		mutex_unlock(&priv->lock);
-+		return ret;
- 	case TC_SETUP_QDISC_ETF:
- 		return stmmac_tc_setup_etf(priv, priv, type_data);
- 	default:
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
-index 5df6ef1dd438..3574c901c948 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
-@@ -335,10 +335,17 @@ static int tc_setup_cbs(struct stmmac_priv *priv,
- 	s64 port_transmit_rate_kbps;
- 	u32 queue = qopt->queue;
- 	u32 mode_to_use;
-+	bool hw_ok;
- 	u64 value;
- 	u32 ptr;
- 	int ret;
- 
-+	/* Called with priv->lock held. If the device is closed or suspended
-+	 * its registers are gated, so only the cached config is updated here
-+	 * and stmmac_hw_setup() applies it on the next open/resume.
-+	 */
-+	hw_ok = stmmac_hw_accessible(priv);
-+
- 	/* Queue 0 is not AVB capable */
- 	if (queue <= 0 || queue >= tx_queues_count)
- 		return -EINVAL;
-@@ -373,16 +380,20 @@ static int tc_setup_cbs(struct stmmac_priv *priv,
- 
- 	mode_to_use = priv->plat->tx_queues_cfg[queue].mode_to_use;
- 	if (mode_to_use == MTL_QUEUE_DCB && qopt->enable) {
--		ret = stmmac_dma_qmode(priv, priv->ioaddr, queue, MTL_QUEUE_AVB);
--		if (ret)
--			return ret;
-+		if (hw_ok) {
-+			ret = stmmac_dma_qmode(priv, priv->ioaddr, queue, MTL_QUEUE_AVB);
-+			if (ret)
-+				return ret;
-+		}
- 
- 		priv->plat->tx_queues_cfg[queue].mode_to_use = MTL_QUEUE_AVB;
- 	} else if (!qopt->enable) {
--		ret = stmmac_dma_qmode(priv, priv->ioaddr, queue,
--				       MTL_QUEUE_DCB);
--		if (ret)
--			return ret;
-+		if (hw_ok && mode_to_use != MTL_QUEUE_DCB) {
-+			ret = stmmac_dma_qmode(priv, priv->ioaddr, queue,
-+					       MTL_QUEUE_DCB);
-+			if (ret)
-+				return ret;
-+		}
- 
- 		priv->plat->tx_queues_cfg[queue].mode_to_use = MTL_QUEUE_DCB;
- 		return 0;
-@@ -401,14 +412,16 @@ static int tc_setup_cbs(struct stmmac_priv *priv,
- 	value = qopt->locredit * 1024ll * 8;
- 	priv->plat->tx_queues_cfg[queue].low_credit = value & GENMASK(31, 0);
- 
--	ret = stmmac_config_cbs(priv, priv->hw,
--				priv->plat->tx_queues_cfg[queue].send_slope,
--				priv->plat->tx_queues_cfg[queue].idle_slope,
--				priv->plat->tx_queues_cfg[queue].high_credit,
--				priv->plat->tx_queues_cfg[queue].low_credit,
--				queue);
--	if (ret)
--		return ret;
-+	if (hw_ok) {
-+		ret = stmmac_config_cbs(priv, priv->hw,
-+					priv->plat->tx_queues_cfg[queue].send_slope,
-+					priv->plat->tx_queues_cfg[queue].idle_slope,
-+					priv->plat->tx_queues_cfg[queue].high_credit,
-+					priv->plat->tx_queues_cfg[queue].low_credit,
-+					queue);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	dev_info(priv->device, "CBS queue %d: send %d, idle %d, hi %d, lo %d\n",
- 			queue, qopt->sendslope, qopt->idleslope,
-@@ -1018,6 +1031,7 @@ static int tc_taprio_configure(struct stmmac_priv *priv,
- 	ktime_t current_time_ns;
- 	int err, i, ret = 0;
- 	u32 *gcl = NULL;
-+	bool hw_ok;
- 	u64 ctr;
- 
- 	if (qopt->base_time < 0)
-@@ -1062,9 +1076,22 @@ static int tc_taprio_configure(struct stmmac_priv *priv,
- 
- 	mutex_lock(&priv->est_lock);
- 
-+	/* Called with priv->lock held. If the device is closed or suspended
-+	 * its registers are gated: a new schedule cannot be programmed, but
-+	 * a DESTROY must still drop the software state, otherwise the TX path
-+	 * keeps enforcing the stale max_sdu[] after the next open. The EST
-+	 * and FPE registers are reset by stmmac_hw_setup() on open/resume.
-+	 */
-+	hw_ok = stmmac_hw_accessible(priv);
-+
- 	if (qopt->cmd == TAPRIO_CMD_DESTROY)
- 		goto disable;
- 
-+	if (!hw_ok) {
-+		ret = -ENETDOWN;
-+		goto error_unlock;
-+	}
-+
- 	if (qopt->num_entries > dep) {
- 		ret = -EINVAL;
- 		goto error_unlock;
-@@ -1175,8 +1202,9 @@ static int tc_taprio_configure(struct stmmac_priv *priv,
- disable:
- 	if (priv->est) {
- 		priv->est->enable = false;
--		stmmac_est_configure(priv, priv, priv->est,
--				     priv->plat->clk_ptp_rate, false);
-+		if (hw_ok)
-+			stmmac_est_configure(priv, priv, priv->est,
-+					     priv->plat->clk_ptp_rate, false);
- 		/* Reset taprio status */
- 		for (i = 0; i < priv->plat->tx_queues_to_use; i++) {
- 			priv->xstats.max_sdu_txq_drop[i] = 0;
-@@ -1185,7 +1213,10 @@ static int tc_taprio_configure(struct stmmac_priv *priv,
- 		}
- 	}
- 
--	err = stmmac_fpe_map_preemption_class(priv, priv->dev, extack, 0);
-+	if (hw_ok)
-+		err = stmmac_fpe_map_preemption_class(priv, priv->dev, extack, 0);
-+	else
-+		err = 0;
- error_unlock:
- 	mutex_unlock(&priv->est_lock);
- 	kfree(gcl);
-
+-		case 0x0E:	/* 802.1AB LLDP */
+-			fwd_mask |= p->br->group_fwd_mask;
+-			if (fwd_mask & (1u << dest[5]))
+-				goto forward;
+-			*pskb = skb;
+-			__br_handle_local_finish(skb);
+-			return RX_HANDLER_PASS;
+-
+ 		default:
+ 			/* Allow selective forwarding for most other protocols */
+ 			fwd_mask |= p->br->group_fwd_mask;
 -- 
-2.34.1
+2.98.0
 
