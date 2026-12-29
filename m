@@ -1,111 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798550384;
-	b=zBQ/MYD58M77WCkqYWChLvy1rMDLg8didJKG5pJrGQVp15SLpvvvGCij2Br44nzpnBZf
-	 IBv2YA+gH5aWzQTtu6KjGR6huHDKyxaqSENsEzLRgWo9S5C4a4BkunE72TsWJgEFqMxTD
-	 dijcFD2IPhjbkq0Kl4xD3t4QkcWSA3Fc9ekKApjaDxYPXkgSNsg7Wlzzfb2dCd2U0PaIu
-	 1e+f0GErQKK55h1JzljI461ktrzU2D5HsTYyDKcuBhrgsgfR2CsEVHzSxDUkX04itdqpP
-	 m+gVkx7IHy6YyzUZ2MKKOzPbIv9lYTvK41jhyYO5QgyluYVSCt26TL0UwImNa+TxUWQ==
+	t=1798550425;
+	b=LTDF2FUeyaiiqyQFIJcR3YcNliY6zn+56zPyuowFiOwi50CXWNnR/oDlxr3uxqGZ+wPS
+	 kT5Ac9yHqU8LXgrKeE9pPSMjCN+YcKuTMHm8DU/OvodWJXxMeBwvyJdrQFSt0NX1Y3UUC
+	 qVCn2/YHEsUcZNWMjwJ9HzWs1YYV807duA969wXMyO8oigTEfY5HKAR1Ikt2KX0EkY5hv
+	 CROVQ5xR3iN0VcO8tuYnU5wuDmlK2TrMBMRve8Iwv6R5uY7BPfKdHgnkkPLT8B+b5oKoE
+	 m/t6Duqsqh0+o3p9VBZJRJuXYhxGHkg+/xudOp1RaPyL+Y3EGW0kiNiaUUPgtJgDNww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798550384;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=i8odth2M4PViD/DnaJkwj5dGWzwm3kdpVLu3kvntIP0=;
-	b=U+ubjhBlYwbpQ92zxevCt/NFJmfyOonWfTxaRlM0O+5Tf/kYt7WxC8EwtF0P6ykgAr0K
-	 FeFGAqSbL7mfhexzdFQGx9V/KdV68zApdKa5Os6NTsJJ5CXA+nnMTc3Li+pWlmf3szzTx
-	 QRLsVPWzZWGpFYQ1hb/2nx/GleRr2yZ/soLNf69vVLC7Wtx6mSTM3PTSauiGxqBrKsoc4
-	 GZFTMSt/ZsHCphpB/Ofx/yrInEYP+S1+IZND9QNFLI73oginQAxF8JCRvPZj1ApEDXwie
-	 Wh7eRcDSbNID7qf7hQshXxMc6mGd9hFYoFX5/95ShXgbJ+Pu5H2sx36rlJyvQO6sE5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798550425;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-WP-MailID:
+	 X-WP-AV:X-WP-SPAM;
+	bh=nJRAcXw0dRuAgQkgO0mZ1DihApIGwpUUIfd6IApVkTo=;
+	b=lXQctpIyjF1dD3CHesIQGoF9w4H/Hd7kzFK9/d/PKuM2qgaFd3ArmtBv8/i21o0+dd+I
+	 9Gqyk1oidRKFdqjx5D+AaJ7DaWR18yVq7EzmDfBgdwIOOju6Ro9ncy7PRkuNRFxyuq5n8
+	 7BCfVyfUiDvBjekL79CWp2n4e6a4h/GJ5VSTp9MVeJOKHRizEmyglmUtSGLyh7tcJnLkp
+	 qUqncUZSruiIZRXw78GJpMXMdAuev8AA5pRXTSa3a7E3vpwaVCWOJ16OA+bnJNzAQuSCu
+	 fJLs6G50Us95ahk/QNJm6ITObjnEfFCWhiV9N5dfW5nBlMK5YgK1J7S/FSr5xCvN7yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZhyUSKbx;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=Nfvkqd1q;
+	arc=none smtp.remote-ip=212.77.101.11
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2659D606A68A
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 13:19:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2659D606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB119606A31F
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 13:20:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB119606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZhyUSKbx
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6de3e5774a8so1651212a12.0
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 05:19:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798550382; x=1799155182; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=i8odth2M4PViD/DnaJkwj5dGWzwm3kdpVLu3kvntIP0=;
-        b=ZhyUSKbxdZOtsf9bXui7m8Smnpapbl/3vuW8dUWdEZMy79HDJmY5Sb4/7xuz3458Yk
-         ou2LqdDok03Q+/gFwB6eeYVlOoSZt1uNCWrm87J93p81GearAJo7mcBy+IoXQgRmfytu
-         Q7eM/2WVY0jfsiGuGDD1n06u3PmLZC2umwUpagj18aUC2SBpMOP6CoAn1vsndYuvFzjG
-         523mXdoUBpbFvhdlV2ZSx1ysCn+ClFJqm9lFnW7C4v7SU6dDUfO8uyImCg/rOPE4N01P
-         uE2CERhQQQqMGoR7GFurPvvmW/KMTCwr249H3UVsYIRs63lD4n7oLuNttzfuatDVN4Zd
-         hOYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798550382; x=1799155182;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i8odth2M4PViD/DnaJkwj5dGWzwm3kdpVLu3kvntIP0=;
-        b=1Ua9EpWT4w49OJzWve6EdmiH42J7YeawbC/5n1K5AIHrt5CvU/ZK7dFkk3q+k1x7sJ
-         MzzQOytmSx7BZyx0W8MPiuokjVAunfJCVvUNyDwiRUNSZdKGMDMLhnzXMfF4l5lVAcdr
-         IppxVz8U21sgPhq1sCrIkKO3lSLXdvXPiRZF8EogKtpmm8ttEr2ZR84o66k84hMEJJR7
-         MTfmYCXGsyawEaY+i7vipWdxSONus5OgMUk1pmUuuVlN1Zrt6gEugjjw1OfgCdpA36pI
-         05ZhJQAq77gVROQnMVEtFWkVwTDvBXbdnExi7WqvcC0ZEkRfrmJq9PN/a2qlzpFpfJ1j
-         aShA==
-X-Forwarded-Encrypted: i=1; AL+hErGMcXdxHTF6a06tbByg/Hxcy6XxChqBObxUiDR4HooNLOwkRVyqNzUFm/vDftxxdgXJvARVAy0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdMCR+5lQ5ODdkqD86Qfau3TuHYM9Swjr9eAtKMmdFeM3QOxBx
-	c9rdeBru+xA+ZwQnEurKT61F6izNbp0MP7XKnPZy0LKkzE+RAASWSNiKL6tMcCInSQ==
-X-Gm-Gg: AZFdTZdvJc2uSxMR3nlIWYJs3fijN0teEYiErdcuUa7NV+jz6gUXyDrAluOdtDqgYSg
-	5s54yIdQZIXDQDD2YAJkxSLWKC0rPFd8BOeMv95RfQFQCEaka78NDhAo0hHVjU9EoJU8ZyirRf7
-	gNcL1JKPBK8r2RlpYJbau1fMFzn4fzJ8xMJkVCP5dwT5L614umkfuc3rfp0CYNbUCFlt19TmXAT
-	9lstm7sS1l6dbv1bI0Sbzg+UDxUJbKbyMrJdWcsTHArQ22oileUYiI0EZdf0IafJH+q4nmTrdgB
-	ZmGmiuZrd1NsvWbPxFNCF7vU0OJs3PCgk+tQErHctDdHHfhA1xZXc8esRcK/izRk6EAhP2dYRcY
-	cclvd7gtoSC4ioG+63BEpmIeaNuMt+r3l1KAeMVx1lqN5NX2ltjBmH0xL4GHX3ADSoQ9LrbKZEU
-	43/g5LS4BIBkJsSDoREw6NYRBx1kSP3ca8u0waaXRiiggW1syAaVwrMF8k/Bpot7CawPbap7kB2
-	LNHdsEjDlHabEB2fi5XHqgaTuYFdrXX4m098mpuE1uuHeKxkvmNm9MN1gdn0JyiVvuwDuQsJbBk
-	BjVnM4y5x7rmqTndWqbrmk8jJFJcy1F7NMby1yyFVL52kT/pW9MEa1cjiaCOi4KwPYxkGMM5T9x
-	yVPO2brPZMhJP07G2HHoH+0Smw13oisUNtdyGPqDwlJhr6vaHjDJh8q4/Cdn+4Qj2epLATSYvf/
-	MrjO82uoxoZ9Th+ooAa6z+YhQCWcBIpW3faVSCPx4v42/aOiQ0/PLpsojVoXnDOTzt3bUEgtvpa
-	3RWXvl6aY+NPA0VCXGtlE1Nm6cgkVXehCzvuA+d5fNCGRdLI9lIe6M426afoDLCmfZBtlwZw7Pe
-	O9smoMCO6WwYh2Wx/NIPDxK1QCH0X8ypi3IQ//Z6Yma6J8BYQfqiHjHXXeK35IDx1+oGpnkEK+N
-	pGmTEqzPp
-X-Received: by 2002:a05:6402:c703:b0:6d6:b1e2:4b36 with SMTP id 4fb4d7f45d1cf-6d6b1e25c20mr5056853a12.32.1798550382398;
-        Tue, 29 Dec 2026 05:19:42 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513d76.dip0.t-ipconnect.de. [217.81.61.118])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d4981dd0e5sm5607867a12.26.2026.12.29.05.19.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:19:42 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: krzk@kernel.org
-Cc: andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linusw@kernel.org,
-	luizluca@gmail.com,
-	alvin.sipraga@analog.com,
-	robh@kernel.org,
-	conor+dt@kernel.org,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] dt-bindings: net: dsa: realtek: require the mdio node on MDIO switches
-Date: Tue, 29 Dec 2026 14:19:39 +0100
-Message-ID: <20261229131939.6748-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <72aafd2e-9742-4b07-9d9f-54e748e9a867@kernel.org>
-References: <4f7a5e450a6191302547c1118cf10e5a645cb217.1798035621.git.julius@bairaktaris.de> <72aafd2e-9742-4b07-9d9f-54e748e9a867@kernel.org>
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=Nfvkqd1q
+Received: (wp-smtpd smtp.wp.pl 26784 invoked from network); 29 Dec 2026 14:20:15 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1798550415; bh=nJRAcXw0dRuAgQkgO0mZ1DihApIGwpUUIfd6IApVkTo=;
+          h=Subject:To:Cc:From;
+          b=Nfvkqd1qOMdcykI0jsRcvSy27I9bjOsp1WsYNQ9EH7fRgVuspymqjwIM77PrCD9jD
+           YV2dXDRkJ1+C2YRhg9/btcgmEmHZBEmJdW2mC2nELoAwl2xvDyGUQjuLzoeJaRwxVu
+           QmGafJJErzv7HY6XzLj0jTtHNQSdZR/CCOxCPOlpjEwrbQzLAsJ6ERwhthe0ytHYmN
+           wK40IXtYCNhjZx3YuUhnKrNHQ34mz1YqSMw5Ys/Q/LTzqGoj9xMzkS0F/PK+Iy3R1d
+           gdSIsQsOaVSLsPMHLG1XlPCPGzw1mi2rgAf8SCNtCMOU/mDLfn4TLcJAJrw+lQJ6WM
+           sNnlEpDpSkpDg==
+Received: from [192.168.3.224] (83.5.234.122.ipv4.supernova.orange.pl [83.5.234.122])
+          (envelope-sender <olek2@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP; 29 Dec 2026 14:20:15 +0100
+Message-ID: <14ea384c-c407-4d7c-8566-a57546b374e2@wp.pl>
+Date: Tue, 29 Dec 2026 14:20:14 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,17 +58,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: dsa: qca8k: check for NULL phy in port_enable
+To: netdev-bot+sinfo@kernel.org
+Cc: ansuelsmth@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, xiaofeis@codeaurora.org, netdev@vger.kernel.org
+References: <20261229124436.1389523-1-olek2@wp.pl>
+ <179854858345.3287.12978290129843573171@kernel.org>
+Content-Language: en-US
+From: Aleksander Jan Bajkowski <olek2@wp.pl>
+In-Reply-To: <179854858345.3287.12978290129843573171@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-WP-MailID: c8ef0619aab318e52a42215bf8de2ff1
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [gSO0]                               
 
-On Tue, 29 Dec 2026 09:53:33 +0100, Krzysztof Kozlowski wrote:
-> > I found this with dtbs_check on OpenWrt's boards with such a switch. With
-> > the change dtbs_check of the E54C is clean and dt_binding_check passes.
+Hi,
+I didn't realize that the issue was already fixed in the net tree.
+Please withdraw this patch. The issue was observed on a Draytek 2132.
+This device has an SFP cage connected to the QCA8337, and it triggers
+a real panic.
+
+Trace:
+root@OpenWrt:~# ifconfig sfp up
+[ 73.280000] CPU 0 Unable to handle kernel paging request at virtual 
+address 00000234, epc == 8059f07c, ra == 822910c4
+[ 73.290000] Oops[#1]:
+[ 73.290000] CPU: 0 UID: 0 PID: 3348 Comm: ifconfig Tainted: G O 6.18.68 
+#0 NONE
+[ 73.290000] Tainted: [O]=OOT_MODULE
+[ 73.290000] Hardware name: DrayTek Vigor 2132
+[ 73.290000] $ 0 : 00000000 00000001 00000003 00000003
+[ 73.290000] $ 4 : 00000244 00000234 00005242 81fb3b08
+[ 73.290000] $ 8 : 00005243 00000060 0000a40f 000020a0
+[ 73.290000] $12 : dffe0000 664fb52e b28d4000 00000001
+[ 73.290000] $16 : 81e9e780 00000006 8228c080 82273000
+[ 73.290000] $20 : 80a90000 81e0fe0c 81e0fe00 81ef8000
+[ 73.290000] $24 : 5f002000 88749899
+[ 73.350000] $28 : 8264e000 8264fc18 00000000 822910c4
+[ 73.350000] Hi : 00000000
+[ 73.350000] Lo : 375287fb
+[ 73.350000] epc : 8059f07c phy_copy_pause_bits+0x0/0x48
+[ 73.350000] ra : 822910c4 qca8k_port_enable+0xf0/0x10c [qca8k]
+[ 73.350000] Status: 1100ff03 KERNEL EXL IE
+[ 73.350000] Cause : 00800008 (ExcCode 02)
+[ 73.350000] BadVA : 00000234
+[ 73.350000] PrId : 00019556 (MIPS 34Kc)
+[ 73.350000] Modules linked in: rt2800pci(O) rt2800mmio(O) rt2800lib(O) 
+nft_flow_offload nft_fib_inet nf_flow_table_inet nf_flow_table 
+ath10k_pci(O) ath10k_core(O) ath(O) rt2x00pci(O) rt2x00mmio(O) 
+rt2x00lib(O) pppoe nft_rejecx
+[ 73.450000] Process ifconfig (pid: 3348, threadinfo=cf3dae18, 
+task=f84cce3a, tls=77e83e08)
+[ 73.450000] Stack : 00018000 00000094 0000000c 0000000c 00000000 
+00000000 00000000 82273000
+[ 73.450000] 81f1c000 81ef8000 81f1c000 8082b404 00000000 81ef8000 
+00000000 82273000
+[ 73.450000] 00000000 808375d4 00000000 00000000 80b15320 80219ea8 
+00000001 81ef8000
+[ 73.500000] 00000000 80a2cda8 00000000 80620750 809da50c 8264fd10 
+8264fe8c 00000000
+[ 73.500000] 81c7b180 827dd3c0 81ef8000 00000000 81ef8000 00001043 
+00000001 8062889c
+[ 73.500000] ...
+[ 73.500000] Call Trace:
+[ 73.500000] [<8059f07c>] phy_copy_pause_bits+0x0/0x48
+[ 73.500000] [<822910c4>] qca8k_port_enable+0xf0/0x10c [qca8k]
+[ 73.500000] [<8082b404>] dsa_port_enable_rt+0x2c/0x7c
+[ 73.500000] [<808375d4>] dsa_user_open+0x88/0xd4
+[ 73.500000] [<80620750>] __dev_open+0xf0/0x210
+[ 73.500000] [<8062889c>] __dev_change_flags+0x198/0x1f0
+[ 73.550000] [<8062891c>] netif_change_flags+0x28/0x78
+[ 73.550000] [<8062dc60>] dev_change_flags+0x48/0x8c
+[ 73.550000] [<8072b390>] devinet_ioctl+0x2a4/0x89c
+[ 73.550000] [<8072dfcc>] inet_ioctl+0x130/0x278
+[ 73.550000] [<805ee060>] sock_ioctl+0x274/0x4a0
+[ 73.550000] [<80270288>] sys_ioctl+0x4b0/0xa50
+[ 73.550000] [<8002348c>] syscall_common+0x34/0x58
+[ 73.550000]
+[ 73.550000] Code: 8fb00010 03e00008 27bd0020 <8ca20000> 7c430380 
+1060000d 8c820000 34424000 ac820000
+[ 73.550000]
+[ 73.590000] ---[ end trace 0000000000000000 ]---
+[ 73.600000] Kernel panic - not syncing: Fatal exception
+[ 73.600000] Rebooting in 3 seconds..
+
+Best regards,
+Aleksander
+
+
+On 12/29/26 13:49, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
 >
-> No, stop using downstream arguments for upstream changes.
-
-I will drop that sentence in v2. The user is in mainline: the dtbs_check
-error in the commit message is from
-arch/arm64/boot/dts/rockchip/rk3582-radxa-e54c.dts.
-
-Julius
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>   - How the issue was discovered, e.g. hit in production, hit during
+>     development, syzbot report, manual code inspection, LLM or static
+>     analysis tool scan.
+>
+>   - Whether the issue was actually triggered, or is only theoretical
+>     (e.g. found by LLM and not proven at runtime). If it was triggered
+>     please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
