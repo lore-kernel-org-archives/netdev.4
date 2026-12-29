@@ -1,71 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798518555;
-	b=bi57cCUZkBYLBdaGRXK/yqFKfF3bGjIoLLQAm/xrzGuypgi5UqqQx/WDYblhASlXfKQp
-	 Kp4h1wGIQIqTw9ITDJMLtcMABIcd28fb573vG7MebgXk4zkgY2h20N2FF621VKxXeOMK/
-	 mf5CjMfNE9MEcY1ciNRMxIDcN/5KQnimdjB2gFNB/pkadYZ973VhqUbpgbW9HGAI4ZFRO
-	 28yjPgVAPuKeR9ULVUs8zawZlWRdyulanlwmd10/4UbLYVGsW9VGSI+3aapllp0r3jSRo
-	 3cChilUP1Rh6PApb6OTdbwVaAmNUneExEqJktMmoa8LltPLcBwXAQHQZkl667zeXO+w==
+	t=1798519510;
+	b=KdHZew0IYCbOMDxEwAhxisZz5/bmf08id6X8DTHEbJ3JWWFYv87XaVoZlRPnhKiK3gi0
+	 JeIkL8F32ZG7sbvq/7zlfHlulTrdFoZSS1CzidFkjSOGtyCjKd9V7+pdMUURJiVfmrn2A
+	 zPd7+VF6kknBRYT4ggmFk5XEjyo50QnHSu84UEuGtRtfYVTApKxwqP5+HAgJjNBZW1alx
+	 RcGWDrrJXtHODcCpD5PQP81YVhaHCkK2KJfmIhHv2BKRzJSCpyti8jtrJ+3xX0R8WzrmT
+	 +a/vBq0p+DzkhNfjs3D7xl2xstonITB2CpeKK/DDuX6LSLY9fcxHvRwXQRduBdvF24w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798518555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798519510;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=m1yBTxZ0scTJLXlryOziA7VqDi6Y3MUDnieCxtTjILw=;
-	b=okbMZFw0d3n9AHqC9+1UUy5SAWTFNQr2o3ay2d9DXb67BbHEQ+o97StfN0pk5CgUfbBa
-	 A9GUsdnmGG0txLkEVZR7ATlIeiumCWRsuDyZjFyfea2+Fw3+dwC5fnck74X+2KPUPcxq4
-	 umDWEiFERrNxZPp5LyFrPByy6gOKVIjuipDnOnCy5PVm7m/9Yn1v2jya35DbVqe6w4NfI
-	 EZ0yQnxRN3gPqcCy4E7+sWJhq6IAM8BZ1sqYDv+nBIVTwThrsBCzItvVQyPY0NUutqCaS
-	 a+cYKr6deMgCNoG83k29uKv27PE55HGq+1aJergnesbODw7azMZvwobwv1ixjUA7nVg==
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=2v0jrRpwQF3frjFm2Hu9H2a6R7Xn6rxDlmwQtCxmY20=;
+	b=ILSsvFfL5XjoVc43eNomKgSoAH74YZ7X/CqEqPLzxudixZuQoy+jOig1HUhvXx8TJ4H2
+	 EKP1V2nRbtzIv1IstCnUuhz7/daHddu3zDc/MJ9NrpZKx4z+NwVzNJiH6X2MMQkIBl+Eb
+	 +nSi9XZ0OeulJkgcwOezFGZMkJf0bCgyHCKdiXFuNel7fC1nNimEvLjVM6MHwvX7UNmA+
+	 jjG3vnGhk/M1hPeqUWzLAi+ZaDfkfl00M+GSDwQiPZcgkNV6oVOwK46LSsHph9BhDlGC1
+	 CvsVzrlN01pq9YJX0zap2cjlCMPx2NrX0XO3xZXxVOAvi4ngn+OKaOX1MzEC/Tk2U9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=pQFh7X5P;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Ndgw/+IH";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26542606A31F;
-	Tue, 29 Dec 2026 04:29:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26542606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BBC606A330;
+	Tue, 29 Dec 2026 04:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98BBC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=pQFh7X5P
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=m1yBTxZ0scTJLXlryOziA7VqDi6Y3MUDnieCxtTjILw=; b=pQFh7X5P/nG2
-	fg4/lrfJxIklGyJP5a87PnGQi2r9ZFZ3gQYF3SXdIQANVmiTtx8l7t8GthG/CtHz0FYnPazxAOMhO
-	IkBVPaxW1eks1mIzqhukGQzoXSrses+6kKfJiJ7CinTtAhzItZGS/VjtPe0sy/zgwNKf2O0bA4ryw
-	6WlZplj1D4BLr191w2EImUYyixCpH2QEksXDO7qH4l/AD+QepQ2akAGf+8T6GrgZfILkeAyNSuHQb
-	Q2oUt5DKfdxQj8jZCf5LeaS1zwx/XngIGagi/HIYJTEGkez2185dpN6PRZurwUTrbmvkZyS7Cm+KJ
-	OlK/higjZsFJWfv8VcaRSg==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xiOpK-00FUec-2j;
-	Tue, 29 Dec 2026 05:28:57 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Aaron Conole <aconole@ovn.org>,
-	Eelco Chaudron <echaudron@ovn.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Adrian Moreno <amorenoz@redhat.com>
-Cc: linux-kernel@vger.kernel.org,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	netdev@vger.kernel.org,
-	dev@openvswitch.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next] selftests: openvswitch: flush the upcall listener's first line
-Date: Tue, 29 Dec 2026 06:28:44 +0200
-Message-ID: <20261229042851.4185779-1-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ndgw/+IH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=2v0jrRpwQF3frjFm2Hu9H2a6R7Xn6rxDlmwQtCxmY20=;
+	b=Ndgw/+IHnaGInsEY7uaOn7uaLqK88NV7fUTD0SZbfkVSThUagTQHXIxn+Lqcj2
+	AT9ehqrxDD4i87NoG/vPmYczmmVwc33F6vqjJl/N3Z9upGbAX5LqB1wFr6ztNyyU
+	aq3l7GPbXxwucfryLwQDgg71iGLr4LcZ8Y8R6tcPNTxoo=
+Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgAHPXmPOjNrrRU3NA--.33056S2;
+	Tue, 29 Dec 2026 12:44:00 +0800 (CST)
+From: Yi Lu <cod2643377464@163.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: David Howells <dhowells@redhat.com>,
+ Marc Dionne <marc.dionne@auristor.com>, Yi Lu <amatri@whu.edu.cn>,
+ Jing Chen <chenjing@whu.edu.cn>, Cong Wu <cnacwu@whu.edu.cn>,
+ Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, linux-afs@lists.infradead.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] rxrpc: Fix lost wakeups when recvmsg() contends on
+ call->user_mutex
+Date: Tue, 29 Dec 2026 12:44:01 +0800
+Message-ID: <179851944138.286.12588255397069475130@163.com>
+In-Reply-To: <179843915495.179043.6589935165940328439@kernel.org>
+References: <20261224061252.415-1-cod2643377464@163.com>
+ <179843915495.179043.6589935165940328439@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,35 +71,70 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgAHPXmPOjNrrRU3NA--.33056S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXrW7GF4DCrWkAw47Gr4xtFb_yoW5CFy8pF
+	Z8Wrsaka1DXrn3A392vFy8X3W0gry3Gay5Gw18Ja4vyryI9Fy3KFWUKay5WF15Gr1fJF4j
+	qa1jgayUAa1rJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UD3ktUUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC8xBaSGszOpDnvQAA3Z
 
-openvswitch.sh waits for "listening on upcall packet handler" in the
-output file of the ovs-dpctl.py upcall listener, but the line stays in
-the stdout buffer until a MISS upcall, printed with flush=True, flushes
-it. test_tunnel_metadata thus fails its 5 second wait unless some other
-packet reaches the listener first.
+On Mon, 28 Dec 2026 06:25:54 +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [High] rxrpc_notify_contended_call() (net/rxrpc/recvmsg.c:76) sends no
+>   notification when the contended call has RXRPC_CALL_RELEASED set,...
+> - [High] In rxrpc_recvmsg() (net/rxrpc/recvmsg.c:558), a MSG_DONTWAIT
+>   reader whose second mutex_trylock() succeeds unconditionally clears...
+> - [High] The new RXRPC_CALL_RECVMSG_CONTENDED handshake needs every
+>   concurrent update of call->flags to be atomic, but...
+> - [Medium] rxrpc_notify_contended_call() (net/rxrpc/recvmsg.c:81) drops
+>   the deferred notification when sk->sk_state has reached RXRPC_CLOSE.
+> - [Medium] rxrpc: unconditional atomic RMW on call->flags in
+>   rxrpc_unlock_user_mutex()
+> - [Medium] rxrpc: extra recvmsg_lock and refcount ops on rxrpc_recvmsg()
+>   fast path
+> - [Low] The comment above rxrpc_notify_contended_call()
+>   (net/rxrpc/recvmsg.c:64-67) describes re-notification for contention...
 
-Flush the line when it is printed.
+Hi,
 
-Fixes: 30d772a03582 ("selftests: openvswitch: add psample test")
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
----
- tools/testing/selftests/net/openvswitch/ovs-dpctl.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for the review. All seven findings on the new code are valid and
+will be addressed in v4:
 
-diff --git a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-index 1615843c225e..160e83389532 100644
---- a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-+++ b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-@@ -2219,7 +2219,7 @@ class OvsPacket(GenericNetlinkSocket):
-         self.bind(OVS_PACKET_FAMILY, OvsPacket.ovs_packet_msg)
- 
-     def upcall_handler(self, up=None):
--        print("listening on upcall packet handler:", self.epid)
-+        print("listening on upcall packet handler:", self.epid, flush=True)
-         while True:
-             try:
-                 msgs = self.get()
--- 
-2.56.1
+1. Socket-wide deferred notification ([High], [Medium], [Low]):
+   Replace rxrpc_notify_contended_call(call) with a socket-wide helper
+   rxrpc_notify_socket_if_pending(rx) shared with error_wake_next,
+   dropping both the RXRPC_CALL_RELEASED and sk_state < RXRPC_CLOSE
+   gates and updating the comment so an edge owed to other queued calls
+   or pre-shutdown items on the socket is never dropped when the
+   contended call completes and is released before unlocking.
+2. Preserve pending notification across concurrent MSG_DONTWAIT readers
+   ([High]):
+   Do not clear call->recvmsg_contended when the retry mutex_trylock()
+   succeeds; leave it set so the winning reader's own
+   rxrpc_unlock_user_mutex() consumes it and notifies if unread items
+   remain on the socket.
+3. Isolate contention state from call->flags and avoid uncontended atomic
+   RMWs ([High], [Medium]):
+   Move the marker out of call->flags into a dedicated
+   call->recvmsg_contended field next to call->user_mutex. This avoids
+   both the non-atomic __test_and_clear_bit() on call->flags in
+   rxrpc_call_is_secure() and dirtying the I/O thread's call->flags
+   cacheline on every unlock. In rxrpc_unlock_user_mutex(rx, call), skip
+   kernel sockets (rx->sk.sk_kern_sock), only convert userspace unlock
+   paths, and do a read-only READ_ONCE() check after smp_mb() before
+   xchg()-clearing recvmsg_contended.
+4. Preserve the uncontended rxrpc_recvmsg() fast path ([Medium]):
+   Perform the first mutex_trylock(&call->user_mutex) under
+   rx->recvmsg_lock so uncontended receives keep a single lock section
+   and adopt the queue reference without extra refcount ops. On the
+   contended slow path, move rxrpc_put_call() after spin_unlock_irq(),
+   re-check under rx->recvmsg_lock whether the call was released or
+   drained while waiting on user_mutex, and use sock_intr_errno(timeo)
+   when mutex_lock_interruptible() is interrupted.
+
+I will send v4 shortly.
+
+pw-bot: cr
+
+Best regards,
+Yi Lu
 
