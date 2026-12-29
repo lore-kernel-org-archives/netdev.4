@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798539642;
-	b=Gz0eHPM5gf2TkZ3CaPprmYFBsSKpl9aONh9WVU2jni+pdk4uOnBh52g7oVC5HttNIobK
-	 fD7G64ao2SYiojlC5VYogkmkU9UJh8iMgSkT3x8r/v34J9Qd9G0My+Exgm1enAnQyzJU+
-	 dl9GB4H6P+VASQk2pt84aoOy+dQ1BGqedVkKKLf8O0HXUZhkfEwBLWvHqnfBQ3gvyiBZ3
-	 VCV24yShGdrd41NzC14z3SBHh1mWFpGoa/h0CWDq2mvyDM9nz87zot0t0JeNwE7H/evgL
-	 Ms09RIUICnVqfib+FmpyFYk+0rK43woBuxE/Q2nandDC5ftvHRUW+2h3/mk4L1cyD7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539642;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EFKzM6jJwKkx/E4cmSOxjaSss/rt3NtkfihXLQ5GCfI=;
-	b=KoV+POtiC0r+/xA3B8rjmlE/IdYcHm+xe4nKJQlwd5iaexFLYOaZU439gtgVvATlhrgm
-	 mWnZxopp804aVznxSqlGLLKdfoEq9aHRmgdk/c3ciPNsE/caj3S2jW/I4Tc708fYJyded
-	 yfyavVpM0IkJKM/1dH5p2Nn04LdV/DcFa8T5RlRCbQjSHbBN6rh6oyciuGDfZPh0TmgpV
-	 vF0XXSQB1X/m3X80kUN2an6WfVYeZAkJkzSEUMzZ4OnndvdFgrq2Dcxb5f6uUI//BjyMZ
-	 U4Hasjjcelt2SwD7AIITOzSyY+LEE8bJhdN2ev73qF090dhIyD1jTm/Us298CSoOGww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BBNGN0eO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798540066;
+	b=jlIQXuw3+wWIV1ouR2RkmP19YshV8bSU2NV5oUGF8W4/lUN+JYFaTstWLEacgvVU4b4U
+	 3kGhnq1fd8JEkUwyo4Sz9ESbdLRqTE39iTudRlkIes+pv9ulUpBWPPNW/YyvfRcC4XZrJ
+	 PiqMtuhYiGmq25mxtNGjikDFQsQus0ozR55zpcDrxEHpmJbinuo9UnOXqOq3wvDRZfSxz
+	 hj30rUL2zzZbMZEqQBPkxVhn5XwOfj76ND8yJF4SZ7imfmsJSdqIpTq1EkBCxytfSHzhR
+	 VFAsjmO1Fktlyo0SReRIMb9i30DA937WUNz/Owvg44BdXZXLYn0ZujgFvdyNIKOjKPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540066;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=RQ2UjZ5nco2pcejM9KwCTjdGTM3X6QPzWrK8c+KXWvQ=;
+	b=2Tg46hHPjbE0fOaIe5cgrgbOslqpYw7d4mZRArbEh+rziXD8mTOBlWg0lmyGyFbsHz8K
+	 fcCl5jmU/VyTiYh8N9wu2TLCQSZfEY8XZKybXtvxfJR+6Gjuw8AV8sPYjmzL6UCroZoOi
+	 q6QqUw1ALvyKi45L+PY5zX5Jy6YU700GziGkntaPmyds9WUHxAENU2i5chkcMEJrrk2ID
+	 AR/FfCx52ceNa09IdsmykpfXW8L0MQVk2Hu7rju5C7nzR2ofADPP65PutKZ1X/5w1c/y5
+	 9iIfXied3cc3cQIKyRvR+A8iGaK+xKFGU1rGJFKJj+oDnt+h0U/3xh61SDrB+8Og1+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvh0RAhz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8A7606A31F
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 10:20:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB8A7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742AD606A31F;
+	Tue, 29 Dec 2026 10:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BBNGN0eO
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9247e3ea98cso54716136d6.1
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 02:20:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798539641; cv=none;
-        d=google.com; s=arc-20260327;
-        b=n01UCvak7xDUYrBtFXEwXrsSw6wZnv77ojPloCUwNxycxyhNBAFefoVdQRB7822UE7
-         guxJBuRyNui6rCflbhTpwkltxPmFh9PvS+UxxcO77ZyV3+0LqryeChe20fRlQlxsYq9O
-         3mZ3Dg+nwpjENpyF4Yauo8Va/iIGWQz/9B3KRqlOsQ+bPL/5PyMermepINovLDz7g/ay
-         ROduFQb0vYAQx4N+zBsWIshwZUeCErYWk+yqfhId/erKeHJ1EBWECGvalMMFzkrIjNW3
-         +RTSaXUB1sevMA3+nEl3D6J7kqLHeIxPeAT1lfslKxgNV75q+ECfp4QI8IjyYYxm0JC4
-         sDZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EFKzM6jJwKkx/E4cmSOxjaSss/rt3NtkfihXLQ5GCfI=;
-        fh=2esaeWDp6qpWArrE1VaC/KtNiB23JYJMaznYc+ecMSk=;
-        b=kTo9HCZwE57y1Y6nbzIfk00Bbv00aste4e43jnV7Dzghx0oJUi7WwlZanl04VNTM0d
-         jVFr4pYpA/1rLnr/uU8Zvdi9BnUKEC4ttr7v1ycgGLJLH2+XiR4NVXnyAg5lJJrUa/6l
-         4VCKriinm+eZNi6DG18cKIetQAOlWMud9XISsRMJCyIMKaX0E8VL5HrePg9BjBGny54Q
-         TYOfIQDyxfcujyP7DMOQpjq6COzy3BAuwgRSFFkfJjYgD4dCXQkbyCaaMqKz76RQGNtu
-         zrNqFqdlN638Mvt7pVxPMArTUlR4718rDFhErrFHuZq4PI5M4/IMdCH74AczLeO1AyTl
-         jRfg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798539641; x=1799144441; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EFKzM6jJwKkx/E4cmSOxjaSss/rt3NtkfihXLQ5GCfI=;
-        b=BBNGN0eOQ46TiVkx/hCfZQ3x8QfR/QGrndcy+H/Uu2/VFHNMq7wksAFUWB/pW3G1fc
-         1Vai8xTvwNm++NJUQ8MtT1PD3wH71N8fbcveIVJIPcBCRlJQ4WSp0RTaV1sorBeNHl5J
-         BiDwjmunnYidH978bWB5t7q9aJF8pzePdI/fTzIXfnsvJAR/YxieGZhF8iYQI2bu3rS9
-         wuX7BZ4gjGGBaomeAWDdIXY65MQnul+vEUHLC4sn8NErLH/LUBvJbdlWXaKbO4KtQ/sQ
-         hzIj06UfAeLT3OZ5N7bFwJn8xdkstsBzb0CAu0SfZGT8Dfh+Sh8tnS8xzYrONTsNbsEh
-         HpQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798539641; x=1799144441;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EFKzM6jJwKkx/E4cmSOxjaSss/rt3NtkfihXLQ5GCfI=;
-        b=s0Ee904cy9c2iazb93Fl3DvTLQT7IgtnDaZ1QYtx1itcKf+wC4aFa07VJpToZt2GOk
-         +SzZBe5HYrSLhWaQSarQ40mHFV03LzRWHrEgESNwTRe21i1OJL7FxvU5KIkVx+LbwF6Y
-         0euGlQhU6LFx86GbdZdMLpIdksSBOAN9BqFAHMprXk5dtAuhVuG90gbbAgziC9lxhG8G
-         JVDBf9kf9RSVk5+3vi+RxYi5RGjoNF+882ODk2nExHUpODCLXWZkTp7yCVEjgzYz1e4T
-         bVvUUvIktVTmhtzwFUFrnF3cqXy/XYoqt4wI2KtcF7kUGiF4toYL0CFf3HpFJwT8Omus
-         0lMg==
-X-Gm-Message-State: AB4q+uHJN0SxhTVeQ53Ns6xQpM361HpYhtUf26Aqf5If75wchwu/YwiV
-	zcMNgqvh8+c5D72LsN06YhxzixXk44Zy/sN/xY8S2ZcZ8+xra2GIKjRoQ11E8/sEzcIGzsT5rxg
-	wLlVEOJXGLj3vAx3t9GG0kguc5A2G97s=
-X-Gm-Gg: AZFdTZdGwzCJUdlVfQp6tmjDVxif2TtfahX+zqoZOqfw0GtSi1n+4OjJZPdNYPMV7M4
-	JFNcIWaUXXy8gAM5cpNR65/JQFqYdlM5amcd4PzIkVufTjTdUP3T9dAKV676onGyTKYkzGx0xs0
-	Qk3KS3I2T9h8eQeTrCRSAhHRtMyIYMlvzOgkxr4Y4WbeTiu/oltN2EpYiYbkpM0Ok0KdOFA8PS5
-	+T7L3ebozBK1mJmJo9Bcx+ZdxLJ1wk5H8yEgMrpBWYFXy4pBkX5qLjz41oXfMBjFpSqrXtqHO+8
-	eN0SmAcEK9cKX59BZD2MumWqdUEOrbjki91aC3w4DIXV6Jc7xNw5Hj5CVXBtrHa+SI1r1Ddy5S1
-	O9E2CpGQSUMCuYjdb/cZr/dDZ1lBPgYC9LWn0PnlFOSn8u8HpE98m5uAkZE5UkzVVwfJgak8Kj1
-	Yvx/ZS3FDH3yHH4gOyIT95ep5AZah1Uhwrp2TsVsnAe2ObE8CXDsYZaDAA9FaMbUOCGj7P2JMCM
-	LbLq2lOwlD2GLudRA==
-X-Received: by 2002:ad4:5609:0:b0:926:4f0f:c36 with SMTP id
- 6a1803df08f44-9264f0f0ecdmr246085196d6.43.1798539640969; Tue, 29 Dec 2026
- 02:20:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvh0RAhz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721E81F000D9;
+	Tue, 29 Dec 2026 10:27:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798540066;
+	bh=RQ2UjZ5nco2pcejM9KwCTjdGTM3X6QPzWrK8c+KXWvQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dvh0RAhzdg4la4G7+k0Bx9Hi9rNwEdtrY8OJO50O37ra5BoM0A+o+TNOa1uNfCng0
+	 TReI1M+5YbWWnaBYVTdb3lyznsRM0Tlf7Xgfl/ha2rZledjtFsa23mNBeDaLr35gb9
+	 tKUH0GMZCZCW1T2BbRNWzffbDvlcyEbrb8NMHKC7p1Ec9mTPzGkgD4sTSBXPJli9Ma
+	 Ac0yGbiaCmSnF+oKGbSRVrr3CmWofm6c5U5lhtbsO3CdWq6TlKxXTWYnBxX8GztDd9
+	 AwDwpTJiXzI11HyV4dftU2nnkuxGj2VZHy5md/XzAbxCKxBCAHErK0OZhJLoEpn0S4
+	 ZS1wX11G+tlwQ==
+Subject:
+ Re: [PATCH net v3 1/3] vlan: saturate VLAN_HLEN subtraction in the MTU limit
+From: netdev-bot+sashiko@kernel.org
+To: xiaolinkui@126.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
+ netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
+Date: Tue, 29 Dec 2026 10:27:44 +0000
+Message-ID: <179854006497.2435140.10321003091394999850@kernel.org>
+In-Reply-To: <20261225095644.186852-2-xiaolinkui@126.com>
+References: <20261225095644.186852-2-xiaolinkui@126.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,91 +64,226 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228221204.3204097-1-valentin@devling.xyz> <20261228221204.3204097-4-valentin@devling.xyz>
-In-Reply-To: <20261228221204.3204097-4-valentin@devling.xyz>
-From: Austin Schuh <austin.linux@gmail.com>
-Date: Tue, 29 Dec 2026 02:20:29 -0800
-X-Gm-Features: Aa3M54o1Qm6MYdmJmg8bnhy3Q7jaoIS-cYOBi-inqmM-uyckTymg05_Uaa0k7Yw
-Message-ID: <CABsbf=G6JEpM_BWFj6p_xg74QJEb2M+45NZ3OYPJo=MdSo2xTw@mail.gmail.com>
-Subject: Re: [PATCH net 3/3] sctp: end partial delivery when the association
- shuts down
-To: "Valentin D'Emmanuele" <valentin@devling.xyz>
-Cc: netdev@vger.kernel.org, linux-sctp@vger.kernel.org, 
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 2:12=E2=80=AFPM Valentin D'Emmanuele
-<valentin@devling.xyz> wrote:
->
-> If an association shuts down during partial delivery, the rest of the
-> message never comes, but sp->pd_mode stays set. At the default
-> SCTP_FRAGMENT_INTERLEAVE level, a one-to-many socket then delivers
-> nothing more, for any association, until it is closed.
->
-> Any peer that can set up an association can cause this, a Linux sender
-> even by accident: it leaves a message unfinished when its lifetime
-> expires halfway.
->
-> Free what is left in the queues, as the deletion does, and end the
-> partial delivery. The reader gets SCTP_PARTIAL_DELIVERY_ABORTED, if it
-> subscribed to that event.
->
-> Austin Schuh's patch "sctp: end partial delivery when the association
-> restarts" fixes the same after a restart.
->
-> Without the previous patch, more closed sockets would get the event.
->
-> This patch was written and tested with the help of an AI coding
-> assistant; I reviewed it.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
-> ---
->  net/sctp/sm_sideeffect.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
-> index d2e63d9fda..ca1793ada8 100644
-> --- a/net/sctp/sm_sideeffect.c
-> +++ b/net/sctp/sm_sideeffect.c
-> @@ -919,6 +919,10 @@ static void sctp_cmd_delete_tcb(struct sctp_cmd_seq =
-*cmds,
->  {
->         struct sock *sk =3D asoc->base.sk;
->
-> +       sctp_ulpq_flush(&asoc->ulpq);
-> +       /* That frees the rest of a message in partial delivery.  End it.=
- */
-> +       asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 (3) · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+New issues:
+- [Medium] At this commit, the limit enforced by vlan_dev_change_mtu()
+  (net/8021q/vlan_dev.c:183) disagrees with the two MTU propagation…
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but the legacy
+  ioctl creation path still ignores the macsec VLAN_HLEN reduction.
+- [Medium] This problem wasn't introduced by this patch, but the macsec
+  driver has the same kind of non-saturating unsigned subtraction.
+- [Medium] This problem wasn't introduced by this patch, but
+  vlan_max_mtu() (net/8021q/vlan.h:118-126) only reduces the limit when…
+
+--
+
+vlan: saturate VLAN_HLEN subtraction in the MTU limit
+
+This commit adds a vlan_max_mtu() helper that saturates the VLAN_HLEN
+subtraction at 0 when the lower device is macsec. It uses the helper in
+vlan_dev_change_mtu() and vlan_newlink(), so a very small macsec MTU no longer
+wraps the VLAN limit to a value near UINT_MAX.
+
+Closes: https://lore.kernel.org/netdev/179690193271.3148.7137054189173343652@kernel.org/
+
+> diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
+> index 4930e6e861091..c23704e2a04b9 100644
+> --- a/net/8021q/vlan.h
+> +++ b/net/8021q/vlan.h
+> @@ -115,6 +115,16 @@ static inline netdev_features_t vlan_tnl_features(struct net_device *real_dev)
+>  	return 0;
+>  }
+>  
+> +static inline unsigned int vlan_max_mtu(struct net_device *real_dev)
+> +{
+> +	unsigned int max_mtu = real_dev->mtu;
+
+[Severity: Medium]
+This is a pre-existing issue, but can the macsec MTU read here already be
+invalid because of a similar unsigned wrap in the macsec driver?
+
+macsec_change_mtu() does:
+
+drivers/net/macsec.c:macsec_change_mtu() {
+    ...
+	if (macsec->real_dev->mtu - extra < new_mtu)
+		return -ERANGE;
+    ...
+}
+
+If the device under macsec has an MTU below extra (32 bytes with the default
+ICV), the subtraction wraps and any MTU up to ETH_MAX_MTU is accepted.
+
+The NETDEV_CHANGEMTU case in macsec_notify() wraps the same way, so the macsec
+device isn't clamped:
+
+drivers/net/macsec.c:macsec_notify() {
+    ...
+			unsigned int mtu = real_dev->mtu - (m->secy.icv_len +
+							    macsec_extra_len(true));
+
+			if (dev->mtu > mtu)
+				dev_set_mtu(dev, mtu);
+    ...
+}
+
+For example, with macsec0 on top of dummy0:
+
+  ip link set dummy0 mtu 10
+  ip link set macsec0 mtu 65535
+
+The first command leaves the macsec0 MTU unchanged and the second one
+succeeds. vlan_max_mtu() then returns 65531 for macsec0, and oversized packets
+are dropped in macsec_encrypt().
+
+macsec_newlink() handles the same case with a signed mtu < 0 check. Could the
+two sites above saturate in a similar way?
+
 > +
->         /* If it is a non-temporary association belonging to a TCP-style
->          * listening socket that is not closed, do not free it so that ac=
-cept()
->          * can pick it up later.
+> +	if (netif_reduces_vlan_mtu(real_dev))
+> +		max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
 
-This fixes the block, but flushing first loses complete messages that
-were already acknowledged.
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does vlan_max_mtu() return too
+large a limit for a stacked VLAN (VLAN over VLAN over macsec)?
 
-Without I-DATA, a fragmented message that completes during another
-message's partial delivery waits in ulpq->reasm.  abort_pd would
-deliver it, but the flush has already freed it.  Unfragmented messages
-wait in sp->pd_lobby and do get delivered.
+In that setup real_dev is the inner VLAN, and netif_reduces_vlan_mtu() only
+looks at the immediate lower device:
 
-I tested this with a scripted peer on a one-to-many socket:
+include/linux/netdevice.h:netif_reduces_vlan_mtu() {
+	/* TODO: reserve and use an additional IFF bit, if we get more users */
+	return netif_is_macsec(dev);
+}
 
-  DATA  TSN 0, stream 1, first fragment, starts partial delivery
-  DATA  TSN 1, stream 2, first fragment
-  DATA  TSN 2, stream 2, last fragment
-  SHUTDOWN
+This is false for a VLAN device, so the outer VLAN gets the full MTU of the
+inner VLAN even though a second 4-byte tag is added.
 
-The stream 2 message is never delivered.  If the peer sends an ABORT
-instead of the SHUTDOWN, it is delivered.
+With a 1500 byte MTU under macsec and the default ICV, macsec gets 1468 and
+both the inner and outer VLANs get 1464. A 1464 byte packet on the outer VLAN
+becomes:
 
-Calling abort before the flush fixes it.
-(asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);)
+  1464 + 8 (two tags) + 32 (macsec overhead) = 1504
 
-Austin
+The software path in macsec_encrypt() then drops it, because 1504 is above
+1500.
+
+> +
+> +	return max_mtu;
+> +}
+
+[ ... ]
+
+> diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+> index 50f4446f59a0e..8b92b14b81590 100644
+> --- a/net/8021q/vlan_dev.c
+> +++ b/net/8021q/vlan_dev.c
+> @@ -179,11 +179,8 @@ static netdev_tx_t vlan_dev_hard_start_xmit(struct sk_buff *skb,
+>  static int vlan_dev_change_mtu(struct net_device *dev, int new_mtu)
+>  {
+>  	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
+> -	unsigned int max_mtu = real_dev->mtu;
+>  
+> -	if (netif_reduces_vlan_mtu(real_dev))
+> -		max_mtu -= VLAN_HLEN;
+> -	if (max_mtu < new_mtu)
+> +	if (vlan_max_mtu(real_dev) < new_mtu)
+>  		return -ERANGE;
+
+[Severity: Medium]
+At this point in the series, can this check reject the MTU that the
+propagation worker asks for, leaving the VLAN with its old, oversized MTU?
+
+vlan_dev_work() still passes the raw lower device MTU and ignores the result:
+
+net/8021q/vlan_dev.c:vlan_dev_work() {
+    ...
+	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
+		netif_set_mtu(vlandev, real_dev->mtu);
+    ...
+}
+
+For a macsec lower device with a non-zero MTU, real_dev->mtu is always above
+vlan_max_mtu(real_dev), so the call fails with -ERANGE.
+
+Take a VLAN with MTU 1464 when macsec0 is set to MTU 2. Before this patch the
+limit wrapped to 0xfffffffe and the VLAN was clamped to 2. With this patch the
+limit is 0, so 2 is rejected and the VLAN stays at 1464.
+
+That change in behavior applies to macsec MTUs of 1 to 3. For 4 and above the
+clamp already failed before this patch.
+
+The NETDEV_CHANGEMTU handler in vlan_device_event() also compares against the
+raw MTU, so it skips VLANs that are above vlan_max_mtu(dev) but not above
+dev->mtu:
+
+net/8021q/vlan.c:vlan_device_event() {
+    ...
+			if (vlandev->mtu <= dev->mtu)
+				continue;
+    ...
+}
+
+Both sites are converted to vlan_max_mtu() later in the series by "vlan: fix
+MTU propagation over macsec", so this only affects bisection or a partial
+backport. Would it make sense to reorder or combine the two patches?
+
+[ ... ]
+
+> diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
+> index 8c0c33cff4539..47fdb14fe0866 100644
+> --- a/net/8021q/vlan_netlink.c
+> +++ b/net/8021q/vlan_netlink.c
+> @@ -178,8 +178,7 @@ static int vlan_newlink(struct net_device *dev,
+>  	if (err < 0)
+>  		return err;
+>  
+> -	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
+> -						     real_dev->mtu;
+> +	max_mtu = vlan_max_mtu(real_dev);
+
+[Severity: Medium]
+This is a pre-existing issue, but should the legacy ioctl creation path use
+vlan_max_mtu() as well?
+
+SIOCSIFVLAN with ADD_VLAN_CMD doesn't go through vlan_newlink():
+
+vlan_ioctl_handler()
+  register_vlan_device()
+    register_vlan_dev()
+
+and register_vlan_device() copies the lower device MTU without the macsec
+reduction:
+
+net/8021q/vlan.c:register_vlan_device() {
+    ...
+	new_dev->mtu = real_dev->mtu;
+    ...
+}
+
+A VLAN created this way over a macsec device with a non-zero MTU starts above
+the limit that vlan_newlink() and vlan_dev_change_mtu() enforce. With a macsec
+MTU of 1468 it gets 1468 instead of 1464, and with a macsec MTU of 2 it gets 2
+instead of 0.
+
+With a 1500 byte MTU under macsec and the default ICV, a 1468 byte packet on
+that VLAN becomes 1468 + 4 + 32 = 1504 bytes, and macsec_encrypt() drops it.
+
+The assignment is unchanged at the end of the series, and the commit message's
+"all four sites" doesn't count this one. Would using vlan_max_mtu(real_dev)
+here close the gap?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225095644.186852-1-xiaolinkui%40126.com
