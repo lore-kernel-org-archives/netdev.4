@@ -1,78 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544714;
-	b=1a8BFoDKx2goJkeanKrp2zepMebVDhv1TeX7u68vHt9zlYOaYR3WJg6rPAbg/Nv59l26
-	 YJ9roy0tjVoIIsAU+8T2N5noX+bdB80nJiNk4+WblY9xIL7RqMj7tF/BaI36aGllJq4Oo
-	 fkS7NvW2e0Lsc3Kc9uMDXM+m8E0AmdXBFPWALAEB3YjAQgAcq4P5+J5k7UyYROXHPof0e
-	 x1lLq4EvB4TRwK3O8BoDabZC2PuPmJtt1BYFu7UAp5qvngYNktByckSYOeKLSluvg1z0G
-	 WdDS+JbCRNVp68BeF19/rODGLxS5cQ39td67TpU0QaSmhRIf87FElBcBrp3fv8DpTtA==
+	t=1798545177;
+	b=q+QceH0rHUVu8ROiSoxridX3nIzD39fIKks9/dUnLFxzLVQa3MPLE2HfK4kAcHcOYGEC
+	 UBmQk7uzN0Qu5mDphYMqGn5YwPu5VZ3YzAeDBcggC49V8nKBAtWyd7vS61/eugY1BDeMC
+	 h6uwL+cOKkUu6FIuqxlULOm1B9T95LG8fqhSxgrWnmO80yUgV+vyXXcUUMMxQZzhr2TJM
+	 L0OVslytjHmN6wzNDH0rMEprgRZdt6v+eKVsexrSduV8oZMSNOdG8t99kXGrIRi+Pa3xs
+	 2OisLgkqdnYQwhKsNNCQMBFCmMUL5oBnvdR66TzJr5fbaMXyMGB7c5x+Cp+YdjFziYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544714;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=0yc8R5dzi7XixJ7F0M9yMqyFpCubEPdUXQk/nvIbaaU=;
-	b=0uZhDUIuGDrk9O0eXlBQPjhWGSANefU0OiWdmojOecYJBT97UE0Fbf8enzpI2r1EcCCJ
-	 kOqz6Um4Iktt+9F02fuxQjeeOfILgzVye25qze+BpXvwAeg4Yj7M+XqmN/+t/VsvUdUh/
-	 4A2nLl/SqEFzcQUSBUqCQOdJXhjNjV+E6S++hRkleIMjGvgkt3Kv7oPdxUsLWV9awglGa
-	 o9DHB4KjSRyUGd3LA84KGAC6zf0c0YIWp1hZqCrCMBSiT4C1dk1Bg/+AdcCuRaDdXW8DJ
-	 JrRdieYqB8zcB73+w47VD/X7GGIMUN2e68+Jcw1859mjC7lFPX/AtnRVuY57/yleZCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545177;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ffW/bi4QvO1CWdUEurcufcZq+GdKS7F0lEjh+KEh2fQ=;
+	b=1BR7m9Ru0cg4l5kmx7Qwk64ynNKRUdGoP2oYTTL95OMx636EourRHL5IN4dDDFUez/9F
+	 5lBYgJktNh2DxGBbXE8rgYK3ul2NehBaAC2OeHF/98BcsK2puIXqTX3NIvj8ulrEMje/s
+	 wl0ohYdplJWFmZKmfFVy8rDKWs4xIAR11IgYp5vUYnSKuobnaY5ftKhEUsyowO5t7AsPe
+	 F+Ih7rMHl4AE94/pcebjWG/w5HFqcabfsYwb+NEDJRaI4e+rliIiRzll8jbwKjUB+0q4w
+	 lv2b0Wx1oXShgedaVVmcekXNJ0SO1AhnCy/a/IkOKkeMQqkEd2Brutk2R53/mcrQ2EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="dkyqOL/o";
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpoHtESr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67659606A684;
-	Tue, 29 Dec 2026 11:45:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67659606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEAF606A31F;
+	Tue, 29 Dec 2026 11:52:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dkyqOL/o
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jzBGF5ZRqzQN;
-	Tue, 29 Dec 2026 12:45:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798544709;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0yc8R5dzi7XixJ7F0M9yMqyFpCubEPdUXQk/nvIbaaU=;
-	b=dkyqOL/o9yA9CJPkm0LwdVV8o9s+XauHp4X4ugh6V1bSuuvFzzp1/dsejwqT85faJO5lKA
-	aCY8nK/CNP6Nii8PK/my9r/WP2Oov+wdoC/s45cqZU7ZgR2aFxqNBsvxUu9kkMrX7D/24l
-	DgcJ6aB5xv1do1cEAqJ+RI9eYI2Gb8PfpPV/Kn6RTiLPAp8WYNgynQVQdQBJAf2LBYHYz9
-	GdzP9bZ0JoZA77/dxvVWrk7l5Cizq5Mz51L2WbRXhthZQm4UtkP/aA8+KhI/t+Tht0TcEu
-	/auDsn5zv5FFazKIcnx5Y8dL6MWj1givzFWj3U+/NLP4qjuzIJjldllMPvbsaA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	horms@kernel.org,
-	pablo@netfilter.org,
-	netfilter-devel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Julian Anastasov <ja@ssi.bg>,
-	lvs-devel@vger.kernel.org
-Subject: Re: [PATCH RFC net-next v3 5/5] ipvs: use inet_proto_csum_replace*() for CHECKSUM_PARTIAL updates
-Date: Tue, 29 Dec 2026 12:44:59 +0100
-Message-ID: <20261229114459.395885-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229091148.1522972-6-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261229091148.1522972-6-lvjunyu@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpoHtESr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C7611F000DC;
+	Tue, 29 Dec 2026 11:52:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798545177;
+	bh=ffW/bi4QvO1CWdUEurcufcZq+GdKS7F0lEjh+KEh2fQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bpoHtESrQxG6Jcq4F/RkYkjXCjrG+bQe6sL2UUY6K5dTZ+MT3+M8LK4O2CBu/FVln
+	 wGK6JpZ94GlA36LxAu9/Y9mnC3I57aW5stE0MAbSxC8wW9gNzVp/9MWRqDXDSg1DBn
+	 BD3LDVQhH7ttpn6Y7Efw9esuze9HDzuULP4wZyJoFvh6Xx5n2WUJP6JUK6TmOjC5ho
+	 dKkISOk0GBkju64guRECGflVE8gToHaz6Q0nwW7WawH6cjSU5QD3j+MoUhiVVjMor3
+	 J7Hag+3+Nl994TYkcm+ITprdQlJfGLJiodKTBu5NMaCi+AcO4OM5uh2StdOuNsCpbN
+	 Rqh3IVDhAfkfA==
+Subject: Re: [PATCH net V2 1/2] net/mlx5e: kTLS, Hold a dropped skb until its
+ posted WQEs complete
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, borisp@nvidia.com, dtatulea@nvidia.com,
+ eranbe@mellanox.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, rjethwani@everpuredata.com,
+ saeedm@mellanox.com, saeedm@nvidia.com, shshitrit@nvidia.com,
+ tariqt@mellanox.com, witu@nvidia.com
+Date: Tue, 29 Dec 2026 11:52:55 +0000
+Message-ID: <179854517582.2435140.7349771853284495121@kernel.org>
+In-Reply-To: <20261228113918.1124862-2-tariqt@nvidia.com>
+References: <20261228113918.1124862-2-tariqt@nvidia.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,47 +67,202 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jzBGF5ZRqzQN
 
-On Tue, 29 Dec 2026 17:11:48 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
-> tcp_partial_csum_update() and udp_partial_csum_update() open-code the
-> CHECKSUM_PARTIAL update as a pseudo-header seed adjustment.  That is
-> correct only when the transport header is the offload target.  When
-> ip_summed refers to another header - for the outer UDP header of a
-> locally generated encapsulated packet (LCO) - the rewritten field holds
-> a complete checksum: the delta is applied with the wrong sign, and the
-> peer drops the packet with a bad checksum.  For a disabled (zero) UDP
-> checksum the open-coded update writes the delta into the zero field.
->
-> Call inet_proto_csum_replace16/4/2() instead, which tell the seed at
-> the offload target apart from a complete checksum.  Pass the transport
-> port delta in with a separate inet_proto_csum_replace2(..., pseudohdr
-> = false) call: on a seed it stays the no-op it has always been (the
-> device or the segmentation computes the range that covers the port),
-> while a complete checksum now picks the port change up, as
-> tcp/udp_fast_csum_update() always have.  The length and port updates are
-> gated on old != new to skip no-op calls on the fast path.
->
-> The port rewrite happens before the call, so the handlers pass
-> cp->dport/cp->vport (SNAT) and cp->vport/cp->dport (DNAT), as the fast
-> path call sites do.
->
-> UDP only: udp_partial_csum_update() returns early on a zero checksum,
-> leaving a disabled checksum alone.  A complete checksum can fold to
-> zero, which the peer would read as a disabled checksum; 0xffff is the
-> same value in one's complement arithmetic and is written instead,
-> after the last update, since a further update with equal old and new
-> values folds an intermediate 0xffff back to zero.
->
-> Suggested-by: Ralf Lici <ralf@mandelbit.com>
-> Cc: Simon Horman <horms@verge.net.au>
-> Cc: Julian Anastasov <ja@ssi.bg>
-> Cc: lvs-devel@vger.kernel.org
-> Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Reviewed-by: Ralf Lici <ralf@mandelbit.com>
+Critical: 0 · High: 1 (2) · Medium: 0 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete: a kTLS skb dropped by the MACsec or IPsec
+  TX handler is still freed while its kTLS WQEs are pending.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the drop paths
+  it modifies leave the kTLS sequence tracking out of step with the…
+- [High] This problem wasn't introduced by this patch, but kTLS parameter
+  WQEs flushed by an SQ error are treated as if they had executed.
+
+--
+
+net/mlx5e: kTLS, Hold a dropped skb until its posted WQEs complete
+
+This commit keeps a dropped kTLS skb attached to a NOP posted after its
+parameter and DUMP WQEs, and frees it when the NOP completes. This is meant
+to keep the socket, and with it the TIS and DEK, alive until those WQEs have
+executed.
+
+Link: https://lore.kernel.org/netdev/20261022181751.1349984-1-rjethwani@purestorage.com/
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+> index bf433401ee6cb..502fde064dbc9 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+> @@ -369,6 +369,21 @@ static void mlx5e_tx_flush(struct mlx5e_txqsq *sq)
+>  	mlx5e_notify_hw(&sq->wq, sq->pc, sq->uar_map, &wqe->ctrl);
+>  }
+>  
+> +static void mlx5e_tx_drop(struct mlx5e_txqsq *sq, struct sk_buff *skb)
+> +{
+> +	sq->stats->dropped++;
+> +
+> +	if (IS_ENABLED(CONFIG_MLX5_EN_TLS) &&
+> +	    tls_is_skb_tx_device_offloaded(skb)) {
+> +		/* kTLS WQEs may have been posted for the skb. */
+> +		mlx5e_ktls_tx_hold_skb(sq, skb);
+
+[Severity: High]
+Do the MACsec and IPsec TX drops need the same hold?
+
+mlx5e_accel_tx_begin() in en_accel/en_accel.h runs the kTLS handler first.
+That handler can post SET_STATIC_PARAMS, SET_PROGRESS_PARAMS and DUMP WQEs
+and return true. The same skb then goes to the other handlers, which free it
+directly on failure:
+
+en_accel/macsec.c:mlx5e_macsec_handle_tx_skb() {
+	...
+	if (!fs_id)
+		goto err_out;
+	...
+err_out:
+	dev_kfree_skb_any(skb);
+	return false;
+}
+
+en_accel/ipsec_rxtx.c:mlx5e_ipsec_handle_tx_skb() {
+	...
+drop:
+	kfree_skb(skb);
+	return false;
+}
+
+mlx5e_xmit() then only calls mlx5e_tx_flush(), which posts a NOP with no skb
+attached.
+
+One way to get there seems to be a kTLS socket offloaded on the mlx5 netdev
+whose route later moves to an offloaded MACsec device on top of it. If the
+SCI has no fs_id, for example because the TX SA is missing or inactive, the
+skb is freed right after its kTLS WQEs were posted.
+
+If that skb held the last reference to the socket, can mlx5e_ktls_del_tx()
+then destroy the DEK and push the TIS back to the pool while those WQEs are
+still pending? That looks like the case the commit message describes:
+
+    freeing it can let the socket go while those WQEs are pending, so the
+    TIS can be reused, or the DEK destroyed, before they execute.
+
+The later commit in this series, "net/mlx5e: kTLS, Resync TX fully after its
+WQEs were lost", doesn't change these handlers or mlx5e_accel_tx_begin().
+These drops would therefore also miss the new resync mark, although
+expected_seq was already advanced past the dropped skb.
+
+Could the later handlers report failure without freeing the skb, and have the
+caller drop it through mlx5e_tx_drop()?
+
+> +	} else {
+> +		dev_kfree_skb_any(skb);
+> +	}
+> +
+> +	mlx5e_tx_flush(sq);
+> +}
+> +
+
+[ ... ]
+
+> @@ -471,9 +486,7 @@ mlx5e_sq_xmit_wqe(struct mlx5e_txqsq *sq, struct sk_buff *skb,
+>  	return;
+>  
+>  err_drop:
+> -	stats->dropped++;
+> -	dev_kfree_skb_any(skb);
+> -	mlx5e_tx_flush(sq);
+> +	mlx5e_tx_drop(sq, skb);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can this drop leave the kTLS
+sequence tracking out of step with the TIS state in the device?
+
+mlx5e_ktls_handle_tx_skb() in en_accel/ktls_tx.c advances the expected
+sequence before the SEND is known to be posted:
+
+	priv_tx->expected_seq = seq + datalen;
+
+If the SEND DMA mapping then fails in mlx5e_sq_xmit_wqe() or
+mlx5e_sq_xmit_mpwqe(), only NOPs are posted and the TIS never consumes those
+bytes. The next skb matches expected_seq and is sent without a resync.
+
+A similar case exists in mlx5e_ktls_tx_handle_ooo():
+
+	tx_post_resync_params(sq, priv_tx, info.rcd_sn);
+	...
+			if (tx_post_resync_dump(sq, f, priv_tx->tisn)) {
+				page_ref_add(skb_frag_page(f), n - 1);
+				goto err_out;
+			}
+
+If the DUMP mapping fails here, the posted params have already moved the TIS
+to an earlier record, while expected_seq keeps its old value. The next
+in-order skb is then not resynced either.
+
+In both cases, would the NIC encrypt from a stale record state and send TLS
+records that the peer cannot decrypt?
+
+These paths are fixed later in this series by "net/mlx5e: kTLS, Resync TX
+fully after its WQEs were lost".
+
+>  }
+
+[ ... ]
+
+> @@ -815,6 +826,12 @@ static int mlx5e_poll_tx_cqes(struct mlx5e_txqsq *sq, int napi_budget)
+>  			sqcc += wi->num_wqebbs;
+>  
+>  			if (likely(wi->skb)) {
+> +				if (unlikely(!wi->num_bytes)) {
+> +					/* Held by mlx5e_ktls_tx_hold_skb() */
+> +					dev_kfree_skb_any(wi->skb);
+> +					continue;
+> +				}
+> +
+
+[Severity: High]
+This is a pre-existing issue, but are kTLS parameter WQEs flushed by an SQ
+error treated here as if they had executed?
+
+mlx5e_poll_tx_cqes() retires the WQEs covered by an error CQE in the same way
+as successful ones, and only schedules SQ recovery afterwards.
+mlx5e_tx_reporter_err_cqe_recover() in en/reporter_tx.c then returns the SQ
+to ready without reprogramming or invalidating any kTLS context.
+
+By then mlx5e_ktls_tx_offload_test_and_clear_pending() has already cleared
+the pending flag at post time:
+
+	priv_tx->ctx_post_pending = false;
+
+So after recovery an in-order skb gets no params at all.
+
+A retransmission of the first record can also hit this check in
+tx_post_resync_params(), because the cached rec_seq still matches:
+
+	skip_static_post = !memcmp(rec_seq, &rn_be, rec_seq_sz);
+
+In that case only the progress params are posted.
+
+Can the TIS then be used without ever receiving the static params of this
+connection (DEK index, salt, initial record number)? Since TIS objects are
+recycled through the pool, it may still hold those of a previous connection.
+
+This is fixed later in this series by "net/mlx5e: kTLS, Resync TX fully after
+its WQEs were lost".
+
+>  				mlx5e_tx_wi_dma_unmap(sq, wi, &dma_fifo_cc);
+>  				mlx5e_consume_skb(sq, wi->skb, cqe, napi_budget);
+>
 
 -- 
-Ralf Lici
-Mandelbit Srl
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228113918.1124862-1-tariqt%40nvidia.com
