@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798579809;
-	b=KUxB92zzsZlyfn6yneTgxBmcySVCA6kOHD79xJKCXG5BQj183Ci5mgcDInb0xE7mDl/m
-	 th/Dn+OOzVsBk1QPJjYiFO/HkyOoJMLkVKi8mMtpW9JkIvu448Z7Huy1usaYNVYzl+F/S
-	 v/bqhmx3vnhcnBKcQr5CujLrpwDtQRNsQmrCTIwJn4fF3C5dzKg2DthmMpx25tu1lcAEl
-	 1AcLKgmi9AWb/G+w0KRJy3DlMzD5pmwXvUg5FxbdwuCjcSgulF3nkWbeMkPl6doxb5K1U
-	 Bvw3kjYTBKdq0VWzj5D6hD0zorMpNXoK7e5SouIIrrobqSKxnzzklj4NshrXBoUArdA==
+	t=1798579811;
+	b=aSVmdYj8QuekmJVTJ4FKUdx5atF1sce160OS+kf6GVbXBBLwuk7IZSnPMfxDTR9Z5f60
+	 0e8YuzWJom0SHb9UtAuVYJTjXqA4FWSDlSwn8XVo7MVbMx60+UbCL7IhLo7nFJaXGjDGM
+	 u80Ck1OFg2pwdRUNJq6YVfb9jLXgouAnAC7QPRCElmdj0RIJQobdfJxwQw3QOC1aP782l
+	 3YyTI5Eh1pRdCZZ4LbG4xCC3jHuuNOQuI/PgX7jq+XwAK2ptk0pphq2Kbob+8HQLqOtkc
+	 USNhqii7/XA/rqArOCWffZ0GpxCpb3wuDcS0LSZ2ZLhBaN+mdTxkZaHVPOmbz6QducA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798579809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798579811;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=kCpygAxCWvDSwPQ/zUKbp1a7/e6vLq7FA0yQZQhLpL4=;
-	b=22pxYkwBeFgFN1EEFyZ30kjHjCpQ0lCLyMAye7CFWi7u+A39OA8EeZARfobm4r7fWELZ
-	 eG5hnN93RF+nwyygfZmKOEY9qDnHKVaU2RoHKUDWz1o6fhEqxyftlgomFDzDgawcxh7wh
-	 CIEXL68E09ylt4FbInjksiQ5WtR32SwItvWVAM++2GEjWxjrR+hwsv26RD+1UYnNnUvTS
-	 gdsoXw/qK087ryEWwJFyFkAA2DsuMcL9ZJZcJXPv0LTTCsRpClNxHEXBEYEeboLEXn6BW
-	 YfYbVZmNHdMaYoHantnBd79u1FqCU0PlLx+wVHIDDAK3qeO4jzWeKMnb4fJaGWpkFBQ==
+	bh=SsHn3WMa0ReGgc2036YYBr9pHa6WJmihyopXqH34D50=;
+	b=VwY7X5m9eduuuDZJXEauoA7LVFp/XTdI/mkZfkkBvpkI7DXdXyZ5XfWx/CbMYvvccnlK
+	 sp8JVKTmMbf81qWuM4t6VS/aW32JbHRfTcKoy1cq/I24zkf8n4rnzt396Glxy6brqB0uW
+	 3acsphMjXHAgofMZPh9rLk/+0UoklaHjjnOAVhV5KV4oCMQeV7Ub2nZDK9zGgPcF9CE1a
+	 Wm4QY+2vd6cP6pzwEIXBCZza8JC0064L4mBZLXiJkppez/YZ/DEkE/l9TRV3tG6VkFNnk
+	 XTHxUCdjLmK8aKQaKuf3qsLjO2eqnZj6uYPlcYCc8H1IX8+QzCu9dRW+89H+uM3ezrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETi1x3b1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MSP/WYRE";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D7E606A68A;
-	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 265E3606A6A4
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 21:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETi1x3b1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494951F000DB;
-	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSP/WYRE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEBBA1F000D9;
+	Tue, 29 Dec 2026 21:30:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798579809;
-	bh=kCpygAxCWvDSwPQ/zUKbp1a7/e6vLq7FA0yQZQhLpL4=;
+	s=k20260515; t=1798579810;
+	bh=SsHn3WMa0ReGgc2036YYBr9pHa6WJmihyopXqH34D50=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ETi1x3b1+BR2qnIHD/RDhoMug18qjhfnu+CCDwmjD1czm79drX3jxwR1iFg8yRDNj
-	 ZH19SV86e49nfAKTn0h7d4ihn4J8aGIn+6eOXG73U6ux2b87cZ/YveUTvD/FJVpAJZ
-	 HudchfcXrst6tzTrZIkq3JQqLc7jB5QN9kjjWBhfjK/gU56/XcgWpMtMdIvXXeZzjQ
-	 Qx8rwkD3jehE3qEoh/mhcGQLv7q9CnpHY/qvuA/qrsOvDxVo8ayPhlETXF0HxlrSY5
-	 tWzURtIzGpKblHRZzw2/ZzJEXHb2jrwX/OzGaQun3pSoUCmfxfScwaz+xuDrv6POPP
-	 2vjVJN/8VPUiQ==
+	b=MSP/WYREMCQoeShdkPVWXXgMy6sf6sB1p4OhfwqDSatQcQsZs8A5RMIOlOQ3UZR4I
+	 c4ywCv40vNb+XdmkXcV1eLRm3DMRBNGKxtDdHjhVMDAVLurdbkibU4Z+byCFBapCA9
+	 6ALW5JXzlhqaMKaRv79i+4wW3OhPVE1rMhH25v1WQPeUUcJmZDumyHlJ4VQcIk1o1o
+	 GdiGJDrlmn6U9JFw+ELXXK8D9kiOeudkDvGuyk2IOApH5PQdoQrQAN9a1keEeUngIz
+	 1QaFXE02z4DVWaQpfSXhnpA5jVf4yrWrigx98t/d1cLn28cjox9t0UfBuCxMgRSfCa
+	 Z4Q7O7cLN+LMw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D102380820F;
-	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C4A380820F;
+	Tue, 29 Dec 2026 21:30:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,36 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: usb: lan78xx: reject RX frames shorter than
- an
- ethernet header
+Subject: Re: [PATCH] ila: copy skbs before input locator translation
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179857980778.3068366.10710824982506329204.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 21:30:07 +0000
-References: <20261218193514.1371508-1-xmei5@asu.edu>
-In-Reply-To: <20261218193514.1371508-1-xmei5@asu.edu>
-To: Xiang Mei <xmei5@asu.edu>
-Cc: Thangaraj.S@microchip.com, UNGLinuxDriver@microchip.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- co+aeef9ea503bbb0ee@bugs.sh, stable@vger.kernel.org
+ <179857980929.3068366.12827387298853683334.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 21:30:09 +0000
+References: <20261218150455.250657-1-foresthhys@163.com>
+In-Reply-To: <20261218150455.250657-1-foresthhys@163.com>
+To: Forest Huang <foresthhys@163.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, tim.bird@sony.com,
+ michael.bommarito@gmail.com, netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 18 Dec 2026 12:35:14 -0700 you wrote:
-> lan78xx_rx() splits one URB into frames and rejects a frame shorter than
-> the FCS, but never checks that it can also hold an ethernet header.  A
-> device reporting ETH_FCS_LEN <= size < ETH_HLEN + ETH_FCS_LEN yields
-> frame_len = 0..13, and eth_type_trans() then reads a full 14-byte header
-> out of that skb: eth_skb_pull_mac() takes its ethhdr pointer before the
-> pull, which skb_pull_inline() refuses.  The head comes from
-> net_hotdata.skb_small_head_cache, so the bytes past the frame are
-> uninitialised slab memory inside the object - an in-bounds read KASAN
-> cannot see.  They reach userspace as sockaddr_ll.sll_addr and
-> sll_protocol, eight bytes per frame to any AF_PACKET listener, and the USB
-> core probes VID 0x0424/PID 0x7801 with no capability check.
+On Fri, 18 Dec 2026 23:04:55 +0800 you wrote:
+> ila: copy skbs before input locator translation
+> 
+> ILA input translation changes the IPv6 destination locator and may
+> also adjust transport checksum or identifier fields.  A receive
+> skb may already have a queued AF_PACKET clone sharing those bytes,
+> so translation can change the captured on-wire destination.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net: usb: lan78xx: reject RX frames shorter than an ethernet header
-    https://git.kernel.org/netdev/net/c/b6418ef8019b
+  - ila: copy skbs before input locator translation
+    https://git.kernel.org/netdev/net/c/563ac32611f0
 
 You are awesome, thank you!
 -- 
