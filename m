@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548468;
-	b=ylRQ2zjX0n0/qyNl2qzJEcQKJlVSnJDa0EKOz5jUALMgONXGY9woLh/plrE7z/RupPl3
-	 qBsCNIIxYsEHInWuN0gGBTiQZruWVfBTpCQUsSjO5HNW8w4wlsJdvxItULD11darJ7QFr
-	 ZnWCeINSRRYZ5wpMq2wFURMWK2Jk5AMU33PaT3Hv3jzrl0UsaZQ3tXAGpn49bk9F4EPTM
-	 B6fdP0feDv993Wtov2L28eGbN/YqmKCyvM++hoNdoQ8mG4V8FgFG1UcuHaPTjpXGOWyL4
-	 gt51ZfFvFmXiuIR6/b6k0aNiLXH8zSVPxPddaCWwn2T2tuT7VgxBwBrYfI/4LV6Q7yA==
+	t=1798548470;
+	b=qA1bx1H2/JChBvzafiaLAbjyWE0La5DjvTjf51BsKdSXxlPMevgJuK25Ef1LX2AzIQ1+
+	 fzsApMhVqcRdRz7x56WZO5WTHiL6xiEB1aJFsuROzhOPuM7SIasMpAHepPi+fr52GDpay
+	 6ybKdpuf6XacZH3+wDW0zTt6KnMZaS2HdF9huboLRI1GbRZDBYE5BizRPOBFkI1HsjhvP
+	 8UxtKN3htt070GNslh8MqibRu3uDc6GWS9SJjWAOrQcAr6mJsyTaet07NiVhe2P2c6pTg
+	 p36LpMpmwEsRV2vT/H0s3+FlxbitS66YiFzhyRm1WWJpEe3PI+Pmw+xsOsdUp/mKZMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548470;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Xs4evf+/QLTCMFexn03/osGUpG/wwfFF+tJfjUJkQIg=;
-	b=ZGe4U3G70Wk7swiOIv6yqeWgxoxNOG2lzxwGsQGIA2fycB6YU27Rm9IEmiroeB2xlfUY
-	 fSgqgDjjgYByLux7kdp+rXxTaYbJtQVuJ9ZNSvRhJF2yzG/+hw9TnobFPTslExHUzXd1K
-	 7ToO/zaEP/iMojd7sTYuL33MhP/mAWyRJVUmtnjNvbELzrf+eFX1A5b4W3t6pk50j1J04
-	 UuMI2Z5yxLIFdHMztQPmVA6vsE1HWws7DL5jfTZVKLbNaOquTAhsLu8WxKzLPZ9TOVACO
-	 XvowoQ88d47Tc3PLR8w6Vp/ML5qU3oEr2+aKJJlI1ltwiu15UuWfNxlXJDx+E/XXbgg==
+	bh=Ka+G7hxe1Q//TfV80MEyFffhAlAk/9T6amgS1wC/PG4=;
+	b=QhWlkVADAtS7QMsqE7xZ6r+TpfuKJlEMipyheuE+DJ+rGQR08YVe795UGzt2FnT6/vNS
+	 nGplFTQY3eKGOydldIgDQv5r4BZpwmN87oHR2KzMGyApWMnXFKesi/B+ox5EZT6VroT8f
+	 jY+Hf9s913m1viKPmlo2MUm/DjgNTvZIGuR6xyRXcfQyMbHcJsImrNeAbNjQyFMTnc08m
+	 AIn3f3BYCRQ6/XQ8C/ToFx902P+K60MaFyIb8AmDw8Y/YrAJqs6aPLjXqnom3yP4/1b52
+	 jcp9dALk7eOvUgydF7SNCMvYh/PVbE1+5LwAez47HCO8OFyC/Zutsc+/uN7jjl6/ZQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8mrLYed;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9Q57rzI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AAE606A68A
-	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 12:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E88606A684
+	for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 12:47:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8mrLYed
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A567A1F000D9;
-	Tue, 29 Dec 2026 12:47:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9Q57rzI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 091101F000DA;
+	Tue, 29 Dec 2026 12:47:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548468;
-	bh=Xs4evf+/QLTCMFexn03/osGUpG/wwfFF+tJfjUJkQIg=;
+	s=k20260515; t=1798548469;
+	bh=Ka+G7hxe1Q//TfV80MEyFffhAlAk/9T6amgS1wC/PG4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=R8mrLYedxJ1kLv3Z8InQ1h99r0qcummbeRtU6q8+HSp8WZPKPZcjtKyIxExqiBo2a
-	 KyWR7QAPOkfsRovY+yzFIKPOY4kP8tBrH7nhsWzUpXFfscbpAiNofZhR3rGOH48n4Y
-	 wmEN3MNwfttPnTYELJaaXRtZPMAgsJBV9bLppZ7O0H6CGvxP3mKoFUxDReS4c/4ob2
-	 w/P7hsZ+gNSEPeAbvxksrhO8KMHprSDC68YSmJkAAkn8/tMxgCigRjQyuRN4yBlRdI
-	 Ow4mHqJL5bccgezxbUAXD1ZtqtArEq2OJABVmvD3Q9ISaXdTSl96fFsXpKZCeRddWo
-	 NDjJ81aIql3HQ==
-Subject: Re: [PATCH net v2 2/8] net: mscc: ocelot: refuse to bridge a LAG with
- a port of another switch
+	b=h9Q57rzI7xeF96M4ewufEimyyx2RWWEDhH2mo0+VRT7hbAJlVZv5VBG/OGubeaznb
+	 v/0Cd3OYi3wzZoGEgX8j0cfrmK9YikWS8ejzFCtsQDXq3EVM7aPlqJU1DCZ77mYWGv
+	 zFk829pvK3yMF6qPg37E5A7PqViG8AdicObVz8arXQ8KNYFHEi+2/njyOcqwkPKaKX
+	 l8p+eDI3LqXcWp9eWirBHPVqEz8iJcsLua779RSWVxeP+V6ZMTOF/ANMN47HJXC3ZH
+	 X5EXDVDvUdTSH+kCpaDMGik8S61kYAbHg0BbH01H/16PkPnnwH3texsQ6wK3yw/rtl
+	 vZejpYBpvBhCA==
+Subject: Re: [PATCH net v2 3/8] net: mscc: ocelot: walk all ports of a bridged
+ LAG and pass on errors
 From: netdev-bot+sashiko@kernel.org
 To: koralilgun@gmail.com
 Cc: vladimir.oltean@nxp.com, UNGLinuxDriver@microchip.com, davem@davemloft.net,
@@ -49,11 +49,11 @@ Cc: vladimir.oltean@nxp.com, UNGLinuxDriver@microchip.com, davem@davemloft.net,
  andrew+netdev@lunn.ch, alexandre.belloni@bootlin.com, ioana.ciornei@nxp.com,
  razor@blackwall.org, idosch@nvidia.com, netdev@vger.kernel.org,
  koral.ilgun@adtran.com
-Date: Tue, 29 Dec 2026 12:47:47 +0000
-Message-ID: <179854846722.2435140.16556097477185300335@kernel.org>
-In-Reply-To: <20261227034553.633508-3-koralilgun@gmail.com>
-References: <20261227034553.633508-3-koralilgun@gmail.com>
-X-sashiko-severity: Medium
+Date: Tue, 29 Dec 2026 12:47:48 +0000
+Message-ID: <179854846857.2435140.1659560961227250792@kernel.org>
+In-Reply-To: <20261227034553.633508-4-koralilgun@gmail.com>
+References: <20261227034553.633508-4-koralilgun@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 2 (1) · Low: 2
+Critical: 0 · High: 3 (1) · Medium: 0 (5) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,274 +78,372 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [Medium] The changelog and Fixes: tag misstate the history of the
-  fault.
-- [Medium] ocelot_netdevice_lag_spans_switches() refuses LAGs that cannot
-  hit the conflict it guards against, because it looks up each lower's…
-- [Low] The changelog gives a false reason for a gap in the new
-  restriction.
-- [Low] ocelot_netdevice_lag_spans_switches() declares 'struct
-  netdev_phys_item_id ppid, lower_ppid;' without an initializer and…
+- [High] At this commit, ocelot_netdevice_lag_changeupper() and
+  ocelot_netdevice_lag_prechangeupper() in…
+- [High] At this commit, a LAG port whose ocelot_port_bridge_join() fails
+  in ocelot_add_vlan_unaware_pvid() keeps ocelot_port->bridge,…
+
+Confirmed issues, not fixed yet:
+- [High] At this commit, ocelot_netdevice_bridge_leave() returns early
+  when ocelot_switchdev_unsync() fails, before…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the walks in
-  ocelot_netdevice_lag_prechangeupper() and…
-- [Medium] This problem wasn't introduced by this patch, but
-  ocelot_netdevice_lag_prechangeupper() calls…
+- [High] This problem wasn't introduced by this patch, but
+  ocelot_port_mdb_add() in drivers/net/ethernet/mscc/ocelot.c frees the…
+- [Medium] This problem wasn't introduced by this patch, but at this
+  commit ocelot_netdevice_pre_lag_leave() unoffloads the LAG bridge port…
+- [Medium] This problem wasn't introduced by this patch, but at this
+  commit ocelot_bridge_num_put() tests '!ocelot_bridge_num_find()'.
+- [Medium] This problem wasn't introduced by this patch, but at this
+  commit ocelot_netdevice_lag_prechangeupper() calls…
+- [Medium] This problem wasn't introduced by this patch, but when a port
+  leaves a VLAN-aware bridge, ocelot_switchdev_unsync() calls…
+- [Medium] This problem wasn't introduced by this patch, but a rejected
+  bridge join of a LAG with several ports can leave the MAC ageing…
 
 --
 
-net: mscc: ocelot: refuse to bridge a LAG with a port of another switch
+net: mscc: ocelot: walk all ports of a bridged LAG and pass on errors
 
-This commit refuses, in NETDEV_PRECHANGEUPPER and with -EOPNOTSUPP, to add a
-LAG to a bridge when an ocelot port offloads the LAG and another lower of the
-LAG reports the port parent ID of a different switch. It aims to avoid a stale
-bridge pointer in the ocelot ports when the other driver fails its own bridge
-join after ocelot has already joined.
+This commit makes ocelot_netdevice_lag_changeupper() continue past a port
+that handled the event and return join errors unchanged. It adds
+ocelot_netdevice_lag_join_undo() to roll back the ports that joined a bridge
+before a later port failed. Both LAG walks now check that a lower is an ocelot
+port offloading the LAG before reading its private data.
 
-> The fault cannot happen yet, because ocelot_netdevice_lag_changeupper()
-> ends the walk with NOTIFY_STOP_MASK after the first port that joins, so
-> the notifiers after ocelot do not see the event. They saw it until
-> commit 41e66fa28fef ("net: mscc: ocelot: use a switch-case statement in
-> ocelot_netdevice_event"), and "net: mscc: ocelot: walk all ports of a
-> bridged LAG and pass on errors" removes the stop.
+> - Each port unoffloads the LAG in ocelot_netdevice_pre_lag_leave() when
+>   it leaves the LAG, so the second one hits WARN_ON(!p->offload_count)
+>   in nbp_switchdev_del().
 
 [Severity: Medium]
-Is this history accurate, and is the Fixes: tag pointing at the right commit?
-The text reads as if the fault was live until 41e66fa28fef, and the tag names
-dc96ee3730fc from June 2018.
+This is a pre-existing issue, but can the same warning still be reached when
+the TX type of the LAG is not hash, for example an active-backup bond?
 
-The described failure needs switchdev_bridge_port_offload() to return -EBUSY
-from nbp_switchdev_add() in net/bridge/br_switchdev.c. That check came with
-2f5dc00f7a3e ("net: bridge: switchdev: let drivers inform which bridge ports
-are offloaded") in July 2021:
+In that case ocelot_port_lag_join() returns -EOPNOTSUPP before it records the
+bond, and ocelot_netdevice_lag_join() in
+drivers/net/ethernet/mscc/ocelot_net.c reports success without a bridge join:
 
-  dc96ee3730fc  June 2018      bonding support added
-  41e66fa28fef  February 2021  notifier chain stop introduced
-  2f5dc00f7a3e  July 2021      -EBUSY check introduced
+	err = ocelot_port_lag_join(ocelot, port, bond, info, extack);
+	if (err == -EOPNOTSUPP)
+		/* Offloading not supported, fall back to software LAG */
+		return 0;
 
-The chain stop was already in place when the -EBUSY check arrived, so was the
-described use-after-free ever reachable in mainline?
+When such a port leaves the bond while the bond is in a bridge,
+ocelot_netdevice_pre_lag_leave() doesn't check whether the port offloaded the
+bond:
 
-It seems to become reachable only with "net: mscc: ocelot: walk all ports of a
-bridged LAG and pass on errors" later in this series. If this patch is
-backported alone, the only effect would be that
-ocelot_netdevice_lag_prechangeupper() refuses a mixed LAG that can join a
-bridge today.
+ocelot_netdevice_pre_lag_leave()
+  ocelot_netdevice_pre_bridge_leave()
+    switchdev_bridge_port_unoffload()
+      ...
+        nbp_switchdev_del()
+          WARN_ON(!p->offload_count)
 
-Could the changelog describe this patch as a prerequisite for the later one,
-and could the history and the Fixes: tag be corrected?
+ocelot_netdevice_lag_leave() then also runs ocelot_netdevice_bridge_leave()
+for a bridge the port never joined.
 
-> A user sees that a LAG that ocelot offloads and that holds a port of
-> another switch can no longer join a bridge.
+The later patch in this series "net: mscc: ocelot: leave a LAG only for a
+port that offloads it" adds a bond check to both functions.
 
-[ ... ]
-
-> because ocelot cannot tell. A port of another switch that joins the LAG
-> after the LAG joined the bridge is not refused, because ocelot gets no
-> event for it; if its driver then fails the bridge join, ocelot has
-> nothing to undo.
-
-[Severity: Low]
-Is it correct that ocelot gets no event here? mscc_ocelot_probe() registers
-ocelot_netdevice_nb with register_netdevice_notifier(), so
-ocelot_netdevice_event() is called with NETDEV_PRECHANGEUPPER for the foreign
-port too.
-
-The event is dropped by the driver's own checks, because the device is neither
-an ocelot port nor a LAG master:
-
-drivers/net/ethernet/mscc/ocelot_net.c:ocelot_netdevice_event() {
-    ...
-		if (ocelot_netdevice_dev_check(dev))
-			return ocelot_netdevice_prechangeupper(dev, dev, info);
-
-		if (netif_is_lag_master(dev))
-			return ocelot_netdevice_lag_prechangeupper(dev, info);
-
-		break;
-    ...
-}
-
-This makes the restriction depend on configuration order. Building the mixed
-LAG first and then bridging it is refused, while bridging the LAG first and
-then adding a foreign port that does not offload it is accepted.
-
-The other order is not mentioned either. An ocelot port that joins a bridged
-LAG already holding a foreign port reaches the bridge join without the new
-check:
-
-  ocelot_netdevice_lag_join()
-    ocelot_netdevice_bridge_join()
-
-The conclusion that ocelot has nothing to undo appears to hold. Could the
-changelog say that these events are deliberately ignored, explain why that is
-safe, and cover both orders?
-
-> diff --git a/drivers/net/ethernet/mscc/ocelot_net.c b/drivers/net/ethernet/mscc/ocelot_net.c
-> index 7d1b74ee9f717..7fb32fab9adeb 100644
-> --- a/drivers/net/ethernet/mscc/ocelot_net.c
-> +++ b/drivers/net/ethernet/mscc/ocelot_net.c
-
-[ ... ]
-
-> +static bool ocelot_netdevice_lag_spans_switches(struct net_device *dev)
-> +{
-> +	struct netdev_phys_item_id ppid, lower_ppid;
-
-[Severity: Low]
-Can netif_get_port_parent_id() read uninitialized stack bytes from lower_ppid
-in ocelot_netdevice_lag_spans_switches()?
-
-When a lower is itself a LAG with two or more ports, the recursive path in
-net/core/dev.c compares the whole structure:
-
-net/core/dev.c:netif_get_port_parent_id() {
-    ...
-		if (!first.id_len)
-			first = *ppid;
-		else if (memcmp(&first, ppid, sizeof(*ppid)))
-			return -EOPNOTSUPP;
-    ...
-}
-
-Some drivers write only id_len and the leading bytes of id[], for example
-adin1110_port_get_port_parent_id():
-
-	ppid->id_len = strnlen(priv->mii_bus_name, MAX_PHYS_ITEM_ID_LEN);
-	memcpy(ppid->id, priv->mii_bus_name, ppid->id_len);
-
-lan966x, rocker and dpaa2-switch fill the ID in a similar way.
-
-The refusal decision is not affected, because first is copied from the same
-buffer and the stale tail compares equal, but KMSAN could report the read.
-
-Would it make sense to initialize both variables with = { }, as
-netdev_port_same_parent_id() does for the same recursive call?
-
-> +	struct net_device *lower, *port_dev = NULL;
-> +	struct list_head *iter;
-
-[ ... ]
-
-> +	netdev_for_each_lower_dev(dev, lower, iter) {
-> +		if (netif_get_port_parent_id(lower, &lower_ppid, true))
-> +			continue;
-> +
-> +		if (!netdev_phys_item_id_same(&ppid, &lower_ppid))
-> +			return true;
-> +	}
-
-[Severity: Medium]
-Does the recursive lookup in ocelot_netdevice_lag_spans_switches() refuse LAGs
-that cannot hit the -EBUSY conflict?
-
-With recurse set to true, a software-only lower reports the parent ID of the
-device below it. Consider bond0, offloaded by ocelot and holding swp0, whose
-other lower is one of these:
-
-  - a VLAN netdev on top of a port of another switch
-  - an inner bond of ports of another switch
-
-Both return the foreign ID, so the helper returns true and
-ocelot_netdevice_lag_prechangeupper() fails the bridge join of bond0 with
--EOPNOTSUPP. The same configuration can join a bridge today.
-
-The conflict in nbp_switchdev_add() does not seem possible in these cases.
-br_switchdev_port_offload() looks only at the port netdev passed in by the
-driver:
-
-	err = netif_get_port_parent_id(dev, &ppid, false);
-
-The in-tree switch drivers that walk a LAG also act only on direct lowers that
-are their own ports, for example dsa_user_lag_changeupper():
-
-		if (!dsa_user_dev_check(lower))
-			continue;
-
-Could the lookup for the lowers use recurse=false? That would match the
-bridge's own check, and a nested LAG of ocelot ports would still cause no
-refusal because it would have no parent ID.
-
-> +
-> +	return false;
-> +}
-> +
->  static int
->  ocelot_netdevice_lag_prechangeupper(struct net_device *dev,
->  				    struct netdev_notifier_changeupper_info *info)
->  {
-
-[ ... ]
-
->  	netdev_for_each_lower_dev(dev, lower, iter) {
->  		struct ocelot_port_private *priv = netdev_priv(lower);
->  		struct ocelot_port *ocelot_port = &priv->port;
+> A later port can now fail its join, for example with -ENOMEM from the
+> GFP_ATOMIC MDB replay, and __netdev_upper_dev_link() then removes the
+> link without an unlink event.
 
 [Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-this walk read another driver's private data as struct ocelot_port_private?
+This isn't a bug introduced by this patch, but does the error path of
+ocelot_port_mdb_add() leave a freed entry on the ocelot->multicast list?
 
-Neither ocelot_netdevice_lag_prechangeupper() nor
-ocelot_netdevice_lag_changeupper() calls ocelot_netdevice_dev_check() on the
-lower before using netdev_priv(). For a foreign lower, the read of the bond
-field may also be out of bounds.
-
-Both walks then stop at the first lower that does not match:
-
-		if (ocelot_port->bond != dev)
-			return NOTIFY_OK;
-
-For a LAG ordered as foreign lower, then ocelot port, the ocelot port misses
-its bridge join or leave. If that port joined while the LAG was already
-bridged, ocelot_netdevice_lag_join() has set its bridge pointer:
-
-  LAG leaves the bridge
-    ocelot_netdevice_lag_changeupper()
-      returns at the foreign lower
-      ocelot_netdevice_bridge_leave() is not called for the ocelot port
-
-  bridge is deleted
-    ocelot_port->bridge still points to the freed bridge
-
-This appears to be fixed later in the series. "net: mscc: ocelot: walk all
-ports of a bridged LAG and pass on errors" adds the type check, and "net:
-mscc: ocelot: skip the lowers of a LAG that do not offload it" makes both
-walks continue past such lowers.
-
-[Severity: Medium]
-This is also a pre-existing issue that this patch did not introduce, but are
-the arguments swapped in the call that follows in this same loop of
-ocelot_netdevice_lag_prechangeupper()?
-
-		err = ocelot_netdevice_prechangeupper(dev, lower, info);
-
-The callee takes the port first and the bridge port second, while here the
-LAG is passed as the port and the physical port as the bridge port.
-
-When an offloaded LAG leaves a bridge, the unoffload then names the physical
-port:
-
-  ocelot_netdevice_prechangeupper()
-    ocelot_netdevice_pre_bridge_leave()
-      switchdev_bridge_port_unoffload()
-        br_switchdev_blocking_event()
-
-The physical port is not a bridge port, so the bridge ignores the event:
-
-net/bridge/br.c:br_switchdev_blocking_event() {
-    ...
-	p = br_port_get_rtnl(dev);
-	if (!p)
-		goto out;
-    ...
+drivers/net/ethernet/mscc/ocelot.c:ocelot_port_mdb_add() {
+	...
+		list_add_tail(&mc->list, &ocelot->multicast);
+	...
+	pgid = ocelot_mdb_get_pgid(ocelot, mc);
+	if (IS_ERR(pgid)) {
+		...
+		devm_kfree(ocelot->dev, mc);
+		return PTR_ERR(pgid);
+	}
+	...
 }
 
-Does this leave nbp_switchdev_del() uncalled for the LAG's bridge port, with
-its hwdom kept busy until the bridge is deleted?
+Both a new and an existing entry are on the list at this point, and there is
+no list_del() before the devm_kfree(). The next ocelot_multicast_get() walks
+through the freed node, and the next list_add_tail() can write into it.
 
-This also appears to be fixed later in the series, where "net: mscc: ocelot:
-skip the lowers of a LAG that do not offload it" corrects the argument order.
+ocelot_mdb_get_pgid() can fail with -ENOMEM. It also returns -ENOSPC once L2
+multicast entries (neither IPv4 nor IPv6) with enough distinct port masks have
+used up the nonreserved multicast PGIDs.
+
+There is a related question about ocelot_port_mdb_del(). It calls
+ocelot_pgid_free(ocelot, mc->pgid) before getting the new PGID:
+
+	pgid = ocelot_mdb_get_pgid(ocelot, mc);
+	if (IS_ERR(pgid))
+		return PTR_ERR(pgid);
+	mc->pgid = pgid;
+
+If ocelot_mdb_get_pgid() fails here, does mc->pgid keep pointing to a pgid
+whose reference was already dropped?
+
+Neither function is changed by the end of this series.
+
+> diff --git a/drivers/net/ethernet/mscc/ocelot_net.c b/drivers/net/ethernet/mscc/ocelot_net.c
+> index 7fb32fab9adeb..563424fdc19c6 100644
+> --- a/drivers/net/ethernet/mscc/ocelot_net.c
+> +++ b/drivers/net/ethernet/mscc/ocelot_net.c
+> @@ -1553,6 +1553,26 @@ static bool ocelot_netdevice_offloads_lag(const struct net_device *dev,
+>  	return priv->port.bond == bond;
+>  }
+>  
+> +/* The walk of ocelot_netdevice_lag_changeupper() ends at the first lower
+> + * that is not an ocelot port whose bond is @dev, so each lower before
+> + * @failed is such a port.
+> + */
+> +static void ocelot_netdevice_lag_join_undo(struct net_device *dev,
+> +					   struct net_device *failed,
+> +					   struct net_device *bridge)
+> +{
+> +	struct net_device *lower;
+> +	struct list_head *iter;
+> +
+> +	netdev_for_each_lower_dev(dev, lower, iter) {
+> +		if (lower == failed)
+> +			return;
+
+[Severity: High]
+Is the failed port always clean when ocelot_netdevice_lag_join_undo() stops
+here?
+
+ocelot_port_bridge_join() in drivers/net/ethernet/mscc/ocelot.c sets the
+bridge pointer, the bridge number and the forwarding masks before its last
+step, which can fail:
+
+	ocelot_port->bridge = bridge;
+	ocelot_port->bridge_num = bridge_num;
+
+	ocelot_apply_bridge_fwd_mask(ocelot, true);
+	...
+	return ocelot_add_vlan_unaware_pvid(ocelot, port, bridge);
+
+If the bridge is VLAN-unaware and ocelot_add_vlan_unaware_pvid() fails, for
+example with -ENOMEM or a VLAN table timeout, ocelot_netdevice_bridge_join()
+goes to err_join. That label skips ocelot_port_bridge_leave(), so all of this
+state stays set.
+
+With this patch the error reaches __netdev_upper_dev_link(), which removes the
+link without an unlink event, so nothing cleans up the port afterwards.
+
+Once the bridge is deleted, can ocelot_single_vlan_aware_bridge() then call
+br_vlan_enabled(ocelot_port->bridge) on freed memory? The port can also stay
+in the hardware forwarding domain of a bridge it is not in.
+
+The later patch in this series "net: mscc: ocelot: clear the bridge of a port
+whose bridge join fails" clears this state in ocelot_port_bridge_join().
+
+> +
+> +		ocelot_netdevice_pre_bridge_leave(lower, dev);
+> +		ocelot_netdevice_bridge_leave(lower, dev, bridge);
+
+[Severity: Medium]
+This is a pre-existing issue, but the new undo now also reaches
+ocelot_bridge_num_put() for each undone port. Is the test in that helper
+inverted?
+
+drivers/net/ethernet/mscc/ocelot_net.c:ocelot_bridge_num_put() {
+	...
+	if (!ocelot_bridge_num_find(ocelot, bridge_dev))
+		clear_bit(bridge_num, &ocelot->bridges);
+}
+
+ocelot_bridge_num_find() returns -1 when no port uses the bridge, and the
+bridge number, possibly 0, when one does.
+
+So the bit is never cleared when the last port leaves. When one of two ports
+leaves bridge number 0, bit 0 is cleared while the number is still in use.
+
+The next bridge then also gets number 0, and ocelot_vlan_unaware_pvid()
+returns the same reserved VID for both. Can two VLAN-unaware bridges end up
+sharing one FDB domain this way?
+
+The later patch in this series "net: mscc: ocelot: free the number of a
+bridge that no port uses" changes the test to "< 0".
+
+[Severity: Medium]
+This problem wasn't introduced by this patch, but does the leave sequence used
+here leak the reserved VID membership when the bridge is VLAN-aware?
+
+ocelot_switchdev_unsync() calls ocelot_port_vlan_filtering(false) while
+ocelot_port->bridge is still set, which adds the port to the reserved VID:
+
+	else if (ocelot_port->bridge)
+		err = ocelot_add_vlan_unaware_pvid(ocelot, port,
+						   ocelot_port->bridge);
+
+ocelot_port_bridge_leave() then removes that membership only for a
+VLAN-unaware bridge:
+
+	if (!br_vlan_enabled(bridge))
+		ocelot_del_vlan_unaware_pvid(ocelot, port, bridge);
+
+If the port later joins a VLAN-aware bridge with a different number, only the
+VID of the new number is removed, so the old ocelot_bridge_vlan entry stays.
+
+ocelot_port_find_native_vlan() doesn't skip reserved VIDs, although
+ocelot_port_num_untagged_vlans() does. Can the stale entry then be programmed
+as the native VLAN, so that the real native VLAN leaves the port tagged?
+
+This is still the case at the end of the series.
+
+[Severity: Medium]
+This is a pre-existing issue, but should a rejected LAG join also restore the
+switch-wide ageing time?
+
+ocelot_switchdev_sync() applies the ageing time of the new bridge for each
+port that joins:
+
+	ageing_time = br_get_ageing_time(bridge_dev);
+	ocelot_port_attr_ageing_set(ocelot, port, ageing_time);
+
+This ends up in ocelot_set_ageing_time(), which writes ANA_AUTOAGE, a register
+shared by all ports of the switch.
+
+If the switch already offloads br0, a LAG joins br1 with a different ageing
+time, and a later port of the LAG fails its join, the undo runs the normal
+leave. Neither ocelot_switchdev_unsync() nor ocelot_port_bridge_leave()
+restores the previous value.
+
+Does br0 then age its FDB entries with the period of br1 until the ageing time
+is written again? This is still the case at the end of the series.
+
+> +	}
+> +}
+> +
+>  /* Treat CHANGEUPPER events on an offloaded LAG as individual CHANGEUPPER
+>   * events for the lower physical ports of the LAG.
+>   * If the LAG upper isn't offloaded, ignore its CHANGEUPPER events.
+> @@ -1573,15 +1593,18 @@ ocelot_netdevice_lag_changeupper(struct net_device *dev,
+>  		return NOTIFY_DONE;
+>  
+>  	netdev_for_each_lower_dev(dev, lower, iter) {
+> -		struct ocelot_port_private *priv = netdev_priv(lower);
+> -		struct ocelot_port *ocelot_port = &priv->port;
+> -
+> -		if (ocelot_port->bond != dev)
+> +		if (!ocelot_netdevice_offloads_lag(lower, dev))
+>  			return NOTIFY_OK;
+
+[Severity: High]
+Should this be a continue, both here and in
+ocelot_netdevice_lag_prechangeupper()?
+
+With the return, ocelot ports listed after a lower that doesn't offload the
+LAG are never visited. A hash LAG whose first lower is a plain NIC is one
+example. ocelot_netdevice_lag_spans_switches() accepts it, because it skips
+lowers without a port parent ID.
+
+For such a LAG, the three problems listed in the changelog seem to remain
+reachable:
+
+- ocelot ports after the NIC don't join the bridge with the LAG, but
+  ocelot_set_aggr_pgids() still selects them, so frames to the LAG are
+  dropped.
+
+- A skipped port that later leaves the LAG unoffloads a bridge port it never
+  offloaded, which hits WARN_ON(!p->offload_count) in nbp_switchdev_del().
+
+- If swp0 joins bond0 while bond0 is already in br0,
+  ocelot_netdevice_lag_join() sets its bridge pointer. When bond0 leaves br0,
+  the walk returns at the NIC and swp0 keeps the pointer. After br0 is
+  deleted, ocelot_single_vlan_aware_bridge() reads freed memory.
+
+The changelog does say that each walk still returns at the first lower that
+fails the test, but it cites the follow-up patch only for the hwdom leak.
+
+The later patch in this series "net: mscc: ocelot: skip the lowers of a LAG
+that do not offload it" replaces both returns with continue and adds the
+matching check to ocelot_netdevice_lag_join_undo().
+
+>  
+>  		err = ocelot_netdevice_changeupper(lower, dev, info);
+> -		if (err)
+> -			return notifier_from_errno(err);
+> +		if (!info->linking || !notifier_to_errno(err))
+> +			continue;
+
+[Severity: High]
+What happens to a port whose leave fails when the walk goes on here?
+
+ocelot_netdevice_bridge_leave() returns before the bridge pointer is cleared:
+
+	err = ocelot_switchdev_unsync(ocelot, port);
+	if (err)
+		return err;
+
+	ocelot_port_bridge_leave(ocelot, port, bridge);
+	ocelot_bridge_num_put(ocelot, bridge, bridge_num);
+
+An example that fails every time:
+
+- bond0 with swp0 and swp1 joins a VLAN-aware bridge
+- an offloaded ingress tc flower "vlan modify" rule is added on swp1
+- bond0 leaves the bridge
+
+ocelot_port_vlan_filtering(false) then finds the filter with vid_replace_ena
+set and returns -EBUSY, so ocelot_port->bridge of swp1 stays set.
+
+After the bridge is deleted, can ocelot_single_vlan_aware_bridge() and, on
+transmit, ocelot_xmit_get_vlan_info() read the freed bridge through this
+pointer?
+
+ocelot_netdevice_lag_join_undo() also ignores the return value of
+ocelot_netdevice_bridge_leave(), and no unlink event follows in that case.
+
+The later patch in this series "net: mscc: ocelot: leave the bridge if VLAN
+filtering stays on" makes the leave log the error and always complete.
+
+> +
+> +		if (netif_is_bridge_master(info->upper_dev))
+> +			ocelot_netdevice_lag_join_undo(dev, lower,
+> +						       info->upper_dev);
+> +
+> +		return err;
+>  	}
+>  
+>  	return NOTIFY_DONE;
+> @@ -1654,10 +1677,7 @@ ocelot_netdevice_lag_prechangeupper(struct net_device *dev,
+>  	}
+>  
+>  	netdev_for_each_lower_dev(dev, lower, iter) {
+> -		struct ocelot_port_private *priv = netdev_priv(lower);
+> -		struct ocelot_port *ocelot_port = &priv->port;
+> -
+> -		if (ocelot_port->bond != dev)
+> +		if (!ocelot_netdevice_offloads_lag(lower, dev))
+>  			return NOTIFY_OK;
+>  
+>  		err = ocelot_netdevice_prechangeupper(dev, lower, info);
+
+[Severity: Medium]
+This is a pre-existing issue, but are the first two arguments swapped in this
+call? The prototype takes the port first and the bridge port second:
+
+static int
+ocelot_netdevice_prechangeupper(struct net_device *dev,
+				struct net_device *brport_dev,
+				struct netdev_notifier_changeupper_info *info)
+
+When a LAG leaves a bridge, the unoffload then names the lower port, which is
+not a bridge port. br_port_get_rtnl() returns NULL in
+br_switchdev_blocking_event() and the event is ignored.
+
+The changelog mentions the resulting hwdom leak. Are the offload count and the
+replayed VLAN and MDB objects of the LAG also left behind?
+
+A remaining PVID can also keep the driver's own reclassify filter installed.
+Can that make the following ocelot_netdevice_bridge_leave() fail with -EBUSY?
+
+The later patch in this series "net: mscc: ocelot: skip the lowers of a LAG
+that do not offload it" corrects the argument order.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227034553.633508-1-koralilgun%40gmail.com
