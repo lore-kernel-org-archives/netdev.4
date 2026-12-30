@@ -1,107 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.248.110.84
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.242.233.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591364;
-	b=tmi6jSbvYskMMh9B7uizpeVZcQLnSdyTAg1HortzSw/1nM16W1g55dOoqL46hy92C49Y
-	 OMBWg1ota4XNOK/jWqRIF03wQKDBwDdOEVS3K+SmRQePHMGmuzY05sT2rq8T+xDaUIcSI
-	 1FXaeXoZwg7dIg22g6GuLSbutu3p5yBpoLjWxOlWhi3ES0KULK3Zg7W6M58MRtVeRb/X8
-	 DGvsbqa1wCiy+KL2Sx5PFhB/5id3S4jUDB0rWHkrWdh9gAg/0sEjY6ZpOEQT+w2Z4gWRt
-	 VLU6AgzMlYEN4pnGkERGBY6cVAhE7HmqSazBA8PQF8W6iq+CuQe1BAqYyWfgwKz4NGA==
+	t=1798591474;
+	b=sjzZu7jAVYRDLBdWnTAy5rtRWb8IAFrymDuMox29+DSxm8TVZzVYH6DaJmrffFLKek7p
+	 gzgVUrDk3hvC//Lw8qH4HNSANRZ654WhnpY01SBHbx/5gEPHO1sLsDhCb9KxF7ph7yfUV
+	 JnVx2WGsvz7K8b7fxZfhlS/FEajdqp4czIIn9taJ3Y8uiguSsg/lyXWILY+UmkvdglwCB
+	 ijkWR+GdFO7Y1ReQAGzSVedpJVxHjLUaTd+St6ajmzbhkUpZunvy/klCz/TeLE6kz8txk
+	 nrTTF3IZ/BTJFE9/kozhRans38lpXEcE658JmBWvukYhK04Pa4T3332CBvcCP7zholw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591364;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:References;
-	bh=Q6buijIK8qr6g9CEd46UQV6NzpvEbKrEL66DafGURNA=;
-	b=VfeEXvMe5FUVVARquxQUlcQk0s4tKEzT6y9GANJgd3V1yV+N6NECvPuz2bbm4YzIHTXc
-	 qJvYd5o7j9okrFezng5ghP9dsxj7XwlOdZGvX/qBcuCJElxM+4BtkXmX4pAR7395oYK/r
-	 10j0HobaTG4IH/l+x7znWhaV3U/QkgQKrgXg1YMU4pp67A1SJYi9uKQSFyVOGN2YIUhD8
-	 n8XdGOGzSWAoWzHu5F6KTWgqWQYQOYrE9XtXvGcMdPjojiM9q6unfM4LdzcvAQmyykcXO
-	 3dbwEZyyYCBtxbLEazXYSRFtFivtMIGlu1hiT9qxHTTd00RKaa+BHVKoluGEtITPY4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591474;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CLIENT-IP:X-CLIENT-HOSTNAME:X-VADE-SPAMSTATE:X-VADE-SPAMCAUSE:
+	 X-DCC--Metrics:X-purgate-type:X-purgate-Ad:X-purgate:X-purgate:
+	 X-purgate-size:X-purgate-ID;
+	bh=L4E3me4WBUwEMWAxRsVnjzu3/rQg+qq4KtJvThGfdhY=;
+	b=pc4Epm6g1dLeIriKR+dfc9KbVdnZr3Hy4qARiZlZkhiVgkcfxY8Dhd9vro/0tMQReRP4
+	 9YVdEw2ghJG4HYg9z+54YNAhLqs6GrXkwbq6QcsuJ7yMfmjiCqMJwr+XOASGhxIyVKJsH
+	 QUw6Bpz+9kxz8lnzNc8jshV9+4PtK74/Ej4xEt4i/Z7F46UNKeddoOayuVzr3MccZ4IxJ
+	 Zhhc14rD/i69gf24DT+acbViAvqZo6fmY8fmG38Wk3kIlHaTRLi3xS9qIc2LYwE5nRoqu
+	 CD8pYSMJk1OD+3Li7uIRcagFHXp1QMPnmrvlmDGNfb1K98U5OZRyy+jKgeZ6ySDKH5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.co.uk;
-	spf=pass smtp.mailfrom=yahoo.co.uk;
-	dkim=pass header.d=yahoo.co.uk header.i=@yahoo.co.uk header.a=rsa-sha256 header.s=s2048 header.b=ZlWxJT4Z;
-	arc=none smtp.remote-ip=87.248.110.84
-Received: from sonic302-21.consmr.mail.ir2.yahoo.com (sonic302-21.consmr.mail.ir2.yahoo.com [87.248.110.84])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=vanilla.pl;
+	spf=pass smtp.mailfrom=vanilla.pl;
+	dkim=pass header.d=vanilla.pl header.i=@vanilla.pl header.a=rsa-sha256 header.s=dkim header.b=kdEJRfcS;
+	arc=none smtp.remote-ip=46.242.233.76
+Received: from cloudserver3328023-3328054.online.pro (cloudserver3328023-3328054.online.pro [46.242.233.76])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5852606A335
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:42:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5852606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 713E5606A31F;
+	Wed, 30 Dec 2026 00:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 713E5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=vanilla.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vanilla.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yahoo.co.uk header.i=@yahoo.co.uk header.a=rsa-sha256 header.s=s2048 header.b=ZlWxJT4Z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.co.uk; s=s2048;
- t=1798591361; bh=Q6buijIK8qr6g9CEd46UQV6NzpvEbKrEL66DafGURNA=;
- h=From:To:Cc:Subject:Date:References:From:Subject:Reply-To:Content-Type; b=Zl
- WxJT4Z/qMCs7gvLgtSp40EiupcDPD5BYC1HnbZm7x4AKKykdQRizEF74/27r32nzOUB0U4jycnW9W
- qWja0o4kzVjNpqufzba+6ju4biLyWq3A54Se5I22Ac6sPc9MYYdbEB/RQSYAmJ+01t/nxM7OimrC6
- 0HH9biK6uQ51V2X6GHXwOjWJEpSJFmrDeK+ptqY2XKsmRra6kLv1zuuELewv9yfGzDBa792R/C6hF
- OsDD/ezrkj0js3rurg6dOQ1vVajDKHDYwimb1fMZIoWv2SK7E0XewOTZJRnHOhyNPPjxgDEPtZJgM
- /98geUwZBUpHu6d3aUgZvoMqgHZKgHjg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798591361; bh=bPpw6P9/lRW4sRmRbiwYAsD9hqTVs86ksOCNoxMJ6LX=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=fdC+2/2Wphv1y/0hyNo3KEwYj4T
- YvvVYVS3hmylA7hnOOlA9OoREVQxy0IYxZKYyzu5VqMTFJE0zLIYIDFxuhokiWW2ZBE8B2SMyLXW/
- vaXsm/4srlZx36AG1PSTJE4Z4vnQyDJEiugVZZ5NHRU/8a5ylZ3ij6kxpYM9RyexVdPHq7fdPiTa8
- PJwxMFINu+ZgF1pxc8qjDlUreiEaOy5rNul4iRg/t6iRgRb5pwlSdWx75A07WPLn05aP86zekyh6W
- iHSYPr1/G72YYcY2x9vCwfGdxIhTJ8dZ8cGt9//LQpgqcpBQqO7YVLfALK2Bne79ffC0Sm3V0qp9b
- /2DCqKw==
-X-YMail-OSG: a_xkxX4VM1kX9eIqfY63O9_sJpdVs4mhar4DsTGRg0vuhW33FKkTjT9XC9BY8WU
- Y6yrf8Q7HBPXJ94hb7SoHbcdo22tOwPkANc.h4tYpYeQImM7q5qiqwlEvXWk_7t3LJf5SqFwCLlJ
- bNk5XXAx.woxA6fUxIWIBUQVnG5tIfGp7w2zvbcL5pbLQ7RGhyueQctf2.VeFOmtzN9BmRGjTCbA
- 0FHWM0ny2rzjzq8igrKwazm0s9dZiV0EV9Aho7FPfy0uLbRGrih3qdHSN_E2RyKp1pC7N1aeBtNN
- i8bFOE.JP1WPs2Jf38L7MsxgypOrE6oz61VSiiLdS8m_I9NYcyxUxc90_vq5HRH7sOltf1dpa2QX
- qQjaYvwM2FYD1YA9Ey_DZ6So19GSx0oYlQZ2.lNQvDEr2MTXx0RUf6.2Nv3x3n0850wTeBXjMyOd
- PK03WjzcrE6RBAFT4zZdFCzvbd24xSDyH6iLBmJCvGOEyB6Vogk0h6Mes6_dBvue9RBq5M9p9_f9
- SfE6xD78G6PHuH3Wf9GI9uCpGV4jISyeah7.tcDUFEdvdQiSbVoNDmmuMUY8AEkf0U1gH5nsyyHu
- Ynvpl7kgj2kxkGNasq8LkegfyV7uTYPepvxNZ0S28B.RP2i27SjTh0niA4oTfe8DxYYzfR4TgL0n
- 6993lpGwFGSk0alMDxQQpDyj3ZGJ1pwHNaPfTUn.dS7uAt4VU.ZSbCWUWsnDPZEwwd.dqKcEgeic
- xclkwKoDC7uBJLpXshvJmTBfH7XJx_DPD.9uFon_DpXJldXrgMWOblvL81s8OCnzzsJHYXwqJ89f
- FC6wj6MRUjOZZk7LE5Yt79.NfOs5fxElY_zLatVGjoLF5kYZfP9FqNHpDm1RnhlGzZ9aXCUs1p3j
- hATlqPKw.OLH0pGuqNxIpBEAeWf0FqQFdxfu66M.2peiY6h9xX132S_HJ2S8_NdKNsJ48t3TZFNl
- KbUQw.oDOCIwbeT_fm9w7G9M.af9MDwXm978qRWF1OhEPcD5tKtcjzvqEO_rXeZhxHt8ew06W68V
- mTrXj5cc6skjuz4k5P0wcXANZFyvwr5k5hT3a5FO6Zti8XI40RDktyaq63qOef1vIob__QaT5rI4
- _EwTEt1E33.afOn1xv8cPk54_ylAkDi.n6feFveRNpDIPc9s2AxQLTRmxG8CHX2EazplwzrHG6Y0
- oBIEnLOW099_UqWGfzvXQi7BNn96TtlafTIVh2RFyZMz5UAj4LoJkcxLXpCRTWZ4xL6fQgTfQr6o
- HURqUdMIAWPSP056YmZCua1GzTsbm1xq9wsUUIXszArxh1tWq2krRNG3YyeaaCUcKFQN8ntRr66H
- MlFNUfIi9gl4DszaFDRPIpnH4IZ_laxM0_2piA0usHelrivX0umEdb0lnZj2g8xnXizqQJ2RTHCf
- m7QDQL3iJQH59p4hWDokGIOzRUTDBuHG1vD0kUW5QJZfS8cpvu806QQmCo0sz_Z_GirLM4_O.N85
- __zxt25wdms9x6glu3n89utNKU4y6SDtRpFeCmN4TJj.w39qwTcXaH4iLDCDA50r5sxjeY06N6uA
- rJcwLy3uMMsR9B3HrEiPitVLgbv8PtF8TkRMQfX4skayIM_NqVpywcoE6ocybdY5pJg2pzbqyDFR
- 2ViUChwc4lEazYYz2rIL_PdtyLfSghuWpHY2X02SXNZoLBlnw2GVcBsvBmTn.TY.WKD1XUF11KQv
- XOaJJBtbA7jIkLRnRM9v9Z92lfbG..1q3_uvVgQw950gRT5MARC0XZclWsP80bfyIgyJf0WbECPy
- aDX7cQdSY9JXIG.E4AiJ7f1HJyVPAjATrhxoc3.hVGk_T1eRV7C_pNNBV1KEPJVGUMI5sZVDoEof
- 8uBWzxCgMzjjAOyPXf1usQKGaiotxAMbjJm8lM2imtvFtsSrnDFVn4dY0MsYTuntJHQ8yRRNjssP
- lJsDej5hvqRVyok6LujfGqtknKQ8qmKhgMtSQcWTQTWFjK7IP0MbjvnFFgsZkWNZuZLxnB6z39a7
- IlRl61YUpaIkYlSnQ9Z_eWa3fovhSLSPV0fmKL88WSh8DedN5Rr.pkz5OJu_olvR3IGIfKydGdtj
- C9QiGg_p3uoHYxj6SX2U4wiGjOZl8yvuwYAcEsFnleEPIeEqRVKOtfmPT6G73lyOg9XeyEp8hKdr
- weVp6KkH2y8ABlZbxRPqaOONS2FsM5fb1FjbmHryNqHFVORnfTO0to.Afiirge22lFQBVDCYTlmr
- 03ozNv7W5F7LfeMZ4gArbAnhzO9zpKD_L2L5qceTh5SnwBqot8kKvwD39W2Ywdtf_6L_oupBxNTm
- igr.wlkpkKrAd7YyqbchfDUS3RiAbOg--
-X-Sonic-MF: <robbie_cox@yahoo.co.uk>
-X-Sonic-ID: 50b14713-38ed-4e53-84da-ede5d83d6c81
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic302.consmr.mail.ir2.yahoo.com with HTTP; Wed, 30 Dec 2026 00:42:41 +0000
-Received: by hermes--production-ir2-7c4859dc89-7fxqz (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID ab57241bf4a095f027f9ef947d3bc0dd;
-          Wed, 30 Dec 2026 00:42:38 +0000 (UTC)
-From: Rob Cox <robbie_cox@yahoo.co.uk>
-To: Heiner Kallweit <hkallweit1@gmail.com>,
-	nic_swsd@realtek.com,
+	dkim=pass (2048-bit key) header.d=vanilla.pl header.i=@vanilla.pl header.a=rsa-sha256 header.s=dkim header.b=kdEJRfcS
+Received: from op-sv042.home.net.pl (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by outbound.mx (Postfix) with ESMTPS id 879D9260A52;
+	Wed, 30 Dec 2026 01:44:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=vanilla.pl; s=dkim;
+	t=1798591471; bh=rtvv7VaIapU19D9zu/zsiqIKNsoE+ls+lNu0vfe9f+g=;
+	h=From:To:Cc:Subject:Date;
+	b=kdEJRfcSuy34sa12lQDpdmxwZ10pGfxBU9ss6f7+dFqSbLb/UDumbx2RLWRsnVIIi
+	 cUjegBf4GFHQlJv26oNEK1ya2fKaQSVVaoIU0QyjH5bEe+KDPSWpJglHj/hjiWBlM+
+	 ur3Jmo6qENCe9/oUvyTyeHcAAtgojjsWwZAoKg2r4q6VzQ3uxDgNe7P1WCcnLoYwx9
+	 4eeFxYoW0N8E0aFOkktZOfiBznUyLG56pwcgbEq5e3f5Wwv4IpCjUuwYSRXHeLEb8a
+	 5689A2AgrieW3AbF7h8/EB68ehGLOnQ6Q/hHnX2vragzf3WT9SrR2e8sBAwMHkCLOi
+	 FRrQFCvqKHg6A==
+Received: from pandora.vanilla.pl (77-236-26-111.static.play.pl [77.236.26.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by cloudserver3328023-3328054.online.pro (Postfix) with ESMTPSA id 834DF260A43;
+	Wed, 30 Dec 2026 01:44:30 +0100 (CET)
+From: Marek Figielski <marek@vanilla.pl>
+To: =?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>
+Cc: netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Javen Xu <javen_xu@realsil.com.cn>,
-	netdev@vger.kernel.org,
-	Rob Cox <robbie_cox@yahoo.co.uk>,
-	stable@vger.kernel.org
-Subject: [PATCH net] r8169: advertise 1000/Half again to fix RTL8168b/8111b
-Date: Wed, 30 Dec 2026 00:42:33 +0000
-Message-ID: <20261230004233.90095-1-robbie_cox@yahoo.co.uk>
-X-Mailer: git-send-email 2.50.1
+	Paolo Abeni <pabeni@redhat.com>,
+	Reinhard Speyerer <rspmn@arcor.de>
+Subject: [PATCH net v2] net: usb: qmi_wwan: add ASKEY WWHC050 with Qualcomm ID
+Date: Wed, 30 Dec 2026 01:43:48 +0100
+Message-ID: <20261230004348.3267550-1-marek@vanilla.pl>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,53 +80,88 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-References: <20261230004233.90095-1-robbie_cox.ref@yahoo.co.uk>
+X-CLIENT-IP: 77.236.26.111
+X-CLIENT-HOSTNAME: 77-236-26-111.static.play.pl
+X-VADE-SPAMSTATE: clean
+X-VADE-SPAMCAUSE: dmFkZTEdh6Vh4ZKJhWxdgeu4fqbtZLNm7ch7DW/XiSTlt/cQBol2gy0teWPpuoKkolJAHHTO9czgvGSjCig3a/pftSMJQh2B/GdqSBr9XDP/BUC5K2a9u+oEU5V5bL3Hm+PPkDkLmMq+gOnJUcLQ5AhvJp1AT5RxnI5N0q2r8qtqQyLBe2BnR/wCA4K+pYFYDkNnzzy4hfaOmO4ar/QG2wlFIOvpxudM8BI6FasJAgteI4NTjfN/vbco7K5W/G1sNOGsR7wqkRZI4SgskDVuCJ4+OTVU/jCJ3+JShNxXj2UUt8IL+lA+6YDCPb3Ks40zGzL0FaQahiOZJNqUbE5of2Phj1KojOeYcCF9gTMybsVlTjoPwVU6hKFmCky3Q5NR8qaljf3toxW9V8ge8jaUuYI9tyCgs0t9O+yc/Okea3zwRjVKBu3SXscV4PLGyMLQNzl/7wPQBeGIwusZ9a7twJyaqQJwinH8S0Fp+SgvPArHTdrVd06xIR0h0QBEcJUfLbpLEJ2X0Mw7QGyGLtwhIz6EakP0IofFUbLiacdeVVpPlH56YDAwpghCAahpeTXXd/dzIgesyFp4f/Svhbfu+ZGAjKBTmj0PTwXWVKCqI5o1lNPKHJfhmfXTzxvOTyBguBio9V5RJcj2tXeBbmptnRB2xPJNa/qXOsWDvT0c/QP9sgk5XQ
+X-DCC--Metrics: op-sv042.home.net.pl 1024; Body=9 Fuz1=9 Fuz2=9
+X-purgate-type: clean
+X-purgate-Ad: Categorized by eleven eXpurgate (R) https://www.eleven.de
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-purgate-size: 3402
+X-purgate-ID: 152494::1798591471-25FFA235-9AEA778A/0/0
 
-Since the conversion to phylink, RTL8168b/8111b (XID 380) links up but
-receives nothing. The MAC counts incoming frames as alignment errors
-(2395 of them within a few minutes, and no good packets) and PHYstatus
-shows a link without a speed. Taking the interface down and up doesn't
-help. 7.3.11 works on the same hardware and cable.
+Add the ASKEY WWHC050 (Qualcomm MDM9635) LTE module as built into the
+ASUS 4G-AC53U router. This variant enumerates with the generic Qualcomm
+0x9026 product ID instead of the ASKEY 1690:7588 ID that is already
+supported, using this composition:
 
-The driver now only lists MAC_1000FD for these chips, so phylink removes
-1000/Half from the advertisement and MII_CTRL1000 changes from 0x0300 to
-0x0200. The integrated RTL8211B PHY doesn't work like that. The same
-problem was seen in 2019 and fixed by commit 66058b1ca565 ("Revert
-("r8169: remove 1000/Half from supported modes")").
+DIAG + ADB + MODEM + MODEM + RMNET
 
-Use MAC_1000 for the chips before RTL8125, so they advertise what they
-did before the conversion.
+The existing QMI_FIXED_INTF(0x05c6, 0x9026, 3) entry belongs to another
+composition using this product ID. It does not match this module, where
+interface 3 is a CDC data interface.
 
-Tested on RTL8168b/8111b with 7.4. Not tested on other chips.
+T:  Bus=01 Lev=01 Prnt=01 Port=00 Cnt=01 Dev#=  2 Spd=480  MxCh= 0
+D:  Ver= 2.10 Cls=00(>ifc ) Sub=00 Prot=00 MxPS=64 #Cfgs=  1
+P:  Vendor=05c6 ProdID=9026 Rev=ff.ff
+S:  Manufacturer=Android
+S:  Product=Android
+S:  SerialNumber=xxxxxxxxxxxx
+C:* #Ifs= 7 Cfg#= 1 Atr=80 MxPwr=500mA
+A:  FirstIf#= 2 IfCount= 2 Cls=02(comm.) Sub=02 Prot=01
+A:  FirstIf#= 4 IfCount= 2 Cls=02(comm.) Sub=02 Prot=01
+I:* If#= 0 Alt= 0 #EPs= 2 Cls=ff(vend.) Sub=ff Prot=ff Driver=(none)
+E:  Ad=81(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+E:  Ad=01(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+I:* If#= 1 Alt= 0 #EPs= 2 Cls=ff(vend.) Sub=42 Prot=01 Driver=(none)
+E:  Ad=02(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+E:  Ad=82(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+I:* If#= 2 Alt= 0 #EPs= 1 Cls=02(comm.) Sub=02 Prot=01 Driver=cdc_acm
+E:  Ad=84(I) Atr=03(Int.) MxPS=  10 Ivl=32ms
+I:* If#= 3 Alt= 0 #EPs= 2 Cls=0a(data ) Sub=00 Prot=00 Driver=cdc_acm
+E:  Ad=83(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+E:  Ad=03(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+I:* If#= 4 Alt= 0 #EPs= 1 Cls=02(comm.) Sub=02 Prot=01 Driver=cdc_acm
+E:  Ad=86(I) Atr=03(Int.) MxPS=  10 Ivl=32ms
+I:* If#= 5 Alt= 0 #EPs= 2 Cls=0a(data ) Sub=00 Prot=00 Driver=cdc_acm
+E:  Ad=85(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+E:  Ad=04(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+I:* If#= 6 Alt= 0 #EPs= 3 Cls=ff(vend.) Sub=ff Prot=ff Driver=qmi_wwan
+E:  Ad=88(I) Atr=03(Int.) MxPS=   8 Ivl=32ms
+E:  Ad=87(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+E:  Ad=05(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
 
-An AI assistant (Claude) compared the two kernels' source and register
-dumps, found the cause and wrote the change and this text. I ran the
-tests on my own hardware.
-
-Fixes: 8a3c76523e44 ("r8169: add support for phylink")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rob Cox <robbie_cox@yahoo.co.uk>
+Signed-off-by: Marek Figielski <marek@vanilla.pl>
 ---
- drivers/net/ethernet/realtek/r8169_main.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+v2:
+- Use QMI_FIXED_INTF() instead of QMI_QUIRK_SET_DTR() and drop the
+  paragraph about DTR (Jakub). The module reports bcdUSB 2.10, so
+  qmi_wwan_bind() sets DTR without the quirk. The failure described in
+  v1 was seen on 6.12, which has the same bcdUSB check, with the
+  interface bound through a dynamic ID, so DTR was requested there too.
+  The quirk cannot have fixed it. The modem was also reset between the
+  failing and the working run; the cause is not known.
+- Tested on the 4G-AC53U with OpenWrt (6.18.68): interface 6 binds
+  through this entry, LTE data works across three boots.
+- v1: https://lore.kernel.org/netdev/20261218234326.2473304-1-marek@vanilla.pl/
 
-diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-index d68c4c933..94cc225b7 100644
---- a/drivers/net/ethernet/realtek/r8169_main.c
-+++ b/drivers/net/ethernet/realtek/r8169_main.c
-@@ -6649,8 +6649,11 @@ static int rtl_init_phylink(struct rtl8169_private *tp)
- 			tp->phylink_config.mac_capabilities |= MAC_1000FD |
- 							       MAC_2500FD;
- 		else
-+			/* The PHY in RTL8168b/8111b (RTL8211B) links at 1000/Full
-+			 * but passes no data unless 1000/Half is advertised too.
-+			 */
- 			if (tp->supports_gmii)
--				tp->phylink_config.mac_capabilities |= MAC_1000FD;
-+				tp->phylink_config.mac_capabilities |= MAC_1000;
- 
- 		if (tp->mac_version < RTL_GIGA_MAC_VER_61)
- 			phy_mode = tp->supports_gmii ? PHY_INTERFACE_MODE_GMII :
+ drivers/net/usb/qmi_wwan.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
+index 3ca9088..50e6698 100644
+--- a/drivers/net/usb/qmi_wwan.c
++++ b/drivers/net/usb/qmi_wwan.c
+@@ -1130,6 +1130,7 @@ static const struct usb_device_id products[] = {
+ 	{QMI_FIXED_INTF(0x05c6, 0x9022, 2)},
+ 	{QMI_QUIRK_SET_DTR(0x05c6, 0x9025, 4)},	/* Alcatel-sbell ASB TL131 TDD LTE (China Mobile) */
+ 	{QMI_FIXED_INTF(0x05c6, 0x9026, 3)},
++	{QMI_FIXED_INTF(0x05c6, 0x9026, 6)},	/* ASKEY WWHC050 (Qualcomm ID) */
+ 	{QMI_FIXED_INTF(0x05c6, 0x902e, 5)},
+ 	{QMI_FIXED_INTF(0x05c6, 0x9031, 5)},
+ 	{QMI_FIXED_INTF(0x05c6, 0x9032, 4)},
 -- 
-2.50.1 (Apple Git-155)
+2.53.0
 
