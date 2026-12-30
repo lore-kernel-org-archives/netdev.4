@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798664605;
-	b=L8wkRUEUx9ooWZrbFiZ5VPzhOUNhV1krFDIiApnZhk2l16UeD9q81hwAMq7oq1T/IM1M
-	 kiLS7ugpULRQls2a2eCI2IcS9sT/5I1BLPplhak0OtcUtGAfpvYrzeLuVSO7u7UmMd/eL
-	 rzns5V6ev3I8Rnv4tASxdskYzjBbnmzbdUS5TS8KbAVnF0frG0KzrjMSMju++YkVRC709
-	 8P/MiEL4tlOuXw2hKn2vWBR5pdOx9C4kbqgVGomGkEIefGWAPJJrBcDM67CmsEuDuJ/vt
-	 vuXnslnfe7EumsjtnhadCz455tAYAyKC3UM98jbDEKFEpLlRkGYwBbHXBJQsPjZ4aBw==
+	t=1798664744;
+	b=BQnVDOyW5QzMchKCEeYwUn7+79yzv4Iwlys9ZBN5WSsaTJvRDOFX1IFiywORxwo7sWwI
+	 XE9OH4Nahyqjukxlq5n8rg8MnrCwJJmcQeOjY6tWNByatHECefVmcfIyR/Ow3m1/k4usk
+	 hrmZmhmpWa4PuShR5e78BEbAbivOWQ6M24X8Sb+HQiutF4GE0BRtPzdFu5lbct9JSPqHK
+	 YaFSkBVXhh3SrjVS1LhuGX61ViVoV6qOuUvll0wV8MrdnFaIeIqRaZ8YZDKMFiIp6//3O
+	 FFw1RHqOffDpflspZJQ+aWfJmLdkWGW0oOmBdzQ40EldXcUYXcgTiqUXkmq0tpnZqKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798664605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798664744;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=t6bmm1dRQZRh/UsIq5Hy6Em3OfZ7maL7x523DD2kYQo=;
-	b=PwbbiMmRylVLy4O+J4/YJRoRGmuhObcjTJJYfbtQPU/4KwPP14wfG0Dt7HJNW45bTzbp
-	 o4DIxDkgYv7ReRKXyP3hgtzkxS2Tp+F9skgu+2fpaxwab4mgdraIb6tQf+O1SbHgBIsli
-	 TOFqa34rT3yjgevt8Hvyd/Zf20VKl1kAPZGM11iYCjMwqWdaRjm+FRZKkpHgdBqMrigEI
-	 UgUFl66bCX0LEdcY509ltCWEM3FhcmJ0UghXnYb2j8fILcmxrjV8n2/GlXyaR8l32c7HJ
-	 c4lz1Bb/ddcRuHA7eSQ2Czdxa3HvuH9oY9qY8zexVRUEc1YynwiQG7f2/iwnOz+GAqw==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fRszjBqer36532DoFHlz8aaP/RhsybZP5V2rArNUmtI=;
+	b=0EwkFQ8saRvpTU4TnoMvYcHnZtu//dXDbVDrxyXot4rZnr/sJVuC9QlRtsB5HFazzluM
+	 7qncr+MXwm+xj5AQ+/aO7WgpTN7LIlLaLX2/3ap4Vb9j0wdmP1gkeXujM+jr+6/BSzf9L
+	 /8s0pnC+BM3FsSOgexxCVwwZGaVobeyQuC7TB9X/Wp3UqHFW2NVNLjz6/y6lAskpA8vVE
+	 uauxEJ8sOmg1DHnwBfnIfWPmBqPX29EUc3y6CJAi0f1OVU/ta23WzDTEFIxppTud09kHY
+	 xhtiMQuecc5I0c8KM1pg+NU22XQ0rWTSWAlZQEPwy5y6tcA4ntran8FiENk6bWtCYjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6EsxLom;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZz31Eun;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58DA5606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 21:03:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52920606A31F;
+	Wed, 30 Dec 2026 21:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6EsxLom
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51BF1F000DB;
-	Wed, 30 Dec 2026 21:03:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZz31Eun
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821941F000DA;
+	Wed, 30 Dec 2026 21:05:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798664605;
-	bh=t6bmm1dRQZRh/UsIq5Hy6Em3OfZ7maL7x523DD2kYQo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J6EsxLomJvCcGrZxUouWC1dZb3wcwi85n6A8oat1gETSXEYfEt1hSvdyl/5ogFj7e
-	 a9uHpdlMj3rjSHjhnY4kNGOCBojYOILFSVvyrF0esmyKH5Q2IE86FLNlPRvE9POth7
-	 vLpqWzz2QSTNnGoJpc1jKGZslX/arfyiBAhbdrLyHWhlbjxiwH2DbYb8SoGMyom3dF
-	 NoYRpmh/OSG54bC/tYO+8dESuwV/3wRKMM/F3/7I2FirMUgjzkDdBy2ro88n144JNH
-	 1aXL/T5BJFrRvbTyEmWAO4TxtgnqMFJrEYeO6p1VAWva6cJDgBsqI3wGWaoca31nCt
-	 EHEfNZ4c4kaeg==
-Date: Wed, 30 Dec 2026 13:03:23 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Simon Horman <horms@kernel.org>, Josef Bacik <josef@bacik.io>,
-	linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH net] net: kunit: align build_skb() sizes in
- gso_test_func()
-Message-ID: <20261230210323.GC2538@quark>
-References: <20261224030047.407161-1-ebiggers@kernel.org>
- <20261230125648.50cbca03@kernel.org>
+	s=k20260515; t=1798664743;
+	bh=fRszjBqer36532DoFHlz8aaP/RhsybZP5V2rArNUmtI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=CZz31EunXaPI+Q0VQpjk9NmCDC9cv68uvmH0WdeWEmtpGbpl6r5Mvhb9aO0OfAw8s
+	 V2jQCMPyHuZRN/8ON2DunyMbmhLsBePs+/xhyelPiTZgZsVYMwTBVb79KtX4NiNcps
+	 Mik+sLe/qM0eD3lnLUedEyTPrlu0D5WSujCyv/SA+wYeJsiQ2t/NwxdcAWpmnfXNwr
+	 Fhyy62YTKGcZAtfKWNnzW68YulbMxAjap+4m4ngeFRu/lnBRP8PYBCclM7b+ghn3jN
+	 XCvB9+3msQKaR9rwDi3rk9Q9/qxurmkb6Xs4nds4yEwFan7G3L421UzllRBi0zsJd/
+	 TaHpk16XH3iBQ==
+Date: Wed, 30 Dec 2026 13:05:42 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Kanishk Rathoria <kanishk25249@iiitd.ac.in>
+Cc: Paolo Abeni <pabeni@redhat.com>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jesper Dangaard
+ Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Mina Almasry <almasrymina@google.com>, Alexander Potapenko
+ <glider@google.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kasan-dev@googlegroups.com,
+ syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com
+Subject: Re: [PATCH net] page_pool: fix wrong KMSAN warning for new pages
+Message-ID: <20261230130542.7c134184@kernel.org>
+In-Reply-To: <20261228083532.666909-1-kanishk25249@iiitd.ac.in>
+References: <20261228083532.666909-1-kanishk25249@iiitd.ac.in>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,23 +64,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230125648.50cbca03@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 30, 2026 at 12:56:48PM -0800, Jakub Kicinski wrote:
-> On Wed, 23 Dec 2026 19:00:47 -0800 Eric Biggers wrote:
-> > gso_test_func() passes misaligned frag_size values to build_skb(), which
-> > places the skb_shared_info at a misaligned address.  This causes a crash
-> > in frag_list_non_uniform_sg on ppc64le due to a misaligned access fault
-> > when executing atomic_inc(&skb_shinfo(skb)->dataref).
+On Mon, 28 Dec 2026 14:05:32 +0530 Kanishk Rathoria wrote:
+> page_pool maps new pages while they are still blank. For
+> DMA_BIDIRECTIONAL mappings, KMSAN checks them and warns, although
+> their contents are not being sent to the device.
 > 
-> No longer applies, please rebase on latest net/main & resend
+> Mark the pages initialized before mapping them. KMSAN already does
+> this after its check, so only the warning goes away.
 
-Looks like someone else fixed it first:
-
-commit dcf01c1acc95f3f9bdb8b6f951cc35aaa28b94db
-Author: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Date:   Tue Dec 22 03:04:40 2026 +0000
-
-    net: net_test: fix skb_shared_info alignment in gso_test_func()
+I'm not sure, if KMSAN model says this is not correct it's not correct.
+This patch is not convincing, and the Fixes tag is nonsensical.
+Please note that sending LLM generated fixes to code you don't
+understand based on syzbot reports is _not_ helpful.
+-- 
+pw-bot: reject
