@@ -1,82 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.249.96.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798603938;
-	b=qjN1+E43qIHdyJoKzyXrxUBNi12dj+Qp7k+QQQyH/wqmL4FK3zPoMsbUvDMIhSFXRQ5v
-	 h+62/m7dkjAbI/H62h1gdnECLt07bcHylFy34cr1zp15wWaJ7FCQf17D/DsnRXxQ1bzYc
-	 ofnEx7fWk+GtJ3sBXW+wJBa36GdcskGoDqV+57HETwlk29LKNsfsYtMo7VLJs6oTdr7Jx
-	 DpEu0oGIhIdmuDZMIlKhx5GFS/xPizNWFOTER+x1gbHIxsfe7SxGCR99DtJV4pVbV+Qjx
-	 n5GxCF5724vrivG2P8INci9Xr24cY+uZf42bUtyfdGh+gCr229e8X+/gpFjzELmci3Q==
+	t=1798604271;
+	b=4efwILSduwqGAEU2DfM5gyZJVsa3LvuFNRKhSerFz+hxZtnUb5CLzbrWK0VkO3p5TTEl
+	 ySMleVmR0vbrk48BBiwvJI1DCe9V4Xzn/mnLnYcFq8pIWyYAepen0OmGeITHvmQIZP909
+	 o+QaK9trzBSsxjmDphS2dSL2iFiKbAe9nVVcXBs7seNddcbON2HS9ud8LZe8Tlj3MetiJ
+	 i3zt5WkCzAgNkvBiCwP/8+y/TEqrEGvNVVV5I/704GBlma4F/txnAL/3Y51E+1hfGMTR7
+	 02YzmJXqUEVQVSpiB+2kRrh83MCbKSYZ1664YLic02I77898sO8Cez93neK2IK2M2Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798603938;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=VZ+8IUXf24c+XWPAVlCvcey9sv2Wfvcbg4UOoJ+S55w=;
-	b=W+qJBnia2RhsvxzzSojENgL8diSadGntldcrZtRmdbACPJ3SLppmySfddt2wZgcgm8pb
-	 bR0+Orfu2+PQYlP3rVpERnYNzjQ78IFPXPzbIgz+y+yH3q+rD6JsQo+aLuO6uwjW6qAET
-	 NHD05GO9TpWzaGNeKAxFvU8mceWuPvhm5456jcnC9jNgo1fXnhgqCyEsRaVB+bclRAtF3
-	 RTUYRaxF1OdDc4ZgDAPBBSdi47imSIYmN/hkMxz5cLTS3l2OrESp8/WPkugoR4JG7aLBx
-	 Dl3PNXCQ1n8vmDB+6vcyxinKMbBex5GgF7UvKy3Jr7Fk7eBUdsf1KWSJvWuR0l7BXgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798604271;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Original-SENDERIP:
+	 X-Original-SENDERCOUNTRY:X-Original-MAILFROM:X-Original-RCPTTO:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/p57sj/PBOCQ2VZ5pRglneZgCDhouAq1CUfVP7URSL8=;
+	b=dOC+a5OsNu9+7u2jTKLGSymXdLpYeB19dufvAR/Mk0CJGsql8V68f6VNjQkVIDOY77zU
+	 YiS4vYGxIfELPBx9fD0vIW4rKmcXeCGNqs+2wrkT7tj39ipKP7JprhNWIrNLRYLzL07QP
+	 I/HLyc7bxGA5gwxdZr+vsycbHI5NPe73fQuyhp7lgFGPCENQoBco3jKoicTMIaRBWF59G
+	 8pcJGzzkpZSFzHIXq8CK6ncE2WbuMPAYGKlD92Jp/ZgvQuzSsfNMlrDOBVEB/66GcMXj2
+	 P0q7XD9qJdQinYe5RO4QJGZeCRVBP5/ulMByjO7ODDmdLSXNxKyVl3A7QkYyJLUZPqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=devling.xyz;
-	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=hcLiRceg;
-	arc=none smtp.remote-ip=136.175.108.89
-Received: from mail-108-mta89.mxroute.com (mail-108-mta89.mxroute.com [136.175.108.89])
+	dmarc=pass header.from=uos.ac.kr;
+	spf=pass smtp.mailfrom=uos.ac.kr;
+	dkim=pass header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=NvMK2V6N;
+	arc=none smtp.remote-ip=203.249.96.38
+Received: from sniper.uos.ac.kr (sniper.uos.ac.kr [203.249.96.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA20E606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:12:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA20E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD42606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:17:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD42606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uos.ac.kr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uos.ac.kr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=hcLiRceg
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta89.mxroute.com (ZoneMTA) with ESMTPSA id 1a2c525f616000b42b.00b
- for <netdev@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Wed, 30 Dec 2026 04:12:09 +0000
-X-Zone-Loop: b8d48e2c6790eb0c658a8c68bed1b438150dc04985d1
-Received: by filter007.mxroute.com (Postfix) id 4jzc940w0pzWZYy;
-	Wed, 30 Dec 2026 04:12:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
-	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=VZ+8IUXf24c+XWPAVlCvcey9sv2Wfvcbg4UOoJ+S55w=; b=hcLiRc
-	eg8TzgJJCMDbqIAPNAKh3ZDZK5+fRfQoBxd5RT+V7mkqgZPpVdDh+ONOyNSroXktyIbbrgUVDIGWD
-	/It/3rY9umz9sG4E73P3XzTnMDUOUj2eJRCpo8ujb7/HYzfUrH7kjrmN4lcx9f3RbJ2v8nOTd0mTw
-	wDfwq4Lg9wmPk0uAKFs91IGqREpmXdogFlM0/2vLhMevgItvknDHFN+HrwPUjkijHORboOEwx0vV3
-	7hJ/ihDACDfMEy9qCOrZrJzVga311xsDoJRN4FtqiFkT5d5vfH7W3d7Tjl8BTKZH1OrQZdlrP2kgu
-	FdcxBo9w6zOAycSCVlAI7m+yEfAQ==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <valentin@devling.xyz>)
-	id 1xil2k-000000063Fq-3juz;
-	Wed, 30 Dec 2026 05:12:06 +0100
-From: Valentin D'Emmanuele <valentin@devling.xyz>
-To: netdev@vger.kernel.org
-Cc: linux-sctp@vger.kernel.org,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Austin Schuh <austin.linux@gmail.com>
-Subject: Re: [PATCH net 3/3] sctp: end partial delivery when the association shuts down
-Date: Wed, 30 Dec 2026 05:11:56 +0100
-Message-ID: <20261230041157.324267-1-valentin@devling.xyz>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228221204.3204097-4-valentin@devling.xyz>
-References: <20261228221204.3204097-1-valentin@devling.xyz> <20261228221204.3204097-4-valentin@devling.xyz>
+	dkim=pass (1024-bit key) header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=NvMK2V6N
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=uos.ac.kr;
+	s=spamsniper-2026; t=1798604260;
+	bh=3v0gtLHKuZWKpxR2dZut27sUN/+0efdIwfAwNvtPQQk=; l=5152;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=NvMK2V6NhFA39OdrFnkQDeqS6mJIxLUBeSPuWtKDWtkqLYBR2x/411KH3hWjW0GIt
+	 NFmHcxwCbfalgQXxBZYbz2x6dxyRk1YkNYSTrN/0jmwsb8pOtIK6wGU4b4KoSm7jcn
+	 Ko8wpcx4c4QDhmUknVF4Sl4w8MXLmL/E5y1MImyA=
+Received: from unknown (HELO localhost.taild276f1.ts.net) (love09010224@uos.ac.kr@1.242.174.244)
+	by 203.249.96.38 with ESMTP; 30 Dec 2026 13:17:40 +0900
+X-Original-SENDERIP: 1.242.174.244
+X-Original-SENDERCOUNTRY: KR, South Korea 
+X-Original-MAILFROM: love09010224@uos.ac.kr
+X-Original-RCPTTO: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	zhaoyz24@mails.tsinghua.edu.cn,
+	netdev@vger.kernel.org
+From: Seojin An <love09010224@uos.ac.kr>
+To: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com
+Cc: horms@kernel.org,
+	zhaoyz24@mails.tsinghua.edu.cn,
+	netdev@vger.kernel.org
+Subject: [PATCH net v2] net: 802: fix out-of-bounds write in GARP/MRP PDUs
+Date: Wed, 30 Dec 2026 13:17:33 +0900
+Message-ID: <20261230041733.1521823-1-love09010224@uos.ac.kr>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,30 +77,131 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: valentin@devling.xyz
 
-On Mon, 28 Dec 2026 23:12:04 +0100, I wrote:
-> Free what is left in the queues, as the deletion does, and end the
-> partial delivery.
+garp_pdu_init() and mrp_pdu_init() allocate dev->mtu bytes on top of
+LL_RESERVED_SPACE() and then reserve the headroom, but dev->mtu can be
+almost anything. A VLAN device accepts an MTU of 0, in which case only the
+rounding done by the slab allocator leaves room for the PDU. A VLAN on top
+of a macsec device with an MTU below VLAN_HLEN gets an MTU close to 2^32,
+because vlan_newlink() subtracts VLAN_HLEN without a check. The size then
+wraps around to slightly less than the headroom.
 
-Hi all,
+If the headroom fills the slab object on its own, reserving it and adding
+the PDU header moves skb->tail past skb->end. From then on skb_tailroom()
+is negative. The append helpers compare it with unsigned lengths, so all
+their checks pass and the attributes are written over skb_shared_info and
+past the end of the object:
 
-Austin saw a complete DATA message disappear on another stream.
-Sashiko [1] caught the same thing with ordered I-DATA, this time
-on the very same stream! I was flushing ulpq->lobby too early.
+  BUG: KASAN: slab-out-of-bounds in mrp_pdu_append_vecattr_event
+  Write of size 2 at addr ffff888002aa76c0 by task swapper/0/0
+  Call Trace:
+   <IRQ>
+   mrp_pdu_append_vecattr_event (net/802/mrp.c:398 net/802/mrp.c:435)
+   mrp_attr_event (net/802/mrp.c:508)
+   mrp_join_timer (net/802/mrp.c:588 net/802/mrp.c:605)
+   call_timer_fn (kernel/time/timer.c:1749)
 
-In v2 I call abort_pd() first, when an association that reached
-ESTABLISHED enters CLOSED. That way we walk the I-DATA streams
-once on shutdown or failure and skip temporary associations.
+skb_release_data() then follows the overwritten skb_shared_info and the
+kernel panics. An unprivileged user can trigger this from a user and
+network namespace.
 
-For DATA I move messages from sp->pd_lobby to sk->sk_receive_queue
-before draining ulpq->reasm to keep them in order. I wake the reader
-even if only this association's messages moved.
+Clamp the MTU used for the allocation to ETH_ZLEN..ETH_MAX_MTU. ETH_ZLEN
+bytes are enough for the headers, one VLAN ID attribute and the end marks,
+so skb_tailroom() stays valid, and ETH_MAX_MTU keeps the size from wrapping
+around. Read LL_RESERVED_SPACE() only once. Tunnels raise needed_headroom
+while transmitting, so a second read could reserve more than was allocated.
+Raising the minimum MTU of VLAN devices instead would reject configurations
+that work today.
 
-In my one-to-many I-DATA KUnit test I now get
-SCTP_PARTIAL_DELIVERY_ABORTED, the complete message, then
-SCTP_SHUTDOWN_COMP on both shutdown paths, with and without KASAN.
+The bug was found with AI-assisted code review, which was also used to
+draft the fix and this description. I reviewed both, had the mistakes in
+them corrected, and stepped through the original MVRP case in gdb.
 
-[1] https://sashiko.dev/#/patchset/20261228221204.3204097-1-valentin@devling.xyz?part=3
+GVRP and MVRP both reproduced the panic as an ordinary user on x86_64, with
+an MTU of 0 and with a wrapped MTU. With the fix, neither case panics or
+triggers a KASAN report, and all 150 VLAN IDs are sent. The needed_headroom
+race was only found by reading the code. The kernel selftests do not cover
+this code and were not run. A reproducer is available to the maintainers
+privately.
 
-Valentin
+Fixes: eca9ebac651f ("net: Add GARP applicant-only participant")
+Fixes: febf018d2234 ("net/802: Implement Multiple Registration Protocol (MRP)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Seojin An <love09010224@uos.ac.kr>
+---
+v2:
+ - Also apply an upper bound. The size could still wrap around when the MTU
+   of the device is close to 2^32 (Sashiko).
+ - Drop "with a tiny MTU" from the subject, update the description.
+v1: https://lore.kernel.org/netdev/20261225190436.809863-1-love09010224@uos.ac.kr/
+
+ net/802/garp.c | 11 ++++++++---
+ net/802/mrp.c  | 11 ++++++++---
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/net/802/garp.c b/net/802/garp.c
+index de6b96bd4..9f42a9efb 100644
+--- a/net/802/garp.c
++++ b/net/802/garp.c
+@@ -219,18 +219,23 @@ static void garp_attr_destroy_all(struct garp_applicant *app)
+ 
+ static int garp_pdu_init(struct garp_applicant *app)
+ {
++	int hlen = LL_RESERVED_SPACE(app->dev);
+ 	struct sk_buff *skb;
+ 	struct garp_pdu_hdr *gp;
++	unsigned int mtu;
+ 
+ #define LLC_RESERVE	sizeof(struct llc_pdu_un)
+-	skb = alloc_skb(app->dev->mtu + LL_RESERVED_SPACE(app->dev),
+-			GFP_ATOMIC);
++	/* A tiny MTU must still leave room for one attribute, and a huge
++	 * one must not make the size wrap around.
++	 */
++	mtu = clamp(READ_ONCE(app->dev->mtu), ETH_ZLEN, ETH_MAX_MTU);
++	skb = alloc_skb(mtu + hlen, GFP_ATOMIC);
+ 	if (!skb)
+ 		return -ENOMEM;
+ 
+ 	skb->dev = app->dev;
+ 	skb->protocol = htons(ETH_P_802_2);
+-	skb_reserve(skb, LL_RESERVED_SPACE(app->dev) + LLC_RESERVE);
++	skb_reserve(skb, hlen + LLC_RESERVE);
+ 
+ 	gp = __skb_put(skb, sizeof(*gp));
+ 	put_unaligned(htons(GARP_PROTOCOL_ID), &gp->protocol);
+diff --git a/net/802/mrp.c b/net/802/mrp.c
+index 160a3b145..6f010304e 100644
+--- a/net/802/mrp.c
++++ b/net/802/mrp.c
+@@ -308,17 +308,22 @@ static void mrp_attr_destroy_all(struct mrp_applicant *app)
+ 
+ static int mrp_pdu_init(struct mrp_applicant *app)
+ {
++	int hlen = LL_RESERVED_SPACE(app->dev);
+ 	struct sk_buff *skb;
+ 	struct mrp_pdu_hdr *ph;
++	unsigned int mtu;
+ 
+-	skb = alloc_skb(app->dev->mtu + LL_RESERVED_SPACE(app->dev),
+-			GFP_ATOMIC);
++	/* A tiny MTU must still leave room for one attribute, and a huge
++	 * one must not make the size wrap around.
++	 */
++	mtu = clamp(READ_ONCE(app->dev->mtu), ETH_ZLEN, ETH_MAX_MTU);
++	skb = alloc_skb(mtu + hlen, GFP_ATOMIC);
+ 	if (!skb)
+ 		return -ENOMEM;
+ 
+ 	skb->dev = app->dev;
+ 	skb->protocol = app->app->pkttype.type;
+-	skb_reserve(skb, LL_RESERVED_SPACE(app->dev));
++	skb_reserve(skb, hlen);
+ 	skb_reset_network_header(skb);
+ 	skb_reset_transport_header(skb);
+ 
+
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+-- 
+2.43.0
+
