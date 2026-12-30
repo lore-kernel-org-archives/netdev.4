@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798633377;
-	b=0D+nZZUc7M5QvX75jrtVqyqvfYL8Iq4hAHARcmymaK1tDlfUGPPRJvvZoIkScqYEuAzE
-	 6K+DilHqm/7Tlj7euLqlc88Mlx+DN/e+URfnooMeCALrFiB4Jhei8GhoW6DGQbUTmwLbT
-	 WSpKL8R3ZSbA+8EQrCGiWw7ofaYjCbw/ZhnhwaGiw62k5TvADDzqQNrun7OrkF76fyUPQ
-	 qG5+aSonXXWTp51BDUeul0mX3Up/yJvD4lQfIyJKXxOCHYKSwehBx52KDjzsOlugP/Rh/
-	 giEEd5S5V5fulsQVt+lHh1bXf6yl5FWEjH/HHaF59oSwdpSTesBwhzuXLU/3MpLwodA==
+	t=1798633558;
+	b=Ig36HcE6uQ+cn1krk8GugDELrtk+edbkZd8KzRuFu4OoAabH+iqP+O8jApkcGJKmFB2t
+	 Ews9JHbYRwdQkncWT4qOhfIt/RDA66pwypZwg7BYQnhfsXuQsMQfdfLIXOF/j1ro4df06
+	 bwlUa9jK8b6CoU+KN67x6TYiMYYSVeNXC4xcbL9XtCOQLH2Hs+qjCsAl/H1YMcmdDGE1V
+	 u4Ws4ajgV2TSY02UxrNtkFqgqZf6zgdRsoIE41VHhfZq6JDkK6EWPhhLIGk/eNou1sabj
+	 Uk8q94I4cwPCcRXHZITKpU7VB9lW+Nkszkz6yYqtfVXEzTYw4zUgKjHHw1a5Pfm9Sag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798633377;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=P8x7/WTe0nXGsdfPXSneCCvelZd4WIP6wn4PVx7o1Wg=;
-	b=zI+gTIXAlKgUze+6/eI8NqnPX+xJsFqCH5T0OcNdim5UsOGpds6NX24G4Aw8D6qcKonN
-	 3V3A4szwWX6Sr0c2Bab7/klsqyklMIHsrwHO616Tvz+nzQnuiL73PZ5DvQh4bpz55jow8
-	 kOvubl9fSZ2Al5MCOI8bHYpxRvrcm/51djJb76/T3wSJf/EXeioLPIoR8lb+r2+aVWA+p
-	 amzqkpmnOa6wQ15jcyDTS+kTvHObkKI3HpD0by0FkagoD77VJXansUnEBcjYY96maL9TB
-	 YFZ795noNz6wIXu0u6x5ZJ3HO0cvef2zg1fsM4i2UGuXQ9kYpqrhYuXCa1/UPkPAYJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798633558;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xNbK5bXzHWpj5oqA7VkCF5JF/thWWEEEnjKwWLXR7cM=;
+	b=Ld9cCFZLc1vdAe6GK5c2M45MI9deNIM+F3s0m3OayIpb4AM0ftCR9JRavSErRYFuH6xy
+	 jXFbQvhnFrDsgp4RdDqoBp2S6Bfn5T5CU1r+jgTSQbbSRgbeIed0DEyXjCm12uxLo8Zig
+	 +MWrmNrb2Zu3t6D6vcEfUkO6Ue3l337liSptQYjyJ01obj9yQ6C8KloXiiLDaRIpK0Oy8
+	 3He9sva47//oVgR+a7ads4zFh7NRkmGHpjfg/JrN71kdqo0O6tTuEzHV+AYVuRVgZldGj
+	 SDA6Orc4tTO/rBWzFNhzV1VhjSRvW80XLO+WNPDUDlAwix2D5eFrbz5jChQJ4RiGDrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OGArY/CQ";
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwQ1kUaQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB456606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:22:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB456606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54408606A31F;
+	Wed, 30 Dec 2026 12:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OGArY/CQ
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3282db206d3so12194200eec.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:22:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798633376; x=1799238176; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P8x7/WTe0nXGsdfPXSneCCvelZd4WIP6wn4PVx7o1Wg=;
-        b=OGArY/CQnYQyJtGVfRJzAvF6bKXr/rIlyWwz+u9EbbwnvgqYGBZLmXxaBhJG5haVnD
-         Pi0wRedIh0rnue8gMZixWWE1Ls/iaupqxs+1Rg25nl5BNCudnDtSENwwuYt6QFenN+W7
-         KQ694gKQeTTcCAnyPTGs7wZnLoVFR47hLldHJI84H3i9lfeuldVIcdYEijjT5wRTth30
-         TkmNr11dxp84pOd+k9S+YNFMnNpSokGwBgem1eroLeDNrSDsL3HoM/GMfCvqNtCA2vwU
-         pTvB5z19VVag0lSQ/dRcIPvsBe0Yr9x1Hgd5qQ8z0qaLo7kc9naCjZ4fSznfOHn85gi9
-         ZcFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798633376; x=1799238176;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P8x7/WTe0nXGsdfPXSneCCvelZd4WIP6wn4PVx7o1Wg=;
-        b=LroffrA9q9wo68DqmQea7SeCsnovyth5Vl6xdF58h7A0MGjMf7NoW/INfYtIAAj5Vl
-         9vJ1cpfa4nZlfUIpyjk+LwvCM6k+3hMSnPv1GGwFLrDenU8hah4qGHznUXrEoXOvUCb6
-         KVDM6O32jtG5I3+FWB3Pd35r6yyVTkPMKbQqueVpwYJBkVPX0uoyCy54k0KC2uEObQq5
-         q9l3BceFFhcfz6ezgzgc4HXpjUU710JNCveBXMCKpzzVdc4v86xTOTn5zomJFR4bzWU2
-         h111NPhAn3LmX78xd5/j8OkKgVKZ+i+TfWS8YWHkdX6SQBOZVUQf85gbz3s5dmsSpa33
-         aCfQ==
-X-Forwarded-Encrypted: i=1; AL+hErFsCC5uw+eMRJxRuLgH8TMlf0IWkO2/drh30BHUYGsbYeQ9i0uj9p3qaejbEjTHGJDrPaWWkLM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGLlBsrQy7HIKy2Eeqz597WnQUweHbNLr07hvtuuDKJTAsrVxm
-	CZeFV2u0Ti4aZep+bK78I92U4RpfizaUctAU0Sring64Har033NmtwbM
-X-Gm-Gg: AZFdTZet6WIj+go5E12X8ehFaRc2bH7Kovr/2DH7h7ziVd9PS5tA6ovwukYqAfQg8o8
-	lAs9bm6rPaqUQ3QI5CaodX3QOVX64YdZdH/m+mEVOGoChV8A57g1ALMelrVJj55xNMWIHAK0puC
-	l0fpdH5gLZtGqbhOmSNwBtMbxwLcNOeJ527hPs1ciJgbgFF1mdKowVNGJ5XjdTo9nFM7ZzWLeq2
-	K7GV+LgSh1mZQ9o3n1qDBOlGocrgkac5rDwSRUUFn6zBZ5osjQUflKDGh3Dblsn9uVAkYQjzVD9
-	gQrkl3jdnhdsnTTZ2dPUaxlBPBskJYBS5Zh3jNvkx0l7QBD4BIg7yXrrEyz8yGaNfMVKeYtN6rE
-	6x6U2GliAi38HMmfoAT2z2MDNh/7sY0XQd8FcVztjxaTu5Bbpz3d1Je0241vq1BabmhyAQEQI+v
-	jH+aB7ama4SE/nAE3jMgUYQl9ii9dxsBRdYEZWPsFmh9zf32lvNvFLnsvZ0OpUnlPV5Z6XiUlUw
-	aat2DIMy+NCFLSCVA6KiEyiM0Sime2UwiriD3EW7daU59+hNwr2XOwmF3h3YkPYvls8zk/NJzY+
-	OJlIC6Ud9V2ok7JrN9EUDC66fbh3EDtEwtJ3IFkN2umvuxvb+yzkTiIv53VLVsPHvc4GMMWHLHv
-	wLAwD
-X-Received: by 2002:a05:7300:2149:b0:38a:d71f:103f with SMTP id 5a478bee46e88-38b181ea93dmr43115698eec.4.1798633375892;
-        Wed, 30 Dec 2026 04:22:55 -0800 (PST)
-Received: from localhost.localdomain ([155.69.193.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm69836744eec.11.2026.12.30.04.22.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 04:22:55 -0800 (PST)
-From: "Yaoqi Guo (NTU Singapore)" <ianwalls0903@gmail.com>
-To: dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com
-Cc: horms@kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net] ipv4: reject a transport header that does not fit the first fragment
-Date: Wed, 30 Dec 2026 20:22:51 +0800
-Message-ID: <20261230122251.30772-1-ianwalls0903@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwQ1kUaQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F5F1F000DA;
+	Wed, 30 Dec 2026 12:25:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798633557;
+	bh=xNbK5bXzHWpj5oqA7VkCF5JF/thWWEEEnjKwWLXR7cM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NwQ1kUaQWot29sBqiDrijhgnOWuW0kkY/z6U94N6MfCK6CFANBRcfQdgh/5OkX72Q
+	 VZjirAIAOsc1IwXC9ybnvWoVFv1eJRblHdx4i9lX7V3MMuk2hHB/ljt8+ZzdK916aB
+	 AQwOKw/fTfRq6zcL8LKlAG9ituzxr/qfKYACON9m9bo9tqya6BAcZNI6WykuKu5Ssd
+	 KRT+kxActJqKfx0S96/Vcg18ZgzQesfW7s4TdTowAaBEi4PrHOitSVkcRZHLtdIVso
+	 Uf9R/7vhnezY6ADT6zcazd6WT0y3HmuqFjDru5is8cjSkX7r47h+aPZVMPUwazF64H
+	 5qnp1FSkN+71g==
+Subject: Re: [PATCH net] rds: isolate congestion maps by network namespace
+From: netdev-bot+sashiko@kernel.org
+To: lee@jaeyeong.cc
+Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ rds-devel@oss.oracle.com, achender@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org
+Date: Wed, 30 Dec 2026 12:25:56 +0000
+Message-ID: <179863355682.2435140.9090515858752534463@kernel.org>
+In-Reply-To: <20261227.bug107.ce099c3dc12d3d25@jaeyeong.cc>
+References: <20261227.bug107.ce099c3dc12d3d25@jaeyeong.cc>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,84 +63,368 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-If the first fragment has no room for the whole transport header, copy
-in __ip_append_data() becomes negative:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-  copy = datalen - transhdrlen - fraggap - pagedlen;
+Critical: 0 · High: 0 · Medium: 1 (6) · Low: 3 (1)
 
-Nothing is copied for this fragment, but the negative value is added to
-offset, so the following fragments are filled from before the start of
-the data.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The IPv4 minimum MTU of 68 leaves at least 8 bytes after the largest IP
-header. This is enough for UDP, ping sockets and most ICMP messages, but
-the header of an ICMP timestamp reply is 20 bytes. If the request has 40
-bytes of IP options and the MTU of the route back is below 80, the reply
-is sent with a wrong checksum, and with bytes of the request's own
-headers in place of some timestamps. With an MTU of 68 this starts at 32
-bytes of options.
+- [Medium] The patch scopes only one of the two congestion-notification
+  mechanisms to the network namespace.
+- [Low] The commit has no Signed-off-by tag.
+- [Low] The commit message says the issue 'was found with static
+  analysis' but does not say whether the bug was reproduced or whether…
+- [Low] The comment above rds_cong_lock in net/rds/cong.c says the lock
+  is 'only used' on connection buildup and on map changes.
 
-The impact is small. Such MTUs are rare and have to be configured, since
-the smallest path MTU learned from ICMP is 552 by default. Nothing
-crashes, and only bytes of the request itself were seen in the replies.
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but for loopback
+  connections between two different non-127/8 local addresses,…
+- [Medium] This problem wasn't introduced by this patch, but congestion
+  maps within one namespace are still keyed by address alone, so the…
+- [Medium] This problem wasn't introduced by this patch, but
+  rds_cong_remove_socket() is also called from…
+- [Medium] This problem wasn't introduced by this patch, but the UAPI
+  header documents RDS_CONG_MONITOR as taking a 64-bit port mask, while…
+- [Medium] This problem wasn't introduced by this patch, but RDS-TCP
+  reports every port group as uncongested on every bitmap update.
+- [Medium] This problem wasn't introduced by this patch, but the
+  RDS_CONG_MONITOR option changes the enable flag, the monitor-list…
+- [Low] This problem wasn't introduced by this patch, but rs_cong_notify
+  is modified under rs_lock and read without it.
 
-__ip6_append_data() returns -EINVAL if copy is negative. Do the same for
-IPv4, also before the skb is allocated. No timestamp reply is sent then,
-and the failure is counted in the ICMP OutErrors.
+--
 
-No working case has a negative copy since commit eca856950f7c ("ipv4:
-account for fraggap on the paged allocation path"). Before that commit,
-copy was also negative on the paged path when fraggap was not zero, so
-trees without it need it first.
+rds: isolate congestion maps by network namespace
 
-The bug was found by test programs written by an AI model, which
-triggered it on an unmodified kernel. The fix and this description were
-written with an AI assistant. Tested in a virtual machine on x86-64 with
-KASAN and lockdep: a reproducer gets a wrong reply without the patch and
-no reply with it, and replies that fit are still correct. The udpgso,
-udpgro, msg_zerocopy, ip_defrag, cork_fragsize, cmsg, l2tp, xfrm_policy,
-pmtu and fcnal (IPv4 ping and UDP) selftests have the same results on
-both kernels. Some pmtu and ping cases fail in this setup, the same ones
-with and without the patch.
+This commit moves the RDS congestion maps from one global tree into a
+per-namespace tree, and limits explicit congestion-monitor notifications to
+sockets in the map's namespace. Maps become refcounted, with references held
+by the namespace tree and by each connection until its final free. The
+namespace's references are dropped from a new pernet exit callback.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Yaoqi Guo (NTU Singapore) <ianwalls0903@gmail.com>
-Assisted-by: Claude:claude-opus-5-6
----
-A reproducer is available on request.
+> This issue was found with static analysis.
 
- net/ipv4/ip_output.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+[Severity: Low]
+This isn't a bug, but could the commit message say whether the problem was
+reproduced, and whether the fix was built and run?
 
-diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
-index cc192ced800a..765b871bfd8b 100644
---- a/net/ipv4/ip_output.c
-+++ b/net/ipv4/ip_output.c
-@@ -1143,6 +1143,12 @@ static int __ip_append_data(struct sock *sk,
- 
- 			alloclen += alloc_extra;
- 
-+			copy = datalen - transhdrlen - fraggap - pagedlen;
-+			if (copy < 0) {
-+				err = -EINVAL;
-+				goto error;
-+			}
-+
- 			if (transhdrlen) {
- 				skb = sock_alloc_send_skb(sk, alloclen,
- 						(flags & MSG_DONTWAIT), &err);
-@@ -1189,7 +1195,6 @@ static int __ip_append_data(struct sock *sk,
- 				pskb_trim_unique(skb_prev, maxfraglen);
- 			}
- 
--			copy = datalen - transhdrlen - fraggap - pagedlen;
- 			if (copy > 0 &&
- 			    INDIRECT_CALL_1(getfrag, ip_generic_getfrag,
- 					    from, data + transhdrlen, offset,
+The patch moves congestion maps from module lifetime to refcounted
+per-namespace lifetime. It touches the connection creation failure paths, the
+final connection free, socket close and netns teardown.
 
-base-commit: 902b6b938e50b59e47d86d701f9ad36f24d57a48
+The note below the --- line says LLM assistance was used.
+Documentation/process/coding-assistants.rst asks for an explicit statement if
+the fix could not be built or tested, or if no reproducer could be produced.
+Documentation/process/generated-content.rst also suggests describing how the
+submission was tested.
+
+> Fixes: d5a8ac28a7ff ("RDS-TCP: Make RDS-TCP work correctly when it is set up in a netns other than init_net")
+
+[Severity: Low]
+Is a Signed-off-by tag missing here? The Fixes: line is the only tag in the
+commit message.
+
+Documentation/process/coding-assistants.rst makes the human submitter
+responsible for adding their own Signed-off-by to certify the DCO, so this
+looks like it needs a resend with the tag added.
+
+> diff --git a/net/rds/cong.c b/net/rds/cong.c
+> index f7634ce3ffc10..ae3f0ff0786f3 100644
+> --- a/net/rds/cong.c
+> +++ b/net/rds/cong.c
+
+[ ... ]
+
+> @@ -99,12 +100,31 @@ static DEFINE_RWLOCK(rds_cong_monitor_lock);
+>   *  lock masks interrupts.
+>   */
+>  static DEFINE_SPINLOCK(rds_cong_lock);
+> -static struct rb_root rds_cong_tree = RB_ROOT;
+> +struct rds_cong_net {
+> +	struct rb_root tree;
+> +	bool exiting;
+> +};
+
+[Severity: Low]
+This isn't a bug, but should the comment above rds_cong_lock in
+net/rds/cong.c be updated for the new role of the lock? It still reads:
+
+ * global to simplify the locking.  It's only used in the following
+ * circumstances:
+ *
+ *  - on connection buildup to associate a conn with its maps
+ *  - on map changes to inform conns of a new map to send
+
+The lock now also protects each namespace's tree and exiting flag in
+rds_cong_net_exit(). It makes the lookup plus reference acquisition in
+rds_cong_from_addr() and rds_cong_remove_socket() atomic against that
+teardown.
+
+Could struct rds_cong_net also note that its fields are protected by
+rds_cong_lock?
+
+[ ... ]
+
+> @@ -203,13 +223,32 @@ void rds_cong_remove_conn(struct rds_connection *conn)
+
+[ ... ]
+
+>  int rds_cong_get_maps(struct rds_connection *conn)
+>  {
+> -	conn->c_lcong = rds_cong_from_addr(&conn->c_laddr);
+> -	conn->c_fcong = rds_cong_from_addr(&conn->c_faddr);
+> +	int ret;
+>  
+> -	if (!(conn->c_lcong && conn->c_fcong))
+> -		return -ENOMEM;
+> +	conn->c_lcong = rds_cong_from_addr(rds_conn_net(conn), &conn->c_laddr);
+
+[Severity: Medium]
+This is a pre-existing issue, but does the loopback receive path record
+congestion in the wrong one of these two maps?
+
+This concerns a loopback connection between two different local addresses that
+are outside 127/8 and are not ::1. rds_loop_xmit() in net/rds/loop.c hands
+the sending connection to the receive path, with c_faddr as the destination:
+
+	rds_recv_incoming(conn, &conn->c_laddr, &conn->c_faddr, &rm->m_inc,
+			  GFP_KERNEL);
+
+The receiving socket is therefore the one bound to c_faddr, but
+rds_recv_incoming() in net/rds/recv.c charges the message to c_lcong, the map
+for the sender's address:
+
+	rds_recv_rcvbuf_delta(rs, sk, inc->i_conn->c_lcong,
+
+The other users look at the map for the receiver's address. rds_sendmsg()
+tests c_fcong, and rds_cong_remove_socket() looks up rs_bound_addr.
+
+Doesn't this mean local senders are never throttled by the receiver's
+congestion? The bit is set for the sender's address and the destination port
+instead, so remote peers of the sender's address could get a false -ENOBUFS
+for an unrelated socket.
+
+> +	if (IS_ERR(conn->c_lcong)) {
+> +		ret = PTR_ERR(conn->c_lcong);
+> +		conn->c_lcong = NULL;
+> +		return ret;
+> +	}
+> +
+> +	conn->c_fcong = rds_cong_from_addr(rds_conn_net(conn), &conn->c_faddr);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can two different IPv6
+link-local peers in the same namespace still share one map?
+
+rds_cong_get_maps() passes only the namespace and address, and
+rds_cong_tree_walk() compares only the address:
+
+	diff = rds_addr_cmp(addr, &map->m_addr);
+
+Connections are separated by interface. rds_conn_lookup() in
+net/rds/connection.c checks conn->c_dev_if == dev_if, and the TCP connect
+path in net/rds/tcp_connect.c uses c_dev_if as sin6_scope_id.
+
+If fe80::1 is reachable through both eth0 and eth1, a bitmap received by
+rds_tcp_cong_recv() from the eth0 peer overwrites the state for the eth1
+peer. Can that give a false -ENOBUFS in rds_sendmsg() for the second peer, or
+erase its real congestion state?
+
+The local side looks similar. Two sockets bound to the same link-local
+address and port with different scope ids share one congestion bit, and
+closing one clears it for both in rds_cong_remove_socket().
+
+[ ... ]
+
+> @@ -267,6 +306,10 @@ void rds_cong_map_updated(struct rds_cong_map *map, uint64_t portmask)
+>  
+>  		read_lock_irqsave(&rds_cong_monitor_lock, flags);
+>  		list_for_each_entry(rs, &rds_cong_monitor, rs_cong_list) {
+> +			if (sock_net(rds_rs_to_sk(rs))->net_cookie !=
+> +			    map->m_net_cookie)
+> +				continue;
+> +
+
+[Severity: Medium]
+Should the default poll() notification be scoped to the namespace as well?
+This check covers only sockets that enabled RDS_CONG_MONITOR.
+
+Earlier in rds_cong_map_updated(), every map update from any namespace still
+does:
+
+	atomic_inc(&rds_cong_generation);
+	...
+	if (wq_has_sleeper(&rds_poll_waitq))
+		wake_up_all(&rds_poll_waitq);
+
+A socket without RDS_CONG_MONITOR, which is the default, compares against
+that global counter in rds_poll() in net/rds/af_rds.c:
+
+	if (rds_cong_updated_since(&rs->rs_cong_track))
+		mask |= (EPOLLIN | EPOLLRDNORM | EPOLLWRBAND);
+
+After a congestion update in namespace A, won't the next poll() of an
+unrelated RDS socket in namespace B report EPOLLIN | EPOLLRDNORM |
+EPOLLWRBAND, with no data and no congestion change in B?
+
+It also wakes every poller in B waiting on rds_poll_waitq, and lets B observe
+congestion activity in A.
+
+The commit message says congestion-monitor notifications are limited to the
+map's namespace, but doesn't mention that the poll-based form stays global.
+Could the generation counter and the poll wait queue move into struct
+rds_cong_net?
+
+>  			spin_lock(&rs->rs_lock);
+>  			rs->rs_cong_notify |= (rs->rs_cong_mask & portmask);
+>  			rs->rs_cong_mask &= ~portmask;
+
+[Severity: Medium]
+This is a pre-existing issue, but is portmask accurate when the update comes
+from RDS-TCP? rds_tcp_cong_recv() in net/rds/tcp_recv.c always passes all
+ones:
+
+	rds_cong_map_updated(map, ~(u64) 0);
+
+rds_ib_cong_recv() in net/rds/ib_recv.c computes the bits that actually
+cleared:
+
+	uncongested |= ~(*src) & *dst;
+
+include/uapi/linux/rds.h says a notification is queued when the ports that
+are now uncongested overlap the mask.
+
+With TCP, any bitmap from any peer in the namespace moves all of a monitoring
+socket's rs_cong_mask bits to rs_cong_notify, even if the update only marks
+another port congested. Doesn't the socket then get a false
+RDS_CMSG_CONG_UPDATE and lose its outstanding monitor bits?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but should the reads of
+rs_cong_notify also be done under rs_lock?
+
+It is modified under the lock here, but rds_cong_map_updated() tests it after
+the unlock, and rds_recvmsg() in net/rds/recv.c tests it without the lock.
+rds_notify_cong() then takes an unlocked copy and clears the bits only after
+delivering the control message:
+
+	uint64_t notify = rs->rs_cong_notify;
+	...
+	err = put_cmsg(msghdr, SOL_RDS, RDS_CMSG_CONG_UPDATE,
+			sizeof(notify), &notify);
+	...
+	spin_lock_irqsave(&rs->rs_lock, flags);
+	rs->rs_cong_notify &= ~notify;
+
+Can two threads in recvmsg() on the same socket both deliver the same
+notification?
+
+On 32-bit systems the unlocked 64-bit copy can also mix two updates, although
+any missed bits stay pending for the next call.
+
+> @@ -356,13 +399,17 @@ void rds_cong_remove_socket(struct rds_sock *rs)
+>  
+>  	/* update congestion map for now-closed port */
+>  	spin_lock_irqsave(&rds_cong_lock, flags);
+
+[Severity: Medium]
+This is a pre-existing issue, but can the list removal at the top of
+rds_cong_remove_socket() race with a concurrent enable of RDS_CONG_MONITOR on
+the same socket?
+
+rds_setsockopt() in net/rds/af_rds.c calls the rds_cong_monitor() option
+handler without lock_sock(). The flag and the list membership are changed in
+separate steps. Starting with monitoring enabled:
+
+CPU1: setsockopt(RDS_CONG_MONITOR, 0)
+  rs->rs_cong_monitor = 0
+  sees 0, takes the disable branch
+
+CPU2: setsockopt(RDS_CONG_MONITOR, 1)
+  rs->rs_cong_monitor = 1
+  rds_cong_add_socket()
+    still on the list, so nothing is added
+
+CPU1:
+  rds_cong_remove_socket()
+    list_del_init(&rs->rs_cong_list)
+
+The socket ends up with rs_cong_monitor == 1 but is not on the
+rds_cong_monitor list. rds_poll() then uses the monitor branch and never sees
+a congestion notification until the option is set again.
+
+The disable branch also writes rs_cong_mask and rs_cong_notify without
+rs_lock, while rds_cong_wait() and rds_cong_map_updated() modify them under
+that lock. Should the option handler be serialized?
+
+> -	map = rds_cong_tree_walk(&rs->rs_bound_addr, NULL);
+> +	map = rds_cong_tree_walk(sock_net(rds_rs_to_sk(rs)),
+> +				 &rs->rs_bound_addr, NULL);
+> +	if (map)
+> +		refcount_inc(&map->m_refcount);
+>  	spin_unlock_irqrestore(&rds_cong_lock, flags);
+>  
+>  	if (map && rds_cong_test_bit(map, rs->rs_bound_port)) {
+>  		rds_cong_clear_bit(map, rs->rs_bound_port);
+>  		rds_cong_queue_updates(map);
+>  	}
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but is it safe to clear the bit
+when the socket isn't closing? rds_cong_remove_socket() is also reached from
+a live socket:
+
+setsockopt(RDS_CONG_MONITOR, 0)
+  rds_cong_monitor()
+    rds_cong_remove_socket()
+
+If the socket is over its receive limit at that point, the port's bit is
+cleared and the cleared map is sent to peers, but rs->rs_congested stays 1.
+rds_recv_rcvbuf_delta() in net/rds/recv.c then won't set the bit again:
+
+	if (!rs->rs_congested && now_congested) {
+
+That lasts until the queue drains below half of rcvbuf and later exceeds the
+limit again. Until then peers can keep sending to the full socket, and
+rds_recv_incoming() applies no other receive-buffer limit before queueing the
+message.
+
+> +	rds_cong_put_map(map);
+>  }
+>  
+>  int rds_cong_wait(struct rds_cong_map *map, __be16 port, int nonblock,
+
+[Severity: Medium]
+This is a pre-existing issue, but does RDS_CONG_MONITOR match its documented
+interface? include/uapi/linux/rds.h says:
+
+ * To install the congestion monitor bitmask, use RDS_CONG_MONITOR
+ * with the 64bit mask.
+
+The rds_cong_monitor() option handler in net/rds/af_rds.c calls
+rds_set_bool_option(), which copies only an int and reduces it to a boolean:
+
+	if (copy_from_sockptr(&value, optval, sizeof(int)))
+		return -EFAULT;
+	*optvar = !!value;
+
+The mask used for notifications is built in rds_cong_wait() when a
+nonblocking send hits congestion:
+
+	rs->rs_cong_mask |= RDS_CONG_MONITOR_MASK(ntohs(port));
+
+An application following the header can't select port groups this way. On a
+little-endian system, wouldn't a mask with only bits 32-63 set be read as 0
+and turn monitoring off?
+
+[ ... ]
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227.bug107.ce099c3dc12d3d25%40jaeyeong.cc
