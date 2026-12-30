@@ -1,77 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639185;
-	b=W5VMpTgF1YUd0Px0b40LRaRCDAtmi9qEcfQZQsfUjCF0FVUuHgxHR557AunYI/QLtIk8
-	 AVTRW8HJRYoVO7ApH9977fOpsGDPw0jOuWF9ZdJcVcZVFAej8unFDEaLUrpsD73bLnFca
-	 Hix/OpWdzQ4PhMr5NL8FqGGKeyWbeh1ijNNyRgBBmveUIQebhBLZuha6YUX7FJLkxly63
-	 ZHvflMhckPn27y04wyKcnXwCv32NlETnBR6zd1DzYDLxngSXcFp0QnNkslVSyJJ7w+DgW
-	 E5VbPG+7Kk3/eWQvvCDjbF656ZNvJymmN7JV8ZPuRJJcAVqJKJD+n9K0VI+AYOf0qrQ==
+	t=1798639606;
+	b=g8rSdSWKaVPRGp755PVgCaar4hzrJE7d1cQU4MmdIemgQ6IQP2uF7PUprwWleJbRBI1B
+	 tm6r8PtjtVecbjx773QTz5JwbogmzFu4n0h1EBXiE3EulQafkuogYffvfPe6WaYN0Un3O
+	 +gHuBWmPmE0DeVPxqw2OU2L2cqOghR4mPsoix/uMcKAeKfcBUvM/sZfbyxD5FkVtkWXNf
+	 gVCVUiYeW38POXJc3usTC76SuvD48DsPxwInPpkWwkzAKNqEX0dDfwK2fR/ylSm13mI5y
+	 9P89wn1KPSPvAEQaLpzZ++P2FgPP/6VuYbXmhXJEoy3ugjBSJ9aFyjDnFRHUwce6puw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639185;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-Sendblock-Type:CMS-TYPE:X-CMS-RootMailID:References;
-	bh=bmsS8TOlZHu1vgRZ8SV8l7WeARhWjEY+73cW0TZoCvI=;
-	b=W0LwUhAsEbcQjvAOU3MydLaK+QuR3EYghx98YQXJCOr7dpFG9cy2Diotl/S9mpzRTERe
-	 47yoiSjqKM50/Gwhz/GRanFQwn20cnbmb0VIrN22h6GA3RrG7t80pVTh2gwmTbyz/kQq3
-	 am+So8Y/NuHnOW8I/aacl2eqLDPymHbBdHXT0YwALB9yRf0IKocPRvZlf+vHMeGVTrpnX
-	 lOLSiMByDjLrpioNG/CGsqBCdtkjAKd5J6ipwPu5ZYbt3cJWj6/3Hit1+I43r7vt+OQS3
-	 XEDZJ17jloxXQiCX59T02EEqL0pHrZ56/VQhqyO/f275pGgWI4pynZFU98XegxqVDMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639606;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9LGnQThKD6HZZhFrapnDHksyrR/O4DnzI4vVSFoBimE=;
+	b=ZRNr3BVbGOiGf/Xgd0USDYP9Vvr80PwuLyqQPMCFkpNFIU+h/25tJ090OieNPp4OD9bs
+	 ZrhsKuC457D4b6YhV/xPFPZSpelq6OqsrN3pc5QDqLW8j2kLhPhcUO001z1Cpg5bYm2th
+	 fCcWb2mmU4oiAA7x0jJ50ZdjqGzZbcojSTHuGsLqQP4lNv6qlrKo0YErTgeF5ksSp4LJf
+	 yx4fdjabxGziTP7ZCw5tm7F6YXRU66Q5X1N6tNnkkWbteosqdJXzkLl5GPxFC4CjuM9NF
+	 hK/w2LR2FBU2jfXpEMTxPuXOSXwZHckqcuI2mHxb0ACQFQOVNCBv/2fWu7UjVQAayvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=NoLgc2qy;
-	arc=none smtp.remote-ip=203.254.224.33
-Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=mnCjRJbY;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C767D606A335
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:59:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C767D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733B0606A31F;
+	Wed, 30 Dec 2026 14:06:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=NoLgc2qy
-Received: from epcas2p3.samsung.com (unknown [182.195.41.55])
-	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261230135941epoutp03151705b5f12ebba462a03c11e47d00f1~2DM5iEk193035730357epoutp03i
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:59:41 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261230135941epoutp03151705b5f12ebba462a03c11e47d00f1~2DM5iEk193035730357epoutp03i
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798639181;
-	bh=bmsS8TOlZHu1vgRZ8SV8l7WeARhWjEY+73cW0TZoCvI=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=NoLgc2qyWxKyFvQhoeCOr5B9+SJiQZ7H92TojLwoY+UO/btdw/28wXycrub6GQG7r
-	 FnVJbt8yY55TW+Fpbe6fU9yU+dny66xOMn4PewKW9kTrxDS7nOqW5RhJkUpkEvG21N
-	 OKLyjCJLjNBUBsOXjRvZn451gwOgpJ+Y46GyfTFQ=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas2p3.samsung.com (KnoxPortal) with ESMTPS id
-	20261230135940epcas2p30dd01555c42d53b0e1c635725d82768b~2DM4myN8K1107311073epcas2p3O;
-	Wed, 30 Dec 2026 13:59:40 +0000 (GMT)
-Received: from epcas2p2.samsung.com (unknown [182.195.41.54]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jzsC050LHz3hhT4; Wed, 30 Dec
-	2026 13:59:40 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas2p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261230135940epcas2p2958d82a2e80a02e81629821bf223e338~2DM4It6WQ1763717637epcas2p24;
-	Wed, 30 Dec 2026 13:59:40 +0000 (GMT)
-Received: from [127.0.1.1] (unknown [12.23.89.60]) by epsmtip1.samsung.com
-	(KnoxPortal) with ESMTPA id
-	20261230135940epsmtip16b4a943cbf0ad2753f8af7d20c102f62~2DM4CoWLU0265002650epsmtip1-;
-	Wed, 30 Dec 2026 13:59:40 +0000 (GMT)
-From: Juhyun Song <juhy167.song@samsung.com>
-To: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li
-	<dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>,
-	Mahanta Jambigi <mjambigi@linux.ibm.com>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-	Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net] net/smc: fix use-after-free in retried SMC-D handshake
-Date: Wed, 30 Dec 2026 22:29:42 +0900
-Message-ID: <179863720386.595627.12998386009994276731@samsung.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=mnCjRJbY
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Content-Type:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-To:Resent-Cc:
+	Resent-Message-ID:In-Reply-To:References;
+	bh=9LGnQThKD6HZZhFrapnDHksyrR/O4DnzI4vVSFoBimE=; t=1798639605; x=1799849205; 
+	b=mnCjRJbYuH5vkdAoEiTHiqRtchl3p1CzOBGgClglqPe+vTPOoP5Jt+MAb+zuDsalP7DUKQPx94+
+	+wghmkKBQDZajTgo2OIiZRyTjs50qFxMXgRHQgw0Q/3x5MNDRZV04V8KC5Hz/8ku4GP6jIFB48OR7
+	ekZhpTr8hzaBBUYLIGw9LPFigAKIe+TPTQjyzozMi/HiWMEh1mjD6ptKbUaxHgmEhAW/WynwNoM9R
+	KkrTj3uXFRwqOV1AgarmJIQSUJ2VaP9aWGhaOElupajRTrgqpTsbF4rlB+kLAQT2jxBMHQSMqr2MH
+	QHSN2ktlZwR+/sZgRT0FWrJxJ7RbjNO/+POQ==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiuKA-00000001LTs-3Esn;
+	Wed, 30 Dec 2026 15:06:43 +0100
+From: Johannes Berg <johannes@sipsolutions.net>
+To: netdev@vger.kernel.org
+Cc: linux-wireless@vger.kernel.org
+Subject: [GIT PULL] wireless-2026-12-30
+Date: Wed, 30 Dec 2026 15:06:06 +0100
+Message-ID: <20261230140638.1000157-3-johannes@sipsolutions.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,62 +64,121 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261230135940epcas2p2958d82a2e80a02e81629821bf223e338
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: AUTO_CONFIDENTIAL
-CMS-TYPE: 102P
-X-CMS-RootMailID: 20261230135940epcas2p2958d82a2e80a02e81629821bf223e338
-References: <CGME20261230135940epcas2p2958d82a2e80a02e81629821bf223e338@epcas2p2.samsung.com>
 
-smc_conn_free() drops the connection reference to its link group but
-leaves conn->lgr pointing to the link group. A failed handshake keeps the
-socket in SMC_INIT and a later connect() on the same socket enters
-smc_clc_wait_msg() again. When the peer answers with a first-contact CLC
-DECLINE, the stale pointer passes the NULL check. The kernel writes
-sync_err into the freed link group and calls smc_lgr_terminate_sched() on
-it.
+Hi,
 
-  smc_clc_wait_msg()
-    smc->conn.lgr->sync_err = 1
-    smc_lgr_terminate_sched()
+Couple of fixes before I go into hiding for a while
+over New Years. Some seem fairly important, but wifi
+is always a local thing, luckily.
 
-Clear conn->lgr in smc_conn_free() when the connection reference is
-dropped. A connection that is already unregistered also clears the
-pointer before returning. smc_conn_abort() keeps its own reference for
-the early cleanup, so the link group lifetime is unchanged.
+Please pull and let us know if there's any problem.
 
-The bug was found by source review and confirmed with a KASAN report of a
-use-after-free write in smc_clc_wait_msg(). The fix was tested with the
-same reproducer and with a normal SMC connection and data transfer.
+Thanks,
+johannes
 
-Fixes: 61f434b0280ed65495831f1b6e1a5c21a90f47c6 ("net/smc: Resolve the race between link group access and termination")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juhyun Song <juhy167.song@samsung.com>
----
-This fixes a use-after-free write on a retried SMC-D handshake by
-clearing conn->lgr in smc_conn_free() when the connection drops its link
-group reference. The reproducer is not in this public patch and is
-available privately to the maintainers, and the fix was tested with
-normal SMC-D connections and data transfer on a patched kernel.
 
- net/smc/smc_core.c | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index 747d13adcb7b..fdb8c9ddf8ca 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -1313,6 +1313,7 @@ void smc_conn_free(struct smc_connection *conn)
- 	if (!lgr->conns_num)
- 		smc_lgr_schedule_free_work(lgr);
- lgr_put:
-+	conn->lgr = NULL;
- 	if (!lgr->is_smcd)
- 		smcr_link_put(conn->lnk); /* link_hold in smc_conn_create() */
- 	smc_lgr_put(lgr); /* lgr_hold in smc_conn_create() */
+The following changes since commit 52ea7895c537e60cb3b6e15831ab729d3f9fac2e:
 
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
--- 
-2.43.0
+  Merge tag 'bpf-next-7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next (2026-12-22 08:36:02 -0800)
 
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git tags/wireless-2026-12-30
+
+for you to fetch changes up to 8a4df7805a923c5064cfbd342a3a37816f262368:
+
+  wifi: mac80211: free add_links_data when ML reconf rejects all links (2026-12-28 21:26:19 +0100)
+
+----------------------------------------------------------------
+Couple of fixes:
+ - various driver issues (mwifiex, cw1200, rt2x00, b43)
+ - cfg80211/mac80211
+   - tracing regression NULL ptr deref
+   - RCU async regression fix for beacons
+   - various small issues that could potentially
+     be hit over the air (mostly with malicious APs)
+
+----------------------------------------------------------------
+Alessandro Ferrara (1):
+      wifi: cfg80211: allow IGTK key indexes on mesh points
+
+Alessandro Petrozzelli (1):
+      wifi: rt2x00: rt2800lib: fallback to default RF config when EEPROM_NIC_CONF0 is 0x0000
+
+Anh Nguyen Hoang (1):
+      wifi: mwifiex: Fix skb leak for intra-BSS A-MSDU subframes in AP mode
+
+Antoine Pichot (2):
+      wifi: mwifiex: pcie: stop the card work before tearing down the adapter
+      wifi: mwifiex: pcie: skip the card work once the adapter is gone
+
+Devin Wittmayer (1):
+      wifi: cfg80211: keep the user's setting when another hint times out
+
+Florian Maurer (1):
+      wifi: mac80211: mesh: tear down BA sessions when the peer link goes down
+
+Georgi Valkov (3):
+      wifi: mwifiex: sdio: fix NULL dereference and deadlock in mwifiex_sdio_work()
+      wifi: mwifiex: stop cmd timer before cleaning up the interface
+      wifi: mwifiex: sdio: add extra delay for firmware ready on SD8887
+
+Ho Jie Feng (1):
+      wifi: rt2x00: upload beacon before starting the beacon queue
+
+Jaeyeong Lee (1):
+      wifi: mwifiex: wait for rgpower host command responses
+
+Johannes Berg (2):
+      wifi: cfg80211: don't add to the list of an unlinked transmitting BSS
+      wifi: cfg80211: don't treat nontransmitted BSSID profiles as mesh
+
+Kyuwon Cho (1):
+      wifi: mac80211: wait for beacon users before releasing the AP channel
+
+Maoyi Xie (1):
+      wifi: mac80211: don't pass monitor-only frames to the RX handlers
+
+Peter Chiu (1):
+      wifi: mac80211: use sta.mlo when selecting ADDBA buffer size
+
+Rosen Penev (1):
+      wifi: b43: encrypt robust management frames in software
+
+Sasha Levin (1):
+      wifi: cw1200: fix conf_mutex self-deadlock on a failed join
+
+Taiqi Ding (1):
+      wifi: cfg80211: handle NULL netdev in NETDEV_ASSIGN tracepoint
+
+Yangxi Xiang (1):
+      wifi: cw1200: avoid sleeping cancel_work_sync() under bss_loss_lock
+
+Zizhen Liu (1):
+      wifi: mac80211: unshare cloned skb before writing mesh header in fast xmit
+
+Zong Cao (2):
+      wifi: mac80211: set link BSS for dormant links on association
+      wifi: mac80211: free add_links_data when ML reconf rejects all links
+
+ drivers/net/wireless/broadcom/b43/main.c        |  6 +++
+ drivers/net/wireless/marvell/mwifiex/main.c     |  9 ++++-
+ drivers/net/wireless/marvell/mwifiex/pcie.c     | 36 ++++++++++++++---
+ drivers/net/wireless/marvell/mwifiex/sdio.c     | 52 ++++++++++++++++++++++---
+ drivers/net/wireless/marvell/mwifiex/sta_cmd.c  |  2 +-
+ drivers/net/wireless/marvell/mwifiex/uap_txrx.c |  4 +-
+ drivers/net/wireless/ralink/rt2x00/rt2800lib.c  |  2 +-
+ drivers/net/wireless/ralink/rt2x00/rt2x00mac.c  | 10 +++--
+ drivers/net/wireless/st/cw1200/sta.c            | 28 +++++++------
+ net/mac80211/agg-tx.c                           |  2 +-
+ net/mac80211/cfg.c                              |  6 ++-
+ net/mac80211/mesh.c                             |  5 +++
+ net/mac80211/mesh_plink.c                       |  8 ++++
+ net/mac80211/mlme.c                             |  9 ++---
+ net/mac80211/rx.c                               |  5 +++
+ net/wireless/reg.c                              |  6 ++-
+ net/wireless/scan.c                             |  9 +++++
+ net/wireless/trace.h                            | 13 +++++--
+ net/wireless/util.c                             |  7 +++-
+ 19 files changed, 173 insertions(+), 46 deletions(-)
