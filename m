@@ -1,77 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641597;
-	b=HrqaZgv0xYwCecy91surgkv8dyRimdXxEYXJNOWVEXM5+DIUNWEjHRiEOnh9T/B/xOal
-	 Pxt1goXHhHLHsp5ajd92wj30tTlgukT+ekoBAdUUb1uvgmTxp2veqRFwwa6xWAM0woZsL
-	 mm6JUqjbYb77lVtYMvs0zu6tfmcAEd4OfOPJg3BtJKCx9MnRcioLsEXK3XTiwLhy9ph+m
-	 MdTlHWAVoKfNwt3b8/BLxHZxCsSC67QbaSIh5Fag9hNGBeWad0NcdryTaR01LCtf+V/ng
-	 Inn5tHrW0PPV5Tv9AzsAbxM3v5uw6DD3hHFgxgWJSlY8eph+3/Lk+/OPPo2ziVRaRpg==
+	t=1798641700;
+	b=MU4HSVgXkyJ6RSYCbGZx2fYgcnfXyi0Eiofs7Eo/AN9Ti3S5UVLRnpNbhX8N+PDltSpF
+	 Gl7YBOBdKBkwEbJ+u35A6A03e14b+dXaO0+bS5vRN0l990Xuzjr7+SwrmxLW9ZEPJxDS7
+	 DRqGw9V9Wn2MdRh/Wq+PYPo4QxORh0YGSriCnPIAqqCAydfoPpvluXi7aNJgFbdc6msfP
+	 0rs2fAQYoXIOX+7uDVg7FC7r/HtzZ0qDFJa8MQ9DV3XiqE6IN+kvEauUSvmPiIqk6KceV
+	 MUnYk+D91CGZwuT90IHyzzVnl9GCmMVprZJdYJ5bIBs+Fkt/BlWcp//YY//Z4FaFm3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641597;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=tB4XtqSTBn4/vto4z1+cCfJGwYB/vZ47GkLMenM8tC8=;
-	b=GQjnHiqrQORL9EPJyiPDwQBwS2cRx7WVKXZZQAOy4s1VM8UVDfZ7PNODVuRGo3zTffYS
-	 hF+m/aYqxUQvr1LRbkGLkkhx+d5V17pIVaU/zzIRgUzkRvg0W+srFdRc9QZNkH0Rbw3Pf
-	 VpmiHe287kmLto8z8XzGbJu4FnxTaAs9LLG9ZQRUMLTKy9ZP+5O/BoYet2QW0no/G1SUX
-	 TH3Pags3Gu7ZVHpeIH+0biB9qlGj+AVM5PeZ4OWh4OxB+MBIbYR2xRn7+6bge3qR6Gbn2
-	 KMmEnnt3jNLSI6tKzGRUkmuEpWvLXs714IAqBkuuHC4RjO9D9ufehS+h0RzqzDp0A/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641700;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition:X-Mutt-Fcc;
+	bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
+	b=QVGGrVi+zkWgrb9qmixQ5hH8Kfv0vgqyjA3qJP/vHgU2WzJP6F8yyuDra7THqy14Rkd4
+	 RXnvcv5n9eNpNfO/qY6Ehc0wA0I7UonJjCdyctgdqFCVa/7bS2UKDFqpf4rRjHQ7QEpeN
+	 7BCU3togZEc3a57P5FfL7DoB9DqXCDrwvqL8mQNLp2v8BE0WC7S4t/O2jRgc/uBFFc4Ys
+	 fyYnfCz//c3GZitsXEsXSuHAK2vTjbWDsJSVMjJGOmXrUf6glo1F2mnyPVxr/t3Ax2rut
+	 aOTAQJsSOsqbiaL94TssV+SGit2E8X7hUl6kD4me6G0h5kNm4fAW0dqgU3L/mYDUhvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szelinsky.de;
-	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=CrzDB2nJ;
-	arc=none smtp.remote-ip=85.214.127.56
-Received: from szelinsky.de (szelinsky.de [85.214.127.56])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=haBLff6O;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="nTTT+Wu/";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7E5606A686;
-	Wed, 30 Dec 2026 14:39:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D7E5606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED6C606A68B
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 14:41:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED6C606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=CrzDB2nJ
-Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id E1F4AE83129;
-	Wed, 30 Dec 2026 15:39:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798641595;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=haBLff6O;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=nTTT+Wu/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798641699;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tB4XtqSTBn4/vto4z1+cCfJGwYB/vZ47GkLMenM8tC8=;
-	b=CrzDB2nJxEi4dHzzpKvblnrQBj3+7uUKFlxmo1vKqXZ9590V9sSwyR5f6BfzVSEeYhrW/W
-	aErhRtNabGc7RyJHekflzrsjLIgBjINTPBPP/ZEYUgoZ8yaLqHxIRlE99JRmxrB+Sh9oJe
-	V6rJVikHR0kA2+EYGLyBnVsLlx9ywzhdf/eJS1krY2k5LnC9a8JN+wRy4RN/p+rfcHSEHg
-	ZOtFxcrQ9wWfUXViTu8edhMlKnqsXF02EE/BY+m6anrOY4PbvWN7pNf4SCQdT9DRSOeJ6N
-	H1oQfRnN7SzcYqG43UceqWq49ZNGbx0qfNURIyHvP15kaNtqk/LUbAcknxYjkg==
-X-Virus-Scanned: Debian amavis at szelinsky.de
-Received: from szelinsky.de ([127.0.0.1])
- by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id D52ifre-_YZL; Wed, 30 Dec 2026 15:39:55 +0100 (CET)
-Received: from p14sgen5.netbird.selfhosted (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
-	by szelinsky.de (Postfix) with ESMTPSA;
-	Wed, 30 Dec 2026 15:39:54 +0100 (CET)
-From: Carlo Szelinsky <github@szelinsky.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 4/4] net: pse-pd: pd692x0: restore the firmware state when prepare fails
-Date: Wed, 30 Dec 2026 15:39:52 +0100
-Message-ID: <20261230143952.1091808-1-github@szelinsky.de>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179854718203.2435140.11725500711962630397@kernel.org>
-References: <179854718203.2435140.11725500711962630397@kernel.org>
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
+	b=haBLff6OJTET11bJt+vGbAnBNA6wwsf8LMqnDqWaBIwz0LtAEZAdTf2xAV4T6IA2NSj+kF
+	Mfe+DCQJ6wq7vBEi2MuHZdAmOBswfafRH80qhsZ1lH+c3EqnZJECCIoD71awa/neXxdqlQ
+	n5sAL7CfvrbH3Pd0Dyz7KcJg7C0dIsM=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-152-olQPzRDtOMqEtJuy_gyKVQ-1; Wed, 30 Dec 2026 14:41:36 +0000
+X-MC-Unique: olQPzRDtOMqEtJuy_gyKVQ-1
+X-Mimecast-MFC-AGG-ID: olQPzRDtOMqEtJuy_gyKVQ_1798641695
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4eff2e378c6so4542411f8f.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 06:41:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1798641695; x=1799246495; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
+        b=nTTT+Wu/DkE/3XdPdI2JGa4na5n+o/l9f6jm5ZuNYOj3bN1J8xt5wyFhz4pguNYpYM
+         Lx8R71Nj1NJNA4Je6pRlOmTwOomb1tL+G69uVP7ndSXRe3gSp5yvNAChUyZcIolFXgLJ
+         t8atPKDxf5n32Oh0Be/0HdbvLatmKWgCtGrJhbIMk8hNtdBzobSSe4zL1TGk1HNjaCHb
+         kVy8nonZi1nh/1zIDEppXluAlN0tMtir68HX7jf4trgiS+wVqtxspLWNtfqaDvnFd/cE
+         6Npnqv9k9BLuhdwSD7Bt63RgMzsfgNFmHZnk4uDAvugXo7DHhIxAt1ir4Q4tWv8LWBzV
+         5EZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798641695; x=1799246495;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
+        b=nv9qKr4A+cB5O40bvXd/j4cmmovFZjGWIHZoJ75KR/s45fIR38b9OFugIniD6uR9vJ
+         L+rsHmp2gAHzzfQFmau/0zYseyXmPYguJyDZjwrrMj9QQltK5Ou8TJISz2MdnbkdFAd3
+         XiXQ0WGfTgiggs7VkiI3IiO5ebXz4w6rHtZI9FqGsGWNbIKx7xKhqjOyY3bvUGLqqM7z
+         nlbtfgYV1myLJl4Hrsaj8I+SxB/uuPkK1KcDP/srJxmPKQ4l8AkRVOjw6kutVIJzt3mS
+         dG0kNWFaxVEWEEJi6JNA4CvYDW2TX5vKpDhKox/gRuZMcy+3djzSGpsr1POcViV2xi21
+         vEMg==
+X-Forwarded-Encrypted: i=1; AL+hErFUOXqApnoe/Xa0OXBSd2ncT2exhoOCUiDaa67d9dthItODcOQTdqL3CV00wajv1pe/w0bIoGw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJfJu4NHpASMlinjY6EqgG2Gt8/IeHNB87G57MshSP+7/vZIDK
+	u5eZsq9LMJckrBClAkysnKVSrVQ5CMpNJNsOmf7H8BhBTpEil1RDaDZAbNghfYiQBRxu/S2nDqu
+	R+umo+ZyS7ygcHNiKevu39CHsSUoDEAFHuzSc5BeHZtzl8OzZm1XEMy70mg==
+X-Gm-Gg: AZFdTZdIFUALhCU7jvU0j42x9HenmocjRPqT8c3AgsXBNmuhMHaShxD/+tvZ0Jihorh
+	Kt2MwyiyAFZoCmIvQKpjrURbgipw+PDr3IVKxjHCsjxNwyLbl35nwhNCoQtrGg+C58gmclfi8OT
+	Sw/x+39CfFVH0i9+OgTLU/yX5cRepGsbDNQqepgsJ3aT2i/lGAtC5QU+1EQNjbyEaGbYjFRWisE
+	pY9cMjl9cXN4izYzjiLjwOVA56px4BYnS5v7tejFcgbFZslNK81IXDLlXubJlUdohADj5SPNqlF
+	ma5liHR9Pp2nwcrtEBdEtu0PVwxLnqbjjyhJkH8mc92sgpUwM2qb6ybE14fhA9eXwkX+hFjMdup
+	7lTySZwvbeZqUHdDU7n1XhduLIGoywnsM5VHBne+DTy7unKqf0OiG
+X-Received: by 2002:a05:6000:200f:b0:4ec:a5aa:87f2 with SMTP id ffacd0b85a97d-4f14f74de26mr32723629f8f.17.1798641694844;
+        Wed, 30 Dec 2026 06:41:34 -0800 (PST)
+X-Received: by 2002:a05:6000:200f:b0:4ec:a5aa:87f2 with SMTP id ffacd0b85a97d-4f14f74de26mr32723585f8f.17.1798641694248;
+        Wed, 30 Dec 2026 06:41:34 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm50185853f8f.32.2026.12.30.06.41.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 06:41:33 -0800 (PST)
+Date: Wed, 30 Dec 2026 09:41:31 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	bobbyeshleman@meta.com, cuitao@kylinos.cn, flyingpenghao@gmail.com,
+	flyingpeng@tencent.com, mst@redhat.com, oss.patchbox@gmail.com,
+	physicalmtea@gmail.com, pulpannie@gmail.com, stable@vger.kernel.org,
+	stjepan.poljak@gmail.com, yangguikun19@qq.com,
+	yhlee@isslab.korea.ac.kr
+Subject: [GIT PULL] vhost,virtio: fixes, memcg accounting
+Message-ID: <20261230094131-mutt-send-email-mst@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,57 +116,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Mutt-Fcc: =sent
 
-On Tue, 29 Dec 2026 12:26:22 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Is this description accurate for every failure that reaches the new
-> goto err_restore after the download command in pd692x0_fw_prepare()?
+The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
 
-No. A failed send or resend returns before the reset. A wrong echo or
-an error report returns without one. After an error report or a reset
-that worked, the controller is in normal mode. In the other cases the
-driver does not know. I will make the text exact in v3.
+  Linux 7.4 (2026-12-20 12:38:16 -0800)
 
-> This is a pre-existing issue, but can a cancel request be lost at the top of
-> pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c?
-[...]
-> This isn't a bug introduced by this patch, but can pd692x0_sendrecv_msg() in
-> drivers/net/pse-pd/pd692x0.c return success for a download command that never
-> got a reply, and so skip this error branch in pd692x0_fw_prepare()?
+are available in the Git repository at:
 
-These bugs were there before this series, and it does not change them.
-I will look at each one separately.
+  https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
 
-> What happens in pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) if the
-> download command took effect but its report was lost or misread?
-[...]
-> Would it be possible to confirm normal mode before restoring PD692X0_FW_OK, or
-> to keep the ops blocked in a state that still allows recovery?
+for you to fetch changes up to 0951f79f835e75d03762da1576904f139428b098:
 
-Then the ops can hit the 10 second stall, and any user can trigger it
-with ethtool. You are right. In v3, after a failed download command,
-the driver asks the controller once for its status. It restores OK
-only when the controller answers in normal mode. Otherwise the ops
-stay blocked, as before this patch. A new update then starts from the
-old state, not from PREPARE. Only the hardware can tell if the
-bootloader accepts it, so I will ask in v3.
+  virtio_blk: validate zone append sector from device (2026-12-28 05:27:12 -0500)
 
-> This is a pre-existing issue, but should the err_out path in
-> pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) look at the result of
-> pd692x0_fw_reset() before restoring last_fw_state?
+----------------------------------------------------------------
+vhost,virtio: fixes, memcg accounting
 
-Yes. This was there before, but v3 uses the same rule as for the
-download command. If the reset fails, the ops stay blocked.
+We now correctly account the vhost kernel memory allocations to memcg,
+which is the right thing to do, but of course there's always a
+small risk of some misconfigured userspace somewhere breaking.
 
-> Should this store in pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) be
-> done under priv->pcdev.lock?
+Besides, just a bunch of small fixes all over the place.  Nothing stands
+out much.
 
-Yes. I will fix it in v3.
+Testing a bunch more.
 
-> Would a malformed or crafted firmware image with such a line send adjacent
-> kernel stack bytes over I2C, until a zero byte or an I2C error is hit?
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 
-Yes, 253 characters plus CRLF fill all 255 bytes of line[], with no
-NUL. This is not new. I will send a separate fix to net.
+----------------------------------------------------------------
+Guikun Yang (1):
+      vhost/net: initialize the whole negotiated RX vnet header
 
-Carlo
+Hyokyung Kim (1):
+      virtio_blk: validate zone append sector from device
+
+Jia Jia (1):
+      virtio: console: fix use-after-free after failed restore
+
+Peng Hao (2):
+      vhost-net: free the zerocopy ubufs reference when a vq is reset
+      vhost-net: return the descriptors of a failed TX batch
+
+Stjepan Poljak (1):
+      virtio: Remove debugfs entries when device_add() fails
+
+Tao Cui (1):
+      vhost: account the per-device kernel allocations to memcg
+
+Yehyeong Lee (1):
+      iommu/virtio: bound the probe-property walk to the probe buffer
+
+Yuho Choi (1):
+      vhost-scsi: do not validate vrings during endpoint teardown
+
+ drivers/block/virtio_blk.c    | 65 +++++++++++++++++++++++++++++++++----------
+ drivers/char/virtio_console.c | 50 +++++++++++++++++++++++++++------
+ drivers/iommu/virtio-iommu.c  | 13 +++++----
+ drivers/vhost/net.c           | 35 +++++++++++++++++------
+ drivers/vhost/scsi.c          | 32 ++++++++++-----------
+ drivers/vhost/vdpa.c          | 14 ++++++----
+ drivers/virtio/virtio.c       |  5 ++--
+ 7 files changed, 151 insertions(+), 63 deletions(-)
