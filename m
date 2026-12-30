@@ -1,86 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798672972;
-	b=UakY1pyWEksYamm4uYln3bE65p2UjDyvnmQLoH9Vi/67Q6kM6xiMYiuz8mGGIBv14B8k
-	 OxjImGGn0Pk4w3O1HXOOrwFQqFuSc/ZJvf/db7Di8JGJotcGXrmafTM9stJKJYoJsITPB
-	 k31zB2qdyfZkL4AlbXgHv5vcJbNEWxC5snSJZas3CpHSUKpptYajmc8/lQYckAA7EA06P
-	 yeO9U5tEVO0hAOvVsEdpnbDMJNpFiMnWRB76wyheSNomPWpmWwoHhY3FNFKV6pChE2HnF
-	 hkygW+ZUcZ9Nj/2vryv0HIhLVPYYbgGsuDlSJ/22thnU4EiNGHfPuYpmzpTbRi5sQOA==
+	t=1798673170;
+	b=m2pp3/8miIxwidEliwk+v6cId+rqbZY3hV8SveLJigP56r/sfN3nm7I61KhcATW9bszt
+	 ejootCDcJXnEdANoaJqnEuE4oSthOVM8tanD2VyMbKwjdoiaTh5fl5THASLc8UDJ5agJ4
+	 KKdAbzLLyoC821US1js82UAU84f2EIelllhj60IXHjgXGwCymG5k0hMHHuHCszs+lMqNZ
+	 pJrmDy4rwR5JLxWDiXrxK3vcs2fmEoqyrMRb1FmJHOw3fi6EdbUD9TiTfKkqEWGH8Vjg4
+	 3XQPCrToIzufqi9Qyvo71/Ps/PJ2529o8+3zknqfR0yqBcKMgTEU9CReBNKYADbQYow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798672972;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=/Y87c3DYhfVa1o+vT9mUKtfM6ji3Yz5P896G0Awx37o=;
-	b=OY1kyD2jSOVfocHlUiZRH+atmxyHMW/ciEvcxq/dZyRMDN2f8vLl4spQGII7db+Zz7SK
-	 Ni2dkSvXQnM/AfvIJ4sPdFh2g6ZWmbxroPg8i8SneyM6fRH0bi1dX6Z3RlLWzyLQ5TKW2
-	 HY4JQ0bOkH1rMllpvZU7sKoV3vABFtamk1BnKRyGcMofIU0ZYKBMmYqRuHXFYcoU6RowW
-	 0kHxfh02qFaH8UHZweBP0zgwQmkPqbe/GwGGIVW7OGxUl0bfNPFKde1UjKdwLYFpggy0Y
-	 0FAa7CG31NS6dRSvpnJlCTUG7pcGMJmiWYKkoSV2Xcs4TwLlFOKaNABUDr/R8XaoIkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798673170;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=LeCdXHU2uNIpKzOywzBaa+t3K2BSkcgn2RWb4hnnR+A=;
+	b=eMV5WLZN0PNxR1p/cHTp959IFBKl7f5A/DhS9a2gfLUbUbez+0/6J1ZCpVfogRXqVU5Y
+	 vkDTZcjqfPlurrT64nA536oRdRTH897kSl09/Z5T79GTYodWYQeVKEg/utOPSZ/5pbf5P
+	 kVo8UPVefmMUmkcZhry+7lkWdEttNfzIT50sS219o8WP9gtrWJ3WLD55digHS3m/PJ7Gq
+	 kQwSNYzr/ijFP1EGZ9shfgemn4f4PS2oQKDTbYsfLpq/WAUSO2zDA9/HTUkhUIkP+5IPq
+	 wZx40tmzkzkbQXqnoo/FCQ0U80iq6UCy7fczC6intq4TW56RSDvUMijwNynd2VrXomA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n8RjTr39;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nR5/xSkx";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9244D606A683
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 23:22:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9244D606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1872606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 23:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n8RjTr39
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-56075a8ef5cso78400621cf.2
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 15:22:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798672970; x=1799277770; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/Y87c3DYhfVa1o+vT9mUKtfM6ji3Yz5P896G0Awx37o=;
-        b=n8RjTr39U3sa4IxZE/A9qNdBOfGRD+uvFhPH7DqGGM5KjPGZar8le6pkYeyOHZjIoY
-         8dQrVIaJ45z7X7Q8HsNJN7MCnsr0ik6dC1l6e4+X7LOYNrvsU42nrbKTPwZAtx3FIPTj
-         hCfbWnQNgFJ9MN4SsmWiYa6/kd4lULI9zP1AbSYlbK5X/fBZVXSyAtHeJ+caRmKtnaI1
-         +ibhWlbci7tJQ1TmqWi/Q5daW3z/1/3HczEybHOKg9syIqgzJP9yCAmxnXZCESWgzvo8
-         8uve1/n1D6uo3hcfuII3lmtEEbL08fI4coQ2mJ3nCQmjlDfpEhwFzQjpw3tayWHDNEJY
-         XavQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798672970; x=1799277770;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/Y87c3DYhfVa1o+vT9mUKtfM6ji3Yz5P896G0Awx37o=;
-        b=PC7/jH6ffNZ5qTnkeRv4XC4wgDOPi2DTA94zAfHkTtYlF9SAXeF/cP7O+pqOaEM3kn
-         UONndPzZ6UxI90g9JlCuxWhMS7re77v0fZOtI6sYZCdm951MqPkuhToBAAfDsDjowf3R
-         Tij30lDH4/APNpQVmZ774S1A5T1Yf+VF82IvCohI9ddNihqX6Y7I2bC9Dpo66NiRS3LP
-         U+jRkn2+huetbxdMJJv6h5brx5vZ6a6xgxZtHxu8KKMxACPVmiGNhzw0LDWxi3LH9A+p
-         jB0p3WpHDP+Xr99ziRrvaQbuuXjwDuXDtYrR9vchQApTfHeovGgf7w8FkAATVpeHo6Bb
-         8QEQ==
-X-Gm-Message-State: AB4q+uEn7dLgC+rXSMC4CRkVBH2EsIv0Xe0IF9mvLH1Aabmi7w49eKPN
-	W3ELWXzT8+1MhHuSuQGVUD6AXvCXkA6pfKwjArthad0GywkJJB/1DiCM
-X-Gm-Gg: AZFdTZf0oe/+Y+HHacmGQByKStE3chpHrUkQQ3Jy1dIkC4RQSUpx/Ymloi3KU0w116F
-	O6YKiVOqywkcWptN7vRrI7bXw0pAJ0yVDkKY0087Np75/lyDzOfiWcpFwJcLBIboHHMQKhxK7FN
-	QqQzqZj6EPya/t47M32fD/QwJGg7sQvv0bhuRaKnhywUwk3G14yS5X9hTS++5j/bEhDox1kYPQX
-	NsFuKJ0B1H+HhdBcwvxarfjjtF6nkc1UnlJakl/IAFQgzMT4yLiEdl2TZy60tnhKZJx6KDflvnV
-	51Ud0V/gARreHM+DLvFyh26kEK6DSxpoZkx6XpiNnS9cQi3bCmNyOAjwGoqWMxlqIq5ODRXCSkI
-	O/iTXbb2HIqq7KrgpH0LBTLoK4d2Y9tK95gGI1D5IIVow28rGh06fGbJv/+8gjJmTETYtZb4j8O
-	g/S4IjwLs+CGrZ10gAkJkUNBajqKC4kSvBOfTvteFfgYO1UihgVUFiOKKAwnWp8iCWKtDyV3r0I
-	b85vlCdFoJq3NmCCmeFHwwbm+DYwdYONv/JHKgTP0RflFa96ZT/KO3Pi4S361vwqyaOBAA8/XSQ
-	m0TF/ZibhJJ+i9Zrym0nveQRu2gKTrxAAuwYoJBQincHd4EoHhFk6g==
-X-Received: by 2002:ac8:5e51:0:b0:560:4660:c40b with SMTP id d75a77b69052e-5608f4c39aemr470253171cf.31.1798672970430;
-        Wed, 30 Dec 2026 15:22:50 -0800 (PST)
-Received: from [127.0.1.1] ([187.15.141.74])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560a48b5af2sm183150341cf.28.2026.12.30.15.22.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 15:22:49 -0800 (PST)
-From: Nicholas Dudar <main.kalliope@gmail.com>
-Date: Wed, 30 Dec 2026 17:48:52 -0500
-Subject: [PATCH net] vxlan: do not write the remote checksum into a shared
- skb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nR5/xSkx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D88701F000DA;
+	Wed, 30 Dec 2026 23:26:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798673169;
+	bh=LeCdXHU2uNIpKzOywzBaa+t3K2BSkcgn2RWb4hnnR+A=;
+	h=From:Subject:Date:To:Cc;
+	b=nR5/xSkx8AuEZnW638vAnF7qKv/dDE52Dv/jhMQpC401LuGG9XNzXTuZQc731Iy+r
+	 e7kSX/8kXOi3GyqH2A2PX4UQPY0O3M4XSJEAwiOFtjiTjPXDueA79CEAp1T3y4+nnW
+	 HSBzyYME+dRg1Ev0cRVzaI06WWYl2gCbHT/ND+3M39dXkh0eXks9AEZCCm16fBXB8L
+	 12hmEZ66L+MN+JdzlZ56T3y/+QUHkmvnl+3mXH4gFsjyZuPt5es8+FrpKknhR4e6Oh
+	 a3K8fv4aUP6vGkcRy1QwC/KJ7sk8oCS0lseE9iAtsqPGqgzV+FlKVnSKw/PmFUqF7U
+	 P8csbkLk5lykQ==
+From: Linus Walleij <linusw@kernel.org>
+Subject: [PATCH net-next v13 00/14] net: ethernet: cortina: Fix Gemini RX
+ buffer management
+Date: Thu, 31 Dec 2026 00:26:03 +0100
+Message-Id: <20261231-gemini-ethernet-fixes-3-v13-0-b94cbc2739db@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,80 +56,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-vxlan_remcsum_nopartial_unclone_20261230-v1-1-f032189e224d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2NUQqDQAwFryL5rlTXYrFXKbLENdYtGiVZRRDv3
- rWFfs4wvLeDknhSeCQ7CK1e/cQR8ksCrkd+UerbyGAyU+amyNJ1G5Ct0Oh0GS1PM0rwONiF3TA
- x2X+Yt13VVQXey1sLcW4W6vz2vXoCU4D6J3Vp3uTCeXJmDSqljSC7/lQxvI6ogQSO4wP1X6WNr
- gAAAA==
-X-Change-ID: 20261230-vxlan_remcsum_nopartial_unclone_20261230-1df9f93a764d
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Tom Herbert <therbert@google.com>
-Cc: netdev@vger.kernel.org, stable@vger.kernel.org, 
- Nicholas Dudar <main.kalliope@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33S3arbMAwH8FcJvq6GJFv+6NXeY+zCieU2bEtHU
+ soZh777SAc7GV5yLfGz/rLezaLzqIs5d+9m1se4jLfJnDuyp84M1zxdFMZizp1hZI+JElz0xzi
+ NoPerzpPeoY5vuoCFig6tF1vZZnPqzM9ZXyVz7r6YtXHSt7v5eurMdVzut/nX680Hvep/dMZd/
+ UGAYDNnwRxtienzt7Xh+6fbfHmhD95CcR9iQAgSc0hSQg6xgexfiBB5H7LrREqVJSbM2kJuAxH
+ tQw4QXE/eUo+xSmkg2UKyDwkg9DIk5Rr6mG0D+Q+I0O5DHhAG10utMXspbbSwgejg1wIgpMFyp
+ ux81qGB4hY6WHYEhCrSF2cVubTR0gY6uqMECJyiD1RCSkUaiPBDYjzYNuEaTkthlOA4teGINhQ
+ d7JvW69ZhQPKRqk//mYq3VDig1vuWYF3NGNhF+od6Pp+/AZHE8BPzAwAA
+X-Change-ID: 20260919-gemini-ethernet-fixes-3-f0403653f23a
+To: Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Willem de Bruijn <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Myeonghun Pak <mhun512@gmail.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, Linus Walleij <linusw@kernel.org>
 X-Mailer: b4 0.16.0
 
-With VXLAN_F_REMCSUM_NOPARTIAL set, vxlan_remcsum() stores the completed
-inner checksum in the packet, at an offset taken from the vxlan header.
-Before the store it only calls pskb_may_pull_reason(), which leaves
-bytes that are already linear shared if the skb is a clone. A packet
-socket on the underlay device or a second bridge port then sees the
-changed bytes instead of the packet that was received.
+The Gemini ethernet uses a custom software free queue shared by both
+ports. Its page metadata, DMA mappings and fragment references are not
+managed consistently as pages move through the free queue and RX queues.
 
-Call skb_ensure_writable() before the store, as commit 563ac32611f0
-("ila: copy skbs before input locator translation") does. Keep the pull
-in front of it so that a short packet is still dropped with its own
-reason, and do not copy without the nopartial flag, where nothing is
-written.
+Correct the DMA address bookkeeping and synchronization.
 
-Found with an AI coding assistant during a review of receive paths that
-store into packet data without making the skb head private, the problem
-fixed for fou in commit 89ca1693647d ("fou: unclone skb before changing
-the outer header on receive"). Reproduced on an unmodified kernel.
+Track exact fragment mappings with an XArray and keep
+in-flight page metadata in bitmap-allocated slots until all hardware
+references have been claimed.
 
-Tested in KVM guests on x86_64 with a remcsumtx sender, a nopartial
-receiver and a packet socket on the receiver's underlay device. The
-socket no longer reads the completed checksum, the vxlan device still
-gets it, and TCP transfers through the tunnel are intact. No net
-selftest turns on remote checksum offload.
+Serialize queue resize against the refill interrupt, harden fragment
+validation and teardown, then scale the default queue sizes for systems
+with 32 or 64 MiB of RAM.
 
-Claude Mythos 5.2 assisted with this patch.
+This series now stops at the RX queue memory sizing changes. Statistics,
+RX coalescing timer lifetime and retained TX pointer handling are split
+out into gemini-ethernet-fixes-4.
 
-Fixes: dfd8645ea1bd ("vxlan: Remote checksum offload")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nicholas Dudar <main.kalliope@gmail.com>
+This series wasn't so complex to begin with but Sashiko and the other
+LLMs just find more and more corner cases. It's for the better I
+guess.
+
+Further Sashiko review prompted the probe and allocation changes in v11.
+Live recovery of fragments with unknown DMA addresses remains unresolved.
+
+Before these patches the network driver would crash under strong load
+but it does not happen any more after. Tested on the D-Link DIR-685
+playing back media and transfering new media using ksmbd while
+issuing ping storms.
+
+Target this series at net-next. I will backport these changes to OpenWrt.
+
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
-A report with a reproducer follows to the maintainers only.
----
- drivers/net/vxlan/vxlan_core.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Changes in v13:
+- Reposted during the merge window at the request of networking
+  maintainer Jakub Kicinski.
+- Clarify that PHYs appearing after the deferred probe timeout require
+  a reprobe of the IRQ-only port.
+- Clarify the temporary GFP_ATOMIC RX allocation cost and which later
+  patches address it.
+- Scope RX statistics updates to avoid taking the free queue lock with
+  preemption disabled on 32-bit PREEMPT_RT.
+- Reuse a larger free queue while an RX drain is pending. Document
+  the full RX ring tests on the D-Link DIR-685.
+- Link to v12: https://patch.msgid.link/20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481@kernel.org
 
-diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
-index cb8c8e1fcc06..b12b867a252c 100644
---- a/drivers/net/vxlan/vxlan_core.c
-+++ b/drivers/net/vxlan/vxlan_core.c
-@@ -1567,6 +1567,14 @@ static enum skb_drop_reason vxlan_remcsum(struct sk_buff *skb, u32 vxflags)
- 	if (reason)
- 		return reason;
- 
-+	/* In nopartial mode the checksum is stored in the packet, at an
-+	 * offset the sender picks. A clone may share those bytes, header
-+	 * or payload, and must not see the store.
-+	 */
-+	if ((vxflags & VXLAN_F_REMCSUM_NOPARTIAL) &&
-+	    skb_ensure_writable(skb, offset + sizeof(u16)))
-+		return SKB_DROP_REASON_NOMEM;
-+
- 	skb_remcsum_process(skb, (void *)(vxlan_hdr(skb) + 1), start, offset,
- 			    !!(vxflags & VXLAN_F_REMCSUM_NOPARTIAL));
- 	return SKB_NOT_DROPPED_YET;
+Changes in v12:
+- Block late port publication and shared initialization during parent removal.
+- Reuse an unchanged free queue when its metadata pool has spare slots.
+- Document how lost RX fragment addresses can exhaust the shared pool.
+- Drain RX DMA before freeing rings. Verified late descriptor cleanup
+  and timeout recovery on the D-Link DIR-685.
+- Link to v11: https://patch.msgid.link/20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695@kernel.org
+
+Changes in v11:
+- Defer netdev registration until both ports have initialized shared hardware.
+- Walk back v8's unconditional PHY deferral: follow the driver core's
+  deferred-probe policy, then retain an IRQ-only port after expiry.
+- Use GFP_KERNEL for initial RX pages; runtime refill and XArray insertion
+  remain atomic.
+- Use virtually contiguous storage for CPU-only free queue metadata.
+- Walk back v8's unconditional idle-reopen rebuild: reuse unchanged queues
+  rather than assuming DMA disable flushes prefetched buffer addresses.
+  Unknown fragments remain pinned on an unchanged reopen.
+- Diagnose metadata slot exhaustion and invalid retained read pointers.
+- Document odd-pointer posting and buffer allocation limitations in the
+  normalization patch, naming the later patches which resolve them.
+- Link to v10: https://patch.msgid.link/20261205-gemini-ethernet-fixes-3-v10-0-9edd2057429c@kernel.org
+
+Changes in v10:
+- Rebased on the net-next tree.
+- Link to v9: https://patch.msgid.link/20261120-gemini-ethernet-fixes-3-v9-0-298671d799d5@kernel.org
+
+Changes in v9:
+- Rebased on net-next.
+- Drop all Fixes: tags.
+- Move statistics and other follow-ups out of the series.
+- Chop off patches to force the series down to 14 patches, save other concerns for later
+- Link to v8: https://patch.msgid.link/20261112-gemini-ethernet-fixes-3-v8-0-f55bd43e02d3@kernel.org
+
+Changes in v8:
+- Protect TX fragment statistics updates during process-context teardown.
+- Rebuild idle shared free queues on reopen to reclaim unclaimed fragments.
+- Separate RX buffer capacity from retained-pointer descriptor ring sizing.
+- Preserve PHY probe deferral and clean up fixed links on probe failure or removal.
+- Link to v7: https://patch.msgid.link/20261110-gemini-ethernet-fixes-3-v7-0-9c32a1a46aec@kernel.org
+
+Changes in v7:
+- Bound free queue refill work and release surplus metadata on downsizing.
+- Serialize TX completion statistics with the IRQ-side writers.
+- Fix ethtool statistics retry bounds and counter synchronization.
+- Reject pfmemalloc pages when recycling RX buffers.
+- Document XArray dependency for lifetime and recycling backports.
+- Reject TX rings smaller than retained hardware pointers, so now the
+  series has also started to fix things on the TX path.
+- Document the retained SWFQ pointer shrink and allocation limits.
+- Keep ports IRQ-only after PHY setup or netdev registration failure.
+- Keep parent-held port clocks enabled through IRQ draining and queue teardown.
+- Link to v6: https://patch.msgid.link/20261103-gemini-ethernet-fixes-3-v6-0-c4b5ff8a65d8@kernel.org
+
+Changes in v6:
+- Initialize statistics synchronization objects for lockdep.
+- Post free queue pages from the exact retained descriptor pointer.
+- Document replacement-page lookup failures and tag the DMA mapping fix.
+- Initialize and drain the RX coalescing timer around its IRQ lifetime.
+- Rebased on v7.4-rc1
+- Link to v5: https://patch.msgid.link/20261015-gemini-ethernet-fixes-3-v5-0-b5c9e2f7b8a3@kernel.org
+
+Changes in v5:
+- Preserve complete frames terminated by an empty EOF descriptor.
+- Recheck concurrently retired pages before consuming fresh metadata slots.
+- Fold RX ring metadata sizing and resize rollback into the page lifetime
+  fix.
+- Match free queue teardown unmaps to the saved full-page DMA mapping.
+- Preserve the hardware-owned free queue read pointer across rebuilds and
+  keep replacement rings large enough for its retained position.
+- Keep shared initialization parent-owned, quiesce inherited IRQ state
+  before child handlers register and force first queue setup from ring
+  state.
+- Link to v4: https://patch.msgid.link/20261011-gemini-ethernet-fixes-3-v4-0-4b1631b08f5d@kernel.org
+
+Changes in v4:
+- Protect stop-path RX statistics updates against preemption on 32-bit systems.
+- Validate final RX lengths against the Ethernet minimum and descriptor
+  transfer size so malformed chains cannot pass short skbs to GRO.
+- Charge the full posted RX fragment size in skb truesize accounting.
+- Reject free queue geometries that cannot post one complete page and
+  document the changed refill and recycling behavior.
+- Reset the free queue allocation cursor with its bitmap during teardown.
+- Bound recycler IRQ latency and release retained mappings for stack-owned
+  pages before allocating replacements.
+- Rebuild oversized free queues while both ports are down so RX ring
+  downsizing releases the surplus pages.
+- Scope RX statistics writer sections to counter updates for PREEMPT_RT.
+- Restrict shared free queue handling to port 1 so IRQ draining covers
+  every registered handler path.
+- Reset and mask free queue pointers when rebuilding the queue.
+- Reorder the shared queue ownership fix before the port lifetime fix.
+- Publish ports only after setup, serialize their lifetime with RTNL and
+  suppress independent child unbind while port 1 owns the shared IRQ.
+- Move child-unbind suppression and PHY teardown ordering into the
+  parent-ownership patch.
+- Link to v3: https://patch.msgid.link/20261002-gemini-ethernet-fixes-3-v3-0-3e1f25890ae8@kernel.org
+
+Changes in v3:
+- Add Fixes tags throughout the series, using the original driver commit
+  where no more specific offending commit exists, and replace Resolves with
+  Closes on the lifetime fix. I did not retarget the series to net
+  because there are dependencies in net-next and we are getting closer
+  to the merge window.
+- Keep PHY-less port 1 bound as the shared free queue IRQ owner and clear
+  stale parent port pointers.
+- Disable the port 1 Linux IRQ throughout free queue resizing so no newly
+  woken threaded handler can race queue teardown or setup.
+- Keep failed queue rebuilds quiescent in the IRQ-drain patch.
+- Serialize linear DMA lookups before converting them to an XArray.
+- Keep all XArray mutation under the IRQ-safe free queue lock.
+- Defer page unmapping until fragment lifetime is tracked, and fold DMA
+  synchronization into that fix.
+- Check free queue space before allocating and mapping a candidate page.
+- Rebuild free queue metadata when RX rings grow and roll back rejected
+  ring changes.
+- Recycle released pages with explicit DMA synchronization using the
+  existing free queue allocator.
+- Account inconsistent RX descriptor lengths as drops rather than wire
+  length errors.
+- Count partial RX frames discarded during stop as dropped.
+- Drop the cleanup guard conversion because it is not recommended for
+  network drivers.
+- Link to v2: https://patch.msgid.link/20260928-gemini-ethernet-fixes-3-v2-0-758a795d7a78@kernel.org
+
+Changes in v2:
+- Replace the page_pool conversion with several smaller fixes using the
+  existing free queue page allocator.
+- Split DMA bookkeeping, XArray lookup, bitmap allocation, cursor rotation,
+  synchronization, validation and teardown into individual patches.
+- Drain the threaded free queue interrupt before resizing the shared queue.
+- Allocate and DMA-map refill pages outside the IRQ-disabled free queue
+  lock.
+- Reject and unwind partial initial free queue fills, reset their hardware
+  pointers and leave the refill interrupt masked so setup can be retried.
+- Avoid full-page CPU synchronization after fragments enter the network
+  stack.
+- Bound RX lengths to the posted fragment and account rejected lengths as
+  receive errors.
+- Keep the fixes, and keep the add-on RAM sizing patch.
+- Link to v1: https://patch.msgid.link/20260920-gemini-ethernet-fixes-3-v1-0-3a2a50a83d89@kernel.org
 
 ---
-base-commit: 750d641b34bd02d1cf4d6c57919585f72db142d2
-change-id: 20261230-vxlan_remcsum_nopartial_unclone_20261230-1df9f93a764d
+Linus Walleij (14):
+      net: ethernet: cortina: Keep shared free queue parent-owned
+      net: ethernet: cortina: Keep ports bound for shared IRQ
+      net: ethernet: cortina: Drain free queue IRQ before resize
+      net: ethernet: cortina: Normalize free queue pointers on rebuild
+      net: ethernet: cortina: Correct free queue DMA mappings
+      net: ethernet: cortina: Index free queue fragments with XArray
+      net: ethernet: cortina: Preserve in-flight free queue pages
+      net: ethernet: cortina: Rotate free queue page allocation
+      net: ethernet: cortina: Recycle claimed free queue pages
+      net: ethernet: cortina: Separate RX buffer capacity from free queue size
+      net: ethernet: cortina: Validate RX fragment lengths
+      net: ethernet: cortina: Account RX buffer size in truesize
+      net: ethernet: cortina: Release partial RX frames on stop
+      net: ethernet: cortina: Scale Gemini RX queues to system memory
+
+ drivers/net/ethernet/cortina/gemini.c | 1048 +++++++++++++++++++++++++--------
+ drivers/net/ethernet/cortina/gemini.h |    3 +-
+ 2 files changed, 811 insertions(+), 240 deletions(-)
+---
+base-commit: da33363d4e38951ff54698117453311a1879ddab
+change-id: 20260919-gemini-ethernet-fixes-3-f0403653f23a
 
 Best regards,
 --  
-Nicholas Dudar <main.kalliope@gmail.com>
+Linus Walleij <linusw@kernel.org>
 
