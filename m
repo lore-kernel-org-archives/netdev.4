@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798662196;
-	b=0VtMF6JcTmIP5IWr+HLW3AlSGYvM1chFJ4F0iGIeuOnC5ZZJ2kSn331Y+3TIVHhVlT66
-	 rahVPy3e88ILrtCWpL6Dzm54rb9r8dZ/EpsucHRf5L3kxeG12y0nxTWNciParwYzmw9G4
-	 qjVIvplbFNly5Rhg13p1JAOtf97Op1iL/18x+nB8+vmKLx+hfkzwMD1k/0XV1Dn1Xb9SU
-	 QGCPiqCM+KadVCItYRB9uPJH78UxVaHKSsEmb0BYDxI0tBzWJtN5ER9oc58M0M/Cbq5bO
-	 lZ0nzliDVX3q94VY6fLHrXqrCC4ll0MC/WAMRyiVJu/RYE4Y7EbTQYlZlgJjd2Ku4Eg==
+	t=1798662379;
+	b=fXUlF70zDV276zsWcNYdWzKUcklBQzrpHNuOnnJbeDRwemQlWxxnf0g5R9FglWLhAdzF
+	 LIPOqHODMOESzz7fmspFqSpnoK/7ZUR8UC1MNe2GdS/dbziyuBC+bpAY08pgwa0JNc7G2
+	 1tM8NWIUsuqlTZaKQRAcjaPpoU/hCcdi3OtWnX+4+0oMxCpqXl1JRv8mk7KJjPpBQPVJn
+	 SAsR42j/o4/y2tqew00O7qjsi711tJhuu3LQjp9QEZN23bfdEICAb2fPcyoZY9MQYuPkK
+	 HHCyRtTAzwMNYRhjMRjCE8zu0f1+gsbG0H5tL5UYrg4ytD8aKMeyEEVa6kTMgBGhk/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798662196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662379;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=KLRNi5kHpHeM8ENOT9zd2i1PsGQjrDc98+BJ/FPHgPw=;
-	b=JFMnVzFPTv6e1fr5/YGiBVoHPT2L1BNJYCByxa+4Oio0FnfEsITunYcLDVn1NjhPSYXp
-	 0csrdF/y+59naumqqPg0Xs5yVIzWUWs4IWfhhuUK416mNjy18PyLZulFmfvh/gUEk5iYH
-	 6u4hn/W6wvpjZZm2BEfRK5cwh1OfRm9h3ZcChzk8wdNBxBfdNi+aRwCbGHHYpQKJz1YhP
-	 UnH5qlwdcV6gl/Ai4YvmaZ89/D5Z8bUx+0ch11yAEWF6yhT8z/QIlvxf92bkFnvJsYWo2
-	 MAIr8LfhCb4Prrs9Robp1SSOO96wDWYi1upXYVBhydtWavvJqBRA3ImGAs8o4/5GCgA==
+	bh=n8+Sj0CCYWoYf+ZF6DnqvTI4MnMuz/0bmo8tAxR16mk=;
+	b=Nkjs6jLloBydd+tPclpp8lEFLJfZ0j5raYDFX7IMZUzNu/dfO7IldlWz9U9lkElJ4tzG
+	 lr0u0OASwe2LHm5c5hIwW9SGFX+Xnfdt79fQKwtoBl2c1ORPst/iABZ9D3rA/XDBA0dWl
+	 qldyNglmPyP2evgResrA06vp1TtjAgaznXRkhDFYOaO9dkpUekISaITiauQlK0jcA1rf4
+	 7FNKimksdJTMX/hkTZ3SG0cNU3DAKrjZGHUfncpMRj32CV58/Yi2ZvKiO/Oo5fLCUuSEE
+	 Wa1CAz478oW30E7U93O0dXQVWeVAZPs5Jr66eGg4PUAmv0YYB56+ETLi1PM3ZhTxMZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aClmCkRc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX00F78F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7596606A683
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 20:23:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C70606A692
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 20:26:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aClmCkRc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38F561F000DA;
-	Wed, 30 Dec 2026 20:23:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX00F78F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A60A91F000E7;
+	Wed, 30 Dec 2026 20:26:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798662195;
-	bh=KLRNi5kHpHeM8ENOT9zd2i1PsGQjrDc98+BJ/FPHgPw=;
+	s=k20260515; t=1798662379;
+	bh=n8+Sj0CCYWoYf+ZF6DnqvTI4MnMuz/0bmo8tAxR16mk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aClmCkRcQsu897x5qErs2T0BjCcL5Ak0AGPiRTE/ErQj/cu8ggV66GpNoybeqBs5m
-	 KfM9FruKtivKg3A+RO8TdMPU/ijD3O5jxAMLkAvXCwaOv527ToUMajx8F38ZqtWPcN
-	 ujzd9+YRGvdi8nw/C9fxF2Ht94E3O6DtoSlSf1G/0S/ygBgmJ+545Y8MpK3XLK4Otv
-	 9SdHK2HAGKL6jNtA6d9/SoPci7Q6V/aQHLgdmAzLxn6vbMVQQeFX98CqtKIIgHgWd9
-	 BqTlOmSEcsg2uSy19N2nxLOeHHzB4cdzAOZ2RFW1dDtjOqDE1q9AhoXrDdS3+YX1xe
-	 mWOjdbg0xCFpw==
+	b=OX00F78F1rwFc8wYZDmmYQoCSJPE/HVjFnT+Ow/RrhVC3rBsdUu/66ti9S9PJwnr1
+	 tMqpCh3b6tBnWauNYj13E6KszQViAqApiZhOuIrg1jgG89hjd3hM996CkyBt4RouN0
+	 hRzbuNDFt7FZPpFnCMJMoajAfpOHZ8b94P6OrJmqhE8NWzar9mD23SRDpLyzAOYFwS
+	 Ds/raWRRpveC7XfxXJGKAJrx8WRJEcar360u0Ujih5cWzTPK4Jc2iHqqqs6m+Qr8yp
+	 3ehx4P09uWV/niUtjuVDYb2U5eQpBeGtrrIGrAfy7TgoP9yEpgolApWVIdqraoPLGJ
+	 oSzOGOuPRz7Yg==
 Subject:
- Re: [PATCH net] tun: purge the write queue when a detached queue is closed
+ Re: [PATCH net] net/sched: cls_route: store fastmap entries under the full id
 From: netdev-bot+sashiko@kernel.org
 To: omermetekaya0@gmail.com
-Cc: willemdebruijn.kernel@gmail.com, jasowangio@gmail.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, mst@redhat.com, netdev@vger.kernel.org
-Date: Wed, 30 Dec 2026 20:23:14 +0000
-Message-ID: <179866219475.2435140.7979019025284966820@kernel.org>
-In-Reply-To: <20261228202335.412249-1-omermetekaya0@gmail.com>
-References: <20261228202335.412249-1-omermetekaya0@gmail.com>
-X-sashiko-severity: High
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, netdev@vger.kernel.org
+Date: Wed, 30 Dec 2026 20:26:18 +0000
+Message-ID: <179866237824.2435140.17053245050027701622@kernel.org>
+In-Reply-To: <20261228212134.413346-1-omermetekaya0@gmail.com>
+References: <20261228212134.413346-1-omermetekaya0@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,7 +67,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0 (1)
+Critical: 0 · High: 0 (1) · Medium: 1 (2) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,118 +75,193 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] With vhost-net TX zerocopy enabled (experimental_zcopytx=1) and
-  rx-frames non-zero, a packet left batched on a tun queue still pins…
+- [Medium] route4_classify() in net/sched/cls_route.c reads dst->tclassid
+  into `id` at line 147 and uses that value for the fastmap check and…
 
 Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but the selftest
-  detach_close_delete (tools/testing/selftests/net/tun.c:529-535) runs…
+- [High] This problem wasn't introduced by this patch, but `route fromif
+  DEV` filters in net/sched/cls_route.c only match when DEV's ifindex is…
+- [Medium] This problem wasn't introduced by this patch, but an in-flight
+  route4_classify() can store a stale fastmap entry after…
+- [Medium] This problem wasn't introduced by this patch, but
+  route4_classify() in net/sched/cls_route.c calls inet_iif(skb) at line…
 
 --
 
-tun: purge the write queue when a detached queue is closed
+net/sched: cls_route: store fastmap entries under the full id
 
-This commit adds a tun_queue_purge() call to the branch of __tun_detach()
-that handles closing an already detached queue. Packets batched on
-sk_write_queue while the queue was detached are then freed on close, instead
-of pinning the socket, the skbs and the netns.
+This commit changes the fastmap key used by route4_classify() from the local
+id, whose lower half may already have been cleared for the wildcard pass, to
+dst->tclassid. The intent is that results from the wildcard pass are cached
+under the realm that later lookups will actually use.
 
-> diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-> index a177a35eeb494..2780a8512aee3 100644
-> --- a/drivers/net/tun.c
-> +++ b/drivers/net/tun.c
-> @@ -643,6 +643,7 @@ static void __tun_detach(struct tun_file *tfile, bool clean)
->  		tun_set_real_num_queues(tun);
->  	} else if (tfile->detached && clean) {
->  		tun = tun_enable_queue(tfile);
-> +		tun_queue_purge(tfile);
+> diff --git a/net/sched/cls_route.c b/net/sched/cls_route.c
+> index 6f8b4a98bb842..b1279a5980c4b 100644
+> --- a/net/sched/cls_route.c
+> +++ b/net/sched/cls_route.c
+> @@ -125,7 +125,7 @@ static inline int route4_hash_wild(void)
+>  		}						\
+>  		return r;					\
+>  	} else if (!dont_cache)					\
+> -		route4_set_fastmap(head, id, iif, f);		\
+> +		route4_set_fastmap(head, dst->tclassid, iif, f); \
+
+[Severity: Medium]
+Can this second load of dst->tclassid return a different value from the one
+route4_classify() used for the lookup?
+
+The fastmap check and the filter walk use the value read earlier:
+
+	id = dst->tclassid;
+
+The key is now read again here, and also in the ROUTE4_FAILURE store at the
+end of route4_classify().
+
+In net/ipv4/route.c, rt_set_nexthop() makes the rtable visible to other CPUs
+before tclassid is final:
+
+	rt->dst.tclassid = nh->nh_tclassid;
+	...
+	if (unlikely(fnhe))
+		cached = rt_bind_exception(rt, fnhe, daddr, do_cache);
+	else if (do_cache)
+		cached = rt_cache_route(nhc, rt);
+	...
+	set_class_tag(rt, res->tclassid);
+	...
+	set_class_tag(rt, itag);
+
+With an ip rule that sets realms X, a route without a realm of its own, and
+itag == 0, could this happen?
+
+CPU0
+rt_set_nexthop()
+   rt->dst.tclassid = 0
+   rt_cache_route()
+
+CPU1
+route4_classify()
+   id = dst->tclassid (0)
+   walks the table for realm 0
+
+CPU0
+   set_class_tag() changes tclassid to X
+
+CPU1
+   route4_set_fastmap(head, dst->tclassid, ...) stores the realm 0 result
+   under X
+
+Later packets with realm X and the same iif would then get the wrong class,
+or a false miss, until the slot is overwritten or the fastmap is reset.
+
+Before this patch the key always came from the single snapshot in id.
+
+Would it be better to save the full id in a local variable before it is
+masked, ideally with the initial load done via READ_ONCE(), and pass that
+variable to both route4_set_fastmap() calls?
+
+>  	return 0;						\
+>  }
+>  
+> @@ -194,7 +194,7 @@ TC_INDIRECT_SCOPE int route4_classify(struct sk_buff *skb,
+>  	}
+>  
+>  	if (!dont_cache)
+> -		route4_set_fastmap(head, id, iif, ROUTE4_FAILURE);
+> +		route4_set_fastmap(head, dst->tclassid, iif, ROUTE4_FAILURE);
+
+[Severity: Medium]
+This is a pre-existing issue, but can an in-flight route4_classify() store a
+stale result here after route4_change() has linked a new filter and reset the
+fastmap?
+
+The filter walk runs under RCU without fastmap_lock. The lock is only taken
+later in route4_set_fastmap(), where the check is:
+
+	if (f == ROUTE4_FAILURE || !f->dying) {
+
+This accepts ROUTE4_FAILURE, and any live but less specific filter, even if
+the table changed after the walk:
+
+CPU0
+route4_classify()
+   walks the table for realm R, finds no match
+
+CPU1
+route4_change()
+   rcu_assign_pointer(*fp, f);
+   route4_reset_fastmap(head, fold);
+
+CPU0
+   route4_set_fastmap(..., ROUTE4_FAILURE)
+
+Packets with realm R and the same iif would then bypass the new filter until
+the slot is overwritten or the fastmap is reset again.
+
+The patch does seem to widen the exposure. ROUTE4_FAILURE and second-pass
+results used to be stored under id & ~0xFFFF, so lookups for realms with a
+non-zero low half did not hit them. They are now stored under the full id.
+
+Could a generation counter, sampled before the walk and checked under
+fastmap_lock before storing, close this?
+
+>  failure:
+>  	return -1;
+>  }
 
 [Severity: High]
-Can this purge be reached when the batched packet is a vhost-net TX zerocopy
-skb?
+This isn't a bug introduced by this patch, but do route fromif filters only
+match when the ifindex is a multiple of 16?
 
-With experimental_zcopytx=1 and a non-zero rx-frames value, handle_tx_zerocopy()
-in drivers/vhost/net.c takes a reference on nvq->ubufs for each zerocopy
-packet. It also sets MSG_MORE when the avail ring looks non-empty:
+route4_change() picks the bucket for a new filter with:
 
-    atomic_inc(&ubufs->refcount);
-    ...
-    msg.msg_flags |= MSG_MORE;
+	h = from_hash(f->handle >> 16);
 
-tun_get_user() attaches the ubuf with skb_zcopy_init(), and tun_rx_batched()
-then parks the skb without orphaning its frags or checking tfile->detached:
+For a fromif handle, from_hash() returns:
 
-    __skb_queue_tail(queue, skb);
+	return 16 + (id & 0xF);
 
-If the next descriptor is invalid, get_tx_bufs() returns a negative value and
-the loop in handle_tx_zerocopy() ends with no flushing packet sent:
+route4_classify() searches the bucket given by route4_hash_iif():
 
-    if (unlikely(head < 0))
-            break;
+	return 16 + ((iif >> 16) & 0xF);
 
-When vhost-net is then closed, the wait for that ubuf reference comes before
-the tun file reference is dropped:
+inet_iif() normally returns a plain ifindex, and route4_policy caps
+TCA_ROUTE4_IIF at 0x7FFF. For any ifindex a filter can name, the lookup
+therefore always uses bucket 16.
 
-vhost_net_release()
-    vhost_net_flush()
-        vhost_net_ubuf_put_and_wait()
-            wait_event(ubufs->wait, !atomic_read(&ubufs->refcount));
-    ...
-    sockfd_put(tx_sock);
+A filter for ifindex 2 is linked into bucket 18, so it is accepted and dumped
+correctly but never visited by route4_classify(). The resulting miss, or the
+result of a less specific filter, is then cached by the route4_set_fastmap()
+calls changed in this patch.
 
-The parked skb holds the reference, so the wait doesn't finish and
-sockfd_put() isn't reached. That means tun_chr_close() -> __tun_detach() ->
-tun_queue_purge() never runs for this file.
+The existing fromif test in tc-tests/filters/route.json (6573) only checks
+the filter dump, so it would not notice this.
 
-Would this leave the closing task in an uninterruptible wait, with the tun
-socket, the skb and the netns still pinned, until something else such as
-deleting the tun device purges the queue?
+Should route4_hash_iif() return 16 + (iif & 0xF) to match from_hash(), as a
+separate patch?
 
-vhost_net_set_backend() appears to have the same ordering, calling
-vhost_net_ubuf_put_wait_and_free(oldubufs) before sockfd_put(oldsock), while
-holding n->dev.mutex.
+[Severity: Medium]
+This is also a pre-existing issue, but what does route4_classify() use as the
+input ifindex when the skb carries an IPv6 dst?
 
-The circular wait itself is older than this patch and also affects attached
-queues. However, the commit message says:
+The dst is only checked for NULL before this call:
 
-    Tested in QEMU with vhost-net
-    leaving one batched packet on a detached queue: the netns was never
-    released before and is released after the change.
+	iif = inet_iif(skb);
 
-Does that still hold when TX zerocopy is enabled?
+inet_iif() treats the dst as a struct rtable:
 
-Some options might be to not batch zerocopy skbs in tun_rx_batched(), to
-orphan their frags before queueing, or to flush the tun batch when the vhost
-backend is stopped. For detached queues, not queueing in tun_rx_batched()
-when tfile->detached is set would also avoid it.
+	if (rt && rt->rt_iif)
+		return rt->rt_iif;
 
-[Severity: Low]
-This isn't a bug introduced by this patch, but could the selftest for this
-branch be extended to cover the fix?
+On 64-bit builds, rt_iif in struct rtable overlaps the first four bytes of
+rt6i_dst.addr in struct rt6_info. For filters attached with protocol ipv6 or
+all, IPv6 prefix or address bytes would then be used for fromif matching and
+as part of the fastmap key.
 
-The existing detach_close_delete test in tools/testing/selftests/net/tun.c
-reaches the branch changed here:
+For example, a route to 2000::/3 gives an apparent ifindex of 32 on
+little-endian.
 
-    TEST_F(tun, detach_close_delete)
-    {
-            EXPECT_EQ(tun_detach(self->fd, self->ifname), 0);
-            close(self->fd);
-            self->fd = -1;
-            EXPECT_EQ(tun_delete(self->ifname), 0);
-    }
-
-It never leaves a packet in sk_write_queue and doesn't check that the socket
-or netns is released, so it would pass with or without the new
-tun_queue_purge() call.
-
-A regression test would need rx-frames > 0, a sender that passes MSG_MORE
-(such as vhost-net) to leave one packet on the detached queue, and a check
-that the netns goes away after close. A plain write() wouldn't be enough,
-since tun_chr_write_iter() always passes more=false.
-
->  		sock_put(&tfile->sk);
->  	}
->
+Can this miss the real input interface, or match an unrelated fromif filter?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228202335.412249-1-omermetekaya0%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228212134.413346-1-omermetekaya0%40gmail.com
