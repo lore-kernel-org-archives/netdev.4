@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635189;
-	b=ou9Ar90kGzd9+HOSSqfrGzBstBi6P3ZeCJh5ezr+Ci1abkEoORpP/AbTVPkIeoYYF9Hm
-	 dSA8b4bqSOlsjv+l7UFlXRImWM3G31QTVIo/bBZMYkmfop2uV9M8frY71Cs2a0PUpVYZv
-	 jny1ZTm6Cvgd1764HlXH8gZggRJcaQ8eaV67BY9bLzDbpXA2aov2k3wOsh+Ofk6/JYOVx
-	 gaPg3fwCiG6Hn/1gNPQDsZKpvXJz/G1mT/1I9RWpJiTD5FMRXBpPpjkwSSgZSqUkZYjhS
-	 WZXaueCI4FSwtz+vppB6uK0AQig4JvAOoVUMJ/Rt2sTAsLTzTQKfm1a1p7RZe8JJGyg==
+	t=1798635472;
+	b=ingQJ3FQAZXD43xdxEXkNhInPMdUrpionIqIsA9PIWEkQTUjwdPLRi/UutGJsc6tPq9Z
+	 BKm7Xc4K91JmNKg+F9LH4HYboDFuojzDUAEDv4tgryA0Z+3+eVy26WRTJdCZ1TgGpTl72
+	 CbpckmjDFz4Z0UTn71hQ6NSkaBa9v7b4hjzTNtCWHsj254FFnNmPr3lysNG2uRkElY8tY
+	 +QBQ7YaD2VzRvcnZgiYrIMooYcv+0btsqvCegoyhZxsYm6adZiLLIVQGH+3AK/jUcaf3H
+	 7iDsj/58Y4NukJxMFZDYKl885aAmHutQon+B4Z8RbEs4yKDgzN56WASO7rPjmGIsmHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635189;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=nTd/5CocTkLwdFoiaH2Qa5cAm1GetIstZJECNUL1dkU=;
-	b=KeQhSXVbVqD7aEFgQrwa1HKQda/SiQ3yd1CydZS7cSUsS0iIy2Muo4z+xGuWJgJeDidW
-	 YmSzGpUxcP8afwFYKG0PWM10ff/m0HzFzKmIF8F2ebvgtmR0xePru1aP1QRVDnNh4gbY3
-	 YQ8drLyjDiCQcS8+mtRNjivOItEKRh9TfiLBpE6WM6c6Ndv+WftzSsHANyt66rRiaoC22
-	 f51Or6axKlg6JP0qrw2UTINI6N1lf/3b1TGLOPqM7v7raVk/iH2chS9k38GBPmNPIHyrV
-	 nezmRrWC9hz51Q6wBHv++k1cXHgxiu18DN+W18nc+QBv4TnEE1FJUkov083OXTYgHig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635472;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=plB/qw894KbN23y1882rpniqs2UpPBZxwxUwqLtKZO8=;
+	b=mFRiCR/tgmVlAUjNw9q2631pj7J4fDdB9tH62Umtq5+20V4zQWPwJYE08wJZefYBhRPw
+	 WUhBCdfV9WvtAv5cQ25Q/k3vDJZUHAMRucoUIpahrULcaD3tzxZPiR9CY4wwHTeRFpNrp
+	 OQZa8F5cu8LIr0QJYC51hLopOfkZOwt4C/9AuAPrhnc4dRHSoEirKZygfO4NHOyi5wS89
+	 aVV6Seew+m7TlMNzU6zY1cX7kmtkeerypHHctw2HfODxM8CBXZ1Awyyi/NdSpvX6jmQu6
+	 JP/1GiDLIFkmwYCgqAD4zTTHUlLmzMYoD0eF7q29kqy1ijIyhAWQuJUryPKyPMZQSRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=dzPr1HLi;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wcmd8EIk;
+	arc=none smtp.remote-ip=95.215.58.12
+Received: from out-12.mta1.migadu.com (out-12.mta1.migadu.com [95.215.58.12])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094E2606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:53:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 094E2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D38EF606A68F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:57:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D38EF606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=dzPr1HLi
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so64363865e9.3
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:53:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1798635187; x=1799239987; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nTd/5CocTkLwdFoiaH2Qa5cAm1GetIstZJECNUL1dkU=;
-        b=dzPr1HLisCZmmu1RCNpSynxoXH6UeIj3d7X0/216tTw0W65x7kVBaZl1i3IKcAU9nL
-         80ELEKbizn8ccG6zI7IZLUOybQQd5vePZSL9diavBfiWVZ2iMp8hqDTLpSbROU2FUQhd
-         i2bbqAQHjjLN78gS2mGiOSPMCrc9cgTg+8oeoYYWg005X6sCrmaitFYWyd3HE39V1XEE
-         IupQoKFxAXH9Pg7Lj6R8+fuoF3/1chLQ1hbsKx3ZvjGl0xk7VS+qWls5rKuHxKAwV4yw
-         FQnCEDRnMJJo54pE2o5yElw7Xh67tPGLC8IMlXNG7F6ZUFVTyE0kBRf4RdUE3BYomoVv
-         M1ZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635187; x=1799239987;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nTd/5CocTkLwdFoiaH2Qa5cAm1GetIstZJECNUL1dkU=;
-        b=OKs17zrrEhgpzcEVzjf2D6rF0CBDMUk07/5jboaDty6umro1NAOuIwMx6YDpJqifTd
-         dpc3sBQf6ET5olZMtVfFrcQRzUaieAhoQk1rn8700YnVwLVDdvCZt12DvFoLhfetaCmh
-         IGM+DzOaIAN8pFYpKirDUronMFasN9nPA07H9/bL8bppeNhgsfn60vNRFpVc0/OItjlt
-         TSDngvRZK8poRvBXMy1cfZ3p0xmFgnxCUJY0kC3hY1gY336i22RWDpe3di+O+QnGv429
-         V7fnTjv6sIV/hNK2O2/9JASvdOO9L6Rj5uTmwMQgvdYhytTTBZ8xM9wgLITLlFa9rCTc
-         wVaA==
-X-Forwarded-Encrypted: i=1; AL+hErHvjOTDGtmRAhN6FCkwJ8++wmQgFwpJAOsFFCF7FMo1b1jJrAbCSk3fg5ulHQv9tFCRbGpF7nI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFlao4kmGOAPi0NuzJbqCbWqWJlggIiX0AGrDLsKW7LV5eHEEV
-	jg6nNuKgZ3mOSGfsw905lNAUpGM9NOVOxssKEOpSlBTk1/U9NtM9Co/7zujSiz9VjYc=
-X-Gm-Gg: AZFdTZcGllqzPJQN9pUzUU2HXybPQjThDfvXNUd/QhdqyZ/XCp99FaG0KS6+Js1oVCr
-	fY8DLyJRp/9iZnhgTaVRi1EzYnnOWe9Ph5JrkGQP5QIMxdqEIeHMw1A5SQW9wQUHbGb9baEuXUg
-	mQ92yANSkbiWxGThKgjc6+lkLXMfw6FkcNRsuyC8vCNxOIvP8hhEImnRAUDH3gLYi1vdO+iFN/G
-	TNBqRItYD9kn/Wa3BU88Q8asGHKVXEzxuq8vMR1LqTrF1ND/wBgjXamDASFHpM5oUNgSftLcjTJ
-	JO4/E+HvAwu10HkjM//Qw/mMkUg6msFLo2r/44poxIheUgoPdz60SEErjq0Ra2g1ZITJyzc04tV
-	EqrY9q3ukoPVR3Vi5gCL5daXxv9Jr2u/oLveSGPv9eqv7TSu3eXvPQw4fpw6OjqFB/S3GzdiCtz
-	cv+JgnjNPOWLybS9Lzgrt62Nx13mOanGgjiHEiLS/WffxFzwhvV3yMpQYi6nYHGbgR1t+BieihM
-	Xz1iJR2vMH9T5+PZiGDF1yZxPz51OhDpFF1Rm41Nzr9wNZ88xoSTFryd1FW17jsimCmR9k2xB8y
-	4MBhvL+QEvhYUJCxfmsbrnz5zhip+1tiP+Vvjk6F
-X-Received: by 2002:a05:600c:468e:b0:4bd:c852:6e2e with SMTP id 5b1f17b1804b1-4bdcf8ce5eamr418920355e9.21.1798635187329;
-        Wed, 30 Dec 2026 04:53:07 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm541959185e9.0.2026.12.30.04.53.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:53:06 -0800 (PST)
-Date: Wed, 30 Dec 2026 15:53:03 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: "Frank.sae" <frank.sae@motor-comm.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Willem de Bruijn <willemb@google.com>,
-	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org
-Subject: [bug report] net: phy: motorcomm: add YT8831 2.5G PHY basic support
-Message-ID: <azT-r-WkHpE5CEz-@stanley.mountain>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wcmd8EIk
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=EjkNldOSDj/k1FAjulHtVqfMJPHshw6E9e0t/6ZXWzQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798635469; v=1; x=1799240269;
+ b=wcmd8EIkoCTj1tTkjNrFOd5nwmq8iDDSRJRL2GvbQVfAsy4Smiwytd2yW//qaLRYR1ttaGkm
+ 7eCAMOCmXi+REWn3Dzklu+KzhnRP6WRSfb4udZBh0nglJbG1A5K3lIeJlTCUKuJmIy4/rQH5Q9g
+ LY5nCde6o4pgRVgiXDPl4yz0=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 981409863c0a337a;
+	Wed, 30 Dec 2026 12:57:49 +0000
+X-Mizu-Trace-ID: 981409863c0a337a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <986f06d7-e04c-44b7-b526-33bd19e6bd63@linux.dev>
+Date: Wed, 30 Dec 2026 20:57:43 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,57 +58,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
+To: James Sawyer <jamessawyer@outlook.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Paul Mackerras <paulus@ozlabs.org>,
+ "linux-ppp@vger.kernel.org" <linux-ppp@vger.kernel.org>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ Sashiko <sashiko-bot@kernel.org>, James Carlson <carlsonj@workingcode.com>
+References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+ <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
+ <DU4P194MB2971A02F3E4C46B7C7E57B3EA720A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+Content-Language: en-US
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <DU4P194MB2971A02F3E4C46B7C7E57B3EA720A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello Frank.sae,
+On 12/30/2026 6:38 PM, James Sawyer wrote:
+> Hi Qingfang,
+> 
+> On Wed, 30 Dec 2026 17:09:27 +0800, Qingfang Deng wrote:
+>> Given that it's outdated, unmaintained, and flawed, I'll consider
+>> removing it sometime later.
+> 
+> I have no objection to removing it. I don't use multilink, and I don't
+> know of anyone who does.
+> 
+> I would still like these two fixes to go in first. A PPP peer can panic
+> the machine with either bug once multilink has been negotiated, and
+> stable kernels will keep the code after it is removed from mainline. The
+> fixes add 16 lines and are tagged for stable.
+> 
+> Do you see a problem with the patches themselves?
 
-Commit 38150a87d4fc ("net: phy: motorcomm: add YT8831 2.5G PHY basic
-support") from Nov 30, 2026 (linux-next), leads to the following
-Smatch static checker warning:
+No. I agree that the fixes should go into the net branch.
 
-	drivers/net/phy/motorcomm.c:2751 yt8831_top_init()
-	warn: inconsistent returns '&phydev{0}->mdio.bus->mdio_lock'.
-
-drivers/net/phy/motorcomm.c
-    2729 static int yt8831_top_init(struct phy_device *phydev)
-    2730 {
-    2731 	int old_page, ret;
-    2732 
-    2733 	ret = old_page = phy_select_page(phydev, YT8831_RSSR_TOP_SPACE);
-    2734 	if (old_page < 0) {
-    2735 		phydev_err(phydev, "Failed to select page: %d\n",
-    2736 				old_page);
-    2737 		return old_page;
-                        ^^^^^^^^^^^^^^^
-phy_select_page() takes the MDIO bus lock even when it fails.  The
-comment says "phy_restore_page() must always be called after this,
-irrespective of success or failure of this call."  So this return
-leaks the lock.
-
-I really feel like phy_select_page() should drop the lock on the
-error path.
-
-    2738 	}
-    2739 
-    2740 	/* Disable broadcast */
-    2741 	ret = ytphy_write_ext(phydev, YT8831_MDIO_ADDRESS_CTL, 0x101f);
-    2742 	if (ret < 0)
-    2743 		goto err_restore_page;
-    2744 
-    2745 	/* Gloable Reset */
-    2746 	ret = ytphy_write_ext(phydev, YT8831_CHIP_MODE_SEL, 0x2000);
-    2747 	if (ret < 0)
-    2748 		goto err_restore_page;
-    2749 
-    2750 err_restore_page:
---> 2751 	return phy_restore_page(phydev, old_page, ret);
-    2752 }
-
-The same bug is in yt8831_serdes_init():
-
-	drivers/net/phy/motorcomm.c:2785 yt8831_serdes_init()
-	warn: inconsistent returns '&phydev{0}->mdio.bus->mdio_lock'.
-
-regards,
-dan carpenter
+Kind regards,
+Qingfang
