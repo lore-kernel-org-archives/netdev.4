@@ -1,62 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798640864;
-	b=cwEsszSOB3f5FaJb1by2l1CXs+7mguNccrcD+XySx1eb+XvwkB2z2kWqUfikq8kT/Qoz
-	 t9g4BvagxcAIjV/T4XmCBNPNb5GJw5zvSQha0n7FKVapR3AphhYVZSEeWGggohteZNsLM
-	 NJq7irgi1d9s0+IY7q+p79SmNcAJfnWDKVX+lbVwuZVzYCRRzrjOZSLhXSbV0HpD2i1tm
-	 Zvr4LvMB7RrDhWJBi9nxB2iqpIVSnFPRI7cVAGNSgc32AfPYQ3h3xZ7soNnQw4Oe2IHSa
-	 11wCUJptYkmHNs64GH5Trn/ESt54Bn8tXWvTZ5wkz1gPpc2izECVRPc8UPSXjXNXFXA==
+	t=1798641281;
+	b=1GVyR3TDb/seYPzG69JWB3YnhLnnhkIP5DdpOpPl7W52eMQRm+sw/Pmw8QPC3JQkWgWt
+	 U75wL5iQo/ZeLmqo9jd5PKoKD43VQwjmrYgsm29UQlZqnxxKd3XTJVXgtqUYmHUVtsqdW
+	 obAY+4W2XTE/Qi/zqhOtts7zu6oNNrX1lXQx4LBnUKeZxP6gla2wM0oX/PWO5tN418CUo
+	 YBJrtI9i/wWnawrfGaERW59GNaBQnqh2GguvW1xK9x/bDO7tuAg7FUc7iyheDMnh+SKtX
+	 D7zdQJ+g1g0kHRudMYr7Z4XEp4W8GcK9+jCH1hZP0JkpWRe7hNQ7mCbKCJyv0uRESaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798640864;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=GNAhrkDMApbVxF7fMZjOpy+z2PsCl1lYEApDGRueHRw=;
-	b=NmwSdhjXI2oodEcJorBNJfIKaqLqhMHbzxQvur0REkYpyQdzDVPHBCTw9hbJzVV5Oztj
-	 rmiNwV6uyHr23DvDlvtZppNt8TN2x+Sr19hGbLz2LTEv+dD9bZpWkpa+5Es1pmWuHi0yO
-	 QsGr2dl1LpOBLy4nQN5cNkYYXfyADgbpCT8Ob22ZCrdQeTptx0t/Z/mzCIYcfooGlYZQR
-	 Q0unVJq33yPi35JVvqh+CFYUpxrjGjTdAKZBDMZ50c9vZAUKEOLRre9a4q/EMsY8qvYp/
-	 2bqi0XemjFfmxUrNIS/chkZ9Nr24q1vSsgRj636Z4LFgX7DuSPYzRU9zz+HSwgO83lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641281;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=euUazcStt46i/S/aJtH4mNQPNO+74EMJl/C4tkBswsg=;
+	b=KYLCB4BfY3p5OvraAPEHrGjHQHGwJ3Ga/NCsTS+rBbzqwpJnjZjRVKTxwzr8SnKT11Np
+	 zn+UiYLuQa469n0AH5OnlYY03PgzefEexYXNZaa1yi0jd+HcGbHfmYRQYfyb2zz7QPI1z
+	 Hw9iQZBhx+d3U1cFpNdBiVeNVm95m/Tskf9XwIjF7/R+MVS75op0z8TUlEGEcmbtJkRDl
+	 8AjTCPiFvaNQ646SK0hQTHsVq7SxOxWCpABjqYS398lPhhm6LZrqj7Hrkz5GYTWTaqoVJ
+	 e6LQ1A/tCYsjRXmEkf+CTGmkFk6I6EMPUTVSGCW8T/UZtsxO7++BH3mVQAdcTLNinJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vr9S1/V0";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=h5SMYA1J;
+	arc=none smtp.remote-ip=209.85.216.99
+Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F76C606A682;
-	Wed, 30 Dec 2026 14:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C44B606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 14:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C44B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr9S1/V0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B861F000DA;
-	Wed, 30 Dec 2026 14:27:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798640864;
-	bh=GNAhrkDMApbVxF7fMZjOpy+z2PsCl1lYEApDGRueHRw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Vr9S1/V0FIXVCYYZlJ0Scqcm/8QGKctis3El72PZkJgS3v/PSiL/0GbYKz2Cc8yEm
-	 UATJ6nXjQU3bJMhNVbb7Aw6MI3z3drcrf79dtQs9/UlJoQo121hmSVsjvR62rtT3s3
-	 26lGoFCL3qgnqgoUyLHOIUb5Y6+4esSX1ld+ntIb6BmGjXAFuSMJmeuxj7biK2CweQ
-	 pKOiG7vb9sWzoQxhPQt5EeACZNZ339ymvHrZWogk/Qg2ZrZSOOca6PcbJH1eJYEZbN
-	 Eh4dvikNwiQ6bU3CmDqJOP9OSJXh7PlsqekmcjMCgQZvLFA7qvz3jb3AUtq2z/7cFb
-	 IuSD11YQBVkdg==
-Subject:
- Re: [PATCH net] virtio_net: fix out-of-bounds send queue index for XDP
-From: netdev-bot+sashiko@kernel.org
-To: omermetekaya0@gmail.com
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, xuanzhuo@linux.alibaba.com,
- sdf@fomichev.me, dust.li@linux.alibaba.com, netdev@vger.kernel.org,
- virtualization@lists.linux.dev, bpf@vger.kernel.org
-Date: Wed, 30 Dec 2026 14:27:42 +0000
-Message-ID: <179864086292.2435140.6262498265824183102@kernel.org>
-In-Reply-To: <20261228145343.299794-1-omermetekaya0@gmail.com>
-References: <20261228145343.299794-1-omermetekaya0@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=h5SMYA1J
+Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3bbeab7f0c3so3021650a91.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 06:34:41 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798641280; x=1799246080;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=euUazcStt46i/S/aJtH4mNQPNO+74EMJl/C4tkBswsg=;
+        b=RGFTQEcFXptYRQgqUPczfHXzN2vlSf/eRuBG9ByjsvZGmEsR3EIQwmYVVhChX6Gf2f
+         Hjh2yrG0o4Qu2V59DHdyeK7VL1zR9Vs29xPblWibxrknZkSJnFDzUSQwI00akE4nBLtL
+         BhGTEzIyG2w8ymoHgpO60YjV7Jk98E8f1jDSDn3GkCuWmSyHWCTQ/ncEN0GR2rj23H6x
+         dS4bRb9xj7PZPAW55DffwPkn2TT+mGXlCKQqCIUjtOtjlDMXbTRh6MgmO1cBxBhEI8HS
+         djXZfASPahFdyW2VoZRRpaxQNHrxdxO1i6b43XxdVX3gqyf8oLsPUD5wpzuQ1rY/WkaO
+         v+aw==
+X-Forwarded-Encrypted: i=1; AL+hErFPBTvSlzDtXnoSfqrajarRd9rDPpB0fKJ7S1SKRI4stvXopwOFpsrMpzk0WbHFcJLd1VdO0M0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExRFL8YuH8mYr7z7OtRKkhgnICVgyM1FMKS+GRsNyJiD64Vd64
+	Xdjpb5CDhg1EV8/U0K+euZ26Tmv937l60lUHSehcDHUe9XuE97fiMJ1u9DkpbZNrzMBjvoCiHeM
+	M3FlLk/axqeV0W/K0ZsdHbXKB8J9bMSQaQMrImnfea+uQYDVk2HfTSi8HrDYHTs1cHo/R+1sdKB
+	wm+hg4TH/FVknPemslHgRNqeQNkwOZKfwtr9xT81kgL1TKgowLtV2Bt7FRgNiX3zMyJH36450t8
+	BFSYPlEhA==
+X-Gm-Gg: AZFdTZdptewSj8B/8kR2GPeP0psfyhUa8DpQxFcq02Le2ilhl/V1xGNUCojKnN6N2Ha
+	X7b1Tar6+NK5ftbK7jREeEcxEojGYJsEcDppa06aQoc+0nCHI1QnxLsaQ/XEbHsaZCZDC5KIxOk
+	s3LZZhlTL8og+eE9TdRB7zM8qMpHDsq5SALE4eo5TJBs3N9HxrvFn9a8akr0EzD9EIRIkNZet7T
+	LDcQD+GjnyOCi/J2EE6mF0rXpTZhKl5dnHayXIjShgx/45CzHKTLgvYnyRc773tveR21rg8YhC/
+	AeNeeEMOOh0YN8MxgmMbsZrSJ+ulStmW4HyQcS7xmU0le+1o1HlpVcNjB8rK7s+2qjT61E827AV
+	lach0IjxuzBCpepzPJwgYZR3JD36ENy4oUxRRCNh8WfEfZGCZRl3deftCTrWq7lSOTUQq1ujaox
+	9BKx2bOnibvx+z44MykP9MwOagbAkqhEe/ebLkpS0kkqWa
+X-Received: by 2002:a17:90b:58e7:b0:3bb:70be:ab19 with SMTP id 98e67ed59e1d1-3bbbadef935mr14168442a91.0.1798641280446;
+        Wed, 30 Dec 2026 06:34:40 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c7bc52b1sm23987999a91.4.2026.12.30.06.34.40
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 30 Dec 2026 06:34:40 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7dd8e6a833dso4516682137.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 06:34:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1798641279; x=1799246079; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=euUazcStt46i/S/aJtH4mNQPNO+74EMJl/C4tkBswsg=;
+        b=h5SMYA1JjUfGqFuYtgmrueZfrzWes5cpEzR17JlTkjvCCtekz8FxbrrrCKQDhRQbf7
+         omNxkGSrKzvcJsabCFIxQQow05B4wRf2eTe1kEFl+WjjRO+Gz3aj7bBnNsiigvzYVs/n
+         qWA0waVdDF1XyGSMjstgchG6zaalOxZbW3Je8=
+X-Forwarded-Encrypted: i=1; AL+hErHGDMUWghVXVbo2y/UJ1QKUXlOLyay9roJFegjFrdXauNGLbGWef2uhvWnE9mu8WpYlb6GuZaI=@vger.kernel.org
+X-Received: by 2002:a05:6102:370f:b0:7ba:b5ea:c4b8 with SMTP id ada2fe7eead31-7ddbfe5d38bmr4618050137.1.1798641279130;
+        Wed, 30 Dec 2026 06:34:39 -0800 (PST)
+X-Received: by 2002:a05:6102:370f:b0:7ba:b5ea:c4b8 with SMTP id
+ ada2fe7eead31-7ddbfe5d38bmr4618040137.1.1798641278594; Wed, 30 Dec 2026
+ 06:34:38 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,248 +98,405 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261224160036.3257551-1-liuwb@xiaopeng.com> <179847463133.179043.10852444273512521646@kernel.org>
+In-Reply-To: <179847463133.179043.10852444273512521646@kernel.org>
+From: Vikas Gupta <vikas.gupta@broadcom.com>
+Date: Wed, 30 Dec 2026 20:04:25 +0530
+X-Gm-Features: Aa3M54q2EuOrzF03TRIPqZuqFtzvG3laYZWo_YrTlr9l_Tbgy9s0tEra-PMH_as
+Message-ID: <CAHLZf_tDyHDEzB+Of_JTVkx0W6x0=NCT_OtKoUVmj=3ZCmw+oQ@mail.gmail.com>
+Subject: Re: [PATCH v2] net: bnge: reject an out-of-range HWRM response length
+To: netdev-bot+sashiko@kernel.org
+Cc: liuwb@xiaopeng.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	bhargava.marreddy@broadcom.com, rajashekar.hudumula@broadcom.com, 
+	netdev@vger.kernel.org, stable@vger.kernel.org
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="0000000000008beaaf0663dacee1"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+--0000000000008beaaf0663dacee1
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Critical: 0 · High: 1 (2) · Medium: 0 (2) · Low: 0
+Hi Liu,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Mon, Dec 28, 2026 at 9:47=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 (1) =C2=B7 Medium: 1 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] The lower bound in bnge_hwrm_resp_len_ok() is off by one against
+>   the response header it is meant to protect.
 
-- [High] The patch makes a non-zero vi->xdp_queue_pairs the only proof
-  that dedicated XDP send queues exist.
+Can you please fix the lower bound in v3?
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the XDP
-  transmit paths use a send queue without checking sq->reset, so they…
-- [High] This problem wasn't introduced by this patch, but the rewritten
-  comment above virtnet_xdp_get_sq() repeats an assumption that does not…
-- [Medium] This problem wasn't introduced by this patch, but
-  virtnet_xdp_get_sq() and virtnet_xdp_put_sq() each do a separate plain…
-- [Medium] This problem wasn't introduced by this patch, but the tx lock
-  used in shared-queue XDP mode does not serialize all writers of…
+> - [Medium] The new -EIO exit in the polling path of __hwrm_send_ctx() can
+>   release or reuse the response buffer while the device may still be=E2=
+=80=A6
 
---
+Please drop the second check (polling-path -EIO). Returning -EIO there
+isn't appropriate=E2=80=94the following ctx free can invite a post-DMA writ=
+e,
+which isn't appropriate and needs a separate approach (recovery),
+not an inline -EIO.
 
-virtio_net: fix out-of-bounds send queue index for XDP
+Thanks,
+Vikas
 
-This commit changes virtnet_xdp_get_sq() and virtnet_xdp_put_sq() to test
-vi->xdp_queue_pairs instead of comparing vi->curr_queue_pairs with nr_cpu_ids.
-The goal is to use the locked, shared send queues whenever no dedicated XDP
-queues were allocated, rather than indexing past the end of vi->sq[].
+> - [Low] The commit message understates the bug in the polling path of
+>   __hwrm_send_ctx().
+>
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but the bnxt
+>   driver has the same unchecked firmware response length in=E2=80=A6
+>
+> --
+>
+> net: bnge: reject an out-of-range HWRM response length
+>
+> This commit adds bnge_hwrm_resp_len_ok() and calls it from both the
+> completion ring path and the polling path of __hwrm_send_ctx(). Firmware
+> response lengths below sizeof(struct output) or above the one-page respon=
+se
+> buffer are now rejected with -EIO before the valid byte pointer is formed=
+.
+>
+> > The completion ring path writes the valid bit without checking it first=
+,
+> > and the polling path reads it before failing. Short lengths make the
+> > valid bit overlap the response header, and long lengths access outside
+> > the buffer.
+>
+> [Severity: Low]
+> This isn't a bug in the code, but is the description of the polling path =
+in
+> __hwrm_send_ctx() (drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) accura=
+te?
+>
+> It reads as if the polling path only does an out-of-bounds read and then
+> fails. Without the new check, the loop ends as soon as the out-of-range b=
+yte
+> is non-zero:
+>
+>         if (*valid)
+>                 break;
+>
+> Execution then skips the BNGE_HWRM_FIN_WAIT_USEC timeout branch and reach=
+es
+> the write shared by both paths:
+>
+>         *valid =3D 0;
+>
+> With a resp_len larger than the page, that is an out-of-bounds write. The
+> path only fails after the read if the byte stays zero for the whole wait.
+>
+> Polling is also the default, since bnge_hwrm_req_create() sets cmpl_ring =
+to
+> BNGE_HWRM_NO_CMPL_RING.
+>
+> Could the message say that both paths can write outside the buffer?
+>
+> > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c b/drivers/n=
+et/ethernet/broadcom/bnge/bnge_hwrm.c
+> > index 80231286d29a3..36a10ebe21411 100644
+> > --- a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
+> > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
+> > @@ -285,6 +285,19 @@ static void bnge_hwrm_req_dbg(struct bnge_dev *bd,=
+ struct input *req)
+> >                       dev_err((bd)->dev, fmt, __VA_ARGS__);       \
+> >       } while (0)
+> >
+> > +static bool bnge_hwrm_resp_len_ok(struct bnge_dev *bd,
+> > +                               struct bnge_hwrm_ctx *ctx,
+> > +                               u16 len, u32 req_type)
+> > +{
+> > +     if (len < sizeof(struct output) || (u32)len > BNGE_HWRM_RESP_RESE=
+RVED) {
+>
+> [Severity: High]
+> Is the lower bound in bnge_hwrm_resp_len_ok()
+> (drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) off by one?
+>
+> struct output in include/linux/bnge/hsi.h is exactly 8 bytes and has no v=
+alid
+> member:
+>
+>         /* output (size:64b/8B) */
+>         struct output {
+>                 __le16  error_code;
+>                 __le16  req_type;
+>                 __le16  seq_id;
+>                 __le16  resp_len;
+>         };
+>
+> A firmware resp_len of 8 passes the check, and __hwrm_send_ctx() then
+> computes:
+>
+>         valid =3D ((u8 *)ctx->resp) + len - 1;
+>
+> That is byte 7, the high byte of resp_len, so the valid byte still overla=
+ps
+> the response header.
+>
+> In the polling path, that byte is zero for a length of 8. The loop runs f=
+or
+> the full BNGE_HWRM_FIN_WAIT_USEC and returns -EBUSY instead of the new -E=
+IO.
+>
+> In the completion ring path, there is no valid byte check. The write of
+> *valid =3D 0 goes into resp_len, and a header-only response with an error=
+_code
+> of 0 is returned as success.
+>
+> Lengths 9 to 15 also pass. There a payload byte is treated as the valid b=
+yte
+> and then zeroed.
+>
+> The generic error response, struct hwrm_err_output, is 16 bytes with vali=
+d at
+> byte 15, and hsi.h has no 8-byte output layout for any command.
+>
+> Would sizeof(struct hwrm_err_output) be the right minimum here? At the le=
+ast,
+> should a length equal to sizeof(struct output) be rejected?
+>
+> > +             bnge_hwrm_err(bd, ctx, "Invalid hwrm resp len %u: 0x%x\n"=
+,
+> > +                           len, req_type);
+> > +             return false;
+> > +     }
+> > +
+> > +     return true;
+> > +}
+> > +
+>
+> [ ... ]
+>
+> > @@ -370,6 +383,10 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, st=
+ruct bnge_hwrm_ctx *ctx)
+> >                       goto exit;
+> >               }
+> >               len =3D le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
+> > +             if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
+> > +                     rc =3D -EIO;
+> > +                     goto exit;
+> > +             }
+> >               valid =3D ((u8 *)ctx->resp) + len - 1;
+>
+> [Severity: High]
+> This is a pre-existing issue and was not introduced by this patch, but do=
+es
+> __hwrm_send() in drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c need the =
+same
+> check?
+>
+> It uses the firmware-supplied resp_len to locate the valid byte in three
+> places, and none of them compares it against the one-page
+> BNXT_HWRM_RESP_RESERVED buffer.
+>
+> The completion path has no check on len at all:
+>
+>         len =3D le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
+>         ...
+>         valid =3D ((u8 *)ctx->resp) + len - 1;
+>
+> A zero length points before the buffer there, and a length above PAGE_SIZ=
+E
+> points past it.
+>
+> The missed-completion recovery path for HWRM_RING_FREE only checks that l=
+en
+> is non-zero and that the sequence id matches:
+>
+>         if (len && resp_seq_id =3D=3D ctx->req->seq_id)
+>                 valid_byte =3D READ_ONCE(*((u8 *)ctx->resp + len - 1));
+>
+> The polling path relies on the same two conditions.
+>
+> All successful paths then reach *valid =3D 0, so a resp_len above PAGE_SI=
+ZE can
+> give the same out-of-bounds write that this patch fixes in bnge.
+>
+> Is an equivalent bnxt fix planned?
+>
+> >       } else {
+> >               __le16 seen_out_of_seq =3D ctx->req->seq_id; /* will neve=
+r see */
+> > @@ -414,6 +431,11 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, st=
+ruct bnge_hwrm_ctx *ctx)
+> >                       goto exit;
+> >               }
+> >
+> > +             if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
+> > +                     rc =3D -EIO;
+> > +                     goto exit;
+> > +             }
+> > +
+>
+> [Severity: Medium]
+> Can this exit in the polling path of __hwrm_send_ctx()
+> (drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) release or reuse the
+> response buffer while the device is still writing to it?
+>
+> At this point the driver has only seen a non-zero resp_len and a matching
+> seq_id, which shows that the header has landed. The valid byte loop below
+> waits for the rest of the response, and the new check jumps to exit befor=
+e
+> it.
+>
+> For a context that is not held, the buffer goes straight back to the pool=
+:
+>
+> __hwrm_send_ctx()
+>   __hwrm_ctx_invalidate()
+>     dma_pool_free()
+>
+> dma_pool_free() requires that the device not touch the block again.
+>
+> A held context can be reused right away. bnge_hwrm_stat_ctx_free() ignore=
+s
+> the send error and loops:
+>
+>         req->stat_ctx_id =3D cpu_to_le32(nqr->hw_stats_ctx_id);
+>         bnge_hwrm_req_send(bd, req);
+>
+> The next send clears the same response page and issues a new command. If =
+late
+> writes from the rejected response land after that memset, could they leav=
+e a
+> non-zero byte where the next valid byte is expected?
+>
+> It isn't proven that firmware reporting an invalid length would still hav=
+e
+> writes outstanding, but nothing in this path rules it out.
+>
+> Before this patch, an oversized length could still wait up to 50 ms in th=
+e
+> valid loop if the out-of-range byte was zero.
+>
+> Would a bounded delay before leaving on this path be safer?
+>
+> >               /* Last byte of resp contains valid bit */
+> >               valid =3D ((u8 *)ctx->resp) + len - 1;
+> >               for (j =3D 0; j < BNGE_HWRM_FIN_WAIT_USEC; ) {
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261224160036.3257551-1-liuwb%40xiaopeng.com
 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 5eef2c3159638..69dc55b4e2636 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -1589,7 +1589,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
->  	return 0;
->  }
->  
-> -/* when vi->curr_queue_pairs > nr_cpu_ids, the txq/sq is only used for xdp tx on
-> +/* when vi->xdp_queue_pairs is not zero, the txq/sq is only used for xdp tx on
->   * the current cpu, so it does not need to be locked.
+pw-bot: cr
 
-[Severity: High]
-This is a pre-existing issue, but does the assumption in this comment hold on
-PREEMPT_RT?
+--0000000000008beaaf0663dacee1
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-In the dedicated queue case, virtnet_xdp_get_sq() in drivers/net/virtio_net.c
-only calls __netif_tx_acquire(), which is a sparse annotation and gives no
-mutual exclusion.
-
-On PREEMPT_RT, __local_bh_disable_ip() in kernel/softirq.c does this:
-
-	if (IS_ENABLED(CONFIG_PREEMPT_RT_NEEDS_BH_LOCK))
-		local_lock(&softirq_ctrl.lock);
-	else
-		migrate_disable();
-
-Without CONFIG_PREEMPT_RT_NEEDS_BH_LOCK, the BH-disabled section stays on its
-CPU but can be preempted.
-
-Can two NAPI contexts polling different RX queues then interleave on one CPU?
-
-NAPI for rq A
-  virtnet_xdp_handler()
-    virtnet_xdp_xmit()
-      virtnet_xdp_get_sq()    <- picks sq from smp_processor_id()
-      <preempted>
-
-NAPI for rq B, same CPU
-  virtnet_xdp_handler()
-    virtnet_xdp_xmit()
-      virtnet_xdp_get_sq()    <- picks the same sq
-
-Both would modify sq->sg, the virtqueue and sq->stats with no lock held. The
-devmap bq_lock covers XDP_REDIRECT through devmap, but the XDP_TX path calls
-virtnet_xdp_xmit() directly and doesn't take it.
-
->   *
->   * Here we use marco instead of inline functions because we have to deal with
-> @@ -1603,7 +1603,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
->  	typeof(vi) v = (vi);                                            \
->  	unsigned int qp;                                                \
->  									\
-> -	if (v->curr_queue_pairs > nr_cpu_ids) {                         \
-> +	if (v->xdp_queue_pairs) {                                       \
->  		qp = v->curr_queue_pairs - v->xdp_queue_pairs;          \
->  		qp += cpu;                                              \
-
-[Severity: High]
-Is a non-zero xdp_queue_pairs enough to show that dedicated XDP send queues
-exist, when the device negotiates VIRTIO_NET_F_RSS without VIRTIO_NET_F_MQ?
-
-virtnet_validate_features() only requires the control virtqueue for RSS, and
-virtnet_probe() reads max_virtqueue_pairs when either MQ or RSS is present, so
-max_queue_pairs can be greater than 1 without MQ.
-
-In that configuration virtnet_set_queues() returns success without updating
-curr_queue_pairs:
-
-	if (!vi->has_cvq || !virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ))
-		return 0;
-
-but virtnet_xdp_set() still records the requested XDP queue count:
-
-	err = virtnet_set_queues(vi, curr_qp + xdp_qp);
-	if (err)
-		goto err;
-	netif_set_real_num_rx_queues(dev, curr_qp + xdp_qp);
-	vi->xdp_queue_pairs = xdp_qp;
-
-With max_queue_pairs = 8, 2 CPUs online at probe and nr_cpu_ids = 4, can qp
-underflow here?
-
-	qp = 2 - 4 + 0 = 0xfffffffe
-
-Both netdev_get_tx_queue() and v->sq + qp would then be far out of bounds.
-
-With max_queue_pairs = 8, nr_cpu_ids = 2 and both CPUs online, qp is equal to
-cpu. That is a regular stack TX queue, so could XDP transmit on it race with
-start_xmit() running on another CPU, given that the tx lock isn't taken?
-
-The old curr_queue_pairs > nr_cpu_ids test was false in both cases and used
-cpu % curr_queue_pairs under __netif_tx_lock(), so this looks like a
-regression for this feature combination.
-
-Should virtnet_set_queues() handle RSS without MQ, or should virtnet_xdp_set()
-force xdp_qp to 0 when the queue count can't be changed?
-
->  		txq = netdev_get_tx_queue(v->dev, qp);                  \
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can virtnet_xdp_get_sq() return
-a send queue that is in the middle of a reset or resize?
-
-virtnet_tx_pause() sets sq->reset under the tx lock and then drops the lock.
-After that, virtnet_tx_resize() calls virtqueue_resize() and
-virtnet_sq_bind_xsk_pool() calls virtqueue_reset(), both without the tx lock.
-
-virtnet_poll_cleantx() checks for this:
-
-	if (sq->reset) {
-		__netif_tx_unlock(txq);
-		return;
-	}
-
-but virtnet_xdp_get_sq(), virtnet_xdp_xmit() and the XDP_TX kick in
-virtnet_poll() don't, in either the locked or the lockless branch.
-
-If ethtool -G <dev> tx N runs during XDP_TX or XDP_REDIRECT traffic, is this
-sequence possible with a split ring?
-
-CPU1
-virtnet_set_ringparam()
-  virtnet_tx_resize()
-    virtnet_tx_pause()          <- sets sq->reset, drops the tx lock
-    virtqueue_resize()
-      virtqueue_resize_split()
-        vring_free()            <- frees old ring, desc_state, desc_extra
-
-CPU2, NAPI for another RX queue
-virtnet_xdp_xmit()
-  virtnet_free_old_xmit()       <- uses the same vq
-  __virtnet_xdp_xmit_one()
-
-The virtqueue operations only check vq->broken, and
-vp_modern_disable_vq_and_reset() only sets that under
-CONFIG_VIRTIO_HARDEN_NOTIFICATION. Can this lead to a use-after-free of the old
-vring, or a double free of an skb or xdp_frame?
-
-> @@ -1621,7 +1621,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
->  	typeof(vi) v = (vi);                                            \
->  									\
->  	txq = netdev_get_tx_queue(v->dev, (q) - v->sq);                 \
-> -	if (v->curr_queue_pairs > nr_cpu_ids)                           \
-> +	if (v->xdp_queue_pairs)                                         \
->  		__netif_tx_release(txq);                                \
-
-[Severity: Medium]
-This is a pre-existing issue, but can this load of xdp_queue_pairs in
-virtnet_xdp_put_sq() return a different value from the one used in
-virtnet_xdp_get_sq()?
-
-virtnet_xdp_set() updates the queue counts and then publishes the program with
-rcu_assign_pointer(). On the reader side, virtnet_xdp_xmit() does:
-
-	xdp_prog = rcu_access_pointer(rq->xdp_prog);
-	if (!xdp_prog)
-		return -ENXIO;
-
-	sq = virtnet_xdp_get_sq(vi);
-
-Nothing there orders the later loads of the queue counts after the program
-check on a weakly ordered CPU.
-
-virtnet_xdp_set() only pauses NAPI for its own device, so a redirect from
-another device can call virtnet_xdp_xmit() during XDP attach. Could it then
-see the new program with a stale xdp_queue_pairs?
-
-  virtnet_xdp_get_sq()    <- reads 0, takes the tx lock
-  virtnet_xdp_put_sq()    <- reads nr_cpu_ids, only annotates
-
-That would leave the tx lock held. If curr_queue_pairs is stale while
-xdp_queue_pairs is new, the qp subtraction in virtnet_xdp_get_sq() could also
-underflow.
-
-The window looks narrow, since the devmap path also checks
-NETDEV_XDP_ACT_NDO_XMIT, which is set after the program is published. That
-check is itself a plain load, though. The old test had the same double read
-and the same missing ordering.
-
->  	else                                                            \
->  		__netif_tx_unlock(txq);                                 \
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does the tx lock used in shared
-queue mode serialize all writers of sq->stats.syncp?
-
-When TX NAPI is disabled (napi->weight == 0), skb_xmit_done() in
-drivers/net/virtio_net.c calls virtnet_tx_wake_queue() directly from the
-virtqueue callback, without the tx lock:
-
-	if (netif_tx_queue_stopped(txq)) {
-		u64_stats_update_begin(&sq->stats.syncp);
-		u64_stats_inc(&sq->stats.wake);
-		u64_stats_update_end(&sq->stats.syncp);
-		netif_tx_wake_queue(txq);
-	}
-
-If virtnet_xdp_xmit() fills the ring, check_sq_full_and_disable() stops the
-queue and enables callbacks. virtnet_xdp_xmit() then updates sq->stats under
-the same syncp while holding only the tx lock, which doesn't mask interrupts.
-The XDP_TX kick accounting in virtnet_poll() is another writer with the same
-protection.
-
-Can the completion interrupt overlap with either of those updates on a 32-bit
-kernel? That would break the u64_stats_sync rule that writers are mutually
-exclusive. On 32-bit SMP, a lost sequence increment could leave the seqcount
-odd, and statistics readers would spin until another update changes it.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228145343.299794-1-omermetekaya0%40gmail.com
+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
+ZKzsTDzWEhPsCM5DcbMg/B7eD9n+rBWHxsk+yKJKdkLpkpTKdxxTd1Y5Ln+k5KCTjxlCUQQ7Q2Zz
+qYU8bfRq5ZMwUVJD3NZCqEKbEIgSX2vXFS61zdPwnLyHyaC/erAWmgHLu4kzpk/V10NcnUjX9FYK
+f/Ggi9MeMNG20gEIUbCg3RgYf89YLXUJDOuoz/Yajw/VuiVlwS81wF44DmJhAVcGzrI00uydpksG
+oQY2qVlhYsvNTqU2V/uaBrKQnyM0PkU140cCAwEAAaOCAdwwggHYMA4GA1UdDwEB/wQEAwIFoDAM
+BgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3Vy
+ZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcw
+AYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIARe
+MFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZo
+dHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBo
+dHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIwYDVR0RBBww
+GoEYdmlrYXMuZ3VwdGFAYnJvYWRjb20uY29tMBMGA1UdJQQMMAoGCCsGAQUFBwMEMB8GA1UdIwQY
+MBaAFAApNp5ceroPry1QLdugI4UYsKCSMB0GA1UdDgQWBBQI6pBWVwIN47wGrC1m7lYfqN94QjAN
+BgkqhkiG9w0BAQsFAAOCAgEAOdSnSEyuTvTtsnmEilB0JfgRKx1MM7kNdv0pfWcINJhssfHD8Fc5
+wm+JzenYR9yJAkntX0Lr9yv+OG0Jqhvy7u9gKljfI4jXO4qxZ2jf1YvI+fDK29/NV3JAQuipT3Vs
+IxBI73CQO11VwMePOTsUNM1s+9cWT5zLuqOEEu+95jRo5KEtH1/4nahrToLU1Y+flylsBaAUhB72
+KoBBzdewa+psa32lY8X23AWDoczIlUBmPt0hmApBvHOUCYszSiBu4/VhVDuq2iMBtnYAj2j9Q7Ct
+pZHPj6fQv247S9dTDDym05r8arHAsUw7B29KvPfxeaqexL4gwQQjIsfdZeh88XYLXA+mvEej6OlO
+YO3546G7bczFxIjO6V9RrvYEeAb+n7udXYymuIm02XtxIkr/Uk0gRuFoOpG2Dw1OH8xsOUER1+16
+qGb2QKMgaKL/IIM3gXAuCxNVBOT+Fj/wh5hw7MFvTTXPFA8IKusoHZYpxdrr9xjoJ/wt6j4/E6K4
+IO/WuSc4nM6kshiwIu5c6r97213ZtJFOrjoITiBIYFP0WQsTsEbWvaBX/7daT5IVr9rvCOCk2JA8
+bOWwP4OYXCKJY5nZOntb0ECSI7RM0kGelGY4MAD42+OBWHxKU1Qvt5WK4kIXdKpdFp9Drv17PyCU
+dR4AvAJyWnkqZyi5QuRg/hMxggJXMIICUwIBATBiMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBH
+bG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAyMDIz
+Agxt8eaxmNwH4eu5pUowDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIMSTL7UCBvSd
+AoWZEW1GhDovHE5srBiitLxe2H3xRD7BMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
+hvcNAQkFMQ8XDTI2MTIzMDE0MzQzOVowXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJ
+YIZIAWUDBAEWMAsGCWCGSAFlAwQBAjAKBggqhkiG9w0DBzALBgkqhkiG9w0BAQcwCwYJYIZIAWUD
+BAIBMA0GCSqGSIb3DQEBAQUABIIBAInIpN+RZkIORuU/4NGWTz5g9qvJnI/pGa3JA39OLIEYO8KM
+MxAV+Wx/M/EVrzX8KXXZPAU1+EhphxeObhHb9VY6I0vJ/77M4IkTaWOMP6U1qIn+fesWDSjZ+GDZ
+HqdNM8nkQXddVA+94vqko2bV3pao8wbfWIszJJitFfdzSj3o87zJNZmZEoyFdiZaTgwMnvRWh/76
+csNvmmLHVpjMmrzfMLnk8pn/6A+0WaQ9NId5e6TW9p+N8gX0G0q+ey1hqFW4uO9V+ghcsKaayJwp
+z6Lze3R+XV2PxLK493hpgtLFIe4HNUaFf3xgLhm5y6dNkG38xcQVTWhnL7XJogN/gJ8=
+--0000000000008beaaf0663dacee1--
