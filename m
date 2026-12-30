@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798599606;
-	b=0bw5xdw4Jc6saaBVPGZpqvPB76n0gQ6vvvIE2o36vbb6EKoyFddYukQJc791SbpugQNg
-	 uXhC8HjAeoL6ufdjgJug6L19vFlPpHn3hugImfj2xS+FUMWhcoc/RULZ6JskNLvT94Xft
-	 WgV7o/GUgrf3rjKn6w3oI/6xRcnhiTiKcGLSpGrCxknfzt+7VNQQUDTLQis6KOFMZgRs2
-	 IvLhI8aWhAbjuUQxTvoQMx6MrKFn/be50VSmVAM6DD2qO6lS9GaKcMmQAyk4ePQncUIDB
-	 TCaptkMWJFd7hE8IeFr6a3PZmU5Htr1dPuDitE1D8Oy+4wXsbbBiw4KTc8Wd5dpFVjg==
+	t=1798599607;
+	b=YripMNGEY2NItQkXhV+Sv+IDjxrREnToDuBslIqZsOw3b0SJ3pHp//+TOpqj+ZLjqkhh
+	 48Wl3MbhsZEGEJ2uHezEPslHddxSl0BAgM+H+4DB9aVB2lNc8qZBbDQNG6gKRdJaAf9GC
+	 e/2zXVJevdBHrmfM8pqM5mZXGVz20dyyWOb4Jlde9eUHhRLh6MsTkFL2qvTV3xeFLizcX
+	 8LDZaNYh+3kUhuWRnENN/LqHfsnLnKim4abubye42GMFOIqRNQI7ZnngOyw6DWVph9iry
+	 6rS/+0LVnm3s7IqRcPhIStmjIePznzokT9/54OlBM2ihkSE+7KK6VMBfAWy7mq+JP1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798599606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798599607;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=E7WQd3TiRrMWDZTOPPL3MGBEtfPCJ2XGXA0y7r/FUkw=;
-	b=P1XVR7SKmX3WW7KlHlrqmEfHxa/eJtQLk1685PtCwzLT8SUjNVP/rdtad2WR9b+MrSaz
-	 uldt03+GAj6zhdPdklqABymsxzhuYmGcxRV7z/snzo7dPhVT/BAav/ARrqf4x3ooB0KIe
-	 sl5/M2+4fzLFg8Zo3jBRVL7vIPDf3fJ6qCpEuCwQNB3Y+UjRvphDgaBw63/S7SLCGfGp3
-	 I/0y/qh2a+HdOIJpZcYLcQUA9LwrIeSk76RaANqySkvvfm5kMgLRfduY68m1Qez742nq1
-	 2d3LtJV47rjjVbUGQ3XD9etFa6QD02FvDkaY5TmwmtNlacL5AH0IS9uVjnnoetTjMsg==
+	bh=Dt577lsAlvvy2eB/rUla5evF8wT7kLUmwxVsxhc9qvA=;
+	b=2Hz5iChRcol1ImhZbA1LR5Y5KqwQ9+8RlKy0O2N+ti6aqDuKDV/+zJDJsk/JH48jRYBp
+	 36MnTw75naDGhfHU6t+LNpkOIqVs6CQt5JDcqVuQ72niWQQNyyEUHl6ApFTVt26VhIVnA
+	 VeBxO5QKLqBy+e6UpuQCJ6D/veB3MLaqyXYriDB44HYHp7+OifBhlj6lzdXZjUqgAMJKQ
+	 hkJDqQipadMyNSVVfqeTly+0yYQfbi8zc5fJ15xYr5NpT6U9od2nbfVGHF8A91lQ8jlh2
+	 GsVjjc7W2kR+LgwVw0BaEdPDbFUnrUgMhlI4e5KVXoE94aqUgcp/QJ794231LPRADZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F26ocLyo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5uj5uyU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F13C606A686;
-	Wed, 30 Dec 2026 03:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB89E606A692
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F26ocLyo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 100E61F000DA;
-	Wed, 30 Dec 2026 03:00:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5uj5uyU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86AE21F000DB;
+	Wed, 30 Dec 2026 03:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798599606;
-	bh=E7WQd3TiRrMWDZTOPPL3MGBEtfPCJ2XGXA0y7r/FUkw=;
+	s=k20260515; t=1798599607;
+	bh=Dt577lsAlvvy2eB/rUla5evF8wT7kLUmwxVsxhc9qvA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=F26ocLyoZ95sPheIqk/mVDz+jvI0ypTTKgRgofS6jORKH+lMie9WpS+l7fYV3LVmz
-	 o74420kN8LMYt8mZPUOS5mhNj2wxfYFmBksommAAFpsquZLABhV+VJrAoq+BXMUIwK
-	 XuAe2oYOIlf5SCQkyqM20mjkq8sV+Dv+U5EIaXKxKiMFyowWEFowBTY273tqKEldaQ
-	 N3/t7dj8chmarqgjQDdyIqDrIUdGfx3EJpLyLJ71F1MU2of69O1MwLeoIJ1B2zhMkr
-	 CPwiglnNs0a18+RA14x61kHSS+ozgHwajNRPScDJYdnV9AKtyf06+OTgVTvTgLJ4AC
-	 zR51gBxUax2kQ==
+	b=W5uj5uyUATeSTKgDHsEq0xAvVGALLo3FMQbzmHqu31wp2I5Pb+diUDa0saFyoZatC
+	 C4kJmHiuK/bvDuqlWzhv1eQwWgxhRK6zNAfgl58jyt93AqFakdts14tnLE/KcIzyKg
+	 PTIdCdOGszoH7yWqa1sIne2JqMNmqX2R6c0sEeH3NcVEeTLWcAWW9waWYkR8vlPr+S
+	 yP3EG4eomLgRA3nMifLwmzyWoLIHHbTpw2BlOqU+yJZ5kkbIEedGU4Ey8PD1RguJUE
+	 rKCFx57okAPDkkAxG+Cbi4h7Yt+X7/2m0Fy8rdT3jnnseWI2UjSBhAzvPix9JBhzeN
+	 TPFhjjAGxqLTA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3C90380820F;
-	Wed, 30 Dec 2026 03:00:05 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79B57380820F;
+	Wed, 30 Dec 2026 03:00:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,37 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: davinci_emac: do not return NETDEV_TX_BUSY after
- a failed pad
+Subject: Re: [PATCH net v4] veth: check NETIF_F_GRO in dev->features instead
+ of
+ wanted_features
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179859960479.3248781.2347206345440998709.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 03:00:04 +0000
-References: <20261223-kbug-l3935-v1-1-93078973a892@illinois.edu>
-In-Reply-To: <20261223-kbug-l3935-v1-1-93078973a892@illinois.edu>
-To: Weidong Wang <weidongw@illinois.edu>
+ <179859960604.3248781.16024191820604145865.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 03:00:06 +0000
+References: <20261224000703.2418126-1-namangulati@google.com>
+In-Reply-To: <20261224000703.2418126-1-namangulati@google.com>
+To: Naman Gulati <namangulati@google.com>
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, s-vadapalli@ti.com, rogerq@kernel.org,
- linux-omap@vger.kernel.org, netdev@vger.kernel.org
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ netdev@vger.kernel.org,
+ syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com, tianyi@cloudflare.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 23 Dec 2026 12:15:42 -0600 you wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
-> 
-> When skb_put_padto() fails it has already freed the skb, but
-> emac_dev_xmit() jumps to fail_tx and returns NETDEV_TX_BUSY, so the
-> core requeues the freed skb: a use-after-free and later a double free.
-> Count the drop and return NETDEV_TX_OK instead.
+On Thu, 24 Dec 2026 00:07:03 +0000 you wrote:
+> veth_gro_requested() checks dev->wanted_features & NETIF_F_GRO instead
+> of dev->features & NETIF_F_GRO. It originally inspected wanted_features
+> in commit d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+> because attaching an XDP program used to force NETIF_F_GRO into
+> dev->features. Commit d7db7775ea2e ("net: veth: do not manipulate GRO
+> when using XDP") removed that manipulation, and per the documentation
+> dev->wanted_features should never be referenced in drivers.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: davinci_emac: do not return NETDEV_TX_BUSY after a failed pad
-    https://git.kernel.org/netdev/net/c/583bc7fd5af4
+  - [net,v4] veth: check NETIF_F_GRO in dev->features instead of wanted_features
+    https://git.kernel.org/netdev/net/c/a522a9955927
 
 You are awesome, thank you!
 -- 
