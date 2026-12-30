@@ -1,50 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798600505;
-	b=bRz5rAfwSsC7ooYvYXXuBh5+daxT3x3PDT4pSy/zhuN68wyyQ7gjgxSRmliwqmCZB2Xo
-	 nd/dizJBM08Ac2brDl5R2BktSun4iN7aobEtPOVezBg/msFH+4E9vIVseTGnxxr2xRQ2D
-	 U4F0hAJDAgrGvMOHcDhop8Wk9NHVF6Eyia2sThbOJAW7EVA1ZbPJOgPBceLBvpp3L2nI3
-	 1C+8vT/+w5B9pbx0ODPG8ws7NfBw9V+GjHZ92NdGEbm2iaTU/D2dFLmsaIwsLdqPC7vh8
-	 z9Mg0IiazRNh2ts6AmNHEu+7aVXdCfoym+XNXE6lUWIufFwGf9qdxKFjhHNPjX17BuQ==
+	t=1798600513;
+	b=Q7eGfEqJIX8ailVcW37Q0zd+seBg898Ymz9J85ucwUY8kH8pN591D1phlttz9YZC9NEW
+	 +1f8FEbaW3yvZItpL5v9f5iF6r6NtyVwIaCDnNREeeWlplCWkRgqbcff6t5wpMEd3Eizr
+	 AtaWh5nbN9CE4EJB7IT/guHzw+LFgGo1oX5N1IQkY6lERcbgQSfPOnHh/0D0LqE7xbbvJ
+	 +kipeetq1PngnXcUxRXoo+6t5vg29Ib3+F+CBeg/qVXVAzM3sZHyubWYCNCHbo6U1qa/j
+	 oUdSPtMLaWsjrKOFU7VpzHfLUk5zHa8lX7fgaehjimcd+N5wmyuEEOPZwWRbSibR/cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600505;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=9+TuOZZi4CMcMBVt7r1UozQhM+WbXeO5MF8KdbmXTn0=;
-	b=HUZ9CHU4Wck9T/ZbcUw/o/UBw3c6iluMXz5Pf8Z9FkA4k/4ao4jH0Xpl34pGnzFmXlaI
-	 hS3hP0Yipt/BgZl0e6jb38J4Y6ra7a3fzUBNIGi8eF0xlYrFZD7WBs8r0WwqtnRCdCznE
-	 8UdIxRIfIoo6lL4Wwc3GYjpSEkSTQfu/Dxyr7RI/+BFkQ3tzki4fPvFeJuC7OxmsoxHtd
-	 iCezfYF1f4Ai2Oz0OezLX/yX1NuhsHbAF3i0YuKj3MxLPmrVfbVL9WFISrnv21mqMIpRK
-	 pfeUW3FHiZJEV9ZhzFHVY4ejM3NxZlK40GnoHRWbHJsnkPyUf5TLEB3Wn63IDBfPBYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798600513;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BFvKslV5i5eIdJYnLxY8ZMkLBraAJiGIohU8jC7+Mbg=;
+	b=ibp9yweuC5ZD1MK6goeeH8q7IqUaiuUiwgurOh6xqiVme2h2e8utm32UJRRpH/gurnQn
+	 tdZ41PyV7tOdA/Wg+juQoYQmL2/Hy3ZxZzwzj0sNEwZOMxdNJ86g/4vUFLtR/vfSr0Vex
+	 Y3qFsCsPDnUeB6Olifd8VTc8kXyTTBCfTo8OqU40p1iogbyW5iHL7bU/inP2f9yNCZKcO
+	 ktWFOecgzxZG1Dv6jnJAoaZYwZx5Wh09sZLZqOhztnRBqLT7yeH25B8FzeJV1WgXzciCo
+	 zamTDb28RSJIIpJSfC7DWHvCa5ZF1Riw0JMDgNzCn9IXIWsApZVfXk33focV3vYG2vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2U8Cede;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DFE606A31F;
-	Wed, 30 Dec 2026 03:15:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62DFE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-01 (Coremail) with SMTP id qwCowAC34oskdzRr0bYhAA--.5008S2;
-	Wed, 30 Dec 2026 11:14:44 +0800 (CST)
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: Jon Maloy <jmaloy@redhat.com>,
- Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
- Jakub Kicinski <kuba@kernel.org>
-Cc: netdev@vger.kernel.org, tipc-discussion@lists.sourceforge.net,
- linux-kernel@vger.kernel.org
-Subject:
- [PATCH net v3] tipc: order bearer initialization before b->up publication
-Date: Wed, 30 Dec 2026 03:14:44 -0000
-Message-ID: <179860048441.101655.288244749553059806@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A053606A335
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:15:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2U8Cede
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 106DA1F000D9;
+	Wed, 30 Dec 2026 03:15:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798600512;
+	bh=BFvKslV5i5eIdJYnLxY8ZMkLBraAJiGIohU8jC7+Mbg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=R2U8CedeqOZOoyBueOsX47smSXsIDK3zcghcqx6CGy5JRVGZOO9yTJTlQOIXK17ZI
+	 Aib3pGINKBf8ZWfFgAJCtyXobWReXiBJLYsQ/SIBey5whu5GfH9fzJoWNpKKpgKf+Y
+	 zTgvP4gTVsTYFiBdf7MVBLN64InA/YkEps9Q/nnEELL5AFL6DDXOrXUAaLMaSpcQxK
+	 1dPVj+84pv4ObAtYxa8S2ah/nH9oavqpYqKa4DwsQxNXCQ4zvQUlyhn5pbSRtuScsf
+	 rNqwiPjK+VOPgdOFct+vYiKuaaQ20cIUdoxIFb6Ykz6hQpD7fx457hVFQNb7qnVbHJ
+	 kvMa6i+ezGgjg==
+Subject: Re: [PATCH net v5] net/sched: taprio: check the usable txtime window
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jhs@mojatatu.com,
+ jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org
+Date: Wed, 30 Dec 2026 03:15:11 +0000
+Message-ID: <179860051156.2435140.3742294305959189295@kernel.org>
+In-Reply-To: <20261227-sched-taprio-v5-v5-1-8a39f53715c0@certik.com>
+References: <20261227-sched-taprio-v5-v5-1-8a39f53715c0@certik.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,118 +62,362 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:qwCowAC34oskdzRr0bYhAA--.5008S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxAr1rAr4DGw47AF4kXryrJFb_yoWrCF4Upa
-	17KF1ftrWUJrZ09ws7tFZ7u34xKrWFqFW3Cr95Wa4rZws5tF93tF48Waya9a4UCr4vqa98
-	Xw10g3sxCryDAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Yb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7Cj
-	xVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r48MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
-	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
-	x4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
-	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_
-	JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCT
-	nIWIevJa73UjIFyTuYvjxUkeyIDUUUU
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-In tipc_enable_bearer(), m->enable_media() publishes the newly allocated
-struct tipc_bearer pointer to concurrent RX paths early via RCU:
-- tipc_enable_l2_media() executes rcu_assign_pointer(dev->tipc_ptr, b)
-  (for Ethernet and InfiniBand media), and
-- tipc_udp_enable() executes rcu_assign_pointer(ub->bearer, b).
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Only after m->enable_media() returns does tipc_enable_bearer() initialize
-b->identity, b->tolerance, b->min_win, b->max_win, b->domain, b->priority,
-b->refcnt, the discoverer, and the monitor, before setting bit 0 of b->up
-and publishing tn->bearer_list[bearer_id].
+Critical: 0 · High: 1 · Medium: 4 (3) · Low: 0 (1)
 
-Because tipc_enable_bearer() publishes b->up using
-test_and_set_bit_lock(0, &b->up) -- which provides acquire semantics
-rather than release semantics -- and the early-RCU RX readers
-tipc_l2_rcv_msg() and tipc_udp_recv() check b->up with plain
-test_bit(0, &b->up), a weakly ordered CPU (e.g., ARM64 or RISC-V) can
-observe b->up set before the bearer fields written after enable_media()
-become visible, allowing tipc_rcv() to read uninitialized fields such as
-b->identity.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Add smp_mb__before_atomic() before test_and_set_bit_lock(0, &b->up) in
-tipc_enable_bearer() (preserving the existing lock-acquire bitop paired
-with clear_bit_unlock() while adding release ordering for prior bearer
-initialization) and switch tipc_l2_rcv_msg() and tipc_udp_recv() to
-test_bit_acquire(0, &b->up).
+New issues:
+- [High] The new fallback in get_packet_txtime()
+  (net/sched/sch_taprio.c:539-544) moves minimum_time to…
+- [Medium] When get_interval_end_time() extends the last oper entry to
+  the absolute time admin->base_time, find_entry_to_transmit()…
+- [Medium] The patch made the first switch test in get_packet_txtime()
+  inclusive (net/sched/sch_taprio.c:519, `!ktime_before(minimum_time,…
+- [Medium] The new fallback in get_packet_txtime()
+  (net/sched/sch_taprio.c:539-544) turns an immediate drop into a…
+- [Medium] The new admin fallback in get_packet_txtime()
+  (net/sched/sch_taprio.c:539-544) can enqueue a frame larger than the…
 
-Other test_bit(0, &b->up) callers do not share this early-publication
-window:
-- tipc_bearer_xmit_skb(), tipc_bearer_xmit(), and tipc_bearer_bc_xmit()
-  obtain b via bearer_get() -> rcu_dereference(tn->bearer_list[bearer_id]),
-  which is already ordered by rcu_assign_pointer(tn->bearer_list[bearer_id], b)
-  after all bearer fields are initialized.
-- tipc_crypto_xmit_complete() receives b from tx_ctx created along those
-  same bearer_get() transmit paths.
-- tipc_crypto_rcv_complete() receives b from rx_ctx created in tipc_rcv(),
-  which is only reached after tipc_l2_rcv_msg() or tipc_udp_recv() has
-  already executed test_bit_acquire(0, &b->up).
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  is_valid_interval() (net/sched/sch_taprio.c:439-444) always validates…
+- [Medium] This problem wasn't introduced by this patch, but
+  get_packet_txtime() (net/sched/sch_taprio.c:513-520) lets one packet's…
+- [Medium] This problem wasn't introduced by this patch, but
+  find_entry_to_transmit() (net/sched/sch_taprio.c:402-404) rejects an…
+- [Low] This problem wasn't introduced by this patch, but the comment
+  above find_entry_to_transmit() (net/sched/sch_taprio.c:347-350) says…
 
-Discovered by static analysis (BarrierCheck) and manual code inspection of
-net/tipc/.
+--
 
-Fixes: 0d051bf93c06 ("tipc: make bearer packet filtering generic")
-Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
----
-Changes in v3:
-- Explain the early RCU publication window via m->enable_media()
-  (dev->tipc_ptr and ub->bearer) and why only tipc_l2_rcv_msg() and
-  tipc_udp_recv() require test_bit_acquire() while bearer_get() / crypto
-  readers are already ordered.
-- Add a barrier-pairing comment above smp_mb__before_atomic() to document
-  the pairing and satisfy checkpatch.pl MEMORY_BARRIER.
-- Document discovery method and resend as a fresh thread per Jakub
-  Kicinski's request.
+net/sched: taprio: check the usable txtime window
 
- net/tipc/bearer.c    | 4 +++-
- net/tipc/udp_media.c | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+This patch makes find_entry_to_transmit() stop at the cycle boundary and
+require a usable window long enough for the packet, to fix an endless retry
+loop in get_packet_txtime() in txtime-assist mode. When no oper entry fits,
+it now retries against a pending admin schedule from its base time. It also
+clamps the search time to the admin base time on both in-loop switch paths.
 
-diff --git a/net/tipc/bearer.c b/net/tipc/bearer.c
-index bad8a513d91ce..c4e7f68d9b210 100644
---- a/net/tipc/bearer.c
-+++ b/net/tipc/bearer.c
-@@ -395,6 +395,8 @@ static int tipc_enable_bearer(struct net *net, const char *name,
- 		return -ENOMEM;
- 	}
- 
-+	/* Pairs with test_bit_acquire() in tipc_l2_rcv_msg() and tipc_udp_recv() */
-+	smp_mb__before_atomic();
- 	test_and_set_bit_lock(0, &b->up);
- 	rcu_assign_pointer(tn->bearer_list[bearer_id], b);
- 	if (skb)
-@@ -714,7 +716,7 @@ static int tipc_l2_rcv_msg(struct sk_buff *skb, struct net_device *dev,
- 	rcu_read_lock();
- 	b = rcu_dereference(dev->tipc_ptr) ?:
- 		rcu_dereference(orig_dev->tipc_ptr);
--	if (likely(b && test_bit(0, &b->up) &&
-+	if (likely(b && test_bit_acquire(0, &b->up) &&
- 		   (skb->pkt_type <= PACKET_MULTICAST))) {
- 		skb_mark_not_on_list(skb);
- 		TIPC_SKB_CB(skb)->flags = 0;
-diff --git a/net/tipc/udp_media.c b/net/tipc/udp_media.c
-index 8e1961f42c493..5b1f0d92a8e11 100644
---- a/net/tipc/udp_media.c
-+++ b/net/tipc/udp_media.c
-@@ -384,7 +384,7 @@ static int tipc_udp_recv(struct sock *sk, struct sk_buff *skb)
- 	if (!b)
- 		goto out;
- 
--	if (b && test_bit(0, &b->up)) {
-+	if (b && test_bit_acquire(0, &b->up)) {
- 		TIPC_SKB_CB(skb)->flags = 0;
- 		tipc_rcv(sock_net(sk), skb, b);
- 		return 0;
+> diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
+> index 9902a87c28fa5..dc7a00f511d9f 100644
+> --- a/net/sched/sch_taprio.c
+> +++ b/net/sched/sch_taprio.c
+> @@ -355,19 +355,18 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
+>  						  ktime_t time,
+>  						  ktime_t *interval_start,
+>  						  ktime_t *interval_end,
+> +						  ktime_t packet_transmit_time,
+>  						  bool validate_interval)
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but could the comment above
+find_entry_to_transmit() in net/sched/sch_taprio.c be updated while the
+signature is changing? It currently says:
+
+/* Returns the entry corresponding to next available interval. If
+ * validate_interval is set, it only validates whether the timestamp occurs
+ * when the gate corresponding to the skb's traffic class is open.
+ */
+
+With validate_interval set, the function also rejects packets that cannot
+finish inside the window, and timestamps exactly at the gate opening.
+
+The patch adds the packet_transmit_time parameter and a usable-window limit,
+which the comment does not mention either.
+
+>  {
+
+[ ... ]
+
+> @@ -385,11 +384,15 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
+>  		curr_intv_end = get_interval_end_time(sched, admin, entry,
+>  						      curr_intv_start);
+>  
+> -		if (ktime_after(curr_intv_start, cycle_end))
+> +		if (!ktime_before(curr_intv_start, cycle_end))
+>  			break;
+>  
+>  		if (!(entry->gate_mask & BIT(tc)) ||
+> -		    packet_transmit_time > entry->interval)
+> +		    packet_transmit_time > entry->interval ||
+> +		    !ktime_after(curr_intv_end, curr_intv_start) ||
+> +		    (packet_transmit_time >= 0 &&
+> +		     (u64)packet_transmit_time >
+> +		     (u64)curr_intv_end - (u64)curr_intv_start))
+>  			continue;
+
+[Severity: Medium]
+Is this check in find_entry_to_transmit() (net/sched/sch_taprio.c) measuring
+the window the packet will really use?
+
+When the last oper entry is extended, get_interval_end_time() returns the
+absolute time admin->base_time as curr_intv_end. The later code in
+find_entry_to_transmit() still projects that end into another cycle:
+
+	*interval_start = ktime_add_ns(curr_intv_start, cycle);
+	*interval_end = ktime_add_ns(curr_intv_end, cycle);
+
+The n * cycle branch does the same thing.
+
+For example, take an oper schedule with a 1 ms cycle, one open 2 ms entry and
+a 1 ms cycle_time_extension. The current cycle starts at K and
+admin->base_time is K + 1.5 ms.
+
+A 1.2 ms packet considered at K + 0.4 ms, with next_txtime in the past:
+
+  - passes the new check, since the extended window is 1.5 ms
+  - does not fit in the rest of the current window
+  - is given the projected window from K + 1 ms to K + 2.5 ms
+  - gets txtime K + 1 ms, which is not after admin->base_time, so there is
+    no switch to admin
+
+The packet then occupies K + 1.0 ms to K + 2.2 ms, across the admin start at
+K + 1.5 ms, and never reaches the new admin fallback.
+
+The commit message says:
+
+    The bounded search avoids projecting
+    an absolute admin handover deadline into a later cycle.
+
+Does that hold for this case?
+
+>  
+>  		txtime = entry->next_txtime;
+
+[Severity: Medium]
+This is a pre-existing issue, but does find_entry_to_transmit() in
+net/sched/sch_taprio.c reject an explicit SO_TXTIME timestamp that falls
+exactly at the start of an open interval?
+
+The code just after this point is:
+
+	if ((ktime_before(curr_intv_start, time) &&
+	     ktime_before(transmit_end_time, curr_intv_end)) ||
+	    (ktime_after(curr_intv_start, time) && !validate_interval)) {
+		...
+	} else if (!entry_available && !validate_interval) {
+
+With time == curr_intv_start and validate_interval set, none of these
+branches is taken. is_valid_interval() returns false and
+taprio_enqueue_one() drops the packet, even if all of it fits in the window.
+
+The assisted path can assign this exact time, because setup_txtime()
+initialises next_txtime to the entry start.
+
+> @@ -437,7 +440,8 @@ static bool is_valid_interval(struct sk_buff *skb, struct Qdisc *sch)
+>  	admin = rcu_dereference(q->admin_sched);
+>  
+>  	entry = find_entry_to_transmit(skb, sch, sched, admin, skb->tstamp,
+> -				       &interval_start, &interval_end, true);
+> +				       &interval_start, &interval_end,
+> +				       length_to_duration(q, qdisc_pkt_len(skb)), true);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should is_valid_interval() in
+net/sched/sch_taprio.c pick the schedule that applies at skb->tstamp?
+
+It always passes q->oper_sched as sched, even when skb->tstamp is at or after
+a pending admin->base_time. The admin argument only affects the cycle
+extension in get_interval_end_time().
+
+A timestamp in an open oper gate but a closed admin gate is then accepted,
+and a timestamp in a closed oper gate but an open admin gate is dropped.
+
+In txtime-assist mode taprio_dequeue_from_txq() jumps to skip_peek_checks, so
+the gate is not checked again at dequeue.
+
+>  	rcu_read_unlock();
+>  
+>  	return entry;
+> @@ -512,7 +516,7 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
+>  	rcu_read_lock();
+>  	admin = rcu_dereference(q->admin_sched);
+>  	sched = rcu_dereference(q->oper_sched);
+> -	if (admin && ktime_after(minimum_time, admin->base_time))
+> +	if (admin && !ktime_before(minimum_time, admin->base_time))
+>  		switch_schedules(q, &admin, &sched);
+
+[Severity: Medium]
+This is a pre-existing issue, but can one packet's future TCP delivery time
+switch the schedules for everyone here in get_packet_txtime()
+(net/sched/sch_taprio.c)?
+
+minimum_time includes the per-packet TCP timestamp:
+
+	minimum_time = max_t(ktime_t, minimum_time, tcp_tstamp);
+
+With pacing active, tcp_update_skb_after_send() moves tp->tcp_wstamp_ns ahead
+of the clock, and __tcp_transmit_skb() stores it as the delivery time. If
+that value reaches admin->base_time early, switch_schedules() replaces
+q->oper_sched globally.
+
+Later packets with an earlier minimum_time then take this branch, which
+ignores the closed gates of the old schedule:
+
+	/* Until the schedule starts, all the queues are open */
+	if (!sched || ktime_before(minimum_time, sched->base_time)) {
+		txtime = minimum_time;
+		goto done;
+	}
+
+The patch only extends this from timestamps after the base time to timestamps
+equal to it.
+
+>  
+>  	/* Until the schedule starts, all the queues are open */
+> @@ -530,8 +534,14 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
+>  		entry = find_entry_to_transmit(skb, sch, sched, admin,
+>  					       minimum_time,
+>  					       &interval_start, &interval_end,
+> -					       false);
+> +					       packet_transmit_time, false);
+>  		if (!entry) {
+> +			if (admin && admin != sched) {
+> +				sched = admin;
+> +				minimum_time = max(minimum_time, admin->base_time);
+
+[Severity: High]
+Can this new fallback in get_packet_txtime() (net/sched/sch_taprio.c) bring
+back the retry-loop lockup when admin->base_time is close to KTIME_MAX?
+
+In txtime-assist mode taprio_validate_start_time() returns 0 early, so any
+s64 base_time is accepted:
+
+	if (TXTIME_ASSIST_IS_ENABLED(q->flags) ||
+	    FULL_OFFLOAD_IS_ENABLED(q->flags))
+		return 0;
+
+Consider an oper schedule whose gate is always closed for the packet's
+traffic class, and a pending admin schedule with:
+
+  base_time   B = KTIME_MAX - 2200000000
+  cycle_time  C = 2147000000
+  entry 1     closed, interval 4000000000
+  entry 2     open, interval 100000000
+
+The oper search returns NULL. The packet used to be dropped here, but now the
+admin schedule is searched from B:
+
+get_packet_txtime()
+  find_entry_to_transmit()
+    get_interval_end_time()
+      intv_end = ktime_add_ns(intv_start, entry->interval);
+
+For entry 1 this addition wraps to a negative value W, which is before
+cycle_end and is returned as the interval end. For entry 2, curr_intv_start
+is W, so the new cycle boundary check does not stop the walk. The window
+looks positive and long enough, and interval_end is returned as
+W + 100000000 + C, still negative.
+
+The loop condition then stays true:
+
+	} while (sched_changed || ktime_after(transmit_end_time, interval_end));
+
+Each pass advances minimum_time only by the packet duration. If
+length_to_duration() returns 0, does this loop ever end? That happens for a
+42-byte frame at 400 Gb/s, or for a packet that a size table shrinks to 1
+byte at 10 Gb/s.
+
+With a non-zero duration it runs about cycle_time / packet_transmit_time
+times, roughly 65 million for a 42-byte frame at 10 Gb/s. All of this is with
+the root qdisc lock held and BH disabled.
+
+Would it make sense to reject out-of-range base times in txtime-assist mode,
+stop the walk when an interval end wraps, or bound the retries?
+
+> +				sched_changed = true;
+> +				continue;
+> +			}
+
+[Severity: Medium]
+Should this fallback in get_packet_txtime() (net/sched/sch_taprio.c) have a
+limit on how far ahead admin->base_time can be?
+
+Before the patch, a NULL result from the oper search gave txtime 0 and
+taprio_enqueue_one() dropped the packet. Now, while an admin schedule is
+pending, any packet that no oper entry can carry but an admin entry can gets
+a txtime at or after admin->base_time. This includes packets whose gate never
+opens in oper.
+
+With an ETF child using skip_sock_check, etf_enqueue_timesortedlist() inserts
+packets with a valid future txtime without a queue limit. Can forwarded
+traffic for such a class then accumulate in memory until the admin base time?
+
+Each of these packets also advances the pending admin entry:
+
+	entry->next_txtime = transmit_end_time;
+
+This runs before the child enqueue, so airtime in the new schedule is used up
+before it starts, even if the child then drops the packet.
+
+[Severity: Medium]
+Can the same fallback in get_packet_txtime() (net/sched/sch_taprio.c) enqueue
+a frame larger than the pending schedule's queueMaxSDU?
+
+The only size check is in taprio_skb_exceeds_queue_max_sdu(), and it looks at
+the oper schedule:
+
+	sched = rcu_dereference(q->oper_sched);
+	if (sched && skb->len > sched->max_frm_len[tc])
+		exceeds = true;
+
+The fallback selects admin by duration alone and does not look at
+admin->max_frm_len[tc].
+
+For example, at 10 Mbit/s a 1500-byte frame needs about 1.2 ms. Oper has one
+always-open 1 ms entry and no SDU limit, and the pending schedule has an open
+2 ms entry with a 1000-byte max SDU. The frame passes the oper size check,
+fits no oper entry, and is then placed in the admin schedule over its limit.
+
+The older in-loop switch has the same omission, but frames like this one were
+previously dropped.
+
+>  			txtime = 0;
+>  			goto done;
+>  		}
+> @@ -543,6 +553,7 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
+>  		if (admin && admin != sched &&
+>  		    ktime_after(txtime, admin->base_time)) {
+
+[Severity: Medium]
+Should this in-loop test in get_packet_txtime() (net/sched/sch_taprio.c) be
+inclusive as well? The patch changed the first switch test to
+!ktime_before(minimum_time, admin->base_time), but this one still excludes
+txtime == admin->base_time.
+
+Equality is likely when admin->base_time is aligned to an oper cycle boundary
+T, because interval_start for the next cycle is then exactly T.
+
+Say oper has one open 1 ms entry with a 1 ms cycle, and admin starts at T
+with the gate closed. A 0.2 ms packet considered at T - 0.1 ms is projected
+to the window starting at T. txtime is T, there is no switch, and the packet
+is launched at T while its admin gate is closed.
+
+The new fallback adds a second case. If admin instead has an open 2 ms entry,
+a 1.2 ms packet that fits no oper entry reserves T in the admin schedule. A
+later 0.2 ms packet can then also get T through the oper projection, without
+looking at the admin reservation.
+
+should_change_schedules() already treats equality as a switch:
+
+	if (ktime_compare(next_base_time, end_time) <= 0)
+		return true;
+
+Would !ktime_before(txtime, admin->base_time) work here?
+
+>  			sched = admin;
+> +			minimum_time = max(minimum_time, admin->base_time);
+>  			sched_changed = true;
+>  			continue;
+>  		}
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227-sched-taprio-v5-v5-1-8a39f53715c0%40certik.com
