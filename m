@@ -1,58 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620077;
-	b=UvzyGBNvv2FU3zf/RXIR15agtlhAcM3vHl2bv95BfokOC5gO+DVqRphjg9SRBw4vIlp1
-	 DwSnceBxI65zs8sOwtLBaglZQ9exnePthkbqGy5xTmBBN4JFkAGHhNhICcA+f5k66zul0
-	 NkS6SJ05qwOQ3kX/hAfzRQCQasz5JccV1yIVnFQrxsrcmj4fWwKPEoh+xzMex9pcjzfrI
-	 ub61sP4E0aPrH5RYZYlPfip00RbrI0c6JwjWXZpBpK626cHtYiwuSNo5UhHPFCk6/UMTd
-	 moyAaQQ/k9nd4gOqV/L6ktYFXIKx4d04gbVeIcvu8bcjo8xmBTQIE0x9v47KzsjsY/g==
+	t=1798620159;
+	b=ZYWOY7zkvjwuYvLl8LLZPzVfpJKeaqj4VUpNbV037xkwk46YXpmd5u5V9M+f/iGHFYYm
+	 YK1jQqYLoAfgy6uGl74/cVz4Uc0zQ6adTJaKiac1HlvBZ8Mu1yXKMsR0yPvWmmVe5ZTBA
+	 rQr2rugUWO0l+E4fQLRuG4GJDxzawNMcst/tu7k2YCCx+AizxZxLZdA32LmEcaBTk8fFT
+	 GIpd+7XYwzK+c7PNVEqEvrV6+UoO2nQpnvyKXVvkaQEvK7NoRJF54+bQClyhbFtt9TWM/
+	 T5iDYNLvekOadYN99sSDJtSvkHbBrkZGNzQCiPOhhVt2KS0xAls+Au16hcAB0osVTdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620077;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=WRQQspANOUS2PgxtQqD9uu8XCsbHi4tih0zng61GvSM=;
-	b=L1JPkwLUTY2kLhvjX5Tt07RcLovfirKLTo3yPxTSBeUHqu2r9c9RE+ju03kN75BZtygu
-	 KU5bIQL/WHTet2B669jwvauGHK8owrxx27iTL9XF1OkhXPCyHbWXFzobsKnQ/QZ67NuvN
-	 W77/PRxPuAOUlJMkwVJ5nxO2l1dFOaNO/uSWpEFxNhHKJb1FLK+0fPD+fB+ezNDR1bP/+
-	 BhZRFfS8F9eABJiUkJyfIhYpZiz16YubIT2xBddciPzFIF6nw5AfEf6g+wxPbiqHlc/uW
-	 PS/Ufs7Mqrq6Dpl5teeMJsZB1M6YzT345PuyCgJ1QepbUfVnN6u+ZTR6D1f6FhCh39g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620159;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=tN1HM1KdASk4y8rwqHcT+yP1/StrGIk5ZlvxrZRdbBI=;
+	b=ZfRTWioWfcu0IOq4KY3ULYo2Pmy/7j+cHvhBhLyCV96rHh5uDMKdUykA/4FoHIiAhdBp
+	 Kr8QgVTX+C/oJsjk1xzI0O+HUMY16y7n6xWNoY3pjZjWLDagejVhLtTC5ATFklXXkpdFu
+	 tD6L8h8/BlxepW+b8cRxQ9yE9Z7+rDnlE0+/I6gK3/sMNlWyiHPLciIpHDC+m1GCncQbf
+	 qwVT6lWTITJ4gocrcf2GfNPokPywcTsh0n2HYjhlvQRzxh79o62U9iyuouW6N9xQ+6dRs
+	 p2SZ+zAS9bpPiredmEQ+Zzn7CPYTIPCCiYSc2e4LtyypaHVVk9GVSncdVRZfuYqJTjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=rNOT+kpl;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3CFE260A2615;
-	Wed, 30 Dec 2026 08:41:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CFE260A2615
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaVoJso3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85583606A335;
+	Wed, 30 Dec 2026 08:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=rNOT+kpl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-Id:MIME-Version:Content-Transfer-Encoding; bh=WRQQs
-	pANOUS2PgxtQqD9uu8XCsbHi4tih0zng61GvSM=; b=rNOT+kplFZ8W6f150YpDr
-	A5RckbdGwufHUnPUzfuzeCzt1WwHkIKkV2iA0iiY7I+wIMp4OyACzz/TxkVa7d/k
-	s93MQ5p35nN40rAMf4tQaasFULV9yCYmuRzWw0mWLO2jdXFThh4ESFWPN/LDky1G
-	UPeiLqT5KiPk3bMbMgIcUI=
-Received: from localhost.localdomain (unknown [101.52.241.91])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQDXXrqcwzRrM0FaAA--.48101S2;
-	Wed, 30 Dec 2026 16:41:01 +0800 (CST)
-From: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
-To: netfilter-devel@vger.kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Shuah Khan <shuah@kernel.org>,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH nf-next v2 0/2] netfilter: conntrack: tcp: do not enter FIN_WAIT on already-ACKed FIN
-Date: Wed, 30 Dec 2026 16:40:58 +0800
-Message-Id: <20261230084100.816037-1-yangyx22@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaVoJso3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16DDB1F008B5;
+	Wed, 30 Dec 2026 08:42:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798620159;
+	bh=tN1HM1KdASk4y8rwqHcT+yP1/StrGIk5ZlvxrZRdbBI=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=SaVoJso3CEC0urFXNQ4zw++BhScl59qAP5prtglSr8rgSeSbo6ELiV2UdCrjrn7Rs
+	 WsuiHQLuPGcBVupXbAQ8TK68N1C87iuSmagq+BnWl4nP8jKdpYi8JIsVszqTvLBLFs
+	 sJOIk/IB0F4qZZDihDUa0lqsfw3S3mztdeJ7/B/It+jnIuhwh3bdp3X7ObE83CXACM
+	 2y+w4Z1C0rTTF/sWIM5EuzJjqMU18e1kOwQRN+FW4MKo/NV0Jc8xdduOm2ZnS2MKM0
+	 9WiJswgxfq7eBWskj2urq/9frQHK3EeEK4wWODnkf5zoH2tGuL5tyRmgB9nzxr0Ek3
+	 wtpYvPts1tIbA==
+Content-Type: multipart/mixed; boundary="===============5142811237390025954=="
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,68 +49,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQDXXrqcwzRrM0FaAA--.48101S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Cw43Xw1DJF4fJr48XFy7Jrb_yoW8uF1kp3
-	9Yv343XryUJF1Ika1Sk34xAFy5Jws5Cw13ur9xAFyrAwsIqF1fK3yfKw47ZF98CrnrJw42
-	kFyjgF1UCa1kJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Sb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
-	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXw
-	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
-	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxV
-	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
-	6r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
-	WUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG
-	6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr
-	1UYxBIdaVFxhVjvjDU0xZFpf9x07jrJ5OUUUUU=
-X-CM-SenderInfo: 51dqw5r0ssqzpdlo2hxwvl0wxkxdhvlgxou0/
+Message-Id: <54bb453ff49f1f2531167aaf4bfdb42aecc2d715c375d720938d4f7107992f6d@mail.kernel.org>
+In-Reply-To: <20261230075058.e221eceb261d1f51.tcx@cmss.chinamobile.com>
+References: <20261230075058.e221eceb261d1f51.tcx@cmss.chinamobile.com>
+Subject: Re: [PATCH bpf-next 2/3] bpftool: Add 'before' and 'after' to TCX attach
+From: bot+bpf-ci@kernel.org
+To: yanxia@cmss.chinamobile.com,bpf@vger.kernel.org,qmo@kernel.org,daniel@iogearbox.net
+Cc: netdev@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org,davem@davemloft.net,kuba@kernel.org,hawk@kernel.org,john.fastabend@gmail.com,sdf@fomichev.me,danieltimlee@gmail.com,gyutae.bae@navercorp.com,siwan.kim@navercorp.com,hi@tychen.cc,yana06070@163.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed, 30 Dec 2026 08:42:36 +0000 (UTC)
 
-Retargeted from nf to nf-next per Pablo's feedback on the companion TCP
-conntrack series, with the Fixes tag dropped and a packetdrill
-regression test added.
+--===============5142811237390025954==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Patch 1/2 prevents a FIN whose ending sequence has already been
-cumulatively acknowledged by the peer from moving an assured
-ESTABLISHED entry into FIN_WAIT / CLOSE_WAIT, while keeping closing
-states and fresh FINs (including payload-carrying FINs) unaffected.
-Patch 2/2 adds an IPv4/IPv6 packetdrill regression test verifying both
-the stale-FIN case and a subsequent fresh FIN transition to CLOSE_WAIT.
+> bpftool: Add 'before' and 'after' to TCX attach
 
-Discovery and testing:
-Found via manual code inspection of
-net/netfilter/nf_conntrack_proto_tcp.c and local packetdrill/netns
-testing on nf-next/main (Linux 7.4.0, base 52ea7895c537).  Verified in a
-KVM guest with strict conntrack settings (nf_conntrack_tcp_loose=0,
-nf_conntrack_tcp_be_liberal=0, "ct state invalid drop"): all 6
-pre-existing plus conntrack_stale_fin.pkt (14/14 IPv4/IPv6 runs) pass on
-the patched kernel, conntrack_stale_fin.pkt reproduces the bug on
-unpatched nf-next/main, and standalone 3-netns forwarding tests confirm
-both pre-fix failure and post-fix behavior.
+TL;DR: Nit only: the new bash-completion code for TCX before/after could use
+compgen -W like neighbouring cases. Not a bug.
 
-Changes since v1:
-- Retargeted from nf to nf-next and dropped the Fixes tag.
-- Wrapped commit message lines to 80 columns and included discovery,
-  pre-fix symptoms, and post-fix verification details.
-- Added Patch 2/2 with conntrack_stale_fin.pkt verified over IPv4 and
-  IPv6.
+> diff --git a/tools/bpf/bpftool/bash-completion/bpftool b/tools/bpf/bpftool/bash-completion/bpftool
+> --- a/tools/bpf/bpftool/bash-completion/bpftool
+> +++ b/tools/bpf/bpftool/bash-completion/bpftool
 
-v1: https://lore.kernel.org/netfilter-devel/20261225105310.1995168-1-yangyx22@mails.tsinghua.edu.cn/
+[ ... ]
 
-Yuxiang Yang (2):
-  netfilter: conntrack: tcp: do not enter FIN_WAIT on already-ACKed FIN
-  selftests: netfilter: add packetdrill test for stale FIN in
-    ESTABLISHED
+> @@ -1155,7 +1155,11 @@ _bpftool()
+>                          8)
+>                              case ${words[3]} in
+>                                  tcx_ingress|tcx_egress)
+> -                                    _bpftool_once_attr 'prepend'
+> +                                    local opt
+> +                                    for opt in prepend before after; do
+> +                                        [[ $opt == "$cur"* ]] &&
+> +                                            COMPREPLY+=("$opt")
+> +                                    done
+>                                      ;;
 
- net/netfilter/nf_conntrack_proto_tcp.c        | 16 ++++++++
- .../net/netfilter/nf_conntrack_packetdrill.sh |  1 +
- .../packetdrill/conntrack_stale_fin.pkt       | 37 +++++++++++++++++++
- 3 files changed, 54 insertions(+)
- create mode 100644 tools/testing/selftests/net/netfilter/packetdrill/conntrack_stale_fin.pkt
+[ ... ]
 
--- 
-2.25.1
+> +                        9|10)
+> +                            [[ ${words[3]} == tcx_ingress ||
+> +                               ${words[3]} == tcx_egress ]] || return 0
+> +                            [[ ${words[8]} == before ||
+> +                               ${words[8]} == after ]] || return 0
+> +                            if [[ $cword -eq 9 ]]; then
+> +                                [[ id == "$cur"* ]] && COMPREPLY=(id)
 
+This isn't a bug, but could these two spots use compgen -W like the
+neighbouring cases in the same net attach block?  For example:
+
+    COMPREPLY+=( $( compgen -W 'prepend before after' -- "$cur" ) )
+
+and:
+
+    COMPREPLY=( $( compgen -W 'id' -- "$cur" ) )
+
+That would make this block read like the rest of the file.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52709233923
+--===============5142811237390025954==--
