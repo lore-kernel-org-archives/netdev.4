@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641700;
-	b=MU4HSVgXkyJ6RSYCbGZx2fYgcnfXyi0Eiofs7Eo/AN9Ti3S5UVLRnpNbhX8N+PDltSpF
-	 Gl7YBOBdKBkwEbJ+u35A6A03e14b+dXaO0+bS5vRN0l990Xuzjr7+SwrmxLW9ZEPJxDS7
-	 DRqGw9V9Wn2MdRh/Wq+PYPo4QxORh0YGSriCnPIAqqCAydfoPpvluXi7aNJgFbdc6msfP
-	 0rs2fAQYoXIOX+7uDVg7FC7r/HtzZ0qDFJa8MQ9DV3XiqE6IN+kvEauUSvmPiIqk6KceV
-	 MUnYk+D91CGZwuT90IHyzzVnl9GCmMVprZJdYJ5bIBs+Fkt/BlWcp//YY//Z4FaFm3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641700;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition:X-Mutt-Fcc;
-	bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
-	b=QVGGrVi+zkWgrb9qmixQ5hH8Kfv0vgqyjA3qJP/vHgU2WzJP6F8yyuDra7THqy14Rkd4
-	 RXnvcv5n9eNpNfO/qY6Ehc0wA0I7UonJjCdyctgdqFCVa/7bS2UKDFqpf4rRjHQ7QEpeN
-	 7BCU3togZEc3a57P5FfL7DoB9DqXCDrwvqL8mQNLp2v8BE0WC7S4t/O2jRgc/uBFFc4Ys
-	 fyYnfCz//c3GZitsXEsXSuHAK2vTjbWDsJSVMjJGOmXrUf6glo1F2mnyPVxr/t3Ax2rut
-	 aOTAQJsSOsqbiaL94TssV+SGit2E8X7hUl6kD4me6G0h5kNm4fAW0dqgU3L/mYDUhvg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=haBLff6O;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="nTTT+Wu/";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798641902;
+	b=x1/z+AJEMM2cy1FpJeZhp/sEdo1W326OULgMqcFAlxZgVF7hHlZ3mjBiK7XMYGoXtFl5
+	 VWc9LXycubDd56k+fd5Ij1VqXEhVoZInLdzMLeroODXDgkoM0EG2TdwNP7VppEhzNFPI1
+	 GXsr9WUGmVUV2tj9NK953TrICKy1Aie7Nn7Nv36d83n7ShfVF3El8oM/Usd4hVUD9rvvs
+	 X3sInOUQs/2piFjQkTuOPE4K54iyuimMtRYfBRSDRmFkuGoo2nlZ69P6BjNINLIybG3ce
+	 CLqUuQkwDgGYS8X4yEG0XwNQL5O6QJlTG4opw794XLvCbF6WQ8nPviQwFSqjR7pnwWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641902;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1JYuaYQXxEtez0sa0AhxxggT12Vtn+ORy6eOfql7S74=;
+	b=16RsmfEUW48A6gmrJjX0Q6i8C011DRH0WFqg/QXlkJmXsi+Wfej2E+h/PZv5kOS5lTy9
+	 yXynRkUyUMyY+W0tf2UbFbvyfwGxvdhW1VJbyYz1rDqBThi92/AqHE3t4bqIsqfpIhxXP
+	 P7HlzuV+3TMYh9yOxaRinK4UFv2NpnpkUaMjoFYp13Z/VxkEvHSnx+WAx1TwOYblj5ced
+	 TC90QFlXRiUSBAd0HMwUl8aNIWgIkIy1QUh99pFuPy8POHKteGZ3G7lmdAB/zz/+eHn+i
+	 768MtH0sSozGsEF0kI6s71f/obnvo4RWghI+7TQyeyb2C5yb2yP8qXFPF9GdbxhKqyg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+qzuWsl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB26C606A31F;
+	Wed, 30 Dec 2026 14:45:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+qzuWsl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798641902;
+	b=gsJ3iJcttL/go+w7o5AA3m+/kXP7OGlzYAF1HOL+casTIGNPIjSZW6cW7XszWRDVPSRw
+	 KlttGQkDe1AbDut/R6fhIS0XprCE/SPbwXqmRGHkQ0fvs+NklLdN01wJFJwccCC3h+OEh
+	 hiXWj6DpkiO19Af8mQgut8B/baHzTKwjGhPM26D+mTAm25xbNi/pem4Drv8eRXkJSSggY
+	 OX5aT1rvJWyNR+r2KloliaPopcoME6pNk1zp5bGM21AIar1Myx4ZyU6Y+F1tbpGdJjKAd
+	 FoRtLF8XAxV6Luy4uwfhNnhaw6YpjpnjB4moHtfCu4PtYeV1//OBkF3LjpnPgMdv8nA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798641902;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1JYuaYQXxEtez0sa0AhxxggT12Vtn+ORy6eOfql7S74=;
+	b=BwKENnKTtYAjJMG39BwJzqtkAh1XspJg8WC/SdQik9TOxEThcyHHsigRsEpl9sYqIE0I
+	 DPIyyLDiS+n1dpzkiz8u4H6m7chgezMIGvFYLDVbso1C6QLxNzvkGGUHcTtA5LEHAMTMp
+	 IjKEWb4PwwlmwQYQtlOioyylKfruBB1KuNQBX2pbFKE+mVucl5qvqe5ny6VT8eU3gecVP
+	 f3rJS/kEO9Q2u+I+YiDmy2Hm7V1/rGHlMB2WxVTA367LPPwZQh7xBPAKRB1dhlVO3LGTH
+	 209hw3DjibB3ltd6IPSUfjNZmMo9gR03oAg2Z+ValjF7Y5kWTsjybwM9aYhGaAG6b1Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED6C606A68B
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 14:41:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED6C606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=haBLff6O;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=nTTT+Wu/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798641699;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
-	b=haBLff6OJTET11bJt+vGbAnBNA6wwsf8LMqnDqWaBIwz0LtAEZAdTf2xAV4T6IA2NSj+kF
-	Mfe+DCQJ6wq7vBEi2MuHZdAmOBswfafRH80qhsZ1lH+c3EqnZJECCIoD71awa/neXxdqlQ
-	n5sAL7CfvrbH3Pd0Dyz7KcJg7C0dIsM=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-152-olQPzRDtOMqEtJuy_gyKVQ-1; Wed, 30 Dec 2026 14:41:36 +0000
-X-MC-Unique: olQPzRDtOMqEtJuy_gyKVQ-1
-X-Mimecast-MFC-AGG-ID: olQPzRDtOMqEtJuy_gyKVQ_1798641695
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4eff2e378c6so4542411f8f.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 06:41:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798641695; x=1799246495; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
-        b=nTTT+Wu/DkE/3XdPdI2JGa4na5n+o/l9f6jm5ZuNYOj3bN1J8xt5wyFhz4pguNYpYM
-         Lx8R71Nj1NJNA4Je6pRlOmTwOomb1tL+G69uVP7ndSXRe3gSp5yvNAChUyZcIolFXgLJ
-         t8atPKDxf5n32Oh0Be/0HdbvLatmKWgCtGrJhbIMk8hNtdBzobSSe4zL1TGk1HNjaCHb
-         kVy8nonZi1nh/1zIDEppXluAlN0tMtir68HX7jf4trgiS+wVqtxspLWNtfqaDvnFd/cE
-         6Npnqv9k9BLuhdwSD7Bt63RgMzsfgNFmHZnk4uDAvugXo7DHhIxAt1ir4Q4tWv8LWBzV
-         5EZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798641695; x=1799246495;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
-        b=nv9qKr4A+cB5O40bvXd/j4cmmovFZjGWIHZoJ75KR/s45fIR38b9OFugIniD6uR9vJ
-         L+rsHmp2gAHzzfQFmau/0zYseyXmPYguJyDZjwrrMj9QQltK5Ou8TJISz2MdnbkdFAd3
-         XiXQ0WGfTgiggs7VkiI3IiO5ebXz4w6rHtZI9FqGsGWNbIKx7xKhqjOyY3bvUGLqqM7z
-         nlbtfgYV1myLJl4Hrsaj8I+SxB/uuPkK1KcDP/srJxmPKQ4l8AkRVOjw6kutVIJzt3mS
-         dG0kNWFaxVEWEEJi6JNA4CvYDW2TX5vKpDhKox/gRuZMcy+3djzSGpsr1POcViV2xi21
-         vEMg==
-X-Forwarded-Encrypted: i=1; AL+hErFUOXqApnoe/Xa0OXBSd2ncT2exhoOCUiDaa67d9dthItODcOQTdqL3CV00wajv1pe/w0bIoGw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJfJu4NHpASMlinjY6EqgG2Gt8/IeHNB87G57MshSP+7/vZIDK
-	u5eZsq9LMJckrBClAkysnKVSrVQ5CMpNJNsOmf7H8BhBTpEil1RDaDZAbNghfYiQBRxu/S2nDqu
-	R+umo+ZyS7ygcHNiKevu39CHsSUoDEAFHuzSc5BeHZtzl8OzZm1XEMy70mg==
-X-Gm-Gg: AZFdTZdIFUALhCU7jvU0j42x9HenmocjRPqT8c3AgsXBNmuhMHaShxD/+tvZ0Jihorh
-	Kt2MwyiyAFZoCmIvQKpjrURbgipw+PDr3IVKxjHCsjxNwyLbl35nwhNCoQtrGg+C58gmclfi8OT
-	Sw/x+39CfFVH0i9+OgTLU/yX5cRepGsbDNQqepgsJ3aT2i/lGAtC5QU+1EQNjbyEaGbYjFRWisE
-	pY9cMjl9cXN4izYzjiLjwOVA56px4BYnS5v7tejFcgbFZslNK81IXDLlXubJlUdohADj5SPNqlF
-	ma5liHR9Pp2nwcrtEBdEtu0PVwxLnqbjjyhJkH8mc92sgpUwM2qb6ybE14fhA9eXwkX+hFjMdup
-	7lTySZwvbeZqUHdDU7n1XhduLIGoywnsM5VHBne+DTy7unKqf0OiG
-X-Received: by 2002:a05:6000:200f:b0:4ec:a5aa:87f2 with SMTP id ffacd0b85a97d-4f14f74de26mr32723629f8f.17.1798641694844;
-        Wed, 30 Dec 2026 06:41:34 -0800 (PST)
-X-Received: by 2002:a05:6000:200f:b0:4ec:a5aa:87f2 with SMTP id ffacd0b85a97d-4f14f74de26mr32723585f8f.17.1798641694248;
-        Wed, 30 Dec 2026 06:41:34 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm50185853f8f.32.2026.12.30.06.41.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 06:41:33 -0800 (PST)
-Date: Wed, 30 Dec 2026 09:41:31 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	bobbyeshleman@meta.com, cuitao@kylinos.cn, flyingpenghao@gmail.com,
-	flyingpeng@tencent.com, mst@redhat.com, oss.patchbox@gmail.com,
-	physicalmtea@gmail.com, pulpannie@gmail.com, stable@vger.kernel.org,
-	stjepan.poljak@gmail.com, yangguikun19@qq.com,
-	yhlee@isslab.korea.ac.kr
-Subject: [GIT PULL] vhost,virtio: fixes, memcg accounting
-Message-ID: <20261230094131-mutt-send-email-mst@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id CFCE41F000D9;
+	Wed, 30 Dec 2026 14:45:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798641902;
+	bh=1JYuaYQXxEtez0sa0AhxxggT12Vtn+ORy6eOfql7S74=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=R+qzuWsldZMeuWJzpKcP3g57KE3Fo1HjcFSjYTuLyx5y81BimKxrC7hefJLO9j9VC
+	 YFfM2QGzdwK6T/vl4GSR9aEMRq4DgIAsSDIAtbVfo3WiCXcxiy879JhDIytgG3MRzI
+	 +kuvfAa6rPqOnu9AhIdSztA5XNE3Zdv/GHmI2Nzm+rcM6l23qoRYfRJVMJuRQmxHr2
+	 chK49N3Y/K4yoYyKfnItzzNNw3LJhNGdxmoItsk4T6UcFbLQt3nyDsF6PJ/4xWrhKL
+	 /w8XCY+oAkCN/k1S7btb2G1sA9OTz9T6jxVDMLUbWbdB+CmKJc9bl/LEtQrXZwZMzr
+	 qZi5LiW8jxU6w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5BDCE58B5D;
+	Wed, 30 Dec 2026 14:45:01 +0000 (UTC)
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Wed, 30 Dec 2026 16:44:58 +0200
+Subject: [PATCH net v2] ppp: check privileges for PPPIOCBRIDGECHAN across
+ network namespaces
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,67 +83,142 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Mutt-Fcc: =sent
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-p-22-v2-1-176339ba109c@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAOkYNWsC/y2NQQ6CMBBFr0JmbQ0dUMCV9zAspnWQ0VBIi0RDu
+ LsFXL6fl/dnCOyFA1ySGTxPEqR3EfCQgG3JPVjJPTJgimeNWKpBISrm0jQmqzLSBqI6eG7ks2V
+ u4HiEeh/D2zzZjmtg1VoJY++/29mkN/nfrfbupJVWRUFkT3lW5Jhe6UUdydH2HdTLsvwArqc0u
+ bAAAAA=
+X-Change-ID: 20261228-p-22-ee8bfb393a1b
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Tom Parkin <tparkin@katalix.com>, Willem de Bruijn <willemb@google.com>
+Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
+ Arad Cohen <arcohen@akamai.com>, Simon Horman <horms@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+ stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798641898; l=4670;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=7RPKApC/nIr+4XF8AbenX8VS2B+IxnIJuUKCmYBBDmY=;
+ b=P/RRoUIh/BozQSA4Oqns3OwqmznWAU3Do68wDdTgCFcpNfLUoktJEz9ljAd6Uf3PJue2EwEtD
+ z6W7Q5WBF2lCQutw/qtWSanm1htZmG/5eILkzQ5Gf+cqjQLm3wC1a+k
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
+Reply-To: smorag@akamai.com
+Content-Transfer-Encoding: 7bit
 
-The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
+From: Shahak Morag <smorag@akamai.com>
 
-  Linux 7.4 (2026-12-20 12:38:16 -0800)
+PPPIOCBRIDGECHAN is issued on a /dev/ppp file that is already attached
+to a channel, so it never reaches the CAP_NET_ADMIN check that
+ppp_unattached_ioctl() does for the target namespace. It still looks
+up the target channel in current->nsproxy->net_ns.
 
-are available in the Git repository at:
+A user with no privileges in the initial namespaces, but with access to
+/dev/ppp (only root has it by default), can attach a channel in its own
+user and network namespace, pass the file to a process in the initial
+namespace and bridge it to a host PPP channel that is not yet
+connected. It can then read and inject traffic on that session, and the
+owner can no longer connect the channel.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
+Require CAP_NET_ADMIN in the namespace of the target channel if it is
+not the namespace of the channel the file is attached to. Bridging
+between two namespaces stays possible for a privileged caller, and
+nothing changes for bridging inside one namespace.
 
-for you to fetch changes up to 0951f79f835e75d03762da1576904f139428b098:
+Found with an AI-assisted code review and reproduced on an unmodified
+kernel, without error injection, with PPPoE over veth and /dev/ppp made
+accessible to uid 1000: the user read and injected frames on a host
+session, and PPPIOCCONNECT on the host channel failed with -EINVAL.
+With this patch the same reproducer gets -EPERM and the host session is
+not affected. The ppp selftests were not run; none of them uses
+PPPIOCBRIDGECHAN.
 
-  virtio_blk: validate zone append sector from device (2026-12-28 05:27:12 -0500)
+The fix and this message were written with AI assistance.
 
-----------------------------------------------------------------
-vhost,virtio: fixes, memcg accounting
+Fixes: 4cf476ced45d ("ppp: add PPPIOCBRIDGECHAN and PPPIOCUNBRIDGECHAN ioctls")
+Cc: stable@vger.kernel.org
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
+---
+Tested on net at commit a522a9955927 (x86_64, KASAN, lockdep, QEMU/KVM).
+Bridging still works for root between two namespaces and inside one, and
+for an unprivileged user inside its own namespace. Not tested with pppd
+or L2TP daemons.
+A reproducer is available to the maintainers on request.
 
-We now correctly account the vhost kernel memory allocations to memcg,
-which is the right thing to do, but of course there's always a
-small risk of some misconfigured userspace somewhere breaking.
+Changes in v2:
+- keep bridging between namespaces working for privileged callers: v1
+  changed the lookup and broke it, v2 checks CAP_NET_ADMIN instead
+- document the new error
+- say who can reach this and how it was reproduced and tested
+- new subject and description
+- Link to v1: https://patch.msgid.link/20261229-p-22-v1-1-77aac5437420@akamai.com
+---
+ Documentation/networking/ppp_generic.rst |  4 +++-
+ drivers/net/ppp/ppp_generic.c            | 12 +++++++++++-
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
-Besides, just a bunch of small fixes all over the place.  Nothing stands
-out much.
+diff --git a/Documentation/networking/ppp_generic.rst b/Documentation/networking/ppp_generic.rst
+index 66a235f7d448..8257ee9e5433 100644
+--- a/Documentation/networking/ppp_generic.rst
++++ b/Documentation/networking/ppp_generic.rst
+@@ -323,7 +323,9 @@ channel are:
+   not be part of a bridge at the same time as being part of a unit.
+   This ioctl will return an EALREADY error if the channel is already
+   part of a bridge or unit, or ENXIO if the requested channel does not
+-  exist.
++  exist.  It will return an EPERM error if the file belongs to a channel
++  in another network namespace and the caller does not have CAP_NET_ADMIN
++  in its own network namespace.
+ 
+ * PPPIOCUNBRIDGECHAN performs the inverse of PPPIOCBRIDGECHAN, unbridging
+   a channel pair.  This ioctl will return an EINVAL error if the channel
+diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+index 040f7f216037..2ece7c613320 100644
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -747,6 +747,7 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 		struct channel *pch, *pchb;
+ 		struct ppp_channel *chan;
+ 		struct ppp_net *pn;
++		struct net *net;
+ 
+ 		pch = PF_TO_CHANNEL(pf);
+ 
+@@ -764,8 +765,17 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 		case PPPIOCBRIDGECHAN:
+ 			if (get_user(unit, p))
+ 				break;
++			net = current->nsproxy->net_ns;
++			/* The file can come from another network namespace.
++			 * Reaching a channel of the caller's namespace with
++			 * it takes privileges in that namespace.
++			 */
++			err = -EPERM;
++			if (!net_eq(net, pch->chan_net) &&
++			    !ns_capable(net->user_ns, CAP_NET_ADMIN))
++				break;
+ 			err = -ENXIO;
+-			pn = ppp_pernet(current->nsproxy->net_ns);
++			pn = ppp_pernet(net);
+ 			spin_lock_bh(&pn->all_channels_lock);
+ 			pchb = ppp_find_channel(pn, unit);
+ 			/* Hold a reference to prevent pchb being freed while
 
-Testing a bunch more.
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-22-ee8bfb393a1b
 
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Best regards,
+--  
+Shahak Morag <smorag@akamai.com>
 
-----------------------------------------------------------------
-Guikun Yang (1):
-      vhost/net: initialize the whole negotiated RX vnet header
 
-Hyokyung Kim (1):
-      virtio_blk: validate zone append sector from device
-
-Jia Jia (1):
-      virtio: console: fix use-after-free after failed restore
-
-Peng Hao (2):
-      vhost-net: free the zerocopy ubufs reference when a vq is reset
-      vhost-net: return the descriptors of a failed TX batch
-
-Stjepan Poljak (1):
-      virtio: Remove debugfs entries when device_add() fails
-
-Tao Cui (1):
-      vhost: account the per-device kernel allocations to memcg
-
-Yehyeong Lee (1):
-      iommu/virtio: bound the probe-property walk to the probe buffer
-
-Yuho Choi (1):
-      vhost-scsi: do not validate vrings during endpoint teardown
-
- drivers/block/virtio_blk.c    | 65 +++++++++++++++++++++++++++++++++----------
- drivers/char/virtio_console.c | 50 +++++++++++++++++++++++++++------
- drivers/iommu/virtio-iommu.c  | 13 +++++----
- drivers/vhost/net.c           | 35 +++++++++++++++++------
- drivers/vhost/scsi.c          | 32 ++++++++++-----------
- drivers/vhost/vdpa.c          | 14 ++++++----
- drivers/virtio/virtio.c       |  5 ++--
- 7 files changed, 151 insertions(+), 63 deletions(-)
