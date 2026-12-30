@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657601;
-	b=ITnV9qMD3DVmCFYwCd8x/OMb/mBfHwWhtFLlQxUg6YgS5MTejn3w1tXsLvLAA5bW4AmB
-	 k4HqDKNrn7IIaE1fzcdT0TzbOFyMci8jM9YzRM33kiYTbN/UMcAaGMUG1J2kZmAO8NQnC
-	 y5k/IY5BO5vJBGHyLm37jmDd9tsIFjYI7or4DbUgwFpNBPXwH4i6FQ3WeWC3mQ+kZJ5q8
-	 thipVlqkL05tp0FoFuOGsEAL9/aOEtaPqlU+8sp0txTnXpWTD19YGOGB/l8ppiLecSfJh
-	 HMS8JkKIXRROfL+f9qovghym1AHdW4ZyrnQ//tpfnIhAAP7OlEOdWcsd1ExGdLoIbcA==
+	t=1798657892;
+	b=OGQGnnxdHe7dL+xxZrMD/Wk1V05QR9kD7AlAzcWm+K+ZZGTsyZyhdebiIejrKgvOVC9e
+	 7wG37RXWXy+Ybke/CC1EjthCpebIYyhcvFGXaKLhkfa+RH0+Gok89PACoyfGSOzY9jfpY
+	 amDjBklIFV3uGSF1k1yy8MyZ/+yzf4oWHhMhpWnFd9fvp7Xu71g2fA8SgrbNQZDqXKSOj
+	 xq03tRWIoW3Tg99W7YkqjBzKHxbt352mwKGTl2uQbO+uMm5vNFM5JBny6TAXBidXdtIe0
+	 mJt8fPxNPtuDTAnb+ygiIJZ26PWDYAA89XR8ElChIt0bS1Yu3SfXiCmAaD/EOrFWs5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657601;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sYU6FOAZ5FqkDOjlYNO1TxFg9bfGDImvEiLXhTCw+q0=;
-	b=WLOrUwVyHJFxzvLwnF1m52NQwXZr7P8s8r8Uz0wWMRZunheDToGhY+LsjFPdhCfvdOBW
-	 VeVljBclwfXDrqH2pl7827PIYqVaVhNhb0fc43XA5BEbHgr3rbQXqHQakRfwonn9sqUUM
-	 D/QGbum4hxO4JN2rovCJxzTrZOHuljZLRZl0vfhveGS5V8azPAYeTc9qqL1HouWsKHAck
-	 pXAs+hmORflS6kI90ZiLDo8l3nCL2jUwbc58QSm2yN1KZlYAo24vX2tdrEXyfWWiWJtor
-	 M2iLCskwrD9cUNSBJf1ndRtqAuQqv+LJrVaFojGCZzLHRKW2kY/N4K2uq+oLMtxhg8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657892;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FMTOvhPMJcVzGs/ii/vp6YA9Eh/sad7oCQhNFJDdwy8=;
+	b=xlIQNeoQpmYY7+LcqFK8hE/UwT7vfMLXsbavJ+7gfTriDMbGUIC7EvIM2IF5JneQWZ4m
+	 pyk3hr+9Q8g1ngIXasfI/uOv5KGb8QPkozAr5yrDCInPQnUEynf16IA3JgvE6Rd6d3kNn
+	 njHKGKW0+jFFSt1eNB/tg8Pk1v8XjHA53cVxPjbPBZgw5Nw8t6pvOnEDXcIYUyhB/ArrT
+	 y6na6fS2d6yNCdtefWU1RZg47e8O+Kg9rGJzDQWUUMq9cUDo3paHNAg6K3L+6RQShvJb5
+	 rJ2dEUE+sw5o6Ef020UyfOz/3PqYF4x38kvQlmlfO21D8oRfu4c2poLMajcIKatpdAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyvBEtFX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=skMW5gc5;
+	arc=none smtp.remote-ip=95.215.58.105
+Received: from out-105.mta1.migadu.com (out-105.mta1.migadu.com [95.215.58.105])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E684606A683
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 19:06:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB8D606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 19:11:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB8D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyvBEtFX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1C221F000DC;
-	Wed, 30 Dec 2026 19:06:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798657601;
-	bh=sYU6FOAZ5FqkDOjlYNO1TxFg9bfGDImvEiLXhTCw+q0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UyvBEtFXcyNPXq6wz3wxmiCSBAcQvWDpK34iWoKIS8hQ6CSk2Rb+mxT0sGchOLjV0
-	 xR4/GYu6Zt3vygdVunYfnGIyz85iZcwAnmaMukTMURh7a37dKzPKuFlT3ohXeG2Dee
-	 AEKAV/dfDqg+RsScD4A20OfwTFjhlske7E/Kq/IALd1J8mJM2ID/07BiKAOoCZcXFR
-	 3E71QjSeQ/kTO9FOzo0mDDxnT4adrmSRjf/fzRs9LnhT7eI3dhlb82zyz0itUe3HSA
-	 IENqm8iSw8fQ3RKcnpV5gU4OHWaxRza+c6SrQPKOR/0MZwXpHclNJoV8W2qZd1U8eM
-	 VI/ecoxlkZgxA==
-Date: Wed, 30 Dec 2026 11:06:40 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: James Clark <jjc@jclark.com>
-Cc: Ahmad Byagowi <ahmadexp@gmail.com>, netdev@vger.kernel.org,
- richardcochran@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, vadim.fedorenko@linux.dev,
- julia.lawall@inria.fr, lkp@intel.com
-Subject: Re: [PATCH net] ptp: annotate the EXTTS pin configuration lock
- contract
-Message-ID: <20261230110640.5e628b8b@kernel.org>
-In-Reply-To: <20261228014446.762342-1-jjc@jclark.com>
-References: <20261227-ptp-extts-lock-annotation-ahmadexp@gmail.com>
-	<20261228014446.762342-1-jjc@jclark.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=skMW5gc5
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=t7BWQ2UvirSeAtHR3vD+1HhpkaRpUBgEyIENaI8zlmE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798657889; v=1; x=1799262689;
+ b=skMW5gc5kCAWudT0CiTjhlUnO1uVbx0tXzGoRrHguzDSMhrRkvAllFPmB5U3vLbd9u7QzLJ8
+ kmQqYxWO7BVM9S+lIvwG424KyhuaHI/eTzaBqTTwzu0MCQ8gIyhmWS4Hll408qPsFIkS/HIX/z7
+ 59eSVPAt/fclxCf7XdlB1J34=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 06e634044433d924;
+	Wed, 30 Dec 2026 19:11:28 +0000
+X-Mizu-Trace-ID: 06e634044433d924
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <aaa55439-b7d4-425a-9b61-e599bdae5821@linux.dev>
+Date: Wed, 30 Dec 2026 19:11:27 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,23 +58,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 1/3] ptp: Initialize sts for each sample in
+ ptp_sys_offset_extended()
+To: "Bshara, Saeed [C]" <saeedb@amazon.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Cc: Miroslav Lichvar <mlichvar@redhat.com>, Jian Shen
+ <shenjian15@huawei.com>, Jijie Shao <shaojijie@huawei.com>,
+ Huazhong Tan <tanhuazhong@huawei.com>, Yufeng Mo <moyufeng@huawei.com>,
+ Guangbin Huang <huangguangbin2@huawei.com>,
+ Andrei Botila <andrei.botila@oss.nxp.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>,
+ "Radu Pirea (NXP OSS)" <radu-nicolae.pirea@oss.nxp.com>,
+ "Kiyanovski, Arthur" <akiyano@amazon.com>,
+ "Bernstein, Amit" <amitbern@amazon.com>
+References: <20261226114652.3854815-1-saeedb@amazon.com>
+ <20261226114652.3854815-2-saeedb@amazon.com>
+ <ef84493b-5449-4280-b693-0410c3293239@linux.dev>
+ <DS4PR18MB988372A1214C17A6CD92354334B722A@DS4PR18MB988372.namprd18.prod.outlook.com>
+ <0480afb2-7cdb-4cc4-8a24-e5890872c4a4@linux.dev>
+ <DS4PR18MB988372C6627C614F64A5A386FCB721A@DS4PR18MB988372.namprd18.prod.outlook.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <DS4PR18MB988372C6627C614F64A5A386FCB721A@DS4PR18MB988372.namprd18.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 08:44:46 +0700 James Clark wrote:
-> On Sun, Dec 27, 2026 at 12:47:17PM -0800, Ahmad Byagowi wrote:
-> > Annotate ptp_extts_enable() and propagate the same requirement through
-> > ptp_disable_pinfunc() and ptp_set_pinfunc(). The sysfs and ioctl entry
-> > points and event teardown already hold the lock. Keep the lockdep
-> > assertion and leave runtime locking unchanged.  
+On 29.12.2026 10:30, Bshara, Saeed [C] wrote:
 > 
-> I built this on net 38541e187605 with gcc (arm64, W=1) and with clang
-> 23.1.5 (x86_64, context analysis enabled for drivers/ptp). Neither gave
-> any warnings.
+>>
+>>
+>> On 28.12.2026 09:05, Bshara, Saeed [C] wrote:
+>>>>>
+>>>>> -     sts.clockid = extoff->clockid;
+>>>>>         for (unsigned int i = 0; i < extoff->n_samples; i++) {
+>>>>> +             struct ptp_system_timestamp sts = {
+>>>>> +                     .clockid = extoff->clockid,
+>>>>> +             };
+>>>>
+>>>> no need re-init it every time. single zero-init in the beginning of
+>>>> the function will make it good enough
+>>>
+>>> Indeed should be enough as long as gettimex calls
+>> ptp_read_system_prets/posts unless it returns an error, that will be the case
+>> once 2/3 and 3/3 applied.
+>>
+>> I don't see any dependency on 2/3 and 3/3. These drivers were broken since
+>> a6d799608e6a "ptp: Switch to ktime_get_snapshot_id() for pre/post
+>> timestamps"
+>> have to be fixed. No reason to write defensive code for possible future bugs.
+>> There is stable ABI, drivers have to follow it.
+>>
+> No changes needed in this function if we decide not to add any defensive code, even the single init,  drivers will call ptp_read_system_prets/posts and the  sts.pre_sts.valid/sts.post_sts.valid well be set properly.
 
-Same.. I'm going to say: let's hold off on this.
-AFAIU the compilers can do deeper analysis than spatch and don't
-need the annotation? I certainly would prefer not to sprinkle
-these annotations if compilers don't need them.
--- 
-pw-bot: defer
+That's not fully true. As you said, there is a possibility to expose kernel
+stack data to user-space without having anything special in the driver. Let's
+keep 0-init to let drivers know that they are not correct if no
+ptp_read_system_prets/posts calls are implemented, reducing the possibility
+to expose data, but don't add more defensive code here
+
+> Maybe adding comment will help LLMs and code reader to figure why re-init isn't needed.
+> 
+> saeed
+
