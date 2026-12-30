@@ -1,49 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798589407;
-	b=q1joBxaiSi43tbjXzWm/z7jM5/9OGlCeGmwYS6AlxYiFEKzOLi62Lc37hlysao8E06Gy
-	 DF859+YZwjwhOV4kMxUYAepF0ValJelTNgaTlLL8oBfhtkPPgD8JcTGmyzEt6/XmgG6Wh
-	 HQmQkz4Vs96tg5TDtMDM5xlxXafc6/deQ8HphYtXmYMXdXE+cvTEKJTqAAHnVbPx1SwkM
-	 yGX0Pufi0XwycdP2Md2gFYDAhCOl/PzSkyXHjSWFwTfUsC2tS/qnG0RkjOTVOJ3EBj8ro
-	 rfUW4sJURGTscAAhI5L3kC7YLQ4viAfOilz5qqDfZUcZWytTEhodm9EIzm+0YPg2gmQ==
+	t=1798589442;
+	b=mAPyC1XDgL7tkQX+UH0a2bY5ja2BU8f69DyCDY+BXG7p4KsbQYlp8bP5zrZQXjjBo4sB
+	 DWIYvJci8GFu3hF+VuuuecFx71z0Rycv14V9VfC1Ro5Grtq31wWQvmO4QnUP+HaH+4lSb
+	 cXupsb4mF/phfOPysxZZYFGjzqYxJsI34cfAwxB4eTjPxn9qT+NChqWowI1875KdAW/5z
+	 EPk2tmNSspLdLth7ylmCJjx5N4Z5X3rBKNnLoGBswZUpnaZY4On3p9gar29BUfntgymaN
+	 p0V1N2pfPKm6vQQieSKgbu8uy128BUmlLGAc44qFXA5lsLGnKsIFPO7mDIY4wfGugUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798589407;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=uAJed7A/R80piuSwoJp4i/XbozYYv++Vyx3lipqhKGM=;
-	b=LdoEmlOKnXFCApyGjnpuBHZ9GO8ipSNCzu/NcumifbFvkWO8CYuF0O47HInW8DYUL5Yq
-	 ozoIt3kdL+GCBma/1zUpLW4jFn8L0IQipdPwuSqrT6qfuiq0rmsg7sLezdlJQim5g+5Id
-	 WaXJfHw7HQ0dQAJllbT3hbuYoy1MZbYvV69w2ulzIRhdoEJLUgNOOmouoncTdS46tK2BG
-	 L9wO0OF5COE1a3dQoCIm39O4GyBMC/v8q7qi5O3zDGNlit4hoFFYnxhlHQPYCm7fYY76y
-	 R0K1yDMsyepIS0JMepMfh4N0IZIyrCsYVI6cwc8va1DHLBXmwP1T8Rg6I3Ox1qVc+zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798589442;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fNt60D4ofhpZLEJuOLTOw/qpcxF+5QlwGMhjXIdNBYM=;
+	b=3SUxxc4YWkMlNS51gQCh3WN1X6oSgTC3NgaprxVqMZbwQMxGaZ2NQ0K3Wb6wZZZvZylc
+	 Zv3rWUJdRZsYenCbQDesLlTFCF06cChogFeqp2fyxYwzbNzNZjPTenzw6hQV8Z4hiC8C7
+	 f/JX+GzyyjIwLM4W4dVx/yMViP+BD/f9hNpsH0vHsCvO35RsBQ/BA76VEoS1q07t57lYv
+	 KE0wbLu8PqmufLbBetEeOZ7UnRyA+uPbrILYhXJXgadu6kGX6NZk669fZbebw7aZ4CoHX
+	 PG5MTFCCD/rj1hUDUSqjdb57GjjhiPVbbuGHFgkiMJdVseKs/tFp36K6vTt4ZU/sXFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2jURZUO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1QqK1pH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A351B606A68B
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F07D6606A31F;
+	Wed, 30 Dec 2026 00:10:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2jURZUO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 467D51F000DB;
-	Wed, 30 Dec 2026 00:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1QqK1pH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381431F000D9;
+	Wed, 30 Dec 2026 00:10:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798589407;
-	bh=uAJed7A/R80piuSwoJp4i/XbozYYv++Vyx3lipqhKGM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=e2jURZUO4s4/wiIohGUoU7cwNt66fvLRM3MzYSR/BIR5E4d8XBCgydPQMHClm4s2H
-	 B9b30WmLa9l1ep0vlSUSb3re/8ulplOqgrPtxk24F4pkq0VLwC3cnnQ3hoSzE8qAY9
-	 OEKj6i8hcSKf6C0deGTL0p23jWRgocjQmalT1rvcC5zmgi9s27YOILDAOpqBRYyxvG
-	 P5r9iEDRgs5pZCdNbgF/HNlYaaF51Uv3BnEfuln38j/oxMgQwEQHwSp9EZlEKbT54o
-	 aOUuffylEVDJn1cHV2DCSxChfIX84p5Yz+mMXfvZ9v0HdCuXx+NanDEyRBQ40XBuC6
-	 ak8fXiSu+dpWA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CCBE380820F;
-	Wed, 30 Dec 2026 00:10:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798589441;
+	bh=fNt60D4ofhpZLEJuOLTOw/qpcxF+5QlwGMhjXIdNBYM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=d1QqK1pHCZMjv5JlzLjOAENFsuYDnvq9Q2kC7zshmqVgY5Cn/I5lQBSJLp0VUCKK2
+	 gcUb+oDR99buOO7uaAJXYoHGj2VST7YSnrhIhVNhOdL6OMfx8xvWfm2P9O6AGtX5fp
+	 GhCYR9Fy8X2cqL1tbCbqcF0GxtGe8UKwbgeuy3l+oAIRmGzsjc7Q48/c48ASh5XtMK
+	 6JnFeu68xxU9wUvaRnzILfa1dN/2EGHsQIEPyeA8A8FwZgYzKXX+Psy8SB9nYXxFe3
+	 vAu1OChCBKNG7NH4xm/Q4oDDpLlgzT7V8T/th/SMv1JN3MjLhy8QcR+mzkwdu5NkAv
+	 UhiWlSKYX/KGg==
+Date: Tue, 29 Dec 2026 16:10:40 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Kenny Hsieh <kenny_hsieh@jabil.com>
+Cc: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "jk@codeconstruct.com.au" <jk@codeconstruct.com.au>,
+ "matt@codeconstruct.com.au" <matt@codeconstruct.com.au>,
+ "andi.shyti@kernel.org" <andi.shyti@kernel.org>, "peda@lysator.liu.se"
+ <peda@lysator.liu.se>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+ "davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
+ <edumazet@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+ "willemb@google.com" <willemb@google.com>, "linux-i2c@vger.kernel.org"
+ <linux-i2c@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net-next v7] mctp i2c: add sysfs control for mux child
+ netdevs
+Message-ID: <20261229161040.7fa4f922@kernel.org>
+In-Reply-To: <DM8PR02MB808785F9994004A682D1B74F8E22A@DM8PR02MB8087.namprd02.prod.outlook.com>
+References: <20261221083509.162474-1-kenny_hsieh@jabil.com>
+	<179810137864.179043.5098738201634974812@kernel.org>
+	<DM8PR02MB808785F9994004A682D1B74F8E22A@DM8PR02MB8087.namprd02.prod.outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,44 +69,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] tcp: fix nasty UAF when listen() fails on a
- previously
- connected socket
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179858940579.3122432.7998771082479218742.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 00:10:05 +0000
-References: <20261219162112.25733-1-juanagusnicco@gmail.com>
-In-Reply-To: <20261219162112.25733-1-juanagusnicco@gmail.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, ncardwell@google.com, kuniyu@google.com,
- willemb@google.com, horms@kernel.org, dtatulea@nvidia.com,
- netdev@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Sat, 19 Dec 2026 11:21:12 -0500 you wrote:
-> inet_csk_listen_start() sets TCP_LISTEN before calling get_port() and
-> hash(). A socket that was hashed as a connection cannot listen: hash()
-> rejects it since commit 8cc3aef0cb19 ("tcp: Do not allow buggy
-> transitions between ehash and lhash2."), and get_port() fails when no
-> port is free. Either way, the socket is in TCP_LISTEN for a while
-> before listen() fails.
+On Mon, 28 Dec 2026 02:40:56 +0000 Kenny Hsieh wrote:
+> > - [Medium] A sysfs write can create an MCTP netdev for an adapter whose
+> >   device_add() has not finished.  
 > 
-> [...]
+> Same as on v4 to v6. The probe walk has the same window, and the
+> proper fix belongs in the driver core.
 
-Here is the summary with links:
-  - [net] tcp: fix nasty UAF when listen() fails on a previously connected socket
-    https://git.kernel.org/netdev/net/c/589cd1356f75
+To be clear - it's on you to fix driver core if it's not able
+to safely support the feature you're about to add.
+And the whole dance you're doing seems odd so it'd be good
+to CC driver core maintainers on this patch, too.
 
-You are awesome, thank you!
+Also, net-next is closed now. Please don't repost before
+second week of Jan
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: defer
