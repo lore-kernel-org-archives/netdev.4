@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798598486;
-	b=3nEkt+jz66SKh2y2yimgutZpRw99K5aSYlEFJXOpdHB1otNhu9LbL5RdJFITlgG4aEvo
-	 bGSxkmkhcTdibMmu0rbTsDqADwSqARNbkNOjJKUH+ITcCulxZLH3Q4AhfaTBIbKoqEkkQ
-	 Rj2koCXDPrmt/mEo97Pluv9wcAjTEmR/vpiLSxJy+OykD5SwhGVdrLOc36i3UM0L+u65N
-	 h12QC/U/UXWwOekqQ5EWzNEJVCFLo85W6a8PI1tjH00trSi2yP5ocU4NbNZQY1Z6Em5K8
-	 trvjIqRpcUIY3q5DaR3uIZ4yj8yOjK/vcDiU7Kx7MzZhJ88mS76YHGmO4OD89LsQB9A==
+	t=1798598729;
+	b=wTgYM4BP6x+JG0/b6J92QtOeilThKQlKh+1q8UkSuNclUU5dsK0B1H6EOQq4doMzrTaO
+	 K7xUsmgg7VPfpnm9Uc5fyv7BxVjQbzuJL6bE7HMnm01lCotj3sIDsIDbIt4ynxkTxAVbB
+	 gtSNwtMy4XkUmwybLq4KnTzEGlV3xzhfZVg/hqHeQ8qgnf0LHAsSx18gHX+nhHxp2F+G8
+	 q1Wo00CAam95trVrD1Fyp9fTO0vkUPnJSv3hslg8Ajsws6nNfwyNtqSuoj69em8GVwpLk
+	 boCoJZgNd72mPv9jlt8w3fTaztfCx5ZGYVGVB7eR57/bSGQWDBzb+DfCp5hqqMGdcKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598486;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=8/t9STwwFG0XjnEu/JFFM0007urgxGAN84VvXos89ck=;
-	b=Ug5FO5+gz5Vkkw51TvCxkKQ/wiUAQ41SEDuMrcHHUvUEdfhMWBHOU6hFs4aFBld25tCC
-	 lVa1p3e5wDvFsyqafEl+KQZWRLKPONdeYiPh0zktB9RBHU9jBVpG9Byj51F17g2ZZKgq2
-	 DHzog6lqdYaRk9LmRf69FwA0Q+GUAFX1lFLBLvm6YIMFCYiA/c2AnrCG993KLZAveBMjr
-	 ddw7ZPHiDVqG6ebZCYbNOp/u+sx5NhoevoR8hdlLNlE+LXo33yYlN5ursYc/+80UnWADb
-	 kvQx9sKj7n6qY6XAbQIUNQExCK1gfwj2GgRvG2etJgMamqIBOvu/1hoKe2PEkLQ9wuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598729;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TKq5wQKfiLgEpG247ZtdHfEluEFu3IE09AjnxzAz3DU=;
+	b=ZICfd0CBeejF5epN+k7JV5MVdGfzfIX3jrO5qEWXku2jXHDPRbOOrnvOmmCnHhLH1Z3j
+	 dLWkV1NcH3Lyb741vxHY5EOmeUYXn+PmfrwtGHSLjIwUxmY7AYKUDJwlnkQf6HfELegn9
+	 sOMNaiAxvfXN/faSKLUEXVzD6TIH1kHE93U5ZAm1a25yWpz0V7ytPYLgnqWPO1XWbFCSQ
+	 9ZTFV1C4kIUZjjNJmT5RVKB4Hno54NzLJkZVlJhJn2ymZGniw5aZNd7xtM/AQ9jubHrjW
+	 88W8ja6W4+EbFj95rbHvqQ93txnoFjjIjX+z5OtclrbvPDBEKZanchBYcSbsp5znbtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JaRFt9xX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BA51qhHG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FBE6606A68C;
-	Wed, 30 Dec 2026 02:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCC5606A682;
+	Wed, 30 Dec 2026 02:45:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JaRFt9xX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF4761F000DA;
-	Wed, 30 Dec 2026 02:41:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BA51qhHG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45971F000DE;
+	Wed, 30 Dec 2026 02:45:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798598485;
-	bh=8/t9STwwFG0XjnEu/JFFM0007urgxGAN84VvXos89ck=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=JaRFt9xXjsCXqQpcONLkgz7wfTpFYUHtvKRKmxfGwgg5jkxUtFcYLWmjm8C9CVxJ+
-	 0AWnQkpfSc9sWGGhIJ+r2KaOHszbQIClLasfccEjaY+mMnPFV5fVntBdhKg6hJFKNq
-	 upUjG+te2NgIC+m8/MqpzOZeknfjZIYHYVCVTOsnkjR/mgJsqeX3+dtV69JqH9U+Tz
-	 94MvuApE8oSZHLzuGyKs8pKZUryAUoMpkJH6OZYpG1t2CLN6jtQRG9UuVWvsn9+GLK
-	 vzvzHaVBfEgSE3Yef4AFPE4itREsErdI2D64IiqeDvr00yMKnQ9lEROPEOGECAB2Pe
-	 BGBc5sl//XweQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6CDC380820F;
-	Wed, 30 Dec 2026 02:41:25 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798598729;
+	bh=TKq5wQKfiLgEpG247ZtdHfEluEFu3IE09AjnxzAz3DU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=BA51qhHG2/TjgWoFivwFtMcA8Fg9LW3veWdnDlIaX98ng4ZXQCYp/E9Qs2gt6gncp
+	 nwdIMnGV3ooB/vOmIRjACgWMxXcPzoqDNLN9KS44YLGKXXjUIpdTiel+2VnqNmvbWD
+	 sJecjzKcVKQY9QoaKY/v2juHUTJFd8Rq1IF1RG6jOoAo7cz0NIxW0HDBqetQgkHJS/
+	 XqF3b0DshvDhJRT3vRHZS3nR0wxT5INgyBEldFlQBRBrrvpeH/ycJcyStNA6Be5MrK
+	 cn00oWv7UOXVfYraeWsiJJIqV8VD8tboA6oueaXI/IbUTy3oJJTxXqRDPWTfnPP60T
+	 5V9O+VpTKrFmg==
+Date: Tue, 29 Dec 2026 18:45:28 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Nishok A <na@marvell.com>
+Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+ <pabeni@redhat.com>, <sgoutham@marvell.com>, <rkannoth@marvell.com>,
+ <gakula@marvell.com>, <bbhushan2@marvell.com>, <netdev@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, Subbaraya Sundeep <sbhatta@marvell.com>
+Subject: Re: [net-next PATCH v7 0/4] octeontx2: CN20K NPA Halo context
+ support
+Message-ID: <20261229184528.1cc112fd@kernel.org>
+In-Reply-To: <20261223141607.2146054-1-na@marvell.com>
+References: <20261223141607.2146054-1-na@marvell.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,48 +61,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: wwan: t7xx: reject a link id that is already in
- use
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179859848429.3146947.3002953213969350870.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 02:41:24 +0000
-References: <rc-900-20261212-vc-506-5d9325cacaae@gmail.com>
-In-Reply-To: <rc-900-20261212-vc-506-5d9325cacaae@gmail.com>
-To: Yige Jiang <yigejiang86@gmail.com>
-Cc: chandrashekar.devegowda@intel.com, loic.poulain@oss.qualcomm.com,
- ryazanov.s.a@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- haijun.liu@mediatek.com, ricardo.martinez@linux.intel.com,
- johannes@sipsolutions.net, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Wed, 23 Dec 2026 19:45:57 +0530 Nishok A wrote:
+> This series adds NPA Halo support for CN20K in the octeontx2 AF and
+> PF drivers. On CN20K, NPA supports a unified "Halo" context that combines
+> aura and pool contexts in a single structure. This is a simplification
+> in hardware so that there is no need to initialize both Aura and Pool
+> contexts for queues. Separate Aura and Pool contexts are needed say if
+> we have to point many Auras to a single pool but we always use 1:1 Aura
+> and Pool map in Octeontx2 netdev driver. Hence for CN20K use Halo
+> context for netdevs.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+## Form letter - net-next-closed
 
-On Tue, 22 Dec 2026 19:25:48 +0800 you wrote:
-> t7xx_ccmni_wwan_newlink() stores the new link in ctlb->ccmni_inst[if_id]
-> without checking whether another link already owns that slot, and
-> neither the WWAN core nor rtnetlink rejects a duplicate
-> IFLA_WWAN_LINK_ID. After a user with CAP_NET_ADMIN adds a link with the
-> id of an existing one, t7xx_ccmni_wwan_dellink() for the older link hits
-> its WARN_ON() and returns without unregister_netdevice(), on "ip link
-> del" and in wwan_unregister_ops() at removal alike. That netdev is never
-> unregistered, and after PCI remove or unbind its open, stop and xmit
-> callbacks dereference ctlb, which devres has freed.
-> 
-> [...]
+net-next pull request for v7.5 has already been merged, and therefore
+the net-next tree is closed for new drivers, features, code refactoring
+and optimizations. We are currently accepting bug fixes only.
 
-Here is the summary with links:
-  - [net] net: wwan: t7xx: reject a link id that is already in use
-    https://git.kernel.org/netdev/net/c/2b6beeb67166
+Please repost when net-next reopens after January 4th.
 
-You are awesome, thank you!
+See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: defer
+pv-bot: closed
