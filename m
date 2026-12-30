@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798651214;
-	b=lVUWsx18R/YYBTA6bCTaX6Jh+xp7RSsxCFqiwdL9Oma73Jjakk7gMlkCnRFbkNH1dd6L
-	 GDHzd4ZRNF3UbEEf96+I8F6DJEE40C4Uxyg31lGZbEDA2kpD77FMa8NNLajnLgF9MsNwr
-	 fKf9MFtdub6BTvlacg3ArYqwJ5+rdJxMROLGra8p80qpfPSLQq6ynqcicjv7IpU7yTr6J
-	 ztpLvm+uEcmD9HrwLyAKQ7VxMj8XO2idMbUZjAn54SoRpxxN+m2A9VXSgBhGJNQXuCUnJ
-	 W2oqY1a5bwMJJ+UGbcpbpJYvs81aCV0ApXZOcMq730NMVXP5r37PNm5S6srBLQa7rAA==
+	t=1798651216;
+	b=jhd5H7juEUia6TbnMbxbc/9ZLmafjCa7sd7Gco2gwwYN241tiJntiiWwFQLo4m8kQ4NF
+	 n8fz6LqzhYi8TAivks2mmQ5V7c9olGg9yFUMAZO7JqOj6/5PHk8W02W15bkL7i/SABt/C
+	 dxab1fMlUQeCbf6YndI2ZQdqLa4e24saT0ir2JDSXnbiUZrytLFiKwypybKWWmprdlh1D
+	 IDgGlnVbhR1+VGvzhNHumiWhjUV1YH3vAcYyadJZ3/vXhRe5yoXj6cUyqltq1M+HKkw2X
+	 kVBA6m2KlUwLZkUQbdTevwFAQUPi8gAR0AeVNvYKjVZSmGRvMd5pwN0SeZ76QSmJjXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798651214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798651216;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=lWxkBzYq7g3sTIMCSKHYgH7h17BeE+oecWNCzbqSETc=;
-	b=z9cmw0x77Mddmrg6gV7a57fABPOjG8o6bI+uSEBd1IsWdhdc1GItV3lBA5+Mf8Sbk1uw
-	 TMsc14K52wXPn62CfF0/RYNZptJ6V/GQKYFE9v/bbInLJf6h3yaoO+53npLJ2chQ3/5Wo
-	 5+hul/bC4Mv3Drpdxy+w5RyCJWnXLuxg7xRrug0oWMKxPs+UOoTkpD2wV9yyUw2wA1R62
-	 R+lMawpcHoYijgxrXqWpAiIM8SeqqTKYslLq7c5eO8/EpT50Qzxv3O0GXwLOkLso6o9xm
-	 6p0uc1evy2Pkgim0ks8l1BsMLGdr5Wbg6n0iTrId7TbiipU1NEa7HvNp7y5JdCy8xMw==
+	bh=lEgTTL3TGxrSdPvC/+Q5a7dkE8fncU7JZ4wjjVTPAEo=;
+	b=xZ/ciJhT4Fj0VA96fPv56pCl3vCcumx4jUedW0hjLgPEYjdvBPYEUtDL1f5tEzs05ovT
+	 dwUxQdFBieyihwzcyozBv3oaPHAPhSZF6peKoUGJ1ie51XcYZTqPOXy98itIFfN6DoJQG
+	 XshJg5Sy9NINZxbxrxMfsDtT5+Cl8Nv730S4lNnuSTMkdloSiU5cHZk2SYSd8rq9e9XS0
+	 ybBKNVa3ipOI7IaJlGfo9C+EoIe5rmjWgE+osIgNJZYc/qbRshaaUMk9JokLGVR9CSduK
+	 dfRIjgEDqqD6kKNIYdTMEWQkQ461B0BZd/5TOddQhlJDQbtNIcbs3P1WkKuARlbdl/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxlxfIuT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/2g1+CJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3D0606A68C
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 17:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C47606A684;
+	Wed, 30 Dec 2026 17:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxlxfIuT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8767B1F00A08;
-	Wed, 30 Dec 2026 17:20:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/2g1+CJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C9E61F00A02;
+	Wed, 30 Dec 2026 17:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798651214;
-	bh=lWxkBzYq7g3sTIMCSKHYgH7h17BeE+oecWNCzbqSETc=;
+	s=k20260515; t=1798651216;
+	bh=lEgTTL3TGxrSdPvC/+Q5a7dkE8fncU7JZ4wjjVTPAEo=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=dxlxfIuTwJfLBdId4XNnoPNrThMZhNChw+WMMpUFs3D68m3EFS5XqSiYr21Gj0Of9
-	 /QONijum6AjiosjneFJhciqqNjOBhAZQs64PSQ5sYrpoUMmzkgfljVDU4V6iHqslj9
-	 TcXRkoMSdoDFUF2EHbIOCCAel/XHQda3ytwTkZHH1+gOBHBpAZb2/VwQie5/j3YfqT
-	 m7cvk3q0T/kaPZB8w+G4w6jIQcsCqCyqtlIPc4UuGDqY8tB01ASUnQ0HgeOtBFGxWc
-	 nZUGN0w4hMDa0rpYt1WuwFtUzaqGFx/lqvxVAMhQaM0tYa6wlcsMNn4fxcOcfW/AGy
-	 APymDPTUf69mw==
+	b=Q/2g1+CJ5vMRzTs0xBwGfhl/ntwSTms7E42BsOOE1GOcFxRA96iyl8qVbgL2kU4HX
+	 rMsTkdtLjyNMO3Ov2dnCDGyI7p1/Ro95FUq759B1vzWrPStqnMSzRd/l+U2hNnDpKu
+	 aO20ASwC22tflJPAHh4qv0KcP9VR8rP8LvndVKFhp9PD3J3dfTHXgPSfgZlG1l3Oyn
+	 FWeXr+0A+2Dt13FskXLa5k6PYNbVbgmNGOUpaH3YDj4NF2AK5QS3tKXc81xUeOf8zI
+	 j0jBv+/4K7jC7lBDQU8IN+0XfEh1wgQs3VRTFUXvfsFWVYfZOHMUm1F+rjVCGEtT+X
+	 YSOnKimLEGBZg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79C3B380820F;
-	Wed, 30 Dec 2026 17:20:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D0E380820F;
+	Wed, 30 Dec 2026 17:20:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,44 +54,38 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2 0/2] gve: Fix IRQ affinity and preserve user XPS
- settings
+Subject: Re: [PATCH net] net: fec: clear staged TX descriptors on SG DMA
+ mapping
+ failure
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179865121302.3595695.2295889710581358148.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 17:20:13 +0000
-References: <20261224001915.287248-1-joshwash@google.com>
-In-Reply-To: <20261224001915.287248-1-joshwash@google.com>
-To: Joshua Washington <joshwash@google.com>
-Cc: netdev@vger.kernel.org, hramamurthy@google.com, andrew+netdev@lunn.ch,
+ <179865121453.3595695.18225952351443379411.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 17:20:14 +0000
+References: <20261222070723.1173791-1-wei.fang@oss.nxp.com>
+In-Reply-To: <20261222070723.1173791-1-wei.fang@oss.nxp.com>
+To: Wei Fang (OSS) <wei.fang@oss.nxp.com>
+Cc: frank.li@nxp.com, shenwei.wang@nxp.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- jordanrhee@google.com, willemb@google.com, przemyslaw.kitszel@intel.com,
- maolson@google.com, amaan.cheval@gmail.com, nktgrg@google.com,
- horms@kernel.org, jeroendb@google.com, awogbemila@google.com,
- csully@google.com
+ wei.fang@nxp.com, imx@lists.linux.dev, netdev@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 23 Dec 2026 16:19:13 -0800 you wrote:
-> This series fixes two issues with IRQ affinity and default XPS mappings
-> in the gve driver:
+On Tue, 22 Dec 2026 15:07:23 +0800 you wrote:
+> From: Wei Fang <wei.fang@nxp.com>
 > 
-> - Patch 1 updates IRQ affinity setup to only assign online CPUs and hold
->   cpus_read_lock(), instead of potentially picking offline CPUs.
-> - Patch 2 moves default XPS setup out of the soft reset path so user XPS
->   settings are preserved, and aligns default XPS mappings with the
->   NUMA-local IRQ affinities using the helper from patch 1.
+> If mapping a TX fragment fails, the scatter-gather error path unmaps
+> previous fragments but leaves their descriptors marked READY. A later
+> packet that uses fewer descriptors can expose those stale entries to
+> the MAC, which can DMA from an unmapped buffer.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2,1/2] gve: Only assign IRQ affinity to online CPUs
-    https://git.kernel.org/netdev/net/c/06f0f30db4ee
-  - [net,v2,2/2] gve: Move XPS configurations to preserve user settings
-    https://git.kernel.org/netdev/net/c/a30ea476c8dc
+  - [net] net: fec: clear staged TX descriptors on SG DMA mapping failure
+    https://git.kernel.org/netdev/net/c/8ac758508305
 
 You are awesome, thank you!
 -- 
