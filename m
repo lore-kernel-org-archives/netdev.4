@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646354;
-	b=mwfprQ6GpAK6H48Bbd99mSMmHFSlR4/eHsM/NccBECpraVayFzNssgPzXsoKLE1mHHrB
-	 mLbJyn65obm+cvz73YljafbqagWkqZ5CXPlvAjF7Y255DEyPs4H7IBnTyBlDujzzL6cwp
-	 /TseXutsD/2t0mFBm5rKSBPPJIUABRcIPssPL7tvoMaeU9Mm9D3MJXG3jTlVGND9JX5UL
-	 r+cnkf1TiSHILIYLXmb5/mxz9mBt8O+WDfnHNl9kZSBYVvLZ18JuhfrYKhfTn7DzIduGO
-	 lsTMrT8JRQ7seI7d/a1kszwri/7INrbMw2bZwyP/YbE4OVbFbv8oXs+ei118QEAgEAQ==
+	t=1798646640;
+	b=JH0ADHJZrZ8bpiOb+wmJi8hrcd6Po+R4HNbgas0ayqhXhZuA21oyWg4hw/z19IXj7y4N
+	 PIPGa4Hrdx/iIMIY5BTi1nFj7wksEVibkWIOrUYeoOWc7ik5v/RLTIdJuqv+4s7dlu+d3
+	 6MuP4Oj3XNRXbUpn5Dv8VejY0j4GiGJHW0VUELIlcbWir93CuMwipASa+HQMjjenMjgn7
+	 2/IFgrvp/E6OuU7PrWS0nWDZ3qqx7ITJzj82MhXMPb8cm1PhOUGyAGkRFWKO6gVnkpx5U
+	 edcUn/cvfADFaNQNiToXdgQZTKbdV6rIZDRKQ/zMUqjoHTavz3NB+H2Nd18FcE62W0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646354;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=evjy9xiKoHaWGlsl4qOvLRsyuV2CwY0S2xomSrsmKn4=;
-	b=nhgJa50UqM69W/29irUCRA6uzfRbWtNESiLLWU6IwNGIpFvGF2E9shlX6Yr74zeJuAT2
-	 R9wnrJT9Ohlue9Hhyo1iJirhm65vfahuYD7q/CLCYqN38C6Ip0n3lw1IucmlpwiLh9ElH
-	 J7Jk3FZBuSS2ylzl1VtbHTaDzup+nzdBSdi0XJj1O6CD0Q5/W/75O3WchgVnYCxHQ1cXR
-	 Gmuy/2sUB/FdOiukMsMZa66Tq3VgY5UfhC6tMR/LD0Wch9Q9X8YNAvgEG3ouWeeOyaLLA
-	 mQ4qnW7tj9s9jvLROgcpHFM3zvDW/I8KxGFBpwhd8lTriDS808M0ytHPeTbc/yM3Teg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646640;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RbTb2aybjirMXve3LnTKUS+dcgA3KPZ4Nn1VAu22KPs=;
+	b=uf8Nt7olER/D/uwGsHGe3ZUwaqTAgAObEx/h1aZpGnzJ0oaTSi/f9VQJwnw9vq9L1EWf
+	 hk1o3QmEnwYSgatWNvswvW572BObypqlR6GjcJkARdt7TZt76y0kJgLY96gtdUtIbG95F
+	 NUKDou3VJi+hFR1UTx6lNL6sCZnlbq1eHtpoM+XxPk9WcfYH6Oiq+BZtg0Y4iL/EQwS7w
+	 2aH3AcpxxMDe+F8Yls+GSmiPEgfqpkPTT3JSiZZWWkazWrNBi/7oRpuRiBf6f8YkqvGH3
+	 IzyUiHBd2T2Pg4zJZAyM4yI2/kaHeDgD75dTyktMSS+NAubgejXsP5fg0/d5Y1BVf5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSc9xydl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kinetics-systems.ch;
+	spf=pass smtp.mailfrom=kinetics-systems.ch;
+	dkim=pass header.d=kinetics-systems.ch header.i=@kinetics-systems.ch header.a=rsa-sha256 header.s=protonmail header.b=lD+OQeEV;
+	arc=none smtp.remote-ip=109.224.244.118
+Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82521606A31F;
-	Wed, 30 Dec 2026 15:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C7A606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 16:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09C7A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kinetics-systems.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kinetics-systems.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSc9xydl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F751F000DA;
-	Wed, 30 Dec 2026 15:59:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798646354;
-	bh=evjy9xiKoHaWGlsl4qOvLRsyuV2CwY0S2xomSrsmKn4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WSc9xydl1NpSN/jJoHiRPQfNKxfHUHvb7eNZs1OOtSlV5jC/Lg93jUWu490ptQbWS
-	 rU7vw3aGUt7VdYqeqv1Us7Ic9TQk21gTSuLUr48pCybGKlqleCVZTcC701pYDNTKa4
-	 TnCRz01SIBHM1mj7D9sNyP056H/ZL1jULNqRF6CW9tSwuI/m7qkW+M3OSzMW3rNqpK
-	 9uWihkm/hptpqTiTWa5F44FuUcPnH7+se4v68Xzo51BUSLm/U+iyTjMIH/jpwliwUi
-	 34P1V+Y7PhbTWw+G0uhog8zQswNPEYq1npFw0uXQICQ4fqsulpfF/83WwT+DGPh3tL
-	 y+stRQg666d8w==
-Subject: Re: [PATCH net v4 1/2] net: annotate data-races around dev->flags
-From: netdev-bot+sashiko@kernel.org
-To: manbing3@gmail.com
-Cc: netdev@vger.kernel.org, jv@jvosburgh.net, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, sdf.kernel@gmail.com, kuniyu@google.com,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
- syzkaller-bugs@googlegroups.com
-Date: Wed, 30 Dec 2026 15:59:12 +0000
-Message-ID: <179864635279.2435140.15289032493037168808@kernel.org>
-In-Reply-To: <20261227145811.1464203-2-manbing3@gmail.com>
-References: <20261227145811.1464203-2-manbing3@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=kinetics-systems.ch header.i=@kinetics-systems.ch header.a=rsa-sha256 header.s=protonmail header.b=lD+OQeEV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kinetics-systems.ch;
+	s=protonmail; t=1798646635; x=1798905835;
+	bh=RbTb2aybjirMXve3LnTKUS+dcgA3KPZ4Nn1VAu22KPs=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=lD+OQeEVUDQ20KEmJQwlhmdF3v87gMA77F3LeXKHEbm1ajIQpF50PaVBqc5LFU+AL
+	 Bxk+FxggTzyWYaIUQzeys3rGnDxF/e1Re+L/kVSPcSexidoBaxv6Y/DgEZJ+C9W0z7
+	 rlPL3d5czdXg5fIWlgFIWKqu+dBK+LqPs2W1sfxw92VoWJnRHREhgtBmOohU64lwjR
+	 CfFvldwJ76YdyDIg97uc/ux5/DrqbccMtEosI90G5WYeOzxDaf63DpC7DT73nnISv9
+	 xuNw3XDse8GDFDI/dzuDQ4gvqJ8casgkJbCMnQEM+qxYL6D36wgPb6ZOsWeh1NR7k0
+	 TewOrimp5f5tQ==
+Date: Wed, 30 Dec 2026 16:03:49 +0000
+To: Jiri Pirko <jiri@resnulli.us>
+From: =?utf-8?Q?Daniel_L=C3=B3pez_Gala?= <daniel@kinetics-systems.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
+Subject: [PATCH net] team: require CAP_NET_ADMIN to join the change_event multicast group
+Message-ID: <179864662381.3979270.10603040572603256224@kinetics-systems.ch>
+Feedback-ID: 224196780:user:proton
+X-Pm-Message-ID: cd4c2fe4e475dba8c56522390492c44a663277a2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,234 +61,70 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+The team generic netlink family sends a notification on its
+"change_event" multicast group whenever an option or a port of a team
+device changes. These notifications are built by the same
+team_nl_send_options_get() and team_nl_send_port_list_get() helpers as
+the replies to TEAM_CMD_OPTIONS_GET and TEAM_CMD_PORT_LIST_GET. They
+carry the option values, the ports with their link state and, in
+loadbalance mode, the traffic counters per hash and per port.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0 (1)
+Both GET commands need CAP_NET_ADMIN, but generic netlink lets any user
+join a multicast group by default. So an unprivileged user in the
+network namespace of the team device can read all of this.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Such a listener can also disrupt changes made by the administrator.
+TEAM_CMD_OPTIONS_SET passes on errors from sending the notification, so
+a failed delivery ends the request with an error and skips the remaining
+options.
 
-New issues:
-- [Medium] The subject says "annotate data-races around dev->flags", but
-  on the reader side only netif_is_bond_master() and…
+Mark the group with GENL_MCAST_CAP_NET_ADMIN, as was done for gtp in
+commit db627e71b6da ("gtp: Require 'CAP_NET_ADMIN' when joining the gtp
+multicast group") and for l2tp in commit 41055751bb7b ("l2tp: require
+CAP_NET_ADMIN to join the l2tp multicast group").
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but dev->flags on
-  an ops-locked bond slave is modified under two locks that do not…
-- [Low] This problem wasn't introduced by this patch, but
-  netif_is_bond_master() and netif_is_bond_slave() still read…
+The group flag checks CAP_NET_ADMIN in the user namespace owning the
+network namespace, while the GET commands need it in the initial user
+namespace. Every process that can use the GET commands can therefore
+still join. libteam sends TEAM_CMD_OPTIONS_GET right after joining and
+gives up if that fails, so it already needs the privilege.
 
---
+Tested in a virtual machine: root still joins the group and receives the
+notifications, uid 65534 gets EPERM, and teamd, teamdctl and teamnl work
+as before.
 
-net: annotate data-races around dev->flags
+Found by Kinetics (https://kinetics-systems.ch) using automated source
+analysis.
 
-This commit addresses a KCSAN report between __dev_open() and
-is_eth_port_of_netdev_filter() on dev->flags. It converts the remaining plain
-stores in net/core, in netif_set_up() and __dev_change_flags(), to
-WRITE_ONCE(), and uses READ_ONCE() for dev->flags in netif_is_bond_master()
-and netif_is_bond_slave().
+Fixes: 3d249d4ca7d0 ("net: introduce ethernet teaming device")
+Signed-off-by: Daniel L=C3=B3pez Gala <daniel@kinetics-systems.ch>
+---
+AI was used to find this bug, write the patch and changelog, and run the
+tests. I reviewed the change and ran the test myself in a VM.
 
-Closes: https://syzkaller.appspot.com/bug?extid=d74535df2e7569594384
+ drivers/net/team/team_core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index e7a91d3febc04..9fb525d103524 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -5656,12 +5656,14 @@ static inline bool netif_is_macvlan_port(const struct net_device *dev)
->  
->  static inline bool netif_is_bond_master(const struct net_device *dev)
->  {
-> -	return dev->flags & IFF_MASTER && dev->priv_flags & IFF_BONDING;
-> +	return READ_ONCE(dev->flags) & IFF_MASTER &&
-> +	       dev->priv_flags & IFF_BONDING;
->  }
->  
->  static inline bool netif_is_bond_slave(const struct net_device *dev)
->  {
-> -	return dev->flags & IFF_SLAVE && dev->priv_flags & IFF_BONDING;
-> +	return READ_ONCE(dev->flags) & IFF_SLAVE &&
-> +	       dev->priv_flags & IFF_BONDING;
->  }
+diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
+index fb8ac43f4..5040cd575 100644
+--- a/drivers/net/team/team_core.c
++++ b/drivers/net/team/team_core.c
+@@ -3042,7 +3042,8 @@ int team_nl_port_list_get_doit(struct sk_buff *skb,
+ }
+=20
+ static const struct genl_multicast_group team_nl_mcgrps[] =3D {
+-=09{ .name =3D TEAM_GENL_CHANGE_EVENT_MC_GRP_NAME, },
++=09{ .name =3D TEAM_GENL_CHANGE_EVENT_MC_GRP_NAME,
++=09  .flags =3D GENL_MCAST_CAP_NET_ADMIN, },
+ };
+=20
+ static struct genl_family team_nl_family __ro_after_init =3D {
 
-[Severity: Low]
-This isn't a bug introduced by this patch, but can KCSAN still report a race
-inside netif_is_bond_master() and netif_is_bond_slave() in
-include/linux/netdevice.h, on dev->priv_flags instead of dev->flags?
+base-commit: a522a9955927556602df5ed2d8be68cd72531f16
+--=20
+2.47.3
 
-The priv_flags operand is still a plain read, and priv_flags is changed at
-runtime with plain read-modify-writes. On a live bond master, a slave feature
-change event reaches:
 
-bond_slave_netdev_event()
-  netdev_compute_master_upper_features()
-    dev->priv_flags &= ~IFF_XMIT_DST_RELEASE;
-
-On a live slave, bond_enslave() and __bond_release_one() in
-drivers/net/bonding/bond_main.c do:
-
-	slave_dev->priv_flags |= IFF_BONDING;
-	...
-	slave_dev->priv_flags &= ~IFF_BONDING;
-
-The RoCE GID worker evaluates these helpers under rcu_read_lock() only, so it
-shares no lock with those writers.
-
-READ_ONCE() can't be applied directly because priv_flags is a bitfield in
-struct net_device:
-
-	unsigned long		priv_flags:32;
-
-Would data_race() with a justification, or a different representation of
-priv_flags, be appropriate here?
-
-[ ... ]
-
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index c28fc8e415edb..5b73e4c9c9849 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -10068,11 +10068,12 @@ int __dev_change_flags(struct net_device *dev, unsigned int flags,
->  	 *	Set the flags on our device.
->  	 */
->  
-> -	dev->flags = (flags & (IFF_DEBUG | IFF_NOTRAILERS | IFF_NOARP |
-> -			       IFF_DYNAMIC | IFF_MULTICAST | IFF_PORTSEL |
-> -			       IFF_AUTOMEDIA)) |
-> -		     (dev->flags & (IFF_UP | IFF_VOLATILE | IFF_PROMISC |
-> -				    IFF_ALLMULTI));
-> +	WRITE_ONCE(dev->flags,
-> +		   (flags & (IFF_DEBUG | IFF_NOTRAILERS | IFF_NOARP |
-> +			     IFF_DYNAMIC | IFF_MULTICAST | IFF_PORTSEL |
-> +			     IFF_AUTOMEDIA)) |
-> +		   (dev->flags & (IFF_UP | IFF_VOLATILE | IFF_PROMISC |
-> +				  IFF_ALLMULTI)));
-
-[Severity: High]
-This is a pre-existing issue, but can an IFF_SLAVE update to dev->flags be
-lost on an ops-locked bond slave?
-
-For ops-locked devices, netdev_work_proc() in net/core/netdev_work.c takes
-only dev->lock. The bonding updates in bond_master_upper_dev_link() and
-bond_upper_dev_unlink() in drivers/net/bonding/bond_main.c run under RTNL
-only, since do_set_master() drops the slave's instance lock before calling
-ndo_add_slave() and ndo_del_slave().
-
-Consider an ops-locked slave without IFF_UNICAST_FLT, such as dummy, that had
-a unicast address added while it was down. bond_enslave() calls dev_open(),
-which queues the rx_mode work and drops dev->lock without running that work
-inline. Then:
-
-CPU0 (dev->lock only)
-netdev_work_proc()
-  netif_rx_mode_run()
-    __dev_set_promiscuity()
-      old_flags = dev->flags;            /* no IFF_SLAVE yet */
-
-CPU1 (RTNL only)
-bond_enslave()
-  bond_master_upper_dev_link()
-    slave->dev->flags |= IFF_SLAVE;
-
-CPU0
-      flags = old_flags | IFF_PROMISC;
-      WRITE_ONCE(dev->flags, flags);     /* IFF_SLAVE is lost */
-
-After that, __bond_release_one() refuses to release the slave:
-
-	if (!(slave_dev->flags & IFF_SLAVE) ||
-	    !netdev_has_upper_dev(slave_dev, bond_dev)) {
-		slave_dbg(bond_dev, slave_dev, "cannot release slave\n");
-		return -EINVAL;
-	}
-
-bond_netdev_event() also skips bond_slave_netdev_event() for this device,
-including for NETDEV_UNREGISTER. Unregistering the slave would then hit the
-WARN_ON(netdev_has_any_upper_dev(dev)) check with the bond still linked, and
-the reference held by the bond's adjacency entry could block the unregister
-from completing.
-
-WRITE_ONCE() here and in the follow-up commit "bonding: annotate data-races
-around dev->flags" doesn't serialize these writers.
-
-Should the bonding read-modify-writes be wrapped in
-netdev_lock_ops(slave->dev) and netdev_unlock_ops(slave->dev)?
-
-[ ... ]
-
-> diff --git a/net/core/dev.h b/net/core/dev.h
-> index 4e9e8cd156977..25f84922d3796 100644
-> --- a/net/core/dev.h
-> +++ b/net/core/dev.h
-> @@ -200,9 +200,9 @@ void unregister_netdevice_many_notify(struct list_head *head,
->  static inline void netif_set_up(struct net_device *dev, bool value)
->  {
->  	if (value)
-> -		dev->flags |= IFF_UP;
-> +		WRITE_ONCE(dev->flags, dev->flags | IFF_UP);
->  	else
-> -		dev->flags &= ~IFF_UP;
-> +		WRITE_ONCE(dev->flags, dev->flags & ~IFF_UP);
-
-[Severity: Medium]
-Are the lockless readers of IFF_UP that race with this store in
-netif_set_up() meant to stay unannotated?
-
-The subject says "annotate data-races around dev->flags", but on the reader
-side only netif_is_bond_master() and netif_is_bond_slave() are converted.
-These readers are still plain loads at the end of the series:
-
-include/linux/netdevice.h:__is_skb_forwardable()
-	if (!(dev->flags & IFF_UP))
-		return false;
-
-net/core/dev.c:__dev_queue_xmit(), path for devices with no queue
-	if (unlikely(!(dev->flags & IFF_UP))) {
-
-net/core/gro_cells.c:gro_cells_receive()
-	if (unlikely(!(dev->flags & IFF_UP)))
-		goto drop;
-
-net/core/filter.c:skb_do_redirect(), BPF_F_PEER path
-		if (unlikely(!dev ||
-			     !(dev->flags & IFF_UP) ||
-
-For example, one CPU can bring a device up while another forwards a packet
-to it through the bridge, without RTNL or dev->lock:
-
-CPU0
-__dev_open()
-  netif_set_up()
-    WRITE_ONCE(dev->flags, dev->flags | IFF_UP);
-
-CPU1
-is_skb_forwardable()
-  __is_skb_forwardable()
-    if (!(dev->flags & IFF_UP))
-
-KCSAN can still report a marked write against a plain read, so similar
-reports on dev->flags look possible after this patch.
-
-The commit message says:
-
-    Some readers hold neither lock. For
-    example, the RoCE GID code reads dev->flags through
-    netif_is_bond_master() and netif_is_bond_slave() from a workqueue
-    under rcu_read_lock() only.
-
-and later limits the scope for writers only:
-
-    This patch only converts writers in net/core.
-
-It doesn't mention that other lockless readers remain unannotated.
-
-Could these readers be converted to READ_ONCE() as well, or could the subject
-and commit message be narrowed to say that only the two bonding helpers are
-converted on the reader side?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227145811.1464203-1-manbing3%40gmail.com
