@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798671607;
-	b=hOY29UkhibkTU33ay1a4SpI/aOHXY88Gr+EMtxbRitvLx/xWWKI2lEliw1d9flDTEB8t
-	 ymYDMooNw+1Ie4Y6bM26F1/Vz2Y3xvQX8g1ueEKINg9x7l1nKwV0QWEl0uNLPn/lPx9UQ
-	 DHN3XU50nsdAtjhAwORlttNu3Jz0Huud3NFKTexG+6+hcaRVpTaZpUfgKDZOI+L4tG+WW
-	 h4x2QRE0RgGvbKZBnQp/jRRmLRYWZGy8AvKA5iWDdbSVKQk57HXL79neczZ4aMDiEEYNd
-	 RIzpGYxdzb/0Sbdpdx6GOdB2p0JSqge5RjNqdf5vEzRVen0fRgLjMjFS545LRdVtmYw==
+	t=1798671609;
+	b=abXoRXhKj/AXP5KHJZS6PijHVa1E7LVxHQ/9Qz1lPvczX7OCqpBv5JqY/9/1rQ1qgY9V
+	 m73N8Be+FHtv0hAHzNT+34UmzolG1VkIM0hg4eEz8CNLixDtzseTY8LTwpg+i1mKoFE6u
+	 RSXUCDEPiGEHvPUU/naCNdnsQ+xZulvumRIkLZgX68Hg6gofzyciY6ga7tGz4Hwf0r5pL
+	 WowuopHwdYnvBtCCil/NB/n3+yUOlG1WzOlmKoQ3LTHfEo85zWv163ZytOS7VTqknim2h
+	 WUuYeVaoYUxGxum0zHAUlm+3cF6kautEWUcRkJkxD3lbatJQIBaR3kuzd+lfjlnb6Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798671607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798671609;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=NmEFm+Gza1zrRp/NbkZqRgGqAKdX5lEp44cSAiOc7i4=;
-	b=uOKkUGvcpDg1NddnYNgtmrvN4Hi2SyPTfKSDNAn+i8T/dCIhQwuoSURDLsF9OBIp3uxn
-	 GPuvubowiOmhYrX0K7ZRIZdpS9UXNJCbJJFPvTsGT7WK1MKMBuHgxy6cNPywQbawLQc+b
-	 RwJk1d/xwDbTQ0AQZaO9Ol7gjipQ0y9HM311gRlvI7Uwx56FXVYgyyeUJiGm2Xlvd8vAV
-	 vwmQHVliASPVyaje8wibHBfKqReLEo02jQT1c0WF7bH6WQBQSHySzfsQ/gNCJYHHMKkrU
-	 KaDEiZ5iqOO2opMkyVeXldusbS09tzjsw7CGNrLFmQbQsc4izUHDv38rAu2eRwtleSQ==
+	bh=BydD8jN2JuXSbYl5mb9ZHTusDnvdK9NFlErDEsHBwEo=;
+	b=AwoQg4L0fXkl26lMDq4aJwXsSjP4+mhq2+hHZ5J1ZUB7Dl+S1zbGoEffb0ZVglK4eCk3
+	 7LE+9w5J1Sn+ITisbcbPIrdDjz5DXo//89bH2XKpbtr9SPXIGAYnRA24CqURjqtj16Jl4
+	 /KUehmG9C00Zm8qy8PgVtE7xxWT34Jsd8AbVFMauc743OT4pmyd7fGhVhUvBTheCab9P5
+	 oewL1QLVOPRKcV6f/6YMtMq/5XP235no/8pBlgsA7WI5hT49UcOziGzH6D5JTCs047L4M
+	 mzYGnDS1uMhXqOswVJXcddnQmRv39UfK/hTpFaPIHnETscKNNIGT1IKUQiGC+Db5Bdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR2BB0OO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCukP4jl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D26C606A68C;
-	Wed, 30 Dec 2026 23:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D03606A31F;
+	Wed, 30 Dec 2026 23:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR2BB0OO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 073391F000DC;
-	Wed, 30 Dec 2026 23:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCukP4jl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5EE1F000DB;
+	Wed, 30 Dec 2026 23:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798671607;
-	bh=NmEFm+Gza1zrRp/NbkZqRgGqAKdX5lEp44cSAiOc7i4=;
+	s=k20260515; t=1798671608;
+	bh=BydD8jN2JuXSbYl5mb9ZHTusDnvdK9NFlErDEsHBwEo=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UR2BB0OO55Mt7hI2g5H6QGI9bGP7LnhWGcR8D4uW7KbGHQhV04rSXIUxBU7W4lL99
-	 w09W76+hC6x0Oa/t3n+ChRJ28MtPHjZUD7OBDKVPBeuRLQqEngbFVOTHPqsxloNowQ
-	 DedZqYKPvEYdydKPL542VsBgQcDf3GMC1BrRA75ZiOUyDaXUvq+eAKsmAQBNggUkof
-	 KnXjlqGpMAmuBdD7ZLqhbvy9oWyfR4fTM9PHcUCmccGYIb7XkGw2JvkzyGXEbInPo2
-	 AXSMgYKOBn/fDbuIqScfvC2uN/DebQoBneFJpxfPwjAzUi71pg6lT7AU+iKwL0nsEK
-	 x5GfuziRZyDXA==
+	b=KCukP4jlYQKUsk5FqHNnVB1Yfa0Gz/FtrtlrjgMV59kCFIsMhMAufRcTqWgPEEz5S
+	 s5iIHPIPR+KbvUQ/uSwOcRaThQkQ9eDQY1Tg29xWOCpGs2YYJnhChLG/FyPfvSywba
+	 fhWbS23xorzwpyvvMfssimvBIHBBLmtoN7obtKiQSAqTDNMm3pp+03pCqozTyFtna3
+	 IYIDfSzCrMLd8MUlArX9jiaVFuFRdXH8aapFQMdxR+BmHp3xQFmPCnwimaXXCIpVcW
+	 uSkkRdPeBVb4gqqHFSbFlDSDDPAmRt8HxoV+Jjra6spoF6Z40dhhf9JTenHEcOlHFD
+	 PdD4HIRG3364g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D29380820F;
-	Wed, 30 Dec 2026 23:00:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79E81380820F;
+	Wed, 30 Dec 2026 23:00:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,38 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] soreuseport: avoid reallocating skb->head in
- run_bpf_filter()
+Subject: Re: [PATCH net v2] mlxsw: core_linecards: avoid deadlock cancelling
+ status timeout work
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179867160553.3726138.10931057697597994253.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 23:00:05 +0000
-References: <20261227085546.4102441-2-bestswngs@gmail.com>
-In-Reply-To: <20261227085546.4102441-2-bestswngs@gmail.com>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
- willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
- netdev@vger.kernel.org, bpf@vger.kernel.org, co+da31f7d6e2a04cbb@bugs.sh,
- xmei5@asu.edu, stable@vger.kernel.org
+ <179867160703.3726138.2169038208197570085.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 23:00:07 +0000
+References: <179843642454.7781.11989316987822387281@whu.edu.cn>
+In-Reply-To: <179843642454.7781.11989316987822387281@whu.edu.cn>
+To: Keqin Zhang <2024302183046@whu.edu.cn>
+Cc: idosch@nvidia.com, petrm@nvidia.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Sun, 27 Dec 2026 00:55:47 -0800 you wrote:
-> run_bpf_filter() only clones skb when skb_shared(skb) is true before
-> calling pskb_pull(skb, hdr_len). On an unshared, uncloned skb,
-> pskb_pull() can still call pskb_expand_head() and free skb->head when
-> hdr_len > skb_headlen(skb) with insufficient tailroom (or via
-> skb_might_realloc()), invalidating header pointers held across
-> reuseport_select_sock(). For example, ipt_do_table() caches ip_hdr(skb)
-> across matches; if xt_socket hits a SO_REUSEPORT cBPF listener on a
-> non-linear skb and rejects a wildcard match, the next rule reads the
-> freed skb->head:
+On Mon, 28 Dec 2026 13:40:24 +0800 you wrote:
+> mlxsw_linecard_status_event_to_schedule() and
+> mlxsw_linecard_status_event_done() call cancel_delayed_work_sync() on
+> linecard->status_event_to_dw while holding linecard->lock (called from
+> mlxsw_linecard_provision(), mlxsw_linecard_unprovision(), and
+> mlxsw_linecard_status_process()).  Meanwhile,
+> mlxsw_linecard_status_event_to_work() acquires linecard->lock, causing a
+> deadlock if the timeout worker runs concurrently.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] soreuseport: avoid reallocating skb->head in run_bpf_filter()
-    https://git.kernel.org/netdev/net/c/ed8cdad81d73
+  - [net,v2] mlxsw: core_linecards: avoid deadlock cancelling status timeout work
+    https://git.kernel.org/netdev/net/c/32e1a480465c
 
 You are awesome, thank you!
 -- 
