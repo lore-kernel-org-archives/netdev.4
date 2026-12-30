@@ -1,68 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798597360;
-	b=jiyEObAwpV1ySSX6/EyE98rF78aWP5QUMOrh2N0gG5JR25DB+cXMIe8ozcTtmTUC8Gln
-	 9bWN2kfg6WlDfBgoLz4WkRCWI6amfFychyNlyB5U4HhuBCqJnhWt8O1va3uyRl3C7o2kt
-	 6hjulQygEq9aspBTetOg2Ns0Nnq9rw8KylNwB1Ln4W2GZOb1s0BF7/zQoCVOGL8gPS7nu
-	 Tw/y0QFsp2Viq0Lj/Qe9V1QmmfkMEzCxsTbOTlluj2Yt6cteWRzCa9KqYmQf1vVrnv3Gq
-	 mEzB7NdaqIy40bZqtXnncTbQJoovtRvci3fMqT113igHy0N5lLh8bCFdL0GNQ+Z/vyg==
+	t=1798597466;
+	b=QRgI4JdlUwXyjVVSZNFX7XAONmzHZ64/5oVXfuWSzQG/XI0hYjHdg54mIZm0j58YI5Vo
+	 jJDCfkYgaA9e9YTJ+EVtI2H28iyCV3WA8gLaCGw6IgkgzHf1OO12gWLF+fKnR8Ilq+P/K
+	 s3/1VwaJdJS9LTkjqgT6FqpP3wuCM2S0YFIVPDEE7TuvogD377keesl+lqDAtG2UMvxJH
+	 yqaFybK/6vSoHOfSUhNBz9MURVgh5BHoTGdVZgJVvNt62F7laxDm+UPw/5uN2hcduFIr+
+	 04//hlkfO+36mCRHVOHZOF2Wm2/ISSkEKyjuxu/5LHndhwBZjDLCq9tLhLKn6qA9ucg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798597360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798597466;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0UZK34B77v9/4Fyl5W8Vz8TPi7+r1tj4owIqrlUIekI=;
-	b=0iRfWkGhaNyzobq3KG38pj2CupwS2iyRIRnrjG416jys2oFV0Cdy10gfF6xXcAszVHX+
-	 KOQgjfE9WGmTYutOVElTXdeBmmLrIIjmJxEPvDZmX0jQdns+y9c01ua4S69qQuc1Mp5N7
-	 GlulrUXjTKGwGwAhskSq1ZJpd+xscgWzsq1ahIoMAz+VuliGRC6AuGY9qOHA9IrUavdOz
-	 d40zcN+mf+kA6RFlRyPOTBcBwoXRFrEtILRei02oXnjvwWTZ89dMXVWLdcZ4RCL/hewYt
-	 iKOarjutzBxezFI4OM269WIgqajDffGdTVXUV4wlk+UxPX1k8czVIbaFVU7IE+5U/1g==
+	bh=cMduy4PGvWW5NyUpfTziGBdnn70e/LTyw2UItMJFGHs=;
+	b=R5jvcawU6/JHUJC40gHSY6fZIkAofa7ArYiT7HJQAVnbvesGCrcjJU8G2JhdZgzeCeLR
+	 T0Il325NdHqor4yv3KhMpUqKPh6l+58TjPKQ/IyEN2FV8Ai6gBr7yickwSxzuAqFDBeC6
+	 eIpoinmOSXInDQLgk3HQyJFtGEBukLn/WghGJjCvknz/IKiEptf1r1wi0XapRSvxMNMqa
+	 7ErkmFG1DhWvKJh5n9jcFKzwop37KIX1OCKTD4IZQL1hR8eFbhn2OYyZc3m1wH0KcYOw+
+	 kR3m4DCm7lZtjCohP2m0E7KpjF2MUWT7jf3q+uQnbuCQy3jGuEnsdm0ZBhrl97r+JkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk5RS74W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBFNmikG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA70606A31F;
-	Wed, 30 Dec 2026 02:22:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE3D606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 02:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk5RS74W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C500C1F000DA;
-	Wed, 30 Dec 2026 02:22:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBFNmikG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2A1C1F000DA;
+	Wed, 30 Dec 2026 02:24:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798597360;
-	bh=0UZK34B77v9/4Fyl5W8Vz8TPi7+r1tj4owIqrlUIekI=;
+	s=k20260515; t=1798597466;
+	bh=cMduy4PGvWW5NyUpfTziGBdnn70e/LTyw2UItMJFGHs=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Uk5RS74WHrGf807sF2Fa5B+ImiixaQG7VZeY3z02y4bGC4nF4AzKBDnzyBtCDjWQJ
-	 GDLDDHzZHCb/UwxYJR4USVNw8LAm78Sysm0WnXZEvBvn24jeQOkI5wJ3slcAgc7DDX
-	 RtVU7lNLHtkpi7MN/CvFIByficO2io0OJRod03TscQnHt3OGOo+9LDDuftEc7u/NfA
-	 VGqiK2whMzMIGlX148E5P48nEGnueXMU7lnPCVefgGMF/g3HwAxZ/rvykTrRxtTfVW
-	 2t3N1cXek5HydUbc//TiF0VcYzCkJkdBMsFbFcgpP5WIR7enwq8nYknCUIDKD390b8
-	 kLUQEKoUp6wPA==
-Date: Tue, 29 Dec 2026 18:22:39 -0800
+	b=BBFNmikGNJtFIKy+Hlxc4/wZnKpkUU3m5X5mkSrhjqr5EO4qqA2bt+iP24XaQNF4s
+	 x1UK5cP596WePmZ1QscCcZSJPEdEOc5WA839tMcUMZmvkTUrCcwSziIvmMxZXf1j2g
+	 qMbqmKUn8Tkn7nGBmF5leHKjg2uNdCpO4HmDK4jQVvBF4bwPihjBQR8GLqRGx1bDR+
+	 TujDuWz0G35CEL1K6l5nSxQ83e9WbUX0HP1X4KcMj1FxSteG+yJzVWE7E48R6ZMi9t
+	 KEBbIPPCF2H3OD3KtMNWksZJq7jBuv3AJaUqJHvYKyW2wqEA1LLDr4rVmhzmINOBIq
+	 CREtWgOiJcA1A==
+Date: Tue, 29 Dec 2026 18:24:25 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Cc: dormancygrace@gmail.com, Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi
- <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Russell King <linux@armlinux.org.uk>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
- <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav
- Fomichev <sdf@fomichev.me>, Sean Wang <sean.wang@mediatek.com>, Frank
- Wunderlich <frank-w@public-files.de>, =?UTF-8?B?QXLEsW7DpyDDnE5BTA==?=
- <arinc.unal@arinc9.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, John Crispin <john@phrozen.org>,
- Michael Lee <igvtee@gmail.com>, Stefan Roese <sr@denx.de>,
- bpf@vger.kernel.org, Piotr Kubik <piotr@kubik.pl>
-Subject: Re: [PATCH net v3 0/8] net: ethernet: mtk_eth_soc: balance
- resources and teardown
-Message-ID: <20261229182239.5da6caca@kernel.org>
-In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
-References: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
+To: Shawn Shao <shawnq1@163.com>
+Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net] mctp: bound incomplete reassembly memory per socket
+Message-ID: <20261229182425.27b38f41@kernel.org>
+In-Reply-To: <20261223051740.632451-1-shawnq1@163.com>
+References: <20261223051740.632451-1-shawnq1@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,16 +62,15 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 23 Dec 2026 00:34:09 +0000 Gleb Pesin via B4 Relay wrote:
-> Fix error recovery and removal with shared DMA rings. Allocate DSA
-> metadata before DMA starts, account for each MAC's ownership, unwind
-> clocks on failure and drain reset work. Close the MACs together and
-> replace XDP programs per MAC without reopening devices.
+On Wed, 23 Dec 2026 05:17:40 +0000 Shawn Shao wrote:
+> Incoming fragments are orphaned from skb socket accounting and retained in
+> reassembly keys until completion or expiry. This state is not charged to the
+> receiving socket, so incomplete messages can consume more memory than its
+> configured receive buffer.
 
-Purely going by volume of Sashiko complaints I'm expecting a v4.
-BTW if patches 3 and 4 are clean and have no dependency on 1 and 2
-(I haven't checked) please consider sending them separately first
-so we can merge them and don't have to keep respinning and growing 
-the series.
+Not sure this is a real concern for systems which run mctp,
+but I'm pretty sure this is not net material. Please address
+sashiko comments, and resend in a week or two for net-next 
+(remove the Fixes tag!)
 -- 
 pw-bot: cr
