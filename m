@@ -1,63 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632452;
-	b=TgstGumSikxEFX1mWMFsKOawuMV15HyqKAB2+dVLbfiDcXdORvRcR2MS7il6q2E+co99
-	 hdGXEA+7sxmr37XUIHcUoe4OjT9JZJdmA2paUELeOTB5QgBhicA4KLL3UJTiZrs4CCpzw
-	 Oeq8y1ClTNDU8ZaneAqCfSHngnrxElPaEN0Etn8js2SNdIT2V48PqVjMWY1wP7GcIiVzQ
-	 UYkgyU+Kjms7nrzQreh8OCgiBnWPRUoP8Pyx/zldTxAR06hfHbTozm8HCGiQrmLzseVqw
-	 Zl2I8Ke0EQr6CpeAut/eoxxcW8KZMavGZhtdCtTvNxG/nTaaioD/8YlMKnzSlHa3Gww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632452;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=KpuED84Ie53GwO5YZjCI/4fMx/gIXL6b4QArabxThhA=;
-	b=Vgji/n8dD/A+u2ViJWwT96unaGBGjEfZiDs1zHvUOpr2eR+9dvuwLci+RP9O4Tz+Hzgh
-	 dVbL4r44unrbLGvGr9UacaJfPFB1O0U8IcsdOpnsqmmOqKre8/7XH7dEEeDoS/KrFqgFP
-	 FEC5ixj5l+p376FFyl/QLMEyFpWZy2FJaJgmmktVVokzQMRkV5JyjMoXSyr+NjOnpA60p
-	 9rxJqot9sQiXbXjxZbSKwqwfEa62iHcQx9L7CRNq2p2a1xl/QHThLBnozQX8SX1rmPOjc
-	 p6It5i8qXCNdfrUqD+rLSn2npC0C7csoxkOmvZ2lL+XxE5tUi8VL6swvDboaM+xWdcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBLTyISj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798632495;
+	b=CnwmqRscjKIK9temAIkN8uLAhzcUpHdcIGL9LngwMD0o+Dgqk5nkOdkM3ik2cIGrXohl
+	 ar/AiOH4SYTzyFfyMi35pXwqUo6gorA5/qHjGheMAI9k9x6MCV7kOTSG8VWkpnqPWd6eB
+	 mXv6yzGpPI21VQs+qDwbqAlnK41y2roYw/2KmsjhC7iEeq6/IRMTib5VwNyIoYrSU/Tpj
+	 8NgeitbSKTb8erBucZEK+se7coCVe7Wj0gELJFTTNKmOq/Hjrd5zqaRX5yvj97uzxdYwE
+	 qFqcSv37SaxdQ80lYekpjPFv0ZYXRPzg84t8AdDvM+wfChmEzOKyyTDX64FQfphWxPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632495;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=t4i1hDK0/Iu+8pBc2zYyJ6eBPDgHEfPUz22iTbr3Jmg=;
+	b=QVqWnuyOyrqQsdAQ7r9iZ3BY1MskoUfHluJRY4+Cli2HtKEDLNVP+IE4iM+n/VJY0Tuy
+	 52CvSCByN1yA3lJ6oSGpi5Xaei9mFJBjz6qb4uCOP2KCgHkc6+TZb0msx3l6tTJ7FJ0s4
+	 hYum3sq060oV2RHgUXy1SSch3p1O+X8gtKQhH51lwLLaHYLdUOAwQje6bd/ZKBUU8UItk
+	 bBr1oQ73R95trk4kNACXd7Iigid4sV9t58JZIVL39ttmVSE5xKBDZVaAnBtLxoAHI8caA
+	 /+BCywyaiQmgKctERglAde5+IDLaFSXPXRqqvPgrMzYZCrjNjQYHU2DuO56SusYy1/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VetT353P;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.0
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013000.outbound.protection.outlook.com [40.93.201.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4D9606A688
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:07:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53476606A31F;
+	Wed, 30 Dec 2026 12:08:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53476606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBLTyISj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D5FE1F000D9;
-	Wed, 30 Dec 2026 12:07:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798632451;
-	bh=KpuED84Ie53GwO5YZjCI/4fMx/gIXL6b4QArabxThhA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cBLTyISjgNZY3vmYHPGQQyQKch/NO+bYvZzLVCHw4gxY+0dvJDQ0azajk5eqLYbyr
-	 G0UPlB4OgxMbK073609sB40ysZQHuvGFBd3H8O+n+1OfgatJpYar8Zj4f21YlAdlJz
-	 KRjarJDumXq2+fs5h+k0Sg7wvj0YekWOcvkIibGZuG2swlrMoZTqyA6A16aCLldcq/
-	 lSSF30DMZAbvT2DD3FFu2m9kPZUEe8prh+CBzNcV7fT9aYoxCudMV8m62w1U5p554X
-	 S9tRQwI14yuURa9m/AbKKkH/JQJhQoHh12GVoNRZXu+uqUcWRPnAysb7z/VC24+Clq
-	 mKkcXsqGpWEpA==
-Subject: Re: [PATCH net 3/3] net: phy: nxp-c45-tja11xx: fill system timestamps
- in gettimex64()
-From: netdev-bot+sashiko@kernel.org
-To: saeedb@amazon.com
-Cc: richardcochran@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, mlichvar@redhat.com, shenjian15@huawei.com,
- shaojijie@huawei.com, tanhuazhong@huawei.com, moyufeng@huawei.com,
- huangguangbin2@huawei.com, andrei.botila@oss.nxp.com, hkallweit1@gmail.com,
- linux@armlinux.org.uk, radu-nicolae.pirea@oss.nxp.com, akiyano@amazon.com,
- amitbern@amazon.com
-Date: Wed, 30 Dec 2026 12:07:30 +0000
-Message-ID: <179863245002.2435140.13095400213108324797@kernel.org>
-In-Reply-To: <20261226114652.3854815-4-saeedb@amazon.com>
-References: <20261226114652.3854815-4-saeedb@amazon.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VetT353P
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oEjD8ioyuLH5uJlNpurQ/QFEj4mPodnn/VTPC5qyShuKzYOFSxscfjQaZCjqV0lq8BK2TjhoogntEEWqWwR0ObTI9WF7JLWLyZJ/r8s99ITYxi20tpdEdffuVItyYLR1u0UAxMS85ziM1f+HL4DsDSNzMgP+o027t0WR1MiOusyqEV8d6dFGQoGsePyoCnNuxGuczGarBzxFWrsQKrhxt6/dX33RspvC2LcQnQYr/1lRPXvztWKCFjatuZ5F0zB1iWCYfA3i7B4KfmeeyvUU86Jz6MIFWRAon+nlQwTgar+y6yVE3S0hK1buHnMKkDa3e6Tg2wmRXfXpOoV7/GfJtQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=t4i1hDK0/Iu+8pBc2zYyJ6eBPDgHEfPUz22iTbr3Jmg=;
+ b=kXTn1R5t3w3c5hFueClu0NGW7y43/l036PzQYgpkAZVmCLku9HJZf2+C0Nc/WxVUKeH1Z4RUuNeReshbvnfb0szh4zfwB332oOoP9q0J0rCdhLTfJnsCaMyFiVX7y/lgjU/mO3Bq86mfq8JX8Ttcd/9f1MkWM1R+fEaaTt56s/2cf67GC418K2Wf5TDW/t7uX9XVVLqZD3ZP1fQHcUk90z1NHbNXcuVOa9RuLGIL09giUVxah7CPr/uPK6lgnqRSDnCHJcKqLJCmuy38yz/LFf6NPBThpTYuukG/J/jGFkAZVkflVtTmGcfGTHmCGIMDvqodNbt52E+VQg56tGMkcA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=t4i1hDK0/Iu+8pBc2zYyJ6eBPDgHEfPUz22iTbr3Jmg=;
+ b=VetT353PLjrYXknl8D/YjLoLycAL+e/feE4H2t3NsNal7m1D7UXp5SBzO1TwUaLjsWravDIOvNEEGCK8Uns1H4Ki/qVNjCctAUseX72atAhVLw6yHpbf/b/YQg+r+dyho3V6crFYfbd6S042EL8JXtK/6fBfJ7KLNCq4w6BPp14uIzKOGSsOFf3suOZ05W7a+6/At/2VYZAO7ATfN6y+DBif283ryF6cdBfxctnKLbWeD3C9BDaKS8Iag6D3Fn/BLyS1f/7DZVVhN9h3XZlx4N6R6+666jfPCY/rT02rCerppB4T997xnardx16oRrhnsZAfkpecvmrHQu7JSJQRXQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by SA1PR12MB999254.namprd12.prod.outlook.com (2603:10b6:806:4dd::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
+ 2026 12:08:10 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 12:08:09 +0000
+Date: Wed, 30 Dec 2026 14:08:01 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+	pabeni@redhat.com, edumazet@kernel.org, willemb@google.com,
+	razor@blackwall.org, horms@kernel.org, jiri@resnulli.us,
+	bridge@lists.linux.dev, karol@lacina.io, stable@vger.kernel.org
+Subject: Re: [PATCH net] bridge: Pass STP and LLDP frames through the
+ LOCAL_IN hook
+Message-ID: <20261230120801.GA1359607@shredder>
+References: <20261229112549.769437-1-idosch@nvidia.com>
+ <179863006900.2435140.8931680971187310191@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179863006900.2435140.8931680971187310191@kernel.org>
+X-ClientProxiedBy: TL2P290CA0005.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::15) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,168 +99,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|SA1PR12MB999254:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3a2b4402-b686-450a-0fc9-08df666d91db
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|23010399003|1800799024|366016|376014|7416014|18002099003|22082099003|261022075727099003|10067099003|261026140227099003|261022105027099003|261028144727099003|261021123027099003|4143699003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	65kmjfrEvlVB6VrwyWWwABnS+AkJUkhMJUT3GDjeLIB1712Sb7Kdtn7+CtrQwdp91ibaIYDJq/2yvvuVoqUloSoJQriTEEVYRTbiUEPc34PPkw2t540ozPI2OGer0RP33ywX9n/BJm5yUZ+R4Chzd5aLO7x7xeFxgXRUff4WKCXM5Y4ozHVukr86yN25I9RUXnliJXfxskoQCyzGjoeO7K4JSg/OVi0p4xi/wtBmPPlAs4OnxKa2DmJomLcB/+a7WY5QNapUxkv9Co5YwF3InE6v2OgIBiZzdRORmZXRZJU2bpFNx+B8XP7l8vBv+WLIMv8kJRjCuu9NIdN7r7S34QeejXCAgN7KNVgRPky+MzJ1Cl1hXR+B0qVpzMcNdHSJOdLcoW1tkQOKHDSrMsx7qEzgtyR2e8BSlz40KKUrnD1DKL7+gf5VqmYQvbfAsG2Cegc7mNDEpv+xQt7i9lZiksA9SkYZKjQi93imRtBVYm/I1Wi4LZRUbFSAv7GergSYlXD4bAAx096s2QLA9pY9I7zZ4lD4HU50F/T/Ng2QZnjs8cfKw2yfwSuN3AXCWePGS0t7LA7O5MMMSmay+HpOhn7CZ3cPShU4uwp/Ehvc75u44e0sH5mhpbI7ocZVMp516cqr42pr1wjCHhr8Yg7pl5LqSuxve4RbQZBYPm1O7q8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(1800799024)(366016)(376014)(7416014)(18002099003)(22082099003)(261022075727099003)(10067099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021123027099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?lFp8IYYaK1HHixGR+GzmsShwqOtJAXR8dBng+TETt4T4j8KcSlI2cAURjie+?=
+ =?us-ascii?Q?3QJ3yXEJ81cNMyDZI5Q/IQ8pzWUG5IEGDahZHnF8mXCtDR3KwsKkpLAmUUi+?=
+ =?us-ascii?Q?unCxJ0LbjZDFzFes7PV+LvbagQ4E4yUjrgiWGo17IziiKUDFTWNwH+0ZFBsS?=
+ =?us-ascii?Q?OFV7UJOUnTU3nt7j0bGcX/PM08NlTJXJj9IZglLXcdh5BItjRiut9LGmcOHN?=
+ =?us-ascii?Q?s7wjMowUrbDvtQZLoMyflXK6u66FAsi8BKqgz+brDRlDl5RcLg9lo2Hj6X4C?=
+ =?us-ascii?Q?4zR0Qn6LEy+6wV8K8jLo1mPsS2dc4np+LlSOm/grDdnbksSOi8ITycX2awJd?=
+ =?us-ascii?Q?DVNlfMTXldY3ZtJ1WBUa9xTG9Hqe1hEAUf/IM9DD3y8FesRcjg1w0jxUOKtx?=
+ =?us-ascii?Q?V+zP0JXh4lrJUU/RAc3btRw7tC3t7SWWkeb68t790jeVU761X2SQdSs4z/b8?=
+ =?us-ascii?Q?WltU/uR9nYkVwiT0A8EcZWrDOSCq/gHY4wduiDVtBgscUkdBc6ONnQUeLSQD?=
+ =?us-ascii?Q?XVmKA4L4A9zM9dvTqlYXOLTQUj1hf4WJKb9xhoXi1rX5mpk8DTb3A/QJS8Ix?=
+ =?us-ascii?Q?SuXh3ql3rZXwudl3tzNbMdEmM48FBc4fwFTmO2wNepMpQLd0x0Hfsma2OyMO?=
+ =?us-ascii?Q?WGBWbiyfaP32JfzPdb2B1t7WdMGtINV3EJ/qjX/AYa9BQg4PpdXcRmIzToKB?=
+ =?us-ascii?Q?57acStDF9lAtOhH7jcttZp2RYh0Nr81fgA4UdSmZDhfJw7k1/F0gBZEgXGM1?=
+ =?us-ascii?Q?uKdxVjFlNJ+zxADw/TLPBKM07PU1TPgI/iyySLD2wika+3UnOMwT2/iA6wdh?=
+ =?us-ascii?Q?TrtQeA9oFJtZvW0QW4fPNyfDVgx8H3q+uM0aOKxxILux7HaPu9mDanaBvedi?=
+ =?us-ascii?Q?xNr+nsuUpJ9LLKbdVk2WifkgAAzSMYTisL51uGUsg9fYrqVaqSpXncl1DlNO?=
+ =?us-ascii?Q?i5ZZwCxpcClJ0GTTmqrx9Ul4SdaQCbaGa5vqZis918cNlGq9/l7uaBsbYcC8?=
+ =?us-ascii?Q?0RhabxIkoyS01iTrYeYF1cloea08B21WEf4kn1ASOklFEH27GXiMoryQADWZ?=
+ =?us-ascii?Q?JNWugUF1cHk+Bna8uFl2Yjmn+P+GGspXog4v6B+/qpn9T3kJMuPrTlm2sI5A?=
+ =?us-ascii?Q?xf08wjNkfHJSUwD6ynshv6F3GLhp1NQuDaTcwCE8n4teqeZ3sFq3m1rC6Iik?=
+ =?us-ascii?Q?NmXTCiqxMzJHSR7CUUxiJDI1AuIZiF8elNrrzdvaAtLsfsoVlqZoK5IzZRrz?=
+ =?us-ascii?Q?lPhKchXQzxC+wRQe9BtX9z5kz+BkwUXGBEcOQkaXZk87RmiSsCj2/FdXSRKR?=
+ =?us-ascii?Q?fKtC3HjOMKwrhgIyzpNHl9Ryy9AYQzBSIANaQsawlNoeHt25GpeFpXZEl+kJ?=
+ =?us-ascii?Q?uxi5k/TYx9PMu4li58+ouX4lukaHGTHWC1GI0leUXhRQct1FXepFn+dpPIwR?=
+ =?us-ascii?Q?OyanScxz1F4n7WNDtmI/Hs1AN1fLHhuAOp+DKmcvy8NuqU60V+fe74MYQKM5?=
+ =?us-ascii?Q?bQVNCXgz45N9AuImVfuLHA+Z2huMNeB923f3ywkwAwUrE4vfvNfDVHtfC9jN?=
+ =?us-ascii?Q?vcgkCFMwk1inDOZy+02Px46Mdfvk1qbs3QFtllYBfiOxGh69wgS/3qVJJsZT?=
+ =?us-ascii?Q?8iIi1fcfFOQd5hPiBDZM8x/3mghqe15+lrAplgE7m7YAPTb5F8Umxyqrflh8?=
+ =?us-ascii?Q?Ee8Na58kdEIym5+Z2E8C7ykc8qeBecnqjvO9+d6HJopf4zLQ?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a2b4402-b686-450a-0fc9-08df666d91db
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 12:08:09.5315
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +8LwXOF3j0ifvKnIxgmzDln2M59iOKOSdhLqvO/VUfjciY7wx1mrs4S/EHmez1s1SBrsDqQqh+IlsZfEQmyFSw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB999254
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+tl;dr - patch is fine as-is.
 
-Critical: 0 · High: 0 · Medium: 2 (2) · Low: 0
+On Wed, Dec 30, 2026 at 11:27:49AM +0000, netdev-bot+sashiko@kernel.org wrote:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+[...]
 
-- [Medium] In _nxp_c45_ptp_gettimex64()
-  (drivers/net/phy/nxp-c45-tja11xx.c:396-398), the pre/post system…
-- [Medium] In _nxp_c45_ptp_gettimex64()
-  (drivers/net/phy/nxp-c45-tja11xx.c:397-398), ptp_read_system_postts()…
+> [Severity: Medium]
+> Are BPDUs and LLDP frames now lost when an input chain rule sends them to
+> NFQUEUE, even if userspace returns NF_ACCEPT?
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  _nxp_c45_ptp_gettimex64() (drivers/net/phy/nxp-c45-tja11xx.c:397-408)…
-- [Medium] This problem wasn't introduced by this patch, but
-  _nxp_c45_ptp_gettimex64() (drivers/net/phy/nxp-c45-tja11xx.c:405-406)…
+Yes, like other link-local frames. The Rx handler has already returned by
+the time of the verdict, so the frame can no longer be passed up on the
+bridge port. The commit message already mentions that these frames need to
+be accepted by the ruleset:
 
---
+"Fix by restoring the original behavior and passing these frames through
+the hook, like the rest of the locally delivered link-local frames.
 
-net: phy: nxp-c45-tja11xx: fill system timestamps in gettimex64()
-
-This commit makes the gettimex64() callback fill in its sts argument, so that
-PTP_SYS_OFFSET_EXTENDED has valid system timestamps to return. It calls
-ptp_read_system_prets() and ptp_read_system_postts() around the
-nxp_c45_set_reg_field() call that latches the LTC.
-
-> diff --git a/drivers/net/phy/nxp-c45-tja11xx.c b/drivers/net/phy/nxp-c45-tja11xx.c
-> index a264616bb4e61..c1567e62cf4f6 100644
-> --- a/drivers/net/phy/nxp-c45-tja11xx.c
-> +++ b/drivers/net/phy/nxp-c45-tja11xx.c
-> @@ -389,7 +389,13 @@ static int _nxp_c45_ptp_gettimex64(struct ptp_clock_info *ptp,
->  	struct nxp_c45_phy *priv = container_of(ptp, struct nxp_c45_phy, caps);
->  	const struct nxp_c45_regmap *regmap = nxp_c45_get_regmap(priv->phydev);
->  
-> +	/* Setting ltc_read latches the LTC into the read registers, so this
-> +	 * write is where the device time is sampled. The reads below only
-> +	 * fetch the latched value and are outside the pre/post bracket.
-> +	 */
-> +	ptp_read_system_prets(sts);
->  	nxp_c45_set_reg_field(priv->phydev, &regmap->ltc_read);
-
-[Severity: Medium]
-Is the window in _nxp_c45_ptp_gettimex64() wider than the comment and the
-commit message ("Take the timestamps around that write") suggest?
-
-nxp_c45_set_reg_field() is a locked read-modify-write, not a single write:
-
-nxp_c45_set_reg_field()
-  nxp_c45_write_reg_field()
-    phy_modify_mmd_changed()
-      phy_lock_mdio_bus()
-      __phy_modify_mmd_changed()
-        __phy_read_mmd()
-        __phy_write_mmd()     <- latches the LTC
-      phy_unlock_mdio_bus()
-
-So on every call with a non-NULL sts, a full MMD register read happens after
-the pre timestamp and before the latch. Any wait for the MDIO bus lock is
-included too, since priv->ptp_lock does not serialize against other users of
-the bus.
-
-Can this bias the PHC-to-system offset that userspace derives from
-PTP_SYS_OFFSET_EXTENDED? The kernel-doc for gettimex64 in struct
-ptp_clock_info says:
-
-    The first reading is made right before
-    reading the lowest bits of the PHC timestamp and the second
-    reading immediately follows that.
-
-Would it be better to take the bus lock and do the read first, then call
-ptp_read_system_prets() and ptp_read_system_postts() directly around
-__phy_write_mmd()?
-
-> +	ptp_read_system_postts(sts);
-
-[Severity: Medium]
-Can this post timestamp be taken before the PHY has latched the LTC?
-
-ptp_read_system_postts() runs as soon as the MDIO write call returns, but some
-MDIO controllers return before the frame has been sent. For example,
-orion_mdio_xsmi_write_c45() in drivers/net/ethernet/marvell/mvmdio.c waits for
-the controller to be idle, starts the transaction, and returns:
-
-	writel((mii_id << MVMDIO_XSMI_PHYADDR_SHIFT) |
-	       (dev_addr << MVMDIO_XSMI_DEVADDR_SHIFT) |
-	       MVMDIO_XSMI_WRITE_OPERATION | value,
-	       dev->regs + MVMDIO_XSMI_MGNT_REG);
-
-	return 0;
-
-mscc_miim_write() in drivers/net/mdio/mdio-mscc-miim.c behaves the same way,
-though it is a Clause 22 operation and would only matter with indirect MMD
-access.
-
-If the PHY sits behind such a controller, would the device sample fall after
-the pre/post window, while PTP_SYS_OFFSET_EXTENDED still reports the window as
-valid?
-
-I did not establish whether a shipping board pairs this PHY with such a
-controller. The FEC, ENETC and stmmac write paths wait for completion and are
-not affected. bcm-phy-ptp.c takes its post timestamp in the same way.
-
->  	ts->tv_nsec = phy_read_mmd(priv->phydev, MDIO_MMD_VEND1,
->  				   regmap->vend1_ltc_rd_nsec_0);
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but should
-_nxp_c45_ptp_gettimex64() check for MDIO errors here?
-
-The return value of nxp_c45_set_reg_field() is ignored. If the read or the
-write in __phy_modify_mmd_changed() fails, the LTC is not latched and the
-previously latched time is returned as a fresh sample.
-
-The four phy_read_mmd() results are not checked either, so a negative errno
-such as -ETIMEDOUT or -EIO is assigned or OR-ed into tv_nsec and tv_sec.
-
-_nxp_c45_ptp_gettimex64() then returns 0 unconditionally, and
-nxp_c45_ptp_gettimex64() discards that result and returns 0 as well:
-
-	mutex_lock(&priv->ptp_lock);
-	_nxp_c45_ptp_gettimex64(ptp, ts, sts);
-	mutex_unlock(&priv->ptp_lock);
-
-	return 0;
-
-With this patch the system snapshots are filled in regardless of the MDIO
-outcome. On an MDIO error, does ptp_sys_offset_extended() now report success
-with stale or invalid device time, where it previously returned -EINVAL?
-
-nxp_c45_ptp_adjtime() also adds its delta to the unchecked value and writes
-the result back through _nxp_c45_ptp_settime64().
-
-Could the errors be propagated from the latch and the reads through both
-functions, and checked in nxp_c45_ptp_adjtime()?
-
->  	ts->tv_nsec |= phy_read_mmd(priv->phydev, MDIO_MMD_VEND1,
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can tv_sec be sign-extended a
-few lines further down in _nxp_c45_ptp_gettimex64()?
-
-	ts->tv_sec |= phy_read_mmd(priv->phydev, MDIO_MMD_VEND1,
-				   regmap->vend1_ltc_rd_sec_1) << 16;
-
-phy_read_mmd() returns int, so the shifted value is a signed 32-bit quantity.
-When bit 15 of the vend1_ltc_rd_sec_1 register is set, meaning the LTC holds
-2^31 seconds or more, the value is negative. OR-ing it into the 64-bit tv_sec
-then sets bits 32-63, and the clock reads back as a large negative number of
-seconds.
-
-This looks reachable through clock_settime(), since timespec64_valid_settod()
-accepts values above 2^31 and _nxp_c45_ptp_settime64() writes tv_sec >> 16 to
-the hardware unchanged. A clock on the UNIX epoch would also get there in
-January 2038.
-
-Would casting the register value to u32 before the shift avoid this?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226114652.3854815-1-saeedb%40amazon.com
+Note that BPDUs and LLDP frames are now subject to the rules in the
+input chain and need to be accepted by rulesets that drop or queue by
+default."
