@@ -1,73 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798642934;
-	b=ISbGMt9N1qthzRAdAaI7BsvjfOC2vPK7d1Ucl+ry2TjkJequ96qwN1sp72G4AkWVnEwR
-	 /Xx5x0yNBlXpiqikR+Vpvzswe0OLRX0yMBf2ZMO9GXNYEwFNm38W3PoaS/j3NeaoPqxS8
-	 ZRRLxUoZ2gxJQ7kOk5RM0ZOKDR9sbp2zCM6sbBSEvCh/eXVqsYGY0pRvZ81HaY4JennCF
-	 K9Sb9a3Dw1ypRnFAGpoXeuQpytSTEXHRe9hI200m3kMqY/153MKM8pToednIBhxyZ4DsT
-	 0hDvB5Z6rgIwtWoxEWDwrsq9p6SSH21BmZQOITT5jqadBoNs90FmhuBIw+o64ucMBIg==
+	t=1798643001;
+	b=zEae+s1KSgAl2vz0Tc/z2yXVZDS4oCKFILMg11okms20y5aN8v5cltzeTxxd0ZfLYCrv
+	 okU2v1EM2mxDs+ztYCayV4uxJhNw0hV/iqu1hsxvWrBggdajprDp+i9PsI9IAWqOsXyky
+	 ZSUlNQvefxPBUc+MEO1EnhpIimQLDbAKSaGlGvsGhY7OIpshbrq3ywikequiERDUYJUZn
+	 RTsYcU7DfUypLzu4OloTF96ALSBwoYKyF4tCmPmdGPXHCgBu06mz+pi7AqLc7Ykns49gM
+	 dVBMlzJcQY0slSBPsoc2GYc/afNzSoG2QgdNMLaQJndB6PstPonT9578Mff72tHOhxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798642934;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=6IlJzQmao8EkDBJDZQak4kTz5T6LecA4+EAFRVu7Nmw=;
-	b=JKzrHhyUuKYIk3TgwLpXBzqHPQOgxQYTiE9JfiVlbklr1Pnekou8GoCIy5yeI6IZyVFM
-	 4tfp2lL85ffix3BtgYyK6BzzDMuiEzFUHIYqYzaz8jppkuEsOe9kPPsS8JAyZhAwP0rk3
-	 ltZNpjEyQ5yEvIjdDfiWXfKWnEgomCs+0acojV1bABQPljGn/jezNoZQ4yU99pxNQRrpm
-	 6srLK5VrHNjcB2EVvhGrmxLR331P77uMRkflgLYKEU2KIAKAmd7p4zIo/nVGDTAOUgoja
-	 dwsOfeXTClmMBTzGf0QKmqRaFawgEoKodgDGPIUREhqmS6KDntZEwgJlaaR9E3FkSFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643001;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=c2wmyyPqOujtZAtXE242hq0VHmOyJdwQTnjorIPDjWk=;
+	b=wlu1XL8+VK13w+GGv8reRaPZLf3I9Nhr2A0zhPJ6emXU6KtPuPYRGByUt4ggUqcGTU6U
+	 +TaKIxNFkCC2MZOHyBI9VuVgrWF1TboVupORvabaXTV0vgMtkkb3jJt9mh0KxoJqUYg7e
+	 JiiAZsUz5jRWY143aXidH/WhHqsdPoIZRt0iBk0u5WyUYOacEIXbdL1aF00/SY7tp1T7z
+	 wbnqdAX1+W0aWleaAxckKxzZol8/EQmw06TlPPKPpgXU+0M9tN6fbECVXaGVEYZLTQ1tJ
+	 UHyFfZOoJTH/gh4UYpe2wkwNBCf3JdOmMSridWDAVNNwzhO7pYPZOGOJKHh/zgStbaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="jyay/zgK";
-	arc=none smtp.remote-ip=209.85.222.69
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHtl6OBM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD86606A687
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 15:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD86606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D5A606A687
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 15:03:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jyay/zgK
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-9a370e77cebso2166742241.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 07:02:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798642933; x=1799247733; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6IlJzQmao8EkDBJDZQak4kTz5T6LecA4+EAFRVu7Nmw=;
-        b=jyay/zgK3WL14d9XPSlB3VazdV1CgxRk/mWW0oEV0isqg9NvEngvM9eoljj6NqpNDC
-         0YC8ZLoNnIRzA4zXHoKgvbeMzc4GTeAcokVup1q//b1DCEpEPznZpS0BDVPMmF/u29Iy
-         uM4Z+bmxLqGsClq9P3Wy/a5Yq0cX0CFqRKMix7BI1IsZNSvsiIYDWxjykt285w/tD8w0
-         4Yaa+QtyK2wIKFqFwv7RxbDvt+uWTSun8mRY1RXXYtxR3Od8ct2jUaeuvlXn1qo91so4
-         kNFYgYFV/06iGaESMlmSmof5v4hP+6KYoCkIfBHWG+yRB6+TNVrrAeTqebkfgSZ+hEI9
-         zVUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798642933; x=1799247733;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6IlJzQmao8EkDBJDZQak4kTz5T6LecA4+EAFRVu7Nmw=;
-        b=a+/Qr+v+3KTDtTiHJTAohlWtLiZWgEm3K1/BQ5XebVgJKJqbAQ8azwJ403t9sSNrCm
-         oFEatASYh5V7g7cl4H/X9gfnG2pQ/KbKQsFqHrIg4TqqwMPP2BI+DIMtRShPCXuNiUhP
-         rzPNv0pbTOMNbAwAQZ9x+SURDmyb1twnEx7bHKQ81NHNDqu2t+MGmQCsY9H7E4L22/mo
-         7oz9QY7Foi5KPM+vlUTVTfF9N9V8c4aaK4UyuB9F4uMjmyirp6+VhbMzMbbm9sLaVhQh
-         pL366zv+xvWlyk0eBsT4zRk2VX87pW//p/kyf7eTtwDWZxaTiArUYQyQwzEkqpDc3VZG
-         b/TQ==
-X-Gm-Message-State: AB4q+uGz77CdmOxrhOlCv/+a6/oJxJO2EgzVYQr7g/h0WgTzADdq1W8I
-	FWyUAKm2IGEd2gWjFs7WT2Cabb6W6VfnAfz2gVrFidWmDncmU37Wi7UPFBCtLIVTv9m7HK95ZI5
-	tBf4qEEJLjw==
-X-Received: from qvbbu15.prod.google.com ([2002:ad4:55ef:0:b0:926:4f13:d8e8])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6102:2914:b0:7db:27aa:d702
- with SMTP id ada2fe7eead31-7ddbffe6206mr8684974137.8.1798642932687; Wed, 30
- Dec 2026 07:02:12 -0800 (PST)
-Date: Wed, 30 Dec 2026 10:02:12 -0500
-In-Reply-To: <CAMr8NgqbkRi==fiVqz2FpvO=uxvcyRhBHNu1k=0fjuYCwztUnA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHtl6OBM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D563D1F000DA;
+	Wed, 30 Dec 2026 15:03:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798643001;
+	bh=c2wmyyPqOujtZAtXE242hq0VHmOyJdwQTnjorIPDjWk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=FHtl6OBMdsSbGhkElqpJTT+BnTuUEeCOoCanXmXr+AnTdj1rJQwVvUqQJLpQ32wj5
+	 3ob7nF+NrsGe7ZWDJAkAMdhbBcvemGH4BhFwFLtqqALkmHu2b9Ell3UdaMArPLdl37
+	 gu20ANNeutVXLNUSQe/NC8zDemBXfM/BrAdKOjS3NXrbNCwXzPllL6YpdpSHKb+9n4
+	 vtV/gSoXMEdjKtQ0bwyvRaHHLuVF2e4zb+qivUUhwWeTYxDLfGSd2EiJvZmTGt8+ps
+	 313lm8ZM+VLAm108gAiIcYcWy0tlrJUrFyLONV4g4YkD0AzxBtoImaxhktLSQsd5sJ
+	 inWoa0Jj7j6VA==
+Date: Wed, 30 Dec 2026 07:03:20 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: Willem de Bruijn <willemb@google.com>, Fernando Fernandez Mancera
+ <fmancera@suse.de>, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org
+Subject: Re: [PATCH net-next v5 00/16] Allow compiling an IPv6-only kernel
+ network stack
+Message-ID: <20261230070320.04e72f37@kernel.org>
+In-Reply-To: <20261230124838.GA1367402@shredder>
+References: <20261213142444.4623-1-fmancera@suse.de>
+	<20261216113212.GA1917794@shredder>
+	<willemb.332bb7b19078e@google.com>
+	<20261219063938.29ef2848@kernel.org>
+	<20261230124838.GA1367402@shredder>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,71 +63,21 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <CAMr8NgqbkRi==fiVqz2FpvO=uxvcyRhBHNu1k=0fjuYCwztUnA@mail.gmail.com>
-Message-ID: <willemb.37829786257@google.com>
-Subject: Re: [PATCH net v3] net/sched: em_meta: reject out-of-range INT shift values
-From: Willem de Bruijn <willemb@google.com>
-To: Azan ali <azaalijani06@gmail.com>, jiri@resnulli.us, jhs@mojatatu.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, Willem de Bruijn <willemb@google.com>, horms@kernel.org, 
-	stable@vger.kernel.org, syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Azan ali wrote:
-> The meta ematch stores the shift values from the userspace-supplied
-> header without any validation. When a packet is classified,
-> meta_int_apply_extras() shifts an unsigned long by that value, so a
-> shift of 64 or more is undefined behaviour and triggers a UBSAN
-> shift-out-of-bounds splat.
-> 
-> Reject such configurations in em_meta_change(): if either value is
-> of INT type and its shift is >= BITS_PER_LONG, fail with -EINVAL so
-> the invalid filter is never created. Reproduced with the syzbot C
-> reproducer: UBSAN splat before this change, clean run after.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Reported-by: syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
-> Cc: stable@vger.kernel.org
-> Signed-off-by: yealux <azaalijani06@gmail.com>
-> ---
-> Resend in plain text only: the first v3 copy was rejected by the
-> netdev and stable lists for containing an HTML part. No code change.
-> 
-> v3:
-> - Rebase onto latest net as requested. No code change.
-> 
-> v2:
-> - Resend with [PATCH net v2] tag so CI runs. No code change.
-> 
->  net/sched/em_meta.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/net/sched/em_meta.c b/net/sched/em_meta.c
-> index 48bdd77df..608b78c9a 100644
-> --- a/net/sched/em_meta.c
-> +++ b/net/sched/em_meta.c
-> @@ -936,6 +936,11 @@ static int em_meta_change(struct net *net, void
-> *data, int len,
->   memcpy(&meta->lvalue.hdr, &hdr->left, sizeof(hdr->left));
->   memcpy(&meta->rvalue.hdr, &hdr->right, sizeof(hdr->right));
-> 
-> + if (meta_type(&meta->lvalue) == TCF_META_TYPE_INT &&
-> +    (meta->lvalue.hdr.shift >= BITS_PER_LONG ||
-> +     meta->rvalue.hdr.shift >= BITS_PER_LONG))
-> + goto errout;
-> +
->   if (!meta_is_supported(&meta->lvalue) ||
->      !meta_is_supported(&meta->rvalue)) {
->   err = -EOPNOTSUPP;
-> -- 
-> 2.56.0
+On Wed, 30 Dec 2026 14:48:38 +0200 Ido Schimmel wrote:
+> We are left with some hyperscalers that "liked the idea" and others that
+> "raised interest".
 
-The patch still does not apply:
+If you mean me - I don't see any practical use of IPV4=n within Meta
+today or "known future".
 
-Applying: net/sched: em_meta: reject out-of-range INT shift values
-error: corrupt patch at /usr/local/google/home/willemb/src/kernel/netdev/.git/worktrees/del.11/rebase-apply/patch:21
-error: could not build fake ancestor
+It's more that for me the patch set lines up with the general industry
+scare about security. I'm not sure we're doing enough strategically.
 
-pw-bot: cr
+> Yet, after more than 5 months, the patches that change the core code
+> do not have a single review tag.
 
+Maintainers don't generally send review tags on code they can apply.
