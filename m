@@ -1,62 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593017;
-	b=c3tHCLNRxboi4jiYj9puAb+2aI5FztvT7+6ou7mEzy+ikZ0sRcCWyefkdSaW9w55+yIx
-	 52kvj599UpYDxdnckZzXAu4dBHJqZVmbdzbCeTjzvjWlWnt/DSxb87GQj8DutURsHlGdN
-	 4lVyPsiFf25k+xNN228v17q4yMB2t4SSKesyfx9fAy0Vi8LT/PqVE5Y6j/Ho/YB878ulc
-	 +sExLkLxpE1PWEF4nKvdIispw09cdumOjcCU7SolAwpgDZBacNSOTOy1AAIO9rqbVI/K1
-	 rU9AKwhTBWDSiBqVxaaqwdfJhjPWcO0gIueAX/qbGl+ilrLBm1GE4r+0VTseNDoZUmg==
+	t=1798593376;
+	b=yyVzOHC87lIqNRpqh0NT1KPKTto3NWgodJSpMX0VMVc+Q1kxCkilO+5Z7eq/NwItNc1e
+	 5sBEmq9gU2dDkjQ33FHp/qtMB4Qo3/stMmc90Skld+5spdGgh3MkOdT5pjfYnGnWKUoTB
+	 Ys+Tn7iB+K9FGPkbWAGhs6EHz3CtSuDv7NsGhGMEhCe44t890D4NlBB/VdUc5F35nkztu
+	 uX/sdpmXX6nAcej8r6u9oyqLErFI0HrhppQRrocsIUHAwhP7xMkvvjJRuKdWIREKSqtwl
+	 P/zwkNUGrPbu/Cy9eq1JA4LsTu7pWAKD4pbWXPctUM9mFFGGTD9F7cRDaHvBt+aVHOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593017;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=p/plfm798J6HQYOEPPfSjDl0yo+KzR+LyVN/O1gYkZ8=;
-	b=xSfST9FrMBOBIRYtXRFzea133WUui+tPKMP7A22DTsCKD7a9ejo3iLb5XgeHxZldxfTT
-	 /R+nKbj5qX0q8DXmVGs5kqR+5sORSvRZyDHoreRcunh6ZCb5knVneKv5gRoPin+8nekBh
-	 M18ygedLSF4ox+RTHjqCPWfaCD6+/kmusXLXWqBagmfRC56cuGb9FFsE6uV2acezq6+8q
-	 RUgUnPJWwsPR8ughxsDAS3nc0pTQEvMkaItUn2iElMpIic5MIj6ZO3TIj9Is4cdPnM0ED
-	 z/5CDh6ncd2TLHkvYQoq2GtZiA3HVwCEyzuSP4TD3vipcGk9ENpSYL8bek1UixW7W3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593376;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=v2Ighne8OpENWKb+mdO1XKuKVS4VLWGgXSZ2sCsGgyo=;
+	b=w5GlQ3a+kl8jt6c+C+9iotIq2oXWsqTlLS6eEKwXcc6ppK2U1AK7qNc5IFcZD6jHbzo7
+	 osz/u9ZV6jORLjDucr9XmN3kLSwZxTTRP5NrOIr3cDlqcL685gn8V19K9DZ7zuo4YcCOF
+	 11/baPiHsfoJljDPNRmDcT3I6anZp/3mi+B1FpaUqnN2PZhVlNS2nA8+v2vp05UrzBvcf
+	 UxrmpBUc2nhwaNHjMs/ctrT9WQP5K95zSiopCK/MWUHF3GeX82SIKQNb4bwi+iqYDPqhV
+	 aEbivq5pE43CJEXahQCkxyBwTXsPo1Bz0BwnTh8/0xtDncChkamjFkgoGmcpJMKJLhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXVAlFNr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C5EB606A693;
-	Wed, 30 Dec 2026 01:10:17 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=v6Rywwdv;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 501CF606A31F;
+	Wed, 30 Dec 2026 01:16:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 501CF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXVAlFNr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5378D1F000DA;
-	Wed, 30 Dec 2026 01:10:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798593017;
-	bh=p/plfm798J6HQYOEPPfSjDl0yo+KzR+LyVN/O1gYkZ8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iXVAlFNrthNPYB8zoDuJPjUGJXqQIFZ4PjEaygGjQtRDQZE4eUL3rTuxXInfJoitn
-	 Go4BDfLvjSNCgXJfS3ae3stuxOcKq3ompHJiyo74W/SfSedhDGGBTSeVJb7Nxd9fgV
-	 0VwVNPcSbBeS2VHY7j6HzBmWAgS4xjf8BpxSJMvBSZ+CZxd9nqonLrK/eO8D3jrT+b
-	 HY9fAC+x29nUtLMtpEMwgOWowwICyOuaspnj1oAvQwxjUoNohUbrkmuMFbTcKUQjP9
-	 RzlkuRB4rVoWlMI9sHMzHTqorLjrKs2RF5VeODtfgRwZUpnig8nxjiUFKMn8AHM8wn
-	 a/GoyZtZF03Iw==
-Subject:
- Re: [PATCH can v5 2/3] selftests: can: add a test for vxcan with can-gw
-From: netdev-bot+sashiko@kernel.org
-To: benjamin.aregger@kognetwork.ch
-Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org,
- luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
- linux-can@vger.kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Wed, 30 Dec 2026 01:10:15 +0000
-Message-ID: <179859301592.3130.7119522968747860665@kernel.org>
-In-Reply-To: <20261228120629.2800847-3-benjamin.aregger@kognetwork.ch>
-References: <20261228120629.2800847-3-benjamin.aregger@kognetwork.ch>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=v6Rywwdv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=v6RywwdvGs549TbQ0lLiZ7loQHM8hCaDwFCc/d0ZYS/OkP0J8pk6P/HST6stwuzu5k9BMb0hM1c9g
+	 NWO0eKZeluSBdpyjiV4OosCRwu2qAUxYjz6O2Rx9iOlixJwWZWLWiSnlmdUUUCeBrG3WBavuUD8Zvd
+	 5MytGjrHv8vd+YvU=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b345b5affe-26ebc;
+	Wed, 30 Dec 2026 09:16:11 +0800 (CST)
+X-RM-TRANSID:2ee86b345b5affe-26ebc
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b345b52314-3179b;
+	Wed, 30 Dec 2026 09:16:11 +0800 (CST)
+X-RM-TRANSID:2ee46b345b52314-3179b
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>
+Subject: Re: [PATCH v2] netfilter: nf_flow_table: fix hw stats timeout update on jiffies wrap
+Date: Wed, 30 Dec 2026 09:16:01 +0800
+Message-ID: <20261230011601.1614868-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179764440276.3147.15265745351576064161@kernel.org>
+References: <179764440276.3147.15265745351576064161@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,288 +73,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 2 · Low: 5
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] test_vxcan_gw.sh can permanently delete CAN gateway jobs it
-  does not own, even when it runs alone.
-- [Medium] The check for gateway jobs and the removal of can_gw are not
-  atomic.
-- [Low] tools/testing/selftests/net/can/config does not request
-  CONFIG_MODULE_UNLOAD, although test_vxcan_gw.sh must unload and reload…
-- [Low] A failure recorded by add_pair() can be reported as SKIP, which
-  contradicts its comment "A pair that exists has to come up, or the…
-- [Low] no_jobs_anywhere() returns the same status for "a job exists" and
-  "a namespace could not be inspected".
-- [Low] A second SIGTERM can still abort the cleanup in test_vxcan_gw.sh.
-- [Low] The script can treat a can_gw module loaded by another process as
-  its own.
-
---
-
-selftests: can: add a test for vxcan with can-gw
-
-This commit adds test_vxcan_gw.sh and a C helper, which send CAN frames over
-a vxcan pair and check how can-gw jobs route them, with the ends of the pair
-in two network namespaces and in one. The script reloads can_gw with
-max_hops=2 when it finds no job and puts the module back afterwards. A new
-settings file raises the timeout of the directory to 180 seconds.
-
-Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
-
-> diff --git a/tools/testing/selftests/net/can/config b/tools/testing/selftests/net/can/config
-> index e124727f63b64..660ddda142f0d 100644
-> --- a/tools/testing/selftests/net/can/config
-> +++ b/tools/testing/selftests/net/can/config
-> @@ -4,3 +4,5 @@ CONFIG_CAN_GW=m
->  CONFIG_CAN_J1939=m
->  CONFIG_CAN_RAW=m
->  CONFIG_CAN_VCAN=m
-> +CONFIG_CAN_VXCAN=m
-> +CONFIG_NET_NS=y
-
-[Severity: Low]
-Should CONFIG_MODULE_UNLOAD=y be listed in
-tools/testing/selftests/net/can/config as well?
-
-The J1939 tests run first and load can_gw with the default max_hops=1, so
-test_vxcan_gw.sh has to unload and reload the module to get two hops. On a
-kernel without CONFIG_MODULE_UNLOAD the removal fails and the script keeps
-the module as it is:
-
-	if modprobe -q -r can-gw 2>/dev/null; then
-		modprobe -q can-gw max_hops=2 2>/dev/null
-	else
-		GW_MODULE=kept
-	fi
-
-test_no_return_to_sender() is then always skipped with "can_gw max_hops < 2".
-
-> diff --git a/tools/testing/selftests/net/can/test_vxcan_gw.sh b/tools/testing/selftests/net/can/test_vxcan_gw.sh
-> new file mode 100755
-> index 0000000000000..310f543c583fb
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_vxcan_gw.sh
-> @@ -0,0 +1,404 @@
-
-[ ... ]
-
-> +# add_pair NS NAME PEER_NS PEER_NAME - fails when the pair cannot be created,
-> +# which skips the test. A pair that exists has to come up, or the test fails.
-> +# The end that is set up first only transmits once the link watch has seen
-> +# the carrier, so wait for it.
-> +add_pair()
-> +{
-> +	ip -n "$1" link add name "$2" type vxcan peer name "$4" netns "$3" ||
-> +		return
-> +	ip -n "$1" link set dev "$2" up && ip -n "$3" link set dev "$4" up
-> +	check_err $? "cannot set up the vxcan pair"
-> +	busywait "$WAIT_MS" link_up "$1" "$2"
-> +	check_err $? "$2 has no carrier"
-> +	return 0
-> +}
-
-[Severity: Low]
-Can a failure recorded by add_pair() still end up as a skipped test?
-
-When the link setup or the carrier wait fails, add_pair() notes this only in
-RET and returns 0. Two callers in test_vxcan_gw.sh run another setup step
-after it in the same condition:
-
-test_no_return_to_sender()
-	if ! { setup_topology 3 && add_vcan "$NS_GW" bus1; }; then
-		log_test_skip "$name" "cannot create the interfaces"
-
-test_fresh_hops_in_other_netns()
-	       add_pair "$NS_GW" pair0 "$NS_BOX" can0 &&
-	       add_vcan "$NS_BOX" bus1; }; then
-		log_test_skip "$name" "cannot create the interfaces"
+Hi,
 
-If add_vcan for bus1 then fails too, log_test_skip() in net/lib.sh overrides
-RET and the recorded failure is lost:
+thanks for the review. All findings are legitimate; here is how
+they are addressed in v3.
 
-	RET=$ksft_skip retmsg= log_test "$@"
+[Medium] 32-bit wrap handling incomplete while max_t() is still here:
 
-This seems to contradict the comment "A pair that exists has to come up, or
-the test fails". Would creating bus1 before the pair avoid it?
+Confirmed.  On 32-bit a pre-wrap idle direction reports 0xffffxxxx
+and the post-wrap active direction a small value, max_t(u64, ...)
+picks the stale one, and the derived expiry lands in the past, so
+the active hardware statistics are never credited.
 
-[ ... ]
+v3 derives a candidate expiry per direction and compares it through
+the signed nf_flow_timeout_delta() instead of the unsigned max.
+Same-pattern note: flow_stats_update() merges lastused across block
+callbacks with the same unsigned max; fixing that needs deciding
+how drivers report lastused across the different domains, so it is
+left for a separate follow-up.
 
-> +# Removing can-gw removes the jobs of every namespace. From here only the
-> +# current namespace and the named ones can be looked at.
-> +no_jobs_anywhere()
-> +{
-> +	local list
-> +	local ns
-> +
-> +	"$test_dir/test_vxcan_gw" no-jobs || return 1
-> +	list=$(ip netns list) || return 1
+[Medium] stale lastused older than ~2^31 jiffies aliases through the
+u32 truncation:
 
-[Severity: Medium]
-Can this remove gateway jobs that the test does not own, even when it runs
-alone?
+Confirmed with the mlx5 update_counter_cache() path (it returns early
+while the packet count does not move and keeps reporting the
+creation jiffies).  v3 only accepts a candidate whose signed delta
+lies in (0, timeout]; anything else cannot come from a real lastused
+and is discarded, so the stats queueing gate cannot be pinned into
+returning early and the idle flow is not kept alive for weeks.
 
-no_jobs_anywhere() looks at the current namespace and at the ones shown by
-ip netns list. A job in an unnamed namespace is missed, for example one made
-with unshare(CLONE_NEWNET) or by a container runtime that does not register
-under /run/netns.
+[Low] 32-bit wrap timing in the commit message:
 
-If can_gw is already loaded with max_hops=1 and the only job is in such a
-namespace, the startup code goes on to unload the module:
+Correct, jiffies starts at INITIAL_JIFFIES (truncated to u32) on
+32-bit too, so the first wrap is about 300 seconds after boot there
+as well.  The commit message now says that.
 
-	elif [ "$(cat "$MAX_HOPS")" -lt 2 ] && no_jobs_anywhere; then
-		GW_MODULE=reloaded
-		if modprobe -q -r can-gw 2>/dev/null; then
+[Low] zero lastused does not only mean a failed query:
 
-A job holds no module reference, so the removal succeeds and takes the jobs
-of every namespace with it:
+Right, nfp_fl_ct_stats() returns success with used = 0 for a
+CT_TYPE_NFT entry with no merged hardware rules.  The comment now
+covers both cases (failed query, successful one with nothing
+recorded).
 
-cgw_module_exit()
-  unregister_pernet_subsys()
-    cangw_pernet_exit_batch()
-      cgw_remove_all_jobs()
+[Pre-existing Low] flow->timeout plain access vs flow_offload_refresh():
 
-cleanup() puts back max_hops=1, but it neither restores nor reports the lost
-jobs.
+v3 uses READ_ONCE()/WRITE_ONCE() around flow->timeout, matching
+flow_offload_refresh().
 
-The comment above no_jobs_anywhere() notes that only the current and the
-named namespaces can be looked at. The commit message says the module is
-loaded again "when it finds no job", without this limit.
+v3 incoming.
 
-Could the script skip the reload of a module it did not load, or make the
-reload opt-in?
+pw-bot: cr
 
-> +	while IFS= read -r ns; do
-> +		[ -n "$ns" ] || continue
-> +		ns=${ns% (id: *)}
-> +		ip netns exec "$ns" "$test_dir/test_vxcan_gw" no-jobs \
-> +			</dev/null || return 1
-> +	done <<< "$list"
-> +}
 
-[Severity: Low]
-Should no_jobs_anywhere() tell "a job exists" apart from "a namespace could
-not be inspected"?
-
-A failed ip netns list, a stale file in /run/netns that ip netns exec cannot
-enter, or a namespace deleted after the list was taken all return 1, the same
-as an existing job.
-
-If the test loaded can_gw itself, cleanup() then leaves it loaded with
-max_hops=2 and prints a reason that does not apply:
-
-	no_jobs_anywhere && modprobe -q -r can-gw
-	[ ! -d /sys/module/can_gw ] ||
-		echo "WARNING: can_gw stays loaded, a job is in use"
-
-If the test reloaded can_gw, max_hops stays at 2. At startup the same result
-suppresses the reload, and test_no_return_to_sender() is skipped.
-
-Keeping the module in an unknown state looks like the safe choice. Could the
-helper return a separate status so that the message names the real reason, and
-could the inspection be tried before the test loads the module?
-
-[ ... ]
-
-> +GW_MODULE=kept
-> +NS_GW=
-> +NS_BOX=
-> +trap cleanup EXIT
-> +trap 'exit 1' HUP INT TERM
-
-[Severity: Low]
-Can a second SIGTERM still end the script before cleanup() has done its work?
-
-The signals are only ignored once the first command of cleanup() has run:
-
-	trap '' HUP INT TERM
-
-The sequence in question is:
-
-  first SIGTERM
-    exit 1
-      EXIT trap starts cleanup()
-  second SIGTERM, before trap '' HUP INT TERM has run
-    exit 1 again, inside the EXIT trap
-
-bash does not restart an EXIT trap that is already running, so cleanup_ns and
-the modprobe calls would be skipped. The test namespaces would stay behind,
-and can_gw would stay loaded with max_hops=2.
-
-tap_timeout() in kselftest/runner.sh nests two timeout commands with the same
-limit, so two signals can arrive close together.
-
-This comes from reading the code and was not reproduced. The window is very
-short, and the changelog reports 56 stopped runs without leftovers.
-
-Would ignoring the signals as the first action of the signal trap narrow the
-window further?
-
-	trap 'trap "" HUP INT TERM; exit 1' HUP INT TERM
-
-> +
-> +if [ ! -d /sys/module/can_gw ]; then
-> +	GW_MODULE=loaded
-> +	modprobe -q can-gw max_hops=2 2>/dev/null
-> +	# not this test's module when the load failed or another process was
-> +	# faster and loaded it with the default
-> +	[ "$(cat "$MAX_HOPS" 2>/dev/null)" = 2 ] || GW_MODULE=kept
-
-[Severity: Low]
-What happens in this GW_MODULE setup if another process loads can_gw with
-max_hops=2 between the directory check and the modprobe?
-
-modprobe then succeeds without inserting anything, the parameter still reads
-2, and GW_MODULE stays at "loaded". When cleanup() finds no job, it unloads a
-module that belongs to the other process. The comment covers only the case
-where the other process used the default.
-
-Would modprobe --first-time with a check of its exit status settle who loaded
-the module?
-
-> +elif [ "$(cat "$MAX_HOPS")" -lt 2 ] && no_jobs_anywhere; then
-> +	GW_MODULE=reloaded
-> +	if modprobe -q -r can-gw 2>/dev/null; then
-> +		modprobe -q can-gw max_hops=2 2>/dev/null
-> +	else
-> +		GW_MODULE=kept
-> +	fi
-> +fi
-
-[Severity: Medium]
-Is there a window here between no_jobs_anywhere() and modprobe -r in which
-another process can lose a job?
-
-no_jobs_anywhere() checks the namespaces one after another. The following
-order looks possible:
-
-  test_vxcan_gw.sh                     other process
-  no_jobs_anywhere()
-    namespace A has no jobs
-                                       adds a job in namespace A
-    namespace B has no jobs
-  modprobe -q -r can-gw
-    cangw_pernet_exit_batch()
-      cgw_remove_all_jobs()
-
-The removal succeeds, because a job holds no module reference, and the other
-process gets no error. cleanup() has the same check and removal at exit.
-
-The comment above cleanup() documents this: "jobs that another process adds
-between the check and the removal are lost". The comparison with the netns of
-init excludes run_kselftest.sh -n, but not other users of can-gw or a second
-run of the test in the init namespace.
-
-Could the test avoid removing a module that it did not load itself?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228120629.2800847-1-benjamin.aregger%40kognetwork.ch
+
