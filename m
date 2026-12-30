@@ -1,63 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644914;
-	b=41I5P/z0Mmfn90yMuXW7noZMS6R5bDAvBgwvXqg3mZQbXgD1yFhZ1aXAJ2YQyfML26wj
-	 6/jk2547J9jBUVkfNjzzQsR7V2x8t/XjR9mNE9ObOAALj07dPyf9v/rBGy0JJ9yguY5eq
-	 /dW+PTvQWBoCYRVUBIxvvQDCRc6flOY0zhHcDuBgHIQezAR8Qh4/Lu33N0e5i0o5yA5bJ
-	 FA5mPFfhTgSOsvJi7Evpl4HfsQas6Y5PMtEx9wj8HpQFzEn2R+XTdy+TRPp15kgxYfbd3
-	 AGL7eMRtKY9pEbNA1PHOYdyY1PHRsUbfLB6Yl4sHPCMXQLCx/Qnjn/3HKmGcdK5Kfcg==
+	t=1798644929;
+	b=P30idzZ2pstBS5tdJy3KnXMkuS4WAAiAQIibd3jKmpEpTpdEP9PI6dZ/roTNb0J9oT9z
+	 jBWv0AOs2lkLQelUT59m8+tg+vz2LY21cVnJu7NNx71MGFYWXp31d+kCEFbNha15FT4KL
+	 fH0qAV9hyrxqP2DCKq19+bZM/+2nQED2covFImTQzxA337Rg5KhPIzyOeStcHWFlzjAC0
+	 qgq8rdoG4l3zX+yG+HbXfzamVR4hJSr+n1xvoNkTXLI82ew/dI43y/LDgTK42S3Akho3D
+	 5xBfhKJ35bUo+PqE0ohS2oZVgwH7R0Qbz74rzwvoS2NDa1BNtxNuM9xR3N0VT7Jow3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644914;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=r/nVWyo7ugMJa4iZKEcTRZfnjHQJn1ZewCKcjxKzh5o=;
-	b=4AdEQ2g2NsRNFbz1yfbG2zr56PirmxgXiUpSWPSUNFBq8xNqX/4imjUxrjpjD/SS0mBj
-	 XwkxOMAyDjLvT4q/d+UBZT5Dy1z+O7JFEreJTvdk+fwJ4bTWkILs54DSpujwCailxe5qR
-	 49tAiyCIlpbiq6Kk0blnKnDiHuyCcH9OSbptJadmROomwEBVvabPOLKZyYacZhZtJf21g
-	 Yh+iXgQ8rZMRnc7w61DnpDcnxGe7GBopWA1/EW9zMLpJ+ukNvJK0cKTLDx0W6lZbc4mUh
-	 wHYzDqpe3ntPn6g9+FmViDxcOaYtT9Vdf1b/P8ImmdlnI9CaDGm2keacvEVAlry9HhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644929;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
+	bh=vcHTyspSfQhHgVBKqpygik+GUDjR9+oklQBNdTQH9yQ=;
+	b=X97CsM6+v+Ww8paAcUGPDy8crb2TxO3XNbYoFsULaYIastPJRpGrp1NBwOWL9dKmI6XB
+	 0ByTw1iH6wbHcbh3bC/GK3YP7jdfyBkqCN6G+lpSqQsTAPhdnvv7m6dxmgSe4dSSwl84h
+	 Vx4EnP377zCHbdm3NkAgPtqHJ13g4hYMZk+AcHILrqopyz+47K65IDZ6QS3QtyEZ9Llpi
+	 kW7WknNfa7J67Xv7m2fi8Mc5LjAi3+HJTMtCnuMK3Zew3PAv/nWgLj4wJvzb2gpS9eUiG
+	 8kA5c92E669k9RkhYs/N9uBlWUH0F/mLIn3bTmJwvoLfsWETwXB4hQB8AYaDINvl3ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Osaz4qk0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=HaqUe9YJ;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA3D606A31F;
-	Wed, 30 Dec 2026 15:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E58606A684
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 15:35:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E58606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Osaz4qk0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 941641F000DE;
-	Wed, 30 Dec 2026 15:35:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644914;
-	bh=r/nVWyo7ugMJa4iZKEcTRZfnjHQJn1ZewCKcjxKzh5o=;
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=HaqUe9YJ
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id 5641280D24;
+	Wed, 30 Dec 2026 16:35:26 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1YmCqX0qQsQB; Wed, 30 Dec 2026 16:35:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1798644925; bh=Z3xyY7OJTbBchlTUOdNTsADK+ghrSs80iKAS0yFe2cA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Osaz4qk0B5No0B+lSQM+KjtfpIcVEWpDGmtUFKr3ynrQa8zL4l1Q1MhALgCfIZLt7
-	 UXWDxm3mVayL6yGzP3yd5xv4NKwdqDU3pnpzUJ3l17QRwo8cGYTvh+a3WuyYrgY541
-	 WBqNjuqBNSb+Ub5tIW0/Qxjk6xFMjdLe+lVffztwEU6rhb1iMrbCvcjfY+0pPklOS6
-	 JvhL3X0NSFL0gbSY98GfhY6QS8YTS0Us0LmZeprzQaD/5KFFEF11H//sESpiq9hYcY
-	 RYhyAaxI7NcbqOGeE9lnkGwrpRfhYPqtOUt7WjYS7fqfJKZj3JBrghaSs0zufoH5OT
-	 s7Awk3PAIS03A==
-Date: Wed, 30 Dec 2026 07:35:12 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Marek Vasut <marex@nabladev.com>
-Cc: netdev@vger.kernel.org, "Christophe Leroy (CS GROUP)"
- <chleroy@kernel.org>, "David S. Miller" <davem@davemloft.net>, Andrew Lunn
- <andrew@lunn.ch>, Clark Wang <xiaoning.wang@nxp.com>, Claudiu Manoil
- <claudiu.manoil@nxp.com>, Conor Dooley <conor+dt@kernel.org>, Eric Dumazet
- <edumazet@kernel.org>, Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, UNGLinuxDriver@microchip.com, Vladimir Oltean
- <olteanv@gmail.com>, Wei Fang <wei.fang@nxp.com>,
- devicetree@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org
-Subject: Re: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document
- optional MDIO clock
-Message-ID: <20261230073512.5be05b96@kernel.org>
-In-Reply-To: <20261230145707.213850-1-marex@nabladev.com>
-References: <20261230145707.213850-1-marex@nabladev.com>
+	b=HaqUe9YJzhjZTQSLVZGSYTvtJDC2P8qN2o0QnUun+HF3hc387HEBF/iLbHrzRpGx9
+	 F3Q/xBK9bUH/sZ9Jtpb5eqwMn5IQvOx5C8uT6NSlAsDtprKtCS1/4fK2pmXX2td6JD
+	 DlzGWg/vN2Kbwx21qmnaRSc/L/FVOvrhHbGDZzvkyw5HXNWxD9c8uLdoqKQ6zlt4/z
+	 ofwz1KKZ3Ckn/rZoreDujXVNrD+MNLF0XavWla/8B0MjMSssK/B6Iffi4cxT+pV7HZ
+	 gKt/oEXiv6zRbgMcWXTBZh8/Hqvv1Yz6Ni/a3wOG7+1F8AQ8/tgNT+U55mtiKGmJq2
+	 C722E8uQIQ0Ww==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,25 +58,75 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 30 Dec 2026 15:35:25 +0000
+From: Rustam Adilov <adilov@disroot.org>
+To: Luiz Angelo Daros de Luca <luizluca@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
+ <alvin.sipraga@analog.com>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
+ <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next] net: dsa: realtek: rtl8365mb: decode jam table
+ magic values
+In-Reply-To: <20261229-realtek_jamtable-v1-1-e99fccc08780@gmail.com>
+References: <20261229-realtek_jamtable-v1-1-e99fccc08780@gmail.com>
+Message-ID: <ea50ac3f4b040c2af6b229c2bbae99a3@disroot.org>
+X-Sender: adilov@disroot.org
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 30 Dec 2026 15:56:59 +0100 Marek Vasut wrote:
-> Document optional MDIO reference clock and clock-frequency property
-> which allows configuring of the MDIO bus MDC clock from DT.
+Hey Luiz,
 
-tree's closed, unfortunately, and a cover letter please.
+On 2026-12-29 13:45, Luiz Angelo Daros de Luca wrote:
+> The current RTL8365MB jam table is composed mostly of raw
+> register/value pairs lifted from the vendor driver, using magic
+> constants with no semantic description.
+> 
+> Replace the hardcoded values with properly named register definitions
+> and bitfield masks to encode fields explicitly.
 
-## Form letter - net-next-closed
+Always good to see magic values go away.
 
-net-next pull request for v7.5 has already been merged, and therefore
-the net-next tree is closed for new drivers, features, code refactoring
-and optimizations. We are currently accepting bug fixes only.
+> +/* Bypass Ability Lock. Vendor code does not document this */
+> +#define RTL8365MB_BYPASS_ABLTY_LOCK_REG				0x1349
+> +#define  RTL8365MB_BYPASS_ABLTY_LOCK_MASK			GENMASK(7, 0)
+> +
 
-Please repost when net-next reopens after January 4th.
+Coming from RTL9607C switch, it does also have this register and i managed to
+get a documentation from the register file doc in [1] Page 36.
+What the "1: dont latch the ability from GPHY" means is another question but
+i think it applies to RTL8365MB too.
 
-See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
--- 
-pw-bot: defer
-pv-bot: closed
+> +/* Vendor code does not document this but it is set to 1 at init */
+> +#define RTL8365MB_ACL_ACCESS_MODE_REG			0x06EB
+> +#define  RTL8365MB_ACL_ACCESS_MODE_MASK			BIT(0)
 
+Could be identical to MODE bit field from ACL_CFG register from the [1]
+register file doc?
+
+> +/* Vendor code does not document this and only _H is set to MAX */
+> +#define RTL8365MB_LINE_RATE_HSG_H_REG			0x03FA
+> +#define  RTL8365MB_LINE_RATE_HSG_H_MASK			GENMASK(2, 0)
+> +#define RTL8365MB_LINE_RATE_HSG_L_REG			0x03FB
+
+That seems to be identical to RTL9607C's LINE_RATE_2500M register [2] but
+split into high 3 bits and low 16 bits. Together they form a 18:0 mask so
+yeah, i think it is just a RATE bit field. HSG is maybe a HiSGMII?
+
+> +/* RMA Control Registers */
+> +#define RTL8365MB_RMA_CTRL00_REG			0x0800
+> +#define RTL8365MB_RMA_CTRL02_REG			0x0802
+
+Maybe denote its bits as well even if they are set to 0?
+
+> +/* Schedule WFQ Burst Size
+> + * Vendor documentation does not provide semantics for 0x0301.
+> + */
+> +#define RTL8365MB_SCHEDULE_WFQ_BURST_SIZE_REG			0x0301
+
+Looks very similar to WFQ_BURSTSIZE bit field of WFQ_CTRL register of [1]?
+
+Hope that helps demystify things even further :)
+
+[1] https://github.com/jameywine/realtek-doc/blob/main/datasheets/APOLLOMP_RegisterFile.pdf
+[2] https://jameywine.github.io/realtek-registers/RTL9607C/register/LINE_RATE_2500M_0/
