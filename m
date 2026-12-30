@@ -1,76 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656219;
-	b=WjbxSREb6MYutx8/fpXtrZkVITNnZveqh6Qx085a0qWy3qQpf/82srYO2tAEC6GDCvF3
-	 nX+ETr/UqXL+uVXiEG9oSxxRydnptSXjZYotnN0ZhqUpo8FuSLR3sDsusvQkh1m1VB1n+
-	 eGhyi9Gv1yHm626bPkVpZb7viRufGS2FUHaT4p1uw/L9qWuDerzBxlHQn1eyKumcCG/mp
-	 D3dla/YId1zA9Z6KBHqqbbMAl5LogG/ogEqw8SoYctKXYLmg9lXICus0Dq2ri9ezutxiZ
-	 jXGh3MPMRthNXaMqsPBolScc+gRKpQlfPBgBNfQN/iiSJ/yZOcQVMJfNOWPuCgPh25g==
+	t=1798656597;
+	b=IB+UTn1Haef/zpd9oJqkVqiqYxvtwZrwMcO9wu46iiZ8ghswdeCGTcBWD3k1IxUjL2l8
+	 k+gIx7Qt/jQ7bI6pCSl8LY0Q1YIZ7zuH73sg/X7ayO1S2f5Aqf6D4VkHGiVIneLDJ68wx
+	 A5kjXgr13Bobyxvu7tib5dcG9IFdCbUvFAUMYATlrih9z+j6d0C0FZadjUhl3P9yDcry+
+	 wk+0CQ642a35bTep9zJ/hVWsoux6JfdAgQ5ehxlkA0XWa/FFVZu+jKOmruoSM4KZyRwoY
+	 xeCxyIO0ny+x5XePbYWwDPJyCZdGgpXR16h5Xvv3XJHiOfiRLFsoDHTiLwEeOFMwKZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656597;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nKn7Hb+sDltPw2fgrkb8rx2T3Fn+zQu2cVpNTOpGJRA=;
-	b=X0PzE+syy3eSdp1/N1rITho1cKk02/lcsI4rvTqFdeD0CAsNUdmnUKgh10FAgLKvqdPK
-	 0TYv5A5tWNL27kZXJe0NSr3nLVse8yHtmYMOUsv1Edmv2rlK4w6mZVXrx4G40Nj7S6xhy
-	 aXKyKYg0jy5uSGvAgE2dJTr6dewa+S5MCRNXn+8D8q8y7L5xo1M8JX4tiM1HZiC4xD1Xy
-	 71b68yaWGybK3OQpe9HnKJyZmvJi0vfC5RrwW7FE0HVLbwgu7rgIWGXrZMl/JYLar69W+
-	 yiU6RZ+lECbetxljYBC0W8KReJvLJ9AZUZkR97NPuXQxzfCynKViD+oj41/WNCQ179w==
+	bh=cxA1G2i237qmUd0z9hA2i1Mmj4Di61zsK19lWaZ6Qa0=;
+	b=CqR1AZWwugwIBPVr6XbtnLjZfCKYmngTXD37dffcqfymZ4EuroqSGD3QO/J5ZUZzUsqr
+	 vrlzX4cZHAEmIbYWRmy3wrfBLRbtOLJ2xJ9lXGWXZPxCZSXq1prYEaeGkLORonBVt0ov/
+	 6C+UdvOha4ou/HV5p05xbT4pOS5E0cewbjG1EpogBnC7YC/fOJ1kPyiLVEg/ibZrcpOvh
+	 3caldOjyG+DurR2GKihtn6e0H5Bkq1JBjavfAEreg/BEFR4HM4x4U+r5dkBlCiiZ07Lqe
+	 vN5+xptaVxwSd58a7QZDEhOnrqfUh5b1eL3HPhw+yce9xN2lOYOJY1DljYJ0R+Icp6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z9dkLAWZ;
-	arc=none smtp.remote-ip=209.85.160.198
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zl/F0koi";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FFD606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:43:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44FFD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B90606A685
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z9dkLAWZ
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5607a298a75so86543761cf.2
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:43:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798656218; x=1799261018; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nKn7Hb+sDltPw2fgrkb8rx2T3Fn+zQu2cVpNTOpGJRA=;
-        b=Z9dkLAWZSEZARgyymJwmx+vkslKQCnj6iJMgE3hIQ8a3MDhtZRR1ViMXA1cblEPPVB
-         HiidpdC3YXJKwDJ7X+yEgJA1sNnJqeWX+K6LY/LBIAu6RdoOeHRkSRvrhQ9zWdQP2HfD
-         Cb4Ji/3g5cxfT5JTW61bi+AenqCIOJ8NFCRJeuto9yOw46ZDDs2GRcgLCRr+mR4ugKOg
-         Su7kYuuGBx/tVeWRisBO2ERzZ76kaaNzFnd+Usr+bouOHJFqefQFGJyI5SdxtTFsfhWS
-         9mLW70at0i1YDVMuX/Rx6A70jmHNrmJCuxrEwiMUBQLLu3XpyIVORFLhWypfLdSlu9mZ
-         taww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798656218; x=1799261018;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nKn7Hb+sDltPw2fgrkb8rx2T3Fn+zQu2cVpNTOpGJRA=;
-        b=D8DS/XckTx4g8b68mHtCCM/dqx+KR3y+c0rTC7H1aF83oEHzFE2QYkeMmEA0aoYM8L
-         1krfOS43TImbgRzoNy+0JfGLCzKJPwTY3e7LewTJVSImOVZhCshXLVccjCbcgzHbQ6AR
-         Tx67iGxVCLysic0RSSjDwRRU+Jph3Eln3agGv7k2wEYDkakLZ+9LujqT/ff8UKz3rriQ
-         VywWqGXSlSfnXHlz44lo8EjUMxphqh8QyOymowwyO7ZCBpxTg3Qj1tG1LG0bni4l7fx/
-         hiKdVj0Ap4l9m+A0zK8sxRFNhXBeCXE2vsXRFhPpphE4ltTilUcxPr8kaTtM6ftTWqu3
-         fPaw==
-X-Forwarded-Encrypted: i=1; AL+hErECtn6VDmtu+PZ90JiKPGFhIC3agt5Vyz//fxsZY2iuEK+6h/tQNbdewlFc2X/pfPvAOwtfQOw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYyPit5QFMoAHNAsN7sXVptJd/vXLPFQoxWhjfbvY2liweQ/6k
-	xIBQh0U8uoZmpzKHzZVafH64bXqbX1dfltYSF3cgPQSXIQPp82XqjEsHm2C9kQLw0aH3fQBZGJ1
-	Anm8os+IhRA==
-X-Received: from qtpd1.prod.google.com ([2002:ac8:6681:0:b0:538:3ce0:ecd2])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5992:0:b0:560:465b:8a7e
- with SMTP id d75a77b69052e-5608f42f248mr442762111cf.5.1798656217925; Wed, 30
- Dec 2026 10:43:37 -0800 (PST)
-Date: Wed, 30 Dec 2026 13:43:37 -0500
-In-Reply-To: <179833607844.179043.18280164425399343473@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl/F0koi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90A671F000DE;
+	Wed, 30 Dec 2026 18:49:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798656596;
+	bh=cxA1G2i237qmUd0z9hA2i1Mmj4Di61zsK19lWaZ6Qa0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Zl/F0koitMIDNGtHI6czVY76jAoHa/1K9Sag4Hdi0A0X90WXasogM61mQLfKrrnb6
+	 wAHLsJCJ3Srm3SdKhXH1HnZD1J3mhcYVg48JuBz5zq7xBi1ejaM+ckE1aa5dfSBPaR
+	 MNKvmK6tUTqhj17abxUMaHC+xQhZiPvqqtB3KztuYWTQP17+wsbTU3s5aW3mOT0RwK
+	 Jv00K/B9zpu55A5hf+IVzdLj9jF9OIAk8XkZyFDsJ/i6bwWwI1aKR56J0NS1EdwjMy
+	 +f1AHvTQl5XkWywewvZlLcVd5zy3AVnsFZmmhxGa8mvCqoomAb51PWyeT+HE/FIqhW
+	 Y2oYDkYm2UJ8w==
+Date: Wed, 30 Dec 2026 10:49:56 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: mdshahid03@gmail.com
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, netdev@vger.kernel.org, stable+noautosel@kernel.org
+Subject: Re: [PATCH net-next v2] net: cxgb: fix uninitialized read and MDIO
+ error handling
+Message-ID: <20261230104956.3c880451@kernel.org>
+In-Reply-To: <20261225093934.37993-1-mdshahid03@gmail.com>
+References: <20261225093934.37993-1-mdshahid03@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,49 +59,24 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261223012403.3843534-1-zhenwenliang@google.com> <179833607844.179043.18280164425399343473@kernel.org>
-Message-ID: <willemb.10e81cb3fdb4@google.com>
-Subject: Re: [PATCH net] sctp: wake all asoc waiters when the association is freed
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, zhenwenliang@google.com
-Cc: linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
-	horms@kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 1 (1) =C2=B7 Medium: 0 (1) =C2=B7 Low: 0 (1)
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [High] The fix does not cover a peer abort when the association is not
->   freed.
+On Fri, 25 Dec 2026 15:09:34 +0530 mdshahid03@gmail.com wrote:
+> The MI1 MDIO accessors ignore errors from __t1_tpi_read() and
+> mi1_wait_until_ready(), which can result in reading an
+> uninitialized value.
 
-I suspect that the issue is real, but also pre-existing and as such
-not a blocker.
+This is an ancient driver and the AI reviewer keeps complaining that
+your fix is far from complete. Can we instead use some constant like
+~0 or 0 for val when read fail to avoid the uninit value problem
+and that's it? The HW is dead if read failed, we just need not
+to crash basically.
 
-Also, the Sashiko mitigation itself is likely faulty.
+> Cc: stable+noautosel@kernel.org # untested fix to unlikely driver error path
 
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but a sender
->   blocked in sctp_wait_for_sndbuf() on a newly created association is=E2=
-=80=A6
-> - [Medium] This problem wasn't introduced by this patch, but
->   sctp_wait_for_sndbuf() (net/sctp/socket.c:9353-9381) can consume an=E2=
-=80=A6
-> - [Low] This problem wasn't introduced by this patch, but the comment in
->   sctp_cmd_new_state() (net/sctp/sm_sideeffect.c:895-899) no longer=E2=80=
-=A6
->=20
+Please don't add such tags, just more work for maintainers to correct
+noob / LLM guesses :/
+-- 
+pw-bot: cr
