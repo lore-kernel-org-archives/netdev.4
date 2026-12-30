@@ -1,125 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619561;
-	b=TKz83IAzoVRmMA6kmnPLbjajnP+OTOodH+paj3TgbHyWlmOFENDoZLCjU63q9X4hkQBc
-	 BIi0/SlrthZBTnt98mhQrR2iGM/MBf0LfXweL6w/pSvpKpEwJwu8OKLP836/O4hpRfDX3
-	 N7h8Z9H1y1VhjmO/5QhJQkCXjlD8L1qEB3DW80UfqDiESDx+o6KRDSFRxQ7BCGxsHHckc
-	 A3ak/AQWswnPabsxWIoUzoy447cbhi/mrJTgjomFymnkIRSMpLMNjVi5w59Y3J+31wFOy
-	 OMwb0OLt8oX9k5l+4ckaxUdLp/Tfj6vV9XI8h8szDhhaoKCt57mh078RBR7HMXlXf7g==
+	t=1798619651;
+	b=H1TpcPEUB8n/TXs62db+Ne8lD5icJ71/ibs4Zc1zlkn6yq66PU5zt4UAbN8NDlWpHy/r
+	 InHP5cC+MJv34TsCu3fDZPyKltXewJCXAQH5SXN0wP+jnVCJX2koi6BYYUyEHafiGDeaA
+	 zM7jsdtP2oM+PlTtsek5Onpv+8y2Q3gMq+25D9kChjep51Z46/JXaKMqV+de08dorwbdu
+	 UaAC1SO0jFCxW+WxGBA6BGfaLPWv5V/4UUAUxNSRvsJU6sMX82b+V44nclpX7s7PWniCC
+	 v8vmBM/Z7PiYk9WG50rQHC9LKYBC3t8bEF0j1p/F2LAORbu9FdNwkm7B9W1BcxamvWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619561;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=l6CCuEFU6SY6tj14W48uNjPb547Hh2AnUKiE90BYTC8=;
-	b=0CHTs7DRkm9tU4LjCkeY+L90ry8xrB2NyCliygkFLLG+EeecJsU/C9X+t4i0FkC6E/K/
-	 nyOZmOfgb7lv6rmvwnLDRNgI9TqF5Wrb9LWfxFOkLNBpgNDqWAFtf22j3N+eYrS4TKqsZ
-	 7CM9DBQJUgex/EtVRl5YF0Kphoaad6Rcaq30FmlKEPCoeLP2nWnk/AsjIcgZcX05I6T/Q
-	 JklDvHtshYxGIEzpUPYTjyA8teCmAdH4sVhsLVQXTI+Yff18+lDgQeqxyLMEk7tHsjh11
-	 jV1mh9/jfhEJIPyASj726YAvfCeC7iyTe/nzC95+2UkjF9JbTrw1YiZuRC8ae+3heXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619651;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wJNyqxK+mxQiqMttjPpdc3UvHkPkBdCxCHhCFk2nGQU=;
+	b=W18UcMP4mJi9TMYGX7umq7EvIgVawvmZky9zvW4MI/iGaE/YtgrU02WTU2Bnof1erZ/r
+	 CCq75jjvgxgd+Vtej9EKi+oGsXztJgR+pQnNEm+wcE0IJzzxEcF2ulc5PFNnOX28trL2m
+	 y7Oic2fDUk15iBmg1YrU3IYhAc2g1fTk3fhGp/bU36OHUYj7FjLRO5r7tzljv1s9D1zEL
+	 HJAa9JRLlnNjrs5j6eN3VdboZIzeJiJAG/YtCijl5vLIUluubEQ9iMQG+azhbJ0jOSx+g
+	 L4leiZbjKAYesDy0TTEarpCrVQVcf4n+wO0MEPtdOkUFfzrEqLEt4SfHrZgoTXeaDIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Oi8LMpWW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Wg2nh+xU;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=pATTp4kk;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDDF606A335
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EDDF606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29ADC606A683
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:34:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29ADC606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Oi8LMpWW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Wg2nh+xU
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6amt32543915
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:32:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=l6CCuEFU6SY6tj14W48uNjPb
-	547Hh2AnUKiE90BYTC8=; b=Oi8LMpWWdw1AI/6DLSJRdbLjcxzJvzw8c2nrd6qQ
-	m8mPwlr32S53VRD2cQ/iQavEUHXfVmdgCouX0hESpsSdPhXLRIK/sJG2cm7bB/ck
-	snL9V0MzbifNs09v0Ffiboid/nfTVtekAkuVDGTW+ceOMbrbgKqLxAT40UNVY15M
-	61WibKnj8YsGJIU5xX3ZBAQBa35fCnIls0nz4+ySn+HcPCOnV8//y4I6KJY1dVOf
-	b2Qngv/lYuizH4+3seRCEkN3vzhSQr5KCFJiaYuP/a8AtKeEFDHvI4J90NYodAkA
-	rVlkhLP6ASlSqOT2w/UZeqfoQbe2apvT8gfpDIqnDyJX8A==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jve9xavk1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:32:39 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9264e1e1959so105278866d6.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:32:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798619558; x=1799224358; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=l6CCuEFU6SY6tj14W48uNjPb547Hh2AnUKiE90BYTC8=;
-        b=Wg2nh+xUaXqGgrkMAgRYXMEo6eOESMbCyZxvLoybrvw281xm3qt76TiYRHCNceAInl
-         UuwmsnAUrh/6okllzhKspFKBECl33mHguoqmKUlKvyVQ1+WSgdw75/6KNrVJANwDs6yP
-         G1ZLHmCeqmib4uJUaTkvci53WKhCoxcpwK3FyuBRNXscyYZJxwtwxrq7ANuUH5tdR95W
-         6jVl6AzasI8RreF77wXUoX6cWCuERjp4a7trmWl4EzjRp8/OsfgOgMmE+CuYV8gtFT5k
-         HuqMcPctbFTvHMzh4e94DzkXULCCOCvTMvpUuV9aXXiZYvIazskdwEqllgK4alQSgzj1
-         IBqg==
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=pATTp4kk
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 7A22A40228
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:34:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1798619648;
+	bh=wJNyqxK+mxQiqMttjPpdc3UvHkPkBdCxCHhCFk2nGQU=;
+	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
+	b=pATTp4kkwlWEtMiii7eULJTF7sBkhg+EQ6lJ9nZts6nr0UBPC2+RSrGeOkJl3+84W
+	 y03CjJPeX+eo/OACOuLHPPXYGnGfmzDPpe7sC55N9NtpCbMxJfgrMLtduvo5m2C3ZL
+	 i1w6t2oJ8pMkbn2L6KiM7cvYxvu+k+rBopFexCUnvjhe/zP2RcjJbYPKGmCpVEh8MO
+	 UlyVX3R1PZeG41OYV0b3H8njXza6yIU+h5Jc9r9mSN4y8+QxP6AUBsLvwdHcaZz7ya
+	 dMWRNPCcMLehqV+IhfD5cdlBX2dCl6Syep9TfwWTurzF8ht5jEWgoVYIkiEAGoeiW5
+	 JWiOM1lDIhwYR2fk9iEcqLc5eRllWmJoB1+Rus6tmVZqgeLELYkyps0Bsng4a6bDOF
+	 cP8+UpbR3B5+Vr+LwsucZPieDtMPtACP8oCkKS0yth4YZCO4Z5HvSgYUWMRc++hExt
+	 rSXVkWWPYU1btxfC37l9Fy1Ux8zYN3OXGbXr9mWoU7NEqAHgBHVuuXvoDrssR1LJI7
+	 Y9TA3+WFdzpBAN4jpJkKhHVT1GsN8lJK1Ut4cu26VuP6s1ChDBHI4O4QEnJtVV2c0F
+	 bGx36EiXi3Xk2DRhESEcCbAbwQAznNN6iKcAGExYkEtdnEukN+4iCFtdTCj3W+qa8k
+	 bpH63hucEH/DztP702WVIixw=
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f712bf1655so13086145ad.2
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:34:08 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619558; x=1799224358;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l6CCuEFU6SY6tj14W48uNjPb547Hh2AnUKiE90BYTC8=;
-        b=ea6vGn3U+EQIaBChqw5L8VVwk8Wpv0YwDh7jo1JO+sKb3/hl8wMqnympDQlbA4CgiQ
-         6VO6ve6lJAoNs5zu7/6vk51OsQvaoZc9Tmy+lHjvFHr9u1s6pOQ3z/4F4kb1OQPDbRFM
-         mSDpIP2dvKhRkosmSFWbCgc5d8kJkzuS9T4/FnXQr3E9VNNF/oZheWWK8aaMp+jtbJez
-         aZYia420+KuhsF46iQwGCETdQQ9mf4ZwPOZAkXPa9sFP9zF/wMI0gCYXUlP50Q6UiRm9
-         he6ybWj3UqrNJau++orXFdB29LgK5hyD90UViydcCZESoGdavMTcaIy00XlKjEyXQd/L
-         qq0g==
-X-Forwarded-Encrypted: i=1; AL+hErETbRZ6a26j5Kpxyrq8sRiJnEb/0Xz9ZGSH/AfZJqYv/q9mAX7Dx8VnBEDJh+auXrIiasOdNvE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFy4dIf+XzaJ0VmvYqbva1fAPiCrvz7AbjE7HSwed4Qdi7NKnGm
-	v89/vjaa8WsoiqE11OZJNGx72ZGM4ZYWS+V2a70F6wTTzt3/PUD2d6NSQGxay1bP90ZvUB4lT1c
-	buqSD0iQ4LVpKWDO5vqP685SCmiNvgiXlwxTJCZjbtuZer0163w7dMxgggcY=
-X-Gm-Gg: AZFdTZe1uwWVfrSw4m3HYi1c7JbaChCwaglecSoQBJrAxL7D1ZLcFbu5HSNMYyEMUsH
-	CCpo1N5cgUQlQmj1E1UQbXaMZ29Xtlz7r2e0AKplCX2Bq53dbOxlJcRISO9H8siMG1f8pl0WkgL
-	8OHvgO/R6frRGz34EUyU6vHoQGZbb0BSo/ERNfMaG3teRs7bJ/xW6rqGMEJmVuRD6uJnLfXX9+y
-	CVqTVCeq45Q2LHnyCEjCNUebLJ54ab15PuaQ/6/XNIvmUiVTlpcwEmTSawQNoQzR+PkANKMKOWc
-	/ulSuN4/l/E+Fd9PKK+ktmGNzCv8w7AOKNwdvJZIsKSYuyg/ShdOgc6bXxjEEJeWzT+GNw8vk6x
-	3y4nW0ZFJUkYHFmbQexBlBmsjCXriucaVBSQ5PyWSDfjKy/2OeH+qReLULWgtxwz+OG4tdg==
-X-Received: by 2002:a05:620a:1714:b0:94e:54ca:277d with SMTP id af79cd13be357-9562a6c5babmr4832483585a.16.1798619558354;
-        Wed, 30 Dec 2026 00:32:38 -0800 (PST)
-X-Received: by 2002:a05:620a:1714:b0:94e:54ca:277d with SMTP id af79cd13be357-9562a6c5babmr4832480785a.16.1798619557774;
-        Wed, 30 Dec 2026 00:32:37 -0800 (PST)
-Received: from localhost ([5.30.7.13])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm616605275e9.5.2026.12.30.00.32.36
+        d=1e100.net; s=20260707; t=1798619647; x=1799224447;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wJNyqxK+mxQiqMttjPpdc3UvHkPkBdCxCHhCFk2nGQU=;
+        b=l5n0XHRuy9QOMEXT7E62/G2CTrSuwTivub0chLZSYXdanotdRU6gU2pkNATdpdroB4
+         7VY5vvh5rGVFhF1Mg5tSQFqUZnqlMiKySmaawhrtdXsuyMMZs2IdFZ2vKIwS+U+McXw4
+         iyWFJ7Bt9mFPXD18OFJz2iOX5XpBisy6GWp3p8mOkNRJsOeUpbPD39tgHQiWO/9mcXz7
+         8QJO/caTWcT8AUyalCJap+GmYuZLIbBspkbkar0dG1d9WfD9Ql2loRgin6w8XAFMJH2G
+         uDmseiAkVLnSVL6xSJ/50PwxSwraq2SSjWx86AlXA/U29DwmLMBAxHMxVdzW7+kM+uNw
+         EoMg==
+X-Forwarded-Encrypted: i=1; AL+hErErbm6FR94aKQ2IIdkcmRnX/bb7GLJkSy7fh1YnQrwCfcO7q5WwdG44F2wwhRLc2cTdMmI/Wfk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2RRGqYNPt2GQD3gC2r83nR+RDQAj2TjR+VQpYqK0aV/+JeXnB
+	UL8+VOPqH85h3V/MdukwJCbCQcQEMG3HMr0LBgzwVxbyFmNEJTTSxC4lJ20erXL7DID+JRPuMG+
+	ChxIWKrR5I5OLr1tBcAjIRc5GWQWPPheXqctDuPHh/zjq2NgZ+fcjkxsFxj78Jx+7N/Ttm2QRQw
+	==
+X-Gm-Gg: AZFdTZfX8m3b3NXKY/wF16UWbsp8Tp0XHNi4W9JB0aqCcz8yVMUbArNtGOIpLI9nKEW
+	7Ps7oOMnCB5G/c61dA0JyCeeJIGzd2weTEOJAZoxbSGXF7MDLFfZf044+/V6Yyg94eqGac4ZhaW
+	h2rlfgk2zbifz4tsLTfw0h0PZ3oQz6JhtXdHcy5ViWLbTocD+nBtewkGJBm7LTntBzEu1f/i7YS
+	m5ti2mRzPTZPgdlH81xlGBMVRdEclFZZyp7bqpmjY/7eC28/nwL+D8w8n+01FjQp1QQJs97Hk/8
+	FK7DhdBIbmw5jZqAkRB0WGq5/3vydu2xjyctuW23NIBOeCSCXuZMyN3SAxLUMKwGgRAkvfO/ZOW
+	hLmSqJiu5Cz3jIBnvXqxvSECkKovV4mZnG3o+MagIuZY0w+zZpqEWz+qNmJkKjUOdMGSac6bxbf
+	/sTTvrOgCSwxyfaMuFopRSB53ZYVz+ipzZAjdXpXfCrdcFpeoLB9PRAQw/UiDYI8omJUVdZCwS3
+	yHQrx8mSZitGNt5MeTFJYEcEjcXbYqGxZlbFRIvWrevMGdbtcZqVZ0UcTTJ3aS0AwSEz8SM+tcA
+	9pQwsF3eBZqKB0nn861AymnxLw==
+X-Received: by 2002:a17:903:230f:b0:2f7:2cbc:7532 with SMTP id d9443c01a7336-2f7722e55ebmr309064115ad.2.1798619646529;
+        Wed, 30 Dec 2026 00:34:06 -0800 (PST)
+X-Received: by 2002:a17:903:230f:b0:2f7:2cbc:7532 with SMTP id d9443c01a7336-2f7722e55ebmr309063935ad.2.1798619646108;
+        Wed, 30 Dec 2026 00:34:06 -0800 (PST)
+Received: from localhost.localdomain (2001-b011-2008-0239-9eea-6db7-f2f0-74b1.dynamic-ip6.hinet.net. [2001:b011:2008:239:9eea:6db7:f2f0:74b1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51c09dsm224141905ad.59.2026.12.30.00.34.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:32:36 -0800 (PST)
-Date: Wed, 30 Dec 2026 09:32:34 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: netdev-bot+sinfo@kernel.org,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Peilin He <he.peilin@zte.com.cn>, netdev@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net] net: stmmac: restore xmac RX checksum depth limit
- for DWXLGMAC
-Message-ID: <azTBohUM852MukEL@lore-qca>
-References: <20261223-stmmac-fix-vlan-coe-dwxlgmac-v1-1-f02b13b92346@oss.qualcomm.com>
- <179803234069.3287.10655544732108432756@kernel.org>
- <ayvuBsN6YQJSIVke@lore-desk>
- <20261229175333.67734c21@kernel.org>
+        Wed, 30 Dec 2026 00:34:05 -0800 (PST)
+From: ChunAn Wu <an.wu@canonical.com>
+To: Dima Ruinskiy <dima.ruinskiy@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Cc: Vitaly Lifshits <vitaly.lifshits@intel.com>,
+	Chia-Lin Kao <acelan.kao@canonical.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH iwl-net v2] e1000e: add more Dell Pro systems to disable K1 list
+Date: Wed, 30 Dec 2026 16:33:23 +0800
+Message-Id: <20261230083323.2324323-1-an.wu@canonical.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -129,90 +122,162 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="KO9OkB25FEKMqUNr"
-Content-Disposition: inline
-In-Reply-To: <20261229175333.67734c21@kernel.org>
-X-Proofpoint-GUID: TW_5DzpyldB03AugLQreXLvdkFPZzuHF
-X-Proofpoint-ORIG-GUID: TW_5DzpyldB03AugLQreXLvdkFPZzuHF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAzMSBTYWx0ZWRfX0p1PjeRdBJPE
- OWqd4djfezCr7cFcCbz3Ee35DSOeE2RKwgBuNoSJZ04aD6OtQC/rJriVmH0t6RqYRqAkfgrgZW3
- DTlMZMW+apK9/rO58XHmy7pDA9b9yi3Dj5XCosxYyD6db9ZBEdxf9VWKnulInQOJkqYqlcVohg/
- m2eUOTk4X6a1/KQZfpQ+1Aw42GG4/CSo6RlMvEYZur4d2CyJuFjQWbYSPXtzdulMjMhg4uWNkPb
- XqqSQR3H/Ub1pKWdyoDviRMJcT4XDqL/ATEsAlqduRMm28qd5HCv6cGBkx5AvglPa8ttzpy0z/7
- fVnfIc+m6F4RI1I5wbzkuObIhqyfsYH9ybc+S+TJ0aHAAdfmEJNSI6pkQtTCS+W4CEXTa7R6WqA
- gwFLBDaKO/UjVQ/cwhovqxm7OC+hr1Fao7RpT7U015wq8AYwwHarFF1+hidxliIMnxd6e+Eashb
- 9CZEbKpY/mGrARwjGyQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAzMSBTYWx0ZWRfX2ye0kbilUwmB
- VF8C04pPA245UrMwy/tlAUdPLktc8HLtv+KdM3iHJ/NCxsxgxEyHFUaBphMxs+/36figC5YAKlz
- kkz1YC19n6ufzRz+P8XT+VAh7MsN1RI=
-X-Authority-Analysis: v=2.4 cv=KYxHIgYD c=1 sm=1 tr=0 ts=6b34c1a7 cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=V7fhSTsUpYQqxhHPvmxt+Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
- a=ZSqIyXEH5g7ALDuOx8sA:9 a=CjuIK1q_8ugA:10 a=Iol8fLeiY0a50Mz2J9oA:9
- a=iYH6xdkBrDN1Jqds4HTS:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 adultscore=0 malwarescore=0
- lowpriorityscore=0 clxscore=1015 impostorscore=0 bulkscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300031
+Content-Transfer-Encoding: 8bit
 
---KO9OkB25FEKMqUNr
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Since commit 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout
+and re-enable K1 on Meteor Lake"), the following Dell systems with an
+I219-LM do not enter SLP_S0 during s2idle:
 
-On Dec 29, Jakub Kicinski wrote:
-> On Wed, 23 Dec 2026 16:51:34 +0100 Lorenzo Bianconi wrote:
-> > > This is an automated message. This series looks like a fix, but its
-> > > commit messages seem to be missing some information:
-> > >=20
-> > >  - How the issue was discovered, e.g. hit in production, hit during
-> > >    development, syzbot report, manual code inspection, LLM or static
-> > >    analysis tool scan. =20
-> >=20
-> > The issue has been reported by sashiko in
-> > https://lore.kernel.org/netdev/179772814015.3147.13873630655765076704@k=
-ernel.org/
-> >=20
-> > >=20
-> > >  - Whether the issue was actually triggered, or is only theoretical
-> > >    (e.g. found by LLM and not proven at runtime). If it was triggered
-> > >    please include the symptoms, like the stack trace or kernel messag=
-es. =20
-> >=20
-> > This is a theoretical problem, I have not been able to reproduce it sin=
-ce I do
-> > not have the specific hw.
-> >=20
-> > >=20
-> > >  - What hardware the change was tested on. For driver fixes please
-> > >    mention the device (and if relevant firmware version) used for
-> > >    testing, or say that the change was not tested on real hardware. =
-=20
-> >=20
-> > I tested the patch on a Qualcomm rb3-gen2 board.
->=20
-> Could you PLEASE start adding this information to the commit messages.
+  Dell Pro 5 Tower P5T1270
+  Dell Pro 5 Slim P5S1270
+  Dell Pro 5 Micro P5M1270
+  Dell Pro 7 AIO 27 P727270
+  Dell Pro 5 AIO 24 P524270
+  Dell Pro 5 AIO 27 P527271
+  Dell Pro 5 14 P514270
+  Dell Pro 7 14 2-in-1 P704270
+  Dell Pro Precision 5 14S PW514270
+  Dell Pro 5 16 P516270
+  Dell Pro Precision 5 16S PW516270
+  Dell Pro Precision 5 14 PW514271
+  Dell Pro Precision 5 16 PW516271
 
-ack, sure. I will do next time.
+The CPU cannot reach the deepest platform sleep state and the PMC
+hardware sleep counters do not increase. Disabling K1 on these systems
+restores SLP_S0:
 
-Regards,
-Lorenzo
+  # ethtool --set-priv-flags <iface> disable-k1 on
 
---KO9OkB25FEKMqUNr
-Content-Type: application/pgp-signature; name=signature.asc
+Add the systems to disable_k1_list so that K1 is disabled by default.
 
------BEGIN PGP SIGNATURE-----
+This is a workaround until a proper fix for the underlying problem,
+which appears to be a handshake issue between the driver and CSME on
+I219-LM [1], is available.
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCazTBogAKCRA6cBh0uS2t
-rBQ+AQCmcBjrS6VV3Xz2X+xPanpDfUTRFvKVX2wY1rD1QrgMrAD9HcSQL5SWbbwO
-V6Ee8cETBXv1buhQlsYOrn2Ie8BQ2wc=
-=8yMK
------END PGP SIGNATURE-----
+[1] https://lore.kernel.org/intel-wired-lan/867b03c6-258a-4b0a-a79d-c67f35f60876@intel.com/
 
---KO9OkB25FEKMqUNr--
+Cc: stable@vger.kernel.org
+Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
+Signed-off-by: ChunAn Wu <an.wu@canonical.com>
+---
+
+Notes:
+    Changes in v2:
+    - Add more systems: Dell Pro 5 16 P516270, Dell Pro Precision 5 16S
+      PW516270, Dell Pro Precision 5 14 PW514271 and Dell Pro Precision 5 16
+      PW516271
+    - Rebase onto current net.git
+    - Reword commit message
+    
+    v1: https://lore.kernel.org/lkml/20261230072124.2122449-1-an.wu@canonical.com
+
+ drivers/net/ethernet/intel/e1000e/netdev.c | 91 ++++++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 4a90caf62..212f28043 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -96,6 +96,97 @@ static const struct dmi_system_id disable_k1_list[] = {
+ 			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad T14 Gen 6"),
+ 		},
+ 	},
++	{
++		.ident = "Dell Pro 5 Tower P5T1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 Tower P5T1270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 Slim P5S1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 Slim P5S1270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 Micro P5M1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 Micro P5M1270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 7 AIO 27 P727270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 7 AIO 27 P727270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 AIO 24 P524270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 AIO 24 P524270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 AIO 27 P527271",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 AIO 27 P527271"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 14 P514270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 14 P514270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 7 14 2-in-1 P704270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 7 14 2-in-1 P704270"),
++		},
++	},
++	{
++		.ident = "Dell Pro Precision 5 14S PW514270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 14S PW514270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 16 P516270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 16 P516270"),
++		},
++	},
++	{
++		.ident = "Dell Pro Precision 5 16S PW516270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 16S PW516270"),
++		},
++	},
++	{
++		.ident = "Dell Pro Precision 5 14 PW514271",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 14 PW514271"),
++		},
++	},
++	{
++		.ident = "Dell Pro Precision 5 16 PW516271",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 16 PW516271"),
++		},
++	},
+ 	{}
+ };
+ 
+
+base-commit: a522a9955927556602df5ed2d8be68cd72531f16
+-- 
+2.34.1
+
