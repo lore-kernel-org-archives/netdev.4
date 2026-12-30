@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658396;
-	b=hPSisvIWFrsJ/MfYKy39ROpTRiLqf4cnPLZ69wi4z5UB0yF6svyYx9qm/ZYQTGU2q55k
-	 7Bo9sNMXI86snTMgnEfjm0l9HDwZ81vGSzqhZnjPE7KsBF50r4ZgXZozlxHhc/Oyd8VXq
-	 mWHYWvYehPvDecfJtr0CfAymCkuj1X02bJrI+kGOhGoifBIh3GhSu5p8JYGXxkYep8Mdx
-	 II1/kwfX0U14zDo37tPWaF+0izJ0rQz6eyvHfaCtjYQ9ewoMMJlaX8Gw5X0s484P3SLk0
-	 453rcG5kJ+y3aevhHB8Gp3qt5CMX1+kYaDSqsJEhZWVBvf7EK7O9Qu7dvLBUDB+ZA+Q==
+	t=1798658398;
+	b=16ZTbbcl+Hi+wkTibs7OK3oliBimIKIWjCvVMbCAhyj64wUjo+T/Me0FI7DYQLbpxB/Z
+	 Wm8NY0x3K0atz/R7XxV0AppohgLs6fb9IdmhNNqHLkdEJ1R5ljKQQo8uESrae7uZIrsQD
+	 Xkk6WUHvsMM8KRbYEe0BXufzOoKlTdCdCetdFkXWF+8e+nltyZ95lBQRzExjPy1e3Wafk
+	 noBNDI53FoFQPUBjjF5bqb7jnaFVCwpz9gzv1t9PZbnMBVKMqY34CZM/y0NEvTi+AJl3X
+	 kkL0eqSwzVN3eL0Z0Bc1p48nR9jbzREOiMWDL2SsSVyC6M4KsS/N7YX8otV7ZWYKkjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658396;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yCY9OEbQdpffpLJ12oyWo/agLyobOOYIDBds+pyz8bI=;
-	b=3XaKrz3aBF3r3YA5owfnhjY8IoUBkXaJdw4Z3PtKbbv24gTqUtVHWlAfNg7ULdbjfKZL
-	 Y2S6fhKAsv1/wureGpfNiEbcErEmfk0piHYM56bZyH6BKINw2R5QFgrjmdYK8xSPktkiE
-	 Rhk8n+3LrtgfbD1MQ7lZPhdqJEqPGTbCILVML4Z6QpPcbzxWVKB8UuTj6ocSdP/NOuJBg
-	 VMvn0nYwXeIwOmEh8SvL1GHQlotSMyW9Ipp/jyVjs0GckHvW5v7PpAom196Fucei5fkPH
-	 L3LbiRbKS8Ax3gwNe7dSo+ydKXK3JIBDmP0xqqD5C480C7yfO7R5HZIkZGCbleuZx8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658398;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=/EJ9iZcCv5mnG+T6jZL3e8BROoJf36lf8KkW3eWUpWk=;
+	b=sxLopj1hUMyrzbexkipcS55SLKdqXQo0Wu1ZFDPsQV5XvERVPR3wVD6jO8LwVkq/WUMN
+	 KkeFRe7+rY5gngihQca814xKKD9P0DD2JcxyY9KTJiLt4G8tN4742lJp4xGqZfwnUMBEn
+	 tK+j3SFguFwEVoy9g6Gl9/dqlXNp9EkaPIPCBRS78zjDYQzZHok15eZI9qnHTXZC26M0M
+	 gw9Q5fJZpGSlvzgBhwtwqEfZYbqi0+yytPVqFpJeKL+SBPvR8gV/hcifztmo1X6se7fZW
+	 XCBY6Z6kggROKTfQhQu8SM/a7vzuLSvxQ7Sq9NTD0GLzCZrAWC0GkQpHcUSWkGIEQrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoaiPRMt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B3r6CKY9;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7CDB606A31F;
-	Wed, 30 Dec 2026 19:19:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EEF606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 19:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9EEF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoaiPRMt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D74D1F000DA;
-	Wed, 30 Dec 2026 19:19:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798658395;
-	bh=yCY9OEbQdpffpLJ12oyWo/agLyobOOYIDBds+pyz8bI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=RoaiPRMtob9IHv3lNi7unMEZaNqE3XXt/agYm9C3fsnQFdJ4wrefpO03jstctx11b
-	 kUipal0IvmX9AV105Lzz9Tna8u28s38vusnb0vzW0HltFUSnBYsyNIt0IjfZFriEoS
-	 kUryhdKqm3aNuDuzP73ju5rxKcLPEzhOWNGWzNw78WRvP1sqWNz6fNkieyR/PEj7w6
-	 RMWbML0qP27km8F4qRWEl0Iavv0+q7m3t4UQarAT/XzRl2OL8g3Agl1RcCk0BSm6lk
-	 Y0SHae9PR41J3HgWOKgtk1SnfkERufHHxai6UQ6wumPptInkYKbN+LLEIVZzKKg79K
-	 1b1Jj8XBtYvVQ==
-Date: Wed, 30 Dec 2026 11:19:54 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Xin Long <lucien.xin@gmail.com>
-Cc: Zhenwen Liang <zhenwenliang@google.com>, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, Marcelo Ricardo Leitner
- <marcelo.leitner@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
- Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net] sctp: wake all asoc waiters when the association is
- freed
-Message-ID: <20261230111954.1b6539d4@kernel.org>
-In-Reply-To: <20261223012403.3843534-1-zhenwenliang@google.com>
-References: <20261223012403.3843534-1-zhenwenliang@google.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B3r6CKY9
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95266775625so1470871985a.2
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 11:19:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798658397; x=1799263197; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/EJ9iZcCv5mnG+T6jZL3e8BROoJf36lf8KkW3eWUpWk=;
+        b=B3r6CKY9uqLhPpqkPru8w9VDUgL8AIRzi2sQrbn9/NLlgcyv+2ZXKG+JsLhxCt82NS
+         m1efEG6b0Sx62+HjuZgHs/3eQyf868IlYI87/cBSCbep/1+tnmKEPVVGZIRtg3NmLVYH
+         Iv5IkJ/qd2wj/01oHqv5q8gI4ac//r2Y6eb/+yhAw5aXzWzRYurequBjNwU5l4K1urpD
+         xdF1OYP6vB3QDCAoEqYBV0CY6ADVzKFlWkq93q/HLzitjAydLnvn31PXfcpPRtHyN9mT
+         TlRREkbbBTHcenZIwHPGh7nq3RZEZKEoQOByGmU/qjyiUwCIOLKE8QfxabvdcNwvq8XN
+         vkdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798658397; x=1799263197;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/EJ9iZcCv5mnG+T6jZL3e8BROoJf36lf8KkW3eWUpWk=;
+        b=cd5RYeSr9m5ES0SuLpymQRvN5U+1yzHF8ydcGtbD+BT2IpDqbCzCHr++YwH/eK2MWu
+         iWtd+GYB7OaWwre5umwW+fYapY3SOv+6TOyHZGCfhsOqX0PHD+c01DIwqzLYwTzKGUpx
+         2XF8+4Wi5P5bMRbaE73s6xYWyHVPLLJZR6CF8Q4VmzkTPuY9XYrUtAS1GBcchmVhqxku
+         YNez8q6U+ocB/5XAFn8V6hb9cXPuJyuC1MfqG3hIN86V4K3YzWf/ucvKoj6d32S/beev
+         2Rpn37+nKKjL893jT6PcuDhmOxJUjvG9PaHfZgkZgd8aOiqCRB1sOElwLWHvJrpfEsnS
+         0evg==
+X-Forwarded-Encrypted: i=1; AL+hErG2YBXXuClIE3N1dr+G5+F/piWojWhfI+Gor0jQgzs7c0jpD//14VfGR8jJNcguCjq9uqliR7M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwluNACoN8ZLKEBOXTd1zDP5lqL7QY3gvajtCG49A/L0qLzBeQ
+	BPMznIZkvLsN+6EGFJJRNouKHvQPefvv+9j5yxrL6PCphMu8Y3DeQBSKduJhh98MSYkw7xkR/cN
+	qhyPAnKg8fA==
+X-Received: from qknsn3.prod.google.com ([2002:a05:620a:9483:b0:94c:ac8d:6073])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:8f82:b0:956:30f6:818e
+ with SMTP id af79cd13be357-95630f681f1mr3263880185a.10.1798658396581; Wed, 30
+ Dec 2026 11:19:56 -0800 (PST)
+Date: Wed, 30 Dec 2026 14:19:56 -0500
+In-Reply-To: <20261225103914.2552772-1-shawnq1@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,15 +77,39 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261225103914.2552772-1-shawnq1@163.com>
+Message-ID: <willemb.35e1095506d1@google.com>
+Subject: Re: [PATCH net v4 0/2] net: bound IPv6 checksum extension-header walks
+From: Willem de Bruijn <willemb@google.com>
+To: Shawn Shao <shawnq1@163.com>, netdev@vger.kernel.org
+Cc: chunjie.zhu@citrix.com, xuanqiang.luo@linux.dev, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, xen-devel@lists.xenproject.org, daniel@iogearbox.net, 
+	idosch@nvidia.com, justin.iurman@gmail.com, almasrymina@google.com
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, 23 Dec 2026 01:24:03 +0000 Zhenwen Liang wrote:
-> Senders blocked in sctp_wait_for_sndbuf() sleep exclusively on
-> asoc->wait. When the peer aborts, sctp_cmd_new_state() wakes only one of
-> them, and sctp_association_free() then removes the asoc from ep->asocs,
-> so the write space wakeups from sctp_wfree() no longer reach it. The
-> other senders sleep until a signal arrives.
+Shawn Shao wrote:
+> Bound skb_checksum_setup_ipv6() to IP6_MAX_EXT_HDRS_CNT and cover the
+> boundary with KUnit. Patch 1 keeps the done check in the bottom-of-loop
+> guard, so a packet with no extension headers does not increment the count.
+> Patch 2 removes the CONFIG_IPV6 guards and checks that a long nonlinear skb
+> is rejected without being fully linearized.
+> 
+> The long test uses a 65,534-byte Ethernet frame: 14 bytes of Ethernet header,
+> 40 bytes of IPv6 header, 8,184 eight-byte extension headers, and an 8-byte UDP
+> header. The checksum helper sees the network-layer skb after Ethernet
+> processing.
+> 
+> Tested: UML net_core KUnit passed all 33 tests, including the exact-limit,
+> one-over-limit, and long-nonlinear cases.
+> 
 
-Hi Xin Long, is this one on your todo list?
+The patches somehow were not in the same mail thread as this cover letter.
+
+No worries, but for next time.
+
+I applied the fix on its own.
+
+The selftest I think needs a respin. Will respond to that directly with
+some points.
