@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648257;
-	b=273Gzi1OeuHGzUbz8bbPjhaiIrRaoD2hhYqlIELo7NrYVf/+Yg3ubjI68vkP6BoUcdOh
-	 pRFSS5x7t9Q1rnz1kuYhyDEvd3vtkagbOPTW5N0yKYvJbugkL2eAVYDpl7Wj2nS91Z/mk
-	 bsjuf4+ZbfnOwMsGs1IeXWHB8Ucxw2Aeg2JAhrcZbFf3ZRF98BFjQHWZa1IZ4I8jXMRbp
-	 MvyvXFuSSlru8NmtnSPYLwze6P8xQkRU/lo3FFnTYS9kbgmcAETVLI7JuXwXbQ5Cd0Xam
-	 lmPdRcbitJX791B9Gd2s10xkY+mmw76op6gtN7yjpvASGrAMqSwW16uhv12mdEPCwqg==
+	t=1798648544;
+	b=VVfqrTs39nm0+nK4mJSZMq/bSOLh+mj4KvG49lfvNPE8lUKbxZuWM2h1S8nWRQsGU9gS
+	 lpduieK7wi3nvTbgHi7+BCdTTGZMp4JFTAUdy51nY8o2namaxoEjriHoIJXHLp2lgST9D
+	 eI/E27SiVPK6eqQuVojzjf0ge/I8MSiBl6Ig2+3rVoeI0+AQz1g0q7vyZH0HSN7For1Bd
+	 Y0E+1frSPJJk+bp93U+8ZcWhcCMqSQfEss7GTpNVNWbn33OY2cPVE4Nq+pcz3E+9+63jn
+	 6Nge/rkXqHKTZ8wQv2i6LjNdXEmt9/1Iu65YcZ74xsf3Cb4wPh2bWoK/KjJyIdTDrDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648257;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648544;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8OMBQPgKoY0uOiK80/ADuc4b55ud6W4YAGjyZgdso9Q=;
-	b=3axdKkzcayMxuqct/fDh3KfGP1wJxT2ad51aTclZcWgj9xXoJKuxR12KPewCpqOv4dBg
-	 EpDUctj8DI6GZuPw0eYPaw6jbJIHi2VTkAdTsxBtEpMoGhQQRrXAdmf6SPJwPLRlmc3lb
-	 pR/Ce7MsbOdHpxVs/a7+W3/YCtkhfHxQQc2lYEn2gdGpzNr5LWZRQndVpLdKRV1Y0grYG
-	 GF5aJKZVKxo19EMDcI842UbtJz9G2LUQqjO2w3o393TzJDPc7P8z57BPOvUKYV4o4WVvs
-	 C+vvMYikWDK9pzKVmuhLV7BR10cmCZZ5XAS6jvwt351r+ZePxVSpFDq44sw1qolss3A==
+	bh=P5uCmYnS15f7/luLcbm2bWfEgjQNawOqhanjpl7WqQk=;
+	b=bKfqO6J4lQgQttQ9UFd5Tx6YrGq42llbx+KwTPq63vhTaQXJed/y6uQZ22tYRlrNfX4d
+	 JgwwsElhQ1PvVUc9tYsyY8Bl9jfix+Hbwm2UZRxhYudMQmIuNp4XmhPf38+E0KdfQ+JOh
+	 88oa7xrMv0M7JRwFoqC5SubZ5MN+C0nwGRdskJWczhi7nHGzyZFfbGqTZVGCaVfY3MifK
+	 6kgvQhAL44grQAFNMwkEyDif7GMebKti64zCkxoHlMtcrbs2/6KPDGulNeaqK2G/ZSxVS
+	 bi4eSxQ6S7O4OqhwB+3fg3MYfoL4UsVkae5BFknjGAIH4brJMX1wcJwZD7V4TYfiMig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chxSnhG9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfXd0yA5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1821D606A31F;
-	Wed, 30 Dec 2026 16:30:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BAF606A6A7
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 16:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chxSnhG9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CE961F000D9;
-	Wed, 30 Dec 2026 16:30:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfXd0yA5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AAB41F000DC;
+	Wed, 30 Dec 2026 16:35:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798648256;
-	bh=8OMBQPgKoY0uOiK80/ADuc4b55ud6W4YAGjyZgdso9Q=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=chxSnhG9FM9ACsd8tJYwsAf+Miwx+wRzeMlKB4YrTFqSBDdbv+jvD2XB2hNRGCsET
-	 d49tRE+VcO3nuyflK17Pu9ew5+i6I885bZNXo487hrK9NTZ9hYZSrrDixknNwj+3hL
-	 3kucf3H3P8WuzVVnR3oUsplhEZpeM9nFtCQMFf7N/FPMgO095mW0359jrHrcwlkFRj
-	 63ZyWa8QWoL+vyS90keSyK2BwJumhpNpm5o2ZbzTLmsGGulQoYvl71erpwpxi3U7kq
-	 NK3ZafKi8VBJyTF/j+EhmjpFF8nRZHPayWTpW0l8Ht6YbTAJSar2E3H3Tzj08Nw/qv
-	 /cl/cptmgClFg==
-Date: Wed, 30 Dec 2026 08:30:55 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Liu Weibin <liuwb@xiaopeng.com>
-Cc: Michael Chan <michael.chan@broadcom.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] net: b44: validate the RX frame length before using it
-Message-ID: <20261230083055.3e319049@kernel.org>
-In-Reply-To: <20261222084015.895975-1-liuwb@xiaopeng.com>
-References: <20261222084015.895975-1-liuwb@xiaopeng.com>
+	s=k20260515; t=1798648544;
+	bh=P5uCmYnS15f7/luLcbm2bWfEgjQNawOqhanjpl7WqQk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AfXd0yA5llO2gK+qLvl+uK8mO40LaP3JKGtqo9YRr/PjIcSp2lk9N73q1fjqoWEO/
+	 YljcNHOc/4e4DlmCHvkK+iIw3gvgqQQ5SboixNwWu3WJAEbzjLE/+eg38ncZijXFyk
+	 fU4levDnZPP5FEyk2rmN9pnPqEV/M8wwDoS4PERMYdMgJbCyAhVOhmhxAkyqAdSPa5
+	 UY6+4aTh4qf3zj5L5tbRaVS6sm7WDPHxE9SH2ObNdGLPrA+xmbiRzRosDULQj79z8g
+	 orfZt+u42lk9Vo4B0icdVMKIPCVJTD9khPYkFzaL8+DRQm0we7A17689xLuYhPMhgA
+	 YuMflcN82q9Zg==
+From: Sasha Levin <sashal@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Shahed Shaikh <shshaikh@marvell.com>,
+	Manish Chopra <manishc@marvell.com>,
+	GR-Linux-NIC-Dev@marvell.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v2 0/2] qlcnic: fix RTNL use when IP addresses are restored
+Date: Wed, 30 Dec 2026 11:35:42 -0500
+Message-ID: <20261230163542.2951267-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230075820.7633ac62@kernel.org>
+References: <20261224125259.3896312-1-sashal@kernel.org> <20261230075820.7633ac62@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,27 +65,17 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 16:40:15 +0800 Liu Weibin wrote:
-> b44_rx() checks the upper bound of the RX frame length but not the lower
-> bound. Lengths 1-3 pass the len == 0 retry loop, then len -= 4 wraps the
-> u16 to 0xfffd-0xffff. skb_put() is then asked to append ~64 KiB to an
-> skb sized for RX_PKT_BUF_SZ bytes, triggering skb_over_panic() in NAPI
-> context.
-> 
-> The retry loop also tests a re-read length only against zero, so a
-> device reporting zero and then an oversized length bypasses the upper
-> bound check.
-> 
-> Reject zero or oversized re-read lengths, and lengths without room for
-> the FCS.
-> 
-> No hardware testing was possible; verified with a userspace replica of
-> the affected code path in QEMU.
+On Wed, Dec 30, 2026 at 07:58:20AM -0800, Jakub Kicinski wrote:
+>I think we should be deleting it instead of fixing?
 
-We can assume SoC devices behave correctly, besides this is pretty old
-HW. Please don't send such patches.
+Works for me. Only the 82xx slot reset deadlocks, but I can't test the
+83xx recovery either, so I'd drop both.
+
+Do you want a patch to mark it BROKEN, or are we just deleting it?
+
 -- 
-pw-bot: reject
+Thanks,
+Sasha
