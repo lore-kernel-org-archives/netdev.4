@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798671605;
-	b=okb6Lb3mmYr2euQkXvxjb2JrB2fPzoaeo09gpmKIOCtKFpSN+5+xhmoCpWIpLAvzfRlw
-	 R3g2kB0vFqMAAP/fdb/wet4RUhoLOiPdZ7hPY1K1On0Xxr6crkhL2JNdJ1HlIdK5R5bk9
-	 yKtoJgiOnCICAc5dPwsE7s4rgYruwwfhpAUjv/csyhDp/CTpghrfLWgbHUOO1KFnXVuFT
-	 44Hl4GJdME6nfZwWKdFIxq7b2oJP1Qj29NIQqkCAwGRO2tnc+vlgEShXsG+MgSYXSbLlS
-	 7tmd4NkkuiG3iTAWpLSJcDgR2QZF43eL+k0n58QchoKOP7/KYoixWVW2+RQPZTXAvEw==
+	t=1798671607;
+	b=hOY29UkhibkTU33ay1a4SpI/aOHXY88Gr+EMtxbRitvLx/xWWKI2lEliw1d9flDTEB8t
+	 ymYDMooNw+1Ie4Y6bM26F1/Vz2Y3xvQX8g1ueEKINg9x7l1nKwV0QWEl0uNLPn/lPx9UQ
+	 DHN3XU50nsdAtjhAwORlttNu3Jz0Huud3NFKTexG+6+hcaRVpTaZpUfgKDZOI+L4tG+WW
+	 h4x2QRE0RgGvbKZBnQp/jRRmLRYWZGy8AvKA5iWDdbSVKQk57HXL79neczZ4aMDiEEYNd
+	 RIzpGYxdzb/0Sbdpdx6GOdB2p0JSqge5RjNqdf5vEzRVen0fRgLjMjFS545LRdVtmYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798671605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798671607;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=GEijxrl5MRLe2eMwcEQEzXcjSvuSRiifThLxwNwaHhI=;
-	b=U0qy823jOA3s8m1oudb/SE0j0GqgmIT0ZMkATtfVcEVxoy1mmoRSl754dg4Pw49DsjSk
-	 tN78F0XBWEraxzuKdp231+A1z94LXE9ho0Ln4GKNn3ash3sPJ9m2x2ufO5oA3rZlyKuVd
-	 4zye/peDVfwAOheP3u5Mdxms5CYh5spipMjHwTJ0bZOPkRHuQ0bXrogadjJz/wwPxdyLN
-	 6J8uOl/C6SgjcOtwqxfwcu59ish1G3D85QRiBfiLcoFckpQvkPHx7TcdLT1z6+xhmzsDc
-	 +b/3eHM3ext5u2qYaVfLcOdeUb1vrmaa1EsLxCYNv2uyermn7ouQy0vKnFw27lr1nZA==
+	bh=NmEFm+Gza1zrRp/NbkZqRgGqAKdX5lEp44cSAiOc7i4=;
+	b=uOKkUGvcpDg1NddnYNgtmrvN4Hi2SyPTfKSDNAn+i8T/dCIhQwuoSURDLsF9OBIp3uxn
+	 GPuvubowiOmhYrX0K7ZRIZdpS9UXNJCbJJFPvTsGT7WK1MKMBuHgxy6cNPywQbawLQc+b
+	 RwJk1d/xwDbTQ0AQZaO9Ol7gjipQ0y9HM311gRlvI7Uwx56FXVYgyyeUJiGm2Xlvd8vAV
+	 vwmQHVliASPVyaje8wibHBfKqReLEo02jQT1c0WF7bH6WQBQSHySzfsQ/gNCJYHHMKkrU
+	 KaDEiZ5iqOO2opMkyVeXldusbS09tzjsw7CGNrLFmQbQsc4izUHDv38rAu2eRwtleSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuibSIh4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR2BB0OO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BAC606A684;
-	Wed, 30 Dec 2026 23:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D26C606A68C;
+	Wed, 30 Dec 2026 23:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuibSIh4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80B501F000DB;
-	Wed, 30 Dec 2026 23:00:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR2BB0OO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 073391F000DC;
+	Wed, 30 Dec 2026 23:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798671605;
-	bh=GEijxrl5MRLe2eMwcEQEzXcjSvuSRiifThLxwNwaHhI=;
+	s=k20260515; t=1798671607;
+	bh=NmEFm+Gza1zrRp/NbkZqRgGqAKdX5lEp44cSAiOc7i4=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=EuibSIh4Mrn8+c+i2k8zrRc+ISd1YDuC8x85P1Jkk9ZPixNsfth3Lnmy9mdS9163q
-	 RNG/hmZXdVVK+cNx274R4rrHTRBeLr4WHZPhpqQ5ss/lfUiYy8xthSNfljGJGcdJ37
-	 L6/vc/f6gotZ2GrcMtNMOTmEg3DJzZ5K/54QTxUZWkHTp9LVWSi27eKNwP2jwPnu06
-	 ds+bYkf4dm5knrThqxwF0k8cLqFVtc3Otqsz2YKBXouCUF42wRqIF0dmdLdTTq8qZP
-	 ygtvGjlrSPujSGZrBZg0pkkqEO4UUVxrbioJE7KI7+l/QdtV7SYZqm8Vb7thXYqmpD
-	 zjQP1Pj3MACZw==
+	b=UR2BB0OO55Mt7hI2g5H6QGI9bGP7LnhWGcR8D4uW7KbGHQhV04rSXIUxBU7W4lL99
+	 w09W76+hC6x0Oa/t3n+ChRJ28MtPHjZUD7OBDKVPBeuRLQqEngbFVOTHPqsxloNowQ
+	 DedZqYKPvEYdydKPL542VsBgQcDf3GMC1BrRA75ZiOUyDaXUvq+eAKsmAQBNggUkof
+	 KnXjlqGpMAmuBdD7ZLqhbvy9oWyfR4fTM9PHcUCmccGYIb7XkGw2JvkzyGXEbInPo2
+	 AXSMgYKOBn/fDbuIqScfvC2uN/DebQoBneFJpxfPwjAzUi71pg6lT7AU+iKwL0nsEK
+	 x5GfuziRZyDXA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79BEB380820F;
-	Wed, 30 Dec 2026 23:00:05 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D29380820F;
+	Wed, 30 Dec 2026 23:00:06 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] atm: copy device type name in __alloc_atm_dev()
+Subject: Re: [PATCH net] soreuseport: avoid reallocating skb->head in
+ run_bpf_filter()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179867160429.3726138.4312578306873235393.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 23:00:04 +0000
-References: <179836415049.27068.6011191152364476713@gmail.com>
-In-Reply-To: <179836415049.27068.6011191152364476713@gmail.com>
-To: =?utf-8?b?5LiB5rOw5qOLIDx5aW5zaGliYWkxMTRAZ21haWwuY29tPg==?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: 3chas3@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- syzbot+3e1326ade397154a22f2@syzkaller.appspotmail.com
+ <179867160553.3726138.10931057697597994253.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 23:00:05 +0000
+References: <20261227085546.4102441-2-bestswngs@gmail.com>
+In-Reply-To: <20261227085546.4102441-2-bestswngs@gmail.com>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
+ willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, co+da31f7d6e2a04cbb@bugs.sh,
+ xmei5@asu.edu, stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Sun, 27 Dec 2026 17:35:50 +0800 you wrote:
-> __alloc_atm_dev() stores the caller-provided type pointer directly into
-> dev->type without copying it. However, usbatm_atm_init() passes
-> instance->driver_name, which is embedded inside the heap-allocated
-> struct usbatm_data.
-> 
-> When instance->driver->atm_start() fails, usbatm_atm_init() calls
-> atm_dev_deregister() and returns an error. If a concurrent
-> atm_dev_ioctl() caller already obtained a reference via
-> atm_dev_lookup(), atm_dev_deregister() drops only the registration
-> reference and returns while struct atm_dev is still alive.
-> usbatm_usb_probe() then frees instance, leaving dev->type dangling.
-> A subsequent ATM_GETTYPE ioctl reads the freed buffer in strlen(),
-> triggering a KASAN slab-use-after-free.
+On Sun, 27 Dec 2026 00:55:47 -0800 you wrote:
+> run_bpf_filter() only clones skb when skb_shared(skb) is true before
+> calling pskb_pull(skb, hdr_len). On an unshared, uncloned skb,
+> pskb_pull() can still call pskb_expand_head() and free skb->head when
+> hdr_len > skb_headlen(skb) with insufficient tailroom (or via
+> skb_might_realloc()), invalidating header pointers held across
+> reuseport_select_sock(). For example, ipt_do_table() caches ip_hdr(skb)
+> across matches; if xt_socket hits a SO_REUSEPORT cBPF listener on a
+> non-linear skb and rejects a wildcard match, the next rule reads the
+> freed skb->head:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] atm: copy device type name in __alloc_atm_dev()
-    https://git.kernel.org/netdev/net/c/73b746b4fce5
+  - [net] soreuseport: avoid reallocating skb->head in run_bpf_filter()
+    https://git.kernel.org/netdev/net/c/ed8cdad81d73
 
 You are awesome, thank you!
 -- 
