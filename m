@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653007;
-	b=jfd9Ds916wwhjwEF7UoZc0xfDtjl8JeisMuJ6N5EzniFa3ryYmJJQ7bXWYXL3Qw1AQXC
-	 Xo0uIl0xYxeyLg9Pg/eXEelRFjYtgg7E1kvm/d9+R5n5txoUgo+Em1NRwOOzCuyAGWk8q
-	 SuxZbTLIJ+Yw8prQnwmwMId/tCIYkhUzX2eVjauKoD+FtZ6Ue0WVTUSrBXOhRNh0rY5bu
-	 8ilx29rDU2R2lOJQ2k8f1JcDM2VhEA5q46mukuLCmyFyJ6GfUfVNYKIKDtAu3ldCSa8T5
-	 lDw36fd4+WN/Sp3AfGpzq6+4FuiBBNViGfM7oauHt39wOzmB3lM2pFxUbzO1KrEWzOg==
+	t=1798653010;
+	b=v1ns1+z2ONkXtpWzB8XwSczrZ4/yDueLhMjtxS+qRJd3zQnb36YIZiCScd68ceUYTJZ4
+	 cy45jo+Rsid4IPxjBP7Au4xSw5Wdu0QxTsBKF6YR6rGc9BUrXLKWFHdAgXXgvX75svgPH
+	 dQz6ikGPgiGcZZpVeJDJRGiGVYW8HjvUM1j4xBywm/ZQUxspSLcRp+JqstU584/TdvNEv
+	 qv//7ehzlVqL27IMg8Hg11GAUbZzTSBcTpCMYo4MAaJihA7tGNJ4gALyybGsTWJvlhShP
+	 kAarvTQPWrc9ZhctfOa0uzB5I/dI7Qr8tOc1UyXvG+sjKQYAyfXHi6/oodjMsy4BNOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653010;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=bnx+bWak/CMZhFooozqbswXxuwUSc6AK2zQODxjOA68=;
-	b=01Q9Y6zp1hGpnHtuXm0ATCvGIrya5QMXpekasrk1Q6C7GZdLb3n0BBsUeAau0wBOwoG6
-	 OQrBYYZcxLxJf0oHGkMqqTPvtSAP9zqewqrEDaXripIRBcZ3b1gwe386XvTJDII20WjgV
-	 tOvBySFWNY5fkg1GvqaKG6kSj+SoLhWz/DSBytsFJZSj3ENaJytWsGwmaNfpyTzmiMYVA
-	 Jr/dWXFthXpVfb3/deFuRvcOVq8R7nrR5a8OSKi5AirsO7tKYypx59G706DqKFfaTB0dA
-	 NAZkL0V6F6BBwk89CEi+G7ztY9vJTxsqrX0c6f/1mv1IjjHRvNBdcZ7ZjB+2uUruZZA==
+	bh=l4YHXHSTMfsXv4xBWeygh16fPKyxw5NahMKepdSvnPQ=;
+	b=SY8KddqOf8qYUqClq7jX6HSS2LOzhnwjj0P9+LdV9a1fK6e15yHjAY3fvmHDHLWWfoHI
+	 Bz+eN6xV5CJPZbR6o2G5ZedebqgSpuidTLZkx6HVGwFeA7GK0TgvyiVc0fT0p60LG/Cew
+	 IMjSwRqsbn1SPS+WXxk4XcooNvMjYvrJVv+TJ4kvtiYVAM823bx4nV/7fSjRVE3SgpzqF
+	 g9H5bQqJHFFePvCcMYmgTwVXDXhyVDCZQGYjCs6ijM0jky2goWcBfhbKkssuRAkMYLfXJ
+	 8WSIvQ6Kz9mXOSNPvGm/Gb07l1LK2DO+N5JMrahkbwk8LTT8OJ2t0ws4X7FizJjQ3yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="edg4/PAE";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl6x5QWq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A73A1606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 17:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE1B606A31F;
+	Wed, 30 Dec 2026 17:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=edg4/PAE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 438421F000C2;
-	Wed, 30 Dec 2026 17:50:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl6x5QWq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 436B41F000C2;
+	Wed, 30 Dec 2026 17:50:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798653007;
-	bh=bnx+bWak/CMZhFooozqbswXxuwUSc6AK2zQODxjOA68=;
+	s=k20260515; t=1798653010;
+	bh=l4YHXHSTMfsXv4xBWeygh16fPKyxw5NahMKepdSvnPQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=edg4/PAEy6NK+T9WBV+Ljd5GP/WPI2N1YAcxuB91M3hUeVmDCqlpwBDw1FdDJ0QLY
-	 vT26vruUwWu6Wh/CT38rlh8/Or1VocM9jyi0+9JLcrXo10CngdTl4UWQbty1oG96WM
-	 n7pJMAAtbBNP5OExodkFQX6EnZrjtwY1bY+jNL9HQ0OiZ/6Ze69fyh+qEt48L36bHd
-	 beRLE9iRaM3jnwGKQA/O8nM2jW9FWe5ixtwZeL8+NcRvPFncAyQzzLa77trlRguOQ0
-	 e9UBjcTVQvwAYVollQhNyMNkASjWdaKjm/q2PMVngij8Xspy0nu6P76K+Y03rIl67I
-	 95jUkc2m19IqA==
+	b=nl6x5QWqfL9ivBR1IGK55PIju/CLBfb8VO0BcIWGPpiClUwWvUwoZvUQjVeylzcz6
+	 dvUd702FK4ubGXjhmawf/wosptQLmTtkYjdnH9W894kYJBtUUkcXEvz0H2IfEMcaDe
+	 sJ6zH92O6XVh3P9QCd6gV1QWw+puer7QiMIpwYjAytf198IT0GkDIcqBO63Ew5e8vM
+	 zdqF5YcPz5rOI9PbF9XbjqXoWiAQacq5HEl/w5yc9ZoQK2731di6HzNkJUjbN3gDV3
+	 Uehivn9WVBdwF9TuXBFkcMtAsJTJmgy4yLYbdF8Xj2Xg0Gx3t5MpSr7xFsZInFgF+g
+	 +zZkCjh35Jm4Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CC85380820F;
-	Wed, 30 Dec 2026 17:50:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3DCB9380820F;
+	Wed, 30 Dec 2026 17:50:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,36 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCHSET 0/2] Fix missing iov rewind on error
+Subject: Re: [PATCH net] selftests: net: udpgro_bench: use IPv6 arguments for
+ TCP
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179865300603.3607860.4691208401819394838.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 17:50:06 +0000
-References: <20261222213917.288217-1-axboe@kernel.dk>
-In-Reply-To: <20261222213917.288217-1-axboe@kernel.dk>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, kuniyu@google.com
+ <179865300878.3607860.366354912766318380.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 17:50:08 +0000
+References: <20261225093925.1144-1-goodmandqp@gmail.com>
+In-Reply-To: <20261225093925.1144-1-goodmandqp@gmail.com>
+To: Qipeng Ding <goodmandqp@gmail.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, shuah@kernel.org
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Tue, 22 Dec 2026 14:38:14 -0700 you wrote:
-> Hi,
+On Fri, 25 Dec 2026 17:39:24 +0800 you wrote:
+> udpgro_bench.sh runs TCP, UDP GSO and UDP GSO with GRO benchmarks for
+> each address family. The IPv6 block passes ipv4_args to run_tcp(),
+> repeating the IPv4 TCP run and omitting the IPv6 TCP baseline.
 > 
-> Ran into an issue on the io_uring side, which stems from netlink and
-> AF_UNIX not rewiding the iter on failure. That's inconsistent with the
-> norm, and also unexpected for callers.
+> Pass ipv6_args to run_tcp() in the IPv6 block.
 > 
-> These 2 patches fix that up for both of them.
+> Run the original and fixed zero-argument scripts with a stubbed
+> namespace driver recording the arguments. Only the fourth of the six
+> calls changes, from the IPv4 to the IPv6 TCP command. The other five
+> calls are unchanged. This checks dispatch, not benchmark performance;
+> the actual network benchmark was not run.
+> 
+> [...]
 
 Here is the summary with links:
-  - [1/2] af_unix: rewind msg_iter when a datagram send fails
-    https://git.kernel.org/netdev/net/c/07567eb64505
-  - [2/2] netlink: rewind msg_iter when a send fails
-    https://git.kernel.org/netdev/net/c/054042d3b845
+  - [net] selftests: net: udpgro_bench: use IPv6 arguments for TCP
+    https://git.kernel.org/netdev/net/c/52972f427f42
 
 You are awesome, thank you!
 -- 
