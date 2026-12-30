@@ -1,102 +1,159 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619372;
-	b=xMo4oOH4/AEbgpsxWn4WTZ0fP5ZAcCM4l35H1HYr1oB15PeHh0vmDqDvaGrXzgZCOYH5
-	 +H9H1UtH5dR3EIWeTDhbUDotHMWTgxHc2olVc5pQ/SGMJjKSVJYoWqxbN9qJi+JuR8SsY
-	 HpPelT8oGZ7ySFc3/iWmPQIUOBRj2UogjFA5TRbwxNLTGaWvXwLAJyUwbDaoUstiyPSNg
-	 7dtFAb9fcng5LK/mqMT6UQKRIUNyRJ2JG2X9oRaH4bLXNk8LPgyuNWmWAkvxRsUmyzMv9
-	 YQ5AZ+0a7YjFYUnNkXCCcHrVTDNNRWOR9EH3jhXJa6rZeXZjA2nCC/FgkG6wUa5thUA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619372;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
-	b=P0qFho+rG404yZYvbBKoVFEhMr774zyNOpc8p+LdN/yqylPSVqyoIbBr6i0lobHtU6Tw
-	 YwMjHvP4/MoLirQWiuOvg/9K5orliuqq1q6bz3ug9D/s0VGjZkOeHddsOZ12Wf7QCpR4X
-	 tTjMcq3bZe8FSrUnDahLlnIPFlbU0cf3bnt9sOQmIqTyhRN/NOB4/RLVqdfzXBng8Rn5N
-	 YxLdqEQYGTldonNUq/JRkBCDEEAT9TMFYntUoVY000hQOCcB/Kfzbpd1OUr7k8MJVj0MS
-	 n+LAoW9qPRSkF/MzIndgsgJFZAjs3DKnO/y2L+XqMkAEk7xq8kQb1FU7yuK1xV0+PAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y/Lq/vkf";
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.63
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798619411;
+	b=iA5lBbJ915833hc9qswaAvJv2A9yNgTIgMUAFq1DyG6ycjFByqyS2gTspTjoSiHFCMbl
+	 T7UnzuKoIX2ocow+VRSOsFvKqGaheroRhx7tb547KqAkMvvI6m1RO43NCMXDbC26oe8Po
+	 bpLx2Gag4B1uFxk/4kDe7xKl7wO6e7F7xa66JouDgqBHeqMCGdAP9H/vnvm4gQoRNtj4p
+	 anNBX7dgS1lQqTQKG1xnsdZlpJlmM8pcMKRFqww4oh+XHTULNZw9l48h31GVOLfuLSHUw
+	 GazQ6oA9mRHGnTyLUwJ8rj2cUsPuQ2kiiFjoqfzoR0QLcade7B9i9XUa+X7diOQfO9Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619411;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-sharedmailbox-routingagent-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lbaS4b4vWMNAGBIDwswoL89m2j77QGJfNXIeApLSnBk=;
+	b=Tyvq9qJcCQuw6X512EMvysk4vT8e4xOTWMg3POsiwbzoNCbqLOoUGi4fp3M5/CcGZeAf
+	 BfPng3CVRDiCFOusos0DSxtlJVVZvmdCTtXAbU3m9uCL6LUwB/1k8zm8r84hGO70zlUMm
+	 QWmM7pBXKX+x5UoksU/vQL+YBInO7p61pRpC9qPqOY5JLHYBy4P7P2IZVxRqpmiCZFBeS
+	 OgVFegvDipttz4iOb2zjoOnMGT+iTFzO7piYHFV+FN/3USiHHzR4+0bDqJhXOHpZD7ue1
+	 +pF3tKKqslF3Q4dIv6/Ui6XMC8ZwV/jkiVG5Z4BGLk3mpZVvo2+s34cseDCxct+9SGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZtTyXBTm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.63
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013063.outbound.protection.outlook.com [40.107.162.63])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EB4606A683
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67EB4606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A22606A682;
+	Wed, 30 Dec 2026 08:30:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A22606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y/Lq/vkf
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce4b60621f4so306447a12.2
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:29:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798619372; x=1799224172; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
-        b=y/Lq/vkf2uuB2/4QPuNkfPsu73bFyvTJgxiXm4Ed0mhWwe7ZXj84rw5auFBZjClu38
-         6NbPC5EQVjb2H8Vf3XYQI4tjXrGlIHTmaPBRw2vUPF0euJi0lhQcez4D2K1/pbKgICoX
-         7L9B2J55vM0hWC5rl0E5TxdD19kZXbqE/3Rb2n9nXR8tGeP1Ht2L5HWN3d3cuxJCpG0M
-         SlPU5VL8pYvi3tA0GuDyPSUI6JaJTLCBefX1WXzIHmTBI37F46ObC3E6BhVpIKyZb6pY
-         h56wUy9DqZyG3cVJEoxMfoitxsZji9lGY/kKw2Og6XIugM8Bt5p3CBI2PsedihakzaxC
-         pEJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619372; x=1799224172;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
-        b=hCXDYLlE8cAsuy91I7M2Xs7j/3iCeGfsJ+43zYoH0r8YlG2KsDcCfnDe5DeZ5L/UBm
-         OFIu1mwj3rK32eI5K4x4XKIY26kYDhhQsPzs3aObg+bsMNU5gbjvAZyvyL/ut6Bhu5/W
-         Jj2s/tS5OqWaVQedLQFfWNHRMkERsh2Ox8i/lDS1/e3t7alvwtPx8H1xCR+I7caGlfRx
-         FP72FzyUPRX7JVgTyKCLwH1RFIQGvofQKpVw4IwnZIlucYREYY4YDXKei1khtJGG/KaN
-         XdOBo0jDD9hI8QGJ5oayI2RdGaIfEXYjiQsQlkJn15uWJHjLGPzdP6TcTe231XQjFMm2
-         A8aQ==
-X-Forwarded-Encrypted: i=1; AL+hErEk8GtSDIzLop/XQ/FGRP34d2Yc03VAE5LjSQqYCq3XK/0Z6dQfJkBDcGvmSKFrg05XGj8TB4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEihL3tRwEHe0qxE6laF/HcG04iowDRtZ0Jr83WHqCmo3Et3uE
-	X48/6m2cxj9LoPzSDjVPdOWfNz+i02G280I6MAhaKIojRzNINOxMiwuf
-X-Gm-Gg: AZFdTZdrEmixZLoBCdZ4bC7OdZNTFy1AsGSDq9AdeczMV0s5jeExpRb5KAiB6E2bNst
-	EX1/+fn4TNVMpDHD7xILwmdtD2iemM1QP3hV4QKVqJBObvoB2SbASV2VK9JQSqdkmcxWlSZzVdS
-	buqhj0kViwmdjQBz8caB+CGDCt14NDujPEcgmiadLQNEzowvubC/iHycSEq8FlJtoNwdgwSzDFv
-	4qgGgF6uCWSu6N/nrRXPFyykhQEqScLKJNWeVPOySEPOoDvoE8P9W9AE/GjgV2rs5HNZpKzyZqH
-	AdgAIb5CSx4L5M47gaBNesMlCb5LpESb5vGKcCA5EOCi61yyDV3qmnfjj6bY75D+t+0SxbHFZCL
-	AWcckEZi6bFocjVA3KcfKhPC5mKjbINoPp99L63IGy+030foZKFL4XcwNK+WsKMegzkK1V7exMt
-	MNVVue6+iRw/TwCfYjH10RRszKFH/uwWhuG7qxUnoZVgb5rYTLjHyJs1532YUhIKhv8jsm14b5w
-	J682NmSZiqf44+WWQTL0MaZG6yf74S1NvtsY9MeStn6dmAhYL4w5oYhTA8Z0YvAouZz19tmkvt+
-	+OaSlIYoTzJdrGTXbsHKEFF4oqBHwOe6FupJuZxNg8yqUVhHNXJOPl8LruldFl6ihFoj+hQfF/5
-	fOjbZcfpk
-X-Received: by 2002:a17:90a:d2d0:b0:3bc:74d:bab5 with SMTP id 98e67ed59e1d1-3bc074dbc70mr13989137a91.60.1798619371480;
-        Wed, 30 Dec 2026 00:29:31 -0800 (PST)
-Received: from localhost.localdomain ([182.69.132.232])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm42059416a91.13.2026.12.30.00.29.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 00:29:31 -0800 (PST)
-From: Arnav Garg <gargarnav2007@gmail.com>
-To: sgarzare@osdev.it,
-	bobbyeshleman@meta.com
-Cc: mhal@rbox.co,
-	decui@microsoft.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	stable@vger.kernel.org,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-hyperv@vger.kernel.org
-Subject: [PATCH net] vsock: drop the transport of a failed connect() in listen()
-Date: Wed, 30 Dec 2026 13:59:15 +0530
-Message-ID: <20261230082915.47911-1-gargarnav2007@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZtTyXBTm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TvdDsF5ZwYuKHqKvug1nkmdqFyb/gbJfq07jkyLBOfNVvCxIEbRaRWpdtcLXToDwV6KvCYBF4KYKKqaS4vFldoBU3YMPmFy+SDTI0UDdw0PJd2mhx5wUCsswbDWfpkirKSBh/TynJcVhDbrz8bFnLnt6ZQxLJiALbRJu1ehmlGuuenewPH+tdn1GGmnHH0ZSWDsfKko7LTy9EZqwm2LhiM74dHhGzKApsFkSObHh2ujlPyBYCT2J0HaN95c/+Wg9N3VVlLySYKFZjgNSRbHZorBpqPqFJfG+8FmrK2sLH9wgMArcLAL8edQuX6irYctp4KPcURBmiRolhMXGcQXxTA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lbaS4b4vWMNAGBIDwswoL89m2j77QGJfNXIeApLSnBk=;
+ b=j1ylCIgOjxZb8pezIqHmAvJCxuhBANUqcc5PDzP+0rhxUzh7x6TQBLpnkkMkkljQ4QlX9xJtLpGXcMHqoTco0b8uuBRmlEzFXWcZ9m1kLZwFNllH5FWgwTD6IkKhiLzs2bl1l96CC72Fqp3RvWGpMDbNhWCzidSqbRgm5ptCB3pqB12OW/bpPosUzPnOMJ/70oP9W5x9R0H9H40f4T4biHFgfF3meVAvQAm2OgOf9wa9KExxROj5lFFKsAoHkKODtSvEypd6dF6nlYJ9sZB/cmQ1E5BhtRxqQQx3WdZ9m0w7Cit43ITS36OqO55dun4c9NHBDHu6KlnXLi8uX1pc+g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lbaS4b4vWMNAGBIDwswoL89m2j77QGJfNXIeApLSnBk=;
+ b=ZtTyXBTmvXiCgIZ6/wNWGxSgSnI2k1AjCj4ExAZ4oM2rlCkueJa1FiR5biHGjmsXSFwKKuLmHYisGZnlBtVQ7HwlhKcASD9xiuIY8o9dmF1EUnwkK19577+kNEejymTwjytde7Xjqwurqg4/PEr8KtGhZfg42IUXz8UHdV+44/aNgOnhP0BxjdrPYe8GvbxoIqTjxO1neMpfTyK5hpH03BDVt603jSvKAJ6439dbgne8V6Hkx9RBtxmsfAOB0ZoFa+UlRpWwDjwbcP4B3ooEWre87khrvRobohPX2O8x/IWeaqMd/ezpF9tqI+Z0nWxGYpfdWqCZUZ2d+PEBgEmp6g==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by MIYPR04MB12573.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
+ 2026 08:30:05 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%5]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 08:30:05 +0000
+From: "Wei Fang (OSS)" <wei.fang@oss.nxp.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "bpf@vger.kernel.org"
+	<bpf@vger.kernel.org>, "Frank.Li@kernel.org" <Frank.Li@kernel.org>, Vladimir
+ Oltean <vladimir.oltean@nxp.com>, Networking <netdev@vger.kernel.org>
+Subject: RE: [PATCH net 06/11] net: enetc: ensure enetc_xdp_xmit() calls
+ enetc_update_tx_ring_tail()
+Thread-Topic: [PATCH net 06/11] net: enetc: ensure enetc_xdp_xmit() calls
+ enetc_update_tx_ring_tail()
+Thread-Index: AQHdlze1USGH7wwYRUaanRUNu2kmcLd0034AgABuApA=
+Date: Wed, 30 Dec 2026 08:30:05 +0000
+Message-ID:
+ <AS4PR04MB9338C596F70D98DC601834FF8820A@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261229020022.2017011-1-wei.fang@oss.nxp.com>
+ <20261229020022.2017011-7-wei.fang@oss.nxp.com>
+ <sashiko-outbox-292239@kernel.org>
+In-Reply-To: <sashiko-outbox-292239@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|MIYPR04MB12573:EE_
+x-ms-publictraffictype: Email
+client-request-id: d7b60035-4cdc-4025-add2-61133f77a934
+request-id: 90e5ecf5-d7a1-4038-a717-08df664f1b6c
+x-ms-office365-filtering-correlation-id: 90e5ecf5-d7a1-4038-a717-08df664f1b6c
+x-ms-exchange-sharedmailbox-routingagent-processed: True
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|261223233116899003|18002099003|22082099003|38070700021|10067099003|261022075727099003|261022105027099003|261009223027099003|261026121527099003|261026140227099003|261028144727099003|56012099006|4143699003|11063799006;
+x-microsoft-antispam-message-info:
+ Kfv3D9RFtW/j8zWVDozNkEcsB81sXhw0WqOBsskkhsU7ymwzn1FF9XzODT/1+Eb34gg23ru9jnYwbAEyqxvtiTi2had+YH6/pggmkJcx1E7xDxuO5C9+cbR3/h6JOFNI2NHmb/yfMuCKca20MPHvO3/GC8s3t7JCy+T8kRmqQaq9yZSEJUBOzFs7dLn+s1yqiA5RCxVAlZuiUIPoBp2iu9hR8Hr8fYIGPpZgJWgXAV7h/evULJTkgcSL4XLdflVcFdBYRRbzCq7OHHGRPNQZHp9nuLRLvL3LNbxLPVawDIY8kUdsPHIVgkHXmsIyIgJkzoudWu+72AzwkPRGPzao3L6LDqJHdWgmZ7H94q8XE3q05NdteY9wEbuZrqkB2TFtSm7R8CV6xubApPFvXJVg8FBDINi7N/AX8VQ88KsepiK1XiSltOKWQRuqfgnOxtI7DhwV6q6gv0+AdI/mMngdsVHrkn4m/yTQOjX+bylXXHvkSXOtgoE5Q7luo7WB6ltPhHkyiueORW5MfRAyjLoUSArbqAS0uO73/6ghoCZgcoDz5KtEhWDUfqgV123qD+n+2Bn/g4ZP5wbUYIJrkV1YtqOFr+9vk8OvyxK+xJ9oiFlnAZWTqG54jG74naOsYQg8UBxsp1xN3EVl19+Zmyr9/g507upNdjBV65Z025cSQ18vul/r2Rfjci7xlTsxoHFeKvSkOo9C00ueCdLc1d4DIeLAJWhu7FfvQdMNGvonQs0=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(261223233116899003)(18002099003)(22082099003)(38070700021)(10067099003)(261022075727099003)(261022105027099003)(261009223027099003)(261026121527099003)(261026140227099003)(261028144727099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?aEtLUUVLRDJSNk12THNZeG9zaUJYVEhZUkhDdUZYd2JuV1FPb0Jna0gySTZo?=
+ =?utf-8?B?MHhoNDlRTHNMQjJPMjh0MEd0eEZDZlJOejJqVzE0alpMd1puRWQzZ2F3Vm9F?=
+ =?utf-8?B?MXZlWmoxTlVpNlpRUVhNVGM2R2hjU2RGTWdUaTJULy9rcDlrMnhVS2tYeU81?=
+ =?utf-8?B?UHBpZnNtdWl5bHgwL3FHMG5ZSEpRd01rZ1JneXVZWTNiLy9lL2V6dGVENFM5?=
+ =?utf-8?B?MDVBcjNhUEhjdUlsTm5WekpoamRkMnc4T05QSFZaa2E2ZEhtT3pKK080TFg3?=
+ =?utf-8?B?cURlUDNhY2pNd0tTM2p3UHN5MWlUQkU1SHN3N3Q2MVhRNDZIWHBvemo4WGdv?=
+ =?utf-8?B?empYQ3dvcm5JbGxybVpVVURIbHpmSGRPak9Ud241aFZXT1BrVTNVQXltWTNF?=
+ =?utf-8?B?bFE1SnhyRm5BV0VzaUg1SGN4OElOeTZFb0t1OW9TYzYyMm9ibUxYMzY1eGNt?=
+ =?utf-8?B?V3FPYmtiV3BlYjUvMXJ0K05UNlg3emVla1dVTmcyaDVOWWpoMFh0eHowdG5V?=
+ =?utf-8?B?bEtNM1ZMcTRxWC92MXV4d0VYMEFER1FqdENzVE9iSmlUS0pieEdseGFHdkx1?=
+ =?utf-8?B?ZVpyNElmNGtxaVlJc2ZBdnkzaTRkUUxlMVg2bEVVd2plOUdxSFBNZmg5ajhx?=
+ =?utf-8?B?Y3ZPUU5hc05nN1BoRlN0ZU5uNXpXT3ZOYytsa1J4RVpWcDlPcGxDcGM1WUt5?=
+ =?utf-8?B?RW5aRXRFRnp0UVFVWnY3NGRlWjBSZFJLc1ZQRGlySEIzWDdRc2l4VnBzK2cy?=
+ =?utf-8?B?ODcwdkNtckM0ZTZHNmRwSDgxVWpRZW5zT0JYaXY2VHVGY3hNZ1kxbnNuaHhK?=
+ =?utf-8?B?WS9DbkpSd3puZDhLd3VHSmo3UmU0TGtaS0NYZFQwQnVRQ2JNYWk3b3BVWDF4?=
+ =?utf-8?B?Zi9Ud3Evc09Bc0ZQMWJyMWczS0t3ZjZUQ2ZZd2hYTHlSdEF0K05CUTFHV2pW?=
+ =?utf-8?B?U1VyU2xaakMwS3FUWjV3NERndStCRzh5Ykd4VWQ3YldlbmoyNjNiQXQ2K0xp?=
+ =?utf-8?B?S0NDemFNSkFmMk8rRWVFbVRZU0xLVEptKzZRNEZKTUVDVkxCSGdKMFltajhQ?=
+ =?utf-8?B?STZ5eDNOcG9lMitGRWN5ckhaYXVRNWN0cGU0YWdOUTEyWTh1TUF1eUFydVFJ?=
+ =?utf-8?B?MXF3YmROVno3TG1kNmFwWFIyVEQzcXJJM1FVMGQzYk50VlZQREFKV1VlVmVE?=
+ =?utf-8?B?OE9wNGNidEhRd0FpMkxjWXRxQ1hpZkorRGF5Y0VMYVl3T21hcFFKMHQvUVZT?=
+ =?utf-8?B?T2cyWk1oaHhSbSt2VW1zaDhtUnp0bDVLcTgyUno2TGpKeWNOMjV4Y0FxeW9L?=
+ =?utf-8?B?K2NZQ2VoRFNDZVJNdGdXY2ZoMTR5Z2ZBKzUwZW92M3NKU2xsZ0F0KzJQT2JX?=
+ =?utf-8?B?SUVNK1hNN2NmNFRtQnNMeGI4bUJFcHZ3bDd6OXZlNUpFdG41L2NMcnRDYlRD?=
+ =?utf-8?B?dTExM3c5a21Tb3ZVRitDNktwbkpuaEZEUUVzVlFQTXRsZWRXb2VtQXNlaXQ1?=
+ =?utf-8?B?eHVRaEpKcWV6R2VtaWtnd3ZxNzJCT1pHRmcrZ2pSaWdnQ2dRMkpMaUdXVCtV?=
+ =?utf-8?B?bWRNOVdCN2YvWnJCWW5CcTdyQitFcFlZTEhDbyt1VEliVzdUQjZqeFI2YTdj?=
+ =?utf-8?B?UnNWUGZTQmREN2VoRnZzeWtjKzAxNnhNZ1ZxbUxLaFJRQzNPczVUQXRETEk1?=
+ =?utf-8?B?Q0VCT1hTdUZ0ZXdYVlR5MkNPcmRSWG9HTjVRVHVYcmJVaDVjUG4wRUxZSnBW?=
+ =?utf-8?B?Wlk3czJnN09HVmJaZVAwZUJKNE4yQlA3T3laSFJac1hJOFJzUGxBQ3BrQjRN?=
+ =?utf-8?B?cVJlVkdCM3pmSmJnU1dZdHBscVVEMHpmRmJtamRuRjQ2M0FiZzdsRzY0WlBL?=
+ =?utf-8?B?bmJoZ05KcWxieHdua1RicHNGejQvWlpSK0dzMjRHakVodjcrTHJUN0g1d3Yw?=
+ =?utf-8?B?MUxhejJtdWtsU0tsNk5TRzREZG9KY0UwMmlaZnlTMmlxbmZHZnErTS9nVlJP?=
+ =?utf-8?B?eElkdE5jR1kzV21BU3dpY0lSR3FYTUZ6SGppZFpNekJGa1JGT0FnSUVMNzlv?=
+ =?utf-8?B?ODlOYWpjRjlVU3gvWllOUmt2KzNJQ3EzYmlTenVycHZXQnNNNTA3VGd0akVF?=
+ =?utf-8?B?N3Q1L20yQWN6VnF0QTlzbk9LbFJJMFVRWHVVaU9NSXdwOEdxK3AyTDFpODRG?=
+ =?utf-8?B?QnRJaGs1N2NEbmxVUXkwYUEvVFk5VG8rUDQzeXl2Z1V1N2F5dkVkOHRBZm1E?=
+ =?utf-8?B?NWQvOUYrVEhoZE43UVlGVGU1T3VmbG1FVHB5RjIxTWU1SDVGQVRaY0J5RDdR?=
+ =?utf-8?Q?M08klmfiTcw6CdggBp?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,126 +163,38 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 90e5ecf5-d7a1-4038-a717-08df664f1b6c
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 08:30:05.8374
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: q/zFO5hFWYfjSjYang0BvUtTfP6Ytuz+JjnZAkHA9i3NhkhCv0g3BysaF1B5YTnUNNPkhZl5s7DIDWusNtEg0g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MIYPR04MB12573
 
-If connect() fails, the socket goes back to SS_UNCONNECTED but hangs on to
-its transport. listen() is fine with that, so you can end up with a
-listener that has vsk->transport and vsk->trans set.
-
-The virtio receive path doesn't expect that. It skips the transport check
-for TCP_LISTEN, and virtio_transport_space_update() uses vsk->trans as a
-struct virtio_vsock_sock as long as it isn't NULL. If the failed connect()
-went over virtio too, no harm done. But on a Hyper-V guest vsk->trans is a
-struct hvsock, so a loopback connection to the listener takes tx_lock on
-top of hvsock::vm_srv_id. That starts with the local port, so the lock
-looks taken and the CPU gets stuck. Any local user can hang the guest.
-
-Drop the old transport in listen(), same as connect() already does when it
-switches to a different one. listen() after a failed connect() still works.
-
-Fixes: c0cfa2d8a788 ("vsock: add multi-transports support")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Arnav Garg <gargarnav2007@gmail.com>
----
-I hit this on a plain Ubuntu 24.04 VM on Azure (7.0.0-1027-azure). One CPU
-gets stuck in __pv_queued_spin_lock_slowpath(), under
-virtio_transport_recv_pkt(), and about 30 seconds later the VM is off the
-network. hv_sock and vsock_loopback weren't loaded beforehand, opening an
-AF_VSOCK socket as a normal user pulled both in.
-
-I haven't run the fix on Hyper-V yet, only on mainline, with a small fake
-G2H transport that copies struct hvsock and hv_sock's init/connect. The
-crash is gone there, vsock_test over loopback gives the same results as
-before, and KASAN and lockdep are quiet. VMCI looks like it has the same
-problem, but that's just from reading the code.
-
-Michal's "vsock: enforce no-transport invariant for TCP_LISTEN sockets"
-from September would have closed this too. This one is smaller, and doesn't
-break listen() after a failed connect().
-
-I used Claude for a lot of this (finding it, the patch, testing). I have a
-reproducer and will send it to the maintainers off-list.
-
- net/vmw_vsock/af_vsock.c | 51 +++++++++++++++++++++++++---------------
- 1 file changed, 32 insertions(+), 19 deletions(-)
-
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 4d37980..6455707 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -575,6 +575,27 @@ static void vsock_deassign_transport(struct vsock_sock *vsk)
- 	vsk->transport = NULL;
- }
- 
-+/* Drop the transport left by an earlier connect() so the socket can be reused.
-+ * The binding is kept. Must be called with the sock lock held.
-+ */
-+static void vsock_drop_transport(struct vsock_sock *vsk)
-+{
-+	struct sock *sk = sk_vsock(vsk);
-+
-+	if (!vsk->transport)
-+		return;
-+
-+	vsk->transport->release(vsk);
-+	vsock_deassign_transport(vsk);
-+
-+	/* transport's release() and destruct() can touch some socket state,
-+	 * let's reset these fields to have a clean state.
-+	 */
-+	sock_reset_flag(sk, SOCK_DONE);
-+	sk->sk_state = TCP_CLOSE;
-+	WRITE_ONCE(vsk->peer_shutdown, 0);
-+}
-+
- /* Assign a transport to a socket and call the .init transport callback.
-  *
-  * Note: for connection oriented socket this must be called when vsk->remote_addr
-@@ -663,25 +684,11 @@ int vsock_assign_transport(struct vsock_sock *vsk, struct vsock_sock *psk)
- 	 */
- 	mutex_unlock(&vsock_register_mutex);
- 
--	if (vsk->transport) {
--		/* transport->release() must be called with sock lock acquired.
--		 * This path can only be taken during vsock_connect(), where we
--		 * have already held the sock lock. In the other cases, this
--		 * function is called on a new socket which is not assigned to
--		 * any transport.
--		 */
--		vsk->transport->release(vsk);
--		vsock_deassign_transport(vsk);
--
--		/* transport's release() and destruct() can touch some socket
--		 * state, since we are reassigning the socket to a new transport
--		 * during vsock_connect(), let's reset these fields to have a
--		 * clean state.
--		 */
--		sock_reset_flag(sk, SOCK_DONE);
--		sk->sk_state = TCP_CLOSE;
--		WRITE_ONCE(vsk->peer_shutdown, 0);
--	}
-+	/* This path can only be taken during vsock_connect(), where we have
-+	 * already held the sock lock. In the other cases, this function is
-+	 * called on a new socket which is not assigned to any transport.
-+	 */
-+	vsock_drop_transport(vsk);
- 
- 	if (sk->sk_type == SOCK_SEQPACKET) {
- 		if (!new_transport->seqpacket_allow ||
-@@ -1994,6 +2001,12 @@ static int vsock_listen(struct socket *sock, int backlog)
- 		goto out;
- 	}
- 
-+	/* A failed connect() leaves its transport assigned. Listeners must not
-+	 * have one: packets for them can arrive from any transport, which would
-+	 * then misinterpret vsk->trans.
-+	 */
-+	vsock_drop_transport(vsk);
-+
- 	sk->sk_max_ack_backlog = backlog;
- 	sk->sk_state = TCP_LISTEN;
- 
--- 
-2.50.1 (Apple Git-155)
-
+PiA+IEBAIC0xOTEwLDIyICsxOTEwLDIwIEBAIGludCBlbmV0Y194ZHBfeG1pdChzdHJ1Y3QgbmV0
+X2RldmljZSAqbmRldiwNCj4gaW50IG51bV9mcmFtZXMsDQo+ID4gIAkJCQkJCSAgICAmeGRwX3Jl
+ZGlyZWN0X2FycltpXSk7DQo+ID4gIAkJCWJyZWFrOw0KPiA+ICAJCX0NCj4gPiAtDQo+ID4gLQkJ
+eGRwX3R4X2ZybV9jbnQrKzsNCj4gPiAgCX0NCj4gPg0KPiA+IC0JaWYgKHVubGlrZWx5KChmbGFn
+cyAmIFhEUF9YTUlUX0ZMVVNIKSB8fCBrICE9IHhkcF90eF9mcm1fY250KSkNCj4gPiArCWlmICh1
+bmxpa2VseSgoZmxhZ3MgJiBYRFBfWE1JVF9GTFVTSCkgfHwgKGsgJiYgayA8IG51bV9mcmFtZXMp
+KSkNCj4gPiAgCQllbmV0Y191cGRhdGVfdHhfcmluZ190YWlsKHR4X3JpbmcpOw0KPiANCj4gW1Nl
+dmVyaXR5OiBNZWRpdW1dDQo+IFNob3VsZCB0aGUgayAmJiBndWFyZCBiZSBkcm9wcGVkIHNvIGVu
+ZXRjX3VwZGF0ZV90eF9yaW5nX3RhaWwoKSBzdGlsbA0KPiBydW5zIHdoZW4gdGhlIGxvb3AgYnJl
+YWtzIGF0IGsgPT0gMD8NCj4gDQo+IER1cmluZyBYRFBfUkVESVJFQ1QgdmlhIGRldm1hcCwgYnFf
+ZW5xdWV1ZSgpIGNhbGxzIGJxX3htaXRfYWxsKCkgd2l0aA0KPiBmbGFncyA9PSAwIGVhY2ggdGlt
+ZSBhIGJ1bGsgZmlsbHMgdXAuIElmIGFuIGVhcmxpZXIgYmF0Y2ggZmlsbHMgdHhfcmluZw0KPiB3
+aXRob3V0IGZsdXNoaW5nLCB0aGUgbmV4dCBub24tZmx1c2ggYmF0Y2ggZmFpbHMgZW5ldGNfeGRw
+X3R4KCkgb24gZnJhbWUNCj4gMCBhbmQgYnJlYWtzIHdpdGggayA9PSAwLg0KPiANCj4gV2l0aCBr
+ID09IDAsIChrICYmIGsgPCBudW1fZnJhbWVzKSBza2lwcyB0aGUgZG9vcmJlbGwsIHNvIGhhcmR3
+YXJlIGNhbm5vdA0KPiBkcmFpbiB0aGUgZWFybGllciBiYXRjaCBhbmQgc3Vic2VxdWVudCBub24t
+Zmx1c2ggYmF0Y2hlcyBrZWVwIGRyb3BwaW5nDQo+IGZyYW1lcy4gRm9yIGNhbGxlcnMgbGlrZSBi
+b25kX3hkcF94bWl0KCkgdGhhdCBwYXNzIG51bV9mcmFtZXMgPT0gMSB3aXRoDQo+IGZsYWdzID09
+IDAsIChrICYmIGsgPCBudW1fZnJhbWVzKSBjYW4gbmV2ZXIgYmUgdHJ1ZSBhdCBhbGwuDQo+IA0K
+PiBVc2luZyAoZmxhZ3MgJiBYRFBfWE1JVF9GTFVTSCkgfHwgayA8IG51bV9mcmFtZXMgd291bGQg
+Zmx1c2ggcHJldmlvdXNseQ0KPiBxdWV1ZWQgZGVzY3JpcHRvcnMgb24gYW55IGVhcmx5IGJyZWFr
+IHdoaWxlIHByZXNlcnZpbmcgYmF0Y2hpbmcgd2hlbiBhbGwNCj4gZnJhbWVzIGFyZSBxdWV1ZWQu
+DQo+IA0KDQpNYWtlIHNlbnNlLCB3aWxsIHJlbW92ZSB0aGUgImsgJiYiIGd1YXJkLg0KDQo=
