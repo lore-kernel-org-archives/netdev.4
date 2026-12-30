@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798631713;
-	b=IKsKb9nSR4apIvKE/SOKfDJFSvuAQqWy6D8Kb7FRMbaraBwK0jw6MCdYkQlRSrftqPBo
-	 pautqZgleQKgvObmnwOtdrE76/9rP9/2bUCXLqCGAMK6P2aI/KwaaxSp441rMBn8DG0Xx
-	 qkZX8/Glh9y+6buqi94ITfmL1s3ROK/1oMJ06k4WtKXphLFxnGetGoTwJIgeFWZwSyRUG
-	 EAT1uwEfvRhKdAVScDFaYIcA49IlUfdmzjmnK8RCor4SN7M8IeCScrEGvgoMLeYNYjmgx
-	 4OwpcJUL08cunyKQbBtAHAUYC72l8pM+FQX2/Sz0ITtZ0xKw8RqbkUUXe7RthKmQGVw==
+	t=1798631752;
+	b=0f0ZYblW0pwl2HdNOcoWB7vwaRMNa0SWAF5lX0vK4zrTlZJqkJhIOFaD8HoLbYepeKAY
+	 s4OZEecVsk8q5oU3e8USt3bdk2ihiTKzF8BROGM/OnED/Tk3Czgd2abJsMhHpLFcE7aPc
+	 VoFBSMxlN8UU62Q1N4trn4/Wj7m58++Krv3eIj+VWraD0xFnGKIc5cK5t1CUQTdDrqBRd
+	 v5LVD9zAyjFVBj5M91jUvGlVP3+HZJTV+6GhLRyMlkaVuxdTIpLZdWJv0BVHuj/bVWmNm
+	 EwhdX1ytfzSKcP4a8x7I+M8GCEgYnYVBN/ZlIyGSRk8nCbyl/XGxevIt1cUwSJexWYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631713;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=JhW5KrO18UNrENDOgi+0xP4bhQaX5ntIfKwlIuU6uUY=;
-	b=aaU3dyz2d8LeyPhwm2B3UUz8nOHnHlfshrzg8kFRmXFbsB8/8VkRUoawgcXONq7WMyTH
-	 llEQ0xUmNlsHvuj4N/9oS4tWbZt1IWlyiQgwFJjSjhHOoNoc62gLXNOMZlAXT7P0D9/Vh
-	 ukECDrWrD5DObguP6jDS9tf3hjHNoN11VCVenaiBKe9u4aX3jl83R+wKu3qbT1wXc8I35
-	 K8KHCl0+VdH0QnBAae+36wKBdYVDT21c/0k9NFluwcEREjpIS4gYlRenHR/bqrcyiLkbs
-	 LBlJBmGgNps0bWMDRry0zkvWldRlYVU/r2lpDK56AG3aKHCmQ51eLuV06A9DnDo6POQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631752;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=6SGkfnwnMvPnVTsYnUZroPGJ/xFYsXBjCYicFlXxJUw=;
+	b=V4kYfm45fGGE7L6jh7S5F6GGM22syHDi6M5o02BouB+m4kIxOxK5B72tBz0bOeBopnpu
+	 Y8GAJNxd2QhbJUWu7QbaXCoXV4LO/CECH/9jDewPPKjowQdpDyHRdyEQ7rDTvlgrxrjfM
+	 rduc1t58QYbJ/CsxAvIGClufOpooWYsoN2mm/SxnTLllKpedGbyJC+hklzsoRnvWQp/Pu
+	 litA3BZSKSRptFJnpPPpVGZlZkub2G5N1yCXZXwdkRLXdP0RdPZCb4XOLhZyG2UfKVvgy
+	 oIc5quysETdJpZIPqjT9mKAs+Yg5/UcbbuA9aA+2ICzyfxzXF9MQtACOPQUPWkg5g4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZicmR/CE";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OUuMI3sv;
+	arc=none smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B044E606A31F;
-	Wed, 30 Dec 2026 11:55:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B15A5606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 11:55:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B15A5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZicmR/CE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EAE31F000D9;
-	Wed, 30 Dec 2026 11:55:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798631713;
-	bh=JhW5KrO18UNrENDOgi+0xP4bhQaX5ntIfKwlIuU6uUY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZicmR/CEf3I05T7dpSuH7+wP06BPGYS6AuckMMqQ+0GDHIhYdEN4Ym43nFKM31e48
-	 zp+Z16l306cXwEovZu8HV0rl3M9Ds/DMGAhdbC+yIYivhI0MXQmFzq0L0mPPFAvP4p
-	 b1k9ahJgu3nQf5QsPbMA1jtZMCXUe0UGstzyGOX05m/NKFTOsu8DXQQvIxlyrGIyyD
-	 O5zDEX8Hb8E9L3kZo2LXXKlr0pov3rd2oQIb9Nz9hV6ufQiKrcBIuzWSp+qi4EyEl8
-	 WkKMj18qQ3uJy9cgzWmMJGdS19sbIMpQWjrmLjFne43BjHxVQUKZwe9B4DKVBk844D
-	 5FMyAb2lPJEnw==
-Subject: Re: [PATCH net] net: bridge: drop packets without an Ethernet header
-From: netdev-bot+sashiko@kernel.org
-To: sbfmt06@gmail.com
-Cc: razor@blackwall.org, idosch@nvidia.com, jhs@mojatatu.com, jiri@resnulli.us,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shmulik.ladkani@gmail.com,
- bridge@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org,
- stable@vger.kernel.org
-Date: Wed, 30 Dec 2026 11:55:11 +0000
-Message-ID: <179863171188.2435140.12543165480348820645@kernel.org>
-In-Reply-To: <20261228115219.875-1-sbfmt06@gmail.com>
-References: <20261228115219.875-1-sbfmt06@gmail.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OUuMI3sv
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3c31b235ab3so57930081fa.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:55:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798631750; x=1799236550; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6SGkfnwnMvPnVTsYnUZroPGJ/xFYsXBjCYicFlXxJUw=;
+        b=OUuMI3svejfyB+Ad4pr1Sg/B0a+D0f9qmJcOm7LzrxxKmy42nGouPO+wMWm84E0DD7
+         13EuWzORlwMrenCJwPUWBrRbdy5iDBL3pjfXlocf3DlJThyoy/Ev0K7gbMz3oIAtyMME
+         QbsjnxnEHavwR1OIO0qc3m71YaDKwCZWuWmBIvKll5IM+oOwfdkFuIrk9eDZ+y0GRqmO
+         gV4bAxZdLmsnUayXkqcO/pGsszhiGRmtihx97eaS5cT0hU61gup4FIqEJCYjZ6BqsiKa
+         5MtRQquo12UB8fv2M6UMw+zkdDOeBWtW0bM27D8kkoD/6bEb0uiG6hNcH795W2LaeqL6
+         1EXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798631750; x=1799236550;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6SGkfnwnMvPnVTsYnUZroPGJ/xFYsXBjCYicFlXxJUw=;
+        b=TsKzgXUb5VaX9toOO9OEnLPFQM9srpN6Q36xYmTcCMvas/u35tYrD+bMgV74vuA2Zn
+         6DwA4ZFGz44Lt1cFe3mP2xNsUN5b2aBSEqBFE9jDR6f5Z/zz6VCoC+j++ih3dpnZBe+H
+         LsYEiGcCQ9FYNbijgR7jyo5Nm/ZgnnpBG42utcQjNyaTnutwP+pz96LiIBBhr1+RfEfj
+         nPsbyhb2HpqU2ahsEoSz93nwl5vWAnHgSer6B1dyyb/1RdM7CZ60YarWAT2Jotre/axV
+         PVySetdQ8ePOtTPwROjFPl4j2HYh853tzQ2iUa9HCj+uEOeJdOyJe13nuXu/Y40smVQi
+         xWqg==
+X-Forwarded-Encrypted: i=1; AL+hErHhICbQ+1Ae47x3ufTzmMNmKRnGL+bnoXW4H4EcvTZsUdo1QFtuqCS82PNunff9hdbWjd2iSU0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMS6Snd+kfjWbDDSGP3NC7qAEnOmK4h3JwmFitDPHpIQ5dXvyP
+	idZi4hks62B689rqTpUELPx0hRV+diVcOiDrqIzATKNXmFR+GbuVOu1a
+X-Gm-Gg: AZFdTZc8fLf9AYw4fImvWMJJlUXM7ZTUS5h0uq5R/qqCU0iVXyBCNgUXGrnYXSyTASM
+	Miaepg9A9AT1sZ/Ij+hhE+BMAFIguA7PhmL/62AOSCQ4YTvkudNXpVXZeSDGvGHAqhPnhxdjd4J
+	SRHpESjmlnbKFcuwqEfMlGxX+gmEUP8jd/YwCU90R197ZYKas0zgzE9qJXQliWhwawXhW8LEV9s
+	fOtIn+pPIhyRJuPP0epdb7Q3JPXEGYR2Upu/GGH82pFIejpOjJ6sp88goGObrROj/V38eQiBFFU
+	APN3NLvpbOfWWEUfdilctRtPQ3lpS/O57NVJkgoAvxK4BdpfSf00fu7ksChi6WWD6w/qrEPRz5g
+	+YzVRXkYu02N8VpJxlHhqPd+/ZhZ4/A6PpgK2Co8KIAnujXhrEMyhbK6TnjRVwMwwKc8r1OZ2U2
+	vZxx0N+0cwRShL/Zd/gLubLZA5OrDPtk7Pzw2kMISFwrhtrVpxG0vZUWx5/PThDrppmuWNBTu8i
+	7r3fsm1dVkmvEhM5m/ELUdkCIHiHmM0AHyaji8de3fhBufnuhhoZtTbIACouLEuqoWDEfd153rf
+	NN1Lam664/j7O2OnI8nU5J787J6xnApBHsJGQASAnMhBa3gAlPd14ATJY2JIhxQzgm379aDEh2o
+	RkrsYCeRMNclFfeA+xuPjWG+vUgtzrObyWr7ZRS3TNUYBn7osnX+dxC1eX+s=
+X-Received: by 2002:a05:6512:1583:b0:5c5:53ff:d809 with SMTP id 2adb3069b0e04-5c59ec3830amr4819006e87.28.1798631749562;
+        Wed, 30 Dec 2026 03:55:49 -0800 (PST)
+Received: from pc.tail250202.ts.net ([87.110.86.243])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c74b35ab8csm994088e87.23.2026.12.30.03.55.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 03:55:48 -0800 (PST)
+Date: Wed, 30 Dec 2026 13:55:46 +0200
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: =?utf-8?B?w5ZtZXI=?= Mete Kaya <omermetekaya0@gmail.com>
+Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
+	Jason Wang <jasowangio@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Cezar Bulinaru <cbulinaru@gmail.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH net] tap: complete the zerocopy buffer when the device is
+ gone
+Message-ID: <nf6imtkq4hye6nwlgulxesca2ddkj7chky54ynuulq66ikyomt@7mvrvddctw6i>
+References: <20261228202512.412685-1-omermetekaya0@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,168 +102,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261228202512.412685-1-omermetekaya0@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On 28 Dec 23:23, Ömer Mete Kaya wrote:
+> If the tap device has been deleted, tap_get_user() frees the skb and
+> returns success before the ubuf is attached to it. The ubuf is never
+> completed, and vhost_net_flush() later waits for it forever.
+> 
+> Complete it before returning.
+> 
+> Found by Sashiko. Tested in QEMU with
+> vhost_net.experimental_zcopytx=1 on a deleted macvtap:
+> VHOST_NET_SET_BACKEND hung before and returns after the change.
+> 
+> Fixes: 4f61f133f354 ("net: tap: NULL pointer derefence in dev_parse_header_protocol when skb->dev is null")
+> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+> ---
+>  drivers/net/tap.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+> index 96ba743f8..8bb399ed9 100644
+> --- a/drivers/net/tap.c
+> +++ b/drivers/net/tap.c
+> @@ -700,6 +700,8 @@ static ssize_t tap_get_user(struct tap_queue *q, void *msg_control,
+>  	if (!tap) {
+>  		kfree_skb(skb);
+>  		rcu_read_unlock();
+> +		if (msg_control)
+> +			net_zcopy_complete(NULL, msg_control, false);
+>  		return total_len;
+>  	}
+>  	skb->dev = tap->dev;
+> -- 
+> 2.43.0
 
-Critical: 1 · High: 0 · Medium: 0 · Low: 2
+Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Critical] net: sched: incomplete fix leaves act_mirred ingress OOB
-  write/reads open
-- [Low] The commit message justifies the '< ETH_HLEN' comparison in
-  br_handle_frame() with "There can be more, a VLAN device with…
-- [Low] The new drop in br_handle_frame() (net/bridge/br_input.c, lines
-  367-368) jumps to the drop label without setting `reason`, so…
-
---
-
-net: bridge: drop packets without an Ethernet header
-
-This commit makes br_handle_frame() drop packets that have fewer than
-ETH_HLEN bytes between the MAC header and skb->data. Such packets can reach a
-bridge port when act_mirred redirects them from a device without a link layer
-header, and the ebtables snat, dnat and redirect targets could then write
-past the end of the payload into struct skb_shared_info.
-
-> Drop packets with less than ETH_HLEN bytes between the MAC header and
-> skb->data. There can be more, a VLAN device with reorder_hdr off leaves
-> the tag there. bpf_redirect() and generic XDP also check for the header.
-
-[ ... ]
-
-> reproducer does not crash the kernel anymore, and ping still works between
-> bridge ports, with snat and dnat rules, and with a VLAN device as port
-> that has reorder_hdr off.
-
-[Severity: Low]
-This isn't a bug in the code, but does the tested setup reach the case with
-more than ETH_HLEN bytes?
-
-vlan_do_receive() doesn't re-insert the tag when the VLAN device is itself a
-bridge port:
-
-net/8021q/vlan_core.c:vlan_do_receive() {
-    ...
-	if (!(READ_ONCE(vlan_dev_priv(vlan_dev)->flags) & VLAN_FLAG_REORDER_HDR) &&
-	    !netif_is_macvlan_port(vlan_dev) &&
-	    !netif_is_bridge_port(vlan_dev)) {
-    ...
-}
-
-For a VLAN port directly on an Ethernet device, br_handle_frame() would then
-see exactly ETH_HLEN bytes, even with reorder_hdr off.
-
-A larger distance seems to need a stacked setup, where the VLAN device with
-reorder_hdr off sits below the actual bridge port, for example
-VLAN -> bond -> bridge.
-
-The < comparison still looks right. Could the commit message describe the
-stacked setup instead, and could that setup be tested as well?
-
-> diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
-> index 74f8436dd905e..4ec5b150ad0cb 100644
-> --- a/net/bridge/br_input.c
-> +++ b/net/bridge/br_input.c
-> @@ -361,6 +361,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
->  	if (unlikely(skb->pkt_type == PACKET_LOOPBACK))
->  		return RX_HANDLER_PASS;
->  
-> +	/* act_mirred can redirect packets here from devices without an
-> +	 * Ethernet header.
-> +	 */
-> +	if (unlikely(skb->data - skb_mac_header(skb) < ETH_HLEN))
-> +		goto drop;
-
-[Severity: Critical]
-Does this check run early enough, and does it cover the other receive
-handlers that act_mirred can reach?
-
-tcf_mirred_to_dev() still injects the headerless skb into the ingress of
-any Ethernet device, and br_handle_frame() isn't always the first
-handler to touch it. If the bridge port is a balance-alb bond and the
-redirect targets one of the bond slaves, bond_handle_frame() runs first:
-
-drivers/net/bonding/bond_main.c:bond_handle_frame() {
-    ...
-	if (BOND_MODE(bond) == BOND_MODE_ALB &&
-	    netif_is_bridge_port(bond->dev) &&
-	    skb->pkt_type == PACKET_HOST) {
-
-		if (unlikely(skb_cow_head(skb,
-					  skb->data - skb_mac_header(skb)))) {
-			kfree_skb(skb);
-			return RX_HANDLER_CONSUMED;
-		}
-		bond_hw_addr_copy(eth_hdr(skb)->h_dest, bond->dev->dev_addr,
-				  bond->dev->addr_len);
-	}
-    ...
-}
-
-Here skb->data equals skb_mac_header(skb), so skb_cow_head() is asked
-for 0 bytes and succeeds. With a 2-byte payload that ends at skb->end,
-the last four bytes of the bond address land in struct skb_shared_info,
-including nr_frags. The user controls that address.
-
-The skb then goes around again to br_handle_frame(), takes the new drop
-path, and kfree_skb_reason() ends up in skb_release_data() with the
-corrupted nr_frags. That looks like the same crash as in the commit
-message, still reachable from an unprivileged user and network
-namespace.
-
-Other receive paths also assume that the Ethernet header is there:
-
-- netdev_port_receive() in openvswitch calls skb_push_rcsum(skb,
-  ETH_HLEN) for any ARPHRD_ETHER device, which can hit
-  skb_under_panic() if the headroom is too small.
-- hsr_handle_frame() only checks skb_mac_header_was_set(), then reads
-  h_source and h_proto and calls skb_push(skb, ETH_HLEN).
-- macvlan_handle_frame(), ipvlan_handle_mode_l2(), team_handle_frame()
-  and vlan_do_receive() read the Ethernet addresses, which can be past
-  skb->end for a short packet.
-
-The note below the --- line says that act_mirred can't refuse these
-packets because of setups like ppp to ifb. Doesn't that setup use an
-egress redirect into ifb_xmit()? ifb_ri_tasklet() then sets skb->dev
-back to the device from skb->skb_iif before it calls
-netif_receive_skb(), so want_ingress is false in tcf_mirred_to_dev() for
-that case.
-
-Could tcf_mirred_to_dev() check for the Ethernet header only when
-want_ingress is true and the target device has a MAC header
-(m_mac_header_xmit)? That would cover the bridge, the bond case and the
-other handlers in one place. Or is there an ingress redirect setup that
-relies on passing headerless packets to an Ethernet device?
-
-[Severity: Low]
-Should this branch in br_handle_frame() set a drop reason before the goto?
-
-When a packet with fewer than ETH_HLEN bytes between the MAC header and
-skb->data gets here, reason still has its initial value, so
-kfree_skb_reason() reports SKB_DROP_REASON_NOT_SPECIFIED. The other drops in
-this function all set a specific reason.
-
-On the transmit side, br_dev_xmit() in net/bridge/br_device.c gets a specific
-reason for a frame too short to hold an Ethernet header:
-
-	enum skb_drop_reason reason = pskb_may_pull_reason(skb, ETH_HLEN);
-
-which returns SKB_DROP_REASON_PKT_TOO_SMALL when skb->len is less than
-ETH_HLEN.
-
-Would SKB_DROP_REASON_PKT_TOO_SMALL, or a more specific reason, work here
-too?
-
-> +
->  	if (!is_valid_ether_addr(eth_hdr(skb)->h_source)) {
->  		reason = SKB_DROP_REASON_MAC_INVALID_SOURCE;
->  		goto drop;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228115219.875-1-sbfmt06%40gmail.com
+Best regards,
+Janis
