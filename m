@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618616;
-	b=1yX5iCkHDeVKJFHQCqlCAWl0uZ23cVrjPah43ddzRJyvygv33sc7SenK/3PqL6R+5KHJ
-	 +0HOIuytC72Ev/JbqWUxebFqSd2Mx8fi8fH4MV34sNffCshJg34Tp+mH4eHxsy3KnSbQT
-	 mYu81VLWJU3iTm6XnGB7K85eZiudjonBWwhw51WWdenuBo3pus+xBLle0tWC823huffp/
-	 g1bUxvKXtaWoN/f7Oobz3iICqWBwzzubYu3Ko+Be92PChlCxt5ZsSzeXsm/Emgy4Pfk+P
-	 0HAJh+exTXE/+1/qFSK+gD+kS9rUGEnraHDch9lRpGbr4M0QF41sWUDFTCdjUA77IpQ==
+	t=1798618657;
+	b=t2vmIbQMV1qNUCcDgmEiPrYqO5PhA10WZ9YOpGrfNUl/Q5lLB2HH3wqsgpSn2ZFnTK8X
+	 NNBEeOb/9pOnlvAElGlWojvnU6Iq5muNNzMJz5hXnkiKnziXFWLW92cUgJF70rMnKhvDs
+	 P0KAjbEAxeRpdkdEBB4NGYNWRly5soxqvq/cvFXJ9jNPeqV1PlQ+rqb4YTqSAH58iVA/D
+	 v7NsV7uL+KM+DOsXIlc6u2FxupKTBqOEUr+24IfBz9sbnZEX8wnN5l3ExDYdeyat5kuce
+	 L+R/CE9ynQOCSRJlaz/JNBa9cAfspPmJk/DJH2FjZnx38y72nnd9yMyVE8Ya4kmWjoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618616;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=mFm2qkGVbQp0IHAyiwM3QpfQNraQSYIE/Dg1jFeHBKQ=;
-	b=151IDOqjYcd8k1utj+ITBpZR9WacLYfU0zm0pnbkzOmhmmgRybiaFFeDq2Qie50Re2mr
-	 /7XH1IcqC5XmORkywubhK8fAxxHB2+el8oBgBjH+36sS/W+7XINSt29HRUPRFEGxs7Gc0
-	 NxsRBWWXlzJNXhlOo6B9TKb3AuF5BTzBKW8P9VVEd7NVetwbkO2ag0XHuye01CsYOrct8
-	 TKBMRqWkOBhiFE/LypqrSDrW1ZniO1GAZo+w+PkGeZ7j6HvpSl1WSzJ04BKr7vTlQKMr9
-	 7bNzPl83cbtIDVT6oRqLDaVZWcI03ppxNk3TLSsNWKagdDwC4wHVSdhBQH8Lzsg+pjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618657;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=AtQNxg7eBkx4JWWgN07Y0/JOM/krZqBylONhC8NEHYo=;
+	b=gnyHlgG3dX94v30iUIbYAybvFempUjkDDPMkKQvswaupIbSgwyw2Uaif9nkh30NflFnN
+	 VtVlQnlxSvvsUBnrmkk9Gp0AEwk9HOVE+GmhHtpXxCmKZo+p78aCzl/28PzN3P7hOOSiw
+	 aKMmVS6IBXGnZgQ0n32TknEoKB4hjbRYidTCifPKDZZ0I10YNwr2z5h14S3G0tx+yeNOm
+	 EKjc1GXFW2pbd/jBZB67F+kLg+XICwrEO/rvtxbQKHDolhxGVAhz+kQLIYAY7ohrCBk59
+	 7hAWtP9+bQWrDPEnbXa7mZbcEfy+BxWrL4u/Wnzhy/jdCnpYdobQ9bMRtfkSgu1I5Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--wyes.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JdnCmjV9;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B29606A68A
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96B29606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wyes.bounces.google.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jmjMKKul;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B57BA606A31F;
+	Wed, 30 Dec 2026 08:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B57BA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JdnCmjV9
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce457ef96a1so4842596a12.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:16:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798618615; x=1799223415; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mFm2qkGVbQp0IHAyiwM3QpfQNraQSYIE/Dg1jFeHBKQ=;
-        b=JdnCmjV9akofzb67d+oekjsdO39oOn8U2W2f11VNYaO9F1p8M786uGJN+A3Riiy6Qz
-         iXNEC90DV6MV3huKzTKgCMvqon5i9h+USrlPojosrV74340jjlyZtWdBZmcdAtUEXCT9
-         Z6XL9XnOX0jgo5egdr4flaNQ9xpcDX7rN/PEcFdHQZdVqkoIiTSthJUxtmYSNsQ9u5kc
-         0j4UkRrwuD51BA+T4/ahr9jV1Ra8VT36kGFjaeu4JrUur95FktpPEO+emb+bxzv1O7oM
-         lKiyiHh8oNF2tCK+pkt18PMlk50EjO7snaWsRq7WgH+E4Il5cx/myBVFgYAGfAOxXWGq
-         la/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798618615; x=1799223415;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mFm2qkGVbQp0IHAyiwM3QpfQNraQSYIE/Dg1jFeHBKQ=;
-        b=Oyh2PBxvz710QmR7nrHzZUIUhV8cDwH362H1LFj8cev+pMXZeKNshrx3OmI/IepVov
-         CaHBWKYBV6OrXmdC838by9vDqlE+t8iUiUS50tqhsg2tuI5gxnmOovLKr5jxfK3nhpSl
-         3HlVN8vSHzp67SIz/G9v9kWJpIud+ITghyRy9HDGZxfz4nRoe0mL+ONQ4fPtaLbDbKO6
-         KFFfkjPtjkvQcIQYNZSfMKpnRxzKd8EcVFXfGCmBqhzdx3tqSLiOf8K+NyMYMEQmkWXH
-         cKm8ouSXdZ3JLUh+UkGIvWKPpRampYmrWICJP2SyUZtAPWZTzw8gas/36NrkXvj0VpP1
-         28uQ==
-X-Gm-Message-State: AB4q+uFLb7llNoZHJVjDiN7g9tlR02LIxdc3dHg7Rqib3bS5NOr9+X6s
-	oOngORPZxfhCR+IgyfC7ehtgnAypWk+3pAOFjqGKHqZOiK8gZQLxYAaCZbGA8tVQoGZ7VgGopw=
-	=
-X-Received: from pgc17.prod.google.com ([2002:a05:6a02:2f91:b0:ce4:3c12:b544])
- (user=wyes job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:e210:b0:425:4627:4db7
- with SMTP id adf61e73a8af0-430de2f25bfmr15748483637.36.1798618614643; Wed, 30
- Dec 2026 00:16:54 -0800 (PST)
-Date: Wed, 30 Dec 2026 13:46:13 +0530
-In-Reply-To: <20261230081613.661621-1-wyes@google.com>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jmjMKKul
+Received: from CPC-chunc-XHYUH.localdomain (unknown [52.163.71.154])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 7C75D20B7167;
+	Wed, 30 Dec 2026 00:17:27 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7C75D20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798618651;
+	bh=AtQNxg7eBkx4JWWgN07Y0/JOM/krZqBylONhC8NEHYo=;
+	h=From:To:Cc:Subject:Date:From;
+	b=jmjMKKullhJ1ZbGiQZX4j8jgPII6BUEVcGByjGdNSw6npMqD7t1qz9XthRetAAGr2
+	 TOHL++WfgSd9NYPBiy8eBvS5s7KmbI12Ozedv51bkfHROsF6NzHp3vS6g+K4n/8v3r
+	 Z/onzL6vfOxaNI0HL4q7kdtfVT7Vuo+KrVwvcz9Y=
+From: Jimmy Chen <chunchichen@linux.microsoft.com>
+To: davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org
+Cc: jhs@mojatatu.com,
+	jiri@resnulli.us,
+	horms@kernel.org,
+	willemb@google.com,
+	bigeasy@linutronix.de,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] net: sched: fix lost TX wakeup race for locked qdiscs
+Date: Wed, 30 Dec 2026 16:17:28 +0800
+Message-Id: <20261230081728.2667235-1-chunchichen@linux.microsoft.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,77 +65,94 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261230081613.661621-1-wyes@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261230081613.661621-3-wyes@google.com>
-Subject: [PATCH net 2/2] idpf: remove the RDMA core aux device before tearing
- down vports
-From: Wyes Karny <wyes@google.com>
-To: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com, 
-	intel-wired-lan@lists.osuosl.org, jacob.e.keller@intel.com, 
-	tatyana.e.nikolova@intel.com, jmoroni@google.com
-Cc: netdev@vger.kernel.org, emil.s.tantilov@intel.com, 
-	aleksander.lobakin@intel.com, maciej.fijalkowski@intel.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, joshua.a.hay@intel.com, 
-	madhu.chittim@intel.com, brianvv@google.com, praan@google.com, 
-	Wyes Karny <wyes@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-idpf_vc_core_deinit() destroys the vports in idpf_deinit_task()
-(idpf_vport_stop() and VIRTCHNL2_OP_DESTROY_VPORT) before it removes
-the RDMA core auxiliary device. The RDMA core driver's remove callback
-then destroys its CQP and releases the PF's HMC function by sending
-IRDMA_VCHNL_OP_PUT_HMC_FCN through VIRTCHNL2_OP_RDMA. By then the
-primary vport is already disabled and destroyed, and the control plane
-rejects the request ("Primary vport disabled").
+net_tx_action() clears __QDISC_STATE_SCHED with clear_bit() and then
+runs the qdisc. For a locked qdisc, the dequeue path then checks
+whether the TX queue is stopped. clear_bit() does not imply a memory
+barrier, so that later load of the queue state can be satisfied
+before the SCHED clear becomes visible to other CPUs.
 
-The PF's HMC function therefore stays allocated in the device. kexec
-does not reset the device, so in the next kernel irdma times out
-creating its CQP and fails to probe on the PF with -ETIMEDOUT. The
-cleanup of that failed probe releases the stale HMC function, so the
-following kexec succeeds and the failure repeats on every other kexec.
+netif_tx_wake_queue() is the mirror image: it clears
+__QUEUE_STATE_DRV_XOFF and then calls __netif_schedule(), which tests
+SCHED with test_and_set_bit(). Both of those are fully ordered.
 
-Remove the RDMA core auxiliary device first. Its removal unplugs the
-RDMA vport auxiliary devices (idpf_idc_vport_dev_ctrl(cdev_info,
-false)), so the IB devices are still unregistered before the vports are
-stopped, and PUT_HMC_FCN is sent while the primary vport still exists.
+With only one side ordered, the following store-buffering outcome is
+allowed:
 
-The issue was found while doing back-to-back kexecs into the same
-kernel. The fix was tested on a v6.18-based kernel on an Intel IPU
-(8086:1452) with RDMA enabled on the PF, using four back-to-back kexec
-reboots: PUT_HMC_FCN was accepted before the PF vports were destroyed,
-and irdma probed on the PF after every kexec. Without this change, the
-irdma probe on the PF failed with -ETIMEDOUT on every other kexec.
+  CPU0 (net_tx_action)              CPU1 (TX completion)
+  clear_bit(SCHED)                  test_and_clear_bit(DRV_XOFF) == 1
+  qdisc_run()                       __netif_schedule()
+    queue stopped (DRV_XOFF == 1)     test_and_set_bit(SCHED) == 1
+    -> nothing dequeued               -> no reschedule
 
-Fixes: f4312e6bfa2a ("idpf: implement core RDMA auxiliary dev create, init, and destroy")
-Signed-off-by: Wyes Karny <wyes@google.com>
+Each CPU sees the other's old value. SCHED and DRV_XOFF both end up
+clear with a packet still queued, and nothing runs the qdisc until
+the next enqueue. On a low-rate request/response link this is a stall
+until the upper layer times out.
+
+Before commit 97604c65bcda ("net: sched: remove one pair of atomic
+operations"), qdisc_run_begin() used test_and_set_bit() on q->state
+for locked qdiscs, which supplied the needed full barrier after the
+SCHED clear. The running flag is now a plain store.
+
+Every dequeue path that finds the queue stopped calls
+qdisc_maybe_clear_missed(), which already has a full barrier followed by
+a re-check of the queue state. (sch_direct_xmit() requeues and
+reschedules, so the next run takes the same path.) That re-check only
+helps lockless qdiscs today, because it sets __QDISC_STATE_MISSED, which
+locked qdiscs do not use. For a locked qdisc that sees the queue woken
+on the re-check, call __netif_schedule() instead. This pays for the
+barrier only after the queue was seen stopped, rather than on every
+net_tx_action() run.
+
+This was found on an ARM64 SoC running MCTP over I3C with fq_codel,
+as rare ~5 s stalls.
+
+Fixes: 97604c65bcda ("net: sched: remove one pair of atomic operations")
+Cc: stable@vger.kernel.org
+Suggested-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jimmy Chen <chunchichen@linux.microsoft.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf_virtchnl.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+v2:
+  - Rework per Jakub's suggestion: instead of a barrier in
+    net_tx_action(), reschedule locked qdiscs from
+    qdisc_maybe_clear_missed() once the queue is seen woken.
+  - Tested on arm64 with an MCTP-over-I3C stress test: 0 stalls in
+    1405 runs (3 stalls in 1098 runs without the fix).
+v1: https://lore.kernel.org/all/20261218060752.360161-1-chunchichen@linux.microsoft.com/
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index 6bd2a6221a87..a771f0e856b8 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -3303,8 +3303,15 @@ void idpf_vc_core_deinit(struct idpf_adapter *adapter)
- 	}
+ net/sched/sch_generic.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
+index b9442dff0185..9d09b505b824 100644
+--- a/net/sched/sch_generic.c
++++ b/net/sched/sch_generic.c
+@@ -76,11 +76,20 @@ static void qdisc_maybe_clear_missed(struct Qdisc *q,
+ 	 * make sure STATE_MISSED is set if the STATE_MISSED
+ 	 * set by netif_tx_wake_queue()'s rescheduling of
+ 	 * net_tx_action() is cleared by the above clear_bit().
++	 *
++	 * A locked qdisc does not use STATE_MISSED. If the queue was
++	 * woken after it was seen stopped, netif_tx_wake_queue() may
++	 * have found __QDISC_STATE_SCHED still set and skipped the
++	 * reschedule, so reschedule here instead. The barrier above
++	 * also orders net_tx_action()'s clear of STATE_SCHED before
++	 * this check.
+ 	 */
+-	if (!netif_xmit_frozen_or_stopped(txq))
++	if (netif_xmit_frozen_or_stopped(txq))
++		set_bit(__QDISC_STATE_DRAINING, &q->state);
++	else if (q->flags & TCQ_F_NOLOCK)
+ 		set_bit(__QDISC_STATE_MISSED, &q->state);
+ 	else
+-		set_bit(__QDISC_STATE_DRAINING, &q->state);
++		__netif_schedule(q);
+ }
  
- 	idpf_ptp_release(adapter);
--	idpf_deinit_task(adapter);
-+	/* Tear down the RDMA core auxiliary device before the vports. Its
-+	 * removal unplugs the RDMA vport auxiliary devices, destroys the CQP
-+	 * and releases the PF's HMC function with PUT_HMC_FCN. The device
-+	 * rejects PUT_HMC_FCN once the primary vport is gone, which leaves the
-+	 * HMC function allocated across a kexec and makes the next CQP create
-+	 * time out.
-+	 */
- 	idpf_idc_deinit_core_aux_device(adapter);
-+	idpf_deinit_task(adapter);
- 	idpf_rel_rx_pt_lkup(adapter);
- 	idpf_intr_rel(adapter);
- 
+ /* Main transmission queue. */
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.34.1
 
