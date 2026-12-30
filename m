@@ -1,72 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655137;
-	b=ySVqtMReDAotwMb32CRru/cLC/ynzKQs8h2zkr6i5G2pm20mIRphk93kSPjoDOvV02ZC
-	 FGZUiOQ4tjEaqoZBYoydI+h5pIKN1eD/3hCqQHc4xoOZdq5qfhHtFqVCs9FmE/If2TErq
-	 8SrqZT61oeH5G639fM18fXnDocLyf03A4clcG4/YIU8N8sVVUFB79B4fdo+JI1/yWAca2
-	 G7b9V37nWOHhyPzdk4e+Rbxkme7ZcPm/2pcc0WAsEQ2yyFKNJ+uaObXvfIV8gz912IvUA
-	 4QIBxtYt+sPY0f5VwIsyMaTxG5nXVgBtvL8B4/yDHOVgfwO/XYEObCAzQVLf5RsMpYg==
+	t=1798655544;
+	b=aVnyJLnvK9LTLN19il7TfO3MqmM6on05TSIKKql0CPSuaPizNJNVGsqOInIGDc8X2dxI
+	 WCMncmGXHWiYNu2L1DcXjK5PpL9vEkzotdiBmb6zYEqPphrT1LanlS00Tpder+hlLj/03
+	 FumVdMFVPdeZ6rm1vvwK+A09LcCKXf9qnwI4Y9KDcbZgRhLySjp1THWA8j4mVFWHddiC4
+	 FvFfkO0ql7DcjokQRlbFQfUBmOgHgPFydpoW5UX4OEYO52yVh9QJArye/4iCsUjNaTmyB
+	 CaQqZ1ktUbTCtkOSDvm72hebAFYXqSaXtL2+R89fzapHU4oTpxSQ7a368VC5je//IQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655544;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=JH6fq+TBmlyMOxd/ha5lEex5On6siP40ytoGs7p456Q=;
-	b=w/kBPStSIiYZzXCrBbfw4JEleJ5F1Ae9W0+4JV5BOvKdM0KRJcdMmoPJs0QCz1Nn9T3/
-	 dvIEKazeM3TQJ9xLSciI5M6Hmkre7bA6rG/eiNi7A+ZVwJF2+CwMFIAVSHw+wnV1e2t/d
-	 Wj/WKRpUDXDOa6YFUhsyQV7m6oSc9FB3XQhf8VWG0OHVQxuAXSjhIdiTJyT/US4oMEMj4
-	 QnCNEYY5j31SAZvDZuSgtdJR7tItkJ1vd/DC09SNw7hULzhdYcZ32Hz0+bSRT3MTaGEaX
-	 ZXRVUZUSZ9nlNgQyHLRMuJOV7IOJiUBVQ4A0iMotCi3OxEaVDayYJ37lb04WlSsd4gA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mObxKzAv8xFk890jiCtfmPE2YjMAACcibnLPfYz18wU=;
+	b=2NXcS+4v3/4wDR+owZvhMETJ+/KHcHURIc6P63igS/dJECzeFsk779ivv53E2XN6kvOo
+	 +HTc/az69m09YRg7R1R5WIIOQncMwUz0WPbkqnJetYfVt2NzMG9YBPSLcAEXhZrvCV5si
+	 wOcFsUADjXKRWbq7tNShFFH6l6/Fb75h6xrW8iquvWRx1Z1uep+gm6DTGP3w0gzUFseii
+	 u7J2P7R/AuKJW6QXFoTTLkmI6oDgJEpobbZRXCRBRkz8fNfSFZ7fnj9iwrBNS9nH/ADDp
+	 YbUFd1G14+YhWmeoN0RE4IYKd3ehqjePLSlwbr6CVauonGxkPSfXTn9+w2eYdu/ZBPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rkolchmeyer.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H62zhASe;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BFdjkf+u;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB75606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:25:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FB75606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rkolchmeyer.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696B9606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:32:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 696B9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H62zhASe
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5fdc87860so1100822c88.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:25:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BFdjkf+u
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so7984946b3a.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:32:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798655136; x=1799259936; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JH6fq+TBmlyMOxd/ha5lEex5On6siP40ytoGs7p456Q=;
-        b=H62zhASemvrs2A6KhDRF2pg6kqCkEwOjtE49+UiH263U7Rs0SGvFTerZzAWxzk7+L9
-         USr1yuk+rRjR12ArXhryxp9H/pC1DaWqbsbhOpwZzVkrUHay8PKUEyRRfC/zogDlKSBZ
-         AoRFJGKdSBvS+oM44u3N8gqeaSWvmZ6H0mJ0PrJlHOaHViYMEHwyymGXEMpgyYFxjHAv
-         5o1Q1Ntpy3bd36iIdnwAoEO7VO+vh39ghDTYDGgslY0cc/9xYmi6Djf/zBhOheskeGNT
-         t/sHQlRHXb255T++FB5KRMXwCoqUUbnoeD3zl7fGXIi5vpS/FTjtX0SzXl95T1APlQcI
-         A8/w==
+        d=gmail.com; s=20260707; t=1798655543; x=1799260343; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mObxKzAv8xFk890jiCtfmPE2YjMAACcibnLPfYz18wU=;
+        b=BFdjkf+uxNLvtud/GoTHy5sRg+4pTdYofZuRHoJ1xoABYhSWCphKcjRZsoYSrYrKL4
+         9ByGAsvlqfjAsbX2okNKXNRWCxbUnD6Uc/9ePVr+3bVFZ5qRSNgzsg0kBeplLidIX90R
+         MZiny6J9oF6X1k7KCp0GoPTPkPreuv6Wsjq6SvNGr8LkD4f5rbq9kw6RmN8rqicYFQsB
+         YfDBPLVqA0zaxqKWfe637cwS4Y21h++AG5n3HWNo8vcfAH/QtoehVWA34GjZdO0Ii9qK
+         ZlnkJquUNRkGJxq0g6vkeB3DDs3jMt/M8TWuLW+Jy5geVfNZCV6ihSDu7kx0F1FBTt30
+         XuRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798655136; x=1799259936;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JH6fq+TBmlyMOxd/ha5lEex5On6siP40ytoGs7p456Q=;
-        b=DLfp7cEsg6RV5gqnbHVOU74Ncd72m2SL2scybvh15Ier0aulbiVzXcZ6NoZP4bHPrB
-         uG2HyZajvl3gBhBxm9rc5o7wHshvByLdQ1Ztrn2yGO5tCoM0vYx/NlgcAVuCVrLL3pMj
-         fJnRC537LfLg1/Sn/hQNCX0Fmx/7Lz8N2T1W7+yXx3cqJUEdCsO4UWuAWxVewDAoDqhq
-         JlLEUKMcHWeGLSJoj3uUoXs46H7sIbrTe/X2WNWvrp3PUBpn/snfQ0LdJWrF173rKJxo
-         2qtnZn9Pe/WOcqUuinTRslc6wz5bKanqbFHyKYD8EKP0wUILXhzRZG4EnvOHcjmdcveb
-         R+oA==
-X-Forwarded-Encrypted: i=1; AL+hErGjLrZRnQNAQPpQUtlESYzbSyuAVgsWwQrO4ElmhELx3ZHxEZEWVPTp2KBojPLeZGMHTrwT+kQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMkt5tT5MYe+SGNPJUnKXw1sEt1NLbK2PZ0KyEq4S2awQF7qHG
-	HIyTlFCuzTMi9R3ttOYFPsCMkl3u8NSIXNTX1DfJ/+nED+O0sKB+salI/bGN9qSuXqJ8N5VQmXz
-	k25WCelyEliLe1OUokt/bg2BG
-X-Received: from dldyr27-n1.prod.google.com ([2002:a05:701b:451b:10b0:1c6:431:4d81])
- (user=rkolchmeyer job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701a:695d:20b0:1b4:fa58:9d3 with SMTP id a92af1059eb24-1c9b731b834mr24169589c88.24.1798655130238;
- Wed, 30 Dec 2026 10:25:30 -0800 (PST)
-Date: Wed, 30 Dec 2026 10:25:25 -0800
+        d=1e100.net; s=20260707; t=1798655543; x=1799260343;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mObxKzAv8xFk890jiCtfmPE2YjMAACcibnLPfYz18wU=;
+        b=OixxmcgeSRE/YtVElLBf6Er80B2z7o0MxjvDqOlfaf/XUR0HfUi50r/0zmL76Uvk+7
+         UKTVt8TcQWidaG0EKwO5yspk9a8aqvjW0d48xilqVAyYMeCEett50+v4ejySFTR58fzK
+         dG+WDp/p7QQC1NytwxVx112dpobEHLoPW+hnIO4PUJPQY/irGNrh6pHRvf34dwLXE9oK
+         SvvdH8/2vyG9tLBT97s++zitm1c0wqOvfKTJmfPoIKSffqXcE1mywj0Dyon4wj2vVuDX
+         EseEIz7Z/Z/ZefaYgCcMElVMrxzcijbekubiRESJCOaj6BA431PZY8GrNmfyasYGncuG
+         uWRw==
+X-Forwarded-Encrypted: i=1; AL+hErGOg2Q+jqFNOZVZg689rpIxilnjZkmGGeAIzYhrmnKGAY7bs0mawSQAcE9hOmvbJ6ScKmljaaQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaRk27K4ch6X13L8D3wH+hcdsO47iiTCvpVELr4Bujtl884yJZ
+	NDGXRvM+aX3UcoXs0ewz3Hq5SbUaGjIi5hVEZ6OZgXOqGtPyfW9R3b/s
+X-Gm-Gg: AZFdTZcHi2bjzQlZ3S7lsSSCQVGDcYNuNN/r512ixtoVOSI0xFyb73akTltvCFGOUFe
+	/CgZC0wvToKB5IYzbfKUOEFF9D7XHhJUSZmf3mAO4ZZ+XsyAVOkzJWUvJnpF37SfVNsIwmynPjy
+	VLIGARL5U0FGqdXPNtfCqYWVBPmjnIy49CUPsLZnqsWQ8kLVCcVznmIz1gmO8+zgS3m4WluqLyN
+	ApHIuXbJ71F1+gCG99RUKXzqUyHvCEfesxevl1VQxg8rQ4pR6SsEe6dGfoEi7ggkH86wdP1fTs4
+	OCZnUgOiJtso9ih40B4lIb6iLczVp4YV6LP4L+vr8dkA46Xz1tiAuo1ftGLvIbFB/urhya9dxw1
+	UWVImIE69lP8CxdQZ2MpZKYHlXcUYgpMzvZJaqAX9UhH7zCV9othvOLNc2XczAU70ym3H1OwHZd
+	ZOBxmRSuelx0rnYJT2qcw6ipsI5vmiCe/yFDA8kX5iSsMuEojkbRsncKx56JYL7z4XQKVEcjnZv
+	pevA+ApiODAPVN6HcUm4JpVFHhyHsajyCCaVhQFoCVpyRe3yP2iQc3c6fQKLS+07BulyHC/e4oK
+	HnGXDw30j1dCDGqkSU8JUtf7+5HSiRnhjs122EzFlN2Noncu++zVjylGmWL9VXLK
+X-Received: by 2002:a05:6a00:4512:b0:8f2:28cf:b385 with SMTP id d2e1a72fcca58-8f274c09d11mr21581860b3a.8.1798655542617;
+        Wed, 30 Dec 2026 10:32:22 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b2d0sm23885231b3a.15.2026.12.30.10.32.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 10:32:22 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Philipp Weber <kernel@phwe.de>,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] net: qualcomm: rmnet: fix out-of-bounds write in uplink checksum offload
+Date: Thu, 31 Dec 2026 03:32:16 +0900
+Message-ID: <20261230183216.1237-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,562 +102,179 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261230182527.1119071-1-rkolchmeyer@google.com>
-Subject: [PATCH 6.12] idpf: avoid calling get_rx_ptypes for each vport
-From: Robert Kolchmeyer <rkolchmeyer@google.com>
-To: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Sasha Levin <sashal@kernel.org>
-Cc: Pavan Kumar Linga <pavan.kumar.linga@intel.com>, Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, intel-wired-lan@lists.osuosl.org, 
-	netdev@vger.kernel.org, Joshua Hay <joshua.a.hay@intel.com>, 
-	Emil Tantilov <emil.s.tantilov@intel.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Kevin Berry <kpberry@google.com>, 
-	Brian Vazquez <brianvv@google.com>, Madhu Chittim <madhu.chittim@intel.com>, 
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Samuel Salin <Samuel.salin@intel.com>, 
-	Robert Kolchmeyer <rkolchmeyer@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Pavan Kumar Linga <pavan.kumar.linga@intel.com>
+With MAPv4 uplink checksum offload, rmnet inverts the transport checksum
+field in the packet. It looks for the field behind the IP header, with the
+header length from the packet, and does not check that the field is still
+in the linear data. A packet from a tap device with a virtio_net_hdr can
+have any header length, so rmnet can be made to invert two bytes in struct
+skb_shared_info.
 
-commit 822cd0923344f03bb568f8a675fd1b955f9e858c upstream.
+If that is nr_frags, it goes from 0 to 255, and skb_release_data() releases
+whatever is in frags[], which is not initialized:
 
-RX ptypes received from device control plane doesn't depend on vport
-info, but might vary based on the queue model. When the driver requests
-for ptypes, control plane fills both ptype_id_10 (used for splitq) and
-ptype_id_8 (used for singleq) fields of the virtchnl2_ptype response
-structure. This allows to call get_rx_ptypes once at the adapter level
-instead of each vport.
+  BUG: kernel NULL pointer dereference, address: 0000000000000008
+  RIP: 0010:skb_release_data+0xc8/0x200
+   consume_skb
+   dummy_xmit
+   dev_hard_start_xmit
+   __dev_queue_xmit
+   rmnet_egress_handler
+   rmnet_vnd_start_xmit
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Parse and store the received ptypes of both splitq and singleq in a
-separate lookup table. Respective lookup table is used based on the
-queue model info. As part of the changes, pull the ptype protocol
-parsing code into a separate function.
+An unprivileged user can do this in a user and network namespace, with
+rmnet on top of a dummy device.
 
-Reviewed-by: Madhu Chittim <madhu.chittim@intel.com>
-Signed-off-by: Pavan Kumar Linga <pavan.kumar.linga@intel.com>
-Signed-off-by: Joshua Hay <joshua.a.hay@intel.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Tested-by: Samuel Salin <Samuel.salin@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-[ rkolchmeyer: Backported to 6.12.y to fix a double-free of
-  vport->rx_ptype_lkup introduced by f6242b354605 ("idpf: fix memory
-  leak in idpf_vport_rel()") when idpf_decfg_netdev() races with
-  idpf_initiate_soft_reset(). Resolved context conflicts in idpf.h,
-  idpf_lib.c, idpf_txrx.c, idpf_virtchnl.c, and idpf_virtchnl.h (no
-  idpf_ptp_init() or idpf_idc_deinit_core_aux_device() in 6.12.y). ]
-Signed-off-by: Robert Kolchmeyer <rkolchmeyer@google.com>
+Use csum_start and csum_offset instead. For packets from the stack they
+point to the same field. They can be odd if they come from user space, so
+use the helpers for unaligned access.
+
+They were checked when the checksum was requested, but the packet can be
+trimmed after that. rmnet does this itself: it cuts a received packet to
+the length in the MAP header and leaves ip_summed at CHECKSUM_PARTIAL. A
+copy of that packet, for example from nftables dup, can have a buffer that
+ends before csum_start. So also check that the field is in the linear data,
+and drop the packet if it is not.
+
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64 with KASAN,
+not with Qualcomm hardware: the reproducer does not crash the kernel
+anymore, a trimmed packet is dropped, and valid IPv4 and IPv6 packets with
+TCP and UDP are sent as before.
+
+Fixes: 5eb5f8608ef1 ("net: qualcomm: rmnet: Add support for TX checksum offload")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf.h        |   7 +-
- drivers/net/ethernet/intel/idpf/idpf_lib.c    |  10 +-
- drivers/net/ethernet/intel/idpf/idpf_txrx.c   |   4 +-
- .../net/ethernet/intel/idpf/idpf_virtchnl.c   | 312 ++++++++++--------
- .../net/ethernet/intel/idpf/idpf_virtchnl.h   |   1 -
- 5 files changed, 178 insertions(+), 156 deletions(-)
+v2:
+ - Drop packets if the checksum field is not in the linear data. Philipp
+   Weber found that csum_start can be behind the end of a packet that rmnet
+   has trimmed, and the Sashiko review that a copy can then have a smaller
+   buffer. Without this check, v1 could write further behind the buffer
+   than the old code.
+ - Use the helpers for unaligned access (Sashiko)
+v1: https://lore.kernel.org/netdev/20261228121530.1107-1-sbfmt06@gmail.com/
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf.h b/drivers/net/ethernet/intel/idpf/idpf.h
-index 55b43a27f106d..db1684352b08a 100644
---- a/drivers/net/ethernet/intel/idpf/idpf.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf.h
-@@ -288,7 +288,6 @@ struct idpf_q_vec_rsrc {
-  * @rxq_grps: Total number of RX groups. Number of groups * number of RX per
-  *	      group will yield total number of RX queues.
-  * @rxq_model: Splitq queue or single queue queuing model
-- * @rx_ptype_lkup: Lookup table for ptypes on RX
-  * @adapter: back pointer to associated adapter
-  * @netdev: Associated net_device. Each vport should have one and only one
-  *	    associated netdev.
-@@ -327,7 +326,6 @@ struct idpf_vport {
- 	u16 num_rxq_grp;
- 	struct idpf_rxq_group *rxq_grps;
- 	u32 rxq_model;
--	struct libeth_rx_pt *rx_ptype_lkup;
- 
- 	struct idpf_adapter *adapter;
- 	struct net_device *netdev;
-@@ -535,6 +533,8 @@ struct idpf_vc_xn_manager;
-  * @vport_params_reqd: Vport params requested
-  * @vport_params_recvd: Vport params received
-  * @vport_ids: Array of device given vport identifiers
-+ * @singleq_pt_lkup: Lookup table for singleq RX ptypes
-+ * @splitq_pt_lkup: Lookup table for splitq RX ptypes
-  * @vport_config: Vport config parameters
-  * @max_vports: Maximum vports that can be allocated
-  * @num_alloc_vports: Current number of vports allocated
-@@ -590,6 +590,9 @@ struct idpf_adapter {
- 	struct virtchnl2_create_vport **vport_params_recvd;
- 	u32 *vport_ids;
- 
-+	struct libeth_rx_pt *singleq_pt_lkup;
-+	struct libeth_rx_pt *splitq_pt_lkup;
-+
- 	struct idpf_vport_config **vport_config;
- 	u16 max_vports;
- 	u16 num_alloc_vports;
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-index b7da39ba06169..fc9d8a9d6f9b5 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -973,9 +973,6 @@ static void idpf_decfg_netdev(struct idpf_vport *vport)
- 	struct idpf_adapter *adapter = vport->adapter;
- 	u16 idx = vport->idx;
- 
--	kfree(vport->rx_ptype_lkup);
--	vport->rx_ptype_lkup = NULL;
--
- 	if (test_and_clear_bit(IDPF_VPORT_REG_NETDEV,
- 			       adapter->vport_config[idx]->flags)) {
- 		unregister_netdev(vport->netdev);
-@@ -1033,8 +1030,7 @@ static void idpf_vport_rel(struct idpf_vport *vport)
- 		kfree(adapter->vport_config[idx]->req_qs_chunks);
- 		adapter->vport_config[idx]->req_qs_chunks = NULL;
- 	}
--	kfree(vport->rx_ptype_lkup);
--	vport->rx_ptype_lkup = NULL;
-+
- 	kfree(vport);
- 	adapter->num_alloc_vports--;
- }
-@@ -1573,10 +1569,6 @@ void idpf_init_task(struct work_struct *work)
- 		goto unwind_vports;
+Philipp has a fix for the trimming [1]. This patch works with and without
+it, and both apply in any order.
+
+[1] https://lore.kernel.org/netdev/20261229-rmnet-ingress-trim-v1-1-kernel@phwe.de/
+
+ .../ethernet/qualcomm/rmnet/rmnet_handlers.c  | 17 +++++++--
+ .../ethernet/qualcomm/rmnet/rmnet_map_data.c  | 35 ++++++-------------
+ 2 files changed, 25 insertions(+), 27 deletions(-)
+
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+index aa5523f4618..b1463a53246 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+@@ -157,6 +157,17 @@ static int rmnet_map_egress_handler(struct sk_buff *skb,
+ 		csum_type = RMNET_FLAGS_EGRESS_MAP_CKSUMV5;
  	}
  
--	err = idpf_send_get_rx_ptype_msg(vport);
--	if (err)
--		goto unwind_vports;
--
- 	index = vport->idx;
- 	vport_config = adapter->vport_config[index];
- 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-index f085d3d9eb541..6f4723a7db793 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-@@ -1371,6 +1371,7 @@ static int idpf_txq_group_alloc(struct idpf_vport *vport, u16 num_txq)
-  */
- static int idpf_rxq_group_alloc(struct idpf_vport *vport, u16 num_rxq)
- {
-+	struct idpf_adapter *adapter = vport->adapter;
- 	int i, k, err = 0;
- 	bool hs;
- 
-@@ -1462,6 +1463,7 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport, u16 num_rxq)
- 
- 			if (!idpf_is_queue_model_split(vport->rxq_model)) {
- 				q = rx_qgrp->singleq.rxqs[j];
-+				q->rx_ptype_lkup = adapter->singleq_pt_lkup;
- 				goto setup_rxq;
- 			}
- 			q = &rx_qgrp->splitq.rxq_sets[j]->rxq;
-@@ -1472,10 +1474,10 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport, u16 num_rxq)
- 				      &rx_qgrp->splitq.bufq_sets[1].refillqs[j];
- 
- 			idpf_queue_assign(HSPLIT_EN, q, hs);
-+			q->rx_ptype_lkup = adapter->splitq_pt_lkup;
- 
- setup_rxq:
- 			q->desc_count = vport->rxq_desc_count;
--			q->rx_ptype_lkup = vport->rx_ptype_lkup;
- 			q->netdev = vport->netdev;
- 			q->bufq_sets = rx_qgrp->splitq.bufq_sets;
- 			q->idx = (i * num_rxq) + j;
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index a4c04a7bac975..1215dbb11b8a2 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -2552,34 +2552,143 @@ static void idpf_finalize_ptype_lookup(struct libeth_rx_pt *ptype)
- 	libeth_rx_pt_gen_hash_type(ptype);
- }
- 
-+/**
-+ * idpf_parse_protocol_ids - parse protocol IDs for a given packet type
-+ * @ptype: packet type to parse
-+ * @rx_pt: store the parsed packet type info into
-+ */
-+static void idpf_parse_protocol_ids(struct virtchnl2_ptype *ptype,
-+				    struct libeth_rx_pt *rx_pt)
-+{
-+	struct idpf_ptype_state pstate = {};
++	/* The checksum field can be cut off if the packet was trimmed after the
++	 * checksum was requested.
++	 */
++	if (csum_type && skb->ip_summed == CHECKSUM_PARTIAL) {
++		int offset = skb_checksum_start_offset(skb) + skb->csum_offset;
 +
-+	for (u32 j = 0; j < ptype->proto_id_count; j++) {
-+		u16 id = le16_to_cpu(ptype->proto_id[j]);
-+
-+		switch (id) {
-+		case VIRTCHNL2_PROTO_HDR_GRE:
-+			if (pstate.tunnel_state == IDPF_PTYPE_TUNNEL_IP) {
-+				rx_pt->tunnel_type =
-+					LIBETH_RX_PT_TUNNEL_IP_GRENAT;
-+				pstate.tunnel_state |=
-+					IDPF_PTYPE_TUNNEL_IP_GRENAT;
-+			}
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_MAC:
-+			rx_pt->outer_ip = LIBETH_RX_PT_OUTER_L2;
-+			if (pstate.tunnel_state == IDPF_TUN_IP_GRE) {
-+				rx_pt->tunnel_type =
-+					LIBETH_RX_PT_TUNNEL_IP_GRENAT_MAC;
-+				pstate.tunnel_state |=
-+					IDPF_PTYPE_TUNNEL_IP_GRENAT_MAC;
-+			}
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_IPV4:
-+			idpf_fill_ptype_lookup(rx_pt, &pstate, true, false);
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_IPV6:
-+			idpf_fill_ptype_lookup(rx_pt, &pstate, false, false);
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_IPV4_FRAG:
-+			idpf_fill_ptype_lookup(rx_pt, &pstate, true, true);
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_IPV6_FRAG:
-+			idpf_fill_ptype_lookup(rx_pt, &pstate, false, true);
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_UDP:
-+			rx_pt->inner_prot = LIBETH_RX_PT_INNER_UDP;
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_TCP:
-+			rx_pt->inner_prot = LIBETH_RX_PT_INNER_TCP;
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_SCTP:
-+			rx_pt->inner_prot = LIBETH_RX_PT_INNER_SCTP;
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_ICMP:
-+			rx_pt->inner_prot = LIBETH_RX_PT_INNER_ICMP;
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_PAY:
-+			rx_pt->payload_layer = LIBETH_RX_PT_PAYLOAD_L2;
-+			break;
-+		case VIRTCHNL2_PROTO_HDR_ICMPV6:
-+		case VIRTCHNL2_PROTO_HDR_IPV6_EH:
-+		case VIRTCHNL2_PROTO_HDR_PRE_MAC:
-+		case VIRTCHNL2_PROTO_HDR_POST_MAC:
-+		case VIRTCHNL2_PROTO_HDR_ETHERTYPE:
-+		case VIRTCHNL2_PROTO_HDR_SVLAN:
-+		case VIRTCHNL2_PROTO_HDR_CVLAN:
-+		case VIRTCHNL2_PROTO_HDR_MPLS:
-+		case VIRTCHNL2_PROTO_HDR_MMPLS:
-+		case VIRTCHNL2_PROTO_HDR_PTP:
-+		case VIRTCHNL2_PROTO_HDR_CTRL:
-+		case VIRTCHNL2_PROTO_HDR_LLDP:
-+		case VIRTCHNL2_PROTO_HDR_ARP:
-+		case VIRTCHNL2_PROTO_HDR_ECP:
-+		case VIRTCHNL2_PROTO_HDR_EAPOL:
-+		case VIRTCHNL2_PROTO_HDR_PPPOD:
-+		case VIRTCHNL2_PROTO_HDR_PPPOE:
-+		case VIRTCHNL2_PROTO_HDR_IGMP:
-+		case VIRTCHNL2_PROTO_HDR_AH:
-+		case VIRTCHNL2_PROTO_HDR_ESP:
-+		case VIRTCHNL2_PROTO_HDR_IKE:
-+		case VIRTCHNL2_PROTO_HDR_NATT_KEEP:
-+		case VIRTCHNL2_PROTO_HDR_L2TPV2:
-+		case VIRTCHNL2_PROTO_HDR_L2TPV2_CONTROL:
-+		case VIRTCHNL2_PROTO_HDR_L2TPV3:
-+		case VIRTCHNL2_PROTO_HDR_GTP:
-+		case VIRTCHNL2_PROTO_HDR_GTP_EH:
-+		case VIRTCHNL2_PROTO_HDR_GTPCV2:
-+		case VIRTCHNL2_PROTO_HDR_GTPC_TEID:
-+		case VIRTCHNL2_PROTO_HDR_GTPU:
-+		case VIRTCHNL2_PROTO_HDR_GTPU_UL:
-+		case VIRTCHNL2_PROTO_HDR_GTPU_DL:
-+		case VIRTCHNL2_PROTO_HDR_ECPRI:
-+		case VIRTCHNL2_PROTO_HDR_VRRP:
-+		case VIRTCHNL2_PROTO_HDR_OSPF:
-+		case VIRTCHNL2_PROTO_HDR_TUN:
-+		case VIRTCHNL2_PROTO_HDR_NVGRE:
-+		case VIRTCHNL2_PROTO_HDR_VXLAN:
-+		case VIRTCHNL2_PROTO_HDR_VXLAN_GPE:
-+		case VIRTCHNL2_PROTO_HDR_GENEVE:
-+		case VIRTCHNL2_PROTO_HDR_NSH:
-+		case VIRTCHNL2_PROTO_HDR_QUIC:
-+		case VIRTCHNL2_PROTO_HDR_PFCP:
-+		case VIRTCHNL2_PROTO_HDR_PFCP_NODE:
-+		case VIRTCHNL2_PROTO_HDR_PFCP_SESSION:
-+		case VIRTCHNL2_PROTO_HDR_RTP:
-+		case VIRTCHNL2_PROTO_HDR_NO_PROTO:
-+			break;
-+		default:
-+			break;
-+		}
-+	}
-+}
-+
- /**
-  * idpf_send_get_rx_ptype_msg - Send virtchnl for ptype info
-- * @vport: virtual port data structure
-+ * @adapter: driver specific private structure
-  *
-- * Returns 0 on success, negative on failure.
-+ * Return: 0 on success, negative on failure.
-  */
--int idpf_send_get_rx_ptype_msg(struct idpf_vport *vport)
-+static int idpf_send_get_rx_ptype_msg(struct idpf_adapter *adapter)
- {
- 	struct virtchnl2_get_ptype_info *get_ptype_info __free(kfree) = NULL;
- 	struct virtchnl2_get_ptype_info *ptype_info __free(kfree) = NULL;
--	struct libeth_rx_pt *ptype_lkup __free(kfree) = NULL;
--	int max_ptype, ptypes_recvd = 0, ptype_offset;
--	struct idpf_adapter *adapter = vport->adapter;
-+	struct libeth_rx_pt *singleq_pt_lkup __free(kfree) = NULL;
-+	struct libeth_rx_pt *splitq_pt_lkup __free(kfree) = NULL;
- 	struct idpf_vc_xn_params xn_params = {};
-+	int ptypes_recvd = 0, ptype_offset;
-+	u32 max_ptype = IDPF_RX_MAX_PTYPE;
- 	u16 next_ptype_id = 0;
- 	ssize_t reply_sz;
--	int i, j, k;
- 
--	if (vport->rx_ptype_lkup)
--		return 0;
--
--	if (idpf_is_queue_model_split(vport->rxq_model))
--		max_ptype = IDPF_RX_MAX_PTYPE;
--	else
--		max_ptype = IDPF_RX_MAX_BASE_PTYPE;
-+	singleq_pt_lkup = kcalloc(IDPF_RX_MAX_BASE_PTYPE,
-+				  sizeof(*singleq_pt_lkup), GFP_KERNEL);
-+	if (!singleq_pt_lkup)
-+		return -ENOMEM;
- 
--	ptype_lkup = kcalloc(max_ptype, sizeof(*ptype_lkup), GFP_KERNEL);
--	if (!ptype_lkup)
-+	splitq_pt_lkup = kcalloc(max_ptype, sizeof(*splitq_pt_lkup), GFP_KERNEL);
-+	if (!splitq_pt_lkup)
- 		return -ENOMEM;
- 
- 	get_ptype_info = kzalloc(sizeof(*get_ptype_info), GFP_KERNEL);
-@@ -2620,154 +2729,61 @@ int idpf_send_get_rx_ptype_msg(struct idpf_vport *vport)
- 
- 		ptype_offset = IDPF_RX_PTYPE_HDR_SZ;
- 
--		for (i = 0; i < le16_to_cpu(ptype_info->num_ptypes); i++) {
--			struct idpf_ptype_state pstate = { };
-+		for (u16 i = 0; i < le16_to_cpu(ptype_info->num_ptypes); i++) {
-+			struct libeth_rx_pt rx_pt = {};
- 			struct virtchnl2_ptype *ptype;
--			u16 id;
-+			u16 pt_10, pt_8;
- 
- 			ptype = (struct virtchnl2_ptype *)
- 					((u8 *)ptype_info + ptype_offset);
- 
-+			pt_10 = le16_to_cpu(ptype->ptype_id_10);
-+			pt_8 = ptype->ptype_id_8;
-+
- 			ptype_offset += IDPF_GET_PTYPE_SIZE(ptype);
- 			if (ptype_offset > IDPF_CTLQ_MAX_BUF_LEN)
- 				return -EINVAL;
- 
- 			/* 0xFFFF indicates end of ptypes */
--			if (le16_to_cpu(ptype->ptype_id_10) ==
--							IDPF_INVALID_PTYPE_ID)
-+			if (pt_10 == IDPF_INVALID_PTYPE_ID)
- 				goto out;
-+			if (pt_10 >= max_ptype)
-+				return -EINVAL;
- 
--			if (idpf_is_queue_model_split(vport->rxq_model))
--				k = le16_to_cpu(ptype->ptype_id_10);
--			else
--				k = ptype->ptype_id_8;
--
--			for (j = 0; j < ptype->proto_id_count; j++) {
--				id = le16_to_cpu(ptype->proto_id[j]);
--				switch (id) {
--				case VIRTCHNL2_PROTO_HDR_GRE:
--					if (pstate.tunnel_state ==
--							IDPF_PTYPE_TUNNEL_IP) {
--						ptype_lkup[k].tunnel_type =
--						LIBETH_RX_PT_TUNNEL_IP_GRENAT;
--						pstate.tunnel_state |=
--						IDPF_PTYPE_TUNNEL_IP_GRENAT;
--					}
--					break;
--				case VIRTCHNL2_PROTO_HDR_MAC:
--					ptype_lkup[k].outer_ip =
--						LIBETH_RX_PT_OUTER_L2;
--					if (pstate.tunnel_state ==
--							IDPF_TUN_IP_GRE) {
--						ptype_lkup[k].tunnel_type =
--						LIBETH_RX_PT_TUNNEL_IP_GRENAT_MAC;
--						pstate.tunnel_state |=
--						IDPF_PTYPE_TUNNEL_IP_GRENAT_MAC;
--					}
--					break;
--				case VIRTCHNL2_PROTO_HDR_IPV4:
--					idpf_fill_ptype_lookup(&ptype_lkup[k],
--							       &pstate, true,
--							       false);
--					break;
--				case VIRTCHNL2_PROTO_HDR_IPV6:
--					idpf_fill_ptype_lookup(&ptype_lkup[k],
--							       &pstate, false,
--							       false);
--					break;
--				case VIRTCHNL2_PROTO_HDR_IPV4_FRAG:
--					idpf_fill_ptype_lookup(&ptype_lkup[k],
--							       &pstate, true,
--							       true);
--					break;
--				case VIRTCHNL2_PROTO_HDR_IPV6_FRAG:
--					idpf_fill_ptype_lookup(&ptype_lkup[k],
--							       &pstate, false,
--							       true);
--					break;
--				case VIRTCHNL2_PROTO_HDR_UDP:
--					ptype_lkup[k].inner_prot =
--					LIBETH_RX_PT_INNER_UDP;
--					break;
--				case VIRTCHNL2_PROTO_HDR_TCP:
--					ptype_lkup[k].inner_prot =
--					LIBETH_RX_PT_INNER_TCP;
--					break;
--				case VIRTCHNL2_PROTO_HDR_SCTP:
--					ptype_lkup[k].inner_prot =
--					LIBETH_RX_PT_INNER_SCTP;
--					break;
--				case VIRTCHNL2_PROTO_HDR_ICMP:
--					ptype_lkup[k].inner_prot =
--					LIBETH_RX_PT_INNER_ICMP;
--					break;
--				case VIRTCHNL2_PROTO_HDR_PAY:
--					ptype_lkup[k].payload_layer =
--						LIBETH_RX_PT_PAYLOAD_L2;
--					break;
--				case VIRTCHNL2_PROTO_HDR_ICMPV6:
--				case VIRTCHNL2_PROTO_HDR_IPV6_EH:
--				case VIRTCHNL2_PROTO_HDR_PRE_MAC:
--				case VIRTCHNL2_PROTO_HDR_POST_MAC:
--				case VIRTCHNL2_PROTO_HDR_ETHERTYPE:
--				case VIRTCHNL2_PROTO_HDR_SVLAN:
--				case VIRTCHNL2_PROTO_HDR_CVLAN:
--				case VIRTCHNL2_PROTO_HDR_MPLS:
--				case VIRTCHNL2_PROTO_HDR_MMPLS:
--				case VIRTCHNL2_PROTO_HDR_PTP:
--				case VIRTCHNL2_PROTO_HDR_CTRL:
--				case VIRTCHNL2_PROTO_HDR_LLDP:
--				case VIRTCHNL2_PROTO_HDR_ARP:
--				case VIRTCHNL2_PROTO_HDR_ECP:
--				case VIRTCHNL2_PROTO_HDR_EAPOL:
--				case VIRTCHNL2_PROTO_HDR_PPPOD:
--				case VIRTCHNL2_PROTO_HDR_PPPOE:
--				case VIRTCHNL2_PROTO_HDR_IGMP:
--				case VIRTCHNL2_PROTO_HDR_AH:
--				case VIRTCHNL2_PROTO_HDR_ESP:
--				case VIRTCHNL2_PROTO_HDR_IKE:
--				case VIRTCHNL2_PROTO_HDR_NATT_KEEP:
--				case VIRTCHNL2_PROTO_HDR_L2TPV2:
--				case VIRTCHNL2_PROTO_HDR_L2TPV2_CONTROL:
--				case VIRTCHNL2_PROTO_HDR_L2TPV3:
--				case VIRTCHNL2_PROTO_HDR_GTP:
--				case VIRTCHNL2_PROTO_HDR_GTP_EH:
--				case VIRTCHNL2_PROTO_HDR_GTPCV2:
--				case VIRTCHNL2_PROTO_HDR_GTPC_TEID:
--				case VIRTCHNL2_PROTO_HDR_GTPU:
--				case VIRTCHNL2_PROTO_HDR_GTPU_UL:
--				case VIRTCHNL2_PROTO_HDR_GTPU_DL:
--				case VIRTCHNL2_PROTO_HDR_ECPRI:
--				case VIRTCHNL2_PROTO_HDR_VRRP:
--				case VIRTCHNL2_PROTO_HDR_OSPF:
--				case VIRTCHNL2_PROTO_HDR_TUN:
--				case VIRTCHNL2_PROTO_HDR_NVGRE:
--				case VIRTCHNL2_PROTO_HDR_VXLAN:
--				case VIRTCHNL2_PROTO_HDR_VXLAN_GPE:
--				case VIRTCHNL2_PROTO_HDR_GENEVE:
--				case VIRTCHNL2_PROTO_HDR_NSH:
--				case VIRTCHNL2_PROTO_HDR_QUIC:
--				case VIRTCHNL2_PROTO_HDR_PFCP:
--				case VIRTCHNL2_PROTO_HDR_PFCP_NODE:
--				case VIRTCHNL2_PROTO_HDR_PFCP_SESSION:
--				case VIRTCHNL2_PROTO_HDR_RTP:
--				case VIRTCHNL2_PROTO_HDR_NO_PROTO:
--					break;
--				default:
--					break;
--				}
--			}
-+			idpf_parse_protocol_ids(ptype, &rx_pt);
-+			idpf_finalize_ptype_lookup(&rx_pt);
- 
--			idpf_finalize_ptype_lookup(&ptype_lkup[k]);
-+			/* For a given protocol ID stack, the ptype value might
-+			 * vary between ptype_id_10 and ptype_id_8. So store
-+			 * them separately for splitq and singleq. Also skip
-+			 * the repeated ptypes in case of singleq.
-+			 */
-+			splitq_pt_lkup[pt_10] = rx_pt;
-+			if (!singleq_pt_lkup[pt_8].outer_ip)
-+				singleq_pt_lkup[pt_8] = rx_pt;
- 		}
- 	}
- 
- out:
--	vport->rx_ptype_lkup = no_free_ptr(ptype_lkup);
-+	adapter->splitq_pt_lkup = no_free_ptr(splitq_pt_lkup);
-+	adapter->singleq_pt_lkup = no_free_ptr(singleq_pt_lkup);
- 
- 	return 0;
- }
- 
-+/**
-+ * idpf_rel_rx_pt_lkup - release RX ptype lookup table
-+ * @adapter: adapter pointer to get the lookup table
-+ */
-+static void idpf_rel_rx_pt_lkup(struct idpf_adapter *adapter)
-+{
-+	kfree(adapter->splitq_pt_lkup);
-+	adapter->splitq_pt_lkup = NULL;
-+
-+	kfree(adapter->singleq_pt_lkup);
-+	adapter->singleq_pt_lkup = NULL;
-+}
-+
- /**
-  * idpf_send_ena_dis_loopback_msg - Send virtchnl enable/disable loopback
-  *				    message
-@@ -3043,6 +3059,13 @@ int idpf_vc_core_init(struct idpf_adapter *adapter)
- 		goto err_intr_req;
- 	}
- 
-+	err = idpf_send_get_rx_ptype_msg(adapter);
-+	if (err) {
-+		dev_err(&adapter->pdev->dev, "failed to get RX ptypes: %d\n",
-+			err);
-+		goto intr_rel;
++		if (unlikely(offset < 0 ||
++			     offset + sizeof(__sum16) > skb_headlen(skb)))
++			return -EINVAL;
 +	}
 +
- 	idpf_init_avail_queues(adapter);
+ 	required_headroom += additional_header_len;
  
- 	/* Skew the delay for init tasks for each function based on fn number
-@@ -3055,6 +3078,8 @@ int idpf_vc_core_init(struct idpf_adapter *adapter)
+ 	if (skb_cow_head(skb, required_headroom) < 0)
+@@ -268,10 +279,10 @@ void rmnet_egress_handler(struct sk_buff *skb)
+ 		goto drop;
  
- 	return 0;
+ 	err = rmnet_map_egress_handler(skb, port, mux_id, orig_dev);
+-	if (err == -ENOMEM)
+-		goto drop;
+-	else if (err == -EINPROGRESS)
++	if (err == -EINPROGRESS)
+ 		return;
++	else if (err)
++		goto drop;
  
-+intr_rel:
-+	idpf_intr_rel(adapter);
- err_intr_req:
- 	cancel_delayed_work_sync(&adapter->serv_task);
- 	cancel_delayed_work_sync(&adapter->mbx_task);
-@@ -3106,6 +3131,7 @@ void idpf_vc_core_deinit(struct idpf_adapter *adapter)
- 		idpf_vc_xn_shutdown(adapter->vcxn_mngr);
+ 	rmnet_vnd_tx_fixup(skb, orig_dev);
  
- 	idpf_deinit_task(adapter);
-+	idpf_rel_rx_pt_lkup(adapter);
- 	idpf_intr_rel(adapter);
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
+index e4867e5829c..d86682f1b0d 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
+@@ -9,6 +9,7 @@
+ #include <linux/ipv6.h>
+ #include <net/ip6_checksum.h>
+ #include <linux/bitfield.h>
++#include <linux/unaligned.h>
+ #include "rmnet_config.h"
+ #include "rmnet_map.h"
+ #include "rmnet_private.h"
+@@ -164,16 +165,16 @@ rmnet_map_ipv6_dl_csum_trailer(struct sk_buff *skb,
+ }
+ #endif
  
- 	if (remove_in_prog)
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
-index 83068c65f9511..b317b3c3724da 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
-@@ -61,7 +61,6 @@ int idpf_set_promiscuous(struct idpf_adapter *adapter,
- 			 struct idpf_vport_user_config_data *config_data,
- 			 u32 vport_id);
- int idpf_check_supported_desc_ids(struct idpf_vport *vport);
--int idpf_send_get_rx_ptype_msg(struct idpf_vport *vport);
- int idpf_send_ena_dis_loopback_msg(struct idpf_vport *vport);
- int idpf_send_get_stats_msg(struct idpf_vport *vport);
- int idpf_send_set_sriov_vfs_msg(struct idpf_adapter *adapter, u16 num_vfs);
+-static void rmnet_map_complement_ipv4_txporthdr_csum_field(struct iphdr *ip4h)
++/* The hardware wants the pseudo header checksum inverted. Don't look for it
++ * with the header length in the packet, that can point past the data.
++ */
++static void rmnet_map_complement_csum_field(struct sk_buff *skb, u8 protocol)
+ {
+-	void *txphdr;
+-	u16 *csum;
+-
+-	txphdr = (void *)ip4h + ip4h->ihl * 4;
++	__sum16 *csum;
+ 
+-	if (ip4h->protocol == IPPROTO_TCP || ip4h->protocol == IPPROTO_UDP) {
+-		csum = (u16 *)rmnet_map_get_csum_field(ip4h->protocol, txphdr);
+-		*csum = ~(*csum);
++	if (protocol == IPPROTO_TCP || protocol == IPPROTO_UDP) {
++		csum = (__sum16 *)(skb_checksum_start(skb) + skb->csum_offset);
++		put_unaligned(~get_unaligned(csum), csum);
+ 	}
+ }
+ 
+@@ -194,24 +195,10 @@ rmnet_map_ipv4_ul_csum_header(struct iphdr *iphdr,
+ 
+ 	skb->ip_summed = CHECKSUM_NONE;
+ 
+-	rmnet_map_complement_ipv4_txporthdr_csum_field(iphdr);
++	rmnet_map_complement_csum_field(skb, iphdr->protocol);
+ }
+ 
+ #if IS_ENABLED(CONFIG_IPV6)
+-static void
+-rmnet_map_complement_ipv6_txporthdr_csum_field(struct ipv6hdr *ip6h)
+-{
+-	void *txphdr;
+-	u16 *csum;
+-
+-	txphdr = ip6h + 1;
+-
+-	if (ip6h->nexthdr == IPPROTO_TCP || ip6h->nexthdr == IPPROTO_UDP) {
+-		csum = (u16 *)rmnet_map_get_csum_field(ip6h->nexthdr, txphdr);
+-		*csum = ~(*csum);
+-	}
+-}
+-
+ static void
+ rmnet_map_ipv6_ul_csum_header(struct ipv6hdr *ipv6hdr,
+ 			      struct rmnet_map_ul_csum_header *ul_header,
+@@ -229,7 +216,7 @@ rmnet_map_ipv6_ul_csum_header(struct ipv6hdr *ipv6hdr,
+ 
+ 	skb->ip_summed = CHECKSUM_NONE;
+ 
+-	rmnet_map_complement_ipv6_txporthdr_csum_field(ipv6hdr);
++	rmnet_map_complement_csum_field(skb, ipv6hdr->nexthdr);
+ }
+ #else
+ static void
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.43.0
 
