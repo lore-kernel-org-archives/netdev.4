@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798641902;
-	b=x1/z+AJEMM2cy1FpJeZhp/sEdo1W326OULgMqcFAlxZgVF7hHlZ3mjBiK7XMYGoXtFl5
-	 VWc9LXycubDd56k+fd5Ij1VqXEhVoZInLdzMLeroODXDgkoM0EG2TdwNP7VppEhzNFPI1
-	 GXsr9WUGmVUV2tj9NK953TrICKy1Aie7Nn7Nv36d83n7ShfVF3El8oM/Usd4hVUD9rvvs
-	 X3sInOUQs/2piFjQkTuOPE4K54iyuimMtRYfBRSDRmFkuGoo2nlZ69P6BjNINLIybG3ce
-	 CLqUuQkwDgGYS8X4yEG0XwNQL5O6QJlTG4opw794XLvCbF6WQ8nPviQwFSqjR7pnwWw==
+	t=1798642238;
+	b=AZez6vkFXTx+KGYti8CNCdtp/Sv3hgH88Paazv6dwt7X9cgHbhAGWLHrQHbpVx6ZqKqj
+	 g1Y1txAvoovGucJJGN/5bxBZivD0dkhhQSiuaFkY5XwbzbARCKeZQ9vQL2CV9O6OqTJXh
+	 0xXDP4eYQ8TzwKEPKHQzzbj3L8xy6f9/zKek5ETLqAlioOXnzYEBd7x94um32dwXrt51H
+	 2JbPdwl84Ga9YGcJjAZSszo+8rQiDKNqdYoD/lNBwR/SVBpDx9lRaKXUzkfSf92AtQsf3
+	 j/nj5YkSsxlH5h0BdlaJOQ6kc9wVxdSQzU4nTE8fCbsgRRLKm1BQ8JYz9f7pSbt9d4g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641902;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1JYuaYQXxEtez0sa0AhxxggT12Vtn+ORy6eOfql7S74=;
-	b=16RsmfEUW48A6gmrJjX0Q6i8C011DRH0WFqg/QXlkJmXsi+Wfej2E+h/PZv5kOS5lTy9
-	 yXynRkUyUMyY+W0tf2UbFbvyfwGxvdhW1VJbyYz1rDqBThi92/AqHE3t4bqIsqfpIhxXP
-	 P7HlzuV+3TMYh9yOxaRinK4UFv2NpnpkUaMjoFYp13Z/VxkEvHSnx+WAx1TwOYblj5ced
-	 TC90QFlXRiUSBAd0HMwUl8aNIWgIkIy1QUh99pFuPy8POHKteGZ3G7lmdAB/zz/+eHn+i
-	 768MtH0sSozGsEF0kI6s71f/obnvo4RWghI+7TQyeyb2C5yb2yP8qXFPF9GdbxhKqyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798642238;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Z365omg7LsCD1ZM0T88W48DGlq9ypq52jDX/VJk04JQ=;
+	b=rarYjYlQAKDDu22JlKkaemWGKWH6+LPam/SJooHDrZZDrqei8DXqv4QJPsjLYXQh1juf
+	 to4r9mnnMed8F9xsdGpsLgP9rnkRTxY/ZOB9QQMaGVrd56o0g2OBycawJMUpheJoc6Wm+
+	 vTkNgSq+nYf4qbaKzAgII+lizQAAnlxw8V3Bw2e3aIyT5E2x+OE9FgXD81CjjnBJsRywj
+	 XK6qg7FtN3ESiss2fo8qQw/FEBWDjFC8URDTDbd06cN3+VApVDCWNdexvyOl1eGQwwVAm
+	 ZuWYG7m4FuVTyFMR4DKiIrH4xBHK21sDdwXJdgy1/zZvik0qot6utOZiyvR8AEOOWRg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+qzuWsl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Rb+eVvRf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.48
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012048.outbound.protection.outlook.com [52.101.53.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB26C606A31F;
-	Wed, 30 Dec 2026 14:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACB0606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 14:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BACB0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+qzuWsl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798641902;
-	b=gsJ3iJcttL/go+w7o5AA3m+/kXP7OGlzYAF1HOL+casTIGNPIjSZW6cW7XszWRDVPSRw
-	 KlttGQkDe1AbDut/R6fhIS0XprCE/SPbwXqmRGHkQ0fvs+NklLdN01wJFJwccCC3h+OEh
-	 hiXWj6DpkiO19Af8mQgut8B/baHzTKwjGhPM26D+mTAm25xbNi/pem4Drv8eRXkJSSggY
-	 OX5aT1rvJWyNR+r2KloliaPopcoME6pNk1zp5bGM21AIar1Myx4ZyU6Y+F1tbpGdJjKAd
-	 FoRtLF8XAxV6Luy4uwfhNnhaw6YpjpnjB4moHtfCu4PtYeV1//OBkF3LjpnPgMdv8nA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798641902;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1JYuaYQXxEtez0sa0AhxxggT12Vtn+ORy6eOfql7S74=;
-	b=BwKENnKTtYAjJMG39BwJzqtkAh1XspJg8WC/SdQik9TOxEThcyHHsigRsEpl9sYqIE0I
-	 DPIyyLDiS+n1dpzkiz8u4H6m7chgezMIGvFYLDVbso1C6QLxNzvkGGUHcTtA5LEHAMTMp
-	 IjKEWb4PwwlmwQYQtlOioyylKfruBB1KuNQBX2pbFKE+mVucl5qvqe5ny6VT8eU3gecVP
-	 f3rJS/kEO9Q2u+I+YiDmy2Hm7V1/rGHlMB2WxVTA367LPPwZQh7xBPAKRB1dhlVO3LGTH
-	 209hw3DjibB3ltd6IPSUfjNZmMo9gR03oAg2Z+ValjF7Y5kWTsjybwM9aYhGaAG6b1Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CFCE41F000D9;
-	Wed, 30 Dec 2026 14:45:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798641902;
-	bh=1JYuaYQXxEtez0sa0AhxxggT12Vtn+ORy6eOfql7S74=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=R+qzuWsldZMeuWJzpKcP3g57KE3Fo1HjcFSjYTuLyx5y81BimKxrC7hefJLO9j9VC
-	 YFfM2QGzdwK6T/vl4GSR9aEMRq4DgIAsSDIAtbVfo3WiCXcxiy879JhDIytgG3MRzI
-	 +kuvfAa6rPqOnu9AhIdSztA5XNE3Zdv/GHmI2Nzm+rcM6l23qoRYfRJVMJuRQmxHr2
-	 chK49N3Y/K4yoYyKfnItzzNNw3LJhNGdxmoItsk4T6UcFbLQt3nyDsF6PJ/4xWrhKL
-	 /w8XCY+oAkCN/k1S7btb2G1sA9OTz9T6jxVDMLUbWbdB+CmKJc9bl/LEtQrXZwZMzr
-	 qZi5LiW8jxU6w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5BDCE58B5D;
-	Wed, 30 Dec 2026 14:45:01 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Wed, 30 Dec 2026 16:44:58 +0200
-Subject: [PATCH net v2] ppp: check privileges for PPPIOCBRIDGECHAN across
- network namespaces
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Rb+eVvRf
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Dp56KunVfQGzO7Jrp7O3FXu3hX+xtEgZijyJnpBAHD+tLfuEX9YlupLJ/OLJxJUEm0V7VTltBCOfyLJFmb4+qAm1ZfyBJ/jxTa/knlgi0M+TzN1HSMvIajSmZHaYEqNbLbeYLknEgE0Rto8uAbAkiImg5/0lZ4k+OlW7LF0bWFNMm8wYWeGdAZic/5ssPqjJlwfd6CBl7cOvNGCx5VIoo/H1dOQy+xgSiwKKOr+eKJzujljvS1IaBLKSy3fAafi3y+PJkieAHrUPQ99axUXds1S/Emyw5600LetUYkwXUEH4+xnaHlLXwZRipFHDUm/TopcaXJcWjhEq/Suyk9FaLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Z365omg7LsCD1ZM0T88W48DGlq9ypq52jDX/VJk04JQ=;
+ b=YFB9IDYdCH42opktF3ZN2OtSss+zn3SVavlr+pvfh4kNFnzKlaYnUyULr1zXSwIRc+/4WeVT/3tM2TUoJsrvt1rWksUDv0VncCxp2doqM2Vo/kIhst5gZR9fk0fnRlWGKGOpkznkUx2wOcXQpxTm0uXOdxMKvQs4WxJlBev7M2hrxjaA+PMCaB2LRmsvjocGr4ovCZz4U3bUocWkBSC2axDJWl6svQi6HmqPIqYom+mKilxLpYCzMJX3oMoT5sXHBm24O9b8LrVDfp2aXxjImzL9VVixdq1Yl2askJU7gSLJybDhYwzmbhfPksQTBhcvc+gJ4NL774GAzXh5ZreOvQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Z365omg7LsCD1ZM0T88W48DGlq9ypq52jDX/VJk04JQ=;
+ b=Rb+eVvRfvGYOxVJjqXdD9si8qsXWdHgzbhankvtTOq6YrJokpfoz5wfNcY5AAjx/5uaYX7O9JUk16xFCfqU3pAu4sPMiQUa5shkxkCvkzbWhPykDIjHpbrDZcRYEB7TqiFpZ+dFbgtBwcgDN2BXhu3kXFoXjkiBv3D6xDKB/l+MMsZqWk6t0F3uK7AH+f2/10iECpka3upIvziBjuf1ajK1nOTxeJHhU5B33fKmiwvVPaXsVvrhq1fTrVoG4F4cDplKnq19L/5atL3armJnXNgtVgGK2/FICV5aeV4i7Nwb/n/RYdipwCtZL+OnC22HOm+L3ipaj+/S7J09LdctuEg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by LV8PR12MB9714.namprd12.prod.outlook.com (2603:10b6:408:2a0::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Wed, 30 Dec
+ 2026 14:50:31 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 14:50:30 +0000
+Date: Wed, 30 Dec 2026 16:50:23 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: weidongw@illinois.edu
+Cc: Petr Machata <petrm@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Jiri Pirko <jiri@resnulli.us>, netdev@vger.kernel.org
+Subject: Re: [PATCH net] mlxsw: pci: Fix DMA page leak on MAP_FA failure in
+ fw_area_init()
+Message-ID: <20261230145023.GA1486092@shredder>
+References: <20261229-kbug-l1294-v1-1-44d9eaa54d50@illinois.edu>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229-kbug-l1294-v1-1-44d9eaa54d50@illinois.edu>
+X-ClientProxiedBy: TL0P290CA0011.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::13) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,142 +99,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-p-22-v2-1-176339ba109c@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAOkYNWsC/y2NQQ6CMBBFr0JmbQ0dUMCV9zAspnWQ0VBIi0RDu
- LsFXL6fl/dnCOyFA1ySGTxPEqR3EfCQgG3JPVjJPTJgimeNWKpBISrm0jQmqzLSBqI6eG7ks2V
- u4HiEeh/D2zzZjmtg1VoJY++/29mkN/nfrfbupJVWRUFkT3lW5Jhe6UUdydH2HdTLsvwArqc0u
- bAAAAA=
-X-Change-ID: 20261228-p-22-ee8bfb393a1b
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Tom Parkin <tparkin@katalix.com>, Willem de Bruijn <willemb@google.com>
-Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
- Arad Cohen <arcohen@akamai.com>, Simon Horman <horms@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
- stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798641898; l=4670;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=7RPKApC/nIr+4XF8AbenX8VS2B+IxnIJuUKCmYBBDmY=;
- b=P/RRoUIh/BozQSA4Oqns3OwqmznWAU3Do68wDdTgCFcpNfLUoktJEz9ljAd6Uf3PJue2EwEtD
- z6W7Q5WBF2lCQutw/qtWSanm1htZmG/5eILkzQ5Gf+cqjQLm3wC1a+k
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|LV8PR12MB9714:EE_
+X-MS-Office365-Filtering-Correlation-Id: 05a8f838-2cd5-4169-cca2-08df66844012
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|261223233116899003|366016|23010399003|1800799024|11063799006|56012099006|261009223027099003|6133799003|22082099003|18002099003|261022075727099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	eWbfDTwclyqrW+l/wBdbgtp+GAMxSGTkNe0Nd2y5Etrip+ZiSA8YbhN4mN2FqjQO/oFtHXBic7lloXqnoXslPN51jJFFPvCL7RteDD0lFkQNqh678EqPsmZ8o4RJ2dSyMkQFiX7PIOUAnwbmtnK4HCQ7TRwGZsgyUi8We9t6MJRlS06Ry2+JeVXJSmw8/DR1OSTlBDvapAqtfdxM2AL2tXfkg6y1Ul+cPg98NPLOSdFiYviVsMRQCPACR8nhJ/CKCkIC8cOR7YQUSTBSyUB3/r/X0MW0uwWj0heA8cBMEfWpw/Gyfq+Q+wNTtr0Y4buqOpCoXaERYD+uV9I3iefh6JtP8Z0tWP3Puy49Wh5+SjW8f/d6EeA3zn9FEZDyU+I0rkV9QfXusqGz1j/vmqUQn0IS0Mt345HVT3cCd+vwA+m4gwqR1bXNOQLUujpWmXpbgZgC/ZBHstxcsskANVChVyfw2uAWLM1QWfKMfPG64gpQTR7RWsG38duw/GEHvqe3jB+iwJrXa6OP2rBDE5YqXGK37mKpkon+jihm/sn4CgjaBRIE4sDK10wdTC+TRCJH7f/S9NY64iz5acWB5z0rXgJKorWb9TiyrU+7C6XAgfZC30uJ2RKnjmWAZ+aUGvDekajPz/q54wlCElOwvyVYzIb8rMamOUNqG78zapyWPjo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261022075727099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?0QYnDhDrKVoS8ak3li5oO6FwCF+VWo+0EohLh3Deicq+VmDn5cGlCddq4zfA?=
+ =?us-ascii?Q?A7XlyQw2gvm5uX0/ajDvyXLMKBjLicsjaVvd8qkjmsjoR9npUYXKuTQPdlE3?=
+ =?us-ascii?Q?4LCYilCXewoAchACIhVMgbFgwJWW0Lm2YZzLc1caPSWy0diPaz5xAt8clVys?=
+ =?us-ascii?Q?AvLtI0HBFmUKBATDlmQ/sZHhcGHHVoMcsGXrohmheKFALKYHwyqthj13Z+gK?=
+ =?us-ascii?Q?Hr/w6sdsCPXHd/R19jMKmFKnP1FZaY66t8YtnJwWOJEKDQ/Wu59k5QdGeYOH?=
+ =?us-ascii?Q?a8vXjHIgqwem7T2xAkE+hLBNfvJGZqbwj16PZYaAU9vrNJgxeFwWUup34mEn?=
+ =?us-ascii?Q?VkIN/cYctSY51UezwDNApFmz8vlzLHTMuSkfDLgXr+7ApFrcuS+pGDoIbRes?=
+ =?us-ascii?Q?zAKO4W4XspKtbYc+Ffd7d/Uvh6NEkM0OZOhg2JnVNIGa0Wn3UUKTU4e+ZpsN?=
+ =?us-ascii?Q?O56lFQH1AP2woQfxvNCLAoS97+GLQFVbwxAlcxQZVgilnyDKfGfOyvOjjnaJ?=
+ =?us-ascii?Q?FOrF+aQDC7ATeTHUMSAX3hFYIhGMU2dfLF1r8R7pnfIjfvqwCP/3r5lvF3kW?=
+ =?us-ascii?Q?cA2LBXmOeQiM05rULrasOoFUgqfoOdTc7K+i+I7nZp1In/fVJx3VhrMiPyy5?=
+ =?us-ascii?Q?cRv4U2wyZ52x8hRTQpZRrIzTYcyx4PfYN3r6l4v1SRTOVjj6y9n0kU/0Z1xL?=
+ =?us-ascii?Q?hM/MQhZ2Wpm6ODDU45Mj06dLL+h5xB/M+3LHyHyhvsVz1gRMTHvnuNCwf9MG?=
+ =?us-ascii?Q?tvVfaDe9QTpkHereLhwLrBpJhKmMxyLjarYWqLemGB0UeHqtbrJUJXFVl6GT?=
+ =?us-ascii?Q?X+rX4/A+BIe+ZQ/77w7wZkWlyADEhJ2wo3HaiZTtGlrNYfi14P2Jydte9whz?=
+ =?us-ascii?Q?W/oitR4UVGtyozu2S7q4zHPn6Gi7ZapLyGkDao8xS85YnlWXPKjldPNUa+1j?=
+ =?us-ascii?Q?i2YxlOzLroLHp4Z+xR45kdEFiOwRn2nujx7FSTL/q11/Ga8m6B2OyFe1zvTj?=
+ =?us-ascii?Q?HaBht0qyC+5LR7NBGESINBix6/1OrtUy9Q2UULHOua+2H1Vfo/YTwDKNUc5w?=
+ =?us-ascii?Q?km8rEE2KOGtNUFOLQP14e85zNuIkskacrjWNv01ueLOaE7KNdCoeZZtPC/Du?=
+ =?us-ascii?Q?Vy2lZD1UzNbgNQJh4ikUeTG+4PHsZ+Mojr2EM25nlcH9pvdwhZC0NlktnqHl?=
+ =?us-ascii?Q?Y4w49R8FQq/Wwb9XxI+nvhYGrxIKwZ5WUTC/ceaeN8TnJiVpKPTJVjHTqQCB?=
+ =?us-ascii?Q?7+kPrImgeD63PQYwtXmODppqwMBRiQlRcqxqFD3uL6AfEAnJlN1Xf50HqBXt?=
+ =?us-ascii?Q?pAKJZbR0e71Vp1p0RIvTB+SdQvVfL0UaHJ4Hs7xUayQhkGcoek2hb8jbP8aA?=
+ =?us-ascii?Q?KwtIZddwgMk5KTcfJKspzHSkAuod7lMMX3R8kj/qiJpa6uYvBOYKKC8gHNrw?=
+ =?us-ascii?Q?9fkuWemsAYiwg1yIHPG5Puu0kSPuJ85PqLptKmVJpAVsb5fZ2+EAbif2XhrY?=
+ =?us-ascii?Q?E5q1K1gL++FEab0+0pqenOggYqquoVyCE+DHZFyVJ+bIkHbTlqk47bH8E6If?=
+ =?us-ascii?Q?Zgsx8qvbtfOjHptLnotV/stAS9ticHUMNCM/74wbPWJ9TtclDMFQqjoKGjwy?=
+ =?us-ascii?Q?EgKdrAj9Bg5ssfhKL+AnlVkeTu4GHLLWGWFRrV1d+oc7ru6DGQT9Q3PCf/uV?=
+ =?us-ascii?Q?T8nL6W6fC6IgC88QBwKEo0Gqv3fqVaUmg1GllX4SXzSxGhfs?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 05a8f838-2cd5-4169-cca2-08df66844012
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 14:50:30.7790
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hF6lbGn5oh3fQwVkJ0D0ht8p6jhL5S4Q1S/9hCFd3Z3kMexy7hcNfSzEj9iDMw6uQvp3A0dQ1wuG1/TJgpn1gA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9714
 
-From: Shahak Morag <smorag@akamai.com>
+On Tue, Dec 29, 2026 at 12:58:25PM -0600, Weidong Wang via B4 Relay wrote:
+> From: Weidong Wang <weidongw@illinois.edu>
+> 
+> If mlxsw_cmd_map_fa() fails inside the loop of mlxsw_pci_fw_area_init(),
+> the error path frees pages 0 to i - 1, but page i is already allocated
+> and is leaked. Increment i before the jump so that it is freed too.
 
-PPPIOCBRIDGECHAN is issued on a /dev/ppp file that is already attached
-to a channel, so it never reaches the CAP_NET_ADMIN check that
-ppp_unattached_ioctl() does for the target namespace. It still looks
-up the target channel in current->nsproxy->net_ns.
+Another problem in this error path is that we don't call UNMAP_FA before
+freeing the pages, so they might still be used by the device. Please
+fold the following diff into v2 and adjust the subject and commit
+message accordingly. Note that it's safe to call UNMAP_FA even if we
+didn't call MAP_FA (tested).
 
-A user with no privileges in the initial namespaces, but with access to
-/dev/ppp (only root has it by default), can attach a channel in its own
-user and network namespace, pass the file to a process in the initial
-namespace and bridge it to a host PPP channel that is not yet
-connected. It can then read and inject traffic on that session, and the
-owner can no longer connect the channel.
+pw-bot: cr
 
-Require CAP_NET_ADMIN in the namespace of the target channel if it is
-not the namespace of the channel the file is attached to. Bridging
-between two namespaces stays possible for a privileged caller, and
-nothing changes for bridging inside one namespace.
-
-Found with an AI-assisted code review and reproduced on an unmodified
-kernel, without error injection, with PPPoE over veth and /dev/ppp made
-accessible to uid 1000: the user read and injected frames on a host
-session, and PPPIOCCONNECT on the host channel failed with -EINVAL.
-With this patch the same reproducer gets -EPERM and the host session is
-not affected. The ppp selftests were not run; none of them uses
-PPPIOCBRIDGECHAN.
-
-The fix and this message were written with AI assistance.
-
-Fixes: 4cf476ced45d ("ppp: add PPPIOCBRIDGECHAN and PPPIOCUNBRIDGECHAN ioctls")
-Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
-Tested on net at commit a522a9955927 (x86_64, KASAN, lockdep, QEMU/KVM).
-Bridging still works for root between two namespaces and inside one, and
-for an unprivileged user inside its own namespace. Not tested with pppd
-or L2TP daemons.
-A reproducer is available to the maintainers on request.
-
-Changes in v2:
-- keep bridging between namespaces working for privileged callers: v1
-  changed the lookup and broke it, v2 checks CAP_NET_ADMIN instead
-- document the new error
-- say who can reach this and how it was reproduced and tested
-- new subject and description
-- Link to v1: https://patch.msgid.link/20261229-p-22-v1-1-77aac5437420@akamai.com
----
- Documentation/networking/ppp_generic.rst |  4 +++-
- drivers/net/ppp/ppp_generic.c            | 12 +++++++++++-
- 2 files changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/Documentation/networking/ppp_generic.rst b/Documentation/networking/ppp_generic.rst
-index 66a235f7d448..8257ee9e5433 100644
---- a/Documentation/networking/ppp_generic.rst
-+++ b/Documentation/networking/ppp_generic.rst
-@@ -323,7 +323,9 @@ channel are:
-   not be part of a bridge at the same time as being part of a unit.
-   This ioctl will return an EALREADY error if the channel is already
-   part of a bridge or unit, or ENXIO if the requested channel does not
--  exist.
-+  exist.  It will return an EPERM error if the file belongs to a channel
-+  in another network namespace and the caller does not have CAP_NET_ADMIN
-+  in its own network namespace.
+diff --git a/drivers/net/ethernet/mellanox/mlxsw/pci.c b/drivers/net/ethernet/mellanox/mlxsw/pci.c
+index 38ca1f81c811..e877945af8ee 100644
+--- a/drivers/net/ethernet/mellanox/mlxsw/pci.c
++++ b/drivers/net/ethernet/mellanox/mlxsw/pci.c
+@@ -1749,6 +1749,7 @@ static int mlxsw_pci_fw_area_init(struct mlxsw_pci *mlxsw_pci, char *mbox,
  
- * PPPIOCUNBRIDGECHAN performs the inverse of PPPIOCBRIDGECHAN, unbridging
-   a channel pair.  This ioctl will return an EINVAL error if the channel
-diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-index 040f7f216037..2ece7c613320 100644
---- a/drivers/net/ppp/ppp_generic.c
-+++ b/drivers/net/ppp/ppp_generic.c
-@@ -747,6 +747,7 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 		struct channel *pch, *pchb;
- 		struct ppp_channel *chan;
- 		struct ppp_net *pn;
-+		struct net *net;
- 
- 		pch = PF_TO_CHANNEL(pf);
- 
-@@ -764,8 +765,17 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 		case PPPIOCBRIDGECHAN:
- 			if (get_user(unit, p))
- 				break;
-+			net = current->nsproxy->net_ns;
-+			/* The file can come from another network namespace.
-+			 * Reaching a channel of the caller's namespace with
-+			 * it takes privileges in that namespace.
-+			 */
-+			err = -EPERM;
-+			if (!net_eq(net, pch->chan_net) &&
-+			    !ns_capable(net->user_ns, CAP_NET_ADMIN))
-+				break;
- 			err = -ENXIO;
--			pn = ppp_pernet(current->nsproxy->net_ns);
-+			pn = ppp_pernet(net);
- 			spin_lock_bh(&pn->all_channels_lock);
- 			pchb = ppp_find_channel(pn, unit);
- 			/* Hold a reference to prevent pchb being freed while
-
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-22-ee8bfb393a1b
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
+ err_cmd_map_fa:
+ err_alloc:
++	mlxsw_cmd_unmap_fa(mlxsw_pci->core);
+ 	for (i--; i >= 0; i--) {
+ 		mem_item = &mlxsw_pci->fw_area.items[i];
 
