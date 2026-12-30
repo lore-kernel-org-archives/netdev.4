@@ -1,76 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656723;
-	b=Z1CvUkCN0Wa0Wb+Y+8SdDgpGVaiPOg/JtOt4ZosezEUwPgLEhbLRpYBQiRxY1EG/UAyZ
-	 GJ9nMBLMiHdGv1lfyvmAgVbOu7NYpBioLqsSOZN4kvQhm3e8w840n9p1hBEzzc4XoR/z7
-	 I9NN9ABVJT5/J1pfzVdwJVCOp4ndisbTeMK34pdTPBIhWt7DWeqvBTNF/oQLrR6jw48py
-	 7lCoFSmi/5oBrTMvvgaFbIKzMqO7s3uMh/a90GRNKry1sPVx/CtAetEKlhWEooHW0eJ2T
-	 7ahho0xehIehhf6h4FEg8gMDd8AilskDT7g6cR5k0HX+8rae8A1sNQYVCUSGKV+Vtcg==
+	t=1798656987;
+	b=UVDvBumSZupTdE0BEjT8ak3uO2bbFKgn5MxvQ5Ap3BeYaaMAhyyM5yA6WUdSvThTlbmB
+	 FPdYZmaUJvdK6HTauWjyGF+e0Cx9J/CdIzEpfy6uolgroYqTltkfOwLW3/FOtvCn6pBzA
+	 yB35tblR7p21GWyPMH9Z4bPWlASSHHGsvz+RGzNoPz6qBFrJ+r7dqichtx3JfNqc8fZ71
+	 EgjDDL16w53AZ0Ngkw7BT4w7TaV+qxqAdpu5wBZRsW98dNYTD/S1sCRxNIbsaujy3tVWM
+	 Uj1YmhOKtxz8GWRqyso8KxhYXlf41mn+jzHQK7lM0uY6yZVMmA7ovae2FPlpmT6VVDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656987;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Sv2Kj8tH/uLTy8n722xfgjDbZsljjE/VY3+hslURbWo=;
-	b=PtE5aUFkW/Cbi2VAlK987NOKyqvcL6uSBf+Jzp/UGUdkHcAfyWK8Wdo27xLEsaKP7hPt
-	 /XVvs+zhB6dgDfzP8hf4U2Y6PTTd/jYh7Gyy/qCR6zQ65ngB2EVLfUB3dQPBFyxXhD1jH
-	 QXd0Jld7LuQj6tELmEmMWgak45XhUCUjEsOojCkj+W5JAx76LmsM49DM4gUqIv1EGfjhA
-	 AXEm0OIZgvLGQQtg2X+PF4q48kbsaAREtcxXMUKFzA3Fg8dmYEJyMulIhjuWemGk1vq0V
-	 +hfbc1hDXOICc9C/lAJabrLP2QjTnO5vraR5/BqKl4UQ4Tq/Yu9cMXbudnDv9R7UyIQ==
+	bh=2LGr/BGkWcfZaWEHM6L/8Cd1KMWuhDQieADjYr7JFWE=;
+	b=zxuLjh+SU5bIpFTBoBHxexXXkD7F4Bm1lsPJggGUZMQmo5QRcKsuzuojEawyKTH+4i5P
+	 L32PjUZ4lCxtRDYa1G40eMRLm8g3D1CHqDzsvJRoI+FPmQ4+cJ243tBUGkJW0rijngwA4
+	 359Pu6zbBtben7dTcQ7QdifVaRPXCvPNyFAtSAEwPbqn04dYVKQNeQ+3GPih6KpVWSubJ
+	 zgojcYwIfKxXK90LgmVO/MVQTEhKHsgWYZOo42PzZprVOlpze7drrp9VO/OaIpu1/L1kP
+	 hQUPsPhzdFrvYKMiFljvB+CtC4pCzBQ8rtMNLMMk9nnN/FhYEmHaI5/FA8qPZIVs06g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C7IEt1gx;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8cl9hye;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E337606A684
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E337606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F41606A31F;
+	Wed, 30 Dec 2026 18:56:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C7IEt1gx
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-949b0d3232fso1056225185a.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:52:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798656722; x=1799261522; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Sv2Kj8tH/uLTy8n722xfgjDbZsljjE/VY3+hslURbWo=;
-        b=C7IEt1gxjfw5qVisDOydCCYVRmev1IbWyk5gDy3lkHVvQ9VuaEvwyyJDvL/VolHc6X
-         8Mh6iNFhj+39S9muL8MH36eDxTZfeAkte/WQXl90jz6ngfyMAeLXjxJ+dGQEYb7pTgg4
-         aaaGJtrX06QKMLdi+qyR16YwGjJHNVaM+BKz6GNMXoOj+ga02CCB/WDn/QkwA6XSiw14
-         iyRTk/ykP91WMyxTVrqMxn2TnqZ3+T6bjVRsckf4BjtHUSmimnZKkCq9Bpa/SiZ24+cD
-         rLcT1wPo1dBSXNVzaou2VfLXdyGjWmwVR+ycZGmtApw0THdb27tVqKHzOzXG+qvbCmVV
-         VVOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798656722; x=1799261522;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Sv2Kj8tH/uLTy8n722xfgjDbZsljjE/VY3+hslURbWo=;
-        b=2X1NVI3wRqbjmPSd8Y9OEt9UxPI9ifkvXfy9/gkQXiHWFAmuhR3+pW1kgjRDCwPvKB
-         JirKGbAkkWLVyHP9uGj/j6tnuGyS0obJJ2vdISh/GYtYJWZ4w32BL2f/AKi9fF42W2zw
-         K/WynHSjG5YtC/Hg5peVAcZULn0PR/yoA7+yrslRmLo7QvnNUbpY/xqQA8kGmLcVIi7D
-         BM5LDy3naUqfZVmqSjZa8OIRurExximEZZv7dBPGJHZsvS9CUlmd5txV0X+Rk1kZu7nw
-         bDSDBxf2IQdq5QzpuOqzE4tejwdkHAksMoiRYJAsU/HviznMC0C85T0LQOBUEP1tWavy
-         7NWw==
-X-Forwarded-Encrypted: i=1; AL+hErFUTFQbobUqaetOuRb3k2L4VLe9ivLpmLer0ZR3Bf1kLvS/2RL+GvNjMThLUYk/A70pKPdTNaM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9ROhc2y6brJOH0VMrn8lZ8zSj2C+0ZUKBzzwjMOHxoRLIr7js
-	JHL3c383s6jccVdkhppX1bDpvwYxF2NdBxvKg3HleX4hazhQiGZkPQoZGH8X7Qi2uJPmQYldrsp
-	IFBCbmR3UAw==
-X-Received: from qkkk26.prod.google.com ([2002:a05:620a:7fa:b0:94a:cf62:b883])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:410b:b0:95c:5f1f:88b2
- with SMTP id af79cd13be357-95c5f1f8988mr3094362685a.27.1798656721802; Wed, 30
- Dec 2026 10:52:01 -0800 (PST)
-Date: Wed, 30 Dec 2026 13:52:01 -0500
-In-Reply-To: <CANgPUi2SoikKG=_B4d2CfpSbVsan2KnpL=RXVGV7Yk9QYj8GEw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8cl9hye
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269FF1F000DA;
+	Wed, 30 Dec 2026 18:56:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798656987;
+	bh=2LGr/BGkWcfZaWEHM6L/8Cd1KMWuhDQieADjYr7JFWE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=K8cl9hyecZHF1xlHLZHAq5JlIJIyC1TQ0934LH8h3NWCrV60X+WsbdCkl7KEwjSMh
+	 VOO5CJUAsjGh/nN0bmksnyw7pq3mCwz90M/aAZ74BWBfAsEGjPfUPITtpsCvtJaspa
+	 GWmBve9yBOvz0Pxs71EvJBJkbMfwmG3MpHzBeMnl7lZgRXKRL0KKCRUj32Jnfg49Jk
+	 aHok7otDpNHtEbn75RboR3ePATJmmTHKOJnWuajGlKnI1DIqP4S9s3ekWT4oJAiTo8
+	 XzaebUe2MmUZCQj+NLOF4a3xsV8u9lV3y/knPRWnhCzKrycRRagGM/wDFlYMrgp9Av
+	 E966NtkzPnuPw==
+Date: Wed, 30 Dec 2026 10:56:26 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Jingyi Li <jinli@everpuredata.com>, olteanv@gmail.com,
+ netdev@vger.kernel.org, pabeni@redhat.com, edumazet@kernel.org,
+ davem@davemloft.net, klaus.kudielka@gmail.com, f.fainelli@gmail.com,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net] net: dsa: mv88e6xxx: remove MDIO bus from list when
+ unregistering
+Message-ID: <20261230105626.75105607@kernel.org>
+In-Reply-To: <5f911a98-fba6-43b9-b92f-c5852cb9529e@lunn.ch>
+References: <20261230001434.1608545-1-jinli@everpuredata.com>
+	<5f911a98-fba6-43b9-b92f-c5852cb9529e@lunn.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,52 +61,20 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261221180854.2398402-4-bestswngs@gmail.com> <179809259157.179043.1785032580392231265@kernel.org>
- <CANgPUi2SoikKG=_B4d2CfpSbVsan2KnpL=RXVGV7Yk9QYj8GEw@mail.gmail.com>
-Message-ID: <willemb.aaf6b7aa12af@google.com>
-Subject: Re: [PATCH net] gre: derive GSO outer header length from GRE entry mac_header
-From: Willem de Bruijn <willemb@google.com>
-To: Weiming Shi <bestswngs@gmail.com>, netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	netdev@vger.kernel.org, co+e2314469e27fe82e@bugs.sh, xmei5@asu.edu, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Weiming Shi wrote:
-> On Thu, Dec 24, 2026 at 2:09=E2=80=AFPM <netdev-bot+sashiko@kernel.org> w=
-rote:
-> >
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue(s) to consider.
-> >
-> > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
-> >
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >
-> > - [High] The fix covers GRE but leaves the UDP-tunnel sibling with the
-> >   same bug.
-> >
-> > --
->=20
-> Hi,
->=20
-> Yes, __skb_udp_tunnel_segment() has the same issue (fixing
-> nsh_gso_segment() alone would miss outer NSH). I sent a separate
-> fix for the UDP tunnel path here:
->=20
-> https://lore.kernel.org/all/20261224130228.2545831-2-bestswngs@gmail.com/
+On Wed, 30 Dec 2026 16:38:36 +0100 Andrew Lunn wrote:
+> However, do you have a real use case for unbinding a switch? There has
+> been push back on patches like this, since unbinding is normally a
+> developers tool and not used in production. So it does not actually
+> bother any users. So the patch should go via net-next.
 
-Applied both.
+At the same time, if it crashes and the submitter has a HW to fix - why
+would we delay this after the merge window and have to look at this
+patch twice?
 
-In the future please bundle such patches in a series (but indeed as
-separate patches). That helps establish that no such gaps remain.
-
+I'd prefer we didn't ask noobs to route the fixes to net-next. 
+The routing depends on where we are in the release cycle. 
+Let the person applying the patch push it to the right tree. 
