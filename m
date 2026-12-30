@@ -1,100 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798667324;
-	b=RkJ8U7n7blBKoEP+Q9T7n43Smkns5Jlf0cguVFxOp+pIHcuOe00LCViF8lhK9iOiTieg
-	 ICCQly9BohZA9lkYm4I6x5e+sRpK8LRsW0xGEN3ZidhTUPwDALG7wRUhfV8+XWBq8BHop
-	 FLD9eT6LdLnY+tKw61AuZuLozkRliAX9HSmRYwaxN4v7vQWFzkogVPcDjSA27g/UWE9nM
-	 GyQLDl/cPJK4Px24Qtg+z4XMjVUh0mBZ9HICLmXm+oTreCtZ28xGKNM0S3VcDG+wJukPG
-	 4QFeL+YOMQLvQNC/Vj/BZQMIjlNy+XgnA40N3e4tvLOMCUFLdCTMNThGhR0ZOlmR5sA==
+	t=1798667509;
+	b=OH9GtQyBjeV2wWniQ0tXa8RgAaVcVMTcOBus/1KsQvR9JUMtz8bLCsV2Apfh0S4RnSP6
+	 l0DnbHNaSGvIy3XKfBELozsHMnjPP28CLHHS0Os983RaPvqR6Mw47I1XNI5gMh72V3S/e
+	 PLTV0IpczU4iov9CQPff2YMsdLjttrsssLU9lJFi/V7XMZgtXaJA6oCOmM1boZ+uCWUYo
+	 ZHWYCtvDbRkeEPuS0eSgpYtDs3SgRyDhGiDMod7GnYrmdpeSiZZ4dIkulqx4DNORJjJ2R
+	 5twrA2Zjam9ZMfObQ2fyRMXFuI1DEOVG6s7QLzqqAnxfihq3gV4J4XiEEOPzHuPw2FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798667324;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mMPNKLr/ckOw4Cll6pOT+UR3WHlLICZoRDo+osf2iTI=;
-	b=EhiD4eG/44r/dKFl+TpIePwabgmZEZ8ldv2278eBe9u5tIqMr7AXbxR2eIb+8zpfIxCr
-	 GsIBoOGOFMVsgfjnoX3iJJjWQ6vF8DqgUV5OkIh3ytUdrnw6/Y0XZd6zxfqihEt8gw5kj
-	 3xaI+xpZCcvnV+An8hGnoL3WC/MFXNjH8fN9hSCdf3i7mLC0A1tRSnAarHQy5MrAtyh00
-	 SeUPukgqMk843/XHHj9Xg4tijAXuj2N9n7AJ9sSPb9goEyQF9995UXPlI67fwr7+A365q
-	 /IbEiN/4ecLnWfpaWW1cD8+BvTVW29qKmOgQ5bSzjmsjqjj57x4QCa5JLMTrBoT19LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798667509;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition:X-Mutt-Fcc;
+	bh=9YJ6IzjDnXX4IEz+CCBlEWS4l3mEbNCJmT5G/9xc5cQ=;
+	b=ztjT9KE1XCC7/L55UrfewOvWUTJzWoLXH0g6kLkNptho7VQJRscy2kf5L+aBF7x1guxT
+	 IJ7GlFM7OcgwAfW79IM7scRvt/csA4D3VaXJa3i0pxa2LR51Yfy3qKEsp0XJQuJPHLmpw
+	 N3gBsEHALbjwLrjl498PbqeDmUbI71FLqZ1oYx2Osnd8Xw4hVNY6HQqQv6OPdqFhPHFCX
+	 QNoPpinE7SWYH4EJPuHCWT9/okPQoh1fTAhkDUjPSwTql5RRqZzaXaKB/JWL7fSHvYOdE
+	 QuA9zNPEWI++1DvRqqbG/18yUN5bwYP0/F9wZ/NNIiiGouLkuTLIluWUrK7hYFqckZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nASG3oXm;
-	arc=none smtp.remote-ip=74.125.229.133
-Received: from mail-dl2-f5.google.com (mail-dl2-f5.google.com [74.125.229.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YxE4c7qQ;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EWx1gqZP;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510AA606A688
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 21:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 510AA606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8DEA606A683
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 21:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8DEA606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nASG3oXm
-Received: by mail-dl2-f5.google.com with SMTP id a92af1059eb24-1bd2ee5d04eso826606c88.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:48:44 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YxE4c7qQ;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EWx1gqZP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798667507;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=9YJ6IzjDnXX4IEz+CCBlEWS4l3mEbNCJmT5G/9xc5cQ=;
+	b=YxE4c7qQs+DunKO8pwbjW7duF/XpO3Hg52uyOwS0Efhzf737xmTim8Y3NLQjho1Z2qF7Sk
+	cP9ucnygXQAHYw2GtgtTh0La2kqT7Zrc/BYD92+RENmeCmBWp0+Opg9nk7RSaoLPVEmgNr
+	B7QWGDh0a/vtRhol/5ppZkwgL87TEbU=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-321-t9UT4PWLMhKgvIsQZ5wedA-1; Wed, 30 Dec 2026 21:51:44 +0000
+X-MC-Unique: t9UT4PWLMhKgvIsQZ5wedA-1
+X-Mimecast-MFC-AGG-ID: t9UT4PWLMhKgvIsQZ5wedA_1798667503
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4efeee02543so4923061f8f.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:51:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798667323; x=1799272123; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mMPNKLr/ckOw4Cll6pOT+UR3WHlLICZoRDo+osf2iTI=;
-        b=nASG3oXmLdx49Pj59NgEVCZMrE2nT4sa8YnKyg/rGG9Bf19g+TJ3Z7NSgrhNYkoLKT
-         FS221vzbuY6rxX9hNDDXtvktN0JYTr8UkN+Zl0tPAXaD6OujYiPz9ZRztl0T6yqLtBBY
-         kZQKjp2d+xE7NJY2L05r4kcLm7lJGNaillWjGKQ36BCL58ag9IBxzuI4QxZMRwrWZ5/i
-         sYolPE8jlyY7vp/zm2PQh1hNJkMi/8gvKEyTZ2uD2Eqky7uyh+eUFxNt59i0gf7EQrlo
-         FkmscvtGglhDH2kAg0DtUYStNLlursWRakqpVKq4wVQPrVKlGKTO/H/gykwfYI2J662v
-         rvAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798667323; x=1799272123;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1798667503; x=1799272303; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mMPNKLr/ckOw4Cll6pOT+UR3WHlLICZoRDo+osf2iTI=;
-        b=uTGZ1IqHTKOm/TDJ8NRiHdMGkWwPYnPquRCGGXPuEeY+Qx1Ro5JPJ+cGdN+ATUX+s1
-         fywuTQWDmJWiSLzxdytZOLizR5pOWk0BnjVQ1J0iQ0BOfWpurfoC9G4UlTsBCkFaaebb
-         spGcWW43W0n4AAwi0hpZBOEcMpdMHSk0f5FXAIPlV97uz6EtScVRXdtAH93gPzP7j1FK
-         me+32FutvUARX5/ZU5iKNkO6JsA+Iwe0xHDauVEdI+zobCGQJG765xo85aTg3HpD488h
-         dB6U62qad63bkWYgbGcCC3MEbVcz/OJSjlJdgFERjCeg3z7lexQ+9rgQCuXwWRT1Mcc7
-         gMRA==
-X-Forwarded-Encrypted: i=1; AL+hErGwHjrSPtwYd7mrBtNuXQSuKbA1rPcf41WIPTZaoq/4kt9GgwtO73ADsj1rmnszSSti+Veezqs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPBH7Aiwq+DxzVFA1fLaAMVBzqCUSnfbrkcyQFucqwnU9t9aHX
-	VuU3vchOzdqUiCKoYUSM5TE9GxQ+caxsook36bpHK99cOTEURepHqBWm
-X-Gm-Gg: AZFdTZfrWvsd0vOhI7wYHEcS9E2yKSiGcsnlfv8vvecthEVbMu+P4xnh9/IDgw8Hiat
-	KkrnfzIiRFTOW4ynFsDadrGUt5E9Tm0TuaMndvWF9cV8VPGBNfxiaKb7GstapTVgpnDyReM3w4l
-	MNJXPtFC7jmgevvjb8Evb8FQY4MTCQjWhx2OXjqMfHlfjO9Y5SLWG6QDkQOPD3yg9iygJ+C2b81
-	Kc+uaQnwbeWxiIhKLZzClgixoDEpUlcwAhPkGqYIUpDVRTCi/NFRVsa0v+2nGoUsV4QqUU93OQO
-	VGnKB+XEWELPS6uCuiQeJQ5fA/S9HtJvVFGxeaioyeSmFxZYyA/z4jkx5QOi6f6zc9mJtWGdXVP
-	rNM7nNZc3p0i6xXsUFaYRh1pQwsnHER2OKacUI2DbEMKIYbkEXyl/WW/+fzn+RVZwiHOONhAe+x
-	xzxViR9hUKTwB5iuIj0/i64O6qoHvE2hIYjCvS9gaPqgm+xpkTcqa65U1VkQ9CoxzQNg+UOGyGM
-	IGy98mm6CFbbPZYL5veOF5a39/qXkc0SlzD3/OxKuCwAAeBMiybT6co78eu/UEBxCTj3m1tPhbQ
-	2wEpaScZ8UgLb2sRsaHrGNaBaP/dsGDcL1Bo/T8Aka/WCMHBjoeLvcXY0umMt5qIdg==
-X-Received: by 2002:a05:7300:1345:b0:38a:c470:1ed7 with SMTP id 5a478bee46e88-38d7240d5e3mr7874958eec.1.1798667323239;
-        Wed, 30 Dec 2026 13:48:43 -0800 (PST)
-Received: from localhost ([2a03:2880:9ff:72::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm51226184eec.21.2026.12.30.13.48.42
+        bh=9YJ6IzjDnXX4IEz+CCBlEWS4l3mEbNCJmT5G/9xc5cQ=;
+        b=EWx1gqZPIywe35RtPeqiUIFe1StyMO7eEA5lea7NBmDwo5Os9iBQfYT5ANZELZPcFk
+         YtgmsefjyV5eBFebO9n2nrwJujmbNReAKpx6bBfvOyeKbFEkIVxcHKXU9ApTW9nUZTIQ
+         Qc6uOSqHsHTusIZ92UXpqYjGFkDE1T8A0uYWsM49xBLKkZkl+nmnlzCWHWeUVO36lVH0
+         qlwz+2hODY5Ta0suigSDrNsVHPDOBhjDIbRwErwSGLFkmm3gwSDZBNnMnLvlbjPuygFN
+         QPIyIKg+mDhpshIpvur6uUTU/9/kkee1tkLt9CyNAJi2yxO9wVl6O2QUtLTsmU5kADaG
+         4Qsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798667503; x=1799272303;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9YJ6IzjDnXX4IEz+CCBlEWS4l3mEbNCJmT5G/9xc5cQ=;
+        b=WUeXksgA22v2lTXP4KBhPD6dsojNdDXeKNQQ7KevkyMqKQHKWUOUBcjISFNx3gNBnV
+         Cz2eJCqLm7ufKZ2sagwouidqosY/ksN0BUrrjwybM/l7lsPpDgmeTFuU9t5LdaIwO6Mq
+         /zZI57dNhmd59VZwB/NaCH6EkjaVtXOCh/zstwynCH+JLcqAGVTYyHVzNKlf3axRGtuU
+         nY/h+R6Bqz3eoagJQ9InEqgxNUH5cbZxP4XEf+lUSbRQhkY5D6G/OHXLomPsC50cVpji
+         GqwHy3RYQzBUT8DuH07r/dB1mLrH9IY4EHeUZ9gfSXmr+JbmjrQnMhl6cniTuHNJDHEX
+         y2PQ==
+X-Forwarded-Encrypted: i=1; AL+hErFznUzKYMblEvffKu8V7Uqjo7H4WhT8LT5soI3AS0c2wZMs7cNJT3i+VbwyZeKzsG6p6DEYCkA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNeqMqF/CGdxWDucTxxKRqPZRaBrZaAT/bAy1dOYIc5BeqlOrQ
+	f7XhJ8AeSk2TbowuDxLDQ9kpT5b2723/vSpQWErdkHHEu/sDYs3D3Lh5/dFhxXKKcMbDAuFFZp4
+	37QUbgargCYr0O8nkIkDWLRw7NQzCs2CINv/PEkBNKtVqoJtf0oh+JOnbfg==
+X-Gm-Gg: AZFdTZckmmxPtS+GfPCvfSOSG78LbpqLvPRF3J8qkYL4jGCJllfQr0YRT9A3HTtJVRp
+	gs+BqaLfTYf0mt2v/V6RKwmZnzP8AiNIguc3BPJE+0upf1/XjYaqk9EGz+Fi1fRptKKCZQ6nzMo
+	fdOcx14Ksxkw0jmprbUiQqR8JMEoNNCJ5Jyb/V1xpr88FLfasnLwW3YkosBRXUPmNmoR0vl2C3L
+	7ToUlGGGDUwbwyjsYDdnfDalG4KW13Y4HUuL44at0YDJrB86EJAJt0v1mp54/hfiUK6wzx5QJrO
+	DL4MdrA+jNYR59EplQ1dkXvdKK1NlkYFBkozftFtxarDFNKyW14Jag7P+aywsG3AU3aLuT984J8
+	50g/bItpCtrevNslnWn/2PVNeSC2Ays4tzK+jh48M3o82ka2lYkwf
+X-Received: by 2002:a5d:5f48:0:b0:4f1:4be1:887d with SMTP id ffacd0b85a97d-4f14be18a46mr33304696f8f.57.1798667503401;
+        Wed, 30 Dec 2026 13:51:43 -0800 (PST)
+X-Received: by 2002:a5d:5f48:0:b0:4f1:4be1:887d with SMTP id ffacd0b85a97d-4f14be18a46mr33304681f8f.57.1798667502902;
+        Wed, 30 Dec 2026 13:51:42 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm66941988f8f.27.2026.12.30.13.51.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 13:48:42 -0800 (PST)
-Date: Wed, 30 Dec 2026 13:48:37 -0800
-From: Stanislav Fomichev <sdf.kernel@gmail.com>
-To: Minjun Choi <sbfmt06@gmail.com>
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v3] xsk: don't expose the TX metadata address as a
- hardware timestamp
-Message-ID: <azV7vTmDDvHDJnBj@devvm16445.scu0.facebook.com>
-References: <20261230183650.896-1-sbfmt06@gmail.com>
+        Wed, 30 Dec 2026 13:51:41 -0800 (PST)
+Date: Wed, 30 Dec 2026 16:51:38 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	bobbyeshleman@meta.com, cuitao@kylinos.cn, flyingpenghao@gmail.com,
+	flyingpeng@tencent.com, mst@redhat.com, oss.patchbox@gmail.com,
+	physicalmtea@gmail.com, pulpannie@gmail.com, stable@vger.kernel.org,
+	stjepan.poljak@gmail.com, yangguikun19@qq.com,
+	yhlee@isslab.korea.ac.kr
+Subject: [GIT PULL v2] vhost,virtio: fixes, memcg accounting
+Message-ID: <20261230165138-mutt-send-email-mst@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,91 +116,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230183650.896-1-sbfmt06@gmail.com>
+X-Mutt-Fcc: =sent
 
-On 12/31, Minjun Choi wrote:
-> xsk_skb_metadata() stores the kernel address of the completion timestamp
-> field in skb_shinfo(skb)->xsk_meta, which is in a union with hwtstamps.
-> That is fine while the skb belongs to the sender. But a packet sent over a
-> virtual device such as veth is received with the same shared info, and
-> clones for packet sockets share it as well. A socket with
-> SOF_TIMESTAMPING_RAW_HARDWARE then gets the address as the hardware
-> timestamp of the packet:
-> 
->   hardware timestamp -47801047.176400072 is address 0xff562d33803000c8
-> 
-> An unprivileged user can do this in a user and network namespace. It tells
-> them where the kernel maps the umem, that is memory whose content they
-> control.
-> 
-> The skb destructor already knows the umem address of the packet, and the
-> metadata is at a fixed offset in front of it. So don't store the pointer,
-> but calculate it in the destructor. Packets with a requested timestamp get
-> their own destructor for that, so nothing else has to be stored. The
-> hwtstamps field then stays zero.
-> 
-> On 64-bit, destructor_arg holds the address itself, and its lowest bit is
-> a flag. An odd address loses that bit, and its timestamp would be written
-> one byte too low. So store such an address in struct xsk_addrs, like all
-> addresses on 32-bit. The completion ring then also returns it unchanged.
-> 
-> The bug was found, and this fix and changelog were written, with the help
-> of an AI assistant (Claude). It was tested in QEMU, on x86-64 over veth and
-> virtio-net with KASAN and with PREEMPT_RT, and on 32-bit x86 over
-> virtio-net and e1000, with single and multi-buffer packets, in aligned and
-> unaligned mode.
-> 
-> Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
-> ---
-> v3:
->  - Use a separate destructor for packets with a timestamp, so no bit is
->    needed (Stanislav Fomichev)
->  - Keep only the check for odd addresses from v2
-> v2: https://lore.kernel.org/netdev/20261229140122.707-1-sbfmt06@gmail.com/
-> v1: https://lore.kernel.org/netdev/20261228121924.1200-1-sbfmt06@gmail.com/
-> 
-> 6.18.y has the same bug, but the code around it differs, so this patch will
-> need a backport there.
-> 
->  include/linux/skbuff.h |  5 +---
->  net/xdp/xsk.c          | 57 +++++++++++++++++++++++++++++-------------
->  2 files changed, 40 insertions(+), 22 deletions(-)
-> 
-> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-> index c609cafc7a1..2f1338ec2bb 100644
-> --- a/include/linux/skbuff.h
-> +++ b/include/linux/skbuff.h
-> @@ -613,10 +613,7 @@ struct skb_shared_info {
->  	/* Warning: this field is not always filled in (UFO)! */
->  	unsigned short	gso_segs;
->  	struct sk_buff	*frag_list;
-> -	union {
-> -		struct skb_shared_hwtstamps hwtstamps;
-> -		struct xsk_tx_metadata_compl xsk_meta;
-> -	};
-> +	struct skb_shared_hwtstamps hwtstamps;
->  	unsigned int	gso_type;
->  	u32		tskey;
->  
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 1e9f243de05..28584aa7a1c 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -836,7 +836,7 @@ static struct xsk_addrs *xsk_addrs_alloc(struct sk_buff *skb)
->  
->  static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr)
->  {
-> -	if (IS_ENABLED(CONFIG_64BIT)) {
-> +	if (IS_ENABLED(CONFIG_64BIT) && likely(!(addr & 0x1UL))) {
+Fixed up the missing chunks in 
+      vhost: account the per-device kernel allocations to memcg
+as pointed out by Linus.
 
-nit: this feels like it deserves a comment.. something along the lines
-of "can't use the bit trick when the user address is odd, see
-xsk_skb_complete_tx_timestamp" or something similar. Fine to go as is,
-but if noone pulls within 24h, maybe repost a v4 with a comment
-(and carry the acked-by ofc). Thanks!
+Otherwise the same as v1.
 
-Acked-by: Stanislav Fomichev <sdf@fomichev.me>
+
+The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
+
+  Linux 7.4 (2026-12-20 12:38:16 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
+
+for you to fetch changes up to 17761b73b318d3d4b512ec6bc22dd7199bdfe1f2:
+
+  virtio_blk: validate zone append sector from device (2026-12-30 16:33:21 -0500)
+
+----------------------------------------------------------------
+vhost,virtio: fixes, memcg accounting
+
+We now correctly account the vhost kernel memory allocations to memcg,
+which is the right thing to do, but of course there's always a
+small risk of some misconfigured userspace somewhere breaking.
+
+Besides, just a bunch of small fixes all over the place.  Nothing stands
+out much.
+
+Testing a bunch more.
+
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+
+----------------------------------------------------------------
+Guikun Yang (1):
+      vhost/net: initialize the whole negotiated RX vnet header
+
+Hyokyung Kim (1):
+      virtio_blk: validate zone append sector from device
+
+Jia Jia (1):
+      virtio: console: fix use-after-free after failed restore
+
+Peng Hao (2):
+      vhost-net: free the zerocopy ubufs reference when a vq is reset
+      vhost-net: return the descriptors of a failed TX batch
+
+Stjepan Poljak (1):
+      virtio: Remove debugfs entries when device_add() fails
+
+Tao Cui (1):
+      vhost: account the per-device kernel allocations to memcg
+
+Yehyeong Lee (1):
+      iommu/virtio: bound the probe-property walk to the probe buffer
+
+Yuho Choi (1):
+      vhost-scsi: do not validate vrings during endpoint teardown
+
+ drivers/block/virtio_blk.c    | 65 +++++++++++++++++++++++++++++++++----------
+ drivers/char/virtio_console.c | 50 +++++++++++++++++++++++++++------
+ drivers/iommu/virtio-iommu.c  | 13 +++++----
+ drivers/vhost/net.c           | 49 ++++++++++++++++++++++----------
+ drivers/vhost/scsi.c          | 32 ++++++++++-----------
+ drivers/vhost/vdpa.c          | 14 ++++++----
+ drivers/vhost/vhost.c         | 17 +++++++----
+ drivers/vhost/vsock.c         |  5 ++--
+ drivers/virtio/virtio.c       |  5 ++--
+ 9 files changed, 173 insertions(+), 77 deletions(-)
