@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636747;
-	b=q7tp4NqRF1Ueq4bDJxGzPfOMPtFKFbpWTxYFQrT25QR6iCEF6j62HaRyUoZcddHHQzwZ
-	 Jfhy7kr/idaLNTuLJJQeSBYQ++kd5RYjMwgiJ3MQnBB3ghxSct00SRZbJozSh7dwDhrLB
-	 PthFedtChZwwRCL9k4tezJLBBQWYqGPmQLMR+UhvWwa4jCfbIHrzp3DreROphRr4F3qtl
-	 EWzLwrxtV9vCEris18qMQ+J45fcy5UwIXTf4Xb0a60lEBL2GVxtUtPXIBw7omzQtz4325
-	 K15uv8ACRL/mmMP0wvY4DKfCIBn5TAUg7mXGh2+fbG2v+x6Ql04brdWJyGitx59LxLg==
+	t=1798636757;
+	b=m+QtV2FY7DpZOpQXEycwCCTnhj3mw540s/6gzJL3DEKC8fk3tWpDDWINKQBxfDC/YjkP
+	 yHpnInnpuiczaHDVEO9L1sI8ZuyIzT/SoFtrWMmo/HQvAgs1fr4CgKpSXNhE+aeBMLBSK
+	 IDgdpkZkclEKJKByQnjxtvueNXrDRckol9pgm40jOrYvFdd47a08kOrZ7RFfmjDJu7UeQ
+	 gGSNw3hSMZm9EsTNWEmQ3+Sg7rRnyM0gzhWcc1fBQEelKD+zGzY4hZ+h/3kr+f5plIftt
+	 jO9SUlSg2NItP+kEEjDUUrIsB5ZYdaJQpjyGe0w8u6tIkb0owFJKeAf//g1vNj1VYGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636757;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6PlYPe/WSQQS3uRkVXhVAZra0kFiuOxPeDDw5wsiOuk=;
-	b=PiCdk33v5ZcCX1NtXOjzEWFR77S70f8XglVW4duMwdrzWGTFWXiI3YTTJIVrT3VfQcFq
-	 P1oAAtLgJAT/7Z5gPIxTAeaT4997ynGt07JtO1OuWspckf3UTB1YcRYHsk7Kjg5NJQKR9
-	 MIrQEQbh2T+AFEt29pGyaGjtQ3Ax02473hY4W7qrZB0oE72qyIeltvsAqNogk60UaFaIM
-	 yBihEwDNzqVfyAS+XFSSjd3QslRBjfhzEAcL2k/d11VgZI8mskVY2G1he3Sj7BLppF+4H
-	 Xa4kHAqqV1I+eC8KhPNXFlU7G76fYIuELxbiE09M5YG816VahYdoY1MQOjc/SQ4IRcQ==
+	bh=pJvCqzwRQgYvQXiBZeJY2Onl390RyAAunTkJPHiZNiA=;
+	b=m3RBWygZIGPXbG/usfvxngWnmgbyvw5aI4fe+FYBFWk/2zQ2fMr9OGjiPXQWOnPo/3xb
+	 j8SRzMTwvB9sagFEg8qGdBT8ut4Ewy2DCPrPwKkbVUxTS8SKpuMfNmWxo6nP7JsjkSgFQ
+	 NdTmtM7reKSO3N5LREqXV3QiPhjy0Nz/6th0QXKg81nxLnSuR4EvAhfcwRrFvS/BNeSsr
+	 yVeBwyrXaCtOmqyds0gNanSQeyFMxAZMNuCUIKCa1CU9hzLo4YkL/iSEicAboio0rNADS
+	 UvaFJyXAtgzfFabWEcQFm5MyTseSauLVfboCzHregGhM7BmIStyYsSKpXWvrcfc/bAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ffroot.co.za;
 	spf=pass smtp.mailfrom=ffroot.co.za;
-	dkim=pass header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qgbrT3NV;
-	arc=none smtp.remote-ip=209.85.167.177
-Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
+	dkim=pass header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Aly5/YhN";
+	arc=none smtp.remote-ip=209.85.167.174
+Received: from mail-oi1-f174.google.com (mail-oi1-f174.google.com [209.85.167.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3497606A688
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:19:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3497606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C6E606A689
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:19:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C6E606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ffroot.co.za
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ffroot.co.za
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qgbrT3NV
-Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-4c5d8c7f326so2759157b6e.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 05:19:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Aly5/YhN
+Received: by mail-oi1-f174.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so4301213b6e.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 05:19:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ffroot-co-za.20260707.gappssmtp.com; s=20260707; t=1798636746; x=1799241546; darn=vger.kernel.org;
+        d=ffroot-co-za.20260707.gappssmtp.com; s=20260707; t=1798636756; x=1799241556; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6PlYPe/WSQQS3uRkVXhVAZra0kFiuOxPeDDw5wsiOuk=;
-        b=qgbrT3NV7IuDLtLcmt59H3fxWBo7aAUtSkwME8cCOHAI8B/gJZKdw2ceu+cOXv5tmN
-         ZcarpoxKSqHaBzQPKo3rbysZMZfnS9i4pm3jenvySIDtpkY4RsZyXrR8a/nsIaQqfasl
-         Hsvy6uRiIqnCuKnWQK2eF1kxQHbLQmY5snVrs3TWHVcNTTsFgian0n1/ybBNOkF+PPHK
-         yNNVU8GMdRcafjxwpTdS1GCgtLfVbZJ/llpGHnKkDxKDzx3jfi7UU7QEf8Uy/roYZL/M
-         IyJgOeCCc3Sdi0scLcfN7M5gCL09SvDEXiohXQx9XSBKdNgvkKFJ2k7auBXFvc0vlHXA
-         Kgqw==
+        bh=pJvCqzwRQgYvQXiBZeJY2Onl390RyAAunTkJPHiZNiA=;
+        b=Aly5/YhNpkOpBWZMwW6jWJYKABpsp8Auvq7PZWQAfJ7UCtBc7qbE2fKndtaloxFPTR
+         n2VyD9Z4KOVG+jynTaEPfSeHDK2RqXcWIjaw+y0xHLds604rFS9LK8qoq8B0+y9dhVbu
+         u0ggBdR5svd0Kdp7p6n1tmxKnKF+hJPRsbL8rtPXbjbNWKaXiEMRmPlix38AZTEJcwVG
+         IbeBZyY5hm1miD6m6fsfezZmIwNAZOAoWpYB+IFZ3RrOwf57NJlxRK2W5bPtkddZw3SI
+         pfSdOMkv7HExaY+xn3eawc/DRMTtvQi9wlwrzE1rgGCsjCWzaKaVxtEhQFbjzH4X7gGR
+         SKwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798636746; x=1799241546;
+        d=1e100.net; s=20260707; t=1798636756; x=1799241556;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6PlYPe/WSQQS3uRkVXhVAZra0kFiuOxPeDDw5wsiOuk=;
-        b=dl+4+MDtEh8nEMdhbGOvsHgY40HgJSZ0ruQQvNY045JEnihdv2SnazG/o4GGFt6YNa
-         UkeHQ0Kogh+KSrOkhlQvkUkQ8781JXyGVQo/nZyj246FIIZufGr+2VTYd8ZrRc4mr235
-         YaU2ieuwEis6LZD8rg6QhJLs9NLfISx1vDQot4LJFkfKAS1oZjqm3A43G9wqjSixEjmb
-         qdeWrV8TrPJYby7YLF+vbvppf4fG26MMk1/AEL5dRIVMreYoDfACW0AsSUs6mCsxSiML
-         ZgwRq369Nf8wlElBTDsQyFi1y10HVSBh9SjBKXvHBmY8J0eNONAct6rYP6xO0ausJCQk
-         iOzg==
-X-Forwarded-Encrypted: i=1; AL+hErHGUDSmXb+YXmvYfub0iIMqUMWd/sZshlZXoSlGbafs8UNrZZF2aFN9CUHr82V1ic1yKmYMmno=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJiznWBYNd5vtPOkFxGQtOQiF2GWyQNkuzqPwIghOvFa8ZEraO
-	rWzGOf27uJ//qAH09lWA0Ro6dQ1iKJc0T42c/rUTPF2wmus2inVhmdPVdrWAKGoGk/k=
-X-Gm-Gg: AZFdTZdbQypiA2dJjZKTRVvSS/wbrvUctiGkYgVKuvwNB2LY5lhPYfnJOYAtUCUfX0k
-	Yr9mlS5WphXFMtdZwxpeRH4ovRRgrTAJXgCgGWpTs4Obuj7RKktkRm75aeDuX5fACU1KZsr6k0X
-	Kt/ZFjhFqpdmkpoFaPGGTh289OuYKrMGD11DkRbm420GZBbVBTqo5fQhSbRxbp5T54yHnJhBEgz
-	/et83jRIE10lQKQFOUY74Xt/LJ5pKPssW0giNbhU79+xiMLIy+eMs4Xlr3NLL4SukbF4OOyV/Mz
-	DCDxj/DtDe6NOM3WRhLq8FlaWpLq6zhXd8EH+s8bzkTHhwrthbVn84FhyPePleTFNwX0L0t5wvs
-	qzGzZHTxJHNx6H8Nc08rTjXbHN+PpIcXg95OdQgG1Ikomd1+9zcuY/suW9cmcPP5aeNNARNrigA
-	8iSc6nvQbyYSrx5STbfJbuFWwDnYa1fIt4WNcidOvhfyVWA5hxDP2HNWW1P1ehtv2uWr2m851up
-	6sy9X+5UKDowX+suiZIlMDaoUYz7k0EElmP66kyLeTtTofHW9aUzHh7FrJkQUQZRigLkL7y1l4n
-	EVMehWqYL9npgodmXy08j7ygSLFoNw7s4JXsUOaGAiBTsQeAq5jOAoOV51dt5EUq1TxJQkqL+2A
-	ZfvmKlg==
-X-Received: by 2002:a05:6808:1989:b0:58f:155d:574f with SMTP id 5614622812f47-58f155d5796mr11274730b6e.51.1798636745784;
-        Wed, 30 Dec 2026 05:19:05 -0800 (PST)
+        bh=pJvCqzwRQgYvQXiBZeJY2Onl390RyAAunTkJPHiZNiA=;
+        b=euBCcuNREIR8YMWktfaNXix0c77y5IxRHvstZtrqnzT24114cDoqax94oKGV70a1va
+         abpIYkzyhT8Aih+jJQW3zEFEyz2nnZ5Ui5ddaWlkE4Ya6eONYWffybUgJG2g7Xobv5kn
+         xLagcxIUbZRFE2VmQnH9iHeltx5AORzpKNR4Wr2vNIpnwCXr68EvpTnxi8iuHiEEXn67
+         6XnRvBwzW3w5V+yZA0kCyi98c+ttutLVFK8Q2Pstc5N6x74XQzsNbFGpYHCv0U2E59OJ
+         aUWPYKmvsYuaYQBoceChYDTpc4ntnnwLkoTTyADxlPTmOOi7lCRAxeQSmipuWcl8KgfV
+         MVbQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2zAcHE0cXDUwEJ2CNLNZTbXu70VepMWWJQ7trU1Itwgz/DIw4oq4bjI8rZGl9BK2IbNPv95o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3/cqbYKxXK6miyeZNvaF/3wmn+iyVmR9ZFnJ7h3pDYKv6ZaYf
+	s9JEeWq5CPiUXy+SWzg4x8IlWSkZ852vOG4QtlKeh9lcW+vd6v3KWDbMr+tsLkj0PDg=
+X-Gm-Gg: AZFdTZeEqrJ8c0QDrAtMajFmjXrBGkBX1CMcZDlqtJdpWEfZXYnJ0ItlJplvnN/Aqfz
+	98lTt5lhnMw8diJpM+mRBrOje7GYHElv/5xI8awKGk3v20UPOzyUD5ywAZJkogjZu1hP6cBVoGf
+	5V0yWBFiNgTaUDBWEzdY06F2R66VqkycZcjYHNGQF18NutVoskxK3UVtQOFLlyXzcDuZb+pm0+s
+	C6Tf6dYMeHmHDr+nfZNVX/7zH6Rm0NBqM+C8RYv/OO1V/CkCPcrs9wDTeA7GrGw3qtbRzZU3I8H
+	mmQQRVvApAnKLwNCTVJF3xGvKyp2OYnjKaqnxyH4aO2bGT1z8LUHu0jTuArcC+E/kINfgB9Apv+
+	l68IQ4F3SWDWheEgKNlEZwW4cSX0xArZ0Ywt9T3l4Y804YI46qmoIm/t2OVcdQHM3iFLcv7ESvl
+	1a7NnK++RZ655ONcWpmRT4q9surQyAqeiTK1jH+B776pZA10rSkaGXP0KOqyDpRmFOjxt3ldCUG
+	Mv0XEmfsmY0aH7y7Zchp9YWnUqqOsDzv3P62aC6gxyODrWVM9H/0owIn6csVJYj+UuIvpgjh0JF
+	OVxNYZ8oIN4D4KpiQe5FIHV+QVG/oLz51B43PzRmHPL6hNX1NumXasHtWdXkjgVRkkBA6ANTd/u
+	IDx5u
+X-Received: by 2002:a05:6809:2309:10b0:587:8a9:4654 with SMTP id 5614622812f47-5899d5bec0cmr14746731b6e.63.1798636755624;
+        Wed, 30 Dec 2026 05:19:15 -0800 (PST)
 Received: from localhost ([102.33.165.38])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm19120122b6e.10.2026.12.30.05.18.56
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm19120122b6e.10.2026.12.30.05.19.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:19:05 -0800 (PST)
+        Wed, 30 Dec 2026 05:19:14 -0800 (PST)
 From: Andrew Gaylard <ag@ffroot.co.za>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -92,9 +92,9 @@ Cc: Wells Lu <wellslutw@gmail.com>,
 	Qin Jian <qinjian@cqplus1.com>,
 	Qin Jian <qinjian@sunmedia.com.cn>,
 	Andrew Gaylard <ag@ffroot.co.za>
-Subject: [PATCH net 2/4] net: sunplus: stop the MAC and free its descriptors on probe failure
-Date: Wed, 30 Dec 2026 15:18:26 +0200
-Message-ID: <20261230131828.532340-3-ag@ffroot.co.za>
+Subject: [PATCH net 3/4] net: sunplus: remove a port whose PHY fails to connect
+Date: Wed, 30 Dec 2026 15:18:27 +0200
+Message-ID: <20261230131828.532340-4-ag@ffroot.co.za>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230131828.532340-1-ag@ffroot.co.za>
 References: <20261230131828.532340-1-ag@ffroot.co.za>
@@ -109,54 +109,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-spl2sw_mac_init() unmasks the RX and TX interrupts. If a later step of
-spl2sw_probe() fails, the error path gates the clock without masking
-them again, and the interrupt handler stays installed until probe
-returns. An interrupt in that window would make the handler read the
-L2SW registers with the clock off. spl2sw_mac_hw_init() also disables
-both CPU ports, and only ndo_open enables them again, so no RX or TX
-interrupt can occur during probe today, but the error path should not
-depend on that.
+spl2sw_probe() registers the net devices before it connects their
+PHYs, and fails as a whole if any PHY does not connect. It then
+unregisters the net devices without disconnecting the PHYs that were
+already connected, so the references that phy_attach_direct() took are
+leaked. Disconnecting them is not safe either: user space can open an
+interface as soon as it is registered, and closing it after its PHY
+is gone makes spl2sw_ethernet_stop() call phy_stop() with a NULL
+phydev.
 
-The error path also never frees what spl2sw_descs_init() allocated: the
-descriptor area, the RX skb arrays and the mapped RX skbs. Every failed
-probe leaks them, and so does every retry after -EPROBE_DEFER.
+Remove only the port whose PHY fails to connect, as the driver already
+does for a port without a phy-mode or a phy-handle, and fail the probe
+only if no port is left. The other ports stay up and are not touched.
 
-On probe failure, call spl2sw_mac_hw_stop(), which masks and clears all
-interrupts and disables the CPU ports, then free the descriptors, then
-gate the clock. spl2sw_descs_free() copes with descriptors that were
-never allocated, so the separate call on the spl2sw_descs_init() failure
-path is no longer needed.
+To do this, let spl2sw_phy_connect() connect one net device, and let
+probe remove the port on failure. Probe holds rtnl from the first PHY
+connection until NAPI is enabled, and spl2sw_ethernet_open() refuses a
+port that has no PHY yet. Thus an open that comes before the PHYs
+connect fails, and one that comes after sees a port whose PHY and NAPI
+are ready. A port that probe removes was never up. This also closes a
+window in which an open could unmask the interrupts before NAPI was
+added.
+
+Probe still registers the net devices before it connects the PHYs, as
+before: connecting first would lose the phydev sysfs links. An open
+between the registration and the PHY connection fails with -ENODEV
+rather than crashing.
 
 Tested on Tibbo LTPP3G2 and Figment Design HW84 boards.
 
 Fixes: fd3040b9394c ("net: ethernet: Add driver for Sunplus SP7021")
 Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
 ---
- drivers/net/ethernet/sunplus/spl2sw_driver.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/sunplus/spl2sw_driver.c | 32 +++++++++++++++-----
+ drivers/net/ethernet/sunplus/spl2sw_phy.c    | 23 +++++---------
+ drivers/net/ethernet/sunplus/spl2sw_phy.h    |  2 +-
+ 3 files changed, 34 insertions(+), 23 deletions(-)
 
 diff --git a/drivers/net/ethernet/sunplus/spl2sw_driver.c b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-index bb1e54094ef0..abd9c40dec10 100644
+index abd9c40dec10..e4dc3ef9e549 100644
 --- a/drivers/net/ethernet/sunplus/spl2sw_driver.c
 +++ b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-@@ -400,7 +400,6 @@ static int spl2sw_probe(struct platform_device *pdev)
- 	ret = spl2sw_descs_init(comm);
- 	if (ret) {
- 		dev_err(&pdev->dev, "Fail to initialize mac descriptors!\n");
--		spl2sw_descs_free(comm);
- 		goto out_clk_disable;
+@@ -10,6 +10,7 @@
+ #include <linux/spinlock.h>
+ #include <linux/of_net.h>
+ #include <linux/reset.h>
++#include <linux/rtnetlink.h>
+ #include <linux/clk.h>
+ #include <linux/of.h>
+ 
+@@ -30,6 +31,10 @@ static int spl2sw_ethernet_open(struct net_device *ndev)
+ 
+ 	netdev_dbg(ndev, "Open port = %x\n", mac->lan_port);
+ 
++	/* Probe connects the PHY under rtnl, after registering the netdev. */
++	if (!ndev->phydev)
++		return -ENODEV;
++
+ 	comm->enable |= mac->lan_port;
+ 
+ 	spl2sw_mac_hw_start(comm);
+@@ -482,12 +487,30 @@ static int spl2sw_probe(struct platform_device *pdev)
  	}
+ 	of_node_put(eth_ports_np);
  
-@@ -526,6 +525,8 @@ static int spl2sw_probe(struct platform_device *pdev)
- 	spl2sw_mdio_remove(comm);
++	/* Hold rtnl so that no port opens before its PHY and NAPI are ready. */
++	rtnl_lock();
++
++	/* Connect the PHYs. Remove a port whose PHY does not connect. */
++	for (i = 0; i < MAX_NETDEV_NUM; i++) {
++		ndev = comm->ndev[i];
++		if (!ndev || !spl2sw_phy_connect(ndev))
++			continue;
++
++		netdev_err(ndev, "Failed to connect phy, removing the port!\n");
++		mac = netdev_priv(ndev);
++		spl2sw_mac_addr_del(mac);
++		unregister_netdevice(ndev);
++		of_node_put(mac->phy_node);
++		comm->ndev[i] = NULL;
++	}
++
+ 	/* Find first valid net device. */
+ 	for (i = 0; i < MAX_NETDEV_NUM; i++) {
+ 		if (comm->ndev[i])
+ 			break;
+ 	}
+ 	if (i >= MAX_NETDEV_NUM) {
++		rtnl_unlock();
+ 		dev_err(&pdev->dev, "No valid ethernet port!\n");
+ 		ret = -ENODEV;
+ 		goto out_free_mdio;
+@@ -496,23 +519,18 @@ static int spl2sw_probe(struct platform_device *pdev)
+ 	/* Save first valid net device */
+ 	ndev = comm->ndev[i];
  
- out_clk_disable:
-+	spl2sw_mac_hw_stop(comm);
-+	spl2sw_descs_free(comm);
- 	clk_disable_unprepare(comm->clk);
- 	return ret;
+-	ret = spl2sw_phy_connect(comm);
+-	if (ret) {
+-		netdev_err(ndev, "Failed to connect phy!\n");
+-		goto out_unregister_dev;
+-	}
+-
+ 	/* Add and enable napi. */
+ 	netif_napi_add(ndev, &comm->rx_napi, spl2sw_rx_poll);
+ 	napi_enable(&comm->rx_napi);
+ 	netif_napi_add_tx(ndev, &comm->tx_napi, spl2sw_tx_poll);
+ 	napi_enable(&comm->tx_napi);
++
++	rtnl_unlock();
+ 	return 0;
+ 
+ out_put_ports:
+ 	of_node_put(eth_ports_np);
+ 
+-out_unregister_dev:
+ 	for (i = 0; i < MAX_NETDEV_NUM; i++) {
+ 		if (comm->ndev[i]) {
+ 			mac = netdev_priv(comm->ndev[i]);
+diff --git a/drivers/net/ethernet/sunplus/spl2sw_phy.c b/drivers/net/ethernet/sunplus/spl2sw_phy.c
+index a4889c52e00e..bb72f19aefe8 100644
+--- a/drivers/net/ethernet/sunplus/spl2sw_phy.c
++++ b/drivers/net/ethernet/sunplus/spl2sw_phy.c
+@@ -53,25 +53,18 @@ static void spl2sw_mii_link_change(struct net_device *ndev)
+ 	phy_print_status(phydev);
  }
+ 
+-int spl2sw_phy_connect(struct spl2sw_common *comm)
++int spl2sw_phy_connect(struct net_device *ndev)
+ {
++	struct spl2sw_mac *mac = netdev_priv(ndev);
+ 	struct phy_device *phydev;
+-	struct net_device *ndev;
+-	struct spl2sw_mac *mac;
+-	int i;
+ 
+-	for (i = 0; i < MAX_NETDEV_NUM; i++)
+-		if (comm->ndev[i]) {
+-			ndev = comm->ndev[i];
+-			mac = netdev_priv(ndev);
+-			phydev = of_phy_connect(ndev, mac->phy_node, spl2sw_mii_link_change,
+-						0, mac->phy_mode);
+-			if (!phydev)
+-				return -ENODEV;
++	phydev = of_phy_connect(ndev, mac->phy_node, spl2sw_mii_link_change,
++				0, mac->phy_mode);
++	if (!phydev)
++		return -ENODEV;
+ 
+-			phy_support_asym_pause(phydev);
+-			phy_attached_info(phydev);
+-		}
++	phy_support_asym_pause(phydev);
++	phy_attached_info(phydev);
+ 
+ 	return 0;
+ }
+diff --git a/drivers/net/ethernet/sunplus/spl2sw_phy.h b/drivers/net/ethernet/sunplus/spl2sw_phy.h
+index 3d051a2548c8..c500b333b82d 100644
+--- a/drivers/net/ethernet/sunplus/spl2sw_phy.h
++++ b/drivers/net/ethernet/sunplus/spl2sw_phy.h
+@@ -6,7 +6,7 @@
+ #ifndef __SPL2SW_PHY_H__
+ #define __SPL2SW_PHY_H__
+ 
+-int  spl2sw_phy_connect(struct spl2sw_common *comm);
++int  spl2sw_phy_connect(struct net_device *ndev);
+ void spl2sw_phy_remove(struct spl2sw_common *comm);
+ 
+ #endif
 -- 
 2.53.0
 
