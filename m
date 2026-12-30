@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798590606;
-	b=LYnB5En0rssexB9Icsbl9enezMI3O3s1/ADRhG1C9OzEnpBImQt/Zggn3EGIJrtfThON
-	 WhSs8tiJ9SWqEqANEIfe3QreAvFMRE6T8/c/intgBeDRrAjBAWsEJmOtQzu4wtaors6iW
-	 ASMzvJczLh0tgYVTKFLsV2vHITMHAVDSLGH3lfB8EQTIikcAh7hr0ZFt3vJO08UiTHSIE
-	 +ToHoLaytpgUfmERJHRLcp7pZXXUfI699ELx1kSZBYYhjX/YEJHDPI3XWYk1HNljNZeJJ
-	 edGpTjOyXIU7TPBH6Q2Y5Yujlvai7UjYnSQ+a2ddMkxK5vEQzKLJ/he3EkpG5XNvQWQ==
+	t=1798590866;
+	b=jSCSOd43x+VmXHRajdrzkE4Qv+8RbtTTG1XxqmGTa7o6oXEXjfyy27lX+hRDXJh2ZBHc
+	 0+FoEK8dr+6LWroGpJIPy7LBTHGHD7rMD43Z8FFikzIlmlL5ZSypr2TPUXduE370Vh2LN
+	 l2SXt5x+sVgw58MBncaVBe0ByPISNY0si/i5yodfTod1qjSnuptotkobipKhFIWX7ILum
+	 Mefiuhb9e8e5j0+/K1xWqBfBmFVmIER8EvxfGSQ2AVINg7kzXwT8BAd90bOZGTDRFZM9n
+	 /2s2dfyvUssGWbBAN2BuMZqMJ5YHcrahwu2tDqFA8s8Jz5A0R+VnFTDSKYVv/g+342g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798590606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=ybw3+wNrBSmo3IQjOnfD00g7KmTBdhYILBOL1lkJmHw=;
-	b=OVxy3q2nKzW4XNfY2kRR0uKqFPI5V329YDymJM4hqAmDYIwrHWvbYLOb8L0hJNT434t5
-	 mV+KKUHfs2tmsCfqH1fw+54DLGz3+cwYplBoS+yORwzHk2VbmQG+nFKCa6PVaCgKG9rQt
-	 TCPKPP11dQV/UtOPrln6jnInCGNR+xH0tQrdQufdLx9MtKN01uvbmqnEV3rWfv1Auyc/7
-	 XTKbJklHQbuYKjmJ76J5xPZa0RpZWGcGuK7Kjim8rooF0WzvTADniGK1Lw1iaAXGuaAKt
-	 epSFMpPeaIfvSqJ/U+X+TvqevPZXhxMLvfi54I1bcN50b1EULQIOOmth770t6j/3DpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798590866;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=U71AJ86xeQHC3G7ejqbH80gLFUNlFKxIFhk0KGKoEKM=;
+	b=t191Wf4SiqdramukVgdoFQ90o5AwrvoZq2YYoi3jfNaQKtct5jMu7W45wGEFTEHfHOr0
+	 6so3Bf3wHaO88hXiknuebM6Q4DL+L4v41SWGIVmbCxNvdjYsG0Z8yhm3tyveze9nXwW0N
+	 fKvSU7y0m3px5EbWj18YFG8w1mEFcYDDPHPDaDSC+X0e3mMpQdjgKLVTrzjCZN0jkaPm5
+	 f2NKEwZCyavOWk+IyVNspppjXuzTb9moJznZrxb1M9tWOIqrF2r+zDAXsAkv6RODptw5f
+	 8aHOM5QtyDLr+H+zM9ONNx+cx49NKyaciyyFGTDawXhNLn1mEF1bmt3ZVB/c7PaTehQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJvoOiOx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c9JkIU0V;
+	arc=none smtp.remote-ip=209.85.217.51
+Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5ED606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF353606A335
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF353606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJvoOiOx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4863F1F000DA;
-	Wed, 30 Dec 2026 00:30:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798590606;
-	bh=ybw3+wNrBSmo3IQjOnfD00g7KmTBdhYILBOL1lkJmHw=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=mJvoOiOxHahLs+A0Z4VsB1R9EbLVAPPOXgY+Vd9/j0dnyUZiXxqt4nEAzmxuItbsT
-	 OH0hq2wiJRP9geAz1+i49l/G2R0tY3wBFZVpMv8RVCdF316hq2tOKeFbUzeTiVho5P
-	 Q+HJmCChjdREUN2UPLAZ3enFMiKcZZ/34esckA5rDALqIAUBR9f35uqjucGQNdrfRe
-	 LaM0/fyNN16YtpE7xo3mt4AyhCQ4kp95DI+zIgqRt8pAnsdjjRdJFNaBBfQI3oyZ2o
-	 O0zCX///SPdqvOfHyA2WR/Ym134x/bPDoWJN0UOxhlwsmXrKtTz1LMG85Q4Il/4LjC
-	 RKR/dfM5qgMdA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D350380820F;
-	Wed, 30 Dec 2026 00:30:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c9JkIU0V
+Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7dd7a49a38eso4391888137.0
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 16:34:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798590865; x=1799195665; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=U71AJ86xeQHC3G7ejqbH80gLFUNlFKxIFhk0KGKoEKM=;
+        b=c9JkIU0VxjGuc/Te3tR4JgIv/7eLBSa6dGVWdRUgw20uid/J5GaEgqV90lrNKYs7D4
+         pfqp0FrFBM+Xh2jrgepPTiIs5DfoI7EB8xbB09mWHtesRHPwe3m7mvinQaauR5VQ8R0T
+         RH2wlN5Hw7A+0HFIGq4Yg/Tg2aR+qbvUste2PujqsGkuyIHVcGhRyx7D0ObMFd+G62dG
+         D/iClIRoVrSD+4OoYUC7Ja9lWj0SqGDte84k9Qa6nehtObVhs8zKqV642NyppyjP/Fe6
+         UofK0LHr32kaXE01Oin1WSsKbPdkebYeDuIthW1RXq60NPWuvXMzUPUDSAGi78oVHdbH
+         jikQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798590865; x=1799195665;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U71AJ86xeQHC3G7ejqbH80gLFUNlFKxIFhk0KGKoEKM=;
+        b=YxRwgsAwQzC+OJAibqvGIA94FfOU+t0IDd7KliC6qCIIuhoDkiBWHsyTL0vdiOxIaD
+         JLcj4JCtHfCv9AXL3mScs3mUJzrJWOs+JmsmMzrIKHiUeU86fHtjkOTZrimL9fV+uDAo
+         bB6PenxzGLQpXy/BpHmkikf20AXwWLdgZ54pvLiIQAz6uez+NQE9ddRmLW7iU37/W1nE
+         KbTh5DPAQEMt8zTNnppyQ9jNxNA8+fnK/Pv8T6kwXCSby0a6sRxdlQKgeG4/5D/Mpo2a
+         sbzpzuZrPEqyze1/eiVsWXFZTZoYY38Px5IkJHafyIFO/tKPMkNmbq/aLZ3/lKwrHuEV
+         vbEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFmL3NgmQ/Fb05AC1lm4uyCbyjsvRhsFA/o7mZcGh9FZGDza5TbHq26NzqbRd84Tei3VqdJYCw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3LVIGHv6gLxTmuehjuJCorBrL6/kKHxAq6OmP+Yi90zBOHjO0
+	0TdhLtrUEUQ2B0jne77m9ki6YvpiMdoTBaqDEoHCyyjZHRgFS5XK+/TO
+X-Gm-Gg: AZFdTZetC2mAM4Nv44KJmhnU7ZDcZDzzzw/KttHcFRhVa9NitR/36cR62cN2FofTcky
+	r2AXx6zJS/rL70E7LNBykoeTiYPF1Wx9jvaYVfbXUKDFZ8KBPm9wPT3dz+OT34dFKuKWKhGiq2x
+	mv2oLXItNgUrby6w/xvN0S9hONmiuQYcSA6IGSnC9sd0Iseh+iE66IbYALpfu3cDbia8cMSiEET
+	IzPOsaQNdPkF6pwtlKuXwAJLHpkHEbOv2uS7FlrlSLSRLywm09n6jJEwEHD9EqLUGcCvG/vE3Hr
+	Lp9cOeW9fp4zaOm18w86sI2pS5f2yV/TXsjFuG6xsRN+17p81WQiuxsLDaxDeJ1URdbO4sugUDJ
+	w62+E10aaEHUQEtBhOSVzKIRQJm8I98+zpvRkpJ8pSci7vgo9fTUyRdtPoylKxapZChmJGQ1scS
+	/SSMyovmLZ5MEIQQS+FIWLCmjTa3ykMME3Lg0qYjbnX2uJbqgE6/4RsqrxSucHbihGaMazx+Nt1
+	vYmBrxMBVT5m97cN+BpRxwtxC8HVAjfTm91MfHNHuFVMn7EueWQZn1wAsT9jP1uf1ctPFl2uuOI
+	T/5D4ma6+O0BJXuVifLRRyNVl4pC6CLnLbVzjy3rBIhwtZ7jY9xWezlUqMXJ+RLvz/dElFLd5Q1
+	bwuOX9UOb0UyTCBKO6EloO3TUMoEyQUGvnOdZps1N7nKI5zLZ9X0eEUm710wYeGnxVvgN9Ss/+w
+	==
+X-Received: by 2002:a05:6102:5123:b0:7dd:7b87:214a with SMTP id ada2fe7eead31-7ddbffd9429mr8627426137.9.1798590864663;
+        Tue, 29 Dec 2026 16:34:24 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a35909bb7asm8884282241.0.2026.12.29.16.34.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 16:34:23 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 16:34:19 -0800
+Message-Id: <DNXN8YBBR1ZG.70LB3FECZ2C5@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Utku Erol" <utkuerol71@gmail.com>, "Steffen Klassert"
+ <steffen.klassert@secunet.com>, "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "Daniel Borkmann" <daniel@iogearbox.net>
+Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH bpf] bpf: xfrm: Fix netns reference imbalance in
+ bpf_xdp_get_xfrm_state()
+In-Reply-To: <20261230001716.1777119-1-utkuerol71@gmail.com>
+References: <20261229233225.1738174-1-utkuerol71@gmail.com> <20261230001716.1777119-1-utkuerol71@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,42 +103,15 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] udp: fix IPv4/IPv6 route type confusion in
- udp_sendmsg()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179859060506.3128516.10635447914534340296.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 00:30:05 +0000
-References: <20261219223215.43919-1-juanagusnicco@gmail.com>
-In-Reply-To: <20261219223215.43919-1-juanagusnicco@gmail.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org
 
-Hello:
+On Tue, Dec 29, 2026 at 04:17 PM Utku Erol <utkuerol71@gmail.com> wrote:
+> An XDP program calls bpf_xdp_get_xfrm_state() with the opts argument
+> pointing at the value of a BPF_F_MMAPABLE array map. User space mmaps that
+> value and, from a couple of threads, flips opts->netns_id between -1 and 0
+> while the program is driven in a loop with BPF_PROG_TEST_RUN. The loader
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Utku,
 
-On Sat, 19 Dec 2026 17:32:15 -0500 you wrote:
-> udpv6_sendmsg() passes a send without an address to udp_sendmsg() when
-> an IPv4 datagram is corked on the socket, so that it is appended, but it
-> checks the cork without the socket lock. If another thread sends the
-> corked datagram first, udp_sendmsg() finds no cork and handles the send
-> as one on a connected IPv4 socket: it uses the socket's cached route or
-> caches its own, whatever the family of the socket and of the route.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] udp: fix IPv4/IPv6 route type confusion in udp_sendmsg()
-    https://git.kernel.org/netdev/net/c/ab2887e0b85a
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+you've been spamming the list with patches that you don't understand.
+I rejected them all. Pls don't send any more.
+All goes to /dev/null.
