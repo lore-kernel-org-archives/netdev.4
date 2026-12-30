@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798606071;
-	b=Y7eyDAkFZqHNtPvciEjvsL0qh1B8PI6r7UCi8itFEGthvUlYWBs9IDxxccAxqdn4HF17
-	 uE7zsvVENy2uvKpxcumPTdtCDFKlxP3a1HFFqOVxqmAOquhOFPGGwEcHkF+KNB0j8L1Mr
-	 8zt8ZzKyy5A48dojzzZFPSRyJ4EZId/Fv3RXMimFjdgARGD4UdoQzegrCEy3EB9loQ59H
-	 M7mBQ50lJIq80T6y7rYAUVJwp1SkpiEY+7QunUI8O486qGgH+MJ5OV+I9hFSbYe0Ewsyb
-	 tLQp3v9lUskAZhFaimRD7aY6K1k0yxcKnUO6muBV1FyhcARFVRG/8daboKgoJufQbbQ==
+	t=1798606679;
+	b=OIP/G2BTjH4YNkRXpNMbphe0l82KBo/5Uj6/4xec1pj96TjLrs0aKfrdvXTHX8Wm4WNb
+	 xGOA8WfsZeZQj7bTNoXI9Hit5u6rn5kxNQD8Dw4/d7znjGv3sVVRCTK/nWVM+1OjSyKnC
+	 FlkjdFe2ijKJqjM5iURXmHMK/flQDgnvN9lZ1+fAUP6WLmkZAzGET38Ve0ztid/1He9X0
+	 3nCq360admFJGPKUiRj5dOF9E/FCjwuoK0/ECZMymwPxdTWfUcJNGHXyZaeTUyianHYsf
+	 +8sGs98v+K6DD2k1q27LQCJFknAHesNihXP2EdOfKVNun090NcXLZr9YTTkk9HwAvOQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798606071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798606679;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YvnWrC0hPjPuionRG9W3GorMznpw3dYT3xGTrtgjA/M=;
-	b=qUA+Sab/BRsFYo+2sL7k0CzAUy7eEP6EmuG5EjUll0nKV2vwmKQw8O3zlXaThevozqjK
-	 dxXMNomyQJbS6PNexCt1OwYfL15XWE7Xs5tWSDmzy4D6sImBCp0k2H5wd6bRCJ2ucMGfE
-	 8JzGHaCGawZPCMmcz5zBcm1Ud/0+iwvdwfQq3PRMhccOuF/cz0DO9AEeGi4QoQHRc7ZB+
-	 PuhjDvMpIwpYQYHJ+NjcUXfSwEmKsmqC0hVpJOWOmwlyRaOduHM7wDfqApV7Mlc3i9obV
-	 5q60dCOjikknJpJPKsBvXV37QOw0iYXR2dpu4e+CeHntdmrAZQZ3/hc5IRmTe+ySnXw==
+	bh=d9pqLpINviPi3Yob5wEorHGwj5bcZqBv3UwibA67sD8=;
+	b=yRRi/DxePMdaW5R/d6TsTOLUdzKX6qwrJUVRwF3Xujjb8IjejXTQI5s+jfr2TfVWFQgq
+	 DbxZnU9WOg9m1tVnwxoABjv1Ox2bIUwaaVS7W6+G5QyiM/WjIUy3D3UeDdfZcY6PT0uzW
+	 h0QEj8JMFeHJ6r8tEsMyp1eSEXyun20AvmClGPTzwHHEgPmMwB4AaS4ouPHJU3SV1Gero
+	 FE1aJDN75JYUK4uS+MLMttSVU7kZq8ZFpfIsu7o+Q5ejHvjKJI68fQcCA1n5r9KLs/22h
+	 7oZbNt9flePTkAuZ6SfW1pG9fxh0ZEXDskubZnEfZ3y58xdchnJU3+RUjR5068cv4kw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1BvoY9b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGIdjGct;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51211606A69C;
-	Wed, 30 Dec 2026 04:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F6F606A335
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1BvoY9b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGIdjGct
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798606070;
-	b=S7wjPEAj6oJuUPiVu8JBIWpV49AlfFKlfZbqQev5XqGLkyQX7ZFalqgMJZc1MNWmHBW6
-	 TnISVax58trYUg2zZKZza8vf9wnrbkDXvnrxak7aeScBbAVzjilRweAj3+Ni5VdqqWjEg
-	 YnIlo8/Sb9sbUFz6B3ZnLw+VF4kYYJqM5S7fgX0kLSvbFao4xDstZZSSSO3tXeoSiO6ie
-	 tncpebvGfN9LKszKhybeNHcvsCphMno1Pk97s39CNlluvEl6aclSTfOS2JrUCzNN05D2p
-	 HPwnbESF5hg1cQfBNWaO9m2RrP33rqg9/OqGHibEmv6XEMEyN0k8p9VqQAeHq0UFxUg==
+	t=1798606679;
+	b=R7hpLXBQPsMljP0E8EuEbfxofpmWZlpqQomH8spW1rrXtevQpPioTcKMLbJ4Z3+kx59Z
+	 DlYLGNejMCiUnEszQkX0TlNdtrQOvp32pZSpl1tdT3At+S8i4mqauoV6/8Um/k8nfm7Xr
+	 iQ8hGqQrHuWVBvHxuLHczkltljrn6KaiLFN/JEWzbXg/tpx+U5+CtsoE/wLLwV6fhiaUx
+	 N0QUPcEfLHlR39v9DScKoegodNEtVvyns892NGwX/xvgWizA8K7m3HOwGP2DCLjsnfFX3
+	 ZkU9S87e7ddgOD7MG16wibHn1O99ywi0vhryp2FptLIea73UVltvK6MY7Livu602eLQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798606070;
+	c=relaxed/relaxed; t=1798606679;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YvnWrC0hPjPuionRG9W3GorMznpw3dYT3xGTrtgjA/M=;
-	b=dxRiuZDumw7SqbrNiDQWVMtoc2pcbbqPzOvOIRNkQcMFrtrCN7jpXb0MUkhhJ4v9mS12
-	 pD+QPpnNuhHZqD2KF6F+FiVJ9hwoCPdoQjl0SU8AbjzwFrLoCwDRPgHr2Ldu31VtQ3Ksr
-	 D7p9LIWhSZ0d6NIPTCPEsAAHK2Fix4aEKl9aOnmGQ9zIsj9YpKhhUkeZ9yZ43BJfiyYVV
-	 87TKjH7cVNq9TKDTNBL/w3z2v8zyLfpziMETKvVaZaSZyJzUfpIIUTAqp7LhviCyZO1Cy
-	 sI9bG57p+EiqOlA94vZsgCJFlIV2wioPck4HZhd8gAOYmdZH5m5IzHx+j0JTVwt/RKg==
+	bh=d9pqLpINviPi3Yob5wEorHGwj5bcZqBv3UwibA67sD8=;
+	b=akYIcDuIfbdiJmlx02T7Ik+LlKxNBWVJv58r3cmpFGOAlrLvwvlDo7bMvqY7zq4B4rTK
+	 IYLKf0jrtnXCpaejsSytgulNoakNRjIhswXrP3gSxi8lWXTJrJxyWF6rMPyYc6q+ucfi3
+	 w/UVjxadALRuBdklDaGkOLql1ZUQl8aw2pakepkXR21OWPZzATLtf8y0Yzi+Y4mFFMF88
+	 2Ci8T0xcLVD+Cta64CQBOTQ2wNn27+NFUkU5GADGRkSq27ELjZ/AjxOvGPPXmRpcYchbv
+	 iGedVvhSqgAfiJ/sF6GVG1hzlGOwDjwCjy7S2wL4euqfh/SeAwAvha1Ht1JQGIIk9aA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D2EC91F000DC;
-	Wed, 30 Dec 2026 04:47:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8FDA71F000D9;
+	Wed, 30 Dec 2026 04:57:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798606070;
-	bh=YvnWrC0hPjPuionRG9W3GorMznpw3dYT3xGTrtgjA/M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=m1BvoY9bO9oNnRI9IyikNJGhC1iZ8bImSRSASW6mXCzQV0jSM2Zi8gQwj+8smQe8b
-	 WBqH3G2dLi5PGSuJrp2OvAgXoVh0LcaKRzW7HpRY38skIqEiSQcBMB05yTjI1Uhmz3
-	 KJlZ+1I8XIy2ECEb1YrSeJkH8bRqhUcoCeWQquNquKi4uYIbXD2d7TapVvp0BdvzIi
-	 h2/lpj3KpyIfNYcONZ55zFmJrnrXG7N0uGAxEe+kGh04uIyoZXYm8+aATlIS5UCCOp
-	 CCBc/ynnCllE44uw22X/FXiSyLYblt4dJzFX/zSN7dXg2H/cJob7P0PGaBdCCuZV9c
-	 9SbFiXVudu3vQ==
+	s=k20260515; t=1798606679;
+	bh=d9pqLpINviPi3Yob5wEorHGwj5bcZqBv3UwibA67sD8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TGIdjGctwi6mVRjq3MtmhpNfQktkWd1+UEVBUdEe33FGe5dOagC+rvUj/xl2jY29U
+	 UKXnXWaYteEVjrNrqFdyaTqahYNBc77EIkZ0LIrgdf5dbFokBsk6qqi7znNq/Fprge
+	 i9rmeZSzrM5MwCVo4djyhiTk9B2QChSOWF2iUdRU3FEGimr/yaYYfZLBs71bfYg3kg
+	 RcTzyIA2CLhiGK0Awx9EIm1lekzhYPA+Inh2buYgzrMiphZ8FLvEBGwStfuSUsf6pB
+	 SyP9vsYI+X7bJAE7lQ8kdA0oHvCY0YmqgZnQfrPFdr1A9DMFnL+f/aWKvK1V91fKJJ
+	 QkP8rS3E1Ecxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 59F5B589CC;
-	Wed, 30 Dec 2026 04:47:49 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 12:46:34 +0800
-Subject: [PATCH bpf v2 2/2] selftests/bpf: Test tracing helper permissions
- across tail calls
+	by lkml.kernel.org (Postfix) with ESMTP id 20FF5589D4;
+	Wed, 30 Dec 2026 04:57:58 +0000 (UTC)
+From: Sirius Crimson via B4 Relay <devnull+crimson1984.foxmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 12:57:45 +0800
+Subject: [PATCH net] net: ipa: keep IPA powered across modem shutdown and
+ boot
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,575 +84,300 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-2-d8c26c947e6b@gmail.com>
-References: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-0-d8c26c947e6b@gmail.com>
-In-Reply-To: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-0-d8c26c947e6b@gmail.com>
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- John Fastabend <john.fastabend@gmail.com>, KP Singh <kpsingh@kernel.org>, 
- Matt Bobrowski <matt@bobrowski.net>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+Message-Id: <20261230-sm8650-ipa-ssr-pm-v1-1-1fa40e06bf84@foxmail.com>
+X-B4-Tracking: v=1; b=H4sIAEiPNGsC/x3MQQqAIBBA0avErBtQK4muEi3KxpqFJk5EEN09a
+ fkW/z8glJkEhuqBTBcLH7FA1xW4fY4bIa/FYJSx2jQKJfS2U8hpRpGMKSAp69rFa+t9A6VLmTz
+ f/3OESCdM7/sBTcbB7GgAAAA=
+X-Change-ID: 20261230-sm8650-ipa-ssr-pm-e06c4bf16ff3
+To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-trace-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798606066; l=17018;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=0cIOh2wy/yFR/En5r75MX7K4TJhlLOZettAmNk1KiSY=;
- b=FXB5crUl+8XlMN2FHihCAZFD/XriLtnpaPFfRociPT1NvTo79Lo7jYrjonYJAoj/JKJtUDnyP
- 8ClKKpcInJIBr2PtyyanQKhbLJjOzb90lKoLvwhFe/XVzYQ/uxvC44S
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, Sirius Crimson <crimson1984@foxmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798606672; l=9286;
+ i=crimson1984@foxmail.com; s=20261230; h=from:subject:message-id;
+ bh=dUhUovMW94MOt3GGUVAniFpXNc1xyYobm7MdNokeJhU=;
+ b=R78Vt4QwSpbsNsIH1NZ6Z4Xe3BAHOcdHyaw3Hwcby52IN5L4SpWq2lxit0e5cHFeZXGFC1NCh
+ W5FToj4ro4cDqTaXj+0weusb9Rj/HNUyr1iY+IqQxYkulk8FaJ2OH+j
+X-Developer-Key: i=crimson1984@foxmail.com; a=ed25519;
+ pk=Vh5nVWrfRy/LcI5rN1cHSVP6EOgYk0snlrCyp5JKRIo=
+X-Endpoint-Received: by B4 Relay for crimson1984@foxmail.com/20261230 with
+ auth_id=2052
+X-Original-From: Sirius Crimson <crimson1984@foxmail.com>
+Reply-To: crimson1984@foxmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+From: Sirius Crimson <crimson1984@foxmail.com>
 
-Add tailcalls subtests verifying that BPF_PROG_TYPE_TRACING programs
-attached to kernel functions with identical prototypes cannot share a
-BPF_MAP_TYPE_PROG_ARRAY when their bpf_d_path() or bpf_sk_storage_*()
-helper permissions differ, and that valid sharing keeps working:
+An idle IPA device can enter runtime suspend while the modem still
+requires IPA clocks during an orderly shutdown or during modem boot
+before the next QMI handshake completes. On Qualcomm SM8650 (tested on
+Xiaomi MIX Flip), gating IPA power during these windows can reset the
+SoC.
 
-- tailcall_tracing_d_path: reject sharing between fexit/filp_close_sync
-  and fexit/filp_close across direct map-update, 2-hop non-calling
-  bridge, and reverse load-time orders, while verifying that
-  fentry/filp_close_sync can still tail-call fentry/filp_close and
-  resolve "/dev/null" via bpf_d_path().
-- tailcall_tracing_sk_storage: reject sharing between
-  fentry/bpf_sk_storage_free and fentry/sk_free across direct
-  map-update, 2-hop non-calling bridge, and reverse load-time orders,
-  while verifying that regular fentry programs with matching permissions
-  (bpf_fentry_test7/bpf_fentry_test8) can still share a PROG_ARRAY and
-  execute.
-- tailcall_tracing_dst_prog: verify that BPF-prog-targeted tracing
-  programs keep an attachment-invariant hook key across attach and
-  detach after dst_prog is cleared.
+In addition, ipa_modem_notify() currently handles an orderly
+QCOM_SSR_BEFORE_SHUTDOWN identically to a crash by immediately resetting
+modem endpoints, routing/filtering tables, and modem-owned IPA local
+memory, even though the modem still accesses those resources until
+remoteproc finishes stopping it.
 
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+Keep IPA powered across both transitions and defer modem resource reset
+for orderly shutdowns:
+
+- Serialize SSR notifications, QMI startup (ipa_modem_start()), and
+  teardown (ipa_modem_deconfig()) with a new ipa->modem_lock mutex so a
+  late QMI response cannot reopen the netdev once shutdown has begun.
+- On QCOM_SSR_BEFORE_POWERUP, acquire a runtime PM reference
+  (modem_powerup_held) and release it once ipa_modem_start() registers
+  the netdev.
+- On an orderly QCOM_SSR_BEFORE_SHUTDOWN, disable SMP2P setup IRQs,
+  acquire a shutdown runtime PM reference (modem_shutdown_pending), and
+  quiesce only the AP-side netdev via ipa_modem_stop(). Use
+  disable_work_sync() there so runtime resume during netdev teardown
+  cannot re-queue the TX wake work.
+- Defer ipa_modem_reset() until QCOM_SSR_AFTER_SHUTDOWN for orderly
+  shutdowns while preserving immediate reset on modem crashes, and
+  balance both runtime PM references on interrupted transitions and
+  driver teardown.
+
+Note: Codex was used to assist with drafting the patch and commit
+message based on SM8650 Xiaomi MIX Flip SSR testing; the changes were
+reviewed and verified by the author.
+
+Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
 ---
- tools/testing/selftests/bpf/prog_tests/tailcalls.c | 329 +++++++++++++++++++++
- .../selftests/bpf/progs/tailcall_tracing_helpers.c | 139 +++++++++
- 2 files changed, 468 insertions(+)
+ drivers/net/ipa/ipa.h       |  7 ++++
+ drivers/net/ipa/ipa_main.c  |  1 +
+ drivers/net/ipa/ipa_modem.c | 96 ++++++++++++++++++++++++++++++++++++++-------
+ 3 files changed, 89 insertions(+), 15 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/tailcalls.c b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-index 88d223110ecd..3f2cf3ee2a52 100644
---- a/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-+++ b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-@@ -1,5 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <unistd.h>
-+#include <fcntl.h>
-+#include <sys/syscall.h>
- #include <test_progs.h>
- #include <network_helpers.h>
- #include "tailcall_poke.skel.h"
-@@ -17,6 +19,15 @@
- #include "tailcall_callback.skel.h"
- #include "tailcall_bpf2bpf2.skel.h"
- #include "tailcall_bpf2bpf_fexit.skel.h"
-+#include "tailcall_tracing_helpers.skel.h"
-+
-+#ifndef __NR_close_range
-+#ifdef __alpha__
-+#define __NR_close_range 546
-+#else
-+#define __NR_close_range 436
-+#endif
-+#endif
+diff --git a/drivers/net/ipa/ipa.h b/drivers/net/ipa/ipa.h
+index 7ef10a4ff35e1dd4ba2e08bc456028539709cb01..8215c3a86b0170a03d0ac3d50e27b8e5080df062 100644
+--- a/drivers/net/ipa/ipa.h
++++ b/drivers/net/ipa/ipa.h
+@@ -6,6 +6,7 @@
+ #ifndef _IPA_H_
+ #define _IPA_H_
  
- /* test_tailcall_1 checks basic functionality by patching multiple locations
-  * in a single program for a single tail call slot with nop->jmp, jmp->nop
-@@ -2065,6 +2076,318 @@ static void test_tailcall_large_stack(void)
- 	tailcall_large_stack__destroy(skel);
++#include <linux/mutex.h>
+ #include <linux/notifier.h>
+ #include <linux/types.h>
+ 
+@@ -66,6 +67,9 @@ struct ipa_smp2p;
+  * @channel_map:	Mapping of GSI channel to IPA endpoint
+  * @name_map:		Mapping of IPA endpoint name to IPA endpoint
+  * @setup_complete:	Flag indicating whether setup stage has completed
++ * @modem_shutdown_pending: Power held until modem shutdown and IPA reset
++ * @modem_powerup_held: Power held until the modem QMI handshake completes
++ * @modem_lock:		Serialize QMI startup with SSR notifications
+  * @modem_state:	State of modem (stopped, running)
+  * @modem_netdev:	Network device structure used for modem
+  * @qmi:		QMI information
+@@ -125,7 +129,10 @@ struct ipa {
+ 	struct ipa_endpoint *name_map[IPA_ENDPOINT_COUNT];
+ 
+ 	bool setup_complete;
++	bool modem_shutdown_pending;
++	bool modem_powerup_held;
+ 
++	struct mutex modem_lock;	/* Protects both modem power votes */
+ 	atomic_t modem_state;		/* enum ipa_modem_state */
+ 	struct net_device *modem_netdev;
+ 	struct ipa_qmi qmi;
+diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+index fd1c2dae1c552fe67bde54927e95612870950c28..03af595993c72e277dfcfd4d014392afcc3d48f4 100644
+--- a/drivers/net/ipa/ipa_main.c
++++ b/drivers/net/ipa/ipa_main.c
+@@ -854,6 +854,7 @@ static int ipa_probe(struct platform_device *pdev)
+ 	ipa->version = data->version;
+ 	ipa->modem_route_count = data->modem_route_count;
+ 	init_completion(&ipa->completion);
++	mutex_init(&ipa->modem_lock);
+ 
+ 	ret = ipa_reg_init(ipa, pdev);
+ 	if (ret)
+diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
+index d84c1dbd3b1a845de51d5d506d7405a5756cc3aa..dc0f54ed2c953b80db3a9866613f498da37d330c 100644
+--- a/drivers/net/ipa/ipa_modem.c
++++ b/drivers/net/ipa/ipa_modem.c
+@@ -311,6 +311,39 @@ void ipa_modem_resume(struct net_device *netdev)
+ 	(void)queue_pm_work(&priv->work);
  }
  
-+static int load_tracing_helper_prog(const char *prog_name, int reuse_map_fd,
-+				    bool use_sk_storage, int tgt_prog_fd,
-+				    const char *tgt_func,
-+				    struct tailcall_tracing_helpers **out_skel,
-+				    struct bpf_program **out_prog)
++/* Balance each successful vote once, including interrupted boot cycles. */
++static void ipa_modem_pm_release_flag(struct ipa *ipa, bool *held)
 +{
-+	struct tailcall_tracing_helpers *skel;
-+	struct bpf_program *prog;
-+	int err;
++	lockdep_assert_held(&ipa->modem_lock);
 +
-+	skel = tailcall_tracing_helpers__open();
-+	if (!ASSERT_OK_PTR(skel, "tracing_helpers_open"))
-+		return -ENOMEM;
-+
-+	prog = bpf_object__find_program_by_name(skel->obj, prog_name);
-+	if (!ASSERT_OK_PTR(prog, prog_name)) {
-+		err = -ENOENT;
-+		goto err_out;
-+	}
-+
-+	bpf_program__set_autoload(prog, true);
-+	if (!use_sk_storage)
-+		bpf_map__set_autocreate(skel->maps.sk_stg_map, false);
-+
-+	if (tgt_prog_fd >= 0) {
-+		err = bpf_program__set_attach_target(prog, tgt_prog_fd, tgt_func);
-+		if (!ASSERT_OK(err, "set_attach_target"))
-+			goto err_out;
-+	}
-+
-+	if (reuse_map_fd >= 0) {
-+		err = bpf_map__reuse_fd(skel->maps.prog_array, reuse_map_fd);
-+		if (!ASSERT_OK(err, "reuse_prog_array"))
-+			goto err_out;
-+	}
-+
-+	err = tailcall_tracing_helpers__load(skel);
-+	if (err)
-+		goto err_out;
-+
-+	*out_skel = skel;
-+	if (out_prog)
-+		*out_prog = prog;
-+	return 0;
-+
-+err_out:
-+	tailcall_tracing_helpers__destroy(skel);
-+	return err;
-+}
-+
-+static void check_tracing_tailcall_mismatch(const char *caller_name,
-+					    const char *callee_name,
-+					    const char *bridge_name,
-+					    bool use_sk_storage)
-+{
-+	struct tailcall_tracing_helpers *caller_skel = NULL, *callee_skel = NULL;
-+	struct tailcall_tracing_helpers *bridge_skel = NULL, *rev_skel = NULL;
-+	struct bpf_program *callee_prog = NULL, *bridge_prog = NULL;
-+	int err, key = 0, map_fd = -1, callee_fd, bridge_fd;
-+
-+	/*
-+	 * Map-update path: caller owns prog_array; inserting a callee with
-+	 * different helper permissions must fail with -EINVAL.
-+	 */
-+	err = load_tracing_helper_prog(caller_name, -1, false, -1, NULL,
-+				       &caller_skel, NULL);
-+	if (!ASSERT_OK(err, "caller_load"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog(callee_name, -1, use_sk_storage, -1, NULL,
-+				       &callee_skel, &callee_prog);
-+	if (!ASSERT_OK(err, "callee_load"))
-+		goto out;
-+
-+	callee_fd = bpf_program__fd(callee_prog);
-+	err = bpf_map_update_elem(bpf_map__fd(caller_skel->maps.prog_array),
-+				  &key, &callee_fd, BPF_ANY);
-+	ASSERT_EQ(err, -EINVAL, "update_mismatch");
-+
-+	/*
-+	 * 2-hop bridge path: bridge owns a second PROG_ARRAY holding callee,
-+	 * does not call the restricted helper itself, and must still be
-+	 * rejected when inserted into caller's PROG_ARRAY.
-+	 */
-+	err = load_tracing_helper_prog(bridge_name, -1, false, -1, NULL,
-+				       &bridge_skel, &bridge_prog);
-+	if (!ASSERT_OK(err, "bridge_load"))
-+		goto out;
-+
-+	err = bpf_map_update_elem(bpf_map__fd(bridge_skel->maps.prog_array),
-+				  &key, &callee_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_bridge_to_callee"))
-+		goto out;
-+
-+	bridge_fd = bpf_program__fd(bridge_prog);
-+	err = bpf_map_update_elem(bpf_map__fd(caller_skel->maps.prog_array),
-+				  &key, &bridge_fd, BPF_ANY);
-+	ASSERT_EQ(err, -EINVAL, "update_bridge_mismatch");
-+
-+	/*
-+	 * Reverse load-time path: callee sets map->owner first, then loading
-+	 * caller reusing that PROG_ARRAY must fail with -EINVAL.
-+	 */
-+	map_fd = bpf_map_create(BPF_MAP_TYPE_PROG_ARRAY, NULL,
-+				sizeof(__u32), sizeof(__u32), 1, NULL);
-+	if (!ASSERT_OK_FD(map_fd, "prog_array_create"))
-+		goto out;
-+
-+	err = bpf_map_update_elem(map_fd, &key, &callee_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_owner_callee"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog(caller_name, map_fd, false, -1, NULL,
-+				       &rev_skel, NULL);
-+	ASSERT_EQ(err, -EINVAL, "load_mismatch");
-+out:
-+	if (map_fd >= 0)
-+		close(map_fd);
-+	tailcall_tracing_helpers__destroy(rev_skel);
-+	tailcall_tracing_helpers__destroy(bridge_skel);
-+	tailcall_tracing_helpers__destroy(callee_skel);
-+	tailcall_tracing_helpers__destroy(caller_skel);
-+}
-+
-+static void test_tailcall_tracing_d_path(void)
-+{
-+	struct tailcall_tracing_helpers *caller_skel = NULL, *callee_skel = NULL;
-+	struct bpf_program *caller_prog = NULL, *callee_prog = NULL;
-+	struct bpf_link *link = NULL;
-+	int err, key = 0, prog_fd, fd = -1;
-+
-+	check_tracing_tailcall_mismatch("fexit_filp_close_sync",
-+					"fexit_filp_close",
-+					"fexit_filp_close_bridge",
-+					false);
-+
-+	/*
-+	 * Positive path: both fentry/filp_close_sync and fentry/filp_close
-+	 * allow bpf_d_path() and share the same prototype, so cross-target
-+	 * tail call must still succeed and return the expected path.
-+	 */
-+	err = load_tracing_helper_prog("fentry_filp_close_sync", -1, false,
-+				       -1, NULL, &caller_skel, &caller_prog);
-+	if (!ASSERT_OK(err, "fentry_caller_load"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog("fentry_filp_close", -1, false,
-+				       -1, NULL, &callee_skel, &callee_prog);
-+	if (!ASSERT_OK(err, "fentry_callee_load"))
-+		goto out;
-+
-+	prog_fd = bpf_program__fd(callee_prog);
-+	err = bpf_map_update_elem(bpf_map__fd(caller_skel->maps.prog_array),
-+				  &key, &prog_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_d_path_match"))
-+		goto out;
-+
-+	link = bpf_program__attach(caller_prog);
-+	if (!ASSERT_OK_PTR(link, "attach_fentry_filp_close_sync"))
-+		goto out;
-+
-+	fd = open("/dev/null", O_RDONLY);
-+	if (!ASSERT_OK_FD(fd, "open_dev_null"))
-+		goto out;
-+
-+	callee_skel->bss->my_pid = getpid();
-+
-+	/*
-+	 * filp_close_sync() may be inlined into close(2), so use
-+	 * close_range(2), which calls it directly.
-+	 */
-+	err = syscall(__NR_close_range, (unsigned int)fd, (unsigned int)fd, 0u);
-+	callee_skel->bss->my_pid = 0;
-+	if (!ASSERT_OK(err, "close_range"))
-+		goto out;
-+	fd = -1;
-+
-+	bpf_link__destroy(link);
-+	link = NULL;
-+
-+	ASSERT_EQ(callee_skel->bss->d_path_ret, sizeof("/dev/null"), "d_path_ret");
-+	ASSERT_STREQ(callee_skel->bss->d_path_buf, "/dev/null", "d_path_buf");
-+out:
-+	bpf_link__destroy(link);
-+	if (fd >= 0)
-+		close(fd);
-+	tailcall_tracing_helpers__destroy(caller_skel);
-+	tailcall_tracing_helpers__destroy(callee_skel);
-+}
-+
-+static void test_tailcall_tracing_sk_storage(void)
-+{
-+	struct tailcall_tracing_helpers *caller_skel = NULL, *callee_skel = NULL;
-+	struct bpf_program *caller_prog = NULL, *callee_prog = NULL;
-+	struct bpf_link *link = NULL;
-+	int err, key = 0, prog_fd;
-+
-+	LIBBPF_OPTS(bpf_test_run_opts, topts);
-+
-+	check_tracing_tailcall_mismatch("fentry_bpf_sk_storage_free",
-+					"fentry_sk_free",
-+					"fentry_sk_free_bridge",
-+					true);
-+
-+	/*
-+	 * Positive path: two regular fentry targets with identical helper
-+	 * permissions and prototype must still be able to share a PROG_ARRAY
-+	 * and execute the tail call.
-+	 */
-+	err = load_tracing_helper_prog("fentry_test7", -1, false,
-+				       -1, NULL, &caller_skel, &caller_prog);
-+	if (!ASSERT_OK(err, "test7_load"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog("fentry_test8", -1, false,
-+				       -1, NULL, &callee_skel, &callee_prog);
-+	if (!ASSERT_OK(err, "test8_load"))
-+		goto out;
-+
-+	prog_fd = bpf_program__fd(callee_prog);
-+	err = bpf_map_update_elem(bpf_map__fd(caller_skel->maps.prog_array),
-+				  &key, &prog_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_regular_fentry_match"))
-+		goto out;
-+
-+	link = bpf_program__attach(caller_prog);
-+	if (!ASSERT_OK_PTR(link, "attach_fentry_test7"))
-+		goto out;
-+
-+	err = bpf_prog_test_run_opts(bpf_program__fd(caller_prog), &topts);
-+	if (!ASSERT_OK(err, "test_run_fentry_test7"))
-+		goto out;
-+
-+	bpf_link__destroy(link);
-+	link = NULL;
-+
-+	ASSERT_EQ(callee_skel->bss->test8_called, 1, "test8_called");
-+out:
-+	bpf_link__destroy(link);
-+	tailcall_tracing_helpers__destroy(caller_skel);
-+	tailcall_tracing_helpers__destroy(callee_skel);
-+}
-+
-+static void test_tailcall_tracing_dst_prog(void)
-+{
-+	struct tailcall_tracing_helpers *caller_skel = NULL, *callee_skel = NULL;
-+	struct tailcall_tracing_helpers *caller2_skel = NULL;
-+	struct bpf_program *callee_prog = NULL;
-+	struct tc_bpf2bpf *skel_tc = NULL;
-+	struct bpf_link *link = NULL;
-+	int err, key = 0, map_fd = -1, tgt_prog_fd, callee_fd;
-+
-+	skel_tc = tc_bpf2bpf__open_and_load();
-+	if (!ASSERT_OK_PTR(skel_tc, "tc_bpf2bpf__open_and_load"))
++	if (!*held)
 +		return;
 +
-+	tgt_prog_fd = bpf_program__fd(skel_tc->progs.entry_tc);
-+
-+	err = load_tracing_helper_prog("fentry_dst_caller", -1, false,
-+				       tgt_prog_fd, "subprog_tc",
-+				       &caller_skel, NULL);
-+	if (!ASSERT_OK(err, "dst_caller_load"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog("fentry_dst_callee", -1, false,
-+				       tgt_prog_fd, "subprog_tc",
-+				       &callee_skel, &callee_prog);
-+	if (!ASSERT_OK(err, "dst_callee_load"))
-+		goto out;
-+
-+	/*
-+	 * Attaching clears callee->aux->dst_prog; its hook_key must stay
-+	 * equal to saved_dst_ctx_type and remain compatible with a pre-attach
-+	 * tracer targeting the same BPF subprog.
-+	 */
-+	link = bpf_program__attach_trace(callee_prog);
-+	if (!ASSERT_OK_PTR(link, "attach_dst_callee"))
-+		goto out;
-+
-+	callee_fd = bpf_program__fd(callee_prog);
-+	err = bpf_map_update_elem(bpf_map__fd(caller_skel->maps.prog_array),
-+				  &key, &callee_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_dst_prog_post_attach"))
-+		goto out;
-+
-+	/* Also verify post-detach reverse load-time compatibility. */
-+	bpf_link__destroy(link);
-+	link = NULL;
-+
-+	map_fd = bpf_map_create(BPF_MAP_TYPE_PROG_ARRAY, NULL,
-+				sizeof(__u32), sizeof(__u32), 1, NULL);
-+	if (!ASSERT_OK_FD(map_fd, "prog_array_create"))
-+		goto out;
-+
-+	err = bpf_map_update_elem(map_fd, &key, &callee_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_owner_dst_callee"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog("fentry_dst_caller", map_fd, false,
-+				       tgt_prog_fd, "subprog_tc",
-+				       &caller2_skel, NULL);
-+	ASSERT_OK(err, "load_dst_caller_post_detach");
-+out:
-+	bpf_link__destroy(link);
-+	if (map_fd >= 0)
-+		close(map_fd);
-+	tailcall_tracing_helpers__destroy(caller2_skel);
-+	tailcall_tracing_helpers__destroy(caller_skel);
-+	tailcall_tracing_helpers__destroy(callee_skel);
-+	tc_bpf2bpf__destroy(skel_tc);
++	pm_runtime_mark_last_busy(ipa->dev);
++	(void)pm_runtime_put_autosuspend(ipa->dev);
++	*held = false;
 +}
 +
- void test_tailcalls(void)
++static void ipa_modem_pm_hold(struct ipa *ipa, bool *held, const char *phase)
++{
++	struct device *dev = ipa->dev;
++	int ret;
++
++	lockdep_assert_held(&ipa->modem_lock);
++
++	if (*held)
++		return;
++
++	ret = pm_runtime_get_sync(dev);
++	if (ret < 0) {
++		pm_runtime_put_noidle(dev);
++		dev_err(dev, "error %d powering IPA for modem %s\n", ret, phase);
++		return;
++	}
++
++	*held = true;
++}
++
+ int ipa_modem_start(struct ipa *ipa)
  {
- 	if (test__start_subtest("tailcall_1"))
-@@ -2138,4 +2461,10 @@ void test_tailcalls(void)
- 		test_tailcall_bpf2bpf_fexit_links();
- 	if (test__start_subtest("tailcall_large_stack"))
- 		test_tailcall_large_stack();
-+	if (test__start_subtest("tailcall_tracing_d_path"))
-+		test_tailcall_tracing_d_path();
-+	if (test__start_subtest("tailcall_tracing_sk_storage"))
-+		test_tailcall_tracing_sk_storage();
-+	if (test__start_subtest("tailcall_tracing_dst_prog"))
-+		test_tailcall_tracing_dst_prog();
- }
-diff --git a/tools/testing/selftests/bpf/progs/tailcall_tracing_helpers.c b/tools/testing/selftests/bpf/progs/tailcall_tracing_helpers.c
-new file mode 100644
-index 000000000000..5a52de02a7ab
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/tailcall_tracing_helpers.c
-@@ -0,0 +1,139 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_PROG_ARRAY);
-+	__uint(max_entries, 1);
-+	__uint(key_size, sizeof(__u32));
-+	__uint(value_size, sizeof(__u32));
-+} prog_array SEC(".maps");
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_SK_STORAGE);
-+	__uint(map_flags, BPF_F_NO_PREALLOC);
-+	__type(key, int);
-+	__type(value, int);
-+} sk_stg_map SEC(".maps");
-+
-+pid_t my_pid;
-+char d_path_buf[64];
-+int d_path_ret;
-+int test8_called;
-+
-+/*
-+ * filp_close_sync() allows bpf_d_path() only in fentry, while filp_close()
-+ * allows bpf_d_path() in both fentry and fexit. Both share the same prototype.
-+ */
-+SEC("?fexit/filp_close_sync")
-+int BPF_PROG(fexit_filp_close_sync, struct file *file, void *id, int ret)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+SEC("?fexit/filp_close")
-+int BPF_PROG(fexit_filp_close, struct file *file, void *id, int ret)
-+{
-+	char buf[64] = {};
-+
-+	bpf_d_path(&file->f_path, buf, sizeof(buf));
-+	return 0;
-+}
-+
-+/*
-+ * Bridge candidate on filp_close() that does not call bpf_d_path() itself,
-+ * only forwards via another PROG_ARRAY; must still be rejected to prevent
-+ * 2-hop bypasses.
-+ */
-+SEC("?fexit/filp_close")
-+int BPF_PROG(fexit_filp_close_bridge, struct file *file, void *id, int ret)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry/filp_close_sync")
-+int BPF_PROG(fentry_filp_close_sync, struct file *file, void *id)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry/filp_close")
-+int BPF_PROG(fentry_filp_close, struct file *file, void *id)
-+{
-+	if ((bpf_get_current_pid_tgid() >> 32) != my_pid)
+ 	enum ipa_modem_state state;
+@@ -318,6 +351,11 @@ int ipa_modem_start(struct ipa *ipa)
+ 	struct ipa_priv *priv;
+ 	int ret;
+ 
++	/* A late QMI response must not reopen the netdev during shutdown. */
++	guard(mutex)(&ipa->modem_lock);
++	if (ipa->modem_shutdown_pending)
 +		return 0;
 +
-+	d_path_ret = bpf_d_path(&file->f_path, d_path_buf, sizeof(d_path_buf));
-+	return 0;
-+}
+ 	/* Only attempt to start the modem if it's stopped */
+ 	state = atomic_cmpxchg(&ipa->modem_state, IPA_MODEM_STATE_STOPPED,
+ 			       IPA_MODEM_STATE_STARTING);
+@@ -361,6 +399,9 @@ int ipa_modem_start(struct ipa *ipa)
+ 		atomic_set(&ipa->modem_state, IPA_MODEM_STATE_RUNNING);
+ 	smp_mb__after_atomic();
+ 
++	if (!ret)
++		ipa_modem_pm_release_flag(ipa, &ipa->modem_powerup_held);
 +
-+/*
-+ * bpf_sk_storage_free() forbids bpf_sk_storage_get/delete() to avoid
-+ * recursion, while sk_free() allows them. Both share the same prototype.
-+ */
-+SEC("?fentry/bpf_sk_storage_free")
-+int BPF_PROG(fentry_bpf_sk_storage_free, struct sock *sk)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
+ 	return ret;
+ }
+ 
+@@ -385,7 +426,8 @@ int ipa_modem_stop(struct ipa *ipa)
+ 	if (netdev) {
+ 		struct ipa_priv *priv = netdev_priv(netdev);
+ 
+-		cancel_work_sync(&priv->work);
++		/* Stopping an open netdev can itself trigger runtime resume. */
++		disable_work_sync(&priv->work);
+ 		/* If it was opened, stop it first */
+ 		if (netdev->flags & IFF_UP)
+ 			(void)ipa_stop(netdev);
+@@ -404,18 +446,15 @@ int ipa_modem_stop(struct ipa *ipa)
+ 	return 0;
+ }
+ 
+-/* Treat a "clean" modem stop the same as a crash */
+-static void ipa_modem_crashed(struct ipa *ipa)
++/* Reset modem-owned IPA resources after a crash or orderly shutdown. */
++static void ipa_modem_reset(struct ipa *ipa)
+ {
+ 	struct device *dev = ipa->dev;
+ 	int ret;
+ 
+-	/* Prevent the modem from triggering a call to ipa_setup() */
+-	ipa_smp2p_irq_disable_setup(ipa);
+-
+ 	ret = pm_runtime_get_sync(dev);
+ 	if (ret < 0) {
+-		dev_err(dev, "error %d getting power to handle crash\n", ret);
++		dev_err(dev, "error %d getting power for modem reset\n", ret);
+ 		goto out_power_put;
+ 	}
+ 
+@@ -454,34 +493,57 @@ static int ipa_modem_notify(struct notifier_block *nb, unsigned long action,
+ 	struct ipa *ipa = container_of(nb, struct ipa, nb);
+ 	struct qcom_ssr_notify_data *notify_data = data;
+ 	struct device *dev = ipa->dev;
++	int ret;
 +
-+SEC("?fentry/sk_free")
-+int BPF_PROG(fentry_sk_free, struct sock *sk)
-+{
-+	int *val;
++	guard(mutex)(&ipa->modem_lock);
+ 
+ 	switch (action) {
+ 	case QCOM_SSR_BEFORE_POWERUP:
+-		dev_info(dev, "received modem starting event\n");
++		ipa_modem_pm_release_flag(ipa, &ipa->modem_shutdown_pending);
++		ipa_modem_pm_hold(ipa, &ipa->modem_powerup_held, "powerup");
+ 		ipa_uc_power(ipa);
+ 		ipa_smp2p_notify_reset(ipa);
+ 		break;
+ 
+ 	case QCOM_SSR_AFTER_POWERUP:
+-		dev_info(dev, "received modem running event\n");
+ 		break;
+ 
+ 	case QCOM_SSR_BEFORE_SHUTDOWN:
+-		dev_info(dev, "received modem %s event\n",
+-			 notify_data->crashed ? "crashed" : "stopping");
+-		if (ipa->setup_complete)
+-			ipa_modem_crashed(ipa);
++		if (!ipa->setup_complete)
++			goto release_power;
 +
-+	val = bpf_sk_storage_get(&sk_stg_map, sk, NULL,
-+				 BPF_SK_STORAGE_GET_F_CREATE);
-+	if (val)
-+		*val = 1;
-+	return 0;
-+}
++		ipa_smp2p_irq_disable_setup(ipa);
++		if (notify_data->crashed) {
++			ipa_modem_reset(ipa);
++			goto release_power;
++		}
 +
-+SEC("?fentry/sk_free")
-+int BPF_PROG(fentry_sk_free_bridge, struct sock *sk)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
++		/* The modem still needs IPA clocks, tables and local memory
++		 * until remoteproc stops it.  Quiesce only the AP side now.
++		 */
++		ipa_modem_pm_hold(ipa, &ipa->modem_shutdown_pending, "shutdown");
++		ipa_modem_pm_release_flag(ipa, &ipa->modem_powerup_held);
++		ret = ipa_modem_stop(ipa);
++		if (ret)
++			dev_err(dev, "error %d stopping modem netdev\n", ret);
+ 		break;
+ 
+ 	case QCOM_SSR_AFTER_SHUTDOWN:
+-		dev_info(dev, "received modem offline event\n");
+-		break;
++		if (ipa->modem_shutdown_pending && ipa->setup_complete)
++			ipa_modem_reset(ipa);
++		goto release_power;
+ 
+ 	default:
+ 		dev_err(dev, "received unrecognized event %lu\n", action);
+ 		break;
+ 	}
+ 
++	return NOTIFY_OK;
 +
-+/*
-+ * Regular tracing targets with identical helper permissions and prototype
-+ * must still be able to share a PROG_ARRAY.
-+ */
-+SEC("?fentry/bpf_fentry_test7")
-+int BPF_PROG(fentry_test7, struct bpf_fentry_test_t *arg)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
++release_power:
++	ipa_modem_pm_release_flag(ipa, &ipa->modem_shutdown_pending);
++	ipa_modem_pm_release_flag(ipa, &ipa->modem_powerup_held);
 +
-+SEC("?fentry/bpf_fentry_test8")
-+int BPF_PROG(fentry_test8, struct bpf_fentry_test_t *arg)
-+{
-+	test8_called = 1;
-+	return 0;
-+}
+ 	return NOTIFY_OK;
+ }
+ 
+@@ -509,6 +571,10 @@ void ipa_modem_deconfig(struct ipa *ipa)
+ 	if (ret)
+ 		dev_err(dev, "error %d unregistering notifier", ret);
+ 
++	guard(mutex)(&ipa->modem_lock);
++	ipa_modem_pm_release_flag(ipa, &ipa->modem_shutdown_pending);
++	ipa_modem_pm_release_flag(ipa, &ipa->modem_powerup_held);
 +
-+/*
-+ * BPF-prog-targeted tracing programs must keep an attachment-invariant
-+ * hook_key after bpf_tracing_prog_attach() clears dst_prog.
-+ */
-+SEC("?fentry/subprog_tc")
-+int BPF_PROG(fentry_dst_caller, struct sk_buff *skb)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry/subprog_tc")
-+int BPF_PROG(fentry_dst_callee, struct sk_buff *skb)
-+{
-+	return 0;
-+}
-+
-+char _license[] SEC("license") = "GPL";
+ 	ipa->notifier = NULL;
+ 	memset(&ipa->nb, 0, sizeof(ipa->nb));
+ }
 
+---
+base-commit: a522a9955927556602df5ed2d8be68cd72531f16
+change-id: 20261230-sm8650-ipa-ssr-pm-e06c4bf16ff3
+
+Best regards,
 -- 
-Git-157)
+Sirius Crimson <crimson1984@foxmail.com>
 
 
