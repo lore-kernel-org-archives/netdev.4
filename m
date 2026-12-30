@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653010;
-	b=v1ns1+z2ONkXtpWzB8XwSczrZ4/yDueLhMjtxS+qRJd3zQnb36YIZiCScd68ceUYTJZ4
-	 cy45jo+Rsid4IPxjBP7Au4xSw5Wdu0QxTsBKF6YR6rGc9BUrXLKWFHdAgXXgvX75svgPH
-	 dQz6ikGPgiGcZZpVeJDJRGiGVYW8HjvUM1j4xBywm/ZQUxspSLcRp+JqstU584/TdvNEv
-	 qv//7ehzlVqL27IMg8Hg11GAUbZzTSBcTpCMYo4MAaJihA7tGNJ4gALyybGsTWJvlhShP
-	 kAarvTQPWrc9ZhctfOa0uzB5I/dI7Qr8tOc1UyXvG+sjKQYAyfXHi6/oodjMsy4BNOg==
+	t=1798653009;
+	b=3IfLcsaruicOM1Bm9lZNzSpomQSkKSVeXdjtJCKnpR1Bp/AzHrwEOf7nzvhXkINIbjnp
+	 DswyZn2mmsc8zaULRW6OrkMHOYv4fAtHtuf7S2H1FBFM6N9DvBQxMgi4fVtMqIb9pdjvH
+	 eqoLzkMX5fExLJc11kThJyuG4SOSxtREQlw/0NbWMuEofen+M+U2IVhy8FRPGj3cijFAS
+	 Nh06ZSZj/I8xbGt7cSENJj5MP0R/czgCFcv/6qVHfQCAm2Z8p6AmTysjlyR5G1HjqFOba
+	 cLp07t/TnTEEr7+jU3zrYwIK8mfYdXOIuXHs0xJX7L/xJgUyS2LfpZl9zzIiuHBT46Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653009;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=l4YHXHSTMfsXv4xBWeygh16fPKyxw5NahMKepdSvnPQ=;
-	b=SY8KddqOf8qYUqClq7jX6HSS2LOzhnwjj0P9+LdV9a1fK6e15yHjAY3fvmHDHLWWfoHI
-	 Bz+eN6xV5CJPZbR6o2G5ZedebqgSpuidTLZkx6HVGwFeA7GK0TgvyiVc0fT0p60LG/Cew
-	 IMjSwRqsbn1SPS+WXxk4XcooNvMjYvrJVv+TJ4kvtiYVAM823bx4nV/7fSjRVE3SgpzqF
-	 g9H5bQqJHFFePvCcMYmgTwVXDXhyVDCZQGYjCs6ijM0jky2goWcBfhbKkssuRAkMYLfXJ
-	 8WSIvQ6Kz9mXOSNPvGm/Gb07l1LK2DO+N5JMrahkbwk8LTT8OJ2t0ws4X7FizJjQ3yw==
+	bh=Opbxbb6nLQy6pKXhKSZHmHhWE/MI/UGnQJGuLMFaDqk=;
+	b=kTjb6RjVYGDv2T41hl9CIKqvQ9hP1RIqz8jmeh6/QekGUAc6/tXNFxEoFnhDVRU7f0ku
+	 DDS3BLjf3B8MYtjJwrMTG9KkNZT2gTiujBKV8plmurAWFnBovBP3vCAcIuD2q6ozJFqke
+	 43SlyZOjX/Nv3wGUXOTtbRvoZquAW6NE/9rSKVhfMPqUGPlPQBHs2hxVGS40Kekej7kqx
+	 KWq75v9B/NTDQhPanAXxx229XAEdfFcEQgZ/CSZb7tF6OsHk9tHMz1TLTPQ2G5WV+jB1k
+	 Vst7Tpy+loAs9B2DsfKZlf3uJiv3ZYUkv/Lh4Hq0eFI82tKq27NyC0xkX5A13cm5A4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl6x5QWq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NtQxOknf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE1B606A31F;
-	Wed, 30 Dec 2026 17:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B9B606A687;
+	Wed, 30 Dec 2026 17:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl6x5QWq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 436B41F000C2;
-	Wed, 30 Dec 2026 17:50:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NtQxOknf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7221F000C2;
+	Wed, 30 Dec 2026 17:50:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798653010;
-	bh=l4YHXHSTMfsXv4xBWeygh16fPKyxw5NahMKepdSvnPQ=;
+	s=k20260515; t=1798653008;
+	bh=Opbxbb6nLQy6pKXhKSZHmHhWE/MI/UGnQJGuLMFaDqk=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=nl6x5QWqfL9ivBR1IGK55PIju/CLBfb8VO0BcIWGPpiClUwWvUwoZvUQjVeylzcz6
-	 dvUd702FK4ubGXjhmawf/wosptQLmTtkYjdnH9W894kYJBtUUkcXEvz0H2IfEMcaDe
-	 sJ6zH92O6XVh3P9QCd6gV1QWw+puer7QiMIpwYjAytf198IT0GkDIcqBO63Ew5e8vM
-	 zdqF5YcPz5rOI9PbF9XbjqXoWiAQacq5HEl/w5yc9ZoQK2731di6HzNkJUjbN3gDV3
-	 Uehivn9WVBdwF9TuXBFkcMtAsJTJmgy4yLYbdF8Xj2Xg0Gx3t5MpSr7xFsZInFgF+g
-	 +zZkCjh35Jm4Q==
+	b=NtQxOknfwh5PXrkTObm1j1IJsUwSxpTBtS5CLgolclmEEzqV0R3sE7xYFVsa/DPnY
+	 rFpo8nwrdtxym2cSFzWoJaB0D33oL3zOjUCq14smiOF79qqQ0PWR8vJ/zG5l1i6LyX
+	 a2m/B51l/cGcR30hNO2Hwk/HE/2yLm9jo+uxtE6AZph7qYZi4y3/aVoEv1JhrRJ2yC
+	 /h6KGXA5hy5kOZSmyDBumF7Tky0D6U6iB0aR02Xzaf7cJ7cn52gaCZVC80WekEaKVi
+	 NlV4xOXrN2Q1c/G61b8DceVLZ9KwRXUIK3AVVTWfE/tUiS8pQ1m94FYoaY6+HGAT7K
+	 qkSrGLqC+l+1w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3DCB9380820F;
-	Wed, 30 Dec 2026 17:50:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C9B380820F;
+	Wed, 30 Dec 2026 17:50:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] selftests: net: udpgro_bench: use IPv6 arguments for
- TCP
+Subject: Re: [PATCH net v2] net/tls: use test_bit_acquire() in
+ tls_offload_tx_resync_pending()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179865300878.3607860.366354912766318380.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 17:50:08 +0000
-References: <20261225093925.1144-1-goodmandqp@gmail.com>
-In-Reply-To: <20261225093925.1144-1-goodmandqp@gmail.com>
-To: Qipeng Ding <goodmandqp@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org
+ <179865300729.3607860.6829556886819054892.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 17:50:07 +0000
+References: <179810094456.2581819.3222112025408634918@otcaix.iscas.ac.cn>
+In-Reply-To: <179810094456.2581819.3222112025408634918@otcaix.iscas.ac.cn>
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: john.fastabend@gmail.com, kuba@kernel.org, sd@queasysnail.net,
+ davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, jiayuan.chen@linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Fri, 25 Dec 2026 17:39:24 +0800 you wrote:
-> udpgro_bench.sh runs TCP, UDP GSO and UDP GSO with GRO benchmarks for
-> each address family. The IPv6 block passes ipv4_args to run_tcp(),
-> repeating the IPv4 TCP run and omitting the IPv6 TCP baseline.
+On Thu, 24 Dec 2026 08:29:04 -0000 you wrote:
+> In tls_device_resync_tx(), after updating driver TX resync state
+> (such as next_seq via ->tls_dev_resync()), the core clears
+> TLS_TX_SYNC_SCHED with clear_bit_unlock(). On the transmit path,
+> drivers (nfp_net_tls_tx() and fun_tls_tx()) call
+> tls_offload_tx_resync_pending() before reading and updating next_seq.
 > 
-> Pass ipv6_args to run_tcp() in the IPv6 block.
-> 
-> Run the original and fixed zero-argument scripts with a stubbed
-> namespace driver recording the arguments. Only the fourth of the six
-> calls changes, from the IPv4 to the IPv6 TCP command. The other five
-> calls are unchanged. This checks dispatch, not benchmark performance;
-> the actual network benchmark was not run.
+> tls_offload_tx_resync_pending() currently does:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] selftests: net: udpgro_bench: use IPv6 arguments for TCP
-    https://git.kernel.org/netdev/net/c/52972f427f42
+  - [net,v2] net/tls: use test_bit_acquire() in tls_offload_tx_resync_pending()
+    https://git.kernel.org/netdev/net/c/750d641b34bd
 
 You are awesome, thank you!
 -- 
