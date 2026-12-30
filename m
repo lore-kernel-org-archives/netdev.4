@@ -1,94 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641281;
-	b=1GVyR3TDb/seYPzG69JWB3YnhLnnhkIP5DdpOpPl7W52eMQRm+sw/Pmw8QPC3JQkWgWt
-	 U75wL5iQo/ZeLmqo9jd5PKoKD43VQwjmrYgsm29UQlZqnxxKd3XTJVXgtqUYmHUVtsqdW
-	 obAY+4W2XTE/Qi/zqhOtts7zu6oNNrX1lXQx4LBnUKeZxP6gla2wM0oX/PWO5tN418CUo
-	 YBJrtI9i/wWnawrfGaERW59GNaBQnqh2GguvW1xK9x/bDO7tuAg7FUc7iyheDMnh+SKtX
-	 D7zdQJ+g1g0kHRudMYr7Z4XEp4W8GcK9+jCH1hZP0JkpWRe7hNQ7mCbKCJyv0uRESaQ==
+	t=1798641416;
+	b=b0+0hy7eJhWuvmuR5Aw+UeL7lHqLd09zJYDVwhF3XrSYp8+WPOrMfyk/ZdlIe/UD7saF
+	 J0O0vF/CrokH4T+V8NU16NLrrmDLm/2ybUMn6qddMNWqJ1OVDao3On3Fn+kt/ryQIq0bN
+	 BQEG7WofTuClqyYEtrKpnlcSp/IteH9qM/aZRwc1FmM75YBK1SJHuU4MJMMqeRHZi0hoU
+	 MKw685Qa6EVsYqJo2XfUdLlQLj/BCv0i4qFZPjrtdl3xTl+Z6LyDU+1asrbd6/Fy66a2L
+	 1aGVcIz4rgAi5uFi4OMNDWDzO1HbmaK4APBdmuJpjmT2K+r/YwPAJ5DnbpvNlbRuHMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641281;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=euUazcStt46i/S/aJtH4mNQPNO+74EMJl/C4tkBswsg=;
-	b=KYLCB4BfY3p5OvraAPEHrGjHQHGwJ3Ga/NCsTS+rBbzqwpJnjZjRVKTxwzr8SnKT11Np
-	 zn+UiYLuQa469n0AH5OnlYY03PgzefEexYXNZaa1yi0jd+HcGbHfmYRQYfyb2zz7QPI1z
-	 Hw9iQZBhx+d3U1cFpNdBiVeNVm95m/Tskf9XwIjF7/R+MVS75op0z8TUlEGEcmbtJkRDl
-	 8AjTCPiFvaNQ646SK0hQTHsVq7SxOxWCpABjqYS398lPhhm6LZrqj7Hrkz5GYTWTaqoVJ
-	 e6LQ1A/tCYsjRXmEkf+CTGmkFk6I6EMPUTVSGCW8T/UZtsxO7++BH3mVQAdcTLNinJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641416;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=arzbvaPjxDO9jhG/ZGKOe6UbO+9z2IaOpfyTyurM92M=;
+	b=CyoreWk3z5+5NWKdHRdimiIdkYUCAUprHpZOEj+ZiKMwrOml3qHW/oWSp1P4OrkkPnhW
+	 yURv7b0P5hvPqHYeVsSQvKgE3xsZBrnLTvp/TdhHs29+1cCk2pmZVah2cWKwqTg6T5TpG
+	 w56WvImdsXyCh4ekyb5JROYXzi98iZ16hUl+DBuz7mVSrh5qNO3p/1pYOQwbaEuzatUha
+	 mvbsM4UMEGODMZPzVgtK89pVwqXvw84wic6NAinIiQo/vAmCsWqVmDFiljgJxcqd69HZr
+	 HvXo2Km6mG6aJABtLjHsYc/Odj1px8xAF9bJB8ZniOJMvEFOvmrk39XSRZK8j7ncFzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=h5SMYA1J;
-	arc=none smtp.remote-ip=209.85.216.99
-Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLjJqaDu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C44B606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 14:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C44B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E847606A685;
+	Wed, 30 Dec 2026 14:36:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=h5SMYA1J
-Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3bbeab7f0c3so3021650a91.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 06:34:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798641280; x=1799246080;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=euUazcStt46i/S/aJtH4mNQPNO+74EMJl/C4tkBswsg=;
-        b=RGFTQEcFXptYRQgqUPczfHXzN2vlSf/eRuBG9ByjsvZGmEsR3EIQwmYVVhChX6Gf2f
-         Hjh2yrG0o4Qu2V59DHdyeK7VL1zR9Vs29xPblWibxrknZkSJnFDzUSQwI00akE4nBLtL
-         BhGTEzIyG2w8ymoHgpO60YjV7Jk98E8f1jDSDn3GkCuWmSyHWCTQ/ncEN0GR2rj23H6x
-         dS4bRb9xj7PZPAW55DffwPkn2TT+mGXlCKQqCIUjtOtjlDMXbTRh6MgmO1cBxBhEI8HS
-         djXZfASPahFdyW2VoZRRpaxQNHrxdxO1i6b43XxdVX3gqyf8oLsPUD5wpzuQ1rY/WkaO
-         v+aw==
-X-Forwarded-Encrypted: i=1; AL+hErFPBTvSlzDtXnoSfqrajarRd9rDPpB0fKJ7S1SKRI4stvXopwOFpsrMpzk0WbHFcJLd1VdO0M0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExRFL8YuH8mYr7z7OtRKkhgnICVgyM1FMKS+GRsNyJiD64Vd64
-	Xdjpb5CDhg1EV8/U0K+euZ26Tmv937l60lUHSehcDHUe9XuE97fiMJ1u9DkpbZNrzMBjvoCiHeM
-	M3FlLk/axqeV0W/K0ZsdHbXKB8J9bMSQaQMrImnfea+uQYDVk2HfTSi8HrDYHTs1cHo/R+1sdKB
-	wm+hg4TH/FVknPemslHgRNqeQNkwOZKfwtr9xT81kgL1TKgowLtV2Bt7FRgNiX3zMyJH36450t8
-	BFSYPlEhA==
-X-Gm-Gg: AZFdTZdptewSj8B/8kR2GPeP0psfyhUa8DpQxFcq02Le2ilhl/V1xGNUCojKnN6N2Ha
-	X7b1Tar6+NK5ftbK7jREeEcxEojGYJsEcDppa06aQoc+0nCHI1QnxLsaQ/XEbHsaZCZDC5KIxOk
-	s3LZZhlTL8og+eE9TdRB7zM8qMpHDsq5SALE4eo5TJBs3N9HxrvFn9a8akr0EzD9EIRIkNZet7T
-	LDcQD+GjnyOCi/J2EE6mF0rXpTZhKl5dnHayXIjShgx/45CzHKTLgvYnyRc773tveR21rg8YhC/
-	AeNeeEMOOh0YN8MxgmMbsZrSJ+ulStmW4HyQcS7xmU0le+1o1HlpVcNjB8rK7s+2qjT61E827AV
-	lach0IjxuzBCpepzPJwgYZR3JD36ENy4oUxRRCNh8WfEfZGCZRl3deftCTrWq7lSOTUQq1ujaox
-	9BKx2bOnibvx+z44MykP9MwOagbAkqhEe/ebLkpS0kkqWa
-X-Received: by 2002:a17:90b:58e7:b0:3bb:70be:ab19 with SMTP id 98e67ed59e1d1-3bbbadef935mr14168442a91.0.1798641280446;
-        Wed, 30 Dec 2026 06:34:40 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c7bc52b1sm23987999a91.4.2026.12.30.06.34.40
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 30 Dec 2026 06:34:40 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7dd8e6a833dso4516682137.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 06:34:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798641279; x=1799246079; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=euUazcStt46i/S/aJtH4mNQPNO+74EMJl/C4tkBswsg=;
-        b=h5SMYA1JjUfGqFuYtgmrueZfrzWes5cpEzR17JlTkjvCCtekz8FxbrrrCKQDhRQbf7
-         omNxkGSrKzvcJsabCFIxQQow05B4wRf2eTe1kEFl+WjjRO+Gz3aj7bBnNsiigvzYVs/n
-         qWA0waVdDF1XyGSMjstgchG6zaalOxZbW3Je8=
-X-Forwarded-Encrypted: i=1; AL+hErHGDMUWghVXVbo2y/UJ1QKUXlOLyay9roJFegjFrdXauNGLbGWef2uhvWnE9mu8WpYlb6GuZaI=@vger.kernel.org
-X-Received: by 2002:a05:6102:370f:b0:7ba:b5ea:c4b8 with SMTP id ada2fe7eead31-7ddbfe5d38bmr4618050137.1.1798641279130;
-        Wed, 30 Dec 2026 06:34:39 -0800 (PST)
-X-Received: by 2002:a05:6102:370f:b0:7ba:b5ea:c4b8 with SMTP id
- ada2fe7eead31-7ddbfe5d38bmr4618040137.1.1798641278594; Wed, 30 Dec 2026
- 06:34:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLjJqaDu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1271F000D9;
+	Wed, 30 Dec 2026 14:36:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798641415;
+	bh=arzbvaPjxDO9jhG/ZGKOe6UbO+9z2IaOpfyTyurM92M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nLjJqaDuJ06/IHMEJKcNwy8kbRcU8BtnS8QUsnGxunBs3b9mlo4hypaMNJkcgOBXw
+	 9LmQyClhMo+scLNacW/ieTfavWzKWhah2VTR4XPtWD+UJtkG3DuXIf9GKv6Qtq6BcF
+	 hMObkzN6pI+jmAM03GUjpcYcgLrlvJydfWIh406QuqIbl1QrxAfluPQ3S11/CHZxud
+	 Nc1hxRasFAhn8LpbGAm+44ziFy93mZ/kBlF4IIOglulZ+Ce4r3Qf8nLDG/shRGW+ML
+	 /IOHqqttXFX0i2XpWXfwUgc8ht9d0oJ3vA5cDTCUpXXEqYxz8y8+iaGIfAEmRGmHHg
+	 pIMKL17FMMXAQ==
+Subject: Re: [PATCH net v3 2/2] net/mlx5e: IPsec, fix oops on xmit with the SA
+ of another device
+From: netdev-bot+sashiko@kernel.org
+To: acassen@corp.free.fr
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, steffen.klassert@secunet.com,
+ jhs@mojatatu.com, cratiu@nvidia.com, jianbol@nvidia.com, borisp@nvidia.com,
+ dtatulea@nvidia.com, gal@nvidia.com, cjubran@nvidia.com, willemb@google.com,
+ jarod@redhat.com, jv@jvosburgh.net, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+Date: Wed, 30 Dec 2026 14:36:54 +0000
+Message-ID: <179864141400.2435140.11931123321976749807@kernel.org>
+In-Reply-To: <20261228143421.2496980-3-acassen@corp.free.fr>
+References: <20261228143421.2496980-3-acassen@corp.free.fr>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,405 +67,329 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224160036.3257551-1-liuwb@xiaopeng.com> <179847463133.179043.10852444273512521646@kernel.org>
-In-Reply-To: <179847463133.179043.10852444273512521646@kernel.org>
-From: Vikas Gupta <vikas.gupta@broadcom.com>
-Date: Wed, 30 Dec 2026 20:04:25 +0530
-X-Gm-Features: Aa3M54q2EuOrzF03TRIPqZuqFtzvG3laYZWo_YrTlr9l_Tbgy9s0tEra-PMH_as
-Message-ID: <CAHLZf_tDyHDEzB+Of_JTVkx0W6x0=NCT_OtKoUVmj=3ZCmw+oQ@mail.gmail.com>
-Subject: Re: [PATCH v2] net: bnge: reject an out-of-range HWRM response length
-To: netdev-bot+sashiko@kernel.org
-Cc: liuwb@xiaopeng.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	bhargava.marreddy@broadcom.com, rajashekar.hudumula@broadcom.com, 
-	netdev@vger.kernel.org, stable@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000008beaaf0663dacee1"
 
---0000000000008beaaf0663dacee1
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Hi Liu,
+Critical: 0 (1) · High: 2 (3) · Medium: 0 (1) · Low: 0
 
-On Mon, Dec 28, 2026 at 9:47=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 (1) =C2=B7 Medium: 1 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The lower bound in bnge_hwrm_resp_len_ok() is off by one against
->   the response header it is meant to protect.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Can you please fix the lower bound in v3?
+New issues:
+- [High] A TC-redirected packet carrying another device's SA can still
+  oops in mlx5e_ipsec_handle_tx_skb(), the function this patch sets out…
 
-> - [Medium] The new -EIO exit in the polling path of __hwrm_send_ctx() can
->   release or reuse the response buffer while the device may still be=E2=
-=80=A6
+Confirmed issues, not fixed yet:
+- [High] The patch replaces the oops with silent cleartext transmission
+  of traffic that IPsec policy requires to be encrypted.
 
-Please drop the second check (polling-path -EIO). Returning -EIO there
-isn't appropriate=E2=80=94the following ctx free can invite a post-DMA writ=
-e,
-which isn't appropriate and needs a separate approach (recovery),
-not an inline -EIO.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  mlx5e_ipsec_remove_trailer() (ipsec_rxtx.c:47-73) writes through stale…
+- [High] This problem wasn't introduced by this patch, but the same
+  invalid cast can oops in at least two other drivers.
+- [High] This problem wasn't introduced by this patch, but a bonding
+  failover can also free an mlx5 SA entry under the RX path.
+- [High] This problem wasn't introduced by this patch, but
+  mlx5e_ipsec_set_iv_esn() (ipsec_rxtx.c:153-173) can write an IV with…
+- [Medium] This problem wasn't introduced by this patch, but the same
+  redirected packet produces an inconsistent WQE on an mlx5 netdev whose…
 
-Thanks,
-Vikas
+--
 
-> - [Low] The commit message understates the bug in the polling path of
->   __hwrm_send_ctx().
->
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but the bnxt
->   driver has the same unchecked firmware response length in=E2=80=A6
->
-> --
->
-> net: bnge: reject an out-of-range HWRM response length
->
-> This commit adds bnge_hwrm_resp_len_ok() and calls it from both the
-> completion ring path and the polling path of __hwrm_send_ctx(). Firmware
-> response lengths below sizeof(struct output) or above the one-page respon=
-se
-> buffer are now rejected with -EIO before the valid byte pointer is formed=
-.
->
-> > The completion ring path writes the valid bit without checking it first=
-,
-> > and the polling path reads it before failing. Short lengths make the
-> > valid bit overlap the response header, and long lengths access outside
-> > the buffer.
->
-> [Severity: Low]
-> This isn't a bug in the code, but is the description of the polling path =
-in
-> __hwrm_send_ctx() (drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) accura=
-te?
->
-> It reads as if the polling path only does an out-of-bounds read and then
-> fails. Without the new check, the loop ends as soon as the out-of-range b=
-yte
-> is non-zero:
->
->         if (*valid)
->                 break;
->
-> Execution then skips the BNGE_HWRM_FIN_WAIT_USEC timeout branch and reach=
-es
-> the write shared by both paths:
->
->         *valid =3D 0;
->
-> With a resp_len larger than the page, that is an out-of-bounds write. The
-> path only fails after the read if the byte stays zero for the whole wait.
->
-> Polling is also the default, since bnge_hwrm_req_create() sets cmpl_ring =
-to
-> BNGE_HWRM_NO_CMPL_RING.
->
-> Could the message say that both paths can write outside the buffer?
->
-> > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c b/drivers/n=
-et/ethernet/broadcom/bnge/bnge_hwrm.c
-> > index 80231286d29a3..36a10ebe21411 100644
-> > --- a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-> > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-> > @@ -285,6 +285,19 @@ static void bnge_hwrm_req_dbg(struct bnge_dev *bd,=
- struct input *req)
-> >                       dev_err((bd)->dev, fmt, __VA_ARGS__);       \
-> >       } while (0)
-> >
-> > +static bool bnge_hwrm_resp_len_ok(struct bnge_dev *bd,
-> > +                               struct bnge_hwrm_ctx *ctx,
-> > +                               u16 len, u32 req_type)
-> > +{
-> > +     if (len < sizeof(struct output) || (u32)len > BNGE_HWRM_RESP_RESE=
-RVED) {
->
-> [Severity: High]
-> Is the lower bound in bnge_hwrm_resp_len_ok()
-> (drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) off by one?
->
-> struct output in include/linux/bnge/hsi.h is exactly 8 bytes and has no v=
-alid
-> member:
->
->         /* output (size:64b/8B) */
->         struct output {
->                 __le16  error_code;
->                 __le16  req_type;
->                 __le16  seq_id;
->                 __le16  resp_len;
->         };
->
-> A firmware resp_len of 8 passes the check, and __hwrm_send_ctx() then
-> computes:
->
->         valid =3D ((u8 *)ctx->resp) + len - 1;
->
-> That is byte 7, the high byte of resp_len, so the valid byte still overla=
-ps
-> the response header.
->
-> In the polling path, that byte is zero for a length of 8. The loop runs f=
-or
-> the full BNGE_HWRM_FIN_WAIT_USEC and returns -EBUSY instead of the new -E=
-IO.
->
-> In the completion ring path, there is no valid byte check. The write of
-> *valid =3D 0 goes into resp_len, and a header-only response with an error=
-_code
-> of 0 is returned as success.
->
-> Lengths 9 to 15 also pass. There a payload byte is treated as the valid b=
-yte
-> and then zeroed.
->
-> The generic error response, struct hwrm_err_output, is 16 bytes with vali=
-d at
-> byte 15, and hsi.h has no 8-byte output layout for any command.
->
-> Would sizeof(struct hwrm_err_output) be the right minimum here? At the le=
-ast,
-> should a length equal to sizeof(struct output) be rejected?
->
-> > +             bnge_hwrm_err(bd, ctx, "Invalid hwrm resp len %u: 0x%x\n"=
-,
-> > +                           len, req_type);
-> > +             return false;
-> > +     }
-> > +
-> > +     return true;
-> > +}
-> > +
->
-> [ ... ]
->
-> > @@ -370,6 +383,10 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, st=
-ruct bnge_hwrm_ctx *ctx)
-> >                       goto exit;
-> >               }
-> >               len =3D le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
-> > +             if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
-> > +                     rc =3D -EIO;
-> > +                     goto exit;
-> > +             }
-> >               valid =3D ((u8 *)ctx->resp) + len - 1;
->
-> [Severity: High]
-> This is a pre-existing issue and was not introduced by this patch, but do=
-es
-> __hwrm_send() in drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c need the =
-same
-> check?
->
-> It uses the firmware-supplied resp_len to locate the valid byte in three
-> places, and none of them compares it against the one-page
-> BNXT_HWRM_RESP_RESERVED buffer.
->
-> The completion path has no check on len at all:
->
->         len =3D le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
->         ...
->         valid =3D ((u8 *)ctx->resp) + len - 1;
->
-> A zero length points before the buffer there, and a length above PAGE_SIZ=
-E
-> points past it.
->
-> The missed-completion recovery path for HWRM_RING_FREE only checks that l=
-en
-> is non-zero and that the sequence id matches:
->
->         if (len && resp_seq_id =3D=3D ctx->req->seq_id)
->                 valid_byte =3D READ_ONCE(*((u8 *)ctx->resp + len - 1));
->
-> The polling path relies on the same two conditions.
->
-> All successful paths then reach *valid =3D 0, so a resp_len above PAGE_SI=
-ZE can
-> give the same out-of-bounds write that this patch fixes in bnge.
->
-> Is an equivalent bnxt fix planned?
->
-> >       } else {
-> >               __le16 seen_out_of_seq =3D ctx->req->seq_id; /* will neve=
-r see */
-> > @@ -414,6 +431,11 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, st=
-ruct bnge_hwrm_ctx *ctx)
-> >                       goto exit;
-> >               }
-> >
-> > +             if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
-> > +                     rc =3D -EIO;
-> > +                     goto exit;
-> > +             }
-> > +
->
-> [Severity: Medium]
-> Can this exit in the polling path of __hwrm_send_ctx()
-> (drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) release or reuse the
-> response buffer while the device is still writing to it?
->
-> At this point the driver has only seen a non-zero resp_len and a matching
-> seq_id, which shows that the header has landed. The valid byte loop below
-> waits for the rest of the response, and the new check jumps to exit befor=
-e
-> it.
->
-> For a context that is not held, the buffer goes straight back to the pool=
-:
->
-> __hwrm_send_ctx()
->   __hwrm_ctx_invalidate()
->     dma_pool_free()
->
-> dma_pool_free() requires that the device not touch the block again.
->
-> A held context can be reused right away. bnge_hwrm_stat_ctx_free() ignore=
-s
-> the send error and loops:
->
->         req->stat_ctx_id =3D cpu_to_le32(nqr->hw_stats_ctx_id);
->         bnge_hwrm_req_send(bd, req);
->
-> The next send clears the same response page and issues a new command. If =
-late
-> writes from the rejected response land after that memset, could they leav=
-e a
-> non-zero byte where the next valid byte is expected?
->
-> It isn't proven that firmware reporting an invalid length would still hav=
-e
-> writes outstanding, but nothing in this path rules it out.
->
-> Before this patch, an oversized length could still wait up to 50 ms in th=
-e
-> valid loop if the out-of-range byte was zero.
->
-> Would a bounded delay before leaving on this path be safer?
->
-> >               /* Last byte of resp contains valid bit */
-> >               valid =3D ((u8 *)ctx->resp) + len - 1;
-> >               for (j =3D 0; j < BNGE_HWRM_FIN_WAIT_USEC; ) {
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261224160036.3257551-1-liuwb%40xiaopeng.com
+net/mlx5e: IPsec, fix oops on xmit with the SA of another device
 
-pw-bot: cr
+This commit removes the set_iv_op callback from the mlx5 SA entry and tests
+XFRM_STATE_ESN on the xfrm state in the TX path instead. The TX path then no
+longer dereferences x->xso.offload_handle, which can belong to another device
+after a TC redirect or can be stale after a bonding failover.
 
---0000000000008beaaf0663dacee1
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217212006.1833772-1-acassen%40corp.free.fr [1]
+Link: https://lore.kernel.org/netdev/6ede0306-4e26-4f5f-815f-bb50294159b1@corp.free.fr/ [2]
 
-MIIVVQYJKoZIhvcNAQcCoIIVRjCCFUICAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0BBwGg
-ghLCMIIGqDCCBJCgAwIBAgIQfofDCS7XZu8vIeKo0KeY9DANBgkqhkiG9w0BAQwFADBMMSAwHgYD
-VQQLExdHbG9iYWxTaWduIFJvb3QgQ0EgLSBSNjETMBEGA1UEChMKR2xvYmFsU2lnbjETMBEGA1UE
-AxMKR2xvYmFsU2lnbjAeFw0yMzA0MTkwMzUzNTNaFw0yOTA0MTkwMDAwMDBaMFIxCzAJBgNVBAYT
-AkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBS
-NiBTTUlNRSBDQSAyMDIzMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwjAEbSkPcSyn
-26Zn9VtoE/xBvzYmNW29bW1pJZ7jrzKwPJm/GakCvy0IIgObMsx9bpFaq30X1kEJZnLUzuE1/hlc
-hatYqyORVBeHlv5V0QRSXY4faR0dCkIhXhoGknZ2O0bUJithcN1IsEADNizZ1AJIaWsWbQ4tYEYj
-ytEdvfkxz1WtX3SjtecZR+9wLJLt6HNa4sC//QKdjyfr/NhDCzYrdIzAssoXFnp4t+HcMyQTrj0r
-pD8KkPj96sy9axzegLbzte7wgTHbWBeJGp0sKg7BAu+G0Rk6teO1yPd75arbCvfY/NaRRQHk6tmG
-71gpLdB1ZhP9IcNYyeTKXIgfMh2tVK9DnXGaksYCyi6WisJa1Oa+poUroX2ESXO6o03lVxiA1xyf
-G8lUzpUNZonGVrUjhG5+MdY16/6b0uKejZCLbgu6HLPvIyqdTb9XqF4XWWKu+OMDs/rWyQ64v3mv
-Sa0te5Q5tchm4m9K0Pe9LlIKBk/gsgfaOHJDp4hYx4wocDr8DeCZe5d5wCFkxoGc1ckM8ZoMgpUc
-4pgkQE5ShxYMmKbPvNRPa5YFzbFtcFn5RMr1Mju8gt8J0c+dxYco2hi7dEW391KKxGhv7MJBcc+0
-x3FFTnmhU+5t6+CnkKMlrmzyaoeVryRTvOiH4FnTNHtVKUYDsCM0CLDdMNgoxgkCAwEAAaOCAX4w
-ggF6MA4GA1UdDwEB/wQEAwIBhjBMBgNVHSUERTBDBggrBgEFBQcDAgYIKwYBBQUHAwQGCisGAQQB
-gjcUAgIGCisGAQQBgjcKAwwGCisGAQQBgjcKAwQGCSsGAQQBgjcVBjASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBQAKTaeXHq6D68tUC3boCOFGLCgkjAfBgNVHSMEGDAWgBSubAWjkxPioufi
-1xzWx/B/yGdToDB7BggrBgEFBQcBAQRvMG0wLgYIKwYBBQUHMAGGImh0dHA6Ly9vY3NwMi5nbG9i
-YWxzaWduLmNvbS9yb290cjYwOwYIKwYBBQUHMAKGL2h0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5j
-b20vY2FjZXJ0L3Jvb3QtcjYuY3J0MDYGA1UdHwQvMC0wK6ApoCeGJWh0dHA6Ly9jcmwuZ2xvYmFs
-c2lnbi5jb20vcm9vdC1yNi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUAA4IC
-AQCRkUdr1aIDRmkNI5jx5ggapGUThq0KcM2dzpMu314mJne8yKVXwzfKBtqbBjbUNMODnBkhvZcn
-bHUStur2/nt1tP3ee8KyNhYxzv4DkI0NbV93JChXipfsan7YjdfEk5vI2Fq+wpbGALyyWBgfy79Y
-IgbYWATB158tvEh5UO8kpGpjY95xv+070X3FYuGyeZyIvao26mN872FuxRxYhNLwGHIy38N9ASa1
-Q3BTNKSrHrZngadofHglG5W3TMFR11JOEOAUHhUgpbVVvgCYgGA6dSX0y5z7k3rXVyjFOs7KBSXr
-dJPKadpl4vqYphH7+P40nzBRcxJHrv5FeXlTrb+drjyXNjZSCmzfkOuCqPspBuJ7vab0/9oeNERg
-nz6SLCjLKcDXbMbKcRXgNhFBlzN4OUBqieSBXk80w2Nzx12KvNj758WavxOsXIbX0Zxwo1h3uw75
-AI2v8qwFWXNclO8qW2VXoq6kihWpeiuvDmFfSAwRLxwwIjgUuzG9SaQ+pOomuaC7QTKWMI0hL0b4
-mEPq9GsPPQq1UmwkcYFJ/Z4I93DZuKcXmKMmuANTS6wxwIEw8Q5MQ6y9fbJxGEOgOgYL4QIqNULb
-5CYPnt2LeiIiEnh8Uuh8tawqSjnR0h7Bv5q4mgo3L1Z9QQuexUntWD96t4o0q1jXWLyrpgP7Zcnu
-CzCCBYMwggNroAMCAQICDkXmuwODM8OFZUjm/0VRMA0GCSqGSIb3DQEBDAUAMEwxIDAeBgNVBAsT
-F0dsb2JhbFNpZ24gUm9vdCBDQSAtIFI2MRMwEQYDVQQKEwpHbG9iYWxTaWduMRMwEQYDVQQDEwpH
-bG9iYWxTaWduMB4XDTE0MTIxMDAwMDAwMFoXDTM0MTIxMDAwMDAwMFowTDEgMB4GA1UECxMXR2xv
-YmFsU2lnbiBSb290IENBIC0gUjYxEzARBgNVBAoTCkdsb2JhbFNpZ24xEzARBgNVBAMTCkdsb2Jh
-bFNpZ24wggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCVB+hzymb57BTKezz3DQjxtEUL
-LIK0SMbrWzyug7hBkjMUpG9/6SrMxrCIa8W2idHGsv8UzlEUIexK3RtaxtaH7k06FQbtZGYLkoDK
-RN5zlE7zp4l/T3hjCMgSUG1CZi9NuXkoTVIaihqAtxmBDn7EirxkTCEcQ2jXPTyKxbJm1ZCatzEG
-xb7ibTIGph75ueuqo7i/voJjUNDwGInf5A959eqiHyrScC5757yTu21T4kh8jBAHOP9msndhfuDq
-jDyqtKT285VKEgdt/Yyyic/QoGF3yFh0sNQjOvddOsqi250J3l1ELZDxgc1Xkvp+vFAEYzTfa5MY
-vms2sjnkrCQ2t/DvthwTV5O23rL44oW3c6K4NapF8uCdNqFvVIrxclZuLojFUUJEFZTuo8U4lptO
-TloLR/MGNkl3MLxxN+Wm7CEIdfzmYRY/d9XZkZeECmzUAk10wBTt/Tn7g/JeFKEEsAvp/u6P4W4L
-sgizYWYJarEGOmWWWcDwNf3J2iiNGhGHcIEKqJp1HZ46hgUAntuA1iX53AWeJ1lMdjlb6vmlodiD
-D9H/3zAR+YXPM0j1ym1kFCx6WE/TSwhJxZVkGmMOeT31s4zKWK2cQkV5bg6HGVxUsWW2v4yb3BPp
-DW+4LtxnbsmLEbWEFIoAGXCDeZGXkdQaJ783HjIH2BRjPChMrwIDAQABo2MwYTAOBgNVHQ8BAf8E
-BAMCAQYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUrmwFo5MT4qLn4tcc1sfwf8hnU6AwHwYD
-VR0jBBgwFoAUrmwFo5MT4qLn4tcc1sfwf8hnU6AwDQYJKoZIhvcNAQEMBQADggIBAIMl7ejR/ZVS
-zZ7ABKCRaeZc0ITe3K2iT+hHeNZlmKlbqDyHfAKK0W63FnPmX8BUmNV0vsHN4hGRrSMYPd3hckSW
-tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
-2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
-phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
-a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
-ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
-07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
-SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
-rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGizCCBHOg
-AwIBAgIMbfHmsZjcB+HruaVKMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
-ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
-MDIzMB4XDTI1MDYyMDEzNDMzNFoXDTI3MDYyMTEzNDMzNFowgdQxCzAJBgNVBAYTAlVTMRMwEQYD
-VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
-MDExNzEOMAwGA1UEBBMFR3VwdGExDjAMBgNVBCoTBVZpa2FzMRYwFAYDVQQKEw1CUk9BRENPTSBJ
-TkMuMSEwHwYDVQQDDBh2aWthcy5ndXB0YUBicm9hZGNvbS5jb20xJzAlBgkqhkiG9w0BCQEWGHZp
-a2FzLmd1cHRhQGJyb2FkY29tLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANg8
-iuIMIJTRhFElF5kiGA/iibojGqPcfDgZCPyMvuucV7LpWj77dMx05lOtPOr5ol6QoQf3DzLny2Fm
-ZKzsTDzWEhPsCM5DcbMg/B7eD9n+rBWHxsk+yKJKdkLpkpTKdxxTd1Y5Ln+k5KCTjxlCUQQ7Q2Zz
-qYU8bfRq5ZMwUVJD3NZCqEKbEIgSX2vXFS61zdPwnLyHyaC/erAWmgHLu4kzpk/V10NcnUjX9FYK
-f/Ggi9MeMNG20gEIUbCg3RgYf89YLXUJDOuoz/Yajw/VuiVlwS81wF44DmJhAVcGzrI00uydpksG
-oQY2qVlhYsvNTqU2V/uaBrKQnyM0PkU140cCAwEAAaOCAdwwggHYMA4GA1UdDwEB/wQEAwIFoDAM
-BgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3Vy
-ZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcw
-AYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIARe
-MFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZo
-dHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBo
-dHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIwYDVR0RBBww
-GoEYdmlrYXMuZ3VwdGFAYnJvYWRjb20uY29tMBMGA1UdJQQMMAoGCCsGAQUFBwMEMB8GA1UdIwQY
-MBaAFAApNp5ceroPry1QLdugI4UYsKCSMB0GA1UdDgQWBBQI6pBWVwIN47wGrC1m7lYfqN94QjAN
-BgkqhkiG9w0BAQsFAAOCAgEAOdSnSEyuTvTtsnmEilB0JfgRKx1MM7kNdv0pfWcINJhssfHD8Fc5
-wm+JzenYR9yJAkntX0Lr9yv+OG0Jqhvy7u9gKljfI4jXO4qxZ2jf1YvI+fDK29/NV3JAQuipT3Vs
-IxBI73CQO11VwMePOTsUNM1s+9cWT5zLuqOEEu+95jRo5KEtH1/4nahrToLU1Y+flylsBaAUhB72
-KoBBzdewa+psa32lY8X23AWDoczIlUBmPt0hmApBvHOUCYszSiBu4/VhVDuq2iMBtnYAj2j9Q7Ct
-pZHPj6fQv247S9dTDDym05r8arHAsUw7B29KvPfxeaqexL4gwQQjIsfdZeh88XYLXA+mvEej6OlO
-YO3546G7bczFxIjO6V9RrvYEeAb+n7udXYymuIm02XtxIkr/Uk0gRuFoOpG2Dw1OH8xsOUER1+16
-qGb2QKMgaKL/IIM3gXAuCxNVBOT+Fj/wh5hw7MFvTTXPFA8IKusoHZYpxdrr9xjoJ/wt6j4/E6K4
-IO/WuSc4nM6kshiwIu5c6r97213ZtJFOrjoITiBIYFP0WQsTsEbWvaBX/7daT5IVr9rvCOCk2JA8
-bOWwP4OYXCKJY5nZOntb0ECSI7RM0kGelGY4MAD42+OBWHxKU1Qvt5WK4kIXdKpdFp9Drv17PyCU
-dR4AvAJyWnkqZyi5QuRg/hMxggJXMIICUwIBATBiMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBH
-bG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAyMDIz
-Agxt8eaxmNwH4eu5pUowDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIMSTL7UCBvSd
-AoWZEW1GhDovHE5srBiitLxe2H3xRD7BMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
-hvcNAQkFMQ8XDTI2MTIzMDE0MzQzOVowXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJ
-YIZIAWUDBAEWMAsGCWCGSAFlAwQBAjAKBggqhkiG9w0DBzALBgkqhkiG9w0BAQcwCwYJYIZIAWUD
-BAIBMA0GCSqGSIb3DQEBAQUABIIBAInIpN+RZkIORuU/4NGWTz5g9qvJnI/pGa3JA39OLIEYO8KM
-MxAV+Wx/M/EVrzX8KXXZPAU1+EhphxeObhHb9VY6I0vJ/77M4IkTaWOMP6U1qIn+fesWDSjZ+GDZ
-HqdNM8nkQXddVA+94vqko2bV3pao8wbfWIszJJitFfdzSj3o87zJNZmZEoyFdiZaTgwMnvRWh/76
-csNvmmLHVpjMmrzfMLnk8pn/6A+0WaQ9NId5e6TW9p+N8gX0G0q+ey1hqFW4uO9V+ghcsKaayJwp
-z6Lze3R+XV2PxLK493hpgtLFIe4HNUaFf3xgLhm5y6dNkG38xcQVTWhnL7XJogN/gJ8=
---0000000000008beaaf0663dacee1--
+> TX data-path casts the handle of the SA in the secpath to an mlx5
+> SA entry and calls its set_iv_op. xfrm sets XFRM_XMIT on a packet at
+> the bonding device of an offloaded SA. validate_xmit_xfrm() returns a
+> packet with this flag as it is, on any device. A TC egress filter of
+> the active slave can then redirect the packet to an mlx5 netdev.
+
+[Severity: High]
+This is a pre-existing issue, but can the same redirect also oops in the
+cxgb4 and cn10k drivers?
+
+ch_ipsec_xmit() in chcr_ipsec.c only checks that the handle is non-zero
+before casting it:
+
+	if (!x->xso.offload_handle)
+		return NETDEV_TX_BUSY;
+
+	sa_entry = (struct ipsec_sa_entry *)x->xso.offload_handle;
+
+calc_tx_sec_flits() then reads sa_entry->kctx_len. Redirecting the packet
+from the reproducer to a cxgb4 netdev with ch_ipsec loaded would dereference
+the netdevsim handle value there.
+
+cn10k_ipsec_transmit() in cn10k_ipsec.c has a similar pattern:
+
+	sa_info = (struct qmem *)x->xso.offload_handle;
+	if (!sa_info)
+		goto drop;
+	...
+	inst.cptr = sa_info->iova;
+
+This is reachable on a cn10k netdev with IPsec offload enabled while a cn10k
+SA exists.
+
+Both drivers need their SA entry on TX, so the approach used here for mlx5
+does not carry over. Would they need an ownership check, or the drop in
+validate_xmit_xfrm()? Could the commit message mention that they remain
+exposed?
+
+> A bonding failover also frees the mlx5 SA entry while the old slave
+> can still have packets of this SA in its queue.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can the same failover also
+free the SA entry under the mlx5 RX path?
+
+bond_ipsec_del_sa_all() in bond_main.c calls the slave's
+xdo_dev_state_delete() and then xdo_dev_state_free() with no RCU grace period
+in between. mlx5e_xfrm_free_state() in ipsec.c ends with a plain
+kfree(sa_entry).
+
+RX CPU
+mlx5e_ipsec_offload_handle_rx_skb()
+    rcu_read_lock();
+    sa_entry = xa_load(&ipsec->sadb, sa_handle);
+
+Failover CPU
+bond_ipsec_del_sa_all()
+    mlx5e_xfrm_del_state()
+        xa_erase_bh()
+    mlx5e_xfrm_free_state()
+        kfree(sa_entry);
+
+RX CPU
+    xfrm_state_hold(sa_entry->x);
+
+If the reader completes xa_load() before the xa_erase_bh(), does it then read
+sa_entry->x from freed memory and take a reference through that value?
+
+mlx5e_ipsec_netevent_event() walks the same xarray and dereferences
+sa_entry->work, which mlx5e_xfrm_free_state() also frees.
+
+Would kfree_rcu() for sa_entry and its work, or a synchronize_rcu() between
+delete and free in bonding, close this?
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
+> index 6056106edcc64..251430a96dd87 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
+> @@ -150,8 +150,8 @@ static void mlx5e_ipsec_set_swp(struct sk_buff *skb,
+>  
+>  }
+>  
+> -void mlx5e_ipsec_set_iv_esn(struct sk_buff *skb, struct xfrm_state *x,
+> -			    struct xfrm_offload *xo)
+> +static void mlx5e_ipsec_set_iv_esn(struct sk_buff *skb, struct xfrm_state *x,
+> +				   struct xfrm_offload *xo)
+>  {
+>  	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
+>  	__u32 oseq = replay_esn->oseq;
+
+[Severity: High]
+This is a pre-existing issue, but can mlx5e_ipsec_set_iv_esn() in
+ipsec_rxtx.c write an IV with the wrong high 32 bits for a GSO packet near
+the ESN wrap?
+
+The function reads the current oseq of the SA without x->lock, and uses it to
+adjust the per-packet value in xo->seq.hi:
+
+	if (unlikely(skb_is_gso(skb) && oseq < MLX5E_IPSEC_ESN_SCOPE_MID &&
+		     MLX5E_IPSEC_ESN_SCOPE_MID < (oseq - skb_shinfo(skb)->gso_segs))) {
+		seq_hi = xo->seq.hi - 1;
+
+xfrm_replay_overflow_offload_esn() already sets xo->seq.hi correctly for the
+first segment. Two cases appear to subtract 1 from a correct value.
+
+The first needs no race. If oseq is 0xffffffff when a GSO skb is sequenced,
+xo->seq.low is 0 and xo->seq.hi is already incremented. The driver then sees
+oseq = gso_segs - 1, so oseq - gso_segs is 0xffffffff and 1 is subtracted.
+
+The second is a race. A GSO skb is sequenced with low = 0xffffff01 and
+gso_segs = 10, then queued. Other CPUs advance the SA until oseq wraps to 5.
+The driver evaluates 5 - 10 = 0xfffffffb and subtracts 1.
+
+Does the resulting IV belong to the previous ESN epoch, so that an AES-GCM
+nonce can repeat under the same key?
+
+GSO packets that straddle the wrap are already segmented in software through
+xmit_xfrm_check_overflow(). Could seq_hi simply be xo->seq.hi here?
+
+[ ... ]
+
+> @@ -264,7 +263,6 @@ bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
+>  {
+>  	struct mlx5e_priv *priv = netdev_priv(netdev);
+>  	struct xfrm_offload *xo = xfrm_offload(skb);
+> -	struct mlx5e_ipsec_sa_entry *sa_entry;
+>  	struct xfrm_state *x;
+>  	struct sec_path *sp;
+>  
+
+[Severity: High]
+Can a redirected packet with the SA of another device still oops in
+mlx5e_ipsec_handle_tx_skb() in ipsec_rxtx.c, through a NULL priv->ipsec?
+
+All four drop branches increment a counter without checking priv->ipsec, for
+example:
+
+	if (unlikely(!x->xso.offload_handle ||
+		     (skb->protocol != htons(ETH_P_IP) &&
+		      skb->protocol != htons(ETH_P_IPV6)))) {
+		atomic64_inc(&priv->ipsec->sw_stats.ipsec_tx_drop_not_ip);
+		goto drop;
+	}
+
+priv->ipsec is NULL on VF/SF representors, because only mlx5e_nic_enable()
+and mlx5e_uplink_rep_enable() call mlx5e_ipsec_init(). It is also NULL on a
+netdev where mlx5e_ipsec_init() failed.
+
+The gate into this function, MLX5E_SQ_STATE_IPSEC, is set in
+mlx5e_alloc_txqsq() from the device capabilities only.
+
+One way to get there is the bonding setup from the commit message with this
+action on the active slave:
+
+  action vlan push id 10 pipe \
+      action mirred egress redirect dev <mlx5 VF representor>
+
+The representor does not advertise NETIF_F_HW_VLAN_CTAG_TX, so the tag is
+pushed into the packet and skb->protocol becomes ETH_P_8021Q. The
+ipsec_tx_drop_not_ip branch then dereferences the NULL pointer.
+
+Should the function drop early when priv->ipsec is NULL, or should the
+counters get a NULL-safe path? A drop for an SA ownership mismatch added here
+would hit the same pointer.
+
+> @@ -293,8 +291,10 @@ bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
+>  			goto drop;
+>  		}
+>  
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but does
+mlx5e_ipsec_remove_trailer() in ipsec_rxtx.c, called just above for non-GSO
+packets, write through stale header pointers?
+
+It caches the header pointers before the trim and uses them afterwards:
+
+	struct ipv6hdr *ipv6hdr = ipv6_hdr(skb);
+	struct iphdr *ipv4hdr = ip_hdr(skb);
+	...
+	ret = pskb_trim(skb, skb->len - trailer_len);
+	if (unlikely(ret))
+		return ret;
+	if (skb->protocol == htons(ETH_P_IP)) {
+		ipv4hdr->tot_len = htons(ntohs(ipv4hdr->tot_len) - trailer_len);
+		ip_send_check(ipv4hdr);
+
+For a cloned, non-linear skb, the trim replaces skb->head:
+
+pskb_trim()
+    ___pskb_trim()
+        pskb_expand_head()
+
+The transmitted packet then keeps the untrimmed IP length and checksum. The
+write goes to the header shared with the other clone, or to freed memory if
+that clone was released in the meantime.
+
+Cloned skbs can arrive from tcf_mirred_to_dev(), which always clones on TC
+egress as in the reproducer, and from dev_queue_xmit_nit() when a packet tap
+is active.
+
+Should this function make the header writable and re-read ip_hdr() and
+ipv6_hdr() after the trim?
+
+> -	sa_entry = (struct mlx5e_ipsec_sa_entry *)x->xso.offload_handle;
+> -	sa_entry->set_iv_op(skb, x, xo);
+> +	if (x->props.flags & XFRM_STATE_ESN)
+> +		mlx5e_ipsec_set_iv_esn(skb, x, xo);
+> +	else
+> +		mlx5e_ipsec_set_iv(skb, xo);
+
+[Severity: High]
+With this change, can mlx5e_ipsec_handle_tx_skb() in ipsec_rxtx.c send
+packets in cleartext that the IPsec policy requires to be encrypted?
+
+The only SA check left is that x->xso.offload_handle is non-zero. A handle
+from another device or a stale handle passes it. The function then strips the
+ESP trailer, writes the IV and returns true.
+
+mlx5e_ipsec_tx_build_eseg() sets these bits, which do not select a key:
+
+	eseg->flow_table_metadata |= cpu_to_be32(MLX5_ETH_WQE_FT_META_IPSEC);
+	eseg->trailer |= cpu_to_be32(MLX5_ETH_WQE_INSERT_TRAILER);
+
+Encryption depends on the per-SA steering rule from tx_add_rule() in
+ipsec_fs.c. If this device has no such rule, does the packet leave with an
+ESP header and a plaintext, unauthenticated payload?
+
+Both cases from the commit message seem to reach this:
+
+- the TC egress redirect of an XFRM_XMIT packet to an mlx5 netdev
+
+- the bonding failover, where bond_ipsec_del_sa_all() removes the rule and
+  the hardware SA of the old slave while packets of that SA are still in its
+  qdisc
+
+The commit message says this for the redirected packet only:
+
+  "The device has no SA for the redirected packet and sends it without
+  encryption (focus here is to fix the oops, the drop is proposed in
+  validate_xmit_xfrm() [2])."
+
+It does not state the outcome for the failover case, and validate_xmit_xfrm()
+in this tree still returns XFRM_XMIT packets unchanged.
+
+Could the driver drop and count the packet when the current offload device of
+the SA (xso.real_dev for bonding, otherwise xso.dev) is not this netdev?
+Otherwise, should this patch be ordered after or together with [2]?
+
+>  	mlx5e_ipsec_set_state(priv, skb, x, xo, ipsec_st);
+>  
+>  	return true;
+
+[Severity: Medium]
+This is a pre-existing issue, but what happens when the redirected packet
+reaches an mlx5 netdev whose device has no IPsec capability?
+
+mlx5e_alloc_txqsq() leaves MLX5E_SQ_STATE_IPSEC clear in that case, so
+mlx5e_accel_tx_begin() in en_accel.h never calls this function and
+mlx5e_accel_tx_ids_len() returns 0. No trailer state is prepared and no
+inline trailer segment is reserved or written.
+
+mlx5e_accel_tx_eseg() in en_accel.h does not test the same bit:
+
+	if (mlx5e_ipsec_skb_is_offload(skb))
+		mlx5e_ipsec_tx_build_eseg(priv, skb, eseg);
+
+Does this post a WQE with MLX5_ETH_WQE_INSERT_TRAILER and
+MLX5_ETH_WQE_FT_META_IPSEC set but no trailer in it? The device's response to
+such a WQE is not visible from the source.
+
+With no inline trailer length, mlx5e_tx_skb_supports_mpwqe() can also accept
+the skb into a multi-packet WQE session.
+
+Testing MLX5E_SQ_STATE_IPSEC in mlx5e_accel_tx_eseg() would remove the
+mismatch, but should the packet be dropped instead, since this device cannot
+encrypt it?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228143421.2496980-1-acassen%40corp.free.fr
