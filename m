@@ -1,61 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612928;
-	b=OP0jcLEXP/UrDhOil0MugR3dGy1KDNDewO/LN2B4C95Bguey58Td48T7nQO5CPWCYJQP
-	 pc/wYL5+WMvN6HHMub0U2Ef2CN14gAbUILn/V7uichVMinoKQlhCgbwYiaM75UdjsfX5F
-	 bfYfu5LyJRoc4Ppg+Ju0iAyZthWswGx+gFy5qspPryGlap9SG0PeogXsmMQqmpgnkdnLg
-	 iGJze1eNqZoi3u9JG1Jp4g/wTyi9KbZk39su6D+0M8dT8gVdrl3JDJU2HDW3RdPUG9Gv2
-	 pCUVsESQ9j/Q+dr3XnLqqI20yIsbeYXI8cnhd4YhHcDGPWMBIswPhYICl0ib2cMj1bw==
+	t=1798613162;
+	b=uI7sr49n0+1f9j2UK7bARfiCe4OIgdv0rUxXTk21W9QQ2r3ok4u5GTwtLNkOiazkwBKB
+	 twuSUTBXyiJwrgPVWIOaNh2JEhWb5KoL4dwTF7cTBDKG99qXtecThLHEl72izFjVXDUqQ
+	 TEmHjsRvHqubOqd1MW9yWFn7yrYRwmwX6StInQCNrGJ8Rd0aSK1zlkERqV4k1BwV+SFfa
+	 zbbJpDYX6aJhTKCf8sFIaU4IcDC+nC4Ftdc2J599Cw6wJt2lwnb3A/TYBH/gO5bmEIpaF
+	 Q53mpQ8JT3LF5peAU30TX6JjeEircKyffkIeChuBkSob0cyrnLSIGA8k4wrai5mfnpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612928;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=v0y4xz+Yj3q6+rr2IyHfP1DwrOGduOixNd2V3zruqVA=;
-	b=ApxWJnZCgdJutaq0fm6yUvrCfo3+mHnV0S8o29HOpdHTi4ds2eGsQnEpFQwV0NfRTs+7
-	 XbOsLKwYPpR351dkWPaTVWwDH8A54YUCYACOJ6FlZx1Y0q/MWtMafbnpQICiY/pLmjlJj
-	 8aJGN3ctTYEaOmbCVXOPG6hY69886pztGPUVwJa9RDkJFc0WOpq5q/xEk/rRbG/n2eXyN
-	 8exWZIs/5LJaJE8NhPH6vufphy4gZmQkqGfhYZ3CAnajx0TAMZf2Lo/IDKq+rWHAClVME
-	 bU+yGsQD4K02OaeeH5M/jLziTZ1qZ/hzbA5B8wS9IfYkkk5CbuytJtPSczgWHfF0VrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613162;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
+	 Date;
+	bh=NBAYBqZNvadP5tvuSjdLPYYFrQbMbUdQOWoMsoduvG8=;
+	b=chSFZfDXdlMV2O074C9H/lOHpqd6LN1zpvmSwP6WeCHvhl/RmmbMa2iTmHLbEGhCxfUa
+	 BHd0wInhFQp66Q9Mj0wtzfy5ajW0V8DSa/dheYOeKX4XepshShttsU5kOYojQ86UiKl4E
+	 4pNJB1pyA6GyHii1OUtYsnKfsoQRbHHj0vMXb1Ge5a3EKCHZGs1Te+Zk7C8QyXw1hg5Xm
+	 2b//CZvSJIS8TrIkzlc1U4ubfT4u2KlQJx8GO3SkpKCgonjA8Vw7BlEok2VPbSVO+XvfG
+	 gj1p4pFF9ZPK7ohIvO4/rkQdGXBedBY6c0oCK+eYaJKdRFKP694adRUsTDIsN15LRGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/Quob6+";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PgN80uw8;
+	arc=none smtp.remote-ip=95.215.58.122
+Received: from out-122.mta1.migadu.com (out-122.mta1.migadu.com [95.215.58.122])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B40606A684;
-	Wed, 30 Dec 2026 06:42:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1D2606A682
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 06:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A1D2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/Quob6+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7EB31F000D9;
-	Wed, 30 Dec 2026 06:42:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798612927;
-	bh=v0y4xz+Yj3q6+rr2IyHfP1DwrOGduOixNd2V3zruqVA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=K/Quob6+h3eRh2+j8gQBVOJzFIrcD2cntIklUHiWF7fujwnIZZA6xTAtAP/0zZVJb
-	 0zARiSkH/cEZ44wm5GtnMcPljCSbsf6ZMLnKpqLVbZK/otCQFDmqsU/Jzr9O9v4X3n
-	 veG2vgVJJ7qSaVzuJu5kV17j6dLBysDCZ4TpdAzK3gZWzlCioW3gdkW8y25g7LjVMU
-	 CWuc3ksccpa+vuMOnPFQp0bsSLkzvIyBqQpkuwu7CjLmQ0h3DiCy+TGjBuXQPNMZRV
-	 30303km8Q2GiSTE6R1/ISK6EAvCIEI/ZXBRMStrWhu4kOLHnfSIlVlH7mTOk2bc35R
-	 w01iPPtaltjfw==
-Subject:
- Re: [PATCH v2 2/2] nvmet-tcp: cancel pending TLS handshakes on teardown
-From: netdev-bot+sashiko@kernel.org
-To: luob87709@gmail.com
-Cc: hch@lst.de, sagi@grimberg.me, kch@nvidia.com, cel@kernel.org,
- kbusch@kernel.org, hare@suse.de, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 30 Dec 2026 06:42:06 +0000
-Message-ID: <179861292649.2435140.8105510629116486077@kernel.org>
-In-Reply-To: <179828528298.375.3071958466544341285.nvmet-tcp-tls-teardown-v2-2@b4>
-References: <179828528298.375.3071958466544341285.nvmet-tcp-tls-teardown-v2-2@b4>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PgN80uw8
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=P8E5fACqGpKn4ATiEa8ThmuMr0C6CO6hQ1KO8wlSugA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798613158; v=1; x=1799217958;
+ b=PgN80uw8wcGHeov/xgPMPqiEvymrzMRXhsdLVRkAWakJVdcVSvgm7NXfclMSUR7Ek1scy8nG
+ QCgsAiMZtD+48J44dk7h9Qjoldf/gAYeYIyWqkMOI5mERSj0x5wd78q+uDUe9aV8DqaXjRSGqNo
+ RKu31YrOLN7T+6vnRRty9GM8=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bb8b244cc02f5ea8;
+	Wed, 30 Dec 2026 06:45:58 +0000
+X-Mizu-Trace-ID: bb8b244cc02f5ea8
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,309 +55,143 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
-
-Critical: 1 · High: 0 (1) · Medium: 0 (1) · Low: 3 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Critical] nvmet_tcp_tls_handshake() arms queue->tls_handshake_tmo_work
-  after tls_server_hello_psk() has already published the request, and…
-- [Low] The commit message describes the ignored tls_handshake_cancel()
-  return value in nvmet_tcp_schedule_release_queue() as an existing bug…
-- [Low] The new comment in nvmet_tcp_schedule_release_queue() says a
-  failed tls_handshake_cancel() means the race was lost to…
-- [Low] Documentation/networking/tls-handshake.rst reproduces struct
-  tls_handshake_args and explains how consumers fill it in, but it omits…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but on a TLS port
-  configured with treq 'not required', nvmet_tcp_try_peek_pdu() does a…
-- [Medium] This problem wasn't introduced by this patch, but
-  nvmet_tcp_alloc_queue() treats every non-zero result from…
-- [Low] This problem wasn't introduced by this patch, but
-  nvmet_tcp_alloc_queue() discards the return value of…
-
---
-
-nvmet-tcp: cancel pending TLS handshakes on teardown
-
-This commit makes nvmet-tcp port removal and module exit cancel queues that
-are still waiting for a TLS handshake, using a new nvmet_tcp_shutdown_queue()
-helper. It also checks the tls_handshake_cancel() result, pins the module
-through args.ta_owner, and holds lock_sock() while socket callbacks are
-installed. nvmet_tcp_exit() now waits for nvmet_tcp_queue_list to drain before
-flushing nvmet_wq.
-
-> In addition,
-> nvmet_tcp_schedule_release_queue() ignores the return value of
-> tls_handshake_cancel(), leaking the handshake reference when
-> cancellation succeeds and tripping WARN_ON() when it loses the race
-> with nvmet_tcp_tls_handshake_done().
-
-[Severity: Low]
-Could either of these symptoms occur before this patch? In the old
-drivers/nvme/target/tcp.c, no caller seems able to enter
-nvmet_tcp_schedule_release_queue() with the queue still in
-NVMET_TCP_Q_TLS_HANDSHAKE:
-
-  nvmet_tcp_tls_handshake_done()
-    sets NVMET_TCP_Q_CONNECTING or NVMET_TCP_Q_FAILED before the call
-
-  nvmet_tcp_tls_handshake_timeout()
-    does its own cancel and sets NVMET_TCP_Q_FAILED before the call
-
-  nvmet_tcp_state_change()
-    is only installed by nvmet_tcp_set_queue_sock(), after the state has
-    become NVMET_TCP_Q_CONNECTING
-
-The first paragraph of the commit message also says that queues in this state
-do not have nvmet_tcp_state_change() installed.
-
-The branch appears to become reachable only through the
-nvmet_tcp_shutdown_queue() callers added here. Should the message describe
-this hunk as a prerequisite for those callers, rather than as a separate
-existing bug?
-
-> diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-> index cfc0e462d81fa..c23c32b7b496e 100644
-> --- a/drivers/nvme/target/tcp.c
-> +++ b/drivers/nvme/target/tcp.c
-
-[ ... ]
-
-> @@ -1468,16 +1469,29 @@ static void nvmet_tcp_release_queue(struct kref *kref)
->  
->  static void nvmet_tcp_schedule_release_queue(struct nvmet_tcp_queue *queue)
->  {
-> +	bool canceled = false;
-> +
->  	spin_lock_bh(&queue->state_lock);
->  	if (queue->state == NVMET_TCP_Q_TLS_HANDSHAKE) {
-> -		/* Socket closed during handshake */
-> -		tls_handshake_cancel(queue->sock->sk);
-> +		/*
-> +		 * If tls_handshake_cancel() fails we've lost the race with
-> +		 * nvmet_tcp_tls_handshake_done(), which will release the
-> +		 * queue once the handshake completes.
-> +		 */
-> +		if (!tls_handshake_cancel(queue->sock->sk)) {
-> +			spin_unlock_bh(&queue->state_lock);
-> +			return;
-> +		}
-
-[Severity: Low]
-This isn't a runtime bug with the current callers, but is the comment in
-nvmet_tcp_schedule_release_queue() (drivers/nvme/target/tcp.c) complete about
-who releases the queue after a failed cancel?
-
-nvmet_tcp_tls_handshake_timeout() can also win, because it cancels before it
-takes state_lock:
-
-	if (!tls_handshake_cancel(queue->sock->sk))
-		return;
-	spin_lock_bh(&queue->state_lock);
-
-In that case nvmet_tcp_tls_handshake_done() never runs, and the timeout
-handler releases the queue.
-
-handshake_req_cancel() also returns false when no request is found for the
-socket, where no completion callback is pending.
-
-And nvmet_tcp_tls_handshake_done() only schedules the release on error:
-
-	if (status)
-		nvmet_tcp_schedule_release_queue(queue);
-
-So the early return relies on the caller having already shut the socket down,
-which makes nvmet_tcp_set_queue_sock() return -ENOTCONN.
-
-Could the comment state these conditions?
-
-[ ... ]
-
-> @@ -1960,6 +1979,7 @@ static int nvmet_tcp_tls_handshake(struct nvmet_tcp_queue *queue)
->  	pr_debug("queue %d: TLS ServerHello\n", queue->idx);
->  	memset(&args, 0, sizeof(args));
->  	args.ta_sock = queue->sock;
-> +	args.ta_owner = THIS_MODULE;
-
-[Severity: Low]
-This isn't a runtime bug, but should the ta_owner documentation be updated now
-that nvmet_tcp_tls_handshake() in drivers/nvme/target/tcp.c is its first user?
-
-Documentation/networking/tls-handshake.rst reproduces struct
-tls_handshake_args without the field:
-
-  struct tls_handshake_args {
-        struct socket   *ta_sock;
-        tls_done_func_t ta_done;
-
-The text there also doesn't mention that a modular consumer needs ta_owner to
-keep its ta_done callback mapped until it returns.
-
-In net/handshake/tlshd.c, tls_handshake_submit() can now return -ENODEV when
-try_module_get() fails. The kernel-doc for tls_server_hello_psk() and the
-other hello functions doesn't list that value.
-
-The field and the return value were added by "net/handshake: pin consumer
-module across TLS handshake callbacks".
-
->  	args.ta_done = nvmet_tcp_tls_handshake_done;
->  	args.ta_data = queue;
->  	args.ta_keyring = key_serial(queue->port->nport->keyring);
-
-[Severity: Critical]
-Can queue->tls_handshake_tmo_work still be armed after the queue has been
-freed? Further down in nvmet_tcp_tls_handshake()
-(drivers/nvme/target/tcp.c), the timeout is queued only after the request has
-been published:
-
-	ret = tls_server_hello_psk(&args, GFP_KERNEL);
-	if (ret) {
-		...
-	} else {
-		queue_delayed_work(nvmet_wq, &queue->tls_handshake_tmo_work,
-				   (unsigned long)timeout * HZ);
-	}
-
-The accept worker holds no queue reference of its own at that point. If the
-handshake fails before queue_delayed_work() runs, this sequence looks
-possible:
-
-accept_work                      completion and release_work
-nvmet_tcp_tls_handshake()
-  kref_get()
-  tls_server_hello_psk()
-                                 nvmet_tcp_tls_handshake_done()
-                                   state = NVMET_TCP_Q_FAILED
-                                   cancel_delayed_work_sync() (not armed)
-                                   nvmet_tcp_schedule_release_queue()
-                                   kref_put() (last reference)
-                                 nvmet_tcp_release_queue_work()
-                                   cancel_delayed_work_sync() (not armed)
-                                   nvmet_sq_destroy()
-                                   kfree(queue)
-  queue_delayed_work()
-
-The arming can also land between the last cancel and kfree(queue), in which
-case kfree() frees a live timer. An unauthenticated peer can retry this by
-connecting to a TLS port and making handshakes fail.
-
-The kernel-doc for handshake_req_submit() in net/handshake/request.c warns
-that completion may happen before submission returns, and requires the caller
-to hold a reference on sock->file.
-
-The submission order is older than this patch, but the commit message
-describes closing this kind of failure:
-
-> allowing nvmet_tcp to unload while
-> the delayed work still points into unloaded module memory.
-
-In the sequence above the queue is already off nvmet_tcp_queue_list, so it
-doesn't hold up the new wait_event() in nvmet_tcp_exit(). The
-flush_workqueue(nvmet_wq) call doesn't wait for an unexpired delayed work
-timer either.
-
-Would it work to arm the timeout before submitting and cancel it if submission
-fails? Another option might be to hold an extra queue reference across
-submission and arming, while also preventing arming once the handshake has
-completed.
-
-> @@ -2067,6 +2087,8 @@ static void nvmet_tcp_alloc_queue(struct nvmet_tcp_port *port,
->  out_destroy_sq:
->  	mutex_lock(&nvmet_tcp_queue_mutex);
->  	list_del_init(&queue->queue_list);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can a valid TLS client be
-treated as plaintext earlier in nvmet_tcp_alloc_queue()
-(drivers/nvme/target/tcp.c)?
-
-	if (!nvmet_tcp_try_peek_pdu(queue)) {
-		...
-	}
-	/* Not a TLS connection, continue with normal processing */
-	queue->state = NVMET_TCP_Q_CONNECTING;
-
-nvmet_tcp_try_peek_pdu() returns a positive length when it recognizes a
-plaintext icreq, but a negative errno on errors or a short read:
-
-	if (len < sizeof(struct nvme_tcp_hdr)) {
-		...
-		return -EAGAIN;
-	}
-
-On a TLS port with treq "not required", a TLS client whose first segment
-carries fewer than 8 bytes gets -EAGAIN and takes the plaintext path.
-nvmet_tcp_try_recv_pdu() then rejects the TLS record with "unexpected pdu
-type" and the connection is dropped.
-
-Should the caller handle negative results separately from positive plaintext
-detection?
-
-[Severity: Low]
-This is a pre-existing issue, but does nvmet_tcp_alloc_queue()
-(drivers/nvme/target/tcp.c) log the wrong error when handshake submission
-fails?
-
-	if (!nvmet_tcp_tls_handshake(queue))
-		return;
-	/* TLS handshake failed, terminate the connection */
-	goto out_destroy_sq;
-
-The return value isn't stored, so ret is still 0 from the earlier successful
-nvmet_sq_init(). If nvmet_tcp_tls_handshake() fails, for example with -ESRCH
-when no handshake agent is listening, the cleanup path prints "failed to
-allocate queue, error 0".
-
-Could the result be assigned to ret before branching?
-
-[ ... ]
-
-> @@ -2212,7 +2240,7 @@ static void nvmet_tcp_destroy_port_queues(struct nvmet_tcp_port *port)
->  	mutex_lock(&nvmet_tcp_queue_mutex);
->  	list_for_each_entry(queue, &nvmet_tcp_queue_list, queue_list)
->  		if (queue->port == port)
-> -			kernel_sock_shutdown(queue->sock, SHUT_RDWR);
-> +			nvmet_tcp_shutdown_queue(queue);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can one idle client keep
-nvmet_tcp_remove_port() (drivers/nvme/target/tcp.c) from ever reaching this
-shutdown?
-
-On a TLS port with treq "not required", nvmet_tcp_try_peek_pdu() does a
-blocking receive from accept_work. msg_flags is only MSG_PEEK, and nvmet-tcp
-never changes the default unlimited sk_rcvtimeo:
-
-	len = kernel_recvmsg(queue->sock, &msg, &iov, 1,
-			iov.iov_len, msg.msg_flags);
-
-If an unauthenticated client connects and sends nothing, accept_work sleeps
-here indefinitely and the port accepts no further connections.
-tls_handshake_tmo_work isn't armed yet at this stage.
-
-Port removal then waits for that worker before it shuts down the accepted
-socket:
-
-nvmet_tcp_remove_port()
-  kernel_sock_shutdown(port->sock)      listening socket only
-  cancel_work_sync(&port->accept_work)  waits for the blocked peek
-  nvmet_tcp_destroy_port_queues()       not reached
-
-The configfs unlink path holds nvmet_config_sem for write across
-nvmet_disable_port(), so other nvmet configuration writes would block too.
-
-Would a bounded sk_rcvtimeo for the peek, or a non-blocking peek driven by
-data_ready, address this?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179828528297.375.18240648583500908070.nvmet-tcp-tls-teardown-v2-0%40b4
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Message-Id: <DNXV5G6IIFDW.ADEGFFCTPSHI@alps0.migadu.com>
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+Subject: Re: [PATCH net 00/11] mptcp: misc fixes for v7.5-rc1
+Cc: <netdev@vger.kernel.org>, <mptcp@lists.linux.dev>,
+ <stable@vger.kernel.org>
+To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+From: <gang.yan@linux.dev>
+Date: Wed, 30 Dec 2026 06:45:54 +0000
+
+
+
+On 2026/12/30 07:28, Matthieu Baerts (NGI0) wrote:
+> Here are some unrelated fixes for v7.5-rc1 (or newer):
+>=20
+> - Patch 1: reset MP_JOIN subflows established with a crossed SYN, as the
+>   HMAC of the peer has never been checked. A fix for v5.7.
+>=20
+> - Patch 2: fix corrupted data with MSG_PEEK after a partly peeked skb. A
+>   fix for a fix introduced in v6.18 and backported to v6.6.
+>=20
+> - Patches 3-4: avoid a fallback, a warning, or a reset with subflows in
+>   the join list. Fixes for a fix introduced in v6.4, backported to v6.1.
+>=20
+> - Patches 5-6: close the subflows from the join list, instead of leaking
+>   or forgetting them. Fixes for v5.17, backported to v5.15.
+>=20
+> - Patch 7: detach the MP_JOIN subflows refused when closing the socket,
+>   to avoid a use-after-free. A fix for v6.19.
+>=20
+> - Patch 8: drop the data without mapping when resetting a subflow. A fix
+>   for a fix introduced in v6.12 and backported to v5.10.
+>=20
+> - Patch 9: userspace PM: keep refusing MP_JOINs when there is no daemon.
+>   A fix for a fix introduced in v6.4 and backported to v6.1.
+>=20
+> - Patches 10-11: userspace PM: limit the number of accepted MP_JOINs,
+>   and avoid a warning after a disconnect. Fixes for v7.3.
+>=20
+> Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> ---
+> Matthieu Baerts (NGI0) (8):
+>       mptcp: reset MP_JOIN subflows on simult connect
+>       mptcp: fix MSG_PEEK after a partly peeked skb
+>       mptcp: forbid fallback when queuing an MP_JOIN
+>       mptcp: keep mapping when flushing the join list
+>       mptcp: close subflows closed while in the join list
+>       mptcp: detach refused MP_JOIN subflows from the socket
+>       mptcp: don't pass unmapped data before a reset
+>       mptcp: pm: userspace: don't set accept_subflow
+>=20
+> Tao Cui (3):
+>       mptcp: close the subflows from the join list
+>       mptcp: pm: bound extra_subflows admission on userspace PM
+>       mptcp: pm: tolerate extra_subflows reset on disconnect
+>=20
+>  net/mptcp/options.c      |  9 ++++++
+>  net/mptcp/pm.c           | 14 ++++-----
+>  net/mptcp/pm_userspace.c |  3 +-
+>  net/mptcp/protocol.c     | 79 ++++++++++++++++++++++++++++++++++++------=
+------
+>  net/mptcp/protocol.h     | 14 +++++++--
+>  net/mptcp/subflow.c      |  9 ++++++
+>  6 files changed, 98 insertions(+), 30 deletions(-)
+> ---
+> base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+> base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git=
+ main
+> change-id: 20261229-net-mptcp-misc-fixes-7-5-rc1-affdbc69d63e
+>=20
+
+Hi, Matthieu,
+
+Thanks for preparing and sharing these fixes.
+
+Although they are described as unrelated fixes, I believe patches 5-7 are v=
+ery likely related
+to issue #583 [1]:
+
+I have a local reproducer for this issue and have been iterating on patches=
+ to fix it completly
+with our local Sashiko reviews.
+=20
+The kmem_leak reported by my local reprocer is like:
+'''
+unreferenced object 0xffff888108888c40 (size 2968):
+  comm "softirq", pid 0, jiffies 4294700115
+  hex dump (first 32 bytes):
+    0a 00 01 02 0a 00 01 01 00 00 00 00 97 3c 10 27  .............<.'
+    02 00 07 11 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 23754ae2):
+    kmem_cache_alloc_noprof+0x3d5/0x620
+    sk_prot_alloc.isra.0+0x56/0x1d0
+    sk_clone+0x4c/0x1240
+    mptcp_sk_clone_init+0x32/0xe10
+    subflow_syn_recv_sock+0xb99/0x15b0
+    tcp_check_req+0x604/0x26d0
+    tcp_v4_rcv+0xc91/0x2cb0
+    ip_protocol_deliver_rcu+0x96/0x460
+    ip_local_deliver_finish+0x375/0x610
+    ip_local_deliver+0x174/0x460
+    ip_rcv+0x423/0x4a0
+    __netif_receive_skb_one_core+0x14f/0x1b0
+    process_backlog+0x424/0x1450
+    __napi_poll+0x9d/0x3a0
+    net_rx_action+0x4f6/0xed0
+    handle_softirqs+0x212/0x980
+...
+'''
+Very similar to [1].
+
+The issue is related to a passive MP_JOIN completing while the msk socket i=
+s owned by a user
+thread. The subflow is then deferred through join_list, but the teardown pa=
+th can miss it or
+refuse it without properly completing the subflow cleanup.
+
+I applied patches 5-7 and tested them with the local reproducer. The test p=
+assed and I could no
+longer reproduce the kmemleak report.
+
+It is great to see these fixes included.
+
+Tested-by: Gang Yan <gang.yan@linux.dev>
+
+Thanks
+Gang
+
+[1] https://github.com/multipath-tcp/mptcp_net-next/issues/583
+
+
+> Best regards,
+> -- =20
+> Matthieu Baerts (NGI0) <matttbe@kernel.org>
+>=20
+>=20
+>=20
