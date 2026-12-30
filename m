@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798670650;
-	b=dsr0lDk5jx1P/cGSicy0+OCxmTNcCJq54t26SLWUJg+OjIsGvPlVGgRHak7NyPHKCcu2
-	 bDOLsRlnetFTJevcecxDMog5mN2cPNFmhA7iDzBrIGtFsAoUxWUKnWABMEqjhFTy3iIXd
-	 r6EB3qYTTxuMfyn+vt+p8PK70niMhw7bYhQXNclfF0Vzfj0R2YHmdneg8lMsgL+vXrcHw
-	 ZMH27WCHamhtp5sLBpwYJ0EWa/njw7NQ48Y+Q9OuR2cHFMhO0OupVKeS1x+HwQStrZ5Ob
-	 c/Nh5csKZY/fYQnDiH2/GnNmEyrgHmoKCPUPPdsouoxmEF4RWBPhP1/1pDIqFnF2Yng==
+	t=1798671010;
+	b=oMkb8VMzVqImUbnZ9jve43sIWmwSg1XZ8V8Kyy16VWS3zSZkkJqTDhIes5ggOKFxB17Z
+	 sOXMV8+EEzbnVMLRxPVwNg3aHCjm1eKZMh40yHp+3rkQhvSifOqv9LkFQG8RQ36d+JGNj
+	 zZwC4MtfQU07d0KEqv/VA2FeMVCtZ6vr/NtjxVuP6Olw9WWtZZ0CoeTw4EM2k09ndM+Uv
+	 /l1duAKb6k0UbnYDlx+xtbaxK2LmGdlQBHGvNd8GgP8ZiDtwJ0RFASbR01PqaCWrF4rdr
+	 d8km4AeESHkHY5G7Pa5YYVNYLnAxn+mCRYUSdWpZfLJy1zGFNCccM9nT+VGvCM+1/gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798670650;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=laOcutTKGXQ/vzVg/hsbyMq7QInjJoSsShbuu4ajFR8=;
-	b=M6lN3uDEDKwJUcQZj5YjipDz08J9YOUpwgiHlpazmDC7pWaxzsKXbsq5BtdBo3TEY4Zu
-	 Rwox4mMDCNzh+bQ++VVn9Ekv7CIi+R8oTpy4xQ2guqLDq79+jZ0By5yL5YLVopRFZTuPk
-	 75x9eK4bRLDnAvGLyvRVsQhnUGEMKAwKczcSGKp9ZM7G9R4yzMV9GBog1DXd0u29pevEe
-	 IePA8QIRUfN9Yl4uPbqRT2tivBTyvnw/JcWRsXmig84fMNJ4Uper7bGtv2uKL9rM034Uw
-	 zsk2Z2IQhGwqSLX6nago/N/H3r/Dp37Oom4uB8vkLvDdZlQ3eIChd0g5FaP03EC3NFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798671010;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=R8y/kXY2jST/Rh2cW+r11TJ7Jes3ojAOFY5oPkn8drE=;
+	b=ACAI/bGGAXXEH7TRmD+yo2l25lRzBbb90SjFtgJQMDKp4qM7Ki4iMGOyeB6WRU6A5YV+
+	 l/OfpKGBHn0BFALp1Myp9bemW/WOr+4sll7K0sFJ9kQDQDhclCb7JSe5zbhH9MpceFIF5
+	 DUjwW7e4MVhkVe0jjM7iBN+IWTSJEItJN5x/JQhafTEnWClk+wmiClGXxcPnHziLP/yEV
+	 UWxCeaCTm7vm8shQ2ZGbh+t4zH+ceWk8zgklcN+HRs/d5HZOXs40ty+68BDI0TceFdh5R
+	 EOBpqyegO2MfkIcTDyam4LTVa2KT6ZdelSTcfk2lahnsJbXMo7Gh8U/ZHeGWtd1gdGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuC+x4gd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=To6bfMe+;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A70606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 22:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F582606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 22:50:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F582606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuC+x4gd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDECB1F000DA;
-	Wed, 30 Dec 2026 22:44:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798670650;
-	bh=laOcutTKGXQ/vzVg/hsbyMq7QInjJoSsShbuu4ajFR8=;
-	h=From:Date:Subject:To:Cc;
-	b=PuC+x4gdgKeI4HWOd5HE9KiMX9qyvjEsWYXR0cSeIvegX1X+QbL+IG336rpBkAFlX
-	 2OqM375d/64znmk9/7UVraNQ7o6F3DPuHh9MDyTnRyW0nKPHomAdxIQjNuQ7jfNHFA
-	 JsSt7g6dy5PoNsgx4XasDu3j8Ex8xEL//CaI1+dJIUmQQPDbnh4pdjNXoRZfDpjV2x
-	 /GqgfpxXbMwTzC7EVyQ3yBmqiH6EiRbvZKn28PMns4PT4vnQk9ocgcjY22QAyUlf7Y
-	 joz+Op092Woi3HbydspdI6oxU/jXmm4KqJMOel2IHvyRKZmN8ctQl5d1tXk20xzN81
-	 1uWWNRkmb7wbA==
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 30 Dec 2026 23:44:03 +0100
-Subject: [PATCH net v4] net: dsa: realtek: rtl8366rb: accept the first VID
- above 15
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=To6bfMe+
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f5a104417eso60328635ad.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 14:50:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798671009; x=1799275809; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R8y/kXY2jST/Rh2cW+r11TJ7Jes3ojAOFY5oPkn8drE=;
+        b=To6bfMe+ZH7a0W/QLS1uPooOWR0tOhN8YKyU8AlpbyuMJ1IETwhpg0U2evpHYaJ1Bb
+         VHf8qpM337mUd1L+tNj2XfQUhpvHpMFj5ZWR0ML+FF93LCqNbjIpcgZK43XKh9yK1nQJ
+         0UKhkf4TCuccxClb8JEgx3por6luN3b8xfY3afWGXCj7r1iJ1Von8XZw6hmJtWERctfG
+         LtB4hl5tgb57aPPux83d7V+ElzBhHZbWLit2L6lWI/wNCRu4OdkBGFd4ldv2ZwlORR9o
+         qXFKqL6ypeGnwj9PS1UGHyhFPNAvdmrBjmnoF3Q1wQzQcAdk6rKDB9IXlpozy5TqiRqE
+         8zCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798671009; x=1799275809;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R8y/kXY2jST/Rh2cW+r11TJ7Jes3ojAOFY5oPkn8drE=;
+        b=bjfrEfSdrpSmYWeyRXN7e0kVHddr+s6YNIeBga2J8DWPV+O5+wRIrwYfDygKmucgUt
+         t2yADRC5bQSECzCdJ+vmWiFI2pCAm/u5cA7yxJDsptvApkjUmDSgDsN9O1YDfecjqN/S
+         v8QrLFwrdgE3lVuVocIdHwJzVQgPFAIq/WG9lPrTrq/AHHpvVR5l8i2+d++GzY/+KAo3
+         o90zUz21JUBr6rk+EK4rXx62e9ZBqfqG2J/PIT61NS1JGQ7lA+nl8SUHhnzYu2+KuIdX
+         bDJJFHRzolV/joFZOmTp0NHAywbodKawrCxHHFQghHwfHXoLckPFwDJARUfQwKtfpNSH
+         MXbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEh8Q66aQqQXbSylKCSV/nSVCqnTIqRaS4z94G85XvQvJhuPs2C+1yC9lXWYuunSDspzK43YYg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLfrIlC6r2+8MQdhFrOdd4FQYSkRF0OmfnGWtZfrQ6WbN3FZKF
+	mMnsO5stnR/kB2uc0niCWCoq1f4BQpcHelYcTZ7GikdzxcFxkoJkUQWF
+X-Gm-Gg: AZFdTZem2IJPbdNyl0U6Z6avuv/ynIyvTW20W7x8h2x/vPwyu0hMprqG9+z1eLhqCTq
+	vjzmDHBkaosCJqPq5Pv5yfkwXGK0mP9dq5ZPcez99CXb+R8+DscfXXji0heAeqBK3GffE5dsrVG
+	WOMepBNPJpn9lYJBEG4xgj++ENE31wYKFYtcvbpgVXwss8pGfVbh6H10Ljk0YY7QvFn1Cwtw8QO
+	gPSFO8rwWm8mbQQ/CVUI4lGDOJcGtPhfRb7Gu4MrCUW/3FWj27sWb4ngywp0Jv7OEoD6vPoroIa
+	MHrPUTb40ri88mUDvrRddc4Wd8t8VzoWAJx51fmfsyL3EFckzr9pzCyM9dzYkdIhgASyZos79vF
+	YC8okdrIwSdb33IEl8WKZAt0XZOAWV1tgJSTErLI7mLVaG1fqCTdol8V/QcYpUghjyrN0MSzaZM
+	mRsJRtKAIFiSkwgkuhf7k35aKPONMM8N6WMBTT/tAgS5J30YZHKcWPMhRDcFRGFPdDDCQa5hgSV
+	0cyyd+/tjzowLNWL5UYR0tslnp8BcWoGnIveDL02LclQLLMSBM+YOZixOW7UMCe6AnZLMT/kqbR
+	H0oUELsstqo3ORSI7ZXjsmmeoXgoNbqicHsaW5NMp4qoGbxNIs4AqFJdB1zfXR8e
+X-Received: by 2002:a17:903:4584:b0:2f7:27b3:2c27 with SMTP id d9443c01a7336-2f772280507mr170846355ad.35.1798671009152;
+        Wed, 30 Dec 2026 14:50:09 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a511353sm236391515ad.54.2026.12.30.14.50.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 14:50:08 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Xiang Mei <xmei5@asu.edu>,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] net: limit the headroom that bridges take from their ports
+Date: Thu, 31 Dec 2026 07:50:00 +0900
+Message-ID: <20261230225000.966-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,196 +106,100 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-rtl8366rb-vlan-15plus-fix-v4-1-30e271e9d591@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NwYrDIBCA4VeROWdKRxMTc+p7lD2oGVvZYIqm0
- qXk3Rdy6lIoe/7h+59QOEcuMIonZK6xxCXBKNpGgL/adGGME4wC5FFqkqQxr/OgtM4O62wTUne
- b7wVDfGCvqDNq8tYbA42AW+YQH7t9hsQrfDUCrrGsS/7Zf5X29A+6EhKqgYKfeu+MbE/fnBPPh
- yVfdrbKV8p8oiQS0qTdUTkOjuiNUi+UHD5RCgndIHsfura1tv9Dbdv2Cy2aBopeAQAA
-X-Change-ID: 20261216-rtl8366rb-vlan-15plus-fix-731593dcac99
-To: Linus Walleij <linusw@kernel.org>, 
- Luiz Angelo Daros de Luca <luizluca@gmail.com>, 
- =?utf-8?q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Florian Fainelli <f.fainelli@gmail.com>, Ido Schimmel <idosch@nvidia.com>, 
- Kurt Kanzenbach <kurt@linutronix.de>
-Cc: Vladimir Oltean <vladimir.oltean@nxp.com>, netdev@vger.kernel.org
-X-Mailer: b4 0.16.0
 
-With no VLAN configured since boot, adding VID 100 to a VLAN-filtering
-bridge with vlan_default_pvid=0 fails with "VLAN ID not valid". Adding VID
-2 first allows VID 100 to be added afterwards.
+An unprivileged user can raise needed_headroom of a network device to about
+64 KiB in a user and network namespace:
 
-The VLAN-add callback validates against the 16-entry member-table limit
-while vlan4k_enabled is false, before enabling the 4K lookup table. Member
-configuration indexes are not the limit on the VID accepted by the lookup
-table that the callback is about to enable.
+ - VLAN, macsec and batman-adv devices add their own header to the
+   needed_headroom of the device below.
+ - A bridge takes the largest needed_headroom of its ports for itself, and
+   passes it to netdev_set_rx_headroom() for all ports.
+ - veth copies this value to needed_headroom of the peer.
 
-Make rtl8366rb_is_vlan_valid() validate against the full 4096-entry VID
-range regardless of whether 4K lookup is enabled. The sixteen member
-configuration slots limit table indexes, not the VIDs stored in them.
-Use this common rule in VLAN addition and the VLAN/PVID setters, and
-remove the now-unused private-data argument. Out-of-range values are
-still rejected before changing hardware.
+If a VLAN device is on top of the peer v1 of a bridge port v0, and is
+itself a port of that bridge, v1 gets the headroom of the VLAN device. A
+second VLAN device on v1 starts from there, and the first one can be
+deleted. The nesting limit does not stop this, because the two ends of a
+veth pair are not upper and lower devices of each other.
 
-Remove the now-unused vlan4k_enabled state and its assignments.
+This also works without veth. A bridge keeps the headroom of a port that
+has lowered its own value before it leaves. The bridge can then be the
+slave of a bond, a VLAN device on this bond the port of a second bridge,
+and so on.
 
-Verified on DIR-685 hardware.
+When needed_headroom reaches 65520, LL_RESERVED_SPACE() is 65536. The 16 bit
+header offsets of an skb with this headroom wrap around to 0. The neighbour
+code then calls __skb_pull() with a negative skb_network_offset(), which
+moves skb->data forward by almost 4 GiB, and eth_header() writes there:
 
-Fixes: b7a9e0da2d1c ("net: switchdev: remove vid_begin -> vid_end range from VLAN objects")
-Reviewed-by: Alvin Šipraga <alvin.sipraga@analog.com>
-Reviewed-by: Luiz Angelo Daros de Luca <luizluca@gmail.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+  BUG: unable to handle page fault for address: ...
+  #PF: supervisor write access in kernel mode
+  RIP: 0010:eth_header+0x3c/0xb0
+   neigh_resolve_output
+   ip_finish_output2
+
+This takes 1260 rounds with batman-adv, about 4100 with macsec, and 16380
+with VLAN.
+
+Commit d41c79e10ccb ("vxlan: cap the headroom inherited from the lower
+device") has fixed this for VXLAN, and IP tunnels were limited before, see
+commit 5ae1e9922bbd ("net: ip_tunnel: prevent perpetual headroom growth").
+For the other devices, use the same limit in netdev_get_fwd_headroom(),
+where bridges and Open vSwitch read the headroom of their ports. This limits
+the headroom that they keep and the one that they pass on. It is only a
+hint: a packet that needs more headroom is reallocated.
+
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64, also with
+KASAN: with the loops above needed_headroom now stops at 512, and pings and
+TCP transfers over veth, bridge, VLAN and VXLAN work as before.
+
+Fixes: 163e529200af ("veth: implement ndo_set_rx_headroom")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
-This patch now targets net. The VLAN-handling changes previously intended
-for net-next are now in mainline, so this patch needs to be applied as a
-follow-up fix.
+v2:
+ - Limit the value where it is read from the ports, instead of in
+   netdev_set_rx_headroom(). With v1 a bridge still kept the full value for
+   itself, and the loop worked without veth (Sashiko)
+ - Describe VLAN, macsec and batman-adv. The loops with VXLAN, also the one with
+   xfrm interfaces from the review of v1, are fixed by d41c79e10ccb meanwhile
+v1: https://lore.kernel.org/netdev/20261228135936.1576-1-sbfmt06@gmail.com/
 
-The underlying bug predates the VLAN-handling move; backports to older
-stable trees will need to adapt the fix to the shared VLAN implementation.
+The reproducers are not posted, I can send them to the maintainers.
 
-An LLM assisted with diagnosis and development.
----
-Changes in v4:
-- Drop the unused vlan4k_enabled field, its documentation and assignments,
-  and simplify the setters.
-- Link to v3: https://patch.msgid.link/20261228-rtl8366rb-vlan-15plus-fix-v3-1-b827cf544aa7@kernel.org
+ include/linux/netdevice.h | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Changes in v3:
-- Change the prefix from net-next to net: the prerequisite changes are now
-  in mainline, so apply this as a follow-up fix.
-- Link to v2: https://patch.msgid.link/20261219-rtl8366rb-vlan-15plus-fix-v2-1-1d6b03befb11@kernel.org
-
-Changes in v2:
-- Simplify rtl8366rb_is_vlan_valid() to check the full VID range regardless
-  of 4K lookup state, and use it in all three callers instead of bypassing
-  it in VLAN addition. Remove its unused private-data argument.
-- Keep targeting net-next to avoid merge conflicts with the VLAN-handling
-  move; older trees require an adapted backport.
-- Link to v1: https://patch.msgid.link/20261216-rtl8366rb-vlan-15plus-fix-v1-1-381fcd7cb924@kernel.org
----
- drivers/net/dsa/realtek/rtl8366rb.c | 32 +++++++-------------------------
- drivers/net/dsa/realtek/rtl8366rb.h |  2 --
- 2 files changed, 7 insertions(+), 27 deletions(-)
-
-diff --git a/drivers/net/dsa/realtek/rtl8366rb.c b/drivers/net/dsa/realtek/rtl8366rb.c
-index 2e6ce1261a8c..702ff0b85d12 100644
---- a/drivers/net/dsa/realtek/rtl8366rb.c
-+++ b/drivers/net/dsa/realtek/rtl8366rb.c
-@@ -1631,18 +1631,9 @@ static int rtl8366rb_set_mc_index(struct realtek_priv *priv, int port, int index
- 	return ret;
- }
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index fa95ce92fab..f412add01c3 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -2788,12 +2788,22 @@ struct netdev_queue *netdev_core_pick_tx(struct net_device *dev,
+ 					 struct sk_buff *skb,
+ 					 struct net_device *sb_dev);
  
--static bool rtl8366rb_is_vlan_valid(struct realtek_priv *priv, unsigned int vlan)
-+static bool rtl8366rb_is_vlan_valid(unsigned int vlan)
- {
--	struct rtl8366rb *rb = priv->chip_data;
--	unsigned int max = RTL8366RB_NUM_VLANS - 1;
--
--	if (rb->vlan4k_enabled)
--		max = RTL8366RB_NUM_VIDS - 1;
--
--	if (vlan > max)
--		return false;
--
--	return true;
-+	return vlan < RTL8366RB_NUM_VIDS;
- }
- 
- static int rtl8366rb_enable_vlan(struct realtek_priv *priv, bool enable)
-@@ -1788,7 +1779,7 @@ static int rtl8366rb_set_vlan(struct realtek_priv *priv, int vid, u32 member,
- 	int mc;
- 	int ret;
- 
--	if (!rtl8366rb_is_vlan_valid(priv, vid))
-+	if (!rtl8366rb_is_vlan_valid(vid))
- 		return -EINVAL;
- 
- 	dev_dbg(priv->dev,
-@@ -1842,7 +1833,7 @@ static int rtl8366rb_set_pvid(struct realtek_priv *priv, unsigned int port,
- 	int mc;
- 	int ret;
- 
--	if (!rtl8366rb_is_vlan_valid(priv, vid))
-+	if (!rtl8366rb_is_vlan_valid(vid))
- 		return -EINVAL;
- 
- 	/* Find or allocate a member config for this VID */
-@@ -1866,7 +1857,6 @@ static int rtl8366rb_set_pvid(struct realtek_priv *priv, unsigned int port,
- 
- static int rtl8366rb_set_vlan4k_enabled(struct realtek_priv *priv, bool enable)
- {
--	struct rtl8366rb *rb = priv->chip_data;
- 	int ret;
- 
- 	/* To enable 4k VLAN, ordinary VLAN must be enabled first,
-@@ -1880,17 +1870,11 @@ static int rtl8366rb_set_vlan4k_enabled(struct realtek_priv *priv, bool enable)
- 			return ret;
- 	}
- 
--	ret = rtl8366rb_enable_vlan4k(priv, enable);
--	if (ret)
--		return ret;
--
--	rb->vlan4k_enabled = enable;
--	return 0;
-+	return rtl8366rb_enable_vlan4k(priv, enable);
- }
- 
- static int rtl8366rb_set_vlan_enabled(struct realtek_priv *priv, bool enable)
- {
--	struct rtl8366rb *rb = priv->chip_data;
- 	int ret;
- 
- 	ret = rtl8366rb_enable_vlan(priv, enable);
-@@ -1900,10 +1884,8 @@ static int rtl8366rb_set_vlan_enabled(struct realtek_priv *priv, bool enable)
- 	/* If we turn VLAN off, make sure that we turn off
- 	 * 4k VLAN as well, if that happened to be on.
- 	 */
--	if (!enable) {
--		rb->vlan4k_enabled = false;
-+	if (!enable)
- 		ret = rtl8366rb_enable_vlan4k(priv, false);
--	}
- 
- 	return ret;
- }
-@@ -1943,7 +1925,7 @@ static int rtl8366rb_vlan_add(struct dsa_switch *ds, int port,
- 	u32 untag = 0;
- 	int ret;
- 
--	if (!rtl8366rb_is_vlan_valid(priv, vlan->vid)) {
-+	if (!rtl8366rb_is_vlan_valid(vlan->vid)) {
- 		NL_SET_ERR_MSG_MOD(extack, "VLAN ID not valid");
- 		return -EINVAL;
- 	}
-diff --git a/drivers/net/dsa/realtek/rtl8366rb.h b/drivers/net/dsa/realtek/rtl8366rb.h
-index 2d7637029dca..685ff3275faa 100644
---- a/drivers/net/dsa/realtek/rtl8366rb.h
-+++ b/drivers/net/dsa/realtek/rtl8366rb.h
-@@ -89,13 +89,11 @@ static inline int rtl8366rb_setup_leds(struct realtek_priv *priv)
-  * struct rtl8366rb - RTL8366RB-specific data
-  * @max_mtu: per-port max MTU setting
-  * @pvid_enabled: if PVID is set for respective port
-- * @vlan4k_enabled: whether 4K VLAN mode is enabled
-  * @leds: per-port and per-ledgroup led info
++/* The headroom is only a hint that saves reallocations. A master device passes
++ * it on to its other ports, and devices on top of these add to it. Limit it, so
++ * that it does not grow every time it is passed on, until the 16 bit header
++ * offsets in struct sk_buff overflow.
++ */
++#define NETDEV_MAX_FWD_HEADROOM	512
++
+ /* returns the headroom that the master device needs to take in account
+  * when forwarding to this dev
   */
- struct rtl8366rb {
- 	unsigned int max_mtu[RTL8366RB_NUM_PORTS];
- 	bool pvid_enabled[RTL8366RB_NUM_PORTS];
--	bool vlan4k_enabled;
- #if IS_ENABLED(CONFIG_NET_DSA_REALTEK_RTL8366RB_LEDS)
- 	struct rtl8366rb_led leds[RTL8366RB_NUM_PORTS][RTL8366RB_NUM_LEDGROUPS];
- #endif
-
----
-base-commit: 8bfefbc8a65696fc8ce2beb5b981bc3bfb298a7b
-change-id: 20261216-rtl8366rb-vlan-15plus-fix-731593dcac99
-
-Best regards,
---  
-Linus Walleij <linusw@kernel.org>
+ static inline unsigned netdev_get_fwd_headroom(struct net_device *dev)
+ {
+-	return dev->priv_flags & IFF_PHONY_HEADROOM ? 0 : dev->needed_headroom;
++	if (dev->priv_flags & IFF_PHONY_HEADROOM)
++		return 0;
++
++	return min(dev->needed_headroom, NETDEV_MAX_FWD_HEADROOM);
+ }
+ 
+ static inline void netdev_set_rx_headroom(struct net_device *dev, int new_hr)
+-- 
+2.43.0
 
