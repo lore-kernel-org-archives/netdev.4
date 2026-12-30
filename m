@@ -1,99 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.242.233.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798590866;
-	b=jSCSOd43x+VmXHRajdrzkE4Qv+8RbtTTG1XxqmGTa7o6oXEXjfyy27lX+hRDXJh2ZBHc
-	 0+FoEK8dr+6LWroGpJIPy7LBTHGHD7rMD43Z8FFikzIlmlL5ZSypr2TPUXduE370Vh2LN
-	 l2SXt5x+sVgw58MBncaVBe0ByPISNY0si/i5yodfTod1qjSnuptotkobipKhFIWX7ILum
-	 Mefiuhb9e8e5j0+/K1xWqBfBmFVmIER8EvxfGSQ2AVINg7kzXwT8BAd90bOZGTDRFZM9n
-	 /2s2dfyvUssGWbBAN2BuMZqMJ5YHcrahwu2tDqFA8s8Jz5A0R+VnFTDSKYVv/g+342g==
+	t=1798591332;
+	b=HFTzr0Ed0ytlT7KtqItNY9nqpZNSEllIfYS3tfFPrRsHLvJeO7QDA+Z7AVsZ8FQzP4wQ
+	 X8bJfsxBLqc2XCUqrRsWz64Xtr9Vvp9tysJ9xDGORmwsktMId8L+RFls7N+jQv+0r1r8W
+	 Hy+Oq4RBjYuyUJKS48AN63q3QAb+CzS6u4xyUYRFlzXPvmpEDoZgKqFrXSkz9KW6wnKwE
+	 U25GFRcspBAoTzeYW6/toCd4GWoqi7p8gapqH6jefHwx31rsGCz8meaB8VN9QaNaewfHF
+	 tzWx3v1snuVozt6TeQt/oG0Rh4pgtdlhkepmVUw7XF8ZvP9ikIWCpYM0BRUIBvDltSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798590866;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=U71AJ86xeQHC3G7ejqbH80gLFUNlFKxIFhk0KGKoEKM=;
-	b=t191Wf4SiqdramukVgdoFQ90o5AwrvoZq2YYoi3jfNaQKtct5jMu7W45wGEFTEHfHOr0
-	 6so3Bf3wHaO88hXiknuebM6Q4DL+L4v41SWGIVmbCxNvdjYsG0Z8yhm3tyveze9nXwW0N
-	 fKvSU7y0m3px5EbWj18YFG8w1mEFcYDDPHPDaDSC+X0e3mMpQdjgKLVTrzjCZN0jkaPm5
-	 f2NKEwZCyavOWk+IyVNspppjXuzTb9moJznZrxb1M9tWOIqrF2r+zDAXsAkv6RODptw5f
-	 8aHOM5QtyDLr+H+zM9ONNx+cx49NKyaciyyFGTDawXhNLn1mEF1bmt3ZVB/c7PaTehQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591332;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CLIENT-IP:X-CLIENT-HOSTNAME:
+	 X-VADE-SPAMSTATE:X-VADE-SPAMCAUSE:X-DCC--Metrics:X-purgate-type:
+	 X-purgate-Ad:X-purgate:X-purgate:X-purgate-size:X-purgate-ID;
+	bh=9LVT6WGPKiAigMe/w6SngGl3c++5O3V7F+o4NIhrtUY=;
+	b=MrJmNS5zp3dis5i9VA+DrWMhrnAPuvUFSsevGf9gYIl7AyVxeRizwSvV2zFp8ZHacT9U
+	 VoxSAv/lrN/mT1u4lfIZ55z8KomRtou6wvWYu4Y8JDg5R+R8NNfPUBEUadQiBhtdEuY+W
+	 FGIyV3iUikgORVOH7cQgnZnjGMC8hWfPJbFZJqo8VSJO9fDU0SepRHa3WhLcBhVYkYjIJ
+	 9vf5ypKdQ9aIgGtdXoUdO4OntmA13/BG1o+inBxQF3w0Hn7sh2CAxoIK+AUTCzUoB9zfy
+	 HkFY00s5CATKQvznXvq2dLu6WG6iMLehOHAxjwviWSK15qLuFeZiUIj7AY7ZIyuQSyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c9JkIU0V;
-	arc=none smtp.remote-ip=209.85.217.51
-Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=vanilla.pl;
+	spf=pass smtp.mailfrom=vanilla.pl;
+	dkim=pass header.d=vanilla.pl header.i=@vanilla.pl header.a=rsa-sha256 header.s=dkim header.b=RVcoABuI;
+	arc=none smtp.remote-ip=46.242.233.76
+Received: from cloudserver3328023-3328054.online.pro (cloudserver3328023-3328054.online.pro [46.242.233.76])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF353606A335
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:34:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF353606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9230606A683;
+	Wed, 30 Dec 2026 00:42:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9230606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=vanilla.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vanilla.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c9JkIU0V
-Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7dd7a49a38eso4391888137.0
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 16:34:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798590865; x=1799195665; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=U71AJ86xeQHC3G7ejqbH80gLFUNlFKxIFhk0KGKoEKM=;
-        b=c9JkIU0VxjGuc/Te3tR4JgIv/7eLBSa6dGVWdRUgw20uid/J5GaEgqV90lrNKYs7D4
-         pfqp0FrFBM+Xh2jrgepPTiIs5DfoI7EB8xbB09mWHtesRHPwe3m7mvinQaauR5VQ8R0T
-         RH2wlN5Hw7A+0HFIGq4Yg/Tg2aR+qbvUste2PujqsGkuyIHVcGhRyx7D0ObMFd+G62dG
-         D/iClIRoVrSD+4OoYUC7Ja9lWj0SqGDte84k9Qa6nehtObVhs8zKqV642NyppyjP/Fe6
-         UofK0LHr32kaXE01Oin1WSsKbPdkebYeDuIthW1RXq60NPWuvXMzUPUDSAGi78oVHdbH
-         jikQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798590865; x=1799195665;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U71AJ86xeQHC3G7ejqbH80gLFUNlFKxIFhk0KGKoEKM=;
-        b=YxRwgsAwQzC+OJAibqvGIA94FfOU+t0IDd7KliC6qCIIuhoDkiBWHsyTL0vdiOxIaD
-         JLcj4JCtHfCv9AXL3mScs3mUJzrJWOs+JmsmMzrIKHiUeU86fHtjkOTZrimL9fV+uDAo
-         bB6PenxzGLQpXy/BpHmkikf20AXwWLdgZ54pvLiIQAz6uez+NQE9ddRmLW7iU37/W1nE
-         KbTh5DPAQEMt8zTNnppyQ9jNxNA8+fnK/Pv8T6kwXCSby0a6sRxdlQKgeG4/5D/Mpo2a
-         sbzpzuZrPEqyze1/eiVsWXFZTZoYY38Px5IkJHafyIFO/tKPMkNmbq/aLZ3/lKwrHuEV
-         vbEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFmL3NgmQ/Fb05AC1lm4uyCbyjsvRhsFA/o7mZcGh9FZGDza5TbHq26NzqbRd84Tei3VqdJYCw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3LVIGHv6gLxTmuehjuJCorBrL6/kKHxAq6OmP+Yi90zBOHjO0
-	0TdhLtrUEUQ2B0jne77m9ki6YvpiMdoTBaqDEoHCyyjZHRgFS5XK+/TO
-X-Gm-Gg: AZFdTZetC2mAM4Nv44KJmhnU7ZDcZDzzzw/KttHcFRhVa9NitR/36cR62cN2FofTcky
-	r2AXx6zJS/rL70E7LNBykoeTiYPF1Wx9jvaYVfbXUKDFZ8KBPm9wPT3dz+OT34dFKuKWKhGiq2x
-	mv2oLXItNgUrby6w/xvN0S9hONmiuQYcSA6IGSnC9sd0Iseh+iE66IbYALpfu3cDbia8cMSiEET
-	IzPOsaQNdPkF6pwtlKuXwAJLHpkHEbOv2uS7FlrlSLSRLywm09n6jJEwEHD9EqLUGcCvG/vE3Hr
-	Lp9cOeW9fp4zaOm18w86sI2pS5f2yV/TXsjFuG6xsRN+17p81WQiuxsLDaxDeJ1URdbO4sugUDJ
-	w62+E10aaEHUQEtBhOSVzKIRQJm8I98+zpvRkpJ8pSci7vgo9fTUyRdtPoylKxapZChmJGQ1scS
-	/SSMyovmLZ5MEIQQS+FIWLCmjTa3ykMME3Lg0qYjbnX2uJbqgE6/4RsqrxSucHbihGaMazx+Nt1
-	vYmBrxMBVT5m97cN+BpRxwtxC8HVAjfTm91MfHNHuFVMn7EueWQZn1wAsT9jP1uf1ctPFl2uuOI
-	T/5D4ma6+O0BJXuVifLRRyNVl4pC6CLnLbVzjy3rBIhwtZ7jY9xWezlUqMXJ+RLvz/dElFLd5Q1
-	bwuOX9UOb0UyTCBKO6EloO3TUMoEyQUGvnOdZps1N7nKI5zLZ9X0eEUm710wYeGnxVvgN9Ss/+w
-	==
-X-Received: by 2002:a05:6102:5123:b0:7dd:7b87:214a with SMTP id ada2fe7eead31-7ddbffd9429mr8627426137.9.1798590864663;
-        Tue, 29 Dec 2026 16:34:24 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a35909bb7asm8884282241.0.2026.12.29.16.34.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 16:34:23 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 29 Dec 2026 16:34:19 -0800
-Message-Id: <DNXN8YBBR1ZG.70LB3FECZ2C5@gmail.com>
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Utku Erol" <utkuerol71@gmail.com>, "Steffen Klassert"
- <steffen.klassert@secunet.com>, "Herbert Xu" <herbert@gondor.apana.org.au>,
- "Daniel Borkmann" <daniel@iogearbox.net>
-Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH bpf] bpf: xfrm: Fix netns reference imbalance in
- bpf_xdp_get_xfrm_state()
-In-Reply-To: <20261230001716.1777119-1-utkuerol71@gmail.com>
-References: <20261229233225.1738174-1-utkuerol71@gmail.com> <20261230001716.1777119-1-utkuerol71@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=vanilla.pl header.i=@vanilla.pl header.a=rsa-sha256 header.s=dkim header.b=RVcoABuI
+Received: from op-sv042.home.net.pl (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by outbound.mx (Postfix) with ESMTPS id 78C10260B19;
+	Wed, 30 Dec 2026 01:42:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=vanilla.pl; s=dkim;
+	t=1798591323; bh=9LVT6WGPKiAigMe/w6SngGl3c++5O3V7F+o4NIhrtUY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RVcoABuILLj8OZnhpbxkj6DukLCXIRFhf2wf+sEjLSnlu06r7Euhtte0IMFfzX9C4
+	 UMU4buULU+eio0jTXG2Yf9/OMeeCuh8dOmzXPvwnshCVY0m1WUbB/yv4Z4cGWaP78r
+	 dXfjJxsP4q2j9kgbAmUmto/XeQY5FOjM2etE6aGVVdZNvPOzI3IdpLc4xUtW01vwKP
+	 6uZguua6MecSEzF0WJC2YoO5mZ5LgnwKvzIHGXYQoyn+f24p/fLO7YEu6RPSEG/ja8
+	 QUBzNTsb9ox8cctx94DMIg1+0uprVaQaOKcNqyZTDX1M2UdoJ18+hiull/tF20TsJe
+	 8BusrkLGWbomA==
+Received: from pandora.vanilla.pl (77-236-26-111.static.play.pl [77.236.26.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by cloudserver3328023-3328054.online.pro (Postfix) with ESMTPSA id 6D585260B16;
+	Wed, 30 Dec 2026 01:42:02 +0100 (CET)
+From: Marek Figielski <marek@vanilla.pl>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: =?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>,
+	netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: Re: [PATCH net] net: usb: qmi_wwan: add ASKEY WWHC050 with Qualcomm ID
+Date: Wed, 30 Dec 2026 01:41:54 +0100
+Message-ID: <20261230004154.3266430-1-marek@vanilla.pl>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229230518.2448952-2-kuba@kernel.org>
+References: <20261229230518.2448952-2-kuba@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,15 +80,31 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CLIENT-IP: 77.236.26.111
+X-CLIENT-HOSTNAME: 77-236-26-111.static.play.pl
+X-VADE-SPAMSTATE: clean
+X-VADE-SPAMCAUSE: dmFkZTESsf4GVUJklp8v1+e4qix+J6ttJb618QxHSlmc8EPimFnYMX6rKjnRwwq6a2kMVXfScyCRTfEGm8WgKUzTFdW++lH7qkAQ6XLO0Fcph2Ci550RnfLY8Zq/mb4yk/w77c22h6nlyLXUHWtKOsRPXHMqmnhAPRVySKSj8iP/dR0KEf+Uyfq9AfGbGfgTj53qcrlLT7S5cy6PwvCGmsa19ynrWwyeQcohB9xcUYEr9I4ZmZGUzACV6l0GGXSgMBCnVYn+OvSeN4WWZzSzcyGLSUexX/lJCYGU7ZPTEEWGw+/HNgvOhJ+p1CjoR5ypL4WyqPpGM8RTeKzSgBv7jZzIapyLktB0izSKGaH1JzzgYtP0a4EcOSZQn5vE0g60ZxCf0V6gloWYUHOcbjxtbqlNxmoiK9cakJ7SWRzYM20ivh8eQ0QYzQq/Sq1dQckoy8onOZ6xuIP7tFPsffcfdVkN8oDm0SwdFcGga38HXYj9BXrpI23cgEfn050Ucr/lkclGl2jjaLM6IIEOltiWFXdFX9gb8sMXWSRPvxUNGaM6r9xwXClyZNFQ7bv7mtNHl6gEqACQw3l3F3S2JIhhMlXGNDqzM1LR7vc0JxwU8eI9XoCxFCIYJyj7N538vYLGLf9HRCN7hkr8LwZp321yb/zTlB3tpjB0ggPOuly+rVLX7snxTg
+X-DCC--Metrics: op-sv042.home.net.pl 1024; Body=8 Fuz1=8 Fuz2=8
+X-purgate-type: clean
+X-purgate-Ad: Categorized by eleven eXpurgate (R) https://www.eleven.de
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-purgate-size: 592
+X-purgate-ID: 152494::1798591323-F12AF235-0A9C1CCB/0/0
 
-On Tue, Dec 29, 2026 at 04:17 PM Utku Erol <utkuerol71@gmail.com> wrote:
-> An XDP program calls bpf_xdp_get_xfrm_state() with the opts argument
-> pointing at the value of a BPF_F_MMAPABLE array map. User space mmaps that
-> value and, from a couple of threads, flips opts->netns_id between -1 and 0
-> while the program is driven in a loop with BPF_PROG_TEST_RUN. The loader
+On Tue, 29 Dec 2026 15:05:19 -0800 Jakub Kicinski wrote:
+> Was the failure without DTR seen on an older kernel without the bcdUSB
+> check, or did it have a different cause?
 
-Utku,
+Agreed, the quirk is a no-op here: the module reports bcdUSB 2.10, so
+qmi_wwan_bind() sets DTR anyway. The failure was seen on 6.12, which
+has the same check, so the DTR explanation in the commit message was
+wrong.
 
-you've been spamming the list with patches that you don't understand.
-I rejected them all. Pls don't send any more.
-All goes to /dev/null.
+> Would QMI_FIXED_INTF() be the better fit here, so both entries for this
+> module are handled the same way?
+
+Yes. I'll send a v2 with QMI_FIXED_INTF() and without that paragraph.
+
+Marek
