@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798598448;
-	b=zBG/38l+Ak3llKl4KgRNEOsKuAKbL5hved0Ux+d+pxpZdDGxbSEV72mjJcGIge79AKtG
-	 CGc0bz3cg0y61Ih3v+Vw7oNUwVJ9jkVwGFhsiYzOqyBdp/WbpaVBPkIdWFZ5a404Yicgi
-	 LsItWlAK9koVcAae+1G2nFy5Hw7gKCxAQAP1lpjG3aXb9fILhjCDywwH0rzB3rMQ9/z4I
-	 FNApEm01ssSwowc74YFJK2lFmdvGjYkYPkRDUEUeRu3U8nKYpneuhLMwoueKSecpKA0eM
-	 ukiMP8hIxxKbVm//sVhQjIPfY+8IzmRMvXkFfCXTI2bseukUrumlhLLtNbz2l2fnbHQ==
+	t=1798598449;
+	b=OC111yd8gzzmMa5+KtmZutrByuCsH+3nkjJX4VFL2lmthNNbGzKVsDKlu9mWWcaH7myO
+	 8vx8UsxXpDTjnGQaDpBA4uKFXgxNxm3b5IA/ippKRwHPWlcb2jfx7QHb6u6SXWVXDyNWH
+	 zg/h/cNdB+6HRIBJ5xzhyTz5hiOYCeKmYKmydk6tRjUMdJKHdnZancl+rK+v3XuC/qFYW
+	 jaTexNlfHiiWKpmWk+wGSEYyOzfocxfV5C80FXw91EfSeQhMJ7Q1sAPE5RfZfRFn7hXZE
+	 j2KYoCC8usvawYtfaC7iARhyn825fsYPUQ003evAmxxvFBboOS5YeHPBaPyzwodSWtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598449;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=msUpFdwLm19ipCcm4HxosA/5RzgjoyWST4w1Sm0ULw0=;
-	b=2ZzsSZTWzU8lkevu65xgkXYCxblk/ImiIGG8Zy2RjirVFy6pmR1LgQwsCoylAP+G48aN
-	 mpPsFWfwUNCq7G/eAAiLP9bslfQXHzulZ6rF9zn5XKQf0mliSh0vUChBKs76VNCmypZRa
-	 aERLMNSAPSJ4F9Mds7tD9wEr1aGuNrbboIxXhhV1a2oL2RBovNzUW+hDH/xbmAY2fgskA
-	 7Gp/vAMIl6SYMVtGpkW7U+LmKEcVJ4Klmha1UOBXT7TL+uGO1y/xqnaaZhg1qBX3e15hm
-	 pPPtpY5SX7NvGGk56WRPTn+1JEzHLizpcdDgcJ2SKFJREP2B+3P6y55soXbTca/eWLQ==
+	bh=jdFi2ZHUbCtVlcDhBXkY8j4MJsApiKJZb3mcfhDVWsI=;
+	b=zp+mA0tmMrp4HpZZi/n8D/fq9IGuuMB3n+IC0jRtXxSWRyf/jAGV012VtqlbbHfrUxrL
+	 oCIAD/6mIPvSjoK29zijWVOSRPY0UCV8KcXR0OQxbcBkxzfWAIFH4OPyo3ISPFOAKMl/t
+	 oKNBcVv4yZqvWVzjr7+4EWmJ+W/v0jAMQzUzwQQXeHfZnuoaCrAI1FJn4CaZAdq9eeIdL
+	 t5Uf5C4+taUzWvjB+dWSsoOe/SIpUbgKOhO7KVe8bEfP3UwWqhBmi7cS2CV26lz0ejzAR
+	 8qGREMydxYr7YqdhQtIeNaGOtlgKMFVeY3VTdDV6N+kc01cfyB5JCkSTK7JvIYlL9Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9IzG0T2;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gYByHke7;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED18D606A688
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 02:40:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED18D606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2B5606A686
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 02:40:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C2B5606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9IzG0T2
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38adaf3b69aso7296295eec.0
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 18:40:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gYByHke7
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a456f1491so1824598eec.1
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 18:40:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798598447; x=1799203247; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798598448; x=1799203248; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=msUpFdwLm19ipCcm4HxosA/5RzgjoyWST4w1Sm0ULw0=;
-        b=X9IzG0T2eDt5i9ZlKZJCDDbU11eRmsYhx7IpLG8QKiS2N72QOuww4CNH+kqEoi5/D1
-         6orGAxrDfKc3Lpm4LLmERiCKGd+VZK8TM/SdJ/6GQr63z0v56tCci5fEA4zupdGto3kv
-         OVKGs/b1cyIAdW1tmcRBK9tpP2Krnh99FiohpXMqo9PihmMpQbdvgD6pe0ihUQwEcl1f
-         /agEGS9mAek/YQ1nFlFMEsXdWaZgCB2YXQGm1Yt+PFA27auE350vWJ/AjpDrmdKP23YE
-         VuuxX+1m+RkFn05cqSG/hVn7F5iblRnebj7/zUgLlwTWT/HJo3DoBLvsWqii05RojE68
-         fv3A==
+        bh=jdFi2ZHUbCtVlcDhBXkY8j4MJsApiKJZb3mcfhDVWsI=;
+        b=gYByHke7mFWBsngeHfsRhroSGeMEUuIOQLG3O57Qxi97bw+EGrfMrrPGWhisKuHvDG
+         oqkUpj5j+3yN64PlzHF9UQQlZFFYjKb9yOoZ6YNBIcJxy+bAyPSyqNYirkM5356yiVC0
+         ezGxqy0TBPLLX54Ei2KDWeBjscxoV+eSrLHchrAImMkQawBZzHABN3zgo1CQ82hHjq/O
+         5pTknp9gB82M9kadV3II3AD4b+THzWKrBn8cJuAq3c66De345XaC2gaCEDF7SZpXxAC/
+         uCzH8/rNGrORjYi591wHBrz7+G50NiX1Wuy3o/ta58uhc+oEF5B16RaLaeBVxuCocaIv
+         ci+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798598447; x=1799203247;
+        d=1e100.net; s=20260707; t=1798598448; x=1799203248;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=msUpFdwLm19ipCcm4HxosA/5RzgjoyWST4w1Sm0ULw0=;
-        b=afN9aYtvaX5JHWWgSwnQpe7dylZd5bfg6xdJp9iQapJJ+6+Yy5yQUgC1yt5qwrtRmw
-         YoLTs7L75+TJEq1Lp3fcgW1Sz+rfrLDfq5X98Ol5j6KWGs5Nl+RM4/xNIa9xiZLIN0dT
-         ll9chpB0djmYAq1B6oh/42zU6mImertgXtW4fPApsBbAB8YY2wtnMUi3Kw9zCK5pyEkS
-         T6DY9Zl9MI/79m/0k7UrXvjra4kvpwlmKTGRHKRmOKPcHbLYKZbeuSc61YDWeCmZfi8K
-         i1U8c8spPyaFirOh/XPMxXFHAINmS3NOmbwLr2DYswe1uY1decOJT7Sba8ODAn+K0lqz
-         jNRQ==
-X-Gm-Message-State: AB4q+uF5ra7P/U8cooYTy9eJ/RUVpumQfFSY8O0KWYE7pcaUhqLzA8AL
-	QnGC5msy3fZZYTKYOPkLefeCVYWJSd9IF95Lopf6jvfvq7YBJ6dZEecr
-X-Gm-Gg: AZFdTZdO7TefjJfZSw8QP8w70YDA3evySW583IQxtxDieUvqvo0YBwprPJQ34zca7HK
-	wV12TOjobPcp/doMecSw9SgGyUZoXoXYyLGXZj6KN5CXarStBCXbbsOWLAeBj5R/+7euIgzEXl4
-	KlAJzYT1ehGs9OdsXlbgTuYHdibj4ZelnpG+XiRR2xW9ioP7uYhd2HmA61XcQ+OcrVVqHil5NDu
-	zUXd9yWwFSPoNHLVafUPpjwU3afTPxGWdvu772ZfKuV2jSx3s6q1qSFBzLRX0S3aV2sPcES/xbP
-	TLTKYJYIXZC30PwMCqRedisfxCKly6Ed3ipnMqJJ99VRQ7y867CZPkCUGiGfSD8v0Fa5WMPp/sF
-	QaCGJjDBRJAchAfSpVYsz19lIF8BQg9QCjW1/Pu2uEmKzP9RqY2VGDWvlcJhoA8FzvD2KrQ+BK3
-	Tt6sHIaFERfqzIqRnnZAWAkTm/Hr6p4CKkGldtkmUFNzDsHZt3h1rJ/XYNlOILI70UAZjZkbiGU
-	kNU+woe0Pc16dbVYlck7m8li9/6M73WwetIRDMX1GFEDGf+5IaoFHmmvfajrQw3NDf9ipzESY9m
-	zZmFH6HC2pg0acX29wKLSQdGsrCPJUEjYIuCoHA9aazBjJt44NDeGHmLrt7IC243AGS5A4kEjFS
-	kSe/tmpkdiFq172kGP9dg6EYg90wWpUsh5vDcaiT1lO574ipVrGhop9UnKUIad4Tsp+Z5WxO6+C
-	V0Eeisiz/3LUK37rpPbxiNJv381oQ/emaUZWn8HB+1YO3pmgnF4qy5wSrgR5I=
-X-Received: by 2002:a05:7300:3082:b0:38d:ee1:4198 with SMTP id 5a478bee46e88-38d0ee1461bmr34058721eec.22.1798598446971;
-        Tue, 29 Dec 2026 18:40:46 -0800 (PST)
+        bh=jdFi2ZHUbCtVlcDhBXkY8j4MJsApiKJZb3mcfhDVWsI=;
+        b=uc9+KK+YNA07ZPVX1YvUPxCkVgYKjWX78GibeWbKFttfRZXJNi89SNeBVxthbIqXLs
+         G7Ghq5N+TCLVcR6yZ4a1ouzKYPXQdQZFSbGOu+y+PLYT+siRiaJJwZi52l6BJuXNDgU5
+         kuPR01xgb4gqNiQuBRQu4qJWLOIO+ZLsyuWLD8udT0IVI4HY+9Qo33Vm3eN8xZ03hQ8S
+         9iBZrNZDU6Uzk3TS2HIMT9kH3z3IwmNGCMQzRle5196oF/j5YSNkcHCRljaCNpsnOWPL
+         TR5c74LCW0Ft+oFslxjpCvbBAPg/Zd58Il4PJ0tsMBPDVPQD4//s6CVLkXt9AFBirlzt
+         uEKA==
+X-Gm-Message-State: AB4q+uGxsMz6z4xpDz13UpO1hMuPI66JN1qlKc+kneneU4CiQGZ1EfMw
+	XIBkk8iL3KjNoV0fGPYXWravZ9PmxmXvpsufHd9oUs/GRk3DPUUvehzNWznPZw==
+X-Gm-Gg: AZFdTZfw1wnWfs7sqI1VeJO9FyQt0Y6HVv0yfBV+irB2N/XwsPvIUQI3P8UJ88GDmDs
+	Bj2728W21nn1fXkv5IFdz2Khl6xvuA0lKm8ak/C2TUKoARTHJHTosL1PRtxTD2t+Id4A054iP3q
+	8iN5S2ric/EVKr1c9qQPSMK5sqZ7wMSJqoAG8neeMbHIk6JeBDXJx84EiQcL/HhQL7lM1Z5BE4O
+	PuzDE3Glw2nkxT1+17gcbdtPTbrMqN4oMbgrVLN3DHw7ldneAxEG/GqEAIwo0F+l0piFxHW/kzX
+	I38+aWsrQymxu9jPjpL5JdJEN8Bki1Pqs1qYPubVWXHuuNYju08nWNfYY8oHiQo6GlnHpUjSJSB
+	ZX1+XEbFJzFeNdJijScO7FG0jJtMLU5NqodzzulUkkCRfq2DUUVV3WhcDs/Toe8zlK/ZSKsnipU
+	YqjOg6XFzJybd1f9z+MMBLFl6Zp5cBUNDlhf3DI8KM9Ar28hXFPbSHoEo/vOOWBllvdbMukhjoY
+	luXQ/eS4HOXbDfLtpoWUMJMomzeowyjemOMJetPGN4m561Dw/iRPU/WmlyTs8GB8Jy2/qOFqQOa
+	VwCB67iMJS6yj6mUKH9zWCHVewdbPXUcs6kCFvdz47rS4lKHX/2EcR+1PP354zgixTSIpJDGx8P
+	5ElE6h23NjyYk8B8bjh/2QFSIXeCwHy7G6OlQXI1y/46hfZJBGL9xAJuSNO7GkffJnt3uVuOCA8
+	mqi2ZbRbPKH6UsL7awCT0WfK7sUuuRmcSLR0zUqrgagHrf4Ea0ShUZLw5t2e+9gz/FLIfWYo56x
+	vzZMVRKhg==
+X-Received: by 2002:a05:7300:546:b0:389:c26b:7cd2 with SMTP id 5a478bee46e88-38b27827efemr37078935eec.28.1798598448085;
+        Tue, 29 Dec 2026 18:40:48 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm76313170eec.16.2026.12.29.18.40.45
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm76313170eec.16.2026.12.29.18.40.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 18:40:46 -0800 (PST)
+        Tue, 29 Dec 2026 18:40:47 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>,
@@ -89,9 +90,9 @@ To: Andrew Lunn <andrew@lunn.ch>,
 	Vivien Didelot <vivien.didelot@gmail.com>,
 	Tobias Waldekranz <tobias@waldekranz.com>
 Cc: netdev@vger.kernel.org
-Subject: [PATCH net v2 1/3] net: dsa: mv88e6xxx: use the default CPU port as the CPU destination
-Date: Tue, 29 Dec 2026 18:40:40 -0800
-Message-ID: <20261230024042.78631-2-rosenp@gmail.com>
+Subject: [PATCH net v2 2/3] net: dsa: mv88e6xxx: only flood user ports to their own CPU port
+Date: Tue, 29 Dec 2026 18:40:41 -0800
+Message-ID: <20261230024042.78631-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261230024042.78631-1-rosenp@gmail.com>
 References: <20261230024042.78631-1-rosenp@gmail.com>
@@ -106,56 +107,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The ingress and egress monitor destinations and, on most families, the
-CPU destination for trapped frames are configured switch wide.
-mv88e6xxx_setup_upstream_port() programs them for every port that is its
-own upstream port, and since dsa_upstream_port() returns the port itself
-for a CPU port, every CPU port does so. With several CPU ports, the last
-one set up wins.
+The port based VLAN map of a bridged user port includes every local
+CPU port, and so does its cross-chip Port VLAN Table (PVT) entry on the
+other switches of the tree. With several CPU ports whose conduits are up,
+a broadcast, multicast or unknown unicast frame received on a bridged
+port is then flooded to all of them. DSA attaches its receive handler to
+every conduit and finds the user port from the tag alone, so the same
+frame is delivered to the user netdev once per conduit.
 
-On the Turris Omnia, whose 88E6176 has CPU ports 5 and 6, DSA assigns
-all user ports to port 5 and only brings up its conduit, but trapped
-frames such as IGMP/MLD reports and STP BPDUs are sent to port 6. If
-its conduit is down, they are dropped.
+The driver has long included every CPU port in the map. That did no harm
+while DSA only set up the conduit of a single CPU port, as nothing
+received the second copy. The commit in the Fixes tag made DSA set up
+the conduits of all CPU ports, and so made the duplicates visible.
 
-Only program the switch wide destinations from the CPU port that the
-user ports use by default. Nothing changes with a single CPU port. The
-6393X family has a CPU destination per port, which was already right, so
-only its monitor destinations are affected.
+Only include the CPU port that the user port is assigned to, both in the
+map and in the PVT. The ports of a LAG on other switches share one PVT
+entry, so allow the CPU ports of all of them there. Duplicates remain
+possible if these differ, and on chips without a PVT in a tree with
+several switches.
 
-Reported for the Turris Omnia in OpenWrt, and reproduced on a Linksys
-WRT3200ACM (88E6352, CPU ports 5 and 6) running 6.18 with this driver
-change backported. With the conduit of port 6 down, 0 of 20 IGMP reports
-sent to a user port are received without this change, and 20 of 20 with
-it. With that conduit up, all are received either way.
+Do not test the bridge membership of CPU ports either. A CPU port is
+briefly a member of a bridge if its conduit is added to a bridged LAG,
+which would put it back into the map. If the bridge join then fails, the
+map is recomputed before the membership is cleared, so it would stay
+there.
 
-Link: https://github.com/openwrt/openwrt/issues/12366
-Fixes: 0ea54ddaaa88 ("net: dsa: mv88e6xxx: setup global upstream port")
+Nothing changes with a single CPU port.
+
+Found while adding support for a second conduit on the Linksys
+WRT3200ACM (88E6352, CPU ports 5 and 6), and reproduced there on 6.18.
+All user ports use the conduit of port 5. 50 broadcast and 50 multicast
+frames are sent to a bridged port, and counted with tcpdump on its
+netdev, before and after limiting the map to the CPU port of the user
+port:
+
+  conduit of port 6    before       after
+  down                 50 + 50      50 + 50
+  up                   100 + 100    50 + 50
+
+Fixes: 0cfec588ec21 ("net: dsa: use ports list to setup multiple master devices")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/net/dsa/mv88e6xxx/chip.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/dsa/mv88e6xxx/chip.c | 50 +++++++++++++++++++++++++++-----
+ 1 file changed, 43 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index 2af7ae7ecd46..0b0d6d570bc5 100644
+index 0b0d6d570bc5..85b721d2ad86 100644
 --- a/drivers/net/dsa/mv88e6xxx/chip.c
 +++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -3348,7 +3348,14 @@ static int mv88e6xxx_setup_upstream_port(struct mv88e6xxx_chip *chip, int port)
- 			return err;
- 	}
+@@ -1521,6 +1521,31 @@ static int mv88e6xxx_set_mac_eee(struct dsa_switch *ds, int port,
+ 	return 0;
+ }
  
--	if (port == upstream_port) {
-+	/* The ingress and egress monitor destinations and, on most families,
-+	 * the CPU destination for trapped frames are switch wide. Every CPU
-+	 * port is its own upstream port, so with several of them, initialize
-+	 * these from the default one only, rather than from whichever is set
-+	 * up last. The 6393X family uses the per port CPU destination set
-+	 * above.
++/* Whether flooded frames from a bridged user port, which may be on another
++ * switch, should egress a local CPU port. Every conduit delivers them to the
++ * same user netdev, so only the CPU port that the user port is assigned to
++ * should get them.
++ */
++static bool mv88e6xxx_port_uses_cpu_port(struct dsa_switch *ds,
++					 struct dsa_port *dp,
++					 struct dsa_port *cpu_dp)
++{
++	struct dsa_port *lag_dp;
++
++	/* All ports of a LAG on other switches share a single PVT entry, so
++	 * it must allow the CPU port of each of them.
 +	 */
-+	if (port == upstream_port && port == dsa_switch_upstream_port(ds)) {
- 		if (chip->info->ops->set_cpu_port) {
- 			err = chip->info->ops->set_cpu_port(chip,
- 							    upstream_port);
++	if (dp->ds != ds && dp->lag) {
++		dsa_lag_foreach_port(lag_dp, ds->dst, dp->lag)
++			if (lag_dp->ds != ds && lag_dp->cpu_dp == cpu_dp)
++				return true;
++
++		return false;
++	}
++
++	return dp->cpu_dp == cpu_dp;
++}
++
+ /* Mask of the local ports allowed to receive frames from a given fabric port */
+ static u16 mv88e6xxx_port_vlan(struct mv88e6xxx_chip *chip, int dev, int port)
+ {
+@@ -1575,14 +1600,25 @@ static u16 mv88e6xxx_port_vlan(struct mv88e6xxx_chip *chip, int dev, int port)
+ 		return BIT(dsa_switch_upstream_port(ds));
+ 
+ 	/* Frames from bridged user ports can egress any local DSA
+-	 * links and CPU ports, as well as any local member of their
+-	 * bridge group.
++	 * links, any local member of their bridge group, and the CPU
++	 * port they are assigned to, if it is local. Frames from a
++	 * virtual bridge can egress any local CPU port.
++	 *
++	 * A CPU port can be a member of a bridge group too, while its
++	 * conduit joins a LAG, so do not test that for CPU ports.
+ 	 */
+-	dsa_switch_for_each_port(other_dp, ds)
+-		if (other_dp->type == DSA_PORT_TYPE_CPU ||
+-		    other_dp->type == DSA_PORT_TYPE_DSA ||
+-		    dsa_port_bridge_same(dp, other_dp))
+-			pvlan |= BIT(other_dp->index);
++	dsa_switch_for_each_port(other_dp, ds) {
++		if (dsa_port_is_cpu(other_dp)) {
++			if (dev <= dst->last_switch &&
++			    !mv88e6xxx_port_uses_cpu_port(ds, dp, other_dp))
++				continue;
++		} else if (!dsa_port_is_dsa(other_dp) &&
++			   !dsa_port_bridge_same(dp, other_dp)) {
++			continue;
++		}
++
++		pvlan |= BIT(other_dp->index);
++	}
+ 
+ 	return pvlan;
+ }
 -- 
 2.98.0
 
