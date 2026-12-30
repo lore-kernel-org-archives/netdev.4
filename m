@@ -1,73 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637576;
-	b=mv6lx0p637Bl61YZXCYH/F60QBwk/fBr06bRirk8TP6/FhaUKGACKaF5pbThPoQSgqpo
-	 qM4yQ04T6xjC8M3/nMgAdh78nB494XoYJ9ewwdauDu6zS+fdN0U57cM2yByAv0kzSYkdu
-	 8vI/ZbHKAq8WsGqw0qLGINcIc3zZNg2Q+FCXH4VPQGiqk8NWzYzzvhv/CwD+KD6FDK69r
-	 ELcFABlV9Je/Ko9mFqUxpa9TQ3YotSznK4h92JGMr3O4y6uye2J+Rm1INI/g8CJxMX35e
-	 P/vzxqXMtSlGnlnZZglE9kEKyfdi5fA46RoFBPW0VD130qwY3FAQ3fDfT1gdbEap+VQ==
+	t=1798637771;
+	b=42jQaL0Ad3DVAq4S2Et4oM33a3uIBZEB8/7IRShrXRnZvGTBsIGq59jr1IZp9oKWnejg
+	 /FcBSVZEV3bN4Uy0aBmT0XNIctA0Q7wylJAif70qgPuvBPSF0kZI19/tEZ4wbfvqZYram
+	 cuokceSIRZCsclMffLoSqW+ibdk2Ys4ML9tKUxB7x5ifRhJAvgpYbazwYhTzEVodIMgrl
+	 cpV6ZdP90lQb8aOuZak7Bqz/BGOBQOr1vxTn4YPMvKr4XSeoFggZ2STN4n3jpbsOVZw79
+	 Q4yCj6PoSYItmIAdwe3pR//AL+5yvWB04R6iSI2cPtcUpoFJIjQmBAXOigGYlS+tG2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637771;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=R7bjZq3DPMknhrmuinTHt6s4Ge2rObYjW6b71YyRlVQ=;
-	b=M3r9TVMJIRMvBlV9SfdplzAsky+AFI7DOWGicsdnHjEXLbfcgt8YMfzpk3TN8/+izpjX
-	 qrmYMiy/G4JU8R3bpzsqkczzIBHaPWrudvYIJUgaCnqp1q8Si2tRs/BwyByCC5Kg14kji
-	 oTFo9b5wqqwWwQWyJnvrGrirGfAfjmuUGJXn7Evc8WjOIToqCXBauwpC+K66JA1Ac36EZ
-	 9Y64iBlvb553MQRS63X6+r1D50AWi0RZABrgJmvveQb+Iy6XX3feRpD14qjBRV4+WjWhz
-	 VOcBISlE5XNrJ7kg0SLptWZrChzpj62ExflHdBFxm21GFT3FhKUrCVtR1+mq2xyvVTw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=DzXvPkUolhZBOHQyw5XD2RTAeJyXXzUnOfo6VnU40sU=;
+	b=3+extP9HfS1qYPjMl7RsViPY4e59MK/oOl5N1huDOPu4KjN+glKWj8A16PJumUttV/hR
+	 +ZKpgSQdHzZCxVwaGwJi/p7bl84mBtX7vpHpEfNBQJHRGWfQ13gEkBJ1xFUPCr83Mjj/8
+	 Osm1UKyGLCn4hrQDoghtPIC8cRP1DrqMH3jrx5uHDFFwrHV4w4N5mwSzjiEWmInWdeOlq
+	 wvReodDyWFQ6Hz82/La8/WIxi/CtLNh+JdNuFn36vaajPyGDjzqbYhRWX0tmx3LfvvBqY
+	 s696/xLfJEEErxny0LSm8vFNlTi7fG0/HvKcTbH7rsEltxDXNcJtCeNW5tZ0tlyTS9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N0BmVhyt;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qUKLUnql;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B14E6606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B14E6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88D2606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:36:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B88D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N0BmVhyt
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f37c94ceeso1149605485a.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 05:32:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qUKLUnql
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso7495853a12.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 05:36:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798637574; x=1799242374; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R7bjZq3DPMknhrmuinTHt6s4Ge2rObYjW6b71YyRlVQ=;
-        b=N0BmVhytdKw4EgEbBWznZPPEQG7F1VLo4+kH/MkWCso6w4hlLw1rDgLnIWu41mkrL6
-         /QkTtH1dhlKrycsrkTPFSsvQkFdhTEsk5WFzg6xv8QCZz8gm6jAXVaba7yf9FNd56bx5
-         wKqWGEQ2eLewXZT1drNIpzsn0JeA6ZLAAEJuD5PIJDWAOd/Y9moBeSODD6pzJAr47uQl
-         y2t/IU7FAiBqaI18M28Fn8uR3eHbS0n6YMBwSziiP0tVNH7mX9UcttyO0pU61LfKoE4n
-         3rJ1mQatLfffRQ6G9Mp1J3p7RyqtHVbo2VqROAyIluyaC1XotZJF0csKwW5XRsopDng7
-         votw==
+        d=gmail.com; s=20260707; t=1798637769; x=1799242569; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DzXvPkUolhZBOHQyw5XD2RTAeJyXXzUnOfo6VnU40sU=;
+        b=qUKLUnqlPHRILEVQgZK07UEjCUs0MKbPUBNlPSb11VJO7SMZ2e5dL0kdNPYy3oX8Zg
+         HbcqwI9mMyYSR5Kc5Meqk+GZmeP0oe5KMKdJwmKzsiw8575oO2AGh8FbMMX0i/ANxpi9
+         YcaJLZSIxwTNVTljV5uFUiP3pdGHHL1Vz67EzOZAWU7JePlI3FQNa1DyrqtnV7Z6+vAQ
+         3QEJPEVbQriLCHBI0467EgvF7Btpr3qerZ9p4UMo251RVnoyTdvJmsFuc/dIBKbWnpBi
+         EYVPICzSl34oDhJo6oplAAZFivPY/w/MThq+zpQEXhLYtiJ1oUY96m6NXxx8diz27/SZ
+         x8qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798637574; x=1799242374;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R7bjZq3DPMknhrmuinTHt6s4Ge2rObYjW6b71YyRlVQ=;
-        b=ptgQ+2IIyer4h/mjuR65h74361rV+uLN4mC2aXULTZd9e1vLYCy5CeEQ7Q06EnBg3e
-         BtDz5YeiC4MS8s4NzplXDXB2UrYY9Dt1XPH7pxlGaPKTxihH5vu9EtDPL8PlIZiERoDi
-         vfaigp1y4pT98ymqxFST3NfwUT8okFo8TIIV5v/Ki2BqC7m8j6yfaYejAJb1JJLDRQhb
-         LxLHEU1JK9nhXCrVV+QnAXeB4wY1MHf2s0oywCF5QkfKZr6PLcnxI4hyz3RjtGBAXznb
-         XJO+++ogvTW0viSMR+78LU+i17ZYj3GYzA7EJv68lfTyQZpObSlfvhroCXMyga0nwU05
-         eWhA==
-X-Gm-Message-State: AB4q+uH2mFUaJ5gF8YnnCZrtljfLr/gLR5EHaEZpC+W9pw5sO14AYuUu
-	MUDoNvsH1RcPdIyPBa+Yth8m5kgKIKp/s42jpRUJvtXbKVajMS6Fjd9qknBpA7sDvwV2SajClRW
-	KeGYvYy8bGA==
-X-Received: from qknri6.prod.google.com ([2002:a05:620a:8f86:b0:952:5043:a7be])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:f06:b0:952:eb7c:8b38
- with SMTP id af79cd13be357-9562c4dab48mr4378381685a.32.1798637574255; Wed, 30
- Dec 2026 05:32:54 -0800 (PST)
-Date: Wed, 30 Dec 2026 08:32:53 -0500
-In-Reply-To: <Kjd4UY_IMpUxRVZUbsSWqatQrwwsq-AE2sduSekp83hnxeVUkuGRLAEc_mQ4CGmWLdXmnScMePr4R8ibYh1ehv8OLOQxYJ8N4AHjg3teDVA=@proton.me>
+        d=1e100.net; s=20260707; t=1798637769; x=1799242569;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DzXvPkUolhZBOHQyw5XD2RTAeJyXXzUnOfo6VnU40sU=;
+        b=J5vmx15MRLMfaMt48at2RePXjDTlltb12bfP1cZ1dRAzvY7s8/Epf56+0iIoWWwZV1
+         S2vib/e+X5gjiQ+FND6PsJZd67A36k+5gdaOcejpXW6WWPDKs1QfzInFu+KMbvT9OOjj
+         PyEQvTDuqD03/UEYHK8rfwQRKGaA4RQQzWxkiIMivSgWdYyYc8X8k7R/ZNOqb28eX/Fc
+         rwRuTaVtO/YyKMX0HS4Kyon/Fla8ebJa3CdgzrSq6aaKNFQeevh3+aiuO4Hj3GrKCzLH
+         AKRceMK21c52UzgxKL0SaOIFLtwJGRtpawubNHJf8Bi7vlTQbLMNYcIEkROFmVDPukk1
+         7L/w==
+X-Gm-Message-State: AB4q+uG88ATnp3l5btum6LdJiJ3VOc876Ezh7lTaxwZoKRvy2JwJPb4u
+	C6Q4FbaBKEXxqpDCrdO2PXggeJsxe/DJhqPmj2bqTvIWls7bkFXawnmX
+X-Gm-Gg: AZFdTZdeTUGF6iNjCqQ1SxnlKWVK20g6BuJgde9xbxSqaznHVfIv5phlqqedG0cFmK4
+	pSUH/5v5PJrpSlMK4uy1YbsCd6/BUL/mc41mrKxwOFa5CQB1SLFN8saX6+W1Ll3LjGXANvLac+Y
+	gk6L9rWSs6bGPy6JXYfZto6JrLydsPyFn/ZWWv5+eICtkJcIva8DJPOswRh6cyVWd/e4TK2QlKM
+	CmJicb2wpEEewLxRPayCw/5V1Z5iza/eIB3FWU/BVPFeKQGao/Ed4pWMVq+vZnaaM/g4RoD1qZv
+	VrTVb4CsuLbrqtmrMHMDjVazvSzTKCLOs6ZF1quyLQ6x7Frp9o0rFIbIV5Yy2o/gaU/aDG/JoRI
+	TQasdzSwt9bVyA9N7h5tTxuP3fR5AC53h9uh0H165NH7h62+CDcP2zg/IoPtgIzxaOlUV1xdyH3
+	RyhA2RAHRR/1HmBL9RQDMnj+Q1rgbrjAElEkdRKpGfTpV1FrsLxfQUPP+8G+ruzR2pRExdLKmpv
+	kY14EkTWKGB49ac8FebS4HYrXubrkOD9AMDqy3maLXVVPTK5BaHTGF3KyV4Az3QSGNGCKYdrWYt
+	3XfU4gX5HqQ7xtXBXqzUifs0cetVwgEMH7tdQG8tSiIbN55Ai4R+35OicJDyHKbDaxjrgmQvMAQ
+	M
+X-Received: by 2002:a05:6402:1ed6:b0:6d2:a41f:d080 with SMTP id 4fb4d7f45d1cf-6d2fff8efccmr13995600a12.25.1798637768728;
+        Wed, 30 Dec 2026 05:36:08 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d36dba61c4sm7272221a12.10.2026.12.30.05.36.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:36:08 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	f.fainelli@gmail.com,
+	florian.fainelli@broadcom.com,
+	jonas.gorski@gmail.com,
+	andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux@armlinux.org.uk,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v3] net: dsa: b53: enable assisted learning on the CPU port
+Date: Wed, 30 Dec 2026 14:36:03 +0100
+Message-ID: <20261230133603.402089-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <179862879263.2435140.7388729602025454213@kernel.org>
+References: <179862879263.2435140.7388729602025454213@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,107 +107,67 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261230034743.1481558-1-willemb@google.com> <Kjd4UY_IMpUxRVZUbsSWqatQrwwsq-AE2sduSekp83hnxeVUkuGRLAEc_mQ4CGmWLdXmnScMePr4R8ibYh1ehv8OLOQxYJ8N4AHjg3teDVA=@proton.me>
-Message-ID: <willemb.259bab833f239@google.com>
-Subject: Re: [PATCH net] ieee802154: 6lowpan: avoid read beyond tail on
- PF_PACKET sends
-From: Willem de Bruijn <willemb@google.com>
-To: Lee Keon-Hyeong <leegun25@proton.me>, Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Alexander Aring <alex.aring@gmail.com>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>, linux-wpan@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Lee Keon-Hyeong wrote:
-> On Wednesday, December 30th, 2026 at 12:47, Willem de Bruijn <willemb@google.com> wrote:
-> 
-> > Validate the IPv6 network header length in lowpan_xmit() with
-> > pskb_may_pull(), instead of repurposing hard_header_len.
-> > 
-> > This matches the behavior of net/bluetooth/6lowpan.c and other L3 devices
-> > with hard_header_len == 0, such as ip6_tunnel, sit, and gtp.
-> > 
-> > Commit 87a93e4eceb4 ("ieee802154: change needed headroom/tailroom") moved
-> > 802.15.4 MAC headroom into needed_headroom. And repurposed hard_header_len
-> > as sizeof(struct ipv6hdr) to make AF_PACKET SOCK_RAW reject frames shorter
-> > than an IPv6 header.
-> > 
-> > The non-standard hard_header_len makes AF_PACKET set skb->network_header
-> > 40 bytes beyond the IPv6 header. Which makes lowpan_header_compress() read
-> > ipv6_hdr(skb) past skb->tail on 40-to-79-byte frames (and wrong payload
-> > bytes on larger frames).
-> > 
-> > Discovered by Sashiko review; tested over mac802154_hwsim with AF_PACKET.
-> > 
-> > Fixes: 87a93e4eceb4 ("ieee802154: change needed headroom/tailroom")
-> > Signed-off-by: Willem de Bruijn <willemb@google.com>
-> > 
-> > ---
-> > 
-> > This issue was discovered in the process of removing dev_validate_header()
-> > and min_header_len in [1].
-> > 
-> > [1] https://lore.kernel.org/netdev/20261129163327.893403-1-willemb@google.com/
-> > ---
-> >  net/ieee802154/6lowpan/core.c | 3 +--
-> >  net/ieee802154/6lowpan/tx.c   | 3 ++-
-> >  2 files changed, 3 insertions(+), 3 deletions(-)
-> > 
-> > diff --git a/net/ieee802154/6lowpan/core.c b/net/ieee802154/6lowpan/core.c
-> > index 6a8d6852cb93..0c84614e9bb1 100644
-> > --- a/net/ieee802154/6lowpan/core.c
-> > +++ b/net/ieee802154/6lowpan/core.c
-> > @@ -109,8 +109,7 @@ static const struct net_device_ops lowpan_netdev_ops = {
-> >  static void lowpan_setup(struct net_device *ldev)
-> >  {
-> >  	memset(ldev->broadcast, 0xff, IEEE802154_ADDR_LEN);
-> > -	/* We need an ipv6hdr as minimum len when calling xmit */
-> > -	ldev->hard_header_len	= sizeof(struct ipv6hdr);
-> > +	ldev->hard_header_len	= 0;
-> >  	ldev->flags		= IFF_BROADCAST | IFF_MULTICAST;
-> >  	ldev->priv_flags	|= IFF_NO_QUEUE;
-> > 
-> > diff --git a/net/ieee802154/6lowpan/tx.c b/net/ieee802154/6lowpan/tx.c
-> > index d346e906e41e..5cf71c1e21ca 100644
-> > --- a/net/ieee802154/6lowpan/tx.c
-> > +++ b/net/ieee802154/6lowpan/tx.c
-> > @@ -255,7 +255,8 @@ netdev_tx_t lowpan_xmit(struct sk_buff *skb, struct net_device *ldev)
-> > 
-> >  	pr_debug("package xmit\n");
-> > 
-> > -	if (skb->protocol != htons(ETH_P_IPV6)) {
-> > +	if (skb->protocol != htons(ETH_P_IPV6) ||
-> > +	    !pskb_may_pull(skb, sizeof(struct ipv6hdr))) {
-> >  		kfree_skb(skb);
-> >  		return NET_XMIT_DROP;
-> >  	}
-> 
-> This appears to regress AF_PACKET TX_RING with PACKET_LOSS enabled.
-> 
-> Moving the length check to lowpan_xmit() causes short frames to
-> hit the out_status path in tpacket_snd() instead of tpacket_error,
-> leaving the slot in TP_STATUS_SEND_REQUEST without advancing the ring.
-> 
-> Confirmed on mac802154_hwsim: with PACKET_LOSS=1, a short frame
-> causes repeated ENOBUFS errors and blocks subsequent frames.
-> 
-> Can we preserve the existing behavior here?
+> - [High] b53 and bcm_sf2 do not isolate FDBs between bridges, so the new
+>   static CPU-port entries apply to every bridge on the switch that uses…
 
-Thanks for the report!
+True. I tried it on the BCM4908 with two VLAN-unaware bridges. While the
+second one has an address on a TAP interface, a station with this address
+behind a LAN port of the first one answers none of 10 pings from another
+LAN port. It is back as soon as the TAP interface is gone.
 
-The issue here is returning NET_XMIT_DROP, which is interpreted as
-transient backpressure, rather than persistent failure.
+b53 has one address table for all bridges. mt7530, ksz9477, lan937x and
+yt921x set the flag without FDB isolation, too. It takes the same address
+in two bridges of one switch, so I would accept it and describe it in v4.
 
-Return NET_XMIT_OK should fix it. And should be the return code for
-all non-transient errors, as it is in the other quoted drivers like
-sit_tunnel_xmit.
+> - [High] The stale-entry bug remains when the station moves from a b53
+>   LAN port to a user port of another DSA switch tree in the same bridge.
 
-NET_XMIT_DROP is a qdisc return code that tpacket_snd() interprets
-as transient backpressure (retry same slot). Working around that in
-this driver, in this one branch, is not a correct long-term strategy.
+True. DSA does not pass the move on to the first tree, so the flag cannot
+help there. v4 says so.
 
-But we should not break behavior indeed! Will respin.
+> - [Medium] The exclusion for switches without Broadcom tags exists only
+>   in b53_setup(), which bcm_sf2 never calls.
+
+True. v4 sets the flag in the setup function of both drivers, depending
+on the tag protocol.
+
+> - [Medium] b53_setup() turns assisted learning off for the BCM5325 and
+>   BCM5365 because their CPU port "should" learn by itself.
+
+This is still open. On the BCM4908, learning on the CPU port did not
+help: the frames from the CPU name their egress port, as Florian
+explained in 2020. The tagger of the BCM5325 and the BCM5365 does that,
+too. Jonas, do you know if they learn from such frames? v4 leaves both as
+they are, only because I could not test them.
+
+> - [Medium] A peer behind a foreign bridge port can now fill the switch
+>   address table by using many source MACs.
+
+That is how assisted learning works with every driver that sets the flag.
+A station behind a LAN port can fill the table as well. The bridge has
+fdb_max_learned for this.
+
+> - [Medium] The fix does not cover 802.1Q-tagged traffic through a VLAN-
+>   unaware bridge.
+
+Nothing goes stale there on the BCM4908, as it does not learn the address
+from frames with VLAN 100. After the move to a TAP interface, all 10
+pings with VLAN 100 from another LAN port were answered. Between two LAN
+ports such frames did not get through (0 of 10), which is a separate
+problem.
+
+> - [Low] The new comment in b53_setup() says the BCM5325 and the BCM5365
+>   cannot turn learning off, but the driver treats only the BCM5325 that…
+
+That comment is gone in v4.
+
+The older problems are in the DSA and bridge core or in other parts of
+the two drivers. They need patches of their own.
+
+Kordian
 
 pw-bot: cr
