@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653326;
-	b=E7F+OEFCEmqX29Aq0b7tJgkEvfaXT1szYSFSnqXmQppQNAPTVVLMSbDvEykUdPYMi4zA
-	 McLgKREc+2UvN8fY8Kop/z2zgqVyQ+B/9i9MmL5pWiTE7c4RY+qpiFQVZmXgJB46Sg23b
-	 G+8a7vNSD9anN6j6HCnEsYAsKzgrDUkotryOEQvxXc0WZzVHUvwGyTR1hP4yhe1LG1v94
-	 GzG55iFNHptcFK01L1D0F6GgWR4wRtAFQ8ODz+UYp2q/d53w0Pdu8gqIFBS5V14D/wc5k
-	 LKz3XWc+2bJR15eeeIO92YH7t72HlWefyn3TxftsXn3W68hpq7xZ015aGU5dNA9VfoA==
+	t=1798653357;
+	b=hFVIZYBDIqx+q4oi8OcdrmTttDQuNCDWGhikAmaxhji3dYh7qedN9nOZzhW+e7Rb97Q5
+	 EJgzpos21e6A2cUL83sTNS8r32ahn3VSu0N4IjXOPzDb3E7Q1rYZrryXJGs4v/2Fb/WxY
+	 7v9fyXyXf3f3CYH9NBPlXhj8vaQSjgRq/YFXX8W55o/KM96zHHq0ZTgQp1YfRiw2AEe3T
+	 ExZBzTBPX2DbE7pmrFLrGf69ZkIzrq+6pyNv2kbMwaOhg0FZrk1DNaSY5Efe88O2Qpn9a
+	 tkbqr3HX1tSfBcvURJ+F2hWFmexamY6HpZwDMVfsluc6rp5L3mGu37Ejttrt9owAmmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653326;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=eVVr8XrTmHvBwpONulnleWlhc/alFLqGgYF+1sOpA71esu3FAX80zPcdriWu/98Gb4g6
-	 IbNYa3OSUrulgXkGNrpKBI42Q6Dub5v6YevYPoEAH4Sgd1aU5Luxle3/p14hkB0Dlgrae
-	 3zaPSKNBb9Bh5ZZdZoVzso3twXpI8RSnYX76qkznZWfsk0GK7dxIQnMwwyRrAYqkSPye7
-	 jTE++kRQ7VGi8qtUpRBui9aNFM6BLTbBpUlmFIm7lUSebXu0hMGpZd9vzNazaBpoJc2Po
-	 5KsfyzLyczi87PIhr2CUrwgasDqqAaC7mFUoA81f92ZwzxYEmbjYo0t9dAh4uet1yUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653357;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Y0z5u/95mKjHhtmBMO7ME4BQMbul98hGW626QSs3mDc=;
+	b=CJyP5SVi6rOOo/EMMmXX8FUZe4rXs1EULGhX4g8s5WsB+0QFXmMr00rqf7Xk7Lj2yFPo
+	 a8IEUqwnO5f2Z6G1h5N5nXwXS7WTVOW1F37ua/OmnzGHHccbX78KrWhUtl7NvF7eSCZT7
+	 cc2W+eh+y6SnRmMuaAK72Fck26t7SpWfnFvktMHwkJjiYgDlN9PSNAHByQn0zpv+T9LZ6
+	 K2XkMMHhKm2Kg7yNny32uRiwxVFeEC6UVxs/PsNJqmTIyXlvsirU9iSUO6J3y/OBVMqbH
+	 89I7hGkSkmwRozayGMR6Ppj4zfoKtEwm/B5NPJ7aHy6X5cGE2eupZNqZGwjCqbAdcBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CO6dppxP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkYc6i6g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DF3606A31F;
-	Wed, 30 Dec 2026 17:55:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3834606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 17:55:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CO6dppxP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6BF1F000C2;
-	Wed, 30 Dec 2026 17:55:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkYc6i6g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2F921F000C2;
+	Wed, 30 Dec 2026 17:55:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798653325;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CO6dppxPouGCZmns7RTUZ/J0V4NXv3gZ0Np+tXnXtCKqQ6+n85b4laqOB46UrAzpI
-	 FpYdfcOfnPQoSbuBdJTE9SFMLmNnc/n70OQ31Eo4mJCfcpwlRVCFehDvX4gGlhuFM9
-	 4lWkvOXLZeXZy0B+bD9M31W7kW/cNkseHpk2vJzcUbNVZ3k1nqtYKbyWxIyBGfrLx4
-	 FMWsR9vbVwa0zZLUeR5ZcW8qDxwZpi7okMCpW9D5+cxF2XFfgIbdxe4uV6otRy5b8D
-	 WrJV65Y9++Uqeowg0zMgpqejHpNPPhLilVnbalTWcVdiZ5hCIm/zSMStPV+VWRh7QY
-	 7ApjokJj5Y4bA==
-From: netdev-bot+sinfo@kernel.org
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: Stefan Schmidt <stefan@datenfreihafen.org>,
- Alexander Aring <alex.aring@gmail.com>,
- Miquel Raynal <miquel.raynal@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Fan Wu <fanwu01@zju.edu.cn>,
- Hui Peng <benquike@gmail.com>, linux-wpan@vger.kernel.org,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: 
- Re: [PATCH] ieee802154: cc2520: disable fifop_irqwork on probe failure
-Date: Wed, 30 Dec 2026 17:55:24 +0000
-Message-ID: <179865332454.3287.16967898681207677773@kernel.org>
-In-Reply-To: <20261230175145.1826928-1-0xbeac@gmail.com>
-References: <20261230175145.1826928-1-0xbeac@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1798653357;
+	bh=Y0z5u/95mKjHhtmBMO7ME4BQMbul98hGW626QSs3mDc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JkYc6i6gf/neUq9u9onaBXjZfuMRHXUc2z8qEhOmTStb6VMUQyjeeUKuZMB2gcy7n
+	 fAW+aLlFE3SIADJ9g8sgQGz3pdpc/Da0CSYzscjFY+SkgXmqF/pWaUGaomhihwOug/
+	 OdmVpVMSolt5FrehxtV6wZUZw1cK+qzA7YLYywYFcU5D5zikdwzBW43d6ADYUD0aUh
+	 TtOrrvww4Jmbyr0XM+Bcf0VeAalFipxNm5g7uoo/QOaErkrcunJR+wDyfCZYaEhQQy
+	 +NP624Qrqtptm4bsYCRL+ylSX9/hux2BecHcy7AwPKzuQtSxhwrgGCEhLMZCuMBZ14
+	 5QExkCH/AFEnw==
+Date: Wed, 30 Dec 2026 09:55:56 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Shahed Shaikh <shshaikh@marvell.com>, Manish Chopra
+ <manishc@marvell.com>, GR-Linux-NIC-Dev@marvell.com, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net v2 0/2] qlcnic: fix RTNL use when IP addresses are
+ restored
+Message-ID: <20261230095556.292218af@kernel.org>
+In-Reply-To: <20261230163542.2951267-1-sashal@kernel.org>
+References: <20261224125259.3896312-1-sashal@kernel.org>
+	<20261230075820.7633ac62@kernel.org>
+	<20261230163542.2951267-1-sashal@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,22 +64,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi!
+On Wed, 30 Dec 2026 11:35:42 -0500 Sasha Levin wrote:
+> On Wed, Dec 30, 2026 at 07:58:20AM -0800, Jakub Kicinski wrote:
+> >I think we should be deleting it instead of fixing?  
+> 
+> Works for me. Only the 82xx slot reset deadlocks, but I can't test the
+> 83xx recovery either, so I'd drop both.
+> 
+> Do you want a patch to mark it BROKEN, or are we just deleting it?
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Delete what deadlocks, I haven't looked closely but if you say 82xx
+recovery deadlocks and nothing else - delete just PCIe error handling
+for 82xx. IOW please put into the prompts that for driver code and
+features which deterministically crash or deadlock - we should delete
+the relevant subset of code instead of trying to fix it, since
+deterministic crash proves it has no active users.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+This is a server NIC and servers never suspend so I was hoping all 
+of suspend / resume could go, but if that doesn't deadlock today
+then whatever, we presumably need to keep patch 2?
