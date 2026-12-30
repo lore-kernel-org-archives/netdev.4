@@ -1,58 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798589752;
-	b=D2GZqbDqKc65jeHtAGstMA7A92KYq1RYoy5ArB8Mee0Lyx6gGAjSLD6P0jRBTId+vvSF
-	 dtBbUhjIYdhtAY1ybbvyfmkgZTPAxeCsfg5u2wFKdn5z8E3WkGvPj7xRCI2h85MTSro9z
-	 tjF8T0xsqaS1jEeR0FqqVQTeyIgje+08mGl1OKxFKnt1Oem5QAwjfimFsQzntBWb5B1qo
-	 il+4/PlGFyZKV8DGvpCn4lx/IcDpEmNxGYm73X517eBzXW63hdGb+XRYZ4Dm1u0ZrVYUz
-	 kBfSdBP0+aHbtyF60PdXIdSU2v/TKaxiEt3IFKbSCGkpTrYyzUMmMBfieGolI0lAWnQ==
+	t=1798589805;
+	b=DJY2XvPpmwr+pm1R73qqlqPZB6JK2ldbat9if92lWe7WpEb61htDTB1AVmay40Ht3WVz
+	 v3CKCxZsrqeeOLczH2AAm1LuK7iA7tIzS/qcUNZMOvYTKDvp7xZOm0UTjYchcerk34+ew
+	 lf8TxPAxAIRgg44OeTz+a1smh3H9YuYcacEprEkf+pUYUCRJtkuoBwBhssAfv/6V1Sy/C
+	 Is5ug9rz+LqPJB8c1qF5sxBMa9eFgx+w+Ate4xTDMmIx8/W+mqb6/dkUF98zMeMh8y/er
+	 /538CzgAGfGbEOcE+azEafQ9+KqRLJ4y6tIstV/ijly6l8pnzT2sA4qmJX6XYF7G6gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798589752;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798589805;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yVQlKfr94ueFqS+0sLeYDrzstqG3bv9vJCDyH8jTUgY=;
-	b=tEBJGXtAlh50gafHJvOoz/Xsz+QR5IED4tMzVvIpy/oXhUSspbH12FR/tximlMIE+1fr
-	 BwvZDb4yYUZGujfNKWQRcRuNueFLOSipiYSoaVucHHyPBBiy8NcSmFX50oPFriv/OWqdE
-	 lB+Bey79LTurU7GaW/XdT7URXyf19XQnWHWsL14kaYt0EzLL9FNy/97Jdt0QUB0jQ+tF9
-	 hY04FeCusK81kpwqpSKtKfcmMXpyKcR8wCSirlqJHRYh8cTsfK6jbp+9A2cLcnHIjvTpC
-	 C2eFb/bqb0/y6hBRa4wysGBWjGzQzGih3cVCGLIAUR6u870b0+DQz7EqGW5KSYjrlOw==
+	bh=CEWamBoYjZ8/FXY4h6mgFj3IBQ26/RGxYQ9Nn1/K3XA=;
+	b=iEuNkrArSA6AqkY1pSNFTcjdSvzCxhFyezNOed+kOYmvcpNbdZp+QqivP2t/O38Mb6CL
+	 eBWQAm8CLcKeOhNkLDVX/LZxStQoNCRpzKgenwSve6s3VgZ+NuImARK8OPyvXu9GC2dpo
+	 f4D2GwYdTpcwJBjsviI1i4CoAbvLnM639a77bH5V4TCGK6Hc4daVx59egf5y8oEEYstV1
+	 rKNwiGEpJTJ/JdtbBU/6c4SJdwU++L2k2j/iaMUglTvCKd80vmeStxF1NrGJOWCWHCFNe
+	 tJp9fMUcXJcGI6lXEgbdgUNk9jdAywkSkhOHEEne2LFRn+4pd7yDhvqfHMj1dYAmPCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGKAaUSA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SOQaTgJk;
+	arc=none smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8FD606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0AEB606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0AEB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGKAaUSA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65EF31F000D9;
-	Wed, 30 Dec 2026 00:15:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798589751;
-	bh=yVQlKfr94ueFqS+0sLeYDrzstqG3bv9vJCDyH8jTUgY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VGKAaUSAYNPA7hHOXBe0Sm2gwSj8SAeQQ3KaaIAgdKrZgett/Ee9Exj38n1rwCNSP
-	 tVmuseMOqIky+dZQtYd8CoupeRPk1Wl1Ej57bakkJHnqvrx8CVVIkHrf+EndfZC7m2
-	 wCdCE92dGE2ZT+HdE5StXht04UmuQ6cf80J+2fzpG3e9P5OrI47shrAJzZdudAT18t
-	 2xj6OxSP6YSdT/ZZH7iRysFH0xCZd1J6DFm9s+tb2AHLRXw8hexYxSG5Oh86xtbQZH
-	 TctvUHb1eSV4VGoUrcEC+lnbOroU9KkuHFaEywqYdBDjO/UKihD061sDWdX3ooG1TS
-	 ejgR8dRWTg+5g==
-Date: Tue, 29 Dec 2026 16:15:50 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Beyonme Devnak <devnakx@gmail.com>
-Cc: Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>, Jamal Hadi
- Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org, cake@lists.bufferbloat.net
-Subject: Re: [PATCH net v2] net/sched: sch_cake: ensure cobalt waits a full
- interval before first drop
-Message-ID: <20261229161550.22730252@kernel.org>
-In-Reply-To: <20261220153535.1192-1-devnakx@gmail.com>
-References: <20261220153535.1192-1-devnakx@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SOQaTgJk
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f1c79c8644so4106107e0c.1
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 16:16:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798589804; x=1799194604; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CEWamBoYjZ8/FXY4h6mgFj3IBQ26/RGxYQ9Nn1/K3XA=;
+        b=SOQaTgJkqFlxUkL01vzmFXLb6fJe1ba6C2N4wkIhqlqZGMtZvMWQn2IvBQBAFyUj+6
+         KgmK03y8gPNfYtZYZzDb43TiBDLnrTrAwQSS9pboHXtdcKhsK0Gocve+VlnEq0aaaSfK
+         yDBskSbarPvKQouPwiEpOHU04s+iUDHkZPfdexsRRvJoEQet1NYLMMzB9zuTcdjYk9ZN
+         0foFZb8JsBmgWuNy9ccXblsIjqLzYWj39A1LXwmJOlG7uJNRDqZZHp0TC/VMhWgqSu1d
+         4iQd8U2kh69yTiF3kVGJ3WzFmrMXaVfowcO2CiJMgzSzEfkIWdCvadm/0eKUHQ/x90eK
+         QLqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798589804; x=1799194604;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CEWamBoYjZ8/FXY4h6mgFj3IBQ26/RGxYQ9Nn1/K3XA=;
+        b=vLj/t50eGLrH4bgI2U2t+NhxIMJqaH1QVJcg8Ij3x7caYhZ/LG4GU0scgfJZ7M9EVr
+         4DxXIptItB3y585Ei6HQqBl/cMWM8nHtx51CI9ystjj88l6hzzwY9JCaCDU6/8SCpZtt
+         ljT02RcyMQnOOfcdCtSGzvKMIAbKprrAiewA1kHGsz1YQmVw+2qrpJEBceO5QMpAC27w
+         DiZdXJYZdVOaRccsV8Vxu23G57xFQa4XMi/Z4YqXWQTdqD3wFgh69xI1s6GVX2NKFVGw
+         o5ymPJEH8j+kvsIIGO5LrSoy7UM6v0aGBps4C/aizh8rypSM5soma2Bkb60k1BFkg6YQ
+         /Mzw==
+X-Gm-Message-State: AB4q+uE7jmIlxcDHpBGU7xqzaP1emJ2jd+1SWSQsjX88D4sWrWD9i2MI
+	QOcSeyMp5QIhBR27+s7A1zjyY3HUCB1o8vuP795rtlNdHZHHE/em9h4sgOovjC0F
+X-Gm-Gg: AZFdTZdyyZThooBJ7J+lJRIcuj9GGfJfdnOfzul+DOC+YcbVljQL5KonN8ZwbFy0SXn
+	nejeqmgjHYHRQP+DKcyLOUvEfz6AoYu//AmAX5d9fKG4OK/xiX7oR+yFHMifscNOCsdcRYDd4XT
+	0PAeWHWBOHWg7DmX6RTI3AbhaN/k1qdq6dM9wTEEnmj5qM67BwX6h/om8XxWlCwFCCAP35NQnbW
+	YgT0vRAWC9G/JqiBwYR5QR47iuXOiEzqmM929TXyuygoiKn7ay9xYx8r7heo/rSTJ07q7KlgJ6+
+	fIDWOAz3rVhFbogjpSqwS3IGTs2vGCRTYkAuYsH3P1h6TpGm1WRq6Tx6WDIv0uzlMm4oidk6O6f
+	F3n20SmKPHWwtWNRWLu5oNAOaXuwG9YHELwZQ4EfyLYR1+J8Y2++bamBl3jqWxsKtjWqo91JIF+
+	LPEtFGQ7B5Gln8/u1u8RWwzJsDtlsq06RzUCc/08EI+xeWXA8KephVwHbXssH8QfJaouF16dJ8v
+	dxOZ80V4PAOwhcNtnGe5RA/2Z37mrnE9ipsMTKPzNc5n+Jgd8zDGseNWqvVqdac+DeVMGb3m4tg
+	iPPEopKWV4gBydTDCVqEbr/Wr6qbtsl7RUNsThcOL2PehSqOq6Q+3vW3Z63rjnM+ECgPhUmMJBS
+	R9dmJRQ2Lh6LKtmqsGGUSLONjSDyDrF98yWdLSKgukxH/H5bwPa5D59T/d+hAwYlZhYyFNy9N5S
+	Kor9QZEc+9eibcCw==
+X-Received: by 2002:a05:6122:3d47:b0:5f0:5036:2fe3 with SMTP id 71dfb90a1353d-5f1f4b072d8mr8218233e0c.1.1798589803704;
+        Tue, 29 Dec 2026 16:16:43 -0800 (PST)
+Received: from instance-20261215-222200.us-east1-c.c.amd-fftz-genesis.internal (106.30.196.104.bc.googleusercontent.com. [104.196.30.106])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d903b927sm9096584e0c.11.2026.12.29.16.16.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 16:16:43 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] net: dpaa2-switch: fix error-path port cleanup and NAPI deletion in dpaa2_switch_probe()
+Date: Wed, 30 Dec 2026 00:16:31 +0000
+Message-ID: <20261230001631.25616-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261219225729.31587-1-davemadmaxxx@gmail.com>
+References: <20261219225729.31587-1-davemadmaxxx@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,54 +97,15 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sun, 20 Dec 2026 23:35:35 +0800 Beyonme Devnak wrote:
-> Fresh or idle CAKE flow buckets can trigger a premature drop or ECN mark
-> on the second over-target packet without waiting for p->interval, due to
-> two issues in COBALT:
+Hi Jakub,
 
-Looks like this is not ultra urgent and Toke may be distracted
-with holidays (or is it work that distracts us from holidays..)
+Thanks for checking. I see this was already fixed in commit
+0822d2fe3826 ("dpaa2-switch: fix port cleanup on probe errors"). My
+local tree was outdated when I generated the patch.
 
-Please repost after ~Jan 11th or after you see Toke active on
-the lists again?
+Please drop this patch, no v2 needed.
 
-> 1. cobalt_vars_init() clears struct cobalt_vars with memset(), leaving
->    vars->rec_inv_sqrt set to 0 instead of inv_sqrt_cache[0] (~0U). As
->    noted in the comment above cobalt_should_drop(), entries 0 and 1 of
->    inv_sqrt_cache[] are ~0U (~1.0 in Q0.32 fixed-point) so the first
->    over-target packet schedules vars->drop_next at now + p->interval.
->    With vars->rec_inv_sqrt == 0 on a fresh bucket, cobalt_control()
->    computes now + 0 = now instead.
-> 
-> 2. In cobalt_should_drop(), schedule is computed from the previous
->    vars->drop_next before the over_target && !vars->dropping branch
->    updates vars->drop_next, and is not recomputed afterwards. If the
->    bucket is fresh (drop_next == 0) or has been idle longer than
->    p->interval (drop_next in the past) when an over-target packet
->    arrives, schedule remains > 0 while count becomes 1 and reason stays
->    QDISC_DROP_UNSPEC, so the activity timeout tail overwrites the newly
->    scheduled vars->drop_next back to now.
-> 
-> In both cases, on the very next over-target packet, count is 1 and
-> now >= vars->drop_next, causing an immediate drop or CE mark instead of
-> waiting a full p->interval.
-> 
-> This was hit in a home OpenWrt router setup (Linux 6.12.122 x86_64,
-> 2.5 Gbps LAN to 65 Mbit non-ECN CAKE on PPPoE WAN, ~166 ms RTT remote
-> host), reproduced with simultaneous LAN/WAN packet captures (packet
-
-Since you have to repost - I assume you mean "reproduced [on net/main]"
-let's add the implicit part to the commit message if thats correct?
-We get a lot of OpenWRT patches that never gotten tested on net/main :(
-
-> dropped 0.18 ms after sojourn first crossed the 5 ms target, cutting
-> single-stream CUBIC to ~8.4-9.6 Mbps), and traced in sch_cake.c with
-> AI-assisted code inspection. Rebuilding sch_cake.ko with the rec_inv_sqrt
-> fix eliminated the first-second premature drop and raised 15s single-stream
-> CUBIC upload from 8.39 to 38.2 Mbps (Linux 6.6 client) and 9.58 to
-> 36.4 Mbps (Windows 11 client) at the default rtt 100ms.
--- 
-pw-bot: defer
+Best regards,
+David
