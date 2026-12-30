@@ -1,62 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618657;
-	b=t2vmIbQMV1qNUCcDgmEiPrYqO5PhA10WZ9YOpGrfNUl/Q5lLB2HH3wqsgpSn2ZFnTK8X
-	 NNBEeOb/9pOnlvAElGlWojvnU6Iq5muNNzMJz5hXnkiKnziXFWLW92cUgJF70rMnKhvDs
-	 P0KAjbEAxeRpdkdEBB4NGYNWRly5soxqvq/cvFXJ9jNPeqV1PlQ+rqb4YTqSAH58iVA/D
-	 v7NsV7uL+KM+DOsXIlc6u2FxupKTBqOEUr+24IfBz9sbnZEX8wnN5l3ExDYdeyat5kuce
-	 L+R/CE9ynQOCSRJlaz/JNBa9cAfspPmJk/DJH2FjZnx38y72nnd9yMyVE8Ya4kmWjoA==
+	t=1798618833;
+	b=WSYJr8AhSCnYtZkpIVBRTZEw2QYkePy7MzB/xMTtj/tOxoGN6b4RsiwP4e7pKeE40oil
+	 AxDeyl4PqyBe9EU3yZHUgeew/jAXeGapW/nSYtNVDEtVsXZN7wosbeeoUotI1kkXsDX10
+	 qHwDGbfv+izIZjlnKYOiFjrMmd9/Coykgz63jUVqOAmWwktCPoS/uXybppGg1BIbko1Nc
+	 atPm+3ast3L8E2qXI9mdwsTINBuVjSSP6UAxzKqDTNmdHIhO++E1TpnJ0Vfvjc240lr4D
+	 67D9jFupPno0koUZTKhlIl4YN/otmzw4K6vZZQ8IxIXqPdTcd+1dR5QeTMz9i5d/mNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618657;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=AtQNxg7eBkx4JWWgN07Y0/JOM/krZqBylONhC8NEHYo=;
-	b=gnyHlgG3dX94v30iUIbYAybvFempUjkDDPMkKQvswaupIbSgwyw2Uaif9nkh30NflFnN
-	 VtVlQnlxSvvsUBnrmkk9Gp0AEwk9HOVE+GmhHtpXxCmKZo+p78aCzl/28PzN3P7hOOSiw
-	 aKMmVS6IBXGnZgQ0n32TknEoKB4hjbRYidTCifPKDZZ0I10YNwr2z5h14S3G0tx+yeNOm
-	 EKjc1GXFW2pbd/jBZB67F+kLg+XICwrEO/rvtxbQKHDolhxGVAhz+kQLIYAY7ohrCBk59
-	 7hAWtP9+bQWrDPEnbXa7mZbcEfy+BxWrL4u/Wnzhy/jdCnpYdobQ9bMRtfkSgu1I5Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kLL+0zFOwfVxQXuzRWHQzZESXv3VEhPBzPz7H2EQqxM=;
+	b=WMxqWerTtuhVJj/xYTK7u12mCYvk5PQjSIcEZLE1W7GB/ydAlCIH53o4bNbzPgW/VOkJ
+	 a8A5ImdgR8q8F1Dy3xaHzUP+4q1DDOLwC5EaCoGNusO98DRawaQv7yc2OsRdvnlCuVU7h
+	 Yu+A3fwwUXouXQhvQuBUapAM68XkAG8lNYpSrlsISY3Aud5gXIp6Jy4+i3842ELk03wIR
+	 vOGDr6yJ2i/PsACEiNrf+fMcUfdMSY//tmlNAKNj/OFFaNMxZi+muYJt4/UKyd5pPEb5u
+	 HRXVTtRj35LkzEadj+po5ZKgY82/ItRGjBSQrKZ5NcclRcCRzK+iXBmoNsMGOmz+y0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jmjMKKul;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B57BA606A31F;
-	Wed, 30 Dec 2026 08:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B57BA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxRPkSWY;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E058606A335
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E058606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jmjMKKul
-Received: from CPC-chunc-XHYUH.localdomain (unknown [52.163.71.154])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 7C75D20B7167;
-	Wed, 30 Dec 2026 00:17:27 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7C75D20B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798618651;
-	bh=AtQNxg7eBkx4JWWgN07Y0/JOM/krZqBylONhC8NEHYo=;
-	h=From:To:Cc:Subject:Date:From;
-	b=jmjMKKullhJ1ZbGiQZX4j8jgPII6BUEVcGByjGdNSw6npMqD7t1qz9XthRetAAGr2
-	 TOHL++WfgSd9NYPBiy8eBvS5s7KmbI12Ozedv51bkfHROsF6NzHp3vS6g+K4n/8v3r
-	 Z/onzL6vfOxaNI0HL4q7kdtfVT7Vuo+KrVwvcz9Y=
-From: Jimmy Chen <chunchichen@linux.microsoft.com>
-To: davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org
-Cc: jhs@mojatatu.com,
-	jiri@resnulli.us,
-	horms@kernel.org,
-	willemb@google.com,
-	bigeasy@linutronix.de,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net: sched: fix lost TX wakeup race for locked qdiscs
-Date: Wed, 30 Dec 2026 16:17:28 +0800
-Message-Id: <20261230081728.2667235-1-chunchichen@linux.microsoft.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxRPkSWY
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b9b6a8629eso1057067a91.2
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:20:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798618832; x=1799223632; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kLL+0zFOwfVxQXuzRWHQzZESXv3VEhPBzPz7H2EQqxM=;
+        b=jxRPkSWYrug1iDAvhuQ3c+mKaqU9VQtQp9mOuXRb2wapaayiihRcaoZ+LFI3bxpHb/
+         6rnkpAcQhchE2O+Y8p+OVyRBO+gXqu3j+wehoogqZzrTfjsxKngkjM2Sn9g8evhT/lMh
+         xkTcbXNO/fs6eyK0PM/ZXJZNFPpCoYqPEpx4DZH3BwU5zVFa5+mMI7tALbWxZSUpqCxL
+         5fKLNT/HTZu2/j+c5Vv3BUZs+UGhZ248I7Fc7b6rH+WreONHeGwOhKzQKzMXqOup2O0t
+         Gw6itMINkgsCr5y9SyGSugS8vU8yh6L0MrgUW5LgT+x9ak9vPJQNxjwW1AEp8XF6UDW9
+         y5tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798618832; x=1799223632;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kLL+0zFOwfVxQXuzRWHQzZESXv3VEhPBzPz7H2EQqxM=;
+        b=vaUQTgmvE/tG9XqkLgBOHIqbmo0c+5sLOGCAjjlfL0jl7tZLDHrv2lQvVLfju7Ap/6
+         wx2Bh7gfY0JXBSrJZnDQECC1+0/vdrhGjF+/y0B39omq3vfncNRByqQXM05j1wvlUCBa
+         9F2Ge+RzNRPsT3DnjLVLoX9v99rKHOoeYC/8ukT75dFUSgLKvTYeBYlGvw0GgY0f3Lhy
+         TKwltfjJE2dnrqQSg0MW73U+8T8b4Wvf7cW30E+f0pFWWL2b1UkAYnGfoFDtyns4Ex5R
+         geBoJUTscARke2prt36YEx9N6sB85r8mZXTx0A7a1Q4lJcHMXRojbyU3D/MTdB7NVF7u
+         JiGg==
+X-Forwarded-Encrypted: i=1; AL+hErFdr7T/Xag5Hgve9O1C5GAkc6m+kD5QOv82onV6t/zXTUdSTHx7uY1laVL7S+kTCdyhbszcAQw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFby/ApF01Ko0XFQDNOutuuUcVxtD7VxLe0gepBbCGxK6wQE5h7
+	6Vm5+oHVVwJB4RCduhreYCJHvqCQsY/zi7Aw4eWdS/+k5Fi47uEjCtVC
+X-Gm-Gg: AZFdTZd+eWqqTZJ9slQL1hNdCw6kS3vOJDdqHybzA7pSK3+V+qpmovwB7njkRQSX0q4
+	euFdvGs1O8AS1Vcd2lQ57eQ9qg306rHTQf9TYtEmkkcR4iW1D5mZJ+vGKfguqXtIVKtQ4qv+aS9
+	xu0xVVQRQl70vGFNtwpQPAZzQXGA57T1e1bZ9VrGhAdOVUKtWqbzCJNJTfvl7md8xTbltHRjT/f
+	p7TPGkSnWkLFA6cORnOE8H1uEChDgy9sutfjOzoeRvc/261BF7tUhVqulEoJerfiX4wXt2h80lD
+	v+ohGcqJlfQPvXm9RyKwtgM0ZaBiccdGonvD+wBBM5N+Sz44D3ouqTboPZP/wEZQdQwaD1lBY45
+	HODy0j1PfxKQsFESkHP3TqC2n0UwdBoCfvmsKjtf/Dr3OmTumasfT6frDxqS7GDNQBv/x/jqL3f
+	OzYn5n6m8CuwudCsJhLZRM7SCSrF4lnmaEye8lcFMLNdeYl8j/F2VN3sIc5/iBt0aQov/YaBxh6
+	nEbVC6QNzIlFgXUA0oL3WIWUUOFf4NNNIAsL2HbDc0LTNtiatd0Zv+g9CtA+WYZ402NSNM+HGAP
+	ZKS3242uPt/L/0hkXBjGpMIemlny4jUx/WefX3S2VGs8ToRA/e/c5y4CKswX1Q==
+X-Received: by 2002:a17:90b:1b0e:b0:3bb:c9da:5225 with SMTP id 98e67ed59e1d1-3bbc9da546cmr33244933a91.5.1798618832239;
+        Wed, 30 Dec 2026 00:20:32 -0800 (PST)
+Received: from gmail.com ([36.112.189.216])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm14948904a91.12.2026.12.30.00.20.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 00:20:31 -0800 (PST)
+From: Ziyu Zhang <ziyuzhang201@gmail.com>
+To: Potnuri Bharat Teja <bharat@chelsio.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Divy Le Ray <divy@chelsio.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	baijiaju1990@gmail.com,
+	Ziyu Zhang <ziyuzhang201@gmail.com>
+Subject: [PATCH net] cxgb3: Avoid RTNL deadlock in cxgb_down()
+Date: Wed, 30 Dec 2026 16:19:47 +0800
+Message-Id: <20261230081947.83439-1-ziyuzhang201@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,93 +102,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-net_tx_action() clears __QDISC_STATE_SCHED with clear_bit() and then
-runs the qdisc. For a locked qdisc, the dequeue path then checks
-whether the TX queue is stopped. clear_bit() does not imply a memory
-barrier, so that later load of the queue state can be satisfied
-before the SCHED clear becomes visible to other CPUs.
+cxgb_close() holds rtnl_lock() and calls cxgb_down(adapter, 0), which
+invokes flush_workqueue(cxgb3_wq) to wait for ext_intr_handler_task.
+However, fatal_error_handler_task runs on the same global single-thread
+workqueue cxgb3_wq and acquires rtnl_lock() in fatal_error_task(). If a
+fatal error is queued on cxgb3_wq while cxgb_close() holds rtnl_lock(),
+both deadlock:
 
-netif_tx_wake_queue() is the mirror image: it clears
-__QUEUE_STATE_DRV_XOFF and then calls __netif_schedule(), which tests
-SCHED with test_and_set_bit(). Both of those are fully ordered.
+  cxgb_close()                       fatal_error_task() [on cxgb3_wq]
+  ------------                       --------------------------------
+  [holds rtnl_lock]
+  cxgb_down(adapter, 0)
+    flush_workqueue(cxgb3_wq)        rtnl_lock() <-- blocks
 
-With only one side ordered, the following store-buffering outcome is
-allowed:
+Because t3_intr_disable() and free_irq_resources() have already stopped
+new interrupts before this point, replace flush_workqueue(cxgb3_wq) in
+cxgb_down() with cancel_work_sync() on ext_intr_handler_task and the
+doorbell tasks (db_full_task, db_empty_task, db_drop_task), none of
+which acquire rtnl_lock().
 
-  CPU0 (net_tx_action)              CPU1 (TX completion)
-  clear_bit(SCHED)                  test_and_clear_bit(DRV_XOFF) == 1
-  qdisc_run()                       __netif_schedule()
-    queue stopped (DRV_XOFF == 1)     test_and_set_bit(SCHED) == 1
-    -> nothing dequeued               -> no reschedule
+To ensure fatal_error_handler_task cannot outlive the adapter during
+PCI removal, cancel it synchronously in remove_one() after
+unregister_netdev() drops rtnl_lock() and before freeing SGE resources
+and the adapter. The remaining cxgb3_wq items are already cancelled
+individually (qresume_task in t3_sge_stop() and adap_check_task in
+__cxgb_close()).
 
-Each CPU sees the other's old value. SCHED and DRV_XOFF both end up
-clear with a packet still queued, and nothing runs the qdisc until
-the next enqueue. On a low-rate request/response link this is a stall
-until the upper layer times out.
-
-Before commit 97604c65bcda ("net: sched: remove one pair of atomic
-operations"), qdisc_run_begin() used test_and_set_bit() on q->state
-for locked qdiscs, which supplied the needed full barrier after the
-SCHED clear. The running flag is now a plain store.
-
-Every dequeue path that finds the queue stopped calls
-qdisc_maybe_clear_missed(), which already has a full barrier followed by
-a re-check of the queue state. (sch_direct_xmit() requeues and
-reschedules, so the next run takes the same path.) That re-check only
-helps lockless qdiscs today, because it sets __QDISC_STATE_MISSED, which
-locked qdiscs do not use. For a locked qdisc that sees the queue woken
-on the re-check, call __netif_schedule() instead. This pays for the
-barrier only after the queue was seen stopped, rather than on every
-net_tx_action() run.
-
-This was found on an ARM64 SoC running MCTP over I3C with fq_codel,
-as rare ~5 s stalls.
-
-Fixes: 97604c65bcda ("net: sched: remove one pair of atomic operations")
-Cc: stable@vger.kernel.org
-Suggested-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Jimmy Chen <chunchichen@linux.microsoft.com>
+Fixes: 20d3fc11505a ("cxgb3: reset the adapter on fatal error")
+Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
 ---
-v2:
-  - Rework per Jakub's suggestion: instead of a barrier in
-    net_tx_action(), reschedule locked qdiscs from
-    qdisc_maybe_clear_missed() once the queue is seen woken.
-  - Tested on arm64 with an MCTP-over-I3C stress test: 0 stalls in
-    1405 runs (3 stalls in 1098 runs without the fix).
-v1: https://lore.kernel.org/all/20261218060752.360161-1-chunchichen@linux.microsoft.com/
+ drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
- net/sched/sch_generic.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
-index b9442dff0185..9d09b505b824 100644
---- a/net/sched/sch_generic.c
-+++ b/net/sched/sch_generic.c
-@@ -76,11 +76,20 @@ static void qdisc_maybe_clear_missed(struct Qdisc *q,
- 	 * make sure STATE_MISSED is set if the STATE_MISSED
- 	 * set by netif_tx_wake_queue()'s rescheduling of
- 	 * net_tx_action() is cleared by the above clear_bit().
-+	 *
-+	 * A locked qdisc does not use STATE_MISSED. If the queue was
-+	 * woken after it was seen stopped, netif_tx_wake_queue() may
-+	 * have found __QDISC_STATE_SCHED still set and skipped the
-+	 * reschedule, so reschedule here instead. The barrier above
-+	 * also orders net_tx_action()'s clear of STATE_SCHED before
-+	 * this check.
- 	 */
--	if (!netif_xmit_frozen_or_stopped(txq))
-+	if (netif_xmit_frozen_or_stopped(txq))
-+		set_bit(__QDISC_STATE_DRAINING, &q->state);
-+	else if (q->flags & TCQ_F_NOLOCK)
- 		set_bit(__QDISC_STATE_MISSED, &q->state);
- 	else
--		set_bit(__QDISC_STATE_DRAINING, &q->state);
-+		__netif_schedule(q);
+diff --git a/drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c b/drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c
+index 3bee82bc0680..e6774b6eb5ed 100644
+--- a/drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c
++++ b/drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c
+@@ -1328,8 +1328,12 @@ static void cxgb_down(struct adapter *adapter, int on_wq)
+ 	free_irq_resources(adapter);
+ 	quiesce_rx(adapter);
+ 	t3_sge_stop(adapter);
+-	if (!on_wq)
+-		flush_workqueue(cxgb3_wq);/* wait for external IRQ handler */
++	if (!on_wq) {
++		cancel_work_sync(&adapter->ext_intr_handler_task);
++		cancel_work_sync(&adapter->db_full_task);
++		cancel_work_sync(&adapter->db_empty_task);
++		cancel_work_sync(&adapter->db_drop_task);
++	}
  }
  
- /* Main transmission queue. */
+ static void schedule_chk_task(struct adapter *adap)
+@@ -3425,6 +3429,7 @@ static void remove_one(struct pci_dev *pdev)
+ 		    if (test_bit(i, &adapter->registered_device_map))
+ 			unregister_netdev(adapter->port[i]);
+ 
++		cancel_work_sync(&adapter->fatal_error_handler_task);
+ 		t3_stop_sge_timers(adapter);
+ 		t3_free_sge_resources(adapter);
+ 		cxgb_disable_msi(adapter);
 -- 
 2.34.1
 
