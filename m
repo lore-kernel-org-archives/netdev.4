@@ -1,96 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798667944;
-	b=A+bVHcpWC7rCn/Rcm78wblt3u451iMONM5MrBqkt0M2Cz6CnCUZ5HjqP16lqFzU1JH7I
-	 OanTqj3G31w7HxCKhyo5xuZm6+i0Fmlx4gzcQKBrI8tZH0Xy0yDkgIC/U3o2UMYFI95V3
-	 lmkAOMXDIqRBaVODgzOg337ndHpb+Cm0H4/vsvcy/yMW2mGdUZWn0ezQcXvvvsQ2b/7r8
-	 3yd3JN7vEOvdbmGKtoURG+i3QJ5Oh8HZ9fRaD8DCifV3muGHlWS5DMjNVhq+fYRNS3TRX
-	 8m2UvMxfxhbHu2QvV5VePsVPC0Odf/aq6MAeILPiXOlcqPHvs+eOm7PksAJGCxvjXdA==
+	t=1798668759;
+	b=QZbyh7zWwtVbH87Pwx+JlOXJHSkGiFBLr/lQptB46qPhWX3m4+mkvL9/oTk5pNPymlme
+	 wDzjDxF/SfIp3MhqFCr3hsCVgM+e+u1cUdUzgMJY327j8qT2NW+AWugxlCTgsPOmqF8OX
+	 mGTZ98oGt0iW9F6SBkhJPqqJt/x2LsV3MukPBjQaCvmNix8fJoRHNsTcP5ED2BHbNtZNA
+	 0YxEZwxO3AoVCD0+tfYW2H2FY5+tQSjGFVlxcFUTUuNcLJ6tq4tV4yNB7J+pfgUOsKl/S
+	 auWG8ekJ4uQTTsDiMD1hFD4qVvuELJ7B878EZTU8D3fKffeiYpwkvSV61tnLFjzufHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798667944;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=KPgvuY4O2I/YFuS1yn4GtAM3WUO9DSOlpa4YCbc+KNI=;
-	b=28bNWjSEGA/KUNvLbqVXxzL6NVf5Ro32vwfXcTGLccBAFDGVgfmnuA+musQdCF6p34uQ
-	 rsyXxDdQGW8jT5by0nq1IU8baPRFqh8gKNkL0MUqe4/ZM/Do6Ox7pVOYBev7DRZEyQBuZ
-	 bWLVtAN3nD8PI/4kx9F1hjY1Edh78/IzPS6gMx3Rk993IG288MCjDTHzWD68FXHjVoJGk
-	 PNyHOcZWsoruVBxauBSLAtIrpXQTsK8CSqfTma9z3FGX5aDKLcNlE2l12M0U9SYymYBXX
-	 ZS8qbgA/W/z/XkhjlL6kpU4pABXV2kgbW+ojZQG8dvQVwIve2grYuAijg/U9EUwxA8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668759;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=hjtSqjUvxhnJNmbRIIcXhQH8pmcBrjk7Bqv35XTaMpg=;
+	b=CGHUmtFDCZFw7Y3ayERXInsn4AX73JTUgxEhK2dyz8R7u/GWn30OQHzlRnWEw9vvRknH
+	 vIMoBFR/+FRs2qYMXWUGrDpsBVn2RgDPUm2tI7StdrRmnsQDFff1ldoQzCKuJYFlK//zM
+	 R21PHjwTPggS/fqU8d2rKu/ZmN7GkzlwwyG8vy6A9tyfL80Vq4lIKKjym7Bvj0ofBNFoL
+	 aO/ievsVyBdFYmw0Izn6Qe5SpxJjczRzotcfVQgphVLqlBEJxrox5N95BEXScXfoD5IIw
+	 HB2sXNM1aaaHBGB/wP9Oy1H8TN+grDVRiza+6BLnGy+A4R2ECeDN5uvLe0e1ltRZZiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqjpFyzg;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QX//aB17";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30189606A683
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 21:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30189606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 817B5606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 22:12:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqjpFyzg
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-9266a65edb5so48749946d6.2
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:59:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798667943; x=1799272743; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KPgvuY4O2I/YFuS1yn4GtAM3WUO9DSOlpa4YCbc+KNI=;
-        b=AqjpFyzg2I9tQw+rj7VehBO2vei75EFA2mu1Yztqqm0eGtzpZXJVyqpdObT1B94N8X
-         2JTy2qyknAyEYBXhBJno4NOYLEAXMQ2q+hTPdAqOBSIu0gM5augZOHlnN+42+/k1LPDd
-         p4gpHIHStC3Czt33QoGTOiffN4+mKHZjxEUWrHl5gvUY6u++6C25BDkkYtF9Ba9d2AdQ
-         oBSYf0bRgeH/pVE9uvBp1PXCUT6jgdKNtuLxnI4f+UzXPhkQ8zo3yhUXLHuucaRAXPMc
-         0cIPLWncQ4tZenDk2vlmOQ4vQsC9Lnw8nybsdc7jDWhJW7g4rU/XfKoNi/kjs4RuxpLi
-         NqYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798667943; x=1799272743;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KPgvuY4O2I/YFuS1yn4GtAM3WUO9DSOlpa4YCbc+KNI=;
-        b=qBOsgh8SojUhcy9Lq3SyfR8guhzwiFkq5tpvQLNz2iWzR6H27xSp+Pm1tSAUdODVvR
-         wB1Emb484MWuvxSppz+C+8vQkl/IUb8NstMYbhqgg8YotI9lG9lfw1UKK/8SsWAC/dJZ
-         AlsYjMAH19NiuzJsflAfS4BMYoO3un62O93Tp8d4CRT50qXKnMuKIqa+W0HHngtM9Sld
-         SSSHGRCDPPKR+lNLB0uxzxusrVIHg0iJG8oSt7fIgOBiZfkt4YoRmAwxRJzmGTnf5teC
-         +R1tdibx19lUaImofT7K7yIEw0yNJ8yNKKYPbAkJl6QKkFQDq19hVK+uEWoamXjX9B4t
-         /hfA==
-X-Gm-Message-State: AB4q+uEZL7k5t6+T3Z4a5GlnvyxwCfnCIJ6E8F9CsPWoUTOkoT1qnU6D
-	YSVy/lQ/gZ9TVez0jVzRwCkY487nZZSAFCJ6wRWHwPsnabBSzg81Fb7o1A5u
-X-Gm-Gg: AZFdTZfQS4D8f3INTzB6oNUTvcgBDNNepQAdiK4qz59OJRmJTSEZEd/Fayqx4dOr+9p
-	d0lQTyWdEyrJ3R1XIBAZ0bpwuTO6spudieLizUQaOaNyktYzxixftQJikuCoCoIMkbqc1ZKoVVk
-	atjPu/x6XxZ7Hp61c+fOtN8QQw86QMB13vNCCwCEcyam/7n5MYUn6z8/H5IQ6mrPJ4ex/Am1EC0
-	6k4IIhXfDNnAMQHup42jKboA44nNzHD8V2KisYJg3fs1krcplWCrkWxiWpDul1yMFhpQQn1tTvA
-	ruWpaA1Bxd4SETHPpKIo1qfioP6JphZ8M5kyOd4zXhDtqJgU8/AYUZyPx7VOpArdvs4lE91RxJO
-	yBCh2wKMKgidM/BKFEdw3OYYv1gEb9zs3vkkdHdBtbPVEIjgtTpd1tvmMUN9CYwqH7bKPgs7iF4
-	liNA87NPhRpRkLjsyODCFHuswe4AJPPWGs/WyXJqOIVrXkcbCjgclhSBLw0d4TnwGEOnbh78dM0
-	b9QCnP4WhWS51RPGLdO3J2b+lRdUfq4SjzFFY2MAF5ZNaYsSqoCfRgFvqfopoWxLeilUBghn1jT
-	RwXTlOCZ6uzz2xMFVYPez+mM6mPhTH5YpxXpIuEl0RushfoVuH83lMpv6BwNFCfjf2aA4bhZbwN
-	Zl7L8h4FORL5DvPDhwhKPDRPNj5hUozmhIq+lyBqdUuhlaSw3JIhruKkQB4iVKO8KC6mdra3ka8
-	/k/VpX+7U7ED4=
-X-Received: by 2002:a05:6214:4599:b0:924:8922:77a5 with SMTP id 6a1803df08f44-9249fcfdcc7mr437417726d6.22.1798667942992;
-        Wed, 30 Dec 2026 13:59:02 -0800 (PST)
-Received: from localhost.localdomain ([104.39.216.13])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9265863599fsm177914486d6.38.2026.12.30.13.59.02
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 13:59:02 -0800 (PST)
-From: Myeonghun Pak <mhun512@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Myeonghun Pak <mhun512@gmail.com>
-Subject: [PATCH net] net/packet: order fanout num_members accesses against array updates
-Date: Wed, 30 Dec 2026 16:58:54 -0500
-Message-ID: <20261230215854.80288-1-mhun512@gmail.com>
-X-Mailer: git-send-email 2.47.1
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QX//aB17
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5580D1F000DC;
+	Wed, 30 Dec 2026 22:12:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798668759;
+	bh=hjtSqjUvxhnJNmbRIIcXhQH8pmcBrjk7Bqv35XTaMpg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QX//aB17Z6rkIIdiVoXgOQqeIoBSoVSFpPkGcbGK0kT/2K8ybzA26+Sv8Olf7y4Wm
+	 MnztmvVKqxDaFpoR0R6UXvq9mod2H17BLSlmcI4diohFlltWtnSpBzK7biUyARHsBh
+	 0VHZXkupPi1CIds5LJpGXPMKxLOHXSCSiEwWZOpcRBrO8Vq70hCTteJatQfCcjE8JY
+	 X7Z7FqGEiMVdmtSmixo5BOMOYA0k+0u26Elxy8kLFnGn7WB+PiX/18iQzp6d/0Xqjd
+	 7A2NE1isVCkyEOG7WG72Nfh/MAz0Obo38UXUdbNeArRv11qoemlXlxLtnqA79ALR+G
+	 suoqo9PxCqVig==
+Subject: Re: [PATCH net] net/sched: sfq: serialize the reset with the timer
+From: netdev-bot+sashiko@kernel.org
+To: omermetekaya0@gmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, victor@mojatatu.com, toke@redhat.com,
+ netdev@vger.kernel.org
+Date: Wed, 30 Dec 2026 22:12:37 +0000
+Message-ID: <179866875782.2435140.1107751376816800529@kernel.org>
+In-Reply-To: <20261228191049.371949-1-omermetekaya0@gmail.com>
+References: <20261228191049.371949-1-omermetekaya0@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,124 +63,145 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-__fanout_link() stores the new socket in f->arr[] before it increments
-f->num_members, with an smp_wmb() in between. packet_rcv_fanout() reads
-f->num_members with READ_ONCE(), and nothing orders this read against
-the later load from f->arr[].
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Most fanout modes compute the array index from num, so the load from
-f->arr[] depends on it. In PACKET_FANOUT_ROLLOVER mode (or with
-PACKET_FANOUT_FLAG_ROLLOVER), fanout_demux_rollover() only compares the
-index with num. This is a control dependency, which does not order two
-loads. A weakly ordered CPU may see the new f->num_members, but the old
-f->arr[1]:
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-  CPU 0 (__fanout_link)              CPU 1 (packet_rcv_fanout)
-  ---------------------              -------------------------
-  // num_members == 1
-  f->arr[1] = sk
-  smp_wmb()
-  f->num_members++  // 1 -> 2
-                                     num = READ_ONCE(f->num_members) // 2
-                                     fanout_demux_rollover()
-                                       // no room in f->arr[0]
-                                       if (++i == num)  // 1 != 2
-                                       po_next = f->arr[1]  // old value
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The old value can be a socket that has left the group. __fanout_unlink()
-does not clear the last entry, and packet_release() frees the socket
-after synchronize_net(), so this is a use-after-free.
+- [High] Incomplete fix: the SFQ perturbation timer can still rehash a
+  populated SFQ while its hierarchy is being torn down, and this…
+- [Low] The locking contract comment above qdisc_reset()
+  (net/sched/sch_generic.c:1110) says "Under qdisc_lock(qdisc) and BH!",…
 
-Use smp_store_release() in __fanout_link() and smp_load_acquire() in
-packet_rcv_fanout(). Also use WRITE_ONCE() for the decrement in
-__fanout_unlink(), which races with the same lockless read. It needs no
-ordering, because a socket that a reader may still find in the array is
-freed only after synchronize_net().
+--
 
-Found by code inspection. x86 does not reorder the two loads. On arm64
-the problem did not show up in normal builds either: both compilers
-tested turn the two comparisons in fanout_demux_rollover() into
-conditional selects, so that the array index depends on num after all.
-Nothing requires a compiler to do this.
+net/sched: sfq: serialize the reset with the timer
 
-Reproduced in an arm64 VM on an Apple M4 Pro, with a test build that
-keeps both comparisons as branches. A user-space program adds sockets to
-rollover groups and closes them again while packets arrive on lo, with
-rcu_expedited set to make the closes faster:
+This patch adds a private reset_lock to struct sfq_sched_data and takes it in
+both sfq_reset() and sfq_perturbation(). The aim is to stop sfq_rehash() from
+moving packets between slots while sfq_reset() dequeues them on the destroy
+path, where the root lock is not held.
 
-  BUG: KASAN: slab-use-after-free in fanout_demux_rollover+0x454/0x904 [af_packet]
-  Read of size 8 at addr ffff0000052c64d8 by task init/76
-  Call trace:
-   fanout_demux_rollover+0x454/0x904 [af_packet]
-   packet_rcv_fanout+0xf8/0x3ec [af_packet]
-   deliver_skb+0x100/0x198
-   __netif_receive_skb_core+0xbb8/0x1490
-   process_backlog+0x1d8/0x48c
-   net_rx_action+0x33c/0x6f8
-  Freed by task 89:
-   kfree+0xd0/0x2d4
-   __sk_destruct+0x2f4/0x3d0
-   sk_free+0x40/0x88
-   packet_release+0x880/0x908 [af_packet]
-   sock_close+0x14/0x20
+> diff --git a/net/sched/sch_sfq.c b/net/sched/sch_sfq.c
+> index 8bbcfc9e85d94..f4febcecbbd5d 100644
+> --- a/net/sched/sch_sfq.c
+> +++ b/net/sched/sch_sfq.c
 
-In 1.4 million joins, 32 sockets were read after they had been freed.
-With this patch there was no report in 1.1 million joins.
+[ ... ]
 
-Also tested on x86-64 with psock_fanout from the selftests, and with
-sockets that join and leave rollover groups under traffic.
+> @@ -519,10 +520,13 @@ sfq_dequeue(struct Qdisc *sch)
+>  static void
+>  sfq_reset(struct Qdisc *sch)
+>  {
+> +	struct sfq_sched_data *q = qdisc_priv(sch);
+>  	struct sk_buff *skb;
+>  
+> +	spin_lock_bh(&q->reset_lock);
+>  	while ((skb = sfq_dequeue(sch)) != NULL)
+>  		rtnl_kfree_skbs(skb, skb);
+> +	spin_unlock_bh(&q->reset_lock);
+>  }
 
-The patch, the tests and this changelog were written with AI assistance.
+[Severity: Low]
+This isn't a runtime bug, but should the locking comment above qdisc_reset()
+be updated along with this change? It currently says:
 
-Fixes: 77f65ebdca50 ("packet: packet fanout rollover during socket overload")
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
----
- net/packet/af_packet.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+net/sched/sch_generic.c:
+    /* Under qdisc_lock(qdisc) and BH! */
 
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 5aa539d04..6632f0ab7 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -1500,10 +1500,12 @@ static int packet_rcv_fanout(struct sk_buff *skb, struct net_device *dev,
- 			     struct packet_type *pt, struct net_device *orig_dev)
- {
- 	struct packet_fanout *f = pt->af_packet_priv;
--	unsigned int num = READ_ONCE(f->num_members);
- 	struct net *net = read_pnet(&f->net);
- 	struct packet_sock *po;
--	unsigned int idx;
-+	unsigned int num, idx;
-+
-+	/* Pairs with smp_store_release() in __fanout_link() */
-+	num = smp_load_acquire(&f->num_members);
- 
- 	if (!net_eq(dev_net(dev), net) || !num) {
- 		kfree_skb(skb);
-@@ -1559,8 +1561,8 @@ static void __fanout_link(struct sock *sk, struct packet_sock *po)
- 
- 	spin_lock(&f->lock);
- 	rcu_assign_pointer(f->arr[f->num_members], sk);
--	smp_wmb();
--	f->num_members++;
-+	/* Pairs with smp_load_acquire() in packet_rcv_fanout() */
-+	smp_store_release(&f->num_members, f->num_members + 1);
- 	if (f->num_members == 1)
- 		dev_add_pack(&f->prot_hook);
- 	spin_unlock(&f->lock);
-@@ -1581,7 +1583,7 @@ static void __fanout_unlink(struct sock *sk, struct packet_sock *po)
- 	rcu_assign_pointer(f->arr[i],
- 			   rcu_dereference_protected(f->arr[f->num_members - 1],
- 						     lockdep_is_held(&f->lock)));
--	f->num_members--;
-+	WRITE_ONCE(f->num_members, f->num_members - 1);
- 	if (f->num_members == 0)
- 		__dev_remove_pack(&f->prot_hook);
- 	spin_unlock(&f->lock);
+    void qdisc_reset(struct Qdisc *qdisc)
 
-base-commit: 750d641b34bd02d1cf4d6c57919585f72db142d2
+The new spin_lock_bh() in sfq_reset() is needed because __qdisc_destroy()
+calls qdisc_reset() without taking the qdisc lock or disabling BH. The commit
+message says the same:
+
+    sfq_reset() can run without the root lock when the qdisc is destroyed
+
+The core comment and this ->reset() callback now describe opposite rules, and
+another ->reset() implementation relying on the comment could hit the same
+race with a timer.
+
+Could the comment mention that the destroy path calls ->reset() without the
+root lock, or could __qdisc_destroy() follow the documented rule instead?
+
+[ ... ]
+
+> @@ -614,8 +618,10 @@ static void sfq_perturbation(struct timer_list *t)
+>  	root_lock = qdisc_lock(qdisc_root_sleeping(sch));
+>  	spin_lock(root_lock);
+>  	q->perturbation = nkey;
+> +	spin_lock(&q->reset_lock);
+>  	if (!q->filter_list && q->tail)
+>  		sfq_rehash(sch);
+> +	spin_unlock(&q->reset_lock);
+>  	spin_unlock(root_lock);
+
+[Severity: High]
+Can the timer still rehash a populated SFQ while its hierarchy is being torn
+down, and trigger the WARN_ON_ONCE() in qdisc_tree_reduce_backlog()?
+
+The slot use-after-free looks closed by reset_lock. However, the lock only
+orders sfq_reset() against sfq_rehash(). It doesn't stop sfq_perturbation()
+from running on an SFQ whose parent can no longer be looked up.
+
+Consider an SFQ with perturb set, no filters and packets queued, below a
+classful root such as prio 1: on an IFF_UP device. When that root is deleted
+or replaced:
+
+qdisc_graft()
+    dev_deactivate(dev, false);        <- queues are not reset
+    ...
+    rcu_assign_pointer(dev->qdisc, new ? : &noop_qdisc);
+                                       <- old root can't be found any more
+    notify_and_destroy()
+        qdisc_put()
+            __qdisc_destroy()
+                qdisc_reset()
+                    prio_reset()
+                        sfq_reset()    <- queue is finally drained
+
+If the timer fires after dev->qdisc is switched and before sfq_reset() drains
+the child, it takes an uncontended reset_lock, sees q->tail set and calls
+sfq_rehash(). No overlap with sfq_reset() is needed.
+
+sfq_rehash() always ends with this call, even when dropped is 0:
+
+    qdisc_tree_reduce_backlog(sch, dropped, drop_len);
+
+The parent lookup then fails there:
+
+net/sched/sch_api.c:qdisc_tree_reduce_backlog() {
+    ...
+		sch = qdisc_lookup_rcu(qdisc_dev(sch), TC_H_MAJ(parentid));
+		if (sch == NULL) {
+			WARN_ON_ONCE(parentid != TC_H_ROOT);
+			break;
+		}
+    ...
+}
+
+The child's parent is a class such as 1:1 rather than TC_H_ROOT, so the
+warning fires, which is a panic with panic_on_warn.
+
+There also seems to be a narrower variant for an SFQ below a classful qdisc
+on an mq slot, because __qdisc_destroy() calls qdisc_hash_del() on the
+intermediate parent before qdisc_reset() reaches the SFQ child.
+
+This warning was already reachable before this patch, since 47e8dbb6e763
+("net/sched: do not reset queues in graft operations"). But the commit
+message describes the cause as the timer staying active while packets are
+still queued during destroy, and that condition remains after this change.
+
+Would it be better to drain the queues under the old root lock before the
+hierarchy is unpublished, or to stop the timer from rehashing once teardown
+begins? With the first option, reset_lock would no longer be needed.
+
 -- 
-2.47.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228191049.371949-1-omermetekaya0%40gmail.com
