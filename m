@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=189.12.113.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798663357;
-	b=JmNQQf+6zpttBnFcpGq9j5irJ5zu3RTFS0y95i0kdcW3ENl7Ltg9TtZaYZcIiEdkpeh7
-	 kQDv1HI5C4Hkq8vVtVLxcD3qSf0+VABLj5huEOinnD0Z9y5J4kwTbQaMWY1WbE6+n3C/q
-	 fxoV62LvLZy8AszMF+1Xx6I/HJWUcLkPr9Qo7BLxupQB1pZJ7GnccexywV2NyEifmdVKK
-	 lVlFMSJzmMuGK9F3wTvmC3QuCr727WMyGMe1sRdwhySf5S9dwDfzrLDtKDkvgrtT/fbgC
-	 IkxoHTX98aOhH3+7GaYV2toApZ/DpZ2VwJG8Zj/BLVnmjZTJhVeLRTD3vNu+etSkOoA==
+	b=MxY0A2Bt0nMegyFPn4X4o+CpOhIkXwoV4QeWjRGPObDBTMaEVSaG3h+rUkQonLsLP7Td
+	 rviRfaEQVavne/KEDhRk42N5G2d35hREYrO7i69eHpryx7M+Iyx4bvbh+4d7q7abtUIta
+	 H8/DdmSGNFaDNH07OAf65d7AOmlmdO56MBRP0Q7jEtuvMoV0w+8814zNjmc1YqfG4XCHT
+	 rcU86CcoqBYV6RVCBiRQZ+vub4lPBSnH2aeMuj7TZDK3xDgjztOs3RwALIbUiuzWB72bE
+	 M4KhKqq3Vww5ouj1EPhq3XR9E4u866k3ifBVyTQ/+SBITifCZNMUOuxCmh6ORgNByeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798663357;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Last-TLS-Session-Version;
-	bh=u9UnEWPHuCXwmBvFaZ8UoZiPy7LNbxBNpyOF74AM9nQ=;
-	b=BEEugtsf8B3HfXp7fbgEUSM4un4I+6qIWGr8o65YfNRFubpoqJdJYg+vvU04IQN1BgLU
-	 M5VHPQHr0nT0y57vxuPm1nBGz50ocC+NS3DdPbzkeFQDqnyzdFuVrLxsHEQUphGwP0sNn
-	 zYi/Kc3EKlRcc1yHWJ68uho7DgqBCN4XWqE87DgOyKlhLYcqNE13HWupdmPZsOMwOD7hY
-	 VeCqWPWEj9b1veiVFBeSZ7ZG5asjl+R9hREPNnDVBfSy64MfKabJPNPBbbmjTC1YZ9aC5
-	 4WguK3prrKYEmvWRvmWYG7hoPOfuuNbQoKosHktwUQXalHNojL0wx7OZUyeaNNw0M6g==
+	bh=9glg7OSjhWtDWfPoONQ9arwbPgVU7blT8PbuENoHQ7I=;
+	b=0xhn4lBWMnNt3sG7qSH8sf8xw6SiEMko4b1nx9Ll2zADZRNsF3KBNItRumKV7gIHZLyI
+	 YJmRBsctpEtFpZgZwA68I71k+viWbUjFhcbkW0sYFy02paikEJnLLwGAzoyCXz4daF9zO
+	 VAV2ABQ89yW90UUFQeJUhfEwFpS+ArMHEwjaOM7san/iYYxeKwFJMwn16HmBb93+XQVPE
+	 WCqSIdFcXRqr64dYm/ZxgN9ssXFiyVEX8Xvm8u4Wm3ryOXWCwK6ba0iTN3YhoDlutDVsr
+	 GJr6khpynkP+KnvJu7m7h8U/2ushg44oQUv+0Ao8v5+Px9lHt7SRURZTWYtXz7B9pkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=marliere.net;
 	spf=pass smtp.mailfrom=marliere.net;
-	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=X+fRkG7O;
+	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=jb5+iF+P;
 	arc=none smtp.remote-ip=189.12.113.213
 Received: from mail.marliere.net (srv2254331.hstgr.cloud [189.12.113.213])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFFC606A685;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CEC7606A684;
 	Wed, 30 Dec 2026 20:42:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CFFC606A685
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CEC7606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marliere.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=X+fRkG7O
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7986DE34CA;
-	Wed, 30 Dec 2026 20:11:20 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=jb5+iF+P
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B3A65E34D3;
+	Wed, 30 Dec 2026 20:11:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
-	s=dkim; t=1798661481;
+	s=dkim; t=1798661483;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=u9UnEWPHuCXwmBvFaZ8UoZiPy7LNbxBNpyOF74AM9nQ=;
-	b=X+fRkG7O/6GpmtMNYCM5gDfoZHCXC7DjSSzGZj+gCQUpbwCKhfmYxhDVDkG7dpyyXSeT4Z
-	YeDJOgQBNXyKJ+69+ywZyjb2IOd+BlAPM96Un8aG/e8QQJQU0ZchoJmzzIUzex0MDv3/2c
-	YsHnmtz2AycnZEUHzXT469HgKY1biANx7kehDAzo3S0bm7JLxwbKBvHK6n+LDcAokopCWd
-	/gmZLs2+xYCJi/1DlnNzl0lzgsCew3ULPsaJmbv3l0Eb94w5jP4F73hnkMhFJU6gLCFvWG
-	jcDkszGpKEdYm+dnuJgp5tR79Eh+M6x/EHTHLYQmyoD9FN1hhgsHEhRZWQNJtg==
+	bh=9glg7OSjhWtDWfPoONQ9arwbPgVU7blT8PbuENoHQ7I=;
+	b=jb5+iF+PDev7XuFidja+a9Xp5ZTabVqvUUAbMq/sRIT8urhN3lrqJTbT7o4n4uzb6cOPh4
+	fG4TkNP0Fqiyft4uFvQktZzkrbzGgJIZ3wGT+ztCE1twhvJdBdWvlmtGMOo/eyxr2hjEqO
+	3MpZEhCmYdn1P0RYvZCJZilp2U5INl8WR+T4LWhmPkqpx09rP5yKYkLF8cXJ5kRNmCKduS
+	vfnN5Ro0xzw0Xaaotn293x8SgCXFFihObPBjQr2fphYB89zOCA7SNKWr4p77dn98ASwSWw
+	eFWCpE/n9qQgm41yR2x+UUhvv0pzydFPGp1JdjWB6nVsi+sP39XDQQSb+3fs3Q==
 From: =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
-Date: Wed, 30 Dec 2026 17:11:09 -0300
-Subject: [PATCH 2/6] selftests: forwarding: bridge_locked_port: Flush
- neighbours in MAB test
+Date: Wed, 30 Dec 2026 17:11:13 -0300
+Subject: [PATCH 6/6] selftests: net: fib_tests: Wait for the mangle test
+ server
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-selftests-net-sporadic_fixes-v1-2-9ab985826116@marliere.net>
+Message-Id: <20261230-selftests-net-sporadic_fixes-v1-6-9ab985826116@marliere.net>
 References: <20261230-selftests-net-sporadic_fixes-v1-0-9ab985826116@marliere.net>
 In-Reply-To: <20261230-selftests-net-sporadic_fixes-v1-0-9ab985826116@marliere.net>
 To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
@@ -72,59 +72,83 @@ To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
 Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
  =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798661473; l=1915;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798661473; l=2910;
  i=ricardo@marliere.net; h=from:subject:message-id;
- bh=jr0Zy9n/0dKDEhECRC9ZmeCm5tdoIHmeQi7otAc0Ing=;
+ bh=MbluSb/iE9SA2OvtQUVQQa28xeWy7XZOBvvpTm4D3cQ=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgguRCc5X8/UX9M40lkMnr//aFGOhce
  x5ezt8MFNUFlqYAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QAGVMq9/Mr3aDumkM3j8JV8hOOJVzgvZaG5jjLmwUNDYCmnDMVbLU2bTdYl+liOgwBwlwWgaC+1
- ik8BX2Ga07wk=
+ QHIloaJtnBOi2EoY5LGFIpaKJWcdpbcXMTUHzgT5vtleCdOsJs5xWfi8vhNT1skYMJnc/kDEB9v
+ UKvsp136C0AE=
 X-Developer-Key: i=ricardo@marliere.net; a=openssh;
  fpr=SHA256:pzhe0fJpYLz+3cZ33FFPhIfaUElk9CXPFFXmalIH+1g
 X-Last-TLS-Session-Version: TLSv1.3
 
-locked_port_mab() intermittently fails at "Ping did not work after
-replacing FDB entry".
+The IPv4 and IPv6 mangling tests start a background socat UDP server and,
+right after the last client send, require its output file to hold three
+lines. The client exits 0 even if a datagram is not delivered, and nothing
+waits for the server to bind or to write the file. If delivery is late, the
+check fails although all client-side checks passed:
 
-At failure, $h1's entry for 192.0.2.2 is INCOMPLETE with all probes used.
-The ping before the FDB replace, which is expected to fail, sent them. The
-verifying ping's packets are queued behind that entry and no new probe is
-sent. When the entry becomes FAILED, the queued packets get a host
-unreachable error, and ping exits after about half a second, well before
-its 5 second deadline:
+ TEST:     Connection with correct parameters - no mangling          [ OK ]
+ TEST:     Connection check - server side                            [FAIL]
 
- From 192.0.2.1 icmp_seq=1 Destination Host Unreachable
- 5 packets transmitted, 0 received, +1 errors, 100% packet loss
+This was seen once in a CI run and passed on rerun. Adding netem delay on
+the client's egress reproduces it: 400 ms passed in 10 of 10 runs, 700 ms
+failed in 10 of 10, and the file had three lines shortly after the check.
 
-Looping the ipv4, ipv6 and vlan subtests followed by the MAB sequence
-reproduced this in 41 of 200 iterations on one kernel and 2 of 100 on a
-later one. Every failure had this state, while 22 iterations that started
-from a FAILED entry passed.
+Wait for the listener before sending and poll the file for up to 5 seconds
+instead of reading it once.
 
-Flush $h1's neighbour cache right before the verifying ping, so that it
-resolves 192.0.2.2 from a new entry.
+Other net selftests already wait for a listener or poll with slowwait()
+instead of using a fixed delay, e.g.:
+
+ commit 4acffb66630a ("selftests: net: explicitly wait for listener ready")
+ commit dc170da3347e ("selftests: net: Wait for netserver to launch")
+ commit 2f186dd5585c ("selftests: Replace sleep with slowwait")
 
 Signed-off-by: Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
 ---
- tools/testing/selftests/net/forwarding/bridge_locked_port.sh | 5 +++++
- 1 file changed, 5 insertions(+)
+ tools/testing/selftests/net/fib_tests.sh | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/net/forwarding/bridge_locked_port.sh b/tools/testing/selftests/net/forwarding/bridge_locked_port.sh
-index c62331b2e006..7df19e333c00 100755
---- a/tools/testing/selftests/net/forwarding/bridge_locked_port.sh
-+++ b/tools/testing/selftests/net/forwarding/bridge_locked_port.sh
-@@ -202,6 +202,11 @@ locked_port_mab()
+diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
+index 84d7b5cd15ea..e2bc2b2f23bb 100755
+--- a/tools/testing/selftests/net/fib_tests.sh
++++ b/tools/testing/selftests/net/fib_tests.sh
+@@ -2529,6 +2529,7 @@ ipv4_mangle_test()
  
- 	bridge fdb replace `mac_get $h1` dev $swp1 master static
+ 	local tmp_file=$(mktemp)
+ 	ip netns exec $ns2 socat UDP4-LISTEN:54321,fork $tmp_file &
++	wait_local_port_listen $ns2 54321 udp
  
-+	# The ping above may leave $h1's neighbour entry for 192.0.2.2
-+	# incomplete with all probes used. Packets queued behind it get a
-+	# host unreachable error when it fails, so start from a new entry.
-+	ip neigh flush dev $h1
-+
- 	ping_do $h1 192.0.2.2
- 	check_err $? "Ping did not work after replacing FDB entry"
+ 	# Add a FIB rule and a route that will direct our connection to the
+ 	# listening server.
+@@ -2559,7 +2560,7 @@ ipv4_mangle_test()
+ 	log_test $? 0 "    Connection with correct parameters - no mangling"
  
+ 	# Verify connections were indeed successful on server side.
+-	[[ $(cat $tmp_file | wc -l) -eq 3 ]]
++	slowwait 5 sh -c "[ \$(wc -l < $tmp_file) -eq 3 ]"
+ 	log_test $? 0 "    Connection check - server side"
+ 
+ 	$IP route del unreachable 172.16.101.2/32
+@@ -2587,6 +2588,7 @@ ipv6_mangle_test()
+ 
+ 	local tmp_file=$(mktemp)
+ 	ip netns exec $ns2 socat UDP6-LISTEN:54321,fork $tmp_file &
++	wait_local_port_listen $ns2 54321 udp
+ 
+ 	# Add a FIB rule and a route that will direct our connection to the
+ 	# listening server.
+@@ -2617,7 +2619,7 @@ ipv6_mangle_test()
+ 	log_test $? 0 "    Connection with correct parameters - no mangling"
+ 
+ 	# Verify connections were indeed successful on server side.
+-	[[ $(cat $tmp_file | wc -l) -eq 3 ]]
++	slowwait 5 sh -c "[ \$(wc -l < $tmp_file) -eq 3 ]"
+ 	log_test $? 0 "    Connection check - server side"
+ 
+ 	$IP -6 route del unreachable 2001:db8:101::2/128
 
 -- 
 2.98.0
