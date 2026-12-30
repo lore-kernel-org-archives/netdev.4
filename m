@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591921;
-	b=NtG/S5i7nCG2yDLoYKaETHE5H+Zzr2chj3/DiNycmEdkgFbvIyvZrCIu5QsPpe4eZoZI
-	 VLQom9dXGQ7oqjoW27ZrxuKUlKJz5EsUjViWuAiXcSwIWQ7FUJoODaY4F/ugROHHuxVF2
-	 VRCpj0mALSf4hA3JVuvUPdV9bdq5oCcX9A7wDkVf4UKZoRUiXaHmJy6a8RusmydRPTiYR
-	 SUaL3kzGRJ6exXuKuSDbyqHq68itPPah7VXz23K2Z7n9JgKiWN9Qkd9FycVBSXeorkZmw
-	 lomh8NxIy4RtvJpxRnV+umUQcFCS8b5zpixM9K4smk2sG8hQagfIctvm/BKweOk0XDg==
+	t=1798591924;
+	b=VS0ro1ZbPaHevxot3VoqX/xB2b93ZkdXHc32SbuvL0ykmlr/bP50NP8mq46qi3ecAxX0
+	 ZV9AnOTZCTyyqiSzByi0lPkm8k8EVa8ndLvnU14vnSZE1ho+s4wykXeR+4VSIJcjx83wF
+	 A/0wdFFchGze0HLM08D90QtPHpEjDinPmpjg2SR0bKE7ARFTmLOXn1j3RcE8I2BI8Ef56
+	 cajAeIhxJXsJm5rXF5fFrflhSczsccfweKv0Mtc+hHKaP8NihdmEK71cVUe7+QJ2Vll3B
+	 N+dGayJDjx1HLbsuNQdHvYwskfMNxNqkgFW8WUD7NOlhZc/FE784BtazSge34ueQxpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591924;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=tuTXMUl7PvhOtwEJ8OjsiVqZ/L9boe9/zbef8sxkGhc=;
-	b=O0Yh79Yfd6KwzzMEzn7QBPxHbZ29CEjesgxny6YD2jq/9StlJNQKYyXa/b5f2wS5TXai
-	 DP1Tqed8u+FjfV/2ojGriro3rDk21Rs/Antc88KdE6j6F146KfpClM2tE6hYh/iW/VUN5
-	 ZyIC0R5cBjUZR9APLDowUs48dhCUFiSTKXs4hbToxmx8pB0VcJWsEJeTa75oNu0IjfxXq
-	 goMCZkXbVp2WmIe7Y3GEeW+Av5LT9OZbmC/MESiwMR8TfAnsVos0K5CDi7ZGdeMfa8HPZ
-	 Y+kYEgIajhsWkK2ToQJ/QKYpBlDna4s2KCio/gI+MLcV3rcwXsQhpqX1akpo2RpQbbQ==
+	bh=r8rz7OyfT+67zOR8UilK9ad3SNzOV7TpBTjInohEWCg=;
+	b=aWFM/SYGOiGHnOQTQcoJsX0e/sPL+46v7/lzrdDsr/VoNi89BoFun1ojHsEsxpFieLBS
+	 wkTCnkD5LZ1iFlDi600q0Ov0J+9rsvtnMijb8BFYy91VatxXwpZoac9qI3xOu+zvzVaCp
+	 qsd4zkW5Idi9AIN7+4lSk6bdd/f7y62PYYANVfNd4D+hyDQuBjcGOpffS9K/4xH5dl6l4
+	 iYfx6G4J8h36gJrsIv71Rh5tec2Qbopu19eaiLT3u6Xw9nVLhuYIaLDkZr6Lag64kgyQC
+	 IYB2/8mQl0SYCFVMtUs2wv6z3LPBJR02oJfTgLk2Db7tOTuQUaXKoYnxa761/LBqGTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pnw1nR47;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=At1CAidP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D92D4606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:52:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5CD2606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:52:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pnw1nR47
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F4811F000D9;
-	Wed, 30 Dec 2026 00:52:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=At1CAidP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62D251F000DA;
+	Wed, 30 Dec 2026 00:52:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798591921;
-	bh=tuTXMUl7PvhOtwEJ8OjsiVqZ/L9boe9/zbef8sxkGhc=;
+	s=k20260515; t=1798591923;
+	bh=r8rz7OyfT+67zOR8UilK9ad3SNzOV7TpBTjInohEWCg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Pnw1nR47JsECD1SQRwbU/PhH7Ax1wZCijE4cHw/QAOlYyL8shQSnf/G8uVugIqnSj
-	 0YobTAfl/oYz2qpavuOH2GJcwhy1HlIJ5JlFApADRF2f/RZaOyg1IjsA3v3yUJoAju
-	 Dvc1fiZkkHg8AWyKoKq/JugjsP2uIYgRQqUZc9pm8HyIfCQPzrR3LjJaylY4y7NCum
-	 /b+6/yl/JMyIvS4vhZ5N1FYjcQOqzH5aGj3DkD0twsqSL+yRS1nDUjTMx5mYXD+tUM
-	 ViPFAXI4e/d1l1QifaavmvVz6YIzVk+7F9TKng+3Hn9KORmgsw6Or2WD6Wn+448g9L
-	 +X059drlVaK7A==
-Subject: Re: [PATCH net v4 1/3] inet: frags: keep the tc and nf egress state
- of the completing skb
+	b=At1CAidPvvlXh67RiCQg3FYT412RBQTx+1ytkXeSOr+qXcHeXpOVWhIU2zu2V+Vko
+	 7SBnUWYpCURDBbOIJ/JaWtoeNWtK1WSIOgNx7XJH2fh/1NxXQpRCOICwwmS8CzZkyN
+	 PFDp4SYktbhtRqa6gslSTtTWpDKNb9nq8SbTjus7WQOYquUejcbnq6SwBO+EcS+IDG
+	 0oL6CDVYZqkpwiPJ3lhqgughiQ4WVfqqfpqYr5whSIyGY4dE9j1DNU90gA93oo7F2A
+	 l3T7rrdj7W4tUVfpDw5pqwYms7NHF/Lts6UIGtMRkLcuScLow/COr/zcbkJ4hyfaqB
+	 saUsgdJGHG5Eg==
+Subject: Re: [PATCH net v4 2/3] net/sched: act_ct: check the link-layer header
+ after defragmentation
 From: netdev-bot+sashiko@kernel.org
 To: z2ad0nam@gmail.com
 Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
@@ -51,10 +51,10 @@ Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
  dev@openvswitch.org, marcelo.leitner@gmail.com, paulb@nvidia.com,
  yossiku@nvidia.com, zdi-disclosures@trendmicro.com, aconole@redhat.com,
  echaudro@redhat.com
-Date: Wed, 30 Dec 2026 00:52:00 +0000
-Message-ID: <179859192008.2435140.2714617438183468613@kernel.org>
-In-Reply-To: <20261226055012.2343-2-z2ad0nam@gmail.com>
-References: <20261226055012.2343-2-z2ad0nam@gmail.com>
+Date: Wed, 30 Dec 2026 00:52:01 +0000
+Message-ID: <179859192190.2435140.8018061068078739640@kernel.org>
+In-Reply-To: <20261226055012.2343-3-z2ad0nam@gmail.com>
+References: <20261226055012.2343-3-z2ad0nam@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 (2) · Low: 0
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,189 +80,132 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [High] The fix restores nf_skip_egress only on the reassembled head, so
-  the netfilter egress bypass described in the commit message stays…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  inet_frag_reasm_prepare() still takes skb->redirected,…
-- [Medium] This problem wasn't introduced by this patch, but skb_morph()
-  in inet_frag_reasm_prepare() also replaces the completing skb's…
+- [High] The new check in tcf_ct_act() (net/sched/act_ct.c:1047) drops
+  every defragmented packet whose MAC header is unset, even when the…
+- [Low] The changelog says datagrams whose fragments have link-layer
+  headers of the same length are handled as before and "All others are…
 
 --
 
-inet: frags: keep the tc and nf egress state of the completing skb
+net/sched: act_ct: check the link-layer header after defragmentation
 
-This commit makes inet_frag_reasm_prepare() restore tc_at_ingress,
-tc_skip_classify, nf_skip_egress and tc_depth from the completing skb after
-skb_morph() has overwritten them with the values of the first fragment. The
-stale values could lead to a use-after-free with a mirred redirect in a root
-qdisc filter, and to forwarded packets skipping the netfilter egress hook.
+After defragmentation in tcf_ct_act(), the skb carries the link-layer header
+and mac_len of the first fragment, which may not match what the later push or
+a mirred redirect expects. This patch saves the expected link-layer header
+length before defragmentation and drops the packet unless the reassembled skb
+has a MAC header of that length. It then sets mac_len to that length.
 
-> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-> index f809ba8b5f7d2..4f10e26db9264 100644
-> --- a/net/ipv4/inet_fragment.c
-> +++ b/net/ipv4/inet_fragment.c
-> @@ -606,6 +606,18 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
->  			skb->destructor = NULL;
->  		}
->  		skb_morph(skb, head);
-> +		/* Where the packet is in the tc and netfilter hooks is a
-> +		 * property of the skb that completes the datagram, which fp is
-> +		 * a clone of, not of the first fragment.
-> +		 */
-> +#ifdef CONFIG_NET_XGRESS
-> +		skb->tc_at_ingress = fp->tc_at_ingress;
-> +		skb->tc_skip_classify = fp->tc_skip_classify;
-> +#endif
-> +#ifdef CONFIG_NET_EGRESS
-> +		skb->nf_skip_egress = fp->nf_skip_egress;
+> Datagrams whose fragments have link-layer headers of the same length are
+> handled as before. All others are now dropped on both hooks, including
+> one whose VLAN tag is in the payload of one fragment and offloaded on
+> another, and, from reading the code, one that comes in on an NBMA GRE
+> device with outer headers of different lengths.
+
+[Severity: Low]
+Is "All others are now dropped on both hooks" accurate?
+
+tcf_ct_act() in net/sched/act_ct.c compares only two lengths: l2_len, saved
+from the fragment that completes the datagram, and the MAC header length of
+the reassembled skb, which comes from the offset-zero fragment.
+
+It looks like two kinds of mixed-length datagram are still accepted:
+
+- three or more fragments, where the first and the completing fragment have
+  the same link-layer length but a middle one differs
+
+- any mix where the offset-zero fragment arrives last
+
+In the second case inet_frag_reasm_prepare() in net/ipv4/inet_fragment.c
+skips the morph, because head and skb are the same:
+
+	if (head != skb) {
+		...
+		skb_morph(skb, head);
+
+so the check compares that fragment with itself.
+
+This doesn't appear to cause a runtime problem, since the header pushed back
+has the expected length in both cases. Could the changelog say instead that
+the packet is dropped when the link-layer length of the completing fragment
+differs from that of the first fragment?
+
+> diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
+> index 342c6a8d49645..7b2c80b44d22b 100644
+> --- a/net/sched/act_ct.c
+> +++ b/net/sched/act_ct.c
+
+[ ... ]
+
+> @@ -1022,6 +1022,8 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
+>  	 * We also try to pull the IPv4/6 header to linear area
+>  	 */
+>  	nh_ofs = skb_network_offset(skb);
+> +	/* The link-layer header length that tcf_mirred_to_dev() would use */
+> +	l2_len = skb_at_tc_ingress(skb) ? skb->mac_len : nh_ofs;
+>  	skb_pull_rcsum(skb, nh_ofs);
+>  	err = tcf_ct_handle_fragments(net, skb, family, p->zone, &defrag,
+>  				      &skb_is_ours);
+> @@ -1036,6 +1038,18 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
+>  		goto out_frag;
+>  	}
+>  
+> +	/* Reassembly leaves the skb with the head, headroom and link-layer
+> +	 * header of the first fragment, which may have been queued on another
+> +	 * hook or device. Go on only if that header is as long as the one this
+> +	 * skb came with.
+> +	 */
+> +	if (defrag) {
+> +		if (!skb_mac_header_was_set(skb) ||
+> +		    skb->data - skb_mac_header(skb) != l2_len)
+> +			goto drop;
 
 [Severity: High]
-Can the other fragments of the datagram still skip the netfilter egress hook
-of the output device? nf_skip_egress is corrected here only on the morphed
-head, and only when head != skb.
+Can the skb_mac_header_was_set() test in tcf_ct_act() drop valid reassembled
+datagrams on raw-IP devices, where l2_len is 0 and there is no link-layer
+header to restore?
 
-__netif_receive_skb_core() in net/core/dev.c sets the flag before tc ingress
-and clears it only on an skb that the hook returns:
+Several in-tree drivers pass skbs to the stack without setting mac_header:
+mhi_net, qcom_bam_dmux, mhi_wwan_mbim, iosm and t7xx. For example,
+mhi_net_dl_callback() in drivers/net/mhi_net.c only sets skb->protocol before
+calling __netif_rx(), and bam_dmux_cmd_data() in
+drivers/net/wwan/qcom_bam_dmux.c calls netif_receive_skb() in the same state.
 
-	nf_skip_egress(skb, true);
-	skb = sch_handle_ingress(skb, &pt_prev, &ret, orig_dev,
-				 &another);
-	...
-	if (!skb)
-		goto out;
+__netif_receive_skb_core() then calls skb_reset_mac_len(), which leaves
+mac_header unset and uses a length of 0:
 
-	nf_skip_egress(skb, false);
+	if (!skb_mac_header_was_set(skb)) {
+		DEBUG_NET_WARN_ON_ONCE(1);
+		skb->mac_len = 0;
+	}
 
-A fragment that act_ct queues at tc ingress is consumed there, so it keeps
-nf_skip_egress set. inet_frag_reasm_finish() then links it into the frag_list
-without changing the flag.
+With act_ct on clsact ingress of such a device, the sequence would be:
 
-If the datagram is forwarded and the original geometry fits, the frag_list
-fast path sends these skbs as standalone packets:
+__netif_receive_skb_core()
+  skb_reset_mac_len()            mac_len = 0, mac_header still unset
+  sch_handle_ingress()
+    tcf_ct_act()                 l2_len = 0, nh_ofs = 0
+      tcf_ct_handle_fragments()  defrag = true, mac_header still unset
+      goto drop
 
-ip_do_fragment() / ip6_fragment()
-  ip_fraglist_prepare() / ip6_fraglist_prepare()
-    ip_copy_metadata() / ip6_copy_metadata()   <- flag not copied or cleared
-  output()
-    __dev_queue_xmit()
-      nf_hook_egress()
+Before this patch the reassembled packet went on to conntrack, 0 bytes were
+pushed back, and p->action was returned. Now it looks like every fragmented
+IPv4 or IPv6 datagram arriving on these devices is dropped at this point.
 
-nf_hook_egress() in include/linux/netfilter_netdev.h then returns before any
-egress rule is evaluated:
+That also seems to differ from the changelog, which says that datagrams whose
+fragments have link-layer headers of the same length are handled as before.
 
-	if (skb->nf_skip_egress)
-		return skb;
+Would it make sense to accept an unset MAC header when l2_len is 0? For
+example:
 
-This looks reachable in three cases:
+	if (skb_mac_header_was_set(skb) ?
+	    skb->data - skb_mac_header(skb) != l2_len : l2_len != 0)
+		goto drop;
 
-- All fragments go through act_ct at tc ingress and the datagram is forwarded
-  to a device with a netfilter egress chain. Only the first fragment is
-  filtered, and no mix of hooks is needed.
+> +		skb->mac_len = l2_len;
+> +	}
+> +
 
-- Fragments 1 and 2 are queued by act_ct at tc ingress and fragment 3
-  completes the datagram in the PRE_ROUTING defrag hook. Fragment 2 still
-  skips the egress hook.
-
-- The second fragment is queued at tc ingress and the first fragment
-  completes the datagram in PRE_ROUTING. Here head == skb, so this new code
-  does not run, and the second fragment still skips the egress hook.
-
-The commit message says:
-
-    Fragments that stay on the frag_list keep the values they were queued
-    with.
-
-but it doesn't mention that the egress bypass remains for those fragments.
-tc_depth is left stale on them in the same way, as neither the metadata copy
-helpers nor __dev_queue_xmit() reset it.
-
-Would it make sense to normalize these fields on every fragment in
-inet_frag_reasm_finish(), or to set them from the head in the ip and ip6
-fraglist prepare helpers?
-
-> +#endif
-> +		skb->tc_depth = fp->tc_depth;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should redirected,
-from_ingress and skb_iif be restored from fp here as well? skb_morph() in
-inet_frag_reasm_prepare() also takes these from the first fragment, and
-redirected and from_ingress are set by tc too.
-
-For example, with act_ct using the same zone in both places:
-
-eth1 tc ingress
-  act_ct queues the first fragment, redirected = 0
-
-eth0 tc ingress
-  mirred redirects the last fragment to ifb0
-    redirected = 1, from_ingress = 1, skb_iif = eth0
-
-ifb0 clsact egress
-  act_ct completes the datagram
-    skb_morph() sets redirected back to 0
-
-Would ifb_xmit() in drivers/net/ifb.c then drop the whole datagram?
-
-	if (!skb->redirected || !skb->skb_iif) {
-		dev_kfree_skb(skb);
-
-The direction can also be wrong. If the first fragment was redirected to ifb0
-from eth0 ingress and the completing one from eth1 egress, ifb_ri_tasklet()
-looks up eth0 from skb_iif and sees from_ingress set. It then passes the
-datagram to netif_receive_skb() instead of transmitting it on eth1.
-
-A stale redirected bit can also affect generic XDP. If the first fragment was
-queued with redirected = 1 at the tc ingress of a mirred target, and the
-PRE_ROUTING defrag hook completes the datagram, the bit is set again after
-skb_reset_redirect() has already run.
-
-A later netif_receive_generic_xdp(), for example on a veth peer, would then
-return XDP_PASS without running the program:
-
-	if (skb_is_redirected(skb))
-		return XDP_PASS;
-
-[Severity: Medium]
-This is a pre-existing issue, but does queue_mapping need the same treatment?
-__copy_skb_header() in net/core/skbuff.c copies it explicitly, so skb_morph()
-in inet_frag_reasm_prepare() replaces the completing skb's value with that of
-the first fragment:
-
-	new->queue_mapping = old->queue_mapping;
-
-Consider a clsact egress filter that runs skbedit queue_mapping N followed by
-ct zone Z. For the completing fragment, tcf_skbedit_act() in
-net/sched/act_skbedit.c sets the per-CPU flag and the mapping together:
-
-	if (skb_at_tc_egress(skb))
-		netdev_xmit_skip_txqueue(true);
-	skb_set_queue_mapping(skb, tcf_skbedit_hash(params, skb));
-
-act_ct then completes the datagram and the morph discards N, while the
-per-CPU skip flag stays set. __dev_queue_xmit() goes on to trust the mapping
-of the first fragment:
-
-	if (netdev_xmit_skip_txqueue(skip_txq))
-		txq = netdev_tx_queue_mapping(dev, skb);
-
-If the first fragment was queued at tc ingress, isn't that value a recorded
-RX queue rather than a TX queue choice?
-
-Something similar can happen when act_ct completes a datagram in the RED mark
-qevent. red_enqueue() in net/sched/sch_red.c passes the reassembled skb to
-the child qdisc with the first fragment's queue_mapping, after the TX queue
-was already selected. This only has an effect if the qdisc is not bound to a
-single TX queue.
-
-The value is capped before use, so there is no out-of-bounds access, but can
-the packet be sent on an unintended TX queue in both cases?
-
->  		rb_replace_node(&head->rbnode, &skb->rbnode,
->  				&q->rb_fragments);
->  		consume_skb(head);
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226055012.2343-1-z2ad0nam%40gmail.com
