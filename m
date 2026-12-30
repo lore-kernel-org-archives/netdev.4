@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659009;
-	b=Pp4hz0Rl7mVv6iidcE3ELrCcM8BNImUkw5jB2f6epv1ox+50VSRu1/5rIfFjcB+07VOb
-	 lsXDFeyGLtZi1+F8q3aGstbisMw4yILOMP7DTE05BJynGrdGXMXFssKiGX+S3c0zF3KM8
-	 8Z5gvBELvMCSF7Ibn8Rcsxqbr1N3a1exArSsFIlxaRYHJ/XPOQcRSBRRzAhZ428tga5w3
-	 4XChPI2CpKbV9MTMkjjwRbMrVMXeYhjlhKBmOB1MMhPtKUBlaACYHCtbb5v15jjgrf9IC
-	 CEGBW/8kSCbHZU/2N5qTHDY1ncnCcLTLRJEQAfS43ufsOPFiCJgtrZey9zJsy2iLsAA==
+	t=1798659010;
+	b=3myYVs6CLU0KIMi9vhO/XQcRAAlhHnQvDSwTg5q/akAimZndRcj9CJPCxrx9PswUDwtt
+	 68c2HGE4pHGope8bm3E9iZxtF4oozzPA556RLK7NvzajznQQlQBRfYGXEIxsG5p6f2xCV
+	 IszbyY4r8MCjSt6LdclXTviFbwLWyxHR/QuBLrUcRlGHHi7KGqx72yGwARF8QMbfo9GM6
+	 ptyosmg7HYbbmIGUBdPNWa0wrD3pqtx+4JRwfyF26T/c1pI/sdfVpi/RrDrAN/l3IDZ1M
+	 40HSny+7Gf5LGXmEcq7x+0WhdgeiIMTWNOFunSpMWEBOu+7S7qg8lC9DtR0IcNZEykA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659010;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=UaTukwjV5AX/ARpigXYU1ZmewjeJ3taW6V7Yii4EvkU=;
-	b=Q8JM43hYSEicVrSMLWDjkCGvUoTzVqTpDW/06FePy3h6QfUp4eTt8acUtUMO7DgCo5nK
-	 xfmMuZPTouDpl4z4MFccw3SrlB+ufyrudt/8xWhJN9Mn3J5GqEee3dOpyh+jdVAcMLqW4
-	 gFO5DGcuDLhy4M+fK17JGncrSlZZ30pBz2SRBQFl8a47XbAqt88BCr5/C/glpZG2c9lKG
-	 tm2CcxO8wQOe2UVZO80DXeI0mMSNeFBn4KeDa16X7t1/hQaCGhWk5m8A8FVm7yZmhCRmu
-	 PSk1SfauaBNZPiuWB7tKG05e4gGNIKy1I9T/HnFnsO+a4NZkMFvZkcwYg+tMytLBASQ==
+	bh=Cy40WwBHS+OiuX5qIDx7ZGbc45V02X26V5EVwGKML+8=;
+	b=q2twDfnzAzinMCa+AsNmqC1InIvOrIW7Si6il4i5+3IsGpJ8pmnrA0MhBDIRSH9rrDRy
+	 P57E1hQA3IIVvYn1Psgw1q8TA+4nTfbXKy9AJ7G1oL34X6oyBeID3uRtWCizx+TG2Y7k7
+	 ugOb0FoBZYkVQiw8R2d2CBMMySOjCXYa8riCPSQc9N+Y+estYS9SSuala5Tig+x5OQjWO
+	 5jHehwltym+XDMK3bsWrPBeo6rh7JOstoUajbR3Rn6cdP4kqh/PCmAuIf20UPCY2SjYgJ
+	 YVj5qyqtkEhM7L+pRqoYkVHfeqi1W5RAakU+c7sKD16oO6UgiTe6dGkzCcEacbpwBXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRA81rot;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDETMMoz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C057606A685;
-	Wed, 30 Dec 2026 19:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5D9606A686;
+	Wed, 30 Dec 2026 19:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRA81rot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFE7D1F000DD;
-	Wed, 30 Dec 2026 19:30:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDETMMoz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46EE71F000DB;
+	Wed, 30 Dec 2026 19:30:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659008;
-	bh=UaTukwjV5AX/ARpigXYU1ZmewjeJ3taW6V7Yii4EvkU=;
+	s=k20260515; t=1798659010;
+	bh=Cy40WwBHS+OiuX5qIDx7ZGbc45V02X26V5EVwGKML+8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=RRA81rotYJJ/xwKVjE8iny2w8xac0uUdzFhGbhFEJekr6ipO/3g10Pxt3gscP2bs2
-	 EOQb4ud5yaFKRHbOJUN9wgR9XCcUZJUApNix+vZl/cDD7tCH5+9b7Li66IzEfwDK4/
-	 wP8Q1RhRlvr5C+ANQj7NIslKcxbT2fLPKty1CMexht8kZfc7HDHJZ9KqoBnjSynSvb
-	 c/P07Aw7GEG+5WGh5pGXg+CUtOW4kyLrdallWjXEIE2qJkAH6p7O367oSCeFAkVpoS
-	 du+0h4CIPjk0nSAybM5iFQ5lMTFhDF+f0pRpNcocoxhibkqyXhxN6KStIOJIW2wioR
-	 KI8ppVABJvE+w==
+	b=fDETMMozHOjo0ajuRKqPvew9yO5NV6GpxA26wxklCjbBWUX3mXtGd7aMtc9/T41Ub
+	 92ol94hoVA0HPmQOYONNXWygR27qflGfzqHVvCQAimDFnKGPtXiILOUQTzIRgtIdUC
+	 2E4WFcZ5UH2Pq33SW1556XhYGlljEY755gJMABy+vZgTS1ZPWMSB297G6i4U0Jyp39
+	 dYrGuFDY8oG65jpyoMpU2HNobpmwRgFRjb4DFaisrZlQSmu+YAorkTjBxSo3YV0eul
+	 AhTIoSHVYVtQdQ9fSXeR7aJ2QyWBm2G+qgEc8cg9D8gp09Gj0aJmhHnJ+Bux+oLlEW
+	 tp8VVAZn2N16g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C60380820F;
-	Wed, 30 Dec 2026 19:30:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CFFA380820F;
+	Wed, 30 Dec 2026 19:30:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/2] net/mlx5e: Fix the error flow of opening the XSK
- queues
+Subject: Re: [PATCH net] net: dsa: mt7530: keep the filter ID when removing a
+ VLAN member
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179865900728.3646847.1787318699468484011.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 19:30:07 +0000
-References: <20261228124731.1138185-1-tariqt@nvidia.com>
-In-Reply-To: <20261228124731.1138185-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, ast@kernel.org, ayal@nvidia.com, bjorn@kernel.org,
- bpf@vger.kernel.org, cjubran@nvidia.com, daniel@iogearbox.net,
- dtatulea@nvidia.com, gal@nvidia.com, hawk@kernel.org, joe@dama.to,
- john.fastabend@gmail.com, leon@kernel.org, linux-rdma@vger.kernel.org,
- mbloch@nvidia.com, dev@nalramli.com, noren@nvidia.com,
- rrameshbabu@nvidia.com, saeedm@nvidia.com, shshitrit@nvidia.com,
- sdf@fomichev.me
+ <179865900878.3646847.9951925490425971023.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 19:30:08 +0000
+References: <20261225-mt7620-fid-net-1225-v1-1-47799c0c0c3f@gmail.com>
+In-Reply-To: <20261225-mt7620-fid-net-1225-v1-1-47799c0c0c3f@gmail.com>
+To: Gleb Pesin <dormancygrace@gmail.com>
+Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, dqfext@gmail.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Mon, 28 Dec 2026 14:47:29 +0200 you wrote:
-> Hi,
+On Fri, 25 Dec 2026 17:38:55 +0000 you wrote:
+> From: Gleb Pesin <dormancygrace@gmail.com>
 > 
-> This series fixes two bugs in the error flow of opening the XSK queues
-> of a channel. An XSK pool can be enabled on an open channel, so the
-> channel stays open after such a failure, and the next enable on the same
-> queue runs on what the failed one left behind.
+> All VLAN table entries use FID_BRIDGED, the filter ID for which
+> mt7530_stp_state_set() programs the port state. When a port is removed
+> from a VLAN that still has other members, mt7530_hw_vlan_del() rebuilds
+> the entry without the filter ID, so it falls back to FID_STANDALONE.
+> The STP state of the remaining ports no longer applies to that VLAN,
+> and a blocking port starts to forward its traffic.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/2] net/mlx5e: Unregister the XDP RXQ info when the RQ allocation fails
-    https://git.kernel.org/netdev/net/c/bd99b0ee46d2
-  - [net,2/2] net/mlx5e: XSK, Zero the queue structs when the open fails
-    https://git.kernel.org/netdev/net/c/aa58902043f7
+  - [net] net: dsa: mt7530: keep the filter ID when removing a VLAN member
+    https://git.kernel.org/netdev/net/c/891e3c66fca9
 
 You are awesome, thank you!
 -- 
