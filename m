@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=189.12.113.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661491;
-	b=jzYTS7JlKchE1bfzI4veAbBm7rtkh9HFQRvdfbXYfQn4R+6Ynt75BSePlmrqW9xOa0Rm
-	 hRVMhGrvl9MMGiHV2/kZUDumVfKSEkx7Aeb9iiCdJf9TPu4/zmM1E1nKC0NCIL1eJZHHB
-	 YF4EoUsPOEUG1yHJX4ElexfrQQNd05vzqzIB4kpD7u39ONiPSiCOcNHFtVHgjzwVjitcf
-	 8tHx8b5DpUzFFxIyfnAGWp1XSzGVnzfDjoOCM2eJ4VPHhbP8QpL2vTb+2IxV3udHEjAFo
-	 gtBcGzaGCVezhiFdDVtywMqM/PnB92e2kwJHWhYkEqhEFqCdULsQEVx84PibgZQxkzA==
+	t=1798661794;
+	b=nbR/ZULL2gfVqhLXCxFqJCFCFxXOt5G6ay2tcWHSKgDiwDEPLA3BT4TV3/mTYlua+DvD
+	 NPmvCK536M98csy1ZB54gv6O3Bs5+p5tVrx3Ie+6U2gD9/GvvuezStpWXe13U1Kzx8NES
+	 GW/KECp8aWUM+qaS9da6IbJi9/q+mdpDpC1RV6CPILXgQOmO5IkbI271H+DY7RwUySzqf
+	 z0aRYChsqfosnKycuIAg4N+m+HwSqM2N9rscXj1mW48yZwq+OGD32Tjv7YUXv5tLhDd7b
+	 U6u6iC1InroYxQmrdI5mA5g3Mb/RhHVow316j9KwVYjvQjBHCdmO8CjeDlcYAEn5G0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661491;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Last-TLS-Session-Version;
-	bh=3SztWcOtzOifoi2GOnkjKWwJsNvj7zDbVcooUvMYMFA=;
-	b=P/bs7hVkNybxrPzab0+kSl/BlMYbDtgVuJ7/ub8wi0bEUcD/5W13XBfE8aqTtA4pwe97
-	 u9nmkCuFckape4GyhcYJq/QGcGLU6ORWYSRTiILIp9k+YoynafnAfkFuiI9RylDYDaf+f
-	 8Q3tkr+OOPQY0CJasVrxvpUV20FTRgGeTUvi4cwkME6+4vu2sxt12g26qt8D/F7eeyzY8
-	 HstolWAfPu3h3aIwjC39ruXBLQYzqlIWvwk7fONNwlzGSjRQtH1l3rj6DBFs+B3mQvFGg
-	 N1sO8ssJcItJAkVRqzK6Qk2sj0loWevrfu1bf7po9uHdsqxtRuB3DEhezFCE1iTnKgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661794;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qY5UkJ+00OnNbf5ye7kOGUfHy1bIhiU8foh15zNoRRo=;
+	b=zDDYcvWwLxEgmsMIE276Z10hjpEWuRoveIR9EtedDnj2+1xUD/mitw+nvsgpNQ8FTRcp
+	 OWJ1ZLFl9F5ZaT3kfpQ1u/GjIa7ukp4sb4CfGaosvsMzl81gj8otRFv0N7vBNlSA1zSR7
+	 C3CWw7F4z/jEsmQNsFmAD96nBmQHVHjD9ZG8pTsMeo+OSjfwsiOmCvCc/w6hQgDYVUHn7
+	 BuKFSdMVIcP7xhzVV+Y5On1k76mfaX3C+YmJtzeeS6qvrgiGskyBm92sTIqQ5CQYOqCZb
+	 QyYwba0ErtQbsWppeWt2S9C6vyEZZeUnzN+rvxdwDw7WlXEsyBwbLZcFHpLZ9J/OPaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marliere.net;
-	spf=pass smtp.mailfrom=marliere.net;
-	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=lQEEe8MK;
-	arc=none smtp.remote-ip=189.12.113.213
-Received: from mail.marliere.net (srv2254331.hstgr.cloud [189.12.113.213])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKmfKtkS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202D7606A31F;
-	Wed, 30 Dec 2026 20:11:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202D7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marliere.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18785606A31F;
+	Wed, 30 Dec 2026 20:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=lQEEe8MK
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 21C43E33F9;
-	Wed, 30 Dec 2026 20:11:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
-	s=dkim; t=1798661479;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=3SztWcOtzOifoi2GOnkjKWwJsNvj7zDbVcooUvMYMFA=;
-	b=lQEEe8MKulN02Okw2nSXnuHJs3GWe5LsoYuXBMtVbv8KAnPpfDxOumdRAHL11ZHKz00865
-	5TauB9TnwXQ2PJNyDcSGX500Z1fA9B01rsHBAOpVcD4KRULdS5EtqRL+E7CgaZedCg+men
-	CedI3VIJ39doYIOWWVrJWASQxQfniFM1uUmQ8IjsQ/aaA6TK7JxFYoxhUrmRrF5LTSrC3+
-	ddc9t/9Enm9PSqZm3Lt1I5+rv8wIq3YX6r4u4wkog1/yql0zFbIH8gaOq3gFkQhdAmEggh
-	O9fbGyZzYWcvyPINMnXD+2JNqqxiDdawxHJgsToFUDlSgvHMy6NL1xmgMJLMXQ==
-From: =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
-Subject: [PATCH 0/6] selftests/net: A few LLM fixes for sporadic issues
-Date: Wed, 30 Dec 2026 17:11:07 -0300
-Message-Id: <20261230-selftests-net-sporadic_fixes-v1-0-9ab985826116@marliere.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKmfKtkS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A19A61F000DA;
+	Wed, 30 Dec 2026 20:16:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798661793;
+	bh=qY5UkJ+00OnNbf5ye7kOGUfHy1bIhiU8foh15zNoRRo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iKmfKtkSRjGuee1KvzQWqMrmtT5Nf82lHY9bAupvj2UxbBffAvHTLsPjZU23kbdIl
+	 zi8YE00jXDBfs2C2i1P8K4jgtfITOuvduR/gNpCZIxcbGKNcf3E3BguD/RsKDerLtb
+	 J7UZmRPPFdg/27vERuZIqKxZclV/+nie5e2pNATWwcZXQWFEnpncnx5B5zny8pCNtI
+	 1rRZATjBENknu90STqYSUxCIR6Zu3aSENiumvtECvlZrs+1Z45R8oxS+ysICEpgMEc
+	 fRs1q01KvASxZrfgZBPaYaXULaMpKtgE6fyXE2AaNCLiEJC2H0TqKoxZZcHm9E16+n
+	 mg5oiDLZ7DR2g==
+Date: Wed, 30 Dec 2026 12:16:32 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Jason Wang"
+ <jasowangio@gmail.com>, "Eugenio =?UTF-8?B?UMOpcmV6?="
+ <eperezma@redhat.com>, "Paolo Abeni" <pabeni@redhat.com>, "Haishuang Yan"
+ <yanhaishuang@cmss.chinamobile.com>, <netdev@vger.kernel.org>,
+ <virtualization@lists.linux.dev>
+Subject: Re: [PATCH net v3] virtio_net: fix teardown and queue access after
+ a failed restore
+Message-ID: <20261230121632.6bdd9c58@kernel.org>
+In-Reply-To: <OS3PR01MB1025190F862B9F9BF43E20297E723A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+References: <OS3PR01MB1025190F862B9F9BF43E20297E723A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,58 +62,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAFtlNWsC/yXM0Q6CMAyF4VchvXYRBkr0VYgxZRykRgdZpzEhv
- LubXv7tybeSIgiUzsVKAW9RmX2KaleQm9jfYGRITba0x8rWpVE8xgiNajyi0WUOPIi7jvKBmgb
- ccns61A0sJWIJ+D2S0F3+ra/+DhezmRc9K0wf2Lspn5K5f7J42rYvCozweZsAAAA=
-X-Change-ID: 20261230-selftests-net-sporadic_fixes-4ea7a79534e2
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798661473; l=1474;
- i=ricardo@marliere.net; h=from:subject:message-id;
- bh=xoec5iKLPn+wKftfmHs+YlNwU+7CDNZljhpRmfag6i8=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgguRCc5X8/UX9M40lkMnr//aFGOhce
- x5ezt8MFNUFlqYAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QKRVpmE4WRiaQfQIG8AOcFc6r5rNiFsPsA4hspPKzQMCcsvZ6a7JIEd+43Extk8Hp+0M9XGcvsF
- Nd1+qu4JYkQU=
-X-Developer-Key: i=ricardo@marliere.net; a=openssh;
- fpr=SHA256:pzhe0fJpYLz+3cZ33FFPhIfaUElk9CXPFFXmalIH+1g
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-This series was prepared with LLMs, but with extensive testing. The issues
-were found through openSUSE and SUSE CI. For now we ignore the issues but
-the tests have room for improvement. Please consider merging, thank you!
+On Sun, 27 Dec 2026 06:12:37 +0000 Jiaming Fan wrote:
+> On suspend, freeze tears down the queues. If restore then fails, the
+> queues are gone but the driver does not know it. Reading the stats later
+> uses the freed queues (use-after-free), and unbinding the driver does
+> the teardown a second time (oops).
+> 
+> freeze sets the detached flag on the netdev, and it stays set until
+> restore succeeds. So use that flag: if it is set, do not touch the
+> queues.
+> 
+> Open and attach must be atomic, so do both under RTNL. Otherwise close
+> can run after open but before attach. It still sees a detached netdev,
+> so it does nothing, and NAPI stays enabled on a netdev that is down.
+> 
+> Found by an AI code review agent while looking at the virtio_console fix
+> for the same failure [1]. Reproduced in QEMU by injecting an allocation
+> failure with failslab; the kernel was not modified. The reproducer
+> passes with the fix. The kernel selftests were not run.
 
-Signed-off-by: Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
----
-Ricardo B. Marlière (SUSE) (6):
-      selftests: forwarding: [ip6]gre_custom_multipath_hash: Use more flows
-      selftests: forwarding: bridge_locked_port: Flush neighbours in MAB test
-      selftests: forwarding: dual_vxlan_bridge: Disable IPv6 autogen on w2
-      selftests: net: gre_gso: Wait for IPv6 DAD
-      selftests: net: icmp: Wait for IPv6 neighbour resolution
-      selftests: net: fib_tests: Wait for the mangle test server
+Maybe this is correct but I think we should step back and first ask what
+state we want to leave the device in after failed resume.
+My intuition is that we should unregister or at least close the dead
+netdev?
 
- tools/testing/selftests/net/fib_tests.sh           |  6 ++--
- .../selftests/net/forwarding/bridge_locked_port.sh |  5 +++
- .../selftests/net/forwarding/dual_vxlan_bridge.sh  |  1 +
- .../net/forwarding/gre_custom_multipath_hash.sh    | 40 +++++++++++++---------
- .../net/forwarding/ip6gre_custom_multipath_hash.sh | 40 +++++++++++++---------
- tools/testing/selftests/net/gre_gso.sh             | 10 +++++-
- tools/testing/selftests/net/icmp.sh                |  8 +++++
- 7 files changed, 73 insertions(+), 37 deletions(-)
----
-base-commit: 14fad56fae1997855d9dc227ba62e4c2a6b36416
-change-id: 20261230-selftests-net-sporadic_fixes-4ea7a79534e2
+> @@ -5830,17 +5857,24 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+>  
+>  	virtio_device_ready(vdev);
+>  
+> +	rtnl_lock();
+>  	if (netif_running(vi->dev)) {
+> -		rtnl_lock();
+>  		err = virtnet_open(vi->dev);
+> -		rtnl_unlock();
+> -		if (err)
+> +		if (err) {
+> +			rtnl_unlock();
+>  			goto err_destroy_pools;
+> +		}
+> +	} else {
+> +		/* The device may have been closed while detached, leaving the
+> +		 * queues stopped by detach. Attach only wakes a running device.
+> +		 */
+> +		netif_tx_start_all_queues(vi->dev);
 
-Best regards,
---  
-Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
-
+We are starting queues on a device which is not open?
+The comment you(r LLM) added is impenetrable to my human mind.
+It should explain why you're starting queues on a closed device.
+-- 
+pw-bot: cr
