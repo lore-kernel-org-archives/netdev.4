@@ -1,161 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.65.95
-ARC-Seal: i=4; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798640219;
-	b=ckOlwAwCepxpFmvoUdsWqgYLvM+5CjliEu13gN3vET25Ook3wTXxK9LrYWjUToG+cfbV
-	 mCRDcHw0vDtrlKE8JcFb6vvz8u2V7O4EJhsOLICmr92g3BnmP9NdBzEsiwwx+FwxJnZI1
-	 1PfXcFnBvFLYdKKtfLDulYEfU/4WCNzdcjWtrZnmLGtKHmOifscB7UDwVjEzf7BPa7fa8
-	 vdcqIKrIc3LQBh885W+lNykm9hDoZvP+NyFTQz2nCSDCdaXRgC0XwWpoiOXZjpeS710f+
-	 RRpEpOnqj4vNS/DeYLgqNi2+VwY314S1yftQ3m13cWTU3mItwDuNjkq0vW5NrI/SjCQ==
-ARC-Message-Signature: i=4; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798640219;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 DKIM-Signature:Authentication-Results-Original:Received:Received:From:
-	 Date:Subject:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-CLOUD-SEC-AV-Info:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-CLOUD-SEC-AV-UUID:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2yeoYu6mdGQltOJSzswqir5BlHJMSuHKIIwXPnPbcDY=;
-	b=Jk1/zoRDFur/+hS16ziT6zjhpzzMdykt/+TXtmBpa+qiVh7m8K+IxPUfIhddpH74DR0r
-	 AHlxePM/JikXPDp15gMx3RRDZKcdx/NOn2zTyuC8MUlXjAyQ9Ska+m/FRc/6u3g1ja/bl
-	 FvageEiXaw/JpA7IYPdwzPzBpcZA1ibJeySyZw2LmxbPf/ir83cvLEfVe+yxOoKUFFl7Y
-	 ux/eYt2rDUkuAbzUY+fvgHzkCTn4d8QGLaq3t4H0NdTMn78GMEQE87+uhGQU7fZk2PjWW
-	 XMZHcBgNQmnYIXDk+VsUCO0K5vPYV0OdB7CNlNka6h11i/ei18rgx6WwuW4x4Z63Jcg==
-ARC-Authentication-Results: i=4; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=solid-run.com;
-	spf=pass smtp.mailfrom=solid-run.com;
-	dkim=pass header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=M1KqaJVz;
-	dkim=pass header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=M1KqaJVz;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.65.95
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11021095.outbound.protection.outlook.com [52.101.65.95])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798640864;
+	b=cwEsszSOB3f5FaJb1by2l1CXs+7mguNccrcD+XySx1eb+XvwkB2z2kWqUfikq8kT/Qoz
+	 t9g4BvagxcAIjV/T4XmCBNPNb5GJw5zvSQha0n7FKVapR3AphhYVZSEeWGggohteZNsLM
+	 NJq7irgi1d9s0+IY7q+p79SmNcAJfnWDKVX+lbVwuZVzYCRRzrjOZSLhXSbV0HpD2i1tm
+	 Zvr4LvMB7RrDhWJBi9nxB2iqpIVSnFPRI7cVAGNSgc32AfPYQ3h3xZ7soNnQw4Oe2IHSa
+	 11wCUJptYkmHNs64GH5Trn/ESt54Bn8tXWvTZ5wkz1gPpc2izECVRPc8UPSXjXNXFXA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798640864;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GNAhrkDMApbVxF7fMZjOpy+z2PsCl1lYEApDGRueHRw=;
+	b=NmwSdhjXI2oodEcJorBNJfIKaqLqhMHbzxQvur0REkYpyQdzDVPHBCTw9hbJzVV5Oztj
+	 rmiNwV6uyHr23DvDlvtZppNt8TN2x+Sr19hGbLz2LTEv+dD9bZpWkpa+5Es1pmWuHi0yO
+	 QsGr2dl1LpOBLy4nQN5cNkYYXfyADgbpCT8Ob22ZCrdQeTptx0t/Z/mzCIYcfooGlYZQR
+	 Q0unVJq33yPi35JVvqh+CFYUpxrjGjTdAKZBDMZ50c9vZAUKEOLRre9a4q/EMsY8qvYp/
+	 2bqi0XemjFfmxUrNIS/chkZ9Nr24q1vSsgRj636Z4LFgX7DuSPYzRU9zz+HSwgO83lw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vr9S1/V0";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6512460A2623;
-	Wed, 30 Dec 2026 14:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6512460A2623
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=solid-run.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=solid-run.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F76C606A682;
+	Wed, 30 Dec 2026 14:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=M1KqaJVz;
-	dkim=pass (2048-bit key) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=M1KqaJVz
-ARC-Seal: i=3; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=swNKH3vYv50rzWp+Iz5yuw9GqhqarPI3Eu89a9RrOQHSl91VUjXBuDdF7eTXhVABi2lZj9BYXiVqRjF+78lbfdlMNhfaFHi6xRQioaoR81obzzARTxCRAaOpT1aONMYw/G3z5/uJKGiLIPlYUYThJrfNajVmhZL3WGcGQ45vnQ6vYLKuClDMro+Qkt5wx9atvnjTUy/zIf2p8d8P6RwWcrbvhq8V6GXceZfNG/cgIT4al+qzp3sGSc+V1dCvX5aN4//ZKGMbVzGYuQbKGVRj1vvK/ttmxI4q/a/rj89LLrw4k20JboIi/IPxzlDq8aGHn2ibVtwbCBrhsmnvF9sLgA==
-ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2yeoYu6mdGQltOJSzswqir5BlHJMSuHKIIwXPnPbcDY=;
- b=uv55AXhAoqM2L9xoyZPXrbSeSBoXGXRKjmcC0uY2czCaYHjAASeM3H9aY8/caO1EvAgJ4xLD46GgIrBg5sozMaQYhKfbRXZ1x70SbB44AfP2BcS11bPLdmq/eVPLWfatPki+R2eK0xd0pQ6w+EjKYDwIi02GbV/c8GLpf/qrl1Vg+f2vO7CSQ/xsuISZMY6x7hky/Xes9hULpgZCcD74QoF8smJxYVW74g3Zl8mE/8kkR5YHqg58LE1Dx1wF5LjDodaC11EwhGQ63ZtYJlK6iuhoZdd0/WuKtdLgJ7v88iBow9pWHCSPyjYfECA3LB/zpuLvYd+CvnkAklPREpyZEA==
-ARC-Authentication-Results: i=3; mx.microsoft.com 1; spf=fail (sender ip is
- 52.17.62.50) smtp.rcpttodomain=armlinux.org.uk smtp.mailfrom=solid-run.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none
- header.from=solid-run.com; dkim=pass (signature was verified)
- header.d=solid-run.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=solid-run.com] dkim=[1,1,header.d=solid-run.com]
- dmarc=[1,1,header.from=solid-run.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=solid-run.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2yeoYu6mdGQltOJSzswqir5BlHJMSuHKIIwXPnPbcDY=;
- b=M1KqaJVzTRbiNL1bKb+YE0YG5CRKw6bqbBQdz7JRtQztOWBEGWKJ+Afjmp0+2OjWlp6rPwcbYcDy/hE+cG4jwPdiUxyteTJQDJ+iYOyq6vO0tL9yycGmy12DGRL+9e/7ddsyTU7sggOV6lq5PNJYSk+nj5kP8ARt6ffJijzOVb3+E0TiMUH5Ctoohbflu94DAFBWgaLJyj8gzIDluPgfh3kj06oxk4IhaYw9SKrzOgDbmqavGnB22uf5hPyBi98jnFoSTP/busBEfZzQDwEDmTYqL+P6CKCj+h8zX7+2YuTPntFMKYY3EOrl6v7aRSkcRHG5crPsNxKTIaR2x9LxHg==
-Received: from PR1P264CA0186.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:344::15)
- by DBBPR04MB7593.eurprd04.prod.outlook.com (2603:10a6:10:20c::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
- 2026 14:16:51 +0000
-Received: from MI3PEPF00008556.eurprd05.prod.outlook.com
- (2603:10a6:102:344:cafe::69) by PR1P264CA0186.outlook.office365.com
- (2603:10a6:102:344::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend Transport; Wed, 30
- Dec 2026 14:16:50 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 52.17.62.50) smtp.mailfrom=solid-run.com; dkim=pass (signature was
- verified) header.d=solid-run.com;dmarc=pass action=none
- header.from=solid-run.com;
-Received-SPF: Fail (protection.outlook.com: domain of solid-run.com does not
- designate 52.17.62.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=52.17.62.50; helo=eu-dlp.cloud-sec-av.com;
-Received: from eu-dlp.cloud-sec-av.com (52.17.62.50) by
- MI3PEPF00008556.mail.protection.outlook.com (10.167.240.10) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8
- via Frontend Transport; Wed, 30 Dec 2026 14:16:50 +0000
-Received: from emails-9821378-12-mt-prod-cp-eu-2.checkpointcloudsec.com (ip-10-20-6-239.eu-west-1.compute.internal [10.20.6.239])
-	by mta-outgoing-dlp-596-mt-prod-cp-eu-2.checkpointcloudsec.com (Postfix) with ESMTPS id DAE7C804D0;
-	Wed, 30 Dec 2026 14:16:49 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=checkpointcloudsec.com;
- s=arcselector01; t=1798640209;
- b=q7hFDQ5Q3J0yikgLzT9wR4rqb4DSIDb0NavmZ1NWRqF8Wnuly2iB9y825uUJZTe/O48Lu
- +jfn3DRTxTDQkeWuQhRARldthFPi5riKTHPO1vXRJrAZ++xApjs4+QNFjeozZIDzKDLOPkJ
- EW1+u9B5LihgyQ05e10Lejapu8NAvuk=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=checkpointcloudsec.com; s=arcselector01; t=1798640209; h=from : to :
- subject : date : message-id : content-type : mime-version;
- bh=2yeoYu6mdGQltOJSzswqir5BlHJMSuHKIIwXPnPbcDY=;
- b=E0TKAK9YmIcuUbgm0JxgGWVx9WUQUpw1XF5+XB1wtdu4avG+kJ92rp+aTyVR5apCzsYft
- +aYV6JjqYJCplkbE/QT7SUQInxlBRAwLFY9qfroSo8ohFxvVW2EadLM2dqHS4OlxyaZ6jI2
- vUbqpkiApcoAsB9OwwbMpKuWY+kMKqY=
-ARC-Authentication-Results: i=2; mx.checkpointcloudsec.com;
- arc=pass;
- dkim=none header.d=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=solid-run.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2yeoYu6mdGQltOJSzswqir5BlHJMSuHKIIwXPnPbcDY=;
- b=M1KqaJVzTRbiNL1bKb+YE0YG5CRKw6bqbBQdz7JRtQztOWBEGWKJ+Afjmp0+2OjWlp6rPwcbYcDy/hE+cG4jwPdiUxyteTJQDJ+iYOyq6vO0tL9yycGmy12DGRL+9e/7ddsyTU7sggOV6lq5PNJYSk+nj5kP8ARt6ffJijzOVb3+E0TiMUH5Ctoohbflu94DAFBWgaLJyj8gzIDluPgfh3kj06oxk4IhaYw9SKrzOgDbmqavGnB22uf5hPyBi98jnFoSTP/busBEfZzQDwEDmTYqL+P6CKCj+h8zX7+2YuTPntFMKYY3EOrl6v7aRSkcRHG5crPsNxKTIaR2x9LxHg==
-Authentication-Results-Original: mx.checkpointcloudsec.com; arc=pass;
- dkim=none header.d=none
-Received: from MMZPR04MB400504.eurprd04.prod.outlook.com (2603:10a6:190:28::8)
- by VI0PR04MB989203.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
- 2026 14:16:37 +0000
-Received: from MMZPR04MB400504.eurprd04.prod.outlook.com
- ([fe80::2f52:2d22:c7b3:4292]) by MMZPR04MB400504.eurprd04.prod.outlook.com
- ([fe80::2f52:2d22:c7b3:4292%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 14:16:37 +0000
-From: Josua Mayer <josua@solid-run.com>
-Date: Wed, 30 Dec 2026 15:16:35 +0100
-Subject: [PATCH net v3 11/11] dpaa2-switch: Disconnect the MACs before
- unregistering the netdevs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr9S1/V0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B861F000DA;
+	Wed, 30 Dec 2026 14:27:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798640864;
+	bh=GNAhrkDMApbVxF7fMZjOpy+z2PsCl1lYEApDGRueHRw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Vr9S1/V0FIXVCYYZlJ0Scqcm/8QGKctis3El72PZkJgS3v/PSiL/0GbYKz2Cc8yEm
+	 UATJ6nXjQU3bJMhNVbb7Aw6MI3z3drcrf79dtQs9/UlJoQo121hmSVsjvR62rtT3s3
+	 26lGoFCL3qgnqgoUyLHOIUb5Y6+4esSX1ld+ntIb6BmGjXAFuSMJmeuxj7biK2CweQ
+	 pKOiG7vb9sWzoQxhPQt5EeACZNZ339ymvHrZWogk/Qg2ZrZSOOca6PcbJH1eJYEZbN
+	 Eh4dvikNwiQ6bU3CmDqJOP9OSJXh7PlsqekmcjMCgQZvLFA7qvz3jb3AUtq2z/7cFb
+	 IuSD11YQBVkdg==
+Subject:
+ Re: [PATCH net] virtio_net: fix out-of-bounds send queue index for XDP
+From: netdev-bot+sashiko@kernel.org
+To: omermetekaya0@gmail.com
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, xuanzhuo@linux.alibaba.com,
+ sdf@fomichev.me, dust.li@linux.alibaba.com, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev, bpf@vger.kernel.org
+Date: Wed, 30 Dec 2026 14:27:42 +0000
+Message-ID: <179864086292.2435140.6262498265824183102@kernel.org>
+In-Reply-To: <20261228145343.299794-1-omermetekaya0@gmail.com>
+References: <20261228145343.299794-1-omermetekaya0@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-dpaa2-crashes-v3-11-fca80faac3cb@solid-run.com>
-References: <20261230-dpaa2-crashes-v3-0-fca80faac3cb@solid-run.com>
-In-Reply-To: <20261230-dpaa2-crashes-v3-0-fca80faac3cb@solid-run.com>
-To: Ioana Ciornei <ioana.ciornei@nxp.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Russell King <linux@armlinux.org.uk>, 
- Ioana Radulescu <ruxandra.radulescu@nxp.com>, 
- Robert-Ionut Alexa <robert-ionut.alexa@nxp.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew@lunn.ch>, 
- Razvan Stefanescu <razvan.stefanescu@nxp.com>, 
- Bogdan Hamciuc <bogdan.hamciuc@nxp.com>, 
- Vladimir Oltean <vladimir.oltean@nxp.com>, linux-kernel@vger.kernel.org, 
- Josua Mayer <josua@solid-run.com>
-X-Mailer: b4 0.14.3
-X-ClientProxiedBy: FR2P281CA0026.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:14::13) To MMZPR04MB400504.eurprd04.prod.outlook.com
- (2603:10a6:190:28::8)
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -165,116 +66,248 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic:
-	MMZPR04MB400504:EE_|VI0PR04MB989203:EE_|MI3PEPF00008556:EE_|DBBPR04MB7593:EE_
-client-request-id: f9fb72c5-3e09-4fa8-bce8-bdeea5c7532b
-request-id: c710a0b1-2674-4216-6a87-08df667f8452
-X-MS-Office365-Filtering-Correlation-Id: bcbb6b30-b249-4c0a-f181-08df667f8be5
-X-CLOUD-SEC-AV-Info: solidrun,office365_emails,sent,inline
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|261223233116899003|23010399003|366016|1800799024|7416014|376014|52116014|10070799003|56012099006|6133799003|921020|22082099003|18002099003|261021123027099003|261021121427099003|261102123227099003|261026140227099003|261009223027099003|261026121527099003|261022105027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info-Original:
- x8hLFT5/8+MtkaHvLPfHcDuX0K2yk/zO+QJh3KDVULbsK9BoUrP5EBpoE82P89KAx1CKY8NIEg08PFSatMb9t9slThhuU056UWFH/jaNtl79QJLnp+KRcj6nAQiqogId2qF97NWQzhZ3xmMck253tG+OdcJa8X1YwS8AdKLyVV/iiw4Dm0mE1HeDWQPw/BjNKCdkz9LAkpYB2HOyJ8EKeQ6wP+RhsGRCu4mgMFU6SI7VPWxy8h6vNoTPfZfy0CZmOqb9IDcdOBDfttF8tDxal8qC/aQELAG2aaAS8KcBickUp1tOkPlTsfq8cAy1+NeEfVncbOwaLM0cZ1A+S+Sto7r0I0efWJBVGfRFZGteykFDUPa3GJyZdPTIDOkx0+NWEBNogDd20dQgQlY3tNdzpEFsAYS7C7YaJLFfzlpnfNloVD9YFxGmrwi2Z75D5cMoFYlUfJsGo5dXy0owIhKwwUwclDbAzUJPzKB9NKWOyrsRieS10HTEmJe0UR4v41ElF0tyI9EhmS03J5bIXNLoB7wvEIkxSkJJGPdLvKodVFlAsYICRiHHFbPKhEezYBZGPk12zdKqwQ4EnoCf/P94jLOe0U44F+AgwSPImSk1+TnSw4NX3njfquxmhH0nzIF/LkNnT0ltkCtHZHuCX88ZNtvu2eIfXU/4xjSd5OGgDAg9EoFXYhBof/9/LlOzJMyieqGEgFWRVrINo6JfDJoVZg==
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(366016)(1800799024)(7416014)(376014)(52116014)(10070799003)(56012099006)(6133799003)(921020)(22082099003)(18002099003)(261021123027099003)(261021121427099003)(261102123227099003)(261026140227099003)(261009223027099003)(261026121527099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
-X-Exchange-RoutingPolicyChecked:
- iz/ynKGUlIzcvX27o6vCHOqXDjS0WV9nJI6SEBelGTgJxRBKQdyNy6K0Fexd+gmdYl6upXlqTCbjnQuDcqp9u93VawT2tCu+UfHxbHLmDQ4XzaHAe6mvArc6OKqpge263gpl3ohU0Z5+D4zB74SPn1WMmLF+Rr6jrbN7k9z7e2nBIuvJiZTqeoA1OrwE+U6BHnvCcmwm7mgepW/Xlzoqn2aTiihZLKsiKr4kVur8UR2lJYp4jhBPU6LjDJ1bKrCFYYdYF0lLHTeOfpz3oRxz5ssWdYP12MqdoY10cAcDgUr1fIxzD6IreAcoIFTX2pZXGTP8gPMsjGj+1jFFEItLcA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB989203
-X-CLOUD-SEC-AV-UUID: 6365ab976fcb48cda579236c2ca255c4:solidrun,office365_emails,sent,inline:68ce1f119901bf6805c4595a8e2a14cb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZCBFVylHCT0wsdminHwb5j1ue7EiGjG4Nnpm4soM1J/3u2Nqhq2T0Iam1Mjf71i7uoNOP42uzZDMReGUlpQpWyWZ9SnQEXFWN340UQWWkhCvOIR7LnwpoEq/T4J7LZGzYIforbOUnkyEOJMVIYPUgIyIjIHL7iQWmVhbjY8Q5QoapO8xPSnkwEvcAhGbnF8tVCMfwbCtbpdj7zFBRwxDje2FXMr/JfE/qeuQkEzJrKDOcVD1Q6g0iHe3HI+jOHylJs890ZZ9uNLs6f5cctYJm8IO3Tw2PukIrvqZVfb1XezwbgXjJLl8HpbGkwAhVmxpm7ttmR7KNpiHMTs/3KSXtg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2yeoYu6mdGQltOJSzswqir5BlHJMSuHKIIwXPnPbcDY=;
- b=OVTHDDx8vAkPFY2xzJ9yBnjbFjyHI7EKrYhp5SxVT90L18mhJ5AXsOilYfuwhmj1GUblk7oL8YuZUhevFff72AiXaBHaOj+l62AAy3SP+LuzFFe+sC8qiZy54wD0Sha/YEbHd+B0qyrg6c8/9BnkoHe7rczHV6nr0EGPl7xjvNCge1jhEyL5uvHFGqiTLTdMWeEltqdwvYDY1Z/zA53sLgJYLJ/R4KXBgrQdL+rPhJXz8TxVVveNQo4C/hMn3dyXWGrHh0hnqR0BH0DAzZpa1IXq7bdVQgflKHUm9m4RU/yzHpxrfU9L3469G070U73XcrVUQJYcrlnPnFEz8p7tnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=solid-run.com; dmarc=pass action=none
- header.from=solid-run.com; dkim=pass header.d=solid-run.com; arc=none
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- MI3PEPF00008556.eurprd05.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	c710a0b1-2674-4216-6a87-08df667f8452
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|36860700016|1800799024|35042699022|23010399003|7416014|376014|14060799003|82310400026|18002099003|22082099003|921020|261026121527099003|10067099003|261022105027099003|261009223027099003|261021121427099003|261102123227099003|261021123027099003|261026140227099003|261028144727099003|6133799003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	COfo4EL3srwGYbrwo4NzviJH7zKLECVVFDlImDUEXPHZg90OzJpDpfKNU6kXJQtXYya1orK8VBWgAwOjpLXxzwyhTMtANK0M+FK2020aa54ZSHny5bYNIR28SG9HPfRhu8+bpR36b9dlgfrP10F7Kuz8FL1NKkzBVZ9u42LBvN901QiYNWsAAThCEFwr3sfMgRXt7Zn36wG//lxuy3ssr3TpLFgKkz3/CUnfLPfnFJuoCkx6zEAfkUFmOd2/RAxJzGV5ZU2bM7qAXYRZRBg2KSFSDCXUBy9RXo48CUDZ120CXO7UQDdJ3i6v2kLw3hspxPfuQpoKFDlSbHKKAicFsFXZGd1Jo1qy7NG9mP3TIxh3vGxxlHGJylEbBe6l3NANWkmyZVJDjbrdrWjBvkf+XyUDbZCM5cD7CN6s+E7DuRDtY/Qn9JHF2zBgJet+N7/zNgoF+UoaHybRZQHBF7xO7lxuA9OQc8E7Z+Zl/xr2o/Xnl0sy4q6+11CAvCAvRf00AeFrxBypEszHPfIvAQW8IvOQbsozmwO33l/wN4QfBU+95vMSqXa3BfBx+b8rerNI197xv29LaeK95QKJps+Th2xG/yEZqIVBxyF06N/xtSJP/ExRB3yFZRNikx1enjcsqgfS8Y2AcAub82jr6PHQnt3ETuu2YEThK4772QvIbF21p4v8eq+V4AtJqtOlz67luvtZgIQ2TD0zHaH8njZdESJBhWFcpaNQW+Zf4LLWhsPPmQE93eZL15gJY9/el4WM
-X-Forefront-Antispam-Report:
-	CIP:52.17.62.50;CTRY:IE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:eu-dlp.cloud-sec-av.com;PTR:eu-dlp.cloud-sec-av.com;CAT:NONE;SFS:(13230040)(261223233116899003)(36860700016)(1800799024)(35042699022)(23010399003)(7416014)(376014)(14060799003)(82310400026)(18002099003)(22082099003)(921020)(261026121527099003)(10067099003)(261022105027099003)(261009223027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261026140227099003)(261028144727099003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	jgArqwJf3hSf+btQrv9ceoGY90LNVofhwxjIeIvvVO10xyIN77TpGsmRmE1/U4Dzg5GhK4I4j6D27YfRiDEkh1GDUv+HmWVNXRftNYn5J/sPZ/57LEtvJLQWD5eCKQZ+s22VphQOkvFxowPu7An1rSmUtmVUEsESWOPj3lgAR4SIkk5Zz+wJhV+7ytoA76O+0GEATsHz/2AFz1cpe5ef7A8yw0ZpvNBsPfhRd/LWQMP7R0daWSeZ9RGKvRMKEB4Ykb3/XQIiwECCjnciQmEdeFBSbc74jI9KeT89i/6u+RTyLLkq3giTdkTNT+9/Sv56jeqoJW7I3KIe6zk8JsRc8c0cLQyEK+eb1RMQBs4QZ2f0SkfkF6dRcjF94+M98h8mTbz3x7KR4CU2X3BbCDFOAGEjH31n7huvUTp1FpISx6vfMbPB0zNfJVYtWjmRmRDg
-X-OriginatorOrg: solid-run.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 14:16:50.2574
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: bcbb6b30-b249-4c0a-f181-08df667f8be5
-X-MS-Exchange-CrossTenant-Id: a4a8aaf3-fd27-4e27-add2-604707ce5b82
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=a4a8aaf3-fd27-4e27-add2-604707ce5b82;Ip=[52.17.62.50];Helo=[eu-dlp.cloud-sec-av.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF00008556.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7593
 
-phylib creates the "phydev" and "attached_dev" sysfs links when a PHY is
-attached to a registered netdev, and removes them on detach. A MAC
-connected by the "endpoint changed" IRQ handler has these links.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On remove the port netdevs are unregistered first, which deletes their
-sysfs directories. The later PHY detach then triggers a warning:
+Critical: 0 · High: 1 (2) · Medium: 0 (2) · Low: 0
 
-  kernfs: can not remove 'phydev', no directory
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-unregister_netdev() calls the stop callback, which stops a running MAC
-before dpaa2_switch_remove_port() destroys it. This is no longer needed,
-as dpaa2_switch_port_disconnect_mac() now stops a running MAC itself.
+- [High] The patch makes a non-zero vi->xdp_queue_pairs the only proof
+  that dedicated XDP send queues exist.
 
-Disconnect the MACs of all ports before unregistering the netdevs.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the XDP
+  transmit paths use a send queue without checking sq->reset, so they…
+- [High] This problem wasn't introduced by this patch, but the rewritten
+  comment above virtnet_xdp_get_sq() repeats an assumption that does not…
+- [Medium] This problem wasn't introduced by this patch, but
+  virtnet_xdp_get_sq() and virtnet_xdp_put_sq() each do a separate plain…
+- [Medium] This problem wasn't introduced by this patch, but the tx lock
+  used in shared-queue XDP mode does not serialize all writers of…
 
-The probe error path has the same problem when register_netdev()
-fails, as the IRQ handler can connect a MAC to a port that is already
-registered. Tear down the IRQs first, then disconnect the MAC of each
-registered port before unregistering it, in the same order as remove.
+--
 
-Fixes: 84cba72956fd ("dpaa2-switch: integrate the MAC endpoint support")
-Signed-off-by: Josua Mayer <josua@solid-run.com>
----
- drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+virtio_net: fix out-of-bounds send queue index for XDP
 
-diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
-index ee9f4638b0605..e2945631a2f28 100644
---- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
-+++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c
-@@ -4001,6 +4001,9 @@ static void dpaa2_switch_remove(struct fsl_mc_device *sw_dev)
- 
- 	dpsw_disable(ethsw->mc_io, 0, ethsw->dpsw_handle);
- 
-+	for (i = 0; i < ethsw->sw_attr.num_ifs; i++)
-+		dpaa2_switch_port_disconnect_mac(ethsw->ports[i]);
-+
- 	/* Unregister all the netdevs so that they are brought down and the
- 	 * shared NAPI instances gets disabled.
- 	 */
-@@ -4210,9 +4213,11 @@ static int dpaa2_switch_probe(struct fsl_mc_device *sw_dev)
- 	return 0;
- 
- err_unregister_ports:
--	while (registered_ports)
--		unregister_netdev(ethsw->ports[--registered_ports]->netdev);
- 	dpaa2_switch_teardown_irqs(sw_dev);
-+	while (registered_ports--) {
-+		dpaa2_switch_port_disconnect_mac(ethsw->ports[registered_ports]);
-+		unregister_netdev(ethsw->ports[registered_ports]->netdev);
-+	}
- err_stop:
- 	dpsw_disable(ethsw->mc_io, 0, ethsw->dpsw_handle);
- 	for (i = 0; i < DPAA2_SWITCH_RX_NUM_FQS; i++)
+This commit changes virtnet_xdp_get_sq() and virtnet_xdp_put_sq() to test
+vi->xdp_queue_pairs instead of comparing vi->curr_queue_pairs with nr_cpu_ids.
+The goal is to use the locked, shared send queues whenever no dedicated XDP
+queues were allocated, rather than indexing past the end of vi->sq[].
+
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 5eef2c3159638..69dc55b4e2636 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -1589,7 +1589,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
+>  	return 0;
+>  }
+>  
+> -/* when vi->curr_queue_pairs > nr_cpu_ids, the txq/sq is only used for xdp tx on
+> +/* when vi->xdp_queue_pairs is not zero, the txq/sq is only used for xdp tx on
+>   * the current cpu, so it does not need to be locked.
+
+[Severity: High]
+This is a pre-existing issue, but does the assumption in this comment hold on
+PREEMPT_RT?
+
+In the dedicated queue case, virtnet_xdp_get_sq() in drivers/net/virtio_net.c
+only calls __netif_tx_acquire(), which is a sparse annotation and gives no
+mutual exclusion.
+
+On PREEMPT_RT, __local_bh_disable_ip() in kernel/softirq.c does this:
+
+	if (IS_ENABLED(CONFIG_PREEMPT_RT_NEEDS_BH_LOCK))
+		local_lock(&softirq_ctrl.lock);
+	else
+		migrate_disable();
+
+Without CONFIG_PREEMPT_RT_NEEDS_BH_LOCK, the BH-disabled section stays on its
+CPU but can be preempted.
+
+Can two NAPI contexts polling different RX queues then interleave on one CPU?
+
+NAPI for rq A
+  virtnet_xdp_handler()
+    virtnet_xdp_xmit()
+      virtnet_xdp_get_sq()    <- picks sq from smp_processor_id()
+      <preempted>
+
+NAPI for rq B, same CPU
+  virtnet_xdp_handler()
+    virtnet_xdp_xmit()
+      virtnet_xdp_get_sq()    <- picks the same sq
+
+Both would modify sq->sg, the virtqueue and sq->stats with no lock held. The
+devmap bq_lock covers XDP_REDIRECT through devmap, but the XDP_TX path calls
+virtnet_xdp_xmit() directly and doesn't take it.
+
+>   *
+>   * Here we use marco instead of inline functions because we have to deal with
+> @@ -1603,7 +1603,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
+>  	typeof(vi) v = (vi);                                            \
+>  	unsigned int qp;                                                \
+>  									\
+> -	if (v->curr_queue_pairs > nr_cpu_ids) {                         \
+> +	if (v->xdp_queue_pairs) {                                       \
+>  		qp = v->curr_queue_pairs - v->xdp_queue_pairs;          \
+>  		qp += cpu;                                              \
+
+[Severity: High]
+Is a non-zero xdp_queue_pairs enough to show that dedicated XDP send queues
+exist, when the device negotiates VIRTIO_NET_F_RSS without VIRTIO_NET_F_MQ?
+
+virtnet_validate_features() only requires the control virtqueue for RSS, and
+virtnet_probe() reads max_virtqueue_pairs when either MQ or RSS is present, so
+max_queue_pairs can be greater than 1 without MQ.
+
+In that configuration virtnet_set_queues() returns success without updating
+curr_queue_pairs:
+
+	if (!vi->has_cvq || !virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ))
+		return 0;
+
+but virtnet_xdp_set() still records the requested XDP queue count:
+
+	err = virtnet_set_queues(vi, curr_qp + xdp_qp);
+	if (err)
+		goto err;
+	netif_set_real_num_rx_queues(dev, curr_qp + xdp_qp);
+	vi->xdp_queue_pairs = xdp_qp;
+
+With max_queue_pairs = 8, 2 CPUs online at probe and nr_cpu_ids = 4, can qp
+underflow here?
+
+	qp = 2 - 4 + 0 = 0xfffffffe
+
+Both netdev_get_tx_queue() and v->sq + qp would then be far out of bounds.
+
+With max_queue_pairs = 8, nr_cpu_ids = 2 and both CPUs online, qp is equal to
+cpu. That is a regular stack TX queue, so could XDP transmit on it race with
+start_xmit() running on another CPU, given that the tx lock isn't taken?
+
+The old curr_queue_pairs > nr_cpu_ids test was false in both cases and used
+cpu % curr_queue_pairs under __netif_tx_lock(), so this looks like a
+regression for this feature combination.
+
+Should virtnet_set_queues() handle RSS without MQ, or should virtnet_xdp_set()
+force xdp_qp to 0 when the queue count can't be changed?
+
+>  		txq = netdev_get_tx_queue(v->dev, qp);                  \
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can virtnet_xdp_get_sq() return
+a send queue that is in the middle of a reset or resize?
+
+virtnet_tx_pause() sets sq->reset under the tx lock and then drops the lock.
+After that, virtnet_tx_resize() calls virtqueue_resize() and
+virtnet_sq_bind_xsk_pool() calls virtqueue_reset(), both without the tx lock.
+
+virtnet_poll_cleantx() checks for this:
+
+	if (sq->reset) {
+		__netif_tx_unlock(txq);
+		return;
+	}
+
+but virtnet_xdp_get_sq(), virtnet_xdp_xmit() and the XDP_TX kick in
+virtnet_poll() don't, in either the locked or the lockless branch.
+
+If ethtool -G <dev> tx N runs during XDP_TX or XDP_REDIRECT traffic, is this
+sequence possible with a split ring?
+
+CPU1
+virtnet_set_ringparam()
+  virtnet_tx_resize()
+    virtnet_tx_pause()          <- sets sq->reset, drops the tx lock
+    virtqueue_resize()
+      virtqueue_resize_split()
+        vring_free()            <- frees old ring, desc_state, desc_extra
+
+CPU2, NAPI for another RX queue
+virtnet_xdp_xmit()
+  virtnet_free_old_xmit()       <- uses the same vq
+  __virtnet_xdp_xmit_one()
+
+The virtqueue operations only check vq->broken, and
+vp_modern_disable_vq_and_reset() only sets that under
+CONFIG_VIRTIO_HARDEN_NOTIFICATION. Can this lead to a use-after-free of the old
+vring, or a double free of an skb or xdp_frame?
+
+> @@ -1621,7 +1621,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
+>  	typeof(vi) v = (vi);                                            \
+>  									\
+>  	txq = netdev_get_tx_queue(v->dev, (q) - v->sq);                 \
+> -	if (v->curr_queue_pairs > nr_cpu_ids)                           \
+> +	if (v->xdp_queue_pairs)                                         \
+>  		__netif_tx_release(txq);                                \
+
+[Severity: Medium]
+This is a pre-existing issue, but can this load of xdp_queue_pairs in
+virtnet_xdp_put_sq() return a different value from the one used in
+virtnet_xdp_get_sq()?
+
+virtnet_xdp_set() updates the queue counts and then publishes the program with
+rcu_assign_pointer(). On the reader side, virtnet_xdp_xmit() does:
+
+	xdp_prog = rcu_access_pointer(rq->xdp_prog);
+	if (!xdp_prog)
+		return -ENXIO;
+
+	sq = virtnet_xdp_get_sq(vi);
+
+Nothing there orders the later loads of the queue counts after the program
+check on a weakly ordered CPU.
+
+virtnet_xdp_set() only pauses NAPI for its own device, so a redirect from
+another device can call virtnet_xdp_xmit() during XDP attach. Could it then
+see the new program with a stale xdp_queue_pairs?
+
+  virtnet_xdp_get_sq()    <- reads 0, takes the tx lock
+  virtnet_xdp_put_sq()    <- reads nr_cpu_ids, only annotates
+
+That would leave the tx lock held. If curr_queue_pairs is stale while
+xdp_queue_pairs is new, the qp subtraction in virtnet_xdp_get_sq() could also
+underflow.
+
+The window looks narrow, since the devmap path also checks
+NETDEV_XDP_ACT_NDO_XMIT, which is set after the program is published. That
+check is itself a plain load, though. The old test had the same double read
+and the same missing ordering.
+
+>  	else                                                            \
+>  		__netif_tx_unlock(txq);                                 \
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does the tx lock used in shared
+queue mode serialize all writers of sq->stats.syncp?
+
+When TX NAPI is disabled (napi->weight == 0), skb_xmit_done() in
+drivers/net/virtio_net.c calls virtnet_tx_wake_queue() directly from the
+virtqueue callback, without the tx lock:
+
+	if (netif_tx_queue_stopped(txq)) {
+		u64_stats_update_begin(&sq->stats.syncp);
+		u64_stats_inc(&sq->stats.wake);
+		u64_stats_update_end(&sq->stats.syncp);
+		netif_tx_wake_queue(txq);
+	}
+
+If virtnet_xdp_xmit() fills the ring, check_sq_full_and_disable() stops the
+queue and enables callbacks. virtnet_xdp_xmit() then updates sq->stats under
+the same syncp while holding only the tx lock, which doesn't mask interrupts.
+The XDP_TX kick accounting in virtnet_poll() is another writer with the same
+protection.
+
+Can the completion interrupt overlap with either of those updates on a 32-bit
+kernel? That would break the u64_stats_sync rule that writers are mutually
+exclusive. On 32-bit SMP, a lost sequence increment could leave the seqcount
+odd, and statistics readers would spin until another update changes it.
 
 -- 
-2.53.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228145343.299794-1-omermetekaya0%40gmail.com
