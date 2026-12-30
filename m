@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632450;
-	b=u3Gxw2MmlJrH5khrDitIXldCo44+uPTEHpjZbpPElnfYIpj1oiaiPMxCqH7Cv3bm1UmG
-	 E4FyFiXccNEJfMrWgIaPVEsQRxo81VZwkvqclqmcjSWOEpXsAETsSBex6yoDmiOXCKkHm
-	 HCjDCODW7Qlko1ziQne7cXlIMCiilMjzESyiTmEK/3FLfLvBzn6MXTuzniNOBpgYAKiSx
-	 W3enCf9pbKvpqPeHeFnt6iLQfxwIpRiQK4QSM3OrU11RersqgyGLZ/J0i9eXfL8UoXv9B
-	 Ro59T4puQ0+G4MWYClqzbSr54rJVfFXavsFoxBjJ/OYtySDOsLb2DibINh6a2s94Qqw==
+	t=1798632452;
+	b=TgstGumSikxEFX1mWMFsKOawuMV15HyqKAB2+dVLbfiDcXdORvRcR2MS7il6q2E+co99
+	 hdGXEA+7sxmr37XUIHcUoe4OjT9JZJdmA2paUELeOTB5QgBhicA4KLL3UJTiZrs4CCpzw
+	 Oeq8y1ClTNDU8ZaneAqCfSHngnrxElPaEN0Etn8js2SNdIT2V48PqVjMWY1wP7GcIiVzQ
+	 UYkgyU+Kjms7nrzQreh8OCgiBnWPRUoP8Pyx/zldTxAR06hfHbTozm8HCGiQrmLzseVqw
+	 Zl2I8Ke0EQr6CpeAut/eoxxcW8KZMavGZhtdCtTvNxG/nTaaioD/8YlMKnzSlHa3Gww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632452;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=rJi1hhmd9U9pJ1DCVyiLLLh4hNOHatYSpzVOTFymf60=;
-	b=4ZoDmaJxGclUnpeBtEwz7whyMEOlAif+/djXYQc3sazJNcFDglnTG/gig5stZmSHg3Gd
-	 osURThxyqMCW2IgGHzGE3oRsf3u1lWDWxdZ+xWchzG6KGRzZlAtUh2U1MAxpFaMMf9Eyv
-	 VRRuosN5P9Z3ySJw2F4EZnIbCNm+ug8+J7fBcsnTva7+YT18TrnG0h3w1XLzQOWB/tNa2
-	 6uqVtdAMysJWjNmek5V4Ql9VrkXIfi2rGdpjuQTevPwWbMWHX9tSERkbrWM9hKiiIaLSF
-	 IXOc+hxASbUhJJ7gtRFcXVrpbdfFnFblS1to6Z3upHFxjYoUAXtnir5h2AmR+RKvl9g==
+	bh=KpuED84Ie53GwO5YZjCI/4fMx/gIXL6b4QArabxThhA=;
+	b=Vgji/n8dD/A+u2ViJWwT96unaGBGjEfZiDs1zHvUOpr2eR+9dvuwLci+RP9O4Tz+Hzgh
+	 dVbL4r44unrbLGvGr9UacaJfPFB1O0U8IcsdOpnsqmmOqKre8/7XH7dEEeDoS/KrFqgFP
+	 FEC5ixj5l+p376FFyl/QLMEyFpWZy2FJaJgmmktVVokzQMRkV5JyjMoXSyr+NjOnpA60p
+	 9rxJqot9sQiXbXjxZbSKwqwfEa62iHcQx9L7CRNq2p2a1xl/QHThLBnozQX8SX1rmPOjc
+	 p6It5i8qXCNdfrUqD+rLSn2npC0C7csoxkOmvZ2lL+XxE5tUi8VL6swvDboaM+xWdcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMFwx6f4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBLTyISj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519AB606A688
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:07:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4D9606A688
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:07:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMFwx6f4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D83BA1F000D9;
-	Wed, 30 Dec 2026 12:07:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBLTyISj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D5FE1F000D9;
+	Wed, 30 Dec 2026 12:07:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798632449;
-	bh=rJi1hhmd9U9pJ1DCVyiLLLh4hNOHatYSpzVOTFymf60=;
+	s=k20260515; t=1798632451;
+	bh=KpuED84Ie53GwO5YZjCI/4fMx/gIXL6b4QArabxThhA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iMFwx6f4+IlUeoGlVleLwJzLl+SppADFih1OxRabPOvXsICeHFqRIG8+noXbO0yO3
-	 DApBKWD6QO+OLH85JkvNVaRHpCIQAmTk4LsqsT50y7tKILrpP3GU3VQm77AgrR3Ukw
-	 vEIWDhJG+WSksXyd8uMg1FKDyp6jV8NtnB+wVl8dO+UD1BNrUzDRLvErKXOi1Ebm6o
-	 E/IFfGfO8HcauzBL5lsJtDQkgIJRQpi09JkGTCEGrf/K4u2pzCbPNTgqGnkDebkvdg
-	 FHHSKComnYD0YV/ImwJpI2HANP4KuDRFk4xihvOjveVUMRk+korarcWAVdL8eSSoZG
-	 KzPzaepfG/RPg==
-Subject:
- Re: [PATCH net 2/3] net: hns3: fill system timestamps in hclge_ptp_gettimex()
+	b=cBLTyISjgNZY3vmYHPGQQyQKch/NO+bYvZzLVCHw4gxY+0dvJDQ0azajk5eqLYbyr
+	 G0UPlB4OgxMbK073609sB40ysZQHuvGFBd3H8O+n+1OfgatJpYar8Zj4f21YlAdlJz
+	 KRjarJDumXq2+fs5h+k0Sg7wvj0YekWOcvkIibGZuG2swlrMoZTqyA6A16aCLldcq/
+	 lSSF30DMZAbvT2DD3FFu2m9kPZUEe8prh+CBzNcV7fT9aYoxCudMV8m62w1U5p554X
+	 S9tRQwI14yuURa9m/AbKKkH/JQJhQoHh12GVoNRZXu+uqUcWRPnAysb7z/VC24+Clq
+	 mKkcXsqGpWEpA==
+Subject: Re: [PATCH net 3/3] net: phy: nxp-c45-tja11xx: fill system timestamps
+ in gettimex64()
 From: netdev-bot+sashiko@kernel.org
 To: saeedb@amazon.com
 Cc: richardcochran@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -51,10 +51,10 @@ Cc: richardcochran@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  huangguangbin2@huawei.com, andrei.botila@oss.nxp.com, hkallweit1@gmail.com,
  linux@armlinux.org.uk, radu-nicolae.pirea@oss.nxp.com, akiyano@amazon.com,
  amitbern@amazon.com
-Date: Wed, 30 Dec 2026 12:07:28 +0000
-Message-ID: <179863244841.2435140.904514441965082222@kernel.org>
-In-Reply-To: <20261226114652.3854815-3-saeedb@amazon.com>
-References: <20261226114652.3854815-3-saeedb@amazon.com>
+Date: Wed, 30 Dec 2026 12:07:30 +0000
+Message-ID: <179863245002.2435140.13095400213108324797@kernel.org>
+In-Reply-To: <20261226114652.3854815-4-saeedb@amazon.com>
+References: <20261226114652.3854815-4-saeedb@amazon.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 (2) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,117 +79,156 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In hclge_ptp_gettimex()
-  (drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_ptp.c:141-145),…
+- [Medium] In _nxp_c45_ptp_gettimex64()
+  (drivers/net/phy/nxp-c45-tja11xx.c:396-398), the pre/post system…
+- [Medium] In _nxp_c45_ptp_gettimex64()
+  (drivers/net/phy/nxp-c45-tja11xx.c:397-398), ptp_read_system_postts()…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but when
-  hclge_ptp_init() fails during a reset, its error path…
+- [Medium] This problem wasn't introduced by this patch, but
+  _nxp_c45_ptp_gettimex64() (drivers/net/phy/nxp-c45-tja11xx.c:397-408)…
+- [Medium] This problem wasn't introduced by this patch, but
+  _nxp_c45_ptp_gettimex64() (drivers/net/phy/nxp-c45-tja11xx.c:405-406)…
 
 --
 
-net: hns3: fill system timestamps in hclge_ptp_gettimex()
+net: phy: nxp-c45-tja11xx: fill system timestamps in gettimex64()
 
-This commit makes hclge_ptp_gettimex() fill in the system timestamps
-requested through its sts argument, so that PTP_SYS_OFFSET_EXTENDED has valid
-values to return. It calls ptp_read_system_prets() before and
-ptp_read_system_postts() after the three reads of the PTP time registers.
+This commit makes the gettimex64() callback fill in its sts argument, so that
+PTP_SYS_OFFSET_EXTENDED has valid system timestamps to return. It calls
+ptp_read_system_prets() and ptp_read_system_postts() around the
+nxp_c45_set_reg_field() call that latches the LTC.
 
-> diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_ptp.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_ptp.c
-> index d9b3641f55e6c..953aa89e068ce 100644
-> --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_ptp.c
-> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_ptp.c
-> @@ -138,9 +138,11 @@ static int hclge_ptp_gettimex(struct ptp_clock_info *ptp, struct timespec64 *ts,
->  	u64 ns;
+> diff --git a/drivers/net/phy/nxp-c45-tja11xx.c b/drivers/net/phy/nxp-c45-tja11xx.c
+> index a264616bb4e61..c1567e62cf4f6 100644
+> --- a/drivers/net/phy/nxp-c45-tja11xx.c
+> +++ b/drivers/net/phy/nxp-c45-tja11xx.c
+> @@ -389,7 +389,13 @@ static int _nxp_c45_ptp_gettimex64(struct ptp_clock_info *ptp,
+>  	struct nxp_c45_phy *priv = container_of(ptp, struct nxp_c45_phy, caps);
+>  	const struct nxp_c45_regmap *regmap = nxp_c45_get_regmap(priv->phydev);
 >  
->  	spin_lock_irqsave(&hdev->ptp->lock, flags);
+> +	/* Setting ltc_read latches the LTC into the read registers, so this
+> +	 * write is where the device time is sampled. The reads below only
+> +	 * fetch the latched value and are outside the pre/post bracket.
+> +	 */
 > +	ptp_read_system_prets(sts);
->  	ns = readl(hdev->ptp->io_base + HCLGE_PTP_CUR_TIME_NSEC_REG);
->  	hi = readl(hdev->ptp->io_base + HCLGE_PTP_CUR_TIME_SEC_H_REG);
->  	lo = readl(hdev->ptp->io_base + HCLGE_PTP_CUR_TIME_SEC_L_REG);
+>  	nxp_c45_set_reg_field(priv->phydev, &regmap->ltc_read);
+
+[Severity: Medium]
+Is the window in _nxp_c45_ptp_gettimex64() wider than the comment and the
+commit message ("Take the timestamps around that write") suggest?
+
+nxp_c45_set_reg_field() is a locked read-modify-write, not a single write:
+
+nxp_c45_set_reg_field()
+  nxp_c45_write_reg_field()
+    phy_modify_mmd_changed()
+      phy_lock_mdio_bus()
+      __phy_modify_mmd_changed()
+        __phy_read_mmd()
+        __phy_write_mmd()     <- latches the LTC
+      phy_unlock_mdio_bus()
+
+So on every call with a non-NULL sts, a full MMD register read happens after
+the pre timestamp and before the latch. Any wait for the MDIO bus lock is
+included too, since priv->ptp_lock does not serialize against other users of
+the bus.
+
+Can this bias the PHC-to-system offset that userspace derives from
+PTP_SYS_OFFSET_EXTENDED? The kernel-doc for gettimex64 in struct
+ptp_clock_info says:
+
+    The first reading is made right before
+    reading the lowest bits of the PHC timestamp and the second
+    reading immediately follows that.
+
+Would it be better to take the bus lock and do the read first, then call
+ptp_read_system_prets() and ptp_read_system_postts() directly around
+__phy_write_mmd()?
+
 > +	ptp_read_system_postts(sts);
 
 [Severity: Medium]
-Should ptp_read_system_postts(sts) in hclge_ptp_gettimex() come directly after
-the HCLGE_PTP_CUR_TIME_NSEC_REG read instead of after all three reads?
+Can this post timestamp be taken before the PHY has latched the LTC?
 
-The gettimex64 kernel-doc in include/linux/ptp_clock_kernel.h says:
+ptp_read_system_postts() runs as soon as the MDIO write call returns, but some
+MDIO controllers return before the frame has been sent. For example,
+orion_mdio_xsmi_write_c45() in drivers/net/ethernet/marvell/mvmdio.c waits for
+the controller to be idle, starts the transaction, and returns:
 
- *               the system clock. The first reading is made right before
- *               reading the lowest bits of the PHC timestamp and the second
- *               reading immediately follows that.
+	writel((mii_id << MVMDIO_XSMI_PHYADDR_SHIFT) |
+	       (dev_addr << MVMDIO_XSMI_DEVADDR_SHIFT) |
+	       MVMDIO_XSMI_WRITE_OPERATION | value,
+	       dev->regs + MVMDIO_XSMI_MGNT_REG);
 
-The lowest bits come from the NSEC register, which is read first. The SEC_H
-and SEC_L reads then fall inside the pre/post window after the nanoseconds
-have already been sampled.
+	return 0;
 
-ptp_sys_offset_extended() exports the pre, device and post times to user space
-as a triple. If user space takes the midpoint of pre and post, wouldn't that
-midpoint be late by roughly one MMIO round trip on every sample, always in the
-same direction?
+mscc_miim_write() in drivers/net/mdio/mdio-mscc-miim.c behaves the same way,
+though it is a Clause 22 operation and would only matter with indirect MMD
+access.
 
-The commit message says the bracket covers all three reads because they are
-not known to be atomic in hardware. A non-atomic read could give a wrong
-seconds value, but the wider bracket doesn't detect or repair that.
+If the PHY sits behind such a controller, would the device sample fall after
+the pre/post window, while PTP_SYS_OFFSET_EXTENDED still reports the window as
+valid?
 
-Would something like this work instead?
+I did not establish whether a shipping board pairs this PHY with such a
+controller. The FEC, ENETC and stmmac write paths wait for completion and are
+not affected. bcm-phy-ptp.c takes its post timestamp in the same way.
 
-	ptp_read_system_prets(sts);
-	ns = readl(hdev->ptp->io_base + HCLGE_PTP_CUR_TIME_NSEC_REG);
-	ptp_read_system_postts(sts);
-	hi = readl(hdev->ptp->io_base + HCLGE_PTP_CUR_TIME_SEC_H_REG);
-	lo = readl(hdev->ptp->io_base + HCLGE_PTP_CUR_TIME_SEC_L_REG);
+>  	ts->tv_nsec = phy_read_mmd(priv->phydev, MDIO_MMD_VEND1,
+>  				   regmap->vend1_ltc_rd_nsec_0);
 
-If a re-read is added later to handle rollover, both system timestamps would
-need to be retaken around the repeated NSEC read.
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but should
+_nxp_c45_ptp_gettimex64() check for MDIO errors here?
 
->  	spin_unlock_irqrestore(&hdev->ptp->lock, flags);
->  
->  	ns += (((u64)hi) << HCLGE_PTP_SEC_H_OFFSET | lo) * NSEC_PER_SEC;
+The return value of nxp_c45_set_reg_field() is ignored. If the read or the
+write in __phy_modify_mmd_changed() fails, the LTC is not latched and the
+previously latched time is returned as a fresh sample.
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-hdev->ptp be dereferenced while NULL after hclge_ptp_init() fails during a
-reset?
+The four phy_read_mmd() results are not checked either, so a negative errno
+such as -ETIMEDOUT or -EIO is assigned or OR-ed into tv_nsec and tv_sec.
 
-hclge_reset_ae_dev() in hclge_main.c calls hclge_ptp_init() again while
-hdev->ptp is live and HCLGE_STATE_PTP_EN is still set from probe. If a
-firmware command fails there, for example with -EBUSY because a second reset
-arrived and disabled the command queue, the error path in hclge_ptp.c does:
+_nxp_c45_ptp_gettimex64() then returns 0 unconditionally, and
+nxp_c45_ptp_gettimex64() discards that result and returns 0 as well:
 
-out:
-	hclge_ptp_destroy_clock(hdev);
+	mutex_lock(&priv->ptp_lock);
+	_nxp_c45_ptp_gettimex64(ptp, ts, sts);
+	mutex_unlock(&priv->ptp_lock);
 
-	return ret;
+	return 0;
 
-hclge_ptp_destroy_clock() frees hdev->ptp and sets it to NULL, but nothing on
-this path clears HCLGE_STATE_PTP_EN or HCLGE_STATE_PTP_TX_HANDLING.
+With this patch the system snapshots are filled in regardless of the MDIO
+outcome. On an MDIO error, does ptp_sys_offset_extended() now report success
+with stale or invalid device time, where it previously returned -EINVAL?
 
-A later hclge_ptp_get_ts_info() call would then pass its HCLGE_STATE_PTP_EN
-check and reach:
+nxp_c45_ptp_adjtime() also adds its delta to the unchecked value and writes
+the result back through _nxp_c45_ptp_settime64().
 
-	if (hdev->ptp->clock)
-		info->phc_index = ptp_clock_index(hdev->ptp->clock);
+Could the errors be propagated from the latch and the reads through both
+functions, and checked in nxp_c45_ptp_adjtime()?
 
-hclge_ptp_get_cfg() and hclge_ptp_set_cfg() rely on the same check. The
-get_ts_info path is reachable through ETHTOOL_GET_TS_INFO, which doesn't
-require CAP_NET_ADMIN.
+>  	ts->tv_nsec |= phy_read_mmd(priv->phydev, MDIO_MMD_VEND1,
 
-If a TX timestamp was pending when the reset failed, could the same work item
-also hit this?
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can tv_sec be sign-extended a
+few lines further down in _nxp_c45_ptp_gettimex64()?
 
-hclge_service_task()
-  hclge_reset_service_task()
-    ... hclge_ptp_init() fails, hdev->ptp = NULL
-  hclge_ptp_service_task()
-    time_is_before_jiffies(hdev->ptp->tx_start + HZ)
+	ts->tv_sec |= phy_read_mmd(priv->phydev, MDIO_MMD_VEND1,
+				   regmap->vend1_ltc_rd_sec_1) << 16;
 
-In that case, is the reference held in ptp->tx_skb leaked as well?
-hclge_ptp_uninit() frees tx_skb, but the hclge_ptp_init() error path does not,
-and a later hclge_ptp_uninit() returns early once hdev->ptp is NULL.
+phy_read_mmd() returns int, so the shifted value is a signed 32-bit quantity.
+When bit 15 of the vend1_ltc_rd_sec_1 register is set, meaning the LTC holds
+2^31 seconds or more, the value is negative. OR-ing it into the 64-bit tv_sec
+then sets bits 32-63, and the clock reads back as a large negative number of
+seconds.
 
-Could the error path do the same cleanup as hclge_ptp_uninit(), clearing both
-state bits and freeing tx_skb before destroying the clock?
+This looks reachable through clock_settime(), since timespec64_valid_settod()
+accepts values above 2^31 and _nxp_c45_ptp_settime64() writes tv_sec >> 16 to
+the hardware unchanged. A clock on the UNIX epoch would also get there in
+January 2038.
+
+Would casting the register value to u32 before the shift avoid this?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226114652.3854815-1-saeedb%40amazon.com
