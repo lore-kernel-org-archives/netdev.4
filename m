@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798625779;
-	b=ecIBpgz5DcaSVH1XIpCFDU2p+B/lratIZFif1N2WAXaecVBUAJgqSzkQ0Oggnu+Ei2xu
-	 JrsIrnYyVaIJ3GlkJVEYHHFoDHcWd3zQyjyhE8I1W4tGX6IyeqrU3cdXbPcnicWHLCqBx
-	 aDsuf7vl7fm+r8OAs7hxAeOoefYLiewqOMC5Hp7ZpThq/R44TmnJ51TfEZgosWZdSk6nm
-	 NcKo7n1Mz3ar6zucGpmhSP/VVcd+6vtAJGKAEXAFYp48QDoVp7CwPW+VqApUN2JxFX1kT
-	 1gtqFeJJOhs9LgxflHcosviNU/74XJDVw3m/oc9+KzLcF//8cidLKk2bTB2ZsuPiLBA==
+	t=1798627091;
+	b=sFePiCQFccYkaBffs2pJ7KAMzvDFVhcn82/yuLOoIC3uvNng/9YDwijOAqTfpZyz9RrS
+	 i/8rrOQQYY+a3tJ1QaNA1LvsXYq1mHTkr715iK1Yd6uXQ4Vbnx2UXWaucrgsv75X1ok6l
+	 dXCKlwWhXPPre7vGo8uZu4Hid0L6oJjZI1jmJI7VpcEHiF6/Kw4wadLGtd9NBQjMNZoz6
+	 ZoSD+3HXG1upj9PVjLKxMSAWI7ov2Yeo+HkE3f/Xw02xOCchtwviRrk1BxQGRLcrCMxfE
+	 +/74M3SOAjp4LWhTdZ8IezcfScixdJz4CyJQxt/5mmhnKMoCZz+v7Xny2LJD17Kd+ug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798625779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627091;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kxVDmFX2oAtPK2Q7gmSXOIz92JIu7eGZhty26zcnOcA=;
-	b=OTBmHu1yYLe1Mni4nTTFXp1ab/0fj/EBlu8VvEPMvrFF/5jBBA8ThZN1wYRZSkkbPEwO
-	 CxYSbOwmCgCwIargtgDRQ9lf7bHo1WORoEI3Ce08vwDVtensCxUWN5iDMci22ejtt6sJ+
-	 btKmJ3d4X9U1fU2gAM8qfj1pxD6wU0nAj8GD20rw63vNFoneya269NWQKpk3Th1305oZG
-	 34X+IVVGWHAUeG//m1JsGMCb82e7HVdvD/P+ETXmziHc9srmUs0/DikOCUrtTBl94ctDE
-	 Wk4qQTH91t92tx+n8L2X+LsuqFRQIbQWhB7HMWrMbLnT+YVkazQvPbeCB4WEpcpyehg==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=uaMGGBMCeLMZ5wk1GK+j9bksbefPXbAjF4aDoy7YBWQ=;
+	b=GAIO0jRXfRj4P/BCR0VctzSx4A3t6XfYDDbf2oKZ8gUKV0YskvetEPZmqR058Mm9JyQn
+	 EFcjcutdWZ5jfrXsg1IrqLz/15ZIyF/axwyF6uV2FYUcpmTjpn5VYehZCU8H2rXdGrWdv
+	 5HuvOwenGiME1FyAyusGXlBxZiGXHTJ9O7Wi4mvAHf4GVYuFK9tSxH4muGOPBqZnvBSgK
+	 5Y9LJ6Fla0AJ+aLrzYB0SrPS12+JorAx9pma2bfEZ688R4VwkTPApBwayKgVjbSv6Zqyc
+	 HiFJxACFs9/qMugpNcTG42MLJHDsEZigRC2303SKTFlLm9Hzo4a5iNsl67xas6iwntg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ADzAQ0jv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sC7yfP6Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5726606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:16:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5726606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E5B606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:38:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E5B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ADzAQ0jv
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8dfd7870927so4216197b3a.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 02:16:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798625778; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sC7yfP6Z
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c56b64846dbso1267804066b.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 02:38:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798627089; cv=none;
         d=google.com; s=arc-20260327;
-        b=jaMSuIj2yVl9bC7y4ZooWDWD152D7eP2fem7mgFw4k+bDuBJdz3yd+UVsW4sAZy5pz
-         rn1aqZyj5ApXoz9Mx5GUYNL2j7UJqp4LCn2fT/xOkMIHrvm6VK0KZoSPw6Kc1bdDIH5w
-         ax4AyosdvLjtZ59fRkW7Nv1vaobuhAXr3vD0KuNBD1L/NndUaiWZjCblRSqiPneTpqO6
-         3yeIxKzU0ckaU5a9TgT4fL6E5y/ad7RgpdsQh+oNqRe+HKj9wDkXcVV1QuUfcchYzO2s
-         BEojum3OFpr4V6gd83rAVMc3l4tNnKaXV3NjOlK9dwCIehB2w9WxIQM0okKavksdibpX
-         oLhA==
+        b=HBdoT3Rqrfjy7hA5L7hQCAwY0Todme1p+f7LO9MiwTt1hKFNPHkzhe8vKgrZtgTaIt
+         AHk6P393GLc44VzpmUk9cVfwwHnJwh7IultUUcSAa2e6EM8LrzJUlMJ4E5lX4KyHWx8E
+         2IInbCiYnbK1Jr5ZyPLKVyWH7GPZ+W2hKfLKIX76Gd952vwD8yErgIJfL/1ymn5B1wEj
+         Yq0BVk6Irka4R8qBPMV25VLm6S1iLJSmq5rJbZpyv8vH3xLIw6NuHcvn6fiB3RWnM4Lw
+         6TqsJmsP7MSYh8gw5k+p93n+sxTPEcpW/pFd4N2Mp1yOHSgGkjEW2Mc5av64DVAjr9gd
+         2qNw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kxVDmFX2oAtPK2Q7gmSXOIz92JIu7eGZhty26zcnOcA=;
-        fh=3EQm88IaoOaGu2Jj4zr4bB+HlyW1OzZsCg9BmwGUiM0=;
-        b=V58qY5a/0YNBdlFZYvrYGjBAR3ZEYBO/Ca67rDRYq+MDtcY20rOGYf8W/eX0R8emZf
-         EzFy4ji58+L+kj768bZzWiqUlKo/okWGtVZB0m2z6N9A9YstajSFQ/f3zAHn/SioKCcp
-         aGbce18LQM5JLDl0rwC2aiVipF6gjbVD7oy/AF8wNG89s7bcKHf7VfP/2YjZjKO032Fc
-         BIMcHbbobeyi73DGbbNLPgwZAGXbl4Dwn9v6yhS5vPza+mxHy0CjOOTRwkwqIsi4ySlb
-         nzHfB7BhsmjTCKFHmNR3+poqSLS+VFpPDlGrApeNVqJRELEKL/7LZ7uNMV8E6JEGeC9R
-         YMlQ==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=uaMGGBMCeLMZ5wk1GK+j9bksbefPXbAjF4aDoy7YBWQ=;
+        fh=VTpG9fZ2gN3kytdNdc2q9X90MgGuZKXlT76kGNOl/QU=;
+        b=XukeMCRzJ/Ujyp8/EWbCCQ5yS4BIa41O7XXtjIq2mhJjJMapIDZ+q8plyFtmXaTZCj
+         5eFL4zqEEOYbHVnf0yNILymZPKdjXha6ePTXGbersgXmzbsyIXbQvSE/EJuhkJuiqINO
+         6fonxnDaVZcTd0qTSeEiRicrEsQBEbApQk4BNADxdRkR+cD6Vb2gYkcw4REyx3uMVExs
+         KPYfls0hhmEWcPOOxusRjGNz3FOX1wnceu0bMH+0/SkYn71fMlw903aYVV2iAu2iKOp3
+         8LlYVmJDjiIjHXWWhT0yL70YvsI2nrTrWryjTuMC6tmGkEkm+f16+jpkGRBuy+yG8Tue
+         vIHA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1798625778; x=1799230578; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kxVDmFX2oAtPK2Q7gmSXOIz92JIu7eGZhty26zcnOcA=;
-        b=ADzAQ0jvxpjI5AX2lRKeQL8DnSW61NWwDEHNht8SPu7vocs6brkaM8XoCKNOJo0i2y
-         EJvrlFV1bBhvRohijqfnXnDRDx+CjeHriO/H9Qe/eqFPOdOmbX39gDRR8stx2VE1C44I
-         IRf/MwpiWA8nGAudVDOgRDnr0d/7JZHVUkY5g=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798625778; x=1799230578;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798627089; x=1799231889; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kxVDmFX2oAtPK2Q7gmSXOIz92JIu7eGZhty26zcnOcA=;
-        b=X85cKCVAt7ZFMf7sP33knvSRqMIZQy+Hjhs+czqacA+GZsC6L4TOQlfSlZgvakABnp
-         1SGOxtjNNzUUOsEG9hmDilZOjg0CVdyVOrWdGb+6nsKCprbzcNVpGY1KIpx6FmhKphAn
-         w4HhwmOiuw49t6OevpZhaeUL+I4EXKpRyBkjnz79z4yD7A2NZxLJLmo9PjId+JESbxx9
-         n5yK04LcKR5YH1wxlKuHZSCXAglrwFt4vCvP7KwboElKF7p0EXF/zh1JJ6UOYQDI+d5e
-         q9NQIq/bjrx02AReEGFjjsRHAOq581gfB15v41V0Qom2v+rxMKPr7+WHrxDWPY3EOG2U
-         EEiA==
-X-Forwarded-Encrypted: i=1; AL+hErH3T3l/GrSxyhUU8y0r+xJRiey423XFnR/niaCVsDcCgBBSOgovHtjnDCrq6gzKWXHe3lWZbz0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmYYMqdMhr5z2amxQMSpiJH0wHdpgcrizqb92L37VIZWCq8WFX
-	np5a9jRiJhheWdD2WUVYBdKY+LLjPTC7QVvX9312jlNztGYWVFCLL7x6hXFiEmKzSoKm7gvW7u8
-	X8eZ8QI33oWG+xtYLfyjwuCDoAcCmGPNLBE5B7UEY
-X-Gm-Gg: AZFdTZdMOKcNg/ih876iwWKNfFM3NxnYuv7kVlrJNt66aGt6ZfWChZUNqtS4Vr4fjgI
-	E/rpcVbBzKKVVlHCJCiME042KM5MrecFgB0tnCkF8tuJZ3K2AKGdtl/oGw5hUGK1Mgid7qFhWVa
-	2UIqX4IIUc8pq5DkM1LZfvZCx3qqq8EEoTPkKYVEnpyilr7Zvgfy9J3lJToGxK4mgAbTQz/7/Pv
-	hnpE/mr44aeRuVZb0j6vCvJxWseW7keiRPgNgdbTWHx5Y5IaGkZ0W3ybqdY5syA0cfRFZyAegNE
-	X449hQxcnT8sLP3OZM2y3iOQoj+vqa3+TyBmLXrunrL0s4en5tQ8RgbIQ9QmNkNMBDhjF3yXb+E
-	v4FvlTDPmcdFAMBZySnSu2DVEEnWF2lc3wuq+bmeoEWAJeXvGRKYrk1L3bnaVzUeja4L4CT3U2T
-	V3oBSTm7QWYJryMsKm8rqcCTsteNqQxqJv7s2LYtg5KnUgl6m+kgp2SsR9bWsy3oNhqsiQMqMsO
-	5qzY+bUUd+YtT9ro7+O6g1H/0ho
-X-Received: by 2002:a05:6a00:189f:b0:88c:e59e:e168 with SMTP id
- d2e1a72fcca58-8f274e269e9mr21192460b3a.52.1798625777985; Wed, 30 Dec 2026
- 02:16:17 -0800 (PST)
+        bh=uaMGGBMCeLMZ5wk1GK+j9bksbefPXbAjF4aDoy7YBWQ=;
+        b=sC7yfP6Z3iM/PE8JQFJ4wlhUqefUPualojOi75j6tt0fZrBCHnTxKKBU5kPXoObWO3
+         bjI+Tybuy87cF8naiDgNQbScFsl7n5Rn9u1aeE1iGJ/9RiJbCrI08eGHKtauXiwSKFRM
+         lveFp7KuOgwpRu7tghnDc7lBhzQEmY/LO7zr84Tp50zJ8/Itd2CBv041lOkDVMWi2WFB
+         bh0KPtEZn60xmibgbop7mc1yG2OXMKOnCLirCB1Q+Pghh15wDYF/SY4D0+nh5PUtEejm
+         8Mbr0EwGfmmzWeQlifuFHFFn21JGxusP5NvOsTAdci41xUFC6FmnF/7c3mV51csSZXM1
+         pJiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798627089; x=1799231889;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uaMGGBMCeLMZ5wk1GK+j9bksbefPXbAjF4aDoy7YBWQ=;
+        b=vUwoJsXuvLAH10UJ9onnnJ+VAhhc8sv9tBbOrxFlHOshkuowHW4AAxgQUtxFS4q9hP
+         HTkSWqH5qTjksL916w33e/n16YpNla275Yfz3FvENU0XLietoZvAcjRoXe82c81LXMJO
+         gSsd/cz7t5O2LzImaS1ZNxIZ593BVy7FwFkxfTNWR0AdAMWkogQ76AL5DLaVZ1Wm4t8i
+         Ipnlo4Yug7eAX5uwkjRE0gK0+ZzUFe/jOcmyJsA5iz89ENVrL9qley2lKtBOVIl/69Di
+         886Gnq8wLEyYFUmcUjkvuwQNPuVPc/LmjT8kdaphvEJnAuFiyl1DImLKxF+AC/nWBRib
+         KEzA==
+X-Forwarded-Encrypted: i=1; AL+hErHKZ41YeC2R5Gbo6bthqjNdoxbWie8bd50Z4tx18zB+9QQ4U1kF3ismn/P9C5jFbtL6CCg49mM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHI/oI+cmidjoLaRlvkg3+Dux4D3Gq1HDbeGkInaiFSIKP+a0yJ
+	bWmp6sPUogFiRFkaK5J4FfuhDTZ3csGPUxtw6ee0nYLEHPI87Hig3yQERpWCW6jwf6/VkSscsTS
+	a5n9CVAliOysvucqT50+LBZ6+Cw5DcPw=
+X-Gm-Gg: AZFdTZe6iUqfBQpO/bxsWACsqM4Bb0xEPFm/XyaSMWOvmV2ulPmMn3xhK9kjKdKAxrY
+	V2zTKTeXhfj+SMxzq1iNxmq6mAdRUcuwnXcAmwSa75RGjNkhrAO8mkFZtfDy0HIlP2U55RbmxqK
+	SGl9LZykkvVn01RKKgyjCMhYIr4wAhYmc8oXxXfiknKJgc/TQ6xZztsJXqaLObs3IMU1pWAvYdx
+	qKfL3KkVTR2ahkS5Jvux48JY3PMzPORuPvyZ60q5I2/XyXW/eNzzhF2XdDTuSYgOgVNd4nWuqRJ
+	es59SaubTCYJumeWUq+bKtNjvfFSJY01tFgpatl2KoJw0c6MbkSJ8mbvdR/F5l0jsL472bZ+JW9
+	YCpBbvlsrx+xr+M4kRcQ4KHmHQUzH3+fS5MVR+v7WbgunWL7lXvfrFo+I1wtIdNiW3CIlFIDbAr
+	MHrRQg08gTpixry3+q
+X-Received: by 2002:a17:907:d0b:b0:c50:8612:d441 with SMTP id
+ a640c23a62f3a-c59ea8266bdmr1565050966b.21.1798627088875; Wed, 30 Dec 2026
+ 02:38:08 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,77 +104,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226055012.2343-3-z2ad0nam@gmail.com> <179859192190.2435140.8018061068078739640@kernel.org>
- <20261230081253.15975-1-z2ad0nam@gmail.com>
-In-Reply-To: <20261230081253.15975-1-z2ad0nam@gmail.com>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Wed, 30 Dec 2026 05:16:05 -0500
-X-Gm-Features: Aa3M54rZDcXIRfnufrC49ewEPXtjITC0XYkg07hUnsq17AE3GWZkNHxEQG1Jm9g
-Message-ID: <CAM0EoMkJqQizkGPDriTidWGUnVrHoX=wSBhWQ6ZHEsYy4Ass-w@mail.gmail.com>
-Subject: Re: [PATCH net v4 2/3] net/sched: act_ct: check the link-layer header
- after defragmentation
-To: Sanghyun Park <z2ad0nam@gmail.com>
-Cc: netdev-bot+sashiko@kernel.org, jiri@resnulli.us, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
-	horms@kernel.org, dsahern@kernel.org, idosch@nvidia.com, aconole@ovn.org, 
-	echaudron@ovn.org, i.maximets@ovn.org, netdev@vger.kernel.org, 
-	dev@openvswitch.org, marcelo.leitner@gmail.com, paulb@nvidia.com, 
-	yossiku@nvidia.com, zdi-disclosures@trendmicro.com, aconole@redhat.com, 
-	echaudro@redhat.com
+References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com> <e03b873f-22d9-457a-95e5-c7e09f14b21d@yahoo.com>
+In-Reply-To: <e03b873f-22d9-457a-95e5-c7e09f14b21d@yahoo.com>
+From: Luiz Angelo Daros de Luca <luizluca@gmail.com>
+Date: Wed, 30 Dec 2026 07:37:56 -0300
+X-Gm-Features: Aa3M54qA8B4ip1pX31zQFoK9JfNhEQgsBKyoq3xIig6yu52r6aB588L83jhJzDc
+Message-ID: <CAJq09z5uP1NaP9GWmha06Xkpg0r_kOjt5oU9NCRtMq=yv45ebw@mail.gmail.com>
+Subject: Re: [PATCH net-next v25 03/15] net: dsa: realtek: rtl8365mb: refactor
+ forcemode handling
+To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, 
+	davem@davemloft.net, edumazet@google.com, pabeni@redhat.com, 
+	linux@armlinux.org.uk, maxime.chevallier@bootlin.com, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com, 
+	kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com, 
+	contact@c127.dev, o.rempel@pengutronix.de
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 30, 2026 at 3:13=E2=80=AFAM Sanghyun Park <z2ad0nam@gmail.com> =
-wrote:
->
-> The High one here is right, and it is a regression from this patch.
-> act_ct on ingress drops every reassembled packet from a device that
-> does not set the MAC header. v4 also drops a routed packet when its
-> first fragment came from tun and the last one from Ethernet. Both
-> worked before, so please don't apply v4.
->
-> Jamal, I see two ways to fix this in v5:
->
-> 1. Keep patches 2 and 3, but don't drop when the last fragment has no
->    link-layer header. That is the smaller change, but the tun and
->    Ethernet mix is still dropped.
->
-> 2. Save the last fragment's link-layer header before reassembly and
->    put it back afterwards. That is about 60 lines instead of patches
->    2 and 3, and the mix works again.
->
-> I prefer 2, but I am still testing both. Which would you like?
+> Move the external interface force-mode configuration behind struct
+> rtl8365mb_family_info, so that family D can provide its own versions
+> without is_d() checks in the shared code.
 
-Agreed with option 2; option 1 still drops valid tun/Ethernet mixed fragmen=
-ts.
-Essentially, this is the same principle as 1/3 from previous
-discussion? i.e use the completing skb's state, not the first
-fragment's.
+Versions? I think it should be singular here.
 
-I'm assuming you are factoring in that:
- 1. the defrag queue is shared by act_ct, OVS conntrack, the netfilter
-PRE_ROUTING defrag hook, etc., and
- 2. fragments can arrive on a different hook/device than the first
-one.
+> +static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
+> +                                           bool link, int speed, int duplex,
+> +                                           bool tx_pause, bool rx_pause);
+> +
 
-So by "put it back afterwards", do you mean centrally in the frags
-reassembly path for all users (inet_frag_reasm_prepare()/finish),
-rather than in tcf_ct_act()?
-My concern is making sure it works for  every defrag user and I don't
-see how save/restore can be correct anywhere but the frags reassembly
-path.
+I believe rtl8365mb_family_c will have multiple function pointers.
+Instead of forward declaring all of them, forward declare only
+rtl8365mb_family_c and put rtl8365mb_family_c down the code, after all
+functions just like other structs that reference functions (for
+example, *_ops).
 
-One caveat: it can't just be a memcpy. The first fragment's head may
-have less headroom than the completing fragment's L2 header (e.g.
-VLAN-tagged completing fragment vs bare first fragment), and the
-restore also has to keep mac_header/mac_len/network_header/data and
-any hwaccel VLAN metadata coherent.
-Also was not clear from what you stated but there is need to handle
-MAC_PROTO_NONE/nh_ofs =3D=3D 0 where there is no L2 header to restore. And
-if this replaces patches 2 and 3, does it cover the OVS case too?
-
-cheers,
-jamal
+>  static const struct rtl8365mb_family_info rtl8365mb_family_c = {
+>         .family = RTL8365MB_FAMILY_C,
+>         .jam_table = rtl8365mb_c_init_jam,
+>         .jam_size = ARRAY_SIZE(rtl8365mb_c_init_jam),
+> +       .ext_config_forcemode = rtl8365mb_c_ext_config_forcemode,
+>  };
 >
-> Thanks,
-> Sanghyun
+>  /**
+> @@ -1649,9 +1654,9 @@ static const struct phylink_pcs_ops rtl8365mb_pcs_ops = {
+>         .pcs_link_up = rtl8365mb_pcs_link_up,
+>  };
+>
+> -static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
+> -                                         bool link, int speed, int duplex,
+> -                                         bool tx_pause, bool rx_pause)
+
+Keep this function as a wrapper (as you did in patches 8 and 13). Be
+consistent in your designs.
+
+> +static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
+> +                                           bool link, int speed, int duplex,
+> +                                           bool tx_pause, bool rx_pause)
+>  {
+
+Best regards,
+
+Luiz
