@@ -1,49 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798651216;
-	b=jhd5H7juEUia6TbnMbxbc/9ZLmafjCa7sd7Gco2gwwYN241tiJntiiWwFQLo4m8kQ4NF
-	 n8fz6LqzhYi8TAivks2mmQ5V7c9olGg9yFUMAZO7JqOj6/5PHk8W02W15bkL7i/SABt/C
-	 dxab1fMlUQeCbf6YndI2ZQdqLa4e24saT0ir2JDSXnbiUZrytLFiKwypybKWWmprdlh1D
-	 IDgGlnVbhR1+VGvzhNHumiWhjUV1YH3vAcYyadJZ3/vXhRe5yoXj6cUyqltq1M+HKkw2X
-	 kVBA6m2KlUwLZkUQbdTevwFAQUPi8gAR0AeVNvYKjVZSmGRvMd5pwN0SeZ76QSmJjXg==
+	t=1798651667;
+	b=ZSZ0rr5fJFrHdV3mK1dWmM8pQHr+Ym/v+xwJedLFMEgM2ukSuiVyCCWpx4mScqk2Z774
+	 Eqlkml8nTMZWvGPIbbhtXVwQSSFVFrSqg+V/we8BbRGE2n0l/lpNq3LE2XVS2Sahwo92c
+	 LXbQgWj55sUDKSfNyrEUX/OszRk4pbsKc6K9hLTc4ssjN7ltZ0F0uhM+RLC8COl8LQ2z/
+	 9s0frJNHt/J4nSeC6HPrS1UGe80yIHEv76s3Qr29xWU0xOypusf/PIZg/I+DG1a2g/QlZ
+	 g2xmRH6Kshfv4Ycwh7HrLUWV0qZg3551c9sl+oI+C/cBLg6hnh+9xGn+k+WDc26axGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798651216;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=lEgTTL3TGxrSdPvC/+Q5a7dkE8fncU7JZ4wjjVTPAEo=;
-	b=xZ/ciJhT4Fj0VA96fPv56pCl3vCcumx4jUedW0hjLgPEYjdvBPYEUtDL1f5tEzs05ovT
-	 dwUxQdFBieyihwzcyozBv3oaPHAPhSZF6peKoUGJ1ie51XcYZTqPOXy98itIFfN6DoJQG
-	 XshJg5Sy9NINZxbxrxMfsDtT5+Cl8Nv730S4lNnuSTMkdloSiU5cHZk2SYSd8rq9e9XS0
-	 ybBKNVa3ipOI7IaJlGfo9C+EoIe5rmjWgE+osIgNJZYc/qbRshaaUMk9JokLGVR9CSduK
-	 dfRIjgEDqqD6kKNIYdTMEWQkQ461B0BZd/5TOddQhlJDQbtNIcbs3P1WkKuARlbdl/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798651667;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tp4yRq/J8uBj+xlMNl47mMeERAiprClvNyY5lCB7fTA=;
+	b=TTCwWo2IoOPBzq5QDEeyu5xWUQq/M2qZ3rtW7o3rIs2BaFtGLg4lYXfGbE8cGngIPfEM
+	 u5wAs0fZlKDN59JXpdVJMrGBczkpLELTaqlubybipNJgXVupPfzwncnt5+eytMclhY7yr
+	 tzZjV6Z9B2OjadfY3Zf09yOqxIZQ1znMxkm0wPxEeoIlIZ2/+H3xVYnVstSaiv7JHLN3i
+	 78+nQSLHE2TdLZS+Q2C5ouaAkaBc3h21cqxOc/On1l0uLrfX0VdS8jg0BvNR52vCKjOH8
+	 AWFkhUeStLuzCYUMgLkBwOYMkApGrs6OG60q+uQB6FSmPDfEFzfZ8ooyM//PENCvNxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/2g1+CJ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8Hvx3NA;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C47606A684;
-	Wed, 30 Dec 2026 17:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2263606A685
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 17:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2263606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/2g1+CJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C9E61F00A02;
-	Wed, 30 Dec 2026 17:20:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798651216;
-	bh=lEgTTL3TGxrSdPvC/+Q5a7dkE8fncU7JZ4wjjVTPAEo=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Q/2g1+CJ5vMRzTs0xBwGfhl/ntwSTms7E42BsOOE1GOcFxRA96iyl8qVbgL2kU4HX
-	 rMsTkdtLjyNMO3Ov2dnCDGyI7p1/Ro95FUq759B1vzWrPStqnMSzRd/l+U2hNnDpKu
-	 aO20ASwC22tflJPAHh4qv0KcP9VR8rP8LvndVKFhp9PD3J3dfTHXgPSfgZlG1l3Oyn
-	 FWeXr+0A+2Dt13FskXLa5k6PYNbVbgmNGOUpaH3YDj4NF2AK5QS3tKXc81xUeOf8zI
-	 j0jBv+/4K7jC7lBDQU8IN+0XfEh1wgQs3VRTFUXvfsFWVYfZOHMUm1F+rjVCGEtT+X
-	 YSOnKimLEGBZg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D0E380820F;
-	Wed, 30 Dec 2026 17:20:15 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8Hvx3NA
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso4848617b3a.2
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 09:27:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798651666; x=1799256466; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tp4yRq/J8uBj+xlMNl47mMeERAiprClvNyY5lCB7fTA=;
+        b=Y8Hvx3NAgb++be91UDdahV/dovzlRcZoR2w+5MTE//AXU4q5EScDv6sh+3IKaDsq9M
+         uiWJO+cEHw9NlGAZXDrLOndGLwwf3RMlH6yktpHXD0SLJ2kV9Ez+BxVYEHoDWfqJXGOa
+         JuqJjzFkcUm5GmNNK23w3uYCm3M8q33m8jMgkYLf6sSy0dYecm8MaWRTZIrp62KGPXjq
+         tThObFtRZyQfT+e+9t9GV8Kh0jvy2YHXZGVHoyejRfc3B/F3mFN1uC7CctfURYYD2TFZ
+         ozMBjQ6wmIYYfrhjmgrjM2Wo7brKysp0qI//uxVAt324zTcO8kcPFE/8OGiPqIv9wM3j
+         5ULg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798651666; x=1799256466;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tp4yRq/J8uBj+xlMNl47mMeERAiprClvNyY5lCB7fTA=;
+        b=SpYHtAUs3JxC3Y5NhaeOKYE9GRuPfPf0orUN0TIpIWzJ/F5m8SxdzzQfy9ICVOkG8G
+         EmeGQQndvlciUKPNtLMNIAXzLP6qx/1qo8Bdihkxy8/2vlJf6Un2EKIBtEB5kxezhFrf
+         HpPmun1KU3x72RgvfjrRQD2rEx96nfDxO3k2sfQ7C4tb+S5ADftRxu/lOdV2/QaurAqR
+         mBq9BtWm74+dczaLdVnkfqtJGGpNJYFos2vuRWmQFOE9z/To++IvLtZIKfldXAZOVHGt
+         JTR1DoCkuaZPuWaxWF7uzycG3ou+rWbBMguvR9uSWfyBkBYhr/yTYFFsgYAqzpejg+su
+         4joA==
+X-Forwarded-Encrypted: i=1; AL+hErHVf1MvU6idpV67f4AOctAfwdLXAv+Mx/RBl7lNycMfY7pE7gHKOJGLFHQAlWvoI5GoBVF2ngs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgkh+naY+XX6s8vGZrap408xlAVOuHQO2VOZP6DXR/x3SbndiI
+	EcsCmTC8nqTDzxFuDv6wzXBlK0xglZIOjvJKmSA9Bi26TVSXqg/Eo127
+X-Gm-Gg: AZFdTZfNZCDvHPu1qPdMY/BWW0glYyJTg0b03L5TZmqGvosRV1/0TMVvbWcIuw0padh
+	2oC3XpHuZrk4H2JPzO4Ehb9NMtXOZ/XLohUR8PnehQg4fxLwsKPc7HzUaGTDrUlqEkPKfad113F
+	wJZgji1mSCSRfRdaESfXI1P7nHYrgRbwkWy0DMF6EcaWThAka1m18l5HKz3MCedslJz9+ldCLA5
+	mBfW10ySVs/zXe7aUE7Bv33BIiI6FWpkpzSKMQnluDg1Np3S+rDdTfpsnIXm7rZw9Xe/Enpmot+
+	gas2Rmr7h4s66jLFfRsnSrtzDVpBs/fFCKk0TgSvsEii1d2gxMs659rXtDbjmk/94ac/TkK91Mu
+	ogwBHchwiMMQgE+eJ6av61t8yuRFgBF+2zFloLtqWGUXBfEKMxomMBYttyFIcWfYaTfteviu7oU
+	Sq2RAVP9SVD5m0qKh/qU4kePuTj49TEATFdW+73Lf+4uZV0EhLGGN7+KE1FFs4Daf/DsP0V+Fw1
+	tYIKhA05ghCX8dQSy/UFMnpukIMlBNXdTea77UGVvZe0Mejqe/x9gweaOWYubF5GO+FVqET7kP9
+	cUQygfzThVUwlp8HVshwZ9AuJa2lARlKqq6qrEybzJvM5iQ6tPshlEGQg2OVV/QsTmwMGCjPYw=
+	=
+X-Received: by 2002:a05:6a00:2e15:b0:887:1bcc:3c25 with SMTP id d2e1a72fcca58-8f274e26772mr21632774b3a.51.1798651665892;
+        Wed, 30 Dec 2026 09:27:45 -0800 (PST)
+Received: from cc-lxf.w453y.xyz ([59.164.88.43])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462a0f5csm23784993b3a.57.2026.12.30.09.27.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 09:27:45 -0800 (PST)
+From: Abdul Wasey <w453y.me@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-sctp@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Mohit P. Tahiliani" <tahiliani@nitk.edu.in>
+Subject: Re: [PATCH net 1/2] sctp: start shutdown on restart in SHUTDOWN-RECEIVED if closed
+Date: Wed, 30 Dec 2026 17:27:38 +0000
+Message-ID: <20261230172738.26542-1-w453y.me@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179864434605.2435140.6438205901320207074@kernel.org>
+References: <20261227172253.4105668-1-w453y.me@gmail.com> <20261227172253.4105668-2-w453y.me@gmail.com> <179864434605.2435140.6438205901320207074@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,42 +111,26 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: fec: clear staged TX descriptors on SG DMA
- mapping
- failure
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179865121453.3595695.18225952351443379411.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 17:20:14 +0000
-References: <20261222070723.1173791-1-wei.fang@oss.nxp.com>
-In-Reply-To: <20261222070723.1173791-1-wei.fang@oss.nxp.com>
-To: Wei Fang (OSS) <wei.fang@oss.nxp.com>
-Cc: frank.li@nxp.com, shenwei.wang@nxp.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- wei.fang@nxp.com, imx@lists.linux.dev, netdev@vger.kernel.org
 
-Hello:
+On Wed, 30 Dec 2026 15:25:46 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> Can SEND_SHUTDOWN be set here on a socket that is still open and usable?
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Right, it can on a one-to-many socket which is not listening: shutdown()
+returns ENOTCONN, but sets the flag. v2 only checks it on TCP-style
+sockets, and has a test for this case, which fails with v1.
 
-On Tue, 22 Dec 2026 15:07:23 +0800 you wrote:
-> From: Wei Fang <wei.fang@nxp.com>
-> 
-> If mapping a TX fragment fails, the scatter-gather error path unmaps
-> previous fragments but leaves their descriptors marked READY. A later
-> packet that uses fewer descriptors can expose those stale entries to
-> the MAC, which can DMA from an unmapped buffer.
-> 
-> [...]
+> [Severity: Medium]
+> What happens in SHUTDOWN_RECEIVED if the GFP_ATOMIC allocation in
+> sctp_make_shutdown() fails here?
 
-Here is the summary with links:
-  - [net] net: fec: clear staged TX descriptors on SG DMA mapping failure
-    https://git.kernel.org/netdev/net/c/8ac758508305
+The association stays in SHUTDOWN_RECEIVED, where it went back to
+ESTABLISHED before. It's not worse, so I left it as it is.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> This is a pre-existing issue
 
+I'll look at these two separately, after this one.
 
+The comments on the selftest are fixed in v2.
+
+pw-bot: cr
