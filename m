@@ -1,53 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=189.12.113.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661910;
-	b=CEekjUMh54pwOLLMJ6+2gzN8b1I4Qt8+tP4JQgItTJIoPz9uIMldfQV+G0YcrgbKPWTX
-	 XlSrUrJgWd8SEN6f9fNYU18owjg08VpAWyFHN/aRbXaICaTDE3YVyXKtyC6R1zntdtGI7
-	 UB6+SJW+xCmYjIRId+SJTnjpDsMI8L4iQBqrgAAupNnwVG3+7pkIBcmDk+6/DPQFdFFD0
-	 Qd9hEFbvEU2UECQINLOVkebuQ+WTloJpfB9Oiptc8iIBgsqznoTQqcrphpJa4x/Biruoj
-	 uIqwjK1FQS9vzBuoeLk/CD8c7XZaqmqGZz5HaY0wznj3/jC4cdfgOzsPU18jD7UCJrg==
+	t=1798662196;
+	b=0VtMF6JcTmIP5IWr+HLW3AlSGYvM1chFJ4F0iGIeuOnC5ZZJ2kSn331Y+3TIVHhVlT66
+	 rahVPy3e88ILrtCWpL6Dzm54rb9r8dZ/EpsucHRf5L3kxeG12y0nxTWNciParwYzmw9G4
+	 qjVIvplbFNly5Rhg13p1JAOtf97Op1iL/18x+nB8+vmKLx+hfkzwMD1k/0XV1Dn1Xb9SU
+	 QGCPiqCM+KadVCItYRB9uPJH78UxVaHKSsEmb0BYDxI0tBzWJtN5ER9oc58M0M/Cbq5bO
+	 lZ0nzliDVX3q94VY6fLHrXqrCC4ll0MC/WAMRyiVJu/RYE4Y7EbTQYlZlgJjd2Ku4Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661910;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Last-TLS-Session-Version;
-	bh=46jUhQzoPXiZObfKZwPJjUDqC4BlbrRGxeAZtj4o1Gs=;
-	b=o1UO1+F4FJzsLWPR/5IDi8chc2E3Ss8zQHWSff/gDNDdMvD5WJo2q+nAV93hWjcruHIb
-	 DfonUjqQTsiJv0QdjhsBCkmlbUMO1KC+RrACwdauIHJU6GJzue+yuE09LtzKcpfrYMY6h
-	 eDUfRtsNplqFpc7WfSBy7d7OU5Olt6VjtVD3ROFb6wadntCTaljajKT2Z9GbPxBtwgOTb
-	 XIBZdduuamgrZQgZN6aG5FrxMbIau/wjtv3lrtwkr/tcKrhhIeX33lotuRZmtA0NWPfen
-	 6OLgk0NcnkikwuGhZmUhsbhdpJnQQTBV/UrOZtwefgEU37g/7kM0IfHhkfifEayUhUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662196;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=KLRNi5kHpHeM8ENOT9zd2i1PsGQjrDc98+BJ/FPHgPw=;
+	b=JFMnVzFPTv6e1fr5/YGiBVoHPT2L1BNJYCByxa+4Oio0FnfEsITunYcLDVn1NjhPSYXp
+	 0csrdF/y+59naumqqPg0Xs5yVIzWUWs4IWfhhuUK416mNjy18PyLZulFmfvh/gUEk5iYH
+	 6u4hn/W6wvpjZZm2BEfRK5cwh1OfRm9h3ZcChzk8wdNBxBfdNi+aRwCbGHHYpQKJz1YhP
+	 UnH5qlwdcV6gl/Ai4YvmaZ89/D5Z8bUx+0ch11yAEWF6yhT8z/QIlvxf92bkFnvJsYWo2
+	 MAIr8LfhCb4Prrs9Robp1SSOO96wDWYi1upXYVBhydtWavvJqBRA3ImGAs8o4/5GCgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marliere.net;
-	spf=pass smtp.mailfrom=marliere.net;
-	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=lxjlRzy1;
-	arc=none smtp.remote-ip=189.12.113.213
-Received: from mail.marliere.net (srv2254331.hstgr.cloud [189.12.113.213])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aClmCkRc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0D5606A31F;
-	Wed, 30 Dec 2026 20:18:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F0D5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marliere.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7596606A683
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 20:23:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=lxjlRzy1
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B5140E34E5;
-	Wed, 30 Dec 2026 20:18:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
-	s=dkim; t=1798661906;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=46jUhQzoPXiZObfKZwPJjUDqC4BlbrRGxeAZtj4o1Gs=;
-	b=lxjlRzy11z+0hS/1bRqWCuVNEgWNBvQQu+4Hd1nVAYHHR+5lsw2YwVKRxTNED1Cqbn0PXL
-	CVT2kQ14fBTeTtM/FOHZj2AU0xOf8F4K2z+M7rouCRJFxt5bHAhImzsFR5e6ZZxb1tT2aA
-	1sUCiD4hGYGJn4Kf+VRVIu9fU0nzKqcZ57NEvrXYhLUSpmYnbRr/JuVTG+yiP4IJtElZyT
-	b5nbGx8JKa4yStBoV3AlLxGCLhutoMYvCT/tDFOZ2Rv+H5eSkvGwOycXa2uaZHaifg+whQ
-	mThT0nKtT1m3V3XC0Bi+d/fiFmazu4wxy//JKQHBkWFcOxqKGFbnkKgvKowKaA==
-From: =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
-Date: Wed, 30 Dec 2026 17:18:21 -0300
-Subject: [PATCH] selftests: mptcp: diag: Wait for all listeners
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aClmCkRc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38F561F000DA;
+	Wed, 30 Dec 2026 20:23:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798662195;
+	bh=KLRNi5kHpHeM8ENOT9zd2i1PsGQjrDc98+BJ/FPHgPw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=aClmCkRcQsu897x5qErs2T0BjCcL5Ak0AGPiRTE/ErQj/cu8ggV66GpNoybeqBs5m
+	 KfM9FruKtivKg3A+RO8TdMPU/ijD3O5jxAMLkAvXCwaOv527ToUMajx8F38ZqtWPcN
+	 ujzd9+YRGvdi8nw/C9fxF2Ht94E3O6DtoSlSf1G/0S/ygBgmJ+545Y8MpK3XLK4Otv
+	 9SdHK2HAGKL6jNtA6d9/SoPci7Q6V/aQHLgdmAzLxn6vbMVQQeFX98CqtKIIgHgWd9
+	 BqTlOmSEcsg2uSy19N2nxLOeHHzB4cdzAOZ2RFW1dDtjOqDE1q9AhoXrDdS3+YX1xe
+	 mWOjdbg0xCFpw==
+Subject:
+ Re: [PATCH net] tun: purge the write queue when a detached queue is closed
+From: netdev-bot+sashiko@kernel.org
+To: omermetekaya0@gmail.com
+Cc: willemdebruijn.kernel@gmail.com, jasowangio@gmail.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mst@redhat.com, netdev@vger.kernel.org
+Date: Wed, 30 Dec 2026 20:23:14 +0000
+Message-ID: <179866219475.2435140.7979019025284966820@kernel.org>
+In-Reply-To: <20261228202335.412249-1-omermetekaya0@gmail.com>
+References: <20261228202335.412249-1-omermetekaya0@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -57,100 +63,130 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
-X-B4-Tracking: v=1; b=H4sIAAxnNWsC/yXN3QrCMAyG4VsZOTa4djrBW5Eh/cm2yKylqSKM3
- bvtPHw/wpMVhBKTwLVZIdGHhV+hhDo04GYTJkL2pUG3ule6a1FoGTNJFgyU8Rmzi+jZTPeFJVO
- gJOjU6eL6TrVnb6BAMdHI3/3Jbfi3vO2DXK5yvbBGCG0ywc112tVj8WHbfnGAMd2iAAAA
-X-Change-ID: 20261230-selftests-net-mptcp-diag_listeners-c147c63105da
-To: Matthieu Baerts <matttbe@kernel.org>, 
- Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, 
- =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798661904; l=2551;
- i=ricardo@marliere.net; h=from:subject:message-id;
- bh=/Cs/VhxVbZob+8Z5/uZEQZ+2Xgh/unLhf1HGjVJh10M=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgguRCc5X8/UX9M40lkMnr//aFGOhce
- x5ezt8MFNUFlqYAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QHsJmyyLjNCvaIZf4QR+qPc2P00raQkaYf8txT9tBzEpFfSfBnoK8GtiCVmU/MZtXrIUYKxU8F0
- gdB1qltIY5go=
-X-Developer-Key: i=ricardo@marliere.net; a=openssh;
- fpr=SHA256:pzhe0fJpYLz+3cZ33FFPhIfaUElk9CXPFFXmalIH+1g
-X-Last-TLS-Session-Version: TLSv1.3
 
-The "many listener sockets" check starts 100 mptcp_connect servers in the
-background and only waits for the last port to listen before counting the
-listening sockets. The servers are independent processes, so the earlier
-ones are not guaranteed to be listening when the last one is. On a loaded
-or low-CPU machine, ss then reports fewer than 100 sockets and both "many
-listener sockets" subtests fail, e.g.:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-  31 many listener sockets - mptcp      [FAIL] expected 100 found 88
-  32 many listener sockets - subflows   [FAIL] expected 100 found 98
+Critical: 0 · High: 1 · Medium: 0 · Low: 0 (1)
 
-Commit f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
-replaced a wait for each port with this wait for the last one, since
-listing all sockets once per port is slow enough on debug kernels for the
-listeners to reach their poll timeout.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Instead, count the listening TCP sockets with one ss call every 100 ms
-until all servers are listening, for at most 10 seconds.
+- [High] With vhost-net TX zerocopy enabled (experimental_zcopytx=1) and
+  rx-frames non-zero, a packet left batched on a tun queue still pins…
 
-This was reproduced in a VM with a single vCPU and CPU load, with 2
-failures in 10 runs. With the script and three busy loops pinned to a
-single CPU, the old check failed 1 of 5 runs and the new one passed 15 of
-15.
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but the selftest
+  detach_close_delete (tools/testing/selftests/net/tun.c:529-535) runs…
 
-Signed-off-by: Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
----
- tools/testing/selftests/net/mptcp/diag.sh | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+--
 
-diff --git a/tools/testing/selftests/net/mptcp/diag.sh b/tools/testing/selftests/net/mptcp/diag.sh
-index 27cbda68144e..f4773d4c5dfd 100755
---- a/tools/testing/selftests/net/mptcp/diag.sh
-+++ b/tools/testing/selftests/net/mptcp/diag.sh
-@@ -92,6 +92,18 @@ chk_listener_nr()
- 	__chk_nr "ss -nlHtON $ns | wc -l" "$expected" "$msg - subflows"
- }
- 
-+# The servers start in the background, wait until all of them are listening.
-+wait_listener_nr()
-+{
-+	local expected=$1
-+	local i
-+
-+	for i in $(seq 100); do
-+		[ "$(ss -nlHtON $ns | wc -l)" -ge "$expected" ] && return
-+		sleep 0.1
-+	done
-+}
-+
- wait_msk_nr()
- {
- 	local condition="grep -c token:"
-@@ -433,7 +445,7 @@ for I in $(seq 1 $NR_SERVERS); do
- 	ip netns exec $ns ./mptcp_connect -p $((I + 20001)) \
- 		-t ${timeout_poll} -l 0.0.0.0 >/dev/null 2>&1 &
- done
--mptcp_lib_wait_local_port_listen $ns $((NR_SERVERS + 20001))
-+wait_listener_nr $NR_SERVERS
- 
- chk_listener_nr $NR_SERVERS "many listener sockets"
- 
+tun: purge the write queue when a detached queue is closed
 
----
-base-commit: a522a9955927556602df5ed2d8be68cd72531f16
-change-id: 20261230-selftests-net-mptcp-diag_listeners-c147c63105da
+This commit adds a tun_queue_purge() call to the branch of __tun_detach()
+that handles closing an already detached queue. Packets batched on
+sk_write_queue while the queue was detached are then freed on close, instead
+of pinning the socket, the skbs and the netns.
 
-Best regards,
---  
-Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
+> diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+> index a177a35eeb494..2780a8512aee3 100644
+> --- a/drivers/net/tun.c
+> +++ b/drivers/net/tun.c
+> @@ -643,6 +643,7 @@ static void __tun_detach(struct tun_file *tfile, bool clean)
+>  		tun_set_real_num_queues(tun);
+>  	} else if (tfile->detached && clean) {
+>  		tun = tun_enable_queue(tfile);
+> +		tun_queue_purge(tfile);
 
+[Severity: High]
+Can this purge be reached when the batched packet is a vhost-net TX zerocopy
+skb?
+
+With experimental_zcopytx=1 and a non-zero rx-frames value, handle_tx_zerocopy()
+in drivers/vhost/net.c takes a reference on nvq->ubufs for each zerocopy
+packet. It also sets MSG_MORE when the avail ring looks non-empty:
+
+    atomic_inc(&ubufs->refcount);
+    ...
+    msg.msg_flags |= MSG_MORE;
+
+tun_get_user() attaches the ubuf with skb_zcopy_init(), and tun_rx_batched()
+then parks the skb without orphaning its frags or checking tfile->detached:
+
+    __skb_queue_tail(queue, skb);
+
+If the next descriptor is invalid, get_tx_bufs() returns a negative value and
+the loop in handle_tx_zerocopy() ends with no flushing packet sent:
+
+    if (unlikely(head < 0))
+            break;
+
+When vhost-net is then closed, the wait for that ubuf reference comes before
+the tun file reference is dropped:
+
+vhost_net_release()
+    vhost_net_flush()
+        vhost_net_ubuf_put_and_wait()
+            wait_event(ubufs->wait, !atomic_read(&ubufs->refcount));
+    ...
+    sockfd_put(tx_sock);
+
+The parked skb holds the reference, so the wait doesn't finish and
+sockfd_put() isn't reached. That means tun_chr_close() -> __tun_detach() ->
+tun_queue_purge() never runs for this file.
+
+Would this leave the closing task in an uninterruptible wait, with the tun
+socket, the skb and the netns still pinned, until something else such as
+deleting the tun device purges the queue?
+
+vhost_net_set_backend() appears to have the same ordering, calling
+vhost_net_ubuf_put_wait_and_free(oldubufs) before sockfd_put(oldsock), while
+holding n->dev.mutex.
+
+The circular wait itself is older than this patch and also affects attached
+queues. However, the commit message says:
+
+    Tested in QEMU with vhost-net
+    leaving one batched packet on a detached queue: the netns was never
+    released before and is released after the change.
+
+Does that still hold when TX zerocopy is enabled?
+
+Some options might be to not batch zerocopy skbs in tun_rx_batched(), to
+orphan their frags before queueing, or to flush the tun batch when the vhost
+backend is stopped. For detached queues, not queueing in tun_rx_batched()
+when tfile->detached is set would also avoid it.
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but could the selftest for this
+branch be extended to cover the fix?
+
+The existing detach_close_delete test in tools/testing/selftests/net/tun.c
+reaches the branch changed here:
+
+    TEST_F(tun, detach_close_delete)
+    {
+            EXPECT_EQ(tun_detach(self->fd, self->ifname), 0);
+            close(self->fd);
+            self->fd = -1;
+            EXPECT_EQ(tun_delete(self->ifname), 0);
+    }
+
+It never leaves a packet in sk_write_queue and doesn't check that the socket
+or netns is released, so it would pass with or without the new
+tun_queue_purge() call.
+
+A regression test would need rx-frames > 0, a sender that passes MSG_MORE
+(such as vhost-net) to leave one packet on the detached queue, and a check
+that the netns goes away after close. A plain write() wouldn't be enough,
+since tun_chr_write_iter() always passes more=false.
+
+>  		sock_put(&tfile->sk);
+>  	}
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228202335.412249-1-omermetekaya0%40gmail.com
