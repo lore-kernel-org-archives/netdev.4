@@ -1,57 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644042;
-	b=N1QsIKzAT302j8LcH4/57fO42/rj/ai7YHKdJJ20VLBePZn0aCUhg5/z8a0NB3BYceC6
-	 GkDaQdVn3nyZUZIGtXLk9xy3v8LjYTjVQlxkuHiw0gL2jL+yPfN0WbBk0sS6WlDQ4tiiJ
-	 MR5EmMT3lfloPX8CrzZ4kIL11o+rjCYIqKOkDpMhDEFO51D2G9dKawedJj701gSa02CtC
-	 5GV9cZdkwFVrL28R5OQ8GojrhJmJC6f4wJwzobTkNfGAyZQcl2oWfWOIX2/CjmQkc2cNF
-	 tsVL5JV1Gcah0RyYRpsmQTWNZyRzd278o8zPCg9C69BXQjsoJeuhnvWEuxESy1CoOpA==
+	t=1798644287;
+	b=ZeI5MIEy8FgQjvEOKR6jeb1C2LwkNfOmGaJ+dmG3KyRqmmlHrDKwCQevAAjtVQCjxKSv
+	 2go6EDkkCZF56PmVVhFfCDcnBqUaktXa1Bl4ajV0ZsgAr3uLMNeVVIVNWTGWvjKMVNuaz
+	 nyFg38dSdXeZQ/62LXFUxdl/PE077tOu6hkAoqMi0mO3RzqEKiVEmqxcGcymblZvmHByQ
+	 CRUdJQwYglmbw/cYvkbwkwo3x2Fn7fpidk7xLn3+HeODcGNkyfU38uxiTt8pkcjY4cPjD
+	 Zx8DytmAO8FDPRLI4mTyOJLVbwwzd1+Uj0ZNX8vbA21WjPYfNZuQCLi5AFAmti8ZrOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yrjrQIJZZgKyiDygFBzzVrIHTI8feogK+osLct+fYRU=;
-	b=tjnQ1HgSfxel7aSsSvSHs4KYfMWvcuZhWx5ls6aiRT2Xfulws3ZmW1DYYZP5/rfAgHGs
-	 4zbkuVKLA+MVjmB+aeHvNwUsoxf0lLmcZinWIwrsh13D2IrcY0Q+21Du7nXcPz+SCWqMd
-	 WnBnWKNiHtRJlQ3Y4/mtJ66FzySu7XBWzD/+ZCBTYZEMUQoLYfGnUMxS1Yu/hLuNc5AO1
-	 xdFpR7YwwjEC0+sH7kqnMO1LMpWfgQudVOp/ZJl0OyV1iBfhnGKtY1BwMm8rf+3gmU77M
-	 J6Gs5lZlatiMAqfbKYRZT6hqhc4YAW5wEgLgPKO6k6NddJSjIYGjKVC8MvrfwvGW/QQ==
+	bh=ZEESar3MidsGcS0jDElNq8DVx9wn8yF54IhqSPFdamY=;
+	b=bAjTvcTKE6xiRqzo7pHDEfXbDk/iivKrzJWDVTwooSmbpKD6eAcLBvs9CCZPlEFOfWqg
+	 DUprbHuGA8NERKHeseGlK2a/HGdQeaaxaYY1fYNGe4qIrMDWET+BA5P5dqePYrPJ//Mrb
+	 Gur8uM0GINpCdGhTfQlmhfHoopKcH6IirTPLIpbcCyGMEa9EyYr2BQMsT+Aq5euW/B3Hb
+	 c3B1TJChLUTobNHZq3Nqz9qagpcMq4sbciVwnLZYDTwE3Y9FZXkvMjbSTxUpG6M+43f9b
+	 boVS5KHm5+CnlFmmpOMozKfcVpyXyG313QubtXT1j6jg4KBmaGYxVUcotSvWxrll4Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOmM0vFD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N9/pW5Nn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27F42606A31F;
-	Wed, 30 Dec 2026 15:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FB0606A31F;
+	Wed, 30 Dec 2026 15:24:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOmM0vFD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44D1B1F000D9;
-	Wed, 30 Dec 2026 15:20:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9/pW5Nn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A9341F000D9;
+	Wed, 30 Dec 2026 15:24:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644041;
-	bh=yrjrQIJZZgKyiDygFBzzVrIHTI8feogK+osLct+fYRU=;
+	s=k20260515; t=1798644287;
+	bh=ZEESar3MidsGcS0jDElNq8DVx9wn8yF54IhqSPFdamY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fOmM0vFDu2gQMknXvdJo4dC5JrtBw2WH7i+of9k6nbODRv7m8VY3qgr3FdXvsuh/y
-	 7xsmQXyZNwjOpQtk2ro7h5+qx7HAnecM6oARR9sY4QeH6J7dhFPuhPRT9I//qIEs+4
-	 HIzC6s4/7XziWcJDiZL6MpOgshviG9U+b9wHiIQVCwfzZmY/KGU5RYfvtXbi7sz3Oc
-	 d1W7VSYT3cb3MVPyrq994ryZtD9RbPu9/2wUg6ZS5XXpb/umu647fwbcn7/un6boLP
-	 nzo08RFRG0I95DOWRqRKWfG+F4hEUD5jKigpi0huXSwZtwKRaZfm0LzLyD7gSNPncF
-	 LzQJ9ZmX8pDGw==
-Date: Wed, 30 Dec 2026 07:20:40 -0800
+	b=N9/pW5NneMrLYNbWx1XzTBdE/XEuzmZFjTCkqjUckWS4VFhHtx22JjmyPMswDlwqU
+	 iOmsel3daYwQu/2U5t/at0TO/Dwl5E+IvS/sGYQ98X2zDLTcdqEtFo0F+Cc4BiZ2q0
+	 /HsK4ANBzBZ7M8lKb05nnHdHmbfyp6Z7ELJdmSXrqXOd1S3yD50qtqYoXFpmqOgJhU
+	 XhtgWWdxWhnI848SGFwTLNnPlqVJw/nxTxYI5HePRmytLRt5a6Ms+kOTAxXKhHK8e2
+	 tCHN1rZj/8XF7WE+HCsE06hntkyd3kMchLP1TTvODiMpgLsJnl+OaRN4V5sUQHl1KB
+	 hvZTvyUd1aP6A==
+Date: Wed, 30 Dec 2026 07:24:45 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
-Cc: netfilter-devel@vger.kernel.org, Pablo Neira Ayuso
- <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter
- <phil@nwl.cc>, Shuah Khan <shuah@kernel.org>, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH nf-next v2 0/3] netfilter: conntrack: tcp: tighten
- pre-established RST validation
-Message-ID: <20261230072040.22445e26@kernel.org>
-In-Reply-To: <20261230084052.815736-1-yangyx22@mails.tsinghua.edu.cn>
-References: <20261230084052.815736-1-yangyx22@mails.tsinghua.edu.cn>
+To: Gang Yan <gang.yan@linux.dev>
+Cc: Tariq Toukan <tariqt@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, netdev@vger.kernel.org, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
+ Starovoitov <ast@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
+ bpf@vger.kernel.org, Daniel Borkmann <daniel@iogearbox.net>, Dragos Tatulea
+ <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>, Jesper Dangaard
+ Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Leon
+ Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org, Mark Bloch
+ <mbloch@nvidia.com>, Nils Juenemann <nils.juenemann@gmail.com>, Nimrod Oren
+ <noren@nvidia.com>, Saeed Mahameed <saeedm@mellanox.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Stanislav Fomichev <sdf@fomichev.me>, Tariq Toukan
+ <tariqt@mellanox.com>, William Tu <witu@nvidia.com>
+Subject: Re: [PATCH net] net/mlx5e: kTLS, Prevent RX offload from using
+ removed channels
+Message-ID: <20261230072445.19a72fba@kernel.org>
+In-Reply-To: <20261230032430.GA50203@yangang-pc>
+References: <20261218060934.2262413-1-tariqt@nvidia.com>
+	<20261226150808.3597bbc8@kernel.org>
+	<20261230032430.GA50203@yangang-pc>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,8 +75,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 30 Dec 2026 16:40:49 +0800 Yuxiang Yang wrote:
-> Subject: [PATCH nf-next v2 0/3] netfilter: conntrack: tcp: tighten pre-established RST validation
+On Wed, 30 Dec 2026 11:24:30 +0800 Gang Yan wrote:
+> Does this direction looks more acceptable?
 
-Please don't CC netdev on nf-next and nf patches for no apparent
-reason. 
+Certainly looks like a much more obvious fix to the problem
+you describe than blocking all configuration changes..
