@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658591;
-	b=HYj1Wf+KUVT1djNq72hZz2TdN0yBoMOhvOreB+rh26tlVU/6iPvvD1iqFngIoc3bWKJa
-	 pHB4zqYydqzAi6xtSdFCi9CCfWiBjL8S71DaDB3LazCAGdu3UAW1KXgdB3qaU4ovJbJbT
-	 Urkp9kToZtLbkBE/33nmXGQFf+KDk3gBFyEShWgXFUW8ztcxy07wxjdAdcK7IfzCYhVB/
-	 9VovHrYfLE+xhRFR7YLLWnECqQM2vLZmqBqnYcRX9QKYEUTGMY9hgb0UA479Fqipof5zY
-	 CP501Baogq0fpGFwA5bTYjpEnNcrPvpz5cMSnjxgFCDqufiPhcfHQfRpxOYieDgNt6w==
+	t=1798658798;
+	b=AwfJmbwSbFbtI777u6mQ5U6pFhI5VXNMz1f6PCHt9OYQBo+AjkPlEmYfw1KmneoiLJc2
+	 sbHPb4Rv8ijb03tyHiXikaEEHPh9BhIlCRxK3rovzhtRhFnRIqwVOcVab5Ai+jrsTgi1V
+	 KEG0/INxj+noY0e22VbQt9ZUyXdBJt+WISxiBgs+4K3Fi80/8+EAaUexjyjTxtV6qZG2F
+	 ExOXcVbN90vuXB2zToFg82QYxCYw6mDHLAi8DnU/KUi6M/1fHo8vl2pe++KltGIXygB9h
+	 T63ryaM3/Ncu2IGcqg6jY10s/ErTm4N6XbGuUaoIcUNQCOCJ8s/XsFp58B3SSVNHrOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658591;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=soIYHQrU+/+VjaH/b6DOngPTHvHzyOoPZCdWTKAaXq0=;
-	b=mvupoBGy/OzzxlGP0U7GizaRRsSlgMfE3n2oO/C67J5gjedAOUQ5CAXioRORODgVGOPL
-	 VBWf93AUPdb86joCLbjMDwM8KSVXSp6KbPKbbzLsMDuIse8BtBGhw12XrpPa9PnqmqDNH
-	 Nt5mxBTMUYGr97iandU4QT0vFje743eecBoGrgfc9Yao9bOqaJg8xuRp9ucir/+PMXJxv
-	 Y0Tv4bIueACgFgM1FNkA/a9ELPftLdy/V3zvtP9KWevR0QrqVDIIPXiwUtaBD8TU7471v
-	 WS8ZJU67wWD/DVtUQhbKMk7u3MFEf8A1n6Z30t88r4urRz8yHpLKQKwBPm6aizIMDCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658798;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Message-ID:To:Cc:
+	 Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=HWVKC6PHqhe+CeTfn5GZmr0Oz7HojDOTHtwo2nM2Cp4=;
+	b=cDrKx+SS5Go4QeHY8TjohWfssxg2hYSSggjae15eWauPu8zI6ca5jDyjvBa1wtyPfyJC
+	 yaLj3CnBb9uBLIfX1ABg8LWAqdgF9R2VpYjqcWJpQpiMmn5QlSeK2ZP8Yz63iUlo5y+wY
+	 fLty/q8nfl+WNuVv6F8w+5GCSBIyR6mAu4+HOLeMDPwxDRMQlgJf+6DgUuIUewjX8A+MU
+	 1NTK6ybnfu67d5aictQW0Jt/qeKGw9bTheADbmqTbIhN0YR9+Tge7jdgrIYeORdEs2Hu3
+	 4oc2kWdP26HCg1/WdSr1krm22F7BUDQ0lVdzI/J0JlPefVu93GMrAwpEjUPX/5GJEkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIeVJxTQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=benettiengineering.com;
+	spf=pass smtp.mailfrom=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=gm1Js9dK;
+	arc=none smtp.remote-ip=62.149.158.147
+Received: from smtpweb147.aruba.it (smtpweb147.aruba.it [62.149.158.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC32E606A31F;
-	Wed, 30 Dec 2026 19:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9560606A685
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 19:26:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9560606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIeVJxTQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43F401F000DA;
-	Wed, 30 Dec 2026 19:23:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798658591;
-	bh=soIYHQrU+/+VjaH/b6DOngPTHvHzyOoPZCdWTKAaXq0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=HIeVJxTQyytSbFzZryz3N6Me7JVGN8jAsTewwRfq2HofvxABgtK9ZPSPaA4bUVz0H
-	 Jwjmeov2FZ3WAW7jImIIuldIwzWTeGSnjFnLM76nb0FApwRwWPU901ns5FwCGpbe9P
-	 patygJ9H5QXVdsrJMhALpUmbDJWDOXLju+YAP+MNeH2rzUV3Z5JguC/xXXiDwGY39/
-	 ft1KYMJ1G4E66FGE3077r/xNzl+CCMZXbGUkoyRajOjLbMGcXEeweUsc8kCJfCb+rp
-	 +U2PM6QoExzb7OY4pneIVgL7r6YzI0HJKRgZTkznuHRerWK3CrWNpweHyyHkFkuI7h
-	 m6tFbI6dcJisQ==
-Date: Wed, 30 Dec 2026 11:23:10 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Xin Long <lucien.xin@gmail.com>
-Cc: Zhenwen Liang <zhenwenliang@google.com>, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, Marcelo Ricardo Leitner
- <marcelo.leitner@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
- Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net] sctp: wake all asoc waiters when the association is
- freed
-Message-ID: <20261230112310.5850cff1@kernel.org>
-In-Reply-To: <20261230111954.1b6539d4@kernel.org>
-References: <20261223012403.3843534-1-zhenwenliang@google.com>
-	<20261230111954.1b6539d4@kernel.org>
+	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=gm1Js9dK
+Received: from beng-casa.benettiengineering.com ([87.2.175.133])
+	by Aruba SMTP with ESMTPSA
+	id izJcxsOxvhnl0izJcxK2FM; Wed, 30 Dec 2026 20:26:29 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+	t=1798658789; bh=HWVKC6PHqhe+CeTfn5GZmr0Oz7HojDOTHtwo2nM2Cp4=;
+	h=From:Date:To:Subject:MIME-Version:Content-Type;
+	b=gm1Js9dKwGwwUiqpiyZ2V7io0uEPemUAvZG5jvmi3s06VFvSRwlxnUxAffrAMyJbK
+	 r4j2xpJxAr241x7RtM7N5LkEohzqr4FIjpiA9SF6KGG/18u7hBBNJxyHyyh3QRmI+A
+	 1RUFL3hmpunIqwo+0pVTjZFLSGpwSI3jBJGW3z6rwo6MY9P9002CdckGZkMbfAGw8E
+	 66tQOah2g1Q8/haUJcBruqOYUPO2M/IHn3oHN/CS5Q2w5MIFGjH2zAtbzZQmsQBuvz
+	 oBckhgJKpxqvlEgllctMGJnbHGKkvWR7rhXAp4CqKkcyvylYOYCHRV1sq0l+EO+G+b
+	 n+vM+vSBZ4Hkw==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Date: Wed, 30 Dec 2026 20:26:28 +0100
+Message-ID: <179865878874.3228316.4896481326237558758@benettiengineering.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Detlev Casanova <detlev.casanova@collabora.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] net: phy: realtek: Reset after clock enable
+In-Reply-To: <20250724-phy-realtek-clock-fix-v2-1-ae53e341afb7@kernel.org>
+References: <20250724-phy-realtek-clock-fix-v2-1-ae53e341afb7@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,17 +65,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4xfIkxkL+uZv3PWjw+XoyYLXSpci5VOWJ9oWlzZbpd7B+ihS7hrl5tZhoAhFuQaqfHYwoQ7kOFEt211oce94iBa8OzvZe+vjnSdSIXjsPSQnCxSqdpHmo2
+ vf+qsn/kiSuttZrYVdpD4FxYpp+Fklxh5KMqCTpSWJMqXFHGIjXrtB7w1ulKv6g4jBDwDNCL2nagsU5+aHy+EAcAVzgx8Sfu9eEC5xQXVoQGCFdQcw0G/rxb
+ 5e+LWSdGCj9xrWmGL4YCtsmDQbmkFq9KDW2RxdYrqHSBPfnoYeDj7QSscT200KJjVZxupbsY17MrK7fVFdThe0UVT5tnySHKShWOPxUCVSq0fbVVd/isqCyT
+ VnSdd/dRjAT6UD0Gvj4XgQ9cxKVFdRl4/Ge0mktE3RcpPVIQMOU7IFX7Z6pIid5plHIkf4ku9Ogu2le6gZnPcL+BEpChdYf1pnml6l0lNDVI2JU9174=
 
-On Wed, 30 Dec 2026 11:19:54 -0800 Jakub Kicinski wrote:
-> On Wed, 23 Dec 2026 01:24:03 +0000 Zhenwen Liang wrote:
-> > Senders blocked in sctp_wait_for_sndbuf() sleep exclusively on
-> > asoc->wait. When the peer aborts, sctp_cmd_new_state() wakes only one of
-> > them, and sctp_association_free() then removes the asoc from ep->asocs,
-> > so the write space wakeups from sctp_wfree() no longer reach it. The
-> > other senders sleep until a signal arrives.  
-> 
-> Hi Xin Long, is this one on your todo list?
+Hi Sebastian,
 
-blah, you just answered, sorry.
+I hit the same problem on a Rongpin PRO-T507 (Allwinner T507), where the
+RTL8211F also gets its 25 MHz clock from the SoC. The link drops within a
+second. After a reset with the clock running it is stable at 1 Gbps.
+
+I could not find a v3 of your patch, so I will send one, keeping you as
+the author. It only resets the PHY if there is a clock, as Russell and
+Florian asked, and only at probe.
+
+Best regards
+Giulio Benetti
