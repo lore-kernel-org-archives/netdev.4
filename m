@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.249.96.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798604271;
-	b=4efwILSduwqGAEU2DfM5gyZJVsa3LvuFNRKhSerFz+hxZtnUb5CLzbrWK0VkO3p5TTEl
-	 ySMleVmR0vbrk48BBiwvJI1DCe9V4Xzn/mnLnYcFq8pIWyYAepen0OmGeITHvmQIZP909
-	 o+QaK9trzBSsxjmDphS2dSL2iFiKbAe9nVVcXBs7seNddcbON2HS9ud8LZe8Tlj3MetiJ
-	 i3zt5WkCzAgNkvBiCwP/8+y/TEqrEGvNVVV5I/704GBlma4F/txnAL/3Y51E+1hfGMTR7
-	 02YzmJXqUEVQVSpiB+2kRrh83MCbKSYZ1664YLic02I77898sO8Cez93neK2IK2M2Mw==
+	t=1798604400;
+	b=ZWX2Z3g3R79j68tRKBjL+lNsIbR6u9k6qxDCTNrYJUg9WQxaUR4sXetiLANWy5iPEP9p
+	 9AwVAWOcTUHVehGKcgADQhaXfzJCRZGFkZ5Rnyxb3TiLx0qOuwzGNbOBKtsGL+s+lK8uD
+	 fi4PBJBuAsPNXPrCwOP06B8RNLhbrP97OFsAv3zt5318QKgre8kQOZ4E8isZg/aIQW/Qm
+	 K9qRxGATrj5CsxUZ3TjANCvi5rPbZy7B/jRubYB63E1mNJVKNpSD/Nk/meWDZxHgikMkR
+	 RS+1sod2qOcnpH0qfmgZvg80WJhMngPLSjF4SnExlynZdQMnzGLcztDj5k3T3dPvbSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798604271;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Original-SENDERIP:
-	 X-Original-SENDERCOUNTRY:X-Original-MAILFROM:X-Original-RCPTTO:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798604400;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/p57sj/PBOCQ2VZ5pRglneZgCDhouAq1CUfVP7URSL8=;
-	b=dOC+a5OsNu9+7u2jTKLGSymXdLpYeB19dufvAR/Mk0CJGsql8V68f6VNjQkVIDOY77zU
-	 YiS4vYGxIfELPBx9fD0vIW4rKmcXeCGNqs+2wrkT7tj39ipKP7JprhNWIrNLRYLzL07QP
-	 I/HLyc7bxGA5gwxdZr+vsycbHI5NPe73fQuyhp7lgFGPCENQoBco3jKoicTMIaRBWF59G
-	 8pcJGzzkpZSFzHIXq8CK6ncE2WbuMPAYGKlD92Jp/ZgvQuzSsfNMlrDOBVEB/66GcMXj2
-	 P0q7XD9qJdQinYe5RO4QJGZeCRVBP5/ulMByjO7ODDmdLSXNxKyVl3A7QkYyJLUZPqQ==
+	bh=IPMH2GR0q2a2jNMbxFgcJDfQrsfcDoqeOdWXkHdcoEA=;
+	b=ZU/hTfGMig2WC+vOD4g/hWxBQTyjf2/EzYckbyJj3qnQ/24C153uzGIp09GQ+vasr7i8
+	 xFIpJdkgjImBiDuFXmuJZDZ9PC8o5L6dWMNpuEmB5qoElqQidMbn9dRz8gw6Z7ozJ9qHy
+	 pet7p9Hf8fjWo2HqE0nuts+YxGcDUR9Kbea/xJS+pGziUGghS8xgrjB8ZPN+V+/f7lWjf
+	 owA54Gs7VhkJlG6JB6XHtbMvPqcyZIGAn7pd5jNSQrzdzbEzwdcSoaRtIPPLuXvQGVATm
+	 dquupwhQwVMqBV138gPuJDyAOBzBrbh8G75vmlhEKhY79DoIoQaiNqTBdbxEdF82BXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uos.ac.kr;
-	spf=pass smtp.mailfrom=uos.ac.kr;
-	dkim=pass header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=NvMK2V6N;
-	arc=none smtp.remote-ip=203.249.96.38
-Received: from sniper.uos.ac.kr (sniper.uos.ac.kr [203.249.96.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tZ63Np2r;
+	arc=none smtp.remote-ip=91.218.175.252
+Received: from out-252.mta0.migadu.com (out-252.mta0.migadu.com [91.218.175.252])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD42606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD42606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uos.ac.kr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uos.ac.kr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB86606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:19:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB86606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=NvMK2V6N
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=uos.ac.kr;
-	s=spamsniper-2026; t=1798604260;
-	bh=3v0gtLHKuZWKpxR2dZut27sUN/+0efdIwfAwNvtPQQk=; l=5152;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=NvMK2V6NhFA39OdrFnkQDeqS6mJIxLUBeSPuWtKDWtkqLYBR2x/411KH3hWjW0GIt
-	 NFmHcxwCbfalgQXxBZYbz2x6dxyRk1YkNYSTrN/0jmwsb8pOtIK6wGU4b4KoSm7jcn
-	 Ko8wpcx4c4QDhmUknVF4Sl4w8MXLmL/E5y1MImyA=
-Received: from unknown (HELO localhost.taild276f1.ts.net) (love09010224@uos.ac.kr@1.242.174.244)
-	by 203.249.96.38 with ESMTP; 30 Dec 2026 13:17:40 +0900
-X-Original-SENDERIP: 1.242.174.244
-X-Original-SENDERCOUNTRY: KR, South Korea 
-X-Original-MAILFROM: love09010224@uos.ac.kr
-X-Original-RCPTTO: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	zhaoyz24@mails.tsinghua.edu.cn,
-	netdev@vger.kernel.org
-From: Seojin An <love09010224@uos.ac.kr>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com
-Cc: horms@kernel.org,
-	zhaoyz24@mails.tsinghua.edu.cn,
-	netdev@vger.kernel.org
-Subject: [PATCH net v2] net: 802: fix out-of-bounds write in GARP/MRP PDUs
-Date: Wed, 30 Dec 2026 13:17:33 +0900
-Message-ID: <20261230041733.1521823-1-love09010224@uos.ac.kr>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tZ63Np2r
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=nB3eQLaWD2OAmfGp2YsCnvPjZJsP0YdRirN7pKNA0Ck=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798604396; v=1; x=1799209196;
+ b=tZ63Np2r07I/UH3Sl5GiImCiKkQbjz/FvgljEtupXIazW4r7MRU1fyeFPdo4QGSQWm0g6I1r
+ 00LD1g6/Uuq7ML6imiPtQ4Aw8LeaqrEtP6zNs/6f08+5KGaQtmp9D0OCYJ1b36Lpd0+y4HltJAy
+ I67YafiLdxRdQPj3ONU/yTBg=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 45a46c730d6b8d6c;
+	Wed, 30 Dec 2026 04:19:56 +0000
+X-Mizu-Trace-ID: 45a46c730d6b8d6c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <64ed1d6e-91de-4a34-b322-5cf77d5eb9c1@linux.dev>
+Date: Wed, 30 Dec 2026 12:19:46 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,132 +58,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
+ since d59fc95be9d0
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: James Sawyer <jamessawyer@outlook.com>, Eric Dumazet
+ <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
+ <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+ <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
+ <20261229144606.38012a6a@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261229144606.38012a6a@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-garp_pdu_init() and mrp_pdu_init() allocate dev->mtu bytes on top of
-LL_RESERVED_SPACE() and then reserve the headroom, but dev->mtu can be
-almost anything. A VLAN device accepts an MTU of 0, in which case only the
-rounding done by the slab allocator leaves room for the PDU. A VLAN on top
-of a macsec device with an MTU below VLAN_HLEN gets an MTU close to 2^32,
-because vlan_newlink() subtracts VLAN_HLEN without a check. The size then
-wraps around to slightly less than the headroom.
 
-If the headroom fills the slab object on its own, reserving it and adding
-the PDU header moves skb->tail past skb->end. From then on skb_tailroom()
-is negative. The append helpers compare it with unsigned lengths, so all
-their checks pass and the attributes are written over skb_shared_info and
-past the end of the object:
 
-  BUG: KASAN: slab-out-of-bounds in mrp_pdu_append_vecattr_event
-  Write of size 2 at addr ffff888002aa76c0 by task swapper/0/0
-  Call Trace:
-   <IRQ>
-   mrp_pdu_append_vecattr_event (net/802/mrp.c:398 net/802/mrp.c:435)
-   mrp_attr_event (net/802/mrp.c:508)
-   mrp_join_timer (net/802/mrp.c:588 net/802/mrp.c:605)
-   call_timer_fn (kernel/time/timer.c:1749)
+On 12/30/26 6:46 AM, Jakub Kicinski wrote:
+> On Mon, 28 Dec 2026 20:52:16 +0800 Jiayuan Chen wrote:
+>> possible solution is that we ignore one mss in inq.
+>>
+>>
+>> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+>> index ac236ec958a8..e21f5fc22f9e 100644
+>> --- a/net/ipv4/tcp_input.c
+>> +++ b/net/ipv4/tcp_input.c
+>> @@ -1021,6 +1021,7 @@ void tcp_rcv_space_adjust(struct sock *sk)
+>>         copied = tp->copied_seq - tp->rcvq_space.seq;
+>>         /* Number of bytes in receive queue. */
+>>         inq = tp->rcv_nxt - tp->copied_seq;
+>> +       inq -= min_t(int, inq, inet_csk(sk)->icsk_ack.rcv_mss);
+>>         copied -= inq;
+>>         if (copied <= tp->rcvq_space.space)
+>>                 goto new_measure;
+> 
+> I was hoping to take a closer look but seems like that's not happening..
+> 
+> Does this work for all local connections or mostly for loopback because
+> loopback has 64k MTU / MSS?  Similar thing happens on veth which is much
 
-skb_release_data() then follows the overwritten skb_shared_info and the
-kernel panics. An unprivileged user can trigger this from a user and
-network namespace.
+veth with the default MTU is not affected, sk_rcvbuf grows fine there.
+If I raise the veth MTU to 65535 it stalls the same way as lo, and lo
+with TCP_MAXSEG <= 32K does not stall. So the problem is the 64k MSS,
+not loopback.
 
-Clamp the MTU used for the allocation to ETH_ZLEN..ETH_MAX_MTU. ETH_ZLEN
-bytes are enough for the headers, one VLAN ID attribute and the end marks,
-so skb_tailroom() stays valid, and ETH_MAX_MTU keeps the size from wrapping
-around. Read LL_RESERVED_SPACE() only once. Tunnels raise needed_headroom
-while transmitting, so a second read could reserve more than was allocated.
-Raising the minimum MTU of VLAN devices instead would reject configurations
-that work today.
+> more likely to have a normal MTU and IDK if single MSS is going to work
+> there?
 
-The bug was found with AI-assisted code review, which was also used to
-draft the fix and this description. I reviewed both, had the mistakes in
-them corrected, and stepped through the original MVRP case in gdb.
+tcp_rcv_space_adjust() runs on every read and sizes sk_rcvbuf from how
+fast the application reads. About once per RTT it does:
 
-GVRP and MVRP both reproduced the panic as an ordinary user on x86_64, with
-an MTU of 0 and with a wrapped MTU. With the fix, neither case panics or
-triggers a KASAN report, and all 150 VLAN IDs are sent. The needed_headroom
-race was only found by reading the code. The kernel selftests do not cover
-this code and were not run. A reproducer is available to the maintainers
-privately.
+	  copied = bytes read since the last check
+	  inq    = bytes still in the receive queue
+	  if (copied - inq > rcvq_space.space)
+			  grow sk_rcvbuf, rcvq_space.space = copied - inq
 
-Fixes: eca9ebac651f ("net: Add GARP applicant-only participant")
-Fixes: febf018d2234 ("net/802: Implement Multiple Registration Protocol (MRP)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Seojin An <love09010224@uos.ac.kr>
----
-v2:
- - Also apply an upper bound. The size could still wrap around when the MTU
-   of the device is close to 2^32 (Sashiko).
- - Drop "with a tiny MTU" from the subject, update the description.
-v1: https://lore.kernel.org/netdev/20261225190436.809863-1-love09010224@uos.ac.kr/
+So if the reader took more than the largest amount seen so far, it is
+fast and the buffer grows. If not, or if data is left in the queue, the
+reader is seen as the bottleneck and nothing changes.
 
- net/802/garp.c | 11 ++++++++---
- net/802/mrp.c  | 11 ++++++++---
- 2 files changed, 16 insertions(+), 6 deletions(-)
+With a 1448 MSS rcvq_space.space starts at 14480, far below the window,
+so the check passes and sk_rcvbuf grows from there.
 
-diff --git a/net/802/garp.c b/net/802/garp.c
-index de6b96bd4..9f42a9efb 100644
---- a/net/802/garp.c
-+++ b/net/802/garp.c
-@@ -219,18 +219,23 @@ static void garp_attr_destroy_all(struct garp_applicant *app)
- 
- static int garp_pdu_init(struct garp_applicant *app)
- {
-+	int hlen = LL_RESERVED_SPACE(app->dev);
- 	struct sk_buff *skb;
- 	struct garp_pdu_hdr *gp;
-+	unsigned int mtu;
- 
- #define LLC_RESERVE	sizeof(struct llc_pdu_un)
--	skb = alloc_skb(app->dev->mtu + LL_RESERVED_SPACE(app->dev),
--			GFP_ATOMIC);
-+	/* A tiny MTU must still leave room for one attribute, and a huge
-+	 * one must not make the size wrap around.
-+	 */
-+	mtu = clamp(READ_ONCE(app->dev->mtu), ETH_ZLEN, ETH_MAX_MTU);
-+	skb = alloc_skb(mtu + hlen, GFP_ATOMIC);
- 	if (!skb)
- 		return -ENOMEM;
- 
- 	skb->dev = app->dev;
- 	skb->protocol = htons(ETH_P_802_2);
--	skb_reserve(skb, LL_RESERVED_SPACE(app->dev) + LLC_RESERVE);
-+	skb_reserve(skb, hlen + LLC_RESERVE);
- 
- 	gp = __skb_put(skb, sizeof(*gp));
- 	put_unaligned(htons(GARP_PROTOCOL_ID), &gp->protocol);
-diff --git a/net/802/mrp.c b/net/802/mrp.c
-index 160a3b145..6f010304e 100644
---- a/net/802/mrp.c
-+++ b/net/802/mrp.c
-@@ -308,17 +308,22 @@ static void mrp_attr_destroy_all(struct mrp_applicant *app)
- 
- static int mrp_pdu_init(struct mrp_applicant *app)
- {
-+	int hlen = LL_RESERVED_SPACE(app->dev);
- 	struct sk_buff *skb;
- 	struct mrp_pdu_hdr *ph;
-+	unsigned int mtu;
- 
--	skb = alloc_skb(app->dev->mtu + LL_RESERVED_SPACE(app->dev),
--			GFP_ATOMIC);
-+	/* A tiny MTU must still leave room for one attribute, and a huge
-+	 * one must not make the size wrap around.
-+	 */
-+	mtu = clamp(READ_ONCE(app->dev->mtu), ETH_ZLEN, ETH_MAX_MTU);
-+	skb = alloc_skb(mtu + hlen, GFP_ATOMIC);
- 	if (!skb)
- 		return -ENOMEM;
- 
- 	skb->dev = app->dev;
- 	skb->protocol = app->app->pkttype.type;
--	skb_reserve(skb, LL_RESERVED_SPACE(app->dev));
-+	skb_reserve(skb, hlen);
- 	skb_reset_network_header(skb);
- 	skb_reset_transport_header(skb);
- 
+With a 64k MSS it starts at one MSS, 65483, which is most of the
+window. The sender caps its segments to half of the window
+(tcp_bound_to_half_wnd()), so the receive queue only ever holds one or
+two segments. At least one of them is still queued when the check is
+done, so copied - inq is about half of the window at best and most of
+the time does not reach rcvq_space.space.
 
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
--- 
-2.43.0
+So the diff ignores one rcv_mss in inq. With a small MSS that is 1448
+bytes, far less than the window, so it changes almost nothing, but
+nothing needs fixing there. With a 64k MSS it is the one segment that
+is always queued, and the check can pass again.
 
+
+It is a heuristic, but tcp_rcv_space_adjust is heuristic too......
