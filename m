@@ -1,95 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798631422;
-	b=XS/EE5KQC2T3HqFM4Az6hO5U1NE5CtGa12817bhxs7DcAcW4DHVBcQ2HNNOnXCirVwPU
-	 Wab0yOYxMHYkgiPb/LaaWWHnDFHhGohE1uRerYpiU3G7+X9sc7QfAKiSu7qcQ+yn6TtiO
-	 O/1lCHRztLz13/0laSQt5beKUEaiFL0NWAhPdPxZUmKrX64d0NrB7rVcGEHBxx0l22tN5
-	 9t/Xfo/pcT2XVvpqqsWiBF7G2JwIr1BSN7LRZkzfYYa+XOYojmqs8BjobE8/P8Yw1jyZc
-	 lkOXEOx+jD5+SRBZCsDDQwlb5SGwRQeD4aDEAcpIOOKzxCtuAiyUxdAErQV2QVKj7Sg==
+	t=1798631496;
+	b=4EsjVxXa4+6e0gbVfWaFYlcVtw4t2nz6y1SUSqskTrFfMnBhunlLRAecwZNgeYQKA9cr
+	 +RFH8Gyrb7WNyjkmNgVIYABp1LU4ozOPxhYukCViD/99mYJhaCbqVq25jYxTT/0wDsZ7N
+	 bXWjdrxsDCn65rqI99yIuF+n/ULdfSyDITOKIq231usPF+Mq3WFm69jEggfd401K1upZk
+	 MMUriua1yVArTI3q0adsmiL4ASpofiS/vRU2b3Dt3foUJ7gc/mwNCdvtU03XNidfb67ek
+	 ltXtEcLWAQ6m8nvD0a64blT0ViFmbpIGczbvNxmLIJZJQE4/9A8hyzvVR4StckWvYBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631496;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=a9aCR/UWgqRFr2aq7lVmL3UHszjCxgAKY/DL+JJ0+Zw=;
-	b=mq5Nzydzb4jCSmXJsjIjw8lQ338PCqrv09vsj5NHmHjbeAmNc5oeNWrs+lbxc+KT78t9
-	 o8uMt4YV0153u/YpHX9Ellvxp0bYxFIZCieKU6V4cTB/ruL2xiBQge5i6HgV6ri5sKBeO
-	 LOura3nMvvcKF0oh+wtIP8l2uLw9UvnzE3sWEjx1BffEL2nwr2/ScMhL1N5H/QzPV97cy
-	 9fzjMcqsKX6ROiWRdCqtNtJnXLS8C/wE1+XdPXyGrqvmR9DR7RYbT0cList67CtkEdRDp
-	 +e4uROniANMn11lC+w7vOk+74ujUw3IOrhhWZjOBOvCViBqsX7GicHc/YAma0p8BiUw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=esIk0oL1JXvfRdE121f6hBVFOU+cf8vTI0y/bculnfI=;
+	b=EUicDlCAznwPUPwEB8VAsBl5RzyN3QLzIkSDiFgXWP6tDnI8ydiZSEoOLdQw6vVRHnaH
+	 fTt/qKHK15AxGzjmCXvpUkCeM1crgfxqzX8PqrLSEQfnD6xKWWnRdcKYI4lI0WDIle8WB
+	 nBaEJL458Uen470uuX1uvdhEMDVvg47wOp6n/XJUM0vfL4Zsu7T0y6G/RKmbvMrR1Zxia
+	 Ko6BzzaAEJPrNxDq6+gRuk2dExGiPiKgy3rC+mIymblcGevwxNYxkT5H86PAjMETfN+ws
+	 gT/g6n5oU++WUUNZZx/prl7DfwF6XdCTBYCSXPMzXkQvcSFsWWOhy4JMgfqTxqGjtNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WFYTP+lT;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klGOBGGd;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D714606A335
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 11:50:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D714606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45B3606A683
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 11:51:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C45B3606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WFYTP+lT
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7470ce351so66391825ad.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:50:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klGOBGGd
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38ab487eddaso2094238eec.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:51:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798631421; x=1799236221; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a9aCR/UWgqRFr2aq7lVmL3UHszjCxgAKY/DL+JJ0+Zw=;
-        b=WFYTP+lT+onLLh3sykM35/11RW/fm/t0oizQc0VEbGPoVN9SQ/TxTTk7d0DJAS9m1t
-         uXZT1GRZeW44tXLxrRXEZ2vBlnXJYyciuZavmoqUPTUGfdQROK6sOlyFUJNzpdliYfki
-         /sf/ckrD1vkfP2TMvTYIj+s68wUOUgih7UW2/9jqdAw4kM5ossEXlP6egZ9KLzVdDQau
-         jBJCuAuTAGlAmfVRKgdEp+xu9BABZn3dk0fXhkEnCkuR+tQ4iAor+7S3HUsDEaKpDZwC
-         3glXVyk6mLd6yFA481jFykYe7V4W5OTqfctYe/wRGH1iPWKgQw3v9G/iA1lrl3a296H1
-         cJPw==
+        d=gmail.com; s=20260707; t=1798631495; x=1799236295; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=esIk0oL1JXvfRdE121f6hBVFOU+cf8vTI0y/bculnfI=;
+        b=klGOBGGdfYPtbyQzML55lOnPw1W0ECfwQ4sGxH+hNRBLLwKVhjUj/Ide+Sp+Uwm3w1
+         DlH0/QIfgJC6c2Id/a2LG9AdXEDjrTnbQJBUBYfpOv3Okmqk3EauC2wKNu2R6zd1l52s
+         kEJbvBNvURf3eecdBWc6VBNv2oL//OFpflU9v62z0xjSDCOHTyJLQuAkaJAtfyzSG1aJ
+         uE+dmty/XnFt/2NeZGGtv2k2SpWXA2MJ9PCin7mtArgcIYZJ0QvXR7hKlrW7a4MHUowJ
+         xKEIPEJ7hdYsOyqE+fUa1loqJ/qphPEEtwZwJSsfqgUoO63jh23RR5fpbA3nF8vcYkm+
+         W0/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798631421; x=1799236221;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=a9aCR/UWgqRFr2aq7lVmL3UHszjCxgAKY/DL+JJ0+Zw=;
-        b=umCbnjBcEm2O3VRcXlyXDXFqXbAgMK/bZgz1EBjjVaJVMctMOTPDjNpoJPdjr41i8O
-         hyxgPQqkX/ojrayNpm34raQJFtTZidwqarvUZcmw07C8P5NVZ3OVtq0GmBNtq+d+AI4o
-         +0mt2OHQg6hE9MNb5KrB55zCftvWnLJvOOuNVTrorrmA6leBuafs9nSA6IwbeGGfLdck
-         2oMuF/CDNPuIYQ/FDiB6GcgMlLPNgS/15StTnYy3a0nFkkHTZiHR26j35esZ5W8Kt2w1
-         DDIZ8zFLs9KPlfO03tBDfNytEiHRHvytIkI/ZABJ/kRd3Q8/pT+eFZQGM0T9UGAMOl44
-         eQGQ==
-X-Forwarded-Encrypted: i=1; AL+hErGt9JL8/wWrPgsJTFEcIRhUjBtgxCEbDl67+LMXoY+3E6SEXjszW0PenwrwI+Grw/PuT+6yw0M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF807eOAH6SJVbD4WbpUN3QW4p9ZHwoQMkO4hztJtr+UUXKQxyH
-	U01q7RK4v+lvhJwYRfbjjeVgSz4OVZ71NbsOxxDIoe57O6zQn3mNT6i0SL9sKNnOfKs=
-X-Gm-Gg: AZFdTZdXUNiGxA+ClHyOfVs3RuGkxoAvWlG0hsIUuD/6cebCC+JNCcRFBVXyf32uz+X
-	lzbeuxi8ddLGZCPIs0iCaRiXwFE3P7kVMd+WfSkPi92aRs9J99FegXnTwG3rdzSIOWysqUpkTHH
-	4yVLLqD+FLVkP3ZbIj3zqA/Ms8+27DTxrCJyQ2efyNhXT497IHk2zvL8i8qZRUuDseinfcWsZ5K
-	h7QFksRrg4XRZ83CcC2TlHrXa0cul8z8rDpA0F3EwGFSQ+jftDT/AqubvchL1amlSU7DE9siqPX
-	9lb9x/60CKrWzVtjnpqBWj76uIiskzI55ISaqFbmqIun4oZSz7CtR0x1gz0S9H9mjJ6uc3g+I6C
-	/IivlcDdBF2EFzVQ9z0+50lENZmjBONwJEOTLsngRoVCzgPUZLyvak+8EIp2heyvPMI/3ASp9It
-	QGySdTkbn8DOcYxQg3vVOnn48CcJEiVkWiovTwYGrma9u3/pLEernDaz8vnqrkaYuhYjslM7Fge
-	lglMnyFhReU6AZrGodkI6aN/qIgKniywJZcuKE7Nrb5097/Xb+Hatu/VZ558bKo2ao51Tb+yOGs
-	Un4IRJWqWZ0H3UhL6c71YarWEqUoRMKJkBYYrnFToKud2nyhSNabnGCmLJ2WA3QC7fvod87TahH
-	bSA==
-X-Received: by 2002:a17:903:943:b0:2f5:317:6712 with SMTP id d9443c01a7336-2f77210dabemr228153045ad.7.1798631420963;
-        Wed, 30 Dec 2026 03:50:20 -0800 (PST)
-Received: from [127.0.0.1] ([219.152.236.32])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0644bf3sm219714565ad.70.2026.12.30.03.50.17
+        d=1e100.net; s=20260707; t=1798631495; x=1799236295;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=esIk0oL1JXvfRdE121f6hBVFOU+cf8vTI0y/bculnfI=;
+        b=w3FfMzs6mgASWNMNzSC4cDsqAe/Z9UmrFjLn6BH3gko5lbNfVFLXPYH6r4cc6EkmX0
+         3hz7ZT16/5QqECtwBWND8ul5PQtKYXQAObIXLt77etU/Wni6dz9pKvumiUBQEZH4yjeT
+         rcT6uFjvLsgD2DYoHrealCXJS8AQd5t+9aeJbg3O57uHMpZvUhWT0U/E4FdnFhc9U1I+
+         8dhLlqKPdj/cASQwebAXqSsNqE0qnmEcIA6s8ZoGE3L92+faptfblRMWZ1ET6KV6C3m3
+         ntquIU7FiFnwgUsrLHUUu1nF+8S8S88utzEJX4a372broONRAhpghJ8lSlMZ+y1g4/05
+         zv1Q==
+X-Forwarded-Encrypted: i=1; AL+hErEKk0F0NvHwjjrIExEcvSXfeHrxthAOMJjI4fz6hxQI+Sbb+/THnkSB975CQFhdBVgIb9BWiAA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uES2aNAvx+WKKSflm0Qd16luJkM10L+7cMEaDl2e4a5+r93qm8y
+	dwJJtmwuqNBERkkpXpvxLaBp8BjAy7mbefzI0POd1CBUL5yQY7ije1o=
+X-Gm-Gg: AZFdTZfUU9Ph17TCQUnDzDC16pC+/QUVBUTs+5MrLFiKEjgGpSyLFhxOvdhaCAQB6Y9
+	QOfM5HapJ9CoVHyg4vuhEl6He4awPa4kvo5obv9QWziByVtMJOGwRZ4+0oswr/kaBIYPQHnLIBj
+	/P09FqEl2GFjwgv69Fa+3Go7VXoctYUvRdozDLGt4FYogYnUAKlRu2BTnCdy7A7LYaIFOb1W0jy
+	Vsjvi76cXbTIY6uBvAoGNQEw7ZjM7u6wgdzZuFX1YYDYooSKeSJ3xAuLBAQ1O97YiI4CLREQpVF
+	7tbw79eXOQwcFSu3YBYubgI8uS+IjdbCpC3/pFRCduLpVYsqH0vizXb6xEHiDjxXzesQk6SfBfn
+	dz+xfA6H+sImJOrjpmi4GvP2A/nRL3zk94hFV7S/YnbKJMFiFYRhfhC4JNJDXAfuR8ZeWdbtuBh
+	epb2ZIKmfeQYnQOenfx5TSJ5rXkWIDLRZAJKvOxmNgLmd4YyvOoAy74mVQxjJ0Xr4Vqoo3iYQnM
+	naf7IncwPpuE8ZfB/J2ORAhT6d0k6gubW6CGqL7xF4ReNJpFB4iZ8AXBS92dPAnWJ884/Q3hsbI
+	oAAvU9d0ySlkGbnqbCZ9EXVAtA28hO89wTYhvmRhD6xOsT4=
+X-Received: by 2002:a05:7300:dc05:b0:38a:45de:f6d5 with SMTP id 5a478bee46e88-38b182d2085mr35000958eec.7.1798631494391;
+        Wed, 30 Dec 2026 03:51:34 -0800 (PST)
+Received: from localhost ([2a09:bac5:3faa:11c3::1c5:155])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm84036987eec.3.2026.12.30.03.51.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:50:20 -0800 (PST)
-From: zhuorao yang <alex000young@gmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
-Subject: [PATCH net v3] net/sched: cls_u32: fix hnode lifetime in u32_change
-Date: Wed, 30 Dec 2026 11:49:42 +0000
-Message-ID: <53228d822e114ac9ae349eb9a4271c74@kernelpatch.local>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+        Wed, 30 Dec 2026 03:51:33 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Philipp Weber <kernel@phwe.de>
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Courtney Cavin <courtney.cavin@sonymobile.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] net: qrtr: Don't let remote nodes change local services
+Date: Wed, 30 Dec 2026 17:20:37 +0530
+Message-ID: <20261230115104.41816-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261229135304.454244-1-kernel@phwe.de>
+References: <20261229135304.454244-1-kernel@phwe.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,107 +110,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-u32_change() can drop RTNL while loading an action module. A
-concurrent RTM_DELTFILTER can then remove the hnode that u32_change()
-is using, leaving the error cleanup with a stale pointer.
+On Tue, Dec 29, 2026 at 02:53:01PM +0100, Philipp Weber wrote:
+> Murali, if you have already started on this, please let me know.
 
-Non-root hnodes are removable through u32_delete(), so pin them before
-any path that can reach erridr and drop the reference on success and
-failure. Root hnodes cannot be removed through u32_delete(), but only
-the current tcf_proto's root is protected by the caller's tcf_proto
-reference. Reject root hnodes owned by another tcf_proto during hash
-table lookup.
+Hi Philipp,
 
-The issue was identified during code review and reproduced in QEMU
-with a test-only delay in module loading. During the window, deleting
-the hnode exposed the stale-pointer access in u32_change(). With this
-change, the concurrent hnode deletion is rejected with -EBUSY and the
-foreign root lookup fails with -EINVAL.
+I haven't started on this, so please go ahead. Thanks for picking it up.
 
-Fixes: e7614370d6f0 ("net_sched: use idr to allocate u32 filter handles")
-Signed-off-by: zhuorao yang <alex000young@gmail.com>
----
-Changes in v3:
-- Reject root hnodes owned by another tcf_proto.
-- Keep the non-root hnode reference and balance it on all paths.
-- Update the commit message and include the QEMU reproduction details.
-- Link to v2: https://lore.kernel.org/all/35c80f3904444a06a38170d715c25878@ke=
-rnelpatch.local/
-- Link to v1: https://lore.kernel.org/all/20261201075058.64049-1-alex000young=
-@gmail.com/
+One thing: qrtr_endpoint_post() still passes the node from a NEW_SERVER
+payload to qrtr_node_assign(), so a remote can still claim the local
+node, and a BYE is sent for it when the endpoint goes away. With
+955ca0b401da ("net: qrtr: ns: reject BYE from local sockets") that BYE
+is ignored, but without it the local services are still removed. I
+tested both with /dev/qrtr-tun. Ignoring the local node in
+qrtr_node_assign() as well fixes it, which would help if this gets to a
+stable tree without that commit.
 
- net/sched/cls_u32.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+With 955ca0b401da applied, the patch works as described here:
 
-diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
-index 2c1dd926f6c0c..358c6b6601c8a 100644
---- a/net/sched/cls_u32.c
-+++ b/net/sched/cls_u32.c
-@@ -304,7 +304,7 @@ static void *u32_get(struct tcf_proto *tp, u32 handle)
- 	else
- 		ht =3D u32_lookup_ht(tp_c, TC_U32_HTID(handle));
-=20
--	if (!ht)
-+	if (!ht || (ht->is_root && ht !=3D rtnl_dereference(tp->root)))
- 		return NULL;
-=20
- 	if (TC_U32_KEY(handle) =3D=3D 0)
-@@ -903,6 +903,7 @@ static int u32_change(struct net *net, struct sk_buff *in=
-_skb,
- 	struct nlattr *tb[TCA_U32_MAX + 1];
- 	u32 htid, userflags =3D 0;
- 	size_t sel_size;
-+	bool pin_ht =3D false;
- 	int err;
-=20
- 	if (!opt) {
-@@ -1043,7 +1044,8 @@ static int u32_change(struct net *net, struct sk_buff *=
-in_skb,
- 			htid =3D ht->handle;
- 		} else {
- 			ht =3D u32_lookup_ht(tp->data, TC_U32_HTID(htid));
--			if (!ht) {
-+			if (!ht ||
-+			    (ht->is_root && ht !=3D rtnl_dereference(tp->root))) {
- 				NL_SET_ERR_MSG_MOD(extack, "Specified hash table not found");
- 				return -EINVAL;
- 			}
-@@ -1119,6 +1121,14 @@ static int u32_change(struct net *net, struct sk_buff =
-*in_skb,
- 			return u32_kid_extack(err, extack);
- 	}
-=20
-+	/* Non-root hash tables can be removed by RTM_DELTFILTER while
-+	 * u32_set_parms() drops RTNL to load an action module.
-+	 */
-+	if (!ht->is_root) {
-+		refcount_inc(&ht->refcnt);
-+		pin_ht =3D true;
-+	}
-+
- 	if (tb[TCA_U32_SEL] =3D=3D NULL) {
- 		NL_SET_ERR_MSG_MOD(extack, "Selector not specified");
- 		err =3D -EINVAL;
-@@ -1213,6 +1223,8 @@ static int u32_change(struct net *net, struct sk_buff *=
-in_skb,
- 		rcu_assign_pointer(*ins, n);
- 		tp_c->knodes++;
- 		*arg =3D n;
-+		if (pin_ht)
-+			refcount_dec(&ht->refcnt);
- 		return 0;
- 	}
-=20
-@@ -1235,6 +1247,8 @@ static int u32_change(struct net *net, struct sk_buff *=
-in_skb,
- 	kfree(n);
- erridr:
- 	idr_remove(&ht->handle_idr, handle);
-+	if (pin_ht)
-+		refcount_dec(&ht->refcnt);
- 	return err;
- }
-=20
---=20
-2.56.0
+Tested-by: Murali Krishna <muralikrishna2444b@gmail.com>
