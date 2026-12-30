@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655544;
-	b=aVnyJLnvK9LTLN19il7TfO3MqmM6on05TSIKKql0CPSuaPizNJNVGsqOInIGDc8X2dxI
-	 WCMncmGXHWiYNu2L1DcXjK5PpL9vEkzotdiBmb6zYEqPphrT1LanlS00Tpder+hlLj/03
-	 FumVdMFVPdeZ6rm1vvwK+A09LcCKXf9qnwI4Y9KDcbZgRhLySjp1THWA8j4mVFWHddiC4
-	 FvFfkO0ql7DcjokQRlbFQfUBmOgHgPFydpoW5UX4OEYO52yVh9QJArye/4iCsUjNaTmyB
-	 CaQqZ1ktUbTCtkOSDvm72hebAFYXqSaXtL2+R89fzapHU4oTpxSQ7a368VC5je//IQg==
+	t=1798655679;
+	b=QPWVEHGzR+lmBGc1QtxD7msFIBRs0ibB1i1+2liuOfeMIMgK9XInhPE0Fp2G4Gw7fEOt
+	 VbryeMO7b+8OWrR0pFOyrIgURmSwP9IHpWWVdcWFLXE+B3DsnYZuSantpKBhPXW/bcNV3
+	 ouU/g1EQSciZZhYLRLjVJraRI3DQHzwP5qsEE9B84jm4LGUs0LMm0oNJIgyl14xFP3HGI
+	 eQW0DzmSvSSdG44j688CSiiaI9ny2gjoH1NcBYGIRbviYL2suOap9iiaFA66BlT4iNKbf
+	 TlzUoyB2BOUQL37kP7GHtKLk6t6ew+limNPQSkCv1tKeUCqwBqxnvlJKUEZW8TBbP/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655544;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655679;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mObxKzAv8xFk890jiCtfmPE2YjMAACcibnLPfYz18wU=;
-	b=2NXcS+4v3/4wDR+owZvhMETJ+/KHcHURIc6P63igS/dJECzeFsk779ivv53E2XN6kvOo
-	 +HTc/az69m09YRg7R1R5WIIOQncMwUz0WPbkqnJetYfVt2NzMG9YBPSLcAEXhZrvCV5si
-	 wOcFsUADjXKRWbq7tNShFFH6l6/Fb75h6xrW8iquvWRx1Z1uep+gm6DTGP3w0gzUFseii
-	 u7J2P7R/AuKJW6QXFoTTLkmI6oDgJEpobbZRXCRBRkz8fNfSFZ7fnj9iwrBNS9nH/ADDp
-	 YbUFd1G14+YhWmeoN0RE4IYKd3ehqjePLSlwbr6CVauonGxkPSfXTn9+w2eYdu/ZBPA==
+	bh=A59GN7mZMET7uYQWtMivJURn6jMAXJDFRHkwaeaokYg=;
+	b=JIGRLf+UOWRcXkPmKyqrHZYp4/vA+Nv2Tuk1Aok2VRtsFClBAv7LmSgSCxU7QohsfKmC
+	 NRRGr/VfzrxpyrOLrsq5d87m2JIdTwTsBjJCe00TO8V53+HG/GeeQNGFDSmp9Qzx55XBo
+	 35HiPfd9E9Z9GM8nIdr3lKBLCjVxvJ0ZfiWYkeNjB3aPrOHk4ujNbv8zZ9x0Xw+cBVO9Z
+	 Jb8h+99sft0j0hHk3cxwCKtI24m2MZ9wtgAoD9Tgg2ZKpec/TsEBD+b5bxrCvLBbhd1GR
+	 MbgxLsOFa26fi1FWd47X3DLsp0TQqYJODUKzJlCBV1om71SlRf6bkJ8uJUavLPL54aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BFdjkf+u;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g4aWR/Ts";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696B9606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:32:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 696B9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A4B6606A683;
+	Wed, 30 Dec 2026 18:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BFdjkf+u
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so7984946b3a.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:32:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798655543; x=1799260343; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mObxKzAv8xFk890jiCtfmPE2YjMAACcibnLPfYz18wU=;
-        b=BFdjkf+uxNLvtud/GoTHy5sRg+4pTdYofZuRHoJ1xoABYhSWCphKcjRZsoYSrYrKL4
-         9ByGAsvlqfjAsbX2okNKXNRWCxbUnD6Uc/9ePVr+3bVFZ5qRSNgzsg0kBeplLidIX90R
-         MZiny6J9oF6X1k7KCp0GoPTPkPreuv6Wsjq6SvNGr8LkD4f5rbq9kw6RmN8rqicYFQsB
-         YfDBPLVqA0zaxqKWfe637cwS4Y21h++AG5n3HWNo8vcfAH/QtoehVWA34GjZdO0Ii9qK
-         ZlnkJquUNRkGJxq0g6vkeB3DDs3jMt/M8TWuLW+Jy5geVfNZCV6ihSDu7kx0F1FBTt30
-         XuRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798655543; x=1799260343;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mObxKzAv8xFk890jiCtfmPE2YjMAACcibnLPfYz18wU=;
-        b=OixxmcgeSRE/YtVElLBf6Er80B2z7o0MxjvDqOlfaf/XUR0HfUi50r/0zmL76Uvk+7
-         UKTVt8TcQWidaG0EKwO5yspk9a8aqvjW0d48xilqVAyYMeCEett50+v4ejySFTR58fzK
-         dG+WDp/p7QQC1NytwxVx112dpobEHLoPW+hnIO4PUJPQY/irGNrh6pHRvf34dwLXE9oK
-         SvvdH8/2vyG9tLBT97s++zitm1c0wqOvfKTJmfPoIKSffqXcE1mywj0Dyon4wj2vVuDX
-         EseEIz7Z/Z/ZefaYgCcMElVMrxzcijbekubiRESJCOaj6BA431PZY8GrNmfyasYGncuG
-         uWRw==
-X-Forwarded-Encrypted: i=1; AL+hErGOg2Q+jqFNOZVZg689rpIxilnjZkmGGeAIzYhrmnKGAY7bs0mawSQAcE9hOmvbJ6ScKmljaaQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaRk27K4ch6X13L8D3wH+hcdsO47iiTCvpVELr4Bujtl884yJZ
-	NDGXRvM+aX3UcoXs0ewz3Hq5SbUaGjIi5hVEZ6OZgXOqGtPyfW9R3b/s
-X-Gm-Gg: AZFdTZcHi2bjzQlZ3S7lsSSCQVGDcYNuNN/r512ixtoVOSI0xFyb73akTltvCFGOUFe
-	/CgZC0wvToKB5IYzbfKUOEFF9D7XHhJUSZmf3mAO4ZZ+XsyAVOkzJWUvJnpF37SfVNsIwmynPjy
-	VLIGARL5U0FGqdXPNtfCqYWVBPmjnIy49CUPsLZnqsWQ8kLVCcVznmIz1gmO8+zgS3m4WluqLyN
-	ApHIuXbJ71F1+gCG99RUKXzqUyHvCEfesxevl1VQxg8rQ4pR6SsEe6dGfoEi7ggkH86wdP1fTs4
-	OCZnUgOiJtso9ih40B4lIb6iLczVp4YV6LP4L+vr8dkA46Xz1tiAuo1ftGLvIbFB/urhya9dxw1
-	UWVImIE69lP8CxdQZ2MpZKYHlXcUYgpMzvZJaqAX9UhH7zCV9othvOLNc2XczAU70ym3H1OwHZd
-	ZOBxmRSuelx0rnYJT2qcw6ipsI5vmiCe/yFDA8kX5iSsMuEojkbRsncKx56JYL7z4XQKVEcjnZv
-	pevA+ApiODAPVN6HcUm4JpVFHhyHsajyCCaVhQFoCVpyRe3yP2iQc3c6fQKLS+07BulyHC/e4oK
-	HnGXDw30j1dCDGqkSU8JUtf7+5HSiRnhjs122EzFlN2Noncu++zVjylGmWL9VXLK
-X-Received: by 2002:a05:6a00:4512:b0:8f2:28cf:b385 with SMTP id d2e1a72fcca58-8f274c09d11mr21581860b3a.8.1798655542617;
-        Wed, 30 Dec 2026 10:32:22 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b2d0sm23885231b3a.15.2026.12.30.10.32.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 10:32:22 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
-	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Philipp Weber <kernel@phwe.de>,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net: qualcomm: rmnet: fix out-of-bounds write in uplink checksum offload
-Date: Thu, 31 Dec 2026 03:32:16 +0900
-Message-ID: <20261230183216.1237-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4aWR/Ts
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335721F000C2;
+	Wed, 30 Dec 2026 18:34:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798655678;
+	bh=A59GN7mZMET7uYQWtMivJURn6jMAXJDFRHkwaeaokYg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=g4aWR/TseDKiYCtOEeUIFdW+4S30qgrI1G3kkdlIL21yLShs+rKr2qUIRsyH2RpPb
+	 rJZaTXtz/Laiq3jhG2VVhTu9VY36RNgvkcAqoFdHji2giCRIy+0u2JLTv4weiL59tQ
+	 PwAz2JTz7K/4EulrCkxidHXpXiBiK0g0a9yb78Tm1tP+4jthAmyYucdUjehAHRsAks
+	 voc7BaTq4Cpi32A8Zjf7hlxNBuh6NFtvOCE4QOLr4m/70FxxnUydc5FrSJhLAwc+Wm
+	 6pQF4m8nVHJWO95aljg5sViD2HWZvbBKkvxv7o9BA5JpiIHPuH6q6iKZW3x5goXro/
+	 Rj3kyUjZQReaQ==
+Date: Wed, 30 Dec 2026 10:34:37 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Keqin Zhang <2024302183046@whu.edu.cn>
+Cc: Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston
+ <matt@codeconstruct.com.au>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] net: mctp: i3c: separate per-bus device list
+ lock from busdevs_lock
+Message-ID: <20261230103437.7e8fec36@kernel.org>
+In-Reply-To: <179792231619.288180.4602136242679614453@whu.edu.cn>
+References: <179787429364.243262.16531032434996920426@whu.edu.cn>
+	<9bd2071733d61474a029ac6ce471d6c3aa1a06e6.camel@codeconstruct.com.au>
+	<179792231619.288180.4602136242679614453@whu.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,178 +64,19 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-With MAPv4 uplink checksum offload, rmnet inverts the transport checksum
-field in the packet. It looks for the field behind the IP header, with the
-header length from the packet, and does not check that the field is still
-in the linear data. A packet from a tap device with a virtio_net_hdr can
-have any header length, so rmnet can be made to invert two bytes in struct
-skb_shared_info.
+On Tue, 22 Dec 2026 14:51:56 +0800 Keqin Zhang wrote:
+> mctp_i3c_bus_remove_all() and mctp_i3c_notify_bus_remove() acquire
+> busdevs_lock and invoke mctp_i3c_bus_remove() -> mctp_unregister_netdev()
+> -> mctp_i3c_ndo_uninit() -> mctp_i3c_bus_free(), which calls  
+> kthread_stop(mbus->tx_thread) while busdevs_lock is still held.
+> Meanwhile, mctp_i3c_tx_thread() calls mctp_i3c_xmit() ->
+> mctp_i3c_lookup(), which also acquires busdevs_lock, causing a deadlock
+> during bus removal or module unload if a packet is being transmitted.
 
-If that is nr_frags, it goes from 0 to 255, and skb_release_data() releases
-whatever is in frags[], which is not initialized:
-
-  BUG: kernel NULL pointer dereference, address: 0000000000000008
-  RIP: 0010:skb_release_data+0xc8/0x200
-   consume_skb
-   dummy_xmit
-   dev_hard_start_xmit
-   __dev_queue_xmit
-   rmnet_egress_handler
-   rmnet_vnd_start_xmit
-  Kernel panic - not syncing: Fatal exception in interrupt
-
-An unprivileged user can do this in a user and network namespace, with
-rmnet on top of a dummy device.
-
-Use csum_start and csum_offset instead. For packets from the stack they
-point to the same field. They can be odd if they come from user space, so
-use the helpers for unaligned access.
-
-They were checked when the checksum was requested, but the packet can be
-trimmed after that. rmnet does this itself: it cuts a received packet to
-the length in the MAP header and leaves ip_summed at CHECKSUM_PARTIAL. A
-copy of that packet, for example from nftables dup, can have a buffer that
-ends before csum_start. So also check that the field is in the linear data,
-and drop the packet if it is not.
-
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64 with KASAN,
-not with Qualcomm hardware: the reproducer does not crash the kernel
-anymore, a trimmed packet is dropped, and valid IPv4 and IPv6 packets with
-TCP and UDP are sent as before.
-
-Fixes: 5eb5f8608ef1 ("net: qualcomm: rmnet: Add support for TX checksum offload")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-v2:
- - Drop packets if the checksum field is not in the linear data. Philipp
-   Weber found that csum_start can be behind the end of a packet that rmnet
-   has trimmed, and the Sashiko review that a copy can then have a smaller
-   buffer. Without this check, v1 could write further behind the buffer
-   than the old code.
- - Use the helpers for unaligned access (Sashiko)
-v1: https://lore.kernel.org/netdev/20261228121530.1107-1-sbfmt06@gmail.com/
-
-Philipp has a fix for the trimming [1]. This patch works with and without
-it, and both apply in any order.
-
-[1] https://lore.kernel.org/netdev/20261229-rmnet-ingress-trim-v1-1-kernel@phwe.de/
-
- .../ethernet/qualcomm/rmnet/rmnet_handlers.c  | 17 +++++++--
- .../ethernet/qualcomm/rmnet/rmnet_map_data.c  | 35 ++++++-------------
- 2 files changed, 25 insertions(+), 27 deletions(-)
-
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-index aa5523f4618..b1463a53246 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-@@ -157,6 +157,17 @@ static int rmnet_map_egress_handler(struct sk_buff *skb,
- 		csum_type = RMNET_FLAGS_EGRESS_MAP_CKSUMV5;
- 	}
- 
-+	/* The checksum field can be cut off if the packet was trimmed after the
-+	 * checksum was requested.
-+	 */
-+	if (csum_type && skb->ip_summed == CHECKSUM_PARTIAL) {
-+		int offset = skb_checksum_start_offset(skb) + skb->csum_offset;
-+
-+		if (unlikely(offset < 0 ||
-+			     offset + sizeof(__sum16) > skb_headlen(skb)))
-+			return -EINVAL;
-+	}
-+
- 	required_headroom += additional_header_len;
- 
- 	if (skb_cow_head(skb, required_headroom) < 0)
-@@ -268,10 +279,10 @@ void rmnet_egress_handler(struct sk_buff *skb)
- 		goto drop;
- 
- 	err = rmnet_map_egress_handler(skb, port, mux_id, orig_dev);
--	if (err == -ENOMEM)
--		goto drop;
--	else if (err == -EINPROGRESS)
-+	if (err == -EINPROGRESS)
- 		return;
-+	else if (err)
-+		goto drop;
- 
- 	rmnet_vnd_tx_fixup(skb, orig_dev);
- 
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
-index e4867e5829c..d86682f1b0d 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
-@@ -9,6 +9,7 @@
- #include <linux/ipv6.h>
- #include <net/ip6_checksum.h>
- #include <linux/bitfield.h>
-+#include <linux/unaligned.h>
- #include "rmnet_config.h"
- #include "rmnet_map.h"
- #include "rmnet_private.h"
-@@ -164,16 +165,16 @@ rmnet_map_ipv6_dl_csum_trailer(struct sk_buff *skb,
- }
- #endif
- 
--static void rmnet_map_complement_ipv4_txporthdr_csum_field(struct iphdr *ip4h)
-+/* The hardware wants the pseudo header checksum inverted. Don't look for it
-+ * with the header length in the packet, that can point past the data.
-+ */
-+static void rmnet_map_complement_csum_field(struct sk_buff *skb, u8 protocol)
- {
--	void *txphdr;
--	u16 *csum;
--
--	txphdr = (void *)ip4h + ip4h->ihl * 4;
-+	__sum16 *csum;
- 
--	if (ip4h->protocol == IPPROTO_TCP || ip4h->protocol == IPPROTO_UDP) {
--		csum = (u16 *)rmnet_map_get_csum_field(ip4h->protocol, txphdr);
--		*csum = ~(*csum);
-+	if (protocol == IPPROTO_TCP || protocol == IPPROTO_UDP) {
-+		csum = (__sum16 *)(skb_checksum_start(skb) + skb->csum_offset);
-+		put_unaligned(~get_unaligned(csum), csum);
- 	}
- }
- 
-@@ -194,24 +195,10 @@ rmnet_map_ipv4_ul_csum_header(struct iphdr *iphdr,
- 
- 	skb->ip_summed = CHECKSUM_NONE;
- 
--	rmnet_map_complement_ipv4_txporthdr_csum_field(iphdr);
-+	rmnet_map_complement_csum_field(skb, iphdr->protocol);
- }
- 
- #if IS_ENABLED(CONFIG_IPV6)
--static void
--rmnet_map_complement_ipv6_txporthdr_csum_field(struct ipv6hdr *ip6h)
--{
--	void *txphdr;
--	u16 *csum;
--
--	txphdr = ip6h + 1;
--
--	if (ip6h->nexthdr == IPPROTO_TCP || ip6h->nexthdr == IPPROTO_UDP) {
--		csum = (u16 *)rmnet_map_get_csum_field(ip6h->nexthdr, txphdr);
--		*csum = ~(*csum);
--	}
--}
--
- static void
- rmnet_map_ipv6_ul_csum_header(struct ipv6hdr *ipv6hdr,
- 			      struct rmnet_map_ul_csum_header *ul_header,
-@@ -229,7 +216,7 @@ rmnet_map_ipv6_ul_csum_header(struct ipv6hdr *ipv6hdr,
- 
- 	skb->ip_summed = CHECKSUM_NONE;
- 
--	rmnet_map_complement_ipv6_txporthdr_csum_field(ipv6hdr);
-+	rmnet_map_complement_csum_field(skb, ipv6hdr->nexthdr);
- }
- #else
- static void
+Looks like Felix fixed this? Or at the very least this patch does not
+apply so please respin and repost if still needed
 -- 
-2.43.0
-
+pw-bot: cr
