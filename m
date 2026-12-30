@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632966;
-	b=FMgqvc67yfXpoUu6PGaZ6svDH58csKDRj5fjFg7ZUUQMoakgfXf0SP7Z3gIxSzQfbwkK
-	 efYA7q+1XS4TpqJ1tw8Q/+ufWuAvjCbZXpKIxBjKJCVsMStn7PQ8AUi1vmXRJCU9bjh84
-	 hLgZxIhTiR3COWY5ooOYHWyCT3B/4GoUeJ8jJ1EuvqkEIg29wocZExthrDxrrqknkEubV
-	 KHhxuFJXtWPCW57RvaZKwb8tSM9p1rDmdRwayhEcYesR4H6R0CWJau0BIc/USgfdh7DMb
-	 UBpcZjSBufevzfHd+Q2hERWRYB+I5WFGj3gp3VtBWOiOA5tNMP+88osm0X2kUiy/dlQ==
+	t=1798633008;
+	b=15cSqEai/70NP1O707NRbaAzs+2pvN8j6SSJxpY3lmTQqJFa8lPApLn81Qq4CF2PDKFe
+	 GXxxDbIwARz1qVaHXBXISUU5/YkUNeKlChnelAbhkqqtx251H2mo4VFzBK7eoNIAtXqlf
+	 XydSLRECO3TcKik+1GEeCHEzF90eOQ0ttXOaOvhu08ldm3CZZDHGUEY9oshW5Cu+hZTDQ
+	 IijfWc3ed6dJP/cMb0PhG8+YXgxV6tUGG9nEqyZu1LgjIiNYbK8WtmHWjRf00CkP3W0Tt
+	 lMY4+HMoUSiJ+UomnckSKdfvSqLuQftG/0k6SmudzP17VKxHVGYPjlUB9CajguX6qFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632966;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UTl0iNng6+rRr8fHuEXZYVZ6F34jYaPlDHvY6nTtIb8=;
-	b=cjrwsTR0QKIIsizIsMvC5C4bVph7V6nHLG+EorT9ymR835hcWiFrJMkU5lGcgz7OwgIJ
-	 59SKkYIbivV4Zl3f89Y+kPn5K4nwWLO1zxpZMY98MPy6227wUXXKuPi/U6prat9jjsetQ
-	 A5DUG78xdAEGkUkb4u0PzgRFT2mYdyagOswmILk3O+27RX1Ju8m9BpzT9lUeEYTcCBstl
-	 zBcQDKU93cKov98JiZKNn2O9V9tY6jjjie1tU3XLsCQDx/+d+E6mFtbO8Y44PMP9CAUxa
-	 jIl2XyHkWVcK5RBokHjNy5E8BSttxMC5erL0aheOJWhYyCunhbheC4mPZJQesQmKgNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798633008;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HHTNXsybBLptxI0BD5EVpqeKGIfqONnRMSckn9kNUHM=;
+	b=rc/3AjhN6aXw1+qb8BE6UcoekNj/NybcakJjqtZ7dogGvNrNZ+FnfcASjDk9xouJHeG6
+	 20ceEATQYZOTTFMT7rvSrZIvjsgIP6leCZX19aQV67Qrpc2qm3Kg12ss6Uekiy6qxoFwP
+	 ewcN3QJTJ/5e0R0qTneM5cJG6SjFHGdCHwayQXbuMsKTBGZhfj16C6kTyq53cMoFv1h/F
+	 IG4qWHqSW0U/Kk7IOZxSeAAf59YTAh2aWZPDMVAKazM39OPqsi+wADfdHHe4Oraz1ay9x
+	 BqR376TnMsD8M8NaEgXNp872LdZWoJV7eYmbb7yybAam08rQWrXZ9LUqitk9Fw/V61A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFlEbZoX;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YREG0awX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26249606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26249606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74126606A682;
+	Wed, 30 Dec 2026 12:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFlEbZoX
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f717c96531so43023405ad.3
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:16:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798632965; x=1799237765; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UTl0iNng6+rRr8fHuEXZYVZ6F34jYaPlDHvY6nTtIb8=;
-        b=vFlEbZoXTyztJR63BDb4AVMiKneZwhy6pN2lxfHVCYXkTcQvIzvMKFMRyad6qVKy/B
-         scwOytnBInDDUN6LfPQw1qDnWFBRKLjtcJEVhB/57Gc+a2opWyAIP0vJXLMzzB2s/ske
-         9GJWP4NWJW7asZlN5chz75X8oFT/B0+MxuRDMD4LBUJ8vMrDlj543dsrF+jHaArgEWnR
-         0GRJrpYZjbJtW9hCei4irGZOcK4ciMlh9VQWTeKkZDvgayBv1rRmmA36hDWfZgOLr6Oh
-         NoZpaRymLQblNNVZOmVdEMOB8uNUh4kFrohK7u5qHvnUO/78zhBatithc9cYR7ExXsns
-         XIBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798632965; x=1799237765;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UTl0iNng6+rRr8fHuEXZYVZ6F34jYaPlDHvY6nTtIb8=;
-        b=QNOjdQwByaFkY9h6qLhA23o6aWwQdMMeQTjOngEFIt13fS3r6O9xZl7LtMRvgHXVjL
-         OO1C/dzX9l2SaqWjio5bnNwAWR0sbwx7BpoVFii8SHe4LFIXu6VgtDM2lyQ9LAwBxSVk
-         ieNMB7LlMWJN8NXXcKbXfExUkQzKM6zobOnEsshEZtLdaqCoz+LfXAIVvu9GCX5x51yy
-         5/Q3ESRtSAJLC/PaCLiyL+PBpzpYA/Emb6/t4pWfI7ZU3JFOXexTk1QQYDPVIBn3I8/X
-         LgRl4unPQE0xV1tttOFlUbpm8gIsaSCq4MLSFR1701phRj9LU29rQziw0d2HZ8fsCgpg
-         1aKg==
-X-Forwarded-Encrypted: i=1; AL+hErHhE1+hGWip2vvETLi0kQK/4o+7ozaM+ha7IXEyhfnYj9mcUvI9/sMKJi/LZI0/IFmAzlIpFag=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrj0yNGJ+AgjQIgH5hvWKAfVljSXdezJmZ76vXTFjq1csYl0Hd
-	ON4tvPN6I2bjPZdLEROQDoqE5kQELR9BagYRjCO/7VwdwH1ajPVPdohg
-X-Gm-Gg: AZFdTZfw2MZlm8kseMQpSyAyi52JJJWevCNgjplAXssZaGvS3wG60dwDHt/ZYBGRf20
-	J7V8Bx9Kmn9M3M+u/Irx6Js+ULSq66Obte53OXAy+Wh+2RlqVmFlf0P/QPnNYFvlJbKfG4/Y797
-	BRpFk+m/nSaaNzr/wHrKhJeqAfNvQMpflXBaxLRfhF9ISAP7OD1my9NGfPFp1cKoBGRnZuBGSLD
-	V7vfPuRe3QFtppbpRiyVYXUp8Q1s+inbxBnFL232hWZ9JADWCIalSjM0VhQgX1uN5aLVAkEaMnD
-	XXXyPJHrRkT034cepcX4FDkomTrnOaAmrZqJ9+l9GfxE0Uz8Fr/tdKG4pPboC6Nmb1EDse8PI8E
-	eEcwEX1Co77B0A4zCmCe01BBaYFxfeYRvzg7V9Qk4OfPaP4n2KW3fy5rFIrF9j3e8qD3o1RsW/y
-	3xLmPZV0ZfU6/mqGqlnJxKuGW8fz5ON9OxPXCikNo0I3YHP4xX5ojHC3rx5BRt6M97i6XEBK+hK
-	61DCFx4RLobR3wNOR0NJbByTTwFdXaPa25rS0c13g+rFfeFn1Dxwbj6drEUYok/J/lp3bYQrvG1
-	NSeTL1rnFiYPFBA0KmyVGDfvW7k9B6e2yDK679AauAvOmoXOCgACgNX0Hvsc1kTzYa3wnnJSx7h
-	QVUjp4KiMVtZ0
-X-Received: by 2002:a17:903:191:b0:2e9:6788:9381 with SMTP id d9443c01a7336-2f771d456c8mr199752975ad.7.1798632965291;
-        Wed, 30 Dec 2026 04:16:05 -0800 (PST)
-Received: from power-NF5468M6.. ([202.120.234.6])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm177092405ad.18.2026.12.30.04.16.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:16:04 -0800 (PST)
-From: Yiming Qian <yimingqian591@gmail.com>
-To: John Fastabend <john.fastabend@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Ayush Sawal <ayush.sawal@chelsio.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Yiming Qian <yimingqian591@gmail.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org
-Subject: [PATCH] net: tls: preserve shared-frag marker in device records
-Date: Wed, 30 Dec 2026 12:15:55 +0000
-Message-Id: <20261230121555.690-1-yimingqian591@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YREG0awX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B67541F000D9;
+	Wed, 30 Dec 2026 12:16:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798633008;
+	bh=HHTNXsybBLptxI0BD5EVpqeKGIfqONnRMSckn9kNUHM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YREG0awXqzc3yGYgFJUXNC/ngN6S018nzu5AooND4tssA1cicMi4sKSMqoT8BFpGe
+	 G3IGpEfL7GAVTuDtbBnaHrGePIS2Gi9huusUmqEeJRhYbfvERjE124EFcQHAp9ZDFv
+	 NR7ZwMl1Kg/Zsc2Fw2ZAE6c1YpfCCS3OmDoFMGXPFgJZOeIDoGSXdEGWWaCYCCXink
+	 c32JnCs09Fy6FFSX0TtnkoYW6cPgAluMV/+mIrc1/y/LYng8uICFWnosmYTVQhv3L8
+	 KIkRkRbmgPGOaucQIEFvTvRrAg+hZCIsdk4VRfqW7a5WPZtK9Y5CaZVADXDBrpH/Ov
+	 vg6IYshJZbQcg==
+Subject: Re: [PATCH net] net: qualcomm: rmnet: fix out-of-bounds write in
+ uplink checksum offload
+From: netdev-bot+sashiko@kernel.org
+To: sbfmt06@gmail.com
+Cc: subash.a.kasiviswanathan@oss.qualcomm.com,
+ sean.tranchetti@oss.qualcomm.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 12:16:47 +0000
+Message-ID: <179863300726.2435140.18149907504285220455@kernel.org>
+In-Reply-To: <20261228121530.1107-1-sbfmt06@gmail.com>
+References: <20261228121530.1107-1-sbfmt06@gmail.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,82 +64,218 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Device TLS can retain externally backed pages from MSG_SPLICE_PAGES in
-tls_record_info.  The record stores only fragment descriptors, so paths
-which rebuild an skb from the record lose the fact that those pages may
-still be writable through another owner.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Chelsio's kTLS TX record reconstruction path copies those fragments into
-a fresh skb and takes references to the pages without restoring their
-shared state.  The new skb therefore reports that its frags are private
-even though it references the same shared pages as the record.
+Critical: 1 · High: 0 · Medium: 1 · Low: 0 (1)
 
-Record SKBFL_SHARED_FRAG on tls_record_info when MSG_SPLICE_PAGES adds
-externally backed pages, and restore it when Chelsio rebuilds the skb.
-Existing Chelsio TX remains read-only, so this is a hardening fix that
-preserves the skb ownership invariant for future consumers.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Yiming Qian <yimingqian591@gmail.com>
----
- drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c | 1 +
- include/net/tls.h                                              | 1 +
- net/tls/tls_device.c                                           | 3 +++
- 3 files changed, 5 insertions(+)
+- [Critical] The fix does not close the out-of-bounds write it claims to
+  fix, and in one path it makes the write reach much further.
+- [Medium] net: rmnet: unaligned __sum16 access in
+  rmnet_map_complement_csum_field()
 
-diff --git a/drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c b/drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c
-index 4d645771596..3087a5486f4 100644
---- a/drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c
-+++ b/drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c
-@@ -1664,6 +1664,7 @@ static void chcr_ktls_copy_record_in_skb(struct sk_buff *nskb,
- 	}
- 
- 	skb_shinfo(nskb)->nr_frags = record->num_frags;
-+	skb_shinfo(nskb)->flags |= record->flags & SKBFL_SHARED_FRAG;
- 	nskb->data_len = record->len;
- 	nskb->len += record->len;
- 	nskb->truesize += record->len;
-diff --git a/include/net/tls.h b/include/net/tls.h
-index 660d86c9a28..d6b218d90d5 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -153,6 +153,7 @@ struct tls_record_info {
- 	u32 end_seq;
- 	int len;
- 	int num_frags;
-+	u8 flags;
- 	skb_frag_t frags[MAX_SKB_FRAGS];
- };
- 
-diff --git a/net/tls/tls_device.c b/net/tls/tls_device.c
-index 8f0287c591a..8f63f8c8df9 100644
---- a/net/tls/tls_device.c
-+++ b/net/tls/tls_device.c
-@@ -359,6 +359,7 @@ static int tls_create_new_record(struct tls_offload_context_tx *offload_ctx,
- 
- 	record->num_frags = 1;
- 	record->len = prepend_size;
-+	record->flags = 0;
- 	offload_ctx->open_record = record;
- 	return 0;
- }
-@@ -516,6 +517,7 @@ static int tls_push_data(struct sock *sk,
- 			zc_pfrag.offset = off;
- 			zc_pfrag.size = copy;
- 			tls_append_frag(record, &zc_pfrag, copy);
-+			record->flags |= SKBFL_SHARED_FRAG;
- 		} else if (copy) {
- 			copy = min_t(size_t, copy, pfrag->size - pfrag->offset);
- 
-@@ -1155,6 +1157,7 @@ int tls_set_device_offload(struct sock *sk)
- 	start_marker_record->end_seq = tcp_sk(sk)->write_seq;
- 	start_marker_record->len = 0;
- 	start_marker_record->num_frags = 0;
-+	start_marker_record->flags = 0;
- 	list_add_tail(&start_marker_record->list, &offload_ctx->records_list);
- 
- 	clean_acked_data_enable(tcp_sk(sk), &tls_tcp_clean_acked);
+Pre-existing issues:
+- [Low] rmnet_map_complement_csum_field() carries a new unconditional
+  comment: 'The hardware wants the pseudo header checksum inverted'.
+
+--
+
+net: qualcomm: rmnet: fix out-of-bounds write in uplink checksum offload
+
+With MAPv4 uplink checksum offload, rmnet inverts the transport checksum
+field, which it used to locate from the IP header length in the packet without
+checking that the field was still in the linear data. This patch locates the
+field through csum_start and csum_offset instead, using one helper for both
+IPv4 and IPv6.
+
+> diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
+> index e4867e5829c0c..03ee595d6a129 100644
+> --- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
+> +++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
+> @@ -164,16 +164,16 @@ rmnet_map_ipv6_dl_csum_trailer(struct sk_buff *skb,
+>  }
+>  #endif
+>  
+> -static void rmnet_map_complement_ipv4_txporthdr_csum_field(struct iphdr *ip4h)
+> +/* The hardware wants the pseudo header checksum inverted. Don't look for it
+> + * with the header length in the packet, that can point past the data.
+> + */
+> +static void rmnet_map_complement_csum_field(struct sk_buff *skb, u8 protocol)
+>  {
+> -	void *txphdr;
+> -	u16 *csum;
+> -
+> -	txphdr = (void *)ip4h + ip4h->ihl * 4;
+> +	__sum16 *csum;
+>  
+> -	if (ip4h->protocol == IPPROTO_TCP || ip4h->protocol == IPPROTO_UDP) {
+> -		csum = (u16 *)rmnet_map_get_csum_field(ip4h->protocol, txphdr);
+> -		*csum = ~(*csum);
+> +	if (protocol == IPPROTO_TCP || protocol == IPPROTO_UDP) {
+> +		csum = (__sum16 *)(skb_checksum_start(skb) + skb->csum_offset);
+> +		*csum = ~*csum;
+
+[Severity: Medium]
+Can csum be an odd address here?
+
+The old helpers added ihl * 4 or sizeof(struct ipv6hdr) to the IP
+header, so the checksum field was 2-byte aligned whenever the IP header
+was. rmnet_map_complement_csum_field() now takes the address from
+skb->csum_start, which can come from userspace, and nothing on the way
+seems to require it to be even.
+
+For example, an IPv4 packet sent through a tap device or an AF_PACKET
+socket with PACKET_VNET_HDR can have a virtio_net_hdr with NEEDS_CSUM,
+GSO_NONE, csum_start=21 and csum_offset=6:
+
+__virtio_net_hdr_to_skb()
+  skb_partial_csum_set()       <- checks the range, not the alignment
+...
+validate_xmit_skb()
+  skb_csum_hwoffload_help()    <- IPv4 with NETIF_F_IP_CSUM, only looks
+                                  at csum_offset, returns 0
+...
+rmnet_map_ipv4_ul_csum_header()
+  rmnet_map_complement_csum_field()
+    *csum = ~*csum;            <- 16-bit load and store at an odd
+                                  address
+
+x86-64 and arm64 handle this in hardware, but CONFIG_RMNET has no
+architecture dependency. On strict-alignment architectures such as
+sparc64 this would take an unaligned access trap in the transmit path,
+which is either emulated or fatal depending on the architecture. With
+CONFIG_UBSAN_ALIGNMENT it would also produce a splat. As the commit
+message says, an unprivileged user can get here with a user and network
+namespace.
+
+Would it make sense to use get_unaligned() and put_unaligned() for this
+access? Or should a packet with an odd csum_start not be offloaded at
+all, given that no valid TCP or UDP header would start there?
+
+[Severity: Critical]
+Can this still write outside the skb head when csum_start is stale?
+
+The commit message says about csum_start and csum_offset:
+
+    They were checked when the checksum was requested, and for packets from
+    the stack they point to the same field.
+
+rmnet_map_complement_csum_field() doesn't compare the resulting address with
+skb_headlen(), and the rmnet receive path looks able to invalidate the
+earlier check. This comes from reading the code, it has not been reproduced.
+
+A tap writer can send a frame with a virtio_net_hdr that has NEEDS_CSUM,
+csum_start=2000 and csum_offset=16. skb_partial_csum_set() accepts it because
+the field is inside the linear data at that point.
+
+If the tap is the rmnet real device and the port was created without
+RMNET_FLAGS_INGRESS_DEAGGREGATION, rmnet_map_ingress_handler() passes on the
+original skb instead of a fresh copy:
+
+drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:rmnet_map_ingress_handler() {
+    ...
+		if (rmnet_map_validate_packet_len(skb, data_format))
+			__rmnet_map_ingress_handler(skb, port, data_format);
+    ...
+}
+
+With a MAP pkt_len of about 40, __rmnet_map_ingress_handler() then shortens
+the skb and leaves ip_summed and csum_start alone:
+
+	skb_trim(skb, len);
+	rmnet_deliver_skb(skb);
+
+csum_start + csum_offset now points about 2 KB past the tail.
+
+ip_rcv_core() doesn't seem to catch this. When tot_len == skb->len,
+pskb_trim_rcsum() returns early, so the CHECKSUM_PARTIAL offset check in
+pskb_trim_rcsum_slow() never runs.
+
+An nftables dup rule or xt_TEE can then send a copy out through an rmnet
+device with MAPv4 checksum offload enabled:
+
+nf_dup_ipv4()
+  pskb_copy()
+    __pskb_copy_fclone()     <- new head sized from skb_headlen + headroom,
+                                stale csum_start copied
+  ...
+  validate_xmit_skb()
+    skb_csum_hwoffload_help()  <- IPv4 with NETIF_F_IP_CSUM, only looks at
+                                  csum_offset, returns 0
+  ...
+  rmnet_map_egress_handler()
+    rmnet_map_v4_checksum_uplink_packet()
+      rmnet_map_ipv4_ul_csum_header()
+        rmnet_map_complement_csum_field()
+
+The range checks in skb_checksum_help() are not reached on this path.
+
+Wouldn't this invert two bytes about 2 KB past the start of a much smaller
+head allocation, or up to about 64 KB with a larger csum_start?
+
+On the same path the old code used ihl * 4 from the IP header, which
+ip_rcv_core() limits to tot_len, so the write stayed within about 18 bytes of
+the tail. Does the patch make the reachable offset larger here?
+
+Could the offset be checked before the write, with a fallback to software
+checksumming or a drop when it fails? For example, treating this as invalid:
+
+	skb_checksum_start_offset(skb) < 0 ||
+	skb_checksum_start_offset(skb) + skb->csum_offset +
+		sizeof(__sum16) > skb_headlen(skb)
+
+Separately, should __rmnet_map_ingress_handler() use pskb_trim_rcsum(), or
+reset ip_summed, when it decapsulates?
+
+>  	}
+>  }
+>  
+> @@ -194,24 +194,10 @@ rmnet_map_ipv4_ul_csum_header(struct iphdr *iphdr,
+>  
+>  	skb->ip_summed = CHECKSUM_NONE;
+>  
+> -	rmnet_map_complement_ipv4_txporthdr_csum_field(iphdr);
+> +	rmnet_map_complement_csum_field(skb, iphdr->protocol);
+
+[Severity: Low]
+This is a pre-existing issue, not introduced by this patch, but is the
+checksum field left without the inversion for protocols other than TCP and
+UDP?
+
+rmnet_map_ipv4_ul_csum_header() and rmnet_map_ipv6_ul_csum_header() request
+the offload and clear CHECKSUM_PARTIAL for every protocol:
+
+	val = MAP_CSUM_UL_ENABLED_FLAG;
+	...
+	skb->ip_summed = CHECKSUM_NONE;
+
+rmnet_map_complement_csum_field() only inverts the field for two of them:
+
+	if (protocol == IPPROTO_TCP || protocol == IPPROTO_UDP) {
+
+An IPv4 packet with another protocol, for example IPIP or GRE from virtio
+without skb->encapsulation set, can get here because
+skb_csum_hwoffload_help() only looks at csum_offset for IPv4.
+
+The new comment says the hardware wants the pseudo header checksum inverted.
+If that holds for every request with MAP_CSUM_UL_ENABLED_FLAG, which can't be
+confirmed from the code, would such a packet be sent with a wrong checksum?
+
+The MAPv5 path in rmnet_map_v5_checksum_uplink_packet() only requests the
+offload when rmnet_map_get_csum_field() returns a field, and takes the
+sw_csum path otherwise. Should the MAPv4 path also avoid requesting the
+offload for other protocols?
+
+>  }
+
+[ ... ]
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228121530.1107-1-sbfmt06%40gmail.com
