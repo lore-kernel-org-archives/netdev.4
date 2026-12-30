@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636737;
-	b=yNQrL3NAr0xiuqQMs9oI1Xzf7y3RLeBYAX59U9GLJhEjAb9uFQQG0QcD7I+OYJn5pYjj
-	 VOJnzFmaXiQKw09sfib8QLkerpXkOBWvEJgqMN/WrMKxAvtYSnRQFf/MGbO1B6/Q5IoPe
-	 lX8/s1HFPKvnfK4GF3xDvXeJUXdVrXSyjzgjSVP60cTgm9IYTQnrrUoJR6V3JIA1rOkY1
-	 bfw0jQ/xEicllNC9Li2Fh70ptSnUaxYZhGyLe6R6EZopJGsBIP+jUp1DHDQnkYDB7AMXG
-	 nLfMzSK032hSvfgoSKBTmlmHSw6QHSeXfmBrw+wDkx+ge5/mkWEr5fJN6ZWhzBx23+w==
+	t=1798636747;
+	b=q7tp4NqRF1Ueq4bDJxGzPfOMPtFKFbpWTxYFQrT25QR6iCEF6j62HaRyUoZcddHHQzwZ
+	 Jfhy7kr/idaLNTuLJJQeSBYQ++kd5RYjMwgiJ3MQnBB3ghxSct00SRZbJozSh7dwDhrLB
+	 PthFedtChZwwRCL9k4tezJLBBQWYqGPmQLMR+UhvWwa4jCfbIHrzp3DreROphRr4F3qtl
+	 EWzLwrxtV9vCEris18qMQ+J45fcy5UwIXTf4Xb0a60lEBL2GVxtUtPXIBw7omzQtz4325
+	 K15uv8ACRL/mmMP0wvY4DKfCIBn5TAUg7mXGh2+fbG2v+x6Ql04brdWJyGitx59LxLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636747;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YkmB2BmLnPgXF9DwUh8rIc9ypaGlfv6E02Ljv925Fe8=;
-	b=StsI1WpH4BPZQaZ9QiFB4gVZ4zEYq3QQOHNffxxJWRWxPg0+Bt318fr3am1NMT3kIOJi
-	 j1Aw5RqaRaJpYqvd50UW65nnbbd+gbrunxCEykUI2R1y3BVbWxMuNYwx1oECbZ8V8/wkC
-	 ztE/o8Jo16H3XK7h82mOJ7cx0yseiwuYtfPEcLen+GWSK4Rn/gwC5BWr7fS96IBc8yI7+
-	 y3SS2z1Drlx5HZByBqHqV03BepaCmQdSQyEvp2LEO0tEHxO/+DIBZHPYaHnLTmPmxmf1M
-	 Dnc2sRMs87x3w3Zgfo//Jux3odA1ecW0nitPWivhoKveIQIWMyFeAEYwaK4R2k8ijkg==
+	bh=6PlYPe/WSQQS3uRkVXhVAZra0kFiuOxPeDDw5wsiOuk=;
+	b=PiCdk33v5ZcCX1NtXOjzEWFR77S70f8XglVW4duMwdrzWGTFWXiI3YTTJIVrT3VfQcFq
+	 P1oAAtLgJAT/7Z5gPIxTAeaT4997ynGt07JtO1OuWspckf3UTB1YcRYHsk7Kjg5NJQKR9
+	 MIrQEQbh2T+AFEt29pGyaGjtQ3Ax02473hY4W7qrZB0oE72qyIeltvsAqNogk60UaFaIM
+	 yBihEwDNzqVfyAS+XFSSjd3QslRBjfhzEAcL2k/d11VgZI8mskVY2G1he3Sj7BLppF+4H
+	 Xa4kHAqqV1I+eC8KhPNXFlU7G76fYIuELxbiE09M5YG816VahYdoY1MQOjc/SQ4IRcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ffroot.co.za;
 	spf=pass smtp.mailfrom=ffroot.co.za;
-	dkim=pass header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ofRO3iBX;
+	dkim=pass header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qgbrT3NV;
 	arc=none smtp.remote-ip=209.85.167.177
 Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B0B6606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:18:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B0B6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3497606A688
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:19:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3497606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ffroot.co.za
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ffroot.co.za
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ofRO3iBX
-Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-4ed6d69bdfaso4372217b6e.3
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 05:18:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qgbrT3NV
+Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-4c5d8c7f326so2759157b6e.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 05:19:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ffroot-co-za.20260707.gappssmtp.com; s=20260707; t=1798636736; x=1799241536; darn=vger.kernel.org;
+        d=ffroot-co-za.20260707.gappssmtp.com; s=20260707; t=1798636746; x=1799241546; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YkmB2BmLnPgXF9DwUh8rIc9ypaGlfv6E02Ljv925Fe8=;
-        b=ofRO3iBXxLGiIz2P4hGELcpieEBzrU+gSHSGJpj5gH3DL3kSXg5N67BITaSfsFBcsT
-         gb+L8Meyoy1Ko+86MPlG3pah2dhslu8H7rbjjQ9QyNVUC5pqwrIu0rf7ZwI0DswewJ/Z
-         RC4xHIiYkbmSQhcVklQ9CEJsOfSrP8JVhe3oWuvay6Q8Vr5gXs2VuBwrKQG3JDAWIxH+
-         t8BHAxBKKVfajx71ivG+OtNQSjuL2SgZwS4M1Ot7gMHtc46pNIyEEyWGK+Ju8cnuioc6
-         UQFzpP2DZHgCMq699GfY/gOavP87vL2Vr4sLiLsIQzVIOGKsuXW9xSLozV8gHv6KYllp
-         cHTg==
+        bh=6PlYPe/WSQQS3uRkVXhVAZra0kFiuOxPeDDw5wsiOuk=;
+        b=qgbrT3NV7IuDLtLcmt59H3fxWBo7aAUtSkwME8cCOHAI8B/gJZKdw2ceu+cOXv5tmN
+         ZcarpoxKSqHaBzQPKo3rbysZMZfnS9i4pm3jenvySIDtpkY4RsZyXrR8a/nsIaQqfasl
+         Hsvy6uRiIqnCuKnWQK2eF1kxQHbLQmY5snVrs3TWHVcNTTsFgian0n1/ybBNOkF+PPHK
+         yNNVU8GMdRcafjxwpTdS1GCgtLfVbZJ/llpGHnKkDxKDzx3jfi7UU7QEf8Uy/roYZL/M
+         IyJgOeCCc3Sdi0scLcfN7M5gCL09SvDEXiohXQx9XSBKdNgvkKFJ2k7auBXFvc0vlHXA
+         Kgqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798636736; x=1799241536;
+        d=1e100.net; s=20260707; t=1798636746; x=1799241546;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YkmB2BmLnPgXF9DwUh8rIc9ypaGlfv6E02Ljv925Fe8=;
-        b=NfCTy03XjKUneDlp+o31Ek43kpiw6N4+S+dDjehA8SrSH3UA5a2Jxl03eH9hSS8tEC
-         Bzhr8aASlUZxROV5Wu650hgvF0PKrkA2MfRqFolZ0ekV1FicKxppD5ue/dk9xR+DKdtH
-         lXhbS/7b4z7J+a/PkZlQFkobsXBDf/8FK9uQ7BtgzLhPhy1yRyyyYYh9f4I4nfuq5yWv
-         uEq+vQ9Tfk/V7BDV3/AjlHQPimwbEXjJrn2hByddDHKna5LJC4GQ+ngUu1D/R4PewXBu
-         YkdtsUc0yoBSJKuL0aIw5VGn0iTKcT1ftXAp/UrzFIDdo+qTFA24fbSEcDmtv4GhrAi/
-         7WkA==
-X-Forwarded-Encrypted: i=1; AL+hErEwLVSczK/caK3B6sDIf5qJk9P4LOFhMSyLeFeqZhhbYlULPJRUQTkW30JzO0MRI9sAcnSBrrg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgQrOgWekpcZxuP0mJgrNWQn+/4M/QCLI375KuFDBpZTssm8oO
-	54RaC0AcOFsc9MRL5a1J9CoFJFlExXf6uzPLFnVPcENmkwVVhvKPCI7LDXittVwm6/M=
-X-Gm-Gg: AZFdTZfeiUdfrJ2aJmcM/ncJeQoF4gaTqOYMmR6TEpfAacD9vsoXouHwUJtDQw6PGSC
-	s33Qwkz9jvJ0UWkr1NaODl5sc2SZcB17Gfvw7YHsPwC0sZ+Jr3snPVT4VfzopvXK4n0dF4S3xoA
-	ymFfAh/dUnnwVshSExyLjj0/yxDT7LZs79CtkvSr6ACmHI8oRwFrNk8Y5xxnVihILxQzCntC5kx
-	uMRfni+KBekU1Pc+Ap/7RlfgRd6rpJhuTwDT5Ahi2c6stfnlnDb0F/l5/iJNRIdjMO5EBkJZXkW
-	+2TgyRSStG6IOFRuxYt9N36s+p6u6fS8cUK3x5hMwbFB6miOiNEBtDYBB8akq9yakbWwV4p5VLl
-	SSLSHNTFmbIbVdKUy7HomtIa3a/pxh6uG0AM1sHJ2PSs0equfDt0dafQvvgAUP/LXqTke8AojEv
-	WGXcTys7a/Ysx0Yz8ZUQ2qsIGjMopeV8t9QXbKmmcymFW1SORD96PC74QdNYuif7si5E1yTwgcZ
-	2GHPdtlVOYSm4UveoQ1GG7EHCz4ifMJiW31NZkCu1mDQ+1PoP12hNuReAh5UeP2ud4MwgiMzgcB
-	sBggI0ssmI7bhIUAw0owyrSyvH3J7hrlEMp5pKnR4niBDiNn3VVZ9LTYbnKmW7NcegIUAEV5JzG
-	vwlhK
-X-Received: by 2002:a05:6808:15a2:b0:4b9:e88f:89dd with SMTP id 5614622812f47-589a334e79amr23167765b6e.43.1798636735996;
-        Wed, 30 Dec 2026 05:18:55 -0800 (PST)
+        bh=6PlYPe/WSQQS3uRkVXhVAZra0kFiuOxPeDDw5wsiOuk=;
+        b=dl+4+MDtEh8nEMdhbGOvsHgY40HgJSZ0ruQQvNY045JEnihdv2SnazG/o4GGFt6YNa
+         UkeHQ0Kogh+KSrOkhlQvkUkQ8781JXyGVQo/nZyj246FIIZufGr+2VTYd8ZrRc4mr235
+         YaU2ieuwEis6LZD8rg6QhJLs9NLfISx1vDQot4LJFkfKAS1oZjqm3A43G9wqjSixEjmb
+         qdeWrV8TrPJYby7YLF+vbvppf4fG26MMk1/AEL5dRIVMreYoDfACW0AsSUs6mCsxSiML
+         ZgwRq369Nf8wlElBTDsQyFi1y10HVSBh9SjBKXvHBmY8J0eNONAct6rYP6xO0ausJCQk
+         iOzg==
+X-Forwarded-Encrypted: i=1; AL+hErHGUDSmXb+YXmvYfub0iIMqUMWd/sZshlZXoSlGbafs8UNrZZF2aFN9CUHr82V1ic1yKmYMmno=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJiznWBYNd5vtPOkFxGQtOQiF2GWyQNkuzqPwIghOvFa8ZEraO
+	rWzGOf27uJ//qAH09lWA0Ro6dQ1iKJc0T42c/rUTPF2wmus2inVhmdPVdrWAKGoGk/k=
+X-Gm-Gg: AZFdTZdbQypiA2dJjZKTRVvSS/wbrvUctiGkYgVKuvwNB2LY5lhPYfnJOYAtUCUfX0k
+	Yr9mlS5WphXFMtdZwxpeRH4ovRRgrTAJXgCgGWpTs4Obuj7RKktkRm75aeDuX5fACU1KZsr6k0X
+	Kt/ZFjhFqpdmkpoFaPGGTh289OuYKrMGD11DkRbm420GZBbVBTqo5fQhSbRxbp5T54yHnJhBEgz
+	/et83jRIE10lQKQFOUY74Xt/LJ5pKPssW0giNbhU79+xiMLIy+eMs4Xlr3NLL4SukbF4OOyV/Mz
+	DCDxj/DtDe6NOM3WRhLq8FlaWpLq6zhXd8EH+s8bzkTHhwrthbVn84FhyPePleTFNwX0L0t5wvs
+	qzGzZHTxJHNx6H8Nc08rTjXbHN+PpIcXg95OdQgG1Ikomd1+9zcuY/suW9cmcPP5aeNNARNrigA
+	8iSc6nvQbyYSrx5STbfJbuFWwDnYa1fIt4WNcidOvhfyVWA5hxDP2HNWW1P1ehtv2uWr2m851up
+	6sy9X+5UKDowX+suiZIlMDaoUYz7k0EElmP66kyLeTtTofHW9aUzHh7FrJkQUQZRigLkL7y1l4n
+	EVMehWqYL9npgodmXy08j7ygSLFoNw7s4JXsUOaGAiBTsQeAq5jOAoOV51dt5EUq1TxJQkqL+2A
+	ZfvmKlg==
+X-Received: by 2002:a05:6808:1989:b0:58f:155d:574f with SMTP id 5614622812f47-58f155d5796mr11274730b6e.51.1798636745784;
+        Wed, 30 Dec 2026 05:19:05 -0800 (PST)
 Received: from localhost ([102.33.165.38])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm19120122b6e.10.2026.12.30.05.18.46
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm19120122b6e.10.2026.12.30.05.18.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:18:55 -0800 (PST)
+        Wed, 30 Dec 2026 05:19:05 -0800 (PST)
 From: Andrew Gaylard <ag@ffroot.co.za>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -92,9 +92,9 @@ Cc: Wells Lu <wellslutw@gmail.com>,
 	Qin Jian <qinjian@cqplus1.com>,
 	Qin Jian <qinjian@sunmedia.com.cn>,
 	Andrew Gaylard <ag@ffroot.co.za>
-Subject: [PATCH net 1/4] net: sunplus: release the OF node references taken during probe
-Date: Wed, 30 Dec 2026 15:18:25 +0200
-Message-ID: <20261230131828.532340-2-ag@ffroot.co.za>
+Subject: [PATCH net 2/4] net: sunplus: stop the MAC and free its descriptors on probe failure
+Date: Wed, 30 Dec 2026 15:18:26 +0200
+Message-ID: <20261230131828.532340-3-ag@ffroot.co.za>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230131828.532340-1-ag@ffroot.co.za>
 References: <20261230131828.532340-1-ag@ffroot.co.za>
@@ -109,101 +109,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-spl2sw_probe() never releases the ethernet-ports node, nor the port
-nodes that spl2sw_get_eth_child_node() returns with a reference held.
-It also leaks the phy-handle nodes when it fails, for example on
--EPROBE_DEFER from the nvmem provider.
+spl2sw_mac_init() unmasks the RX and TX interrupts. If a later step of
+spl2sw_probe() fails, the error path gates the clock without masking
+them again, and the interrupt handler stays installed until probe
+returns. An interrupt in that window would make the handler read the
+L2SW registers with the clock off. spl2sw_mac_hw_init() also disables
+both CPU ports, and only ndo_open enables them again, so no RX or TX
+interrupt can occur during probe today, but the error path should not
+depend on that.
 
-Release each port node once its properties have been read, the
-ethernet-ports node after the port loop, and the phy-handle nodes on
-the error paths.
+The error path also never frees what spl2sw_descs_init() allocated: the
+descriptor area, the RX skb arrays and the mapped RX skbs. Every failed
+probe leaks them, and so does every retry after -EPROBE_DEFER.
+
+On probe failure, call spl2sw_mac_hw_stop(), which masks and clears all
+interrupts and disables the CPU ports, then free the descriptors, then
+gate the clock. spl2sw_descs_free() copes with descriptors that were
+never allocated, so the separate call on the spl2sw_descs_init() failure
+path is no longer needed.
 
 Tested on Tibbo LTPP3G2 and Figment Design HW84 boards.
 
 Fixes: fd3040b9394c ("net: ethernet: Add driver for Sunplus SP7021")
 Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
 ---
- drivers/net/ethernet/sunplus/spl2sw_driver.c | 26 +++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/sunplus/spl2sw_driver.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/sunplus/spl2sw_driver.c b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-index b5ae950f6d5b..bb1e54094ef0 100644
+index bb1e54094ef0..abd9c40dec10 100644
 --- a/drivers/net/ethernet/sunplus/spl2sw_driver.c
 +++ b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-@@ -432,6 +432,7 @@ static int spl2sw_probe(struct platform_device *pdev)
- 		if (of_get_phy_mode(port_np, &phy_mode)) {
- 			dev_err(&pdev->dev, "Failed to get phy-mode property of port@%d!\n",
- 				i);
-+			of_node_put(port_np);
- 			continue;
- 		}
- 
-@@ -440,13 +441,16 @@ static int spl2sw_probe(struct platform_device *pdev)
- 		if (!phy_np) {
- 			dev_err(&pdev->dev, "Failed to get phy-handle property of port@%d!\n",
- 				i);
-+			of_node_put(port_np);
- 			continue;
- 		}
- 
- 		/* Get mac-address from nvmem. */
- 		ret = spl2sw_nvmem_get_mac_address(&pdev->dev, port_np, mac_addr);
-+		of_node_put(port_np);
- 		if (ret == -EPROBE_DEFER) {
--			goto out_unregister_dev;
-+			of_node_put(phy_np);
-+			goto out_put_ports;
- 		} else if (ret) {
- 			dev_info(&pdev->dev, "Generate a random mac address!\n");
- 			eth_random_addr(mac_addr);
-@@ -454,8 +458,10 @@ static int spl2sw_probe(struct platform_device *pdev)
- 
- 		/* Initialize the net device. */
- 		ret = spl2sw_init_netdev(pdev, mac_addr, &ndev);
--		if (ret)
--			goto out_unregister_dev;
-+		if (ret) {
-+			of_node_put(phy_np);
-+			goto out_put_ports;
-+		}
- 
- 		ndev->irq = irq;
- 		comm->ndev[i] = ndev;
-@@ -471,10 +477,11 @@ static int spl2sw_probe(struct platform_device *pdev)
- 		/* Set MAC address */
- 		ret = spl2sw_mac_addr_add(mac);
- 		if (ret)
--			goto out_unregister_dev;
-+			goto out_put_ports;
- 
- 		spl2sw_mac_rx_mode_set(mac);
+@@ -400,7 +400,6 @@ static int spl2sw_probe(struct platform_device *pdev)
+ 	ret = spl2sw_descs_init(comm);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Fail to initialize mac descriptors!\n");
+-		spl2sw_descs_free(comm);
+ 		goto out_clk_disable;
  	}
-+	of_node_put(eth_ports_np);
  
- 	/* Find first valid net device. */
- 	for (i = 0; i < MAX_NETDEV_NUM; i++) {
-@@ -503,10 +510,17 @@ static int spl2sw_probe(struct platform_device *pdev)
- 	napi_enable(&comm->tx_napi);
- 	return 0;
- 
-+out_put_ports:
-+	of_node_put(eth_ports_np);
-+
- out_unregister_dev:
--	for (i = 0; i < MAX_NETDEV_NUM; i++)
--		if (comm->ndev[i])
-+	for (i = 0; i < MAX_NETDEV_NUM; i++) {
-+		if (comm->ndev[i]) {
-+			mac = netdev_priv(comm->ndev[i]);
-+			of_node_put(mac->phy_node);
- 			unregister_netdev(comm->ndev[i]);
-+		}
-+	}
- 
- out_free_mdio:
+@@ -526,6 +525,8 @@ static int spl2sw_probe(struct platform_device *pdev)
  	spl2sw_mdio_remove(comm);
-
-base-commit: a522a9955927556602df5ed2d8be68cd72531f16
+ 
+ out_clk_disable:
++	spl2sw_mac_hw_stop(comm);
++	spl2sw_descs_free(comm);
+ 	clk_disable_unprepare(comm->clk);
+ 	return ret;
+ }
 -- 
 2.53.0
 
