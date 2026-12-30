@@ -1,59 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798589165;
-	b=COVSksuptbYIHfXpCZo7k5LFno/pXzbri8sn1zF+bkakkC+px8JIAfQ1Ksz/vhj4Gw/y
-	 o44VzE6/kJVX4kuFGfLpV1xcNoQA74BI6PLXOGx6Vsr3oUcwk76as/EYld8t2wId++CyC
-	 n8JwSBoyqTR8KvZ5YTHo0tIsAIMfKWhvU41xtv5v33xXKdDN8+5TCo3solnuvTWFsGVGG
-	 rtav4RrWT4TY3WMKQfVnXT4JWVsl1pOcnQjLs2pD24r9CK8Q1xW9F0+xO7L0GmURnirYb
-	 RM55m+lTexrhZeiLtFYHjiP6RKpXfk7UWqI34XNLYaIPSz3sUKDFDPQmpkqVTFUBVcg==
+	t=1798589321;
+	b=GQo1zAWZuqF4sz+G0+EBGUlFhRqmT5+UZT8FZxH8E3QvnZI2B3zQo5dxgt/zPRsonSQ8
+	 LGQUrwzQvrTNPiNt+DoT4vFnaVrosTMED/P3EsqA7hwYdPxykdgmUkHOFdUkVuGWXUjpW
+	 494ckDJ0aPRal4Sk+jfyfC9BL1u0SzsjMFZk4RuZHdn2hdxOto9VsbdxOgFsOKMc5YqqS
+	 9vOW8IO1tz/u0IVG+JDLBNzDhSpvkFJqjXQYXhRHKHXPQ0PAq1njvlEYOg4/iKaVMeK7N
+	 xUE6PKsYbHi4odWZIupyRj6eDkwvkLXxe0BZSU95ARDDOEqHKE43oiNZwI6k7jK2iCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798589165;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LjMs8i8xcSVmWBO71fhnrwoJDXP1HpMVbcCDsdJTEi8=;
-	b=xyvcwKDSgv5umYQjcAWXI/zB+/ORYIV02g6fpf9jXYrpGhxoSnFrEA6yCzMTKYNkvC2N
-	 FLWuMUksDbwFnC1uEJl25HvFEmalrM4WJaiQAqK615zSOzhuoAckAa9H3uusB5fjj4gUy
-	 vahUtrmmZz+725rorTc1/WPnacefyc1rqRbMD0rpvtkeyrAgLSTFFSqEVHSmGEcewyLzV
-	 /QtArSbDW/N2WgYLk3C6x+U1V6MnILUXyPmz8k5lWtiIn7R1tJRoVN9/UVLzFtM1g9MSF
-	 I1lzZNTd+xhYP2yAN8iPbt7Vr1VcP3DLJnHBYYfwt3F3zRmeEm69Lj4/X8qBxolgHOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798589321;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=lGg/f7TSsdr9AyWhZmomvX880WBQlMT1sWlhYwK7olg=;
+	b=YMAFaCJdXcRODJZkY2K57YuWpINczWVifUFOFiFeMmzHM8NNZGrdIxQJPHLN3zzTvFhI
+	 ldWkR9lhZtgXUK10yfA43MQYIep8UHH3q88b91z3i0ScHJfw31TIr24GfMRSi44hD9iJL
+	 M9r+a4XBmQ2MTKT+vQVpzZS5lF2QcNo9fyhPGIunk1zXUywsz+U/KJTFfkTbpncvdvAwE
+	 EfuiEFozFJ7LS8eQyE/TZ0Copkrj88K9uWQoZIv3QHQ9uo9jK9iF1xzltRWMHzILvI4vm
+	 hq0YBkojukL3p5vpk+EbBV9BjMi27L+gw88aZ5/B2dtLWtr/CfwqdKZt8mQlZo0vRgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZB37Kwc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=TIhd1NLB;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB600606A68A
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F23606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:08:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05F23606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZB37Kwc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBFB01F000DA;
-	Wed, 30 Dec 2026 00:06:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798589165;
-	bh=LjMs8i8xcSVmWBO71fhnrwoJDXP1HpMVbcCDsdJTEi8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YZB37Kwchg6TNRGnCFJUwat93Uv2Q59syCv5/yj0tNKHhLzLWIKpPLSAR3iCiv95Y
-	 seoMhkPrWyx2hxRah5pW7O0HmG/wC0sQAC8AWaISXbchpVaglJypKG6PuN+odgO2N8
-	 6/WsgjYb2xqY23ost+n/ZR4hDaUg4jWBxPaEtRHISWldlsNoDeHYzyxR+tVKVXxWUz
-	 f9wZ4cKj42Z8UUe6BOzHccg/HvFGuMVGSZDr4bsTA2+AfV25GLMSg4rmCHstIRHXiy
-	 xUMVICHvu7/T6JW8p0rz/AJzeI1QJ2bYbpcSW9Q+oyalSc/KTinNoMtjP0BJnuHYro
-	 n+iCzUxSG+AYQ==
-Subject:
- Re: [PATCH net 2/2] tcp: fastopen: do not queue SYN data that has a frag_list
-From: netdev-bot+sashiko@kernel.org
-To: juanagusnicco@gmail.com
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, hkchu@google.com
-Date: Wed, 30 Dec 2026 00:06:04 +0000
-Message-ID: <179858916450.2435140.10863365452987757335@kernel.org>
-In-Reply-To: <20261227210458.69889-3-juanagusnicco@gmail.com>
-References: <20261227210458.69889-3-juanagusnicco@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=TIhd1NLB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=lGg/f7TSsdr9AyWhZmomvX880WBQlMT1sWlhYwK7olg=; b=TIhd1NLBKJDqjpl8DrbBsbFACT
+	7odkhxw0TA/5Mgm77TR8kC04HY9cEoxLRzWO9Eg2KRdvPaRXRQ05eCzvGsvOPoNzz7f4ezz7LeX4F
+	V6kUByghmzNTkxnLcArv/59k11szS89+D2mduiSsfQouovF2Gn5vIYo+16YLIhibxc7w=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xihEv-007WeH-F1; Wed, 30 Dec 2026 01:08:25 +0100
+Date: Wed, 30 Dec 2026 01:08:25 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
+Subject: Re: [PATCH iwl-net v2] e1000: fix RTL8201N 100 Mb/s detection on
+ CE4100
+Message-ID: <c010605d-bf40-4ce0-8413-03577ec8abb8@lunn.ch>
+References: <20261229-e1000-rtl8201n-100mbit-v2-1-ede5cd656454@telaak.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,72 +70,29 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229-e1000-rtl8201n-100mbit-v2-1-ede5cd656454@telaak.dev>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Tue, Dec 29, 2026 at 06:00:30PM -0500, Joseph Telaak wrote:
+> e1000_config_mac_to_phy() reads the RTL8201N's BMCR into a u16 and
+> tests it against RTL_PHY_CTRL_SPD_100, which is 0x200000. No bit of a
+> 16-bit register matches, so the MAC is always forced to 10 Mb/s. When
+> the PHY negotiates 100 Mb/s, the MAC and PHY disagree on the speed and
+> no frame gets through, though the link is reported up at 10 Mb/s.
+> 
+> The RTL8201N updates the speed and duplex bits of BMCR with the
+> negotiated result: it reads 0x3101 at 100 Mb/s full duplex, 0x3001 at
+> 100 Mb/s half duplex and 0x1101 at 10 Mb/s full duplex. Test them with
+> BMCR_SPEED100 and BMCR_FULLDPLX from mii.h, and drop the driver's own
+> RTL_PHY_CTRL_* defines.
+> 
+> Tested on a CE4100 board with an RTL8201N: the link comes up at
+> 100 Mb/s full duplex and passes traffic.
+> 
+> Fixes: 5377a4160bb6 ("e1000: Add support for the CE4100 reference platform")
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] tcp: incomplete memory limit fix in tcp_fastopen_add_skb()
-
---
-
-> diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
-> --- a/net/ipv4/tcp_fastopen.c
-> +++ b/net/ipv4/tcp_fastopen.c
-> @@ -261,6 +261,10 @@ void tcp_fastopen_add_skb(struct sock *sk, struct sk_buff *skb)
->  	if (TCP_SKB_CB(skb)->end_seq == tp->rcv_nxt)
->  		return;
->  
-> +	/* A frag_list can hold much more memory than data */
-> +	if (skb_has_frag_list(skb))
-> +		return;
-> +
->  	skb = skb_clone(skb, GFP_ATOMIC);
->  	if (!skb)
->  		return;
-
-[Severity: High]
-Does this fully close the problem described in the changelog? The
-changelog says that tcp_fastopen_add_skb() queues data without checking
-tcp_mem, but the new test only filters out one skb layout. Everything
-else still reaches the unconditional
-sk_forced_mem_schedule(sk, skb->truesize) further down.
-
-Tiny IP fragments do not always end up on a frag_list. For local
-delivery without conntrack defrag, ip_frag_reasm() passes
-ip_frag_coalesce_ok(), which is true for IP_DEFRAG_LOCAL_DELIVER, and
-ip6_frag_reasm() always passes true, so inet_frag_reasm_finish() calls
-skb_try_coalesce(). When the head skb has no tailroom, which is always
-the case once it is nonlinear, that function can append the fragments to
-skb_shinfo(head)->frags[], up to MAX_SKB_FRAGS, and add each buffer's
-overhead to head->truesize. If all the fragments fit there, frag_list
-stays NULL and skb_has_frag_list() returns false, yet the skb can carry
-tens to hundreds of kilobytes of truesize for little more than a hundred
-bytes of payload. The amplification per SYN is lower than in the
-frag_list case, but a remote peer can still repeat it on every
-connection.
-
-Unfragmented SYN or SYN-ACK data is not limited either.
-sk_forced_mem_schedule() adds to tcp_memory_allocated even above
-tcp_mem[2], and for sockets with a memcg it charges with __GFP_NOFAIL.
-Once the handshake completes, the fastopenq.qlen slot is released, so a
-peer can keep opening connections while the application is slow to drain
-them. Could this be why your test still reached 448 MB with tcp_mem[2]
-at 383 MB?
-
-Would it be better to enforce the limit itself, for example by returning
-without queueing when sk_rmem_schedule(sk, skb, skb->truesize) fails?
-The function already returns early if skb_clone() fails, and as your
-changelog notes, the peer retransmits data that was not acknowledged. If
-there is a reason to keep the forced charge here, could you explain it
-in the changelog?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227210458.69889-1-juanagusnicco%40gmail.com
+    Andrew
