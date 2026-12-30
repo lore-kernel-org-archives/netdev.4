@@ -1,62 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798590562;
-	b=LlZOK9SgIV1qwsTOzxnJQL2LAaPt5WjlWiE1qiI0iTWoEtF0r42CIKg/j84lrMlZXtf2
-	 YrHR+dhKZTcYU25Oyle7F2LQuOMYvhesypqn9eSUcy9uD2MtfTifez59N9Um3pIVn5q7A
-	 hsUqPHuWtJbrF8O5P6nOmN8TuWNg5dvcM34zRITTdouLuZ7A9RtK9w2uX8XRAu9Z9y2Gu
-	 9FbqVg9l2cC+xwUkTptFzsQ4eTjVbuzKiWfVRmH17Mr1I6ToG7QiTtgOXMe5tWFxsUaci
-	 zykg+xCB+Vp2bKj5RsliI+l/Vy+C3oFe+ebOUdQEOVy3xXxYe+SCMxohr+GNuizGCAA==
+	t=1798590606;
+	b=LYnB5En0rssexB9Icsbl9enezMI3O3s1/ADRhG1C9OzEnpBImQt/Zggn3EGIJrtfThON
+	 WhSs8tiJ9SWqEqANEIfe3QreAvFMRE6T8/c/intgBeDRrAjBAWsEJmOtQzu4wtaors6iW
+	 ASMzvJczLh0tgYVTKFLsV2vHITMHAVDSLGH3lfB8EQTIikcAh7hr0ZFt3vJO08UiTHSIE
+	 +ToHoLaytpgUfmERJHRLcp7pZXXUfI699ELx1kSZBYYhjX/YEJHDPI3XWYk1HNljNZeJJ
+	 edGpTjOyXIU7TPBH6Q2Y5Yujlvai7UjYnSQ+a2ddMkxK5vEQzKLJ/he3EkpG5XNvQWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798590562;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lBGG7U617vhe9kf1woB4dKgWU/qBCYnF/Bz8/KpayEg=;
-	b=TqxNQn466o8AiklTKMVcByNjzWG/1YNJ7kIZy1li+fn/gL06NfV67MOpUKIV3iIbkdV/
-	 79fcjUqj9m0g5Ld5bdc3nHyRIoWoLmVCBMR50gB56GPu7A11d6kbr755KVgEDXk3i9MIz
-	 LYYRo/e+xc1K1B82fovZeoyknG/SBHrxB/fyWC0tfQHqn7p60o4qaWzlUdj0XP92ybtfy
-	 tiycUdjUD915XFPXkCpYUoTpSmbzEjHjl+5QwuXseAJXcGOu4KxXC4IJ33G3el5wagqNh
-	 cw4c/uGSbvQvajNb2WZ73rOB32oWrg3VPdeus+2U8tOT4pIZJyyfrlfxT3vJRnFi9Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798590606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=ybw3+wNrBSmo3IQjOnfD00g7KmTBdhYILBOL1lkJmHw=;
+	b=OVxy3q2nKzW4XNfY2kRR0uKqFPI5V329YDymJM4hqAmDYIwrHWvbYLOb8L0hJNT434t5
+	 mV+KKUHfs2tmsCfqH1fw+54DLGz3+cwYplBoS+yORwzHk2VbmQG+nFKCa6PVaCgKG9rQt
+	 TCPKPP11dQV/UtOPrln6jnInCGNR+xH0tQrdQufdLx9MtKN01uvbmqnEV3rWfv1Auyc/7
+	 XTKbJklHQbuYKjmJ76J5xPZa0RpZWGcGuK7Kjim8rooF0WzvTADniGK1Lw1iaAXGuaAKt
+	 epSFMpPeaIfvSqJ/U+X+TvqevPZXhxMLvfi54I1bcN50b1EULQIOOmth770t6j/3DpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P82lPK4s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJvoOiOx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0670E606A31F;
-	Wed, 30 Dec 2026 00:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5ED606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P82lPK4s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35A931F000D9;
-	Wed, 30 Dec 2026 00:29:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJvoOiOx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4863F1F000DA;
+	Wed, 30 Dec 2026 00:30:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798590561;
-	bh=lBGG7U617vhe9kf1woB4dKgWU/qBCYnF/Bz8/KpayEg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=P82lPK4s//gPFOd6stR/PMogU8X3cLjTpCXl4vKDTZ0rPXcz7BQs9ty+mbGIdLpiW
-	 bUlItvr08kk95d17I55ZGDETRoTEL1wZgfAMrLZh6/WYfj5tR7OFAje/CsSU6bcnmy
-	 buJdLSMvDSvNadkDHl88KcqFlgBmuJ5/SIbIrieCMCcCl1URja3qurcJQUhI4DHcjY
-	 iB47b6gLUFyPjfOdHF/WV8dLwJcZJcrWjT/yN94K2a/RouAyhwIoybx/odWpaDn8A6
-	 p8hUTZ3ZP2PhylC8QSHRCsnf2kd4mn71hhALxssngWMOIcdQWXDGUR/S3QdTrwoQ+i
-	 FpJzK/axj1CrA==
-Date: Tue, 29 Dec 2026 16:29:20 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Maxime
- Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
- <alexandre.torgue@foss.st.com>, Mohd Ayaan Anwar
- <mohd.anwar@oss.qualcomm.com>, Lorenzo Bianconi
- <lorenzo.bianconi@oss.qualcomm.com>, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH 0/2] net: stmmac: add FuSa error reporting
- infrastructure
-Message-ID: <20261229162920.3fd23ea8@kernel.org>
-In-Reply-To: <20261221-stmmac_report_fusa_via_uevent_ethtool_reset-v1-0-bdf8ec3767a5@oss.qualcomm.com>
-References: <20261221-stmmac_report_fusa_via_uevent_ethtool_reset-v1-0-bdf8ec3767a5@oss.qualcomm.com>
+	s=k20260515; t=1798590606;
+	bh=ybw3+wNrBSmo3IQjOnfD00g7KmTBdhYILBOL1lkJmHw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=mJvoOiOxHahLs+A0Z4VsB1R9EbLVAPPOXgY+Vd9/j0dnyUZiXxqt4nEAzmxuItbsT
+	 OH0hq2wiJRP9geAz1+i49l/G2R0tY3wBFZVpMv8RVCdF316hq2tOKeFbUzeTiVho5P
+	 Q+HJmCChjdREUN2UPLAZ3enFMiKcZZ/34esckA5rDALqIAUBR9f35uqjucGQNdrfRe
+	 LaM0/fyNN16YtpE7xo3mt4AyhCQ4kp95DI+zIgqRt8pAnsdjjRdJFNaBBfQI3oyZ2o
+	 O0zCX///SPdqvOfHyA2WR/Ym134x/bPDoWJN0UOxhlwsmXrKtTz1LMG85Q4Il/4LjC
+	 RKR/dfM5qgMdA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D350380820F;
+	Wed, 30 Dec 2026 00:30:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,19 +53,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] udp: fix IPv4/IPv6 route type confusion in
+ udp_sendmsg()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179859060506.3128516.10635447914534340296.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 00:30:05 +0000
+References: <20261219223215.43919-1-juanagusnicco@gmail.com>
+In-Reply-To: <20261219223215.43919-1-juanagusnicco@gmail.com>
+To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org
 
-On Mon, 21 Dec 2026 15:49:06 +0800 Hongmei Xu wrote:
-> Functional Safety (FuSa) applications running alongside a stmmac-based
-> Ethernet controller need two capabilities the driver currently lacks:
-> 
->   1. Asynchronous notification when the hardware detects an error, so a
->      safety monitor can react without polling.
-> 
->   2. A controlled path to request a synchronous full-device reset after
->      an uncorrectable error is handled.
+Hello:
 
-Your series does not apply to net-next.
-Please rebase. Please repost _no sooner than second week of January_.
-(the development tree is closed for the duration of the merge window)
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Sat, 19 Dec 2026 17:32:15 -0500 you wrote:
+> udpv6_sendmsg() passes a send without an address to udp_sendmsg() when
+> an IPv4 datagram is corked on the socket, so that it is appended, but it
+> checks the cork without the socket lock. If another thread sends the
+> corked datagram first, udp_sendmsg() finds no cork and handles the send
+> as one on a connected IPv4 socket: it uses the socket's cached route or
+> caches its own, whatever the family of the socket and of the route.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] udp: fix IPv4/IPv6 route type confusion in udp_sendmsg()
+    https://git.kernel.org/netdev/net/c/ab2887e0b85a
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
