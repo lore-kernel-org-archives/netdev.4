@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648544;
-	b=VVfqrTs39nm0+nK4mJSZMq/bSOLh+mj4KvG49lfvNPE8lUKbxZuWM2h1S8nWRQsGU9gS
-	 lpduieK7wi3nvTbgHi7+BCdTTGZMp4JFTAUdy51nY8o2namaxoEjriHoIJXHLp2lgST9D
-	 eI/E27SiVPK6eqQuVojzjf0ge/I8MSiBl6Ig2+3rVoeI0+AQz1g0q7vyZH0HSN7For1Bd
-	 Y0E+1frSPJJk+bp93U+8ZcWhcCMqSQfEss7GTpNVNWbn33OY2cPVE4Nq+pcz3E+9+63jn
-	 6Nge/rkXqHKTZ8wQv2i6LjNdXEmt9/1Iu65YcZ74xsf3Cb4wPh2bWoK/KjJyIdTDrDQ==
+	t=1798648570;
+	b=rHlU33AnyfQjlRrC12BqbYodfZqd4sZF3gwFaro4Ug0ENPsacdiQavTP+8vQw6X0h6js
+	 pmsRsTEn4VXJ1zIAqKy9dHytZbV07JW6+n5D3eKI01WNUx5p/M+3op/5m9umq5I9A6U22
+	 6Snp4pTCZT8yZWG2ATkhnrMrlUOBxbxNvGjU+jRPWhlpR6e1Zw5OWmyCscKsc+GAy1LEW
+	 A5EIC5gvsS3gLD1OE1+gGwfoSYdKXVEis/ZjPbDdw/KUpY21arr+79fdRTJdN8OemK030
+	 L3Pr+pTklF0cYNqvJVkcYscjxq1LVZ73zwAGFSo0bkKyZ6sfVep92iMw3KU5BWHAYlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648544;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=P5uCmYnS15f7/luLcbm2bWfEgjQNawOqhanjpl7WqQk=;
-	b=bKfqO6J4lQgQttQ9UFd5Tx6YrGq42llbx+KwTPq63vhTaQXJed/y6uQZ22tYRlrNfX4d
-	 JgwwsElhQ1PvVUc9tYsyY8Bl9jfix+Hbwm2UZRxhYudMQmIuNp4XmhPf38+E0KdfQ+JOh
-	 88oa7xrMv0M7JRwFoqC5SubZ5MN+C0nwGRdskJWczhi7nHGzyZFfbGqTZVGCaVfY3MifK
-	 6kgvQhAL44grQAFNMwkEyDif7GMebKti64zCkxoHlMtcrbs2/6KPDGulNeaqK2G/ZSxVS
-	 bi4eSxQ6S7O4OqhwB+3fg3MYfoL4UsVkae5BFknjGAIH4brJMX1wcJwZD7V4TYfiMig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648570;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=TelGRLjpg180fcUMjLpGrk1LtynB1Ua2mD+OdM4uB/w=;
+	b=lpcaVvRrUWIlhZvyFHcpfKASXjYmBnxj4u55IXtSPoTGK2w23OqNFTUx8oivgDWxQBzw
+	 VSfVJ23ec4jtetZGDsPyHJVOFwiSjHN8EjhfHiFH0bxw+tGl5reV2aaz0gPsJl9fORv87
+	 uI5KuMLDo1Ui0vC0uGD65fUQFeY+/nbFSZBbtPXMpIbffKNRkbVYkbLjn2ao43icNm1im
+	 FAT/FLL0QFKH5P4oTogF0GFNmmCusc8ao3wwKljh1YwT0xOlfMYv/asvwBfHG8FQiIxPI
+	 rry21FaB/migOlgSxwevFMJbopPlwDeLhZmpVHC45p1k5dv+Nd7jZcKeykQVTQLbkQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfXd0yA5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector2 header.b=VCt3fUVf;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BAF606A6A7
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 16:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EAA606A684;
+	Wed, 30 Dec 2026 16:36:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47EAA606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfXd0yA5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AAB41F000DC;
-	Wed, 30 Dec 2026 16:35:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798648544;
-	bh=P5uCmYnS15f7/luLcbm2bWfEgjQNawOqhanjpl7WqQk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AfXd0yA5llO2gK+qLvl+uK8mO40LaP3JKGtqo9YRr/PjIcSp2lk9N73q1fjqoWEO/
-	 YljcNHOc/4e4DlmCHvkK+iIw3gvgqQQ5SboixNwWu3WJAEbzjLE/+eg38ncZijXFyk
-	 fU4levDnZPP5FEyk2rmN9pnPqEV/M8wwDoS4PERMYdMgJbCyAhVOhmhxAkyqAdSPa5
-	 UY6+4aTh4qf3zj5L5tbRaVS6sm7WDPHxE9SH2ObNdGLPrA+xmbiRzRosDULQj79z8g
-	 orfZt+u42lk9Vo4B0icdVMKIPCVJTD9khPYkFzaL8+DRQm0we7A17689xLuYhPMhgA
-	 YuMflcN82q9Zg==
-From: Sasha Levin <sashal@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Shahed Shaikh <shshaikh@marvell.com>,
-	Manish Chopra <manishc@marvell.com>,
-	GR-Linux-NIC-Dev@marvell.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net v2 0/2] qlcnic: fix RTNL use when IP addresses are restored
-Date: Wed, 30 Dec 2026 11:35:42 -0500
-Message-ID: <20261230163542.2951267-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230075820.7633ac62@kernel.org>
-References: <20261224125259.3896312-1-sashal@kernel.org> <20261230075820.7633ac62@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector2 header.b=VCt3fUVf
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xiwee-00CUiO-4d; Wed, 30 Dec 2026 17:36:00 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector2; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=TelGRLjpg180fcUMjLpGrk1LtynB1Ua2mD+OdM4uB/w=; b=VCt3fUVfp2904VJKgf81emzsmH
+	Q4wasJYAd3hsaBH8MHx77MFJKMo6tg7aGBtbcqd/wmpJbVVNF4wfx8xceFQigywhxEpfYdAxMZCRE
+	qE1Jk4FXDhGfBqOsebP+GQdnKJFQDCcy2gc4jNUW8otqHTgvdR3vLzYswO26hAf0DqUUP8657gHvM
+	k/dMsGf8jsVnqB0HwKS1C3f7g553sMr2aF4JCfTqby5OeCAbZN1AmJfITp48RaHShD7n8cvZIJwuT
+	THBrZgAHMfsdzkTLaFFcFPOl/JsLHerg6BBhR68v4dmNQpfv8L1uQb8jDABlgvIXyrBT8hpxRxb+c
+	DN0ZJMMQ==;
+Received: from [10.9.9.73] (helo=submission02.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xiweY-0001yd-Gg; Wed, 30 Dec 2026 17:35:54 +0100
+Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xiweT-00AD8E-IW;
+	Wed, 30 Dec 2026 17:35:49 +0100
+Message-ID: <5e55fb80-5644-4da3-aa1b-e9d20c767b98@rbox.co>
+Date: Wed, 30 Dec 2026 17:35:48 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,17 +66,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net] vsock: drop the transport of a failed connect() in
+ listen()
+To: Arnav Garg <gargarnav2007@gmail.com>, sgarzare@osdev.it,
+ bobbyeshleman@meta.com
+Cc: decui@microsoft.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ stable@vger.kernel.org, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev, linux-hyperv@vger.kernel.org
+References: <20261230082915.47911-1-gargarnav2007@gmail.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <20261230082915.47911-1-gargarnav2007@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 30, 2026 at 07:58:20AM -0800, Jakub Kicinski wrote:
->I think we should be deleting it instead of fixing?
+On 12/30/26 09:29, Arnav Garg wrote:
+> If connect() fails, the socket goes back to SS_UNCONNECTED but hangs on to
+> its transport. listen() is fine with that, so you can end up with a
+> listener that has vsk->transport and vsk->trans set.
+> 
+> The virtio receive path doesn't expect that. It skips the transport check
+> for TCP_LISTEN, and virtio_transport_space_update() uses vsk->trans as a
+> struct virtio_vsock_sock as long as it isn't NULL. If the failed connect()
+> went over virtio too, no harm done. But on a Hyper-V guest vsk->trans is a
+> struct hvsock, so a loopback connection to the listener takes tx_lock on
+> top of hvsock::vm_srv_id. That starts with the local port, so the lock
+> looks taken and the CPU gets stuck. Any local user can hang the guest.
+> ...
 
-Works for me. Only the 82xx slot reset deadlocks, but I can't test the
-83xx recovery either, so I'd drop both.
+I'm not sure we need a full reset on listen(). Could the whole fix be
+simplified to
 
-Do you want a patch to mark it BROKEN, or are we just deleting it?
+@@ -1986,6 +1986,12 @@ static int vsock_listen(struct socket *sock, int
+backlog)
 
--- 
-Thanks,
-Sasha
+ 	vsk = vsock_sk(sk);
+
++	/*
++	 * If a transport is inherited from a failed connect(), drop it.
++	 * No point invoking transport->release() for unconnected sockets.
++	 */
++	vsock_deassign_transport(vsk);
++
+ 	if (!vsock_addr_bound(&vsk->local_addr)) {
+ 		err = -EINVAL;
+ 		goto out;
+
+?
+
+thanks,
+Michal
+
