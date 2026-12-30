@@ -1,102 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635118;
-	b=vJ1dmq0B5xtyXLCIdS1SCWiUnWcC8D4yjqN4jn2Cl/s1aDQrXSN0gRC/N8dd33Gi1UEL
-	 spH/SH923DYACduDQhNTDPzbzXvXH+MQ2nq9XWyLLB+XjEr1Dmqt9l9/Dyni3gVO7NBmE
-	 P/NQzLG6Gy74fVDdRMGvGP/1QuqKsvOW5ufPtaVmflrrEgd47PWEF4GQpFyWS8bNbanyC
-	 cPY/g05NU6aPwGmNJ+KOm3qge/g7lq1yfYFG8AV61Aje/hZcj8g3cDgRPxxYBXTUQsoeU
-	 2wtAGk3HesdLdvAxdrAjGNq4OLLoiCABukvyOPZ2AKCPP20RI0bIBUcwdIxUHNsN+6Q==
+	t=1798635182;
+	b=fo6TuFaWQjodMNyeqBFXNttOgRf9x6zWN6FWgY8OeNfi1JlOPLL/pOSHGveThEefX4H3
+	 u/1V7cicSs7dbIV1Mm8m+CGiGHsaV814TvHJ0NsmMFgAfOQWqgPNRVm5w0tXfz2doQ+zX
+	 9YesBD2D03x0Z1ihqArFZTWO8eR1VwYWP/czwEEFWiWGzYWqhNXk+vxRsQo+ByFr3dz6x
+	 TzuuEmNbyP/wB5odA//v+88q1voL4yj9osiTHWyHloQqheqV6mXBFFPPScclx75qqTTHI
+	 Ccr2Icx+Y4GNB3n1okcSHL+qmTSycco9C3Yzr28GIK/fKFiMFxv/Vvnrz89bxNTQRVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635182;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jpeycP+/dI90lcZnBSSWqg0AM7KdNiYfJq1mViQhX6M=;
-	b=WdKqzxhXbQEYNOZWgysJ6osWPAV3SXHE9Nooo5Fd88xdN7f1UeieXMhIlI/wQTYUISDI
-	 XMiL6R1qWRmvUxOfr+kZrIPHZ8nSHoWdYF4xjrs2xfINM3WW9HoRPl1vIM/TKI2QDEdI1
-	 PLE26zLJGNMLPl67UxplGKBmmqFNl62X4+8wiC7s5b9hZocNkz2PbENCwaTN4+LlvSNY5
-	 0+uQZbYYlQQyopsua3nX6zHIGJccDdVTeLKDKr3/8C4Xu2xqOOENjblG5tRO1ctAOUWMu
-	 K+XRb/tLBT/FdnKlSCn+pCTo9Bt8xqbcstNJS/aRBDuh8ksZZWbpig6sohfjcq+f7SA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ps9tr1YkSh0uum0Uu7hm1TRA3UbWhN6rIRCUWFa1yAE=;
+	b=vyrFkYN7M0zEDlyGVO4iu30jABJdDfucLU5NRscdNZ6rWLEfCAkA61NphJ2TDYCl2AmI
+	 oFf9CYx8RWLxeHOAN4+EgTj6hs2HXaHlkuI0EFfumoxPM2prD8MLQgkdkbQzeCjY6iB3n
+	 C3ctqfdyiz62E4hxCB/OLPJGO+gC9XBKYTldfXmVljrII5Fhqwa0Y6c4mw5cnndwEEW8T
+	 GqVfNi+mcMWN/IavUHJiOLqKFXvVhJgDKIPFxYtn99qlrPgVIeOHIM7dxNCgtVVh0Sitr
+	 4Yc/zbUV4lArYquiT/nWyxK+YWENEZB5eXS8lPDuxN3rkwKLbilAU1UTgekhgs9amsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kYn5q9BB;
-	arc=none smtp.remote-ip=74.125.227.128
-Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHrHOTtI;
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E349F606A682
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:51:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E349F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A157B606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A157B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kYn5q9BB
-Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3bc15456ac1so1212344a91.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:51:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHrHOTtI
+Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3bd05d202b8so3820a91.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:53:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798635117; x=1799239917; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jpeycP+/dI90lcZnBSSWqg0AM7KdNiYfJq1mViQhX6M=;
-        b=kYn5q9BBIi9nUqQqasiE1WPKxvhaEUoq0K1c39Jc77krCmVRrSijhEKh1+jYwPGh31
-         hV5Volx8cBqURA/j0oWj/ix9vwWMsb0c23klQbcalXhzbC3rWaPc7O3IPVv2MLMgtWru
-         vl1RVRLglqLr86K/GCSgBGxFbee5k9rJNFngl7gIR6Bhe0AC4U3K0E/lQIWwHYH3wlYh
-         PISDLpKCPnGce/5JoBT/G1ZlTiB8fVGFbYHGBk46pGsBRlX6nf2Id6kEt8HqYybdXCDv
-         UIeK/xYBPPz3pwcX/U6RxOeFUl8uXeLOWNfHpwthh0Rut+0fyuqLlcfMx1DkmttWaxJi
-         BjCw==
+        d=gmail.com; s=20260707; t=1798635181; x=1799239981; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ps9tr1YkSh0uum0Uu7hm1TRA3UbWhN6rIRCUWFa1yAE=;
+        b=XHrHOTtIfUxG9xIYcyOoHkgz96tCmY7P+oB9TM3JLQ8njBiwpRa2e5F5puWbSd0w5y
+         LiyGZyIkEwESd28YtkvRJOa5464mfRcELljzRFm5Vpz9Gf3yn/I86W8tiEZMuxJYGIzZ
+         mBgiXEznHByqdk1+DWsDxmkRgsYK3PiM2q5G0u/32yc8SIwbgO1CrJNFRK9TzhwKTyEP
+         VbfRDXKpX97KAt0LtxqtpCnlh/xi54MHZ+ojT06HN9H8w2c0DuFtn7G+xSG9/4OYUhdi
+         6HamBo0Wo9ao5SU2thyRukj6Uqs1RrIayz1FahgzVD8wFnfx5iCZifo9F9/u3Lnw5bMp
+         yy1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635117; x=1799239917;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jpeycP+/dI90lcZnBSSWqg0AM7KdNiYfJq1mViQhX6M=;
-        b=iUtqoRbAyMuZv39y21zROXf3sdfsNvMZntdGqYJOF/tocbgap3FA2W19j+3aZP7QDt
-         RDv833BB6tt29B3/45M1h5BGPNriIYlPWZyh4USmyhc1Axzrge98fBcQWjLNrXTfa/gF
-         Ye9rprisS2INxBQu4K409fAa0byinD7Zstv8y4etVGIzFBL2+u4e+smCChHqY4IjmR0P
-         fWsU2D39FpTaTqd2CgRF+kLZBUJIK6TMYJzE9NKby3uWn08TFb+wlJp+AG4MMCCnFlt4
-         F7Xby5voZ+G8sFGAMTKtY26Cm6Z8lvEQ1DELKULQA8W+xhYy6f0MBt1fxKcbgI07v0LZ
-         UNLA==
-X-Forwarded-Encrypted: i=1; AL+hErGJwFP9QWSW3Bui5q1x5zhSgPcZ0m5xIRcUJ/r4rlu1tjTOH/HxlmSoeUc5tnLKi2MaR8OR0fM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+5LyDdtJiIZKy9zl6vY+OTMiz8U4dOggUchgyfERXDOSdhH6m
-	8q/JgmSQ0B9kim/12RUku9x53MvLe9I8qxXHUEfAEATWRRSDdPBCK3MzO1IkcCQJjVMdCsYI3FQ
-	=
-X-Gm-Gg: AZFdTZcXlKi/StY8IS5X5StipCa9flb0lMulAeHG3ApSCCC9y57b+HgHfLNqWmtE51I
-	5Bcwx2Quaz6LiUw1lKilnre2t/st3vmgJFikwZEvp7WN7b3kqjRjvjla82qoVWx9mgP8FhJ182m
-	YWffa2Q0U8vr+J5hiyC7r/25dtUTK1jaztRrGtx9nUPnE+ptVO+a5ks3duDRkrxQ66vnYhvhZeC
-	R4y0Tvsy2reTSrenVupkFi5cfPLKJSExgTIBklrRSlHiWfoHBlV7YJZtslcB42ZJokxsgqGmwHU
-	4zajVeXrSzSHmxVwKATRaFA9tq4Lfy5rDEsNEwNBwRxP8E+pnGO6sF/UZkFCLKZQQHoq5rE+qej
-	5fCzYKTxEj6LEn9zTjVJuOFLDdDabhN36ZmSeqKybcKVkjjVsukR9tCOckr5lyWBQoMR5dQu6dZ
-	seppMPpB9J5iNR75we8omIOYGPlbvuGRYQUmus7DSwK8T1miGVNolNX9g6PkgglYrhwK22Av7hg
-	KiW0jGHNtQ2dJGrg84k9ULx5hiHtxmqzd4uUHJqH5pI6Can8QkGxYSbzj6/jGnalOadLAITO8Ks
-	l/TfTaiBU61ysnfqb9ii/Vg86D/UuctNBdCfz+dY8u3WNFw4s7h5wXljOl4=
-X-Received: by 2002:a17:90b:48:b0:3b9:be4b:9850 with SMTP id 98e67ed59e1d1-3bbbb43f497mr19569304a91.14.1798635117048;
-        Wed, 30 Dec 2026 04:51:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798635181; x=1799239981;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ps9tr1YkSh0uum0Uu7hm1TRA3UbWhN6rIRCUWFa1yAE=;
+        b=tgZxSpF9wsRe/72gz7lZnmwt6HdTc7dU7yxjH8bj4bqIx9ZO1E9DclXRArIMuxkEnL
+         pflbm0I0fRr8xTcGPbL/flITcdB4nOYwap4enATAlQ04vl+5kmA2YE8Tiy5RmHNN8hrI
+         o1/G3nQSWDCD5ILUAkl9s7Kbfu8OoL6KH5AtLYlCygpETcdquHgg2CKsO2qY2xgzJn9U
+         VHRfKQqy6KJpl1yssTrBtgY0L7sT3aJqt2Y54KwOdGONt+gPBNkp+SP03ntnvmwd/cmO
+         snKdWO5IM5DXI439aqd/Zof7+OcDFRr3KezbH6c/SyEJ18qgrPtBqY0gb+PLt6wW9+di
+         b3Rw==
+X-Forwarded-Encrypted: i=1; AL+hErGTn0Wc99fwQB6DnBw4WXa7JkCqBoSCQR3Ej0QCjMSSG5fMbt5DK4UcXwHS/GRcRRpALwgrmVU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExMYYftd/NP41UId2n1000UtI1k21V5KU7wVtKWkGhdLpn0Eb/
+	M3zcJsyw16RcntTjW18d0A0x7d4AjZrtaS757Sm7ZzlSZ3QBjCyp4Ev2
+X-Gm-Gg: AZFdTZcWUTjnMnayt6rOG9P1OXG5cjg5kxzBpw+gpLsBAkVyQ6B0iJ+ikSk8VKc2JHr
+	tDva1kwfWdzEZsFxOi26ql7uPzlfsFRPQCBjQpu0BTvS/ZLY+oeWTCAIYiEMBDf/mqktlZ2KAqP
+	fiCzsmrb9j68CE7IKBHTQ+zCifVNlYIGDG/LWgLBerOOinApPSimk//+bdNPEEMOrl98c191UYw
+	KgJocgLvW1xSwq7tPWZlegJVoXWN0yftlK9SnQqNOr5B5EXohS0xTeHP0TAaDXNgLDFdOWTEPNW
+	7guQZwdGgvkL4iPzjhYsXCrJIxSPoduei9Jdtm+6r59A0MKEns+ykANN1QOULsbUSYs458M0YYX
+	3G59POHd+QaKIRvn/kPh+v+xqUIuMCi+YyJzUrsddN9boKpvMau7XUvHh0PW+jJIFBXhwXXVPXW
+	FJWkbWIXCfE88tBR7/TslYdJDUkp4kQla/5bd3CoNWk7txo0XxaLDWbT1DvQcxl0zpYLa7gm5Rc
+	TDhhTl0APlPBlXJAKkwfsnO7yM0eVYqqXYOsNskDO7m3oyKVBs0ZuZk32l3t80cWXCibSyla6FH
+	UUAuBiN49WLMqrNaW9uqpubASkAZV+ezTQWYIDNM1HDO/R35IoRiM4QVhrU=
+X-Received: by 2002:a17:90b:3c83:b0:3b4:9d6:5be3 with SMTP id 98e67ed59e1d1-3bbbb48d68bmr21348560a91.11.1798635180983;
+        Wed, 30 Dec 2026 04:53:00 -0800 (PST)
 Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm31603016a91.15.2026.12.30.04.51.53
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm52510238a91.15.2026.12.30.04.52.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:51:56 -0800 (PST)
+        Wed, 30 Dec 2026 04:53:00 -0800 (PST)
 From: Haocheng Yu <l1za0.sec@gmail.com>
-To: Aaron Conole <aconole@redhat.com>
-Cc: Eelco Chaudron <echaudro@redhat.com>,
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Aaron Conole <aconole@redhat.com>,
+	Eelco Chaudron <echaudro@redhat.com>,
 	Ilya Maximets <i.maximets@ovn.org>,
 	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
 	dev@openvswitch.org,
 	linux-kernel@vger.kernel.org,
 	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>
-Subject: [PATCH v3] net: openvswitch: only use ND keys for zero ICMPv6 code
-Date: Wed, 30 Dec 2026 20:51:44 +0800
-Message-Id: <20261230125144.4078193-1-l1za0.sec@gmail.com>
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] net: openvswitch: only export ND data for zero ICMPv6 code
+Date: Wed, 30 Dec 2026 20:52:49 +0800
+Message-Id: <20261230125249.4083194-1-l1za0.sec@gmail.com>
 X-Mailer: git-send-email 2.30.2
+In-Reply-To: <20261229173856.55fd25f2@kernel.org>
+References: <20261221112817.585657-1-l1za0.sec@gmail.com> <20261229173856.55fd25f2@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,120 +108,36 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-parse_icmpv6() initializes the neighbor discovery fields only for ICMPv6
-Neighbor Solicitation and Advertisement messages with code zero.  The
-netlink serializer and the flow match validator both test only the
-message type.
+On Tue, Dec 29, 2026 at 05:38:56PM -0800, Jakub Kicinski wrote:
+> The issue Sashiko complains about looks real / unintentional.
+> Can you try to address it or at least explain it away in the commit msg?
 
-Consequently, __ovs_nla_put_key() copies ipv6.nd for a nonzero-code NS/NA
-message even though those fields were never initialized.  At the same
-time, match_validate() requires OVS_KEY_ATTR_ND for such a key, allows an
-ND mask even if the code is wildcarded, and excludes the overlapping
-CT_ORIG_TUPLE_IPV6 mask, although conntrack fills that tuple for these
-non-ND messages.
+Yes, I agree that this is a real inconsistency rather than a false
+positive. The serializer change alone leaves match_validate() using the
+old type-only test, so a nonzero-code NS/NA key cannot be round-tripped
+and the ND/CT_ORIG_TUPLE_IPV6 mask rules disagree with key extraction.
 
-Use sw_flow_key_is_nd() in both the serializer and match_validate().
-Only allow an ND mask when both the type and code are matched exactly.
-This keeps ND key and mask handling consistent with key extraction and
-conntrack, and restores round-tripping of keys and masks for NS/NA
-messages with a nonzero code.
+I sent v3 which addresses this in three parts. The serializer and
+match_validate() now both use sw_flow_key_is_nd(), so ND is required,
+allowed in a mask, and treated as overlapping CT_ORIG_TUPLE_IPV6 only for
+code-zero ND keys. An ND mask is now accepted only when both the type and
+the code are matched exactly; otherwise a wildcarded code can still let
+the mask inspect the ND/ct_orig union for nonzero-code packets. I also
+zero-initialize the packet key in ovs_vport_receive() so stale union
+bytes cannot be consumed by masked lookup.
 
-Also zero-initialize the packet key in ovs_vport_receive().  Otherwise
-the uninitialized ipv6.nd/ct_orig union can still be consumed by a masked
-lookup even when it is no longer serialized.
+I extended the QEMU test to exercise OVS_FLOW_CMD_NEW, GET and DEL
+without a UFID. The v3 kernel passed all 12 checks in three fresh boots:
+a code-1 flow without ND installs, looks up and deletes; code-1 keys with
+ND and ND masks with wildcarded code are rejected; a code-0 NS with ND
+still works; and a code-1 key with a CT_ORIG_TUPLE_IPV6 mask is accepted.
+The same test against v2 fails the nonzero-code flow installation and CT
+original tuple cases, and still accepts the wildcard-code ND mask.
 
-The issue was found by a static-analysis tool using LLM-based analysis
-and was reproduced at runtime.
+Thanks,
+Haocheng, Yihe
 
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: 7c988176b6c1 ("net: openvswitch: fix overwriting ct original tuple for ICMPv6")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
-v3:
-- Use sw_flow_key_is_nd() in match_validate() as well.  Allow an ND mask
-  only when both the type and the code are matched exactly.
-- Zero-initialize the packet key in ovs_vport_receive() so uninitialized
-  union bytes cannot be consumed by a masked lookup.
-- Add runtime checks for flow installation, lookup and deletion, rejection
-  of invalid ND keys and masks, and CT original tuple masks.
-
-Testing:
-Built with GCC on Linux 7.4.0-rc7 at base commit
-9e74372f2d5d53703018ea93805f0f3315399193, with CONFIG_OPENVSWITCH=y,
-CONFIG_INET6_AH disabled and CONFIG_INIT_STACK_NONE=y.
-
-The earlier QEMU reproducer still shows the nonzero-code upcall without
-OVS_KEY_ATTR_ND.  A second raw-netlink test exercises OVS_FLOW_CMD_NEW,
-GET and DEL without a UFID.  It verifies that a type 135/code 1 flow can
-be installed, looked up and deleted without ND; that a type 135/code 1
-key with an ND attribute or an ND mask with a wildcarded code is rejected;
-that a code 0 NS with ND still works; and that a nonzero-code key can use
-a CT_ORIG_TUPLE_IPV6 mask.  All 12 checks passed in three fresh QEMU
-boots with the v3 kernel.  The same test against v2 fails the nonzero-code
-flow installation and CT original tuple cases, and still accepts an ND
-mask with a wildcarded code.
-
-No sanitizer build was used.  The zero-initialization fix was verified by
-compiling the modified path and by code inspection; the runtime checks
-above cover the observable key and mask validation behavior.
-
- net/openvswitch/flow_netlink.c | 11 +++++------
- net/openvswitch/vport.c        |  2 +-
- 2 files changed, 6 insertions(+), 7 deletions(-)
-
-diff --git a/net/openvswitch/flow_netlink.c b/net/openvswitch/flow_netlink.c
-index de0053f70..d68d57b88 100644
---- a/net/openvswitch/flow_netlink.c
-+++ b/net/openvswitch/flow_netlink.c
-@@ -271,9 +271,7 @@ static bool match_validate(const struct sw_flow_match *match,
- 				if (match->mask && (match->mask->key.ip.proto == 0xff))
- 					mask_allowed |= 1 << OVS_KEY_ATTR_ICMPV6;
- 
--				if (match->key->tp.src ==
--						htons(NDISC_NEIGHBOUR_SOLICITATION) ||
--				    match->key->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
-+				if (sw_flow_key_is_nd(match->key)) {
- 					key_expected |= 1 << OVS_KEY_ATTR_ND;
- 					/* Original direction conntrack tuple
- 					 * uses the same space as the ND fields
-@@ -281,7 +279,9 @@ static bool match_validate(const struct sw_flow_match *match,
- 					 * at the same time.
- 					 */
- 					mask_allowed &= ~(1ULL << OVS_KEY_ATTR_CT_ORIG_TUPLE_IPV6);
--					if (match->mask && (match->mask->key.tp.src == htons(0xff)))
-+					if (match->mask &&
-+					    match->mask->key.tp.src == htons(0xff) &&
-+					    match->mask->key.tp.dst == htons(0xff))
- 						mask_allowed |= 1 << OVS_KEY_ATTR_ND;
- 				}
- 			}
-@@ -2207,8 +2207,7 @@ static int __ovs_nla_put_key(const struct sw_flow_key *swkey,
- 			icmpv6_key->icmpv6_type = ntohs(output->tp.src);
- 			icmpv6_key->icmpv6_code = ntohs(output->tp.dst);
- 
--			if (swkey->tp.src == htons(NDISC_NEIGHBOUR_SOLICITATION) ||
--			    swkey->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
-+			if (sw_flow_key_is_nd(swkey)) {
- 				struct ovs_key_nd *nd_key;
- 
- 				nla = nla_reserve(skb, OVS_KEY_ATTR_ND, sizeof(*nd_key));
-diff --git a/net/openvswitch/vport.c b/net/openvswitch/vport.c
-index 083f7a8d9..a10944533 100644
---- a/net/openvswitch/vport.c
-+++ b/net/openvswitch/vport.c
-@@ -422,7 +422,7 @@ u32 ovs_vport_find_upcall_portid(const struct vport *vport,
- int ovs_vport_receive(struct vport *vport, struct sk_buff *skb,
- 		      const struct ip_tunnel_info *tun_info)
- {
--	struct sw_flow_key key;
-+	struct sw_flow_key key = {};
- 	int error;
- 
- 	OVS_CB(skb)->input_vport = vport;
-
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
--- 
-2.51.0
+pw-bot: cr
