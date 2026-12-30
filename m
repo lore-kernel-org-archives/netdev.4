@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620700;
-	b=xirHTCCRhUyw4csk01vqe6eUPZalxOdgpnFnebMoLoWyC/k1T/MFCIsb2lW2wvBYc1pb
-	 HhT5ZydJaHRanetjs4tU+2iSQHOLEtHXBh5G7yV6PdUr5weJSDHEROb3EySGE7CvNetXo
-	 6jHADSjN+FAdH4kLYsLaGhljin1Br0zps/nwUF+1NoZybeECKGxVsz0h1awTeb0Jv1WBC
-	 v253I8wvt/97FqODi394HlJwEE+fcIfPOLrYjBXSyf0c5Px8cBIOP+EqLP3G62WjnAcEx
-	 XtPKuQoI2plBusf9kad4jSjVRMaIS0j2H4/i5wvYe3p1FQyZseKriIiV/CFPin7N9bw==
+	t=1798620705;
+	b=cKhoNw1CPHfyQzYtEds/dk2FA+1q3Nw78FpaZSezU37ZRqr6qmPevywHpFYO8+SRGemQ
+	 o4pXSzrd1vixYvplnADbeohhvPToXdXFGNVlZfWSPY3c7B6QikG1HKw1SOzhQb3IDTpq8
+	 6K7D0MjYVfaHC4Nk3jziNeNUWj7KKv1fwtMgmIUbVBd84497ODDp8/a2Ek4tI7UKU9yj3
+	 oZ+KQ3yKroUSWTXo1skEq1/uMOOnJ6I2MKKoc1yYp1WAM5jajBX0ER87lCV+CBQlKiI7m
+	 MUylJf4FBLHDgr9RITxBg7S9mJTPU58+SOZgFJqWtf9CzDwuguMSSpKU9zln3QM1kpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620705;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vty+zCWuTSYCv/w/7NmyXukCG/idP38W1VaLI7NU0kQ=;
-	b=Vp6ZnyJNg5voTwgLoEJ+ePXTitfFSm6/lM0wiKD5Ok/BRXhLSEPpX7dVXJUg+9PpaS0s
-	 YxMlxrhu1OHMZdeu70119MA3s65NXI8f85RcLzZ/r8DhaHWjEtz/cPpuT25J1tk2Aodmf
-	 6FETTHfxkql0Arrn76pZ5txRnTnh7lXMHcpZiproglprVpXxnApKUPdc2rQh0g6dAJ/yA
-	 3QJhS6Yq8JoXFGRNvcBlbQpRZVXCAmOKRtnouiDT6HbqqoUCdbWUbTK4YHX1fV9toJApn
-	 9n0DHgAEKBFSjye9vIJ7Ff8sN5BU0+cWtL4m2NJm+CAI+UUVWXvUSBaAwQ9lr74qSiw==
+	bh=G/cw7G9J54sL6DsPaTOs8s8TFqzwPblsJRAmzcq3Sxk=;
+	b=PCVlkadS8EFboFY5N0xvQ9J5Mv4YZNbCosGMLxspnu/oWtzDDR5wsmFwDJgOjq+gPdOS
+	 OZzpdg8eRiulq5mUipfjSnGv/Wq4QmBmlDEz6Ra0/yErN9oAQp1HAK2HBUcZ//MSV0G2K
+	 QLe7Y25BcSVoRZMdj2N51tSNdqPrrebE/xQZnxsDDRLHbOIp3J8eP4NGrJBQ+HoKINVyA
+	 uUnRFBFyCoaVgccPN8OdVnVGE01VJEwTrV3tnHXVgxCFqriXaQFaRYv5xACr5jrpxPsrS
+	 y/+hoC42/iKIAUQMz3rK6yzVmvvgN2k3Zi93xwR2LxuwrirlIuSB6dHTLw6mW8gMfWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OmJj0sxb;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNPwmDoG;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D4F606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D4F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58543606A335
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58543606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OmJj0sxb
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b2f59de176so4874758b3a.2
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:51:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNPwmDoG
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bb88bc379dso3441850a91.3
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:51:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798620699; x=1799225499; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798620705; x=1799225505; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vty+zCWuTSYCv/w/7NmyXukCG/idP38W1VaLI7NU0kQ=;
-        b=OmJj0sxbB33pcfzNPXMpctwA7YLn/ZNaoDnCntRjKxA0XePPGgK8V4TiExPeEs544Y
-         FquiuBXFmd39Rvw7wR+bYWSu0loAU2CbdN5Ghhx7qplSpdY0nGJdCHxDT9lYEeS8HE17
-         KrhtWr5IZAwfCizRhCi57aTnMS0hFYl8jEZqqrw79avGI+ylxlpH6tLmsUkOxHBBHy/F
-         Z+UNNJSK6WCFrvpTj6EKGS7U5dlf2eFH4EdmULiW7/K/POrD1WviOq9jpLpbeqjd/+0J
-         bvxxfwcr37Y2rXacsJolNIKntdiDz01tg24bvBebx3JhweRc2ZuafkOR1izYzZdK8QOs
-         ECkA==
+        bh=G/cw7G9J54sL6DsPaTOs8s8TFqzwPblsJRAmzcq3Sxk=;
+        b=BNPwmDoGWIxTzA8+P3SsFAlyseaptmCBrqjkfnPCZVVKm51jAbDocN5foWrIpxMsRn
+         ISalIWTZEZSHovjYU5dJhNQqy0KF4uosk2rjtd04eqNgYYQDTTSJQlFXUKZcC748gPwc
+         Ze5s113O6eXkZ/oHffUruLTD5n0YMym8xP6WGbydYIWXAqj01pz4pvJHZBH/iRuCXWE1
+         vXOMRbSqlWzOZMK7pJPics5xzjCXCdDjUQmtI5xHtc29mpfU1gFEtsvCnvXmPsD0RCUL
+         e30cNohadEPD3XbEEk99T9RH6MZNIcmOwfuIR0FQYPV5IdDECMG7n3FIuaJz5Ov0UYjw
+         QR9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798620699; x=1799225499;
+        d=1e100.net; s=20260707; t=1798620705; x=1799225505;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vty+zCWuTSYCv/w/7NmyXukCG/idP38W1VaLI7NU0kQ=;
-        b=usoVHdGQ7vgINVE7MIRa8Y5E3N0/FS2jQ7ytbi97/M4WWdtlGIXF3xxbueQx58N9i8
-         R6LA4mojUiGkmTXd5reudAxB+Kr/3bujDIstd6+FhScFvX236uDDUHyuUsoiL7j3XWwL
-         RmEOd+YmBw7jrWnRWRcvWsprrF6DpsZrx6rJUfqzSw3KmTRF/xPB9jZyB4Dm/huSzrOM
-         h2oTDdymwa2ZV89FpQqe/tzxon06fJ6d5h2gfH+sGgW3nwtvXsZOar4NiZKX75u6O3et
-         qdUhDWQJNC2SCzLvnFoTuUD6P89btfEG+LSPEtKyhEO1ckNVC1NWfZvCbMu3cpeF2nhG
-         MV9w==
-X-Gm-Message-State: AB4q+uFK17992HFJIdgYZABBTeAJx2pb3oti+dOC+sRql+eT9rswfTk3
-	aOiIn9ULDxV3ta0LcQW2WhjomLla1DWKSXFGwNWLeZ+Jgm3sRBdyn4QtA3Z6+Mb29DU=
-X-Gm-Gg: AZFdTZeXVT/vwbbf/9p6QyZeusaBT2eJIZS3x61aZNo1tw5WteZ+jxEpoSOTUX0bT7v
-	vF6cnSiFZS5Pd9JEZ2v1rqqyIWYyxhd3Amp+1LNpkENYGefEK3VvuZ69/YopN94gUeCsRSo8wvP
-	7vOoMgaQMYpyWIvJ8K/23y5Uhfn2Q7yEaL/Sl2KENsEcS0sxB33QuJbHJaMpmB3yFCwQ/Z/urkZ
-	FOfRO2rY11GRRHnSODFXoeXP6WEhF+66wNdOzAVuEqjXJZymeU5QG6eiA2BE/CkPpM7k5A4W8dr
-	pPnJEyi/tj0jrclidz9PElGUR4JJWkoKcekil6cu+DuIevJbAWSVoN3mc+18tkc/GTCzKy7QHPO
-	d987JMUr6Wuk4YX8TMCb4ol7WSsLwqd55mdSQW9LPuvLFoAYECf0hAM3xgtXhsf5d2e7vasNq/x
-	badRoiOZjfmdL84k8PUQYc8ya1KQqV/ppttHGWkVOxK3eDBz7RUYtAZfMf2Nzl6maziL+wNhgBB
-	db1bam3FTzfTBwKRb/7PcBossZq3dcAYxXw/n6itGZMlOx3/RgTyrktsC0IcDFWQQAwFafs9dnO
-	PXDhB1CTk2+fVnp+jL3BGFcI1jNINlPnYaY2HkkRjAzq0jf8S5CzD2qhGrIWhTsHILB2ywijIDS
-	1hD0=
-X-Received: by 2002:a17:90b:58e3:b0:3bc:283f:f619 with SMTP id 98e67ed59e1d1-3bc283ff795mr13021147a91.19.1798620699354;
-        Wed, 30 Dec 2026 00:51:39 -0800 (PST)
+        bh=G/cw7G9J54sL6DsPaTOs8s8TFqzwPblsJRAmzcq3Sxk=;
+        b=QF/SsGN97w3yP0KiKMnHC3MXghUoEJvGQrz1eRIuz+F0P9aex1mPS0wJK8L9pyRd3F
+         uBr4cu3I3zUFyoJJOVkys89R48AiSqYgGXYiRaeie4H/gvogbTE80b/kwtXZ4RLcrKu7
+         ts9kR1lv1EQ0r5szsCiOGd/eGvSQqb+nVsjrpPB+/DshxaXMjTsPgGEJ8BkEFLnxqLRD
+         8hVOw9P2qR0mGWu81wJWLQEmfWvtJwHU/QEnEawm/OEcsvhK0Jk4Nz86zDFU83MNBgSr
+         +5rEsVaRi9BNHlVqtGs+PmB5AKeFGupA/eWAeNyuHUVnN/t5teX6Acm8Ri6cvgBDyoGt
+         ApRQ==
+X-Gm-Message-State: AB4q+uEIMxMW+Wf6BG3aabH9LHdSH508lGmrsiyBjOrm6ba/gSXmSki9
+	xlKk3TzoEXuPgSEZEvfjZGEqyEb3i18TRT+njyXxhBq8k6sgLkpsBk43OIlF/gEUEtQ=
+X-Gm-Gg: AZFdTZd4V3BNH0WFS7ulZFQwG0i/KHgX00UCeNt7h8iPADvSw4OApJLQe6i7CQUhLVR
+	QfTNDFQzyDgQCIdwk1xc1TojtzZ9W9MfAvmz9+VnXLC6ADfduXNMuiHHM1bPFb7UR4hQYqwYmi4
+	+9Nqbva0JdOk8nbkoaEWHhhF+kpLIN/QIhQpupF12e0JldrSNqMTYYnp1jLIyAkCWkBp4oh01JX
+	0AayjDmGFa8nG/3CCBHbspbbIPUWxF6jvoGjUWRyiQLAmhMzVGgGm0Edw+EEJOycXTTbvljSNEF
+	9IzsI5CpskrLHV82AGNwuSZ4Knc2fOZ5AulsdUbqUm6ByJ0k5A6yBXyh9yxsnHbuCEznQea6OZ8
+	M+AvjmxTzjH78J1u7RPeq3lhnzEAWDm5RZuzK7ofA9myuwxcn7Yp73iB65/2M9KIoO7zeENNnxI
+	GX94Iak7ZcQKW1Fs/GAxv9PDYtQiPRdGXaNW/ZPXmd1hHsKlGQAPpVWIhHviOyekpE8demg1+eg
+	585HsNWGcoUjVgtBrQBD5aJZJit8zf5XL1qeYxBDTT0es8U+tsGXpeTwbn93zx1ITup0JqKEItt
+	9zZF0Bp2PJH5u/u7has+MYk/jJ/QTEaz3156g3K5rYHppp9kh6RRtfclsleyxCYinc+9uMk1PPX
+	OQg==
+X-Received: by 2002:a17:90a:741:b0:3b9:c8da:d017 with SMTP id 98e67ed59e1d1-3bceeef754bmr450419a91.24.1798620704641;
+        Wed, 30 Dec 2026 00:51:44 -0800 (PST)
 Received: from localhost.localdomain ([223.160.195.90])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6df083f4sm29265529a91.0.2026.12.30.00.51.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6df083f4sm29265529a91.0.2026.12.30.00.51.39
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 00:51:38 -0800 (PST)
+        Wed, 30 Dec 2026 00:51:44 -0800 (PST)
 From: Jack Wang <163wangjack@gmail.com>
 To: netdev@vger.kernel.org,
 	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
@@ -90,9 +90,9 @@ To: netdev@vger.kernel.org,
 	Willem de Bruijn <willemb@google.com>
 Cc: Simon Horman <horms@kernel.org>,
 	Jesus Sanchez-Palencia <jesus.sanchez-palencia@intel.com>
-Subject: [PATCH net 1/2] net/sched: cbs: avoid 64-bit overflow in timediff_to_credits()
-Date: Wed, 30 Dec 2026 16:51:22 +0800
-Message-ID: <20261230085123.11166-2-163wangjack@gmail.com>
+Subject: [PATCH net 2/2] net/sched: cbs: avoid watchdog busy-loop on non-positive idleslope
+Date: Wed, 30 Dec 2026 16:51:23 +0800
+Message-ID: <20261230085123.11166-3-163wangjack@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230085123.11166-1-163wangjack@gmail.com>
 References: <20261230085123.11166-1-163wangjack@gmail.com>
@@ -107,46 +107,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In timediff_to_credits(), timediff * slope overflows s64 after a short
-idle and wraps negative. Non-positive slopes can also push credits
-below locredit. Return 0 for non-positive timediff or slope, and saturate
-multiplication overflow to S64_MAX / NSEC_PER_SEC.
+A negative idleslope returns a negative delay and arms an expired
+watchdog, causing a NET_TX_SOFTIRQ busy-loop. With idleslope == 0,
+now + delay overflows s64 and stalls backlogged packets on a KTIME_MAX
+timer.
+
+Snapshot q->idleslope once, return S64_MAX for slope <= 0, and skip the
+watchdog on S64_MAX or overflow. Kick __netif_schedule() in cbs_change()
+so stalled software queues resume when a positive idleslope is set.
 
 Fixes: 585d763af09c ("net/sched: Introduce Credit Based Shaper (CBS) qdisc")
 Signed-off-by: Jack Wang <163wangjack@gmail.com>
 ---
- net/sched/sch_cbs.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ net/sched/sch_cbs.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
 diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
-index 9ef31ecdaa05..7172bd406ae0 100644
+index 7172bd406ae0..354646d48413 100644
 --- a/net/sched/sch_cbs.c
 +++ b/net/sched/sch_cbs.c
-@@ -56,6 +56,7 @@
- #include <linux/kernel.h>
- #include <linux/string.h>
- #include <linux/errno.h>
-+#include <linux/overflow.h>
- #include <linux/skbuff.h>
- #include <linux/units.h>
- 
-@@ -139,7 +140,15 @@ static int cbs_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- /* timediff is in ns, slope is in bytes/s */
- static s64 timediff_to_credits(s64 timediff, s64 slope)
- {
--	return div64_s64(timediff * slope, NSEC_PER_SEC);
-+	s64 prod;
-+
-+	if (unlikely(timediff <= 0 || slope <= 0))
-+		return 0;
-+
-+	if (unlikely(check_mul_overflow(timediff, slope, &prod)))
-+		return S64_MAX / NSEC_PER_SEC;
-+
-+	return div64_s64(prod, NSEC_PER_SEC);
- }
+@@ -153,7 +153,7 @@ static s64 timediff_to_credits(s64 timediff, s64 slope)
  
  static s64 delay_from_credits(s64 credits, s64 slope)
+ {
+-	if (unlikely(slope == 0))
++	if (unlikely(slope <= 0))
+ 		return S64_MAX;
+ 
+ 	return div64_s64(-credits * NSEC_PER_SEC, slope);
+@@ -197,16 +197,22 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
+ 		return NULL;
+ 	}
+ 	if (q->credits < 0) {
+-		credits = timediff_to_credits(now - q->last, q->idleslope);
++		s64 idleslope = READ_ONCE(q->idleslope);
++
++		credits = timediff_to_credits(now - q->last, idleslope);
+ 
+ 		credits = q->credits + credits;
+ 		q->credits = min_t(s64, credits, q->hicredit);
+ 
+ 		if (q->credits < 0) {
+ 			s64 delay;
++			s64 expires;
+ 
+-			delay = delay_from_credits(q->credits, q->idleslope);
+-			qdisc_watchdog_schedule_ns(&q->watchdog, now + delay);
++			delay = delay_from_credits(q->credits, idleslope);
++			if (delay != S64_MAX &&
++			    !check_add_overflow(now, delay, &expires))
++				qdisc_watchdog_schedule_ns(&q->watchdog,
++							   expires);
+ 
+ 			q->last = now;
+ 
+@@ -418,6 +424,14 @@ static int cbs_change(struct Qdisc *sch, struct nlattr *opt,
+ 	WRITE_ONCE(q->sendslope, (s64)qopt->sendslope * BYTES_PER_KBIT);
+ 	WRITE_ONCE(q->offload, qopt->offload);
+ 
++	if (!q->offload && q->idleslope > 0 && READ_ONCE(sch->q.qlen) > 0) {
++		rcu_read_lock();
++		if (!test_bit(__QDISC_STATE_DEACTIVATED,
++			      &qdisc_root_sleeping(sch)->state))
++			__netif_schedule(qdisc_root(sch));
++		rcu_read_unlock();
++	}
++
+ 	return 0;
+ }
+ 
 -- 
 2.50.1 (Apple Git-155)
 
