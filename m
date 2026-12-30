@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798670448;
-	b=OSMJmM8OlCK9YdRfwFeHIrrNEOIlGU49+4zLynpbpAX/9oANZs1NQpNkdnHcdrpaH0vU
-	 0MBKKPiL+fcTjS6FB23vtEDsaxaU1yXMBwgTIMhoCsMRWemDrdEDjbObGTrl0Xnpl02KK
-	 XrS4vbHRgSIScMKLDObyoCfVvNKbH7Tix1T0Exabv2/u5BlXQN67TiMw2CangRkvPZSWg
-	 wLAcRRQkPAll6DTzPxGMFvYqZlkZTNq4hqFipslya5MrsBjjrHKW/gYa/XcyoSk+w56Pk
-	 Vl86+pvA1+FBdqr+9imuekVzD093Q9NptWC/ploQuQAZFnj3roRyBIJWQZDYOc0XiDw==
+	t=1798670588;
+	b=4hl/Y1wPjOMqIDLfFzsTPJHufrQRZ18rP7s4j+GqTrD/pMPn+6GA1TEVXktFKLc0xRgE
+	 WUKS3pzSu3/AxrnCqQTUpSdl8bTpx2mwkWnTJSDEcoTColBxqGAcgWfl+8vRirmFjrZwP
+	 x7aWgwbDsgy92SyPblooYUB7KPiXrzEo1y8pUh9jInfySWDKkCj2+rOGetyIrSzhEnhxx
+	 oATyXszL2/iAm22CL0DfolJHjKNJnM/7VStQU2kjDndczAUduGX4Gq0m/TZUI3Td4Ns5T
+	 FsVWJR/yp2jKcF0e+uS8sRFZFRCYGplf+ti1Ls61LWv4rY4qZjKnR8m3UG98TOmOZ6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798670448;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DBoqbDj4q7eP7mvRaHMByNiFLPtVxTlTlkJ8FPpiLV4=;
-	b=u9jU2WcIYfLrqdkWSqR1ZWcHi61kDWZo4XdTbo7VgxLwea8dIHGL6ofHdo7JXPmNtjj9
-	 9vFLJnefkgkZGLLBA673KuD3++SB2wrmDCg5Dnx2bEKoArVNbUYElMNIJFPn/I1VizrWZ
-	 85F7mZtAIsZccfPLH6+Sl/w1euHqSQ86wyVjOeXsgowBLiupLf9Lqp+RoD71iMvXYSs8I
-	 xFl5r+VrQCZKO6uT+U4eC0P0TZzAjQeXk7nZh7n9zAsDrA71PCPHCa61pENeansrPcCPW
-	 BnbzFs3uDVlbsMrvtZsP/uYM5yDDjx91I7givndNQhraJXayg+2vuID63Pzrvbd4MEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798670588;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CVcU114S2e2/4lvZ70se+Fhq5Em3qNw1FN6/arsh+lk=;
+	b=eshCIq1miYxnck0hFdvtLZtFutXO9VQ+hJDITS0ytlBzeebzw62ZbPoMdWF33I0iMHE5
+	 P/C0fqlUJC7cg2GLOlHOzn0ADWHQztP1FQQhFzvuVaL6WpQzM+r59rugcM5HJSkyLFabQ
+	 uV+eX3DA91baPBXjVqGtq3AO+4UgMKLBPZUoHveBfSS7XkKFMsF1X6m15bXcRJEbtYYA7
+	 Ynq64vxBSxzpv08NZDlzjJvkN6tf+mcS3xpV1xkUvggxYS90cWKw7s1E01RVkRQ/gX1xQ
+	 Ajayh60bR/0shs5eg9H4ZHOk5t5YMn1EUQC0G3nzL5Z0GUzBgiNx+YBIMNzVACXvJ5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYv6yME1;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5ceLyoq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC3D606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 22:40:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FC3D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E6D8606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 22:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYv6yME1
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b9694f4fa1so27608407b3.2
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 14:40:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798670447; x=1799275247; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DBoqbDj4q7eP7mvRaHMByNiFLPtVxTlTlkJ8FPpiLV4=;
-        b=TYv6yME1COc/WbBIEtqPj9DstAeU582C4ebCsp91+/F6zSLamrYGLMhzDVhZxHmfBd
-         asqM2QEgZPhv/syANsr10KwgGbF/MZZyFS71LBgIe2oNkTpFM5pIX6dWSOca8CQ2W23C
-         RT12eBmPYfKTomqMUXZeBx6zyLTHBFq+y8308gMl+wiTZzGcYgs/bmoXPaQ8Wb+ycsSW
-         jRti5Re/YB6kFZL1qem7fdQy9q5Fu3OxyAMfM+ROKweKpJgHT3Zxy5PMxHPLqqfpLvWk
-         Okpdpjp4QBo8K9cAzI/dEXdcAlxrbNNXj4gYisbu4XfTkce5KC/54xJ5mzy40AerLz5V
-         pdyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798670447; x=1799275247;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DBoqbDj4q7eP7mvRaHMByNiFLPtVxTlTlkJ8FPpiLV4=;
-        b=xUD+mdu+R372Ccp/LAicQqHTYdA3Zvnnlql6HD8WpsM4h6UzHHGb+bh270RHInUZSx
-         lJKWD3UHYdf373D/F00kU+rCOeaZQGBsoYqcMi0yupKENEtoqGVum0SDwOlObNiLEmdO
-         sX8ImXdgwDbdQM71YC1xKJwXP+//VzmK7my1MRNjjtuKNEBh4dCzQN40eGILQLP7uHCE
-         ANk2mzpkQr35v7YtFsmOxBVWrCWcU7MNc1wzLaEPkXNyZF2hN3gG3DWJha6H52pWi+go
-         mYBQC7HU020vac7/q6ndI8d8f0MNKve7YKXgwGoAiwnVqsCSeHryX9GwSyc3jcdbt9M/
-         nseQ==
-X-Gm-Message-State: AB4q+uHYIbbIGTX1onnfGb7zQtaUgUgQAXPgMGmkn6rHUSeSm2zoxV/X
-	qad58gb8c7JXzpnd1pPCzF/ZJf/0sq293MDqCCS4e3ZcRKRsAnFcBapTCL/QWTyIzNH8lA==
-X-Gm-Gg: AZFdTZcH2z8BbHOCd82UVu/JuZgtY2eyISu1/N+9k8DqoejsWEneeOJmilKg30MhMvM
-	AJKLHJ8lhhTVGP78fjm8THv3u2dWcNodI8fyZ2cckzsWtPnXGlZPh/mJ9HnSnCxBWhkA9D7toRS
-	YFe0jr2zQQoj8QexAuW3QbTCX+qMjjvb2zXBX2GSB8FFeH0iWHh3WzZ41ZkPqCHNBUcYLYvtYBJ
-	U7uWCtMcd/lppuhy2iuOnqtG3MxhsSk8e1iZvN4LdEtFTZ8z0wEVkJ8P2BkBf6En0lRbJOBWf2M
-	PvJZhulw9SAYYOwzKXorAf7/VZ7SkFezY3DkJ8sKpww0UxWdatzXmp5uG0UxbRcYgjpIfirwZWc
-	YT8cVDtOdKZtA/2pOM3p8frNrZX5t+LVG4Px3rCuGUFykoRxvFPCs0Y0Ncmz6BrgqHLBXY4KVn+
-	dzz23SrTP6ADxVH7K8axkHKU1Bxf+/KeGBvAQj5CLfa4oYGP+tsUjXgvKs238nKjP5ZmXZ21oRj
-	muNOolplpU1Pbo9uMCJ//KuGu/LU3+kdGstghGJ8aWQDfS+8HDks+TiSaLANcZsL4oFH2FPI+cW
-	4Pxjvo5xIxqSO2W2X571DrfPS/yZT8iczXad8kqyCAjPpaOJY71q1OPvw7AujvKr4tq33YNI018
-	=
-X-Received: by 2002:a05:690c:785:b0:8b9:14:1c32 with SMTP id 00721157ae682-8b91930ea05mr74326857b3.28.1798670446989;
-        Wed, 30 Dec 2026 14:40:46 -0800 (PST)
-Received: from VPN-156-211.vpn.usf.edu ([2607:fe50:0:f802::4046])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ef411csm154928497b3.35.2026.12.30.14.40.42
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 14:40:45 -0800 (PST)
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	gnault@redhat.com,
-	nicoyip.dev@gmail.com,
-	bcrl@kvack.org,
-	jchapman@katalix.com,
-	lucien.xin@gmail.com,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Subject: [PATCH net v3] l2tp: fix UAF of the tunnel socket's cached route
-Date: Wed, 30 Dec 2026 17:40:38 -0500
-Message-ID: <20261230224038.31933-1-juanagusnicco@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5ceLyoq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C9F1F000DA;
+	Wed, 30 Dec 2026 22:43:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798670588;
+	bh=CVcU114S2e2/4lvZ70se+Fhq5Em3qNw1FN6/arsh+lk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=O5ceLyoq3ChkYyT9kAm6/cT/a3hgdiI22i9Fu5SqzKg1WPrjpj0p/X1QbMCkulTUo
+	 DFSG4a8bU0LxYdwzHyHrh8Vn3ppNqW6hQONbpOdQT3tWPGTTukrly4URvAOpKoiSDb
+	 UrWXvZR2S/ewkS/lbMAY5RmDupIWqrI4hOnL4IIvH+pX+yv0ft6amrDNSUZrX3B1je
+	 LCzrqDZs/TgwL2+VdswDQ17YqYIxwrzFfvb5WqHTCRYe5c95vjH5grEXnmMo27Ooof
+	 MlYajvJhHVSHr5aTzhmktWKdORABpS/pLjBhA5QtH1Ed8MEtdcZ+jcgHKUJl4pj1JJ
+	 r18jsYPJLANIQ==
+Subject:
+ Re: [PATCH net] ipvlan: pull the L3 header relative to the network header
+From: netdev-bot+sashiko@kernel.org
+To: omermetekaya0@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, maheshb@google.com,
+ netdev@vger.kernel.org
+Date: Wed, 30 Dec 2026 22:43:07 +0000
+Message-ID: <179867058719.2435140.12839947618166141286@kernel.org>
+In-Reply-To: <20261228194305.385455-1-omermetekaya0@gmail.com>
+References: <20261228194305.385455-1-omermetekaya0@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,153 +63,257 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-l2tp_xmit_core() sends through ip_queue_xmit() or inet6_csk_xmit(),
-which check the tunnel socket's cached route with __sk_dst_check(). That
-helper relies on the socket lock: if the route is stale, it clears
-sk_dst_cache with a plain store and releases the route it read. L2TP
-holds only sk_lock.slock, while on a UDP tunnel socket udp_sendmsg() and
-udpv6_sendmsg() check and replace the cached route without any lock,
-with sk_dst_check() and sk_dst_set(). When both drop the same stale
-route, it is released twice and freed while the per-CPU route cache and
-queued packets still point to it:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-  BUG: KASAN: slab-use-after-free in ip_rcv_finish_core+0x16ca/0x1e70
-  Read of size 2 at addr ff11000004e62038 by task l2tprace/210
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 2 (2)
 
-dst_input() then calls the freed route's ->input.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-An unprivileged user can trigger this in a user and network namespace:
-a PPPoL2TP socket creates the tunnel on the user's own UDP socket,
-send() on that socket races with writes to the session, and route
-changes make the cached route stale. A netem qdisc, also added in the
-namespace, keeps packets holding the route until after it is freed.
+- [High] The private-mode isolation bypass described in the commit
+  message is still reachable after this patch, because…
+- [Low] The commit message limits the bug to L2 mode ("In L2 mode the
+  xmit path calls it with skb->data at the Ethernet header"), but the L3…
+- [Low] The commit message says "stale headroom data is parsed instead",
+  but the stale bytes come from the tailroom.
 
-Fix this by routing the packet in L2TP the way udp_sendmsg() and
-udpv6_sendmsg() do: check the cached route with sk_dst_check(), which
-takes a reference and drops a stale route with xchg(), and on a miss
-look up a new one and cache it. For IPv6, build the flow on the stack.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but with
+  CONFIG_IPV6=n every non-multicast ETH_P_IPV6 packet sent through an L3…
+- [Low] This problem wasn't introduced by this patch, but the IPv4 length
+  check in ipvlan_get_L3_hdr() still uses the wrong base on the transmit…
+- [Low] This problem wasn't introduced by this patch, but a comment in
+  ipvlan_get_L3_hdr() does not match the code.
 
-Fixes: d2cf3361677e ("net/l2tp: add support for L2TP over IPv6 UDP")
-Fixes: 27d53323664c ("l2tp: remove skb_dst_set() from l2tp_xmit_skb()")
-Cc: stable@vger.kernel.org
-Suggested-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
----
-v3:
-- IPv6: move security_sk_classify_flow() out of the hot path (Willem)
-v2: https://lore.kernel.org/netdev/20261222010842.74289-1-juanagusnicco@gmail.com/
-- fix it in L2TP since only L2TP breaks the contract (Willem)
-v1: https://lore.kernel.org/netdev/20261207051002.12653-1-juanagusnicco@gmail.com/
+--
 
-Tested on net 146365b7a8ae with KASAN and an unprivileged reproducer,
-over IPv4 and IPv6 tunnels: without the patch, both hit the
-use-after-free within ten seconds; with it, there are no reports.
+ipvlan: pull the L3 header relative to the network header
 
-I found this bug during LLM-based static analysis.
+This commit converts the pskb_may_pull() calls in ipvlan_get_L3_hdr() to
+pskb_network_may_pull(), so that the requested L3 lengths are measured from
+the network header rather than from skb->data. Before the change, part of the
+L3 header could remain in the frags on transmit, which made the address
+lookup fail and let packets bypass the private mode isolation check.
 
- net/l2tp/l2tp_core.c | 76 ++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 74 insertions(+), 2 deletions(-)
+> ipvlan_get_L3_hdr() uses pskb_may_pull() with L3 sizes. In L2 mode the
+> xmit path calls it with skb->data at the Ethernet header, so the last 14
 
-diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-index aec84c8893b6..c8276d613354 100644
---- a/net/l2tp/l2tp_core.c
-+++ b/net/l2tp/l2tp_core.c
-@@ -1214,6 +1214,78 @@ static int l2tp_build_l2tpv3_header(struct l2tp_session *session, void *buf,
- 	return bufp - optr;
- }
- 
-+static int l2tp_xmit_ipv4(struct sock *sk, struct sk_buff *skb,
-+			  struct flowi *fl)
-+{
-+	struct flowi4 *fl4 = &fl->u.ip4;
-+	struct net *net = sock_net(sk);
-+	struct rtable *rt;
-+
-+	/* UDP sends update sk_dst_cache without the socket lock */
-+	rt = dst_rtable(sk_dst_check(sk, 0));
-+	if (!rt) {
-+		inet_sk_init_flowi4(inet_sk(sk), fl4);
-+		rt = ip_route_output_flow(net, fl4, sk);
-+		if (IS_ERR(rt)) {
-+			IP_INC_STATS(net, IPSTATS_MIB_OUTNOROUTES);
-+			kfree_skb_reason(skb, SKB_DROP_REASON_IP_OUTNOROUTES);
-+			return PTR_ERR(rt);
-+		}
-+		sk_dst_set(sk, dst_clone(&rt->dst));
-+	}
-+	skb_dst_set(skb, &rt->dst);
-+
-+	return ip_queue_xmit(sk, skb, fl);
-+}
-+
-+#if IS_ENABLED(CONFIG_IPV6)
-+static int l2tp_xmit_ipv6(struct sock *sk, struct sk_buff *skb)
-+{
-+	struct ipv6_pinfo *np = inet6_sk(sk);
-+	struct in6_addr *final_p, final;
-+	struct ipv6_txoptions *opt;
-+	struct dst_entry *dst;
-+	struct flowi6 fl6;
-+	int err;
-+
-+	memset(&fl6, 0, sizeof(fl6));
-+	fl6.flowi6_proto = sk->sk_protocol;
-+	fl6.daddr = sk->sk_v6_daddr;
-+	fl6.saddr = np->saddr;
-+	fl6.flowlabel = np->flow_label;
-+	IP6_ECN_flow_xmit(sk, fl6.flowlabel);
-+	fl6.flowi6_mark = READ_ONCE(sk->sk_mark);
-+	fl6.fl6_sport = inet_sk(sk)->inet_sport;
-+	fl6.fl6_dport = inet_sk(sk)->inet_dport;
-+
-+	rcu_read_lock();
-+	opt = rcu_dereference(np->opt);
-+	/* UDP sends update sk_dst_cache without the socket lock */
-+	dst = sk_dst_check(sk, READ_ONCE(np->dst_cookie));
-+	if (!dst) {
-+		fl6.flowi6_oif = READ_ONCE(sk->sk_bound_dev_if);
-+		fl6.flowi6_uid = sk_uid(sk);
-+		security_sk_classify_flow(sk, flowi6_to_flowi_common(&fl6));
-+		final_p = fl6_update_dst(&fl6, opt, &final);
-+		dst = ip6_dst_lookup_flow(sock_net(sk), sk, &fl6, final_p);
-+		if (IS_ERR(dst)) {
-+			WRITE_ONCE(sk->sk_err_soft, -PTR_ERR(dst));
-+			rcu_read_unlock();
-+			kfree_skb_reason(skb, SKB_DROP_REASON_IP_OUTNOROUTES);
-+			return PTR_ERR(dst);
-+		}
-+		ip6_dst_store(sk, dst_clone(dst), false, false);
-+	}
-+	skb_dst_set(skb, dst);
-+
-+	err = ip6_xmit(sk, skb, &fl6, fl6.flowi6_mark, opt, np->tclass,
-+		       READ_ONCE(sk->sk_priority));
-+	rcu_read_unlock();
-+
-+	return err;
-+}
-+#endif
-+
- /* Queue the packet to IP for output: tunnel socket lock must be held */
- static int l2tp_xmit_queue(struct l2tp_tunnel *tunnel, struct sk_buff *skb, struct flowi *fl)
- {
-@@ -1223,10 +1295,10 @@ static int l2tp_xmit_queue(struct l2tp_tunnel *tunnel, struct sk_buff *skb, stru
- 	skb_dst_drop(skb);
- #if IS_ENABLED(CONFIG_IPV6)
- 	if (l2tp_sk_is_v6(tunnel->sock))
--		err = inet6_csk_xmit(tunnel->sock, skb, NULL);
-+		err = l2tp_xmit_ipv6(tunnel->sock, skb);
- 	else
- #endif
--		err = ip_queue_xmit(tunnel->sock, skb, fl);
-+		err = l2tp_xmit_ipv4(tunnel->sock, skb, fl);
- 
- 	return err >= 0 ? NET_XMIT_SUCCESS : NET_XMIT_DROP;
- }
+[Severity: Low]
+This isn't a bug in the code, but is the problem really limited to L2 mode?
 
-base-commit: 146365b7a8ae10f9e6999e057e25fc890288c20b
+ipvlan_queue_xmit() also calls ipvlan_xmit_mode_l3() for L3 and L3S with
+skb->data still at the Ethernet header, and the parser runs right away:
+
+drivers/net/ipvlan/ipvlan_core.c:ipvlan_xmit_mode_l3() {
+	...
+	lyr3h = ipvlan_get_L3_hdr(ipvlan->port, skb, &addr_type);
+	if (!lyr3h)
+		goto out;
+	...
+}
+
+The Ethernet header is only pulled later, in ipvlan_process_outbound():
+
+	skb_pull(skb, sizeof(*ethh));
+
+So the old pskb_may_pull() was 14 bytes short there too. A missed lookup
+would skip the private mode drop or the bridge mode local delivery, and the
+packet would be routed out in the lower device's namespace.
+
+The shared helper change already fixes these modes, and l3 is the default in
+Documentation/networking/ipvlan.rst. Could the changelog say that all
+transmit modes are affected?
+
+> bytes of the L3 header may still sit in the frags and stale headroom data
+> is parsed instead. The address lookup then fails, and in private mode the
+
+[Severity: Low]
+Should "stale headroom data" be "stale tailroom data", or "data past
+skb->tail"?
+
+Headroom is the area before skb->data, while the L3 header bytes that were
+not pulled belong after skb->tail.
+
+With 14 linear bytes, the old pskb_may_pull(skb, 20) in ipvlan_get_L3_hdr()
+only made bytes 0-19 from skb->data valid. The IPv4 saddr and daddr were then
+read at offsets 26-33, beyond skb->tail.
+
+> packet bypasses the isolation check and reaches the other slave through
+> the lower device.
+
+[ ... ]
+
+> diff --git a/drivers/net/ipvlan/ipvlan_core.c b/drivers/net/ipvlan/ipvlan_core.c
+> index 9bdfe403bb8be..685b101dc90ca 100644
+> --- a/drivers/net/ipvlan/ipvlan_core.c
+> +++ b/drivers/net/ipvlan/ipvlan_core.c
+
+[ ... ]
+
+> @@ -166,7 +166,7 @@ void *ipvlan_get_L3_hdr(struct ipvl_port *port, struct sk_buff *skb, int *type)
+>  		u32 pktlen;
+>  		struct iphdr *ip4h;
+>  
+> -		if (unlikely(!pskb_may_pull(skb, sizeof(*ip4h))))
+> +		if (unlikely(!pskb_network_may_pull(skb, sizeof(*ip4h))))
+>  			return NULL;
+
+[Severity: High]
+Can the private mode bypass described in the commit message still be reached
+when ipvlan_get_L3_hdr() returns NULL?
+
+The private check in ipvlan_xmit_mode_l2() only runs when both lyr3h and addr
+are set. A NULL lyr3h skips it and the packet goes to the lower device:
+
+drivers/net/ipvlan/ipvlan_core.c:ipvlan_xmit_mode_l2() {
+	...
+	if (lyr3h) {
+		addr = ipvlan_addr_lookup(ipvlan->port, lyr3h, addr_type, true);
+		if (addr) {
+			if (ipvlan_is_private(ipvlan->port)) {
+				consume_skb(skb);
+				return NET_XMIT_DROP;
+			}
+	...
+	dev_forward_skb(ipvlan->phy_dev, skb);
+	return NET_XMIT_SUCCESS;
+	...
+}
+
+On the receive side, ipvlan_handle_mode_l3() parses the frame again and
+delivers it to the matching slave with ipvlan_rcv_frame(), without checking
+private mode.
+
+There appear to be two remaining ways to get there.
+
+The first is deterministic and needs CAP_NET_RAW in the slave's network
+namespace. An AF_PACKET SOCK_RAW sender on an L2 private mode slave sets
+sll_protocol to an unrelated nonzero value, and sends a frame with
+h_proto = ETH_P_IP, h_dest equal to h_source, and a sibling's IP address:
+
+packet_snd()
+    skb->protocol = proto;           (taken from sll_protocol)
+ipvlan_xmit_mode_l2()
+    ipvlan_get_L3_hdr()              (default case, returns NULL)
+    dev_forward_skb(phy_dev)         (protocol re-derived from the frame)
+ipvlan_handle_mode_l2()
+    ipvlan_handle_mode_l3()          (lookup now succeeds)
+        ipvlan_rcv_frame()           (delivered to the sibling)
+
+The second is transient. If pskb_expand_head(GFP_ATOMIC) fails in
+__pskb_pull_tail(), one of the converted pskb_network_may_pull() calls makes
+ipvlan_get_L3_hdr() return NULL, and the later pull on the receive side can
+still succeed.
+
+Documentation/networking/ipvlan.rst says that in private mode the "port won't
+allow cross communication between slaves".
+
+Should the transmit path drop packets it cannot parse in private mode, or
+should the receive path enforce the private flag for these looped frames?
+
+>  
+>  		ip4h = ip_hdr(skb);
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but does
+the IPv4 length check just below in ipvlan_get_L3_hdr() have the same offset
+problem on transmit?
+
+	pktlen = skb_ip_totlen(skb);
+	...
+	if (skb->len < pktlen || pktlen < (ip4h->ihl * 4))
+		return NULL;
+
+The IP total length is relative to the network header, while skb->len counts
+from skb->data. When called from ipvlan_xmit_mode_l2() or
+ipvlan_xmit_mode_l3(), skb->len still includes the 14 byte Ethernet header.
+
+An IPv4 packet whose tot_len exceeds the real L3 length by 1 to 14 bytes is
+then accepted on transmit, while the receive path rejects the same frame.
+
+Would comparing skb->len - skb_network_offset(skb) with pktlen be more
+consistent with the converted pulls?
+
+> @@ -184,7 +184,7 @@ void *ipvlan_get_L3_hdr(struct ipvl_port *port, struct sk_buff *skb, int *type)
+>  	case htons(ETH_P_IPV6): {
+>  		struct ipv6hdr *ip6h;
+>  
+> -		if (unlikely(!pskb_may_pull(skb, sizeof(*ip6h))))
+> +		if (unlikely(!pskb_network_may_pull(skb, sizeof(*ip6h))))
+>  			return NULL;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but is the skb leaked for IPv6
+packets sent through an L3 or L3S mode device when CONFIG_IPV6=n?
+
+In that configuration this case is compiled out, so ipvlan_get_L3_hdr()
+returns NULL for ETH_P_IPV6. For a non-multicast h_dest, the packet then
+follows this path:
+
+ipvlan_xmit_mode_l3()
+    goto out;
+    ipvlan_process_outbound()
+        ipvlan_process_v6_outbound()
+
+The stub in drivers/net/ipvlan/ipvlan_core.c returns without freeing the skb:
+
+static int ipvlan_process_v6_outbound(struct sk_buff *skb)
+{
+	return NET_XMIT_DROP;
+}
+
+ipvlan_start_xmit() only counts the drop, and dev_xmit_complete() treats
+NET_XMIT_DROP as the skb having been consumed by the driver, so nothing frees
+it afterwards.
+
+A sender with CAP_NET_RAW in the slave's network namespace can repeat this
+through AF_PACKET, leaking one skb per packet.
+
+Should the stub call kfree_skb(skb) before returning?
+
+[ ... ]
+
+> @@ -206,8 +206,9 @@ void *ipvlan_get_L3_hdr(struct ipvl_port *port, struct sk_buff *skb, int *type)
+>  
+>  			if (icmph->icmp6_type == NDISC_NEIGHBOUR_SOLICITATION) {
+>  				/* Need to access the ipv6 address in body */
+> -				if (unlikely(!pskb_may_pull(skb, sizeof(*ip6h) + sizeof(*icmph)
+> -						+ sizeof(struct in6_addr))))
+> +				if (unlikely(!pskb_network_may_pull(skb, sizeof(*ip6h) +
+> +							    sizeof(*icmph) +
+> +							    sizeof(struct in6_addr))))
+>  					return NULL;
+>  
+>  				ip6h = ipv6_hdr(skb);
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but should
+the IPVL_ICMPV6 override in ipvlan_get_L3_hdr() be inside this Neighbour
+Solicitation block?
+
+The comment above the outer condition says:
+
+	/* Only Neighbour Solicitation pkts need different treatment */
+	if (ipv6_addr_any(&ip6h->saddr) &&
+	    ip6h->nexthdr == NEXTHDR_ICMP) {
+
+However, these assignments come after the NDISC_NEIGHBOUR_SOLICITATION block
+closes, so they apply to every ICMPv6 packet with an unspecified source:
+
+	*type = IPVL_ICMPV6;
+	lyr3h = icmph;
+
+For IPVL_ICMPV6, ipvlan_addr_lookup() only resolves an address when the type
+is Neighbour Solicitation, and otherwise breaks out with addr still NULL.
+
+As a result, a unicast ICMPv6 packet of another type, with source :: and a
+destination owned by a slave, is reported as belonging to no slave, and its
+IPv6 destination is never looked up.
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228194305.385455-1-omermetekaya0%40gmail.com
