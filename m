@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798604548;
-	b=TS4gj5ppup+5k9R1WiidKyir4jgeK36MXGAlSoXuWkqD5EXbJ1zjBxxed+HLFHgmolor
-	 wzlfYbo1tUb9WIFnsGcf80ns/26D8cZ0SnKOSK6hZ3isUrLOUzdUBmoTm4vItOTSNJ+qR
-	 H3ZQZk1P4KMGCVT203SiDLzzu3xE/YwbidWH2sPilelxSlye5TQr+41y8IrkJfotbJ9ZZ
-	 ZeH495PbuTB6VKF3yH+2j9L2WZUvGrLehlNz4Wix0oFskoUAKg5NIZPckWFVdu2F/8Tbt
-	 /fTJvBn/pEkNouWiF50A7SOEaR/aVexkegCrzCMlweKr9BZ33e3mGn8pnY6Z66fqWqA==
+	t=1798605571;
+	b=t+OfY0YciXJhyF07w55Yji62/RAcG/2nejjQkKiS1xsUzXN0ye967pcibakJ3fzuJp9A
+	 lQ410FAMgE9Pd8wjYtrXuLe3H2ZJ23oY+OEXyWS+qmeTWJoneryDVZ+UD9oJrkV3VsmR0
+	 nbHJEZKB8OkgrZG4IIxwnUOptaE+7SzXp2use3mCg6xAgtYgO/DNcmucHfajs/XWUmv5G
+	 KkYU9Zxzc0WG4LDj4FPhVg2lVYCyWyLKz6YNpEPAuw3TA8ccXy+QlKPsVZpk5rS73eiAe
+	 nTV19DdU2QcGZDslMVTI/NBL5KxMZoivcOakShkabBKSFDiQjkFta+aBFCEQvJOrq2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798604548;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=856tSpgm12ktSGrBlVxF+ugMHrXT+/AQfvQuC1DZ5oU=;
-	b=DZ0lpuXpw3YoZsth3NPz2BKUtwxJ0PVz9HkhPgAp+uE5ewiJzC5xcD2uMmKtdBg34uuB
-	 egkDebL8CY7TL9TiuRE08MSTDrATTxYgiGQeScUtZX3fVc+qlJ6WnrUqOblB/6sZLN6B8
-	 TvoJboBsDbzIB/b5xAIi3QxA0FTMEmM216Z8QsKMRX61GzUnzF/xoCsjQN3B7kGqzi5hQ
-	 dxsJcVb5DQbNxvkA8manvEk0Gg9FRNNmOP+Z82+SDyXo0iKDmSsP5LwPn5LteH0wlIyOf
-	 yMb9PR+9vk2vGO3RHDDJLc+39es2Pk3vW9pmMZ4+ws5RvkI4NiyiJBOuJxJuPomsyZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798605571;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/63D4H5LI5vHGImxRvzhg9rko1UURclWUUiQZzpUhA4=;
+	b=1NhupOPmTWPTL3LscaZnVBLIuZmlcMk7sTVYVIWA01o1vkx+hN6QnqUYNlByCKAdov77
+	 FlNayFOL8OxcDLjH23vWPZ+rwVASQ7VvmuI+AQah5CRojjVn6b21uVbnLghr/ahLSZYu7
+	 ccZDcN0Gbz16IWJElkTDl0yFLFpf8inQK1cM+KhUnTl/I82E8N5fWoGUmI33HBrrbDLFK
+	 uZuk4B67Yqdl0xYBypARsozRbGfODVjgna7X8b73jRVs2mXz41E41xa/ZymWcMrnt+yO+
+	 hlpaQlGr3ER03QDlegvGuHSWoqNkg91BHfQ3rJ8WF+kQgU+mCYn+Ammfx3qGilYLjkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vgk+b3zj;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97BCB606A682
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:22:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97BCB606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-59484ac6899so1009709b6e.1
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 20:22:27 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F5D606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F5D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vgk+b3zj
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so7248013b3a.0
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 20:39:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798605570; x=1799210370; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/63D4H5LI5vHGImxRvzhg9rko1UURclWUUiQZzpUhA4=;
+        b=Vgk+b3zjWvuC/akiRY6cAgI2Nsgc7U1KaCVzFtquEvdLBFbmKohj24Ac3NHkgECuKm
+         L3uH6CWQI49UWr72UqvS2T1Kv2zaY17ROGaUjfOjGZPB1JSiKnpKTyR9jR1C2uQ6ZdlM
+         G2uPyUqyqEZNuA4l7lqMiSfdxhA5+xg/kCtYjyJpBWp+JrsFemEKkO7yR+LL1qedPRI4
+         7MrGKdw1EJmA7df14e4dgk+yetY79pMRL+rZrXJrn94mm7Cj0+fcsrCGdLY772rmEOi7
+         5cVDK15xStN5d1sOudwpiyMm6MyWQ4ix6i3RJF4bhQ0TyFSnK2vvefqk7Gl0kKYRqr0F
+         0jEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798604546; x=1799209346;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=856tSpgm12ktSGrBlVxF+ugMHrXT+/AQfvQuC1DZ5oU=;
-        b=T5Lug/kA6QOiJmHU0yAL6Pti2FR7iqgWI3ENcbEsfpFTI1/fb4T/Cs+1MV+f8f1Bk6
-         spzSLNxKaJgfreh+IwmQLHzGH59Se7WRkgOlSVkLIcjUcxUc6YVkBnykY75yr2eKQhnW
-         Y4j+oLjWvCkAOEjd52l6dFKM1EBPzSJw5cCQGHvzK8r785JLqTDPIoiXvZh0zxevcZU+
-         BqJ6ZKuO1WgENIylexAivzJmMqQdTe6uPHrSR0vHU6EVqHZaec+tbkHqjpGL8V2bc0ji
-         E+8rXtWm3Igw9VvUik2v7yL36C7XhgcwHqocKZBcQGLphd5Fa+JX8E1x72tgQ5snFBsi
-         bl0w==
-X-Forwarded-Encrypted: i=1; AL+hErE9V9j5G+WuRNsc4zeZv8WSTAaYfh52RZ15Q2KG4FcORWj+Ba6ML0ostt64Euxjw94iHAdVk38=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlBUh0Vxnfw+HUHOP4DeJ+d5kU7VRmMkOFNW3RiKHbBsWS9aXx
-	Z0BF6hBnHoKblKkykof0JTo2pIMMt+4oaWjqa3byMb1xJUWdXvg9pYSTT6lgjRlZBKcR4zLeygh
-	xNQFlbT0nNPMpPJ2rJ/zQzt/j2Fk6CvmRIZc05YRcFBJLiNzrnLlAItxVWCY=
+        d=1e100.net; s=20260707; t=1798605570; x=1799210370;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/63D4H5LI5vHGImxRvzhg9rko1UURclWUUiQZzpUhA4=;
+        b=suYdjFoI7aJIoIWV2k2rgPrJyaXhe04wVpsBtAIiie413fhcqob3bTuT9mFORIYa+A
+         cbUI3bbYS7isgVfUX2mlZtff0rMDMwpheAsOLEVaShUmRIyOJjlZKpdymSdN+l2WRxvG
+         YthwFcUuAa0KKjAorzfcz6LGjtNtbL9LunKZqKqsTEpKI7m0dTgxf8ZrwwHVxjERWhBz
+         tPdRCi8ObTNQWaQSY3U4h+L5vQFr723ZabLKFWJcyGn/ra/G9CUoCtV+J3natGcYEZpJ
+         M4a+SpSoMts9YhkTBLIyafjwPKrcjJ6jF64ei2n0lpmwfSgi3LUxEwdN02vBnaS+9o0H
+         Y1YA==
+X-Forwarded-Encrypted: i=1; AL+hErHwtcG98hhC1PDtCOPwDwMFxFcWj5gCOm7fQcGZn7vzH40nMc6AfZeVH/U/cSK2mc3dT0dz9Jo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjL4P7g33U9dGLiOvjkQV+CUKaIifsVTRcPQ4uzyjv7ihTTWBg
+	Me/AIlW6FPl/jEt3s+18LjgEu+NPlk6YAsjOrYrErZs6k9d2Zn4iZYRUOFcWBfNSrdmKzTYW
+X-Gm-Gg: AZFdTZdQUAsj942uFO5IfOCeFK+EkE0AvgpkYyJjJ7b3J7k+ByBfQWlOcoee2dcVX4v
+	QLR94Vs21r2rf88l31RJKRDfkU81oJjVFWpMZnjG0Ae4tCnvx2A90t2wZZOU9CAI65liWKl5cy/
+	8QH/rCWahglVZyNfhn2LUbYekCVB8hJUBqXqLItxI4muHlX4eNf+ez7olxrEph5OVl7EoVnWWAj
+	fFlVCJlebVzH2XV8dwmaVvefzZzrelN7KP+VInUYokE5zPheIxt2UPZ4P8H1QhZnnXhljDIla1x
+	Ada2YK535ZfhXnp16hj6WAI9SeROiWBj0M136aRVIm+YeLKjgd775mjCu62SJS2p7ui9wMKU3HT
+	aQ8n1PgK+R+xIctf6D07SNDOImkeZISrmXSok+Nn6VWMorMCnAyoK5aWNiz2HcL7qUGGqJSKCNx
+	F4YYPlaw7/Xq+eoMIWnEZ3s6EbjMx9N+USeOckVeKjXt5oSFqA/geD7HUIDK5hvcQL+5saVnHWN
+	gbqyOVdAvJzV32QcHX24n20yBuswYFnhlPIBnAdtvVdN+Vmv7U2G4xaIDzVue4jtJknCDBpPyMv
+	xXjt4Dxb4emXqeztjuraQk/qftekM5iEQZAyjWsguCti0Cbspcp1xnp4oteSygn5uLwqevwewbL
+	LXJyeN37brIZFjDVfZWeiyhwJ8sNP02E/ZNsu6ZhHWO1trcoSvEL0Ut65D7Jx2M1lENPTZBeCi2
+	SUZoP7yeTGlzSdSUYe0xhvSzpw2D83SRxRz1MrKG9EO3F4PqsGH0rumraL5qRL0HTvfFhiVWbgy
+	4smT8oqLzIN5fByj9/eSWx4xvmxY14=
+X-Received: by 2002:aa7:8885:0:b0:8f2:453b:5b72 with SMTP id d2e1a72fcca58-8f274e05239mr18530010b3a.42.1798605570276;
+        Tue, 29 Dec 2026 20:39:30 -0800 (PST)
+Received: from desktop-ukjw9at.dns (ec2-52-220-177-19.ap-southeast-1.compute.amazonaws.com. [52.220.177.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm23654944b3a.12.2026.12.29.20.39.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 20:39:29 -0800 (PST)
+From: Bin Luo <luob87709@gmail.com>
+To: Antonio Quartulli <antonio@openvpn.net>,
+	Ralf Lici <ralf@mandelbit.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	John Fastabend <john.fastabend@gmail.com>
+Cc: Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Rishikesh Jethwani <rjethwani@purestorage.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 0/2] tcp, ovpn: generalize no_ulp flag and disallow TCP ULP stacking on ovpn
+Date: Wed, 30 Dec 2026 12:39:19 +0800
+Message-ID: <20261230043921.479-1-luob87709@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,200 +109,66 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4491:b0:594:529a:28d0 with SMTP id
- 5614622812f47-594529a2d67mr6618061b6e.9.1798604546616; Tue, 29 Dec 2026
- 20:22:26 -0800 (PST)
-Date: Tue, 29 Dec 2026 20:22:26 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b348702.be6d0952.1f44bd.0027.GAE@google.com>
-Subject: [syzbot] [wireless?] general protection fault in __simple_recursive_removal
- (3)
-From: syzbot <syzbot+e702b8d949d476344187@syzkaller.appspotmail.com>
-To: benjamin.berg@intel.com, dakr@kernel.org, driver-core@lists.linux.dev, 
-	gregkh@linuxfoundation.org, gregory.greenman@intel.com, johan@kernel.org, 
-	johannes.berg@intel.com, linux-kernel@vger.kernel.org, 
-	linux-wireless@vger.kernel.org, miriam.rachel.korenblit@intel.com, 
-	netdev@vger.kernel.org, rafael@kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+This 2-patch series replaces the v1 ovpn_tcp_setsockopt() approach with
+a generalized tcp_sk(sk)->no_ulp flag, following the design suggested by
+Ralf Lici on v1 [1] and addressing the module-unload race flagged by
+Sashiko AI review [2].
 
-syzbot found the following issue on:
+Patch 1 generalizes the KCM-specific kcm_attached boolean introduced by
+commit 746dbdc5fa60 ("kcm: reject TLS on attached TCP sockets") into an
+unconditional tcp_sk(sk)->no_ulp flag checked directly in __tcp_set_ulp()
+(returning -EBUSY before ulp_ops->init()), removes tcp_kcm_attached() and
+its tls_init() check, and updates KCM to use no_ulp.
 
-HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=1654c0ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=7e8d55f22b0423eb
-dashboard link: https://syzkaller.appspot.com/bug?extid=e702b8d949d476344187
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+Patch 2 rejects non-TCP/UDP sockets and TCP sockets with an installed ULP
+early in ovpn_socket_new() under lock_sock(), switches ovpn_socket_attach()
+to sk_is_tcp()/sk_is_udp(), and sets/clears tcp_sk(sk)->no_ulp in
+ovpn_tcp_socket_attach() and ovpn_tcp_socket_detach().
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Changes in v2:
+- Split into a 2-patch series generalizing commit 746dbdc5fa60's flag as
+  tcp_sk(sk)->no_ulp and checking it in __tcp_set_ulp() (Ralf Lici).
+- Dropped ovpn_tcp_setsockopt(), eliminating the module-unload race on
+  blocking setsockopt() calls (Sashiko) and IPv6 tcp_prot.setsockopt
+  hardcoding (Ralf Lici).
+- Checked sk_is_tcp()/sk_is_udp() and inet_csk_has_ulp() early in
+  ovpn_socket_new() before allocating ovpn_sock or taking references
+  (Ralf Lici).
+- Updated patch 2 commit description to clarify that "either order"
+  applies to kTLS (espintcp already checks sk_user_data) and to note the
+  global tls_prots table corruption caused by tls_build_proto() (Sashiko).
+- Dropped Cc: stable@vger.kernel.org per netdev guidelines.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/72d3d9c95c08/disk-19ccdec1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/d8c55f8b8711/vmlinux-19ccdec1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/5a3f4dc58f78/bzImage-19ccdec1.xz
+Testing:
+- Compiled with W=1 across net/ipv4/tcp_ulp.o, net/tls/tls_main.o,
+  net/kcm/kcmsock.o, drivers/net/ovpn/socket.o, and drivers/net/ovpn/tcp.o
+  with CONFIG_AF_KCM=y, CONFIG_TLS=y, and CONFIG_OVPN=m (0 warnings).
+- Verified in QEMU KVM with KASAN, PROVE_LOCKING, and DEBUG_ATOMIC_SLEEP:
+  * ovpn: OVPN->kTLS rejected with -EBUSY, kTLS->OVPN rejected, detach
+    followed by kTLS succeeds, 40-iteration concurrent attach/ULP race
+    (both_wins=0), IPv6, and double kTLS TCP_ULP still returns -EEXIST.
+  * KCM: KCM->kTLS rejected with -EBUSY, unattach followed by kTLS
+    succeeds, and kTLS->KCM rejected with -EOPNOTSUPP.
+- Based on netdev/net commit a522a9955927 ("veth: check NETIF_F_GRO in dev->features instead of wanted_features").
 
-The issue was bisected by AI to:
+[1] https://lore.kernel.org/netdev/179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1@b4/
+[2] https://sashiko.dev/#/patchset/179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1%40b4
 
-commit 0a3d898ee9a8303d5b3982b97ef0703919c3ea76
-Author: Benjamin Berg <benjamin.berg@intel.com>
-Date:   Wed Dec 20 02:38:01 2023 +0000
+Bin Luo (2):
+  tcp: generalize kcm_attached flag to disallow TCP ULPs
+  ovpn: disallow TCP ULP stacking on ovpn sockets
 
-    wifi: mac80211: add/remove driver debugfs entries as appropriate
+ drivers/net/ovpn/socket.c | 12 ++++++++----
+ drivers/net/ovpn/tcp.c    |  2 ++
+ include/linux/tcp.h       |  4 +---
+ include/net/tcp.h         |  9 ---------
+ net/ipv4/tcp_ulp.c        |  4 ++++
+ net/kcm/kcmsock.c         |  4 ++--
+ net/tls/tls_main.c        |  3 ---
+ 7 files changed, 17 insertions(+), 21 deletions(-)
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=a31853ba-b09b-48fb-acf1-a17308c8842c
+-- 
+2.43.0
 
-AI-generated root cause summary:
-ieee80211_debugfs_remove_netdev() and ieee80211_debugfs_recreate_netdev() in
-net/mac80211/debugfs_netdev.c recursively delete sdata->vif.debugfs_dir (which
-destroys stations/ and every child sta->debugfs_dir) without clearing or
-recreating sta->debugfs_dir on existing sta_info entries belonging to sdata.
-When drv_remove_interface() invokes ieee80211_debugfs_recreate_netdev() while
-stations remain alive (such as during __ieee80211_suspend() via debugfs
-reset_write or ieee80211_reconfig() rollback), sta->debugfs_dir becomes a
-dangling pointer to a killed/freed dentry with d_inode == NULL. Later station
-teardown in ieee80211_sta_debugfs_remove() passes that stale dentry to
-debugfs_remove_recursive() -> __simple_recursive_removal(), crashing on a NULL
-inode dereference in inode_lock_nested().
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e702b8d949d476344187
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+e702b8d949d476344187@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 0a3d898ee9a8 ("wifi: mac80211: add/remove driver debugfs entries as appropriate")
-
-netlink: 8 bytes leftover after parsing attributes in process `syz.0.1356'.
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000028: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x0000000000000140-0x0000000000000147]
-CPU: 0 UID: 0 PID: 12439 Comm: syz.0.1356 Tainted: G             L       syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:kasan_byte_accessible+0x15/0x30 mm/kasan/generic.c:210
-Code: 00 00 0f 1f 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 40 d6 48 b8 00 00 00 00 00 fc ff df 48 c1 ef 03 48 01 c7 <0f> b6 07 3c 07 0f 96 c0 e9 8e e8 81 09 66 66 2e 0f 1f 84 00 00 00
-RSP: 0018:ffffc90003527188 EFLAGS: 00010286
-RAX: dffffc0000000000 RBX: 0000000000000000 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: ffffffff81e9646f RDI: dffffc0000000028
-RBP: 0000000000000140 R08: 0000000000000001 R09: 0000000000000000
-R10: ffff88805c0fd43b R11: 0000000000000000 R12: ffffffff81e9646f
-R13: 0000000000000001 R14: 0000000000000002 R15: 0000000000000000
-FS:  00007f81934076c0(0000) GS:ffff88812218d000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f61c1721368 CR3: 000000002efbe000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- __kasan_check_byte+0x13/0x50 mm/kasan/common.c:587
- kasan_check_byte include/linux/kasan.h:407 [inline]
- lock_acquire kernel/locking/lockdep.c:5915 [inline]
- lock_acquire+0x132/0x380 kernel/locking/lockdep.c:5898
- down_write_nested+0x8f/0x1f0 kernel/locking/rwsem.c:1767
- inode_lock_nested include/linux/fs.h:1076 [inline]
- __simple_recursive_removal+0x7f/0x5c0 fs/libfs.c:581
- debugfs_remove+0x5d/0x80 fs/debugfs/inode.c:792
- ieee80211_sta_debugfs_remove+0x38/0x80 net/mac80211/debugfs_sta.c:1316
- __sta_info_destroy_part1+0x679/0x1920 net/mac80211/sta_info.c:1501
- __sta_info_flush+0x3af/0x720 net/mac80211/sta_info.c:1919
- sta_info_flush net/mac80211/sta_info.h:1010 [inline]
- ieee80211_del_station+0x98/0xc0 net/mac80211/cfg.c:3011
- rdev_del_station net/wireless/rdev-ops.h:230 [inline]
- nl80211_del_station+0x595/0x930 net/wireless/nl80211.c:10294
- genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
- genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
- genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
- netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
- genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec net/socket.c:798 [inline]
- __sock_sendmsg net/socket.c:816 [inline]
- ____sys_sendmsg+0xa13/0xb90 net/socket.c:2711
- ___sys_sendmsg+0x208/0x270 net/socket.c:2768
- __sys_sendmsg+0x168/0x220 net/socket.c:2800
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f81925a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f8193407028 EFLAGS: 00000246 ORIG_RAX: 000000000000002e
-RAX: ffffffffffffffda RBX: 00007f8192836098 RCX: 00007f81925a9c99
-RDX: 0000000020040080 RSI: 0000200000000080 RDI: 0000000000000005
-RBP: 00007f819263e253 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f8192836130 R14: 00007f8192836098 R15: 00007fffb55a2448
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:kasan_byte_accessible+0x15/0x30 mm/kasan/generic.c:210
-Code: 00 00 0f 1f 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 40 d6 48 b8 00 00 00 00 00 fc ff df 48 c1 ef 03 48 01 c7 <0f> b6 07 3c 07 0f 96 c0 e9 8e e8 81 09 66 66 2e 0f 1f 84 00 00 00
-RSP: 0018:ffffc90003527188 EFLAGS: 00010286
-RAX: dffffc0000000000 RBX: 0000000000000000 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: ffffffff81e9646f RDI: dffffc0000000028
-RBP: 0000000000000140 R08: 0000000000000001 R09: 0000000000000000
-R10: ffff88805c0fd43b R11: 0000000000000000 R12: ffffffff81e9646f
-R13: 0000000000000001 R14: 0000000000000002 R15: 0000000000000000
-FS:  00007f81934076c0(0000) GS:ffff88812218d000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fff83a1bf98 CR3: 000000002efbe000 CR4: 00000000003526f0
-----------------
-Code disassembly (best guess):
-   0:	00 00                	add    %al,(%rax)
-   2:	0f 1f 00             	nopl   (%rax)
-   5:	90                   	nop
-   6:	90                   	nop
-   7:	90                   	nop
-   8:	90                   	nop
-   9:	90                   	nop
-   a:	90                   	nop
-   b:	90                   	nop
-   c:	90                   	nop
-   d:	90                   	nop
-   e:	90                   	nop
-   f:	90                   	nop
-  10:	90                   	nop
-  11:	90                   	nop
-  12:	90                   	nop
-  13:	90                   	nop
-  14:	90                   	nop
-  15:	0f 1f 40 d6          	nopl   -0x2a(%rax)
-  19:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
-  20:	fc ff df
-  23:	48 c1 ef 03          	shr    $0x3,%rdi
-  27:	48 01 c7             	add    %rax,%rdi
-* 2a:	0f b6 07             	movzbl (%rdi),%eax <-- trapping instruction
-  2d:	3c 07                	cmp    $0x7,%al
-  2f:	0f 96 c0             	setbe  %al
-  32:	e9 8e e8 81 09       	jmp    0x981e8c5
-  37:	66                   	data16
-  38:	66                   	data16
-  39:	2e                   	cs
-  3a:	0f                   	.byte 0xf
-  3b:	1f                   	(bad)
-  3c:	84 00                	test   %al,(%rax)
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
