@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620904;
-	b=l65MY33LF137Zbcr+04Hlwl2Ijcwd1wKlVXVM9p2ULJ3cgw7bXxi7y3XE4M1WlVvsNJ7
-	 f59MOM3EYfomyuor4Rp6ffeIGfrEy3bAoVRDw9kzCKY5tHDHtqyuS75HYquB2CHX8xvvT
-	 EAhkH0wjfeNXf55oylJmWWOZJv7aYcyg97C8VkkOEtYOirWntvFZx/uHPvmKXfIkxRguK
-	 BTrZQ3q2ruuMzKGd6hk4cIzM7HDwqv/B8Xkecut4/OjME7NFi+8psVMKzRdFrOrGKHPuQ
-	 9Lvo5cDyKF+Hlxfo1iSQ6lttJpRuugXG0HN8KwK0zUODRfJumx6AuAu3coyKt76DHZA==
+	t=1798621779;
+	b=2tDq3aO3wcLJ+eYjgzVWU9OO4MHK2EpRWbLlr/iHLkwwO0pWne6j5C3Bk7KU4rXGhuAb
+	 xMi6hcFcc2J1VYw8uxn/CNdf44cTpV4b9fOZV+7C7u7YYQfl71KuzJ1Crd5L1plligJM5
+	 JM3E+yjNAn01PyU5wParBysGlvzaOPwHNe8dUTn0TMSjtqiAHGg2kIJxAhI1+WmIdUpDe
+	 j2ZdWGWUPoJotdj67o4Ifh0WilgsDBB94XPOJwn8eePjiPD08sO+0GolM83d+j+mhks4o
+	 va+0t0xz54AeWMKHqa/5I0zHcEiuqA6JWw3+zcks5h1ENQknyp1PyLF1vA2pnxKX5pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620904;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=imFDpKGW4zURzm9g/cDaCZN6n0soyTgX13GB/t/KJprJD0jSrkIUTTnqQF3+Hl30vbOi
-	 dXXlFCU2IltytH1dZOG50itpIyHBGcAQJiXSmuEpZJlGZXsTstwSpWsFoZoQ27WVMIL3J
-	 gEEO8Q0pOfz4l/2wS/F6yXyY6srboRT/bQQ4n9HXSfgM2kt7zrIdVpXWzcj7SN5Aj1aXU
-	 vegGqotwlQiJaH/BivrHHzLHmv3K/gTshjwt/lisPt9w3csVneuXpHgtWumwb8inB7oD3
-	 zkyMtplF5Fzg0aENMVgi1VXsFNjrI8JesSzoJiaWLU8zdbADejLURuGVvV83euxL21g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621779;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8vLuLRYgptbdYxt9W9r+rdTzK23JoCzbDzGLu/hl/B0=;
+	b=Nzuj+UTTOs+516dKeCqEUvSdmY2k3i+khGRNR9Cp+Sj/LwjUID92jPYrpzhBKWLqfat3
+	 NN4KKBuUxWs0AGlcfdlmFpo07kQYH/uBeVrzwqqoH+COPGXXA9D/EUoumpmD0CE1Sfkdh
+	 JbivRb9onvqBxuNzG2PhszBTxEZ2GYrQoGOFugtZIQF3AU0Femuf8X9/8DqMYSg8c/7Sm
+	 HM0BDnuv7uXGsYr7oeIFdhVRqsFpHkuCtoYAMbDZA7fIIuat1b8QK6DKMjvxWzt7WWUyB
+	 Ai6mbQTZ9IOojfArN5QzdyFeaBamvzLdZGHKP7RhZrCfbAJZ3G/y0+xWpUH0De3lQvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isKZVCdz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UH0Z0GcN;
+	arc=none smtp.remote-ip=91.218.175.54
+Received: from out-54.mta0.migadu.com (out-54.mta0.migadu.com [91.218.175.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E862D606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFADD606A335
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 09:09:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFADD606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isKZVCdz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2CE51F000D9;
-	Wed, 30 Dec 2026 08:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620903;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=isKZVCdzyB7hVGsWTq7Q4/I1G6bEQ4HmzEbgXYKOA5XVnFIBKU74koz7JcQu+AvdX
-	 WMxK9uzAOq9kdcFXocKadjGTd/unPdyWs6l6ZZloU2CwYjQ0sfEq+gbX1K7N2bGYSW
-	 jxWcZZQElTOljEDOPLjEM+V7lU2mhizwAy4k4iX2sjQbNS86kSy4cFnEwJmQaJkBTS
-	 idyJWZWFYe7gGSJelNHCTf9+D7Y6er8xezJSMu65S/wqmKvF+K2CYoPcqN+Zsxcs7W
-	 +2/9/JKGyDNFz4V/Q/TchoY7B5mziUn+dEUc1ydmfxocT2/vHL3iv8f6iGZxAsI/jC
-	 i5C+/LXRfzORg==
-From: netdev-bot+sinfo@kernel.org
-To: Jack Wang <163wangjack@gmail.com>
-Cc: netdev@vger.kernel.org, Vinicius Costa Gomes <vinicius.gomes@intel.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Jesus Sanchez-Palencia <jesus.sanchez-palencia@intel.com>
-Subject: Re: [PATCH net 0/2] net/sched: cbs: fix credit overflow and watchdog
- busy-loop
-Date: Wed, 30 Dec 2026 08:55:02 +0000
-Message-ID: <179862090243.3287.15514825701162653144@kernel.org>
-In-Reply-To: <20261230085123.11166-1-163wangjack@gmail.com>
-References: <20261230085123.11166-1-163wangjack@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UH0Z0GcN
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=IMe9c/CypjTlyiucH7Frb5Gl3NSK9+qzNo9cFzOAMUE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798621775; v=1; x=1799226575;
+ b=UH0Z0GcNriiKqAq+nn7OrjzE8V3ya3ATKmD2qL5pHqBmga5zlvo50RFyvy24GtlT5qVUbdn6
+ JYQ9SombpSDGGFP8crLarsJoxwCYIDuISDsDFdjanM9jZ1Zwn2tvAVRn6UWMrHAVSp4qqLutdPn
+ J0ynVuaw73DvIW38O0fjXuSg=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2ea87c39772f475a;
+	Wed, 30 Dec 2026 09:09:35 +0000
+X-Mizu-Trace-ID: 2ea87c39772f475a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
+Date: Wed, 30 Dec 2026 17:09:27 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,22 +58,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
+To: james@jamessawyer.co.uk, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Paul Mackerras <paulus@ozlabs.org>
+Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+ James Carlson <carlsonj@workingcode.com>
+References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi!
+Hi,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On 2026/12/29 22:43, James Sawyer via B4 Relay wrote:
+> Patch 1 fixes a kernel panic when a multilink fragment arrives in an outer
+> packet that was reassembled by IP defragmentation. Patch 2 fixes a
+> use-after-free that Sashiko found while reviewing v1.
+>
+> Tested on v7.4 with KASAN, using network namespaces in one VM. Fragment
+> list support was turned off on the outgoing veth device, because veth has
+> it and physical NICs generally do not. PPTP and L2TPv3 use the same
+> receive path but were not tested.
+>
+> The PPP peer can trigger both bugs. The reproducers are available to
+> maintainers on request.
+>
+> ---
+> Changes in v2:
+> - Patch 1: move the check after the test for old sequence numbers, and
+>    skip frames that hold a complete packet (Sashiko).
+> - Patch 1: unclone or linearize, not both, and unclone only first
+>    fragments (Sashiko).
+> - Patch 2: new, for a use-after-free that was there before (Sashiko).
+> - Link to v1: https://patch.msgid.link/20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk
+>
+> ---
+> James Sawyer (2):
+>        ppp: do not overwrite the frag_list of multilink fragments
+>        ppp: fix use-after-free of the multilink queue head
+>
+>   drivers/net/ppp/ppp_generic.c | 16 ++++++++++++++++
+>   1 file changed, 16 insertions(+)
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+I don't think PPP Multilink has any active Linux users these days, as it 
+was designed for slow serial links, not for modern networks.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Given that it's outdated, unmaintained, and flawed, I'll consider 
+removing it sometime later.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
