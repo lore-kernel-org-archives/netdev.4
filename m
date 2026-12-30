@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591924;
-	b=VS0ro1ZbPaHevxot3VoqX/xB2b93ZkdXHc32SbuvL0ykmlr/bP50NP8mq46qi3ecAxX0
-	 ZV9AnOTZCTyyqiSzByi0lPkm8k8EVa8ndLvnU14vnSZE1ho+s4wykXeR+4VSIJcjx83wF
-	 A/0wdFFchGze0HLM08D90QtPHpEjDinPmpjg2SR0bKE7ARFTmLOXn1j3RcE8I2BI8Ef56
-	 cajAeIhxJXsJm5rXF5fFrflhSczsccfweKv0Mtc+hHKaP8NihdmEK71cVUe7+QJ2Vll3B
-	 N+dGayJDjx1HLbsuNQdHvYwskfMNxNqkgFW8WUD7NOlhZc/FE784BtazSge34ueQxpw==
+	t=1798591925;
+	b=kHjkFzTSML1cKOuRe6VN1zPJ2dzE1bW/l0C/0HLiX38TzuGaXc5zuIwkipmarZjTmB2i
+	 WRkbhsZlu+ko+Q3SynLjT42yG66WlxiK5iUIEb1KesPCc6zGhfYp9Ljy3Ipnsud4jRf/V
+	 C8sWIzB8XYv/dQaPKZPHn0uSlL01uQZwlABO2N9E9sJj04tQ9+1PeWh4T/T7mlgCURuKD
+	 KmkM8AXf7pNjwfe21JieI6PMCl6fH3HWd3jaewW5UQ0sJCRhfku95GyAf9v203KwG5xbE
+	 KP9mpEI3v9iQmcF3PpjRst2W3l7eeyYBNbBIWqEovhOQThrpb6wAlOlFmpfaaa17A+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591925;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=r8rz7OyfT+67zOR8UilK9ad3SNzOV7TpBTjInohEWCg=;
-	b=aWFM/SYGOiGHnOQTQcoJsX0e/sPL+46v7/lzrdDsr/VoNi89BoFun1ojHsEsxpFieLBS
-	 wkTCnkD5LZ1iFlDi600q0Ov0J+9rsvtnMijb8BFYy91VatxXwpZoac9qI3xOu+zvzVaCp
-	 qsd4zkW5Idi9AIN7+4lSk6bdd/f7y62PYYANVfNd4D+hyDQuBjcGOpffS9K/4xH5dl6l4
-	 iYfx6G4J8h36gJrsIv71Rh5tec2Qbopu19eaiLT3u6Xw9nVLhuYIaLDkZr6Lag64kgyQC
-	 IYB2/8mQl0SYCFVMtUs2wv6z3LPBJR02oJfTgLk2Db7tOTuQUaXKoYnxa761/LBqGTQ==
+	bh=Ba6iiaEnLi3khWwxhQsSbd8Yjxm4Q7eicsEUZeTg3jo=;
+	b=Omgu3Q9tcgy4uZC8O8yCA8AggdD3G2gkmjFNs1vys5fVvoxaqjFxJtkpxeIXwYwMbAP1
+	 NChKx6VEc4cBUIzu3V/ICF+cJ3izmM+0ap/RBwvjEYFkRxFw7ziAr4zj4I6aIVyQ980fu
+	 r6u25QJV/T2S8IJ1JLLfcLB58CWW0+ovzI084PZX98GWpzPeeHukWH0Xv+IUFOv4GvYwV
+	 lB77kocaNTGAET0sCuChKQ1qOEnUyQ4OcQOj3fmbZzL5mufZUXgBt+Tn9Ht/YC3AFr6Bp
+	 E0nSzRohGHlbFjN+WWQGmeHtO+rIy2Yl/vmYHUuB5pRttPbFMbrmSsBT1lVpbSUDNiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=At1CAidP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DO3tSAeb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5CD2606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:52:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C83A606A684
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:52:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=At1CAidP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62D251F000DA;
-	Wed, 30 Dec 2026 00:52:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DO3tSAeb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 357D11F000D9;
+	Wed, 30 Dec 2026 00:52:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798591923;
-	bh=r8rz7OyfT+67zOR8UilK9ad3SNzOV7TpBTjInohEWCg=;
+	s=k20260515; t=1798591925;
+	bh=Ba6iiaEnLi3khWwxhQsSbd8Yjxm4Q7eicsEUZeTg3jo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=At1CAidPvvlXh67RiCQg3FYT412RBQTx+1ytkXeSOr+qXcHeXpOVWhIU2zu2V+Vko
-	 7SBnUWYpCURDBbOIJ/JaWtoeNWtK1WSIOgNx7XJH2fh/1NxXQpRCOICwwmS8CzZkyN
-	 PFDp4SYktbhtRqa6gslSTtTWpDKNb9nq8SbTjus7WQOYquUejcbnq6SwBO+EcS+IDG
-	 0oL6CDVYZqkpwiPJ3lhqgughiQ4WVfqqfpqYr5whSIyGY4dE9j1DNU90gA93oo7F2A
-	 l3T7rrdj7W4tUVfpDw5pqwYms7NHF/Lts6UIGtMRkLcuScLow/COr/zcbkJ4hyfaqB
-	 saUsgdJGHG5Eg==
-Subject: Re: [PATCH net v4 2/3] net/sched: act_ct: check the link-layer header
+	b=DO3tSAeb7PEkq+YYwwrASOg03XbM4TAjY3D0FtSagP5gDCD+Qky459nzwDCp5CkBR
+	 4loIashkRHm3VuQN2XWaowY15md4Mkp2Y1AnQXtRjQ5aqgfJN7KNb8npdB5XwPv+yA
+	 3MeuF7ro2mL87f/9s0pfmnQyZzlYoNUfO8CRiupceB+injtNOS17oHZbEwG6Rg/1zO
+	 zKm7os5sjS/Qoil+kBT2C0ddECPdO+Qs5wpFSc10sFulegDTDhzS+y0aYZrXsEtUeZ
+	 ZAtItKJKq3/gNWnVmjc9Bg/dBxxo4tRz7E5F2V5yL5qW9m7blrZHDr7SxiZ+LTFJOq
+	 PjKJVWp0ySoow==
+Subject: Re: [PATCH net v4 3/3] net: openvswitch: conntrack: fix skb state
  after defragmentation
 From: netdev-bot+sashiko@kernel.org
 To: z2ad0nam@gmail.com
@@ -51,11 +51,11 @@ Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
  dev@openvswitch.org, marcelo.leitner@gmail.com, paulb@nvidia.com,
  yossiku@nvidia.com, zdi-disclosures@trendmicro.com, aconole@redhat.com,
  echaudro@redhat.com
-Date: Wed, 30 Dec 2026 00:52:01 +0000
-Message-ID: <179859192190.2435140.8018061068078739640@kernel.org>
-In-Reply-To: <20261226055012.2343-3-z2ad0nam@gmail.com>
-References: <20261226055012.2343-3-z2ad0nam@gmail.com>
-X-sashiko-severity: High
+Date: Wed, 30 Dec 2026 00:52:03 +0000
+Message-ID: <179859192376.2435140.2575374990039278517@kernel.org>
+In-Reply-To: <20261226055012.2343-4-z2ad0nam@gmail.com>
+References: <20261226055012.2343-4-z2ad0nam@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 (2) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,130 +80,158 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [High] The new check in tcf_ct_act() (net/sched/act_ct.c:1047) drops
-  every defragmented packet whose MAC header is unset, even when the…
-- [Low] The changelog says datagrams whose fragments have link-layer
-  headers of the same length are handled as before and "All others are…
+- [Medium] The new post-reassembly check in ovs_ct_execute()
+  (net/openvswitch/conntrack.c:1087-1089) also drops datagrams completed…
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but the new
+  check in ovs_ct_execute() (net/openvswitch/conntrack.c:1087-1090)…
+- [Medium] This problem wasn't introduced by this patch, but
+  ovs_ct_handle_fragments() (net/openvswitch/conntrack.c:458) ignores…
 
 --
 
-net/sched: act_ct: check the link-layer header after defragmentation
+net: openvswitch: conntrack: fix skb state after defragmentation
 
-After defragmentation in tcf_ct_act(), the skb carries the link-layer header
-and mac_len of the first fragment, which may not match what the later push or
-a mirred redirect expects. This patch saves the expected link-layer header
-length before defragmentation and drops the packet unless the reassembled skb
-has a MAC header of that length. It then sets mac_len to that length.
+This commit makes ovs_ct_execute() validate the MAC header of a reassembled
+skb, because reassembly gives the skb the head and link-layer header of the
+first fragment. If the MAC header is unset, or its length differs from the
+saved network offset, the packet is dropped with the new reason
+OVS_DROP_FRAG_INVALID_MAC_HEADER. Otherwise mac_len is set back to the saved
+offset.
 
-> Datagrams whose fragments have link-layer headers of the same length are
-> handled as before. All others are now dropped on both hooks, including
-> one whose VLAN tag is in the payload of one fragment and offloaded on
-> another, and, from reading the code, one that comes in on an NBMA GRE
-> device with outer headers of different lengths.
+> diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
+> index 2b5f6b9ec5671..56b95cefe2fb9 100644
+> --- a/net/openvswitch/conntrack.c
+> +++ b/net/openvswitch/conntrack.c
+> @@ -1077,6 +1077,17 @@ int ovs_ct_execute(struct net *net, struct sk_buff *skb,
+>  					      info->family, skb);
+>  		if (err)
+>  			return err;
 
-[Severity: Low]
-Is "All others are now dropped on both hooks" accurate?
+[Severity: Medium]
+This is a pre-existing issue, but can this error check miss a failed key
+update after reassembly?
 
-tcf_ct_act() in net/sched/act_ct.c compares only two lengths: l2_len, saved
-from the fragment that completes the datagram, and the MAC header length of
-the reassembled skb, which comes from the offset-zero fragment.
+ovs_ct_handle_fragments() ignores the return value of
+ovs_flow_key_update_l3l4() and always returns 0:
 
-It looks like two kinds of mixed-length datagram are still accepted:
+net/openvswitch/conntrack.c:ovs_ct_handle_fragments() {
+    ...
+	ovs_flow_key_update_l3l4(skb, key);
+	key->ip.frag = OVS_FRAG_TYPE_NONE;
+	*OVS_CB(skb) = ovs_cb;
 
-- three or more fragments, where the first and the completing fragment have
-  the same link-layer length but a middle one differs
+	return 0;
+}
 
-- any mix where the offset-zero fragment arrives last
+For a reassembled IPv6 neighbour solicitation or advertisement,
+parse_icmpv6() clears the ND fields before an allocation that can fail:
 
-In the second case inet_frag_reasm_prepare() in net/ipv4/inet_fragment.c
-skips the morph, because head and skb are the same:
+net/openvswitch/flow.c:parse_icmpv6() {
+    ...
+		memset(&key->ipv6.nd, 0, sizeof(key->ipv6.nd));
+    ...
+		if (unlikely(skb_linearize(skb)))
+			return -ENOMEM;
+    ...
+}
 
-	if (head != skb) {
-		...
-		skb_morph(skb, head);
+key_extract_l3l4() propagates the -ENOMEM, but it is then discarded.
 
-so the check compares that fragment with itself.
+Would ovs_ct_execute() then go on to the new MAC check and the conntrack
+lookup or commit with a partially refreshed key? Later flow lookups would see
+an ND packet with zeroed target and link-layer addresses, where
+ovs_vport_receive() frees the packet if the initial key extraction fails.
 
-This doesn't appear to cause a runtime problem, since the header pushed back
-has the expected length in both cases. Could the changelog say instead that
-the packet is dropped when the link-layer length of the completing fragment
-differs from that of the first fragment?
+Should ovs_ct_handle_fragments() propagate this error so that the packet is
+dropped?
 
-> diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
-> index 342c6a8d49645..7b2c80b44d22b 100644
-> --- a/net/sched/act_ct.c
-> +++ b/net/sched/act_ct.c
+> +
+> +		/* Reassembly took the first fragment's geometry, and that
+> +		 * fragment may not have gone through the datapath: it may
+> +		 * have no MAC header at all, which later actions cannot work
+> +		 * with, or one of another length than the one the key was
+> +		 * extracted from.
+> +		 */
+> +		if (!skb_mac_header_was_set(skb) ||
+> +		    skb->data - skb_mac_header(skb) != nh_ofs)
+> +			goto frag_bad_mac;
 
-[ ... ]
+[Severity: Medium]
+Can this drop datagrams that were forwarded correctly before, when the
+completing fragment is an L3 packet and nh_ofs is 0?
 
-> @@ -1022,6 +1022,8 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
->  	 * We also try to pull the IPv4/6 header to linear area
->  	 */
->  	nh_ofs = skb_network_offset(skb);
-> +	/* The link-layer header length that tcf_mirred_to_dev() would use */
-> +	l2_len = skb_at_tc_ingress(skb) ? skb->mac_len : nh_ofs;
->  	skb_pull_rcsum(skb, nh_ofs);
->  	err = tcf_ct_handle_fragments(net, skb, family, p->zone, &defrag,
->  				      &skb_is_ours);
-> @@ -1036,6 +1038,18 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
->  		goto out_frag;
+For MAC_PROTO_NONE packets, key_extract() resets both the MAC header and the
+network header to skb->data, so ovs_ct_execute() computes nh_ofs = 0.
+
+inet_frag_reasm_finish() already leaves skb->data at the network header:
+
+	skb_push(head, head->data - skb_network_header(head));
+
+The later skb_push_rcsum(skb, 0) was therefore right whatever MAC header the
+first fragment had. Before this patch, only actions relying on the stale
+mac_header or mac_len, such as push_mpls, looked wrong in this case.
+
+With the new check, if the first fragment was queued in the same zone:
+
+  - from an Ethernet port, skb->data - skb_mac_header(skb) is 14, not 0
+  - by nf_defrag_ipv6 after End.DT6, mac_header is unset
+
+Both cases now take the frag_bad_mac path and the datagram is lost.
+
+The changelog says "there is nothing valid to push back or to work on later"
+for the first case it describes, and that the datagram "leaves with headroom
+bytes where the Ethernet header should be" for the second. Do those reasons
+hold when no link-layer header has to be restored?
+
+For nh_ofs == 0, could the metadata be repaired with skb_reset_mac_header()
+and mac_len = 0 instead of dropping the packet? If the drop is intended,
+could the changelog mention this behaviour change, given the stable tag?
+
+> +		skb->mac_len = nh_ofs;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can the flow key still
+disagree with the L2 contents of the skb once this check has passed?
+
+The check covers only the presence and length of the MAC header. When a
+non-first fragment completes the datagram, inet_frag_reasm_prepare() calls:
+
+	skb_morph(skb, head);
+
+This gives the skb the first fragment's Ethernet header and hwaccel VLAN tag.
+ovs_ct_handle_fragments() then refreshes only the L3/L4 part of the key and
+does not invalidate it, so key->eth.src, key->eth.dst, key->eth.vlan and
+key->phy still describe the completing fragment.
+
+A hwaccel VLAN tag isn't part of the header length. An untagged frame and
+frames with different offloaded tags all have nh_ofs == 14 and pass.
+
+The fragment queue lookups in ip_find() and fq_find() don't compare L2 fields
+either, so this sequence looks possible when a zone is shared between VLANs:
+
+  first fragment, tag A, ct() in zone Z
+      queued
+  last fragment, tag B, same saddr/daddr/id/protocol, ct() in zone Z
+      skb_morph() gives the skb tag A
+      key->eth.vlan still holds tag B
+      both MAC headers are 14 bytes, so the check passes
+
+execute_recirc() re-extracts the key only if it is marked invalid:
+
+	if (!is_flow_key_valid(key)) {
+
+Would the recirculation lookup then match on tag B while the frame leaves
+with tag A and the first fragment's MAC addresses? push_vlan() also acts on
+the tag that is actually in the skb.
+
+Could the L2 part of the key be resynchronised with the skb after reassembly,
+or a mismatch be treated like the other cases dropped here?
+
 >  	}
 >  
-> +	/* Reassembly leaves the skb with the head, headroom and link-layer
-> +	 * header of the first fragment, which may have been queued on another
-> +	 * hook or device. Go on only if that header is as long as the one this
-> +	 * skb came with.
-> +	 */
-> +	if (defrag) {
-> +		if (!skb_mac_header_was_set(skb) ||
-> +		    skb->data - skb_mac_header(skb) != l2_len)
-> +			goto drop;
-
-[Severity: High]
-Can the skb_mac_header_was_set() test in tcf_ct_act() drop valid reassembled
-datagrams on raw-IP devices, where l2_len is 0 and there is no link-layer
-header to restore?
-
-Several in-tree drivers pass skbs to the stack without setting mac_header:
-mhi_net, qcom_bam_dmux, mhi_wwan_mbim, iosm and t7xx. For example,
-mhi_net_dl_callback() in drivers/net/mhi_net.c only sets skb->protocol before
-calling __netif_rx(), and bam_dmux_cmd_data() in
-drivers/net/wwan/qcom_bam_dmux.c calls netif_receive_skb() in the same state.
-
-__netif_receive_skb_core() then calls skb_reset_mac_len(), which leaves
-mac_header unset and uses a length of 0:
-
-	if (!skb_mac_header_was_set(skb)) {
-		DEBUG_NET_WARN_ON_ONCE(1);
-		skb->mac_len = 0;
-	}
-
-With act_ct on clsact ingress of such a device, the sequence would be:
-
-__netif_receive_skb_core()
-  skb_reset_mac_len()            mac_len = 0, mac_header still unset
-  sch_handle_ingress()
-    tcf_ct_act()                 l2_len = 0, nh_ofs = 0
-      tcf_ct_handle_fragments()  defrag = true, mac_header still unset
-      goto drop
-
-Before this patch the reassembled packet went on to conntrack, 0 bytes were
-pushed back, and p->action was returned. Now it looks like every fragmented
-IPv4 or IPv6 datagram arriving on these devices is dropped at this point.
-
-That also seems to differ from the changelog, which says that datagrams whose
-fragments have link-layer headers of the same length are handled as before.
-
-Would it make sense to accept an unset MAC header when l2_len is 0? For
-example:
-
-	if (skb_mac_header_was_set(skb) ?
-	    skb->data - skb_mac_header(skb) != l2_len : l2_len != 0)
-		goto drop;
-
-> +		skb->mac_len = l2_len;
-> +	}
-> +
+>  	if (info->commit)
 
 [ ... ]
 
