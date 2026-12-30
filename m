@@ -1,74 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.249.96.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798600722;
-	b=Z5kg6FFmsHjnQePf95verijWO+SjGm3ra1hyGadHe2Hj8gEfxhX+8agrEwuyex1xbp9s
-	 NfEc2e6ysLqhUx3wNayyos/2aC7PkKz6mPNkMdkI59415xZZr9/sFuFl6FbH3jaOATjAP
-	 r8jUHAKH9ySpxxOXlqEsllFVCS1k9Prv0Lo+sRdEfZXE3kwI1uHkvYjnoTnVvmC50+Zm4
-	 nPych8TET4tZ3YQUR1EqvtxmudT89Vdo027YZe01aeWryzbjg1H0etq/WYMRiclWaxmeK
-	 Bi4kSbp7ZvBRBIe2ps+BQHANmKuohPl5V8m9X1rdBiTIf5pRUIIvs+45zi7Qiy/nWTQ==
+	t=1798600960;
+	b=N6IGwoz5CSqhSLquSTFP5ADyVuGkfk8lnlzmL/XR1RYDwFJSmvlhmPKBnyfw3gOfzW10
+	 mo5+WBQW8mbbfwLXD4Wy9eSTeVcihTGSzwvLX4YaixKVi2G7xhlqoNXOkvGAG1sa7blEc
+	 vxgGxA+2VKXml7VFRV6MX74TJO9zawoi3zau39cLBQNoiqz3FLgUuai29EC9h/FxOW7Ky
+	 4PzneZzWds93S+BoxkZHaiK9hljBmaOc+2H8nu7jAH81f1vP0qF9PQg7ZFOcCuGrY2E5H
+	 f29HJszVn51wF0e7zXtTSe+Atazd1ZD7xuw1KKROqfWzcG+5VgEGWL67KN3+A59385Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600722;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Original-SENDERIP:
-	 X-Original-SENDERCOUNTRY:X-Original-MAILFROM:X-Original-RCPTTO:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ufHfCGrUizXU7Ws1+i/lwJ0xwSvERUOmkghzmssIHIA=;
-	b=p2h7gB5iqpfENw31cHoYQpxnkjxvL4OML1gSOjfTr1pynPpkrQRRz0cHfJuLihtxXrvR
-	 si5y8Dog1dlPYmHv94f/M1+QowGq4fUOJrGGOG7khLA/ff8C+aVBTbHjtukW7HSGNoDfb
-	 PtbdyCcboqv7i1AUT15o0dw6g8IzTu5bXuGRu8yizpJbKm5PizdUjRb5uHoYEjPONC/7K
-	 n3YBVOR1Oy0R8BLuaRGvMZj2fMK6jyk2kTWaAR1mpxta0vMzjDi/o7IvQJrNK8jGJyKg6
-	 JYBfeypIKOmWeP5DjbDV3RPI9wliw/id5m92lYaPv0TPtCHyvdGkm/knwbT+BH2Mh6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798600960;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uGio5Tobe2uSZgMyomgg6Q+UVqqYDPoAVTmmeMSXPw8=;
+	b=yg46K5Uw1+Ej02woxnkEWubVM27VWCKuIKDFEcsnN5Bm/Yp3ye5LF5/J2bTOlKHdtEXs
+	 pLEO88mXuF3Pg2rph/2WtQrTBgznyHq8WDK8hrTLp7YRRh6cKa430/Y5ztXXARx82Z1mD
+	 kV+P6MKbz93tKfw5yrXRKRC5jAQTtiezie/nMqYG1ez87y2LZzXVlqKZlIGr0lN7/5XT/
+	 PeLdt0jY1OVT3Q1i0OmmtK6md/dXVWcirybih+taDMPYxh4nLh3+WktVV5LmS/B7qD6Nj
+	 DrPZOaa12eHATYKJDUBX8nTyE2ZwN/WtbSZxT2Fwp6UtgqKmmqS8pkibnx4aSTCp5iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uos.ac.kr;
-	spf=pass smtp.mailfrom=uos.ac.kr;
-	dkim=pass header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=Rrq1IHkN;
-	arc=none smtp.remote-ip=203.249.96.39
-Received: from sniper.uos.ac.kr (sniper2.uos.ac.kr [203.249.96.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TZkCPggl;
+	arc=none smtp.remote-ip=91.218.175.196
+Received: from out-196.mta0.migadu.com (out-196.mta0.migadu.com [91.218.175.196])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE22606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CE22606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uos.ac.kr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uos.ac.kr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8416B606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:22:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8416B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=Rrq1IHkN
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=uos.ac.kr;
-	s=spamsniper-2026; t=1798600712;
-	bh=ufHfCGrUizXU7Ws1+i/lwJ0xwSvERUOmkghzmssIHIA=; l=1960;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=Rrq1IHkNoiWyOfI1XpjsusxOrnMleCNihmi7Rf5FSS84Z10lqMTsrsqqc7EcsbNte
-	 Ov7+zAHxu9wynWJIgYPscVoMJ0ZwGxdZ855BccovyXwosyxeN75VmKdMorWC7tIXQM
-	 qxXrCkppnKs7Jkow8F8fo56BBz04oU3X+C/QNTAI=
-Received: from unknown (HELO localhost.taild276f1.ts.net) (love09010224@uos.ac.kr@1.242.174.244)
-	by 203.249.96.39 with ESMTP; 30 Dec 2026 12:18:32 +0900
-X-Original-SENDERIP: 1.242.174.244
-X-Original-SENDERCOUNTRY: KR, South Korea 
-X-Original-MAILFROM: love09010224@uos.ac.kr
-X-Original-RCPTTO: netdev-bot+sashiko@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org
-From: Seojin An <love09010224@uos.ac.kr>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: 802: fix out-of-bounds write in GARP/MRP PDUs with a tiny MTU
-Date: Wed, 30 Dec 2026 12:18:25 +0900
-Message-ID: <20261230031825.1395242-1-love09010224@uos.ac.kr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179857182278.2435140.9055446637017083270@kernel.org>
-References: <179857182278.2435140.9055446637017083270@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TZkCPggl
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zQZy6Sit9kX1o0/iSHXoP/XcKsPpf+2wRnBMy2CMyHI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798600957; v=1; x=1799205757;
+ b=TZkCPgglX0baGk8udoT3+HXlXa7Xe8OEE5lPhlBj0op/qKVc6kfn354bIq/S9IdRaVs9+a3P
+ fm0aoTL8hZmeTf0qLOfzFS5PM3o4XR7GO7iq7L5wbw4u9Wxa9ewalDFa1nVUjqHv978tnpSFGaf
+ cbPPVnXES1B9FJb6xWpknoI0=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3c356e4881ae483a;
+	Wed, 30 Dec 2026 03:22:37 +0000
+X-Mizu-Trace-ID: 3c356e4881ae483a
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 30 Dec 2026 11:24:30 +0800
+From: Gang Yan <gang.yan@linux.dev>
+To: Jakub Kicinski <kuba@kernel.org>, Tariq Toukan <tariqt@nvidia.com>
+Cc: Tariq Toukan <tariqt@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Boris Pismenny <borisp@nvidia.com>, bpf@vger.kernel.org,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+	Mark Bloch <mbloch@nvidia.com>,
+	Nils Juenemann <nils.juenemann@gmail.com>,
+	Nimrod Oren <noren@nvidia.com>,
+	Saeed Mahameed <saeedm@mellanox.com>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Tariq Toukan <tariqt@mellanox.com>, William Tu <witu@nvidia.com>
+Subject: Re: [PATCH net] net/mlx5e: kTLS, Prevent RX offload from using
+ removed channels
+Message-ID: <20261230032430.GA50203@yangang-pc>
+References: <20261218060934.2262413-1-tariqt@nvidia.com>
+ <20261226150808.3597bbc8@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,50 +82,228 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261226150808.3597bbc8@kernel.org>
 
-On Tue, 29 Dec 2026 19:17:02 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: High]
-> Can the size passed to alloc_skb() still wrap here, and in the same
-> expression in mrp_pdu_init() in net/802/mrp.c, when dev->mtu is just below
-> 2^32?
+> On Sat, Dec 26, 2026 at 03:08:08PM -0800, Jakub Kicinski wrote:
+> On Fri, 18 Dec 2026 08:09:34 +0200 Tariq Toukan wrote:
+> > mlx5e_ktls_add_rx() takes the RX queue of the socket from
+> > sk_rx_queue_get(), and uses it to index priv->channels.c[] and to set
+> > up the TIR of the offload. The resync paths later index
+> > priv->channels.c[] with the same stored queue. The queue is never
+> > checked against the current number of channels:
+> 
+> This fix looks highly unusual, could you spare a paragraph and explain
+> what the internal/device requirements are? I'm guessing the device
+> requires us to use the channel on which the packets are flowing?
+> This should be moot after a restart?
+> Are you also blocking RSS indir table changes?
+>
+Hi, Tariq, Jakub, 
 
-Yes. I reproduced this with the patch applied. With a macsec MTU of 2, the
-VLAN on top of it gets an MTU of 4294967294, and an ordinary user can still
-panic the kernel in skb_release_data() with both GVRP and MVRP.
+We hit the same problem on ConnectX-7 from a different angle, so let me
+add a data point, answer these, and describe a fix that does not have
+to refuse ethtool -L.
 
-v2 will clamp the MTU to ETH_ZLEN..ETH_MAX_MTU before adding the headroom.
-With that change, neither this case nor the original one panics or triggers
-a KASAN report.
+[1] What we see
 
-Linkui Xiao's pending series fixes the underflow in vlan_newlink():
-https://lore.kernel.org/netdev/20261225095644.186852-2-xiaolinkui@126.com/
-I will keep the clamp anyway, so that this fix does not depend on it.
+Two ports of a ConnectX-7 looped back, 63 combined channels, kTLS RX
+offload enabled, a long lived connection with TLS 1.2 / AES-GCM-128:
 
-> [Severity: Medium]
-> This is a pre-existing issue, not introduced by this patch, but is the Leave
-> message lost for good when garp_pdu_init() returns -ENOMEM here?
+  # 1. the stream is offloaded and is received on rx40
+  ethtool -S eth0 | grep -E 'rx[0-9]+_tls'
+  # 2. take that channel away
+  ethtool -L eth0 combined 16
 
-Yes, from reading the code. I did not test it.
+The stream never recovers.  rx_bytes stays at zero, the sender RTO
+backs off to 6.4 s with 120 unacked segments, and the only counter that
+moves is rx_if_down_packets (+125).  No tls error counter is bumped, so
+nothing tells the user why.  A control stream whose recorded queue is
+below 16 keeps flowing through the same reduction, which is what makes
+this look like a driver bug rather than a link problem.
 
-> [Severity: Medium]
-> This isn't a bug introduced by this patch, but can GARP and MRP queue PDUs
-> larger than the device MTU?
+The reason is in the RQT bookkeeping: channels_deactivate() points all
+63 direct RQTs at the drop RQ, and channels_activate() only re-attaches
+[0, 16).  The TIR of an offloaded socket is built on the direct RQT of
+its recorded queue and outlives the channel, so its packets keep
+matching the flow table rule and keep landing in the drop RQ.  Nothing
+re-attaches that RQT unless the channel count grows back past it, and
+since no packet reaches the stack any more, the recorded queue is never
+updated either.
 
-Yes. On an unpatched kernel, 420 VLAN IDs on a device with an MTU of 1500
-give a GVRP frame with a payload of 1688 bytes. This was already reported
-in 2014, but only on linux-kernel:
-https://lore.kernel.org/all/52D3D3E5.8080602@telenet.dn.ua/
+[2] On the device requirements
 
-> [Severity: Medium]
-> This is a pre-existing issue, not introduced by this patch, but what happens
-> when a PDU built in this buffer has exactly enough room left for a
-> VectorAttribute header and none for its event byte?
+The device does not need the channel the packets happen to arrive on.
+For kTLS RX, mlx5e installs one flow table rule per offloaded socket
+(mlx5e_accel_fs_add_sk()) whose destination is that socket's TIR, and
+the TIR is built on the direct RQT of the recorded queue.  Packets
+reach their RQ through that rule and not through RSS, so the driver is
+free to point the direct RQT at any live RQ.
 
-The PDU is malformed, as described. An unpatched kernel does this with 360
-non-consecutive VLAN IDs at an MTU of 1500.
+So no, an RSS indir table change does not need to be blocked: it moves
+packets between RQs that all still exist.  And yes, this is moot for a
+connection established after the change.  It only affects connections
+that survive the reduction, which for long lived TLS connections is the
+case that matters.
 
-These three are separate from the out-of-bounds write, so I will leave them
-out of v2 and look at them in separate patches.
+[3] A fix that folds instead of refusing
 
-pw-bot: cr
+Two patches, 26 insertions and 11 deletions in total.  Rather than
+attach them, here they are inline.
+
+The first keeps the recorded queue index in range in the three places
+that index priv->channels.c[]:
+
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
+index bca45679e201..78720befc7a6 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
+@@ -323,6 +323,13 @@ resync_post_get_progress_params(struct mlx5e_icosq *sq,
+ 	return err;
+ }
+ 
++static struct mlx5e_channel *
++mlx5e_ktls_rx_channel(struct mlx5e_priv *priv,
++		      struct mlx5e_ktls_offload_context_rx *priv_rx)
++{
++	return priv->channels.c[priv_rx->rxq % priv->channels.num];
++}
++
+ /* Function is called with elevated refcount.
+  * It decreases it only if no WQE is posted.
+  */
+@@ -343,7 +350,7 @@ static void resync_handle_work(struct work_struct *work)
+ 		return;
+ 	}
+ 
+-	c = resync->priv->channels.c[priv_rx->rxq];
++	c = mlx5e_ktls_rx_channel(resync->priv, priv_rx);
+ 	sq = c->async_icosq;
+ 
+ 	if (resync_post_get_progress_params(sq, priv_rx)) {
+@@ -568,7 +575,7 @@ void mlx5e_ktls_rx_resync(struct net_device *netdev, struct sock *sk,
+ 	resync->seq = seq;
+ 
+ 	priv = netdev_priv(netdev);
+-	c = priv->channels.c[priv_rx->rxq];
++	c = mlx5e_ktls_rx_channel(priv, priv_rx);
+ 
+ 	resync_handle_seq_match(priv_rx, c);
+ }
+@@ -620,12 +627,15 @@ void mlx5e_ktls_handle_ctx_completion(struct mlx5e_icosq_wqe_info *wi)
+ 	queue_work(rule->priv->tls->rx_wq, &rule->work);
+ }
+ 
+-static int mlx5e_ktls_sk_get_rxq(struct sock *sk)
++static int mlx5e_ktls_sk_get_rxq(struct mlx5e_priv *priv, struct sock *sk)
+ {
++	int nch = priv->channels.params.num_channels;
+ 	int rxq = sk_rx_queue_get(sk);
+ 
+ 	if (unlikely(rxq == -1))
+ 		rxq = 0;
++	else if (unlikely(rxq >= nch))
++		rxq %= nch;
+ 
+ 	return rxq;
+ }
+@@ -673,7 +683,7 @@ int mlx5e_ktls_add_rx(struct net_device *netdev, struct sock *sk,
+ 	INIT_LIST_HEAD(&priv_rx->list);
+ 	spin_lock_init(&priv_rx->lock);
+ 
+-	rxq = mlx5e_ktls_sk_get_rxq(sk);
++	rxq = mlx5e_ktls_sk_get_rxq(priv, sk);
+ 	priv_rx->rxq = rxq;
+ 	priv_rx->sk = sk;
+ 
+
+The second keeps the direct RQTs of the removed channels attached to
+the RQ of the channel they fold into.  Those RQTs are created for
+max_nch at probe time and are never destroyed, so this costs only
+MODIFY_RQT commands, and only on a device whose channel count really
+was reduced:
+
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+index e940635f5dcb..5f2c88ed5662 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+@@ -19,6 +19,7 @@ struct mlx5e_rx_res {
+ 	u32 *rss_rqns;
+ 	u32 *rss_vhca_ids;
+ 	unsigned int rss_nch;
++	unsigned int direct_nch;
+ 
+ 	struct {
+ 		struct mlx5e_rqt direct_rqt;
+@@ -577,8 +578,9 @@ static void mlx5e_rx_res_channel_activate_direct(struct mlx5e_rx_res *res,
+ 						 struct mlx5e_channels *chs,
+ 						 unsigned int ix)
+ {
+-	u32 *vhca_id = get_vhca_ids(res, ix);
+-	u32 rqn = res->rss_rqns[ix];
++	unsigned int rq_ix = ix % mlx5e_channels_get_num(chs);
++	u32 *vhca_id = get_vhca_ids(res, rq_ix);
++	u32 rqn = res->rss_rqns[rq_ix];
+ 	int err;
+ 
+ 	err = mlx5e_rqt_redirect_direct(&res->channels[ix].direct_rqt, rqn, vhca_id);
+@@ -602,11 +604,9 @@ static void mlx5e_rx_res_channel_deactivate_direct(struct mlx5e_rx_res *res,
+ 
+ void mlx5e_rx_res_channels_activate(struct mlx5e_rx_res *res, struct mlx5e_channels *chs)
+ {
+-	unsigned int nch, ix;
++	unsigned int ix;
+ 	int err;
+ 
+-	nch = mlx5e_channels_get_num(chs);
+-
+ 	for (ix = 0; ix < chs->num; ix++) {
+ 		u32 *vhca_id = get_vhca_ids(res, ix);
+ 
+@@ -619,9 +619,14 @@ void mlx5e_rx_res_channels_activate(struct mlx5e_rx_res *res, struct mlx5e_chann
+ 
+ 	mlx5e_rx_res_rss_enable(res);
+ 
+-	for (ix = 0; ix < nch; ix++)
++	for (ix = 0; ix < chs->num; ix++)
+ 		mlx5e_rx_res_channel_activate_direct(res, chs, ix);
+ 
++	for (ix = chs->num; ix < res->direct_nch; ix++)
++		mlx5e_rx_res_channel_activate_direct(res, chs, ix);
++
++	res->direct_nch = max(res->direct_nch, chs->num);
++
+ 	if (res->features & MLX5E_RX_RES_FEATURE_PTP) {
+ 		u32 rqn;
+ 
+@@ -643,7 +648,7 @@ void mlx5e_rx_res_channels_deactivate(struct mlx5e_rx_res *res)
+ 
+ 	mlx5e_rx_res_rss_disable(res);
+ 
+-	for (ix = 0; ix < res->rss_nch; ix++)
++	for (ix = 0; ix < res->direct_nch; ix++)
+ 		mlx5e_rx_res_channel_deactivate_direct(res, ix);
+ 
+ 	if (res->features & MLX5E_RX_RES_FEATURE_PTP) {
+
+With it, a stream received on rx34 keeps flowing at 118-141 MB/s
+through a 63 -> 16 reduction and lands on rx2, with rto unchanged at
+201 ms; a second stream on rx47 lands on rx15.  Opening TLS_RX after
+the reduction, on a socket recorded on rx53, lands on rx5 and passes a
+200 MB CRC check.  Two consecutive reductions (63 -> 16 -> 8) keep
+folding rx41 to rx9 and then to rx1.
+
+[4] The question
+
+Does this direction looks more acceptable?
+
+Looking forward for your reply.
+
+Thanks
+Gang
+
+
+> Other than that sashiko's last comment seems legit.
+> -- 
+> pw-bot: cr
