@@ -1,77 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630029;
-	b=G/ETeJ9MaiNypsp1wnsIeLJOt/7pd4ZelUFk5EmWYLywX6+k9I3/WNm2/3HtelWjK5Uw
-	 emh2zV0dSHVGi8qNHNJ5QFv5YeYz7xKTpzlbD16a0egQNBSh6ZeQBK9HD/YniDKTc28lK
-	 Av72uBtG/RfBY/vGGLc8taDqppH1FVvRNPTV6z00ROccugd0DWWIvqFEfWNcWbI6+wPXp
-	 Yj4nz2ejrAPRkIYGURh8vDHER3xwmTHezNhcsQhJR8GaoSUm9CLxbDWFoBwg2coH68f5V
-	 EgX8eNs9mfdgn7DGBUQdul4iu1PZNgyWo7JVx4Zkk8f7pMO3zdFQpyqsshnQPKvb4Gg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630029;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:Date:Subject:To:Cc:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4s1pxFYm12vDJndIQLelDv8FPIewFctNAzVg9FpP4Rw=;
-	b=FVhYPcSccpZ5onNLs69V/YGeK0zVO54IlqtV7P7CxAEQwIU/HvvF+1AgEGy5rjIYWDLJ
-	 0WFPFk7JjKg1kh2bgo90VRFhPRj5FukdjCmvfJiePq+GeRoEx/yYX7+WD5WggdOmy2b/t
-	 R1s98bYxsmK32NhuyuLTZQrEFwxWNVN5YdaX27yGNm3NBWqaKQSIyHqrRr7V2dknyqARM
-	 EyRginf0gvg4hgZeo3+YYnEPZ47VyYpY25eBErUfMo6dj8FdbWzRCbPRg0YVh/x9xCezD
-	 yP0MeDcocBfY8aThhUazYzaUd9NABp/npD83C8ierDBLIxNMKI5PtxyhSHDO4qEy4wg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798630059;
+	b=Voumin58UQhCgM/nE5c1Q6xXlirvkEJw4Wu/OBVzo2cF39u0xldQT9of0zt6Kb18EpQU
+	 L0KOQyZeyirICpVk8jdNkOemWrMBRyoLe11oAqbQpiIdgwfgCGxumhZYLakqWaazc/AkG
+	 3NR3h7+aR5uDF3zMBtLXjFV42qFF7MlCeq2rduJlR1x/i3AMU4YwVhMKA50ayBrAfzfUW
+	 0fh9H1Q6SlPzl7h6vvjYLDd5Cp07qc1OdaUaHBHscC+lXJwsqwg+gPhMnCx50JMvRSRPt
+	 Q2MGqhvkeXlr9C/8J8RszyFYGeLLyz4kWyTylLX8rIUIXUY8270GTjQsKtuiCDjDnow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630059;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rJFFlj43g+xMnVmL5huZshj7s+nSoIZYYFEgd5Zt+Xw=;
+	b=flLsqgO+qZw2CyIVyeo73HLtyQnqNjpOvS8nnb04/7E5VU5GleQGZB4z4LMJXVDdCi1f
+	 BKcw9tBjxy8M5PCvaXsiD8XaV5ydc/gF0hYVP9UuzhRCyF5smD7AifMi5C7i6zBbCDGPK
+	 UCRvoa+1ZsneX0Peh+NVzNkyG1TMTSNafPlMyqkZwJc0uVmmG1h11sIg3QyrVwun6wR90
+	 FzYuE2zPcLE2tn+Y9lkO5KpF8z908kvhVSPRBZYkleqRJ4gIc4op1faLowfuAmV0poaT4
+	 XuZpOKMRP4s4XWuOs8eYr3XB/VL5Ke1PbTlwS38zQsZQIVysk7QXOsqgRqwZ8hsB+OA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=jppnbZX3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BEB606A31F;
-	Wed, 30 Dec 2026 11:27:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67BEB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: ed45cfee044311f29a56ed5b684f684d-20261230
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:d376709e-2bdc-4e1c-8296-c05f82a0a4cc,IP:20,
-	URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:-5
-X-CID-INFO: VERSION:1.3.19,REQID:d376709e-2bdc-4e1c-8296-c05f82a0a4cc,IP:20,UR
-	L:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:7db8b62,CLOUDID:fbc262217b112ccdeaae5a9606e8613b,BulkI
-	D:2612301927035OE3T53K,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|841|86
-	5|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:99|1,File:nil,RT:nil,Bulk
-	:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,
-	BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: ed45cfee044311f29a56ed5b684f684d-20261230
-X-User: zhangminghui01@kylinos.cn
-Received: from [127.0.1.1] [(123.119.146.167)] by mailgw.kylinos.cn
-	(envelope-from <zhangminghui01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1982204881; Wed, 30 Dec 2026 19:26:59 +0800
-From: Minghui Zhang <zhangminghui01@kylinos.cn>
-Date: Wed, 30 Dec 2026 19:26:56 +0800
-Subject: [PATCH net v2] net: xilinx: axienet: fix ethtool stats buffer
- overflow
-To: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-    Suraj Gupta <suraj.gupta2@amd.com>,
-    netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-    David S. Miller <davem@davemloft.net>,
-    Eric Dumazet <edumazet@kernel.org>,
-    Jakub Kicinski <kuba@kernel.org>,
-    Paolo Abeni <pabeni@redhat.com>,
-    Michal Simek <michal.simek@amd.com>,
-    Sean Anderson <sean.anderson@linux.dev>,
-    linux-arm-kernel@lists.infradead.org,
-    stable@vger.kernel.org,
-    sashiko-bot@kernel.org
-Message-ID: <179863001631.53197.12931595573526665271@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0835F606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 11:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0835F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=jppnbZX3
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-68384439301so331255d50.3
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:27:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798630058; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HmywBdqJTMeqPyZdv9KESreC1CSaKTiS/q6hiiBeLbZubBeAg7SP7dkzube5zZCEDw
+         r/LuciqpDwsl9hJgUFKEC2Y8nn5h80g18tXoWHGs/71Di6wsoCHC2sP6aq8ermemB/e0
+         8LaJDGtCyMUoMhaSJFa9EeZv+OqMpgBYmO34JEKRA0GvVigRNCrC1VQr3ZeipRDASehf
+         V9i6fRFYNnqq/J6Uj573zsKYZtVYuD8pdQ5gXrUPuyTyH0rRrnV91yGyocxFuFGhTAJN
+         DUcdfONUKI1UvsUf4pvGW74mkwdk/WqJuMyLFwz49LTQygtpBEESck1SJGTGXpEzKog2
+         W28w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rJFFlj43g+xMnVmL5huZshj7s+nSoIZYYFEgd5Zt+Xw=;
+        fh=TuCMu5C+gLYl+u0orHa9s94hv87iV5C84qGPIoVXfLU=;
+        b=ZltgOYJa+dUpt0BxLj6cpNOx+cTxyr2wvuVcZ3LGJM5zcNyeK1Oyfz6b0IpyHPrmEL
+         67cJUdeDayP5J2A0ZgLQ2TegdErWSKXMjAhDKX4W2jhBwhwKvfy4jJoQs7bSQyNxGY/s
+         IJUCjzXACdPDRFPT5/1ewqQzGtTCYdJAolkZrvPlmfGxm2nIFlwcrqWaIjISgPyvvgcE
+         LtAiIaniusMHFM1C3UR9jFws3uc0ghPp0sixTtuVh8w2RZNsqQhyGZFFfF9wUm+6mveq
+         TZ/eJUAJLVJwc14xRv8n8WSzuJhXz4XOQs9NUY7EYnbOVVk4DwpXPhDDC9LByxgCE1/t
+         KOfw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1798630058; x=1799234858; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rJFFlj43g+xMnVmL5huZshj7s+nSoIZYYFEgd5Zt+Xw=;
+        b=jppnbZX3uCXzgJ/ujHErCEHnl70jr9IptpxL4heoY/ae9P3Hx+6OmT+S1QOrlgU2h0
+         Pnsjs3ROl+47uvBlAIXyu7fsLzRFHJSTx0UxEqpnEixLzmh0AcBQIJP9JFMiYuqbKWtw
+         qAk4me7s3o1gK6EMNGJOQLquEs/9PdyzoWkV8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798630058; x=1799234858;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rJFFlj43g+xMnVmL5huZshj7s+nSoIZYYFEgd5Zt+Xw=;
+        b=n/0xzXWjMVweAVNbuHUYZ0ffHZOTniofs/IjS+nqXUBFkjMXD5r2/nIjub7iQ360Eh
+         y2XjC8DRnQkmPBwSFQnIIzoBBvOXqHRcc0Q3I8qzGo6N80duP3l1yjzI18F6XkoM+PSa
+         xQ5yRrMLnQsEfTh5kshddeaFIUirrQKxhrGSVk+YwepM9iEkLkgTsvoWMexLM8PUJ4Ue
+         BSd+sulUwG1ywtZGTE9/H2wzb6E8yJEBpQpNL6+vPrhw+kCfoj6E0417gU3dTZ75jHM2
+         0g0BxxKQ9+xPBxoTHGlvU1s9j9G+FMfMYQ9aKMAVdTepkvnDYAcFHM6mwSdGH8RMtEsA
+         Dt0g==
+X-Forwarded-Encrypted: i=1; AL+hErE/RtJAa7p/SyjsTNug/TsjpOQ5eWZ1TLF6/PUZWsL5DZ7cbCn6FEXhEL02Z5c6EnORccY0gZ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/zAgKTvokIBDW8muyIpjqn0zEeJceQJNSndCEXEjJbLVDTRrv
+	YjGfZ19kdqviznHr09Hya0M5pNpbcTWW/SLPejb97HGJ2jHor2OGVIo4yyVqien4gfuONmebs4S
+	rQ4utqucAif3/7wQizdIL/QD9FmDcCEAgjcAFgEFV
+X-Gm-Gg: AZFdTZfdoMPH9Y6X+yRDeDIDx4z0W91ugCDhwZK/4UHZDuU6BXLgwC57/RjJf64vtFK
+	bjQzaxdSjxkCiM4J75My/R0rBvXVZ7Dx3/iKolXvzYPUeCQUOe8QlvMDDppGV0l+V995wPBVOWM
+	m/3SO4ySqD3zpcl6+M8ABKjaAah/+IUtJmHhfyNHSSlhz/STv9jV4CuFT89P5dViu12p1WVeWga
+	wpBrv38+ZRWjQNVDSbwt9Y6n+NUVsyrYsyFylWdN4MRNfgZsKrtPJAZsBDkg8QC+cCbmP71RavN
+	cpk4W15YZCpDT8lklc2BbMyQPrsSnmQRzE5ZdrmlCK9a1kRlvbeA6GpoTeSRBjKOr4eTKkyj/QK
+	tX8G8osBbqNcYw1e5myNAdIo6gElp0xzaNL+pzhmQElukQ0OnpLN+Kwy/jpcetf7H52kCnu3Fok
+	Ot4zAldwrnbo1Loy8=
+X-Received: by 2002:a05:690e:169b:b0:67b:f57b:e85e with SMTP id
+ 956f58d0204a3-6820eba402dmr5905672d50.144.1798630058003; Wed, 30 Dec 2026
+ 03:27:38 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,85 +102,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <tencent_C04E4758648883DD6AED07A946AC726B350A@qq.com> <tencent_E25F16C4E231B7D2FBB7AAC6AB3B5A0ED308@qq.com>
+In-Reply-To: <tencent_E25F16C4E231B7D2FBB7AAC6AB3B5A0ED308@qq.com>
+From: Victor Nogueira <victor@mojatatu.com>
+Date: Wed, 30 Dec 2026 08:27:27 -0300
+X-Gm-Features: Aa3M54qJxCzJ9fyBOdanseoG6tc7KbU9pKlw-PVR9TY2465Yx_iLW77KKC4LyJM
+Message-ID: <CA+NMeC_19jtfTfnFfQus-yjcxj8wFAqx=NV1VHrMcLyT520rCA@mail.gmail.com>
+Subject: Re: [PATCH net v4 1/2] net/sched: sch_qfq: handle reentrant
+ qlen_notify in qfq_dequeue()
+To: Hao Chen <pikaball@foxmail.com>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 
-The ethtool stats table has 9 entries. The stats callback skips
-entries 4 and 5 and writes to data[9] and data[10] instead. This
-writes 16 bytes past the buffer and returns incorrect counters.
+On Tue, Dec 29, 2026 at 11:45=E2=80=AFAM Hao Chen <pikaball@foxmail.com> wr=
+ote:
+>
+> qfq_dequeue() caches q->in_serv_agg before calling qfq_peek_skb(). If
+> the active child qdisc drops its last packet during ->peek() (e.g.
+> sch_netem feeding a zero-limit child) and calls
+> qdisc_tree_reduce_backlog(), qfq_qlen_notify() synchronously deactivates
+> the class and aggregate and already selects a new q->in_serv_agg via
+> qfq_choose_next_agg().
+>
+> When qfq_peek_skb() returns NULL, qfq_dequeue() continues with its stale
+> in_serv_agg pointer and calls qfq_choose_next_agg() a second time:
+>
+> 1. If another aggregate is eligible, it overwrites q->in_serv_agg and
+>    strands the previously chosen aggregate (already unlinked with
+>    LIST_POISON2). Later class or qdisc deletion enters qfq_slot_remove()
+>    and faults in hlist_del():
+>
+>   [    5.827915] Oops: general protection fault, probably for non-canonic=
+al address 0xfbd59c0000000024: 0000 [#1] PREEMPT SMP KASAN NOPTI
+>   [    5.830230] KASAN: maybe wild-memory-access in range [0xdead00000000=
+0120-0xdead000000000127]
+>   [    5.832782] RIP: 0010:qfq_deactivate_agg+0x1a3/0xc40
+>   [    5.842289]  <TASK>
+>   [    5.842538]  qfq_qlen_notify+0x1b8/0x260
+>   [    5.843489]  qdisc_tree_reduce_backlog+0x13f/0x440
+>   [    5.844013]  qfq_delete_class+0x24a/0x530
+>   [    5.845912]  tc_ctl_tclass+0xf5e/0x1230
+>   [    5.851647]  rtnetlink_rcv_msg+0x37a/0xab0
+>
+> 2. If no aggregate is left, qfq_choose_next_agg() returns NULL and
+>    qfq_peek_skb(NULL, ...) dereferences NULL.
+>
+> A similar issue exists for nested qfq because qdisc_qlen_dec() runs
+> before agg_dequeue(): if inner agg_dequeue()'s qdisc_peek_len() drops
+> the last remaining packet, inner q.qlen transiently hits 0 before the
+> dequeued packet is placed in gso_skb. That prematurely deactivates the
+> outer class and aggregate before outer agg_dequeue() moves the class
+> back onto agg->active, causing the same LIST_POISON2 fault on teardown.
+>
+> Retry from the top of qfq_dequeue() if q->in_serv_agg changes or the
+> peeked class becomes inactive across qfq_peek_skb(), warn with
+> DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) if qfq_choose_next_agg() returns
+> NULL, and defer qdisc_qlen_dec() until after agg_dequeue() succeeds.
+>
+> Discovered by an AI code review agent. Reproduced and tested in QEMU
+> (KASAN, CONFIG_DEBUG_NET) on an unmodified kernel without error
+> injection using the tdc tests in the next patch (all qfq.json non-scapy
+> cases pass).
+>
+> Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR c=
+ost")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hao Chen <pikaball@foxmail.com>
 
-DSA can also call the stats and strings callbacks when the hardware
-has no stats counters. In this case, the driver must not write data.
-
-Use indices 0 to 8 and check XAE_FEATURE_STATS in both callbacks.
-
-Confirmed by code inspection. Not reproduced on hardware.
-
-Fixes: 76abb5d675c4 ("net: xilinx: axienet: Add statistics support")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/all/20260724141729.1126E1F000E9@smtp.kernel.org/
-Cc: stable@vger.kernel.org # 6.12+
-Signed-off-by: Minghui Zhang <zhangminghui01@kylinos.cn>
----
-
-Changes in v2:
-- Check XAE_FEATURE_STATS in both callbacks.
-- Leave the separate DSA negative offset issue for another patch.
-
-Testing:
-- Cross-compiled the ARM64 driver object with Clang 21.1.8, W=1.
-- Ran extracted callback tests on x86_64 with GCC and Clang, using
-  ASan and UBSan. Both passed.
-- No AXI Ethernet hardware was available. No DSA runtime test.
-
-v1: https://lore.kernel.org/netdev/20261228073152.586872-1-zhangminghui01@kylinos.cn/
-v1 review: https://lore.kernel.org/all/179861603202.2435140.15249522542620579111@kernel.org/
-
- .../net/ethernet/xilinx/xilinx_axienet_main.c  | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index 131a6f752f2a..3b7d53e13b02 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -2409,17 +2409,20 @@ static void axienet_ethtools_get_ethtool_stats(struct net_device *dev,
- 	struct axienet_local *lp = netdev_priv(dev);
- 	unsigned int start;
- 
-+	if (!(lp->features & XAE_FEATURE_STATS))
-+		return;
-+
- 	do {
- 		start = read_seqcount_begin(&lp->hw_stats_seqcount);
- 		data[0] = axienet_stat(lp, STAT_RX_BYTES);
- 		data[1] = axienet_stat(lp, STAT_TX_BYTES);
- 		data[2] = axienet_stat(lp, STAT_RX_VLAN_FRAMES);
- 		data[3] = axienet_stat(lp, STAT_TX_VLAN_FRAMES);
--		data[6] = axienet_stat(lp, STAT_TX_PFC_FRAMES);
--		data[7] = axienet_stat(lp, STAT_RX_PFC_FRAMES);
--		data[8] = axienet_stat(lp, STAT_USER_DEFINED0);
--		data[9] = axienet_stat(lp, STAT_USER_DEFINED1);
--		data[10] = axienet_stat(lp, STAT_USER_DEFINED2);
-+		data[4] = axienet_stat(lp, STAT_TX_PFC_FRAMES);
-+		data[5] = axienet_stat(lp, STAT_RX_PFC_FRAMES);
-+		data[6] = axienet_stat(lp, STAT_USER_DEFINED0);
-+		data[7] = axienet_stat(lp, STAT_USER_DEFINED1);
-+		data[8] = axienet_stat(lp, STAT_USER_DEFINED2);
- 	} while (read_seqcount_retry(&lp->hw_stats_seqcount, start));
- }
- 
-@@ -2437,6 +2440,11 @@ static const char axienet_ethtool_stats_strings[][ETH_GSTRING_LEN] = {
- 
- static void axienet_ethtools_get_strings(struct net_device *dev, u32 stringset, u8 *data)
- {
-+	struct axienet_local *lp = netdev_priv(dev);
-+
-+	if (!(lp->features & XAE_FEATURE_STATS))
-+		return;
-+
- 	switch (stringset) {
- 	case ETH_SS_STATS:
- 		memcpy(data, axienet_ethtool_stats_strings,
--- 
-2.53.0
-
+ Reviewed-by: Victor Nogueira <victor@mojatatu.com>
