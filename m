@@ -1,59 +1,170 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798662379;
-	b=fXUlF70zDV276zsWcNYdWzKUcklBQzrpHNuOnnJbeDRwemQlWxxnf0g5R9FglWLhAdzF
-	 LIPOqHODMOESzz7fmspFqSpnoK/7ZUR8UC1MNe2GdS/dbziyuBC+bpAY08pgwa0JNc7G2
-	 1tM8NWIUsuqlTZaKQRAcjaPpoU/hCcdi3OtWnX+4+0oMxCpqXl1JRv8mk7KJjPpBQPVJn
-	 SAsR42j/o4/y2tqew00O7qjsi711tJhuu3LQjp9QEZN23bfdEICAb2fPcyoZY9MQYuPkK
-	 HHCyRtTAzwMNYRhjMRjCE8zu0f1+gsbG0H5tL5UYrg4ytD8aKMeyEEVa6kTMgBGhk/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798662379;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=n8+Sj0CCYWoYf+ZF6DnqvTI4MnMuz/0bmo8tAxR16mk=;
-	b=Nkjs6jLloBydd+tPclpp8lEFLJfZ0j5raYDFX7IMZUzNu/dfO7IldlWz9U9lkElJ4tzG
-	 lr0u0OASwe2LHm5c5hIwW9SGFX+Xnfdt79fQKwtoBl2c1ORPst/iABZ9D3rA/XDBA0dWl
-	 qldyNglmPyP2evgResrA06vp1TtjAgaznXRkhDFYOaO9dkpUekISaITiauQlK0jcA1rf4
-	 7FNKimksdJTMX/hkTZ3SG0cNU3DAKrjZGHUfncpMRj32CV58/Yi2ZvKiO/Oo5fLCUuSEE
-	 Wa1CAz478oW30E7U93O0dXQVWeVAZPs5Jr66eGg4PUAmv0YYB56+ETLi1PM3ZhTxMZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX00F78F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798662448;
+	b=GRSoXmlqfziq+HblRTCk5jAx5YQmUFgFmDl6Jwj7sKwKPxjbUHSUB1IHBqudwMf13omt
+	 PkjVm5oSl+Eohm/YZH5UqaozPcOwmzg8SyNtfn3Ldeef6a9bcscJ1mfcVNooqgYMxWQc1
+	 1a9nrOAm3YfHwhwjaJHcSNj8pb26UyWMSoNYy7a58kjiG8F7410fUtpBFWP+v76navF9M
+	 V3fKWV+I/QthQmTMXjoRlzpBhE1QB9eHmemQdD0MZDjR4ChZKXS6tRI8Y8STJxeXZ1TLg
+	 i1G8M6M1MIqHjoN5zdxshB+5JcR3aQFQMUJ90ezyyfB/pdnOIHF+ILvROFjgWWyIhmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662448;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1Rgl5a2CxmjK+gZXDAM8JFvQEz/wridnPPiVF/HIVlY=;
+	b=CrOwZme+xmi1EAxPUX+621092/MkFoaBKMoRHgDocRworFWzrNtYRmSdsusEC77ZIMHm
+	 hyLqMm6dV734WQqScFmncWbGJz/xQsdWs+a0w08HIla3ca55TIWWm1P5MfXMBMUVqPR7C
+	 7Vs90jVeTmSZOVt+LiflFY8/zTyM7XYakW2xxgYgjF9Excun6xBFVZ48EbC9pX2oVbsRp
+	 Zw7oBDQtan0z7m5SrAtxsHEohbTgYAgnqDRSftm8X5JKYYnYzsXyEgf4E7Yi3TTCNI6it
+	 dYMNWMODFhRLySlQtQT+As0zE5GIv2j69HGpnZ/5XR1bYOHVZjVzUx6nbCIydTLUCQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=q6SZsjfX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.38
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazolkn19011038.outbound.protection.outlook.com [52.103.32.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C70606A692
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 20:26:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE47606A683;
+	Wed, 30 Dec 2026 20:27:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AE47606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX00F78F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A60A91F000E7;
-	Wed, 30 Dec 2026 20:26:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798662379;
-	bh=n8+Sj0CCYWoYf+ZF6DnqvTI4MnMuz/0bmo8tAxR16mk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OX00F78F1rwFc8wYZDmmYQoCSJPE/HVjFnT+Ow/RrhVC3rBsdUu/66ti9S9PJwnr1
-	 tMqpCh3b6tBnWauNYj13E6KszQViAqApiZhOuIrg1jgG89hjd3hM996CkyBt4RouN0
-	 hRzbuNDFt7FZPpFnCMJMoajAfpOHZ8b94P6OrJmqhE8NWzar9mD23SRDpLyzAOYFwS
-	 Ds/raWRRpveC7XfxXJGKAJrx8WRJEcar360u0Ujih5cWzTPK4Jc2iHqqqs6m+Qr8yp
-	 3ehx4P09uWV/niUtjuVDYb2U5eQpBeGtrrIGrAfy7TgoP9yEpgolApWVIdqraoPLGJ
-	 oSzOGOuPRz7Yg==
-Subject:
- Re: [PATCH net] net/sched: cls_route: store fastmap entries under the full id
-From: netdev-bot+sashiko@kernel.org
-To: omermetekaya0@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org
-Date: Wed, 30 Dec 2026 20:26:18 +0000
-Message-ID: <179866237824.2435140.17053245050027701622@kernel.org>
-In-Reply-To: <20261228212134.413346-1-omermetekaya0@gmail.com>
-References: <20261228212134.413346-1-omermetekaya0@gmail.com>
-X-sashiko-severity: Medium
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=q6SZsjfX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=EdbIsy3Zewft7UVKofQO+NQNazpTjsZIIeeoeRkwJxpxeaBgO+hTot5YfdIQwWBTDnnHxZ0Mc8DZWwKlrhxZUgUI2fWoufVpfJFl4nV6lCnd87/KbJj4Sod6BT4BAuzoM5Pm6YQ1C0LjaiQxpnl4Ak77gGhZAFLWpIxjCd59U6acIityjcGyT15xuwyWnCQRvuzu1LWSpWgBKj5Zx5IvtsxG7h1TSCI+Jv7+ZsuS5BWXyDUBtLs8SE3i65lWsSpzDBRcCB6G77ek/GADmS/wTryV88wufa5IOSDWujyKe8+YUo3LBns/kZNJqFUPlPUAV1Oq0vaynr4JPY6k+SHJKQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1Rgl5a2CxmjK+gZXDAM8JFvQEz/wridnPPiVF/HIVlY=;
+ b=mesik/PP5eb8SDkB3Roa/e6RvZOYAwzDRIu3yyign7LPPdZcuTqmPmYPH6WWZpD3vc23EhLGW8ysaQv19PDqfrJXpHVX1Ht76Wrg2Eg5vcPoDGSaMG4E46qfuvOra+62eq7QBUKfZdqm+RQ7phdhhHFySqzp/JwdTfBY9pvCy8XvXGd+gqemdGmqBSIdUu3G9q8w02/b9Z/4VgLeFyht3PGFjhbv/HjACMF/MPuGwUkvIoXWPVa3Jc3XpqkPxDUwMeipxy1aHQqONl3n+XhCHvier1uuBIdw89p1LCv3DnuyYuRsreBx32HEG+iK/tlhEyMv2B4LpJ/cxksZBAdK0g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1Rgl5a2CxmjK+gZXDAM8JFvQEz/wridnPPiVF/HIVlY=;
+ b=q6SZsjfXQXIGztG10VuW9uhZ1bvV+1lFTyFJLWRfoywQ/cOjujRAlT9v4C9QMYlKsWgMf5M5Ig4YBKMAGhljV5UkF6HjHpCJl/E4/mJindicYxkjl+CZBRaeFCspyUOkZpxVNhrQqMAn8oLJIaSrpp5NZzJz1avDn62lX1FUL6HJapv57tdqvHPzH/5TsfCq+IzrWwrolbOwdB9oKjirxxyJj9yUDjLWxGjoLd3XoAjNWI6QBrg6k7FYaDVTa4YF03s8wfZzh22FRtvDVWjMnXv2nzx8dGLoZjWmgKVt+xu0skPUTWRiK/S8iE+7lm5jc7DQncYhRDvQkgMz2AxaEQ==
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
+ by VI0P194MB2311.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 30 Dec 2026
+ 20:27:24 +0000
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 20:27:24 +0000
+From: James Sawyer <jamessawyer@outlook.com>
+To: Jakub Kicinski <kuba@kernel.org>
+CC: Jiayuan Chen <jiayuan.chen@linux.dev>, Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "regressions@lists.linux.dev"
+	<regressions@lists.linux.dev>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
+ since d59fc95be9d0
+Thread-Topic: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
+ since d59fc95be9d0
+Thread-Index: AQHdlSaSa3mOkk6MYE2c2/hiRZXqmA==
+Date: Wed, 30 Dec 2026 20:27:24 +0000
+Message-ID:
+ <DU4P194MB29719ABE1203E817F160DC9FA720A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References:
+ <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+ <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
+ <20261229144606.38012a6a@kernel.org> <20261230071835.2855e6bb@kernel.org>
+In-Reply-To: <20261230071835.2855e6bb@kernel.org>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: DU4P194MB2971:EE_|VI0P194MB2311:EE_
+x-ms-publictraffictype: Email
+client-request-id: 2a484572-772a-4cdb-a95a-ef56236526ad
+request-id: 04c981f3-8769-480b-7bf4-08df66b35045
+x-ms-office365-filtering-correlation-id: 04c981f3-8769-480b-7bf4-08df66b35045
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|8060799015|31061999003|38102599003|51005399006|55001999006|25010399006|37011999003|24021099003|15080799012|24121999003|25031999004|8062599012|22091999003|19110799012|261223233016899003|40105399003|102099032|3412199025|440099028;
+x-microsoft-antispam-message-info:
+ =?utf-8?B?b2JNN3h3MnEvYXZZYk5RTHlsVGs0b2RYV2YxYVNnSTBEZjFSNnFadnVqc1Fm?=
+ =?utf-8?B?R2xjQklVOUV2YlNHZFRtTXkzVzBDZ0JDOWZsUVlseXh2MnRqZFlzWWZNN3JY?=
+ =?utf-8?B?TmJzeFhuQXp5MXN4ZHI4T0NKMkwxRGxjMDZKaTg0cDhvVkxMY3Q4KzJHSjF1?=
+ =?utf-8?B?djhuR2xnaTdjY1p5ZUF2cC9La0JaRFBOWHpOVVFIcmV4RnZmVUZPTE5WRTFp?=
+ =?utf-8?B?SnVaSkU5bnJHMUJiOFNlOE4vTHhyOXQrTUFyTVFrejBLZkpLY2hjeFN1MUcz?=
+ =?utf-8?B?bEFUc3lubFJsZ3pleUQ5YTczdUN2VnM5Sm1xZGxMQ2pzY01FQk5KUW1keWw0?=
+ =?utf-8?B?RE9tbjRnMnBGYnV1WE9IZ0hqQkJMRVQ1UC9mRzdFQ2ptdFVwL2pCazNxVXBW?=
+ =?utf-8?B?NFp2V3BYUkVlVytlTFFidElqVGpVSktWc2pDY0g2eFR5WEllemtUVi9xaTl1?=
+ =?utf-8?B?M2IybDJLbEY3V3lINjNoeVVsMjV2clp4Ni9RMTk5czA3VmhnOTFreWJlVGFa?=
+ =?utf-8?B?SUZPL2dTTFFmdVRWNGQvaWIvS3d0YnZnbzZRblhlQUdxN0doWHlHc3ozMUgy?=
+ =?utf-8?B?Tk5lSGJoZEVEdTFVWnhCVnRyWlJCU2VRbXRVdzViOWxwcGFGbGpsYlUxOEty?=
+ =?utf-8?B?Y0tSeThiN0psYzhUMlpBY0JpTHpQODN2NVd3bUQ0YVBaRE9MaVE0elMxSHZO?=
+ =?utf-8?B?bm5mOEExNUd0Nkw2QmN3ZDRkSmVYQmc1R2FIcldQUUpWRDB2blU3cEg1TTNO?=
+ =?utf-8?B?eGhpbWcwVGVHb3BrcTN4K3JaYS9IS2xkUytPbXM4d2ZiZ3ZXS0xHS3I1dGor?=
+ =?utf-8?B?RnF6eFNTcFd6V3M5M2ZJTTRScHgydnppbVZCb2wwOUM5TStsNXJnejQzR2Qy?=
+ =?utf-8?B?QTVaSFUvZXFhang1QjVwcUFZMGpDYWtXaUNJSFhHaUJiV21WVTlmd1RVNkUz?=
+ =?utf-8?B?ZWY3RmlZTGNoQkU0Ump1NDhHd1VETUtLS0xkTitXelAxalRQbVd5SC9COHdQ?=
+ =?utf-8?B?RkVDN2NnSEFPOEdvOVIxWklkZm90NW1QQlBxMXd0YTFXNkpzUStaODVTZXgw?=
+ =?utf-8?B?TWFkR3NUTUoxRGgyWmJER2hOa3BQaTRjUG5hZ2JMQnVJVVVnN2o4T2Y5TTV5?=
+ =?utf-8?B?QVJ6MHE3LzFLZDZ4UFBFZm5NNEIxaXFSdCsxQlpjOE1ZbFpwQ2FhLzdJVm9a?=
+ =?utf-8?B?SEx0ODJ0dDlGVEhHTm1wM1grUHFCM3pZdzFhd1hlMi9IOFlYYmR5aFlnK0xZ?=
+ =?utf-8?B?UUpLUzJiT0pmSjdmMXRxcG1YTDZpYUxheHRjdVBvL0lJT2hJUUFYWUZVdHha?=
+ =?utf-8?B?VlJhNEtveW90V3BmQ1RjUndKc1pFRXIxN2RGa08rUkM0dWtzQVZjajdRUFli?=
+ =?utf-8?B?MWg3YXNGcTdOdENVR2VLeHFJazR1ckhnNm5wNnlhYmFOOGs1VHVGNW9EM213?=
+ =?utf-8?B?Tng4LzhJb2dXVzhra3RHYUJUaVUwNUdZYTV6Q3l5VFQ4azRsQjdqeVJQZWd0?=
+ =?utf-8?Q?xZiA7Mm5t7xiDLHNmbVuB1gGTHS?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?MmZlTSsvRzZlR0M0RDRGNnF3OXh5MWtLZGJPU0pJb2o3NXd6Vm9hOXA5L0Z3?=
+ =?utf-8?B?L0tXVjB5eTZRaE4xZmtwWVMwQm85OGJ0RUgxTEl0aXE2Um5OeFYwVmc1WTdF?=
+ =?utf-8?B?VVlEbUl0SFBwYU5YWkg4cW94SnZYNUhOK3JWOWFrb0xvblVDQ0poaENkWmJi?=
+ =?utf-8?B?NXBpVmNhUzQrRHF4YXFFbTN3WUZrNXRXNXJIMC9tdmpIazIyV04rQlFtWGxy?=
+ =?utf-8?B?RHpjeVIwUXY5bnN5bHQ2bnlaZlk2R2c3UTB1ZnlEcGViVElEb0dqQWEyZ3pp?=
+ =?utf-8?B?YkJXSHZnb1N4ajBhWXplRUV5ejREU0hXSkpTWU9WaEtkZjgwSzQraHMxWSto?=
+ =?utf-8?B?SHBaVEx4Wnhjc2ptc2docWQ3d1J5cXRtWU9xVlVUMmh2N2EwaWVidnZZNjkv?=
+ =?utf-8?B?QkRvR3ArVGt3Vyt4Y3BjQUViNy9uTWxaaTlwOFUzS1JVV3VVRWVMeWcxWUFO?=
+ =?utf-8?B?MFJKaHBxYUg1T24ranBZWUFobjdsdnpPWHA2dG5BSmlIdzRmZXA5aER5SGdt?=
+ =?utf-8?B?Q0VjNm4xR29FTjBzNU91MGNOVVh4alhQY2xKWnUycmtxNW5rS3JSNmtsTkdC?=
+ =?utf-8?B?Y2NPTHhoeUZVZWhUQVBYNk55RzZKbjlnYzVsYjBmakxkOHBuMjNEcmJoY2cw?=
+ =?utf-8?B?M1hIZDFjdkNQMHlmeHhpUWZUcVpYZHVpUEpiRWJRYjEzS0g1elcvcVV2NEFk?=
+ =?utf-8?B?dmdBZUJ1QzI5cUpyM3pUT1FhcG1sYUpGYVFPa1ViOXRPeEk4UFNHTWFxR0g1?=
+ =?utf-8?B?ay9sdkxUZHRrVlFCejlVWXV4dXNTalMyTVY5NzZwQWN5K3RUdkxnMmo5UVVh?=
+ =?utf-8?B?MjVmUkkyblNMMVh3ZWhvWTU1RW9FYkFuVDkrNFh6MmJMaHRRWlNHZE4yYXJY?=
+ =?utf-8?B?THBPcnRGL2MzVHlyaVg4dnVtaVIycGx6eFpGTFI1ZGN6eDZQeExveFk3TFZ1?=
+ =?utf-8?B?RTM4eHArR1NLNnNPMlU1MGlsSVdGcW0wSzVJcHVLMWhGOEhvNW5FWmdpV2cz?=
+ =?utf-8?B?WGFybHJpUllSRmIrck5OVEVZWklqOWs0RWFhNE1NWTJ0WGVhdTFrdTJEU2tr?=
+ =?utf-8?B?ZXpYY1pVdzNmMWkzY2dka0s5UTNzd2hCNmNPMXJSdWtESGU3YkFMbjZnMW9h?=
+ =?utf-8?B?N2kxUEYwalRyQ0paVjc1TFVSWGtybWVDZ1Ribm94TGUyUGlma3U4NElFVjFY?=
+ =?utf-8?B?cHJsVUZGcnptcGNnVFpDYytxeDkxUUZvVzJwTE9EaGJONjk2SjBDbWZsMUFV?=
+ =?utf-8?B?L1ViVC9aY3FrRWcyUG5KOUpsRWpxd2N1bm1MK2gyeTQrd21JcDNHN0w3QVhG?=
+ =?utf-8?B?eDhVbUZJWStDVTZDRzhvTnQ1eWZYYnBrbERRZ3FsNGlrV2p0bjJXTlU1TDVk?=
+ =?utf-8?B?a2l0T2Uzd0t6bXpmSzVtOTlCSnpUMjViVlh1RHIwa3N3dnd2VEdVcjU1aGZY?=
+ =?utf-8?B?M0U0YXhadWpSbGp5RmJBbHZBb24rOFIxZUZmWW1Bd1o3bHpxTytEYi9ad0M5?=
+ =?utf-8?B?UDEvdGJYY1dNcjM1dFI1Q010Q1NwaTdzTVJRL2FWdW04czhQL09rcElLTzBv?=
+ =?utf-8?B?RlRZSlludmlybzhLKzd5RERObkt1TEpyZHlVd0pOck1MR01mRmozTWd5QmVW?=
+ =?utf-8?B?ZEozU2w1ejAzTXpISDNOOTFxd0IwY1kzdHhQMkVxMktReDlqNnpnbmhSeFhl?=
+ =?utf-8?B?MWljbVZWbEIyYTN0ZXF6VUJBUktTaE5YZjFhMk16MC83U3dkV2hPUUNIcFpo?=
+ =?utf-8?B?OHVyUU10and6U1BYV09FMFBtTXdtMmgzMHY0alpwYXFCekZqaW4xQWVtSGFY?=
+ =?utf-8?B?amkrRVJaRDB1YWpIck9UYmZSbHBHVGpMcW5ZWWQxOHNoVi9RODM4R1I3TXpo?=
+ =?utf-8?Q?82nuaQGrBaaEF?=
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-ID: <CAA70096EAD5834DBDD3BDC7B107F782@EURP194.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,205 +174,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 04c981f3-8769-480b-7bf4-08df66b35045
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 20:27:24.1438
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0P194MB2311
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (1) · Medium: 1 (2) · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] route4_classify() in net/sched/cls_route.c reads dst->tclassid
-  into `id` at line 147 and uses that value for the fastmap check and…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but `route fromif
-  DEV` filters in net/sched/cls_route.c only match when DEV's ifindex is…
-- [Medium] This problem wasn't introduced by this patch, but an in-flight
-  route4_classify() can store a stale fastmap entry after…
-- [Medium] This problem wasn't introduced by this patch, but
-  route4_classify() in net/sched/cls_route.c calls inet_iif(skb) at line…
-
---
-
-net/sched: cls_route: store fastmap entries under the full id
-
-This commit changes the fastmap key used by route4_classify() from the local
-id, whose lower half may already have been cleared for the wildcard pass, to
-dst->tclassid. The intent is that results from the wildcard pass are cached
-under the realm that later lookups will actually use.
-
-> diff --git a/net/sched/cls_route.c b/net/sched/cls_route.c
-> index 6f8b4a98bb842..b1279a5980c4b 100644
-> --- a/net/sched/cls_route.c
-> +++ b/net/sched/cls_route.c
-> @@ -125,7 +125,7 @@ static inline int route4_hash_wild(void)
->  		}						\
->  		return r;					\
->  	} else if (!dont_cache)					\
-> -		route4_set_fastmap(head, id, iif, f);		\
-> +		route4_set_fastmap(head, dst->tclassid, iif, f); \
-
-[Severity: Medium]
-Can this second load of dst->tclassid return a different value from the one
-route4_classify() used for the lookup?
-
-The fastmap check and the filter walk use the value read earlier:
-
-	id = dst->tclassid;
-
-The key is now read again here, and also in the ROUTE4_FAILURE store at the
-end of route4_classify().
-
-In net/ipv4/route.c, rt_set_nexthop() makes the rtable visible to other CPUs
-before tclassid is final:
-
-	rt->dst.tclassid = nh->nh_tclassid;
-	...
-	if (unlikely(fnhe))
-		cached = rt_bind_exception(rt, fnhe, daddr, do_cache);
-	else if (do_cache)
-		cached = rt_cache_route(nhc, rt);
-	...
-	set_class_tag(rt, res->tclassid);
-	...
-	set_class_tag(rt, itag);
-
-With an ip rule that sets realms X, a route without a realm of its own, and
-itag == 0, could this happen?
-
-CPU0
-rt_set_nexthop()
-   rt->dst.tclassid = 0
-   rt_cache_route()
-
-CPU1
-route4_classify()
-   id = dst->tclassid (0)
-   walks the table for realm 0
-
-CPU0
-   set_class_tag() changes tclassid to X
-
-CPU1
-   route4_set_fastmap(head, dst->tclassid, ...) stores the realm 0 result
-   under X
-
-Later packets with realm X and the same iif would then get the wrong class,
-or a false miss, until the slot is overwritten or the fastmap is reset.
-
-Before this patch the key always came from the single snapshot in id.
-
-Would it be better to save the full id in a local variable before it is
-masked, ideally with the initial load done via READ_ONCE(), and pass that
-variable to both route4_set_fastmap() calls?
-
->  	return 0;						\
->  }
->  
-> @@ -194,7 +194,7 @@ TC_INDIRECT_SCOPE int route4_classify(struct sk_buff *skb,
->  	}
->  
->  	if (!dont_cache)
-> -		route4_set_fastmap(head, id, iif, ROUTE4_FAILURE);
-> +		route4_set_fastmap(head, dst->tclassid, iif, ROUTE4_FAILURE);
-
-[Severity: Medium]
-This is a pre-existing issue, but can an in-flight route4_classify() store a
-stale result here after route4_change() has linked a new filter and reset the
-fastmap?
-
-The filter walk runs under RCU without fastmap_lock. The lock is only taken
-later in route4_set_fastmap(), where the check is:
-
-	if (f == ROUTE4_FAILURE || !f->dying) {
-
-This accepts ROUTE4_FAILURE, and any live but less specific filter, even if
-the table changed after the walk:
-
-CPU0
-route4_classify()
-   walks the table for realm R, finds no match
-
-CPU1
-route4_change()
-   rcu_assign_pointer(*fp, f);
-   route4_reset_fastmap(head, fold);
-
-CPU0
-   route4_set_fastmap(..., ROUTE4_FAILURE)
-
-Packets with realm R and the same iif would then bypass the new filter until
-the slot is overwritten or the fastmap is reset again.
-
-The patch does seem to widen the exposure. ROUTE4_FAILURE and second-pass
-results used to be stored under id & ~0xFFFF, so lookups for realms with a
-non-zero low half did not hit them. They are now stored under the full id.
-
-Could a generation counter, sampled before the walk and checked under
-fastmap_lock before storing, close this?
-
->  failure:
->  	return -1;
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but do route fromif filters only
-match when the ifindex is a multiple of 16?
-
-route4_change() picks the bucket for a new filter with:
-
-	h = from_hash(f->handle >> 16);
-
-For a fromif handle, from_hash() returns:
-
-	return 16 + (id & 0xF);
-
-route4_classify() searches the bucket given by route4_hash_iif():
-
-	return 16 + ((iif >> 16) & 0xF);
-
-inet_iif() normally returns a plain ifindex, and route4_policy caps
-TCA_ROUTE4_IIF at 0x7FFF. For any ifindex a filter can name, the lookup
-therefore always uses bucket 16.
-
-A filter for ifindex 2 is linked into bucket 18, so it is accepted and dumped
-correctly but never visited by route4_classify(). The resulting miss, or the
-result of a less specific filter, is then cached by the route4_set_fastmap()
-calls changed in this patch.
-
-The existing fromif test in tc-tests/filters/route.json (6573) only checks
-the filter dump, so it would not notice this.
-
-Should route4_hash_iif() return 16 + (iif & 0xF) to match from_hash(), as a
-separate patch?
-
-[Severity: Medium]
-This is also a pre-existing issue, but what does route4_classify() use as the
-input ifindex when the skb carries an IPv6 dst?
-
-The dst is only checked for NULL before this call:
-
-	iif = inet_iif(skb);
-
-inet_iif() treats the dst as a struct rtable:
-
-	if (rt && rt->rt_iif)
-		return rt->rt_iif;
-
-On 64-bit builds, rt_iif in struct rtable overlaps the first four bytes of
-rt6i_dst.addr in struct rt6_info. For filters attached with protocol ipv6 or
-all, IPv6 prefix or address bytes would then be used for fromif matching and
-as part of the fastmap key.
-
-For example, a route to 2000::/3 gives an apparent ifindex of 32 on
-little-endian.
-
-Can this miss the real input interface, or match an unrelated fromif filter?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228212134.413346-1-omermetekaya0%40gmail.com
+SGkgSmFrdWIsDQoNCk9uIFdlZCwgMzAgRGVjIDIwMjYgMDc6MTg6MzUgLTA4MDAsIEpha3ViIEtp
+Y2luc2tpIHdyb3RlOg0KPiBGV0lXIEkgaGF2ZSB0aGlzIHF1ZXVlZCB3YWl0aW5nIGZvciBhIGNv
+d29ya2VyIHRvIHRlc3Q6DQoNCkkgdHJpZWQgaXQgb24gYTc5NTQzYzEwYjIwIChhcm02NCBndWVz
+dCkuIEl0IGRvZXMgbm90IGNoYW5nZSB0aGUgNjRLIE1TUw0Kc3RhbGwuIE1lZGlhbiBHYml0L3Mg
+YW5kIGZpbmFsIHNrX3JjdmJ1ZiwgMTIgcnVucyBvdmVyIHRocmVlIGJvb3RzOg0KDQogIGRldmlj
+ZSwgcmVhZCBzaXplICAgICBtYWlubGluZSAgICAgIHlvdXJzICAgICAgICAgSmlheXVhbidzICAg
+ICBib3RoDQogIGxvLCA0SyAgICAgICAgICAgICAgIDc2LjEgIDEyOEsgICAgNzQuOCAgMTI4SyAg
+IDExNS41IDEzMTdLICAgMTIzLjYgMTMwMksNCiAgdmV0aCBtdHUgNjU1MzUsIDRLICAgNzYuMiAg
+MTI4SyAgICA3NS4yICAxMjhLICAgMTE3LjcgMTMwMksgICAxMjAuNCAxMzAySw0KDQpJIHNhdyBu
+byBjbGVhciBjaGFuZ2UgYXQgTVRVIDE1MDAuDQoNCkkgYWxzbyB0cmllZCBzb21ldGhpbmcgY2xv
+c2UgdG8geW91ciBjYXNlOiB2ZXRoLCBNVFUgMTUwMCBzZW5kZXIsIDkwMDANCnJlY2VpdmVyLCBY
+RFBfUEFTUywgMjAgbXMgUlRULCB0Y3Bfcm1lbVsyXSA9IDYgTUIuIEZsb3dzIHdpdGggc2tfcmN2
+YnVmDQpzdGlsbCBhdCAxMjhLIGFmdGVyIDY0IFJUVHMsIHdpdGggYSByZWFkZXIgdGhhdCBwb2xs
+cyBldmVyeSAyMDAgdXM6DQoNCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtYWlu
+bGluZSAgIHlvdXJzDQogIGFzIGlzICAgICAgICAgICAgICAgICAgICAgICAgICAgIDIzLzYwICAg
+ICAyMy82MA0KICB3aXRob3V0ICJjb3BpZWQgLT0gaW5xIiAgICAgICAgICAxMi8zMCAgICAgIDAv
+MzANCg0KU28geW91ciBwYXRjaCBmaXhlcyB0aGUgdGhyZXNob2xkLCBidXQgd2l0aCB0aGlzIHJl
+YWRlciB0aGUganVzdC1hcnJpdmVkDQpkYXRhIHlvdSBtZW50aW9uIGlzIGVub3VnaCB0byBrZWVw
+IHRoZSBmbG93IHN0dWNrLiBSZW1vdmluZyB0aGUNCnN1YnRyYWN0aW9uIHdhcyBvbmx5IGEgd2F5
+IHRvIHNlcGFyYXRlIHRoZSB0d28sIG5vdCBhIHByb3Bvc2FsLiBXaXRoIGENCmJsb2NraW5nIHJl
+YWRlciB0aGUgc3RhbGwgd2FzIHRvbyByYXJlIHRvIGNvbXBhcmUgKDEvMzAgYW5kIDAvMzApLg0K
+DQpJIGRpZCBub3QgdGVzdCBhIHJlYWwgTklDIG9yIGEgMTYwIG1zIFJUVC4NCg0KQW4gQUkgYXNz
+aXN0YW50IChDbGF1ZGUpIGhlbHBlZCB3aXRoIHRoZSB0ZXN0aW5nLCB0aGUgYW5hbHlzaXMgYW5k
+IHRoaXMNCm1haWwuDQoNClRoYW5rcywNCkphbWVzDQo=
