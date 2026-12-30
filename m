@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652409;
-	b=1sf8jJ125pZhj4c8tpKHTvgGeWf3xYAjjqfmZGH7rQwvCnF1lfvCTLELlGCzrF+NhnbU
-	 1mAIfHbMb7mUCyiBnCy6uGVA2O1k6889CLElyZGR9sk4bgZXCxiNWcGSsApeztiqHrhCT
-	 UcuXYJb2QCoILmY0PaG4+d/bsAyTLWekx2+Wx8wd0zMptt9EgcQW0UmhJ7Io3esbtsp7a
-	 nxfjNqbfP5eWNLypI0mrhLSHnuziZ/MXpQ1MWntH63n2cD3gdf2KjdE4evbOvj/fkST1B
-	 EznnaTMjipY1tW0XNGrpTVdONi1LClys7V6HUM99PrEiaLPlbxcBW+sygsKB4yptPEA==
+	t=1798652411;
+	b=W8ME+L65ZSoE/v5NGp5nMTy4AUuOJc23gzKSJE+IKS8WJVMYYX/WNfDufZdeRKqr/l3u
+	 1LLXvhFrwdDX3m1TBSJ6zdSp6G3UbR/60MHClHXWmWySPAmzquMNk6k6BNbCme9CjWmsz
+	 9lD9QIFkvhQt7nG5boRqSuJUaGiVFfvWTe7Q9W3YAZiNrLNG+jLxBAD7+uc+c6izWEQa0
+	 XImuEW+5KQvIftIvipsq419k3Zzedk1d9AHrFqWZ0k/JfppgP4X4HSwZTcYV1NL2axudL
+	 DTa6I6HHfJTeXixASrRipeRzh/zim7TGwF7XCjajUvJhMRR6BhQf0d5qvOw2A2IG72Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652411;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=wDY8D+avIOqz68asEm/XlyltIuReRsF8la8Sisig9lQ=;
-	b=gN2+Kky/mENoc7ncip8ZZAMAbm+ePcguv1Af4CItkBH/LugzcwKO7OZNf8/5Q6NkNe1v
-	 MxnsIJbUiyAbp6X01oYkjEMmRr5vyh82NKZh96VoA1ZIHdOMjBeqS/P2x9rLK2pT8Eloo
-	 /S1gJ5eQyrKP7FzGDUWYOu0AxfztzwIy9ss37rYpDtiJMhsZtTJtgQLw4LX/4eClQCKpu
-	 ngb0Xq8TNUmHjfbw4HBTjg7IjWGntN/EYQA/yCDMf83IbHhs+iCQcRQlX+OwEMqwevad1
-	 xOx7ZT4xXa3skDWHaSYSg0CwYm+81pj/ybN6Ruqu7kYy3MRy8OLusgbsD0k4iZTg2Kg==
+	bh=AMQ7VrwzWby4cqp+A1rrxI+tXGhzWSlv+T7KDtlwUao=;
+	b=JU+7Dv8rYp0vB4Up2+uMKGd4dlaby33HznXJnnqAmV5anko/6oRewlrY3nXD7sfVtmOL
+	 8SNUT85DKGV8neI9EtVfjhIo2cGuGYkr5j6m/gUU305gUK6wYpfdFFa37Z4kK6/7Y4pIq
+	 Qyd+CzLuRWkgj14iPB0fOayIGLUVWAc7LTn8tCiZWfTuxQOF5iiMSfJc1SWoWaBbh0TdD
+	 fFqed/sK61HX9BqtEmXooFu7eGAYwDJ5rbWo6V2P8IpySvfnXMSUqphQ+aMmGS4hSDDAY
+	 W1ddAEd7LrA6douGAHiF9yJqEXk8gGJnTsIheiKOGFo/U/076vkqYOn0b88P7U9Uoaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSxcw1xY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTa5LGF1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E065E606A698;
-	Wed, 30 Dec 2026 17:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD23E606A698;
+	Wed, 30 Dec 2026 17:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSxcw1xY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 823981F000CE;
-	Wed, 30 Dec 2026 17:40:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTa5LGF1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8187D1F000C2;
+	Wed, 30 Dec 2026 17:40:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652408;
-	bh=wDY8D+avIOqz68asEm/XlyltIuReRsF8la8Sisig9lQ=;
+	s=k20260515; t=1798652411;
+	bh=AMQ7VrwzWby4cqp+A1rrxI+tXGhzWSlv+T7KDtlwUao=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=QSxcw1xY0TOanJf3jRVXKvg/FreFo8bQqbCOl7mblzRYzEW8heq4nw2TmWkx2BQbh
-	 8GAMtNKzLlwC2ilRcGMfYLNgYZ7DCBjgRvMQ9ni8ZIF2HzVuDMxUMvZ6Nm9aeJUaaI
-	 d+eDktmRWpN/h9xBJS4IVEz0JwRm12dZJLXK9eobCbGgTFgGWSC3lhvXMPSL5XxmHD
-	 Q/9mBINRwu/R25DR7OR9D9+EzzUvDtVyPi5awdkEBaXJR/ZqdSo7xUIUzfIuMZLyYR
-	 TzvnGxi4EWjAcbtmwpmPClk8P15VzARaEQVRnxMTdilQ19oRX10moGar+DRJOENCH0
-	 kVbUygcMgyrgQ==
+	b=eTa5LGF1puV71Gzt1htKT3NCt6Kfy9WOyuPgPwaw10kTBQPlQ/1McLcZXvDCAFS8b
+	 IgvwckCVIamuBz0P+vYcUHdIJauqsv26pMlZ306FMIRfm0MHc3HyoUOMrHZcL0TCVE
+	 XCgErVs1UmQ7BQot4y1TnMeq6L06Wbw7z2PZTjLy0bFj//AOkybxfUyV354eAwMVBu
+	 RXVtbL6MhYLQjHvl8yAmvYGiU7at+SapmXuehXgvGMEP8fIO3h31G4qxHNO/0YRLMx
+	 XeBFfE1tnRjMiH6HlWHx5cOstJDfncUrC5lK8VVOnV5WKn/BmzLYMxj1p3MkA6KPvm
+	 ArMoZ1vHqVsXQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79BBA380820F;
-	Wed, 30 Dec 2026 17:40:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79C11380820F;
+	Wed, 30 Dec 2026 17:40:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] ipvlan: use the local IPv4 address,
- not the peer address
+Subject: Re: [PATCH net v2 1/2] ipv6: ping: validate flowlabel ownership
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179865240703.3603518.17250201609832198766.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 17:40:07 +0000
-References: <20261222023312.49633-1-evanfengff@gmail.com>
-In-Reply-To: <20261222023312.49633-1-evanfengff@gmail.com>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com,
- willemb@google.com, horms@kernel.org, maheshb@google.com,
- kjlx@templeofstupid.com, netdev@vger.kernel.org, stable@vger.kernel.org
+ <179865241003.3603518.13273583777772046546.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 17:40:10 +0000
+References: <1797976411.203628.10527506025691342066-1@proton.me>
+In-Reply-To: <1797976411.203628.10527506025691342066-1@proton.me>
+To: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 21 Dec 2026 18:33:12 -0800 you wrote:
-> ipvlan keeps the IPv4 addresses of its interfaces in a table and looks
-> up there which interface a packet is for. The table is filled from
-> ifa_address, which is the peer's address when an address has one.
-> After
+On Tue, 22 Dec 2026 21:53:40 +0000 you wrote:
+> Unlike UDPv6, ping_v6_sendmsg() does not validate flowlabels supplied
+> through sin6_flowinfo in the sendmsg sockaddr or an IPV6_FLOWINFO cmsg.
+> A ping socket can therefore transmit packets carrying a flowlabel
+> allocated exclusively to another socket.
 > 
->   ip addr add 10.4.0.11 peer 10.3.0.254 dev ipvl0
+> Validate flowlabels supplied through the sendmsg sockaddr or ancillary
+> data with fl6_sock_lookup() after ip6_datagram_send_ctl(), returning
+> -EINVAL on lookup errors. Leave connected sends without a sockaddr or
+> ancillary data unchanged, relying on the connect-time validation in
+> ip6_datagram_dst_update(), as UDPv6 does.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] ipvlan: use the local IPv4 address, not the peer address
-    https://git.kernel.org/netdev/net/c/34343e319154
+  - [net,v2,1/2] ipv6: ping: validate flowlabel ownership
+    https://git.kernel.org/netdev/net/c/5b84b9539c69
+  - [net,v2,2/2] selftests: net: test ping flowlabel ownership
+    https://git.kernel.org/netdev/net/c/e5128bca0025
 
 You are awesome, thank you!
 -- 
