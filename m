@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.59.206.189
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632944;
-	b=cfvT3PEBWsBtuEHYSkZ6MptqmXmjkmrdEKRLRiVRbaVpU9MbeYPEJrDCdCKvGtm6Vc4K
-	 gWXVT7fR4ur3KyihhfCeuGFGbY3Rcu1cCM2aBs+yMZBNolRDIDyVHXGKRYfnMew0oZv6x
-	 vkvpfBZJqvRsTc1BUW3qgu1UFRPGU8IdVdg0lEyCEv+fUUIUS+A+wexrvaldAruCG+4qu
-	 Nk/6wkhn3t7cTG8dy4lJ+Jk8ktp57ESE9ZoLqYJymgifrR67JiZ+lSJeOOZAOwmD4jhXC
-	 qnM6hay7X6t8/+4UhvxLDiOmf+B1NgsIwz7IZeqyGV4wz8FHAgkDSEeUd+iiOA6fTDg==
+	t=1798632966;
+	b=FMgqvc67yfXpoUu6PGaZ6svDH58csKDRj5fjFg7ZUUQMoakgfXf0SP7Z3gIxSzQfbwkK
+	 efYA7q+1XS4TpqJ1tw8Q/+ufWuAvjCbZXpKIxBjKJCVsMStn7PQ8AUi1vmXRJCU9bjh84
+	 hLgZxIhTiR3COWY5ooOYHWyCT3B/4GoUeJ8jJ1EuvqkEIg29wocZExthrDxrrqknkEubV
+	 KHhxuFJXtWPCW57RvaZKwb8tSM9p1rDmdRwayhEcYesR4H6R0CWJau0BIc/USgfdh7DMb
+	 UBpcZjSBufevzfHd+Q2hERWRYB+I5WFGj3gp3VtBWOiOA5tNMP+88osm0X2kUiy/dlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632944;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
-	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=85k89wT0+OI45QVDxLaQN0S0kxPL+/vGx8lORTeMIHM=;
-	b=37YcfSuOQk+dr0l09cuL/8ZDHdo+kJefI/qELEtCTrXOcUuCjJnaAjvPgyyav+4u6IyH
-	 fdOrd12OrmnkImQm3q2Vl+TE+r9R4lEjXOUl+dMjIWUWL8R5RyOozvpYfVLBCIgeirce/
-	 GH/SL7VMbv+AL4USYGO8jBrVFx2rLa89PFyEyrSgxTTsuKq2Ktk4mswdDOet8pPzY70OB
-	 0aGYEBQzCtxgMyLbD0HDSIoCrFFpJRHQo/KruwI8+exjp4VjwDGupMSzpOWG4E9rTmxkm
-	 Ab2wGB4I7diZmk/DgN3X8+40lJ+8rk+Gn2M/wscvUeGZdYJ9ScpwzKmGBUdXoE8J3pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632966;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UTl0iNng6+rRr8fHuEXZYVZ6F34jYaPlDHvY6nTtIb8=;
+	b=cjrwsTR0QKIIsizIsMvC5C4bVph7V6nHLG+EorT9ymR835hcWiFrJMkU5lGcgz7OwgIJ
+	 59SKkYIbivV4Zl3f89Y+kPn5K4nwWLO1zxpZMY98MPy6227wUXXKuPi/U6prat9jjsetQ
+	 A5DUG78xdAEGkUkb4u0PzgRFT2mYdyagOswmILk3O+27RX1Ju8m9BpzT9lUeEYTcCBstl
+	 zBcQDKU93cKov98JiZKNn2O9V9tY6jjjie1tU3XLsCQDx/+d+E6mFtbO8Y44PMP9CAUxa
+	 jIl2XyHkWVcK5RBokHjNy5E8BSttxMC5erL0aheOJWhYyCunhbheC4mPZJQesQmKgNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=S17+7cfq;
-	arc=none smtp.remote-ip=194.59.206.189
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [194.59.206.189])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFlEbZoX;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE2C606A31F;
-	Wed, 30 Dec 2026 12:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE2C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26249606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:16:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26249606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=S17+7cfq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798632926; bh=mvrOscOKavaqelBgKppORZpNy+v5p5DueEcCx/CjRck=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=S17+7cfqw++KDZ3hJq7hRw6gyUKPu60Au2IaxrVlqC1lyfHcsR4cgxAuJHZeJpDDv
-	 CsezPZefMMnzqYKvLTqq8gxA77qF2x6X6A3tf9aJD/tGf3+QdrYr8hF9pZfBlAhFgN
-	 3z1f4MwdDRCQM3ry7dWzdaDH03KiRyeQc5dZdK85Y7z3uFSQvQBC6APkyMFNM5lZ8N
-	 Q6dKWp+8e2C5aPeYDRdIQrKaDLLz2I10bQiAMoxjXWtQieaCh9Em6QIWYAUuzaHyaJ
-	 1YLppxfBu5TZSaBH8IYumhYQCMeURZgPjDyfbbhN83ithRbPU0QKVrZWVjynkQZcRG
-	 HcAEkISe+0Wig==
-Received: from relay02-mors.netcup.net (localhost [127.0.0.1])
-	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jzptk4zP9z4NG2;
-	Wed, 30 Dec 2026 13:15:26 +0100 (CET)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jzpsR14Hdz84LS;
-	Wed, 30 Dec 2026 13:14:19 +0100 (CET)
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzpsb1QL7z8sYN;
-	Wed, 30 Dec 2026 13:14:27 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id 6E18080180;
-	Wed, 30 Dec 2026 13:14:26 +0100 (CET)
-Authentication-Results: mxe95c;
-	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFlEbZoX
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f717c96531so43023405ad.3
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:16:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798632965; x=1799237765; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UTl0iNng6+rRr8fHuEXZYVZ6F34jYaPlDHvY6nTtIb8=;
+        b=vFlEbZoXTyztJR63BDb4AVMiKneZwhy6pN2lxfHVCYXkTcQvIzvMKFMRyad6qVKy/B
+         scwOytnBInDDUN6LfPQw1qDnWFBRKLjtcJEVhB/57Gc+a2opWyAIP0vJXLMzzB2s/ske
+         9GJWP4NWJW7asZlN5chz75X8oFT/B0+MxuRDMD4LBUJ8vMrDlj543dsrF+jHaArgEWnR
+         0GRJrpYZjbJtW9hCei4irGZOcK4ciMlh9VQWTeKkZDvgayBv1rRmmA36hDWfZgOLr6Oh
+         NoZpaRymLQblNNVZOmVdEMOB8uNUh4kFrohK7u5qHvnUO/78zhBatithc9cYR7ExXsns
+         XIBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798632965; x=1799237765;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UTl0iNng6+rRr8fHuEXZYVZ6F34jYaPlDHvY6nTtIb8=;
+        b=QNOjdQwByaFkY9h6qLhA23o6aWwQdMMeQTjOngEFIt13fS3r6O9xZl7LtMRvgHXVjL
+         OO1C/dzX9l2SaqWjio5bnNwAWR0sbwx7BpoVFii8SHe4LFIXu6VgtDM2lyQ9LAwBxSVk
+         ieNMB7LlMWJN8NXXcKbXfExUkQzKM6zobOnEsshEZtLdaqCoz+LfXAIVvu9GCX5x51yy
+         5/Q3ESRtSAJLC/PaCLiyL+PBpzpYA/Emb6/t4pWfI7ZU3JFOXexTk1QQYDPVIBn3I8/X
+         LgRl4unPQE0xV1tttOFlUbpm8gIsaSCq4MLSFR1701phRj9LU29rQziw0d2HZ8fsCgpg
+         1aKg==
+X-Forwarded-Encrypted: i=1; AL+hErHhE1+hGWip2vvETLi0kQK/4o+7ozaM+ha7IXEyhfnYj9mcUvI9/sMKJi/LZI0/IFmAzlIpFag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrj0yNGJ+AgjQIgH5hvWKAfVljSXdezJmZ76vXTFjq1csYl0Hd
+	ON4tvPN6I2bjPZdLEROQDoqE5kQELR9BagYRjCO/7VwdwH1ajPVPdohg
+X-Gm-Gg: AZFdTZfw2MZlm8kseMQpSyAyi52JJJWevCNgjplAXssZaGvS3wG60dwDHt/ZYBGRf20
+	J7V8Bx9Kmn9M3M+u/Irx6Js+ULSq66Obte53OXAy+Wh+2RlqVmFlf0P/QPnNYFvlJbKfG4/Y797
+	BRpFk+m/nSaaNzr/wHrKhJeqAfNvQMpflXBaxLRfhF9ISAP7OD1my9NGfPFp1cKoBGRnZuBGSLD
+	V7vfPuRe3QFtppbpRiyVYXUp8Q1s+inbxBnFL232hWZ9JADWCIalSjM0VhQgX1uN5aLVAkEaMnD
+	XXXyPJHrRkT034cepcX4FDkomTrnOaAmrZqJ9+l9GfxE0Uz8Fr/tdKG4pPboC6Nmb1EDse8PI8E
+	eEcwEX1Co77B0A4zCmCe01BBaYFxfeYRvzg7V9Qk4OfPaP4n2KW3fy5rFIrF9j3e8qD3o1RsW/y
+	3xLmPZV0ZfU6/mqGqlnJxKuGW8fz5ON9OxPXCikNo0I3YHP4xX5ojHC3rx5BRt6M97i6XEBK+hK
+	61DCFx4RLobR3wNOR0NJbByTTwFdXaPa25rS0c13g+rFfeFn1Dxwbj6drEUYok/J/lp3bYQrvG1
+	NSeTL1rnFiYPFBA0KmyVGDfvW7k9B6e2yDK679AauAvOmoXOCgACgNX0Hvsc1kTzYa3wnnJSx7h
+	QVUjp4KiMVtZ0
+X-Received: by 2002:a17:903:191:b0:2e9:6788:9381 with SMTP id d9443c01a7336-2f771d456c8mr199752975ad.7.1798632965291;
+        Wed, 30 Dec 2026 04:16:05 -0800 (PST)
+Received: from power-NF5468M6.. ([202.120.234.6])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm177092405ad.18.2026.12.30.04.16.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:16:04 -0800 (PST)
+From: Yiming Qian <yimingqian591@gmail.com>
+To: John Fastabend <john.fastabend@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	HW He <hw.he@mediatek.com>,
-	Zhaoping Shu <zhaoping.shu@mediatek.com>,
-	Daniele Palmas <dnlplm@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net 1/2] net: wwan: mhi_wwan_mbim: Use the session ID to look
- up a link
-Date: Wed, 30 Dec 2026 13:14:10 +0100
-Message-ID: <20261230121416.623279-2-kernel@phwe.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230121416.623279-1-kernel@phwe.de>
-References: <20261230121416.623279-1-kernel@phwe.de>
+	Sabrina Dubroca <sd@queasysnail.net>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Ayush Sawal <ayush.sawal@chelsio.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Yiming Qian <yimingqian591@gmail.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org
+Subject: [PATCH] net: tls: preserve shared-frag marker in device records
+Date: Wed, 30 Dec 2026 12:15:55 +0000
+Message-Id: <20261230121555.690-1-yimingqian591@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,69 +105,81 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179863286680.3060049.14060156913371942139@mxe95c.netcup.net>
-X-Rspamd-Queue-Id: 6E18080180
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Action: no action
-X-NC-CID: hKvRo251xOOvvyzdnvINniU4MUCL7Z94qaaGdwDpxg==
 
-mhi_mbim_newlink() checks whether a link with the same ID already exists.
-Since commit 501fe52aa908 ("net: wwan: mhi_wwan_mbim: use correct mux_id
-for multiplexing"), this doesn't work anymore on the Foxconn modems with a
-non-zero mux ID. The link now stores its session ID, which is the mux ID
-plus the link ID, but the check still looks for the link ID alone. The same
-link can be created twice, and then only the newer one receives packets.
+Device TLS can retain externally backed pages from MSG_SPLICE_PAGES in
+tls_record_info.  The record stores only fragment descriptors, so paths
+which rebuild an skb from the record lose the fact that those pages may
+still be writable through another owner.
 
-Use the session ID for the check and for the hash.
+Chelsio's kTLS TX record reconstruction path copies those fragments into
+a fresh skb and takes references to the pages without restoring their
+shared state.  The new skb therefore reports that its frags are private
+even though it references the same shared pages as the record.
 
-This was discovered by manual code inspection. It was reproduced in QEMU
-with a simulated modem with mux ID 112. With the fix, creating a link again
-fails with -EEXIST, as it did before that commit. Not tested with a real
-modem. The kernel selftests don't cover this driver.
+Record SKBFL_SHARED_FRAG on tls_record_info when MSG_SPLICE_PAGES adds
+externally backed pages, and restore it when Chelsio rebuilds the skb.
+Existing Chelsio TX remains read-only, so this is a hardening fix that
+preserves the skb ownership invariant for future consumers.
 
-Fixes: 501fe52aa908 ("net: wwan: mhi_wwan_mbim: use correct mux_id for multiplexing")
-Cc: stable@vger.kernel.org
-Signed-off-by: Philipp Weber <kernel@phwe.de>
+Signed-off-by: Yiming Qian <yimingqian591@gmail.com>
 ---
- drivers/net/wwan/mhi_wwan_mbim.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c | 1 +
+ include/net/tls.h                                              | 1 +
+ net/tls/tls_device.c                                           | 3 +++
+ 3 files changed, 5 insertions(+)
 
-diff --git a/drivers/net/wwan/mhi_wwan_mbim.c b/drivers/net/wwan/mhi_wwan_mbim.c
-index 12744535a216..030428912746 100644
---- a/drivers/net/wwan/mhi_wwan_mbim.c
-+++ b/drivers/net/wwan/mhi_wwan_mbim.c
-@@ -561,16 +561,19 @@ static int mhi_mbim_newlink(void *ctxt, struct net_device *ndev, u32 if_id,
- {
- 	struct mhi_mbim_link *link = wwan_netdev_drvpriv(ndev);
- 	struct mhi_mbim_context *mbim = ctxt;
-+	unsigned int session;
- 	int ret;
- 
-+	session = mhi_mbim_get_link_mux_id(mbim->mdev->mhi_cntrl) + if_id;
-+
- 	link->mbim = mbim;
--	link->session = mhi_mbim_get_link_mux_id(link->mbim->mdev->mhi_cntrl) + if_id;
-+	link->session = session;
- 	link->ndev = ndev;
- 	u64_stats_init(&link->rx_syncp);
- 	u64_stats_init(&link->tx_syncp);
- 
- 	rcu_read_lock();
--	if (mhi_mbim_get_link_rcu(mbim, if_id)) {
-+	if (mhi_mbim_get_link_rcu(mbim, session)) {
- 		rcu_read_unlock();
- 		return -EEXIST;
+diff --git a/drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c b/drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c
+index 4d645771596..3087a5486f4 100644
+--- a/drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c
++++ b/drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c
+@@ -1664,6 +1664,7 @@ static void chcr_ktls_copy_record_in_skb(struct sk_buff *nskb,
  	}
-@@ -581,7 +584,7 @@ static int mhi_mbim_newlink(void *ctxt, struct net_device *ndev, u32 if_id,
- 		return ret;
  
- 	/* Already protected by RTNL lock */
--	hlist_add_head_rcu(&link->hlnode, &mbim->link_list[LINK_HASH(if_id)]);
-+	hlist_add_head_rcu(&link->hlnode, &mbim->link_list[LINK_HASH(session)]);
+ 	skb_shinfo(nskb)->nr_frags = record->num_frags;
++	skb_shinfo(nskb)->flags |= record->flags & SKBFL_SHARED_FRAG;
+ 	nskb->data_len = record->len;
+ 	nskb->len += record->len;
+ 	nskb->truesize += record->len;
+diff --git a/include/net/tls.h b/include/net/tls.h
+index 660d86c9a28..d6b218d90d5 100644
+--- a/include/net/tls.h
++++ b/include/net/tls.h
+@@ -153,6 +153,7 @@ struct tls_record_info {
+ 	u32 end_seq;
+ 	int len;
+ 	int num_frags;
++	u8 flags;
+ 	skb_frag_t frags[MAX_SKB_FRAGS];
+ };
  
+diff --git a/net/tls/tls_device.c b/net/tls/tls_device.c
+index 8f0287c591a..8f63f8c8df9 100644
+--- a/net/tls/tls_device.c
++++ b/net/tls/tls_device.c
+@@ -359,6 +359,7 @@ static int tls_create_new_record(struct tls_offload_context_tx *offload_ctx,
+ 
+ 	record->num_frags = 1;
+ 	record->len = prepend_size;
++	record->flags = 0;
+ 	offload_ctx->open_record = record;
  	return 0;
  }
+@@ -516,6 +517,7 @@ static int tls_push_data(struct sock *sk,
+ 			zc_pfrag.offset = off;
+ 			zc_pfrag.size = copy;
+ 			tls_append_frag(record, &zc_pfrag, copy);
++			record->flags |= SKBFL_SHARED_FRAG;
+ 		} else if (copy) {
+ 			copy = min_t(size_t, copy, pfrag->size - pfrag->offset);
+ 
+@@ -1155,6 +1157,7 @@ int tls_set_device_offload(struct sock *sk)
+ 	start_marker_record->end_seq = tcp_sk(sk)->write_seq;
+ 	start_marker_record->len = 0;
+ 	start_marker_record->num_frags = 0;
++	start_marker_record->flags = 0;
+ 	list_add_tail(&start_marker_record->list, &offload_ctx->records_list);
+ 
+ 	clean_acked_data_enable(tcp_sk(sk), &tls_tcp_clean_acked);
 -- 
-2.53.0
+2.34.1
 
