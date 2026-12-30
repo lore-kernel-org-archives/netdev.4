@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798631902;
-	b=lCq7LpiA+htlnWssaSLGWLMevHkTQSanuGBOvgBmGEpOapoGmVYqar0As7qN9lZoiAmu
-	 mZdNBfaHmluruqp2Awcou8NDlbOYI5bsrRrdtAY/2Kc9vdqjk30O0i8Sk3AjHRFLYDu+1
-	 QrsZ7YhLGVLKG3S8g8kxVAG+4m9hsbxaSh/LpSA+mhOJOaEyFh17jTRh6x5iNP48XFVM6
-	 lyz0/PZ75lNzTDHCnB8EUct1HDP7UdCt8mn5XItSQm8pEjqThO3Itdg+7QGHTnj26u48A
-	 ukpk+4mJwDjWWOOffjO0Tz033ba5WWD49OAHgfymQFRB40kBfbkP5s2Y/9TEnK8vHyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631902;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lKF07WE/Vr69xtxwfY/9ArSWiD1Vbo66ePVLhgTjuoE=;
-	b=FTVILzvoZAlzZgX6libpvqVtuHzJaPmvIuKT0pNe6FtnFw1S3o7y417ChJXRT82m5vMB
-	 ONCUP9j2qw1WykSZbZJrFiX4cFecMsVE+NoXppDGfvy6W2dA1yc2zM7SGrE9Btb41g5Kh
-	 glBAmd99cJwSL5X2tbyJQVwoJCeaQFBo7KD7KeeOPKSOZFGSV8t6MfYq16nwCfg4Yfazu
-	 2poKks7BDzKDz0nBo83eTnHvhmci6S8VC4BIxtyczgjLyDQGt8bPMgMMx6GuHDGDLn+yE
-	 P1CMmPb2RHs3WsDwbgNYzUsc9PO6LPVyYZoBqnIQ3mAqdGg+BOJEZx/ZVVa9A/38Wng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jqNHN85r;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.46
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012046.outbound.protection.outlook.com [40.93.195.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798632261;
+	b=cLdY6TSgpziFYY1ZwTCERZF6K8EZ3dzLEaEIx4EdIgmdiPLyLRWJ76Pjf548rdnnQ1It
+	 clTDnA5Nu2OvjUyKeoEunQ+6M5se0kemTyutyDK1zdrHi384c2zM42FnJmUXgB3ieb1n0
+	 XxIShz/cn7mEFbA+xEoTIsD+yh09Z2sRGrlmtgUNNsKH3UBEF0ndjBvfrpXYcCVwTcbgy
+	 cbmSmp+vB93SihouAKaXe4/gASJIfuFW01HXkxUExhIGS5GB3GQDfztuvFLbX4Lt/hueE
+	 xfSyuJfX6JuqXMqv57ZfVWF0GcOa7/gnrHthy7MRBvNgXy52OqlzQ7oF9/jI+JvlHow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632261;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=hpYVc2TueOFVSA7B0TTog8mU2ZEezRgWMv1D3ZWXJ9g=;
+	b=j+yIXY13giiZOKbZJX4GOIh9Kas6NuQukYTH7z9vbq143pEO3un50GQTR4Mj38qLuv/6
+	 AkuE61G8P48lnDogXpysyanMzx+rQHaUs6wVL5coqE3JM/uTeLkQPwlSGaabt/e+5CfoL
+	 jDfSUellmmR0OZxEf/NeerdAj9feCLpvAv7uzyvEAFuIyKoLnJ6iTOQd40GysL89+uIvh
+	 pU4tKuEbQnsQ9m+PqA1dLa9qiLUCb4wKH6huxsJe3a8G95oWLFIGBH53xN1DD7NQ4yKks
+	 Q5hqXLUn2mW9D4wcvYeCpE+g1w7KgelDaX3/MtQgIQUmKpMl/mMQIhInuumXxoV1NoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQSlojOQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDABD606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 11:58:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDABD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA0D606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 12:04:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jqNHN85r
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aqzvkLkHiHpevJRbUrO/7jvr9NP3WpRSiVL0vGh2QOyM5h3VPMmaocFfCPfgVN8bCPdAEfpwWVvqfPCsMRh621mkBqzW8Kv93KOz41Cuy3buoVZTkkAkSlb721cQPv5ZVUG+W8a7yu7tRJ7g0Na/wDTn5elq6ddHJEPCQ3CD5Cd1rR3beocNLOxw1gSjCGQAH7j6DgAHIs7Kfgz95NFQGyaBu/gGCaR3vlWxoK5wGmWp+k0ctJu18oz6zfId/VDEJyS315BBKCzL3mk9WbOl0vvxgkaGM68uztpA9wEAp8t300RnS7AeelVlB8ed9y3LfYFXuFPwcpK63xHa6jCkrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lKF07WE/Vr69xtxwfY/9ArSWiD1Vbo66ePVLhgTjuoE=;
- b=KwAgT1utUFJ8juva/1wG+SzUjCnMtqX3oiG092IrcU/tLFrKZNA0oiws+z4UNAEG5nvk5Dp/2qX4VKWX5dP9tgbhky/InJsHoX3BV1CfBhsa1w6K6P6n62VhipbAZ0RijdPYoAzESZQW7+ivHOLpnWXM3iPenC9/X9IirrJsdnamDSWqeDupFoQn2ux5PNJ+dtNr+fwFrfolqQ07gtvUWko2zf02onYkILKE7PQvtpTVzvLpqy01Vmrwg1gPb7J/ABRTw9T3sK/f8iQPLuFC+BMP5UQtLvpJuZ7zQH7DpRcAUJqbM0CNlhxbFnJRV81CWvu7UxMYVJTUEFrfsAZ8rQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lKF07WE/Vr69xtxwfY/9ArSWiD1Vbo66ePVLhgTjuoE=;
- b=jqNHN85ru+JFkpCU29TJe8WeJmVYgaxJ+TOMZBlTagJLjgIYcZdEAcQJR0GTrbm8zIUnUjJrpdnPiz2UUMo0sRqzKJSNQoPOh0CT63riM2lPxa2VDRLySuIPTbHqOD9nWo060L/UgMrZoqQhXe3idwBN0rZO6y+ypCIDYAfhzsFvV7i67TasSBoKcPlp9HmADHYQE6OFb5C8XEBwdP8MsRepGUFyQZjrvk/e8ZT6panLi7eNQyhbU9KR7B6NHgiKT1TJwaxqaK5edJh5f/jwHTZzA+S8LLx7gaD1BsRFDMlfhsLHOwIWtO6z8VaUP6+qhVyMUvVwXEOnvwIGHiijAg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by PH7PR12MB5784.namprd12.prod.outlook.com (2603:10b6:510:1d3::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Wed, 30 Dec
- 2026 11:58:18 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 11:58:18 +0000
-Date: Wed, 30 Dec 2026 13:58:08 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
-	pabeni@redhat.com, edumazet@kernel.org, willemb@google.com,
-	horms@kernel.org, dsahern@kernel.org, alex000young@gmail.com,
-	patrick.difa@gmail.com
-Subject: Re: [PATCH net] ipv6: Do not mark temporary addresses as permanent
-Message-ID: <20261230115808.GA1347786@shredder>
-References: <20261229091217.664217-1-idosch@nvidia.com>
- <179862386746.2435140.5541671249215775726@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179862386746.2435140.5541671249215775726@kernel.org>
-X-ClientProxiedBy: TL2P290CA0030.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::16) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQSlojOQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED7351F000D9;
+	Wed, 30 Dec 2026 12:04:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798632261;
+	bh=hpYVc2TueOFVSA7B0TTog8mU2ZEezRgWMv1D3ZWXJ9g=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=aQSlojOQCyCvgFyjkBvL+daqyqPMBygoUEVLBsoVC7tdW1y8BWAk17muLfjWuDXEx
+	 5EOYu+arOygI3BBCSJuu6awTYrnLfdDYNBl5MIQuy1cmVFyK9LP770zTRSpQVPTenY
+	 cx+PLEsLIbF+vGlBF2HHV/Ti7GDegV3t86zUGwk76KaEpCucZAK6JZ1V9j8EWovCmn
+	 VdNfgCl2ZHskHm6lzTgDHrDremEHfxC//Y7DdQ5v4HlZFTvz2E59WgkiLvqnzrjBNE
+	 fEvB+/nSL1HtintYp8u0FMHkkv9gHIp6dMRLUp3Md6TIZoeYEWP0FALUJSZUAxYcmH
+	 gacT0iVCLp6og==
+Subject:
+ Re: [PATCH net] net: wwan: iosm: Fix busy loop in devlink read on a signal
+From: netdev-bot+sashiko@kernel.org
+To: sinha.aryan03@gmail.com
+Cc: netdev@vger.kernel.org, loic.poulain@oss.qualcomm.com,
+ ryazanov.s.a@gmail.com, johannes@sipsolutions.net, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Wed, 30 Dec 2026 12:04:20 +0000
+Message-ID: <179863226052.2435140.6932881105704726475@kernel.org>
+In-Reply-To: <20261226170510.3240-1-sinha.aryan03@gmail.com>
+References: <20261226170510.3240-1-sinha.aryan03@gmail.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,101 +63,296 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|PH7PR12MB5784:EE_
-X-MS-Office365-Filtering-Correlation-Id: 14b8fab1-09f1-4c2c-00a0-08df666c315a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|376014|366016|7416014|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|18002099003|22082099003|261026121527099003|261022075727099003|261021123027099003|261021121427099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	waQPNdzxOs09QZmqcrzFH4RCaicY+pT/reNf6N0iZJDdBVTxPJds8vujmyzdku8SRqtkEFswXC3luL+kPt4Dj63nE88sRxVdP2olEbLeewpIUtceVFfTPQU4BAaHaDxmIKRcCVQ987ce/9TnNp/9M5zFtDL/y4FQEECwRehVzHJuJRfR/iaiFkG0pAGcifT1djM3rZFkKO+WGzdAaxdMghERfitrenNNccZaouOtbjAoF8309iQ1+Eao4pl2Wnk8YElVCD8YmXBNJISDyCX66UlMoD0THLdvOKGayIPaPxjLFN4pSoDOTc3NC0dROjfoeMCKAG7JYI/02zlKIaJQhP0fpdIiyXCdcx4/8fyl1iReieX45lA/JD0B4sNBqSmgXtvpyPpKzlEEvxqOZi3svofG17F7PnuGmcdAEbu3XcWkUhD+nL/pZOYc/TM2gM2p8G3LsqUwl2x3+FENg7go9JCRwVoK8PT4tom+yqsvoXbv7E4Ph+nNNfL1PigNykYK4yisZVarGPJTspQ4nCH7dFzN9lNvN9FzbfH9qJGEA82bajaT1qsXsauT2LhP9PqKxAn0O+1nSalv0Nw2u46hO+vYwNvHLG5FwlUbwfilersj0ap78/7wpv+GEqGfjr2DpL8+D8xD+/0OxEmBzGz1+wATLBydg4DjGgWkwT4oFiQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(366016)(7416014)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261026121527099003)(261022075727099003)(261021123027099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?QXvQOo9EHbcQWgBv7IXJHBD/4eFoyp0vgriLS7nkYSgTsT+XJTouy2mCXlY0?=
- =?us-ascii?Q?XJu3rq/l+tAl4FrSUYFTZyb8Y3YNffhdnpjgutimJcVMlJ7gs8LYhK3eBuFQ?=
- =?us-ascii?Q?HvBtQsV8J5/nvYVr/hVfKHKDYceuHP/CiAcN67ZWXGinw1a9pBcosJZQX5yo?=
- =?us-ascii?Q?/6P8yhhFsb4Q9QIyAu7u52D7f6MuwZep74KeTxZ83giG+sqL3bSAtm38tlz3?=
- =?us-ascii?Q?ACxFwtxzYRxjl3Thh07n5NIvY65/2nHMy6iKcq7lVQ7vBFzNvGwuXGbjlw4o?=
- =?us-ascii?Q?fNEqx4f/LsZ5cKhivvTYWZsHmvVAh/jHsdfissYlfSXyOM4O0Xtvy7lghrki?=
- =?us-ascii?Q?5+sLN+vnnMLpXL96uFx60xqvvIr25W/QFUPfC7pJyrBMUtmogwHIDnev3/Ks?=
- =?us-ascii?Q?HOoySMWpkSMCF6C/AIejCXAETRoB9bvsK+uzi2B+cnxYgQwO8zRWUFHHXWVn?=
- =?us-ascii?Q?qQkYhsQpNRA6g7n9EY94k7fQFOXWLshSlom+FcfTMOvUJA3cuUJjNSto5Zvn?=
- =?us-ascii?Q?16PcLhbasI9UiJ3ln5P7+Blhi10Gn9napmhaw/178/awK0LRIQNy5seowVkK?=
- =?us-ascii?Q?lu6sPVmzW3pKHxBI4PupBp0LCnKdZGYB2RoUSB9KVx5LSgROaruw9phGZS5Y?=
- =?us-ascii?Q?fj2jjrX31HOkHY3p40g76kHgHOvaoggkGrXwX2pgbr2tvjApYD+gdkBi0EOf?=
- =?us-ascii?Q?U9tvLgzdeuzCkpikJcK7FE2kES13d8MC1dfNMEUebNV2iKqcPuE3mNsuLwLy?=
- =?us-ascii?Q?WWOW/Ijsjq109wIPuTy15lH/V5SqcjBdqgfgXufgEJgh8Ob6Qd4cYgUOOiGD?=
- =?us-ascii?Q?JSb20o6oyzO9r6FsSLQxhI82aHJMVQA3ZsFPIZbhEYxVnnDwLGf2YvvoGq8e?=
- =?us-ascii?Q?6mUXO7bF/FiqD5TAkslo/cVU4JLeDCyaQYQlIeJpTWRXnTbcjZ+VVmFC8vlw?=
- =?us-ascii?Q?a6F4iI0J7eo6iPYLDr43+VCvhQu4xgofpsSutAZdNJ1i8z37UwRyDd5cOvfJ?=
- =?us-ascii?Q?MebLgehquJJWQQ45A9dFklB8LQvobP9ffgieFXPqnvWGLBbxanPQLw34Qt06?=
- =?us-ascii?Q?7xEoJAuK8RZFDZwiT7CIBRhTni3bWcw/oQvZOQqqKlXSfbHq9v3Q33zIrk6A?=
- =?us-ascii?Q?sW7D6AzHnXCnbxgkvaCvhRxbw47KYqC6+tjnv8l0COuTlH63hmjF8xilI4z8?=
- =?us-ascii?Q?AUEG9VSckW6d8S92pbFvhfWCFZQffRtU5YZJHIhnb7WEGwhbUS54HUgC3znn?=
- =?us-ascii?Q?STBbNzC660GhAqThK8eQGhzUi5avUiq9aBkP5ApObR7V0Z6WnmGUZXwxqwqP?=
- =?us-ascii?Q?fG06zDDoxq+8PMVWzS4I6KFTeyjVb9Gb2KVIRoyaov1CL8V9zkbC3jId0Nqz?=
- =?us-ascii?Q?cb3I/pr4+XE+gC8wO82gniLLuxbIUtkUTFLebT0h5/UEBHQ5iD+k/RNRcaxj?=
- =?us-ascii?Q?Y1ru06syQ1WsEm6BJvovEwgKvfwuqC7LHjoX/omXLDMr1roDc+111bmU4x+6?=
- =?us-ascii?Q?WKYbxi9oEfHxeO0mSQCw1cEM2PhGRFEmAJ9+viXcRjFoVL9exNBF+P38pZOD?=
- =?us-ascii?Q?U1bU8uiheFN87+SebTo8yJ4MDbF8gfAW7ONxBJAhY+UVrRKaRPaRxKKVAiqQ?=
- =?us-ascii?Q?Rxjjn7DvNq2fqbe2dPZpn2eK5jait3PNS1AtjW8iCz0klZ+4TvMMUTsVTTCc?=
- =?us-ascii?Q?G96MpKxgtBpAkCdco8vDXcCJSoAeN1E0uuYlts9Kwh0doO7Q?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 14b8fab1-09f1-4c2c-00a0-08df666c315a
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 11:58:18.1991
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gn9mkdhPepRi2utt2ILS1FrXiZVV/l/KPBuAVCQ7Dq7Sd3c7+Fgpq0rYLx/46C34wKPKqpRpvhTBaTt5VaPkYw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5784
 
-tl;dr - patch is fine as-is.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-On Wed, Dec 30, 2026 at 09:44:27AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Low]
-> This isn't a bug in the tree under review, but could the commit message or a
-> stable annotation name the prerequisites for backports?
+Critical: 1 · High: 1 (3) · Medium: 2 · Low: 1
 
-The Fixes tag says how far it should be backported.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> The Fixes: tag points to a 2016 commit, so this is a candidate for older
-> stable trees. The new check in inet6_addr_modify() in net/ipv6/addrconf.c
-> produces non-permanent temporary addresses with valid_lft ==
-> INFINITY_LIFE_TIME and a non-expiring prefix route.
+- [Critical] The new -ERESTARTSYS return from ipc_imem_sys_devlink_read()
+  sends an interrupted coredump straight into a use-after-free in…
+- [High] The new `time_left < 0` exit in ipc_imem_sys_devlink_read()
+  abandons a read while the modem still owes a response on control…
+- [Medium] ipc_imem_sys_devlink_read() now returns the raw -ERESTARTSYS,
+  and the devlink flash_update and region snapshot callbacks pass it on…
+- [Medium] The new `time_left < 0` exit in ipc_imem_sys_devlink_read()
+  leaves devlink_sio.devlink_read_pend set to 1 although no read is…
+- [Low] The commit message states the root cause backwards.
 
-Yes, it "produces non-permanent temporary addresses". Does anyone think
-that it makes sense to mark a temporary address as permanent? What is
-even the case for replacing a temporary address?
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but a failure in
+  ipc_flash_link_establish() during probe leads to a NULL pointer…
+- [High] This problem wasn't introduced by this patch, but
+  ipc_devlink_init() calls devlink_register() before the driver state…
+- [High] This problem wasn't introduced by this patch, but
+  ipc_coredump_collect() leaks uninitialised kernel memory to user space.
 
-> ipv6_del_addr() handles that route on deletion because c7dc5b522882 ("ipv6:
-> clean up routes when manually removing address with a lifetime") dropped the
-> IFA_F_PERMANENT requirement from this test:
-> 
-> 	if (!(ifp->flags & IFA_F_NOPREFIXROUTE))
-> 		action = check_cleanup_prefix_route(ifp, &expires);
-> 
-> If this patch is applied to a tree without c7dc5b522882, would deleting such
-> an address skip check_cleanup_prefix_route() and leave the non-expiring
-> prefix route behind? The unpatched code on that tree would have cleaned it
-> up, because the replaced address was permanent. c7dc5b522882 has no Fixes:
-> or Cc: stable tag.
+--
 
-Come on. This requires replacing a temporary address with an address
-that has an infinite lifetime and then deleting this address.
+net: wwan: iosm: Fix busy loop in devlink read on a signal
 
-[...]
+This commit stores the return value of
+wait_for_completion_interruptible_timeout() in ipc_imem_sys_devlink_read()
+and leaves the wait loop when that value is negative. Previously only a zero
+return (timeout) ended the loop, so a pending signal made it spin.
 
-> [Severity: Medium]
-> Can this leave a stale or wrongly non-expiring prefix route when the same
-> temporary address is replaced a second time?
+> the function ipc_imem_sys_devlink_read() waits in a loop until the modem
+> sends data and only leaves it on a timeout. With a signal pending,
+>  the wait returns -ERESTARTSYS only once, so the loop spins without ever sleeping / timing
+> out. If the modem does not reply, the task connot be even killed.
 
-Was this mentioned in the notes? Yes it was.
+[Severity: Low]
+Is "returns -ERESTARTSYS only once" the wrong way around?
 
-Does it make sense to replace a temporary address that was generated by
-the kernel? No. Let alone twice.
+In kernel/sched/completion.c, do_wait_for_common() checks for a signal before
+it sleeps, whenever the completion is not done:
+
+	if (signal_pending_state(state, current)) {
+		timeout = -ERESTARTSYS;
+		break;
+	}
+
+Nothing in the ipc_imem_sys_devlink_read() loop clears the signal, so every
+call returns -ERESTARTSYS immediately, and that is why the old loop never
+slept or timed out. If the error were returned only once, the next iteration
+would sleep and end after IPC_READ_TIMEOUT.
+
+Could this be reworded to something like "returns -ERESTARTSYS immediately on
+every call"?
+
+> diff --git a/drivers/net/wwan/iosm/iosm_ipc_imem_ops.c b/drivers/net/wwan/iosm/iosm_ipc_imem_ops.c
+> index 109cf89304888..019c2e037c43c 100644
+> --- a/drivers/net/wwan/iosm/iosm_ipc_imem_ops.c
+> +++ b/drivers/net/wwan/iosm/iosm_ipc_imem_ops.c
+> @@ -630,18 +630,24 @@ int ipc_imem_sys_devlink_read(struct iosm_devlink *devlink, u8 *data,
+>  			      u32 bytes_to_read, u32 *bytes_read)
+>  {
+>  	struct sk_buff *skb = NULL;
+> +	long time_left;
+>  	int rc = 0;
+>  
+>  	/* check skb is available in rx_list or wait for skb */
+>  	devlink->devlink_sio.devlink_read_pend = 1;
+>  	while (!skb && !(skb = skb_dequeue(&devlink->devlink_sio.rx_list))) {
+
+[ ... ]
+
+> +		if (time_left < 0) {
+
+[Severity: Critical]
+Can this new return lead to a use-after-free of the uplink skb in
+ipc_imem_sys_devlink_write()?
+
+When a signal interrupts the read in ipc_coredump_collect(),
+ipc_devlink_coredump_snapshot() in iosm_ipc_devlink.c immediately sends
+another command while the signal is still pending:
+
+coredump_collect_err:
+	ipc_coredump_get_list(ipc_devlink, rpsi_cmd_coredump_end);
+	return rc;
+
+That goes through:
+
+ipc_coredump_get_list()
+  ipc_devlink_send_cmd()
+    ipc_imem_sys_devlink_write()
+
+The write queues the skb on channel->ul_list and schedules the tasklet. Unless
+ul_sem has already completed, the wait then fails at once:
+
+	ret = wait_for_completion_interruptible(&channel->ul_sem);
+
+	if (ret < 0) {
+		...
+		ipc_pcie_kfree_skb(ipc_devlink->pcie, skb);
+		goto out;
+	}
+
+The skb is unmapped and freed without being unlinked from ul_list and without
+its transfer descriptor being reclaimed.
+
+If the tasklet has not run yet, ipc_protocol_ul_td_send() in
+iosm_ipc_protocol_ops.c dequeues and dereferences the freed skb:
+
+	skb = skb_dequeue(p_ul_list);
+	...
+	pipe->skbr_start[head] = skb;
+
+	td->buffer.address = IPC_CB(skb)->mapping;
+
+If the tasklet has already run, the modem owns a descriptor pointing at an
+unmapped and freed buffer, and ipc_imem_ul_pipe_process() later reaches the
+same skb through skbr_start[].
+
+The free in the write path is older than this patch, but the direct path from
+an interrupted coredump read into that write looks new, since the read did not
+previously return because of a signal.
+
+Should the write avoid freeing an skb that the list, ring or device still
+references, and should the coredump_end handshake avoid an interruptible wait
+while a signal is pending?
+
+[Severity: High]
+What happens to the response the modem still owes when the read is abandoned
+here?
+
+ipc_imem_sys_devlink_notify_rx() in iosm_ipc_imem_ops.c queues late responses
+unconditionally:
+
+	skb_queue_tail(&ipc_devlink->devlink_sio.rx_list, skb);
+	complete(&ipc_devlink->devlink_sio.read_sem);
+
+The only purge of rx_list is in ipc_devlink_deinit(), so the next flash or
+coredump command would dequeue the stale frame as its own reply.
+
+In iosm_ipc_flash.c, ipc_flash_receive_data() checks the frame sizes, and
+ipc_flash_proc_check_ebl_rsp() only tests for the error code:
+
+	if (*rsp_code == IOSM_EBL_RSP_BUFF) {
+
+The response pack_id is never compared with the command that was sent. Can a
+stale success then be accepted for a different erase, set-address or sec-end
+command?
+
+Similarly, can chunks left over from an interrupted ipc_coredump_collect() end
+up in another region's snapshot?
+
+The -ETIMEDOUT exit has the same weakness, but only after the modem has been
+silent for IPC_READ_TIMEOUT. The new exit can fire while the modem is actively
+responding.
+
+Would it be possible to drain or resynchronise the channel on abort, or to
+wait for the outstanding response with a bounded non-interruptible or killable
+wait?
+
+> +			rc = time_left;
+
+[Severity: Medium]
+Does this expose -ERESTARTSYS to user space?
+
+The flash_update and region snapshot callbacks pass the value on unchanged,
+and devlink does not translate it. netlink_ack() in net/netlink/af_netlink.c
+then copies it into the reply:
+
+	errmsg->error = err;
+
+User space would see errno 512 and the request would not be restarted. The
+comment in include/linux/errno.h says these codes "should never be seen by
+user programs".
+
+Converting to -EINTR does not look sufficient either, because
+netlink_rcv_skb() skips the ACK in that case and the requester would get no
+reply:
+
+	if (err == -EINTR)
+		goto skip;
+
+Also, any signal now aborts a flash or coredump, not only a fatal one. The
+commit message only mentions that the task cannot be killed, so is an
+interruptible wait intended here rather than a killable one?
+
+> +			goto devlink_read_fail;
+
+[Severity: Medium]
+Does this goto leave devlink_sio.devlink_read_pend set to 1 with no read
+pending?
+
+The flag is only cleared after the loop has obtained an skb, and the
+devlink_read_fail label in ipc_imem_sys_devlink_read() does not reset it.
+
+ipc_devlink_deinit() in iosm_ipc_devlink.c uses the flag to decide whether to
+purge the list:
+
+	if (!ipc_devlink->devlink_sio.devlink_read_pend)
+		skb_queue_purge(&ipc_devlink->devlink_sio.rx_list);
+
+If the interrupted read was the last one, are skbs that the modem delivers
+afterwards leaked when devlink_free() releases the structure holding rx_list?
+
+Clearing devlink_read_pend at the devlink_read_fail label would cover both
+this exit and the existing -ETIMEDOUT exit.
+
+> +		}
+>  	}
+>  	devlink->devlink_sio.devlink_read_pend = 0;
+>  	if (bytes_to_read < skb->len) {
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can a
+failure in ipc_flash_link_establish(), one of the callers of this read, cause
+a NULL pointer dereference during probe?
+
+If ipc_imem_sys_devlink_open() fails, devlink_sio.channel is NULL and
+ipc_imem_init() in iosm_ipc_imem.c still runs:
+
+devlink_channel_fail:
+	ipc_devlink_deinit(ipc_imem->ipc_devlink);
+
+ipc_devlink_deinit() calls ipc_imem_sys_devlink_close() unconditionally, which
+starts with:
+
+	struct iosm_imem *ipc_imem = ipc_devlink->pcie->imem;
+	...
+	channel = ipc_imem->ipc_devlink->devlink_sio.channel;
+
+ipc_pcie_probe() in iosm_ipc_pcie.c assigns pcie->imem only after
+ipc_imem_init() returns, so ipc_imem is NULL here and the second statement
+would oops before the NULL channel is even used.
+
+The read failure path in ipc_flash_link_establish() has a related problem. It
+calls ipc_imem_sys_devlink_close() itself, and the deinit path would then
+close the channel again and decrement nr_of_channels twice.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but is devlink_register() called
+too early in ipc_devlink_init() in iosm_ipc_devlink.c?
+
+At that point several fields used by the devlink callbacks are not yet set:
+
+  - ipc_imem->ipc_devlink is assigned after ipc_devlink_init() returns
+  - devlink_sio.channel is assigned later, in ipc_flash_link_establish()
+  - ipc_pcie->imem is assigned after ipc_imem_init() returns
+
+If a flash or region snapshot request arrives before probe finishes, it can
+reach ipc_imem_sys_devlink_write():
+
+	struct iosm_imem *ipc_imem = ipc_devlink->pcie->imem;
+	...
+	channel = ipc_imem->ipc_devlink->devlink_sio.channel;
+
+Would this dereference a NULL ipc_imem?
+
+The chip info read in ipc_flash_link_establish() also runs without the devlink
+instance lock, so could a concurrent request compete with it for rx_list?
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but does
+ipc_coredump_collect() in iosm_ipc_coredump.c, another caller of this read,
+expose uninitialised kernel memory to user space?
+
+The snapshot buffer is not zeroed, and only actual_size bytes are filled:
+
+	data_ptr = vmalloc(region_size);
+	...
+	remaining = devlink->cd_file_info[entry].actual_size;
+
+ipc_devlink_create_region() registers the region with default_size, so
+DEVLINK_CMD_REGION_READ also returns the unwritten tail through
+devlink_region_snapshot_fill() in net/devlink/region.c:
+
+	memcpy(chunk, &snapshot->data[curr_offset], chunk_size);
+
+This happens whenever the dump is smaller than the region, with no error or
+race needed. If no coredump list has been fetched, actual_size is 0 and the
+whole snapshot is uninitialised.
+
+Could this use vzalloc(), or clear the tail after the copy loop?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226170510.3240-1-sinha.aryan03%40gmail.com
