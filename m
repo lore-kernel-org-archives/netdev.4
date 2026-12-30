@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647290;
-	b=Q9jkavzPGpvGIKgAf1c68BHshvsOA8Wx3itE/LTim27Xl+cVjBrXNYmvZRIzFOexYqhc
-	 BDFbn29sDH0XcxNYxeZoWwGIfNtpUo+2rhzd54FBcv207gMYQFbKfoIzEzvbZ0rT/S7Zb
-	 kT9t5INFhLa+OOXfsBgiEHCgMgJPC0CAtCPafzVgYDLvF99xacFzbMvICr1ke8gp+Hfzd
-	 ScqBfjgNp9g5Y0NFmxdEV/U1ZDH9aXe/gDCb64JBhkuk03V16enM6PFleSWIykEVxiCAT
-	 w0g/V8vsvxeS0i6XuG2bTp2QeDe+4T55ESKXWFlsIcujKGVxhddf8QVHL1Bm33vdWGA==
+	t=1798647303;
+	b=Oy2QuuHcU/yyzrTLSOYwi1mrI9G1VO2Uim6CuO/uR0kwn2u+/qUd3rSRNsKj1vIH0ziD
+	 5zSz4uaQnPFEDRMchNXiO8hRKYiT4qNq/fAtwVt8vzWefmIAkhYpl1kX9yeoubzs5FrTz
+	 UybsPJiRaqadeMvl/jW6GnRq64rIL6IgKA1bBut1g2sAzBpWBolVRA9rkLuk3GcujnlCt
+	 ZhraiYZOtozFwiWMbH7FayXQ4KX1jlmaI8I0FDsyTBgCZLkborOI00mxcq2EngS/9I9tC
+	 v4X812PctRjD+FVG/gtinWxq2m1C4SXbbFvVS06LsPptVWpxXpFF9nunHE/6SEVRZRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647290;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=qc7DXEsl7m7V0GUyhSdz08d0V6G2RSnzWIhPGUJf30s=;
-	b=eEy/hmWBc4NRxQ3P3o+RKfdA5qCsHrJdPY9xD+sGwqBlhykKyl/noNE15g5rzSDLnnoB
-	 puYDpo1GyKB7U8XgNP7uFA/NPXzhGEeBTYJGlLvxXmMLU6MiiJHPWv2WTincM0/jjMlbT
-	 lqln+UoTQLojtiyKph1kfjpj+cAnbzdWqYSarm9vBO8vIkpT7Ae0lU2iYEqSWbuphlSEB
-	 jXDeCdlBe4XC6L9htDnc6xjSyM3J7p3hmtv5OoR+b6JUgql0tMN7ccIFNvnY+IxQIqbeQ
-	 A1CNCQSS5SaUYnQZATeKptlJQqOLgzIZNCRqrvXmcJVsr30ZWkmWNKgWswmMFLHLmcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647303;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+XTn33VAgz2wB66oEViI8VwmTXO5fShA14NsRfSEn14=;
+	b=Ua0gmaWbnj6p0bJZNwPIzehYD4OWW7En8PTu8dxmjtnFDAy8JmY73i6/aQkP7ozTRCxw
+	 6YgAWdgfgPklXh+Njd2MMoslTfbxIwSpBzOrh8kS6ukGCklnNznbrXC3u+Vp5KNqNXa2b
+	 oRbpcUgEZrJ8ZO0tbjhv1RrajQFIEi+BCOKEe6lsatzvKAIIjB0P6qdODjdQeSzQ59NBE
+	 lqXw4IiuUrh4dJMvG+XgAEyro0qeKaEtCmY4YgD8zzES1tYnwrkiJwNCMkNQZTWZqG+ry
+	 lf0ex4jyoyBdboJGjUugvyYQDWwdCvWKG+0xCkBjlkcLtv0CVNcZ3zhNC77CjX2hAYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=YDeJAsVi;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgJGwwUC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3892E606A31F;
-	Wed, 30 Dec 2026 16:14:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3892E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4C0606A68C;
+	Wed, 30 Dec 2026 16:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=YDeJAsVi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=qc7DXEsl7m7V0GUyhSdz08d0V6G2RSnzWIhPGUJf30s=; b=YDeJAsVi2Wy6KlFMzUI0Hh64Oa
-	OcmIftqeRP7r5Tl5MgcQo139bKRhFdwiYl/O1RYY6bNzyyi/0F/ay3lXw5uBLCd5+EFq2Cx3ZFCyS
-	b3hvrhKFCldS4/RcJfDz6I4CktBTI9P9VDNsglwVW0wW/jX1FMcQHDxAeqH98qg12toM=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xiwJj-007cp1-Ki; Wed, 30 Dec 2026 17:14:23 +0100
-Date: Wed, 30 Dec 2026 17:14:23 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Rob Cox <robbie_cox@yahoo.co.uk>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Javen Xu <javen_xu@realsil.com.cn>, netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] r8169: advertise 1000/Half again to fix
- RTL8168b/8111b
-Message-ID: <5e34f759-9543-4ab5-a70d-e3ae9ef9bb88@lunn.ch>
-References: <20261230004233.90095-1-robbie_cox.ref@yahoo.co.uk>
- <20261230004233.90095-1-robbie_cox@yahoo.co.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgJGwwUC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CC3E1F000E8;
+	Wed, 30 Dec 2026 16:15:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798647303;
+	bh=+XTn33VAgz2wB66oEViI8VwmTXO5fShA14NsRfSEn14=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=EgJGwwUCOO5gPUP2/sWwG/d6cfzAGpelfp/+ZCO26QYRgVMnlwZRGN5yKsBA67aGh
+	 ltG6IJN82ktY+MIMb8eyGW/CQs/SHlzOxABdroj8oXMki0FAgzXIFQsIMBQaGgNBH1
+	 XA4GIxK4sCCP0TA8qMEVn1r2SqtUFlSxcCeJI+cTeCvgHPzYdQcZeawM8jRsYo8vMn
+	 xNScv+1JnMYNtS2JpdJRGXh0xJ7fecHERdS815QzmqCzK1dIIhkrU5hLAGG3RElTx3
+	 j2GVA1VHalE7BoIQdLwcQ8gkreRW9IeddD06V5vlJYYD26KRu3kH9UEDFCqr9C7qnK
+	 4TtN877bU7nnQ==
+Date: Wed, 30 Dec 2026 08:15:02 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: wei.fang@oss.nxp.com
+Cc: frank.li@nxp.com, shenwei.wang@nxp.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+ wei.fang@nxp.com, imx@lists.linux.dev, netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: fec: clear staged TX descriptors on SG DMA
+ mapping failure
+Message-ID: <20261230081502.69523584@kernel.org>
+In-Reply-To: <179792302353.3287.10537512240330137459@kernel.org>
+References: <20261222070723.1173791-1-wei.fang@oss.nxp.com>
+	<179792302353.3287.10537512240330137459@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,16 +61,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230004233.90095-1-robbie_cox@yahoo.co.uk>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 30, 2026 at 12:42:33AM +0000, Rob Cox wrote:
-> The integrated RTL8211B PHY doesn't work like that.
+On Tue, 22 Dec 2026 07:03:43 +0000 netdev-bot+sinfo@kernel.org wrote:
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+> 
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+> 
+>  - What hardware the change was tested on. For driver fixes please
+>    mention the device (and if relevant firmware version) used for
+>    testing, or say that the change was not tested on real hardware.
 
-So it is the PHY which is FUBAR?
+Wei Fang, please include the answer to this on all fixes.
+One sentence is enough eg
 
-This should be fixed in the PHY driver. Please modify the config_aneg
-method to OR in half duplex mode.
-
-	Andrew
+Found by LLM, [not] triggered, tested on [platform].
