@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622772;
-	b=Whgh9qBJEpwpTYZuNmIkBUmBuTQDDcjGssK5xcCNAeHsP5x+wot/JhYDdUFVeoMp0k0Z
-	 kJynBCfPcm4bEmOuC4DZqgKiCZqc6btM1vnbPMTlF5OFWLdfIi5iJcmuQ36bx2Gyprjy0
-	 qZCgyOSs+NqtsBZpcqkS2Y5jbScib9Dri8mrlvJd99Hg0qUyvgFnEM6dRlzAOVW0zHwvj
-	 rL9rNqhoZqGVVHpMEhJiK9oL64OKxgXbh5aNB6KYpVsfyv8k5EjAhbHz7/OIgxA3t9DwV
-	 JcOfEIbBOQ3tQt06DMi1owto1SeDD+asdKggA/T3iMzKwar1gZDZnE4RHLMrHwoUucw==
+	t=1798622925;
+	b=D/29sad9jY7wj/advK0A1VYP15fNO+dsPEH8QAbV/cyDatLqOKU1gt6Puo/GzHLga2JJ
+	 pIsVjmjDYiqQdkICx/F/e4TUJ/KGq960gl8B0Qfet3si07vJhRYK3Xkesi/WHDGgVwoey
+	 KkLN08TKz476yQ2FW2uDM8opEoNcY245nvQ/uR/0mYObZvc1NhysAi/mhqfKPsUM7j73L
+	 p8SXVreE5yMupusHJACi7PFGDoUJRcPsvwtYv3HGNpjvJULCfOFFGoflKlZa/2F0RhTWQ
+	 FOv4ftvJw1OlvkRsZlxQ+6Ryy0LWMamLaTmAMUaPhhoivl1fRO0MFcfuHNRKUDhg67A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622772;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=6/0ufIOKBSMhwilxDQJTxYIMrml05EANkElJibKmbhQ=;
-	b=X/ZqI/iubcf0EXE74m1tYG4pdqJ3TmQXjfNIxKtOydvJq6KcXqeyHQK2gRsbB9hkVMxM
-	 mEzFGn8jqLEw+9biIzh22xZX2fAPYIZDXrA+wtegVoJvAib2tDwpEjzhZ4OFXVr0TflaM
-	 PIfxqhOKgJlLyjoFDAsibTqpHPH3l7M7u3vNlDYX5Drk5OgeD5TWyHTqzIDQdWJjnJWkr
-	 nZu/xhHHYjh1IGXsroInznea54uKaicArV/m6HrcAsAXEi5nXQfaGfA17Yh+W5rfhwv+N
-	 Mz/MHFL3UfkGGWlzr2URETxEQfYt9ZckG7ELlk55A8Dq/KUWxvKi5e0EpWOtv4jR4bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622925;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UNr1aVjkrhZT/M9/z/WFV2bpouNvYnXIL9xP3LEMH/g=;
+	b=tAQSnyZ6zm5pTWQwJpbqKKKNdL0DfQjsmpDIcN0EPqi+e2r8nPAlFGZFmcOf62cLslvj
+	 O0iucF6hpCUwQkjA+BHTyAgBIM9U2jlRGW9fbilRAKi4xNNjVvIrMLhOaqF7ya+v303WI
+	 SuDhFlrqqSIZZH0WbHfuJL8f3vfwmjB4Z5oOuudHqrMYOaYtbSE4PgaJ6rO3wQFNIbry+
+	 GJFxR2a+iL9ZXI+FcpsTQFtppCEMOBJVxXspbXb73yl2cUFKp6Cn4jwmzYzdHfFSU/Gy5
+	 glxzTST7j9zASKF/2tbiWHwo6E01EuvEZ7H38BdIMxT0/GVvx/rPwmb18CUBsDP1LRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jjdb4d0d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=if7QeSs3;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7302E606A689
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 09:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F021606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 09:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F021606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jjdb4d0d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B33521F000DA;
-	Wed, 30 Dec 2026 09:26:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798622772;
-	bh=6/0ufIOKBSMhwilxDQJTxYIMrml05EANkElJibKmbhQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Jjdb4d0dx09px7gIiqBhOZJ9Q/MqiIjggISAMLg0/UAJ24OPVkmFZVgOQXniTYX4x
-	 YmwHKV/p9LlUPhHfgc1fgDwaDigJQEMgvY/1pbZmd8cNRNNx8xOPOFGctPxQyiGWO3
-	 yJU9ifRYaqmCNUQEhQXzSD2G1Ws2rWuQ3BgRzAvMpgwoJeXcu9wVrR+K97fvgpsUAT
-	 GphSUTmKT0tVMLhDIgf+SifiXXK13Xq++ckqXNQ2/fnq0BLDkFsrSBf+6ZMRHFQ16U
-	 VAnptl/4C/lSM0uJky1eIoTOnCsgapEBXqQ0iPqftiVRM5TKXky+uvV5vPiTF9gWpu
-	 gx0o8VKfysHog==
-Subject: Re: [PATCH] net/sched: reject re-grafting existing qdiscs onto
- another TX queue
-From: netdev-bot+sashiko@kernel.org
-To: kernelresearch@proton.me
-Cc:
- netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us, kuba@kernel.org
-Date: Wed, 30 Dec 2026 09:26:11 +0000
-Message-ID: <179862277117.2435140.15911764869388378851@kernel.org>
-In-Reply-To: <7A-L0Vts7lD_c6_kIqAQGoW8RGKzQuxep8SUXWWuK09qoRSjTYP5xUEJ1MXu4r2g5pjlQlepGd_voPVshvTt4YrIlkDbPXfRDnI679Hiw5s=@proton.me>
-References: <7A-L0Vts7lD_c6_kIqAQGoW8RGKzQuxep8SUXWWuK09qoRSjTYP5xUEJ1MXu4r2g5pjlQlepGd_voPVshvTt4YrIlkDbPXfRDnI679Hiw5s=@proton.me>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=if7QeSs3
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so2918140a12.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 01:28:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798622925; x=1799227725; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UNr1aVjkrhZT/M9/z/WFV2bpouNvYnXIL9xP3LEMH/g=;
+        b=if7QeSs3Bd4b2dyYsK6U/sSek7bEinyVjfKPT0Cs0i3nj8qpQ+BmqdDsoVZP+nt5cT
+         n+rARHO2KFN4UKOc9aG+KHP0gY63uC6NHBKR/BNCcQo4tmfq8Qd1Udjl+bxCjGdaoOcX
+         RvAG3tKI+JTAKj5ojL7OXmapbWfoLkSLStikVhTA4kfcljMy+Q0P6NqN88Nxs1Nbx4OS
+         8WSFe0HazM55DLpuINccLhpCtLwUmUta/5+i4AAlTPqmny7eV+ibZp3tkONBZuOGqaxY
+         TgnBJBF2QMPOH4dTDrYauTmN9A58f9PAJelTgU7xd+UsllxLQJHqOkkHBnGpj7DE5gTc
+         rP0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798622925; x=1799227725;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UNr1aVjkrhZT/M9/z/WFV2bpouNvYnXIL9xP3LEMH/g=;
+        b=qL3aPhLWBqJ1tG3RipXZgcaqAmTyT+7FWp/Nzwo3kou2ED4fWT0gDxXupaF+DI0euz
+         pdsx3MlJDsHpwjyqryY/4waip2lKk3FbQVUh83FDZY8cuS9rvvKxRhMjOiM4RiYoby9r
+         uDvRYGQHNnzsRvq1R0yQvfvmJI66plZHqWFwC2m242zMHg7EML3bQvaaM/J5+K+DmiC4
+         Xz6R6ZfwQmPeUZS/5qmbGBiqSRVOYnqLAw9HYkDP0u0V3gu90zNdquQi2Rp/0BNqT/aX
+         BcH4+aiOiQTdrz9idKhWLjt2obOm2EcRN0ZIjRe3syZ+uJOwSt3NsQDHDTo9u4VipwYP
+         AKQw==
+X-Forwarded-Encrypted: i=1; AL+hErFPxaNqd7cAaOaGtHdtaKlZjz/U5AIJCQ9q0vjbIQbWMVw9cd8Jy9dJ77DCNLBmauiI6kz5wCE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNKpn48a5t4Ybz+rYsdF9Go3BjLBVvnJYcKoxxzSjGkjP5wdA7
+	4Ynm164IXXnYcZOv20quAO2E8zgb8qqdCJ5FzfITOMA5SN0kzt5SWydnX30Yle+LI9M=
+X-Gm-Gg: AZFdTZeexzF2CKtO+u8Bltm8SwSfBzmU+jdq/gLfUHrC9Y6PBmD36OJaZZSHUHSgKWY
+	PgqlCtePWMDMYEvTkb25AqT+kDIpNe6DT9ilsLFYbmO20jXlNoVgYS/FAyp+Dc097OFkwZIIqUl
+	NJdmou6IH9b1NvKEwMi5u0DNwsOteHY38CA5qMkbXQbU3JoRPD/7U51tbhPlVmvT++XZEAhB2eV
+	O5lKlXm7OA7Ix2uk+TnygaMhjhQgH31ogCNx13ruqlD/icI46uGZIFXRA6h4Cr/rHxUXmfMapt0
+	Qdq2XlMTuMIJtRtXlyOfApPJKpQjAzzs05TKsnL/v9/XfWIH8I/c8hVvmzOq/eUXShUeKxBFd6l
+	zPYm1r764fYecoZbcjvxD0FdTwFqDuEAv1KLbsOblX7K/d0Ine9iFIkhR87njLaek6krbK3tuyj
+	TFXkqm499NgwvIGnzNMPpKhRxnGdBJXam0jNI//B5bKTHRmAond2Vw6Syj5ahhItB2ELmnlMbNC
+	bd2iqVYFJ9Dl5EHmszhvi32CmTabU7yh4zWbXbjE8CJWR4gMLpmklwGem1wLFD5tDVBcurt7UXt
+	tb0v4iPFbt7w1UxtaYVy+Jt/ROSpnvr9uIQ=
+X-Received: by 2002:a17:90b:1f8f:b0:3b9:ba89:f94b with SMTP id 98e67ed59e1d1-3bbbaed360bmr19817069a91.2.1798622924774;
+        Wed, 30 Dec 2026 01:28:44 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm30685247a91.15.2026.12.30.01.28.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 01:28:44 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v2 2/3] wan: wanxl: fix off-by-one port check in wanxl_rx_intr()
+Date: Wed, 30 Dec 2026 17:28:38 +0800
+Message-ID: <20261230092838.1505679-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179861456927.2435140.12219767048634121689@kernel.org>
+References: <20261228070635.1922244-3-0xbeac@gmail.com> <179861456927.2435140.12219767048634121689@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,236 +101,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi,
 
-Critical: 0 · High: 2 (1) · Medium: 0 · Low: 1
+Thanks for the review. All three new findings on patch 2/3 are valid:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> - [High] The corrected bounds check in wanxl_rx_intr() can be bypassed by
+>   a double fetch.
 
-- [High] The fix is incomplete.
-- [High] The fix is incomplete.
-- [Low] The re-graft check in __tc_modify_qdisc() does not handle a NULL
-  return from qdisc_select_dev_queue() separately, so it can report the…
+Agreed. Because desc->stat is declared volatile in DMA-coherent memory,
+loading it separately for the bounds check and for indexing card->ports[]
+allows a second load to observe a different port index. In v3 I read
+desc->stat once via READ_ONCE() into a local variable and reuse it for the
+empty check, bounds check, and array index.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  htb_offload_move_qdisc() in net/sched/sch_htb.c moves a live leaf…
+> - [Medium] With the stricter check, wanxl_rx_intr() drops valid packets
+>   for a port that is registered and open but not yet counted in
+>   card->n_ports.
 
---
+Agreed. register_hdlc_device() (register_netdev()) drops RTNL before
+returning, leaving a window where userspace can attach a protocol and open
+port i before card->n_ports++ runs. In v3 I hold rtnl_lock() across
+register_netdevice() and update card->n_ports with smp_store_release()
+(paired with smp_load_acquire() in wanxl_intr() and wanxl_rx_intr())
+before releasing RTNL, so userspace cannot open the port before
+card->n_ports includes it while error unwind still sees only registered
+ports.
 
-net/sched: reject re-grafting existing qdiscs onto another TX queue
+> - [Low] The commit message describes an out-of-bounds read and a use-
+>   after-free in wanxl_rx_intr(), and tags the patch for stable, without
+>   noting the precondition.
 
-This patch makes __tc_modify_qdisc() refuse a handle-based re-graft when the
-existing qdisc's dev_queue differs from the TX queue selected by the target
-parent. The queue selection is factored out into qdisc_select_dev_queue(),
-which is now shared with the qdisc creation path. The goal is to prevent
-sch_tree_lock() and the datapath from using different root locks on the same
-child qdisc.
+Agreed. I have updated the v3 commit message to note that desc->stat is
+written by the card in coherent memory and that an out-of-range index
+requires faulty or malicious hardware or firmware.
 
-> diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
-> index c3ea91560b90a..82ba8893cf4c1 100644
-> --- a/net/sched/sch_api.c
-> +++ b/net/sched/sch_api.c
-> @@ -1669,6 +1669,17 @@ static bool req_change(struct nlmsghdr *n)
->  		!(n->nlmsg_flags & NLM_F_EXCL));
->  }
->  
-> +static struct netdev_queue *qdisc_select_dev_queue(struct net_device *dev,
-> +						   struct Qdisc *p,
-> +						   struct tcmsg *tcm)
-> +{
-> +	if (p && p->ops->cl_ops && p->ops->cl_ops->select_queue)
-> +		return p->ops->cl_ops->select_queue(p, tcm);
-> +	if (p)
-> +		return p->dev_queue;
+I will send v3 addressing these points (and the valid findings on patch
+3/3), keeping the unrelated pre-existing driver issues out of this series.
 
-[Severity: High]
-This is a pre-existing issue, but can p->dev_queue already be stale here when
-p is nested below an offloaded HTB leaf?
+Thanks,
+Yuansheng
 
-When an offloaded HTB class is deleted and the driver reports that another
-class was relocated into the freed queue (mlx5e_htb_leaf_del() does this),
-the call chain is:
-
-htb_delete()
-  htb_destroy_class_offload()
-    htb_offload_move_qdisc()
-
-and only the leaf itself is updated:
-
-net/sched/sch_htb.c:htb_offload_move_qdisc() {
-    ...
-	if (!(cl_old->leaf.q->flags & TCQ_F_BUILTIN))
-		cl_old->leaf.q->dev_queue = queue_new;
-	cl_old->leaf.offload_queue = queue_new;
-    ...
-}
-
-If that leaf is a drr qdisc A with another drr qdisc B grafted under one of
-its classes, B->dev_queue still points to queue_old.
-
-sch_tree_lock(B) then locks queue_old->qdisc_sleeping, while the datapath
-reaches B under A's lock on queue_new.
-
-Could drr_delete_class() on a class of B then free the struct drr_class while
-drr_enqueue() or drr_dequeue() is using it?
-
-This is the same stale dev_queue condition the commit message describes, but
-it is reached without a handle-based re-graft, so the new check does not cover
-it.
-
-> +	return netdev_get_tx_queue(dev, 0);
-> +}
-> +
-
-[ ... ]
-
-> @@ -1749,6 +1760,11 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
->  					NL_SET_ERR_MSG(extack, "Ingress cannot graft directly");
->  					return -EINVAL;
->  				}
-> +				if (q->dev_queue != qdisc_select_dev_queue(dev, p, tcm)) {
-> +					NL_SET_ERR_MSG(extack,
-> +						       "Cannot move an existing qdisc to a different TX queue");
-> +					return -EINVAL;
-> +				}
-
-[Severity: Low]
-Should a NULL return from qdisc_select_dev_queue() be handled separately in
-__tc_modify_qdisc()?
-
-mqprio_select_queue() returns NULL for traffic-class classids, which
-mqprio_find() accepts as existing classes. htb_select_queue() returns NULL in
-offload mode when the driver query fails or gives an out-of-range qid, for
-example for a class that has become an inner node:
-
-net/sched/sch_htb.c:htb_select_queue() {
-    ...
-	err = htb_offload(dev, &offload_opt);
-	if (err || offload_opt.qid >= dev->num_tx_queues)
-		return NULL;
-    ...
-}
-
-If a retained qdisc's numeric parent matches such a class, the request is
-still correctly refused with -EINVAL, but user space is told about a different
-TX queue when no TX queue was selected.
-
-The create path passes the same NULL to qdisc_alloc(), which reports "No
-device queue given" instead.
-
->  				qdisc_refcount_inc(q);
->  				goto graft;
-
-[Severity: High]
-Is comparing dev_queue enough to make this re-graft safe when q was previously
-a child of mq, mqprio, taprio or offloaded HTB?
-
-Those parents mark the child, for example:
-
-net/sched/sch_mq.c:mq_graft() {
-    ...
-	if (new)
-		new->flags |= TCQ_F_ONETXQUEUE | TCQ_F_NOPARENT;
-    ...
-}
-
-and nothing appears to clear TCQ_F_NOPARENT afterwards. Consider this sequence
-on a multiqueue device:
-
-  - create root mq 1: with child 10: at parent 1:1, so 10: uses txq0
-  - delete the root while an in-flight RTM_NEWTFILTER holds a reference
-    on 10:
-  - create root drr 1: (also txq0) and add class 1:1
-  - replace parent 1:1 with handle 10:
-
-The numeric parent matches and both dev_queue pointers are txq0, so the new
-check passes. The stale flag then stops the walk in
-qdisc_tree_reduce_backlog() before the new parent is notified:
-
-net/sched/sch_api.c:qdisc_tree_reduce_backlog() {
-    ...
-		if (sch->flags & TCQ_F_NOPARENT)
-			break;
-    ...
-			cops->qlen_notify(sch, cl);
-    ...
-}
-
-If class 1:1 is deleted with packets queued, drr_delete_class() relies on that
-notification to unlink cl->alist from the active list.
-
-Does this leave the freed struct drr_class on drr_sched.active, so that the
-next drr_dequeue() dereferences it here?
-
-	cl = list_first_entry(&q->active, struct drr_class, alist);
-	skb = cl->qdisc->ops->peek(cl->qdisc);
-
-The commit message says re-grafting within the selected queue is unaffected,
-but this looks like a use-after-free of the same object without a TX queue
-change.
-
-Would refusing to re-graft a detached qdisc be a better fit than comparing TX
-queues?
-
-[Severity: High]
-Can q still be linked under its original parent when __tc_modify_qdisc() takes
-this reference and jumps to graft?
-
-The new check does not verify that q was unlinked from its previous parent.
-With everything on txq0, this sequence seems possible:
-
-CPU0                                CPU1
-RTM_NEWTFILTER on parent 1:
-  __tcf_qdisc_find()
-    takes a reference on
-    old root drr 1: (P1)
-                                    delete root P1
-                                      P1 stays alive, its class 1:1
-                                      still points to q (10:)
-                                    create new root drr 1: (P2)
-                                    add class 1:1
-                                    replace parent 1:1 handle 10:
-                                      both checks pass, q is now
-                                      under P1 and P2
-drops the last reference on P1
-  __qdisc_destroy(P1)
-    qdisc_reset(P1)
-      drr_reset_qdisc(P1)
-        qdisc_reset(q)
-
-The window on CPU0 can be wide, since tcf_proto_lookup_ops() drops rtnl around
-request_module() while the qdisc reference is still held.
-
-drr_reset_qdisc() resets every child without a qdisc root lock held:
-
-net/sched/sch_drr.c:drr_reset_qdisc() {
-    ...
-			if (cl->qdisc->q.qlen)
-				list_del_init(&cl->alist);
-			qdisc_reset(cl->qdisc);
-    ...
-}
-
-Meanwhile a transmitting CPU can enqueue to and dequeue from q under P2's root
-lock. For a fifo child, __qdisc_reset_queue() passes qh->head and qh->tail to
-rtnl_kfree_skbs() and clears them.
-
-Can this corrupt the skb list of q and cause a use-after-free or double free
-of the queued skbs?
-
-As with the previous comment, would rejecting re-grafts of detached or
-still-owned qdiscs close this, given that the TX queue comparison does not?
-
->  			} else {
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/7A-L0Vts7lD_c6_kIqAQGoW8RGKzQuxep8SUXWWuK09qoRSjTYP5xUEJ1MXu4r2g5pjlQlepGd_voPVshvTt4YrIlkDbPXfRDnI679Hiw5s%3D%40proton.me
+pw-bot: cr
