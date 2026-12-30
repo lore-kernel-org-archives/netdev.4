@@ -1,97 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798603328;
-	b=nwheAL7c2B1V9JjiKMQ7Jt2xVUfttVGlnG+O0GsboKPEp6yYKdtgVDr2juBbfCTZ8ahW
-	 vMHRHpwkAYx5AkMOZDHKLhY0ptjndkdxENGFwF2DX+reP2pZ5R5Xs01ZbDLLUKsiL2NTj
-	 ezAZa3HGtFKx9GnzuBy9XU2IkccpItU6S7wQX4SeltWa5xF2fahTM3WIt4y93Cp5wtCu/
-	 Pk09YW4V1EjZaQdQiS8/zbHrUJhtkglyK4uCd4k3ZiWN4ZcvH6an0ujnflnGjDBqqDUQC
-	 ojwRLWzVBiSgDu7t1q8HROSBNTf6F+nSrH+QVrLIsd/3oO870vg/73QElrAQKGG4hpg==
+	t=1798603914;
+	b=2m5KY4/DjsIG4PtjW8jg/8ws4TEPLdLE//aIDLERThaUDXfCKbo6wloVgIpu81fJtxXc
+	 tEZ+NBhSp6ph+NhDmswrHnXfRUp3iZhrU9dNFaKiafN3e6j1aFiju75XxLjIGwgwHun8z
+	 nnGBuHJNsG6dlST2c50D2tzqG/oN73Q3oS53qgh0nhpyCX/d8upCxNEPyKZLmZSz25aV4
+	 mWNOnGyDwWxiyeq/tucz/n9e5xkPZ72mmsPFj82qNEYGGmRtFbKCQCSx2PYvOhzptUZU/
+	 JjwDbleyPVOrNXl0ar4vxSVVBF2XClJiRA5RXdUIwtmj/gNBYg7HKq978a7iioTzVtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798603328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=x1RGZrAC2P7yhRIfVPLNu3XR9YVOLKleyRAP1UpiMfs=;
-	b=Udb6k2573mwAXFpOrf7rtUecVIWMZqJNDFP3JBpAYMw9Ey+l04ZcXNfghs4ZSHs1vnxn
-	 WyCB8Jt61sFTkze6XdYt/k6lquHeLnpZt+Ar61WUh5RZdS+MeyGoeiAzvgKZQDy3w+3cC
-	 DsHE0Hriiv2HRWy3/kXowXrxzeRgD1BDVyLt6lrafL+MJAOfwU9qBgvPZGicTOgz/iKid
-	 5PJXD67CJ+u1sdrOSCzUTLSf70J9FsDFbCW564dqujJYhTPi8LQUVpZ9nfFUOHuoLGSvI
-	 IKDwVlNXFnl5/3PsfoLP13jn4U7T7qC9XZ2Alv7goLigO+I3H2q6kqgcPMviCPiR7BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798603914;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=IkQ8FMEtM3bVnJq/4IXkX0dvDT/N/ewaeqJQmeeegOQ=;
+	b=dSzLGVupLcIdiwD3JUAvYRLknfC3zb361Ol2V3RYbM9PyN6cIaFUWcDiGKRETVUIiCtX
+	 0EfOYFlFrqBM+qSoojkP3No15ctE86q0U/zNwsZJkOgReJPX5E+3jkC4RV6V31rGUurEh
+	 JwPlCPERQeWYYsqn98/Bgy3M32NeJf2XjNgR5sTa/mHMTJ3PyR0iL1J0wpNPVbcK2Fomg
+	 LRZcTJpyck6o4q1OdBugvJR3ux3TYHWFDPbYvpuAgCO+m3eYtVJNLC3rT7rBTnjXw94vQ
+	 Bj8rZn6+N6oHFpGjH9lV/4L2D4ho9Ymq2HpKQgDw++DyepUX7cX76rXc6sB646olQlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7VjpnwJ;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=devling.xyz;
+	spf=pass smtp.mailfrom=devling.xyz;
+	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=BRBkx2pe;
+	arc=none smtp.remote-ip=136.175.108.72
+Received: from mail-108-mta72.mxroute.com (mail-108-mta72.mxroute.com [136.175.108.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B77606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:02:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B77606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35F6606A335
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:11:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35F6606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7VjpnwJ
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f77259413aso35744465ad.0
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 20:02:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798603327; x=1799208127; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x1RGZrAC2P7yhRIfVPLNu3XR9YVOLKleyRAP1UpiMfs=;
-        b=T7VjpnwJoXJ1bWy8zVoP7giNKxgFZjsV9Twd0zsSiPinJZ6rbu7BzikexddejbW245
-         SQaZFxBE1R6WliPlkctN2PcAIVbKl3QR1TWTD1rFfiuyvZbAXS5vZjyz0m/nC6PXLXiu
-         djAmX4kLTB7Px75EIifSGAd1sC8wIo5x6MvRKhZngu+4aSdzRkygFHrU4X/Rd6ErNTW4
-         L1rFXwiGM+lBdjy+Sev4RlVK/gMbkWUL6E6QZ5oZUFYB2n2rf0IwmDklwtB0L2KN5ZkS
-         VFnCy+QVa2lYDKklMS5JoH5TvaDqDDEbdsxGo6Tqo5jLKk4XUgiliHUk02jTnHc7d56I
-         VY8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798603327; x=1799208127;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x1RGZrAC2P7yhRIfVPLNu3XR9YVOLKleyRAP1UpiMfs=;
-        b=tjNcqZrV0YP1BmPDHZqLYxqydu6qycZA4AqY3Q9GTeUfXojssF+4p+uWRjLcG1TQIz
-         HyWjnm78q1j69GaxSL9CIcQqy4VibNHmDv8jJKAbwmfeQdexAohzbv8Hka4uEUXrmCmx
-         8d5s6YQnV/PJDqrkufYY6pHtofctRzEORbNy80fi1YKRJXNGrxzvmg/x6+ylDOiBc24B
-         S1VaRzK9vpeiZLQS8fxl7HmM24qgNulPq7YiBZpn3HOc3blDWu7CRyhuppgVSz0zhPKu
-         FScvdpydTeEYLsW5MhvvWcjrAbJaAGqloHg9fISJruDWIBtfIBElhsH5bFhXdHFzoWVL
-         0hog==
-X-Forwarded-Encrypted: i=1; AL+hErGuZVc6qQYYHjzbmWBYnK7e+Rm4RJobgn1P6AaGb71AFo2XOrGM3UkAPX09q5Isf8b9PvEQ/hg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG06tAnFsMJua8JnxHkquE+jTZ6W6jicgQ7af++WtpnFJJwoD7V
-	hKmuOY44+eluVXd0jIsxFUFKqIv/CR6LyaeEDy3lCwBnw0iydEP9d3by
-X-Gm-Gg: AZFdTZdSBs8BfWNIwRrT8z2+8SCHUrvhzAfQD7xPkHMuCE3yIFZG0vSpicY3DGtIZSy
-	d+4Qq5xH5SWHygGgfZ7A0DaisLQJmDa8bIeUtsHjiEpiL2RYrsWpcWw+QbdDVKhUu2nyxFsc9JF
-	iGlP4rKdqVE0AuYEmt0hd4h1Pg0607lkGWzqa0dnCOdVSutJy1cRqLNeWkN/ngF7ZoFRPR+92SZ
-	judcDG/fI/mC3RIQT/GMr2S6iU+bphh3BXBl0nvMer15CX3j/TPFwYkuKp7N5dODbpQKfalMA9Z
-	Eqa/v8B9DBMCJ0jkwicLqieleeIZeR2cFfwrSIZ+7KJ7I5Wi2KSZ3EUSJPNE1SmvwSDmhe8muem
-	axCX2+vSlcnBe1UiWb1CE2e/azsDku7THmSWeQQ2hIQUDh35JixoKfSe4mIz0Q0jRepBdehdGcy
-	HcdeuKvTUpdt4hJb5k9EJtNlgZuWhxJyNQ7uxr3VhVROYDq+ma+WPXZFqPYp6KF2RLP4KGqRdHX
-	cEU3McBb3cmgqk10s3isunbJng29qdPi5BLRaVOenMgDNl6OVPNtgL0V2nVOFw5oWWYehKRumwx
-	SgGkdRLVNWF4Odu7MKk8DqeGjoS3Hz3sEe7n4U+2ZGcfc3Y3Q7zzlskfqmWuqXY85uStz6qRI/5
-	V7Wd8nkfW3WvLuNW3fC4kswcDPGJ6C1ybfUWnR2jAxYMTuD3tzpbbUXOLKjZhisDnig==
-X-Received: by 2002:a17:903:37c6:b0:2f7:c5a1:ab0e with SMTP id d9443c01a7336-2f7c5b0f35dmr119937435ad.28.1798603327147;
-        Tue, 29 Dec 2026 20:02:07 -0800 (PST)
-Received: from flipper.lan (2403-580b-35b2-8-496c-cff6-3e34-b32b.ip6.aussiebb.net. [2403:580b:35b2:8:496c:cff6:3e34:b32b])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm218303775ad.67.2026.12.29.20.02.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 20:02:06 -0800 (PST)
-From: Kel Modderman <kelvmod@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	nic_swsd@realtek.com,
-	netdev@vger.kernel.org,
-	Javen Xu <javen_xu@realsil.com.cn>,
-	Stefan Lippers-Hollmann <s.l-h@gmx.de>
-Subject: Re: [RFC PATCH net-next] r8169: stop phylink on shutdown
-Date: Wed, 30 Dec 2026 14:01:35 +1000
-Message-ID: <20261230040135.1465963-1-kelvmod@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <13491649-5246-4e1f-a914-8158e5ebbcc9@lunn.ch>
-References: <13491649-5246-4e1f-a914-8158e5ebbcc9@lunn.ch>
+	dkim=pass (2048-bit key, unprotected) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=BRBkx2pe
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta72.mxroute.com (ZoneMTA) with ESMTPSA id 1a2c5258dbc000b42b.00b
+ for <netdev@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Wed, 30 Dec 2026 04:11:42 +0000
+X-Zone-Loop: 45660f5f5ae9386c117b1a743b84d63f190da25e3a60
+Received: by filter007.mxroute.com (Postfix) id 4jzc8Y3k1vzWZYy;
+	Wed, 30 Dec 2026 04:11:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
+	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=IkQ8FMEtM3bVnJq/4IXkX0dvDT/N/ewaeqJQmeeegOQ=; b=BRBkx2
+	peg6daw5QjIXydo/GMkuJbPCieXFlCsXO+buzEc8BGeFu7TmTHAdi3O/jJK8qKENHF+gYFIe5vvJq
+	WsfEkP/mK0QBjIP71zpVxVx0OogNQU+5FZrzYt1kM/RNkgHvfv8xHqK+bN72W0jDLEoZLMLRWhYgi
+	qULUwdHyfBbSr22byNszKt1lV6VJi5WXNLU/8AwV2uPRFrV+RjQtG9p++oKFp+2nmFTr1H06lveVD
+	1JZuRqqVhnJQE4HC9z0X9JADSnPmttbw639blUPelm8V3NrPB6rvGiXL5fGIuV6S8N+ANS9tOfDbp
+	nyTqCCXAUn/V0JDM3wMLfRSUnEMw==;
+Received: from submission.mxroute.com
+	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <valentin@devling.xyz>)
+	id 1xil2K-000000062qN-1hKf;
+	Wed, 30 Dec 2026 05:11:40 +0100
+From: Valentin D'Emmanuele <valentin@devling.xyz>
+To: netdev@vger.kernel.org
+Cc: linux-sctp@vger.kernel.org,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Austin Schuh <austin.linux@gmail.com>
+Subject: Re: [PATCH net 1/3] sctp: copy a fragment for reassembly before acknowledging it
+Date: Wed, 30 Dec 2026 05:11:30 +0100
+Message-ID: <20261230041131.324121-1-valentin@devling.xyz>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228221204.3204097-2-valentin@devling.xyz>
+References: <20261228221204.3204097-1-valentin@devling.xyz> <20261228221204.3204097-2-valentin@devling.xyz>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,21 +87,46 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: valentin@devling.xyz
 
-On Tue, Dec 29, 2026 at 11:24:32PM +0100, Andrew Lunn wrote:
-> Did you test WoL?
->
-> Also, why is the PHY missing? What does phylink_stop() actually do
-> which causes it to be found?
+On Mon, 28 Dec 2026 23:12:02 +0100, I wrote:
+> Only the fragment that the others are linked to needs it: a first one,
+> or in partial delivery a middle one.
 
-Please drop this patch, it does not help. In a reboot loop the card was
-lost on the 3rd reboot without it, and on the 6th with it. My first
-tests were too few.
+Hi all,
 
-It is not only the PHY, the whole PCIe device is missing: its link does
-not come up after the reboot. I will look at the PCIe side next.
+Sashiko [1] is right, we do copy middle fragments that never head
+a list. But net already copies a cloned middle fragment when we
+deliver it on its own. If we wait until reassembly, the copy can
+fail after we've acked the fragment.
 
-Thanks very much for asking the right questions, and sorry for the
-noise.
+We check the whole association for DATA and both partial delivery
+flags on the stream for I-DATA. Checking the U bit and MID too
+could save us some copies.
 
-Kel
+> A first fragment now holds its copy while it waits: a peer
+> can make a socket hold up to twice the memory of before.
+
+As Austin pointed out, net already copies a cloned head at
+reassembly. Now each bundled first fragment can hold a packet-sized
+copy while it waits. We still charge per chunk, and copying before
+skb_trim() can be quadratic.
+
+I measured the drop in system-wide MemFree with about 208 KiB
+charged to the socket in each test.
+
+                            net                 with patch 1
+  Two-fragment messages     ~29 MiB             ~29 MiB
+  First fragments only      no comparable drop  ~58 MiB
+
+I got the factor of two from two different tests, so I've dropped
+"up to twice" in v2.
+
+I tried scheduling and charging skb->truesize in KUnit. After 55,800
+bytes rwnd was zero and the next sctp_ulpq_tail_data() returned
+-ENOMEM. Copying just the chunk and the headers we need would also
+save some memory.
+
+[1] https://sashiko.dev/#/patchset/20261228221204.3204097-1-valentin@devling.xyz?part=1
+
+Valentin
