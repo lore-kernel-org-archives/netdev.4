@@ -1,89 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624952;
-	b=fyeuNdO3EBsUBdaag+V19jP7GbY97UpC7zzQSFwxQZ5mH1ooNbRsDs1EY4x6Ykma7ota
-	 zzjcbnqlCnIiDjqxlBrQHlHFPFrXMDLAcXbfYdiWUkIpNozAy7BAhM2CM9XxS93TQNc/s
-	 0Guh50gTPd2wvtXG3tfL0m7qDXqnNrT0Py6xaJKv9phuUUb4HoFuHSqjJbTJHpySs0sAs
-	 +lPLXgDmd8k0shmONDGp76DmPyDogVh8deoBh14sKAFMBIjuSPdmZK3yWvSwAdePdqPP8
-	 3qUWNHyNTjzwtHroUjSLZ6FWPHfkhaETKQGy4FMHyd+NUm3MbFVm1f7MMyR8RiGPDaQ==
+	t=1798624983;
+	b=NZ0rJCpqoyT9jAJi3GcIXECcectsci6T5y+RLYwB7ADpEUk3/WRdnU8Sz9yvEDJ0YsS9
+	 ZIRseOsEtqyl+s4GDOM6Pk8eb3xTMy49R2GmTPgTQv9f02LYbqM4qKyEqUufdnLb3Utzw
+	 w3HdSFp6wWn/nltmhYXrLW/9YN8u3jlhHmkuuPv81i7naii1Rrs0m+O/RT0rfqsTQsx6a
+	 3CwrsDtigmTG9sczvjXuWw8ba+KF7t9vThn5MA4uelwvE/9RX+PQDUypmv0YfmW1fl+gP
+	 3GLMXxS9dZq/cnj+GmeKUmqZXR2UFzyAx7CyYXCb5b/2HY2p72wCTUkWuWcvFYK8Ykw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624983;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YiwY39cXkQ8TCxy2UO+LN3GIml4UVqX8JZlBeYNKUcI=;
-	b=t8msG9qh0nt82Qmx++rNja9ILDM7Q7OeiqEuPFMtuND2Gt9oXZ4KkSa7Q/C4ZO6ckdYu
-	 AfUeL/bfApeRszIVsnhc/SdcAF1olvJDgkf28X3hPNawcdAVYdVFteR1chMXM2UQ9IiDd
-	 L7jYQucUMiYtu185vwEOCACNNTZ+4K8xVZfjyFfMp02SQeFVRsVo1sCWk5hOEjhyT3/x0
-	 cs6rnEy2U4AmRFa8z2Pp4UcAm8klx5uc5jXUVaVey57gWVXKoEnVmSGSozTeWPZS7M279
-	 2fMAochdL4oB8V1XFN5aElZFXv5zVwViOgloJEkWA2+JM2Cu+omaoDPdLn5O+54AgHA==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=eq41pfX9REHnOSrwidqGjzYHdJaevg4vYMUxBbtTwDs=;
+	b=U88BbdTP72GMpF8Sty1RglfVYDus8Tp1MRjlOSgf/AhA4+DL2QcmJkEs3z3xWLycGh7Z
+	 OyqY9vBEq5wjMUhNLrjoNWTihXFtHGnOssTukBfhu/dNgw3igAbMq9F05vn31MoH7Qm6g
+	 HezzloW23PEOyKIOmf0Aii7HOkKRCfsN1NeMFp8pvcJ/TTaEBQMxc1ukwEsy2UJwgQrEe
+	 IQQWapFt4SfP9JhbS1g8liaG30QYN6+v6hwFlceUKkjvgBK4KKm60gcBigc8Of89ixBUp
+	 FuJCoxvV63y+7sJx3Qb2xq0MccAJLa8HFBPEwZljMk4WWyfmhI1IwirZisieYhFrjhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=CIkEFIea;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s78PJHuA;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDAB2606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:02:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDAB2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C46606A335
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4C46606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=CIkEFIea
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so62960105e9.3
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 02:02:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s78PJHuA
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so59954095e9.2
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 02:03:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798624950; x=1799229750; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YiwY39cXkQ8TCxy2UO+LN3GIml4UVqX8JZlBeYNKUcI=;
-        b=CIkEFIean6JGXs7TzzGgt9/2fFi+B4smCTtR130lHYGnzP0wBOG+lIuNxr5h3DPuDg
-         qtOxajtJcOdTKJHYGsW7o0xDF5PYvx76XYsVQUNuktykq66RAj2198lkPM5jXDpo0Avd
-         NJzLJOeoJFAmmuQVt/h4Rj9IwfK0p3XX+uC8dNycKMnkYWA7mVWDt+ct+c350IlP81nj
-         8BE0gUkKP5N8YLf+LWmiJjHGOgV6Q3K6NcXRGsA//75j0t8l6qLUiiEiLC4f88RmPrz5
-         6dSuDVDb3h0wz6TSVRgV6q+05bzwAAv+mlDA8paLtey/ckGgqB5lCqm4zQ6gz5Soh0R4
-         aB2g==
+        d=gmail.com; s=20260707; t=1798624981; x=1799229781; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eq41pfX9REHnOSrwidqGjzYHdJaevg4vYMUxBbtTwDs=;
+        b=s78PJHuAIhKx54Y7X9MTKG3Mg/ac8nWWcHscUfGx6dY54hI/yM1pJKLpz37sq/k99G
+         /eL1CJ8m1xH1QYOuBzB3lVscyKe9TkVjOruAXwbh9Ndj6/As5pVSyf6em7jfGwfkFrpx
+         Ebaqy+kT6RGHKGnTjjLNZs0AynHfaPiEd0klsjiw4b4145IQRHJEPbpASFDLtXDPmOOB
+         1I26CRaEh3maw3+CDw13KKAO/vLoSIW1oPtXZnmFiKlMSGBBGou/4pO2l1d/Uesh/8zd
+         cU9fL/14MKGWyI7ncARolkbd33IVK2ucXMMl+y1HY2pmMsIO5DH9HmvCc0J+ZhKZoszj
+         SyJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624950; x=1799229750;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YiwY39cXkQ8TCxy2UO+LN3GIml4UVqX8JZlBeYNKUcI=;
-        b=KBP1tXCOnQoI97x2KA5R6Z1PU7SJ5JIYgXOSJu9aahRIRqno+V8qX4JiQDnC6l7hDA
-         5DnU/G/o0XrrdmdS8ioPy6BC9whRgX2KQqCA1MP6J4JxrHNVqVUQX9jWC58X3GlGPqog
-         rX3lsP0tq+O5UnNvvZR4yqQ4KZvIWUTDRDEtU2QuIj9BDF2YPLl1fxvH6w5DPRoz96Y9
-         UtY6x0gn9FnjBEYaSdbhO04TjkggAOARSsWuZW0M6TXwPCYOVhUhtd9xW6Yi5FjGocX6
-         f+oyWllYDLF41gRMH022HhfSeGYUbyOm/mhp+yEELMW+OwcpN6hq1p1LLoCigArm/mzC
-         I4yQ==
-X-Forwarded-Encrypted: i=1; AL+hErE1z2q7pVPkkc+OZax1yqQVTpylfp4Gf7ETWO1MAUjdwN+OcfBTLioMoJ6H43FvY7LwvLlYVbQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHCh3kXyP348A1jSvNCzH4847/DN4g4qQVFGdMkpHGzNq8QQxn
-	EUJSewkE7cbzA1QSF92v8XT/oPbcsmDPiO3eVoX4b+fmXbv4qAEBKykht8xYpyJFjHA=
-X-Gm-Gg: AZFdTZf0Oi6DtyfFiwoDaJYFSeV6x/KU7VZZ5HWU8n2Rt3N+XZ5UDdoHPr9Gjl5REJg
-	PrSptJaTe2JVfh5T2b3xYLQ01JAr5CA3Fs0U3t9ukgezPkMkXCOif/l+0cUHAn5+fljpbeol3vx
-	fOpo6BD9PDcOYJQfw9jdNu8by7VN7bwftAzXAEsHQywzzVWV4TMxbc2nPf2GoPby4YjpChOAw5+
-	1wxCi2EwVw27x5aRQ/bkVtPyTwzyQqjtC1AY/APS0DZkky9xPrdkT7lWP3yaIPMXkKEZ0l9S3Yd
-	OGbchZe2JyWafrgDw+4CPXUIDW5+jBTHOKfjDLlsTG0aKmg3yWtM8/lnuocRTOy1USSokPXj2um
-	MaeLWpqNLW7Rw/BrZtd6kmYAtkHcGGjT3xu7sA/GlbmRFiryxzCeOiCtTjR7ERRj+AbUcKek18n
-	4zcTMaY4vIZC76V5Y0SR6aEQ29YDmC0fPZTDouu8C54NR2ixK6EaTawcnKZq1UF65kfnF2Yzvff
-	3kx9yvHcLvEYoMCZM/jtMrNY2Ks4dQbwf0rnxCGzZp0AlYQax02uOOHV/zxI/+2KZ/Y+7aUxH9p
-	DbXPCwUboNR+gD9TXIzV6xVkrWpBhcY7NA6tX4PHPct2RXAD5oGPknIVn7HuLxeA4A50Qg7G7Cr
-	eT0Fv5lJu72nhnHA=
-X-Received: by 2002:a05:600c:4688:b0:4bd:b775:74f7 with SMTP id 5b1f17b1804b1-4bdcf8b94ecmr420373635e9.5.1798624950412;
-        Wed, 30 Dec 2026 02:02:30 -0800 (PST)
-Received: from ?IPV6:2001:a61:13d0:5801:c7a:d8f8:a0f5:f179? ([2001:a61:13d0:5801:c7a:d8f8:a0f5:f179])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcec99e9asm534857915e9.10.2026.12.30.02.02.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 02:02:30 -0800 (PST)
-Message-ID: <97d0ffe6-a9b1-4e1d-9428-2ab5d4aebc4c@suse.com>
-Date: Wed, 30 Dec 2026 11:02:27 +0100
+        d=1e100.net; s=20260707; t=1798624981; x=1799229781;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eq41pfX9REHnOSrwidqGjzYHdJaevg4vYMUxBbtTwDs=;
+        b=av++Suefim/09XNb0RNgwZyFjmkKCyh8FKrY0HBFIkW3EQwcd2UnnfABu2PFOmORVu
+         9ISu2uGgjzDVnvkajtkgz+ddxunhFEqf0QJ6UWwbsUmXCN0Bcef6+AEB0ISMZ4B/7FBG
+         OARUew456+07ekLVMz2Pj7PF/3/ts36PuSPw0uJBBjQqaxJEZsrdw2nt31gm3S4vg0R7
+         TTRmKICqwda5Hd2gGtLHnghVo/ml5p4LSr8fLJWDLz5ZUAiK621wzrTecN2HJk3Ufd6u
+         KNVuqsGoOSPaq7Z3gEAIi03czQeb8FAHoB5xejag6g7Ss5IQm2zR3DpaEvIrV7vD+MH2
+         R2/A==
+X-Forwarded-Encrypted: i=1; AL+hErGlUtL8pCllLt3km9+3ITtwb+TPwP4ktfCXLxG74pagSPPr/P54hxgRWrOGH4zsX2I7aDHJ4Q0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaORtc4uuSp2qIRQd5AcRCWWPZshuCr/fmgAb24/jpeSolBWFA
+	+aYJqs9oI2ny+hnxDZ5WymGkgejFJ6bsYgMXnlapSwiRQn0PrTeGqv7c
+X-Gm-Gg: AZFdTZegHOkfbBwdNLHnPt3pJ3eivVWZnBYto24IkKhqobSeG6MkPGjJatkUsxpC0N1
+	6CcyRWqFv4IchJ8N9I8PS4cAHfcr4HUfIjAivClXjIINAhyCk8oKcuRSAAjR8xXjB30BToDtIwj
+	rTdCHxFC5j0m68miFK9Cc0mtK3lfqrvolvEPhuYBEnUd18BOzCPNfNGicFV1UAq8BSsuN5nsZOC
+	a//SOMdFiKn+5tgl+O/ULAQez5OdWzEDR1cLpHHgUGkKds4IahTvSsLHrm8Zgn3K2+YA3VNhleA
+	NnfSUaggZje72HgRP1Jb8zL5CmFbt8jMIRJLBZnEuznaqmfgGeHC5mv+9dIdUk8RdsiMJF6VC3n
+	VZce/POl903Gn0oYre5Yn+BuXmeX30cUtAnBHgh/myfDk2ck1QokqVAP53KaiU/1s6cXKWNPRtz
+	1xAZ7lPJzZVzEhWUlXvmD5oAxVg82+HYDy8+8TBriBxDFcq/iPTeO+IIahY+pSdKQBFF5a9dg/M
+	CrFZAVVTE8LPG/QasQS0ievu6Awl9ImXd1kCb+5nPXNOYWyONH3EVZJxj6ZjMbTVCENXvTqkAmQ
+	oOpaH0zM34aY+pqe2IFD3eGzf/fgDnp5T7fXlusSSWAIsWLdT01ITySF6Gw4t82z1gjoXfUvKS7
+	S0g3v/HNOS0s=
+X-Received: by 2002:a05:600c:350e:b0:4bd:b5ad:cc74 with SMTP id 5b1f17b1804b1-4bdcf85c52fmr422224865e9.2.1798624980793;
+        Wed, 30 Dec 2026 02:03:00 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm779880165e9.8.2026.12.30.02.03.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 02:03:00 -0800 (PST)
+Date: Wed, 30 Dec 2026 10:02:54 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: brianvv@google.com, brianvv.kernel@gmail.com,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ madhu.chittim@intel.com, joshua.a.hay@intel.com,
+ linux-kernel@vger.kernel.org, decot@google.com, boolli@google.com,
+ emil.s.tantilov@intel.com
+Subject: Re: [PATCH net v2] idpf: add read memory barrier when checking Tx
+ completion descriptor
+Message-ID: <20261230100254.0b176a3f@pumpkin>
+In-Reply-To: <179805515025.179043.13007841585041018763@kernel.org>
+References: <20261221194522.946791-1-brianvv@google.com>
+	<179805515025.179043.13007841585041018763@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,46 +107,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 2/3] net: usb: usbnet: preserve EVENT_UNPLUG across
- usbnet_stop()
-To: Yaohan Li <shunsheng1218@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Simon Schippers <simon.schippers@tu-dortmund.de>, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261222084816.1993819-1-shunsheng1218@gmail.com>
- <20261222084816.1993819-3-shunsheng1218@gmail.com>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <20261222084816.1993819-3-shunsheng1218@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+On Wed, 23 Dec 2026 19:45:50 +0000
+netdev-bot+sashiko@kernel.org wrote:
 
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>=20
+> - [Medium] The patch fixes one Tx completion consumer but leaves another
+>   with the same hazard.
+>=20
+> --
+>=20
+> idpf: add read memory barrier when checking Tx completion descriptor
+>=20
+> This commit adds a dma_rmb() to idpf_tx_clean_complq(), placed right after
+> the GEN bit check on the Tx completion descriptor. On weakly-ordered
+> architectures, this stops qid, compl_type and q_head_compl_tag from being
+> read before the GEN bit.
+>=20
+> > diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/=
+ethernet/intel/idpf/idpf_txrx.c
+> > index aaa3ed3b744b5..5d43c68e866b8 100644
+> > --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+> > +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+> > @@ -2247,6 +2247,9 @@ static bool idpf_tx_clean_complq(struct idpf_comp=
+l_queue *complq, int budget,
+> >  		if (idpf_queue_has(GEN_CHK, complq) !=3D gen)
+> >  			break;
+> > =20
+> > +		/* Ensure no other fields are read until GEN bit is checked */
+> > +		dma_rmb();
+> > +
+> >  		/* Find necessary info of TX queue to clean buffers */
+> >  		rel_tx_qid =3D le16_get_bits(tx_desc->common.qid_comptype_gen,
+> >  					   IDPF_TXD_COMPLQ_QID_M); =20
+>=20
+> [Severity: Medium]
+> Does the XDP/XSK send queue completion path need the same fix?
+>=20
+> idpf_xdpsq_poll() in drivers/net/ethernet/intel/idpf/xdp.c reads the same
+> struct idpf_splitq_4b_tx_compl_desc through idpf_xdp_parse_cqe(). There is
+> no barrier on that path:
+>=20
+> drivers/net/ethernet/intel/idpf/xdp.c:idpf_xdp_parse_cqe() {
+> #ifdef __LIBETH_WORD_ACCESS
 
-On 22.12.26 09:48, Yaohan Li wrote:
+Why is that testing __LIBETH_WORD_ACCESS?
+It should just be testing __LITTLE_ENDIAN.
 
-> In addition, usbnet_open() does not reject opens once EVENT_UNPLUG is set,
-> usbnet_start_xmit() does not check usbnet_going_away() under dev->txq.lock
-> before submitting or anchoring a TX URB, intr_complete() does not check
-> usbnet_going_away() before invoking ->status() or resubmitting
-> dev->interrupt, and error-throttling in rx_complete()/tx_complete() (as
-> well as the rx_submit() error-retry branch) can arm dev->delay or queue
-> bh_work while the interface is closing or unplugging.
-Hi,
+I'd also hazard a guess that using 16bit accesses is always faster.
+Certainly for BE you either want:
 
-thank you for checking this.
-usbnet is written under the assumption that unregister_netdev()
-would make further calls to open() impossible.
+	if (le16_to_cpu(desc->qid_comptype_gen) !=3D gen)
+		return -ENODATA;
+	barrier();
+	return le16_to_cpu(desc->q_head_compl_tag.q_head);
 
-I am sorry, but is this assumption wrong, or are we talking
-only about drivers like acq111?
-I am afraid that is a basic distinction we have to be clear
-about and also mention in the commit log.
+or avoid the two reads by doing the correct byteswaps.
 
-	Regards
-		Oliver
+If the hardware guarantees to use a 32bit write I don't think you
+need anything stronger than barrier().
+Oh and current coding style requires READ_ONCE().
+
+David
+
+> 	val =3D *(const u32 *)desc;
+> #else
+> 	val =3D ((u32)le16_to_cpu(desc->q_head_compl_tag.q_head) << 16) |
+> 	      le16_to_cpu(desc->qid_comptype_gen);
+> #endif
+> 	if (!!(val & IDPF_TXD_COMPLQ_GEN_M) !=3D gen)
+> 		return -ENODATA;
+> 	...
+> 	return upper_16_bits(val);
+> }
+>=20
+> On little-endian builds, include/net/libeth/xdp.h defines
+> __LIBETH_WORD_ACCESS. A single u32 load then gets GEN and q_head from the
+> same snapshot.
+>=20
+> On big-endian builds, the #else branch does two separate 16-bit loads.
+> Nothing fixes their order: C does not specify which operand of | is
+> evaluated first, and there is no dma_rmb().
+>=20
+> Suppose the device writes the descriptor between the two loads. Could the
+> GEN check pass on the new qid_comptype_gen while q_head still holds the
+> value from the previous ring lap?
+>=20
+> idpf_xdpsq_poll() turns that q_head into done_frames:
+>=20
+> 	ret =3D idpf_xdp_parse_cqe(&cq->comp_4b[ntc], gen);
+> 	if (ret >=3D 0) {
+> 		done_frames =3D ret > tx_ntc ? ret - tx_ntc :
+> 					     ret + tx_cnt - tx_ntc;
+>=20
+> idpf_xdpsq_complete() then calls libeth_xdp_complete_tx() on that many
+> tx_buf entries. idpf_xsksq_complete() reports them through
+> xsk_tx_completed().
+>=20
+> If the stale head is too high, XDP buffers the device may still be reading
+> get freed or reported complete. If it is too low, buffers that were alrea=
+dy
+> sent are never reclaimed. cq->next_to_clean also moves past the descripto=
+r,
+> so the correct head is never read again.
+>=20
+> The IDPF Kconfig entry has no endianness restriction. This branch can
+> therefore be built on weakly-ordered big-endian targets such as BE
+> powerpc64 or BE arm64.
+>=20
+> In the non-word-access branch, would it work to read qid_comptype_gen
+> first, check GEN, call dma_rmb(), and only then read q_head?
+>=20
 
