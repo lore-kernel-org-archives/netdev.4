@@ -1,70 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652630;
-	b=e5dc25bP1S05+susDjHdwzMugv4nimmitz519bQsVn4OyRANAH1npS04ezpN8PRV8RlD
-	 tsbxvF9VyfP0Fkd3+yZtQofltNxQs7dKQGgLG2miwOhLqQ9rA293Vq5w0TlptDJHNdUOG
-	 AVdj5BluCVxTmsCZcqWOLjk5K7aSV/UeHTeJD6EXdfUGqv5l9vaLHyq8e3XT7LEKhXOIn
-	 SvaEYnHzMtTNXCImb6j7RtxidEb/0y6Ys4avRLr/8ZyfkNsG41YoNOZIZJQJMLDpusT6c
-	 VyenvKJySljS5xVDCT3+DrPhXGhHltGWR/J4ahWvwogMB/fxAUhpMjeoP846hfro3gA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652630;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cT4+VjqhahRSVFRS1Z9+N6GI1ZdQ5glp0hCGQI0+gR8=;
-	b=FoKS5J88X4e8GXv18bUOGGqzgCQGhXuXeNXrmIqaZRzbTYcG0qJ4AJ9l7m10FNhsLE0X
-	 v7DOPoTTClXmzgfatDvmVOAEyfNndURcqeulMIw6JZT8o68mDEhmZhSJAYj9clngGZDw/
-	 cLhQqb8K/E/uwxalDJAzIvoiVZF0a1UfUsgIazQ2UnOEsyW0aS2JuEQgdcADxC9fNrv8/
-	 6FSqIewCTd2EoG64GEOz+3CcnAs6hXBOcgoeBEn1U6WIlsOK2lqHQf4KkkV4w8UFTtBj+
-	 DRUsLPW4QqTMtqrkSE4hi6S91ZhSibsF0iGOy8gnMzKl5ZucFmU5QXD6zwMdMkwyRAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jRIM5H3/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798652641;
+	b=Tqj6YhSa0345lWq1owE2thFhJSRNQfIqsfiGasV5bWocORaI9NHGuNwtlLtqtIyKARfH
+	 6Qbt6ZzI8st7BSJ5KIqVMuMBgteyWM6lYUHSAWU3q+RsDNxZ3XLNx4SQI6dYbJtqMx4mh
+	 Z7/1J40fjKLiVAhUWoVDnVFnNzM6HBbQlC5V1blRPVkmuQgyOpFlqlKrVhS1cos00Cf+N
+	 az4YebnC87Wibw5YAyJD9f77ewCAwSjLif0HAJzwHITmzMIC67zqOJGb1fnsVM+RFfhPi
+	 mrfLBKkawr/16T3VaZlqjYFceEpg4C1lh+eO6uv5b6yqiEGhD7DL/YyJhSgYpfEP8rw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652641;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PoiFCKCi6xytRe9oBXKwspWsNhe2aDkuRE0mN3aZ5vw=;
+	b=xUtHtwDTZ3p/kC853yIRGMqCRbumbP9slRjoGHoSq9f1Ce3AeAbigEZa53RSTnKNnca9
+	 Mhrz1dgJfuwbwnn/IlPTeqfRSQgP1vQ6Z48Kr+Wq+Fb1uhsfPmYJ2SoBL4yXupp9lf1OG
+	 iJh+gl5GpOqTdgAe3YYUSVn7Pr1WXmJR2Rd0611hKkU0IcJN3U/TUgqv+gmf5YhorRdqJ
+	 ZXSJJKJNeyUXZs/mYWHQjcNXXW5obb/UEOYLHutHRBurjmKeXSkqzkziZV7jGrMUFOtw7
+	 cY10B6r0Z1BU+jRQLG9DKWUpjZwgkqu5HZER3B8zOaIcdAO5U4rwBDR6vVH7tSHG1gQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBhw3wgn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C1B1606A31F;
-	Wed, 30 Dec 2026 17:43:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E018E606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 17:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E018E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRIM5H3/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85ADB1F000C2;
-	Wed, 30 Dec 2026 17:43:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652630;
-	bh=cT4+VjqhahRSVFRS1Z9+N6GI1ZdQ5glp0hCGQI0+gR8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jRIM5H3/rfByc/tyxpMM92WKDIBUbHAp3SLPwMH4FSBWTkaO/AN3WdNf1MzoXvZM+
-	 F3z4HFqWy8Q6P3QfintuZxl/Ag30Xr8BoApED48TibOo3yBV/Co6F+Hm9XhowaThHw
-	 mcrogts9QysZiPGaGBZijW8kfFuwvRjbLljpLwk6FXFe+U5G/XcTZUmodLEhy4nByA
-	 WAf3SMQBnv9wvrTkAmDbj5Ff8T+gvCdpPjUCvEiNpuLC/TKky288ordIqdTM3n0GiH
-	 pSUf4vvqzlTiSSxh1tKbXdXKcRpMvtuAbYNdoddmdDIzJwMyM6LhBe5/LJueJP89M1
-	 jrr8fpvL4OH3Q==
-From: Jakub Kicinski <kuba@kernel.org>
-To: loic.poulain@oss.qualcomm.com
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	andersson@kernel.org,
-	mathieu.poirier@linaro.org,
-	vkoul@kernel.org,
-	Frank.Li@kernel.org,
-	agross@codeaurora.org,
-	stephan@gerhold.net,
-	ryazanov.s.a@gmail.com,
-	johannes@sipsolutions.net,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
-	dmaengine@vger.kernel.org,
-	netdev@vger.kernel.org,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] dmaengine: qcom: bam_dma: synchronize outstanding callbacks
-Date: Wed, 30 Dec 2026 09:43:47 -0800
-Message-ID: <20261230174348.2788175-1-kuba@kernel.org>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261222-wwan-fix-remove-abba-v1-2-b46ee0968956@oss.qualcomm.com>
-References: <20261222-wwan-fix-remove-abba-v1-2-b46ee0968956@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBhw3wgn
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so3218041b3a.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 09:44:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798652640; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KUroag74t2BIqxqqE7oAFcB3X6Arx22bbdcf+vLh8ykqJOCoP9LAleA5jD8nW4JEKr
+         dXBXaETIObSzibqq7m9d5Oggd+SB1uC40hB4101GlMexicJ0iUQ0Rdrg0oGH9S7ioVEv
+         +s01Cm6lw3sxgrkICEj5774xkvhiMvoZSi5ICEHNrD5q/TqHrNYEGSWfFRd9lEGQG3jo
+         98MMoDQP90X5MrygE1ZudBzSMDuRTVpR20mhOvypa2F1sBAkqEerP53WbQQBvXQmQfCW
+         4KVSyN8JwWACK5IDWQt6n1y5cM+ZQvTjHi2+FOi+siZUGcdjMJd2OfpMsmBhS/b8BS9P
+         KVEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PoiFCKCi6xytRe9oBXKwspWsNhe2aDkuRE0mN3aZ5vw=;
+        fh=RLIRyV/wLkCcmfpJceGMqfnaotsO0r4F1rBN/wJn+4Y=;
+        b=TQbywWeODAK/0U3tH0SCLdtpYtxTgAuMWy8BMd07PT3Hq9Tf2QS63IMx1Pgif6hSye
+         D655Iz2bmd1N6EbeNAancYcgPcS1WxL616VPGWTNgbxi7gwEDJUpPun+qDOaTX4EaLlx
+         Mx1Bh65MkHsTTCuhQ1MCnyHhQUnEiNznkVzSS4rgyq5Sapf8XhEVds+4tmgBBSl0OehJ
+         Pqxxi3ov7yryd9g4RbKb1u6+k7SVve3ykBlgBkoat1z7p8f51ctAfKAEow9CD1m8S6Ym
+         JSMqu6+izCx2c0TCiVki+EtxVQV2dmJyzxidLaSt8BAXbZKViYtRel9gAJ15bZB3mBge
+         r5nw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798652640; x=1799257440; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PoiFCKCi6xytRe9oBXKwspWsNhe2aDkuRE0mN3aZ5vw=;
+        b=nBhw3wgnO4Te0SaC02TaHFuN8OvJCM7rh7YK9Inwd5Xzu32E06ML4ooT5zVrtrV5Tq
+         wrWnBC6CDGoZzk9caM++lUdR1I6MxKVcyORRyHHek66wuwE7226eHtTyXB95oKkGHEkn
+         jkjrpEmono/l10akZdwVtpu3JfUOjcMNDRll8AHBWPmtYfTBnXgYlmsIFdxBCEsGawbu
+         xH8sv3BNLnU9qbBooydn1JoLgY+Thq9N0MuNZW9WSuyHmQDdaJ9vme0Be22+Q/8IuzqS
+         Nqrc0Uk3ZX2RT0/LHEskAUONh12wk9hh4fr8kemBDBflZn/4OCKAZ3HU9h8vE9nwZ2Rv
+         Bsig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798652640; x=1799257440;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PoiFCKCi6xytRe9oBXKwspWsNhe2aDkuRE0mN3aZ5vw=;
+        b=sFFn2HBKj+VPdHWo9ao4+vyAxaLhqgReFVp7UYxz9L6pbvEd4r295ZMJkoSh0i7gU2
+         Z4phQ0tuDFL7b0PNn6C7c8jhPvtVq4DOGPdn6uiF+sWccz0nPa4UbycuJ0mk85beJQEl
+         27xjSfmyUzU+gEDHkU07kgW4r9fM/yn7pVZw8B64cORxIeqgRcgTe8mQawtcgykrMvVS
+         3eqWc/e5tYGnRF5Tor0P4TR1URbHLx4CeQ7yxGf0um9LN/c32dWwnX1HuiQU0Peo4DmH
+         cTsXE6nV0GHw9tPGJIaZ6k1yv0bJ+zeoLLGE/vilwNQWKYv1tAh6HjQyUMbWKIF1MYmx
+         phGQ==
+X-Forwarded-Encrypted: i=1; AL+hErGFAPzxTBLoFN6pLqb3zFoTrJmexXVGep74TekfpECZRUGxPyznxki/J0X0KxtYB20EhkQX3k4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9MzCw1Fn4SQ+C+7rWgiYJwXP0M8ArR7tR2L0qfSiuJCpg4hLK
+	CCiICGtvBN/BQS0sMKu+xTFwFyuWqikwPOXFNt007B7r93yel0aWc+WuEB5wUcA7CeYvbr0DC7S
+	TREOZeElH+ZqoD+tPOTZonYWUFjCwiCM=
+X-Gm-Gg: AZFdTZfGJm4N17tGFDakjBiRCtTtslyE/e8D7ZA41mQA4/HztihpZQluZ4e0NtmCgYP
+	ltHw2RnqZ9S+gSTi/R3vp4iF6gj8ysqYVth7ngUQjdgAoJvFZQozS9nJuX9XGIJpHGa0ykqncr1
+	1oVGih7rUJFqUeR6gYW2H1xF7Ri3I7J0Ia7vwlM3SiisQD7FdVrDUTzou6e/Dx4Jks8tCe/+GxM
+	K6RYTRGjysyL/khLsn2HbMSQn8KrDY4GEX62is8zVAU6UV0PORpzlIcwGiMcYi4hS6oog6GroWz
+	V9RQKlPe9hF6nq0kprGhCu8MukpYGW+dlilCVrylrzLGvnj93BMh0lD6IVWsnT1SHODMahJl2Sl
+	4Wj7BB4NbDIHzjBA0sfINoif5vTBqP1FFStL9nxFNn9/+76iXlHAGcf16GgkheIcc9wF+jBRogG
+	lU/aUoEyY+7np/5XZ8vxQJV5BMI9JhVg4m1Y5WUgTS/KhGu0HKdgD6lP+Jfg==
+X-Received: by 2002:a05:6a00:3d55:b0:8f2:288b:5e31 with SMTP id
+ d2e1a72fcca58-8f274dc257cmr20975492b3a.35.1798652640095; Wed, 30 Dec 2026
+ 09:44:00 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,286 +105,215 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
----
-dmaengine: qcom: bam_dma: synchronize outstanding callbacks
-
-This commit adds a device_synchronize callback to the Qualcomm BAM DMA
-driver, implemented with vchan_synchronize(). It lets
-dmaengine_terminate_sync() wait for a client callback that the virt-dma
-tasklet has already spliced to its local list. The changelog says clients
-must stop publishing new descriptors before synchronous termination.
-
-Link: https://patch.msgid.link/179474327837.103840.1575327107966587170@seu.edu.cn
-
-> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-> index e62e411dc8f8b..8cee883c18229 100644
-> --- a/drivers/dma/qcom/bam_dma.c
-> +++ b/drivers/dma/qcom/bam_dma.c
-> @@ -784,6 +784,11 @@ static int bam_dma_terminate_all(struct dma_chan *chan)
->  	return 0;
->  }
->  
-
-[Severity: Medium]
-This is a pre-existing issue, but should bam_dma_terminate_all() hold a
-runtime PM reference while it reprograms the pipe?
-
-It calls bam_chan_init_hw() when desc_list is non-empty:
-
-drivers/dma/qcom/bam_dma.c:bam_dma_terminate_all() {
-    ...
-		if (!list_empty(&bchan->desc_list)) {
-			async_desc = list_first_entry(&bchan->desc_list,
-						      struct bam_async_desc, desc_node);
-			bam_chan_init_hw(bchan, async_desc->dir);
-		}
-    ...
-}
-
-bam_start_dma() calls pm_runtime_put_autosuspend() as soon as the
-descriptors are kicked, so the controller can autosuspend after 100 ms with
-descriptors still outstanding. bam_dma_runtime_suspend() then calls
-clk_disable(bdev->bamclk).
-
-If a client terminates after that, and no other consumer keeps the same
-clock running, would these register accesses hit a gated block?
-
-I did not find an in-tree case where the clock is really off at that point.
-On msm8916 the blsp_dma clients list the same clock as their own iface
-clock. bam_pause(), bam_resume(), bam_free_chan() and bam_start_dma() all
-take the reference.
-
-> +static void bam_dma_synchronize(struct dma_chan *chan)
-> +{
-> +	vchan_synchronize(&to_bam_chan(chan)->vc);
-> +}
-
-[Severity: High]
-Can the awaited callback leave a new descriptor active after
-bam_dma_synchronize() returns?
-
-The changelog says:
-
-    Clients must stop publishing new descriptors before calling synchronous
-    termination, as the DMAEngine API requires. The BAM-DMUX client-side
-    publication boundary is handled separately in this series.
-
-The SLIMbus NGD driver is another in-tree BAM client, and it doesn't appear
-to meet that requirement. Its RX callback always re-posts the buffer, with
-no teardown check:
-
-drivers/slimbus/qcom-ngd-ctrl.c:qcom_slim_ngd_rx_msgq_cb() {
-    ...
-	desc->desc->cookie = dmaengine_submit(desc->desc);
-	dma_async_issue_pending(ctrl->dma_rx_channel);
-}
-
-while the teardown path frees the RX buffer right after the terminate:
-
-drivers/slimbus/qcom-ngd-ctrl.c:qcom_slim_ngd_exit_dma() {
-    ...
-		dmaengine_terminate_sync(ctrl->dma_rx_channel);
-		dma_free_coherent(ctrl->dev,
-				  QCOM_SLIM_NGD_DESC_NUM * SLIM_MSGQ_BUF_LEN,
-				  ctrl->rx_base, ctrl->rx_phys_base);
-    ...
-}
-
-Could this sequence occur?
-
-CPU A
-vchan_complete()
-   splices the completed descriptor to its local list
-   qcom_slim_ngd_rx_msgq_cb() starts
-
-CPU B
-qcom_slim_ngd_exit_dma()
-   dmaengine_terminate_sync()
-      bam_dma_terminate_all() empties the lists
-
-CPU A
-qcom_slim_ngd_rx_msgq_cb()
-   dma_async_issue_pending()
-      bam_issue_pending()
-         bam_start_dma() writes the FIFO and adds to desc_list
-
-CPU B
-      bam_dma_synchronize()
-         tasklet_kill() waits for CPU A
-         only desc_terminated is freed, which BAM never populates
-   dma_free_coherent() frees ctrl->rx_base
-
-The re-posted descriptor would still be on desc_list and in the hardware
-FIFO. dma_release_channel()->bam_free_chan() would then find the list
-non-empty, print "Cannot free busy channel" and skip bam_reset_channel(),
-leaving the pipe armed.
-
-Would a later DSP message then be written to the freed buffer, or fault if
-the buffer is behind the SMMU, with the callback also reading the stale
-desc->base?
-
-qcom_slim_ngd_exit_dma() is reached from runtime suspend, from SSR/PDR down
-events and from remove. qcom-ngd-ctrl.c is unchanged at the end of the
-series.
-
-Should that client also get a teardown flag, or a channel pointer cleared
-under a lock that is held around resubmission, before it calls
-dmaengine_terminate_sync()? The BAM-DMUX patch in this series uses that
-approach.
-
-[Severity: Low]
-This is a pre-existing issue, but the kernel-doc for dma_tasklet() in
-drivers/dma/qcom/bam_dma.c doesn't match what the function does:
-
- * Sets up next DMA operation and then processes all completed transactions
-
-dma_tasklet() only walks the channels and calls bam_start_dma(). Completed
-descriptors are handled by the per-channel virt-dma tasklet,
-vchan_complete(), which is the one bam_dma_synchronize() waits for.
-
-Could the comment be updated to say that?
-
-> +
->  /**
->   * bam_pause - Pause DMA channel
->   * @chan: dma channel
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but is the runtime PM usage count
-leaked when pm_runtime_get_sync() fails in bam_pause() and the other callers
-in this file?
-
-drivers/dma/qcom/bam_dma.c:bam_pause() {
-    ...
-	ret = pm_runtime_get_sync(bdev->dev);
-	if (ret < 0)
-		return ret;
-    ...
-}
-
-pm_runtime_get_sync() leaves the usage counter incremented even when it
-returns an error, for example when clk_enable() fails in
-bam_dma_runtime_resume(). bam_resume(), bam_start_dma(), bam_dma_irq() and
-bam_free_chan() have the same missing put.
-
-In bam_free_chan() the early return also skips vchan_free_chan_resources(),
-the pipe reset, the dma_free_wc() of the descriptor FIFO and the
-active_channels decrement.
-
-Are the descriptors and the FIFO memory leaked in that case as well?
-
-> @@ -1359,6 +1364,7 @@ static int bam_dma_probe(struct platform_device *pdev)
->  	bdev->common.device_pause = bam_pause;
->  	bdev->common.device_resume = bam_resume;
->  	bdev->common.device_terminate_all = bam_dma_terminate_all;
-> +	bdev->common.device_synchronize = bam_dma_synchronize;
-
-[Severity: High]
-This is a pre-existing issue, but does bam_dma_remove() disable bamclk twice
-and access BAM registers in between?
-
-drivers/dma/qcom/bam_dma.c:bam_dma_remove() {
-    ...
-	pm_runtime_force_suspend(&pdev->dev);
-    ...
-	writel_relaxed(0, bam_addr(bdev, 0,  BAM_IRQ_SRCS_MSK_EE));
-    ...
-	clk_disable_unprepare(bdev->bamclk);
-}
-
-Probe takes a single enable with clk_prepare_enable(). With CONFIG_PM and a
-non-NULL bamclk, the device is runtime suspended once
-pm_runtime_force_suspend() returns, so bam_dma_runtime_suspend() has already
-called clk_disable().
-
-If nobody else holds the clock, does the BAM_IRQ_SRCS_MSK_EE write reach a
-gated block?
-
-If another device does hold it, does the final clk_disable_unprepare() drop
-that device's enable reference? On msm8916, blsp_dma shares its clock with
-the UART, I2C and SPI controllers.
-
-There is also a related problem in the channel loop. If a channel still has
-descriptors on desc_list, bam_dma_terminate_all()->bam_chan_init_hw()
-unmasks the pipe interrupt again and sets P_EN after the global mask write.
-
-The loop then calls dma_free_wc() on that pipe's descriptor FIFO. Should the
-pipe be reset before its FIFO is freed?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can concurrent updates of
-BAM_IRQ_SRCS_MSK_EE lose a channel's interrupt unmask bit?
-
-This one register holds the mask bits for every channel.
-bam_chan_init_hw() updates it under only the per-channel vc.lock:
-
-	val = readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
-	val |= BIT(bchan->id);
-	writel_relaxed(val, bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
-
-and bam_free_chan() does the same kind of update with no lock held:
-
-	val = readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
-	val &= ~BIT(bchan->id);
-	writel_relaxed(val, bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
-
-With two channels on the same controller:
-
-CPU0, channel A                     CPU1, channel B
-reads the mask register
-                                    bam_chan_init_hw() sets BIT(B)
-writes back its stale value,
-clearing BIT(B)
-
-Would channel B then stop raising completion interrupts?
-
-bchan->initialized stays 1, so the bit is only set again by another
-bam_chan_init_hw() on the same channel. The timeout path in
-qup_i2c_bam_schedule_desc() doesn't terminate the channel, so later DMA
-transfers on that I2C controller would keep timing out.
-
-On msm8916 the UART, I2C and SPI controllers share blsp_dma. msm_serial
-calls dmaengine_terminate_all() from its interrupt handler while RX DMA is
-active, which can reach bam_chan_init_hw().
-
-Does this register need a device-wide lock?
-
-[Severity: Medium]
-This is a pre-existing issue, but should bam_dma_irq() take its runtime PM
-reference before calling process_channel_irqs()?
-
-drivers/dma/qcom/bam_dma.c:bam_dma_irq() {
-    ...
-	srcs |= process_channel_irqs(bdev);
-
-	/* kick off tasklet to start next dma transfer */
-	if (srcs & P_IRQ)
-		tasklet_schedule(&bdev->task);
-
-	ret = pm_runtime_get_sync(bdev->dev);
-	if (ret < 0)
-		return IRQ_NONE;
-    ...
-}
-
-process_channel_irqs() reads BAM_IRQ_SRCS_EE, BAM_P_IRQ_STTS and
-BAM_P_SW_OFSTS and writes BAM_P_IRQ_CLR. No runtime PM reference is held
-while a transfer is in flight, so a completion interrupt can be handled
-while the controller is runtime suspended and its bamclk reference has been
-dropped.
-
-If the clock is really gated at that moment, could this cause a bus error in
-hard interrupt context, or return invalid offsets that complete the wrong
-descriptors?
-
-In the device trees I checked (msm8916 blsp_dma and sdm845 cryptobam), the
-DMA clients list the same clock and would normally keep it running during an
-active transfer.
-
->  	bdev->common.device_issue_pending = bam_issue_pending;
->  	bdev->common.device_tx_status = bam_tx_status;
->  	bdev->common.dev = bdev->dev;
+References: <20261221180749.3849350-1-zhenwenliang@google.com> <179809258977.179043.971141033190390586@kernel.org>
+In-Reply-To: <179809258977.179043.971141033190390586@kernel.org>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Wed, 30 Dec 2026 12:43:48 -0500
+X-Gm-Features: Aa3M54oKbTcomkHwnUCmRLchTQmUJOqfL6e4RgpKaMViqZMzBbmfZ0-K3A8b9ds
+Message-ID: <CADvbK_fpvrE=-C2s4EQmaxzpbrFx4Fy-+dJQbLZFwZtDK9OiJA@mail.gmail.com>
+Subject: Re: [PATCH net] sctp: set peer.auth_capable only with a valid key in sctp_assoc_update()
+To: netdev-bot+sashiko@kernel.org
+Cc: zhenwenliang@google.com, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org, marcelo.leitner@gmail.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, wbriggs@cellusys.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Thu, Dec 24, 2026 at 1:09=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 2 =C2=B7 Medium: 0 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] The patch fixes only one place where 'peer.auth_capable set but
+>   asoc->shkey NULL' can happen, inside sctp_assoc_update().
+> - [High] In sctp_assoc_update(), the patch moves the
+>   'asoc->peer.auth_capable =3D new->peer.auth_capable' assignment from th=
+e=E2=80=A6
+>
+> --
+>
+> sctp: set peer.auth_capable only with a valid key in sctp_assoc_update()
+>
+> This patch moves the copy of peer.auth_capable in sctp_assoc_update() so =
+it
+> sits next to sctp_auth_asoc_init_active_key(). It also clears auth_capabl=
+e
+> when that call fails. The aim is to keep the ABORT that
+> sctp_sf_do_assoc_update() sends on failure from calling
+> sctp_auth_shkey_hold(NULL).
+>
+> > diff --git a/net/sctp/associola.c b/net/sctp/associola.c
+> > index c5d520c8d799a..76ff4ef24987b 100644
+> > --- a/net/sctp/associola.c
+> > +++ b/net/sctp/associola.c
+> > @@ -1101,12 +1101,12 @@ int sctp_assoc_update(struct sctp_association *=
+asoc,
+> >  {
+> >       struct sctp_transport *trans;
+> >       struct list_head *pos, *temp;
+> > +     int err;
+> >
+> >       /* Copy in new parameters of peer. */
+> >       asoc->c =3D new->c;
+> >       asoc->peer.rwnd =3D new->peer.rwnd;
+> >       asoc->peer.sack_needed =3D new->peer.sack_needed;
+> > -     asoc->peer.auth_capable =3D new->peer.auth_capable;
+> >       asoc->peer.i =3D new->peer.i;
+> >
+> >       if (!sctp_tsnmap_init(&asoc->peer.tsn_map, SCTP_TSN_MAP_INITIAL,
+>
+> [Severity: High]
+> With the assignment moved down, what value does auth_capable have when
+> sctp_assoc_update() takes one of its earlier -ENOMEM returns?
+>
+> sctp_tsnmap_init(), sctp_assoc_add_peer(GFP_ATOMIC) in the else branch, a=
+nd
+> sctp_assoc_set_id(GFP_ATOMIC) all return before the new assignment. The
+> association therefore keeps its old auth_capable and old peer_chunks.
+>
+> That old value can be 1 while asoc->shkey is NULL, if an earlier
+> SCTP_CMD_PEER_INIT or SCTP_CMD_ASSOC_SHKEY failed during INIT-ACK process=
+ing
+> in COOKIE_WAIT (see the comment on the second hunk).
+>
+Not possible, see the comment for the 2nd findings below.
+
+> An INIT collision from the peer could then reach the same crash site the
+> commit message describes:
+>
+> sctp_sf_do_5_2_4_dupcook()      /* tietags case 'B' */
+>   sctp_sf_do_dupcook_b()
+>     sctp_sf_do_assoc_update()
+>       sctp_assoc_update()
+>         sctp_assoc_add_peer(..., GFP_ATOMIC, ...) fails
+>         return -ENOMEM;         /* stale auth_capable =3D 1 */
+>       sctp_make_abort(asoc, NULL, sizeof(struct sctp_errhdr));
+>         _sctp_make_chunk()      /* chunk->auth =3D 1 if ABORT in peer_chu=
+nks */
+>         sctp_control_set_owner_w()
+>           chunk->shkey =3D asoc->shkey;   /* NULL */
+>           sctp_auth_shkey_hold(chunk->shkey);
+>
+> There is also a narrower case that this patch changes. Before the patch,
+> auth_capable was overwritten with new->peer.auth_capable at the top of th=
+e
+> function. If the colliding INIT carried no AUTH, the ABORT was not marked
+> for auth.
+>
+False.
+
+The stale 1 is kept, but it can't reach shkey_hold(NULL). Old auth_capable
+=3D=3D 1 implies a valid old shkey: shkey is set only by init_active_key() =
+on
+success, together with auth_capable, and is never nulled. So on the early
+return chunk->shkey =3D asoc->shkey is a real key and the hold is fine.
+
+> After the patch, is the stale 1 kept on these early returns, so that the
+> ABORT now goes through sctp_auth_shkey_hold(NULL) where it did not before=
+?
+>
+> > @@ -1186,7 +1186,16 @@ int sctp_assoc_update(struct sctp_association *a=
+soc,
+> >       asoc->peer.peer_hmacs =3D new->peer.peer_hmacs;
+> >       new->peer.peer_hmacs =3D NULL;
+> >
+> > -     return sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
+> > +     /* peer.auth_capable makes chunks listed in peer_chunks use
+> > +      * asoc->shkey. Set it only together with a valid key, so the
+> > +      * ABORT sent by the caller on failure does not need one.
+> > +      */
+> > +     asoc->peer.auth_capable =3D new->peer.auth_capable;
+> > +     err =3D sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
+> > +     if (err)
+> > +             asoc->peer.auth_capable =3D 0;
+> > +
+> > +     return err;
+> >  }
+>
+> [Severity: High]
+> The comment states an invariant: auth_capable is set only together with a
+> valid key. Only this call site enforces it, though. Can the same
+> init_active_key failure still happen on the INIT-ACK path?
+>
+> In COOKIE_WAIT, sctp_sf_do_5_1C_ack() queues these two commands:
+>
+>         sctp_add_cmd_sf(commands, SCTP_CMD_PEER_INIT,
+>                         SCTP_PEER_INIT(initchunk));
+>         ...
+>         sctp_add_cmd_sf(commands, SCTP_CMD_ASSOC_SHKEY, SCTP_NULL());
+>
+> During PEER_INIT, sctp_process_ext_param() sets the flag when the peer li=
+sts
+> AUTH in SUPPORTED_EXT:
+>
+>         if (asoc->ep->auth_enable)
+>                 asoc->peer.auth_capable =3D 1;
+>
+> Neither the clean_up nor the nomem exit of sctp_process_init() resets it.
+> Several GFP_ATOMIC allocations can fail on the way to those exits.
+>
+> If PEER_INIT succeeds, SCTP_CMD_ASSOC_SHKEY in sctp_cmd_interpreter() cal=
+ls:
+>
+>         error =3D sctp_auth_asoc_init_active_key(asoc,
+>                                 GFP_ATOMIC);
+>
+> sctp_auth_asoc_create_secret() can fail at that point, and the function
+> returns -ENOMEM before asoc->shkey is assigned. On a fresh connect()
+> association, shkey is still NULL.
+>
+> In either case sctp_cmd_interpreter() drops the remaining commands, so th=
+e
+> T1 stop and the NEW_STATE to COOKIE_ECHOED never run. The association sta=
+ys
+> alive in COOKIE_WAIT with auth_capable =3D 1, peer-supplied peer_chunks a=
+nd
+> shkey =3D=3D NULL.
+>
+> >From there, would any control chunk whose type is in peer_chunks hit the
+> same NULL hold in sctp_control_set_owner_w()?
+>
+>         if (chunk->auth) {
+>                 if (!chunk->shkey)
+>                         chunk->shkey =3D asoc->shkey;
+>                 sctp_auth_shkey_hold(chunk->shkey);
+>         }
+>
+> Two triggers appear reachable:
+>
+> A local close() with SO_LINGER {1,0} or with unread data goes through
+> sctp_make_abort_user(asoc, NULL, 0). sendmsg(SCTP_ABORT) takes the same
+> route.
+>
+> A remote trigger runs in softirq. T1-init retransmits the INIT, and the
+> peer answers with another INIT-ACK carrying an unrecognized "skip and
+> report" parameter. sctp_verify_init() then builds an ERROR chunk through
+> sctp_make_op_error_limited().
+>
+> Would it be more complete to clear auth_capable on failure inside
+> sctp_auth_asoc_init_active_key() itself, so every caller is covered? Anot=
+her
+> option is to skip marking a control chunk for auth when asoc->shkey is NU=
+LL.
+>
+False.
+
+SCTP_CMD_PEER_INIT and SCTP_CMD_ASSOC_SHKEY were removed.
+sctp_sf_do_5_1C_ack() now calls sctp_process_init() and init_active_key()
+inline, and a failure of either returns sctp_stop_t1_and_abort() ->
+CMD_INIT_FAILED -> DELETE_TCB. So no asoc survives in COOKIE_WAIT with
+auth_capable =3D=3D 1 && shkey =3D=3D NULL.
+
+Thanks.
