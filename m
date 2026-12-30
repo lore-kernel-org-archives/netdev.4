@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622951;
-	b=vp5cdD1L8JGt81Q/rqPXFrc8qAl6WUjTl/DuTJ5iEuXGe2Mi+WExzS6eV44heyR0Gejy
-	 wHJftXJah0XQ2hyfHxCTbtKKtpRuSGGvvxdvdrcG8x8c3Gks03MtM95UhzX3G5DWIonf8
-	 BPe8hzOg8OsnWoUpxck4iicHhBFb1wupDtcoIGgA5MOWFwTSW+1FPXJu4ItQ3BDAyyfv9
-	 uehsiF+Chm0jlszAuy/2jmgi/7Len8pp5L9TciAs/ebMAzgiP1e88w/UndwlrYToy72Gv
-	 y0seYjO9hu91wIbaVYySH8RMHSrXnTVwX83wWX/7lQCVVUUhlgJcxnxqeC3djrwoLNg==
+	t=1798623869;
+	b=J2v16HiNQjHjoJn68jmB2D0y/4KbeTC4i7wXTU1wLjhEz2GQXlxcciot/CbzC33hwrPb
+	 ZVAIkAX5buc5c/qcYe/hitbRqBmHqgKYfJy6IpGyJp+iZN9v8MsPYyLAk+kmqMRU2Ee6b
+	 G4/ID8/dqcW8VHZF1WuvO5JDrfZcFNZ1q3+hZzSCzKM5XLzEEiudX7nkC1vda+mggEIvM
+	 GCkqYN9+ATxHO3Tz58iBHDcTaSC17+bwKOXr65lYOLxSWXSehGWG+HyhxDoNC3jLu0rOn
+	 L9o689Dpqrqtjd0jjfN6U1rg1Q6Y1N0tH8RTXsqx7Ed/HioISDCvW4CfLSB3V2V5qFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622951;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=max/IjgjrvJCGv7salNJ8D3NpPjwxODRf3u3vW74g0s=;
-	b=ualJS2zgjnmuEAZIwmybg1nj5Bug82N9cvq7j7vq5M4yROOxzKBhKdfMo7eh/N3hxHXk
-	 qOUS7vemCkcqdhHvC389nkzqlIvcJBm798cr+BQGic5oPfxqsEkYPI6fYaIdQjWwj5if8
-	 JYMeyqigJVetGZNLxoc9ypkeGIfzj9KX1JVeL2seE05gHOviL+DpYlJoAD152/4LZvmA9
-	 PUifblDzCPwpZwCYkufbeHBVNInG20pWNVJLsaXbYI2k2GmqZtsvnVkqaVQGQq/ZohJqe
-	 QE2imZzXPvSjvh7Dk3Ci0oKH0+Y7YrhAaEo0hL4kg7buZ+tyBV8QnHz/CYorwfEJRBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798623869;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=6qPgR08Z7hcw4O0bngu7hIL8d2f9UphQv7lvzE4i3Bs=;
+	b=ruc3Z0lzXRMY87Iq6wPgRoeMGfa+nZQOz6f3LMK6kx9YUFOoWnC3bB9MbghWL7JtcJG6
+	 gdOmtwo+7UAI5nmCtEPH0Tbx458JbhGmgg/1fdEghPL2BFrTTX7vk7Kq3yENTsW3ljA1n
+	 y7i5FtEZe/MV45E9KatYjiWT2zst/tJ94lkFXTm0uJ+DTbB57BL1/xk56I9YYH8qR44kX
+	 0MtdPVD2gm1VV5NogzgxiVXBueoWERKeyN51QWuRrrWIa+x/o6RX/t7CYLHg054RNpmX3
+	 86bbEICtv2A47QQ3wM/egtsPKhpb+d5Kl0dJgAhjrAj5xgFpk9/tMV1vVjAsmQgAmZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SztYjLMD;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Llzrky/u";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D336606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 09:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D336606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FCD606A686
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 09:44:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SztYjLMD
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f2a3f8942aso1642653b3a.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 01:29:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798622950; x=1799227750; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=max/IjgjrvJCGv7salNJ8D3NpPjwxODRf3u3vW74g0s=;
-        b=SztYjLMDUCYT8U7kFoeeuPlKC9dEnsrZvKWKMTBEsIm9PPD4UmpmbxZ3ZV2VFDlCt8
-         DnT/HWiAHP0bJQWr+10nEQTeav+xwkbChq6qEck88oWTwGSJ+kKP8Bfqs5IisBHHa/sD
-         BHqkuqgj05O4mbUNVp5YRK5tXHhztjA0sv6VlVOUXgoj9mizKDtCseX98qfb5OBhw3dd
-         auyGEMvgH5pOlFrswFNyR3dPnAMtU6MFGqrS3aZtDl6LaLnZf2YSInaLc8sdbSVUzEZ+
-         ZPQJtqT2XLwVXhhaw2kAVyK3AMT0MJBElfwPwvaIsDhVytkjanZ6BzLzHnaBu7HG5SdY
-         K/dg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622950; x=1799227750;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=max/IjgjrvJCGv7salNJ8D3NpPjwxODRf3u3vW74g0s=;
-        b=Bsu7od/6wmQ1l9IWXC+WQPpVmInSExI85CGUldHJqEiE++1aPe8zZrAoZl8rS8jHVY
-         qhvronq13T7VceuFVuqka+N7WGDNkodN2a/oITm+RVgipQUBsu9mjuwMryUdfknnn8uH
-         osuUAr7iBVsCKhJX5pOmMuGgtJIs/Ms8d+PDupP9RS2/DMK61NxFj1Wic/2a/NBu/kNL
-         60O3Umv1h3CS1wawHLcIdmaz3wHDJ2JEqO2/NIC0tdehUHGAxviyh8jN1fjnpVlLppc9
-         zuwDXL3h/Q6+sz2Sn4F71O5f8Hx+nnGZU92WEz1oaLS4QAkFcgT8m/c38C3AvGuIDQe5
-         UXew==
-X-Gm-Message-State: AB4q+uF2tVRNy7a7QBCx6RMdWEna3OHN09xtOOPyopnqSg0SSCXhUeJe
-	g+1nFZUu/qnyQdbe5s+49Cxs1wWQ3tXd6ACT4sJKdlLGqIlKtapPBE/B
-X-Gm-Gg: AZFdTZe5lMcdU1/5/H7zq7rCYrmMUnxfZADEN62I/AYtJW2gF2/BAPU+VSYpBIfpSks
-	RCvwnj7zBt0AboZdOexL6f70dhdTvRgQXdbJLkwnNEgDI8uNdx0xakrojRp5z3AjhXtaWeeQ6Dz
-	cuoYEP06sFQhmt6ZEwJ8mYfjV5eoenYmxw8RqU09AwO1b2zlhYw+1KHOPslZr6fY2BB2dSRC9hP
-	sajc0fLLbFewITQmgWUgjmLbocLnG3maCm4i8YR/7wntNqwy0+sVs2zNFThyxgqbpdXc/qINk7f
-	vZ+AtKmJCKI7aRlweXUdwsLvXnk+LxIQ/zFTr54ix/oE7mQ8GD5zpJnN4zfiJ+exz6BqYxkrxj3
-	2YfbqrWmGaxhgpMsdjvc1UT6Lew+jY5Mbc610nJbB8vW5ZCSv4fQvp9aDUXFOblJLCKrN4Jaz4I
-	l21fLUHV8ebhlZcgem01zU3F5dmpMsKB6u+4s+A1a+kRiPz+x+LCNqIB7gY53j5zM7hQvPJCBjH
-	0VtiWp/4iZsuu2wpdwhMBFlmBxn8aRo9JfWVqD8wtYRo1mY74aQLrE3a983Z+0jo29Os0+7nruw
-	sJ2N9h4x5axT9y0QoJmhe+NdCInp/mkVFZ9qKgVcR9KSWa2WIDfK33hTIA==
-X-Received: by 2002:a17:90b:4a89:b0:3b9:be45:8265 with SMTP id 98e67ed59e1d1-3bbbb4a3bdamr20619526a91.35.1798622950123;
-        Wed, 30 Dec 2026 01:29:10 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb190f8c1sm10163171a91.1.2026.12.30.01.29.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:29:09 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v3 3/3] wan: wanxl: disable and free IRQ before unregistering netdevs
-Date: Wed, 30 Dec 2026 17:28:52 +0800
-Message-ID: <20261230092852.1505970-4-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230092852.1505970-1-0xbeac@gmail.com>
-References: <20261230092852.1505970-1-0xbeac@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Llzrky/u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E12BB1F000D9;
+	Wed, 30 Dec 2026 09:44:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798623868;
+	bh=6qPgR08Z7hcw4O0bngu7hIL8d2f9UphQv7lvzE4i3Bs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Llzrky/uAHrvUvrV7k+e/+Gv05ppR8sMjLOy979/eqUOwpi4iNW8Ct2H7FuQQQfjc
+	 DaKWQS7f/ipxwYrbqHGRrg5/Wrg8isgvqb6S0Oc/cxYXCJN9vBL2A2SJbm91RPkQB6
+	 FyfnoTIXuLsYWXodKXw/pyET6H096ze3joP2t7VnK2JvTsSM86xv0ZRGUsl/mDX1dN
+	 nK3CgMdjzjN48hYY4p/EXDSX8XpW9uhta/0cmyjUQoRDPN227KY/hi5wEyFkflv+Gx
+	 Ders1Y/94kNeR341f+imPhG/VQdLFu2t5O0sWemgYll+t2VRcqUMMhQhzVzfsR2+Dn
+	 1tiZjxkMOqQ8Q==
+Subject: Re: [PATCH net] ipv6: Do not mark temporary addresses as permanent
+From: netdev-bot+sashiko@kernel.org
+To: idosch@nvidia.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, edumazet@kernel.org, willemb@google.com, horms@kernel.org,
+ dsahern@kernel.org, alex000young@gmail.com, patrick.difa@gmail.com
+Date: Wed, 30 Dec 2026 09:44:27 +0000
+Message-ID: <179862386746.2435140.5541671249215775726@kernel.org>
+In-Reply-To: <20261229091217.664217-1-idosch@nvidia.com>
+References: <20261229091217.664217-1-idosch@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,178 +62,156 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-wanxl_pci_remove_one() unregisters and frees every port's net_device
-before calling free_irq() and wanxl_reset(). Because the interrupt is
-registered with IRQF_SHARED and the firmware enables PCI interrupts in
-PLX_INTERRUPT_CS, wanxl_intr() can still run during teardown and
-dereference freed card->ports[i].dev pointers.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Keeping free_irq() after unregister_hdlc_device() also leaves two races
-even if free_netdev() is deferred: a cable interrupt toggling DCD after
-unregister_hdlc_device() can still queue a linkwatch event on a
-NETREG_UNREGISTERED device that runs after free_netdev(), and an RX
-interrupt arriving after detach_hdlc_protocol() clears hdlc->proto causes
-hdlc_type_trans() to dereference NULL in hard IRQ context. In addition,
-free_irq() on a shared line expects the card's interrupt output to be
-disabled first.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1 (1)
 
-Mask the PLX9060 PCI interrupt enable bits in PLX_INTERRUPT_CS and call
-free_irq() before unregister_hdlc_device() and free_netdev(). Because
-wanxl_tx_intr() can no longer run after free_irq() and
-unregister_hdlc_device() clears IFF_UP via detach_hdlc_protocol() before
-unregister_netdevice() runs (skipping wanxl_close()), unmap and clear
-port->tx_skbs[] entries before releasing each TX descriptor in
-wanxl_tx_intr() (and clear them in wanxl_close()), then unmap and free
-any remaining in-flight port->tx_skbs[] after wanxl_reset() stops the
-card. After wanxl_reset(), ensure the PCI interrupt enable bits remain
-cleared and acknowledge any pending doorbell bits in
-PLX_DOORBELL_FROM_CARD.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Note that this closes the hard-IRQ hdlc_type_trans() NULL dereference
-window; any ETH_P_HDLC frames already queued via netif_rx() before
-free_irq() can still race with detach_hdlc_protocol() in softirq
-hdlc_rcv(), because unregister_hdlc_device() in hdlc.c detaches the
-protocol before unregister_netdevice() flushes per-CPU backlogs. That
-core HDLC teardown ordering issue affects all HDLC drivers and is left
-for a separate hdlc.c fix.
+- [Medium] Clearing IFA_F_PERMANENT on temporary addresses in
+  inet6_addr_modify() (net/ipv6/addrconf.c:4960-4961) breaks prefix…
+- [Low] The Fixes: tag names f1705ec197e7 (2016), so the patch is a
+  candidate for old stable trees, but it depends on a later behavioural…
 
-The original free_netdev()-before-free_irq() use-after-free was found by
-static analysis and manual code inspection; the linkwatch, hard-IRQ RX
-hdlc->proto, PLX_INTERRUPT_CS masking, and TX skb drain issues were
-found by the Sashiko reviews of v1 and v2 and confirmed by manual code
-inspection. Compile-tested with W=1 on x86_64 (0 warnings). The cable
-interrupt and linkwatch teardown paths were verified in an x86_64 KASAN
-QEMU guest with mocked PLX and SRAM BARs (reproducing KASAN
-slab-use-after-free unpatched and with v1, and passing 10/10 iterations
-with 0 KASAN errors with v3); the RX hdlc->proto and TX skb drain paths
-were verified by code inspection only. Not tested on physical wanXL
-hardware.
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but rule 1 in the
+  comment above check_cleanup_prefix_route()…
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
- drivers/net/wan/wanxl.c | 68 +++++++++++++++++++++++++++++++++++------
- 1 file changed, 58 insertions(+), 10 deletions(-)
+--
 
-diff --git a/drivers/net/wan/wanxl.c b/drivers/net/wan/wanxl.c
-index 20c05a4..e998d14 100644
---- a/drivers/net/wan/wanxl.c
-+++ b/drivers/net/wan/wanxl.c
-@@ -36,6 +36,8 @@
- static const char *version = "wanXL serial card driver version: 0.48";
- 
- #define PLX_CTL_RESET   0x40000000 /* adapter reset */
-+#define PLX_INTCSR_PCI_EN	0x00000100 /* PCI interrupt enable */
-+#define PLX_INTCSR_PDB_EN	0x00000200 /* PCI doorbell interrupt enable */
- 
- #undef DEBUG_PKT
- 
-@@ -179,9 +181,12 @@ static inline void wanxl_tx_intr(struct port *port)
- 			dev->stats.tx_packets++;
- 			dev->stats.tx_bytes += skb->len;
- 		}
--		desc->stat = PACKET_EMPTY; /* Free descriptor */
- 		dma_unmap_single(&port->card->pdev->dev, desc->address,
- 				 skb->len, DMA_TO_DEVICE);
-+		port->tx_skbs[port->tx_in] = NULL;
-+		/* Order clearing tx_skbs[] before exposing PACKET_EMPTY to wanxl_xmit(). */
-+		smp_wmb();
-+		desc->stat = PACKET_EMPTY; /* Free descriptor */
- 		dev_consume_skb_irq(skb);
- 		port->tx_in = (port->tx_in + 1) % TX_BUFFERS;
- 	}
-@@ -443,11 +448,16 @@ static int wanxl_close(struct net_device *dev)
- 		desc_t *desc = &get_status(port)->tx_descs[i];
- 
- 		if (desc->stat != PACKET_EMPTY) {
-+			struct sk_buff *skb = port->tx_skbs[i];
-+
- 			desc->stat = PACKET_EMPTY;
--			dma_unmap_single(&port->card->pdev->dev,
--					 desc->address, port->tx_skbs[i]->len,
--					 DMA_TO_DEVICE);
--			dev_kfree_skb(port->tx_skbs[i]);
-+			if (skb) {
-+				port->tx_skbs[i] = NULL;
-+				dma_unmap_single(&port->card->pdev->dev,
-+						 desc->address, skb->len,
-+						 DMA_TO_DEVICE);
-+				dev_kfree_skb(skb);
-+			}
- 		}
- 	}
- 	return 0;
-@@ -479,6 +489,15 @@ static int wanxl_puts_command(struct card *card, u32 cmd)
- 	return -1;
- }
- 
-+static void wanxl_disable_irqs(struct card *card)
-+{
-+	u32 intcsr = readl(card->plx + PLX_INTERRUPT_CS);
-+
-+	writel(intcsr & ~(PLX_INTCSR_PCI_EN | PLX_INTCSR_PDB_EN),
-+	       card->plx + PLX_INTERRUPT_CS);
-+	readl(card->plx + PLX_INTERRUPT_CS); /* wait for posted write */
-+}
-+
- static void wanxl_reset(struct card *card)
- {
- 	u32 old_value = readl(card->plx + PLX_CONTROL) & ~PLX_CTL_RESET;
-@@ -496,17 +515,46 @@ static void wanxl_pci_remove_one(struct pci_dev *pdev)
- 	struct card *card = pci_get_drvdata(pdev);
- 	int i;
- 
-+	if (card->plx)
-+		wanxl_disable_irqs(card);
-+
-+	if (card->irq)
-+		free_irq(card->irq, card);
-+
- 	for (i = 0; i < card->n_ports; i++) {
- 		unregister_hdlc_device(card->ports[i].dev);
- 		free_netdev(card->ports[i].dev);
- 	}
- 
--	/* unregister and free all host resources */
--	if (card->irq)
--		free_irq(card->irq, card);
--
--	if (card->plx)
-+	/* reset card and free remaining host resources */
-+	if (card->plx) {
- 		wanxl_reset(card);
-+		wanxl_disable_irqs(card);
-+		writel(readl(card->plx + PLX_DOORBELL_FROM_CARD),
-+		       card->plx + PLX_DOORBELL_FROM_CARD);
-+		readl(card->plx + PLX_DOORBELL_FROM_CARD);
-+	}
-+
-+	if (card->status) {
-+		for (i = 0; i < card->n_ports; i++) {
-+			struct port *port = &card->ports[i];
-+			int j;
-+
-+			for (j = 0; j < TX_BUFFERS; j++) {
-+				desc_t *desc = &get_status(port)->tx_descs[j];
-+
-+				if (port->tx_skbs[j]) {
-+					desc->stat = PACKET_EMPTY;
-+					dma_unmap_single(&pdev->dev,
-+							 desc->address,
-+							 port->tx_skbs[j]->len,
-+							 DMA_TO_DEVICE);
-+					dev_kfree_skb(port->tx_skbs[j]);
-+					port->tx_skbs[j] = NULL;
-+				}
-+			}
-+		}
-+	}
- 
- 	for (i = 0; i < RX_QUEUE_LENGTH; i++)
- 		if (card->rx_skbs[i]) {
+ipv6: Do not mark temporary addresses as permanent
+
+This commit clears IFA_F_PERMANENT in inet6_addr_modify() when the address
+being replaced is a temporary one. Previously such an address could be both
+temporary and permanent, so with keep_addr_on_down enabled it was removed
+from the temporary address list twice, resulting in a general protection
+fault in ipv6_del_addr().
+
+Closes: https://lore.kernel.org/netdev/20261201122605.8080-1-alex000young@gmail.com/
+
+> Fixes: f1705ec197e7 ("net: ipv6: Make address flushing on ifdown optional")
+
+[Severity: Low]
+This isn't a bug in the tree under review, but could the commit message or a
+stable annotation name the prerequisites for backports?
+
+The Fixes: tag points to a 2016 commit, so this is a candidate for older
+stable trees. The new check in inet6_addr_modify() in net/ipv6/addrconf.c
+produces non-permanent temporary addresses with valid_lft ==
+INFINITY_LIFE_TIME and a non-expiring prefix route.
+
+ipv6_del_addr() handles that route on deletion because c7dc5b522882 ("ipv6:
+clean up routes when manually removing address with a lifetime") dropped the
+IFA_F_PERMANENT requirement from this test:
+
+	if (!(ifp->flags & IFA_F_NOPREFIXROUTE))
+		action = check_cleanup_prefix_route(ifp, &expires);
+
+If this patch is applied to a tree without c7dc5b522882, would deleting such
+an address skip check_cleanup_prefix_route() and leave the non-expiring
+prefix route behind? The unpatched code on that tree would have cleaned it
+up, because the replaced address was permanent. c7dc5b522882 has no Fixes:
+or Cc: stable tag.
+
+71fd3a0dd8ec ("ipv6: keep the prefix route of an address with an infinite
+lifetime") also looks relevant. Without it, deleting a sibling address can
+make the prefix route expire while the infinite-lifetime temporary address
+is still valid.
+
+No stable branch was checked, so whether a given stable tree lacks these
+commits is not known.
+
+> diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+> index 28870650f928d..2f0085058bf0a 100644
+> --- a/net/ipv6/addrconf.c
+> +++ b/net/ipv6/addrconf.c
+> @@ -4957,6 +4957,9 @@ static int inet6_addr_modify(struct net *net, struct inet6_ifaddr *ifp,
+>  	if (!(ifp->flags & IFA_F_TENTATIVE) || ifp->flags & IFA_F_DADFAILED)
+>  		cfg->ifa_flags &= ~IFA_F_OPTIMISTIC;
+>  
+> +	if (ifp->flags & IFA_F_TEMPORARY)
+> +		cfg->ifa_flags &= ~IFA_F_PERMANENT;
+> +
+
+[Severity: Medium]
+Can this leave a stale or wrongly non-expiring prefix route when the same
+temporary address is replaced a second time?
+
+The first replace without a finite valid lifetime clears IFA_F_PERMANENT
+here, but still leaves a non-expiring prefix route. On the next RTM_NEWADDR
+replace, inet6_addr_modify() computes:
+
+	had_prefixroute = ifp->flags & IFA_F_PERMANENT &&
+			  !(ifp->flags & IFA_F_NOPREFIXROUTE);
+
+This is now false, so both modify_prefix_route() and the
+"else if (had_prefixroute)" cleanup branch are skipped. Depending on what the
+second replace asks for:
+
+- Metric change: the old-metric route is not deleted and a second route is
+  added. cleanup_prefix_route() only acts on the first matching route, so the
+  old one can remain after all addresses on the prefix are gone.
+
+- Switch to noprefixroute: the non-expiring route is neither deleted nor
+  given an expiry, and a later ipv6_del_addr() of that address also skips
+  the cleanup.
+
+- Return to a finite lifetime with the same metric: the fallback insert
+  through addrconf_prefix_route() does not update the existing route, because
+  fib6_add_rt2node() in net/ipv6/ip6_fib.c returns early:
+
+	if (!(iter->fib6_flags & RTF_EXPIRES))
+		return -EEXIST;
+
+  addrconf_prefix_route() ignores the error, so the replace reports success
+  and the route stays non-expiring.
+
+A later RA does not seem to repair the route either. addrconf_prefix_rcv()
+looks for RTF_ADDRCONF | RTF_PREFIX_RT, which the first replace cleared.
+
+These sequences worked for infinite-lifetime temporary addresses before this
+patch, since had_prefixroute was true on the second replace.
+
+The notes describe the metric case as pre-existing because addresses with a
+finite lifetime already behave this way. In that case the leftover route
+carries RTF_EXPIRES and ages out, while here it does not.
+
+Could had_prefixroute stop relying on IFA_F_PERMANENT as part of this fix, or
+could the commit message at least state the limitation?
+
+>  	if (cfg->peer_pfx &&
+>  	    memcmp(&ifp->peer_addr, cfg->peer_pfx, sizeof(struct in6_addr))) {
+>  		if (!ipv6_addr_any(&ifp->peer_addr))
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but should
+the comment above check_cleanup_prefix_route() in net/ipv6/addrconf.c be
+updated? Rule 1 no longer matches the code:
+
+ * 1) we don't purge prefix if address was not permanent.
+ *    prefix is managed by its own lifetime.
+
+The function never tests ifp->flags for IFA_F_PERMANENT, and ipv6_del_addr()
+calls it for any address without IFA_F_NOPREFIXROUTE. Deleting a
+non-permanent address can therefore return CLEANUP_PREFIX_RT_DEL or
+CLEANUP_PREFIX_RT_EXPIRE.
+
+The comment also omits the rule that another address with an infinite
+valid_lft keeps the prefix route:
+
+	if (ifa->valid_lft == INFINITY_LIFE_TIME) {
+		spin_unlock(&ifa->lock);
+		return CLEANUP_PREFIX_RT_NOP;
+	}
+
+That rule now also covers the non-permanent, infinite-lifetime temporary
+addresses created by this patch.
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229091217.664217-1-idosch%40nvidia.com
