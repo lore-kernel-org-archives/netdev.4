@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798651210;
-	b=ZPXXAk3ZiadgkPSlRi37BCH1deusEl1pcHnl6SdAa1Jc/rNNSp/dFj5EW2Ots/F3+TeH
-	 GsVH6pZNCg5JpJIEZmSTrBjmqI6G2bclkBO0n+TS3mj6t+RGP9xmZfbxXs8alpl335HvP
-	 myz07JkYJ/JiAU7CxIq4FZDZkzy65z3bbTMllSgSBDDTHl7+QAzwR7mIiKi+XL5PXrKnQ
-	 CtEzHx6ruxEh0Ivcexg1Y0sefS2yW1k00gN+F3vB9eBSDedEN+MD8PqOvsOIY8jUiXraB
-	 IQnSpzZlehqZxIy9TMd5s4thBCVD+D4inh3HXEwVqPl2ttS8OCiMNISAgBQJlHqGgIw==
+	t=1798651211;
+	b=eQ8AoQiayo0DOlfc319mnsa4zZDah2XgsPAEqPquQKiYWysmEkLhRowD9PlNi09yEXw4
+	 XnEa3Wd9ZTfGcZVESyyxc2PY4LkKNDyBOqCdA7ZSGRX6olRI7kibTR+cDaADQoVnq80qz
+	 F4oueKT9AF7k/Tdubf7TRo7FfKaOnBt8TeSbejZAN8QXrRa/tVp7/pRGeUltN/kNSeoju
+	 IsBaUdrwuGnaSQ0ne9ysKPWwIEhk5y70aM4CPQnyD8qs2W2IthvmEFXRBG9bhtMvXUzV9
+	 l5cepe1eRos24GGQ9fg31Ja1UOhOeeerLOnlMQ4FpVWwQ7GxRd0BISdiW6QcO9G2YtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798651210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798651211;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Hw0Da7FS91MEIoF3Fs3MkBQt+CTjPfJoqNjjDs3IW58=;
-	b=gp8OqxLvCzRHxAcC1i1HOkqrPMhDp0FCxtmdODJciGB9lnrz1JTXfn2WLm0Uqw+mcSLz
-	 zvTAfVCI4UxBTcBWn5qLFIJu75KTDA9SM3qK6oS47hqmdh48LdnuDolu3yKrl+Y2TRKid
-	 FkErGeSzM+DhiP/60PB8RJRCz1kKZ+RxYL/VLPHmuwlJiUtonLbE7ybM/Jr4LpibQ3IGV
-	 s4CMQLYjROhLceh3uiZ4mYNl7GTjcRDk/T+7uS021MtMfGmTr8/pmz0gnYe0uoyKPm+9Z
-	 qAupomFKG+BZGutbFho5Ch9/TjXwkjE1OAQsOscz7/eVhYsulGla/6fkZIBZLDXJwbg==
+	bh=yLOlBoMwJgwvIJB0e3+UkvCYuvch985zy9au+UZUDP8=;
+	b=gqkk89QoGHfWRGJPuvloldnhqmFMmjMyZQOHra4Ox2dg7TM6RDp1ag8j/a5ZN1W8JMnM
+	 p+tR0fZccFISiPaneRvBhdHghkxDd0uy2QtUZLOP4DAX57Dc7DXvCbeKVIFHXgy1KnsxN
+	 brLAxJ0BXAwoN8wVv9pOkHl5syUNEJ486e7tPd3OcwP7qtr/I0Ux8GWA1YYoglkJU+DkS
+	 VoBVvLmIRA2jeqbKzORE7wJMwMWEWgyfPGUvXfMhRoGhxZJwtsZuNbGA+lwHzKTNj4dak
+	 OQht1H5FhJNrTvF+dcbkOvsw4DJb9yl+rAYM9hJwG47ZCig2cBDE8LUd+jmUghKAsLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaeY78uo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XpMKp/LV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63666606A68C
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 17:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD845606A685;
+	Wed, 30 Dec 2026 17:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaeY78uo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09CEC1F000CE;
-	Wed, 30 Dec 2026 17:20:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpMKp/LV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856D01F00939;
+	Wed, 30 Dec 2026 17:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798651210;
-	bh=Hw0Da7FS91MEIoF3Fs3MkBQt+CTjPfJoqNjjDs3IW58=;
+	s=k20260515; t=1798651211;
+	bh=yLOlBoMwJgwvIJB0e3+UkvCYuvch985zy9au+UZUDP8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DaeY78uo5y8/rsRN1uW1ELxowxgk1c0HGZXCrjhQCPMa1m099uWNsg4UkuygZhave
-	 8czR9Fd+zMsIeHgsv9lGZDhhjT+/UMw2eZw5cFx/T1zLwdPGhRoUoSRDqC60BeiqHk
-	 jIN714umgI7J4XzdrzYuJkNHEsbykM6jUC0s/uCtKntdtyQzLMcAVUrI8t7mHQC1W+
-	 swiWLp/ULyOJHPlk2thbgAeCathIuY7PVwERKa7KzFAoMwjZwFW2/3jpipEHKnW2BS
-	 AGWH7uXNgrpHUZgfybEvOtcMYrOS1571Ne4TSb5TIpTBzEz4h7T5bU/fSAc4BSn03E
-	 0K3WAKIgry5iA==
+	b=XpMKp/LVm5kfxfdVcF8v988u5qtKJUGJXW5HelcTF05Rlr8lbVKYjWx8b911VuUZ3
+	 WLJX1U8UORbltAlRMC/LaPj2USDmaaB/KHD/b10NLSoBqjYxxDIkOEfVja/3+28IxV
+	 kCRndrd9miWZSvcS9roEiq3i4+5aj/Rbs2AqRgOCYAZ7kPwaF2Wf669vU/MBhMDdUT
+	 JU+ENUBPQhYjQHz/aurUExAQyWuE49izDJYIQyKvA/rlf5wWbk4f0CFSsMaWVm/Mb2
+	 XonTGzYj+M01em8b59UPgJXMmEgrQNx7n/hE9qzF09FX9BKAxPsSjVL/gPv5BYpxBa
+	 faTiK6f7eOJ0w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F406B380820F;
-	Wed, 30 Dec 2026 17:20:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79DAB380820F;
+	Wed, 30 Dec 2026 17:20:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,51 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] octeontx2-af: npc: Fix lock order in the MCAM read
- and
- write handlers
+Subject: Re: [PATCH net v2 0/4] net: stmmac: Fix DMA threshold mode and TX
+ underflow handling
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179865120853.3595695.14742667063781127217.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 17:20:08 +0000
-References: <20261224125305.3896364-1-sashal@kernel.org>
-In-Reply-To: <20261224125305.3896364-1-sashal@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
- sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, hkelam@marvell.com,
- sumang@marvell.com, netdev@vger.kernel.org
+ <179865121002.3595695.7502058988697670704.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 17:20:10 +0000
+References: <20261223170835.89622-1-wens@kernel.org>
+In-Reply-To: <20261223170835.89622-1-wens@kernel.org>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, jernej@kernel.org, samuel@sholland.org,
+ andre.przywara@arm.com, linux-sunxi@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, clabbe.montjoie@gmail.com,
+ aiyengar1990@gmail.com, james.hilliard1@gmail.com, nb@tipi-net.de
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Thu, 24 Dec 2026 07:53:05 -0500 you wrote:
-> rvu_detach_rsrcs() takes mcam->lock with rvu->rsrc_lock held, and so does
-> attach on cn20k. The two base steer rule handlers, and through
-> npc_fixup_vf_rule() the two MCAM write handlers, call nix_get_nixlf() and
-> so take rsrc_lock with mcam->lock held. A VF that reads its base rule, or
-> a PF that writes a rule with the default action for one of its VFs, can
-> deadlock the AF while a function is detached or reset.
+On Thu, 24 Dec 2026 01:08:30 +0800 you wrote:
+> Hi,
+> 
+> This v2 series fixes four DMA threshold-mode and TX underflow handling
+> bugs in stmmac and dwmac-sun8i found while developing and testing jumbo
+> frame and cut-through / threshold DMA support.
+> 
+> Per Maxime's review on v1, Patches 5-6 (the irq_ctrl_lock -> reg_lock
+> rename, dwmac-sun8i DMA control serialization, and dwmac-sun8i TX
+> underflow threshold bumping, which depends on the serialization) have
+> been moved out to a separate net-next series with the lock rename split
+> into its own patch.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] octeontx2-af: npc: Fix lock order in the MCAM read and write handlers
-    https://git.kernel.org/netdev/net/c/303361bf04e4
+  - [net,v2,1/4] net: stmmac: Disable TX checksum offload in forced threshold DMA mode
+    https://git.kernel.org/netdev/net/c/e9d14a8117cb
+  - [net,v2,2/4] net: stmmac: dwmac-sun8i: Fix the RX_TH threshold encoding
+    https://git.kernel.org/netdev/net/c/573e009ca5f5
+  - [net,v2,3/4] net: stmmac: dwmac-sun8i: Fix DMA RX/TX threshold comparisons
+    https://git.kernel.org/netdev/net/c/172507adfb5c
+  - [net,v2,4/4] net: stmmac: Resume TX DMA after underflow in stmmac_bump_dma_threshold()
+    (no matching commit)
 
 You are awesome, thank you!
 -- 
