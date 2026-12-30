@@ -1,61 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643056;
-	b=15Vz/krNkeGumPvqDbPfPzxNH6ze3mgvMR4h8D5jw61fZdQP5VLivB0RdsphsXD2n9mX
-	 L4py+ERrm783q2bif/eKatyfZK3HU8Yu79Z+r8kWB4Sis2j3idTDjgd3xTDUeSHrmav5g
-	 I7ArmUk+ihHkH4QbYmGx3vOM91NQ+6UWaEVhyHVz2Zwe/2Do/6WL28Q9UG0KRTOLR74p1
-	 t2KouIWaHCqOmk2BDzdFqnrV+r4SHwmxkpudbgN7op9hTUGB/WhEwKmEso2oa8jXixsCw
-	 TVLPGfUk3zivYGitulw7/IoGMTZsr4r9G3h4gqFh+mZbXJK9Fwkff+liUJ3rklDUEDQ==
+	t=1798643166;
+	b=suWfWNEP1PCR177HqU7dbQgluc/WrVeiYT5KiQuhvchJKy8oIFQZsXUjSKPGC7MhhI4s
+	 sOrduA9yjZ6c5CIUXUbtEqJ+lXdvVDxX2fhAHm97+HnUslLItaTpc24ddoHEgLK01+gvk
+	 yoiaHQQMsYnj4zx/IcpFN4pTHr3rmJKMg5+tW3o9hqkA4bVPfTyWbycp9iVwCgPUQdkcY
+	 WJS7yDXShjfboQOwOtZjX3M/c70X38ArXQ4gV+qO5ZtP89oIqQ+RqK08dNERzPmTcmd0i
+	 BHfwqXri71iWBV4POVU9Nfi252gYiaatD5Ai5nH0EjUitExu+ol8MReTH+8Q7K59yKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643056;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sl5BAsLXxVSwaOXBgrsu9ugD9nGyNOGhKfB1DuKIQWE=;
-	b=pXklJdEnYtbNQN+PJ/2r3bH6eXz5KLGD+UuqkoqxQMFZ7+iiofoj9qdgDaOdFT2PkBhP
-	 0QeE8MLtYhWAe7ScvBn3NDFBvu6y+Fcp5hAHHm9UzQoNHOZMLfruWiC2nzweCZB4qEvBL
-	 pgNadEF/b/vOC10nK2sxD+nSEItDhNU0PfZ4qacbG17MaJXE0NLak4jqg31zmyhujQqOf
-	 3VeRHEpw3fPKdwbHUyVEzKYR7pTcLnoLckhOUUr+B8X7OUus56rnpgCQq1NaaakIP3bbj
-	 OXeboETp0iT85hvIN+alz6eQbM0Yxu5UQ82jk7vbqna6tHlSATsMPqbUUk29fIE87PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643166;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
+	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
+	 X-Spam-Level:X-Spam-Score;
+	bh=tAmNt8uktngzC5i/Ip7fDZr6+wr4i3IKZjwkpG2xXdQ=;
+	b=ta9UIcVkQOec+AAuj8Roc80ifrgz4xraM5ZNHfp2Nh6e1Yg+zbHidkHgv+UIfHwVgG6X
+	 cdhV0VWhwyHHg6m73BOOevukngWfroFy5fqz9p0GgRqs8EtfAzv86Or07fua9VRmYG9gh
+	 C0yidyZMwYQ11+nKIg4sCjzTdrB0Mai+DjPVwye8ca3C2DTUP5lXe6UD8RDRId92eiIfo
+	 hVvRgv6QAgH3wKEgcdCvZQQcQpmVvFj1qb7jC4FwsgBPsVk2VWmkRBf3Syd+5x6eEqQi9
+	 G1/yNBqQLeivJKkRg67/JgPWbaDCjZ5BRgdmdBkVOX/Cg6pm8ypioqT31lk6KJ1a6ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGHpXBsV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wNA1l2LD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F1hmEOjk;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iWaq7Rs1;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0tV94yx+;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744E0606A31F;
-	Wed, 30 Dec 2026 15:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F50606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 15:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95F50606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGHpXBsV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62EC51F000D9;
-	Wed, 30 Dec 2026 15:04:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643056;
-	bh=sl5BAsLXxVSwaOXBgrsu9ugD9nGyNOGhKfB1DuKIQWE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fGHpXBsV9EoZ6XzG22/AhHJ7sTPJXNBtDRYbqWosD1A5fHC2otXjHCRd+1/0aci9T
-	 JKeehRlTDhVSiDF80hnJl1Wd0c4gcaMQ8Q59ytBkRpjKkD0S3AvRHLTdUP9W7Kavb+
-	 m9t7Q2ZghpUwHsDoVcvBxZFOHFq0R/30Q1NDVlfvUzHYx6JSox3FbtbgLPIk+UHHx2
-	 W5Za/tbMxlkymgLCUFOqDEaHct+26H/WKmAylCwbnZlL8RwhFNRIQggZq/lvWmGyUH
-	 M4KdXSjSrtkyq1Un/lF/nrhPaUWPmi6m3UerEfG4ageS67hHlmR0pfJYwt+k/Zsqyh
-	 3AR4lwL/m6o+g==
-Subject: Re: [PATCH net] selftests: virtio_net: require a random MAC after
- feature filtering
-From: netdev-bot+sashiko@kernel.org
-To: harshit.m.mogalapalli@oracle.com
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
- xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- jiri@resnulli.us, petrm@nvidia.com, netdev@vger.kernel.org,
- virtualization@lists.linux.dev, linux-kselftest@vger.kernel.org
-Date: Wed, 30 Dec 2026 15:04:14 +0000
-Message-ID: <179864305487.2435140.2427696058292574455@kernel.org>
-In-Reply-To: <20261226200121.1605345-1-harshit.m.mogalapalli@oracle.com>
-References: <20261226200121.1605345-1-harshit.m.mogalapalli@oracle.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wNA1l2LD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F1hmEOjk;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iWaq7Rs1;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0tV94yx+
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 5133C227E1;
+	Wed, 30 Dec 2026 15:06:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1798643163; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tAmNt8uktngzC5i/Ip7fDZr6+wr4i3IKZjwkpG2xXdQ=;
+	b=wNA1l2LD+ZD+SwyNdPNH1hsx12/iPitqc+fQHXOWrlEgAfdcNxCxcvwf2Fjfq87LOCjhCp
+	JRoZaARayxI0UeVcZgwje9dApQOwAEaCqncL4fb22LP9O8GdpnURm9OwHPydjeYoqgi3Ob
+	4N2zFLXtvjf96QrkI6d+gH7Sfoo9qhs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1798643163;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tAmNt8uktngzC5i/Ip7fDZr6+wr4i3IKZjwkpG2xXdQ=;
+	b=F1hmEOjk9g31K9ZB4wKQMglXh16frs/yF9xAz37rijJl3vlak+5+Td4fupCXxclylEvc9H
+	X+DXi/d+udV8QmAA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=iWaq7Rs1;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=0tV94yx+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1798643162; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tAmNt8uktngzC5i/Ip7fDZr6+wr4i3IKZjwkpG2xXdQ=;
+	b=iWaq7Rs1XmyRm+LZPYzVRcFWERZImqJb6V+ZKaFe6Tw9cb6NLbAfj+EHjniatgsazl6we6
+	xFjfE4neBUk5qVjE5IPzoCASCjuTRni3O44MPMZr+OKetRxyBoMoEB20LYFAZdXKGaHaOm
+	3qmb7Q92GXjd2NkE8DY11UuthU/05fc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1798643162;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tAmNt8uktngzC5i/Ip7fDZr6+wr4i3IKZjwkpG2xXdQ=;
+	b=0tV94yx+uwAu+DLemq4zHnUEfDSpNBBE0g/RIzvUnx5pp4oGAPWr3jq/FLA436yt8vkomf
+	K37FNMQCvZPn7gCA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A00F313496;
+	Wed, 30 Dec 2026 15:06:01 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id AyeyINkdNWvHNAAAD6G6ig
+	(envelope-from <fmancera@suse.de>); Wed, 30 Dec 2026 15:06:01 +0000
+Message-ID: <d58b5ad3-4f3e-4036-b7d5-42a6b4a70fe0@suse.de>
+Date: Wed, 30 Dec 2026 16:04:15 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,115 +108,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 00/16] Allow compiling an IPv6-only kernel
+ network stack
+To: Jakub Kicinski <kuba@kernel.org>, Ido Schimmel <idosch@nvidia.com>
+Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261216113212.GA1917794@shredder> <willemb.332bb7b19078e@google.com>
+ <20261219063938.29ef2848@kernel.org> <20261230124838.GA1367402@shredder>
+ <20261230070320.04e72f37@kernel.org>
+Content-Language: en-US
+From: Fernando Fernandez Mancera <fmancera@suse.de>
+In-Reply-To: <20261230070320.04e72f37@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 5133C227E1
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	RCVD_TLS_ALL(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Level: 
+X-Spam-Score: -13.50
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On 12/30/26 4:03 PM, Jakub Kicinski wrote:
+> On Wed, 30 Dec 2026 14:48:38 +0200 Ido Schimmel wrote:
+>> We are left with some hyperscalers that "liked the idea" and others that
+>> "raised interest".
+> 
+> If you mean me - I don't see any practical use of IPV4=n within Meta
+> today or "known future".
+> 
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
+FWIW, I think he meant the feedback I got at netdevconf discussion when 
+presenting the RFC.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> It's more that for me the patch set lines up with the general industry
+> scare about security. I'm not sure we're doing enough strategically.
+> 
+>> Yet, after more than 5 months, the patches that change the core code
+>> do not have a single review tag.
+> 
+> Maintainers don't generally send review tags on code they can apply.
 
-- [Medium] f_mac_test() in
-  tools/testing/selftests/drivers/net/virtio_net/basic_features.sh…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but f_mac_test()
-  in tools/testing/selftests/drivers/net/virtio_net/basic_features.sh…
-
---
-
-selftests: virtio_net: require a random MAC after feature filtering
-
-This commit makes f_mac_test() require addr_assign_type to be exactly 1
-(NET_ADDR_RANDOM) on both interfaces after VIRTIO_NET_F_MAC is filtered out.
-The previous check only verified that the value contained no zero, so it also
-passed for NET_ADDR_SET (3) and for an unreadable attribute.
-
-> diff --git a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-> index cf8cf816ed48c..ec0bbe90b0eff 100755
-> --- a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-> +++ b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-> @@ -72,10 +72,10 @@ f_mac_test()
->  	virtio_filter_feature_add $h2 $VIRTIO_NET_F_MAC
->  	setup_prepare
->  
-> -	grep -q 0 /sys/class/net/$h1/addr_assign_type
-> -	check_fail $? "Permanent address assign type for $h1 is set when F_MAC feature is filtered"
-> -	grep -q 0 /sys/class/net/$h2/addr_assign_type
-> -	check_fail $? "Permanent address assign type for $h2 is set when F_MAC feature is filtered"
-> +	grep -qx 1 /sys/class/net/$h1/addr_assign_type
-> +	check_err $? "Random address assign type for $h1 is not set when F_MAC feature is filtered"
-
-[Severity: Medium]
-Can this check in f_mac_test() fail on hosts where udev applies
-MACAddressPolicy=persistent, even though virtio_net behaved correctly?
-
-setup_prepare() rebinds both devices, which registers new netdevs. With
-VIRTIO_NET_F_MAC filtered, virtnet_probe() calls eth_hw_addr_random() and
-addr_assign_type becomes 1, as the test expects.
-
-If udev then replaces the random MAC with a generated persistent one, the
-value is overwritten:
-
-net/core/dev.c:netif_set_mac_address() {
-    ...
-	dev->addr_assign_type = NET_ADDR_SET;
-    ...
-}
-
-The grep then reads 3 and the test reports a failure. The old check accepted
-both 1 and 3, so this failure would be new. The same applies to the $h2 check
-below.
-
-setup_prepare() only calls wait_for_dev(), which polls until the link exists,
-so the result could also depend on whether udev runs before the grep.
-
-Another selftest, arp_ndisc_evict_nocarrier.sh, already hints at this policy
-when it fails:
-
-        echo "failed; is the system using MACAddressPolicy=persistent ?"
-
-Could the test prevent the userspace override, or report NET_ADDR_SET
-separately, for example as a skip? Adding only udevadm settle would not seem
-to help, since it would make the value 3 more consistent under this policy.
-
-> +	grep -qx 1 /sys/class/net/$h2/addr_assign_type
-> +	check_err $? "Random address assign type for $h2 is not set when F_MAC feature is filtered"
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but should
-the second prerequisite check earlier in f_mac_test() be passing $h2?
-
-tools/testing/selftests/drivers/net/virtio_net/basic_features.sh:f_mac_test()
-
-	virtio_feature_present $h1 $VIRTIO_NET_F_MAC
-	if [ $? -ne 0 ]; then
-		log_test_skip "$test_name" "Device $h1 is missing feature $VIRTIO_NET_F_MAC."
-		return 0
-	fi
-	virtio_feature_present $h1 $VIRTIO_NET_F_MAC
-	if [ $? -ne 0 ]; then
-		log_test_skip "$test_name" "Device $h2 is missing feature $VIRTIO_NET_F_MAC."
-		return 0
-	fi
-
-Both calls pass $h1, while the second skip message names $h2.
-virtio_feature_present() only reads device_features for the device it is
-given, so support on $h2 is never checked.
-
-If $h1 offers VIRTIO_NET_F_MAC and $h2 does not, virtnet_probe() gives $h2 a
-random MAC even without filtering. The test then fails here instead of
-skipping:
-
-	grep -q 0 /sys/class/net/$h2/addr_assign_type
-	check_err $? "Permanent address assign type for $h2 is not set"
-
-In that setup, the new random address check on $h2 also could not show that
-the filter had any effect.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226200121.1605345-1-harshit.m.mogalapalli%40oracle.com
