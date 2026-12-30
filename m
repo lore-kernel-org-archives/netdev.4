@@ -1,123 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798601482;
-	b=hOHhAyyBLMysol1tIaz4NvFY5i28lYGQ69fW/87aOp3fQI4cjdOn0WT4S8gHmKZJjTlj
-	 zacKoLBk7tcPHmfP1cFhJie6DyAwEe1r/NfzgGqbkI78iXqgtswyBLk7JpsvJtfgB9a9J
-	 tyDjr+ngb5VGu5eYukdi8R5HKdeRalnqQaMpFUi/NcvzStV593ysCkB6deN7HKVGu2JzP
-	 UpKgzxgbzqb0qdM4yf49cV0rWqu6M6oAiPs1/GfGgeaKoqkJL0veFZg0eK5rC9aSosk69
-	 aGLSnlPRurpQsS21AkJkY9oBHKsOuHKPA6ucDsycVLY2N3QHpXQkFPzCHSHsdd8yEnw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798601482;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=cK3oAdj6VA5G/jePHwVSD5ndAe8jyIVEV500Lt9kMv0=;
-	b=Qo/MFua2F20kVVqw9SMjZIT18dioCUaOuzcyzVe75Dqrx2FvKT7sj/qm+IX9PHKVkY/I
-	 KD+5xMKhLpHMZbqiUYYxVc2sGumbV4474HKMm9p3eDNKIhqYdV7xmcsNfpSjmzpxRIZgt
-	 NnT04BRpsuvFHTuKEv2nwne/TMxPFQI2hJq15un62bmykAh2RUymv5w8iGTG23hkl/gkp
-	 vNPT/QqOSS98NT39UmQDn5JvlmFcTxbW5cNl6/AKDFduc1PBaAxvxcm9YyVe6dRuGvLQg
-	 8nQaOs2142FOTGA9CUnOMUpAgeNJDBl4LBDh2P/tm8dWV81EVRM4L9ah9cPYPhlBu3w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EmLkrcpk;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WkGTA0pB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798602164;
+	b=jguvURB2R/kVEIHtMrhv7vkpVZF4c/4NvfQ/J3kVYtfB+X8c52tcQXeT9+MTL97F/PW9
+	 1+nWi+o4cgYhhM46btl2dfiWvSHFVTgYWAs9SQWtsPqHuLTTTGZ7yxfabCIWCBMwof117
+	 os8d1JtM6Sfb/E96B7X1EDwViuzuOJJHpMMQHE5fRrAHFWrOSP0J6lmR0k645qGRSCuhX
+	 uJfQ/yG03xGQ3o+niJrHpDPsdG215tTKeJ+1sICHAwJTzcx3XJsm5Ma9C9hBD0VTIoYAR
+	 NxqrDsRcyepl3m9NOMeUBxKTETMif1a4iCgudvK6o4O5ytlmsVFyZJmI9GJswYil+9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798602164;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xIuQS2MbCGXflAjMMRfyFXm1YIN9RZSTrzy9uNN4Y68=;
+	b=I5giDq7RdfdXiNoBeZMM5yxyMF4gU4sW/0SrFXSr+acy72+HVqDV0yP1EmWPHKHZiJEl
+	 oJz+uqbCLkR2loLA9klmOEr4rzR8ULwNcD8uVuepZY/yQyp9eigd7tJSa7dMsI2l1kDZp
+	 xVGM8OgHVm7wNZt4uIn0pcT3meG75YVKvKp7ad8lo2oKOioKghbPKPnpeQu8J+w4ywwdx
+	 S7Fx+kJOgiGu9jk1Mtr/OseGXuPUF2w/dxEMcx0dsTFqYqdThEMeosdIDAdLi9T2WvPP1
+	 5r2hcERZqORxuJ+VGRB1+PzW++SKAvNgRC7tVGgLKFuOqtP0svpZXwfNe8+6RF+2O7Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i41ft7kT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C907606A335
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:31:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C907606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A333606A31F;
+	Wed, 30 Dec 2026 03:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EmLkrcpk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WkGTA0pB
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNbGnK3092436
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:31:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	cK3oAdj6VA5G/jePHwVSD5ndAe8jyIVEV500Lt9kMv0=; b=EmLkrcpk3uleLVNo
-	ik+Iy4hRS7EoO0pbx5XFeW9wQnMVrV2YrnDOwwClrDadLGDCBuAl4K1KL30lNZ5d
-	2lgYMGQ2EA+Ud2wzEF+76P6BTHSMvGwNGCq+qdSBAbVHIGTsZLX+s+rdZnTRylsL
-	mWY89OR60CIxFJJ/u3tQEFShvx/KR6yihZV0FtnIQNMtr/wjbsiS8Z0S1tT78KAY
-	2GPgfcc8dfML8m0Z9L7qhrVzxiqgKQFi1UvIZL6ijPaLvS+G/T0PUKq/K7qq1+po
-	sBm0/Heqp58moZeL3FzWvD42Pu5nsrcAGg6NlKwky6SlB6G7PiCDgg8es2j6NobU
-	m1LAAQ==
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvmawgu2p-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:31:20 +0000 (GMT)
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b90fb352c4so68172487b3.2
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 19:31:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798601480; cv=none;
-        d=google.com; s=arc-20260327;
-        b=d2aol0FjMXBP9AbmD3HZXWw4kV3h202Bx0nYmriBbrYKb45TcNZWjob1s/0jlQiEDA
-         z5L8AMzehAcdkpJMXGGZLSfly+oXTZG1SWMgzV9TOKT2NnrXDwE3VglfRk6+42xauPb3
-         J7tVRoJ8Av5GtTDygqiXzs5TOErzyfM9fUYEtVKlS7Uyzy5huv/hl77ZU91CqJyGetY6
-         Mr0WGRHOrL6OLXn7nSD/8umIjAh0al50q+k42dBp8m19Ku0P9Nn+dLqx3gd8HkV8OA31
-         PKcJtbXU8qNGAtUgfZB2Hf9jVQLF+OmfVOCfRn+I/0XDu//1tcz3AB4hHLcImQe4jmjx
-         4DpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cK3oAdj6VA5G/jePHwVSD5ndAe8jyIVEV500Lt9kMv0=;
-        fh=Z8rMFyFOWl3tGAgcrjypJYgypwr2mIf86bZI0/1rBhU=;
-        b=jWi95eUuWjI4+sCYU7zABOuXN6KZjtcVSa3lSZ7V0ew3etL+rWsMnL3rJi7kjPF6yP
-         /vD7QalgF/g+o3JutvhUW6oPueYexiKuENekf0ICxNzE2w+bJqEbO7gqWsyQME2tjsO4
-         rF++5j3VNRBWlxr0gvrQ9EFqsXTyn0/4J3FGJ8p1h6AEhdBqm9E/GebGb7wXmUh+WJ22
-         hhZoTCATqCUXDibjp/7JzzhL0lvZCYAsXsl/+h7qydrTifhk/eyzPaOOfLjoiUVCWfNR
-         UNeIgnZ5TGw6th5dH5bzxgD1SyEoLY7bexZglo2nEbZslgsJ7AXi80LckEXaFGKYpzij
-         wBvw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798601480; x=1799206280; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cK3oAdj6VA5G/jePHwVSD5ndAe8jyIVEV500Lt9kMv0=;
-        b=WkGTA0pBWbJ2bFc7QtKNmmwF+n/d4TEpeBG3L6nE1qECyfsEsISkCjQ/PYbeEmu2K2
-         n4vphI+qTtBhXpHi20V53gJeKSV/G2sdEmcOa4W99v5dmuqnt7Hg4EjXBogsc4daQ1tL
-         wrcB0riP0z/Rf8w6tIDhYQjWq1w2zJiWcDBfnfbCSEYWtDph43W+ib4Z6t3DA9yi8Q5B
-         WZtMPXfa983n5qhLrOtEz4IRpwot5FssfH7BHh2jnshHPG6KlofgE6iiWDvfDGqHeooC
-         f2YujA487osEP+yvww/krXJhki5KUTsnun7+BjD6L7m8q+AY/ahszi26+unlA8HqL8Ys
-         2imQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798601480; x=1799206280;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cK3oAdj6VA5G/jePHwVSD5ndAe8jyIVEV500Lt9kMv0=;
-        b=paX06iL0E2n3btVhYUrB76TKHYoD1JD4bxJ+mc03qDO/FXV2QuHgv+21NjHGsxsIV7
-         csOOqg2E+PvC3U2idTHTo8zZwm13PugiWx8+lj0iR+WVsSMTlYV71dTKYDdbXsm3dW6I
-         ZFAkRJcJvecjaQ76MrZnCQZ4BIc5QjvjXfp5G9AE/86OzSRhVR00Tkk28MGeUInWDuQx
-         MfJL9d0vHwM+75hHQzjF98qUHCwbNCX/wVg9X39vv5ufzFak3rfOezcTHIItW8CG439v
-         j8f7Hd9mp0sX6P8Y//fMt4MDU2/cfXJE2wQLWyuqc5Vo6XFlPGN5buvybh7Ni208EgJU
-         jBXw==
-X-Forwarded-Encrypted: i=1; AL+hErGf4J1V5/oqeUyst+KPX3M28jAc1nxI61wUG66ZWGbH5ATn524cu/hbJE6rUBDQDbaXQR+5x8g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwsoylShlX9IqDdglTlQwHk5oyD43l38WgjwbYyj7qxIWQQo74
-	gczMoVDTUpafTG40wfll6YTn+iYHLJjQvTgOPxTGQ6NxsRMRVH+anI4++RyYfUHj0TK1WKaqDfx
-	ohrHwDjEZtgVHkn5ICK0E2qbyjjyFB30reAyRcCZcBQkOpqxLSkT/PBdJHR0iICJmcYhPtf47N8
-	wOlsGPBMwd/OSTv+Np1qCWY8h2GWLF6iBnJg==
-X-Gm-Gg: AZFdTZecE/sU589FWytpR79jRBrmKGQXgK05a2WnkNyH2ri1+NdGyob0yuauQt6L1X6
-	CSxArV5GPdr6UzYsXu6trQ6RL8bFx2RzI1bq1kadNQ/EFpMHcOGctuBaaBTt3peFDdjmma3xDfh
-	MJrTU68Au1gn0HmNweCTNYqTIdXAoTASjkm5BxUigATNZM6C8dMMwQE7dyQNIFk8+1G5tL
-X-Received: by 2002:a05:690c:fd1:b0:8b9:263e:350f with SMTP id 00721157ae682-8b9263e3d11mr55538557b3.10.1798601479464;
-        Tue, 29 Dec 2026 19:31:19 -0800 (PST)
-X-Received: by 2002:a05:690c:fd1:b0:8b9:263e:350f with SMTP id
- 00721157ae682-8b9263e3d11mr55538497b3.10.1798601478909; Tue, 29 Dec 2026
- 19:31:18 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i41ft7kT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC2DA1F000DB;
+	Wed, 30 Dec 2026 03:42:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798602163;
+	bh=xIuQS2MbCGXflAjMMRfyFXm1YIN9RZSTrzy9uNN4Y68=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=i41ft7kTq7nS5+jISWXfUpJUvcmHky59x3VxrLQ+mrCWfL00P5OvrqIZqFNYUJ7Aa
+	 gs6vbPL4Uu0KxI1BkrYmfbaffAuoeYGhfFqIzFrcnxh7/XAe6N90a5ExC9o5Wmu/Wx
+	 8MeDkd3y50AwU4YfkDSUrfVt/5h/WtAYE18Afy+JS7EUVDmqyazDtui97onJY/pIZ3
+	 JIbQPOiBIkCwOWbr5SuHdo7Jy3A4sa2fQwpK1K8K9vGa1cKDtZJlQ0z6JdGeqTWDBm
+	 rueJs+P4Pd4mdVUJcY8Pak57TJtsc+ij8Rv5IUn34Zo5NaaZ95KmtnEzMwArZbfSOK
+	 nZhQqwi9S6cOA==
+Subject:
+ Re: [PATCH net v2] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+From: netdev-bot+sashiko@kernel.org
+To: danishkhateeb03@gmail.com
+Cc: willemb@google.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ gal@nvidia.com, alice.kernel@fastmail.im, alexanderduyck@fb.com,
+ daniel.zahka@gmail.com, anthony.l.nguyen@intel.com, sonunix@gmail.com,
+ kernel-team@meta.com, netdev@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, regressions@lists.linux.dev,
+ stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 03:42:42 +0000
+Message-ID: <179860216244.2435140.9791820808404960681@kernel.org>
+In-Reply-To: <20261226032603.36997-1-danishkhateeb03@gmail.com>
+References: <20261226032603.36997-1-danishkhateeb03@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -127,336 +67,194 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261225-stmmac-safety-fixes-v9-1-5545d6eacf21@oss.qualcomm.com> <179854097889.2435140.13947464375205690153@kernel.org>
-In-Reply-To: <179854097889.2435140.13947464375205690153@kernel.org>
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 11:31:08 +0800
-X-Gm-Features: Aa3M54oX0Ifj3wYyu1KWarp0LfBPyNylgCSMd-Kaa1yBWgPvx463eZkf-5NxWt0
-Message-ID: <CAPTcHHReu3yak4-cZhbSd5oe2=2j8=7K39T9Jh8UPtBhJjMxEw@mail.gmail.com>
-Subject: Re: [PATCH net v9 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
- timeout after safety error
-To: netdev-bot+sashiko@kernel.org
-Cc: mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-        maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
-        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-        pabeni@redhat.com, mcoquelin.stm32@gmail.com,
-        alexandre.torgue@foss.st.com, brgl@kernel.org, bigeasy@linutronix.de,
-        clrkwllms@kernel.org, rostedt@goodmis.org, linux@armlinux.org.uk,
-        ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
-        john.fastabend@gmail.com, sdf@fomichev.me, fancer.lancer@gmail.com,
-        yong.liang.choong@linux.intel.com, vee.khee.wong@linux.intel.com,
-        andrew@lunn.ch, netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
-        bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: Ib5rZUIew1-QsDiS6Sx18-wL3fDWcAc3
-X-Proofpoint-ORIG-GUID: Ib5rZUIew1-QsDiS6Sx18-wL3fDWcAc3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAxMyBTYWx0ZWRfXwhLAh3Nf6MQr
- fZ+h2fCyMsaK1T0oFODfBxfpV5nsEEZ/Dd2lQoti7Zz3Dq0MW/BmxHm5r+WQzTjwsg0y6SKD3LW
- PxDNW2JnNshbCO8n2jSCd21RArwfeFQ=
-X-Authority-Analysis: v=2.4 cv=I+/w19gg c=1 sm=1 tr=0 ts=6b347b08 cx=c_pps
- a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=9R54UkLUAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
- a=MKB36-VgFaUzJh0R7VwA:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=kLokIza1BN8a-hAJ3hfR:22 a=YTcpBFlVQWkNscrzJ_Dz:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAxMyBTYWx0ZWRfX2JubtZq+6ksW
- 6IC18PPWGbbxgy6cEir2l/KwFhf8yr6aYSqloNPq6zig/Jy5Wyc9vg6cFmkx2Zcfz3Elbv0K4Nq
- fAa4Wo+YMz2bbjQICGFI6b+FppmF4X2SEsef8oAQHpxaDnSrqXTFhLqG88TgFpWAP6IcWJVMY8q
- po53z9wtQjpcXf7eYq/KWvjLmD/9YSpkEk/gSY2H6gaHnr+h2u7QncDH3sGQ0IVuW3SyqRTR/gp
- jqiHCeiv6+0Um9Kg/j/8KGavUcao89Jv01jQMt4BkQ0uvc/86H7hIEjy7x+w4oHaVdLWuSXUjIC
- LnQ5jqZ36yv/lq3C07sYQApZ/E8/RD6fvuPLeifa2fo1yHjFHOIF+7NsXc0WGwoqoJP6bQD91BJ
- m7l+a4DdhKYVDtzDH8woYZyx3AMHZzBubvcI3Bs7YGwjk1w+nwBLdf0tMB/tF7ZDjaZirVoTrbx
- 3eoZLgGvHy9gqgMpBkg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 phishscore=0
- lowpriorityscore=0 impostorscore=0 adultscore=0 priorityscore=1501
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612300013
 
-On Tue, Dec 29, 2026 at 6:43=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 (1) =C2=B7 Medium: 0 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> New issues:
-> - [High] The new pre_reset hook can silently skip the loopback it exists
->   to enable, so the DMA reset timeout this patch claims to fix stays=E2=
-=80=A6
->
-> Unanswered issues:
-> - [Low] The comment above `plat_dat->clks_config =3D ethqos_clks_config;`
->   in ethqos_scmi_setup() (dwmac-qcom-ethqos.c:851-862) is out of date=E2=
-=80=A6
->
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but
->   stmmac_reset_subtask() consumes STMMAC_RESET_REQUESTED, blocks on=E2=80=
-=A6
->
-> --
->
-> net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
->
-> This commit adds a pre_reset hook to plat_stmmacenet_data, which
-> stmmac_reset() calls right before the DMA soft reset. The Qualcomm ETHQOS
-> glue driver uses it to enable the SGMII loopback and
-> RGMII_CONFIG_FUNC_CLK_EN, so that an RX clock is present when dev_close()=
- and
-> dev_open() run back to back after a safety error.
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/=
-drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> > index d24509a4b4d7f..7968b6445292d 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> > @@ -632,6 +632,23 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_p=
-riv,
-> >       ethqos_pcs_set_inband(ethqos, interface =3D=3D PHY_INTERFACE_MODE=
-_SGMII);
-> >  }
-> >
-> > +/* The DMA soft reset needs an RX clock. When the external PHY provide=
-s
-> > + * none (e.g. CDR not yet locked right after serdes_powerup()),
-> > + * needs_sgmii_loopback platforms rely on the SGMII TX-to-RX loopback.
-> > + * ethqos_mac_finish_serdes() disables the loopback and only a runtime
-> > + * resume enables it again, which a quick close/open does not go throu=
-gh.
-> > + * Enable it, together with the functional clock, before every DMA res=
-et.
-> > + * On other platforms this only sets RGMII_CONFIG_FUNC_CLK_EN again.
-> > + */
->
-> [Severity: Low]
-> This isn't a runtime bug, but should the older comment in ethqos_scmi_set=
-up()
-> in dwmac-qcom-ethqos.c be updated to mention pre_reset?
->
-> That comment sits above the clks_config assignment and describes runtime
-> resume plus one explicit call at probe as the full scheme, with only the =
-very
-> first reset as a gap:
->
->          * Register clks_config to run on every subsequent runtime resume=
-,
->          * which stmmac performs after the power domains are on but befor=
-e
->          * serdes_powerup() and the DMA reset. This alone isn't enough fo=
-r
->          * the very first reset done from stmmac_open(), though: probe()
->         [ ... ]
->         plat_dat->clks_config =3D ethqos_clks_config;
->
-> The new comment says a quick close/open does not go through a runtime res=
-ume,
-> so later resets were not covered by that scheme either.
->
-> The comment in ethqos_clks_config() about preventing the DMA reset timeou=
-t
-> also doesn't mention that pre_reset now sets the same bits.
->
-> The explicit probe-time call still looks necessary to balance the
-> ethqos_clks_disable() devm action, so only the comments would need to cha=
-nge.
->
-Acknowdeged, comments only, can refine if there is a v11. (v10[1]
-didn't change this)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> > +static void qcom_ethqos_dma_pre_reset(struct stmmac_priv *priv)
-> > +{
-> > +     struct plat_stmmacenet_data *plat =3D priv->plat;
-> > +     struct qcom_ethqos *ethqos =3D plat->bsp_priv;
-> > +
-> > +     qcom_ethqos_set_sgmii_loopback(ethqos, true);
->
-> [Severity: High]
-> Can this call silently do nothing on a needs_sgmii_loopback platform, lea=
-ving
-> the DMA reset timeout reachable?
->
-> qcom_ethqos_set_sgmii_loopback() in dwmac-qcom-ethqos.c returns early bas=
-ed on
-> ethqos->phy_mode:
->
->         if (!ethqos->data->needs_sgmii_loopback ||
->             (ethqos->phy_mode !=3D PHY_INTERFACE_MODE_2500BASEX &&
->              ethqos->phy_mode !=3D PHY_INTERFACE_MODE_SGMII))
->                 return;
->
-> ethqos_mac_finish_serdes() overwrites that field with whatever interface
-> phylink passes in, without validating it:
->
->         ethqos->phy_mode =3D interface;
->
-> That value can be PHY_INTERFACE_MODE_NA. In
-> drivers/net/phy/aquantia/aquantia_main.c, aqr_gen1_read_status() reports =
-it
-> when the PHY system side still reads off after the poll timeout:
->
->         case MDIO_PHYXS_VEND_IF_STATUS_TYPE_OFF:
->         default:
->                 phydev->link =3D false;
->                 interface =3D PHY_INTERFACE_MODE_NA;
->                 break;
->
-> If phylink is restarted in that state, for example by a jumbo MTU change,
-> could this happen?
->
-> stmmac_change_mtu()
->   __stmmac_open()
->     phylink_start()
->       phylink_mac_initial_config()
->         link_state =3D pl->phy_state;       <- interface is NA
->         phylink_major_config()
->           ethqos_mac_finish_serdes()      <- phy_mode becomes NA
->
-> When the link later returns at 2500BASEX, phylink_resolve() in
-> drivers/net/phy/phylink.c compares against pl->link_config.interface, whi=
-ch
-> never changed from 2500BASEX:
->
->         if ((mac_config && link_state.interface !=3D pl->link_config.inte=
-rface) ||
->             (!disabled && pl->force_major_config)) {
->
-> So no major config runs and phy_mode stays NA.
->
-> The next safety error dev_close()/dev_open() would then reach the soft re=
-set
-> without the loopback. If the external PHY gives no RX clock at that point=
-,
-> the reset times out and stmmac_open() fails before phylink_start(), so
-> mac_finish never gets a chance to repair phy_mode.
->
-> The runtime resume path uses the same helper, so it would skip the loopba=
-ck
-> too.
->
-> How often the PHY system side reads off at a link transition could not be
-> determined from the source.
->
-> Would it make sense to gate the loopback on the fixed board interface
-> (plat->phy_interface), or to avoid storing a non-SerDes mode in
-> ethqos_mac_finish_serdes()?
->
-> > +     ethqos_set_func_clk_en(ethqos);
-> > +}
->
-This is a valid observation, but it is not specific to the new hook.
-The phy_mode tracking in ethqos_mac_finish_serdes() comes from commit
-05b3ea7346e3 ("net: stmmac: qcom-ethqos: update phy_mode to the resolved
-interface in mac_finish()"), and the existing runtime resume path
-(ethqos_clks_config()) uses the same qcom_ethqos_set_sgmii_loopback()
-gate, so it is affected in the same way today. pre_reset just reuses the
-existing helper.
-Seaprate patch may needed to address this, will cover in this patch.
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 1
 
-> [ ... ]
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/e=
-thernet/stmicro/stmmac/hwif.c
-> > index c0560109c90a7..0723589664604 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
-> > @@ -102,6 +102,9 @@ int stmmac_reset(struct stmmac_priv *priv)
-> >       struct plat_stmmacenet_data *plat =3D priv->plat;
-> >       void __iomem *ioaddr =3D priv->ioaddr;
-> >
-> > +     if (plat && plat->pre_reset)
-> > +             plat->pre_reset(priv);
-> > +
->
-> [Severity: High]
-> This is a pre-existing issue and was not introduced by this patch, but ca=
-n the
-> safety error recovery path that leads here race with an interface down or=
- a
-> driver unbind?
->
-> stmmac_reset_subtask() in stmmac_main.c consumes the request bit, waits f=
-or
-> RTNL, and then closes and reopens the device without rechecking its state=
-:
->
->         if (!test_and_clear_bit(STMMAC_RESET_REQUESTED, &priv->state))
->                 return;
->         [ ... ]
->         rtnl_lock();
->         [ ... ]
->         dev_close(priv->dev);
->         dev_open(priv->dev, NULL);
->
-> If another task holding RTNL brings the interface down while the worker i=
-s
-> waiting, dev_close() does nothing and dev_open() brings an administrative=
-ly
-> down interface back up.
->
-> For driver removal, stmmac_dvr_remove() in stmmac_main.c only drains the =
-work
-> in destroy_workqueue(), after phylink and MDIO are gone:
->
->         unregister_netdev(ndev);
->         [ ... ]
->         phylink_destroy(priv->phylink);
->         stmmac_pcs_clean(ndev);
->         stmmac_mdio_unregister(ndev);
->         [ ... ]
->         destroy_workqueue(priv->wq);
->
-> __dev_open() in net/core/dev.c checks netif_device_present() but not
-> reg_state, so it does not reject the unregistered netdev.
->
-> Could this sequence then use priv->phylink after it is freed?
->
-> CPU1 (service_task)                  CPU2 (driver unbind)
-> stmmac_reset_subtask()
->   clears STMMAC_RESET_REQUESTED
->                                      stmmac_dvr_remove()
->                                        unregister_netdev()
->                                          takes RTNL
->   rtnl_lock() waits
->                                          closes device, drops RTNL
->   dev_close() does nothing
->   dev_open()
->     stmmac_open()
->                                        phylink_destroy()
->       uses priv->phylink
->
-> Would a netif_running() check after rtnl_lock(), plus cancelling service_=
-task
-> before phylink_destroy(), close this race?
->
-> >       if (plat && plat->fix_soc_reset)
-> >               return plat->fix_soc_reset(priv);
-> >
->
-> [ ... ]
->
-Agreed this is pre-existing in stmmac_reset_subtask()/stmmac_dvr_remove()
-and unrelated to this series. It can be addressed separately. Will not
-covered in this patch, this patch focus on the DMA reset issue.
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261225-stmmac-safety-fixes-v9-0-5545d6eacf21%40oss.qualcomm.com
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Best Regards,
-Hongmei Xu
+New issues:
+- [Medium] The patch is tagged Cc: stable but silently depends on
+  335a0378a755 ("net: gso: clear the GSO state of the last output…
+- [Low] In __udp_gso_segment() (net/ipv4/udp_offload.c:586-587 and
+  617-618), the patch assigns the 32-bit aggregate length `len` to the…
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  __skb_udp_tunnel_segment() (net/ipv4/udp_offload.c:200-204 and…
+
+--
+
+udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+
+This commit makes the UDP checksum of a GSO_PARTIAL skb cover the whole skb
+again instead of a single segment, and uses skb->len rather than uh->len as
+the old length. Only GSO_PARTIAL outputs keep a one-segment uh->len, other GSO
+outputs go back to the full length. The mpnic driver is adjusted to match.
+
+Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
+
+> diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+> index 8c77f6f95fb1a..efd69bf2836a7 100644
+> --- a/net/ipv4/udp_offload.c
+> +++ b/net/ipv4/udp_offload.c
+
+[ ... ]
+
+> @@ -545,6 +546,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  						  ip_hdr(gso_skb)->daddr, 0);
+>  	}
+>  
+> +	/* The checksum covers the whole skb, but after GSO_PARTIAL, uh->len is
+> +	 * the length of one segment.
+> +	 */
+> +	partial = csum_sub(csum_unfold(udp_hdr(gso_skb)->check),
+> +			   (__force __wsum)htonl(gso_skb->len));
+> +
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but can
+__skb_udp_tunnel_segment() in net/ipv4/udp_offload.c still produce a wrong
+outer UDP checksum when a tunnel skb that already went through GSO_PARTIAL is
+segmented again in software?
+
+With SKB_GSO_UDP_TUNNEL_CSUM set, the first pass writes a one-segment uh->len
+and stores a finished checksum:
+
+	if (gso_partial && skb_is_gso(skb)) {
+		udp_set_len_short(uh, skb_shinfo(skb)->gso_size +
+				  SKB_GSO_CB(skb)->data_offset +
+				  skb->head - (unsigned char *)uh);
+	...
+	if (skb->encapsulation || !offload_csum) {
+		uh->check = gso_make_checksum(skb, ~uh->check);
+
+The second pass then treats that finished checksum as a pseudo-header sum
+covering uh->len:
+
+	if (skb_shinfo(skb)->gso_type & SKB_GSO_PARTIAL)
+		partial = (__force __wsum)uh->len;
+	else
+		partial = (__force __wsum)htonl(skb->len);
+	partial = csum_sub(csum_unfold(uh->check), partial);
+
+and gso_make_checksum() folds it in again. Using skb->len there, as this hunk
+does in __udp_gso_segment(), would not be enough, since the stored value is no
+longer a pseudo-header sum.
+
+>From reading the code, one possible path is bnxt_vf_rep_xmit() in
+drivers/net/ethernet/broadcom/bnxt/bnxt_vfr.c. The representor copies
+gso_partial_features from the PF but not its segment limit, and passes the skb
+on without clearing the tunnel GSO flags:
+
+bnxt_vf_rep_xmit()
+  dev_queue_xmit()        (PF limited to 64 segments when
+                           BNXT_FLAG_UDP_GSO_CAP is absent)
+    software GSO
+      __skb_udp_tunnel_segment()
+
+This path has not been run.
+
+The notes below the --- line say that this outer checksum is still wrong with
+and without the patch, but the changelog doesn't mention it. Could the
+limitation be described in the changelog, given the subject "Fix checksums of
+tunneled GSO_PARTIAL packets"?
+
+>  	skb_pull(gso_skb, sizeof(*uh));
+>  
+>  	/* clear destructor to avoid skb_segment assigning it to tail */
+> @@ -573,7 +580,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  
+>  	/* compute checksum adjustment based on old length versus new */
+>  	newlen = sizeof(*uh) + mss;
+> -	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
+> +	if (skb_is_gso(segs))
+> +		mss *= skb_shinfo(segs)->gso_segs;
+> +	len = sizeof(*uh) + mss;
+> +	if (!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL))
+> +		newlen = len;
+
+[Severity: Low]
+Should newlen in __udp_gso_segment() (net/ipv4/udp_offload.c) be an unsigned
+int now that the 32-bit len is assigned to it, both here and for the trailing
+segment after the loop?
+
+newlen is still a u16, so a GSO output without SKB_GSO_PARTIAL and with a UDP
+length of 65536 or more would have its length truncated. For example, 66008
+would become 472.
+
+The truncation also happens before the range check in udp_set_len_short(), so
+the warning could not fire:
+
+	DEBUG_NET_WARN_ON_ONCE(len >= GRO_LEGACY_MAX_SIZE);
+	uh->len = htons(len);
+
+udp_set_len() encodes such oversized lengths as 0 instead.
+
+This would need a UDP_L4 GSO skb over 64K with a frag_list that is split into
+outputs of 64K or more. No in-tree path that builds one was found, so this is
+a consistency question rather than a demonstrated failure.
+
+> +	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
+>  
+>  	for (;;) {
+>  		if (copy_dtor) {
+> @@ -601,9 +613,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
+>  	 * segment may not be full MSS, account for that in the checksum
+>  	 */
+> -	if (!skb_is_gso(seg))
+> -		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+> -	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
+> +	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+> +	if (!(skb_shinfo(seg)->gso_type & SKB_GSO_PARTIAL))
+> +		newlen = len;
+
+[Severity: Medium]
+Does this check in __udp_gso_segment() (net/ipv4/udp_offload.c) depend on
+335a0378a755 ("net: gso: clear the GSO state of the last output segment")?
+
+The patch is tagged for stable, but that commit isn't listed as a
+prerequisite, and it has neither a Fixes nor a stable tag itself.
+
+In this tree, skb_segment() in net/core/skbuff.c clears gso_type on a tail of
+one MSS or less:
+
+	if (tail->len - doffset <= gso_size)
+		skb_gso_reset(tail);
+
+Before 335a0378a755 it only cleared gso_size:
+
+	if (tail->len - doffset <= gso_size)
+		skb_shinfo(tail)->gso_size = 0;
+
+On such a tree SKB_GSO_PARTIAL stays set in the gso_type of the tail. The old
+skb_is_gso(seg) test handled that case, but with the new test newlen would
+keep the one-segment value of 8 + gso_size.
+
+For example, with gso_size 1200 and 3 * 1200 + 500 bytes of payload, wouldn't
+the 508 byte tail datagram be sent with uh->len = 1208 and be dropped by the
+receiver as truncated?
+
+Would it make sense to test both conditions:
+
+	if (!skb_is_gso(seg) ||
+	    !(skb_shinfo(seg)->gso_type & SKB_GSO_PARTIAL))
+		newlen = len;
+
+or to list 335a0378a755 as a stable prerequisite? The stable trees themselves
+were not checked for this.
+
+> +	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
+>  
+>  	udp_set_len_short(uh, newlen);
+>  	uh->check = check;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226032603.36997-1-danishkhateeb03%40gmail.com
