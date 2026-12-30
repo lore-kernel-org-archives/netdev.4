@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653990;
-	b=yk2VdiP+4EFZrJ3unepDRKI1hDYuiclAU7POgX+LXmh8qzyua6/Uosv0/zEbOKKCETWm
-	 etnE7J+L2HoMq1myYZz/mtOa6NDlTxKe8QciewTmKMXT832lX5OLOk3ftV4IH1gymzfGY
-	 q+U/S9eBqp/2BJpxURHQaqhSSVV8+sivhxOyQoxp3VrU93AEQ5jC6dxKeVKFBNRNFbEww
-	 AFje4szLEa+rof6UynEQjpdvEqyLwj18iQRWkc8dklyEaPtTkIm3+EVfyGHq2pWhACEwd
-	 +hh7lsAHNM3EQCeReiwAd2LURUOfWWCLhCArHYKYo46vN84J+XYc1cDWA2nrYeA+eMw==
+	t=1798653995;
+	b=SKSliTCwKFWnlX2r7Ppid1/OD0wmthbOIBpYjBBHgbgr0Yq7mWBHp+QIxSbytjr91xtS
+	 48QZron7pdagYf8NgtJ7Ok5fsYqJj9s8irM3h+qoWjXjkqyqqgw+3cZ1dmIsXS3r8ebpU
+	 Thc079pmsz48V4v0jXP7cnw14X5UYIUeQcsGUGn2W0Wqhhs5ENiLYflUa93rd7PP/Xohu
+	 TCrElKQk0kS8AW57iQsnnPm4HpsGAXH1DC/hcv9gCYMIvJh9vU4iccIBiXR4H7hbOVKrE
+	 vgMnGyNpD4rS2NkB3UITeasu55HTeMbpMdvoGxNJ5KHJUcoG+0fWkT4UQYgrqo4Atmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653995;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=sEX+6K07K46n42qF9U6a2kF2KwTOBoWeajeQOgSwesI=;
-	b=V+XTMDIhl73EyVlbsbFvAy7tbD5U9bab3236PVQISdNzAKZaS9iK3GzWzqaKDBlo4oXD
-	 6ecdCqc6wTj/ADGN2TNrZ2l6KvgPlS72xrbF1cbuxdPIKWiyfBE0ESCRO+SF2WMjuPlqF
-	 ofSMV0+YEMiZfnL3/KRSup5ZX2fN9T/zOaoQgrFKV0poQYmoGQmbsFvmPVgt/VEWNEVfj
-	 XBXjAcnV/1x1Bn2x42p5QUUcS/XxF3MCYjijAwWVrVUEaTeA86eWxqSrBkNLoHH0B2jKs
-	 IC1aCLDIZZaFN5UWkWBLBljdPwmfCsT9Bx04An45tZauYfFtIxJ0hoN93dv6R3WVuwg==
+	bh=KkknIdGUSUk12n4cmU3ueR3zyQvBC1YEMtDH4Et8hL8=;
+	b=xXgzeKAxmYNqGQRijIBjeC4z39/mvobqnUbo8f0ZLr9qOgpL/Mr0hgwM5opss8I20UJd
+	 +N68goGwn6anHD4TVFr/obgT+TjqeZMzZQDmn05BLC+/i2l3NyFgXoItZmGekVyAV8mRJ
+	 kF3ZTJ8QIwTER667t6nKvlwIfe2KH71nsWu5RQUaPYeTYaZb921xM/NAJiZ8hBGpxzC/9
+	 DBdeVpwwC1dLIs1rXORpvrOoaS8qjJKCVKstL/3hq1sDe2YFnIsuYp5lsbhy3CwzyH3Q+
+	 wY+xm4+B/fxao/Uppl6MWyJmBmpEkspYiEBX6/r6xUN1qw+f3RZVht8cDVmVh6Z7hTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="TYc/tVj9";
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NztsyTfe;
+	arc=none smtp.remote-ip=209.85.160.198
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75950606A691
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:06:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75950606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC1E606A683
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:06:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DC1E606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TYc/tVj9
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f32050e72so744081585a.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:06:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NztsyTfe
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5602169ed7bso24255921cf.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:06:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798653989; x=1799258789; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798653994; x=1799258794; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sEX+6K07K46n42qF9U6a2kF2KwTOBoWeajeQOgSwesI=;
-        b=TYc/tVj93k1uFi50xuVUcGM4d6HqW7olnwuDXBh37bHbgWpHHhjgU6HIjgtc1YJGEw
-         UbZmiQTP46B6658pJOrkxhhznRm1xgfyUrab+8w2mDPahqBVZblOXLtINlQyjjXS/ij0
-         YcBb3mD4/x2eAMIOdrmr98FsJquqFjaKVgg0wWWj3Hyo6uQ81dDLgKnHHRXR0HKNaZTk
-         RPZ+Z0GP5xEFioQHvAURqo07Z9RdT9QyTwqaHLsuCouyTpaP+aNFl5KpttyacBeHuxB1
-         B7utOzQBBaVa3u35SU7j+4dTQD24ekpKn/tBO1x1P1pgYlAEI5qDUxPBcFte4T/bjWb6
-         BWsA==
+        bh=KkknIdGUSUk12n4cmU3ueR3zyQvBC1YEMtDH4Et8hL8=;
+        b=NztsyTfeJVcYdhRjINjSU6ueGEdNSGPZBFR5A2kBQLIwIYJS5osh5BaWUNVxIEQ9AW
+         OzN2PJGmkhef2scTr/zv6D/8R+4N326yOUl2G6jVP9ojLFfOvsqYIskd0nOVi+Tb17dX
+         GNOhimfEk6mjjG2McGCEeeF3RCcvXlGlEOMEGL/Ss004OK5jrylv0Qj/cVPiKIAFJyd4
+         zetcppa5YgN6L+wvLwqDv0eH7OdHTVt7b1hYmgoFGBl6Yp0bkWNuID1Xgnb/lswWCq5/
+         kto24o8bnprbNvTi/NNUTdU+WKwOmg5LNIYM7V9yJKfybdj8c2+UqHscLtVrH+5MP425
+         3mIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798653989; x=1799258789;
+        d=1e100.net; s=20260707; t=1798653994; x=1799258794;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sEX+6K07K46n42qF9U6a2kF2KwTOBoWeajeQOgSwesI=;
-        b=2Qt0eSBUnb8f7UqzKVrNjLgWd1BNRFZfXmVs1Z0fNt/qZ4zPJaSPAemBcPihuqCGqJ
-         2ew+Y7GuqTAIkUQw8PUyfR8EthK5eqfK6fQ1SIyJFzaFMMVNyT03D++sfj1SfVt1esvR
-         L1BCh0RRHtirErcytaReJfWo1OXPYd6m9ljLwHv6nfl36WRQKsT3BUeZnj4Z4Cz2A6ai
-         F6gOzDTyTG05zAPONdBJ0O8QWm8FhGEeR66YwIX6uQAD3Vf0EkIzZATjMntjvEnksiqz
-         QILL/yB4UiStcHlQ3leIugO0oE0/22P5wVrNC5I3Li/hVg+kXZiOfJCpZhkyu4qJr+BN
-         NgzQ==
-X-Gm-Message-State: AB4q+uH+YokhGni0yeLi5xtilSHTXQPuSOepBO1xrw2QV8hMJtjjaot8
-	D4Cl4u1U0UglhlfDGXCBy5UMix0AlueQM1z3dow2BENYLC0nXJ+KOL/KxyBGCNKqDm3P6XZvvsM
-	k84Zc4o907A==
-X-Received: from qkhm10.prod.google.com ([2002:a05:620a:220a:b0:953:5f8b:3403])
- (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a28d:b0:94c:b660:d28f
- with SMTP id af79cd13be357-9562b554921mr3418809085a.18.1798653989097; Wed, 30
- Dec 2026 10:06:29 -0800 (PST)
-Date: Wed, 30 Dec 2026 18:06:17 +0000
+        bh=KkknIdGUSUk12n4cmU3ueR3zyQvBC1YEMtDH4Et8hL8=;
+        b=XkeKvZutl2F1tfh/ROO4l4L7m3KwXH/RZsGL85h97WZM2WR36H+dw0lCBXeelaepnH
+         3GyPpkM6iyP9LkB7eTi5qlgFMwrLQybgQs7CPH3nJTDpt9ehwcBs6q0+pB1P7NkZA9Wt
+         fia26Dvb4JzseXrAklcQApjQ7q00+vMDrDWRVT3zrJlXzWVPJ0ERH2fPZKEsKY9Ap/XL
+         YAvI0zdG1zTtbZCOM7uP6k3FrRQRxu82rKQmbt0Qt+TvLIhijz4swIU4pCzyJm66qqyl
+         RV38UCfAq5G17/sglmnt4AM9xxuGbLygHDWl81XRjTfC9W/qwtOz46n16nK0qSrYHigP
+         35Xg==
+X-Gm-Message-State: AB4q+uGvbtiLoUjHmk9fuDh8gcGLGQROT+PRauKfdpNUIa2rpD0ZtaIJ
+	kcvtXhj8hlahHR8F9eK1JRD8orFqBWCw7wgtHMrf33rO1ciV0C/IA406BplQy7Q2EkBHOFq79VN
+	fmT4XhdL8Dg==
+X-Received: from qvbt11-n2.prod.google.com ([2002:a05:6214:854b:20b0:921:117d:e10e])
+ (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5f0d:0:b0:560:940b:7380
+ with SMTP id d75a77b69052e-560940b7c40mr456421271cf.46.1798653994076; Wed, 30
+ Dec 2026 10:06:34 -0800 (PST)
+Date: Wed, 30 Dec 2026 18:06:18 +0000
 In-Reply-To: <20261230180619.3046891-1-jmoroni@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -79,8 +79,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261230180619.3046891-1-jmoroni@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261230180619.3046891-2-jmoroni@google.com>
-Subject: [PATCH iwl-net 1/3] ice: Set DMA max segment size and segment boundary
+Message-ID: <20261230180619.3046891-3-jmoroni@google.com>
+Subject: [PATCH iwl-net 2/3] i40e: Set DMA max segment size and segment boundary
 From: Jacob Moroni <jmoroni@google.com>
 To: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com, 
 	przemyslaw.kitszel@intel.com, jacob.e.keller@intel.com
@@ -95,9 +95,9 @@ Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch,
 Content-Type: text/plain; charset="UTF-8"
 
 The PCI core sets a default 64K max DMA segment size and 4G segment
-boundary for every device. irdma shares this PCI device with ice and
+boundary for every device. irdma shares this PCI device with i40e and
 maps user memory SG lists against it. Currently, irdma sets the max
-segment size to UINT_MAX when it registers the IB device, while ice
+segment size to UINT_MAX when it registers the IB device, while i40e
 may already be doing DMA, and leaves the segment boundary at the 4G
 default even though it does not require it.
 
@@ -113,41 +113,41 @@ ib_umem_is_contiguous() returns false and the MR uses PBLEs when it
 would otherwise not need any.
 
 Fix this by setting the max segment size to UINT_MAX and the segment
-boundary mask to ULONG_MAX in ice_probe(), before any DMA can start.
-This avoids changing dma_parms while ice is already active, and allows
+boundary mask to ULONG_MAX in i40e_probe(), before any DMA can start.
+This avoids changing dma_parms while i40e is already active, and allows
 the existing dma_set_max_seg_size() call to be removed from irdma once
 all of the parent LAN drivers set it.
 
-ice does not map SG lists, so the segment boundary mask only applies
+i40e does not map SG lists, so the segment boundary mask only applies
 to it when a buffer is bounced through swiotlb or with some arch
 specific IOMMUs.
 
 This was identified by inspecting the other irdma parent drivers after
 encountering the -EINVAL MR registration failure on idpf. Compile
-tested only (W=1); not runtime tested on ice hardware. AI was used
+tested only (W=1); not runtime tested on i40e hardware. AI was used
 to assist with auditing the LAN DMA paths and drafting this commit
 message.
 
-Fixes: f9f5301e7e2d ("ice: Register auxiliary device to provide RDMA")
+Fixes: f4370a85d62e ("i40e: Register auxiliary devices to provide RDMA")
 Signed-off-by: Jacob Moroni <jmoroni@google.com>
 ---
- drivers/net/ethernet/intel/ice/ice_main.c | 3 +++
+ drivers/net/ethernet/intel/i40e/i40e_main.c | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 01f535abf897..7612b553955b 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -5178,6 +5178,9 @@ ice_probe(struct pci_dev *pdev, const struct pci_device_id __always_unused *ent)
- 		return err;
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
+index ccf0df80165f..68988e1b9808 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_main.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+@@ -15619,6 +15619,9 @@ static int i40e_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		goto err_dma;
  	}
  
-+	dma_set_max_seg_size(dev, UINT_MAX);
-+	dma_set_seg_boundary(dev, ULONG_MAX);
++	dma_set_max_seg_size(&pdev->dev, UINT_MAX);
++	dma_set_seg_boundary(&pdev->dev, ULONG_MAX);
 +
- 	pci_set_master(pdev);
- 	pf->pdev = pdev;
- 	pci_set_drvdata(pdev, pf);
+ 	/* set up pci connections */
+ 	err = pci_request_mem_regions(pdev, i40e_driver_name);
+ 	if (err) {
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
