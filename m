@@ -1,59 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614571;
-	b=NjJqZmOtXzOBIkoQLe8x/fD7qSj3p2gggphvimJeX950cPfL4ozYHk3UgdIs6Wp2GiC2
-	 3BfcJjpW11GLDGsnONq8WwxZBng3/2FeOvi9Xzx3v8Frnx0kHBo6r/DJdGgyah59TiFy1
-	 mGkhP/p5t5rEoWl1AjElLXRs/XliE/wboPQhjMC4n9jlg8t4noyMMBwNumjIgRojRA7WL
-	 hyp0TpOIplQ3AyRS4fXNcH1YV3YjKtKB4KF101/7vlsYHWPhZmmNg1kXwOE5Vga7I1e6q
-	 jbROgVG6rlIGlVthVuI/BU8O2MEeKrNN6V9BwTTMyiNPzckeVUYKfwJOZftX4B5V9WA==
+	t=1798614764;
+	b=njMPGsmeSxcFRMZJwrs7hpj5pJTIFs3yPcnUkKLpo85kE4Kwol/mCBi+aE/pXjrMdk65
+	 mf6iy2ZGtWq5ATQCBqEoPvqXxwDdrnGY0FH8Qwe1rpwKMEjnHZ2Lj7gNyUmZMDI6MHC3H
+	 qCKCRJKtOLJXUn/f1O4MWrtKVfwbMRWlPHQLmAxbd0HNTnrJWPqlB3b8Vx2VfzRR11sPo
+	 VVoZw4jrOkWtlTMVLyaGCDW6TxRsBGPijhHms+XujeyRKNCQBQ7eBK1dd8qCjQn6kpUuH
+	 xEROya9F1QxQHfsdoqr9HPl+WLgSoMHKVrQcz+LyipntX1EuHPsa/zHV1HcIAXyBIQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614571;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1r2Z/vaJyuc5IfSmOZIMQodHkrcQklxwP2UZAPJbv+I=;
-	b=ftcFNou4DcJiZSMydHR3/FczZ5Bs1t44ZvxlDfrtAzp4Fykh+8InsGVyxB6Wek9wcw/Y
-	 X4H+rf4A0oP4yT/obRGDP9nekrW93rXMzlI1ZeojKoMbhUGZzxvjfVcVRinHeOvPYil+r
-	 iMMRTjEcOyIXmbg9trg0k5n5Y+6ErhZF0iIs42oAk8gcB6SQQubf6EOO2RlwW8el0N56q
-	 hL8eHoAm9MDs7m4Kz3zr6+E6M5IsUNoz7dZ4lyo51LnFr5L2OsSNTsvOF9Yw+EUCGFLIa
-	 rhGE5YoaOu7Z/FKZyl5xHrxRYYRPFPvOU1vOdMWadXJ9CbFa5b22fxXMzFAaqGxpakQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=e3UtXBhIUobZpRrMU1PS5pVk2REXG/fAWah9VLPHavw=;
+	b=JwKAyCLXUoZpKnEPXY3KNUlvmqntiB6j/DfSFsRVijOteaE/ePLv9uGTCgUJGheg4s4c
+	 k+MECkGOA12JuYacToPbgJ9DGpA6DHmw9UouVH3Cvn1yLSy0xR7pHMxhBvKl0wbvRSNwa
+	 vS2vJCznv2IltEgBSjVtRUxp9f3P6Lsvhur7KJ/2xgO0Uj5uJIzPa9sGcX0GKKHGR4/X+
+	 M+frx+C6ULtvYTfRaVDF+W9laMcv/bIvcOiCg8JgeiLB94l/+5nrF5xh/v6kSryFp3gxN
+	 UwIPaFgoIRuIRdFftylOp2Av9sB3opDNujFB1bcVLV8z+F2D4G0n2TIiZOZmw0FZ9/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UliMu4V5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bpZeuAdk;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735AE606A68A;
-	Wed, 30 Dec 2026 07:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C844606A683
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 07:12:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C844606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UliMu4V5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD2251F000DA;
-	Wed, 30 Dec 2026 07:09:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798614571;
-	bh=1r2Z/vaJyuc5IfSmOZIMQodHkrcQklxwP2UZAPJbv+I=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UliMu4V5EkQ993EWkViQNXDyWQ/+L3Z2IFAkRNlUt8RgQRxfqwZ43siKlHWCHXYnh
-	 uZDT3efofHpw9SiRX6sSZDx4VCUQoCZs4TNY2ARRJAV5IrgOxGbvKIyUmUY/PPtmC+
-	 GNBHwlPOnen1DY4+weVBU8GJPHqu39hM7TIklM/gFhWqd1tO0qwXlCl/fjzwDQ2KpF
-	 pjypL1Vq4zciffyC2Mk/Qczf9FkBArf+VwqoJp45IU1p+AZWQrziaUteLV9JrPy0If
-	 YHcTUoKfiKA4HqgZvyjDc//YfBzZSa5eUl6dxtPSs/Hqu1E+bPTipQRfUNMbjwiO8T
-	 JJW4SZnQkTA5w==
-Subject: Re: [PATCH net v2 3/3] wan: wanxl: disable and free IRQ before
- unregistering netdevs
-From: netdev-bot+sashiko@kernel.org
-To: 0xbeac@gmail.com
-Cc: khc@pm.waw.pl, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 30 Dec 2026 07:09:30 +0000
-Message-ID: <179861457042.2435140.3930766359364393605@kernel.org>
-In-Reply-To: <20261228072203.1944073-1-0xbeac@gmail.com>
-References: <20261228072203.1944073-1-0xbeac@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bpZeuAdk
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bbdb234b1fso2906319a91.3
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 23:12:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798614763; x=1799219563; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e3UtXBhIUobZpRrMU1PS5pVk2REXG/fAWah9VLPHavw=;
+        b=bpZeuAdkJ7LypZ9BVSQUht1deI9w3IeKiABU6WrKGH7iKqqA/YkEHuE1O2aTvCaUK2
+         mui200hoLW4UF19nSOLuqAttTm0kG4lloF8UNwhVDLoBJUNTj3xXJ0pJqIgfUr4HfE0O
+         YNuY4qS1SHvxUnE2patYbZsSSurk1tz6sEQE1VU6UMC1bjqFN5QxlWWtRV1Mc5z39zlS
+         zCHtejM1YvyHV0wPSA4zwKvF+CbpbOdRgJhTcQwMtF+vym32T826qDZh3mma2RJ7nz8N
+         +ExBC8HdFvLk7UMOptrH87WRrvRgxybBemR+hipb1aedoQBaNx75t7QeCHzQ1OHW2v1C
+         Nxwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798614763; x=1799219563;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e3UtXBhIUobZpRrMU1PS5pVk2REXG/fAWah9VLPHavw=;
+        b=DaamliiVl3HI9y7ZA84GGIfN9iGLweomvcIOp5IR/OckouvGOmn7avLbO8g9RLo3jJ
+         UI0v4QqF0eh1v6Elro7DAFtRWE2WMYbdgMsm9QDVEYUDk+UwzZg30Xb0Sl5jWxNRaWEy
+         uVwa/j8+wf934q6od0LQLkLD6inuKZ6unAWCqsJycWG6sKRN414HZgcUPHNRzQyMZcA0
+         2ymBZ46VbEYmK2bEuV9bAzO9K8q+MboMiIIOeXz3aZlsliC9x6hQA3Cc6Oo4bDHpO2Gx
+         sB1MM25w1U1rLQYsSY8RErWKsPUISGJytUMMZ9NlEIkVFldpjeFrPs9n8ymho0bY8GjN
+         Ztjg==
+X-Gm-Message-State: AB4q+uHOfpLWSJvjnFDxjRDaolyD4sAAZkMdzE1VDd2FHcUtuE74golw
+	skrpy2tSk9nnPr61REK1GKKfs5CCg7Dr/uCv5ZlVEq/VTQ0H+PPz31YK
+X-Gm-Gg: AZFdTZfw0kAE6I/nL1YH1e+CKnVmmEjRTb0M7sghjzHsHQ4smBzeweFXjC0B/gP0zok
+	efHP97SfLOPfxZETpsQ3KhbzBSyls5sApmz4JX8cOHYCT/8vLnLgcXgB7DfDef/K3OGyhTKKNWu
+	s4U+K1XJQka5SZ7Ay5co4/aKGvp5exzwdMM0rJ1+JSu7nn+jU4yRUJhMBj0Pk62tweNug8OzhLU
+	McEkDa41bcgE7a6XPeZqK1xdeLccJTHvR2G7iUJMy/j+9mL8Se2oKSZKezvxeJ6oVSuIxjBeFm8
+	sPBtnyLe8PHF+MDu4vLWdeNhL6I4KGjdPISl9/ZXkUAOG/dIJVwRul8pD8XUMWiM47LFl/Fb+bS
+	DVkK1Ie66yeJUQHtC/vhBJ2uWXLpK0XZD1cby/dokCvnVGLVARDnhiHVG53qUBbQo4vPUyX8mLG
+	TR4JM5uWIuqBewRXG3FPW5e9dPFJ9yTwYpRwMTrnxjRWFH8CjZdDwVRMjyNBWgVvH8k875P0UJP
+	pwMPdHJU/Xk3vnfULkQMzIQd38+04r1xXHRWAsoiPNScZTjJ4RUurpubrBiUmOJ6MC9ujQq8QFN
+	lhgAO+1LfqYyR23LVpWrNJ6Lr7vnhrX39Vc=
+X-Received: by 2002:a17:90b:5628:b0:3bc:be52:4255 with SMTP id 98e67ed59e1d1-3bcbe52441amr2667511a91.62.1798614762559;
+        Tue, 29 Dec 2026 23:12:42 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6df083f4sm29012300a91.0.2026.12.29.23.12.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 23:12:42 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Finn Thain <fthain@linux-m68k.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: netdev@vger.kernel.org,
+	linux-m68k@lists.linux-m68k.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] net: macmace: free IRQs and DMA rings in mace_close()
+Date: Wed, 30 Dec 2026 15:12:35 +0800
+Message-ID: <20261230071235.1412991-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,395 +100,192 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (7) · Medium: 1 (2) · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [High] The RX hdlc->proto NULL dereference named in the commit message
-  is only partly fixed.
-- [Medium] wanxl_pci_remove_one() in drivers/net/wan/wanxl.c now calls
-  free_irq() (line 506) before unregister_hdlc_device() (line 509).
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the same
-  teardown ordering bug exists in other HDLC drivers.
-- [High] This problem wasn't introduced by this patch, but the reordered
-  remove path still reaches it.
-- [High] This problem wasn't introduced by this patch, but removing an
-  active wanXL interface bypasses wanxl_close() entirely.
-- [High] This problem wasn't introduced by this patch, but wanxl_open()
-  in drivers/net/wan/wanxl.c returns -EFAULT (line 411) when the…
-- [High] This problem wasn't introduced by this patch, but on an ordinary
-  interface down wanxl_close() (drivers/net/wan/wanxl.c lines 436-446)…
-- [High] This problem wasn't introduced by this patch, but wanxl_intr()
-  in drivers/net/wan/wanxl.c (line 249) loops while…
-- [High] This problem wasn't introduced by this patch, but wanXL's
-  host/card descriptor handoff has no dma_wmb() or dma_rmb().
-- [Medium] This problem wasn't introduced by this patch, but wanxl_xmit()
-  in drivers/net/wan/wanxl.c checks the next descriptor (line 299) and…
-- [Medium] This problem wasn't introduced by this patch, but
-  wanxl_close() in drivers/net/wan/wanxl.c (lines 425-446) unmaps and…
-
---
-
-wan: wanxl: disable and free IRQ before unregistering netdevs
-
-This commit masks the PLX9060 PCI interrupt enables and calls free_irq()
-before the ports are unregistered and freed in wanxl_pci_remove_one(). After
-wanxl_reset() it masks the enables again and acknowledges any pending
-doorbell bits. The aim is to stop wanxl_intr() from running against
-unregistered or freed net_devices during removal.
-
-> diff --git a/drivers/net/wan/wanxl.c b/drivers/net/wan/wanxl.c
-> index 57816c340c797..c1568680e16f8 100644
-> --- a/drivers/net/wan/wanxl.c
-> +++ b/drivers/net/wan/wanxl.c
-
-[ ... ]
-
-> @@ -488,17 +499,25 @@ static void wanxl_pci_remove_one(struct pci_dev *pdev)
->  	struct card *card = pci_get_drvdata(pdev);
->  	int i;
->  
-> +	if (card->plx)
-> +		wanxl_disable_irqs(card);
-> +
-> +	if (card->irq)
-> +		free_irq(card->irq, card);
-> +
-
-[Severity: Medium]
-Does this ordering leak the in-flight skbs in port->tx_skbs[], along with
-their DMA mappings, when a port is up and transmitting at removal?
-
-In drivers/net/wan/wanxl.c, TX skbs are freed only by wanxl_tx_intr() and by
-the loop at the end of wanxl_close(). After free_irq(), wanxl_tx_intr() can no
-longer run.
-
-wanxl_close() does not run on this path either, because IFF_UP is cleared
-before the core decides whether to call ndo_stop:
-
-unregister_hdlc_device()
-  detach_hdlc_protocol()
-    hdlc_setup_dev()
-      dev->flags = IFF_POINTOPOINT | IFF_NOARP;
-  unregister_netdevice()
-    netif_close_many()
-      if (!(dev->flags & IFF_UP))
-          list_del_init(&dev->close_list);
-
-The rest of wanxl_pci_remove_one() drains only card->rx_skbs[] before
-kfree(card), so up to TX_BUFFERS skbs per port appear to be lost.
-
-wanxl_close() was skipped before this patch too, but TX completion interrupts
-were still serviced during unregistration and would normally reclaim these
-skbs.
-
-Could the remove path call dev_close() on each port before the protocol is
-detached, or drain port->tx_skbs[] after wanxl_reset()? The new comment
-"free remaining host resources" would then also match what the code does.
-
-[Severity: High]
-This is a pre-existing issue, but can wanxl_intr() loop forever if the card
-has been surprise-removed or has stopped responding on the bus?
-
-drivers/net/wan/wanxl.c:wanxl_intr() {
-    ...
-	while ((stat = readl(card->plx + PLX_DOORBELL_FROM_CARD)) != 0) {
-		handled = 1;
-		writel(stat, card->plx + PLX_DOORBELL_FROM_CARD);
-    ...
-}
-
-If the read returns 0xffffffff, the acknowledging writel() has no effect, so
-the condition stays true and the CPU is stuck in hard IRQ context.
-
-The handler can still be entered until free_irq() completes, either through
-another device on the shared line or through the extra handler call that
-__free_irq() makes with CONFIG_DEBUG_SHIRQ. The masking in
-wanxl_disable_irqs() does not help here, since its writes are lost as well.
-
-Would it make sense to return IRQ_NONE when stat is 0xffffffff?
-
->  	for (i = 0; i < card->n_ports; i++) {
->  		unregister_hdlc_device(card->ports[i].dev);
-
-[Severity: High]
-Is the RX hdlc->proto NULL dereference fully closed by moving free_irq()?
-The commit message describes it as:
-
-    an RX interrupt arriving after detach_hdlc_protocol() clears hdlc->proto
-    causes hdlc_type_trans() to dereference NULL in hard IRQ context
-
-The hard IRQ part is covered, but wanxl_rx_intr() hands frames to netif_rx(),
-which only queues them for softirq processing. free_irq() waits for hard IRQ
-handlers, not for softirqs or the per-CPU backlog.
-
-If an ETH_P_HDLC skb is still queued at that point, can this happen?
-
-CPU0                                 CPU1
-                                     wanxl_rx_intr()
-                                       netif_rx(skb)
-free_irq()
-unregister_hdlc_device()
-  detach_hdlc_protocol()
-    hdlc->proto = NULL;
-    kfree(hdlc->state);
-                                     NET_RX softirq
-                                       hdlc_rcv()
-                                         BUG_ON(!hdlc->proto->netif_rx);
-
-hdlc_rcv() in drivers/net/wan/hdlc.c has no NULL check and takes no lock. A
-protocol receive handler that is already running could also use hdlc->state
-after it is freed.
-
-The backlog flush and synchronize_net() happen later, inside
-unregister_netdevice(). Does softirq receive need to be quiesced before
-hdlc->proto is cleared, either here or in the hdlc core?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can a transmit on another CPU
-dereference a NULL hdlc->proto while this call is running?
-
-unregister_hdlc_device() detaches the protocol while the interface may still
-be up with an active TX queue, and hdlc_start_xmit() in
-drivers/net/wan/hdlc.c reads the pointer without a check:
-
-	if (hdlc->proto->xmit)
-		return hdlc->proto->xmit(skb, dev);
-
-detach_hdlc_protocol() runs under RTNL, which does not serialize
-ndo_start_xmit. Clearing IFF_UP in hdlc_setup_dev() does not stop the queue
-either, because __dev_queue_xmit() checks IFF_UP only on the path without a
-queueing qdisc. The qdisc stays active until dev_shutdown() in
-unregister_netdevice_many_notify().
-
-A protocol xmit handler that is already running could also use hdlc->state
-after it is freed.
-
-Would calling dev_close() on each port before unregister_hdlc_device() close
-this window?
-
-[Severity: High]
-This is a pre-existing issue, but does removing the card while an interface
-is up skip wanxl_close() entirely?
-
-As in the call chain above, a successful detach_hdlc_protocol() clears IFF_UP
-through hdlc_setup_dev(), and netif_close_many() then drops the device from
-the close list. ndo_stop, hdlc_close() and the NETDEV_GOING_DOWN and
-NETDEV_DOWN notifications do not run, and the firmware is not sent the port
-close command.
-
-With the X.25 protocol attached, x25_open() has called lapb_register(), which
-stores a raw net_device pointer and starts the T1 timer. Only x25_close()
-calls lapb_unregister(), and the X.25 hdlc_proto has no detach callback.
-
-If T1 is still armed, can this run after the detach or after free_netdev()?
-
-lapb_t1timer_expiry()
-  x25_data_transmit(lapb->dev, skb)
-    hdlc_type_trans(skb, dev)
-
-That would dereference a NULL hdlc->proto, or the freed net_device.
-
->  		free_netdev(card->ports[i].dev);
->  	}
-
-[Severity: High]
-This isn't a bug introduced by this patch, but do other HDLC drivers need the
-same reordering? fst_remove_one() in drivers/net/wan/farsync.c has:
-
-	for (i = 0; i < card->nports; i++) {
-		struct net_device *dev = port_to_dev(&card->ports[i]);
-
-		unregister_hdlc_device(dev);
-		free_netdev(dev);
-	}
-
-	fst_disable_intr(card);
-	free_irq(card->irq, card);
-	tasklet_kill(&fst_tx_task);
-	tasklet_kill(&fst_int_task);
-
-If a TX underflow event arrives after free_netdev(), fst_intr() writes to the
-freed net_device without checking port->run:
-
-	port_to_dev(port)->stats.tx_errors++;
-	port_to_dev(port)->stats.tx_fifo_errors++;
-
-The fst_int_task tasklet can also reach fst_intr_rx(), which updates
-dev->stats and calls hdlc_type_trans(skb, dev).
-
-These functions defer free_netdev() until after free_irq(), but they still
-call unregister_hdlc_device() before free_irq():
-
-  pci200_pci_remove_one() in drivers/net/wan/pci200syn.c
-  pc300_pci_remove_one() in drivers/net/wan/pc300too.c
-  n2_destroy_card() in drivers/net/wan/n2.c
-
-Doesn't that leave open the hdlc->proto and linkwatch windows described in
-this commit message?
-
->  
-> -	/* unregister and free all host resources */
-> -	if (card->irq)
-> -		free_irq(card->irq, card);
-> -
-> -	if (card->plx)
-> +	/* reset card and free remaining host resources */
-> +	if (card->plx) {
->  		wanxl_reset(card);
-> +		wanxl_disable_irqs(card);
-> +		writel(readl(card->plx + PLX_DOORBELL_FROM_CARD),
-> +		       card->plx + PLX_DOORBELL_FROM_CARD);
-> +		readl(card->plx + PLX_DOORBELL_FROM_CARD);
-> +	}
-
-The remaining comments are about functions in drivers/net/wan/wanxl.c that
-this patch does not touch.
-
-[Severity: High]
-This is a pre-existing issue, but should wanxl_open() call hdlc_close() when
-the firmware does not confirm the port open within one second?
-
-drivers/net/wan/wanxl.c:wanxl_open() {
-    ...
-	i = hdlc_open(dev);
-	if (i)
-		return i;
-    ...
-	netdev_err(dev, "unable to open port\n");
-	/* ask the card to close the port, should it be still alive */
-	writel(1 << (DOORBELL_TO_CARD_CLOSE_0 + port->node), dbr);
-	return -EFAULT;
-}
-
-The successful hdlc_open() is not undone on this path, and the core does not
-call ndo_stop after a failed ndo_open.
-
-With X.25 attached, the LAPB control block stays registered with a raw
-net_device pointer and a running T1 timer. A retried open then fails, because
-lapb_register() finds the existing entry. If the card is removed while T1 is
-pending, the timer can fire on a detached or freed device.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can wanxl_close() and
-wanxl_tx_intr() both free the same port->tx_skbs[] entry on an ordinary
-interface down?
-
-The card interrupt is still registered and enabled when wanxl_close() does:
-
-	if (desc->stat != PACKET_EMPTY) {
-		desc->stat = PACKET_EMPTY;
-		dma_unmap_single(&port->card->pdev->dev,
-				 desc->address, port->tx_skbs[i]->len,
-				 DMA_TO_DEVICE);
-		dev_kfree_skb(port->tx_skbs[i]);
-	}
-
-wanxl_tx_intr() makes the same check, unmap and free. The two share no lock,
-and neither clears port->tx_skbs[].
-
-The firmware in drivers/net/wan/wanxlfw.S seems to widen the window. In one
-main loop pass, close_port can clear STATUS_OPEN and tx_end can then write
-PACKET_SENT to a completed descriptor:
-
-firmware                             host
-close_port
-  clrl STATUS_OPEN
-                                     wanxl_close()
-                                       sees open == 0
-                                       desc->stat = PACKET_EMPTY
-                                       dev_kfree_skb(port->tx_skbs[i])
-tx_end
-  movel #PACKET_SENT, (%d2)
-signal the host
-                                     wanxl_tx_intr()
-                                       reads skb->len from the stale skb
-                                       dma_unmap_single()
-                                       dev_consume_skb_irq(skb)
-
-This patch avoids the overlap in the PCI removal path by calling free_irq()
-first, but the interface down path is unchanged.
-
-[Severity: Medium]
-This is a pre-existing issue, but can the TX queue stall if wanxl_tx_intr()
-empties the ring between these two lines in wanxl_xmit()?
-
-	if (get_status(port)->tx_descs[port->tx_out].stat != PACKET_EMPTY) {
-		netif_stop_queue(dev);
-
-wanxl_xmit() holds port->lock, but wanxl_tx_intr() never takes it. If every
-outstanding packet completes in that window, netif_wake_queue() runs before
-the queue is stopped and has no effect.
-
-The queue is then stopped with an empty ring and no further TX interrupt
-pending. wanxl_ops has no ndo_tx_timeout to recover it.
-
-Would rechecking the descriptor after netif_stop_queue() work here?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but are dma_wmb() and dma_rmb()
-missing from the descriptor handoff between the host and the card?
-
-wanxl_xmit() passes ownership to the card with:
-
-	desc->address = dma_map_single(&port->card->pdev->dev, skb->data,
-				       skb->len, DMA_TO_DEVICE);
-	desc->length = skb->len;
-	desc->stat = PACKET_FULL;
-
-On a weakly ordered CPU, can the card see PACKET_FULL before the new address
-and length? The firmware tx routine loops and polls the next descriptor
-without waiting for a new doorbell, so the later writel() does not cover this.
-
-wanxl_rx_intr() has the same pattern on refill, storing desc->address and then
-desc->stat = PACKET_EMPTY. If the firmware rx routine sees PACKET_EMPTY with
-the old address, it would DMA a received frame into a buffer that has already
-been unmapped.
-
-On the read side, wanxl_rx_intr() has no dma_rmb() between the desc->stat
-check and skb_put(skb, desc->length).
-
-[Severity: Medium]
-This is a pre-existing issue, but can wanxl_close() unmap and free TX buffers
-that the card is still reading by DMA?
-
-If the close handshake times out, the function only logs the failure and then
-carries on to the TX cleanup loop:
-
-	if (get_status(port)->open)
-		netdev_err(dev, "unable to close port\n");
-
-	netif_stop_queue(dev);
-
-	for (i = 0; i < TX_BUFFERS; i++) {
-
-It also looks possible after a successful handshake. In the firmware main
-loop, close_port clears STATUS_OPEN, but a pending TX doorbell bit still leads
-to the tx routine in the same pass:
-
-main_l
-  bsr close_port
-    clrl STATUS_OPEN(%d1)
-  bsr tx
-    memcpy_from_pci %a0, %a1, %d2
-
-The tx routine does not check whether the port is open, so it can start a DMA
-from a buffer the host is already unmapping.
-
-If the remove path is changed to close the ports or drain port->tx_skbs[],
-could the TX mappings be reclaimed only once the card is quiescent, for
-example after wanxl_reset()?
-
+Content-Transfer-Encoding: 8bit
+
+mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
+and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
+them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
+and dma_free_coherent() for both rings.
+
+Removing a device that was never opened frees unrequested IRQs and NULL
+DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
+frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
+mac_mace_device_remove() later double-frees them. Re-opening after close
+also fails request_irq() with -EBUSY.
+
+Move the free_irq() and dma_free_coherent() calls back into mace_close()
+and clear the ring pointers and DMA addresses after freeing. Allocate
+the DMA rings and disable PSC DMA before requesting IRQs in mace_open(),
+and call mace_dma_off() again after free_irq() in mace_close(), so an
+in-flight or early mace_dma_intr() cannot access unallocated or freed
+rings or re-enable RX DMA into buffers about to be freed. Also pair
+netif_start_queue() in mace_open() with netif_stop_queue() in
+mace_close() so the TX queue does not remain stopped across reopen if
+closed while a frame was in flight.
+
+This issue was discovered by static analysis and verified by manual code
+inspection; it was not dynamically triggered. The fix was compile-tested
+with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
+(`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
+and was not tested on physical Macintosh hardware.
+
+Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+v2:
+  - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
+    to recipients.
+  - Disable PSC DMA before request_irq() in mace_open() and again after
+    free_irq() in mace_close() so mace_dma_intr() cannot leave DMA active
+    on freed rings (Sashiko).
+  - Allocate tx_ring and rx_ring before request_irq() in mace_open() and
+    clear *_ring_phys on teardown so an early DMA IRQ cannot see stale or
+    NULL rings, and unwind in reverse order on failure.
+  - Call netif_start_queue() in mace_open() and netif_stop_queue() in
+    mace_close() so the TX queue is not left stopped across reopen
+    (Sashiko).
+v1: https://lore.kernel.org/netdev/20261229045003.2619124-1-0xbeac@gmail.com/
+
+ drivers/net/ethernet/apple/macmace.c | 82 ++++++++++++++++------------
+ 1 file changed, 48 insertions(+), 34 deletions(-)
+
+diff --git a/drivers/net/ethernet/apple/macmace.c b/drivers/net/ethernet/apple/macmace.c
+index 8989506..b8d46da 100644
+--- a/drivers/net/ethernet/apple/macmace.c
++++ b/drivers/net/ethernet/apple/macmace.c
+@@ -369,36 +369,38 @@ static int mace_open(struct net_device *dev)
+ {
+ 	struct mace_data *mp = netdev_priv(dev);
+ 	volatile struct mace *mb = mp->mace;
+-
+-	/* reset the chip */
+-	mace_reset(dev);
+-
+-	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
+-		printk(KERN_ERR "%s: can't get irq %d\n", dev->name, dev->irq);
+-		return -EAGAIN;
+-	}
+-	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
+-		printk(KERN_ERR "%s: can't get irq %d\n", dev->name, mp->dma_intr);
+-		free_irq(dev->irq, dev);
+-		return -EAGAIN;
+-	}
++	int err;
+ 
+ 	/* Allocate the DMA ring buffers */
+-
+ 	mp->tx_ring = dma_alloc_coherent(mp->device,
+ 					 N_TX_RING * MACE_BUFF_SIZE,
+ 					 &mp->tx_ring_phys, GFP_KERNEL);
+-	if (mp->tx_ring == NULL)
+-		goto out1;
++	if (!mp->tx_ring)
++		return -ENOMEM;
+ 
+ 	mp->rx_ring = dma_alloc_coherent(mp->device,
+ 					 N_RX_RING * MACE_BUFF_SIZE,
+ 					 &mp->rx_ring_phys, GFP_KERNEL);
+-	if (mp->rx_ring == NULL)
+-		goto out2;
++	if (!mp->rx_ring) {
++		err = -ENOMEM;
++		goto err_free_tx;
++	}
+ 
++	/* reset the chip */
++	mace_reset(dev);
+ 	mace_dma_off(dev);
+ 
++	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
++		netdev_err(dev, "can't get irq %d\n", dev->irq);
++		err = -EAGAIN;
++		goto err_free_rx;
++	}
++	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
++		netdev_err(dev, "can't get irq %d\n", mp->dma_intr);
++		err = -EAGAIN;
++		goto err_free_irq;
++	}
++
+ 	/* Not sure what these do */
+ 
+ 	psc_write_word(PSC_ENETWR_CTL, 0x9000);
+@@ -413,15 +415,22 @@ static int mace_open(struct net_device *dev)
+ 	mb->maccc = ENXMT | ENRCV;
+ 	/* enable all interrupts except receive interrupts */
+ 	mb->imr = RCVINT;
++	netif_start_queue(dev);
+ 	return 0;
+ 
+-out2:
+-	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
+-	                  mp->tx_ring, mp->tx_ring_phys);
+-out1:
++err_free_irq:
+ 	free_irq(dev->irq, dev);
+-	free_irq(mp->dma_intr, dev);
+-	return -ENOMEM;
++err_free_rx:
++	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
++			  mp->rx_ring, mp->rx_ring_phys);
++	mp->rx_ring = NULL;
++	mp->rx_ring_phys = 0;
++err_free_tx:
++	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
++			  mp->tx_ring, mp->tx_ring_phys);
++	mp->tx_ring = NULL;
++	mp->tx_ring_phys = 0;
++	return err;
+ }
+ 
+ /*
+@@ -433,10 +442,25 @@ static int mace_close(struct net_device *dev)
+ 	struct mace_data *mp = netdev_priv(dev);
+ 	volatile struct mace *mb = mp->mace;
+ 
++	netif_stop_queue(dev);
++
+ 	mb->maccc = 0;		/* disable rx and tx	 */
+ 	mb->imr = 0xFF;		/* disable all irqs	 */
+ 	mace_dma_off(dev);	/* disable rx and tx dma */
+ 
++	free_irq(dev->irq, dev);
++	free_irq(mp->dma_intr, dev);
++	mace_dma_off(dev);
++
++	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
++			  mp->rx_ring, mp->rx_ring_phys);
++	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
++			  mp->tx_ring, mp->tx_ring_phys);
++	mp->rx_ring = NULL;
++	mp->tx_ring = NULL;
++	mp->rx_ring_phys = 0;
++	mp->tx_ring_phys = 0;
++
+ 	return 0;
+ }
+ 
+@@ -742,18 +766,8 @@ MODULE_ALIAS("platform:macmace");
+ static void mac_mace_device_remove(struct platform_device *pdev)
+ {
+ 	struct net_device *dev = platform_get_drvdata(pdev);
+-	struct mace_data *mp = netdev_priv(dev);
+ 
+ 	unregister_netdev(dev);
+-
+-	free_irq(dev->irq, dev);
+-	free_irq(IRQ_MAC_MACE_DMA, dev);
+-
+-	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
+-	                  mp->rx_ring, mp->rx_ring_phys);
+-	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
+-	                  mp->tx_ring, mp->tx_ring_phys);
+-
+ 	free_netdev(dev);
+ }
+ 
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228070635.1922244-1-0xbeac%40gmail.com
+2.53.0
+
