@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798600960;
-	b=N6IGwoz5CSqhSLquSTFP5ADyVuGkfk8lnlzmL/XR1RYDwFJSmvlhmPKBnyfw3gOfzW10
-	 mo5+WBQW8mbbfwLXD4Wy9eSTeVcihTGSzwvLX4YaixKVi2G7xhlqoNXOkvGAG1sa7blEc
-	 vxgGxA+2VKXml7VFRV6MX74TJO9zawoi3zau39cLBQNoiqz3FLgUuai29EC9h/FxOW7Ky
-	 4PzneZzWds93S+BoxkZHaiK9hljBmaOc+2H8nu7jAH81f1vP0qF9PQg7ZFOcCuGrY2E5H
-	 f29HJszVn51wF0e7zXtTSe+Atazd1ZD7xuw1KKROqfWzcG+5VgEGWL67KN3+A59385Q==
+	t=1798601244;
+	b=s8GGc+Y3H9e8jYVKf7VmlgS42VwOpgZm8JK9+0QV3d53YKYmjS3jL8orFvTWxqZkacZU
+	 +Jtd5KAWuIR/MX5iEwvccMa5lME0fl2rUfvlenmmQEwv/VBzFPfThOU0oRK/BnJTj6w6y
+	 Jd8IuIP+WftQzi9wZi3Q/ic14OLxsHHHwcooTlCyCOGwOVCafog7ziB0jXCly0FGz/5D0
+	 p8K1ETPWFIKmdzZNhrZBgUvg40K+aSfOiXXbvP+nnGkOgj02m+XY9hXa2Ub+FJNuSMnUf
+	 hzxC7r3EwbX3VDSrQ4hxgI74zsyOnl3tFNlKG0OGjzwTHl7u0WtOKzKPuZGWa5O8kfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600960;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uGio5Tobe2uSZgMyomgg6Q+UVqqYDPoAVTmmeMSXPw8=;
-	b=yg46K5Uw1+Ej02woxnkEWubVM27VWCKuIKDFEcsnN5Bm/Yp3ye5LF5/J2bTOlKHdtEXs
-	 pLEO88mXuF3Pg2rph/2WtQrTBgznyHq8WDK8hrTLp7YRRh6cKa430/Y5ztXXARx82Z1mD
-	 kV+P6MKbz93tKfw5yrXRKRC5jAQTtiezie/nMqYG1ez87y2LZzXVlqKZlIGr0lN7/5XT/
-	 PeLdt0jY1OVT3Q1i0OmmtK6md/dXVWcirybih+taDMPYxh4nLh3+WktVV5LmS/B7qD6Nj
-	 DrPZOaa12eHATYKJDUBX8nTyE2ZwN/WtbSZxT2Fwp6UtgqKmmqS8pkibnx4aSTCp5iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601244;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PfPVYQp3JyAzkrMXxhhNMMQzjVvtv3xNNg/uvsJBJHc=;
+	b=yEVcwOK6Pw5uTPQ7cXRQYNTKlMH76Zu/pmBK+dz/qsTL/VIa4paIuj+e6+5piel5AbRx
+	 969/F1szrOtM7dT+ujDmKmhgWBv1SqcYYp08DECqzw1Z0rU1SL4ilmvEL9Yj4Ivqh+MHv
+	 AyuNho76mzn/ObAUyXVxtu7457JpYUPePVZ9XfvwrYR0rVxHEqVg4HK715orVtTGsBD4V
+	 keer5fSeHVL8WE9o4XNX3MA9eQQCksJ6sTr40BlxtISdYe0VHdCjjODS8nOnZCnsUGgO8
+	 nYStr/fUXNklwy9Tps+wtTNRyfRe2IE88cw4pieNbHInaFWYXGfDkFi/INi29m5/jWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TZkCPggl;
-	arc=none smtp.remote-ip=91.218.175.196
-Received: from out-196.mta0.migadu.com (out-196.mta0.migadu.com [91.218.175.196])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHVUyvYu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8416B606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:22:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8416B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A31B606A31F;
+	Wed, 30 Dec 2026 03:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TZkCPggl
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zQZy6Sit9kX1o0/iSHXoP/XcKsPpf+2wRnBMy2CMyHI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798600957; v=1; x=1799205757;
- b=TZkCPgglX0baGk8udoT3+HXlXa7Xe8OEE5lPhlBj0op/qKVc6kfn354bIq/S9IdRaVs9+a3P
- fm0aoTL8hZmeTf0qLOfzFS5PM3o4XR7GO7iq7L5wbw4u9Wxa9ewalDFa1nVUjqHv978tnpSFGaf
- cbPPVnXES1B9FJb6xWpknoI0=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3c356e4881ae483a;
-	Wed, 30 Dec 2026 03:22:37 +0000
-X-Mizu-Trace-ID: 3c356e4881ae483a
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 30 Dec 2026 11:24:30 +0800
-From: Gang Yan <gang.yan@linux.dev>
-To: Jakub Kicinski <kuba@kernel.org>, Tariq Toukan <tariqt@nvidia.com>
-Cc: Tariq Toukan <tariqt@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Boris Pismenny <borisp@nvidia.com>, bpf@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
-	Mark Bloch <mbloch@nvidia.com>,
-	Nils Juenemann <nils.juenemann@gmail.com>,
-	Nimrod Oren <noren@nvidia.com>,
-	Saeed Mahameed <saeedm@mellanox.com>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Tariq Toukan <tariqt@mellanox.com>, William Tu <witu@nvidia.com>
-Subject: Re: [PATCH net] net/mlx5e: kTLS, Prevent RX offload from using
- removed channels
-Message-ID: <20261230032430.GA50203@yangang-pc>
-References: <20261218060934.2262413-1-tariqt@nvidia.com>
- <20261226150808.3597bbc8@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHVUyvYu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFD01F000D9;
+	Wed, 30 Dec 2026 03:27:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798601244;
+	bh=PfPVYQp3JyAzkrMXxhhNMMQzjVvtv3xNNg/uvsJBJHc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EHVUyvYuKXozTd8c8dIWZ3GVCEsUR37LtwE8WwlNZIE97H+nKPnnXLsDnYQ2dsH/J
+	 5wPr4q08Fx1i/eRPoKNZC+Hsa4jO3vJmW1LAqn1auQVT7LYyWiX7oLiqh0Pw3JStrz
+	 wipyBGH/QVWSTKVdTiuP/Jd4uwpqWwWKCSNcZlC7fmcGMwSpcnVFcu2NBE9jpKMIRS
+	 cZI/2j+aW10zMMc8MBipJa/XnTGPFcsrXZLBXM8om/yYa0+/XKB0S+GB9fuAuPIAuW
+	 uWhon6BDQ+deJdD/VyoxF5xf+3lOI4s3qDNqaU3AlM4O462TTnJeKgeOMxxWf3hSZN
+	 nrUyfUyuF3oLQ==
+Subject: Re: [PATCH net] ovpn: disallow TCP ULP stacking on ovpn sockets
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: antonio@openvpn.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ncardwell@google.com,
+ ralf@mandelbit.com, sd@queasysnail.net, kuniyu@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 03:27:23 +0000
+Message-ID: <179860124301.2435140.11007307029067656172@kernel.org>
+In-Reply-To: <179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1@b4>
+References: <179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1@b4>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,228 +63,376 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261226150808.3597bbc8@kernel.org>
 
-> On Sat, Dec 26, 2026 at 03:08:08PM -0800, Jakub Kicinski wrote:
-> On Fri, 18 Dec 2026 08:09:34 +0200 Tariq Toukan wrote:
-> > mlx5e_ktls_add_rx() takes the RX queue of the socket from
-> > sk_rx_queue_get(), and uses it to index priv->channels.c[] and to set
-> > up the TIR of the offload. The resync paths later index
-> > priv->channels.c[] with the same stored queue. The queue is never
-> > checked against the current number of channels:
-> 
-> This fix looks highly unusual, could you spare a paragraph and explain
-> what the internal/device requirements are? I'm guessing the device
-> requires us to use the channel on which the packets are flowing?
-> This should be moot after a restart?
-> Are you also blocking RSS indir table changes?
->
-Hi, Tariq, Jakub, 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-We hit the same problem on ConnectX-7 from a different angle, so let me
-add a data point, answer these, and describe a fix that does not have
-to refuse ethtool -L.
+Critical: 0 (1) · High: 1 (1) · Medium: 0 (3) · Low: 2 (1)
 
-[1] What we see
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Two ports of a ConnectX-7 looped back, 63 combined channels, kTLS RX
-offload enabled, a long lived connection with TLS 1.2 / AES-GCM-128:
+- [High] The new ovpn_tcp_setsockopt() makes every non-SOL_SOCKET
+  setsockopt() on an attached TCP socket run through ovpn module text…
+- [Low] The commit message describes only a per-socket failure (leaked
+  TLS context and a sk_forward_alloc WARN on the ovpn socket).
+- [Low] The commit message names kTLS and espintcp as the affected ULPs
+  and says the old code allowed "a ULP to be stacked onto an ovpn TCP…
 
-  # 1. the stream is offloaded and is received on rx40
-  ethtool -S eth0 | grep -E 'rx[0-9]+_tls'
-  # 2. take that channel away
-  ethtool -L eth0 combined 16
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  ovpn_tcp_close() can race with ovpn_tcp_socket_detach() and skip…
+- [High] This problem wasn't introduced by this patch, but
+  ovpn_tcp_socket_attach() checks and assigns sk->sk_user_data under…
+- [Medium] This problem wasn't introduced by this patch, but
+  ovpn_tcp_socket_attach() sets sk->sk_allocation = GFP_ATOMIC and…
+- [Medium] This problem wasn't introduced by this patch, but
+  ovpn_tcp_poll() can run after ovpn_tcp_socket_detach() has cleared…
+- [Medium] This problem wasn't introduced by this patch, but the lockless
+  pointer updates in ovpn attach and detach remain incomplete.
+- [Low] This problem wasn't introduced by this patch, but the comment in
+  ovpn_tcp_socket_detach() says the restored callbacks "were saved in…
 
-The stream never recovers.  rx_bytes stays at zero, the sender RTO
-backs off to 6.4 s with 120 unacked segments, and the only counter that
-moves is rx_if_down_packets (+125).  No tls error counter is bumped, so
-nothing tells the user why.  A control stream whose recorded queue is
-below 16 keeps flowing through the same reduction, which is what makes
-this look like a driver bug rather than a link problem.
+--
 
-The reason is in the RQT bookkeeping: channels_deactivate() points all
-63 direct RQTs at the drop RQ, and channels_activate() only re-attaches
-[0, 16).  The TIR of an offloaded socket is built on the direct RQT of
-its recorded queue and outlives the channel, so its packets keep
-matching the flow table rule and keep landing in the drop RQ.  Nothing
-re-attaches that RQT unless the channel count grows back past it, and
-since no packet reaches the stack any more, the recorded queue is never
-updated either.
+ovpn: disallow TCP ULP stacking on ovpn sockets
 
-[2] On the device requirements
+This commit prevents TCP ULPs such as kTLS or espintcp from being combined
+with ovpn on the same TCP socket. It rejects sockets that already have a ULP
+in ovpn_tcp_socket_attach(), rejects TCP_ULP in a new ovpn_tcp_setsockopt()
+wrapper, and checks sk->sk_prot->setsockopt in __tcp_set_ulp(). The sk->sk_prot
+updates in attach and detach are also converted to WRITE_ONCE().
 
-The device does not need the channel the packets happen to arrive on.
-For kTLS RX, mlx5e installs one flow table rule per offloaded socket
-(mlx5e_accel_fs_add_sk()) whose destination is that socket's TIR, and
-the TIR is built on the direct RQT of the recorded queue.  Packets
-reach their RQ through that rule and not through RSS, so the driver is
-free to point the direct RQT at any live RQ.
+> Currently ovpn_tcp_socket_attach() only checks sk->sk_user_data, which
+> ULPs leave NULL, and ovpn_tcp_build_protos() inherits tcp_setsockopt(),
+> allowing a ULP to be stacked onto an ovpn TCP socket in either order.
 
-So no, an RSS indir table change does not need to be blocked: it moves
-packets between RQs that all still exist.  And yes, this is moot for a
-connection established after the change.  It only affects connections
-that survive the reduction, which for long lived TLS connections is the
-case that matters.
+[Severity: Low]
+Is "in either order" accurate for espintcp, which the commit message names
+alongside kTLS?
 
-[3] A fix that folds instead of refusing
+espintcp_init_sk() in net/xfrm/espintcp.c already rejects a socket that has
+sk_user_data set:
 
-Two patches, 26 insertions and 11 deletions in total.  Rather than
-attach them, here they are inline.
+	if (sk->sk_user_data)
+		return -EBUSY;
 
-The first keeps the recorded queue index in range in the three places
-that index priv->channels.c[]:
+ovpn_tcp_socket_attach() sets sk_user_data, so attaching espintcp after ovpn
+was already refused before this patch. Only espintcp followed by ovpn was
+possible.
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
-index bca45679e201..78720befc7a6 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
-@@ -323,6 +323,13 @@ resync_post_get_progress_params(struct mlx5e_icosq *sq,
- 	return err;
- }
- 
-+static struct mlx5e_channel *
-+mlx5e_ktls_rx_channel(struct mlx5e_priv *priv,
-+		      struct mlx5e_ktls_offload_context_rx *priv_rx)
-+{
-+	return priv->channels.c[priv_rx->rxq % priv->channels.num];
-+}
-+
- /* Function is called with elevated refcount.
-  * It decreases it only if no WQE is posted.
-  */
-@@ -343,7 +350,7 @@ static void resync_handle_work(struct work_struct *work)
- 		return;
- 	}
- 
--	c = resync->priv->channels.c[priv_rx->rxq];
-+	c = mlx5e_ktls_rx_channel(resync->priv, priv_rx);
- 	sq = c->async_icosq;
- 
- 	if (resync_post_get_progress_params(sq, priv_rx)) {
-@@ -568,7 +575,7 @@ void mlx5e_ktls_rx_resync(struct net_device *netdev, struct sock *sk,
- 	resync->seq = seq;
- 
- 	priv = netdev_priv(netdev);
--	c = priv->channels.c[priv_rx->rxq];
-+	c = mlx5e_ktls_rx_channel(priv, priv_rx);
- 
- 	resync_handle_seq_match(priv_rx, c);
- }
-@@ -620,12 +627,15 @@ void mlx5e_ktls_handle_ctx_completion(struct mlx5e_icosq_wqe_info *wi)
- 	queue_work(rule->priv->tls->rx_wq, &rule->work);
- }
- 
--static int mlx5e_ktls_sk_get_rxq(struct sock *sk)
-+static int mlx5e_ktls_sk_get_rxq(struct mlx5e_priv *priv, struct sock *sk)
- {
-+	int nch = priv->channels.params.num_channels;
- 	int rxq = sk_rx_queue_get(sk);
- 
- 	if (unlikely(rxq == -1))
- 		rxq = 0;
-+	else if (unlikely(rxq >= nch))
-+		rxq %= nch;
- 
- 	return rxq;
- }
-@@ -673,7 +683,7 @@ int mlx5e_ktls_add_rx(struct net_device *netdev, struct sock *sk,
- 	INIT_LIST_HEAD(&priv_rx->list);
- 	spin_lock_init(&priv_rx->lock);
- 
--	rxq = mlx5e_ktls_sk_get_rxq(sk);
-+	rxq = mlx5e_ktls_sk_get_rxq(priv, sk);
- 	priv_rx->rxq = rxq;
- 	priv_rx->sk = sk;
- 
+Could the "either order" wording be limited to kTLS?
 
-The second keeps the direct RQTs of the removed channels attached to
-the RQ of the channel they fold into.  Those RQTs are created for
-max_nch at probe time and are never destroyed, so this costs only
-MODIFY_RQT commands, and only on a device whose channel count really
-was reduced:
+> Attaching kTLS after ovpn and then deleting the peer clobbers
+> sk->sk_prot back to tcp_prot, bypassing tls_sk_proto_close() on close,
+> leaking the TLS context, and triggering WARN_ON_ONCE(sk->sk_forward_alloc)
+> in inet_sock_destruct() when an open TX record is present.
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-index e940635f5dcb..5f2c88ed5662 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-@@ -19,6 +19,7 @@ struct mlx5e_rx_res {
- 	u32 *rss_rqns;
- 	u32 *rss_vhca_ids;
- 	unsigned int rss_nch;
-+	unsigned int direct_nch;
- 
- 	struct {
- 		struct mlx5e_rqt direct_rqt;
-@@ -577,8 +578,9 @@ static void mlx5e_rx_res_channel_activate_direct(struct mlx5e_rx_res *res,
- 						 struct mlx5e_channels *chs,
- 						 unsigned int ix)
- {
--	u32 *vhca_id = get_vhca_ids(res, ix);
--	u32 rqn = res->rss_rqns[ix];
-+	unsigned int rq_ix = ix % mlx5e_channels_get_num(chs);
-+	u32 *vhca_id = get_vhca_ids(res, rq_ix);
-+	u32 rqn = res->rss_rqns[rq_ix];
- 	int err;
- 
- 	err = mlx5e_rqt_redirect_direct(&res->channels[ix].direct_rqt, rqn, vhca_id);
-@@ -602,11 +604,9 @@ static void mlx5e_rx_res_channel_deactivate_direct(struct mlx5e_rx_res *res,
- 
- void mlx5e_rx_res_channels_activate(struct mlx5e_rx_res *res, struct mlx5e_channels *chs)
- {
--	unsigned int nch, ix;
-+	unsigned int ix;
- 	int err;
- 
--	nch = mlx5e_channels_get_num(chs);
--
- 	for (ix = 0; ix < chs->num; ix++) {
- 		u32 *vhca_id = get_vhca_ids(res, ix);
- 
-@@ -619,9 +619,14 @@ void mlx5e_rx_res_channels_activate(struct mlx5e_rx_res *res, struct mlx5e_chann
- 
- 	mlx5e_rx_res_rss_enable(res);
- 
--	for (ix = 0; ix < nch; ix++)
-+	for (ix = 0; ix < chs->num; ix++)
- 		mlx5e_rx_res_channel_activate_direct(res, chs, ix);
- 
-+	for (ix = chs->num; ix < res->direct_nch; ix++)
-+		mlx5e_rx_res_channel_activate_direct(res, chs, ix);
-+
-+	res->direct_nch = max(res->direct_nch, chs->num);
-+
- 	if (res->features & MLX5E_RX_RES_FEATURE_PTP) {
- 		u32 rqn;
- 
-@@ -643,7 +648,7 @@ void mlx5e_rx_res_channels_deactivate(struct mlx5e_rx_res *res)
- 
- 	mlx5e_rx_res_rss_disable(res);
- 
--	for (ix = 0; ix < res->rss_nch; ix++)
-+	for (ix = 0; ix < res->direct_nch; ix++)
- 		mlx5e_rx_res_channel_deactivate_direct(res, ix);
- 
- 	if (res->features & MLX5E_RX_RES_FEATURE_PTP) {
+[Severity: Low]
+Should the commit message also mention the effect on other kTLS sockets? The
+text above describes only a failure on the ovpn socket itself.
 
-With it, a stream received on rx34 keeps flowing at 118-141 MB/s
-through a 63 -> 16 reduction and lands on rx2, with rto unchanged at
-201 ms; a second stream on rx47 lands on rx15.  Opening TLS_RX after
-the reduction, on a socket recorded on rx53, lands on rx5 and passes a
-200 MB CRC check.  Two consecutive reductions (63 -> 16 -> 8) keep
-folding rx41 to rx9 and then to rx1.
+Before this patch, setsockopt(TCP_ULP, "tls") on an attached ovpn socket
+reached tls_build_proto() in net/tls/tls_main.c with sk->sk_prot pointing at
+ovpn_tcp_prot or ovpn_tcp6_prot. That rebuilt the global tables in place:
 
-[4] The question
+	build_protos(tls_prots[TLSV4], prot);
 
-Does this direction looks more acceptable?
+and build_protos() starts with:
 
-Looking forward for your reply.
+	prot[TLS_BASE][TLS_BASE] = *base;
 
-Thanks
-Gang
+Every other kTLS socket of that address family then inherited the ovpn
+callbacks that TLS does not override, such as release_cb, poll, the base
+sendmsg, and recvmsg when TLS RX is not configured. This lasted until a later
+TLS init rebuilt the table.
 
+If ovpn was unloaded in that window, the table held pointers into freed module
+text.
 
-> Other than that sashiko's last comment seems legit.
-> -- 
-> pw-bot: cr
+The code change closes this path, so this is only about the described impact.
+
+> diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
+> index f6a64e04d9af9..8aac85a32f327 100644
+> --- a/drivers/net/ovpn/tcp.c
+> +++ b/drivers/net/ovpn/tcp.c
+> @@ -209,7 +209,7 @@ void ovpn_tcp_socket_detach(struct ovpn_socket *ovpn_sock)
+>  	/* restore CBs that were saved in ovpn_sock_set_tcp_cb() */
+
+[Severity: Low]
+This is a pre-existing issue, but the comment in ovpn_tcp_socket_detach()
+refers to ovpn_sock_set_tcp_cb(), and no function of that name exists in the
+tree.
+
+The callbacks, including the sk_prot restored below, are saved in
+ovpn_tcp_socket_attach(). Could the comment name that function instead?
+
+>  	sk->sk_data_ready = peer->tcp.sk_cb.sk_data_ready;
+>  	sk->sk_write_space = peer->tcp.sk_cb.sk_write_space;
+> -	sk->sk_prot = peer->tcp.sk_cb.prot;
+> +	WRITE_ONCE(sk->sk_prot, peer->tcp.sk_cb.prot);
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can ovpn_tcp_close() in
+drivers/net/ovpn/tcp.c skip closing the TCP socket when it races with
+ovpn_tcp_socket_detach()?
+
+inet_release() in net/ipv4/af_inet.c loads the close callback without the
+socket lock, then drops its pointer to the sk:
+
+	sk->sk_prot->close(sk, timeout);
+	sock->sk = NULL;
+
+Can this sequence occur?
+
+CPU0                                  CPU1
+inet_release()
+  loads sk->sk_prot->close
+  (ovpn_tcp_close)
+                                      ovpn_socket_release()
+                                        lock_sock()
+                                        ovpn_tcp_socket_detach()
+                                          restores sk->sk_prot
+                                          clears sk_user_data
+  ovpn_tcp_close()
+    reads sk_user_data == NULL
+    returns early
+  sock->sk = NULL
+
+The early return in ovpn_tcp_close() is:
+
+	if (!sock) {
+		rcu_read_unlock();
+		return;
+	}
+
+In that case the underlying tcp_close() and sock_orphan() never run, and the
+close is not retried. The sk is leaked with the connection still up, while
+sk->sk_socket and sk->sk_wq point into a struct socket that is about to be
+freed.
+
+The next data segment from the remote peer would then run
+sock_def_readable(), which dereferences the freed sk_wq:
+
+	wq = rcu_dereference(sk->sk_wq);
+	if (skwq_has_sleeper(wq))
+
+The synchronize_rcu() in ovpn_socket_release() doesn't appear to help, since
+CPU0 loaded the pointer outside any RCU section. WRITE_ONCE() doesn't
+serialize against a caller that already loaded the old proto either.
+
+ovpn_peer_remove() calls ovpn_nl_peer_del_notify() before the socket is
+released, so a daemon that closes the fd on that notification would run
+concurrently with detach.
+
+Could the !sock path fall back to the restored or base prot->close()?
+
+>  
+>  	/* tcp_close() may race this function and could set
+>  	 * sk->sk_socket to NULL. It does so by invoking
+> @@ -554,8 +554,8 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
+>  	};
+>  	int ret;
+>  
+> -	/* make sure no pre-existing encapsulation handler exists */
+> -	if (ovpn_sock->sk->sk_user_data)
+> +	/* make sure no pre-existing encapsulation handler or ULP exists */
+> +	if (ovpn_sock->sk->sk_user_data || inet_csk_has_ulp(ovpn_sock->sk))
+>  		return -EBUSY;
+>  	rcu_assign_sk_user_data(ovpn_sock->sk, ovpn_sock);
+
+[Severity: High]
+This is a pre-existing issue, but is lock_sock() enough to protect the check
+and assignment of sk_user_data in ovpn_tcp_socket_attach()? The field is
+documented as write-protected by sk_callback_lock.
+
+sock_map_update_elem() in net/core/sock_map.c, the BPF program path, takes
+only bh_lock_sock() and doesn't check sock_owned_by_user(). It can therefore
+run while another task holds lock_sock():
+
+CPU0                                  CPU1
+ovpn_tcp_socket_attach()
+  sk_user_data is NULL
+                                      sock_map_update_elem()
+                                        bh_lock_sock()
+                                        sock_map_update_common()
+                                          sock_map_link()
+                                            sk_psock_init()
+                                              sk_user_data is NULL
+                                              installs psock
+  rcu_assign_sk_user_data(ovpn_sock)
+                                          psock = sk_psock(sk)
+                                            returns NULL
+                                          sock_map_add_link()
+                                            dereferences psock
+
+The re-read in sock_map_update_common() only warns before continuing:
+
+	psock = sk_psock(sk);
+	WARN_ON_ONCE(!psock);
+
+Would this lead to a NULL pointer dereference on psock->link_lock, and also
+lose the psock and its sk reference? This path is limited to sockmap
+iterators, sk_lookup and sk_reuseport programs, so it needs BPF privileges.
+
+Could the check and assignment here, and the clear of sk_user_data in
+ovpn_tcp_socket_detach(), be done under
+write_lock_bh(&sk->sk_callback_lock)?
+
+>  
+> @@ -591,10 +591,10 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
+>  	ovpn_sock->sk->sk_write_space = ovpn_tcp_write_space;
+>  
+>  	if (ovpn_sock->sk->sk_family == AF_INET) {
+> -		ovpn_sock->sk->sk_prot = &ovpn_tcp_prot;
+> +		WRITE_ONCE(ovpn_sock->sk->sk_prot, &ovpn_tcp_prot);
+>  		ovpn_sock->sk->sk_socket->ops = &ovpn_tcp_ops;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should the sk_socket->ops
+stores in ovpn_tcp_socket_attach() and ovpn_tcp_socket_detach() also use
+WRITE_ONCE()?
+
+They remain plain stores, while net/socket.c reads the field without a lock,
+for example in sock_poll():
+
+	const struct proto_ops *ops = READ_ONCE(sock->ops);
+
+There is also an ordering question in ovpn_tcp_socket_attach(). sk_user_data
+is published before the strparser, user_queue and sk_cb in peer->tcp are
+initialized, and WRITE_ONCE() on sk_prot gives no release ordering for that
+state.
+
+On a weakly ordered CPU, could a recvmsg() concurrent with peer creation see
+ovpn_tcp_prot before user_queue is initialized? The memory model seems to
+allow it, although no concrete occurrence was demonstrated.
+
+>  	} else {
+> -		ovpn_sock->sk->sk_prot = &ovpn_tcp6_prot;
+> +		WRITE_ONCE(ovpn_sock->sk->sk_prot, &ovpn_tcp6_prot);
+>  		ovpn_sock->sk->sk_socket->ops = &ovpn_tcp6_ops;
+>  	}
+>  
+
+[Severity: Medium]
+This is a pre-existing issue, but are the socket allocation settings restored
+when the peer is deleted? Just after this hunk, ovpn_tcp_socket_attach() in
+drivers/net/ovpn/tcp.c overwrites both without saving the old values:
+
+	ovpn_sock->sk->sk_allocation = GFP_ATOMIC;
+	ovpn_sock->sk->sk_use_task_frag = false;
+
+ovpn_tcp_socket_detach() restores only sk_data_ready, sk_write_space, sk_prot
+and ops.
+
+If userspace keeps using the fd after the peer is deleted, the plain TCP
+socket still allocates with GFP_ATOMIC. Those allocations can't reclaim, draw
+on atomic reserves, and may fail under memory pressure.
+
+> @@ -669,6 +669,15 @@ static __poll_t ovpn_tcp_poll(struct file *file, struct socket *sock,
+>  	return mask;
+>  }
+>  
+> +static int ovpn_tcp_setsockopt(struct sock *sk, int level, int optname,
+> +			       sockptr_t optval, unsigned int optlen)
+> +{
+> +	if (level == SOL_TCP && optname == TCP_ULP)
+> +		return -EBUSY;
+> +
+> +	return tcp_prot.setsockopt(sk, level, optname, optval, optlen);
+
+[Severity: High]
+Can a thread blocked in this call return into freed module text if ovpn is
+unloaded in the meantime?
+
+ovpn_tcp_setsockopt() calls tcp_prot.setsockopt(), which can sleep, without
+holding a peer, netdev or module reference. Before this patch the proto
+inherited the built-in tcp_setsockopt(), so this path never ran module code.
+
+For TCP_CONGESTION, do_tcp_setsockopt() in net/ipv4/tcp.c copies from
+userspace before taking the socket lock:
+
+	val = strncpy_from_sockptr(name, optval,
+				min_t(long, TCP_CA_NAME_MAX-1, optlen));
+
+An optval backed by FUSE or userfaultfd can stall that copy for an arbitrary
+time:
+
+CPU0                                  CPU1
+sock_common_setsockopt()
+  ovpn_tcp_setsockopt()
+    tcp_prot.setsockopt()
+      do_tcp_setsockopt()
+        strncpy_from_sockptr()
+          blocks
+                                      peer or interface is deleted
+                                        detach takes the socket lock
+                                      ovpn module is unloaded
+                                        ovpn_cleanup()
+          copy completes
+    returns into ovpn_tcp_setsockopt()
+
+ovpn_cleanup() in drivers/net/ovpn/main.c flushes the workqueue and calls
+rcu_barrier(), but neither waits for this thread.
+
+A compiler may emit the final call as a tail call, which would leave no return
+address in the module. However, the top-level Makefile adds
+-fno-optimize-sibling-calls when CONFIG_FRAME_POINTER is set, and arm64 always
+selects FRAME_POINTER.
+
+Pinning the module only while the socket is attached wouldn't cover this,
+since detach drops that pin while the caller is still inside.
+
+Could this hold a peer reference across the call, as ovpn_tcp_recvmsg() does?
+Alternatively, could the wrapper be dropped, with the built-in __tcp_set_ulp()
+checking a marker that doesn't depend on the setsockopt pointer?
+
+> +}
+> +
+>  static void ovpn_tcp_build_protos(struct proto *new_prot,
+>  				  struct proto_ops *new_ops,
+>  				  const struct proto *orig_prot,
+> @@ -681,6 +690,7 @@ static void ovpn_tcp_build_protos(struct proto *new_prot,
+>  	new_prot->disconnect = ovpn_tcp_disconnect;
+>  	new_prot->close = ovpn_tcp_close;
+>  	new_prot->release_cb = ovpn_tcp_release;
+> +	new_prot->setsockopt = ovpn_tcp_setsockopt;
+>  	new_ops->poll = ovpn_tcp_poll;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can a userspace poll() racing
+with peer deletion trigger the WARN() in ovpn_tcp_poll()?
+
+sock_poll() in net/socket.c loads sock->ops without a lock and calls ->poll()
+later:
+
+CPU0                                  CPU1
+sock_poll()
+  ops = READ_ONCE(sock->ops)
+  (ovpn_tcp_ops)
+                                      ovpn_tcp_socket_detach()
+                                        restores sk_socket->ops
+                                        clears sk_user_data
+  ovpn_tcp_poll()
+    reads sk_user_data == NULL
+
+which then hits this check in drivers/net/ovpn/tcp.c:
+
+	if (WARN(!ovpn_sock || !ovpn_sock->peer,
+		 "ovpn: null state in ovpn_tcp_poll!")) {
+		rcu_read_unlock();
+		return 0;
+	}
+
+The comment there says the ovpn_socket lifecycle prevents this, but nothing
+seems to order the lockless ops load against detach. In this case poll also
+returns 0 without registering on a wait queue.
+
+Could the NULL case be handled without a WARN(), for example by falling back
+to tcp_poll()?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1%40b4
