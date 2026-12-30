@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643800;
-	b=lf92A3QpHVUccUzFU6xJijPNDSCW6q7e5GYBTn7Tf1M79mquXNdaKZxDExSDbrm/P53D
-	 cAAlNHF0Plzbd2HnHgMlXMJCG1gc5gxi8+s2BQUst9yEOIcLYaZk8U1Ru/eyV6tnM+lk7
-	 RsnA5k9BqmQaDTtBsKna9Mtso2gVRGHtRaU1sygVKiH2iZFmgYTRJXJfmK8x4BdOvvgag
-	 y29QdP1I8ckVnzbTjITy34eRdIDR0OhtaQHMNWzlzR0Ww6hO+qkiRGgEP393HUZVYI2h9
-	 q/fVNPGXDj4/0bosVBzk0giMJHgPwQPExTOBuHSOFfxDzRPmt0CQydFBTt7dMyTChCQ==
+	t=1798643796;
+	b=lQpHj7MboIIiB98wbNdWxHOzCXH4Jm3S+oIRbpUhu4sPt+rpVLQbTL0fNPOP15iTX+LT
+	 V/UZmegF7RRWtaH2NdONyaB+49NTDEGDSbwIriRYpXoVAUfy9JGcjyh4d0kSGRgdUWFQu
+	 pxu95CRCIDPoZVSknHiqdrptRoVNsB4T8Qjg1H+gZ12TrlDZqxWVLWG+ivhXkqp+FN6w0
+	 ifXrpniTAwV+0IhSD15S13id1N74uQjZc2UWAGBGTdTBPX79CRdzIWEzQkT2q+aJjTFS5
+	 3RBUOtZM/ofbTAAGpPBS8kXqzmuW0IYKgK+03SSrJI/PjtsHMwMUhCDLFQdgbrAen5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643796;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=uz9Rxk++VS44tf13q2LDO4o671FLUH8+fr2sEQVXKzg=;
-	b=1fX5eC0YmvDQC3xeNb/40Nzt6yUWAcK6bxE3bNZi5z8UksP5ughOJtHM88tey4pxNzg7
-	 eZPqaZJ59BUPcVn/s7yVBvBZdk/0XTOJu/Tw9WBaxQds1AqnJCkCYM7QuOL4ZiBclbrnR
-	 t1i8GSUDsujLmied9r5ewj2IvextHVHG/svphKUSQZbwBDC2TY871gjAqcK0tNu59r9dm
-	 4PV0+qcN2kwjVh7bFRnxlYXVwAqiTovtxVBLDq0dtDp+LWA0GNuxpvOVDzO1OO5UXEzFG
-	 BcQwpczihEt8VdAXwc4hWjWVYX3vHxzsblMiOge7NCFctGGuLOrSjgcxDu/G1fxSyBg==
+	bh=Sn+80vvUad+1bAJL36/VK4Do3GJW3vhMu644pvpqcmE=;
+	b=OODtPLfcuLfJbquheNgdx1bQVj4qXNCz+MQCE6IgbPAbs9nEdFWkS19RceT4Z6GsXMRP
+	 NPTCP9f0roG1YdB8nGtZJM9/Ek8l/lZpnRgOgsU//Zh9hN0VseB2azdoLcEK3u8EBdJeR
+	 KEvyEY6RcEMeB/W6ZFH0Uj6RR3jcX9EOoz82wKoyKri/fEQL6WtiJHArOPGdFBbNxFKGS
+	 tU7MW3omAHyfErSwCCfV/0FPrhC1r9+YIiar9DpDjCEDFhqGdgCiGRrEeTOyhAIGQ6gPj
+	 b91gxu6T3oUpWRIQYsmDE6zHWdEiIrAYZlufGzJi3FL6mMpzNh2HSOtdlkr4CV3GojA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+rbrv18;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIKZueBZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E72606A6AE;
-	Wed, 30 Dec 2026 15:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BA4606A68E;
+	Wed, 30 Dec 2026 15:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+rbrv18
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAE4F1F000DA;
-	Wed, 30 Dec 2026 15:16:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIKZueBZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D987F1F000D9;
+	Wed, 30 Dec 2026 15:16:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643799;
-	bh=uz9Rxk++VS44tf13q2LDO4o671FLUH8+fr2sEQVXKzg=;
+	s=k20260515; t=1798643795;
+	bh=Sn+80vvUad+1bAJL36/VK4Do3GJW3vhMu644pvpqcmE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=W+rbrv18XHXE73cDGCcHUg3CgniYszaY5MiCjKZAk15/qLTwTOh+kiaeDNa0DBhmF
-	 o0nXUCPb60AT+w32zunErCA/45qIltG85+Bjo2SZUwP+wjSoOVdksnnAjRwP3ZgV1q
-	 qDz+nAgJLWrDJkId7sQ8HK2GYBPkmWpN6wrd14xvxbaMSyBca/ch7MVYa2VZ9tOWUk
-	 /0Onlqh8m4G5bLx4QJkU9zCGyL5ci8+zFgKJye/rpkTLSMUCmEwWxoLsOLoxw4HHRQ
-	 Uhk7Mz+C+q6hVfvvdyKdsWvWJwoJ6tbXHaK95qNFxNO0QdbljoOnS2XqnhIHPlBsb3
-	 Cg6XmvSJG7NsA==
-Subject: Re: [PATCH net v3 10/10] selftests: net: sctp: feed the receiver
- exact chunk sequences
+	b=TIKZueBZwJFoKLAKcNZsgvFZboHTDFxm8hr7ZedkDumT8ZrOVufVRoyLDaBMYrSVI
+	 6EmAFAbH/5gQaizI259JjtphDzEP8yz8Q7Nj9pukAyuYFhEfmiChMeTgyi1BJMSwvV
+	 XG33+rkORxSdb9n0CKCjKV8JhQHhNcpL3UziPIzMCgg6YoVjn3LLW6zvH9ut7skOP4
+	 MV5GK9Uluzhk6G13vqL4jJXEhefX9mI1hn0ZHAEu4lBzB+hk/34xJKtcm4xubfRHAJ
+	 E6vzisDS4u/VmGsz7Gja66xJ9fwesZVsrRwxdh2npT2DzU+u/v+6WVpcD06PCbOYvT
+	 efFpMCgaWhDPQ==
+Subject: Re: [PATCH net v3 07/10] sctp: only abort the partial delivery a
+ FORWARD TSN skips
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -49,11 +49,11 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, zhangminghui01@kylinos.cn
-Date: Wed, 30 Dec 2026 15:16:38 +0000
-Message-ID: <179864379853.2435140.3455545390334682392@kernel.org>
-In-Reply-To: <20261226231437.304988-11-austin.linux@gmail.com>
-References: <20261226231437.304988-11-austin.linux@gmail.com>
-X-sashiko-severity: Medium
+Date: Wed, 30 Dec 2026 15:16:34 +0000
+Message-ID: <179864379443.2435140.261768249941430181@kernel.org>
+In-Reply-To: <20261226231437.304988-8-austin.linux@gmail.com>
+References: <20261226231437.304988-8-austin.linux@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 8
+Critical: 0 · High: 1 (2) · Medium: 2 (1) · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,1267 +78,431 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [Medium] The fwdtsn_beside_live_pd case claims to check that a FORWARD
-  TSN does not abort a live partial delivery, but it never checks that a…
-- [Medium] Some ordering cases cannot tell the messages apart.
-- [Medium] An ABORT that the receiver sends is not counted if
-  expect_chunk() reads it.
-- [Medium] After each step, drain() sleeps a fixed 30 ms and then does
-  non-blocking reads.
-- [Low] The comment on note_pdapi() says "Every partial delivery here is
-  on stream 1", which the test table contradicts.
-- [Low] The comment on unordered_skip_remembered says "The skip is still
-  remembered just short of that distance", but no distance has been…
-- [Low] The restart and FORWARD TSN cases count partial delivery aborts
-  but do not record when each one was read.
-- [Low] receiver_socket() returns KSFT_SKIP only if errno is
-  EPROTONOSUPPORT, but socket(AF_INET, SOCK_SEQPACKET, IPPROTO_SCTP)…
-- [Low] setup() does not wait for veth0 in SRV_NS to become able to
-  transmit, and handshake() sends INIT only once.
-- [Low] selftests: net: peer_socket() fails instead of skipping without
-  AF_PACKET
-- [Low] selftests: net: unaligned and aliasing-unsafe uint16_t read in
-  ip_csum()
+- [High] A delayed or duplicated FORWARD TSN from before an SSN stream
+  reset still aborts a live reliable message in partial delivery after…
+- [Medium] The new sctp_ulpevent_is_whole() (net/sctp/ulpqueue.c:212-218)
+  takes SCTP_DATA_FIRST_FRAG plus MSG_EOR as proof that the kernel…
+- [Medium] sctp: sctp_ulpq_skip() aborts PD before advancing SSN or
+  flushing reasm
+- [Low] The commit message presents the sctp_ulpq_tail_event() change
+  (net/sctp/ulpqueue.c:262-264) as needed because partial delivery can…
+- [Low] The commit message lists two patches this one needs when
+  backported, but omits "sctp: deliver the lobby first when partial…
+- [Low] The new comment in sctp_ulpq_skip() (net/sctp/ulpqueue.c:1039),
+  "Its next fragment may be above the ftsn, see sctp_report_fwdtsn()",…
+- [Low] sctp: TSN antipode wraparound in sctp_report_fwdtsn() desyncs
+  reasm and PD
 
-Unanswered issues:
-- [Low] The comment above test_fwdtsn_names_ordered_pd() in
-  sctp_inject.sh says the FORWARD TSN "names the message but stops below…
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  sctp_ulpq_renege() can start a second partial delivery on an…
+- [High] This problem wasn't introduced by this patch, but
+  sctp_report_fwdtsn() (net/sctp/stream_interleave.c:1256-1264) flushes…
+- [Medium] This problem wasn't introduced by this patch, but
+  sctp_ulpq_abort_pd() (net/sctp/ulpqueue.c:1206-1208) always passes 0,…
 
 --
 
-selftests: net: sctp: feed the receiver exact chunk sequences
+sctp: only abort the partial delivery a FORWARD TSN skips
 
-This commit adds sctp_inject, a scripted SCTP peer that sends exact chunk
-sequences to the kernel receiver over AF_PACKET on a veth. It comes with a
-shell wrapper and cases for late and early fragments of skipped messages,
-FORWARD TSN handling around partial delivery, and when partial delivery of
-DATA starts and ends.
+This commit makes sctp_report_fwdtsn() abort a partial delivery only when the
+FORWARD TSN reaches the first fragment of the message being delivered, and
+makes sctp_ulpq_skip() abort it when an ordered message is named by stream and
+SSN. To do this, it records the identity of the message in partial delivery in
+struct sctp_ulpq. Whole reassembled messages that show up during partial
+delivery are now sent to the partial delivery lobby.
 
-> diff --git a/tools/testing/selftests/net/sctp_inject.c b/tools/testing/selftests/net/sctp_inject.c
-> new file mode 100644
-> index 0000000000000..8b07fea8c7a3c
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/sctp_inject.c
-> @@ -0,0 +1,859 @@
-
-[ ... ]
-
-> +	/* The skip is still remembered just short of that distance. */
-> +	{ .name = "unordered_skip_remembered", .intl = true,
+> Partial delivery can now go on while sctp_ulpq_skip() releases messages
+> from the ordering lobby.  A whole message reassembled from fragments
+> keeps the flags of its first fragment, so sctp_ulpq_tail_event() would
+> put it on the receive queue as the end of the message in partial
+> delivery.  Send it to the partial delivery lobby, like a message that
+> wasn't fragmented.
 
 [Severity: Low]
-This isn't a bug, but what does "that distance" refer to in the comment on
-unordered_skip_remembered in the tests[] table of sctp_inject.c?
+Is this misrouting only reachable now that partial delivery can continue
+across sctp_ulpq_skip()? It looks like it could already happen in
+net/sctp/ulpqueue.c with no FORWARD TSN involved:
 
-The entry before it, unordered_skip_highest, doesn't mention a distance. The
-2^30 distance is only introduced in the comment on the next entry,
-unordered_skip_expires.
+sctp_ulpq_renege()
+   sctp_ulpq_tail_data() returns 1 for an unfragmented chunk
+   sctp_ulpq_reasm_drain()
+      sctp_ulpq_retrieve_reassembled()
+      sctp_ulpq_tail_event()
 
-Could the two entries be swapped, or the distance be named here?
+Nothing on that path checks ulpq->pd_mode. If a complete fragmented message is
+parked in ulpq->reasm during partial delivery, it reaches
+sctp_ulpq_tail_event() as SCTP_DATA_FIRST_FRAG with MSG_EOR set.
 
-> +	  .steps = { S_IFWD(0, 1, 1, 0),
-> +		     S_IDATA(1, F_U | F_B | F_E, 1, (1U << 30) - 1, 0, LAST),
-> +		     S_IDATA(2, F_U | F_E, 1, 0, 1, LAST) },
-> +	  .reads = { -LAST } },
+Before this patch, that message was appended to the receive queue as the end of
+the partly delivered message, and it cleared partial delivery.
+
+The new code handles this path correctly. Could the changelog mention that the
+hunk also fixes this existing case?
+
+> This needs "sctp: only start partial delivery when the message can
+> finish", earlier in this series, and should be backported with it.
 
 [ ... ]
 
-> +	/* A FORWARD TSN about an earlier message, sent twice, must not
-> +	 * abort the partial delivery of a live one.
+> It also needs "sctp: end partial delivery when the association
+> restarts": until then, a FORWARD TSN is what ends a partial delivery
+> that a restart leaves behind.
+
+[Severity: Low]
+Should "sctp: deliver the lobby first when partial delivery ends", also
+earlier in this series, be listed as a third prerequisite?
+
+This patch makes sctp_ulpq_tail_event() send whole reassembled messages
+released by sctp_ulpq_skip() to sp->pd_lobby while partial delivery continues.
+Without the unlisted patch, sctp_ulpq_clear_pd() in net/sctp/ulpqueue.c drains
+the reassembly queue before it flushes that lobby.
+
+With fragment interleave on, a stable tree that has only the two listed
+patches could then do this:
+
+  - message A is in partial delivery
+  - a FORWARD TSN releases reassembled message B1 on another stream, and B1
+    goes to sp->pd_lobby
+  - the next message on that stream, B2, completes and waits in ulpq->reasm
+  - partial delivery ends, and the drain puts B2 on sk_receive_queue
+  - the lobby flush then puts B1 behind B2
+
+Would that deliver B2 before B1 on an ordered stream?
+
+> diff --git a/net/sctp/stream_interleave.c b/net/sctp/stream_interleave.c
+> index 762a8bdeecac9..b05ef8f894ed3 100644
+> --- a/net/sctp/stream_interleave.c
+> +++ b/net/sctp/stream_interleave.c
+> @@ -1254,8 +1254,14 @@ static void sctp_report_fwdtsn(struct sctp_ulpq *ulpq, __u32 ftsn)
+>  	sctp_tsnmap_skip(&ulpq->asoc->peer.tsn_map, ftsn);
+>  	/* purge the fragmentation queue */
+>  	sctp_ulpq_reasm_flushtsn(ulpq, ftsn);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can this flush in
+sctp_report_fwdtsn() free complete messages that were already acked?
+
+During partial delivery, sctp_ulpq_reasm() only calls
+sctp_ulpq_retrieve_partial(), which returns NULL when the queue head is a
+first fragment:
+
+	case SCTP_DATA_FIRST_FRAG:
+		if (!first_frag)
+			return NULL;
+		goto done;
+
+A complete fragmented message behind the one in partial delivery therefore
+stays in ulpq->reasm. For example:
+
+  - message M, TSNs 10 to 12, is in partial delivery with all three fragments
+    handed over, and the sender abandons it and frees the unsent rest
+    without TSNs
+  - reliable message M2 on another stream, TSNs 13 and 14, arrives, is acked,
+    and waits in ulpq->reasm
+  - TSN 15, a separate PR-SCTP message, is lost and abandoned, so a FORWARD
+    TSN with a cumulative TSN of 15 is sent
+
+sctp_ulpq_reasm_flushtsn() in net/sctp/ulpqueue.c frees everything at or below
+15, including M2, without checking whether a message is complete. The drain in
+sctp_ulpq_abort_pd()->sctp_ulpq_clear_pd() then finds nothing to deliver, and
+the peer won't retransmit M2.
+
+If M2 was ordered, does its stream then stall because the expected SSN never
+advances? Could complete messages at or below ftsn be retrieved before the
+flush?
+
+> -	/* Abort any in progress partial delivery. */
+> -	sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
+> +	/* Only if this skips the message in partial delivery.  ftsn only
+> +	 * moves over TSNs that were acked or abandoned, and the fragments
+> +	 * of a message have consecutive TSNs, so reaching its first one is
+> +	 * enough: a sender may have freed the rest without TSNs.
+> +	 * sctp_ulpq_skip() catches the message being named past ftsn.
 > +	 */
-> +	{ .name = "fwdtsn_beside_live_pd",
-> +	  .steps = { S_DATA(1, F_B, 1, 0, FRAG), S_DATA(2, 0, 1, 0, FRAG),
-> +		     S_FWD(0, 0, 0), S_DATA(3, 0, 1, 0, FRAG), S_FWD(0, 0, 0),
-> +		     S_DATA(4, F_E, 1, 0, LAST) },
-> +	  .any_reads = 3 * FRAG + LAST },
+> +	if (TSN_lte(ulpq->pd_first_tsn, ftsn))
+> +		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
+>  }
+
+[Severity: Low]
+What happens in sctp_report_fwdtsn() if a peer sends a FORWARD TSN
+whose new cumulative TSN is exactly cumulative_tsn_ack_point +
+0x80000000?
+
+TSN_lte() is true at that distance, so sctp_tsnmap_check() returns 1
+and the chunk is accepted as an old one. Then:
+
+  - sctp_tsnmap_skip() returns early and leaves tsn_map unchanged
+  - sctp_ulpq_reasm_flushtsn() treats every fragment queued above the
+    cumulative TSN as covered by ftsn and frees it, while tsn_map
+    still marks it as received, so a retransmission is dropped as a
+    duplicate
+  - if pd_first_tsn is below cumulative_tsn_ack_point, the new
+    TSN_lte(ulpq->pd_first_tsn, ftsn) check is false and the abort is
+    skipped
+
+If any of the freed fragments belonged to the message in partial
+delivery, that message can no longer finish, and ulpq->pd_mode stays
+set. The bogus flush predates this patch, but the unconditional abort
+used to end the partial delivery along with it.
+
+A compliant peer never sends this value, and a peer can already hold
+partial delivery open by withholding the last fragment, so the impact
+is small. It would still be better not to flush the queue and keep the
+partial delivery that depended on it.
+
+Could this value be rejected before the flush, either in
+sctp_tsnmap_check() or in its FORWARD TSN callers? Checking only
+whether the cumulative TSN advanced doesn't look sufficient, because a
+FORWARD TSN that stops at a fragment already handed over may not
+advance it and still has to abort.
+
+[ ... ]
+
+> diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
+> index 6ad23079f6547..143c9b6ed18c8 100644
+> --- a/net/sctp/ulpqueue.c
+> +++ b/net/sctp/ulpqueue.c
+> @@ -179,6 +179,16 @@ static void sctp_ulpq_set_pd(struct sctp_ulpq *ulpq)
+>  	ulpq->pd_mode = 1;
+>  }
+>  
+> +/* Remember which message @event, the start of a partial delivery, is from. */
+> +static void sctp_ulpq_pd_track(struct sctp_ulpq *ulpq,
+> +			       struct sctp_ulpevent *event)
+> +{
+> +	ulpq->pd_first_tsn = event->tsn;
+> +	ulpq->pd_sid = event->stream;
+> +	ulpq->pd_ssn = event->ssn;
+> +	ulpq->pd_unordered = !!(event->msg_flags & SCTP_DATA_UNORDERED);
+> +}
 
 [Severity: Medium]
-Can the fwdtsn_beside_live_pd case in sctp_inject.c pass without any partial
-delivery having been live?
+This is a pre-existing issue, but could the values recorded here also be used
+for the abort notification? sctp_ulpq_abort_pd() in net/sctp/ulpqueue.c always
+passes zeros for the stream, sequence and flags:
 
-It is the only case that uses .any_reads, and check_reads() then looks only
-at the byte total and the last MSG_EOR:
+	ev = sctp_ulpevent_make_pdapi(ulpq->asoc,
+				      SCTP_PARTIAL_DELIVERY_ABORTED,
+				      0, 0, 0, gfp);
 
-	if (r->bytes == t->any_reads && r->eor)
-		return true;
+The I-DATA counterpart, sctp_intl_stream_abort_pd() in
+net/sctp/stream_interleave.c, passes the real ones:
 
-A single 3700 byte read of the whole message satisfies that, with no aborts
-and an empty receive queue, so the other checks in main() pass too.
+	ev = sctp_ulpevent_make_pdapi(ulpq->asoc, SCTP_PARTIAL_DELIVERY_ABORTED,
+				      sid, mid, flags, gfp);
 
-The first FORWARD TSN also can't arrive during a partial delivery. TSN 0 is
-still missing at that point, so sctp_ulpq_pd_can_start() in
-net/sctp/ulpqueue.c returns false:
+When a partial delivery on plain DATA is aborted, an application subscribed to
+SCTP_PARTIAL_DELIVERY_EVENT is told that stream 0, sequence 0 was aborted,
+whichever message it was.
 
-	if (!TSN_lte(event->tsn, sctp_tsnmap_get_ctsn(&asoc->peer.tsn_map)))
-		return false;
-
-Only the second, duplicate FORWARD TSN can arrive while partial delivery is
-active, after S_DATA(3, ...).
-
->From reading the code, the current sequence should be { 3 * FRAG, -LAST }.
-Would a .reads list like the other cases use work here?
+The event is built before sctp_ulpq_clear_pd() can overwrite the tracking
+fields. Would passing pd_sid, pd_ssn and pd_unordered work here?
 
 [ ... ]
 
-> +	/* Messages that waited in the lobby during partial delivery go
-> +	 * first when it ends, in order.
-> +	 */
-> +	{ .name = "pd_lobby_first",
-> +	  .steps = { S_DATA(0, F_B, 1, 0, FRAG),
-> +		     S_DATA(3, F_B | F_E, 2, 0, LAST),
-> +		     S_DATA(4, F_B, 2, 1, FRAG), S_DATA(5, F_E, 2, 1, LAST),
-> +		     S_DATA(1, 0, 1, 0, FRAG), S_DATA(2, F_E, 1, 0, LAST) },
-> +	  .reads = { FRAG, FRAG, -LAST, -LAST, -(FRAG + LAST) } },
+> @@ -196,6 +206,17 @@ static int sctp_ulpq_clear_pd(struct sctp_ulpq *ulpq)
+>  	return sctp_clear_pd(sk, asoc) | ret;
+>  }
+>  
+> +/* A whole message: not fragmented, or reassembled from all its fragments,
+> + * which keeps the flags of the first one.
+> + */
+> +static bool sctp_ulpevent_is_whole(const struct sctp_ulpevent *event)
+> +{
+> +	__u16 frag = event->msg_flags & SCTP_DATA_FRAG_MASK;
+> +
+> +	return frag == SCTP_DATA_NOT_FRAG ||
+> +	       (frag == SCTP_DATA_FIRST_FRAG && event->msg_flags & MSG_EOR);
+> +}
 
 [Severity: Medium]
-Would pd_lobby_first in sctp_inject.c notice if the two -LAST reads were
-swapped?
+Can a peer set MSG_EOR on a first fragment itself and make
+sctp_ulpevent_is_whole() return true for a message that isn't whole?
 
-One is the end of the partially delivered message on stream 1, and the other
-is the whole message waiting on stream 2. send_step() fills every payload
-with the same byte, and drain() records only the signed length:
+sctp_ulpevent_make_rcvmsg() in net/sctp/ulpevent.c copies the DATA chunk flags
+byte from the wire without masking it:
 
-	memset(c, 0x5a, sizeof(c));
+	event->msg_flags |= chunk->chunk_hdr->flags;
 
-	r->len[r->n] = msg.msg_flags & MSG_EOR ? -len : len;
+MSG_EOR is 0x80, which is a reserved bit in that byte.
 
-If the lobby were flushed before the final fragment was queued, stream 2's
-message would be read in the middle of stream 1's message, and the recorded
-list would be the same.
+Suppose the receiver has SCTP_PARTIAL_DELIVERY_POINT set, and the peer sends a
+first fragment with flags 0x82 followed by enough contiguous data to reach the
+partial delivery point:
 
-pd_waits_for_fragmented has the same limitation, since SSN 0 and SSN 1 are
-both expected as -(FRAG + LAST).
+sctp_ulpq_retrieve_reassembled()
+   sctp_ulpq_set_pd()
+sctp_ulpq_tail_event()
+   sctp_ulpevent_is_whole() returns true
+   the opening piece goes to sp->pd_lobby, and partial delivery stays active
 
-Could the messages be given distinct lengths, as pd_lobby_reaped does with
-2 * LAST, or be identified by payload bytes or SCTP_RCVINFO?
+The later middle and last pieces go straight to sk_receive_queue, and the
+lobby is only flushed when partial delivery ends. Does the application then
+receive the rest of the message before its beginning?
+
+The unmasked flags predate this patch, and such a message was already
+mishandled, but the new check relies on only the kernel setting MSG_EOR. Would
+masking the wire flags to the defined DATA bits in sctp_ulpevent_make_rcvmsg()
+fix this?
 
 [ ... ]
 
-> +/* Every partial delivery here is on stream 1. Without I-DATA, the event
-> + * always says stream 0.
-> + */
+> @@ -522,8 +542,10 @@ static struct sctp_ulpevent *sctp_ulpq_retrieve_reassembled(struct sctp_ulpq *ul
+>  			retval = sctp_make_reassembled_event(asoc->base.net,
+>  							     &ulpq->reasm,
+>  							     pd_first, pd_last);
+> -			if (retval)
+> +			if (retval) {
+> +				sctp_ulpq_pd_track(ulpq, retval);
+>  				sctp_ulpq_set_pd(ulpq);
+> +			}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can
+sctp_ulpq_retrieve_reassembled() start a second partial delivery on an
+association that is already in one?
+
+sctp_ulpq_renege() in net/sctp/ulpqueue.c drains the reassembly queue without
+checking ulpq->pd_mode:
+
+		else if (retval == 1)
+			sctp_ulpq_reasm_drain(ulpq);
+
+The only guard against nesting is skipped when frag_interleave is on:
+
+		if (!sctp_sk(asoc->base.sk)->frag_interleave &&
+		    atomic_read(&sctp_sk(asoc->base.sk)->pd_mode))
+			goto done;
+
+With SCTP_FRAGMENT_INTERLEAVE on and a small SCTP_PARTIAL_DELIVERY_POINT, a
+peer could do this:
+
+  - TSN n, an unordered first fragment, enters partial delivery
+  - TSN n+1, another unordered first fragment of at least pd_point bytes,
+    stays at the head of ulpq->reasm
+  - the peer leaves a gap at n+2 and fills the receive window above it, and
+    the application empties the receive queue
+  - n+2 arrives as a whole unordered message, enough is reneged, and
+    sctp_ulpq_renege() calls sctp_ulpq_reasm_drain()
+  - the drain starts partial delivery on n+1
+
+sctp_ulpq_set_pd() then increments sp->pd_mode a second time, but
+ulpq->pd_mode is only a flag and is matched by one sctp_clear_pd(). Does the
+socket-wide counter stay elevated for the life of the socket?
+
+The new sctp_ulpq_pd_track() call also overwrites the tracked message. A
+FORWARD TSN with a cumulative TSN of n then fails the TSN_lte() check in
+sctp_report_fwdtsn(), so the abandoned message n is no longer aborted.
+
+Would refusing to start partial delivery here when ulpq->pd_mode is already
+set fix both?
+
+[ ... ]
+
+> @@ -1012,6 +1036,11 @@ bool sctp_ulpq_skip(struct sctp_ulpq *ulpq, __u16 sid, __u16 ssn)
+>  	if (SSN_lt(ssn, sctp_ssn_peek(stream, in, sid)))
+>  		return false;
+>  
+> +	/* Its next fragment may be above the ftsn, see sctp_report_fwdtsn(). */
 
 [Severity: Low]
-This isn't a bug, but is the first sentence of the note_pdapi() comment in
-sctp_inject.c accurate?
+This isn't a runtime problem, but should this comment in sctp_ulpq_skip() say
+"its first fragment" instead of "its next fragment"?
 
-early_ordered_data and pd_after_gap both expect a partial delivery on
-stream 2:
+sctp_report_fwdtsn() runs first and already aborts once ftsn reaches the
+message's first fragment, even if the next fragment is above ftsn. The case
+left for sctp_ulpq_skip() is a message that is entirely above ftsn, which the
+comment in sctp_report_fwdtsn() describes as "the message being named past
+ftsn".
 
-	S_DATA(5, F_B, 2, 0, FRAG), S_DATA(6, F_E, 2, 0, LAST) },
-	.reads = { FRAG, -LAST } },
-
-What seems to hold is that every aborted partial delivery is on stream 1,
-which is also what the pdapi_stream != 1 check relies on.
-
-> +static void note_pdapi(const struct sctp_pdapi_event *pe, struct reads *r)
-> +{
-
-[ ... ]
-
-> +	printf("partial delivery aborted\n");
-> +	r->pd_aborts++;
-> +}
-
-[Severity: Low]
-Should note_pdapi() in sctp_inject.c also record when the abort was read
-relative to the data?
-
-Only a counter is kept, and main() compares the total after the last step:
-
-	if (r.pd_aborts != t->pd_aborts || r.pd_bad) {
-
-In restart_ends_pd, sctp_assoc_update() ends partial delivery during the
-S_RESTART step. If the notification instead arrived with or after the first
-message of the new association, the reads would still be
-{ FRAG, -LAST, FRAG, -LAST } with one abort, and the case would pass.
-
-The current kernel code queues the event at the right point, so this is only
-a gap in what the restart and FORWARD TSN cases can detect. Could the abort
-be recorded in the reads list, or the count be checked per step?
-
-[ ... ]
-
-> +/* Read everything the receiver has, then note what it sent the peer. */
-> +static void drain(int rfd, struct reads *r)
-> +{
-> +	static uint8_t buf[1 << 16];
-> +	uint8_t c[4096];
-> +	int n;
-> +
-> +	usleep(STEP_MS * 1000);
-> +	for (;;) {
-> +		struct iovec iov = { buf, sizeof(buf) };
-> +		struct msghdr msg = { .msg_iov = &iov, .msg_iovlen = 1 };
-> +		ssize_t len = recvmsg(rfd, &msg, MSG_DONTWAIT);
-> +
-> +		if (len < 0)
-> +			break;
+> +	if (ulpq->pd_mode && !ulpq->pd_unordered && ulpq->pd_sid == sid &&
+> +	    !SSN_lt(ssn, ulpq->pd_ssn))
+> +		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
 
 [Severity: Medium]
-What guarantees that the receiver has processed the injected packet by the
-time drain() in sctp_inject.c finds the socket empty?
+Is it too early to abort at this point in sctp_ulpq_skip()?
 
-The transmit path only queues the packet to the backlog:
+sctp_ulpq_abort_pd() calls sctp_ulpq_clear_pd(), which drains
+ulpq->reasm right away. That happens before sctp_ssn_skip() advances
+this stream, before the remaining skip entries are applied, and before
+sctp_handle_fwdtsn() calls sctp_ulpq_reasm_flush_skipped(). The drain
+can therefore pick up messages that this same FORWARD TSN skips.
 
-send_pkt()
-  sendto()
-    veth_forward_skb()
-      __netif_rx()
+For example, with fragment interleave off:
 
-The softirq usually runs as sendto() finishes, but it can be deferred, for
-example to ksoftirqd, a threaded backlog, or another CPU with RPS. The fixed
-30 ms sleep doesn't bound that delay on a loaded or debug kernel.
+  - stream 0, SSN 5 is in partial delivery, with pd_first_tsn 200
+  - stream 1, SSN 10 is complete at TSNs 202 and 203 and waits in
+    ulpq->reasm
+  - a FORWARD TSN arrives with cumulative TSN 199 and skip entries
+    (1, 10) and (0, 5)
+  - the first entry moves the expected SSN of stream 1 to 11
+  - the second entry aborts, and the drain reassembles (1, 10)
+  - sctp_ulpq_order() sees 10 != 11 and stores it in ulpq->lobby
 
-A step that expects data would then fail spuriously. A step that expects no
-data could pass too early: the last step of unordered_skip_remembered sends a
-late fragment that must be dropped, and if it is still in the backlog when
-main() runs its checks, everything matches although the fragment was never
-examined.
+sctp_ulpq_reasm_flush_skipped() only looks at ulpq->reasm, so the
+stale message stays in the lobby. sctp_ulpq_retrieve_ordered() then
+stops at it every time. Doesn't that stall stream 1 for good and pin
+the skbs queued behind it?
 
-Could this use a bounded wait on something observable, such as a SACK
-covering the TSN?
+The order within sctp_ulpq_skip() looks like a problem too:
 
-[ ... ]
+  - If the drain delivers a second message with the skipped SSN and
+    reaps later SSNs from the lobby, sctp_ssn_skip() then moves the
+    expected SSN backwards.
+  - With fragment interleave on and a partial delivery point set,
+    sctp_ulpq_retrieve_reassembled() can start a new partial delivery
+    on the SSN that is about to be skipped. Its remaining fragments
+    are then dropped as skipped, so nothing completes it and
+    ulpq->pd_mode stays set.
 
-> +	fd = socket(AF_INET, SOCK_SEQPACKET, IPPROTO_SCTP);
-> +	if (fd < 0) {
-> +		perror("socket");
-> +		exit(errno == EPROTONOSUPPORT ? KSFT_SKIP : KSFT_FAIL);
-> +	}
+The commit message says only a peer that breaks RFC 3758 names a
+message the cumulative TSN doesn't reach, but a remote peer can still
+send that, and the new check exists to handle it.
 
-[Severity: Low]
-Should peer_socket() in sctp_inject.c skip rather than fail when
-AF_PACKET isn't available?
+Moving sctp_ssn_skip() above the abort wouldn't fix the first example.
+Could the abort wait until sctp_handle_fwdtsn() has applied all the
+skip entries and flushed the skipped fragments? The abort in
+sctp_report_fwdtsn() also drains before any skip entry is applied, so
+should it be deferred in the same way?
 
-On a kernel without CONFIG_PACKET, and with no af_packet module to load,
-__sock_create() in net/socket.c finds no entry in net_families[] and
-returns -EAFNOSUPPORT. peer_socket() then calls die(), which exits with
-KSFT_FAIL.
+[Severity: High]
+Can a delayed or duplicated FORWARD TSN from before a stream reset still abort
+a live reliable message through this check in sctp_ulpq_skip()?
 
-The script doesn't catch this earlier, as it only checks for
-/proc/net/sctp before tests_run. All 25 cases would then be reported as
-failures of the SCTP receive path, when the kernel just lacks something
-the test needs.
+sctp_stream_in_reset() in net/sctp/stream.c sets the expected SSN back to 0
+and clears the skip history, but the TSN sequence carries on. An old FORWARD
+TSN isn't discarded by sctp_sf_eat_fwd_tsn() in net/sctp/sm_statefuns.c
+either, because sctp_tsnmap_check() returns 1 for an old TSN:
 
-tools/testing/selftests/net/config sets CONFIG_PACKET=y, so this is seen
-only on kernels built without that fragment. Missing SCTP support is
-already meant to be a skip, though, and run_helper() passes KSFT_SKIP
-through.
+	if (sctp_tsnmap_check(&asoc->peer.tsn_map, tsn) < 0)
+		goto discard_noforce;
 
-Could EAFNOSUPPORT be mapped to KSFT_SKIP here with a message giving the
-reason, or would you rather check for AF_PACKET once in sctp_inject.sh,
-next to the SCTP check?
+That seems to allow this sequence:
 
-[Severity: Low]
-Does this skip path in receiver_socket() in sctp_inject.c ever trigger when
-SCTP is unavailable?
+  - the peer sends a FORWARD TSN with cumulative TSN T that names stream S and
+    SSN s, and a copy is delayed in the network
+  - the peer resets its outgoing stream S
+  - a new reliable message on S, with SSN 0 and a first TSN above T, enters
+    partial delivery
+  - the old FORWARD TSN arrives
 
-inet_create() in net/ipv4/af_inet.c starts with a different error, and only
-changes it inside the loop:
+sctp_report_fwdtsn() correctly keeps the partial delivery, since pd_first_tsn
+is above T. sctp_ulpq_skip() compares only the stream and SSN, so any stale s
+from pd_ssn up to 32767 ahead of it passes both SSN_lt() checks, and the live
+message is aborted.
 
-	err = -ESOCKTNOSUPPORT;
-	rcu_read_lock();
-	list_for_each_entry_rcu(answer, &inetsw[sock->type], list) {
-		...
-		err = -EPROTONOSUPPORT;
-	}
+sctp_ssn_skip() then moves the expected SSN to s + 1. Are the remaining
+fragments of the live message dropped or rejected after that?
 
-SCTP is the only SOCK_SEQPACKET user in AF_INET, so without it the list is
-empty, ESOCKTNOSUPPORT is returned, and the helper exits with KSFT_FAIL.
+The commit message says that naming the message without the cumulative TSN
+reaching it is something "which only a peer that breaks RFC 3758 sends".
+Doesn't a compliant peer plus network delay or duplication also produce it?
 
-sctp_inject.sh checks /proc/net/sctp first, so this is seen only when the
-helper is run directly.
-
-errno is also read after perror(), which may have changed it. Could errno be
-saved first, and ESOCKTNOSUPPORT be accepted as well?
-
-[ ... ]
-
-> +/* Wait for a packet from the receiver whose first chunk is @type. */
-> +static int expect_chunk(uint8_t type, uint8_t *c, size_t size)
-> +{
-> +	int n, tries;
-> +
-> +	for (tries = 0; tries < 10; tries++) {
-> +		n = recv_pkt(c, size, 500);
-> +		if (n >= 4 && c[0] == type)
-> +			return n;
-> +	}
-
-[Severity: Medium]
-Can expect_chunk() in sctp_inject.c hide an ABORT sent by the receiver?
-
-Only drain() passes packets to note_chunks(). Here, packets whose first chunk
-isn't the wanted type are dropped without being counted, and chunks bundled
-after a matching one aren't looked at.
-
-This matters for restart_ends_pd and restart_ends_pd_idata, where the
-handshake runs while an association exists:
-
-send_step()
-  handshake()
-    expect_chunk(CHUNK_INIT_ACK)
-
-If the receiver sent an ABORT for the old association in that window, the
-other checks may not catch it. sctp_cmd_assoc_failed() also calls abort_pd(),
-which gives the one partial delivery abort these cases expect, and the new
-association would then deliver the same later reads.
-
-The commit message says a case passes only if "the receiver never sends an
-ABORT". Would calling note_chunks() on each packet read here close this?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/sctp_inject.sh b/tools/testing/selftests/net/sctp_inject.sh
-> new file mode 100755
-> index 0000000000000..84e9b8c958642
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/sctp_inject.sh
-> @@ -0,0 +1,268 @@
-
-[ ... ]
-
-> +	setup_cmd ip -n "$SRV_NS" link set veth0 up || return
-> +	setup_cmd ip -n "$PEER_NS" link set veth0 up || return
-
-[Severity: Low]
-Is veth0 in SRV_NS guaranteed to be able to transmit by the time setup() in
-sctp_inject.sh returns?
-
-It is brought up while its peer is still down, so its TX queue isn't
-activated then. When the peer comes up, veth_open() turns the carrier on for
-both ends, but the SRV_NS queue is activated later, from the linkwatch work:
-
-linkwatch_do_dev()
-  dev_activate()
-
-If the receiver answered before that, noop_qdisc would drop the INIT ACK.
-handshake() in sctp_inject.c sends INIT only once, so the case would fail.
-
-This hasn't been observed, and it needs the linkwatch work to be delayed
-across several process launches. The ip link show that follows queries only
-the PEER_NS device, and I couldn't confirm that ip neigh add always
-synchronizes the SRV_NS one.
-
-Would it make sense to wait for operstate UP on the SRV_NS device, or to
-resend INIT on timeout?
-
-[ ... ]
-
-> +# The same when the FORWARD TSN names the message but stops below the
-> +# fragments handed over.
-> +test_fwdtsn_names_ordered_pd()
-> +{
-> +	run_helper fwdtsn_names_ordered_pd \
-> +		"FORWARD TSN reaching the first fragment handed over aborts partial delivery"
-> +}
-> +
-> +test_fwdtsn_names_pd_only()
-> +{
-
-[Severity: Low]
-This isn't a bug, but does the comment above test_fwdtsn_names_ordered_pd()
-in sctp_inject.sh belong to test_fwdtsn_names_pd_only() instead?
-
-In fwdtsn_names_ordered_pd the FORWARD TSN reaches the first fragment handed
-over, as the log string says:
-
-	S_DATA(0, F_B, 1, 0, FRAG), S_DATA(1, 0, 1, 0, FRAG),
-	S_FWD(0, 1, 0), ...
-
-The case where it stops below the fragment is fwdtsn_names_pd_only, which has
-no comment in the script:
-
-	S_DATA(1, F_B, 1, 0, FRAG), S_FWD(0, 1, 0),
-
-[ ... ]
-
-> @@ -0,0 +1,859 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Helper for sctp_inject.sh: a scripted SCTP peer, to send exact chunk
-> + * sequences at the kernel's SCTP receiver.
-> + *
-> + * The receiver is a SOCK_SEQPACKET socket in the current network namespace,
-> + * at SRV_ADDR. The peer sends and receives raw frames on veth0 in the
-> + * namespace given on the command line, which has no address, so that its
-> + * own SCTP stack never sees the association. Each chunk goes in a packet
-> + * of its own, and the receiver is read after every step. A test passes
-> + * if the reads match, the receiver never sends an ABORT, partial delivery
-> + * is aborted as often as expected, and the receiver holds no data at the
-> + * end.
-> + *
-> + * Notation in the tests below: DATA(tsn, flags, sid, ssn, len),
-> + * IDATA(tsn, flags, sid, mid, fsn, len), FWD(cum, sid, ssn), FWD_TSN(cum)
-> + * and IFWD(cum, sid, unordered, mid), with TSNs relative to the peer's
-> + * initial TSN. A read is its length, negative if it ended a message.
-> + *
-> + * Usage: sctp_inject <peer netns> <test>
-> + * Exit status: 0 pass, 1 fail, 4 skip.
-> + */
-> +#include <endian.h>
-> +#include <errno.h>
-> +#include <fcntl.h>
-> +#include <poll.h>
-> +#include <sched.h>
-> +#include <stdbool.h>
-> +#include <stdint.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <unistd.h>
-> +#include <arpa/inet.h>
-> +#include <linux/if_packet.h>
-> +#include <net/ethernet.h>
-> +#include <net/if.h>
-> +#include <netinet/in.h>
-> +#include <sys/ioctl.h>
-> +#include <sys/socket.h>
-> +#include <linux/sctp.h>
-> +
-> +#include "kselftest.h"
-> +
-> +#ifndef SOL_SCTP
-> +#define SOL_SCTP	132
-> +#endif
-> +
-> +#define SRV_ADDR	"10.0.0.1"
-> +#define PEER_ADDR	"10.0.0.2"
-> +#define SRV_PORT	5000
-> +#define PEER_PORT	5001
-> +#define PEER_TAG	0x11223344
-> +#define PEER_TSN	1000
-> +#define PD_POINT	1000
-> +#define FRAG		1200	/* payload of a fragment */
-> +#define LAST		100	/* payload of a last fragment or whole message */
-> +#define STEP_MS		30
-> +#define MAX_READS	16
-> +#define MAX_STEPS	8
-> +#define NO_SID		0xffff	/* a FORWARD TSN that names no stream */
-> +
-> +#define F_E		0x01
-> +#define F_B		0x02
-> +#define F_U		0x04
-> +
-> +#define CHUNK_DATA	0
-> +#define CHUNK_INIT	1
-> +#define CHUNK_INIT_ACK	2
-> +#define CHUNK_SACK	3
-> +#define CHUNK_ABORT	6
-> +#define CHUNK_COOKIE	10
-> +#define CHUNK_COOKIE_ACK 11
-> +#define CHUNK_IDATA	64
-> +#define CHUNK_FWD	192
-> +#define CHUNK_IFWD	194
-> +
-> +enum step_type { STEP_END, DATA, IDATA, FWD, IFWD, RESTART };
-> +
-> +struct step {
-> +	enum step_type type;
-> +	uint32_t tsn;		/* cumulative TSN for FWD and IFWD */
-> +	uint8_t flags;		/* the unordered flag for IFWD */
-> +	uint16_t sid;
-> +	uint32_t seq;		/* SSN or MID */
-> +	uint32_t fsn;
-> +	int len;
-> +};
-> +
-> +struct test {
-> +	const char *name;
-> +	bool intl;		/* negotiate I-DATA */
-> +	struct step steps[MAX_STEPS];
-> +	int reads[MAX_READS];	/* expected; 0 ends the list */
-> +	int any_reads;		/* or: this many bytes, last read ending it */
-> +	int pd_aborts;		/* expected partial delivery aborts */
-> +};
-> +
-> +#define S_DATA(t, f, s, n, l)	  { DATA, t, f, s, n, 0, l }
-> +#define S_IDATA(t, f, s, m, n, l) { IDATA, t, f, s, m, n, l }
-> +#define S_FWD(c, s, n)		  { FWD, c, 0, s, n, 0, 0 }
-> +#define S_FWD_TSN(c)		  { FWD, c, 0, NO_SID, 0, 0, 0 }
-> +#define S_IFWD(c, s, u, m)	  { IFWD, c, u, s, m, 0, 0 }
-> +#define S_RESTART		  { RESTART }	/* new tag and TSNs */
-> +
-> +static const struct test tests[] = {
-> +	/* The middle of a skipped ordered message arrives after the
-> +	 * FORWARD TSN. It is late, not a protocol violation. The first
-> +	 * fragment is past the partial delivery point, so the skip aborts
-> +	 * its partial delivery.
-> +	 */
-> +	{ .name = "late_ordered_data",
-> +	  .steps = { S_DATA(0, F_B, 1, 0, FRAG), S_FWD(0, 1, 0),
-> +		     S_DATA(2, 0, 1, 0, FRAG), S_DATA(1, F_B | F_E, 0, 0, LAST),
-> +		     S_DATA(3, F_B | F_E, 1, 1, LAST) },
-> +	  .reads = { FRAG, -LAST, -LAST }, .pd_aborts = 1 },
-> +	{ .name = "late_ordered_idata", .intl = true,
-> +	  .steps = { S_IDATA(0, F_B, 1, 0, 0, FRAG), S_IFWD(0, 1, 0, 0),
-> +		     S_IDATA(2, 0, 1, 0, 2, FRAG),
-> +		     S_IDATA(1, F_B | F_E, 0, 0, 0, LAST),
-> +		     S_IDATA(3, F_B | F_E, 1, 1, 0, LAST) },
-> +	  .reads = { FRAG, -LAST, -LAST }, .pd_aborts = 1 },
-> +	/* Fragments of a skipped message that arrived before the FORWARD
-> +	 * TSN, above its cumulative TSN, must go with the skip. Once the
-> +	 * late ones move the cumulative TSN past them, nothing else frees
-> +	 * them, and the next message can't start a partial delivery.
-> +	 */
-> +	{ .name = "early_ordered_data",
-> +	  .steps = { S_DATA(3, 0, 1, 0, FRAG), S_FWD(1, 1, 0),
-> +		     S_DATA(2, 0, 1, 0, FRAG), S_DATA(4, F_E, 1, 0, LAST),
-> +		     S_DATA(5, F_B, 2, 0, FRAG), S_DATA(6, F_E, 2, 0, LAST) },
-> +	  .reads = { FRAG, -LAST } },
-> +	/* Late fragments of a skipped unordered message must be dropped,
-> +	 * also after another message on the stream.
-> +	 */
-> +	{ .name = "late_unordered_idata", .intl = true,
-> +	  .steps = { S_IDATA(0, F_U | F_B, 1, 0, 0, FRAG),
-> +		     S_IFWD(0, 1, 1, 0),
-> +		     S_IDATA(1, F_U | F_B | F_E, 1, 1, 0, LAST),
-> +		     S_IDATA(2, F_U, 1, 0, 1, FRAG),
-> +		     S_IDATA(3, F_U | F_E, 1, 0, 2, LAST) },
-> +	  .reads = { FRAG, -LAST }, .pd_aborts = 1 },
-> +	/* An older I-FORWARD-TSN arriving after a newer one doesn't make
-> +	 * the receiver forget the newer skip: a late fragment of MID 5 is
-> +	 * still dropped.
-> +	 */
-> +	{ .name = "unordered_skip_highest", .intl = true,
-> +	  .steps = { S_IFWD(1, 1, 1, 5), S_IFWD(0, 1, 1, 3),
-> +		     S_IDATA(2, F_U, 1, 5, 1, FRAG),
-> +		     S_IDATA(3, F_U | F_B | F_E, 1, 6, 0, LAST) },
-> +	  .reads = { -LAST } },
-> +	/* The skip is still remembered just short of that distance. */
-> +	{ .name = "unordered_skip_remembered", .intl = true,
-> +	  .steps = { S_IFWD(0, 1, 1, 0),
-> +		     S_IDATA(1, F_U | F_B | F_E, 1, (1U << 30) - 1, 0, LAST),
-> +		     S_IDATA(2, F_U | F_E, 1, 0, 1, LAST) },
-> +	  .reads = { -LAST } },
-> +	/* A skipped unordered MID can be sent again 2^32 messages later,
-> +	 * so the skip is forgotten once the stream is 2^30 messages past
-> +	 * it, the shortest distance that does so.  MID 0 is then delivered,
-> +	 * not dropped as a late fragment.
-> +	 */
-> +	{ .name = "unordered_skip_expires", .intl = true,
-> +	  .steps = { S_IFWD(0, 1, 1, 0),
-> +		     S_IDATA(1, F_U | F_B | F_E, 1, 1U << 30, 0, LAST),
-> +		     S_IDATA(2, F_U | F_B | F_E, 1, 0, 0, LAST) },
-> +	  .reads = { -LAST, -LAST } },
-> +	/* A FORWARD TSN about an earlier message, sent twice, must not
-> +	 * abort the partial delivery of a live one.
-> +	 */
-> +	{ .name = "fwdtsn_beside_live_pd",
-> +	  .steps = { S_DATA(1, F_B, 1, 0, FRAG), S_DATA(2, 0, 1, 0, FRAG),
-> +		     S_FWD(0, 0, 0), S_DATA(3, 0, 1, 0, FRAG), S_FWD(0, 0, 0),
-> +		     S_DATA(4, F_E, 1, 0, LAST) },
-> +	  .any_reads = 3 * FRAG + LAST },
-> +	/* A FORWARD TSN that skips the rest of a message in partial
-> +	 * delivery must abort it, once. An unordered message can only be
-> +	 * skipped by TSN: this one names an abandoned message on another
-> +	 * stream.
-> +	 */
-> +	{ .name = "fwdtsn_skips_unordered_pd",
-> +	  .steps = { S_DATA(0, F_U | F_B, 1, 0, FRAG), S_FWD(2, 2, 0),
-> +		     S_DATA(3, F_U | F_B | F_E, 1, 0, LAST) },
-> +	  .reads = { FRAG, -LAST }, .pd_aborts = 1 },
-> +	/* A sender that frees the unsent rest of an abandoned message
-> +	 * without TSNs skips it up to the last fragment it sent. The next
-> +	 * TSN is then the first fragment of the next message.
-> +	 */
-> +	{ .name = "fwdtsn_reaches_unordered_pd",
-> +	  .steps = { S_DATA(0, F_U | F_B, 1, 0, FRAG), S_FWD_TSN(0),
-> +		     S_DATA(1, F_U | F_B, 1, 0, FRAG),
-> +		     S_DATA(2, F_U | F_E, 1, 0, LAST) },
-> +	  .reads = { FRAG, FRAG, -LAST }, .pd_aborts = 1 },
-> +	/* The same when more than one fragment was handed over: the
-> +	 * cumulative TSN reaches the first one, and the rest was freed.
-> +	 */
-> +	{ .name = "fwdtsn_reaches_pd_start",
-> +	  .steps = { S_DATA(0, F_U | F_B, 1, 0, FRAG),
-> +		     S_DATA(1, F_U, 1, 0, FRAG), S_FWD_TSN(0),
-> +		     S_DATA(2, F_U | F_B | F_E, 1, 0, LAST) },
-> +	  .reads = { FRAG, FRAG, -LAST }, .pd_aborts = 1 },
-> +	/* An ordered one is skipped by TSN and named. */
-> +	{ .name = "fwdtsn_skips_ordered_pd",
-> +	  .steps = { S_DATA(0, F_B, 1, 0, FRAG), S_FWD(1, 1, 0),
-> +		     S_DATA(2, F_B | F_E, 1, 1, LAST) },
-> +	  .reads = { FRAG, -LAST }, .pd_aborts = 1 },
-> +	/* The same when the FORWARD TSN reaches only the first of the
-> +	 * fragments handed over.
-> +	 */
-> +	{ .name = "fwdtsn_names_ordered_pd",
-> +	  .steps = { S_DATA(0, F_B, 1, 0, FRAG), S_DATA(1, 0, 1, 0, FRAG),
-> +		     S_FWD(0, 1, 0), S_DATA(2, F_B | F_E, 1, 1, LAST) },
-> +	  .reads = { FRAG, FRAG, -LAST }, .pd_aborts = 1 },
-> +	/* A peer can also name the message without its cumulative TSN
-> +	 * reaching it, against RFC 3758. Partial delivery must still end,
-> +	 * or the next message waits behind it.
-> +	 */
-> +	{ .name = "fwdtsn_names_pd_only",
-> +	  .steps = { S_DATA(0, F_B | F_E, 2, 0, LAST),
-> +		     S_DATA(1, F_B, 1, 0, FRAG), S_FWD(0, 1, 0),
-> +		     S_DATA(2, F_B | F_E, 1, 1, LAST) },
-> +	  .reads = { -LAST, FRAG, -LAST }, .pd_aborts = 1 },
-> +	/* Partial delivery of SSN 1 must wait for SSN 0, here a whole
-> +	 * message that fills the gap below it.
-> +	 */
-> +	{ .name = "pd_waits_for_whole",
-> +	  .steps = { S_DATA(1, F_B, 1, 1, FRAG),
-> +		     S_DATA(0, F_B | F_E, 1, 0, LAST),
-> +		     S_DATA(2, 0, 1, 1, FRAG), S_DATA(3, F_E, 1, 1, LAST) },
-> +	  .reads = { -LAST, 2 * FRAG, -LAST } },
-> +	/* The same when the message below is fragmented: it can't be
-> +	 * reassembled during partial delivery.
-> +	 */
-> +	{ .name = "pd_waits_for_fragmented",
-> +	  .steps = { S_DATA(2, F_B, 1, 1, FRAG), S_DATA(0, F_B, 1, 0, FRAG),
-> +		     S_DATA(1, F_E, 1, 0, LAST), S_DATA(3, F_E, 1, 1, LAST) },
-> +	  .reads = { -(FRAG + LAST), -(FRAG + LAST) } },
-> +	{ .name = "pd_other_stream",
-> +	  .steps = { S_DATA(1, F_B, 2, 0, FRAG), S_DATA(2, F_E, 2, 0, LAST),
-> +		     S_DATA(0, F_B | F_E, 1, 0, LAST) },
-> +	  .reads = { -(FRAG + LAST), -LAST } },
-> +	{ .name = "pd_unordered",
-> +	  .steps = { S_DATA(1, F_U | F_B, 1, 0, FRAG),
-> +		     S_DATA(2, F_U | F_E, 1, 0, LAST),
-> +		     S_DATA(0, F_B | F_E, 1, 0, LAST) },
-> +	  .reads = { -(FRAG + LAST), -LAST } },
-> +	{ .name = "pd_after_fwdtsn",
-> +	  .steps = { S_DATA(1, F_B, 1, 1, FRAG), S_FWD(0, 1, 0),
-> +		     S_DATA(2, 0, 1, 1, FRAG), S_DATA(3, F_E, 1, 1, LAST) },
-> +	  .reads = { 2 * FRAG, -LAST } },
-> +	/* A message with a later SSN must not be handed over first. */
-> +	{ .name = "pd_ssn_ahead",
-> +	  .steps = { S_DATA(0, F_B, 1, 1, FRAG), S_DATA(1, 0, 1, 1, FRAG),
-> +		     S_DATA(3, F_B | F_E, 1, 0, LAST),
-> +		     S_DATA(2, F_E, 1, 1, LAST) },
-> +	  .reads = { -LAST, -(2 * FRAG + LAST) } },
-> +	/* Partial delivery must go on once a whole message fills the gap
-> +	 * before it.
-> +	 */
-> +	{ .name = "pd_after_gap",
-> +	  .steps = { S_DATA(1, F_B, 2, 0, FRAG),
-> +		     S_DATA(0, F_B | F_E, 1, 0, LAST),
-> +		     S_DATA(2, 0, 2, 0, FRAG), S_DATA(3, F_E, 2, 0, LAST) },
-> +	  .reads = { -LAST, 2 * FRAG, -LAST } },
-> +	/* A whole fragmented message that a FORWARD TSN releases from the
-> +	 * ordering lobby must wait for the partial delivery on another
-> +	 * stream, not be read as its end.
-> +	 */
-> +	{ .name = "pd_lobby_reaped",
-> +	  .steps = { S_DATA(0, F_B, 2, 1, LAST), S_DATA(1, F_E, 2, 1, LAST),
-> +		     S_DATA(2, F_B, 1, 0, FRAG), S_FWD(1, 2, 0),
-> +		     S_DATA(3, F_E, 1, 0, LAST) },
-> +	  .reads = { FRAG, -LAST, -(2 * LAST) } },
-> +	/* Messages that waited in the lobby during partial delivery go
-> +	 * first when it ends, in order.
-> +	 */
-> +	{ .name = "pd_lobby_first",
-> +	  .steps = { S_DATA(0, F_B, 1, 0, FRAG),
-> +		     S_DATA(3, F_B | F_E, 2, 0, LAST),
-> +		     S_DATA(4, F_B, 2, 1, FRAG), S_DATA(5, F_E, 2, 1, LAST),
-> +		     S_DATA(1, 0, 1, 0, FRAG), S_DATA(2, F_E, 1, 0, LAST) },
-> +	  .reads = { FRAG, FRAG, -LAST, -LAST, -(FRAG + LAST) } },
-> +	/* A restart frees the rest of the message in partial delivery.
-> +	 * Messages after it, whole or fragmented, must not wait for it.
-> +	 */
-> +	{ .name = "restart_ends_pd",
-> +	  .steps = { S_DATA(0, F_B, 1, 0, FRAG), S_RESTART,
-> +		     S_DATA(0, F_B | F_E, 1, 0, LAST),
-> +		     S_DATA(1, F_B, 1, 1, FRAG), S_DATA(2, F_E, 1, 1, LAST) },
-> +	  .reads = { FRAG, -LAST, FRAG, -LAST }, .pd_aborts = 1 },
-> +	{ .name = "restart_ends_pd_idata", .intl = true,
-> +	  .steps = { S_IDATA(0, F_B, 1, 0, 0, FRAG), S_RESTART,
-> +		     S_IDATA(0, F_B | F_E, 1, 0, 0, LAST),
-> +		     S_IDATA(1, F_B, 1, 1, 0, FRAG),
-> +		     S_IDATA(2, F_E, 1, 1, 0, LAST) },
-> +	  .reads = { FRAG, -LAST, FRAG, -LAST }, .pd_aborts = 1 },
-> +};
-> +
-> +static const struct test *t;
-> +
-> +static int pkt_fd, ifindex;
-> +static uint8_t peer_mac[ETH_ALEN];
-> +static uint8_t srv_mac[ETH_ALEN];
-> +static uint32_t srv_tag;
-> +static uint32_t peer_tag = PEER_TAG;
-> +static uint32_t peer_tsn = PEER_TSN;	/* step TSNs count from here */
-> +static int aborts;
-> +
-> +struct reads {
-> +	int len[MAX_READS];
-> +	int n;
-> +	int bytes;
-> +	bool eor;		/* the last read ended a message */
-> +	int pd_aborts;
-> +	int pd_bad;		/* other partial delivery events */
-> +};
-> +
-> +static void die(const char *what)
-> +{
-> +	fprintf(stderr, "%s: %s\n", what, strerror(errno));
-> +	exit(KSFT_FAIL);
-> +}
-> +
-> +static uint32_t crc32c(const uint8_t *p, size_t len)
-> +{
-> +	uint32_t crc = ~0U;
-> +	int i;
-> +
-> +	while (len--) {
-> +		crc ^= *p++;
-> +		for (i = 0; i < 8; i++)
-> +			crc = crc & 1 ? (crc >> 1) ^ 0x82f63b78 : crc >> 1;
-> +	}
-> +	return ~crc;
-> +}
-> +
-> +static uint16_t ip_csum(const void *buf, int len)
-> +{
-> +	const uint16_t *p = buf;
-> +	uint32_t sum = 0;
-> +
-> +	for (; len > 1; len -= 2)
-> +		sum += *p++;
-> +	while (sum >> 16)
-> +		sum = (sum & 0xffff) + (sum >> 16);
-> +	return ~sum;
-> +}
-> +
-> +static void put16(uint8_t *p, uint16_t v)
-> +{
-> +	v = htons(v);
-> +	memcpy(p, &v, 2);
-> +}
-> +
-> +static void put32(uint8_t *p, uint32_t v)
-> +{
-> +	v = htonl(v);
-> +	memcpy(p, &v, 4);
-> +}
-> +
-> +static uint16_t get16(const uint8_t *p)
-> +{
-> +	uint16_t v;
-> +
-> +	memcpy(&v, p, 2);
-> +	return ntohs(v);
-> +}
-> +
-> +static uint32_t get32(const uint8_t *p)
-> +{
-> +	uint32_t v;
-> +
-> +	memcpy(&v, p, 4);
-> +	return ntohl(v);
-> +}
-> +
-> +/* Send one SCTP packet carrying @len bytes of chunks, padded already. */
-> +static void send_pkt(uint32_t tag, const uint8_t *chunks, size_t len)
-> +{
-> +	uint8_t buf[ETH_HLEN + 20 + 12 + 2048] = {};
-> +	struct sockaddr_ll sll = {
-> +		.sll_family = AF_PACKET,
-> +		.sll_ifindex = ifindex,
-> +		.sll_halen = ETH_ALEN,
-> +	};
-> +	uint8_t *ip = buf + ETH_HLEN;
-> +	uint8_t *sh = ip + 20;
-> +
-> +	if (len > sizeof(buf) - (sh + 12 - buf))
-> +		die("chunk too long");
-> +	memcpy(buf, srv_mac, ETH_ALEN);
-> +	memcpy(buf + ETH_ALEN, peer_mac, ETH_ALEN);
-> +	put16(buf + 2 * ETH_ALEN, ETH_P_IP);
-> +
-> +	ip[0] = 0x45;
-> +	put16(ip + 2, 20 + 12 + len);
-> +	ip[6] = 0x40;		/* DF */
-> +	ip[8] = 64;
-> +	ip[9] = IPPROTO_SCTP;
-> +	inet_pton(AF_INET, PEER_ADDR, ip + 12);
-> +	inet_pton(AF_INET, SRV_ADDR, ip + 16);
-> +	memcpy(ip + 10, &(uint16_t){ ip_csum(ip, 20) }, 2);
-> +
-> +	put16(sh, PEER_PORT);
-> +	put16(sh + 2, SRV_PORT);
-> +	put32(sh + 4, tag);
-> +	memcpy(sh + 12, chunks, len);
-> +	/* The CRC32c is stored little endian. */
-> +	memcpy(sh + 8, &(uint32_t){ htole32(crc32c(sh, 12 + len)) }, 4);
-> +
-> +	memcpy(sll.sll_addr, srv_mac, ETH_ALEN);
-> +	if (sendto(pkt_fd, buf, sh + 12 + len - buf, 0,
-> +		   (struct sockaddr *)&sll, sizeof(sll)) < 0)
-> +		die("sendto");
-> +}
-> +
-> +/* Receive the chunks of one SCTP packet from the receiver, or return 0
-> + * once @ms pass without one.
-> + */
-> +static int recv_pkt(uint8_t *chunks, size_t size, int ms)
-> +{
-> +	struct pollfd pfd = { .fd = pkt_fd, .events = POLLIN };
-> +	uint8_t buf[ETH_HLEN + 20 + 12 + 4096];
-> +
-> +	while (poll(&pfd, 1, ms) > 0) {
-> +		uint8_t *ip = buf + ETH_HLEN;
-> +		struct sockaddr_ll sll;
-> +		socklen_t slen = sizeof(sll);
-> +		ssize_t n;
-> +		int ihl, len;
-> +
-> +		n = recvfrom(pkt_fd, buf, sizeof(buf), 0,
-> +			     (struct sockaddr *)&sll, &slen);
-> +		/* Skip the peer's own packets. */
-> +		if (n < ETH_HLEN + 20 + 12 ||
-> +		    sll.sll_pkttype == PACKET_OUTGOING ||
-> +		    get16(buf + 2 * ETH_ALEN) != ETH_P_IP ||
-> +		    ip[9] != IPPROTO_SCTP)
-> +			continue;
-> +		ihl = (ip[0] & 0xf) * 4;
-> +		len = n - ETH_HLEN - ihl - 12;
-> +		if (len < 0 || (size_t)len > size)
-> +			continue;
-> +		memcpy(chunks, ip + ihl + 12, len);
-> +		return len;
-> +	}
-> +	return 0;
-> +}
-> +
-> +/* Count any ABORT among the chunks the receiver sent. */
-> +static void note_chunks(const uint8_t *c, int len)
-> +{
-> +	int off = 0;
-> +
-> +	while (off + 4 <= len) {
-> +		int clen = get16(c + off + 2);
-> +
-> +		if (clen < 4)
-> +			break;
-> +		if (c[off] == CHUNK_ABORT) {
-> +			printf("receiver sent an ABORT\n");
-> +			aborts++;
-> +		}
-> +		off += (clen + 3) & ~3;
-> +	}
-> +}
-> +
-> +static int pad4(int len)
-> +{
-> +	return (len + 3) & ~3;
-> +}
-> +
-> +static bool handshake(void);
-> +
-> +static void send_step(const struct step *s)
-> +{
-> +	uint8_t c[2048];
-> +	int len = 0;
-> +
-> +	memset(c, 0x5a, sizeof(c));
-> +	switch (s->type) {
-> +	case STEP_END:
-> +		return;
-> +	case RESTART:
-> +		/* A new INIT tag makes the COOKIE ECHO a restart. */
-> +		peer_tag++;
-> +		peer_tsn += 0x10000;
-> +		if (!handshake())
-> +			die("restart");
-> +		return;
-> +	case DATA:
-> +		len = 16 + s->len;
-> +		c[0] = CHUNK_DATA;
-> +		c[1] = s->flags;
-> +		put16(c + 2, len);
-> +		put32(c + 4, peer_tsn + s->tsn);
-> +		put16(c + 8, s->sid);
-> +		put16(c + 10, s->seq);
-> +		put32(c + 12, 0);
-> +		break;
-> +	case IDATA:
-> +		len = 20 + s->len;
-> +		c[0] = CHUNK_IDATA;
-> +		c[1] = s->flags;
-> +		put16(c + 2, len);
-> +		put32(c + 4, peer_tsn + s->tsn);
-> +		put16(c + 8, s->sid);
-> +		put16(c + 10, 0);
-> +		put32(c + 12, s->seq);
-> +		/* The PPID in a first fragment, the FSN in the others. */
-> +		put32(c + 16, s->fsn);
-> +		break;
-> +	case FWD:
-> +		len = s->sid == NO_SID ? 8 : 12;
-> +		c[0] = CHUNK_FWD;
-> +		c[1] = 0;
-> +		put16(c + 2, len);
-> +		put32(c + 4, peer_tsn + s->tsn);
-> +		if (s->sid != NO_SID) {
-> +			put16(c + 8, s->sid);
-> +			put16(c + 10, s->seq);
-> +		}
-> +		break;
-> +	case IFWD:
-> +		len = 16;
-> +		c[0] = CHUNK_IFWD;
-> +		c[1] = 0;
-> +		put16(c + 2, len);
-> +		put32(c + 4, peer_tsn + s->tsn);
-> +		put16(c + 8, s->sid);
-> +		put16(c + 10, s->flags ? 1 : 0);
-> +		put32(c + 12, s->seq);
-> +		break;
-> +	}
-> +	memset(c + len, 0, pad4(len) - len);
-> +	send_pkt(srv_tag, c, pad4(len));
-> +}
-> +
-> +/* Every partial delivery here is on stream 1. Without I-DATA, the event
-> + * always says stream 0.
-> + */
-> +static void note_pdapi(const struct sctp_pdapi_event *pe, struct reads *r)
-> +{
-> +	if (pe->pdapi_indication != SCTP_PARTIAL_DELIVERY_ABORTED ||
-> +	    (t->intl && pe->pdapi_stream != 1)) {
-> +		printf("unexpected partial delivery event %u on stream %u\n",
-> +		       pe->pdapi_indication, pe->pdapi_stream);
-> +		r->pd_bad++;
-> +		return;
-> +	}
-> +	printf("partial delivery aborted\n");
-> +	r->pd_aborts++;
-> +}
-> +
-> +/* Bytes the receiver still holds for the association: unread, or kept in
-> + * its reassembly and ordering queues.
-> + */
-> +static long assoc_rx_queue(void)
-> +{
-> +	/* 7 columns, TX_QUEUE, RX_QUEUE, UID, INODE, LPORT */
-> +	const char *fmt = "%*s %*s %*s %*s %*s %*s %*s %*u %lu %*s %*s %d";
-> +	unsigned long rxq;
-> +	char line[512];
-> +	long ret = -1;
-> +	FILE *f;
-> +	int lport;
-> +
-> +	f = fopen("/proc/net/sctp/assocs", "r");
-> +	if (!f)
-> +		return -1;
-> +	while (fgets(line, sizeof(line), f)) {
-> +		if (sscanf(line, fmt, &rxq, &lport) == 2 && lport == SRV_PORT)
-> +			ret = rxq;
-> +	}
-> +	fclose(f);
-> +	return ret;
-> +}
-> +
-> +/* Read everything the receiver has, then note what it sent the peer. */
-> +static void drain(int rfd, struct reads *r)
-> +{
-> +	static uint8_t buf[1 << 16];
-> +	uint8_t c[4096];
-> +	int n;
-> +
-> +	usleep(STEP_MS * 1000);
-> +	for (;;) {
-> +		struct iovec iov = { buf, sizeof(buf) };
-> +		struct msghdr msg = { .msg_iov = &iov, .msg_iovlen = 1 };
-> +		ssize_t len = recvmsg(rfd, &msg, MSG_DONTWAIT);
-> +
-> +		if (len < 0)
-> +			break;
-> +		if (msg.msg_flags & MSG_NOTIFICATION) {
-> +			union sctp_notification *sn = (void *)buf;
-> +
-> +			if (sn->sn_header.sn_type ==
-> +			    SCTP_PARTIAL_DELIVERY_EVENT)
-> +				note_pdapi(&sn->sn_pdapi_event, r);
-> +			continue;
-> +		}
-> +		if (r->n < MAX_READS)
-> +			r->len[r->n] = msg.msg_flags & MSG_EOR ? -len : len;
-> +		r->n++;
-> +		r->bytes += len;
-> +		r->eor = msg.msg_flags & MSG_EOR;
-> +	}
-> +	while ((n = recv_pkt(c, sizeof(c), 1)) > 0)
-> +		note_chunks(c, n);
-> +}
-> +
-> +static int receiver_socket(void)
-> +{
-> +	struct sockaddr_in sin = {
-> +		.sin_family = AF_INET,
-> +		.sin_port = htons(SRV_PORT),
-> +	};
-> +	struct sctp_assoc_value av = {
-> +		.assoc_id = SCTP_FUTURE_ASSOC,
-> +		.assoc_value = t->intl,
-> +	};
-> +	struct sctp_paddrparams pp = {
-> +		.spp_assoc_id = SCTP_FUTURE_ASSOC,
-> +		.spp_flags = SPP_HB_DISABLE,
-> +	};
-> +	struct sctp_event ev = {
-> +		.se_assoc_id = SCTP_FUTURE_ASSOC,
-> +		.se_type = SCTP_PARTIAL_DELIVERY_EVENT,
-> +		.se_on = 1,
-> +	};
-> +	struct linger lin = { .l_onoff = 1, .l_linger = 0 };
-> +	int fd, val;
-> +
-> +	fd = socket(AF_INET, SOCK_SEQPACKET, IPPROTO_SCTP);
-> +	if (fd < 0) {
-> +		perror("socket");
-> +		exit(errno == EPROTONOSUPPORT ? KSFT_SKIP : KSFT_FAIL);
-> +	}
-> +	val = 2;
-> +	if (setsockopt(fd, SOL_SCTP, SCTP_FRAGMENT_INTERLEAVE, &val,
-> +		       sizeof(val)))
-> +		die("SCTP_FRAGMENT_INTERLEAVE");
-> +	if (setsockopt(fd, SOL_SCTP, SCTP_INTERLEAVING_SUPPORTED, &av,
-> +		       sizeof(av))) {
-> +		perror("SCTP_INTERLEAVING_SUPPORTED");
-> +		exit(KSFT_FAIL);
-> +	}
-> +	val = PD_POINT;
-> +	if (setsockopt(fd, SOL_SCTP, SCTP_PARTIAL_DELIVERY_POINT, &val,
-> +		       sizeof(val)))
-> +		die("SCTP_PARTIAL_DELIVERY_POINT");
-> +	if (setsockopt(fd, SOL_SCTP, SCTP_PEER_ADDR_PARAMS, &pp, sizeof(pp)))
-> +		die("SCTP_PEER_ADDR_PARAMS");
-> +	if (setsockopt(fd, SOL_SCTP, SCTP_EVENT, &ev, sizeof(ev)))
-> +		die("SCTP_EVENT");
-> +	val = 1 << 20;
-> +	setsockopt(fd, SOL_SOCKET, SO_RCVBUF, &val, sizeof(val));
-> +	/* The peer never answers a SHUTDOWN, so end with an ABORT instead. */
-> +	if (setsockopt(fd, SOL_SOCKET, SO_LINGER, &lin, sizeof(lin)))
-> +		die("SO_LINGER");
-> +	inet_pton(AF_INET, SRV_ADDR, &sin.sin_addr);
-> +	if (bind(fd, (struct sockaddr *)&sin, sizeof(sin)) || listen(fd, 1))
-> +		die("bind/listen");
-> +	return fd;
-> +}
-> +
-> +/* Wait for a packet from the receiver whose first chunk is @type. */
-> +static int expect_chunk(uint8_t type, uint8_t *c, size_t size)
-> +{
-> +	int n, tries;
-> +
-> +	for (tries = 0; tries < 10; tries++) {
-> +		n = recv_pkt(c, size, 500);
-> +		if (n >= 4 && c[0] == type)
-> +			return n;
-> +	}
-> +	printf("no chunk of type %u from the receiver\n", type);
-> +	return -1;
-> +}
-> +
-> +/* INIT, INIT ACK, COOKIE ECHO, COOKIE ACK. */
-> +static bool handshake(void)
-> +{
-> +	uint8_t c[2048];
-> +	int n, off, len;
-> +
-> +	memset(c, 0, sizeof(c));
-> +	c[0] = CHUNK_INIT;
-> +	put32(c + 4, peer_tag);
-> +	put32(c + 8, 1 << 20);		/* a_rwnd */
-> +	put16(c + 12, 4);		/* outbound streams */
-> +	put16(c + 14, 4);		/* inbound streams */
-> +	put32(c + 16, peer_tsn);
-> +	off = 20;
-> +	put16(c + off, 0xc000);		/* Forward-TSN-Supported */
-> +	put16(c + off + 2, 4);
-> +	off += 4;
-> +	/* Supported Extensions */
-> +	put16(c + off, 0x8008);
-> +	c[off + 4] = CHUNK_FWD;
-> +	len = 5;
-> +	if (t->intl) {
-> +		c[off + 5] = CHUNK_IDATA;
-> +		c[off + 6] = CHUNK_IFWD;
-> +		len = 7;
-> +	}
-> +	put16(c + off + 2, len);
-> +	off += pad4(len);
-> +	put16(c + 2, off);
-> +	send_pkt(0, c, off);
-> +
-> +	n = expect_chunk(CHUNK_INIT_ACK, c, sizeof(c));
-> +	if (n < 20)
-> +		return false;
-> +	srv_tag = get32(c + 4);
-> +	len = get16(c + 2);
-> +	for (off = 20; off + 4 <= len && off + 4 <= n;
-> +	     off += pad4(get16(c + off + 2))) {
-> +		int plen = get16(c + off + 2);
-> +
-> +		if (plen < 4 || off + plen > n)
-> +			break;
-> +		if (get16(c + off) == 7) {	/* State Cookie */
-> +			uint8_t echo[2048];
-> +
-> +			if (pad4(plen) > (int)sizeof(echo))
-> +				break;
-> +			echo[0] = CHUNK_COOKIE;
-> +			echo[1] = 0;
-> +			put16(echo + 2, plen);
-> +			memcpy(echo + 4, c + off + 4, plen - 4);
-> +			memset(echo + plen, 0, pad4(plen) - plen);
-> +			send_pkt(srv_tag, echo, pad4(plen));
-> +			return expect_chunk(CHUNK_COOKIE_ACK, c,
-> +					    sizeof(c)) > 0;
-> +		}
-> +	}
-> +	printf("no State Cookie in the INIT ACK\n");
-> +	return false;
-> +}
-> +
-> +/* Open the packet socket on veth0 in @netns. */
-> +static void peer_socket(const char *netns)
-> +{
-> +	struct sockaddr_ll sll = {
-> +		.sll_family = AF_PACKET,
-> +		.sll_protocol = htons(ETH_P_IP),
-> +	};
-> +	int self, other, fd;
-> +	struct ifreq ifr = {};
-> +	char path[256];
-> +
-> +	snprintf(path, sizeof(path), "/run/netns/%s", netns);
-> +	self = open("/proc/self/ns/net", O_RDONLY);
-> +	other = open(path, O_RDONLY);
-> +	if (self < 0 || other < 0)
-> +		die("open netns");
-> +	if (setns(other, CLONE_NEWNET))
-> +		die("setns");
-> +
-> +	pkt_fd = socket(AF_PACKET, SOCK_RAW, htons(ETH_P_IP));
-> +	if (pkt_fd < 0)
-> +		die("AF_PACKET socket");
-> +	strcpy(ifr.ifr_name, "veth0");
-> +	if (ioctl(pkt_fd, SIOCGIFINDEX, &ifr))
-> +		die("SIOCGIFINDEX");
-> +	ifindex = ifr.ifr_ifindex;
-> +	if (ioctl(pkt_fd, SIOCGIFHWADDR, &ifr))
-> +		die("SIOCGIFHWADDR");
-> +	memcpy(peer_mac, ifr.ifr_hwaddr.sa_data, ETH_ALEN);
-> +	sll.sll_ifindex = ifindex;
-> +	if (bind(pkt_fd, (struct sockaddr *)&sll, sizeof(sll)))
-> +		die("bind AF_PACKET");
-> +
-> +	if (setns(self, CLONE_NEWNET))
-> +		die("setns");
-> +	close(other);
-> +	close(self);
-> +
-> +	/* The receiver's MAC, from veth0 in this namespace. */
-> +	fd = socket(AF_INET, SOCK_DGRAM, 0);
-> +	strcpy(ifr.ifr_name, "veth0");
-> +	if (fd < 0 || ioctl(fd, SIOCGIFHWADDR, &ifr))
-> +		die("receiver SIOCGIFHWADDR");
-> +	memcpy(srv_mac, ifr.ifr_hwaddr.sa_data, ETH_ALEN);
-> +	close(fd);
-> +}
-> +
-> +static bool check_reads(const struct reads *r)
-> +{
-> +	int i, n = 0;
-> +
-> +	if (t->any_reads) {
-> +		if (r->bytes == t->any_reads && r->eor)
-> +			return true;
-> +		printf("read %d bytes%s, expected %d ending a message\n",
-> +		       r->bytes, r->eor ? " ending a message" : "",
-> +		       t->any_reads);
-> +		return false;
-> +	}
-> +	while (n < MAX_READS && t->reads[n])
-> +		n++;
-> +	if (r->n == n && !memcmp(r->len, t->reads, n * sizeof(int)))
-> +		return true;
-> +	printf("reads:");
-> +	for (i = 0; i < r->n && i < MAX_READS; i++)
-> +		printf(" %d", r->len[i]);
-> +	printf(", expected:");
-> +	for (i = 0; i < n; i++)
-> +		printf(" %d", t->reads[i]);
-> +	printf("\n");
-> +	return false;
-> +}
-> +
-> +int main(int argc, char **argv)
-> +{
-> +	struct reads r = {};
-> +	int i, rfd;
-> +	long rxq;
-> +	bool ok;
-> +
-> +	if (argc != 3) {
-> +		fprintf(stderr, "usage: %s <peer netns> <test>\n", argv[0]);
-> +		return KSFT_FAIL;
-> +	}
-> +	for (i = 0; i < (int)ARRAY_SIZE(tests); i++)
-> +		if (!strcmp(argv[2], tests[i].name))
-> +			t = &tests[i];
-> +	if (!t) {
-> +		fprintf(stderr, "unknown test %s\n", argv[2]);
-> +		return KSFT_FAIL;
-> +	}
-> +
-> +	rfd = receiver_socket();
-> +	peer_socket(argv[1]);
-> +	if (!handshake())
-> +		return KSFT_FAIL;
-> +	drain(rfd, &r);
-> +
-> +	for (i = 0; i < MAX_STEPS && t->steps[i].type != STEP_END; i++) {
-> +		send_step(&t->steps[i]);
-> +		drain(rfd, &r);
-> +	}
-> +
-> +	ok = check_reads(&r);
-> +	if (aborts)
-> +		ok = false;
-> +	if (r.pd_aborts != t->pd_aborts || r.pd_bad) {
-> +		printf("%d partial delivery aborts, expected %d\n",
-> +		       r.pd_aborts, t->pd_aborts);
-> +		ok = false;
-> +	}
-> +	rxq = assoc_rx_queue();
-> +	if (rxq != 0) {
-> +		printf("receiver holds %ld bytes\n", rxq);
-> +		ok = false;
-> +	}
-> +	return ok ? KSFT_PASS : KSFT_FAIL;
-> +}
-
-[Severity: Low]
-Is it safe for ip_csum() in sctp_inject.c to read the header through a
-uint16_t pointer?
-
-The only caller, send_pkt(), passes ip, which points into a byte array
-on the stack:
-
-	uint8_t buf[ETH_HLEN + 20 + 12 + 2048] = {};
-	uint8_t *ip = buf + ETH_HLEN;
-
-Nothing guarantees that buf is 2-byte aligned, so *p++ can be a
-misaligned load, which may trap on strict-alignment architectures and
-would be reported by UBSan.
-
-Reading a uint8_t array through a uint16_t lvalue also breaks the strict
-aliasing rules. Unlike the kernel proper, this is built at -O2 without
--fno-strict-aliasing, see CFLAGS in tools/testing/selftests/net/Makefile.
-
-Compilers usually align a large stack array well enough, so this is
-unlikely to show up on common builds. But put16(), get16(), put32() and
-get32() right below already use memcpy() for such accesses.
-
-Could ip_csum() walk a const uint8_t pointer and load each 16-bit word
-with memcpy() as well?
+The stale SSN skip itself predates this patch, so avoiding only the abort
+wouldn't be enough. Could stale skip entries be ignored altogether, for
+example by comparing the cumulative TSN of the FORWARD TSN with the TSN at
+which the stream was last reset?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226231437.304988-1-austin.linux%40gmail.com
