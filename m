@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660086;
-	b=bl5/5YWvfeOf9Ih8wPrb43PXuS8bbLNYuBJB8h9LWojlUCwYwQFE7pCl3jwOC8mFrW1M
-	 AJ707oUa1gHbQFOOjDhpifbRLnbL62qHQgIgH0pwfQVXALy0BBIlgGbp7pnZpux9CI+mH
-	 WxwGtFkqO3LOlchZGN5QVRndFVOkR3NnHf8tTz0fcrusuBJ492+C2L5oZSmd7MA8bkmr5
-	 5CSz5dSHEkn8qyRmzZPYpYrPZ0gBydWS/i+EI+uxVcmn+vrZavXuGUJ2EZoxQL1EPW98/
-	 Vt1WNAt8MkyYKR8VEh/I2pztOmRHf/HQuczKoXZjE1zIdgD5zziCM3Nnc9/EMSu1Vhg==
+	t=1798660393;
+	b=xHXs/DJvW71tD2Nj0vpgHE+U/YoqmIyaA11o97RrD/hR4NAUZvG+0vNtaxgcZx8thm2r
+	 UulcDbyHyP0hoMuzH3sbj9Izll7v6uFpNpypQBEjFUWfSDfPgpn6B2NjshrgOBib9C8fy
+	 JiD8AVftks9pniADPGm2XAfaXjSXFOPFiRqoxLSSZQW0PlJzxt+BdNx3iipX4dvijiNfs
+	 5xLbAESzYJMff6jhDyQshcsCqU2qK7uJ9f09te2hFmmjv5uld2omw3d9G4LHSVtSER39z
+	 50dm2dZ02zGIxhnrO3KFKQurHzSafiVsgC80pDysmwEGZW0lytdJO5hPb6uIypXC1Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660086;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
-	b=Ds4IpTfic/+QGFhdfK/9VqorE8EHxEXUGV0I5OmvTRACL2Ab/s680QdjdTgzavGXWoId
-	 LhhHyq7d1m5BcKlWcgN3mKedODzowytTI27HV+vzP9xYriHJjYw1SknsIbV/JD5TqNlHH
-	 g1rBo6u457mfsoIfRbnEaWZN2h4HaGSTM0/du9KM2hN9h4lqVP9+ydT9TBJFxLnr65lxr
-	 lUAs5sCZDPN5b1ggK3gk8PYUya7ZMIvD/jKVnLzMM6ZKCTc54GvLxsByYhsgYniHJzyYW
-	 N/4WnMGqAbtGDkw9PvluggnjYQRMzpL4FXTSDNH0+bWtT7xoA89wRZw/zISxWxH9KyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660393;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JQftmKOJb1CiJtllyEuiD9fZJWOBqk8yAw49xctrTAE=;
+	b=lio3LpWGDPXaDY2FQWX5KcnzCtW/REW0laD+JNEBtcUjeulZ1xLsMHp8x0cZ3lV9yd4T
+	 M4daCZU0mwDtL+SonVC47pcJInrziIFhlKolF8LoleL7H5FxwVv/beDrWDVKDHaqUW3va
+	 Dg4IPVIAaix0eXBVpP6sTu0oCYsBtVBTqpoUr0MhaRcjz+0AkzHM4WJf7Xr0SBqKhLo9N
+	 CFvoiPlIcc4dkaJovbCGhXNzsFZHXelwtRDUjT/GWBNuqGntSp7GNNtZ7At7pl5eF1WBG
+	 +htvwDZHCNzd8oCgC0Kpchtf6nJ+ttIA607ZYPHAnomlZp9WbG5hDJKzHVPp5JLSIuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nU77djOx;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6ChQJDE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1A1606A692
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 19:48:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A1A1606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AAD606A31F;
+	Wed, 30 Dec 2026 19:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nU77djOx
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f1540b4945so2640700f8f.1
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 11:48:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798660085; x=1799264885; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
-        b=nU77djOxdjJLUiDvC1GQ1zIDxgRya5ltKswztrYImisWhMwXPmq4R0FNiNrwMGiNu7
-         nfdHIyICvVYlbVg0PMC6pJ//580ieJKYK12Gd7hFCuPU2Tn979cqzIxclSAyO7yDO7fm
-         47iA+BAhOOdgOlsMXxZZdQ5fF47xUvryuVxrHBejbcN0J+JfzXRffIekWwdg6fKlE5xX
-         ijBjDR5RwE02k8yVoAjD569DawUk4e91bl4mPzlWQTa6stBqmA3appHVXA4iGWdoBiYC
-         YjRHmsfcuLcsaieI7uSL0NiAH23JZZkvrqbFPSDhsvE81B7m5lVrSgCK/fAsx9H3ZCkb
-         bBcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798660085; x=1799264885;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
-        b=zp5qa6HC+5XcSsnJL4N5QxVMTO3/+7sUOKp5wLr8pJhC/gVCqpR4juc+fvimpqdkDt
-         uEGS0MhJT4Fq8FL5s3OJvjvEfSJgd/gbgJEEZVbMJ9Wleb2teL6C2WleIeR+h376c7Yq
-         s20O715BZia/FiKRifenJ9hjC9KZVUk4WLc0B/7NQimah80SdD1cFEEyyEfBoC0wXAXm
-         BojlXZ7q6ZEBWK3ugjeyGA2UANIiYro1E5daGaCDO7AgXTPkcPoyjA+t8LMISYRSO2i6
-         qcWMP1S64adVO1fGRY6KqWLRFHqMzSePcmklGc747hPpB699wN7DNPs/41lPV0EXP7df
-         L5kA==
-X-Gm-Message-State: AB4q+uGUhb8uFppvcSF9WCQY0kJK6kfpylY5auq0ScvfYy3sHMXZCgpH
-	mq9VoAm6m0aJkvV0Xljx8SbyWwghGP3v7oRjoTYFUmYHSjS9TBoFUdamReFW8P3VhQg=
-X-Gm-Gg: AZFdTZfofbauar2aQLVhBAkCg5dsIEVoWEDNVskDw3cy3YruOKn6he75DLB4wPP6OZJ
-	/9IWlpuK8EOULwOU783NYIym3lxXXLMWJtv7N/JCW1Vzd+y9tDnKQOZumcjRNKwZdoG387duEXx
-	kqo9mRx5VUWuC7+BLaXfPAuCGRuhUT61j5Oohj9AaxQZjxfY5nRz7cspqI7FfgzUdXvHJaBLUKr
-	KLkoSfXmYpreBMts53AFeIpGg0d0Dd/iQwUjL+eVlsfcg+FtNsC2ICCw33iOmpAxWb8C05YidXT
-	95myKMk1CwmFbXyYr0J2z620l92SC8oSqed7W7tOV/WsOvqdMWBXTGgNaLQeYoLS7skDGSpJ6IS
-	PNkisRIDJwor05tKx/5A5GCwElzfuc7bAJUQkLRoCjGgnUVMeYj5TJRm5L10U48WfE/yYeGj3ba
-	AGih0Za+5Sat/Mo5T3vsRZn+7CfBV02kDodRh+NVpyIref7MKNAHRkklxCZ1WdXC2sROViIrtDR
-	+XHoS1MO9txTxcfN6eGx/6N6AVcrJGNHpdqWdrUMn6MsQe8GDflZWlwS/jYkWRW8a7GkFdnDa81
-	xF/3UGXEH/+VGAJAAgNFqQa4hvkybAVGBjP+92XwUwyFdzf/c/pEhCKT5PR9aK9ziDY2jS9IJ6o
-	ZykEJXexYP+fU/8jjuJ2yysxGnT3f4O0bM9dKUaK2UjGK
-X-Received: by 2002:a05:6000:471c:b0:4a7:b365:19df with SMTP id ffacd0b85a97d-4f00e0e021bmr50047787f8f.35.1798660084803;
-        Wed, 30 Dec 2026 11:48:04 -0800 (PST)
-Received: from nixos ([2a0d:e487:6ef:7157:76c6:b8a2:cffe:8619])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm59248468f8f.26.2026.12.30.11.48.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:48:04 -0800 (PST)
-From: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
-To: netdev@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: linux-kernel@vger.kernel.org,
-	Wang Lei <wang840925@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Steve French <stfrench@microsoft.com>,
-	Thorsten Blum <blum@kernel.org>,
-	BINAND Nicolas <nibi8z@proton.me>,
-	Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
-Subject: [PATCH v3 2/2] NFSv4: reject id_resolver keys not requested by the idmapper
-Date: Wed, 30 Dec 2026 20:47:43 +0100
-Message-ID: <20261230194743.427843-3-titouan.ameline@gmail.com>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <20261230194743.427843-1-titouan.ameline@gmail.com>
-References: <20261229001646.338502-1-titouan.ameline@gmail.com>
- <20261230194743.427843-1-titouan.ameline@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6ChQJDE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB6291F000DA;
+	Wed, 30 Dec 2026 19:53:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798660393;
+	bh=JQftmKOJb1CiJtllyEuiD9fZJWOBqk8yAw49xctrTAE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=W6ChQJDEMu8MDYPJfpipzGGpQD9Bk5cKtzRwwq+JR+G9/acP0JNf6zFz0dkqQQRFk
+	 3DFzKMAN9MFKkmCxCQPIsUZfOiz8hVqoKQ3UpKuTggCOvdktBtzDBm9S6kHysUm0Gn
+	 wqLpXL0JFjll4ynab54RAcjfDI5EUfKo7Fm0YongsIf5esshP/mconsjTrNufU5g4x
+	 q15z5DJv5qTr9yUvC4HWNuHiM0jsR/1K5wv6//O7oVqrkB6Xp+szwuHPL8pzRVwCqB
+	 D7xoGBMzBv/CR46pcfd+1+X/lcrrkopq/Hw5q38hyQzDwHyk6vYoaDLzxqrvgZULlJ
+	 emPBiYBLqYJmg==
+From: Jakub Kicinski <kuba@kernel.org>
+To: justiceupholdyqm@gmail.com
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	netdev@vger.kernel.org,
+	bharat@chelsio.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v6] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+Date: Wed, 30 Dec 2026 11:53:05 -0800
+Message-ID: <20261230195305.2883125-1-kuba@kernel.org>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <179819474894.24688.7109767202166191650@gmail.com>
+References: <179819474894.24688.7109767202166191650@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -118,74 +63,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The id_resolver key type has exactly the same shape as dns_resolver. No
-vet_description() and no ->request_key(), so an unprivileged task can
-create an id_resolver key with a description it chooses, and the kernel
-runs /sbin/request-key for it.
-
-This patch is more defense in depth of the same kind of patterns !
-
-Did the same as first patch about publish cache credentials before 
-registering the key type so the new vet_description cant observe a 
-NULL cache during module load
-
-Fixes: 955a857e0626 ("NFS: new idmapper")
-Reported-by: BINAND Nicolas <nibi8z@proton.me>
-Signed-off-by: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
 ---
- fs/nfs/nfs4idmap.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
 
-diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-index f629c397557d..48507091ef13 100644
---- a/fs/nfs/nfs4idmap.c
-+++ b/fs/nfs/nfs4idmap.c
-@@ -183,8 +183,16 @@ static int nfs_map_numeric_to_string(__u32 id, char *buf, size_t buflen)
- 	return snprintf(buf, buflen, "%u", id);
- }
- 
-+static int id_resolver_vet_description(const char *description)
-+{
-+	if (current_cred() != id_resolver_cache)
-+		return -EPERM;
-+	return 0;
-+}
-+
- static struct key_type key_type_id_resolver = {
- 	.name		= "id_resolver",
-+	.vet_description = id_resolver_vet_description,
- 	.preparse	= user_preparse,
- 	.free_preparse	= user_free_preparse,
- 	.instantiate	= generic_key_instantiate,
-@@ -217,6 +225,11 @@ int nfs_idmap_init(void)
- 		goto failed_put_cred;
- 	}
- 
-+	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-+	cred->thread_keyring = keyring;
-+	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-+	id_resolver_cache = cred;
-+
- 	ret = register_key_type(&key_type_id_resolver);
- 	if (ret < 0)
- 		goto failed_put_key;
-@@ -225,15 +238,12 @@ int nfs_idmap_init(void)
- 	if (ret < 0)
- 		goto failed_reg_legacy;
- 
--	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
--	cred->thread_keyring = keyring;
--	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
--	id_resolver_cache = cred;
- 	return 0;
- 
- failed_reg_legacy:
- 	unregister_key_type(&key_type_id_resolver);
- failed_put_key:
-+	id_resolver_cache = NULL;
- 	key_put(keyring);
- failed_put_cred:
- 	put_cred(cred);
+This commit bounds the ETHTOOL_GRXCLSRLALL walk in get_rxnfc() by the filter
+table size and propagates errors other than -ENOENT. It also checks for a
+NULL adap->ethtool_filters, returns -EMSGSIZE when the caller's buffer is too
+small, and returns -EAGAIN while CXGB4_FULL_INIT_DONE is clear.
+
+> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+> index c72c0bcd45c80..320f791292534 100644
+> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+> @@ -1801,19 +1801,31 @@ static int get_rxnfc(struct net_device *dev, struct ethtool_rxnfc *info,
+>  
+>  	switch (info->cmd) {
+>  	case ETHTOOL_GRXCLSRLCNT:
+> +		if (!adap->ethtool_filters)
+> +			return -EOPNOTSUPP;
+>  		info->rule_cnt =
+>  		       adap->ethtool_filters->port[pi->port_id].in_use;
+>  		return 0;
+>  	case ETHTOOL_GRXCLSRULE:
+>  		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
+>  	case ETHTOOL_GRXCLSRLALL:
+> +		if (!(adap->flags & CXGB4_FULL_INIT_DONE))
+> +			return -EAGAIN;
+
+[Severity: Medium]
+Can this check in get_rxnfc() make ETHTOOL_GRXCLSRLALL fail on a healthy
+adapter that has been probed but never opened?
+
+The commit message describes the check as covering "a device that is going
+down", but CXGB4_FULL_INIT_DONE is only set in cxgb_up():
+
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:cxgb_up() {
+    ...
+	adap->flags |= CXGB4_FULL_INIT_DONE;
+    ...
+}
+
+That runs on the first cxgb_open() or during EEH recovery, so the flag is
+also clear from probe until a port is first opened.
+
+In that state ethtool_filters is normally allocated and in_use is 0, since
+cxgb4_ntuple_set_filter() requires the same flag. An empty list would be the
+accurate answer.
+
+Before this patch, a query with rule_cnt == 0 skipped the loop, set
+info->data and returned 0. Now it returns -EAGAIN, while the
+ETHTOOL_GRXCLSRLCNT query that normally precedes it still succeeds and
+reports 0 rules.
+
+The two commands also seem to disagree in two other states:
+
+  - after cxgb_down() in eeh_reset_prepare(), in_use is not cleared, so
+    ETHTOOL_GRXCLSRLCNT can report N > 0 rules while ETHTOOL_GRXCLSRLALL
+    returns -EAGAIN
+
+  - on the fw_attach_fail path, ETHTOOL_GRXCLSRLCNT returns -EOPNOTSUPP but
+    ETHTOOL_GRXCLSRLALL returns -EAGAIN, because the flag is tested before
+    the NULL table
+
+Is the check needed here? Without it, in_use > rule_cnt already returns
+-EMSGSIZE, and a walk with rule_cnt > 0 gets -EAGAIN from the first
+cxgb4_ntuple_get_filter() call, which the new loop propagates.
+
+Could it be dropped, or could the missing table be tested first, with -EAGAIN
+returned only when in_use is non-zero?
+
+> +		if (!adap->ethtool_filters)
+> +			return -EOPNOTSUPP;
+>  		info->data = adap->ethtool_filters->nentries;
+> -		while (count < info->rule_cnt) {
+> +		if (adap->ethtool_filters->port[pi->port_id].in_use >
+> +		    info->rule_cnt)
+> +			return -EMSGSIZE;
+> +		for (index = 0; index < adap->ethtool_filters->nentries &&
+> +		     count < info->rule_cnt; index++) {
+>  			ret = cxgb4_ntuple_get_filter(dev, info, index);
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can
+this walk still hit a NULL pointer dereference or a use-after-free on struct
+filter_entry?
+
+cxgb4_ntuple_get_filter() treats a set bit in the ethtool bitmap as proof
+that the entry exists, and does not check f:
+
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c:cxgb4_ntuple_get_filter() {
+    ...
+	f = cxgb4_get_filter_entry(adap, ftid);
+
+	cxgb4_fill_filter_rule(&cmd->fs, &f->fs);
+    ...
+}
+
+For hash filters, cxgb4_get_filter_entry() returns lookup_tid(), which is
+NULL once the tid has been removed.
+
+The entry is freed from the firmware event queue handler:
+
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.c:hash_del_filter_rpl() {
+    ...
+	clear_filter(adap, f);
+	cxgb4_remove_tid(t, 0, tid, 0);
+	kfree(f);
+    ...
+}
+
+This takes no lock shared with the ethtool reader, does not wait for an RCU
+grace period, and does not update the ethtool bitmap. The bit is only cleared
+in cxgb4_ntuple_del_filter(), when cxgb4_flow_rule_destroy() returns 0.
+
+There appear to be two ways to leave the bit set after the entry is freed.
+
+The first is device removal. remove_one() deletes the filters without RTNL
+and before the netdevs are unregistered:
+
+remove_one()
+  clear_all_filters()
+    cxgb4_del_filter()
+      hash_del_filter_rpl()     <- from the firmware reply, frees f
+  ...
+  unregister_netdev()
+
+In between, the netdev is still registered and CXGB4_FULL_INIT_DONE is still
+set, so the ioctl passes every check, including the new ones.
+
+The second is a delete timeout. cxgb4_del_filter() gives up after 10 seconds:
+
+	ret = wait_for_completion_timeout(&ctx.completion, 10 * HZ);
+	if (!ret)
+		return -ETIMEDOUT;
+
+The bitmap bit and in_use are then kept, but a late reply still frees the
+entry. Would every later ETHTOOL_GRXCLSRLALL or ETHTOOL_GRXCLSRULE on that
+location then dereference NULL?
+
+If the reader fetches f just before the kfree(), it would read freed memory
+instead. TCAM entries are not freed, but filter_rpl() clears them in place,
+so could a reader also report a torn or all-zero rule as valid?
+
+A NULL check on f would stop the deterministic oops. Closing the race would
+also need a shared lock or RCU-deferred freeing, with the bitmap cleared
+whenever a filter is torn down.
+
+>  			if (!ret)
+>  				rules[count++] = index;
+> -			index++;
+> +			else if (ret != -ENOENT)
+> +				return ret;
+>  		}
+
+[ ... ]
 -- 
-2.51.2
-
+pw-bot: cr
