@@ -1,73 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798596780;
-	b=GJU80Szwc2TT9Ch8q0y7G7Mw2lN+uxIulE5Cz1vKDkqERyrN34fn0yuHNkJCG0KnnhJy
-	 2a5ZQdQLKXLntRxDLjWkJOhU5hiJouCuaA/Ez4BjfpskKABaspaEiZEq4LE3/M5iAN3jC
-	 2AZiIyw/+kIk2GpKG80kNDV1nH2CxCiA72RfkdumEZXsriNhgvCCGi9anHN18dBtQlNug
-	 e/YyqjUsyIxO6SPJvOseoNtlvvW9mACkqBMMKyA5M7EYo5Y8YtRlzHXrmB7NQP9bX/aAo
-	 s0a53sGYECbAqCpuwN2OrzyejYm8hA+KX05Pj/tbHsMlDNbHENKSrgTVVzmskbZjLFA==
+	t=1798596994;
+	b=NnOwd7bQWOa0AgTVNEyEAgNNcJ++k9R3HeGxZ43gDAtIyz5Be+KPyruIzpI44dIa85Fu
+	 6fepvtAjLA5xOVOjKPyMIdhDHGaVLsmlPUHyyvKbMMOo70F/+965ElbNUrnuu5CvuCsKg
+	 zaEWtOWTQVxc8sEbGAVIfBuqaXGnq/7c/o/USLEaJzN/NpPASInHM+O90j7ALJsWRCtHN
+	 6wOPyOAQxBdJvOeQWkY4I2jvQe8C0Pd3yG7YsenywKk7xl/DRBVfjOqAiYZVnDaeWUHld
+	 erREfvyWyzZEOJfWSJ5yYLpzfBcRZiIDShICsEEzleW5SWkC58YjuRPleX9FIT7Og1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798596780;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=Ud5iZM2iUnRoXX9HPnbBT9IJVRpCWQDaYdQsjXsGKTI=;
-	b=BTFoAWayNJPqbQg6qK2iGioh/yeRgsJarkX7i49tdSx9ZQJvfC7+I2bTQkNetEkI59AY
-	 +U4PepcwgiweaMDSWR+lW9gTmm05kAYykRn4zY5jrXWiC3QqcJSmJ0m/E/1esGULFvbbO
-	 PUnI5ikcbWsjz5gCmXk9pS6yD8eIvIC+BVmI/GL0RrLzJE4oVPsu1EKU6cTM1EtRfPZ+M
-	 6CtdScS7cDgAIR520VbXvgoHRNLSo17QHiWnE6ueiauUu6eORWflqdCrXM9YAjaW1G6oR
-	 vPm8H6jENbOYVyZLaM57Sh0zheai0dtJMpCjJJtlmNnsPAFu+maEZKVigLbrQLx+/dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798596994;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=WRlGh0r9aT/m0Jk5+M65678si0Ll27I+ahbsnGBvoaP9E+2xARw73g2EOAKdQo38X3FM
+	 CjeyWOPP7REpNuAkdbDd15t0bUAuY3Vf8OUTilTIiw/nWunc741lNcGHK1RGJRa4zy42J
+	 LNgI2hTqDY5tnCDWCeFcNt4itJeZYzB27Qxd3BPcE2rnTewYXjio4UdgT37JusI+ew45U
+	 siuSBkZPuQ+bgMGbCuY+oxMyIj0BB8xihxPHVvRH6ese3SRSQdfnkwUqsLxAHlmgsyagS
+	 Og86K7+D9HUsE0iBNXiaRERh7A4TVsWdKMeHA2F2MuycT1pRGKZC7Bs9evV5jaCWKNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realsil.com.cn;
-	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=SzgX+aiS;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B216rwJO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BBC606A31F;
-	Wed, 30 Dec 2026 02:12:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58BBC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086A5606A31F;
+	Wed, 30 Dec 2026 02:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=SzgX+aiS
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BU2Ccm563781922, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1798596759;
-	bh=Ud5iZM2iUnRoXX9HPnbBT9IJVRpCWQDaYdQsjXsGKTI=;
-	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=SzgX+aiSrKzsbFAxbLdNiO5KMB81C2ttdcUWom++HkI7hKYOIb3uRQ8MA11DI5u5B
-	 znVXfMIqxnLEBTTUQer4nBWUSHDimYagXx9rPUSFONmFIyzifRxlqeCR3DwIsMCBvv
-	 iFizRiCo++bw6sUvGD7vk9wW5oveHOuWH+ZC/zsGXJCaUjEfM74/CwAax2J3jpHdh3
-	 0M8w8D+0YsAwRBJeGWgzLTs0gcGQJ1UQO4uzr6VVijcNaORTJ9QQ0XDyro4MHifJEl
-	 PbhN4FSkKFmAATtHdIiIi1a2d/SKdw3UIbcu9wtZudGDmlsRz4c1e7ZQN/OwB7aw2L
-	 L4ZAfGpwPGCgQ==
-Received: from RS-EX-MBS2.realsil.com.cn ([172.29.17.102])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BU2Ccm563781922
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 30 Dec 2026 10:12:39 +0800
-Received: from RS-EX-MBS1.realsil.com.cn (172.29.17.101) by
- RS-EX-MBS2.realsil.com.cn (172.29.17.102) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 10:12:38 +0800
-Received: from 172.29.37.154 (172.29.37.152) by RS-EX-MBS1.realsil.com.cn
- (172.29.17.101) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
- Transport; Wed, 30 Dec 2026 10:12:38 +0800
-From: javen <javen_xu@realsil.com.cn>
-To: <hkallweit1@gmail.com>, <nic_swsd@realtek.com>, <andrew+netdev@lunn.ch>,
-	<davem@davemloft.net>, <edumazet@google.com>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <horms@kernel.org>
-CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Javen
-	<javen_xu@realsil.com.cn>
-Subject: [Patch net v1 1/2] r8169: disable TSO when gso_size exceeds TD_MSS_MAX
-Date: Wed, 30 Dec 2026 10:12:16 +0800
-Message-ID: <20261230021217.2005-2-javen_xu@realsil.com.cn>
-X-Mailer: git-send-email 2.50.1.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B216rwJO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CFF41F000D9;
+	Wed, 30 Dec 2026 02:16:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798596993;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=B216rwJOFUBgHMy4Fm/hMqsRmOS1lvOjwJ56otIdAtLxnCgIupRTzXEb2A2MBOTmW
+	 kIrQwMxboyzz5vDS8F8jxuWJHpvaoChwPmIS4pj2gvALR+nfCzRb1ruGgTiF2cvsPJ
+	 9DkeVdFhEdPG+nxNK/C36P6WX+e2NQcNmBtY0+j2yJm83aTyreplv7wWJQtwAHmj1S
+	 CPl9gvQ/JY1rXRD/Ulr6HeIOSFpRBXjmhZvgELbVfcH75Z2Up8JPTFvDgOUDZ994Zh
+	 3GvCuKXfUGHiQYmWDy2YJV6hFScz71cDLqMjLyL09XVOhCwXMV1bXKXtPRSKdrA/u6
+	 0gLKa/ATLahCQ==
+From: netdev-bot+sinfo@kernel.org
+To: javen <javen_xu@realsil.com.cn>
+Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: 
+ Re: [Patch net v1 0/2] r8169: fix TD_MSS_MAX overflow and RTL8127a TSO
+Date: Wed, 30 Dec 2026 02:16:32 +0000
+Message-ID: <179859699267.3287.3750052313809818926@kernel.org>
 In-Reply-To: <20261230021217.2005-1-javen_xu@realsil.com.cn>
 References: <20261230021217.2005-1-javen_xu@realsil.com.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,40 +63,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 
-From: Javen <javen_xu@realsil.com.cn>
+Hi!
 
-Commit 4abc3c04810b ("r8169: improve handling of TD_MSS_MAX") assumed the
-device MTU limits MSS to TD_MSS_MAX. However, forwarded GSO skbs from
-jumbo-MTU ports bypass the MTU check and can reach xmit with gso_size >
-TD_MSS_MAX, overflowing the 11-bit MSS field into adjacent Tx descriptor
-flags in the v1/v2 paths.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Disable TSO in rtl8169_features_check() when gso_size exceeds
-TD_MSS_MAX.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Fixes: 4abc3c04810b ("r8169: improve handling of TD_MSS_MAX")
-Signed-off-by: Javen <javen_xu@realsil.com.cn>
----
- drivers/net/ethernet/realtek/r8169_main.c | 3 +++
- 1 file changed, 3 insertions(+)
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-index cc4d34630c95..e234ddefa430 100644
---- a/drivers/net/ethernet/realtek/r8169_main.c
-+++ b/drivers/net/ethernet/realtek/r8169_main.c
-@@ -5192,6 +5192,9 @@ static netdev_features_t rtl8169_features_check(struct sk_buff *skb,
- 		if (tp->mac_version == RTL_GIGA_MAC_VER_34)
- 			features = rtl8168evl_fix_tso(skb, features);
- 
-+		if (skb_shinfo(skb)->gso_size > TD_MSS_MAX)
-+			features &= ~NETIF_F_ALL_TSO;
-+
- 		if (skb_transport_offset(skb) > GTTCPHO_MAX &&
- 		    rtl_chip_supports_csum_v2(tp))
- 			features &= ~NETIF_F_ALL_TSO;
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
