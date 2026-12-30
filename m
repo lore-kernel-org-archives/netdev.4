@@ -1,106 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798616002;
-	b=OwzF2MinZX2jEInILTI7cZ/TwGom+gaeeJ0WJBUjLBdfgp8H9X0asVyDLCvRuWqn5yWl
-	 Bnv+B9UBP6XpQYneG4Nfw7p4T3bAwhZqto+PawzfrjahU5/ZEBZo9WGuaBLW6qqMIEIu3
-	 9lAya727NRxv8yAISDwAZ0/m8ZPw4wPrL+vdKgev6Uw/v6CSscQazuao/KBV4DoKfbS+Z
-	 jAtZ3bBaR570LDN6W3M+ABfzFX0/PXkXsC/C3+62d+BrvkCyUxxlGIbwqhptPG9aaD1+G
-	 iLePsrHsUKf9Sa7S0IH4+sgTSsqeeR5YdmuSvticm53Uk2A5ycrkEfQWAhWTcDBVP6g==
+	t=1798616033;
+	b=oiADVR+UbQPNinP5PtnTPAXuXwguc/GhF/09uVmgcVDgKGiZ/yDn+9CbBELiEYOymz4s
+	 +3nqLP5w87ZykaX67oCuc3sXC+oFFtq8IGHjNAnF7Ep2ghQw75xFYGiWEnP/13z5CHjqm
+	 msz10o8fHh5lLiCRzRv455pmXcAHZWnEezbBouFFthZTCZPrVVuVmml70kJ22IvXCJNmM
+	 iGekQ4hN5Iwwe6GJkKK1yEfmd0+8X5qlohF0wAPZ/1jkHUMwPwYchIb8V6nQUDB9D3gMj
+	 34M+9tRp4FZvOcCf0HdoKSwnqelIg8+ctkS/AngD9/GFbkZz5qZpxfcBCl3azszKIdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798616002;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2lMTgycXK2N7ExX1N+axlUp8AiO1Qu7PD44GWNXwD9s=;
-	b=rOG4uYJX414mnhjvYP3hiTOH9maXYZabzX1fr8ZoucCCSdR7EMQ8e+75cJTpOilnt5IS
-	 qkvDdMHAO3yFL+2I9WQo6hdcd9Emn0yXv5CpC80Xsqk6kmIJb5fPRcy+J6bSfFq0XLAkD
-	 qw/hJj5byTBWuUgkS5q77kQdUPOMN03bD9nGcEBEUOE9DWegiAxTWFo+qYSwknonmglSR
-	 vsDiVsKlJJoUGnmqG3cfWCciqUxZd/teE65dFDWbCt+Tzaga2/vWy9fRiqegl9PAHOTni
-	 IvPWGDsBJJvUOy81dl9Uak723BNgjE13KZu/W2iLF7hMlYWdqgirxYJxE9VXps6iyYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798616033;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ban0HeenFqIh6CdMH0TSom1CSNgKpo/fy6Rt5/hVJ+8=;
+	b=4Qr5vW0XjPTn9nJewo6m45ZqvqjlFTEoJlFKYyKDZjZz/250byy/SaZBp9WEewxRCxjF
+	 J/1SstXoAwFSuUH6MIOxTVT0fihbSzQr0PD7FrH6C14ojWYIaS38zTD2UlOAJGqswmasY
+	 fDkSDqzkr3QoyKx6YjCzXyL+kiDuf2LpSxikrG2+7Sph4cAVZM1+AbuMxiviLAZVN08u2
+	 4tcMqTXxfn5w7UP1CWMovVR47i8VMmC1Vw7OY1d4gzy9UiT+jxfXb5ivLhDYiNhk+doks
+	 zZ64DHSsKHyrzTLz3i0+MVAJ23oUHKZ+zPZ1zpEeZeVx2u8DOAr1KgNqGaU7g/t1yTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBgjGUXx;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jRDYYM7/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F7A4606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 07:33:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F7A4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5769606A31F;
+	Wed, 30 Dec 2026 07:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBgjGUXx
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd69954c755so5321025a12.3
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 23:33:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798616001; x=1799220801; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2lMTgycXK2N7ExX1N+axlUp8AiO1Qu7PD44GWNXwD9s=;
-        b=kBgjGUXxJGISibIixVdcbBDuCzhu4qWMaalIMcD5uhxn3020TRtwqKAKSNbwmPyg9P
-         01pWB2ArUVcc6EDeNCCR0ymkwHID81Jbka+omdS5SSJWRiDYFF+u1N84OEWy196y51+H
-         1Sx7xExKcPYmTe101H5ikU9OmNde9TrT5PDw0b000+Thw0WjnOkdU2If1kQmnm3ag3kt
-         ocNdx/er+Pgjbt4vnYa3rOrM3/pNSKy3q3okIXyxDMtjrbYKki0N/9hzVoEWv5l0sEw7
-         lAsgkxp1xNcGpdx2BcSCsKGqcysAlY0Y0yRZ3CLzWFFyHOOTqdGuyCICIepcWjV/st9X
-         xjlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798616001; x=1799220801;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2lMTgycXK2N7ExX1N+axlUp8AiO1Qu7PD44GWNXwD9s=;
-        b=SZ4B48MBXWnUC5I3l+77G7Zc99RyEbXiT7W4Vc2SWiZl5BtPB2QYwu6Abgv3WzoTR3
-         H0LLsxd74nnRxTK8Kx6D2xqEMZnmu/3MT2EU/VRWDiZHmktMPDImwPUkzlz9sjj7ChSi
-         8t5ExkjA6sqA0VrzGEDYpq0GNsMv/BlcZs6NlcJqzhg8Lu2Iybs6hY4mvsPKkyMwmXOE
-         UEFUY3EPZmIweylayLkZsIAXxb5I40jcqho1cXL2z2FAc+0sw2GavrgQJQfClhrnDt7n
-         /882coNGwhmHRhBq8zWRO25Nb715s0rCBwolnyFnKZkRhj92KWWgp0hoBRoSfq74ljCl
-         dHqQ==
-X-Forwarded-Encrypted: i=1; AL+hErGlKvpjFicmlxLLJallEzyk7d/Xckf65vNJ7mEdccGobnWmA4i15WN5Xe7sUQ4ZqEYYSFcIVeY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEluEE2R+gv3ggHIoS/b/ByduusJAbPztU1xr3n/aDYcG4eCD56
-	AYFu8R21eVils6pXAKP1XZMghkWykcVukiClHDD6TM+KE1VNmrKgM+PI
-X-Gm-Gg: AZFdTZeEtrgU3kEfBmT7Zw1eXoCZR8tJ1dge5keVEqfB9DXQ20Q842Dj3eyTs+jkmmf
-	gp2Sg1ZTjcDpQbIpLDTDyvWbsdgbIqPr+wOxoJ7l8E9PKdJON1xYixPhaq38/m5tQwoX6bwPPHQ
-	6RrFOg2zWTCfJihFNHZjP8HGg6pna1C+eLnZ9XsEThesGScUBIGhWmHj44fhi8+L7Nx9WNR+s98
-	+iXEpOd9lDIL7tdzBzmeKmMZ79/rz1EcastHxq8YhmQhHdcz8TMAo3eU5ioUODtLvISQGCs54C3
-	MiB4voKBd2w3r1svzT5wg5exKmAG5j5ep9CJpE4rH5R1HQWlkRgYh7NZlQh2ICQed0vm39+Xktw
-	v9WWxtsaTK9tq7e0yy0FHDC1Hv2VY4gfPvrFbrqxdVRX5oQNCstYN7DS+EBlUxjhbvU+GAlvFad
-	UPpZ+oQqkoWah84w2bN/qjxAEyHxPjIoSMx/JAmQK8/KAcAuROAADNyOoAjyrvSnBvONvamG/wa
-	9PlsemXhT0Y46QpRkAzbG7GUA/J/UHnXCjAvKweEPylXKC1zfwLCyZLEjJD75l9ZCQPzT916Dqp
-	97QUT5l97ZH9GmZKblzMnA4bZnPay7YntWfC+HEzDMiBWDauyigv9xiH2egKO/YcSD/PE4FcMtS
-	hFki5hmWSpMOb7C6d6IZAJDI=
-X-Received: by 2002:a17:90b:4c90:b0:3b9:c2b0:864f with SMTP id 98e67ed59e1d1-3bbbb7c8b8amr22651306a91.51.1798616000751;
-        Tue, 29 Dec 2026 23:33:20 -0800 (PST)
-Received: from LDYT9Q2G2M ([2a09:bac5:cad0:3705::57b:1d])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm51345725a91.14.2026.12.29.23.33.13
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 23:33:20 -0800 (PST)
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
-To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	netdev@vger.kernel.org
-Cc: Xuanqiang Luo <xuanqiang.luo@linux.dev>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Zhiqi Zhang <zhiqizhangg@gmail.com>
-Subject: [PATCH net v4 3/3] selftests: net: add CBS link change notifier test
-Date: Wed, 30 Dec 2026 15:32:39 +0800
-Message-ID: <f9e111d445ebed2cd0280df9ca393e1e9c9795b4.1798609869.git.zhiqizhangg@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <cover.1798609869.git.zhiqizhangg@gmail.com>
-References: <cover.1798609869.git.zhiqizhangg@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRDYYM7/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 841721F000D9;
+	Wed, 30 Dec 2026 07:33:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798616033;
+	bh=ban0HeenFqIh6CdMH0TSom1CSNgKpo/fy6Rt5/hVJ+8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jRDYYM7/O4sQ7A2F1v3I+KjT6KTZxmrvokCl0Su9bgPywRR0oagQ4knPbmShVrRc5
+	 oVzR/rEIC6+mtEOQk6jLHLkIGdFGVRjEq07uvJVNoxm3HTolWw7gDg9XDrr54hHtCF
+	 jyJE5LZG6FCYNv2atSQhKDKzbBRsa3E237jsTOJ0+ZR4r35+gy9lKIcIKU60Qz1jdn
+	 l/dwSoZ5+eu7DAVGy+Kn4IBCGwlnO7Bu2Q88DzxPPpNeQsSbXq+4E7xWjynP1dhhRV
+	 f/Nk77eHv6QX/luhbB3ibMc3/z319Fco4oLBDkQ4QacrCp/GnRZCWL/eYxDbGowdZd
+	 0A2VndDOH3uOA==
+Subject:
+ Re: [PATCH net] net: xilinx: axienet: fix ethtool stats buffer overflow
+From: netdev-bot+sashiko@kernel.org
+To: zhangminghui01@kylinos.cn
+Cc: radhey.shyam.pandey@amd.com, suraj.gupta2@amd.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, michal.simek@amd.com,
+ linux-arm-kernel@lists.infradead.org, sashiko-bot@kernel.org,
+ stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 07:33:52 +0000
+Message-ID: <179861603202.2435140.15249522542620579111@kernel.org>
+In-Reply-To: <20261228073152.586872-1-zhangminghui01@kylinos.cn>
+References: <20261228073152.586872-1-zhangminghui01@kylinos.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,381 +65,296 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add a Python regression test under tools/testing/selftests/net/ using
-the shared lib/py helpers. It creates two software CBS qdiscs below a
-prio root on a TAP device, changes the advertised link speed from
-10 Mbit/s to 100 Mbit/s, and measures shaped throughput after
-NETDEV_UP and NETDEV_CHANGE.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Create an unrelated 5 Mbit/s CBS control instance on a second TAP
-device between the two target instances. Because cbs_init() inserts at
-the head of cbs_list, the traversal order is band2 -> control -> band1,
-so the test checks that unrelated devices are skipped both before and
-after a match.
+Critical: 0 (1) · High: 1 (2) · Medium: 0 (2) · Low: 0
 
-Record the measurement start timestamp immediately before sending the
-frames so reader scheduling delays cannot compress the window and
-inflate the reported rate. Compare the notified rates against the
-rates after an identical tc qdisc change, bound both against the
-50 Mbit/s idleslope with room for scheduling jitter (and relax bounds
-with KSFT_MACHINE_SLOW=yes), and check that the control instance stays
-near 5 Mbit/s.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Register cbs_notifier.py in TEST_PROGS and enable CONFIG_NET_SCH_CBS=m
-in tools/testing/selftests/net/config. Skip when privileges, tools,
-high-resolution timers, network namespaces, /dev/net/tun, AF_PACKET,
-or the prio/cbs qdiscs are unavailable; report runtime errors and
-timeouts as failures.
+- [High] The ethtool stats buffer overflow that this patch claims to fix
+  is still reachable when the core has no statistics counters.
 
-This covers the bug fixed by the previous patch, where only the newest
-CBS instance attached to a device was refreshed on link changes.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  dsa_conduit_get_ethtool_stats() uses a negative get_sset_count()…
+- [High] This problem wasn't introduced by this patch, but axienet_open()
+  discards the return value of axienet_device_reset(), so the interface…
+- [High] This problem wasn't introduced by this patch, but on PREEMPT_RT
+  axienet_get_stats64() can take a sleeping mutex in atomic context.
+- [Medium] This problem wasn't introduced by this patch, but
+  axienet_open() leaks the legacy DMA descriptor rings, the RX skbs and…
+- [Medium] This problem wasn't introduced by this patch, but
+  __axienet_device_reset() re-bases the statistics incorrectly after a…
 
-Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
----
- tools/testing/selftests/net/Makefile        |   1 +
- tools/testing/selftests/net/cbs_notifier.py | 306 ++++++++++++++++++++
- tools/testing/selftests/net/config          |   1 +
- 3 files changed, 308 insertions(+)
- create mode 100755 tools/testing/selftests/net/cbs_notifier.py
+--
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 3c32ab1a79..c1a3844e7b 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -21,6 +21,7 @@ TEST_PROGS := \
- 	broadcast_ether_dst.sh \
- 	broadcast_pmtu.sh \
- 	busy_poll_test.sh \
-+	cbs_notifier.py \
- 	cmsg_ip.sh \
- 	cmsg_so_mark.sh \
- 	cmsg_so_priority.sh \
-diff --git a/tools/testing/selftests/net/cbs_notifier.py b/tools/testing/selftests/net/cbs_notifier.py
-new file mode 100755
-index 0000000000..49ce2f398f
---- /dev/null
-+++ b/tools/testing/selftests/net/cbs_notifier.py
-@@ -0,0 +1,306 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
-+"""Regression test for CBS netdevice link-change notifications."""
-+
-+from collections import namedtuple
-+import contextlib
-+import errno
-+import fcntl
-+import os
-+import queue
-+import select
-+import shutil
-+import socket
-+import struct
-+import threading
-+import time
-+
-+from lib.py import CmdExitFailure, KsftNamedVariant, KsftSkipEx, NetNS
-+from lib.py import NetNSEnter, RtnlFamily, ethtool, ip, ksft_exit, ksft_gt
-+from lib.py import ksft_lt, ksft_pr, ksft_run, ksft_variants, tc
-+
-+DEV, CONTROL_DEV, ETH_P_EXP1 = "cbstest0", "cbscontrol0", 0x88B5
-+ETH_HDR = b"\x02\x00\x00\x00\x00\x02\x02\x00\x00\x00\x00\x01\x88\xb5"
-+IFF_TAP, IFF_NO_PI, FRAME_SIZE, FRAME_COUNT, CONTROL_COUNT = (
-+    0x0002, 0x1000, 1500, 400, 100)
-+MEASURE_TIMEOUT_S = 10.0
-+_SKIP_QDISC = ("Specified qdisc kind is unknown", "Unknown qdisc",
-+               "No such file or directory", "Operation not supported")
-+_SKIP_NETNS = ("Operation not permitted", "Permission denied",
-+               "Invalid argument", "not supported")
-+TapDev = namedtuple("TapDev", "name fd")
-+
-+
-+def _tunsetiff() -> int:
-+    """Return TUNSETIFF (_IOW('T', 202, int)) for the host architecture."""
-+    mach = os.uname().machine
-+    ioc_w = (4 << 29 if mach.startswith(
-+        ("alpha", "mips", "ppc", "powerpc", "sparc"))
-+             else 2 << 30 if mach.startswith("parisc") else 1 << 30)
-+    return ioc_w | (4 << 16) | (ord("T") << 8) | 202
-+
-+
-+def _check_prereqs() -> None:
-+    """Skip when privileges, tools, or high-res timers are absent."""
-+    if os.geteuid() != 0:
-+        raise KsftSkipEx("needs root privileges")
-+    for prog in ("ip", "tc", "ethtool"):
-+        if not shutil.which(prog):
-+            raise KsftSkipEx(f"missing command: {prog}")
-+    if time.clock_getres(time.CLOCK_MONOTONIC) > 1e-4:
-+        raise KsftSkipEx("high-resolution timers unavailable")
-+
-+
-+def _create_netns() -> NetNS:
-+    """Create a network namespace, skipping if unsupported."""
-+    try:
-+        return NetNS()
-+    except CmdExitFailure as exc:
-+        if any(msg in exc.cmd.stderr for msg in _SKIP_NETNS):
-+            raise KsftSkipEx("network namespaces unavailable") from exc
-+        raise
-+
-+
-+def _open_tap(ns: str, dev: str, stack: contextlib.ExitStack) -> TapDev:
-+    """Create a TAP device in ns and disable IPv6 on it."""
-+    with NetNSEnter(ns):
-+        try:
-+            fd = os.open("/dev/net/tun", os.O_RDWR | os.O_CLOEXEC)
-+        except OSError as exc:
-+            if exc.errno in (errno.ENOENT, errno.ENODEV,
-+                             errno.ENXIO, errno.EPERM):
-+                raise KsftSkipEx("needs /dev/net/tun") from exc
-+            raise
-+        stack.callback(os.close, fd)
-+        req = bytearray(struct.pack("16sH22x", dev.encode(),
-+                                    IFF_TAP | IFF_NO_PI))
-+        try:
-+            fcntl.ioctl(fd, _tunsetiff(), req)
-+        except OSError as exc:
-+            if exc.errno in (errno.EPERM, errno.ENODEV, errno.ENXIO):
-+                raise KsftSkipEx("cannot create TAP device") from exc
-+            raise
-+        try:
-+            with open(f"/proc/sys/net/ipv6/conf/{dev}/disable_ipv6", "w",
-+                      encoding="utf-8") as sysctl:
-+                sysctl.write("1\n")
-+        except OSError:
-+            pass
-+    return TapDev(dev, fd)
-+
-+
-+def _tc_add_qdisc(args: str, ns: str, kind: str) -> None:
-+    """Add a qdisc, skipping only if the kernel lacks it."""
-+    try:
-+        tc(f"qdisc add {args}", ns=ns)
-+    except CmdExitFailure as exc:
-+        if any(msg in exc.cmd.stderr for msg in _SKIP_QDISC):
-+            raise KsftSkipEx(f"needs {kind} qdisc support") from exc
-+        raise
-+
-+
-+def _setup_dev(ns: str, dev: str, bring_up: bool) -> None:
-+    """Set queue length, initial 10 Mbit/s speed, and prio root."""
-+    ip(f"link set dev {dev} txqueuelen 1000", ns=ns)
-+    ethtool(f"-s {dev} speed 10 duplex full autoneg off", ns=ns)
-+    if bring_up:
-+        ip(f"link set dev {dev} up", ns=ns)
-+    _tc_add_qdisc(f"dev {dev} root handle 1: prio bands 3", ns, "prio")
-+
-+
-+def _cbs_qdisc(verb: str, band: int, ns: str) -> None:
-+    """Add or refresh a 50 Mbit/s software CBS instance on DEV."""
-+    args = (f"dev {DEV} parent 1:{band} handle {band}0: cbs idleslope 50000 "
-+            "sendslope -50000 hicredit 750 locredit -750 offload 0")
-+    if verb == "add":
-+        _tc_add_qdisc(args, ns, "cbs")
-+    else:
-+        tc(f"qdisc {verb} {args}", ns=ns)
-+
-+
-+def _open_link_monitor(ns: str, stack: contextlib.ExitStack) -> RtnlFamily:
-+    """Subscribe to RTM_NEWLINK events in ns and drain stale items."""
-+    with NetNSEnter(ns):
-+        rtnl = RtnlFamily()
-+    stack.callback(rtnl.close)
-+    rtnl.ntf_subscribe("rtnlgrp-link")
-+    rtnl.check_ntf()
-+    while True:
-+        with contextlib.suppress(queue.Empty):
-+            rtnl.async_msg_queue.get_nowait()
-+            continue
-+        return rtnl
-+
-+
-+def _set_carrier(ns: str, rtnl: RtnlFamily, carrier_on: bool) -> None:
-+    """Toggle DEV carrier and wait for linkwatch's RTM_NEWLINK."""
-+    ip(f"link set dev {DEV} carrier {'on' if carrier_on else 'off'}", ns=ns)
-+    for msg in rtnl.poll_ntf(duration=5):
-+        if msg["name"] != "getlink":
-+            continue
-+        link = msg["msg"]
-+        if link.get("ifname") != DEV or link.get("carrier") != int(carrier_on):
-+            continue
-+        flags = link.get("ifi-flags", set())
-+        if "up" not in flags:
-+            raise AssertionError(f"{DEV} was administratively down")
-+        if ("running" in flags) != carrier_on:
-+            continue
-+        ksft_pr(f"carrier={int(carrier_on)} RTM_NEWLINK flags={sorted(flags)}")
-+        return
-+    raise TimeoutError(f"timed out waiting for carrier={int(carrier_on)}")
-+
-+
-+def _open_packet_sock(ns: str, tap: TapDev, band: int) -> socket.socket:
-+    """Open and bind an AF_PACKET raw socket for one CBS band."""
-+    with NetNSEnter(ns):
-+        try:
-+            tx = socket.socket(socket.AF_PACKET, socket.SOCK_RAW,
-+                               socket.htons(ETH_P_EXP1))
-+        except OSError as exc:
-+            if exc.errno in (errno.EPERM, errno.EAFNOSUPPORT):
-+                raise KsftSkipEx("needs AF_PACKET raw socket") from exc
-+            raise
-+        try:
-+            tx.settimeout(MEASURE_TIMEOUT_S)
-+            tx.bind((tap.name, 0))
-+            tx.setsockopt(socket.SOL_SOCKET, socket.SO_PRIORITY, 0x10000 | band)
-+        except OSError:
-+            tx.close()
-+            raise
-+    return tx
-+
-+
-+def _send_loop(tx: socket.socket, frame: bytes, count: int,
-+               state: dict, stop: threading.Event) -> None:
-+    """Record t0 just before sending count frames."""
-+    state["t0"] = time.monotonic_ns()
-+    for _ in range(count):
-+        if stop.is_set():
-+            return
-+        try:
-+            sent = tx.send(frame)
-+        except OSError as exc:
-+            state["err"].append(exc)
-+            return
-+        if sent != len(frame):
-+            state["err"].append(OSError(errno.EIO, f"short send: {sent}"))
-+            return
-+
-+
-+def _raise_if_error(state: dict) -> None:
-+    """Re-raise the first transmit error recorded by the sender thread."""
-+    if state["err"]:
-+        raise state["err"][0]
-+
-+
-+def _measure(ns: str, tap: TapDev, band: int, phase: str,
-+             count: int = FRAME_COUNT) -> float:
-+    """Measure shaped throughput in Mbit/s for one CBS band."""
-+    poller = select.poll()
-+    poller.register(tap.fd, select.POLLIN)
-+    while poller.poll(0):
-+        os.read(tap.fd, 65536)
-+    frame = ETH_HDR + bytes([band]) * (FRAME_SIZE - len(ETH_HDR))
-+    state = {"t0": 0, "err": []}
-+    stop = threading.Event()
-+    with _open_packet_sock(ns, tap, band) as tx:
-+        sender = threading.Thread(target=_send_loop, daemon=True,
-+                                  args=(tx, frame, count, state, stop))
-+        deadline, received, t1 = time.monotonic() + MEASURE_TIMEOUT_S, 0, 0
-+        sender.start()
-+        try:
-+            while received < count:
-+                _raise_if_error(state)
-+                if time.monotonic() >= deadline:
-+                    raise TimeoutError(
-+                        f"TAP timeout after {received}/{count} frames")
-+                if poller.poll(200) and os.read(tap.fd, 65536) == frame:
-+                    t1 = time.monotonic_ns()
-+                    received += 1
-+        finally:
-+            stop.set()
-+            sender.join(timeout=2.0)
-+        _raise_if_error(state)
-+    mbps = (count - 1) * FRAME_SIZE * 8 * 1e3 / (t1 - state["t0"])
-+    ksft_pr(f"phase={phase} dev={tap.name} band={band} frames={received} "
-+            f"seconds={(t1 - state['t0']) / 1e9:.6f} mbps={mbps:.3f}")
-+    return mbps
-+
-+
-+def _measure_dev(ns: str, tap: TapDev, band: int, phase: str,
-+                 slow: bool) -> float:
-+    """Measure DEV throughput; retry once on slow-machine dips."""
-+    rate = _measure(ns, tap, band, phase)
-+    if slow and rate < 15.0:
-+        ksft_pr(f"retrying slow sample: phase={phase} band={band}")
-+        rate = max(rate, _measure(ns, tap, band, f"{phase}_retry"))
-+    return rate
-+
-+
-+def _check_rates(notified: list[float], refreshed: list[float],
-+                 control: tuple[float, float], slow: bool) -> None:
-+    """Validate absolute and relative target and control rates."""
-+    min_rate, ratio, min_ctrl = (15.0, 0.5, 2.0) if slow else (20.0, 0.6, 3.0)
-+    for band, (n_rate, r_rate) in enumerate(zip(notified, refreshed), 1):
-+        ksft_gt(r_rate, min_rate, f"band {band} refreshed too slow")
-+        ksft_lt(r_rate, 60.0, f"band {band} refreshed too fast")
-+        ksft_gt(n_rate, min_rate, f"band {band} notified too slow")
-+        ksft_lt(n_rate, 60.0, f"band {band} notified too fast")
-+        ksft_gt(n_rate, r_rate * ratio, f"band {band} notified below ratio")
-+        ksft_lt(n_rate, r_rate / ratio, f"band {band} notified above ratio")
-+    for label, rate in zip(("before", "after"), control):
-+        ksft_gt(rate, min_ctrl, f"unrelated {label} too slow")
-+        ksft_lt(rate, 7.0, f"unrelated {label} too fast")
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant("netdev_up", False),
-+    KsftNamedVariant("netdev_change", True),
-+])
-+def test_cbs_notifier(change: bool) -> None:
-+    """Verify NETDEV_UP or NETDEV_CHANGE updates all CBS instances."""
-+    _check_prereqs()
-+    slow = os.environ.get("KSFT_MACHINE_SLOW") == "yes"
-+    event = "NETDEV_CHANGE" if change else "NETDEV_UP"
-+    ksft_pr(f"event={event} slow={int(slow)}")
-+    with _create_netns() as netns, contextlib.ExitStack() as stack:
-+        ns = str(netns)
-+        tap = _open_tap(ns, DEV, stack)
-+        _setup_dev(ns, DEV, bring_up=change)
-+        # Create control between band 1 and band 2 so head-inserted cbs_list
-+        # is band2 -> control -> band1, exercising skips after a match.
-+        _cbs_qdisc("add", 1, ns)
-+        ctrl = _open_tap(ns, CONTROL_DEV, stack)
-+        _setup_dev(ns, CONTROL_DEV, bring_up=True)
-+        _tc_add_qdisc(f"dev {CONTROL_DEV} parent 1:1 handle 10: cbs "
-+                      "idleslope 5000 sendslope -5000 "
-+                      "hicredit 750 locredit -750 offload 0", ns, "cbs")
-+        _cbs_qdisc("add", 2, ns)
-+        ctrl_before = _measure(ns, ctrl, 1, "unrelated_before", CONTROL_COUNT)
-+        rtnl = _open_link_monitor(ns, stack) if change else None
-+        if change:
-+            _set_carrier(ns, rtnl, False)
-+        ethtool(f"-s {DEV} speed 100 duplex full autoneg off", ns=ns)
-+        if change:
-+            _set_carrier(ns, rtnl, True)
-+        else:
-+            ip(f"link set dev {DEV} up", ns=ns)
-+        notified = [_measure_dev(ns, tap, b, f"after_{event}", slow)
-+                    for b in (1, 2)]
-+        ctrl_after = _measure(ns, ctrl, 1, "unrelated_after", CONTROL_COUNT)
-+        for band in (1, 2):
-+            _cbs_qdisc("change", band, ns)
-+        refreshed = [_measure_dev(ns, tap, b, "after_tc_change", slow)
-+                     for b in (1, 2)]
-+    _check_rates(notified, refreshed, (ctrl_before, ctrl_after), slow)
-+
-+
-+def main() -> None:
-+    """Run CBS link-change notifier regression tests."""
-+    ksft_run([test_cbs_notifier])
-+    ksft_exit()
-+
-+
-+if __name__ == "__main__":
-+    main()
-diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-index 18dfb45fb9..81b8313cb0 100644
---- a/tools/testing/selftests/net/config
-+++ b/tools/testing/selftests/net/config
-@@ -106,6 +106,7 @@ CONFIG_NET_L3_MASTER_DEV=y
- CONFIG_NET_NS=y
- CONFIG_NET_NSH=m
- CONFIG_NET_PKTGEN=m
-+CONFIG_NET_SCH_CBS=m
- CONFIG_NET_SCH_ETF=m
- CONFIG_NET_SCH_FQ=m
- CONFIG_NET_SCH_FQ_CODEL=m
+net: xilinx: axienet: fix ethtool stats buffer overflow
+
+This commit changes the data[] indices in axienet_ethtools_get_ethtool_stats()
+so that the PFC and user defined counters are stored in data[4] to data[8],
+matching axienet_ethtool_stats_strings[]. Previously data[4] and data[5] were
+skipped, and data[9] and data[10] were written past the end of the buffer.
+
+Link: https://lore.kernel.org/all/20260724141729.1126E1F000E9@smtp.kernel.org/
+
+> diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+> index 5b4998e2ca148..650bc1e48fc86 100644
+> --- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+> +++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+> @@ -2402,11 +2402,11 @@ static void axienet_ethtools_get_ethtool_stats(struct net_device *dev,
+>  		data[1] = axienet_stat(lp, STAT_TX_BYTES);
+>  		data[2] = axienet_stat(lp, STAT_RX_VLAN_FRAMES);
+>  		data[3] = axienet_stat(lp, STAT_TX_VLAN_FRAMES);
+> -		data[6] = axienet_stat(lp, STAT_TX_PFC_FRAMES);
+> -		data[7] = axienet_stat(lp, STAT_RX_PFC_FRAMES);
+> -		data[8] = axienet_stat(lp, STAT_USER_DEFINED0);
+> -		data[9] = axienet_stat(lp, STAT_USER_DEFINED1);
+> -		data[10] = axienet_stat(lp, STAT_USER_DEFINED2);
+> +		data[4] = axienet_stat(lp, STAT_TX_PFC_FRAMES);
+> +		data[5] = axienet_stat(lp, STAT_RX_PFC_FRAMES);
+> +		data[6] = axienet_stat(lp, STAT_USER_DEFINED0);
+> +		data[7] = axienet_stat(lp, STAT_USER_DEFINED1);
+> +		data[8] = axienet_stat(lp, STAT_USER_DEFINED2);
+
+[Severity: High]
+Can axienet_ethtools_get_ethtool_stats() still write past the ethtool buffer
+when the core has no statistics counters?
+
+The commit message says "axienet_ethtools_get_sset_count() reports 9", but
+that only holds when XAE_FEATURE_STATS is set:
+
+drivers/net/ethernet/xilinx/xilinx_axienet_main.c:axienet_ethtools_get_sset_count() {
+	...
+	case ETH_SS_STATS:
+		if (lp->features & XAE_FEATURE_STATS)
+			return ARRAY_SIZE(axienet_ethtool_stats_strings);
+		fallthrough;
+	default:
+		return -EOPNOTSUPP;
+	...
+}
+
+The plain ioctl path is fine, since ethtool_get_stats() bails out on a
+negative count.
+
+If the netdev is a DSA conduit, dsa_conduit_get_sset_count() clamps the
+negative count to 0, so the buffer is sized for the switch port stats only.
+The axienet callback is then called anyway:
+
+net/dsa/conduit.c:dsa_conduit_get_ethtool_stats() {
+	...
+		mcount = ops->get_sset_count(dev, ETH_SS_STATS);
+		ops->get_ethtool_stats(dev, stats, data);
+	...
+}
+
+data[0] to data[8] are written with no slots reserved for them. If the CPU and
+DSA ports report fewer than 9 stats in total, this goes past the requested
+size. For example, vsc73xx_get_sset_count() returns 8, so with one CPU port
+data[8] is out of bounds. The page rounding in vzalloc() would keep an overrun
+of this size within the same page.
+
+The other stats callbacks in this file, such as axienet_get_stats64() and
+axienet_ethtools_get_pause_stats(), start with:
+
+	if (!(lp->features & XAE_FEATURE_STATS))
+		return;
+
+Should this callback have the same check?
+
+axienet_ethtools_get_strings() has the same gap. It copies all 9 strings even
+when the count callback returned an error. Could it be covered as well?
+
+[Severity: Critical]
+This is a pre-existing issue and was not introduced by this patch, but can
+dsa_conduit_get_ethtool_stats() in net/dsa/conduit.c use a negative count as a
+buffer offset?
+
+With an axienet conduit whose core lacks XAE_FEATURE_STATS, the count callback
+returns -EOPNOTSUPP. The value is stored in mcount without a check and passed
+on as size_t start:
+
+net/dsa/conduit.c:dsa_conduit_get_ethtool_stats() {
+	...
+		mcount = ops->get_sset_count(dev, ETH_SS_STATS);
+	...
+		count = dsa_conduit_append_port_stats(dp->ds, dp->index,
+						      data, mcount);
+	...
+}
+
+net/dsa/conduit.c:dsa_conduit_append_port_stats() {
+	...
+	if (ds->ops->get_ethtool_stats)
+		ds->ops->get_ethtool_stats(ds, port, data + start);
+	...
+}
+
+With -EOPNOTSUPP being -95 on most architectures, data + start points 760
+bytes before the vzalloc() buffer, and the switch driver writes its port stats
+there. Running ethtool -S on the conduit is enough to reach this when the
+switch reports at least one stat, and ETHTOOL_GSTATS does not need
+CAP_NET_ADMIN.
+
+dsa_conduit_get_sset_count(), dsa_conduit_get_strings() and
+dsa_conduit_get_ethtool_phy_stats() all clamp a negative count to 0. Should
+this path do the same?
+
+A feature check in the axienet callback would not cover this case, because
+mcount would still be negative.
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but is the subtraction reversed
+where __axienet_device_reset() re-bases the statistics after a reset?
+
+drivers/net/ethernet/xilinx/xilinx_axienet_main.c:__axienet_device_reset() {
+	...
+			lp->hw_stat_base[stat] +=
+				lp->hw_last_counter[stat] - counter;
+			lp->hw_last_counter[stat] = counter;
+	...
+}
+
+The earlier axienet_stats_update(lp, true) call has already added the
+outstanding delta to hw_stat_base.
+
+If the reset cleared the hardware counters, hw_last_counter is then added a
+second time. A counter at 100 with base 0 becomes base 100 before the reset,
+and reads back as 200 after it.
+
+If the counters kept running and advanced by k during the reset, the u32
+subtraction wraps and 2^32 - k is added to the u64 base.
+
+Only a counter that did not change across the reset comes out right. This
+affects everything read through axienet_stat(), including the nine ethtool -S
+values re-indexed here.
+
+>  	} while (read_seqcount_retry(&lp->hw_stats_seqcount, start));
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but on
+PREEMPT_RT can axienet_get_stats64() in
+drivers/net/ethernet/xilinx/xilinx_axienet_main.c take a sleeping mutex in
+atomic context through this same seqcount?
+
+hw_stats_seqcount is tied to a mutex in axienet_probe():
+
+	seqcount_mutex_init(&lp->hw_stats_seqcount, &lp->stats_lock);
+
+On PREEMPT_RT, read_seqcount_begin() locks and unlocks that mutex when it sees
+an odd sequence:
+
+include/linux/seqlock.h:SEQCOUNT_LOCKNAME() {
+	...
+	if (preemptible && unlikely(seq & 1)) {
+		__SEQ_LOCK(lockbase##_lock(s->lock));
+		__SEQ_LOCK(lockbase##_unlock(s->lock));
+	...
+}
+
+ndo_get_stats64 can be called where sleeping is not allowed. dev_seq_start()
+holds rcu_read_lock() while a read of /proc/net/dev calls dev_get_stats(), and
+bond_get_stats() calls dev_get_stats() on its slaves under both RCU and a
+spinlock.
+
+One possible sequence, on a core with XAE_FEATURE_STATS:
+
+writer
+axienet_refresh_stats() or __axienet_device_reset()
+   mutex_lock(&lp->stats_lock)
+   axienet_stats_update()
+      write_seqcount_begin()        <- sequence is now odd
+
+reader
+dev_seq_start()
+   rcu_read_lock()
+dev_seq_show()
+   dev_get_stats()
+      axienet_get_stats64()
+         read_seqcount_begin()
+            mutex_lock(&lp->stats_lock)
+
+If the writer is __axienet_device_reset(), the reader can stay blocked across
+both read_poll_timeout() calls, each with a 50 ms limit, because stats_lock is
+held for the whole reset.
+
+Non-RT kernels are not affected, and the ethtool callback changed here runs in
+sleepable context.
+
+>  }
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can axienet_open() bring the
+interface up with NULL descriptor rings?
+
+The result of axienet_device_reset() is overwritten before it is checked:
+
+drivers/net/ethernet/xilinx/xilinx_axienet_main.c:axienet_open() {
+	...
+	ret = axienet_device_reset(ndev);
+	axienet_unlock_mii(lp);
+
+	ret = phylink_fwnode_phy_connect(lp->phylink, dev_fwnode(lp->dev), 0);
+	...
+}
+
+In legacy DMA mode, axienet_device_reset() returns an error in two cases:
+
+- __axienet_device_reset() times out, so axienet_dma_bd_init() is never called
+- axienet_dma_bd_init() cannot allocate the rings or RX buffers, so it
+  releases them and leaves the ring pointers NULL
+
+axienet_open() can still go on to enable NAPI, request the interrupts and
+return 0. The first transmitted packet then reaches
+axienet_start_xmit()->axienet_check_tx_bd_space():
+
+	cur_p = &lp->tx_bd_v[(READ_ONCE(lp->tx_bd_tail) + num_frag) %
+			     lp->tx_bd_num];
+	if (cur_p->cntrl)
+
+and dereferences the NULL lp->tx_bd_v. axienet_rx_poll() has the same problem
+with lp->rx_bd_v.
+
+Should axienet_open() return the error from axienet_device_reset()?
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but does
+axienet_open() leak the legacy DMA descriptor rings, the RX skbs and their DMA
+mappings when a later step fails?
+
+In legacy DMA mode, axienet_device_reset()->axienet_dma_bd_init() allocates
+both rings, fills the RX ring with mapped skbs and starts the DMA engine.
+
+If phylink_fwnode_phy_connect() then fails, axienet_open() returns directly:
+
+drivers/net/ethernet/xilinx/xilinx_axienet_main.c:axienet_open() {
+	...
+	if (ret) {
+		dev_err(lp->dev, "phylink_of_phy_connect() failed: %d\n", ret);
+		return ret;
+	}
+	...
+}
+
+If axienet_init_legacy_dma() fails, for example because request_irq() fails,
+the unwind only handles the work items and phylink:
+
+err_phy:
+	cancel_work_sync(&lp->rx_dim.work);
+	cancel_delayed_work_sync(&lp->stats_work);
+	phylink_stop(lp->phylink);
+	phylink_disconnect_phy(lp->phylink);
+	return ret;
+
+Neither path calls axienet_dma_bd_release(). The next open overwrites
+lp->tx_bd_v and lp->rx_bd_v, so the earlier allocations can no longer be
+freed.
+
 -- 
-2.54.0 (Apple Git-157)
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228073152.586872-1-zhangminghui01%40kylinos.cn
