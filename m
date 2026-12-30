@@ -1,59 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798668759;
-	b=QZbyh7zWwtVbH87Pwx+JlOXJHSkGiFBLr/lQptB46qPhWX3m4+mkvL9/oTk5pNPymlme
-	 wDzjDxF/SfIp3MhqFCr3hsCVgM+e+u1cUdUzgMJY327j8qT2NW+AWugxlCTgsPOmqF8OX
-	 mGTZ98oGt0iW9F6SBkhJPqqJt/x2LsV3MukPBjQaCvmNix8fJoRHNsTcP5ED2BHbNtZNA
-	 0YxEZwxO3AoVCD0+tfYW2H2FY5+tQSjGFVlxcFUTUuNcLJ6tq4tV4yNB7J+pfgUOsKl/S
-	 auWG8ekJ4uQTTsDiMD1hFD4qVvuELJ7B878EZTU8D3fKffeiYpwkvSV61tnLFjzufHQ==
+	t=1798668800;
+	b=r3ZP72jGkhQiezHZk8YBHO7MvcHTMz2DnwmSNgdg6q3YHZwOm3HmkqAoPtq6nbyK0YFm
+	 k+NFIHOzVW+Z0AK9dUakPuW6pFjjP/vC6sog4FTIeIif9lDmrgD6VAwKXr2Ayystibf61
+	 ST4VhKLq6scmyUHGOJudNYooJuVKHeXcByl0/CdOZ7tYKG0EesqZCLRk+S7Rh+ivHLK3J
+	 EYquFhMNYLaqhH3xoCMiCsELwHXsbzSfPsEigY/ZguDYsDUblJFaSOxrogW+SJe+VAEZ2
+	 NZAZK3ERtwQs1d43fAFq3AEw8G0VMT3p7OuHNFCuv3WSo2hRJX65xce0HTuwBChDLUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668759;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=hjtSqjUvxhnJNmbRIIcXhQH8pmcBrjk7Bqv35XTaMpg=;
-	b=CGHUmtFDCZFw7Y3ayERXInsn4AX73JTUgxEhK2dyz8R7u/GWn30OQHzlRnWEw9vvRknH
-	 vIMoBFR/+FRs2qYMXWUGrDpsBVn2RgDPUm2tI7StdrRmnsQDFff1ldoQzCKuJYFlK//zM
-	 R21PHjwTPggS/fqU8d2rKu/ZmN7GkzlwwyG8vy6A9tyfL80Vq4lIKKjym7Bvj0ofBNFoL
-	 aO/ievsVyBdFYmw0Izn6Qe5SpxJjczRzotcfVQgphVLqlBEJxrox5N95BEXScXfoD5IIw
-	 HB2sXNM1aaaHBGB/wP9Oy1H8TN+grDVRiza+6BLnGy+A4R2ECeDN5uvLe0e1ltRZZiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=Kkwmiv3rDEqDm7lSg464+9VSoOH08E4Gb3cfw+S+Fhk=;
+	b=NpXBPMa/OsBf1VZuZXfEeNA/Nuxt1bHq6erHmoXLyA1Nb+s2t4WcbvlIQJ0Rck8Sl79g
+	 ChCZzPMEdIRYecmJAQHcjiHcFbQgosLiVmGMac03sxcTOH5qzXIKGO9wb9aNoz3QATIpo
+	 sAHrnh9Z6xqq1OjO5TaFa2xKn4ciZVXkx7mJD9Hwg4z9tWw9pfUOfpOoDJz3LBH1Y+cLg
+	 laeTaNEnjRP05oQ+K+sxJZkHiWbU6e1K2a3QoNsUTiitvWCwaOJHNuuLbYMQCQ0/48Ixq
+	 tOYEzN4DGAmNUHxlwnNmhxveMP8Ve6m49WNdC8DygGZ8sA+WDqRKG9IXquG+msBhcFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QX//aB17";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ec8zBBRb;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 817B5606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 22:12:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A43606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 22:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A43606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QX//aB17
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5580D1F000DC;
-	Wed, 30 Dec 2026 22:12:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798668759;
-	bh=hjtSqjUvxhnJNmbRIIcXhQH8pmcBrjk7Bqv35XTaMpg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QX//aB17Z6rkIIdiVoXgOQqeIoBSoVSFpPkGcbGK0kT/2K8ybzA26+Sv8Olf7y4Wm
-	 MnztmvVKqxDaFpoR0R6UXvq9mod2H17BLSlmcI4diohFlltWtnSpBzK7biUyARHsBh
-	 0VHZXkupPi1CIds5LJpGXPMKxLOHXSCSiEwWZOpcRBrO8Vq70hCTteJatQfCcjE8JY
-	 X7Z7FqGEiMVdmtSmixo5BOMOYA0k+0u26Elxy8kLFnGn7WB+PiX/18iQzp6d/0Xqjd
-	 7A2NE1isVCkyEOG7WG72Nfh/MAz0Obo38UXUdbNeArRv11qoemlXlxLtnqA79ALR+G
-	 suoqo9PxCqVig==
-Subject: Re: [PATCH net] net/sched: sfq: serialize the reset with the timer
-From: netdev-bot+sashiko@kernel.org
-To: omermetekaya0@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, victor@mojatatu.com, toke@redhat.com,
- netdev@vger.kernel.org
-Date: Wed, 30 Dec 2026 22:12:37 +0000
-Message-ID: <179866875782.2435140.1107751376816800529@kernel.org>
-In-Reply-To: <20261228191049.371949-1-omermetekaya0@gmail.com>
-References: <20261228191049.371949-1-omermetekaya0@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ec8zBBRb
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so68826665e9.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 14:13:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798668799; x=1799273599; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Kkwmiv3rDEqDm7lSg464+9VSoOH08E4Gb3cfw+S+Fhk=;
+        b=Ec8zBBRbOrMSb+YPj+gqygjA9ZyrwwIIjDHoZhYio2IekrM2j6ItUZrGuY27uBvg42
+         7vVV/f5DunQl2TYAwCP0YEiGCWlABmmWRIfG4I3LrPuqeKq1G5YBEWDrJa32L0GaCX14
+         en/vQFxqAIe7shmykuLl0zhmThIQLZV3IXb+gh1FFEq5Osxdn1b3TVtvFyqWsDlzQjvu
+         xRBrElnKGocScPmY7kFD6su3E7OFounN1ClDczKTVM7GUVIrWfMcNPTfOqEs53WC/3NR
+         D8rUwPLpYEYqk9tQcu1gDf6RBF3b8cV9tjkUq0glPpDdGAgxbjaa3Z0tx85ww9hWNjSV
+         47Ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798668799; x=1799273599;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Kkwmiv3rDEqDm7lSg464+9VSoOH08E4Gb3cfw+S+Fhk=;
+        b=e9TD9a6CozhUYDSdWqmB7LoLa8/q/JXGE8HiAQiTnrg6hX9IoVndof5Zcuh7v9dK2+
+         L+T9aJkcQQFpNIgXOu5kweLDEoWTlr4Bc8qa7NnMynXQcLpVRTl0MCrh6mOcE3e3xVJr
+         L8Sfcl49+4fxZPGXYSow8VBcfGmHTocIW7bK6tkpsLGfE9vmpLam527XGSjH5P/HiSDy
+         Z7a/kzY1OjHF/vfCBxsY50hqg/1psY8958Aw1PqDv7ztFWl2z0LyxEDUk+hZ03W7SehK
+         u2UMRhLtERdlprzrE6RQZfN/Clt5inEHNWjH7rGUZ9cobBuLaSgpoeoKR6dm1ccqF6eg
+         FHwQ==
+X-Forwarded-Encrypted: i=1; AL+hErE/ryGDCaUhzxBu/PtUSPGMIW96lF73zHTrbU3affWAFpHWmc5mmRMjwuKMIuyKIO2WMykvFZ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGel4Ep4+Ek1N8wpQ8UIkYwtqB66aBEpnedFWBigKpt+3oZKDrv
+	4D56b+mh3XRkZlXKrm2glnfozENt7+hltZcw2dcOLTAxnmhQQ+//A8Xn
+X-Gm-Gg: AZFdTZfGVefVFuwz1UhebVhgXT5nO0WZ+tvC1IygMxeagv0hTgRbjk64/RxEbCQcjbx
+	4VDWFtPir/U3cIHH7A8tWrvU8S/dl/LwJkiz54K7qPmROIcIhvQlnXii2F1Q1c7k+w1irQN8KOP
+	kqDshcRkitmnyCbDL8H4JS+r50NMc3CagKkJ0d2GucaAE589tEqlZ0u/5Wqf1X1H6LRAZ/wrUdo
+	covK++Mpihzya6PR1OY1L7+olDguY83Ys+vM5haRZqgU1JYUQ8xxpRnnIfqZJoDKGRmJCe5cZM1
+	7rvOsf+xYHmpPNCh6XgGH8lEJDIt4dp0UMDtctFPqJLBLnqHFupMhNIgdI+9UOCn7mFMVy4cWjo
+	cf/vK3XvOo/G6aUOen1HeSkpm2vjwe1a+phTXgzyIONo8NgJGq+zroBq0RSPr2cnlG6Fshnyaj+
+	gV6TQt8+axCV3UYl4ho+D86QZUYCdDmdo9QEZF842PwAznuPeJwp/wOudeLlQR1+QDRxJCpertC
+	WtwcxEl0ALAW47AF/eEs/aHQZlCyF5XlY+lWlTDy1eJPshqKshFZNZuXp+F9T4zrhjNAuYO2nYN
+	jW758Edu4gIwWaimdZREqzmsSXvra1/wsGH+of6XiYHso+eOJNXUDYpvWxY5oGg5fsEfcRiQzgl
+	2D8PQGpSe6AUzFIKCrx2mM86wDT0dfdAVF0B9QS022rRnBFZLuXXjW1Cl7AVbVPq1ePTkNYImcN
+	Pw5Qvcx4H1CHDKuX0386taLrdxmLxLt6zA0Vwttix5LuqRHK36MtE=
+X-Received: by 2002:a05:600c:46c9:b0:4bb:5f43:23bb with SMTP id 5b1f17b1804b1-4bdcf8c5864mr420022085e9.33.1798668798645;
+        Wed, 30 Dec 2026 14:13:18 -0800 (PST)
+Received: from localhost (79.103.16.154.dsl.dyn.forthnet.gr. [79.103.16.154])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcebd9c2csm560364675e9.2.2026.12.30.14.13.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 14:13:18 -0800 (PST)
+From: Asterios Panoras <asteriosp98721@gmail.com>
+To: love09010224@uos.ac.kr
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ zhaoyz24@mails.tsinghua.edu.cn, netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] net: 802: fix out-of-bounds write in GARP/MRP PDUs
+Date: Thu, 31 Dec 2026 00:13:03 +0200
+Message-ID: <179866878371.2979155.1004020526968900763@gmail.com>
+In-Reply-To: <20261230041733.1521823-1-love09010224@uos.ac.kr>
+References: <20261230041733.1521823-1-love09010224@uos.ac.kr>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,144 +103,14 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Wed, 30 Dec 2026 13:17:33 +0900, Seojin An wrote:
+> an MTU of 0 and with a wrapped MTU. With the fix, neither case panics or
+> triggers a KASAN report, and all 150 VLAN IDs are sent. [...]
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Tested-by: Asterios Panoras <asteriosp98721@gmail.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Tested GVRP and MVRP with KASAN: crashes without the patch, clean with it.
 
-- [High] Incomplete fix: the SFQ perturbation timer can still rehash a
-  populated SFQ while its hierarchy is being torn down, and this…
-- [Low] The locking contract comment above qdisc_reset()
-  (net/sched/sch_generic.c:1110) says "Under qdisc_lock(qdisc) and BH!",…
-
---
-
-net/sched: sfq: serialize the reset with the timer
-
-This patch adds a private reset_lock to struct sfq_sched_data and takes it in
-both sfq_reset() and sfq_perturbation(). The aim is to stop sfq_rehash() from
-moving packets between slots while sfq_reset() dequeues them on the destroy
-path, where the root lock is not held.
-
-> diff --git a/net/sched/sch_sfq.c b/net/sched/sch_sfq.c
-> index 8bbcfc9e85d94..f4febcecbbd5d 100644
-> --- a/net/sched/sch_sfq.c
-> +++ b/net/sched/sch_sfq.c
-
-[ ... ]
-
-> @@ -519,10 +520,13 @@ sfq_dequeue(struct Qdisc *sch)
->  static void
->  sfq_reset(struct Qdisc *sch)
->  {
-> +	struct sfq_sched_data *q = qdisc_priv(sch);
->  	struct sk_buff *skb;
->  
-> +	spin_lock_bh(&q->reset_lock);
->  	while ((skb = sfq_dequeue(sch)) != NULL)
->  		rtnl_kfree_skbs(skb, skb);
-> +	spin_unlock_bh(&q->reset_lock);
->  }
-
-[Severity: Low]
-This isn't a runtime bug, but should the locking comment above qdisc_reset()
-be updated along with this change? It currently says:
-
-net/sched/sch_generic.c:
-    /* Under qdisc_lock(qdisc) and BH! */
-
-    void qdisc_reset(struct Qdisc *qdisc)
-
-The new spin_lock_bh() in sfq_reset() is needed because __qdisc_destroy()
-calls qdisc_reset() without taking the qdisc lock or disabling BH. The commit
-message says the same:
-
-    sfq_reset() can run without the root lock when the qdisc is destroyed
-
-The core comment and this ->reset() callback now describe opposite rules, and
-another ->reset() implementation relying on the comment could hit the same
-race with a timer.
-
-Could the comment mention that the destroy path calls ->reset() without the
-root lock, or could __qdisc_destroy() follow the documented rule instead?
-
-[ ... ]
-
-> @@ -614,8 +618,10 @@ static void sfq_perturbation(struct timer_list *t)
->  	root_lock = qdisc_lock(qdisc_root_sleeping(sch));
->  	spin_lock(root_lock);
->  	q->perturbation = nkey;
-> +	spin_lock(&q->reset_lock);
->  	if (!q->filter_list && q->tail)
->  		sfq_rehash(sch);
-> +	spin_unlock(&q->reset_lock);
->  	spin_unlock(root_lock);
-
-[Severity: High]
-Can the timer still rehash a populated SFQ while its hierarchy is being torn
-down, and trigger the WARN_ON_ONCE() in qdisc_tree_reduce_backlog()?
-
-The slot use-after-free looks closed by reset_lock. However, the lock only
-orders sfq_reset() against sfq_rehash(). It doesn't stop sfq_perturbation()
-from running on an SFQ whose parent can no longer be looked up.
-
-Consider an SFQ with perturb set, no filters and packets queued, below a
-classful root such as prio 1: on an IFF_UP device. When that root is deleted
-or replaced:
-
-qdisc_graft()
-    dev_deactivate(dev, false);        <- queues are not reset
-    ...
-    rcu_assign_pointer(dev->qdisc, new ? : &noop_qdisc);
-                                       <- old root can't be found any more
-    notify_and_destroy()
-        qdisc_put()
-            __qdisc_destroy()
-                qdisc_reset()
-                    prio_reset()
-                        sfq_reset()    <- queue is finally drained
-
-If the timer fires after dev->qdisc is switched and before sfq_reset() drains
-the child, it takes an uncontended reset_lock, sees q->tail set and calls
-sfq_rehash(). No overlap with sfq_reset() is needed.
-
-sfq_rehash() always ends with this call, even when dropped is 0:
-
-    qdisc_tree_reduce_backlog(sch, dropped, drop_len);
-
-The parent lookup then fails there:
-
-net/sched/sch_api.c:qdisc_tree_reduce_backlog() {
-    ...
-		sch = qdisc_lookup_rcu(qdisc_dev(sch), TC_H_MAJ(parentid));
-		if (sch == NULL) {
-			WARN_ON_ONCE(parentid != TC_H_ROOT);
-			break;
-		}
-    ...
-}
-
-The child's parent is a class such as 1:1 rather than TC_H_ROOT, so the
-warning fires, which is a panic with panic_on_warn.
-
-There also seems to be a narrower variant for an SFQ below a classful qdisc
-on an mq slot, because __qdisc_destroy() calls qdisc_hash_del() on the
-intermediate parent before qdisc_reset() reaches the SFQ child.
-
-This warning was already reachable before this patch, since 47e8dbb6e763
-("net/sched: do not reset queues in graft operations"). But the commit
-message describes the cause as the timer staying active while packets are
-still queued during destroy, and that condition remains after this change.
-
-Would it be better to drain the queues under the old root lock before the
-hierarchy is unpublished, or to stop the timer from rehashing once teardown
-begins? With the first option, reset_lock would no longer be needed.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228191049.371949-1-omermetekaya0%40gmail.com
+I also ran garp_pdu_init() and mrp_pdu_init() with 191800 MTU/headroom
+combinations each. Without the patch, 1632 of them leave no room for an
+attribute. With the patch, all of them have enough room.
