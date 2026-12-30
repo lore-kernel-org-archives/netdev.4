@@ -1,62 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627517;
-	b=FSydKa9dP7Q0v3PMvin4GbeU1a9z6KRIwrZiUU+Glm0qMVj6D6IqWuJmpBVm5zRxHGiD
-	 q11OeQ5jfKVD6hiG5+FxVW8AzeB2WaigiEXYUO59hw3Ho7wWtATB8FaAMEuDwDRe9uY2e
-	 VZPdDUWsDHWCTE01q+WuKxyfrq1KctU/9xzvMdW6Jr04m0hd2HJ2g1i+itNjmrnnSikU7
-	 KQIPH4bwfG+Vb/llEekate4HdwxRX6yO9s3wnUB2kYIezjIJaMLVpZWguovLH7VJSc/hq
-	 bXibVT3fQZgkIdlHfmflEgFVaUHdAre9QZo8HackbDHZQ39PGgMTOuwe03Lrt8mkryw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627517;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YtgbsKpqVuQYPMvHEoG1bU9KuuNSPeVXwcygGBHGXI8=;
-	b=nlwEzlyH/Jsn4g/jxOXgCesghDQ8tw9FOIfKS5Oc6Lldn5dM2DewuxVt/xW3xAClpt2r
-	 fZBjSWHjjiFwdmGWoUN6TLHYxRGxqN+5ylnf37OsLBGRb7bP3QHJbP/DJfrsz5tG0cpzm
-	 uVcPLvsESigae6oqvtr4L5AWadX3Vd2O/ol3mtRzWCRKwA9U8SjQ0D6fhXK4t1IeV66ZA
-	 tZV//KZ7M8ZB8F0iWaKGkzxbPr4pqT6/RNNsHTHS4+etm37Lo11xRJhyy8l4kBoMK4drM
-	 NvbVBTnfVQ7QTin81cGWp8akz839UGlODrIADmCwUINFfCG1VpMH4sZE++lGEdUmUMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUDrl9rU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798628228;
+	b=dBTKKD0ODUhwuPy1+l5jC0z1oxB/xvAFG2M4I1v75KqFpnxmQjqTkNNMYJUtD+rvnp2z
+	 Pxr+v4FAslatzPR8LgccBQt2HN01xU8KVtcXmpD2r93UtAgO6g+6pg8DIy5iQi8oeFwp7
+	 2B4MW9vGvXzrWcvIpwc5nr0xsqSxc4cPtfXB87tDPTLwWF4q9GMjolySZO4kejxHj2Iwu
+	 yoNxqN//rDCkaN3FK8xOcDlGbg4OW7Zlh3c+Iwga/NaGeRdCofj+Yhpp2keHkiUkQ85TR
+	 seb29FbS1Qm2KY4azm3n87zdSfxtYF6Md2ubw4vLMVg7QSQ8n4HEx62xSpuqqP7c/rA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798628228;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=d35mXpbz2vL4ZJJWJZDIeJrb9Ap7wCKF/iBAmRFZ0+I=;
+	b=mIBH12saOUa7eEoKLx2YqgVpjjLcYY0FcpgXEeg1NcE/z+194Z1lLIscT7sHCJqEAnMl
+	 prOFmr+xTlkF0+suhJsz7QuxAg5O8+1DX3RdcHNtFovIBVyRLJIPgaspAdJqrFkf+64O8
+	 9zn8huV+NkfSqSg2gXz3cLDG5exW/oRS/7ACx7vMc+JVS4efv3gX+22oa5rTZbk7Br15R
+	 ZCKMWv8iyZLpSmC2VpmfmCXA7a7Lzxx1mivyUBRO4MNou8h3/1v9SRREuCQiJyqqnkvmx
+	 brAZyum+uovEgu5Sxc+oe4E5azym8Zcvn/FpTWAVJnWCuB19NZs+PhKBaCZvIJTpNAw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=k8gMUCNL;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=gUlnkjF8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAA3606A31F;
-	Wed, 30 Dec 2026 10:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A35606A684
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:57:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A35606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUDrl9rU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776921F000D9;
-	Wed, 30 Dec 2026 10:45:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798627517;
-	bh=YtgbsKpqVuQYPMvHEoG1bU9KuuNSPeVXwcygGBHGXI8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eUDrl9rUtaO2ce/gnFD4xnD803y+S/sCxArCLYuCFj3l8ljVI04eOlcjVxaKHIuSp
-	 puTBLPJsIFWNZW7XrttmxZYyYBN/JAyL9jacxcC2mcpgv4CBHme+GZ5w1Z4vOqcwCz
-	 gJEEYsV70UGWbNphrqPq23J+wExCTbEJJWXuti6bYZoUzfM7h8DXXsSyCW2QaPeuUb
-	 sE138z8BZMidamvCPZKJHuQzi1hcFfKhXsRObOLx7yoDLN1uBNGkuXhbJ06Ar2KgAM
-	 69pGWxeEomwpt5suL81Krth9qUpPukB6NHDHcvjYytX47LuqqsirznYW4YuYroBKA2
-	 mAvvP4mdbDz0g==
-Subject: Re: [PATCH net v8] net/rds: fix FRMR use-after-free of the QP and
- cm_id at shutdown
-From: netdev-bot+sashiko@kernel.org
-To: piyus@presceralabs.ai
-Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, horms@kernel.org,
- rds-devel@oss.oracle.com, ssantosh@kernel.org, avinash.repaka@oracle.com,
- linux-kernel@vger.kernel.org, kapil@presceralabs.ai, jgg@ziepe.ca,
- leon@kernel.org
-Date: Wed, 30 Dec 2026 10:45:16 +0000
-Message-ID: <179862751600.2435140.8330464954045577703@kernel.org>
-In-Reply-To: <20261228074504.3189928-1-piyus@presceralabs.ai>
-References: <20261228074504.3189928-1-piyus@presceralabs.ai>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=k8gMUCNL;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=gUlnkjF8
+Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU9m6mG953546;
+	Wed, 30 Dec 2026 05:56:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=d35mXpbz2vL4ZJJWJZDIeJrb9Ap7wCKF/iBAmRFZ0+I=; b=k8gMUCN
+	L9HHFV9G6STGiIJsV08ZlpU44gtSSch97j2mtN34L4BQSrCuF9w0IgHfjVycBREW
+	XntLoJuCUjsCOQ+wNvQ6mGSybZv6NVt+N1ZMo3T8hXHT9fjNH2HURvyvEzCegD5v
+	LByAF2ggnEAxitDGxsGmDxwffzb8yUks8gTlCy5rklJaAA30Z4iga7pgd70GBkQm
+	dpa+CS9CNYWZQSGBl0UJLFf4YPeYS3LOYjW7Cuz4dtjPJXClYlSH54e0N0sQBp5V
+	mGbw60ps26r3ooobogGKvtkafjIQ84A0FmX6I3/R7ztIcHNsMvwiwoIzEWDPgiX8
+	kcmnvjXn+5FmByw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=d35mX
+	pbz2vL4ZJJWJZDIeJrb9Ap7wCKF/iBAmRFZ0+I=; b=gUlnkjF8lLA2T1dSJ/I7D
+	BtYDHMtxBTJQAxOri/Kar+olwRJdlfQmDW+Qb2m3pzFfdzq89wHO8/9w/LQysxFi
+	nYDPKkFfFuJbewmZBap9aR/LW2J3HL2UyUGrN83OrZEsJqI8SSf+1tAJCBzbECDY
+	oTWKUOZB7TSXh0Vfg6jDTnT3+9MGb6u3SM4H5mstKn2MT/sCbu1VqwrCKgI2KKLS
+	qyXcdihL2U0ZZwCwNJiG7erXXNNVMhGQm+T2RVoSf+/WrUzdbrSFZvZJ8hRwMlGx
+	NAxlQPkX4wB0aDj1qJCFPuA6WJb1JIdT/7yESTNBorhkc7BZeotTN+nCt/qRjucs
+	Q==
+Received: from sj2pr03cu001.outbound.protection.outlook.com (mail-westusazon11012071.outbound.protection.outlook.com [52.101.43.71])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jv52t6f0n-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 05:56:58 -0500 (EST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XNHKSGulVNukI6o52QATwZ9RdmqrO852xbVS+M1MaJcUdHA7CKzE3VtJh6cGp7+0U0BHscR04lrVSVLNOWLB0tM4icIzRyynkKhixUkOLTebRYQJZ9gbVNMi+8VUEjqC8T4g8prTwauAxE3cyPJ+dRgR0TSRleFq/eM8dBku+gD0nzahJ9l0KNXi0Pnng7dRdA5DC8YT27hjpTScBVkvITRi3pa3gWQ7bTnI3z8LrhDdMEZkwflcjLFpZXOcJuwS54qQpXxA7bIOF3vPXIoxARcSCSKQkzGA6x2nqC8RXPyVS5/0YqQAQ4K030qYKvGQXYvHTIJmlcFx/FnbJseeTg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=d35mXpbz2vL4ZJJWJZDIeJrb9Ap7wCKF/iBAmRFZ0+I=;
+ b=P9+7+6647OufDwx0GLaYeDER2+7wsvKDYnGh1eFQaWAhYQ7U2RFaDa1JcUN0hVtqrTbpXObh+Ai2BPxWbX/3/+Xn4pWt++lrV1KOQPk6SzVFrHAnF0XcWr5zC5hehpsXHdv7pvz8ciiozkZm3kJYwRclPPK03uNdTCznhFitHpB46R01BvNlzlVT4bMTalYHDDdLWvqUFbWeATEj09Akb5uvcc2sG0RaLOJC8Y+83leAqzJtuLwruQruYdsLpHsP+0YgEzoXCTS5sMaif0iV58XrTmofX/NbZzoVIDczqmUZbFf2d558SaVeSicE+CyvOYpxS6fwOKnVtohdlyxMug==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
+ dkim=pass header.d=analog.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=analog.com;
+Received: from BN9PR03MB5977.namprd03.prod.outlook.com (2603:10b6:408:132::11)
+ by LV3PR03MB7683.namprd03.prod.outlook.com (2603:10b6:408:28b::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Wed, 30 Dec
+ 2026 10:56:53 +0000
+Received: from BN9PR03MB5977.namprd03.prod.outlook.com
+ ([fe80::9687:b756:5de3:28f3]) by BN9PR03MB5977.namprd03.prod.outlook.com
+ ([fe80::9687:b756:5de3:28f3%5]) with mapi id 15.21.0779.008; Wed, 30 Dec 2026
+ 10:56:53 +0000
+Date: Wed, 30 Dec 2026 11:56:50 +0100
+From: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>
+To: Luiz Angelo Daros de Luca <luizluca@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+        Vladimir Oltean <olteanv@gmail.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next] net: dsa: realtek: rtl8365mb: decode jam table
+ magic values
+Message-ID: <azTi_lDqMhdyNyaZ@analog.com>
+References: <20261229-realtek_jamtable-v1-1-e99fccc08780@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261229-realtek_jamtable-v1-1-e99fccc08780@gmail.com>
+X-ClientProxiedBy: MAD0EPF000008F7.ESPP292.PROD.OUTLOOK.COM
+ (2603:10b6:140::313) To BN9PR03MB5977.namprd03.prod.outlook.com
+ (2603:10b6:408:132::11)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,463 +128,131 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 1 · High: 3 (3) · Medium: 1 (1) · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [High] The new wait for cp_rdma_map_pending in
-  rds_ib_conn_path_shutdown() (net/rds/ib_cm.c:1145-1150) runs before…
-
-Unanswered issues:
-- [Critical] rds_ib_mr_cqe_handler() (net/rds/ib_frmr.c:353-386) keeps
-  reading and writing the MR after rds_transition_frwr_state() has moved…
-- [High] A fast-registration work request that is flushed because the QP
-  is in the error state is reported to the caller as a successful…
-- [High] rds_ib_conn_path_shutdown() (net/rds/ib_cm.c:1155-1171) flushes
-  the MR pools once and then loops without limit until…
-- [Medium] The new unbounded wait for cp_rdma_map_pending in
-  rds_ib_conn_path_shutdown() (net/rds/ib_cm.c:1145-1150), and the…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  rds_ib_conn_info_visitor() and rds6_ib_conn_info_visitor()…
-- [High] This problem wasn't introduced by this patch, but
-  rds_ib_free_mr() (net/rds/ib_rdma.c:548-550) and rds_ib_free_frmr()…
-- [High] This problem wasn't introduced by this patch, but if
-  IB_WR_LOCAL_INV is flushed or fails to post, the MR is marked…
-- [Medium] This problem wasn't introduced by this patch, but every
-  successful ODP mapping leaks a reference on struct rds_ib_device.
-
---
-
-net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
-
-This commit makes rds_ib_conn_path_shutdown() wait for in-flight RDMA map
-requests, counted in cp_rdma_map_pending, before it frees the QP and cm_id.
-It also makes rds_ib_post_inv() check that the MR is in use before it reads
-the cm_id, and holds an extra i_fastreg_inuse_count across ib_post_send().
-rds_transition_frwr_state() now reads the MR's connection before the state
-change.
-
-Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
-
-> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> index a580a8c667ca8..b1fe463c5f760 100644
-> --- a/net/rds/ib_cm.c
-> +++ b/net/rds/ib_cm.c
-> @@ -1132,6 +1132,23 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
->  				ic->i_cm_id, err);
->  		}
->  
-> +		/* The path is not up now, so no new RDMA map request will
-> +		 * use the QP.  Wait for the ones still using it; see
-> +		 * __rds_rdma_map().  Wait only after rdma_disconnect(): it
-> +		 * moves the QP to the error state, so their work requests
-> +		 * complete even if the send queue was stuck.  They complete
-
-[Severity: Medium]
-Is it safe to assume here that rdma_disconnect() always moves the QP to the
-error state?
-
-In drivers/infiniband/core/cma.c, rdma_disconnect() returns early if that
-transition fails:
-
-	ret = cma_modify_qp_err(id_priv);
-	if (ret)
-		goto out;
-
-rds_ib_conn_path_shutdown() in net/rds/ib_cm.c only logs the error with
-rdsdebug() and carries on. One way to get there is __mlx5_ib_modify_qp(),
-which returns -ENOMEM if its kzalloc() of qpc fails, before the state change
-is issued to the hardware.
-
-If an IB_WR_REG_MR is queued behind a stalled send at that point, nothing
-guarantees that it completes. rds_ib_cm_fill_conn_param() sets
-rnr_retry_count to 7, so RNR retries are unlimited.
-
-rds_ib_post_reg_frmr() then stays in:
-
-	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
-
-while it is counted in cp_rdma_map_pending. Can the shutdown worker and the
-sendmsg() caller both wait forever in this case?
-
-The older rds_ib_ring_empty_wait loop has the same dependency, but the new
-wait adds a second one. Should the error return be handled before relying on
-the send CQ draining?
-
-> +		 * on the send CQ; kick its handler as the wait below does,
-> +		 * in case an event was missed.  There is no send CQ if the
-> +		 * connection attempt failed before creating it.  Acquire:
-> +		 * read i_fastreg_inuse_count below only after this count.
-> +		 */
-> +		while (!wait_event_timeout(cp->cp_waitq,
-> +					   !atomic_read_acquire(&cp->cp_rdma_map_pending),
-> +					   msecs_to_jiffies(1000))) {
-> +			if (ic->i_send_cq)
-> +				queue_work(system_bh_wq, &ic->i_send_work);
-> +		}
-
-[Severity: High]
-Can this new loop in rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) wait on a
-mapper that only the rds_ib_flush_mrs() call after it would wake?
-
-A mapper counted in cp_rdma_map_pending can sleep without a timeout in
-rds_ib_flush_mr_pool() (net/rds/ib_rdma.c) when the pool is at max_items:
-
-	while (!mutex_trylock(&pool->flush_lock)) {
-		ibmr = rds_ib_reuse_mr(pool);
-		...
-		prepare_to_wait(&pool->flush_wait, &wait,
-				TASK_UNINTERRUPTIBLE);
-		if (llist_empty(&pool->clean_list))
-			schedule();
-
-A wakeup can be lost there:
-
-mapper                              flusher
-mutex_trylock() fails
-rds_ib_reuse_mr() returns NULL
-                                    unmap_list is empty, goto out
-                                    mutex_unlock(&pool->flush_lock)
-                                    waitqueue_active() is false, no wakeup
-prepare_to_wait()
-clean_list is empty
-schedule()
-
-The lost wakeup itself predates this patch. Previously, though, the
-shutdown went straight to rds_ib_flush_mrs(), which would wake such a
-sleeper.
-
-Now the shutdown waits for the mapper first, and the loop body only queues
-i_send_work. That has no effect on a mapper with no work request posted.
-
-Do both then hang until some unrelated flush of the same pool happens? Would
-it help to retry the trylock after prepare_to_wait(), or to flush the pools
-from this loop?
-
-> +
->  		/* kick off "flush_worker" for all pools in order to reap
->  		 * all FRMR registrations that are still marked "FRMR_IS_INUSE"
->  		 */
-
-[Severity: High]
-Can rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) loop without limit after
-this single flush? The changelog relies on the wait that follows it:
-
-    Invalidation: the teardown already waits for every MR in use
-
-That wait needs i_fastreg_inuse_count to reach zero, but its body only
-requeues the CQ work:
-
-	while (!wait_event_timeout(rds_ib_ring_empty_wait,
-				   rds_ib_conn_path_shutdown_check_wait(cp) == 0,
-				   msecs_to_jiffies(1000))) {
-		queue_work(system_bh_wq, &ic->i_send_work);
-		queue_work(system_bh_wq, &ic->i_recv_work);
-	}
-
-rds_ib_flush_mr_pool() here collects only drop_list and free_list. Two kinds
-of in-use MR seem to be missed:
-
-- An MR mapped with RDS_CMSG_RDMA_MAP and without RDS_RDMA_USE_ONCE that a
-  socket still holds in rs_rdma_keys. Its registration has already
-  completed, so the QP error state produces no further completion for it.
-
-- An MR freed after the flush without RDS_RDMA_INVALIDATE. Below the
-  free_pinned and dirty_count thresholds, rds_ib_free_mr() only parks it on
-  free_list, still FRMR_IS_INUSE and with no flush scheduled.
-
-Can an unprivileged user who keeps one mapped MR stall teardown and reconnect
-of a connection shared by other sockets with the same address pair and TOS?
-
-Calling rds_ib_flush_mrs() on each timeout would cover the second case. The
-first seems to need the shutdown to invalidate or retire MRs still held by
-sockets, since simply bounding the wait would reopen the cm_id and QP
-use-after-free.
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-this flush free an MR that another thread is still putting on the pool list?
-
-rds_ib_free_mr() in net/rds/ib_rdma.c publishes the ibmr and then reads it:
-
-	rds_ib_free_frmr_list(ibmr);
-
-	atomic_add(ibmr->sg_len, &pool->free_pinned);
-
-rds_ib_free_frmr() in net/rds/ib_frmr.c has the same order, with llist_add()
-followed by the read of ibmr->sg_len.
-
-If the MR is FRMR_IS_STALE, a concurrent rds_ib_flush_mr_pool() can take it
-off drop_list between those two steps. rds_ib_unreg_frmr() then calls
-kfree(ibmr), and the freeing thread does not hold flush_lock.
-
-Is the read of ibmr->sg_len then a use-after-free, with the stale value added
-to pool->free_pinned? Reading sg_len and updating the counters before the
-llist_add() would close the window.
-
-> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> index b6172d8ca43da..4559ca260e57d 100644
-> --- a/net/rds/ib_frmr.c
-> +++ b/net/rds/ib_frmr.c
-> @@ -37,6 +37,11 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
->  			  enum rds_ib_fr_state old_state,
->  			  enum rds_ib_fr_state new_state)
->  {
-> +	/* Once the state has changed, the MR can be reused on another
-> +	 * connection.  So read the connection to uncount it from first.
-> +	 */
-> +	struct rds_ib_connection *ic = ibmr->ic;
-> +
-
-[Severity: Critical]
-Does the same window also affect the caller, rds_ib_mr_cqe_handler() in
-net/rds/ib_frmr.c? It keeps using the MR after the state change:
-
-	if (wc->status != IB_WC_SUCCESS) {
-		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-		...
-	}
-
-	if (frmr->fr_inv) {
-		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_FREE);
-		frmr->fr_inv = false;
-		wake_up(&frmr->fr_inv_done);
-	}
-
-	if (frmr->fr_reg) {
-		frmr->fr_reg = false;
-		wake_up(&frmr->fr_reg_done);
-	}
-
-The waiter in rds_ib_post_inv() depends only on fr_state:
-
-	wait_event(frmr->fr_inv_done, frmr->fr_state != FRMR_IS_INUSE);
-
-If a flushed IB_WR_LOCAL_INV completes before the flusher goes to sleep, can
-this happen?
-
-CPU1 rds_ib_mr_cqe_handler()        CPU2 rds_ib_unreg_frmr()
-fr_state = FRMR_IS_STALE
-                                    wait_event() returns at once
-                                    ib_dereg_mr(frmr->mr)
-                                    kfree(ibmr)
-reads frmr->fr_inv
-cmpxchg on fr_state
-frmr->fr_inv = false
-wake_up(&frmr->fr_inv_done)
-
-In that order the handler reads and writes freed memory, and the ibmr->ic
-read added here is itself on a freed MR in the second transition. The extra
-i_fastreg_inuse_count protects the QP and the connection, but not the ibmr.
-
-There is also a reuse variant after a successful invalidation. Once the MR is
-FRMR_IS_FREE, another connection can take it and set fr_reg = true in
-rds_ib_post_reg_frmr(). Can the old handler then clear that fr_reg and report
-the new registration as complete while its work request is still outstanding?
-
-The handler code predates this patch, but the new comment describes this
-window and closes it only for the ic pointer. Could the handler sample the
-flags and finish all its MR accesses before the releasing state change, or do
-the release and the wakeup under the waitqueue lock?
-
->  	if (cmpxchg(&ibmr->u.frmr.fr_state,
->  		    old_state, new_state) == old_state &&
->  	    old_state == FRMR_IS_INUSE) {
-
-[ ... ]
-
-> @@ -278,13 +283,19 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  {
->  	struct ib_send_wr *s_wr;
->  	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
-> -	struct rdma_cm_id *i_cm_id = ibmr->ic->i_cm_id;
-> +	struct rdma_cm_id *i_cm_id;
->  	int ret = -EINVAL;
->  
-> -	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-> +	/* rds_ib_conn_path_shutdown() frees the cm_id and its QP only
-> +	 * after every MR in use has been released.  So read them only if
-> +	 * this MR is in use (an MR not in use has nothing to invalidate).
-> +	 * Acquire: read them only after this check.
-> +	 */
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but is the
-cm_id exposed to the same shutdown race through the RDS info getsockopt()?
-
-rds_ib_conn_info_visitor() in net/rds/ib.c does:
-
-	if (rds_conn_state(conn) == RDS_CONN_UP) {
-		...
-		rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
-			       (union ib_gid *)&iinfo->dst_gid);
-
-		rds_ibdev = ic->rds_ibdev;
-		...
-		iinfo->max_send_sge = rds_ibdev->max_sge;
-
-rds6_ib_conn_info_visitor() follows the same pattern. The visitors run under
-rcu_read_lock(), which keeps the rds_connection alive but not the rdma_cm_id.
-
-rds_ib_conn_path_shutdown() does not wait for RCU readers around:
-
-	rdma_destroy_id(ic->i_cm_id);
-	...
-	if (ic->rds_ibdev)
-		rds_ib_remove_conn(ic->rds_ibdev, conn);
-
-	ic->i_cm_id = NULL;
-
-If the connection drops right after the RDS_CONN_UP check, can the visitors
-dereference a freed or NULL cm_id, or a NULL rds_ibdev?
-
-> +	if (smp_load_acquire(&frmr->fr_state) != FRMR_IS_INUSE)
->  		goto out;
-
-[ ... ]
-
-> @@ -301,7 +312,16 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  	s_wr->ex.invalidate_rkey = frmr->mr->rkey;
->  	s_wr->send_flags = IB_SEND_SIGNALED;
->  
-
-[ ... ]
-
-> +	atomic_inc(&ibmr->ic->i_fastreg_inuse_count);
->  	ret = ib_post_send(i_cm_id->qp, s_wr, NULL);
-> +	if (atomic_dec_and_test(&ibmr->ic->i_fastreg_inuse_count) &&
-> +	    wq_has_sleeper(&rds_ib_ring_empty_wait))
-> +		wake_up(&rds_ib_ring_empty_wait);
->  	if (unlikely(ret)) {
->  		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
->  		frmr->fr_inv = false;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-the rkey still be valid when the pages behind a FRMR_IS_STALE MR are
-released?
-
-If the IB_WR_LOCAL_INV fails to post here, or is flushed on the error-state
-QP and marked stale in rds_ib_mr_cqe_handler(), the HCA never invalidated the
-key.
-
-rds_ib_unreg_frmr() in net/rds/ib_frmr.c then releases the memory first and
-revokes the key afterwards:
-
-	__rds_ib_teardown_mr(ibmr);
-	if (freed < goal || frmr->fr_state == FRMR_IS_STALE) {
-		...
-		if (frmr->mr)
-			ib_dereg_mr(frmr->mr);
-		kfree(ibmr);
-
-__rds_ib_teardown_mr() calls ib_dma_unmap_sg() and
-unpin_user_pages_dirty_lock().
-
-The MR is registered with IB_ACCESS_REMOTE_READ and IB_ACCESS_REMOTE_WRITE.
-rds_ib_setup_qp() uses the device-wide rds_ibdev->pd for every connection, so
-the key is not tied to the dead QP.
-
-Can a peer that knows the rkey and has another live RDS QP on this device
-read or write those pages before ib_dereg_mr() runs? Should ib_dereg_mr()
-come before the unmap and unpin when the invalidation did not succeed?
-
-> diff --git a/net/rds/rdma.c b/net/rds/rdma.c
-> index 71b57abb96c42..b4bab00f6ae27 100644
-> --- a/net/rds/rdma.c
-> +++ b/net/rds/rdma.c
-
-[ ... ]
-
-> @@ -296,7 +325,13 @@ static int __rds_rdma_map(struct rds_sock *rs, struct rds_get_mr_args *args,
->  		sg, nents, rs, &mr->r_key, cp ? cp->cp_conn : NULL,
->  		args->vec.addr, args->vec.bytes,
->  		need_odp ? ODP_ZEROBASED : ODP_NOT_NEEDED);
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but does
-every successful ODP mapping leak a reference on struct rds_ib_device?
-
-rds_ib_get_mr() in net/rds/ib_rdma.c takes the reference with
-rds_ib_get_device(). Its ODP branch then returns without dropping it or
-storing the device in the MR:
-
-	ibmr->u.mr = ib_mr;
-	ibmr->odp = 1;
-	...
-	return ibmr;
-
-On the free side, rds_ib_free_mr() returns before its rds_ib_dev_put():
-
-	if (ibmr->odp) {
-		...
-		queue_delayed_work(rds_ib_mr_wq, &ibmr->work, 0);
-		return;
-	}
-
-rds_ib_odp_mr_worker() only calls ib_dereg_mr() and kfree(). After one ODP
-mapping, does this mean the rds_ib_device, its PD and its MR pools are never
-freed when the RDMA device is removed?
-
-> +get_mr_done:
-> +	if (cp && !need_odp &&
-> +	    atomic_dec_and_test(&cp->cp_rdma_map_pending) &&
-> +	    wq_has_sleeper(&cp->cp_waitq))
-> +		wake_up_all(&cp->cp_waitq);
->  
-> +get_mr_failed:
->  	if (IS_ERR(trans_private)) {
-
-[Severity: High]
-Can a registration that was flushed during the shutdown reach this check in
-__rds_rdma_map() (net/rds/rdma.c) as a success?
-
-The changelog describes the flush as the way out for in-flight registrations:
-
-    for the count to reach zero after rdma_disconnect() has put the QP in
-    the error state, so that a registration stuck behind other work requests
-    is flushed.
-
-For a flushed IB_WR_REG_MR, rds_ib_mr_cqe_handler() marks the MR
-FRMR_IS_STALE, then clears fr_reg and wakes fr_reg_done exactly as it does on
-success.
-
-rds_ib_post_reg_frmr() in net/rds/ib_frmr.c does not look at the outcome:
-
-	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
-
-	return ret;
-
-Here ret is still 0 from ib_post_send(). rds_ib_reg_frmr() then publishes the
-key:
-
-	if (ret == 0) {
-		*key = frmr->mr->rkey;
-
-Does __rds_rdma_map() then build a cookie from an rkey that the HCA never
-activated, instead of failing with -ENODEV like callers that see the path
-down? A peer using that key would get a remote access error, which can also
-take down the re-established connection.
-
-The missing check predates this patch, but the new wait depends on this path.
-Could rds_ib_post_reg_frmr() check fr_state, or a saved completion status,
-after the wait and return an error such as -ENODEV?
-
->  		/* In ODP case, we don't GUP pages, so don't need
->  		 * to release anything.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228074504.3189928-1-piyus%40presceralabs.ai
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN9PR03MB5977:EE_|LV3PR03MB7683:EE_
+X-MS-Office365-Filtering-Correlation-Id: 35107d4f-f03a-4bbe-373b-08df66639d00
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|261223233116899003|1800799024|23010399003|366016|11063799006|56012099006|6133799003|22082099003|18002099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261022115727099003|261021135927099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Nh0iF3RMnHeAFQ44DPnVD0hBQF15Aa/mFVwXjVmx3kGawNj0r/geoaCLjTOQ6mCO56zN8uyTP1dE9tVZ2oQeketpx8O1zHUnuQEWIPsAISoWDdvnU0YA9wNNeNiJiCLWTL6cPOs9eVtbPP/ehKyZTCrpW7pfErqy+Hi1eEYkoh1woMGHSpUSwqFgzsoGE/SqJyXemzPF9azzhuf7TaeASZpA/WkpHmpUOpHHlX3E47CJVOJlrpaSrV0cLLsvOcWItnNq09iCCXyoo9IS6fiiHOrU422H6sLocJsfJUMEL3U/X4/bFTkOYIdNToQ9nQ3kMv2i7cf77yhhok8nGzc+kazgKjcyqzrjMOppZaqG0zObqoJeX7JQpH+60wPsvA12UrMkDNmOjMwmH6FDTsR3H7C7HXHTu48H1tRI0NIkyUp+JbLRtwGrUZl1qye/psVP6i2z6GHD/v92KVJB6Esv/6wBXt4ugpd8IUF0I/G37rQHFXEn3fSZKZbcgEDqts3qKkhRRj8gHOrWAphTe306533QI6CLepbRzGsrxO0pwfg28ukQ9x0kXSkbqHBgLAqk7zjcT3Rnq5FqEZ9qVH0SaLyzA+kOOq6VFqRlTWxc8J2aZxfHPMiQWFenYfHavTzkhmqq/ckbzVYQ2ztjfjENZIrmqIhdTchbweDBZhK3nwk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR03MB5977.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261022115727099003)(261021135927099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dUhhMUQ3eTM4UkI5Z2haQXZtK0taZzdPOE9Nd0NCZllpRjBpUlNuT3pGdG5S?=
+ =?utf-8?B?aWtheUpQR29mT1RsTDVMVEdQeW1sa0wyL0N1TmNJSDVFWFI1N1lzd3poaHdS?=
+ =?utf-8?B?WldNRldJbURZMHZQV09TRzNOUEE3RFY5NVNTTlk3TUZSZVVrNGpGU3RlRXBF?=
+ =?utf-8?B?OGQrSzVsdEpwQjN3RFkvUXlpcytGNXpsR3NEeGxxd2NKaDZUY3FVdVpwdWNN?=
+ =?utf-8?B?Q3VhZlR1WlhBSk1jakpnQ0FOTFN0elNYanNRT0RzOEJDdW9WWWg0bWRoek9o?=
+ =?utf-8?B?MnUxRXg1bDd5T1U0bWw1UUc3TEJWRSthei9qMk9qeUVBajRsWUJhWVdrNFVL?=
+ =?utf-8?B?RUlmajZBaGprTW4xdEZteG9wd3RzVHVXU3EwQ3MwNkgwNkJDOXl6YkxKUDlO?=
+ =?utf-8?B?anBDeEZVSzhBZUp2YUhpK2RkVHVlbWhJYis4dU5FYjdpUTlQUU9pS1dxSUJ2?=
+ =?utf-8?B?SXJUYjY3MlF0ODMxMnBHMi9Lakx5aENma0k1WHNNNHE2Q1lRTGJ3QktOQ1Uv?=
+ =?utf-8?B?bzRKR1ViNlJxeUVwUXd0Q3Z6SGpRcGlSbWFKbURaZGtNNlVZeEVFUTNucEpQ?=
+ =?utf-8?B?MVpSakxYVW9SRktwcVBwdW1PdE1tUy9odkRXNFNucmgzQ2lielNNbEhZQ1h4?=
+ =?utf-8?B?ajM4RnpXL0NQanN2Q3BMRHlJbmZiMG1ONS9Fc0xUNWtBMUVpZzNSNC9oNFJM?=
+ =?utf-8?B?WEFJcWkwb2oxbnFwSGk4OVB3bGlla2xyUGlYZktHa3lOYW9NRmV5NW82R3VX?=
+ =?utf-8?B?NmJzTUhvcFRaK3QwaGdlTGhWK0RKd3lnM2dDM21ORlB3ZGVrTlJBdEdPMnhq?=
+ =?utf-8?B?aFk1OStscVpNblZOSlpSeExSTXh5cThBYmpBVUxiQ1VVS0lRL0dLcEEzTENt?=
+ =?utf-8?B?bFFnZVVreWpUSFRpOFE2Y1daalFiSE1vZmJTNE0vVHhnek1Wa1d4NEJIQ1Rz?=
+ =?utf-8?B?ZWtVUG90MGFQR29YbWxjUnJSZnR3NjF3TkNHZm90YWF5SkpCSWtFVWNTRDMx?=
+ =?utf-8?B?VUVBZWRpK05mcWF1TC85R25pWWxXclRFTWN3RXg1VjI3NnpZRTJxT2ZBQk1H?=
+ =?utf-8?B?WXk0WDloQ3FOKzlrTlFMaExOM0hiUlRSKzl4cGRabWFrUEZoMTZtMW9PMFBD?=
+ =?utf-8?B?d1RsWlNnaE5Hd1VIaklBWmxnakFIR1prSy9yMkRHUk50Z0dPWFBobjRDNmlL?=
+ =?utf-8?B?UHJWVWdIUmY4REFiRkk1VFdqQ1RKZzN2UXpNZm1xUUZXZnZLRGRXVVdxMUpO?=
+ =?utf-8?B?eit2cVRTSnk2YTBjOXJuVUhKMVBXNWFvV2F6OWRmSWllU0M5ZFBkeVprMEwy?=
+ =?utf-8?B?S0dYRDBrYS9ITXY0SlNGSEhpTEJTNkh1UjE5NUxLY0NrKzY3U2dGQ1JzdUhH?=
+ =?utf-8?B?RUx6cXpjZzJhZVphUW9KRlhDellaRTFoVTFVeGxhYVRKNVpGREZIT3dqT3BG?=
+ =?utf-8?B?ZmFDKytKTEdjc3dWVDN5aUExckhEeWpMUGJqc1ZTdnNCYk82Wm1SZTVLUGVE?=
+ =?utf-8?B?SUZBNldBdTcvUTFrOGZMRjNRbmJsdS90OGdkd2pMZEhVc0N2dHNJYThBWFkr?=
+ =?utf-8?B?dE9DVXVRdGg5YVZKT2lWQmUrU1RVWFZ6dGxBQVllTEdrVDZVV08xWVIvcEJ2?=
+ =?utf-8?B?UE9Uek0vQmFiYitkQnRpbHFleG4vMERkSVZ4eW9OQnA3cUlxb1haVExvdlI3?=
+ =?utf-8?B?NmxqZHVDN0J2UmFLVEVuMUtxNTY4bVcweWZKTUxLVlQxc05jODRlaFdYajA0?=
+ =?utf-8?B?Q2NnTnVkellxczhEN0QwZFN4RjA2WUdKMmhvSzRBSGpOMDk4UmtsM0podndN?=
+ =?utf-8?B?d1NWRXZ6cGFMOEFMVFdrTjBVOTF5WTZ2dDdMQkRSU1o1cEEwdnY5NDdGWWJr?=
+ =?utf-8?B?Tkhxc2R5T09mYTFqSjJ3ZitSTGlQenJuRFB1NzVsaTc1VjBnSnd2bTRmYlV4?=
+ =?utf-8?B?UU9haVp1Q1VTcUVOazRHVTZCS1R2MG5KN0VweHRRdDRDOGhGb0ExeExxVllW?=
+ =?utf-8?B?ejhYazRlRENzVGRMTVdsU3RUZ1FDWm1JQUxpK1NHblVaZDNPRWtqc2xFVDBa?=
+ =?utf-8?B?ZUxLVk9DbXZ4NUlWaVFCY29VemlYWi9sOE5yWmF6WGI4aktoNktENzgrSGdS?=
+ =?utf-8?B?Vko2Sm5TRG8zODRxUGY4Y3ZkZUNObk1rM3RMRkxkL2hLMUh5ZklGLy9iK2dR?=
+ =?utf-8?B?R2FaUE8yczVOZEg2TG1TNlhHVzdCL3dkam5kUDRScVhWVExmOGcycDBaUnJ6?=
+ =?utf-8?B?QklDcGovU0lkMUlsY1hRdjRUa3BKNEVLTmRnWkl2WC9QWlFHUzMveEVZWmxJ?=
+ =?utf-8?B?YWpJNFV0WmRvUXEvK21FWW4vUXNBSmJySUhvaFd4akFqbGtWRGs5Zz09?=
+X-Exchange-RoutingPolicyChecked:
+	bTOZjvlN9/0mw/sfQHCZrQfmh8EIkUXcJBEAzelClhxoG4aTgD/rt+6r8N6qEmSme8Qh0Ux2Tmj3vIub2MeudR3FFqEaR3qrQZuymTYSAJmbVvkIHkZovoXciCIMCQSa3Ofy55y1/Eyrurc6p15lnb0EfOOPiRxytCAtWpisQZIclZ2zXdsziGch5YGibVZk8WF/fjTjc0mRQiDLUupRrJM0rLsCSinne+VCtINCi4VDwCA8HEtKajJSjUWMyow2lAQ9EebwaUw+gJ4qZ808mcaXz71+7hKhP955cR5CxGUtWfWfw2TYKsJL0lANWOvO0i9e+grJvGEtAZ8SzzZ0nw==
+X-OriginatorOrg: analog.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 35107d4f-f03a-4bbe-373b-08df66639d00
+X-MS-Exchange-CrossTenant-AuthSource: BN9PR03MB5977.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 10:56:53.3613
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hhha1Cv19SzYtO4/eRWVynDzW/niCWQK6tK/qzWDdyEPemLdGEdMyo0LbV+xkwybvHL8IO6IiVW76cHgeRofWex2RS+cJk2Dz/nktoxBxBo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR03MB7683
+X-Proofpoint-ORIG-GUID: 7DGB7T07C71P2NAlK0mPr5MSAvNsCNHC
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA0MSBTYWx0ZWRfX8O5Mm64/Vre3
+ 7FtZ0+a051lePer5wBpzVjpptH3i3isqU03KAYlQkVaQnQKNgixW4DBcaAKD2ui7OgoUgcg+7JT
+ 5Oj2072U8Iw6coey6OXX23a0itjOfj7kknDuA63MOi+THDkLauk8bXZ8LMSlWAYDfDg/npHijrU
+ 4sLNMqWcaKKTsjVnNQcCjUvfTRgSWJgKzF4dBOd+6mPWoaDubWqtKMjSA1OHIYKmGkdPGbafHCv
+ aC1XAqNf7jSSgnk4K9z6dBjgjHTZR/XzCHK+fiFfz9cxMS3kOE1Lg8efssocq3FDrajKGjxg26U
+ ih0pGoWFt1vWlO4y8JXwrip5HIe0nBXz5O146h/pmby0ueIrN94lQZkhFGiTc39nEmIEH5ZHlwR
+ 0TeEIf2tjTOn7W9tt+frPmLbM7pHCHfZsi8e2qJFocPK3vSZb7hlEVVMFFFNlrQk0UIW792CkEC
+ c0QBorOVzoirsEjIlEw==
+X-Authority-Analysis: v=2.4 cv=DaiCOftW c=1 sm=1 tr=0 ts=6b34e37a cx=c_pps
+ a=Upp9xsdEppYJlq5B+Xcl6Q==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=OmVn7CZJonkx5R5zMQLL:22
+ a=pGLkceISAAAA:8 a=gAnH3GRIAAAA:8 a=QckNyhnSwCAO34rVPg8A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 7DGB7T07C71P2NAlK0mPr5MSAvNsCNHC
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA0MSBTYWx0ZWRfXxuP8sxL0siQL
+ SnSn5o3Qy/s6c/r8/ertwVdoePiR78J+P8xHGIDYR6xTxtZddFSsWwFcp7kdqWeVCar2Mh9cZKS
+ mvLYesBMVYxgTrOMHZP9isdX9v3+KlLJaUL+mgGcNjsT7Otw8Qbg
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_02,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 phishscore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300041
+
+On Tue, Dec 29, 2026 at 10:45:53AM -0300, Luiz Angelo Daros de Luca wrote:
+> The current RTL8365MB jam table is composed mostly of raw
+> register/value pairs lifted from the vendor driver, using magic
+> constants with no semantic description.
+> 
+> Replace the hardcoded values with properly named register definitions
+> and bitfield masks to encode fields explicitly.
+> 
+> Document potential overlap in TX delay configuration between
+> RTL8365MB_EXT_TXC_DLY_REG (jam table) and
+> RTL8365MB_EXT_RGMXF_REG[012] (rtl8365mb_ext_config_rgmii()).
+> 
+> Update RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK() to use the newly
+> added RTL8365MB_DIGITAL_INTERFACE_SELECT_GMII_[012]_MASK definitions
+> instead of shift arithmetic. Return 0x0 for out-of-range interfaces to
+> match RTL8365MB_DIGITAL_INTERFACE_SELECT_REG().
+> 
+> No functional change is intended. The values written to hardware remain
+> identical to the previous implementation.
+> 
+> Signed-off-by: Luiz Angelo Daros de Luca <luizluca@gmail.com>
+> ---
+>  drivers/net/dsa/realtek/rtl8365mb_main.c | 329 +++++++++++++++++++++++++++++--
+>  1 file changed, 317 insertions(+), 12 deletions(-)
+
+I know net-next is closed but you can add this on resend:
+
+Reviewed-by: Alvin Šipraga <alvin.sipraga@analog.com>
+
+I was also thinking it might be nice to have these jam tables in their
+own file, so as not to pollute _main.c, but that'd require moving a lot
+of macros to a common header too, so probably a little too much
+churn... Just a thought.
