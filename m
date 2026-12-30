@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593737;
-	b=WLcKVi9yeoH8S9eegmPhz9A+1QZHORxjKgArqcIqr7g3WXO0A3WoWiSe+f9JROT7xXex
-	 V3P5bb56vQn9v8wcFEmnApJPJ8F/6z8XDLLHYNCCxQeRxfdyd7eKUt8/8RFATxr6HIEtH
-	 AvsUyRE/IY9Mka5MJIv3W4BDsbILON6H0r4/i9CWcSQKAoFxIKGM35+4z7C0m7cZ4D+wd
-	 PtKmOxy4dWQ5a2Ljm+Huxl/dHrnQDwGLqA9vbBKVaq28RVzebx/P+dQOlGq70mMDBHIvB
-	 kgUfI1KPFNz0QFB971qWZe61UBAbg3HxDqM4lYq31isOrVufVEbiSvolc7JilmMEy0Q==
+	t=1798593740;
+	b=UtUeJokrxVPCbBY0z7SWOAqH5GRiz8n893KQ+t9jLN07LRGH4qs0zhOeqXjsumVTOMdW
+	 aGjzcJ2MHJnUIsMTvIn8XvQWPwvnLrSVsXv9Jvdj15hvxG7Tc5MPuzTlSqdwlzgFmu5UF
+	 258arpl73QfU+SiMR5iEFlC/o87POgWg4RvnwtrYzUTzBT2bg0ToEyrQpVNxatlZW9PEO
+	 MJKFp2roB1YJ4+c3gNLcRCyCgNoHp2rSrWXtG4Osv3828tudL7gxDWCdK5iwG/dukww0c
+	 S3rNzMhgie2UaArGzedZrEfOdmQCED4suxS7q3rLBwcLA2aiu0CPpuMXSRjUqFX0/uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593740;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MMB7cVTLNVBHLWQyudcPRSadQBHdcpMj5ZpL3j36AF8=;
-	b=c53vD+M2NwWBwYk7v/tRvWJJDANSx7RNVf8TT8tPEepWe+qLljlj7pGjoQplrjsYXWi9
-	 yBA2QzaRQiXZWfdrK6WFGFpRauCxFhEhDzhip239pT9SP9eiSaXpcHop0/C6OfeOoFHxa
-	 QFFnvN7ZHbIFV46ETvuhlOvrji/NxcenJpHj/XtF38KaMEtno//nWQYOU3UrGWxysZag3
-	 kPRT+EsgOzw7TUBzsmnL1Hfv7hxa4zV+FQmH45W2+zk2FHli5Lk4w0w88liqpyhb2RpAW
-	 DzbEkRnCd8ocMkk7U3oQnWe0olLuuQglgKj3LDTE5ePQj5Sr7caoI923M7+5J8/b+gA==
+	bh=hRK0d29fc6Fo6VbYi3hMX/kti40oOTJl/Je7BZC4iCo=;
+	b=ynQBvbAHOaK6aDkOPiAbOvQFxk0fiLGKJk+rbMDgkEAob6tBT+bq7nlpakDpz8iFrvpM
+	 zM9JlE1uf+gPSsAUWWKNswYWO9wQsO5Tn0uj1axIcP8jin9WBlW399BpChrQanNGRq6vM
+	 5T3Ve6E+1szsrfcnPcDBn6aLE+fYkirIXnu/TE5IZhljSt39JEJIT2IpU2JHtQ+Nljoby
+	 lcl5RabuoX2LgJ7NdyY+RPs3M/j38++ms9XO3X2jvu4LywY3JE3TJjME9Kaiq4tNqeyTh
+	 o3gP14x2ONh3h4x2Mx+HgkTwZ9A16rLSNY4gdw2op1EEgFT4ZpgAfNxYQYnwKMPMnLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezOntc+w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXjs++Jz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 416BE606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 01:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6243606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 01:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezOntc+w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C08B1F000D9;
-	Wed, 30 Dec 2026 01:22:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXjs++Jz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3771F000DA;
+	Wed, 30 Dec 2026 01:22:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798593737;
-	bh=MMB7cVTLNVBHLWQyudcPRSadQBHdcpMj5ZpL3j36AF8=;
+	s=k20260515; t=1798593740;
+	bh=hRK0d29fc6Fo6VbYi3hMX/kti40oOTJl/Je7BZC4iCo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ezOntc+wA1PDqwv62xSncp8ykge9AaLnV7xVLA/Vy5PODsG09hmR/jXsdabB3KvwX
-	 KR2/0V5mNApcJu10/ZluqP3zIN1G1j0QVgDYB6SVpDC0bnicTSPOlnEgzm9d/5J9OV
-	 DC6Pu+ZyMrNXvRMYbIc3OcMl9tFbZJoqZ0btdQYOBrpQLbha/SKTysoEkBby8Qh6U2
-	 ZfEVcQZX1niNkgTY6wd/0OdGuf3gShUktcmlgeHncwiR05vPENdbpuYK8gwrVWlg5n
-	 GJmgyGaxZM/CJF83Rnu9bv3mEXGPKsP4HeM0sp9foijgjGC1/u2fGjFXPcuUz6f6O3
-	 rj0Xe7IWZnW1A==
+	b=bXjs++JzSWMIx0XXjhSfxLoVfi+yg4y0DBZyBAQd+zjk1xjx9HhCWU9kc+hPrbUuW
+	 1BKlJh+ZHzGLK64dVQ4nI/xOqzhKn95KS3XBOhusb2I4s6b2W2Z/9MEetWjWKERd20
+	 8QS9wSBAIyPQmkymUNp/OpeqjPgdhH9O0LZdPY6AkzITvA0DVEMt5xhVorwhmle7kZ
+	 dvYA3Bb3CZhB7+s4v6pnYhtEAPGKOsdSGUc4a/WdlFnPkn5ux7ip0sQppYTY3W9WTF
+	 jdDpIyPfF2BAHRLWb11R+317YzJje7Q2V2wOWLYYgkFXdYSit786RQhOOs2I/xcpsn
+	 WiRTN0sfGdU4g==
 From: Sasha Levin <sashal@kernel.org>
 To: netdev-bot+sashiko@kernel.org
 Cc: jv@jvosburgh.net,
@@ -62,12 +62,12 @@ Cc: jv@jvosburgh.net,
 	manbing3@gmail.com,
 	pointerliu@126.com,
 	netdev@vger.kernel.org
-Subject: Re: [PATCH net 5/6] bonding: serialize adding an SA with a failover
-Date: Tue, 29 Dec 2026 20:22:14 -0500
-Message-ID: <20261230012214.1659812-1-sashal@kernel.org>
+Subject: Re: [PATCH net 3/6] bonding: use an exact test for a nested bond in bond_ipsec_add_sa()
+Date: Tue, 29 Dec 2026 20:22:17 -0500
+Message-ID: <20261230012217.1659854-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179849278685.2435140.7196638066850666201@kernel.org>
-References: <20261225031758.2043429-5-sashal@kernel.org> <179849278685.2435140.7196638066850666201@kernel.org>
+In-Reply-To: <179849278363.2435140.735574478257313885@kernel.org>
+References: <20261225031758.2043429-3-sashal@kernel.org> <179849278363.2435140.735574478257313885@kernel.org>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -80,24 +80,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can bond_ipsec_del_sa() in drivers/net/bonding/bond_main.c still race with a
-> failover when xfrm calls it without x->lock?
+> Should this be the following instead?
+>
+> Fixes: b121693381b1 ("bonding: disallow setting nested bonding + ipsec offload")
 
-Yes, when it's called from xfrm_add_sa() or xfrm_state_update(). This
-series doesn't fix that, and I should have said so in the changelog.
-The findings on 4/6 and 6/6 are the same problem.
+Yes, that's the commit that added the check. I picked the wrong one.
 
-It was there before these patches. If an SA is updated, or an add
-fails, in the middle of a failover, I still get a use after free in my
-tests, even with all six applied. It goes away when xfrm takes x->lock
-around marking the state dead and deleting it, so that needs a patch of
-its own in net/xfrm.
-
-> Can the driver also see two deletes for one SA? The migrate error paths delete
-> first and set the state afterwards:
-
-It can, from xfrm_add_sa(). Not from migration though: a migrated state
-isn't offloaded today, so the bond never sees it.
+Fixes: b121693381b1 ("bonding: disallow setting nested bonding + ipsec offload")
 
 -- 
 Thanks,
