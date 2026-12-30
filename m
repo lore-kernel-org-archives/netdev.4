@@ -1,72 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798602466;
-	b=uq1FSn1IzATfK/M6bXGJfFBqQRPmIp5T8P5FyqLNLhiq+zn86Woe8e/SPqbc2M7SO/Hj
-	 ff5AjwUSE8Bbch5AK/S/x9/WC8e5J8xkbH9L57R34hvkFVKfphD9suaVNi1nZD/Te8aXR
-	 LRHrLKXPggUctthUhF4t0Y1vG/wFbMQXy3loyxOIuJ4nN0iBwHeK1VFx2/vfFpKE70EyI
-	 c0cWL56I0WZ3VwEbMyGBlQdplqwpyuoNGNAnjsrIDnns9rxaS2hLfATl8oTSyLolf7Xc/
-	 2REDh9HZo3oHso8QGt1H43683zc21UrARI6XyVYOOOyeF6NEKXe12hZPpo8lNlNhfCA==
+	t=1798603328;
+	b=nwheAL7c2B1V9JjiKMQ7Jt2xVUfttVGlnG+O0GsboKPEp6yYKdtgVDr2juBbfCTZ8ahW
+	 vMHRHpwkAYx5AkMOZDHKLhY0ptjndkdxENGFwF2DX+reP2pZ5R5Xs01ZbDLLUKsiL2NTj
+	 ezAZa3HGtFKx9GnzuBy9XU2IkccpItU6S7wQX4SeltWa5xF2fahTM3WIt4y93Cp5wtCu/
+	 Pk09YW4V1EjZaQdQiS8/zbHrUJhtkglyK4uCd4k3ZiWN4ZcvH6an0ujnflnGjDBqqDUQC
+	 ojwRLWzVBiSgDu7t1q8HROSBNTf6F+nSrH+QVrLIsd/3oO870vg/73QElrAQKGG4hpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798602466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798603328;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=eRrmdi2UeoU6ig9ioDIpcDxqmjqSLmST/DR0ttTy2Lg=;
-	b=rXsJV6leptBODyyRnShxUBGVPj+0pJtouvrxUvUyxMQQBpKKLb+dx3tGT5kxXWeQSfIW
-	 nFDJZFQX4yirCKX1Xz62oNr/N0lrf8HM/cTMrZPbTaTd4NoiFbS4fulTNGj2agfKCXd3D
-	 kfabBGVb6/ATclyeOrlLQp/tdi47DoaDxc83qXVGUbWW0+TKZk3JOQyS1WEsW+sUM4As5
-	 bh5OXOBXK7GLk9RUfCIMTlMLijzwayP7kG4sinSBcqZzjKblStgKiqZz5ZHnh9Vjwc42h
-	 UNbZujJDTHGpLq/ozHu18dCYXCcwpBccqQI3wzDmn69YTboley/PcMDNUfTRjgR3ljg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=x1RGZrAC2P7yhRIfVPLNu3XR9YVOLKleyRAP1UpiMfs=;
+	b=Udb6k2573mwAXFpOrf7rtUecVIWMZqJNDFP3JBpAYMw9Ey+l04ZcXNfghs4ZSHs1vnxn
+	 WyCB8Jt61sFTkze6XdYt/k6lquHeLnpZt+Ar61WUh5RZdS+MeyGoeiAzvgKZQDy3w+3cC
+	 DsHE0Hriiv2HRWy3/kXowXrxzeRgD1BDVyLt6lrafL+MJAOfwU9qBgvPZGicTOgz/iKid
+	 5PJXD67CJ+u1sdrOSCzUTLSf70J9FsDFbCW564dqujJYhTPi8LQUVpZ9nfFUOHuoLGSvI
+	 IKDwVlNXFnl5/3PsfoLP13jn4U7T7qC9XZ2Alv7goLigO+I3H2q6kqgcPMviCPiR7BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="o/RhL75a";
-	arc=none smtp.remote-ip=209.85.128.199
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7VjpnwJ;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC32A606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC32A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B77606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 04:02:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B77606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o/RhL75a
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b8f15a023fso73350217b3.3
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 19:47:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7VjpnwJ
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f77259413aso35744465ad.0
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 20:02:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798602465; x=1799207265; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eRrmdi2UeoU6ig9ioDIpcDxqmjqSLmST/DR0ttTy2Lg=;
-        b=o/RhL75a8JLI2fLVjBUxYBE7mctTce/vfr16awgJIK4ML2jOlA05oHGrog3edV70LE
-         NqX1UeUi1sqnthcV3yrL9300CUrcCGg/IRjdrJOAn7CFSbIPpkRScJWmJlC1p0Rj8/9o
-         9wjwlMqz4RVMYfEhdBjz8ciyofxp6ObuBGrqnOrmJ/rMHpfXz8yqhrInfM1NFF0YkOTO
-         9q+atNBIxXTJdjjmGhF165wLeGOtNtmYNCVuD2JY81QCEXIGkiWQfaNfQf4l5Hai1nlf
-         /loV8Nu4me6mtqinq06BMFZ4VrTSvVjM1WfVu36y6jY6SznwGgDDz19aJCYaKquuAkTx
-         Uk6w==
+        d=gmail.com; s=20260707; t=1798603327; x=1799208127; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x1RGZrAC2P7yhRIfVPLNu3XR9YVOLKleyRAP1UpiMfs=;
+        b=T7VjpnwJoXJ1bWy8zVoP7giNKxgFZjsV9Twd0zsSiPinJZ6rbu7BzikexddejbW245
+         SQaZFxBE1R6WliPlkctN2PcAIVbKl3QR1TWTD1rFfiuyvZbAXS5vZjyz0m/nC6PXLXiu
+         djAmX4kLTB7Px75EIifSGAd1sC8wIo5x6MvRKhZngu+4aSdzRkygFHrU4X/Rd6ErNTW4
+         L1rFXwiGM+lBdjy+Sev4RlVK/gMbkWUL6E6QZ5oZUFYB2n2rf0IwmDklwtB0L2KN5ZkS
+         VFnCy+QVa2lYDKklMS5JoH5TvaDqDDEbdsxGo6Tqo5jLKk4XUgiliHUk02jTnHc7d56I
+         VY8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798602465; x=1799207265;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eRrmdi2UeoU6ig9ioDIpcDxqmjqSLmST/DR0ttTy2Lg=;
-        b=upjK3jv/pbrUJKoLx7BNfGlwC5akMAYXALo+WWnIsgzUbWMJIDQrPAybyrd+hzw8LC
-         L/23qQcJxbwF+FHrRGXZ4vSNdKUi43lG9IyRL09IThIveAPBcs2O+5mOpiuQqT5yzz32
-         KukKeEH8Ooj0S/vOL1xeaYCU4F+acUgaypvC4PWwlJGKcq6PSktnV4rFurDd/HNU+iwA
-         mDZlyN/kt49Rdbub5OMfG/JfMfDKPQbh5Y5s+reybeLmcuwxMBJ/gQQ9eJoGNyaI3jRr
-         ErADJgf/MWtSQOeySGBndMO0dliPSRQpoqrTpWsg/06x9g18o5zDB+dhLz40k/JkUIf8
-         J+jg==
-X-Gm-Message-State: AB4q+uHbCnjz+Zlf9qQhMbnQ1vnboJBzPxLIrzcJyEBYHvqWLCKeq/CQ
-	oV5+v0YqRqCxj5kvwcoyVeHQ5NkNtaCYYoqq3qlgB8WBglTqoxYZN0xfWBff8NqJowXByn4a5gK
-	pHf2h6NvUmD4bVF0LXSpoWoaGjlEWz5wCaEwH9Qy9tY6nv6eEhYJhFKt+AxnySYeB6mriHkkURo
-	CWlfIbNqTBxjqbED6XVUsw3JdeXO16WRQdGL9WrDmQvw==
-X-Received: from ywtt16.prod.google.com ([2002:a05:690c:a590:b0:8b8:f5e3:ee1f])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:690c:388:b0:8b5:6a83:5e05
- with SMTP id 00721157ae682-8b9192e8ff0mr81466607b3.62.1798602464616; Tue, 29
- Dec 2026 19:47:44 -0800 (PST)
-Date: Tue, 29 Dec 2026 22:46:40 -0500
+        d=1e100.net; s=20260707; t=1798603327; x=1799208127;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x1RGZrAC2P7yhRIfVPLNu3XR9YVOLKleyRAP1UpiMfs=;
+        b=tjNcqZrV0YP1BmPDHZqLYxqydu6qycZA4AqY3Q9GTeUfXojssF+4p+uWRjLcG1TQIz
+         HyWjnm78q1j69GaxSL9CIcQqy4VibNHmDv8jJKAbwmfeQdexAohzbv8Hka4uEUXrmCmx
+         8d5s6YQnV/PJDqrkufYY6pHtofctRzEORbNy80fi1YKRJXNGrxzvmg/x6+ylDOiBc24B
+         S1VaRzK9vpeiZLQS8fxl7HmM24qgNulPq7YiBZpn3HOc3blDWu7CRyhuppgVSz0zhPKu
+         FScvdpydTeEYLsW5MhvvWcjrAbJaAGqloHg9fISJruDWIBtfIBElhsH5bFhXdHFzoWVL
+         0hog==
+X-Forwarded-Encrypted: i=1; AL+hErGuZVc6qQYYHjzbmWBYnK7e+Rm4RJobgn1P6AaGb71AFo2XOrGM3UkAPX09q5Isf8b9PvEQ/hg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG06tAnFsMJua8JnxHkquE+jTZ6W6jicgQ7af++WtpnFJJwoD7V
+	hKmuOY44+eluVXd0jIsxFUFKqIv/CR6LyaeEDy3lCwBnw0iydEP9d3by
+X-Gm-Gg: AZFdTZdSBs8BfWNIwRrT8z2+8SCHUrvhzAfQD7xPkHMuCE3yIFZG0vSpicY3DGtIZSy
+	d+4Qq5xH5SWHygGgfZ7A0DaisLQJmDa8bIeUtsHjiEpiL2RYrsWpcWw+QbdDVKhUu2nyxFsc9JF
+	iGlP4rKdqVE0AuYEmt0hd4h1Pg0607lkGWzqa0dnCOdVSutJy1cRqLNeWkN/ngF7ZoFRPR+92SZ
+	judcDG/fI/mC3RIQT/GMr2S6iU+bphh3BXBl0nvMer15CX3j/TPFwYkuKp7N5dODbpQKfalMA9Z
+	Eqa/v8B9DBMCJ0jkwicLqieleeIZeR2cFfwrSIZ+7KJ7I5Wi2KSZ3EUSJPNE1SmvwSDmhe8muem
+	axCX2+vSlcnBe1UiWb1CE2e/azsDku7THmSWeQQ2hIQUDh35JixoKfSe4mIz0Q0jRepBdehdGcy
+	HcdeuKvTUpdt4hJb5k9EJtNlgZuWhxJyNQ7uxr3VhVROYDq+ma+WPXZFqPYp6KF2RLP4KGqRdHX
+	cEU3McBb3cmgqk10s3isunbJng29qdPi5BLRaVOenMgDNl6OVPNtgL0V2nVOFw5oWWYehKRumwx
+	SgGkdRLVNWF4Odu7MKk8DqeGjoS3Hz3sEe7n4U+2ZGcfc3Y3Q7zzlskfqmWuqXY85uStz6qRI/5
+	V7Wd8nkfW3WvLuNW3fC4kswcDPGJ6C1ybfUWnR2jAxYMTuD3tzpbbUXOLKjZhisDnig==
+X-Received: by 2002:a17:903:37c6:b0:2f7:c5a1:ab0e with SMTP id d9443c01a7336-2f7c5b0f35dmr119937435ad.28.1798603327147;
+        Tue, 29 Dec 2026 20:02:07 -0800 (PST)
+Received: from flipper.lan (2403-580b-35b2-8-496c-cff6-3e34-b32b.ip6.aussiebb.net. [2403:580b:35b2:8:496c:cff6:3e34:b32b])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm218303775ad.67.2026.12.29.20.02.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 20:02:06 -0800 (PST)
+From: Kel Modderman <kelvmod@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	nic_swsd@realtek.com,
+	netdev@vger.kernel.org,
+	Javen Xu <javen_xu@realsil.com.cn>,
+	Stefan Lippers-Hollmann <s.l-h@gmx.de>
+Subject: Re: [RFC PATCH net-next] r8169: stop phylink on shutdown
+Date: Wed, 30 Dec 2026 14:01:35 +1000
+Message-ID: <20261230040135.1465963-1-kelvmod@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <13491649-5246-4e1f-a914-8158e5ebbcc9@lunn.ch>
+References: <13491649-5246-4e1f-a914-8158e5ebbcc9@lunn.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,78 +100,23 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261230034743.1481558-1-willemb@google.com>
-Subject: [PATCH net] ieee802154: 6lowpan: avoid read beyond tail on PF_PACKET sends
-From: Willem de Bruijn <willemb@google.com>
-To: netdev@vger.kernel.org
-Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Alexander Aring <alex.aring@gmail.com>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	linux-wpan@vger.kernel.org, Willem de Bruijn <willemb@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Validate the IPv6 network header length in lowpan_xmit() with
-pskb_may_pull(), instead of repurposing hard_header_len.
+On Tue, Dec 29, 2026 at 11:24:32PM +0100, Andrew Lunn wrote:
+> Did you test WoL?
+>
+> Also, why is the PHY missing? What does phylink_stop() actually do
+> which causes it to be found?
 
-This matches the behavior of net/bluetooth/6lowpan.c and other L3 devices
-with hard_header_len == 0, such as ip6_tunnel, sit, and gtp.
+Please drop this patch, it does not help. In a reboot loop the card was
+lost on the 3rd reboot without it, and on the 6th with it. My first
+tests were too few.
 
-Commit 87a93e4eceb4 ("ieee802154: change needed headroom/tailroom") moved
-802.15.4 MAC headroom into needed_headroom. And repurposed hard_header_len
-as sizeof(struct ipv6hdr) to make AF_PACKET SOCK_RAW reject frames shorter
-than an IPv6 header.
+It is not only the PHY, the whole PCIe device is missing: its link does
+not come up after the reboot. I will look at the PCIe side next.
 
-The non-standard hard_header_len makes AF_PACKET set skb->network_header
-40 bytes beyond the IPv6 header. Which makes lowpan_header_compress() read
-ipv6_hdr(skb) past skb->tail on 40-to-79-byte frames (and wrong payload
-bytes on larger frames).
+Thanks very much for asking the right questions, and sorry for the
+noise.
 
-Discovered by Sashiko review; tested over mac802154_hwsim with AF_PACKET.
-
-Fixes: 87a93e4eceb4 ("ieee802154: change needed headroom/tailroom")
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-
----
-
-This issue was discovered in the process of removing dev_validate_header()
-and min_header_len in [1].
-
-[1] https://lore.kernel.org/netdev/20261129163327.893403-1-willemb@google.com/
----
- net/ieee802154/6lowpan/core.c | 3 +--
- net/ieee802154/6lowpan/tx.c   | 3 ++-
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/net/ieee802154/6lowpan/core.c b/net/ieee802154/6lowpan/core.c
-index 6a8d6852cb93..0c84614e9bb1 100644
---- a/net/ieee802154/6lowpan/core.c
-+++ b/net/ieee802154/6lowpan/core.c
-@@ -109,8 +109,7 @@ static const struct net_device_ops lowpan_netdev_ops = {
- static void lowpan_setup(struct net_device *ldev)
- {
- 	memset(ldev->broadcast, 0xff, IEEE802154_ADDR_LEN);
--	/* We need an ipv6hdr as minimum len when calling xmit */
--	ldev->hard_header_len	= sizeof(struct ipv6hdr);
-+	ldev->hard_header_len	= 0;
- 	ldev->flags		= IFF_BROADCAST | IFF_MULTICAST;
- 	ldev->priv_flags	|= IFF_NO_QUEUE;
- 
-diff --git a/net/ieee802154/6lowpan/tx.c b/net/ieee802154/6lowpan/tx.c
-index d346e906e41e..5cf71c1e21ca 100644
---- a/net/ieee802154/6lowpan/tx.c
-+++ b/net/ieee802154/6lowpan/tx.c
-@@ -255,7 +255,8 @@ netdev_tx_t lowpan_xmit(struct sk_buff *skb, struct net_device *ldev)
- 
- 	pr_debug("package xmit\n");
- 
--	if (skb->protocol != htons(ETH_P_IPV6)) {
-+	if (skb->protocol != htons(ETH_P_IPV6) ||
-+	    !pskb_may_pull(skb, sizeof(struct ipv6hdr))) {
- 		kfree_skb(skb);
- 		return NET_XMIT_DROP;
- 	}
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Kel
