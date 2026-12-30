@@ -1,60 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798616114;
-	b=qsuSeJ2ozB8y5C7Q5r4VfziSDuDkpTz5ZgZYQ7PBlGaiPCpWi6yGT+wUwYrJelrxfum4
-	 NjuAQpWrQL3LdrNIMG9OZVy7EYqpc/iTKWD8vpu/HfPrQonClcodQaOr3ox/HpdVilft0
-	 vGTqc4tdQZGMRdyM4Pp9ftAu75PfViEMIJdQZx6cWqQ0IDOYslD6CcPrgN+3tLeSSGSN0
-	 0BBxACFNX1rIoS7w+IRoNtCVQTApVJptYf19JzYQ6RDl6FMARG1mCok1vZVc6UR5YNqX4
-	 Y8/SwVPOImvABYXy0403KgBKCRYY/dFNwV4yAQqx+O4Obh3OS8GWOR07LqgFvJ5kqIg==
+	t=1798616259;
+	b=luhzW9K6ECAxXKXf5x5iyoewysuwYgOcgOrKHMIilQXscKBiYt/DlNfyKKZq4bOW1njd
+	 hmYpsA8jUzcfbUtzlBBbaytQIDGR05zdMU/fMKjyJt7vMbFSOgYzmDO7aSbyvixSOcJGG
+	 BEJT/osaAGXr06npPw3W7L5AU1EOXxcZVXxxGE+Ve3RkIPp6IjLmA6Y4KB9w12dVz7gd5
+	 059VPRQJv3qXsFwtE0m5apYo+nNoHi0kan8hGA0lWAtATh25Eehrmwh5JHJRZ/91EamJ/
+	 uljwiJPk8/Z454jziOZgg4hT85Zl9bS6iWuOKCCdLZYmicIACqxJPt72jolUmAnpEww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798616114;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0nHwDuxjwd4HW5ObgvKqEugmw6G8Md05keq5ICWHhZo=;
-	b=JEmbeRtDJxWoxOuySpBgBPramj9ScFyQod2teDEugodva0nCpplLuFxPf+AZ4VbwRKwy
-	 JcYSQSlsFduJkAIjwSQ2MyYhqR4nNKqfm5mBbl3ZP20Dp8dNDAcWCpyhsRAohLvN0OBum
-	 d3J2E3KiWLWfNJ34muSwIb9ivMyXKgpONGW8kZDMXAzdNsoOElqbthubpsGy9HebVy39F
-	 eTSiaC08lQjosSGUtC0yl2YCSw1SRMq1r0SQjD1/8Bq/Rm36KftdLs8XdJc1u74ZWEVuZ
-	 mrN96CYdPgy30HE3UoFKmDs4d8ISIGu77HpwJmytTJH63HwkVJWMInpdZKaG/QDYU1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798616259;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=biV6mVmLG0WXr7bbRq164KAAlU0lnnyZTm/ZaN5ovCk=;
+	b=vldQjws7N6VisH8m+A4uMjhBEP3Htj8OYRbAro3z9XKcjgEnCZfElUzRj6iQ6hL3jN9a
+	 dzGCaeyC/fnhfwdHpjAmNKaJLbFeI5PpVNkax2kiGOrNfV1W37XlXuffZ63+3cJ43OmJL
+	 TCcUEG/Y7IaeOjGyLk1Ezqj50yWvTdz6UyDeYBLOcjUQqFwxOPQB4F7gWzFLQFgIiE+Mw
+	 LkowrOFxGClB9mJDmbZtBcOkPw8/qNGUPBgFnLTy/rYYZksmvN6D5Tvg1IKfHqYxrRy1U
+	 5qJI7f0IHC4LUJptHuARpsKz+s+vc/nAwxaaXHJGbEdjy1pETR4E3xwP2NOzZC8ttfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mJvoVq3E;
-	arc=none smtp.remote-ip=79.135.106.119
-Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tJXpmxN/";
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73427606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 07:35:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73427606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A9B606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 07:37:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71A9B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mJvoVq3E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798616110; x=1798875310;
-	bh=0nHwDuxjwd4HW5ObgvKqEugmw6G8Md05keq5ICWHhZo=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=mJvoVq3EfTW8miOBWt5IjAYAHC2pKO5gSB0D4hBSGC3kST54TgPNctgbuQUTCvNAs
-	 ZhWjBrs3RdXrCPHynTP4pf+8edByH4B4NYVmBO7NzHzZmH5sUfy7oC7Iqn9RvyxVdt
-	 klrWEXqwQZiGPABn3GiTB7teqbka8YFbmvpTai/NnrmB6QJHLymOhlMFIirwFkAcEH
-	 Hh4WfWUpQJOaaWV4JuVw6NEXpno/6vkl6MwDlgMGy9emAkaltzpcdlM7p5RnyJH+n9
-	 LwOGDH2LNBCLNkqdkX9DZvmPKONT2k4/OmM+7fpufQhpsDujDTxNp0YW4ORUVdnNqo
-	 i7F+O6MhoFDDQ==
-Date: Wed, 30 Dec 2026 07:35:05 +0000
-To: Willem de Bruijn <willemb@google.com>
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Alexander Aring <alex.aring@gmail.com>, Miquel Raynal <miquel.raynal@bootlin.com>, linux-wpan@vger.kernel.org
-Subject: Re: [PATCH net] ieee802154: 6lowpan: avoid read beyond tail on PF_PACKET sends
-Message-ID: <Kjd4UY_IMpUxRVZUbsSWqatQrwwsq-AE2sduSekp83hnxeVUkuGRLAEc_mQ4CGmWLdXmnScMePr4R8ibYh1ehv8OLOQxYJ8N4AHjg3teDVA=@proton.me>
-In-Reply-To: <20261230034743.1481558-1-willemb@google.com>
-References: <20261230034743.1481558-1-willemb@google.com>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: 7e043e0f2adf51f84046094b079a080eff25ba9e
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tJXpmxN/
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b9c1371301so3209676a91.3
+        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 23:37:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798616259; x=1799221059; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=biV6mVmLG0WXr7bbRq164KAAlU0lnnyZTm/ZaN5ovCk=;
+        b=tJXpmxN/k08MzjaWPzEkJbVs+TzgoC7Ievx8Cc87K6LxTVc/FPKOiSpP5Rqv5urDQM
+         XI7ED8t5po1Fv9DXv6hwt0/pPHolZ/X0jt6i3FAHBDvQoqqIzPIndaoqtbaGumOfHuKJ
+         rODG/l5KqsthqxhMQbKd6ZhqSGK5bexE24BzOA9Zyl4PdrYKVWha4v/Bthqdv5m8FTDO
+         p63uiuU/AYW7ut4gwrjzIv+2PdD7DPCINdP5KgB4kJb49X/gXEwGIj8Lg6n2Bk7BwLaM
+         Wn1B1SE5JvF2Md+Dy7PR6IeV8rGA3saIw2zQNmjsQ4NssOMWxKBurDYG28Wac9GeJ1mp
+         +IFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798616259; x=1799221059;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=biV6mVmLG0WXr7bbRq164KAAlU0lnnyZTm/ZaN5ovCk=;
+        b=FiGT6evSIAGsIFRDBA++9k9h1WZOpFVB3SNv0rMQxMvQNRwxhZURY2B05WCNJUkpp4
+         s76Q8NSilFpvFTC34K8UMx76m8iEkQfGgxbvkovnINDUvLzWCk2/gBCW/TKv+zqk805l
+         tcdzpKobjvAYI2R8tPY2NBu8RqKA0VdX+enVk2oCbBtMQkC4Eqb/b2y1/b/I/eay2gzx
+         jlDqGo5Mq7st6ABMT9PS3PT/f8Y7J6WcskmjE6GqgAIixaVDmgOUMDZp7VoyuDSBs9v8
+         yxdqg+aALLN9JAxVq401sHjzw5uHZVr8JLorUz+fsgKCQ2psugYXwsZMdiQRwLyA0tsF
+         z8xQ==
+X-Gm-Message-State: AB4q+uE42020obm4ULEJZZWPQeiPoa6rRmEhqG9jpDTCztnf9EfrzGew
+	Py3G8S0pEl25EjaYMcJb2eUGeYwKLrlWgwqdAF89icAFAnBGjSZzzjbss+WYC3sc
+X-Gm-Gg: AZFdTZcTN5n8c2YeR/b6wRQnP6fYq834RqWtw58D1n+xC3gCQb/JZEWdrfxXbJV7/aY
+	i98CVi+Av8mpuxVZJbIy4qM86MRItR8frCfnstvv4wr2WTKmDJTn1nsTDx2TjaZ+fYiR20FvS4t
+	60u/ieRIb8yNpNwd/lkzETklbkiVLhMz3hssGjxHqQp/1wL1fZLsTl9lDeKTe3mxNCkpKomWAyZ
+	jfejPvQzuyq+x/MwBEe6pq4+G5keeGzRI0EGe0GceLXQAgzrVsq8wiVJFBAaZiSuKI2BQxAwFu/
+	DZ+ggmzzrH5H7dGOrbJNUXV0q+QVLXwGkO0c4dC9OmAs0c9ZL2kGDHF2jaoIXYis5el2noB1fjJ
+	uvDUF/wAbqQtCdUn8/A0LJ9/lKg5wswelcgYTskypmMmr5BrgB6ymhjJgleA6bRH6F1u00QSgR9
+	GzVD37vUxDj5lLCK1PrmSmhbKSLPMwIU9L4Ug0fepu0WeDMoLsxX2OWueczrbBlzsvYsyWL89vW
+	HZGIYn9PpWbY1o6SaQna2e+lekMzTIHrjsPmj6jglzneh6B/h7HYrqOUvvPplIG22lw8PSLY7Ws
+	m42VdS6qmOJGGdhHPjqDQl5OKCDHVxtcjMkHTUjv+WTAee1XLX/P5KRdKC4vXh7RTwkKlTK7aRk
+	DLmrqOFEmM1Hm5tpcASPYN90=
+X-Received: by 2002:a17:90b:588d:b0:3b4:ac3:8af2 with SMTP id 98e67ed59e1d1-3bbbb5c11f7mr18794545a91.27.1798616258671;
+        Tue, 29 Dec 2026 23:37:38 -0800 (PST)
+Received: from LDYT9Q2G2M ([2a09:bac5:cad0:3705::57b:1d])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm35672501a91.6.2026.12.29.23.37.36
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 23:37:38 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: Re: [PATCH net v3 2/2] selftests: net: add CBS link change notifier test
+Date: Wed, 30 Dec 2026 15:37:31 +0800
+Message-ID: <20261230073731.29353-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <3c7c6d4b97652599d4a1012b14f006e31ae26724.1798346362.git.zhiqizhangg@gmail.com>
+References: <cover.1798346362.git.zhiqizhangg@gmail.com> <3c7c6d4b97652599d4a1012b14f006e31ae26724.1798346362.git.zhiqizhangg@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,97 +96,9 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wednesday, December 30th, 2026 at 12:47, Willem de Bruijn <willemb@googl=
-e.com> wrote:
+pw-bot: cr
 
-> Validate the IPv6 network header length in lowpan_xmit() with
-> pskb_may_pull(), instead of repurposing hard_header_len.
->=20
-> This matches the behavior of net/bluetooth/6lowpan.c and other L3 devices
-> with hard_header_len =3D=3D 0, such as ip6_tunnel, sit, and gtp.
->=20
-> Commit 87a93e4eceb4 ("ieee802154: change needed headroom/tailroom") moved
-> 802.15.4 MAC headroom into needed_headroom. And repurposed hard_header_le=
-n
-> as sizeof(struct ipv6hdr) to make AF_PACKET SOCK_RAW reject frames shorte=
-r
-> than an IPv6 header.
->=20
-> The non-standard hard_header_len makes AF_PACKET set skb->network_header
-> 40 bytes beyond the IPv6 header. Which makes lowpan_header_compress() rea=
-d
-> ipv6_hdr(skb) past skb->tail on 40-to-79-byte frames (and wrong payload
-> bytes on larger frames).
->=20
-> Discovered by Sashiko review; tested over mac802154_hwsim with AF_PACKET.
->=20
-> Fixes: 87a93e4eceb4 ("ieee802154: change needed headroom/tailroom")
-> Signed-off-by: Willem de Bruijn <willemb@google.com>
->=20
-> ---
->=20
-> This issue was discovered in the process of removing dev_validate_header(=
-)
-> and min_header_len in [1].
->=20
-> [1] https://lore.kernel.org/netdev/20261129163327.893403-1-willemb@google=
-.com/
-> ---
->  net/ieee802154/6lowpan/core.c | 3 +--
->  net/ieee802154/6lowpan/tx.c   | 3 ++-
->  2 files changed, 3 insertions(+), 3 deletions(-)
->=20
-> diff --git a/net/ieee802154/6lowpan/core.c b/net/ieee802154/6lowpan/core.=
-c
-> index 6a8d6852cb93..0c84614e9bb1 100644
-> --- a/net/ieee802154/6lowpan/core.c
-> +++ b/net/ieee802154/6lowpan/core.c
-> @@ -109,8 +109,7 @@ static const struct net_device_ops lowpan_netdev_ops =
-=3D {
->  static void lowpan_setup(struct net_device *ldev)
->  {
->  =09memset(ldev->broadcast, 0xff, IEEE802154_ADDR_LEN);
-> -=09/* We need an ipv6hdr as minimum len when calling xmit */
-> -=09ldev->hard_header_len=09=3D sizeof(struct ipv6hdr);
-> +=09ldev->hard_header_len=09=3D 0;
->  =09ldev->flags=09=09=3D IFF_BROADCAST | IFF_MULTICAST;
->  =09ldev->priv_flags=09|=3D IFF_NO_QUEUE;
->=20
-> diff --git a/net/ieee802154/6lowpan/tx.c b/net/ieee802154/6lowpan/tx.c
-> index d346e906e41e..5cf71c1e21ca 100644
-> --- a/net/ieee802154/6lowpan/tx.c
-> +++ b/net/ieee802154/6lowpan/tx.c
-> @@ -255,7 +255,8 @@ netdev_tx_t lowpan_xmit(struct sk_buff *skb, struct n=
-et_device *ldev)
->=20
->  =09pr_debug("package xmit\n");
->=20
-> -=09if (skb->protocol !=3D htons(ETH_P_IPV6)) {
-> +=09if (skb->protocol !=3D htons(ETH_P_IPV6) ||
-> +=09    !pskb_may_pull(skb, sizeof(struct ipv6hdr))) {
->  =09=09kfree_skb(skb);
->  =09=09return NET_XMIT_DROP;
->  =09}
-
-This appears to regress AF_PACKET TX_RING with PACKET_LOSS enabled.
-
-Moving the length check to lowpan_xmit() causes short frames to
-hit the out_status path in tpacket_snd() instead of tpacket_error,
-leaving the slot in TP_STATUS_SEND_REQUEST without advancing the ring.
-
-Confirmed on mac802154_hwsim: with PACKET_LOSS=3D1, a short frame
-causes repeated ENOBUFS errors and blocks subsequent frames.
-
-Can we preserve the existing behavior here?
-
-Thanks,
-Lee
-
-> --
-> 2.98.0.rc2.307.g244b56dba8-goog
->=20
->=20
-> 
+Superseded by v4:
+https://lore.kernel.org/netdev/cover.1798609869.git.zhiqizhangg@gmail.com/
