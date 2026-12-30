@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798611481;
-	b=nj8n1HdFwLD7v22SaG2WyzPrZksY4K8gpgPX2SOkmrUfsMURYzxNm2bUwIq1hPqXfe8x
-	 PtU9qQQ4N/+nXMLKKpHUDQXKm7NUHDm53E13ss+Kp3y2dUGpNRaN3y3DhoZTGkPZSCkVF
-	 mFwJFkWgxUi8WXfuWPJpRsG2JvJY32OZvZMObMJ22sZWc73f1uyecoHMP8xktT1amQSPK
-	 YVRyApIFJFdi3UvRP5aI6Xq/ucm9ltYBTPzskcMCM1+BG1LnOExX/X5tm5EogjtrJYeBS
-	 8hQSBmvFRKjV1JcJcgWLJjLMYVopa5JKj3hhXE6NIL6tTBYWxsRVhpf9pUnK0Y9zYcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611481;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=8BKH3rk4MzTJ4gWSLlqudlTKuBnTeJO8vX1FIypE6xc=;
-	b=GZZHnk+WYY5xIwrwB+t4PEcYL3vP2xTQ0QJv3NgSrij02jNU2YqjB5cQlfLr3InT0oVw
-	 lwo2tVFH2EEsTR9bZu8K+nA6pYBwebHKsg9osMoRanHA72kbBHfmVPSajVUku+99pTCp/
-	 sthsq8RQxyjt9nCnrdoj7sRLu2jypdRGaO6QayPDfOZgcpnL2TXpJ7/CJ97Avboradtz/
-	 zEJ2/Jbyk1Rm8hieS6wxtH9LzffIIYS+Q53hTuL3eHa574nul4eh9GTloptBKucczQrkK
-	 lLIyB2biupvx1HcZbl7N1XmLG6y5ghJ8d07GjLemEsGmm59jTYY2hBcHt8QMyZ6GbYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=IqJBocMj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.47
-Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com [209.85.217.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798612926;
+	b=bz31pIIgUrGau5bpfKf3KesMltMeqCcc9zEM6+Pqy/3jGXwXkc1KPzab8YJBo7uq8zE8
+	 098L7HR4U7NEbI9Dyms2dXi3qWGLbmAGTCXuh5XXua7WZoVkQoEsJj6w2zdJYnkOPjbRe
+	 42DulzgjNYAWZ8xhj4HcaySq6snx8CL/HT18wqR4vzxZHUFTJSebSiPJS9FAT55DdAjLH
+	 34yWx7vXFq+Eorv/xEFilclxJnlWZZrInjcFOIpISqV8Zk6zRop4mHzzZH2jDhUitp/to
+	 d5Pmvp95dXWuLD3Hep90/Xw7Z1Ylr03PuJMuhMp+wJiDursAF5Y/PoX8o5h/uTfgMvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612926;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GJpisrnBqniMaC4wwlMWpNd8yOa89HN89UBPfyRy3po=;
+	b=zyjQkxuh+NN1h0+bkU1lGxe3Jpjds646v3n+xx7I0TVX2ke1vYDZ9rE93UD/7sV/lFYQ
+	 1xQC0TZZ+ju/HfaFw1kQHMCrVxHAzH8d93DkVbV2SA2sXU5Zzlc/wQpaNlzHVLPTbKkwK
+	 rWwx874Ec1RiorHgpK8aZEmbpeHWsQ5Lvt4ciLSoK6+1v5+eFLSSPEDFkH5ULvsTtZh7n
+	 z+LqdUJn4yEqf7KWtkcoqI1ql0JJFTssXWlGKcGaKjh1fD7NEIF60agq1FH+Svnj0jzIn
+	 pIqBH4x5wI2/hJwV0xPI6HxIrSpMOcPqWVZAknJX2jxs3cIVO8af/K9XqNIzcQBOb4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh7raRkd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E86606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 06:18:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2E86606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAB5606A31F;
+	Wed, 30 Dec 2026 06:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=IqJBocMj
-Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-7db1b2b94b7so1625800137.1
-        for <netdev@vger.kernel.org>; Tue, 29 Dec 2026 22:18:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798611479; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MCUgLrulFby58loEQz+1TD2I1K/Kz2aIvZxi8tAPdXi7HkZ5J3Gf05/KG3cs9NjfOP
-         R0v4MluRIh39wx+xcwhzVXUTOY1H2Kwl9f5VUJ+/+6W8u3tKUdbTbJRipfoa86qdBJYn
-         /Pkz0hG9lbZu32stc9uLF1nObf0boMmnTctKTSn3v3JbsqhUnr2kvtpddCouI31sMkal
-         fHmRWXaCz0WwfdkasnuYQszx9MBaZ80h7Yqh/ghZuX7M448TAioYtoQNHBWKXoIZOMjA
-         G0oXpTREhHTn10UVCiR2YbPZh+BaGJnRRueO3wEZLh5yK1KTEdgmnqiQh4SYzl99ggM/
-         MU/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=8BKH3rk4MzTJ4gWSLlqudlTKuBnTeJO8vX1FIypE6xc=;
-        fh=is68SJOr6rwj0bCZauzpl3fVtL+5ca62dLOnHE4wPvs=;
-        b=nELQaL40eitPSSPTeXV7dggWMDJFY+JBXeV27+vnIJXWbZyw/49l51aoEX/FvK7qgu
-         IT4ydXYbWqCA3oHTHC/ICvG08O7pv5VI/WKrraVUv8fRgUYF6uydALh257InOo5tQTwX
-         XfCT0ECmiKSU5LX/gDU+bWwZZXgeq/IHAG3cE8Zb70qUga9aQQAy6/ZzI2JOSJUGYoHz
-         9Z9Mq14EIOPRe+G6sLYO7oz1cCtjBJIEHsrjKP54c0+t7r/2cLP1IU6Vb28dPyH7OWiw
-         tDZ+WpqnqmVJpgMtH5SXdo6TabefoKYnyn1p7n9E8Tf03j35rwiK80EA5iBQJSnoXdpr
-         t8uQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1798611479; x=1799216279; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8BKH3rk4MzTJ4gWSLlqudlTKuBnTeJO8vX1FIypE6xc=;
-        b=IqJBocMjc4Kyv36hG7DwVtaQYwhDw18rKQXkbDPfYbWLYxBhPYxvICUDQYflFJTvvP
-         8HAf1m6FqzrbKWcxIxLZWRAiHQx7Xxp84PSUnWyDxw8xNs/vR8nvN4I7k24zDiIduFjy
-         pcpkMc5yArBM93PGbpbtzyQ3WdkCHOHOGV6yA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798611479; x=1799216279;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8BKH3rk4MzTJ4gWSLlqudlTKuBnTeJO8vX1FIypE6xc=;
-        b=jsxQupbrp3YvJZnp7iJtv8YCOWfTsfA6jF3gBQxaO/gtk2ZmmXd6vn6ONvVWutTdRp
-         VPNdbhiY1ZkhG8DjX6srSJkMh06rxlzcvJbA4Nc4mIcDUzX55AfTCB4aCKj6NfrU7+JV
-         X2AvTxfNuz1hnWKEHb8NFm/z41etP3jNcUddaPF7/FQoZAHqntKSu3fFidLYciCGvvj2
-         5oc2jCIkPyZYG9aHVnh4ZPObmS6gqlshrp3iFRaZRZLTSFug9uor4gVjuejcDx0tQuwS
-         srf1blwHjHpnxJiy6mLXiWbAkyMabXAxefp1cr1BLh5JDbm9D52w+ktoD3h0DEus8ftk
-         zK6A==
-X-Gm-Message-State: AB4q+uHryVsA03oXYI4ydLUEgA/tuQNBoKqfnMkFQ133fc1tOlDKB6L3
-	x4sARF6hstcD8gTIZzp975fcrnxImEmFdfiZ+wIx2TkjPLxZ5lQqsXZvQ8jLh8GI3bsNENZGGZZ
-	Rs/PQD+oHgcnJ3fFG9SzJoNkSj6r75QSLgmh68FE78w==
-X-Gm-Gg: AZFdTZcutzhquVDWI4IjFnTz/yCc5KQpGHV+SThRniReDM/KnZWLNCCSLJm2rjaB0/o
-	qFnPUnWlyju8iOCCy3bzwdWrCdOnERjLJn2WAbKLNXeDddycF+8ZbW5rUmVpGSsyS7wKnnEwNim
-	+xS1++Yawr3xTJeZTTiru//JnaJVT2vYFaZ7pv70kKzt7giRBGl17H7Ik3/9a6aCaDf2oLdcNy7
-	OE4BW/vHHAiy8BF/176zq1FGJhCFIUmgvnOBvQOzjXmvTqqNyZpjIIP9e7/EwGFAWaV+7B5XdIT
-	EEJ17h9DbD4HDkxfTB5AN+W3yl2wtsHpnGzWT8ugu4cH3y/ofSjvNxkLyIERnsWWIil+Br9NgG5
-	7ubWLycdqt869VDLJfdyO4ZZDjnzkkaXZv1bmm8M1IGvGJnRZx/nz219zbo0/1+JT+l52LL+ZYV
-	hl/PiMmWmAZUK3KcA9lbRCqatHm7fTlnA9yi5NnGJlZoEo1mPR9yotQt4pg9apJe5C6qJ81tIUe
-	zm7La3FQ/9VxRAa8hlEu0RAh8DYpYq57A3rat/eY44Bzme+wgkW6twjLg==
-X-Received: by 2002:a05:6102:2929:b0:7d6:5e38:3434 with SMTP id
- ada2fe7eead31-7ddc00f65d5mr5285569137.30.1798611479651; Tue, 29 Dec 2026
- 22:17:59 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 30 Dec 2026 01:17:57 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 30 Dec 2026 01:17:49 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh7raRkd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86CD41F000D9;
+	Wed, 30 Dec 2026 06:42:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798612926;
+	bh=GJpisrnBqniMaC4wwlMWpNd8yOa89HN89UBPfyRy3po=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Uh7raRkdpJOoZ5bVzCDjXu1585S8vRgsjEmvTSZ1t7xXJW0mdn1ou6kAjUoOvoXCX
+	 uL9z5PX8ovpSzIdyD0TbwPBn1sBhRyeonzoLcEC1cS53eJoGnDAtHEZLyGtdgGXd5o
+	 QBbBsWz4aQoBaFT8YtYIEcKJbIdBaSn40DPDZ24glkIoEFG02Jswkp5jE6dykLO7MD
+	 UZF3g3IqE58yAcbP9TvbL2JmZQwP3cwG1cRreD7qdBbtCnOKdsZk2dxuG+2zGer3q+
+	 s9WRNu7/swKeVf12EahPtI5rLzAw7J9vK8YFkVDW4aGXhIQCQgUvu6vXgasL21FSlS
+	 /79uhTjP0me7w==
+Subject: Re: [PATCH v2 1/2] net/handshake: pin consumer module across TLS
+ handshake callbacks
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: hch@lst.de, sagi@grimberg.me, kch@nvidia.com, cel@kernel.org,
+ kbusch@kernel.org, hare@suse.de, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 06:42:05 +0000
+Message-ID: <179861292510.2435140.4335849015293942450@kernel.org>
+In-Reply-To: <179828528297.375.9735988549923111688.nvmet-tcp-tls-teardown-v2-1@b4>
+References: <179828528297.375.9735988549923111688.nvmet-tcp-tls-teardown-v2-1@b4>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,37 +65,295 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Wed, 30 Dec 2026 01:17:27 -0500
-In-Reply-To: <179860051156.2435140.3742294305959189295@kernel.org>
-References: <20261227-sched-taprio-v5-v5-1-8a39f53715c0@certik.com> <179860051156.2435140.3742294305959189295@kernel.org>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Wed, 30 Dec 2026 01:17:57 -0500
-X-Gm-Features: Aa3M54rrHYXlb-bheIiiVSXjWkKPS6g4R9dJYxAdpvHCNifThZT49ZX0ddQPnmQ
-Message-ID: <CAFaZ9eqcC8uHZ1i59D4M3gyoKg0RRto31YcZwvskaqt8RxeX_w@mail.gmail.com>
-Subject: Re: [PATCH net v5] net/sched: taprio: check the usable txtime window
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jhs@mojatatu.com, 
-	jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 30 Dec 2026 03:15:11 +0000 netdev-bot+sashiko@kernel.org wrote:
-> - [High] The new fallback in get_packet_txtime()
->   (net/sched/sch_taprio.c:539-544) moves minimum_time to...
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Correct by reading the code. With a base time near KTIME_MAX the
-interval ends wrap, and the retry need not advance when the duration
-is zero. I checked the arithmetic, not a full guest setup.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 4 (1)
 
-The far-ahead queueing and queueMaxSDU findings also come from that
-fallback, so v6 removes it. Packets that fit no current window will
-then be dropped even if the pending schedule could carry them later,
-and v6 will say so. The equality finding is right too and v6 makes the
-test inclusive. The extended-end projection is there without this
-patch, so I'll drop the claim about it from the commit message.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-pw-bot: cr
+- [High] The module pinning is opt-in through
+  tls_handshake_args.ta_owner, and most modular consumers never opt in.
+- [Low] The commit fixes possible execution of unmapped module text and
+  carries Cc: stable@vger.kernel.org, but it has no Fixes: tag and no…
+- [Low] Documentation/networking/tls-handshake.rst reproduces struct
+  tls_handshake_args in full and explains how consumers fill it in, but…
+- [Low] tls_handshake_submit() adds a new -ENODEV return when
+  try_module_get(args->ta_owner) fails.
+- [Low] The KUnit suite does not exercise the callback contract this
+  patch adds.
 
-Thanks,
-Dickson
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but a successful
+  handshake cancellation does not synchronize with an in-flight…
+- [Low] This problem wasn't introduced by this patch, but both tls-
+  handshake.rst and the handshake_req_submit() kernel-doc promise a…
+
+--
+
+net/handshake: pin consumer module across TLS handshake callbacks
+
+This commit adds an optional ta_owner module pointer to struct
+tls_handshake_args and an hp_cancel hook to struct handshake_proto. When
+ta_owner is set, a module reference is taken at submission and dropped from
+net/handshake code after ta_done() returns, on successful cancellation, or on
+error/destruction.
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
+
+[Severity: Low]
+This isn't a bug in the code, but should this carry a Fixes: tag alongside
+the Cc: stable? There is no affected-version annotation either, so it isn't
+clear which stable releases need the change.
+
+The ownerless callback storage in tls_handshake_req_init()
+(net/handshake/tlshd.c) appears to come from:
+
+  2fd5532044a8 ("net/handshake: Add a kernel API for requesting a TLSv1.3
+  handshake")
+
+and the nvmet_tcp consumer named in the commit message, in
+nvmet_tcp_tls_handshake() (drivers/nvme/target/tcp.c), from:
+
+  675b453e0241 ("nvmet-tcp: enable TLS handshake upcall")
+
+The later patch in this series, "nvmet-tcp: cancel pending TLS handshakes on
+teardown", has a Fixes: tag for 675b453e0241 and needs the ta_owner field
+added here in order to compile.
+
+> diff --git a/include/net/handshake.h b/include/net/handshake.h
+> index 8ebd4f9ed26e6..a1e2e2060d6f8 100644
+> --- a/include/net/handshake.h
+> +++ b/include/net/handshake.h
+> @@ -20,8 +20,11 @@ enum {
+
+[ ... ]
+
+>  struct tls_handshake_args {
+>  	struct socket		*ta_sock;
+> +	struct module		*ta_owner;
+>  	tls_done_func_t		ta_done;
+
+[Severity: Low]
+Could Documentation/networking/tls-handshake.rst be updated for ta_owner?
+That file reproduces struct tls_handshake_args in full and describes how
+consumers fill it in, but its copy still goes straight from ta_sock to
+ta_done. The field has no comment in include/net/handshake.h either.
+
+A consumer following the document isn't told that:
+
+  - modular callers should set ta_owner to THIS_MODULE
+  - tls_handshake_submit() accepts a NULL ta_owner and silently skips the
+    pinning
+  - a non-NULL ta_owner makes a normal rmmod fail while a handshake is
+    outstanding
+
+> diff --git a/net/handshake/request.c b/net/handshake/request.c
+> index ff739ee81cb82..fc660ae44901b 100644
+> --- a/net/handshake/request.c
+> +++ b/net/handshake/request.c
+> @@ -256,12 +256,16 @@ int handshake_req_submit(struct socket *sock, struct handshake_req *req,
+>  	int ret;
+>  
+>  	if (!sock || !req || !sock->file) {
+> +		if (req && req->hr_proto->hp_destroy)
+> +			req->hr_proto->hp_destroy(req);
+>  		kfree(req);
+>  		return -EINVAL;
+>  	}
+
+[Severity: Low]
+This isn't a bug, but would it make sense to extend the KUnit suite in
+net/handshake/handshake-test.c to cover the new callback calls?
+
+The early -EINVAL tests, handshake_req_submit_test2 and
+handshake_req_submit_test3, allocate with handshake_req_alloc_proto_good.
+That proto has no hp_destroy, so the new hp_destroy calls in
+handshake_req_submit() are never observed.
+
+No proto in the test file defines hp_cancel, so the new call in
+handshake_req_cancel() isn't observed either. The existing tests would still
+pass if these calls were removed, or if hp_cancel were also called when
+cancellation loses the race with completion.
+
+[ ... ]
+
+> @@ -380,6 +384,8 @@ bool handshake_req_cancel(struct sock *sk)
+>  out_true:
+>  	trace_handshake_cancel(net, req, sk);
+>  
+> +	if (req->hr_proto->hp_cancel)
+> +		req->hr_proto->hp_cancel(req);
+>  	fput(req->hr_file);
+>  	return true;
+>  }
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can a
+successful cancel here race with an in-flight HANDSHAKE_CMD_ACCEPT and lead
+to a use-after-free read of th_peername?
+
+tls_handshake_req_init() in net/handshake/tlshd.c stores a borrowed pointer:
+
+	treq->th_peername = args->ta_peername;
+
+For the SunRPC client, xs_tls_handshake_sync() in net/sunrpc/xprtsock.c
+passes lower_xprt->servername, which is owned by the rpc_xprt.
+
+If the wait in xs_tls_handshake_sync() times out after the request has been
+dequeued but before th_peername is read, could this happen?
+
+CPU1 (handshake agent)
+handshake_nl_accept_doit()
+  handshake_req_next()            removes req from the pending list
+  tls_handshake_accept()
+    tls_handshake_private_keyring()
+    genlmsg_new(GFP_KERNEL)       can sleep
+
+CPU2 (SunRPC connect worker)
+xs_tls_handshake_sync()
+  tls_handshake_cancel()
+    handshake_req_cancel()
+      remove_pending()            false, already dequeued
+      test_and_set_bit(HANDSHAKE_F_REQ_COMPLETED)
+                                  was clear, so cancel returns true
+  xprt_put(lower_xprt)
+xs_tcp_tls_setup_socket()
+  rpc_shutdown_client(lower_clnt)
+    ...
+    xprt_destroy_cb()
+      kfree(xprt->servername)
+
+CPU1
+    nla_put_string(msg, HANDSHAKE_A_ACCEPT_PEERNAME, treq->th_peername)
+
+The accept path holds a reference on hr_file, which keeps the request and the
+sock alive but not servername. The freed bytes could then be copied into the
+netlink reply.
+
+Would duplicating the peer name into the request and freeing it in hp_destroy
+close this window?
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but should
+the documented completion guarantee have an exception for cancellation?
+
+The kernel-doc for handshake_req_submit() in net/handshake/request.c says:
+
+ * A zero return value from handshake_req_submit() means that
+ * exactly one subsequent completion callback is guaranteed.
+
+and Documentation/networking/tls-handshake.rst says a zero return guarantees
+that @ta_done will be invoked.
+
+When handshake_req_cancel() sets HANDSHAKE_F_REQ_COMPLETED first and returns
+true, handshake_complete() sees the bit set and skips hp_done(), so ta_done
+is never called. The cancellation section of tls-handshake.rst already
+describes it that way.
+
+> diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
+> index 7567150c2a4f9..b6be113db4345 100644
+> --- a/net/handshake/tlshd.c
+> +++ b/net/handshake/tlshd.c
+
+[ ... ]
+
+> @@ -85,6 +86,39 @@ static void tls_handshake_remote_peerids(struct tls_handshake_req *treq,
+
+[ ... ]
+
+> +static int tls_handshake_submit(const struct tls_handshake_args *args,
+> +				struct handshake_req *req, gfp_t flags)
+> +{
+> +	struct tls_handshake_req *treq = handshake_req_private(req);
+> +
+> +	if (args->ta_owner) {
+
+[Severity: High]
+Does the unload race from the commit message stay reachable for the consumers
+that never set ta_owner?
+
+No consumer sets the field in this patch. The later patch "nvmet-tcp: cancel
+pending TLS handshakes on teardown" sets it in nvmet_tcp_tls_handshake()
+(drivers/nvme/target/tcp.c), but these callers still pass NULL at the end of
+the series:
+
+  nvme_tcp_start_tls()       drivers/nvme/host/tcp.c
+  svc_tcp_handshake()        net/sunrpc/svcsock.c
+  xs_tls_handshake_sync()    net/sunrpc/xprtsock.c
+
+For them, tls_handshake_submit() skips try_module_get() and
+tls_handshake_put_owner() does nothing.
+
+Taking nvme_tcp as an example, can this sequence occur?
+
+tlshd
+handshake_nl_done_doit()
+  handshake_complete()
+    tls_handshake_done()
+      nvme_tcp_tls_done()
+        complete(&queue->tls_complete);
+        <preempted before returning>
+
+connect task
+nvme_tcp_start_tls() returns
+nvmf_create_ctrl()
+  module_put(ops->module)
+
+rmmod
+nvme_tcp_cleanup_module()
+free_module()
+
+tlshd
+        <resumes in unmapped nvme_tcp text>
+
+nvme_tcp_cleanup_module() doesn't appear to wait for the tlshd syscall. With
+preemptible RCU, the synchronize_rcu() in free_module() doesn't wait for a
+preempted task that is outside a read-side section.
+
+svc_tcp_handshake_done() and xs_tls_handshake_done() have the same shape:
+they complete the waiter, drop a transport reference, and then return through
+sunrpc text.
+
+Could these callers set .ta_owner = THIS_MODULE as well, or could the
+tls_*_hello_*() functions capture THIS_MODULE through a macro wrapper so that
+it can't be omitted?
+
+> +		if (!try_module_get(args->ta_owner)) {
+> +			kfree(req);
+> +			return -ENODEV;
+
+[Severity: Low]
+This isn't a functional problem, but should -ENODEV be added to the
+kernel-doc "Return values" lists in net/handshake/tlshd.c?
+
+When ta_owner is set and that module is already being unloaded,
+try_module_get() fails and this new errno is returned by all five exported
+functions:
+
+  tls_client_hello_anon()
+  tls_client_hello_x509()
+  tls_client_hello_psk()
+  tls_server_hello_x509()
+  tls_server_hello_psk()
+
+None of their lists mention it, and the handshake_req_submit() kernel-doc
+doesn't cover it either.
+
+> +		}
+> +		treq->th_owner = args->ta_owner;
+> +	}
+> +
+> +	return handshake_req_submit(args->ta_sock, req, flags);
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179828528297.375.18240648583500908070.nvmet-tcp-tls-teardown-v2-0%40b4
