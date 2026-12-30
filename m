@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636728;
-	b=Dg/0B4YmLHodjgrOVrBq5n5Ux9pBSSkxQixm4oPc5g0ZjXlj+9dZoy4PezF2YTthGzUH
-	 L1SaFY1/fT1x7mhVGYow5MBi50OSsrD0itTVRNz/DUP1eE7v8uSI4C2UK1fbZAhZ+kTle
-	 q0yBLYNkcqskQodCO6dwbBfS3JPxNp7Vf3AyIZlYCcDMA9DLXEQDKkJEJg+zMx9RqoBD/
-	 ecPm5mmD8+ki38LHScM0/ojhn/D7KhsOFXfgi3E2FdLkR89XMzK3Rve2LtZ2vuKXIibsc
-	 pe2zeyirgawFvmIE6r4VXd6lx764u4tYs2OVhnEtCKfk70e/x7Dj9dDtVgS4KjJ3cTA==
+	t=1798636737;
+	b=yNQrL3NAr0xiuqQMs9oI1Xzf7y3RLeBYAX59U9GLJhEjAb9uFQQG0QcD7I+OYJn5pYjj
+	 VOJnzFmaXiQKw09sfib8QLkerpXkOBWvEJgqMN/WrMKxAvtYSnRQFf/MGbO1B6/Q5IoPe
+	 lX8/s1HFPKvnfK4GF3xDvXeJUXdVrXSyjzgjSVP60cTgm9IYTQnrrUoJR6V3JIA1rOkY1
+	 bfw0jQ/xEicllNC9Li2Fh70ptSnUaxYZhGyLe6R6EZopJGsBIP+jUp1DHDQnkYDB7AMXG
+	 nLfMzSK032hSvfgoSKBTmlmHSw6QHSeXfmBrw+wDkx+ge5/mkWEr5fJN6ZWhzBx23+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636737;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=I2a6hy81AqtRNw0emSEYhyr76JjHcK79HnSP6ugPI5o=;
-	b=cWbSiby02oojbuyJ/Y4a8kkV9fypSsPkYhnYKiPJ3HYN65x2DY2M5q3ZoSVvLeCg7pi8
-	 AmIk7DdT9t+EdNf/C+ZEOPp8Bc8xTJ6b91wVgXL2I2ZvXDF3EZj0yDQrF5DQg9GvjPWBq
-	 cPP24yW1t35FavfJNq0ymlDxy6H7+HDrgn3kv6bRRh/mJIVOZyxjj48dWTPtUmffGYpqV
-	 OZEieAX/rtmF9+GBUu44NJVZFY9bDZW49HeGCKnPHOFMhostW9Eyq2JrtbVql8al6YmKD
-	 y/rfDHzCLPiPK6V+voee/d1dmV1KlvKjBfHGsCBQZYaCVlsQf1CXkMstQR1ICNRdinQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YkmB2BmLnPgXF9DwUh8rIc9ypaGlfv6E02Ljv925Fe8=;
+	b=StsI1WpH4BPZQaZ9QiFB4gVZ4zEYq3QQOHNffxxJWRWxPg0+Bt318fr3am1NMT3kIOJi
+	 j1Aw5RqaRaJpYqvd50UW65nnbbd+gbrunxCEykUI2R1y3BVbWxMuNYwx1oECbZ8V8/wkC
+	 ztE/o8Jo16H3XK7h82mOJ7cx0yseiwuYtfPEcLen+GWSK4Rn/gwC5BWr7fS96IBc8yI7+
+	 y3SS2z1Drlx5HZByBqHqV03BepaCmQdSQyEvp2LEO0tEHxO/+DIBZHPYaHnLTmPmxmf1M
+	 Dnc2sRMs87x3w3Zgfo//Jux3odA1ecW0nitPWivhoKveIQIWMyFeAEYwaK4R2k8ijkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ffroot.co.za;
 	spf=pass smtp.mailfrom=ffroot.co.za;
-	dkim=pass header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FAA4zn73;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dkim=pass header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ofRO3iBX;
+	arc=none smtp.remote-ip=209.85.167.177
+Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A94F606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:18:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A94F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B0B6606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 13:18:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B0B6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ffroot.co.za
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ffroot.co.za
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FAA4zn73
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-8686f509cc1so905142a34.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 05:18:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ofRO3iBX
+Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-4ed6d69bdfaso4372217b6e.3
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 05:18:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ffroot-co-za.20260707.gappssmtp.com; s=20260707; t=1798636726; x=1799241526; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I2a6hy81AqtRNw0emSEYhyr76JjHcK79HnSP6ugPI5o=;
-        b=FAA4zn73MvOeTrVPQkXI+CtDmX8FokvXANNn+8cRT+6H7m7w/TwTKauDGXRWMOvqih
-         bw//X16a0UGORkvRdRbM9LEC7TJwpeW8bk7DRAAy0wf8du+oceJTa/n22PO2E3OqADql
-         PEilFadv2VVvgkBXBE+ebnS7XP16R+/w2DptByPWRhPElAnMuJR1blZt5IJbFGi8ufEn
-         8Q+glCu7XcuK+/RYol4CxP1Igh6AbQarCb53kBWfi3FV48kMy30ARnXkUNskVw0oEJM2
-         knRxyetHZksXMovpp2SudHhs9Z97I5NNSxEmRecfCT84WJ7U/qSirrhDCriUnt/65mY/
-         UuzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798636726; x=1799241526;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=ffroot-co-za.20260707.gappssmtp.com; s=20260707; t=1798636736; x=1799241536; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=I2a6hy81AqtRNw0emSEYhyr76JjHcK79HnSP6ugPI5o=;
-        b=OfG74RCV6e6y6irV8e+R8qNmJQmJ6FV1pXtkSJnUdjHteJDS4joXyAen5S3aEzU/02
-         a/wqyTTEV1M8UiNWJayLOW7X3AJpzrI/HHNQHKsemb2/wQuuNhrp3jzhSqV7Gdfvy0WZ
-         M2V9og08hFc3AtQmdmW4fo8Em/E0RwC6tHOASkf9fLJRMNPDCA9TMSQOICQ4DLqKD5cP
-         IbPUo/ayYZFS3E/Qq9t5RgJXsgCRMi5AMtiLPrPiYT/V/8GtesPnYqeKtHeWyWO2/eZI
-         P1t6t5SjOT85FU4bgrCaEz+wDwqC/+OajAWz7JiceMrhckbieGsE4trZ4PeNNZSEbCjH
-         L8vw==
-X-Forwarded-Encrypted: i=1; AL+hErFWUhao+XrFIgd1/NC3RoT72lYis7+8KkFIRuOqlxy4WIzHRW68udmR8bAzb7RHuMzNZ09iOcU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPRroQ+jnkqCdJOvnOogxLsCk8huaJm3/1A62kXEXw0aGTNIb1
-	zjiIP/NRVgBvWpMkzpMSh0K3YdHA9GchzNY9v0om/c8POebaI0TQgAYaHZ0xMkgaJTk=
-X-Gm-Gg: AZFdTZewG20crwlHineD5DcQbtCOrNYQCRc+dibi/nKRj0ScCpfQBY0vTmdCGr2i5s5
-	dp6+NalxvK6fAM+H166qHffSa1qnz0fDwlJQODS20rDXzHrSWE2RpOS5MprBXXyS6Imdqx9rFvc
-	1/pfsccTn8Ceuw27adtFOzewxg2n66JEIyFBJu3wK44xuAaSaJLANPjg/LzQqbC9qR5keoqYMiA
-	uKab5IT3IssptDAdNGdBDpBJbPfoo4qYPKm0kh+ENpiHju3b/74Uayat8DB3RjiEy/zTsrrYdkl
-	U2uC4Z4dq0qpUVI2EN4XmETpWS5pX6sQqe1sPGu10Mpg7wmUvmXBRwLI5bDweVUR0DPAWtph3zc
-	wXY4yesssBvsXeCKUgeIGxLgHENSaosa+c7JbHu/1GY4VCcM+4BtSbDlDugUJ6UZ0qwsrGa/B1x
-	3zUYzJ05OnL6TlHdfNYP8zheZ9E2HbMVlIhIYNmk8klgSSmkJ8SdlOCFmSKpnBjKEJw5bUe2lm7
-	hpWrFqBJZn2JSyGhqVw03LzfgtKYazIryk8CBcZNgx2zL+L0wcrgmk31AjFGTVdI6DXaRFbm8x2
-	VY+g21bxlVZ54BTyo21pZN3gOSHlA0qvweGWhgcg5dPt+SNEPSNHVlHCOnp5x2YAOjhdSLFUi37
-	+QD8R
-X-Received: by 2002:a05:6808:4705:b0:4d6:9153:2966 with SMTP id 5614622812f47-5899ebcc712mr22963255b6e.55.1798636726044;
-        Wed, 30 Dec 2026 05:18:46 -0800 (PST)
+        bh=YkmB2BmLnPgXF9DwUh8rIc9ypaGlfv6E02Ljv925Fe8=;
+        b=ofRO3iBXxLGiIz2P4hGELcpieEBzrU+gSHSGJpj5gH3DL3kSXg5N67BITaSfsFBcsT
+         gb+L8Meyoy1Ko+86MPlG3pah2dhslu8H7rbjjQ9QyNVUC5pqwrIu0rf7ZwI0DswewJ/Z
+         RC4xHIiYkbmSQhcVklQ9CEJsOfSrP8JVhe3oWuvay6Q8Vr5gXs2VuBwrKQG3JDAWIxH+
+         t8BHAxBKKVfajx71ivG+OtNQSjuL2SgZwS4M1Ot7gMHtc46pNIyEEyWGK+Ju8cnuioc6
+         UQFzpP2DZHgCMq699GfY/gOavP87vL2Vr4sLiLsIQzVIOGKsuXW9xSLozV8gHv6KYllp
+         cHTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798636736; x=1799241536;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YkmB2BmLnPgXF9DwUh8rIc9ypaGlfv6E02Ljv925Fe8=;
+        b=NfCTy03XjKUneDlp+o31Ek43kpiw6N4+S+dDjehA8SrSH3UA5a2Jxl03eH9hSS8tEC
+         Bzhr8aASlUZxROV5Wu650hgvF0PKrkA2MfRqFolZ0ekV1FicKxppD5ue/dk9xR+DKdtH
+         lXhbS/7b4z7J+a/PkZlQFkobsXBDf/8FK9uQ7BtgzLhPhy1yRyyyYYh9f4I4nfuq5yWv
+         uEq+vQ9Tfk/V7BDV3/AjlHQPimwbEXjJrn2hByddDHKna5LJC4GQ+ngUu1D/R4PewXBu
+         YkdtsUc0yoBSJKuL0aIw5VGn0iTKcT1ftXAp/UrzFIDdo+qTFA24fbSEcDmtv4GhrAi/
+         7WkA==
+X-Forwarded-Encrypted: i=1; AL+hErEwLVSczK/caK3B6sDIf5qJk9P4LOFhMSyLeFeqZhhbYlULPJRUQTkW30JzO0MRI9sAcnSBrrg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgQrOgWekpcZxuP0mJgrNWQn+/4M/QCLI375KuFDBpZTssm8oO
+	54RaC0AcOFsc9MRL5a1J9CoFJFlExXf6uzPLFnVPcENmkwVVhvKPCI7LDXittVwm6/M=
+X-Gm-Gg: AZFdTZfeiUdfrJ2aJmcM/ncJeQoF4gaTqOYMmR6TEpfAacD9vsoXouHwUJtDQw6PGSC
+	s33Qwkz9jvJ0UWkr1NaODl5sc2SZcB17Gfvw7YHsPwC0sZ+Jr3snPVT4VfzopvXK4n0dF4S3xoA
+	ymFfAh/dUnnwVshSExyLjj0/yxDT7LZs79CtkvSr6ACmHI8oRwFrNk8Y5xxnVihILxQzCntC5kx
+	uMRfni+KBekU1Pc+Ap/7RlfgRd6rpJhuTwDT5Ahi2c6stfnlnDb0F/l5/iJNRIdjMO5EBkJZXkW
+	+2TgyRSStG6IOFRuxYt9N36s+p6u6fS8cUK3x5hMwbFB6miOiNEBtDYBB8akq9yakbWwV4p5VLl
+	SSLSHNTFmbIbVdKUy7HomtIa3a/pxh6uG0AM1sHJ2PSs0equfDt0dafQvvgAUP/LXqTke8AojEv
+	WGXcTys7a/Ysx0Yz8ZUQ2qsIGjMopeV8t9QXbKmmcymFW1SORD96PC74QdNYuif7si5E1yTwgcZ
+	2GHPdtlVOYSm4UveoQ1GG7EHCz4ifMJiW31NZkCu1mDQ+1PoP12hNuReAh5UeP2ud4MwgiMzgcB
+	sBggI0ssmI7bhIUAw0owyrSyvH3J7hrlEMp5pKnR4niBDiNn3VVZ9LTYbnKmW7NcegIUAEV5JzG
+	vwlhK
+X-Received: by 2002:a05:6808:15a2:b0:4b9:e88f:89dd with SMTP id 5614622812f47-589a334e79amr23167765b6e.43.1798636735996;
+        Wed, 30 Dec 2026 05:18:55 -0800 (PST)
 Received: from localhost ([102.33.165.38])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm19120122b6e.10.2026.12.30.05.18.36
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm19120122b6e.10.2026.12.30.05.18.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:18:45 -0800 (PST)
+        Wed, 30 Dec 2026 05:18:55 -0800 (PST)
 From: Andrew Gaylard <ag@ffroot.co.za>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -91,10 +92,12 @@ Cc: Wells Lu <wellslutw@gmail.com>,
 	Qin Jian <qinjian@cqplus1.com>,
 	Qin Jian <qinjian@sunmedia.com.cn>,
 	Andrew Gaylard <ag@ffroot.co.za>
-Subject: [PATCH net 0/4] net: sunplus: fix leaks and NULL dereferences in probe and remove
-Date: Wed, 30 Dec 2026 15:18:24 +0200
-Message-ID: <20261230131828.532340-1-ag@ffroot.co.za>
+Subject: [PATCH net 1/4] net: sunplus: release the OF node references taken during probe
+Date: Wed, 30 Dec 2026 15:18:25 +0200
+Message-ID: <20261230131828.532340-2-ag@ffroot.co.za>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230131828.532340-1-ag@ffroot.co.za>
+References: <20261230131828.532340-1-ag@ffroot.co.za>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,33 +109,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These fix the Sunplus SP7021 Ethernet driver's probe error paths and
-its remove path:
+spl2sw_probe() never releases the ethernet-ports node, nor the port
+nodes that spl2sw_get_eth_child_node() returns with a reference held.
+It also leaks the phy-handle nodes when it fails, for example on
+-EPROBE_DEFER from the nvmem provider.
 
-1. Probe never releases the OF node references it takes.
-2. On failure, probe leaves the interrupts unmasked and leaks the DMA
-   descriptors and RX skbs, on every -EPROBE_DEFER retry too.
-3. If one PHY fails to connect, probe fails as a whole and leaks the
-   PHYs that did connect. Now only that port is removed. The PHYs are
-   connected under rtnl, so that an open cannot race the connection.
-4. Remove disconnects the PHYs before it closes the interfaces, and
-   oopses if an interface is up.
+Release each port node once its properties have been read, the
+ethernet-ports node after the port loop, and the phy-handle nodes on
+the error paths.
 
-Tested on a Tibbo LTPP3G2 (two PHYs) and a Figment Design HW84
-(one fixed-link port), including probe failures forced with test
-device trees.
+Tested on Tibbo LTPP3G2 and Figment Design HW84 boards.
 
-Andrew Gaylard (4):
-  net: sunplus: release the OF node references taken during probe
-  net: sunplus: stop the MAC and free its descriptors on probe failure
-  net: sunplus: remove a port whose PHY fails to connect
-  net: sunplus: stop the interfaces before disconnecting the PHYs
+Fixes: fd3040b9394c ("net: ethernet: Add driver for Sunplus SP7021")
+Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
+---
+ drivers/net/ethernet/sunplus/spl2sw_driver.c | 26 +++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
- drivers/net/ethernet/sunplus/spl2sw_driver.c | 71 ++++++++++++++++----
- drivers/net/ethernet/sunplus/spl2sw_phy.c    | 23 +++----
- drivers/net/ethernet/sunplus/spl2sw_phy.h    |  2 +-
- 3 files changed, 66 insertions(+), 30 deletions(-)
-
+diff --git a/drivers/net/ethernet/sunplus/spl2sw_driver.c b/drivers/net/ethernet/sunplus/spl2sw_driver.c
+index b5ae950f6d5b..bb1e54094ef0 100644
+--- a/drivers/net/ethernet/sunplus/spl2sw_driver.c
++++ b/drivers/net/ethernet/sunplus/spl2sw_driver.c
+@@ -432,6 +432,7 @@ static int spl2sw_probe(struct platform_device *pdev)
+ 		if (of_get_phy_mode(port_np, &phy_mode)) {
+ 			dev_err(&pdev->dev, "Failed to get phy-mode property of port@%d!\n",
+ 				i);
++			of_node_put(port_np);
+ 			continue;
+ 		}
+ 
+@@ -440,13 +441,16 @@ static int spl2sw_probe(struct platform_device *pdev)
+ 		if (!phy_np) {
+ 			dev_err(&pdev->dev, "Failed to get phy-handle property of port@%d!\n",
+ 				i);
++			of_node_put(port_np);
+ 			continue;
+ 		}
+ 
+ 		/* Get mac-address from nvmem. */
+ 		ret = spl2sw_nvmem_get_mac_address(&pdev->dev, port_np, mac_addr);
++		of_node_put(port_np);
+ 		if (ret == -EPROBE_DEFER) {
+-			goto out_unregister_dev;
++			of_node_put(phy_np);
++			goto out_put_ports;
+ 		} else if (ret) {
+ 			dev_info(&pdev->dev, "Generate a random mac address!\n");
+ 			eth_random_addr(mac_addr);
+@@ -454,8 +458,10 @@ static int spl2sw_probe(struct platform_device *pdev)
+ 
+ 		/* Initialize the net device. */
+ 		ret = spl2sw_init_netdev(pdev, mac_addr, &ndev);
+-		if (ret)
+-			goto out_unregister_dev;
++		if (ret) {
++			of_node_put(phy_np);
++			goto out_put_ports;
++		}
+ 
+ 		ndev->irq = irq;
+ 		comm->ndev[i] = ndev;
+@@ -471,10 +477,11 @@ static int spl2sw_probe(struct platform_device *pdev)
+ 		/* Set MAC address */
+ 		ret = spl2sw_mac_addr_add(mac);
+ 		if (ret)
+-			goto out_unregister_dev;
++			goto out_put_ports;
+ 
+ 		spl2sw_mac_rx_mode_set(mac);
+ 	}
++	of_node_put(eth_ports_np);
+ 
+ 	/* Find first valid net device. */
+ 	for (i = 0; i < MAX_NETDEV_NUM; i++) {
+@@ -503,10 +510,17 @@ static int spl2sw_probe(struct platform_device *pdev)
+ 	napi_enable(&comm->tx_napi);
+ 	return 0;
+ 
++out_put_ports:
++	of_node_put(eth_ports_np);
++
+ out_unregister_dev:
+-	for (i = 0; i < MAX_NETDEV_NUM; i++)
+-		if (comm->ndev[i])
++	for (i = 0; i < MAX_NETDEV_NUM; i++) {
++		if (comm->ndev[i]) {
++			mac = netdev_priv(comm->ndev[i]);
++			of_node_put(mac->phy_node);
+ 			unregister_netdev(comm->ndev[i]);
++		}
++	}
+ 
+ out_free_mdio:
+ 	spl2sw_mdio_remove(comm);
 
 base-commit: a522a9955927556602df5ed2d8be68cd72531f16
 -- 
