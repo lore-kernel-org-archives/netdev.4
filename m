@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646640;
-	b=JH0ADHJZrZ8bpiOb+wmJi8hrcd6Po+R4HNbgas0ayqhXhZuA21oyWg4hw/z19IXj7y4N
-	 PIPGa4Hrdx/iIMIY5BTi1nFj7wksEVibkWIOrUYeoOWc7ik5v/RLTIdJuqv+4s7dlu+d3
-	 6MuP4Oj3XNRXbUpn5Dv8VejY0j4GiGJHW0VUELIlcbWir93CuMwipASa+HQMjjenMjgn7
-	 2/IFgrvp/E6OuU7PrWS0nWDZ3qqx7ITJzj82MhXMPb8cm1PhOUGyAGkRFWKO6gVnkpx5U
-	 edcUn/cvfADFaNQNiToXdgQZTKbdV6rIZDRKQ/zMUqjoHTavz3NB+H2Nd18FcE62W0Q==
+	t=1798646754;
+	b=YMjFWJDfHlZuy+KGnjlprBEqJiGMYug0FKPaaavdwEBuUgy9yisKupuieI8hVYqvwf7q
+	 rtjc4NROvCzBi7/eTKlTkoZf0biExoykieBhxSAjEAjGvsDzehvHkR1blrHWUG9k+wOkp
+	 Cx0+WYMdhlq4scMzRUw9DyUcQim2EVnD6exRtW4Knv+OdbL4goA8dDtPsGojAPTEJ4nCX
+	 zPFQBq07YN0/A5bECU8elQcLFZ3StHOFy5JKmAOpBtWha3sLnFXhDtVGtvBHpYspnCCNE
+	 sik9vURP9GkS76OZtJFWb67yi42lFJW+Ku1Kl7lpQGFFQo2QKQqYEUDIB8BZnClZLSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646640;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646754;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=RbTb2aybjirMXve3LnTKUS+dcgA3KPZ4Nn1VAu22KPs=;
-	b=uf8Nt7olER/D/uwGsHGe3ZUwaqTAgAObEx/h1aZpGnzJ0oaTSi/f9VQJwnw9vq9L1EWf
-	 hk1o3QmEnwYSgatWNvswvW572BObypqlR6GjcJkARdt7TZt76y0kJgLY96gtdUtIbG95F
-	 NUKDou3VJi+hFR1UTx6lNL6sCZnlbq1eHtpoM+XxPk9WcfYH6Oiq+BZtg0Y4iL/EQwS7w
-	 2aH3AcpxxMDe+F8Yls+GSmiPEgfqpkPTT3JSiZZWWkazWrNBi/7oRpuRiBf6f8YkqvGH3
-	 IzyUiHBd2T2Pg4zJZAyM4yI2/kaHeDgD75dTyktMSS+NAubgejXsP5fg0/d5Y1BVf5Q==
+	bh=HajWmugJYxXJDU/7+VorbUGDmLwo3hUbYQGYSc4WfF4=;
+	b=BVRj+ElHlcgtpBgsLPJZmN1lJu974DIDUlG1CixGQfRNd/QObgnnR0RAaRxmnrrlporg
+	 42p+gFVPFKVSMhAHSF6bUGhw9fVLg0Ut5SU1igRorSy42ee1Q/youASvqpQ+WJCj6rsHm
+	 7zCBxOQ8OwbOEdjrFZbi3wwvfs/14Bk78HJRn/cAWWl9Dgc2JsvBPQ1a3t41PkdCnhcyx
+	 CyRg7VDtg4dgVGz7NHehEeQiyETuImYSH199rgudvZRaZ+MF/VbkpRIkcxnlbvebSz2TO
+	 MvxEDH+ydAU6UeOq4KOZ1VHElAnPOO55j8pbvwvsn2XAGGyOktWAyVHGkEebCpjXEeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kinetics-systems.ch;
-	spf=pass smtp.mailfrom=kinetics-systems.ch;
-	dkim=pass header.d=kinetics-systems.ch header.i=@kinetics-systems.ch header.a=rsa-sha256 header.s=protonmail header.b=lD+OQeEV;
-	arc=none smtp.remote-ip=109.224.244.118
-Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJ9evftM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C7A606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 16:03:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09C7A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kinetics-systems.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kinetics-systems.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA653606A683
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 16:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kinetics-systems.ch header.i=@kinetics-systems.ch header.a=rsa-sha256 header.s=protonmail header.b=lD+OQeEV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kinetics-systems.ch;
-	s=protonmail; t=1798646635; x=1798905835;
-	bh=RbTb2aybjirMXve3LnTKUS+dcgA3KPZ4Nn1VAu22KPs=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=lD+OQeEVUDQ20KEmJQwlhmdF3v87gMA77F3LeXKHEbm1ajIQpF50PaVBqc5LFU+AL
-	 Bxk+FxggTzyWYaIUQzeys3rGnDxF/e1Re+L/kVSPcSexidoBaxv6Y/DgEZJ+C9W0z7
-	 rlPL3d5czdXg5fIWlgFIWKqu+dBK+LqPs2W1sfxw92VoWJnRHREhgtBmOohU64lwjR
-	 CfFvldwJ76YdyDIg97uc/ux5/DrqbccMtEosI90G5WYeOzxDaf63DpC7DT73nnISv9
-	 xuNw3XDse8GDFDI/dzuDQ4gvqJ8casgkJbCMnQEM+qxYL6D36wgPb6ZOsWeh1NR7k0
-	 TewOrimp5f5tQ==
-Date: Wed, 30 Dec 2026 16:03:49 +0000
-To: Jiri Pirko <jiri@resnulli.us>
-From: =?utf-8?Q?Daniel_L=C3=B3pez_Gala?= <daniel@kinetics-systems.ch>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-Subject: [PATCH net] team: require CAP_NET_ADMIN to join the change_event multicast group
-Message-ID: <179864662381.3979270.10603040572603256224@kinetics-systems.ch>
-Feedback-ID: 224196780:user:proton
-X-Pm-Message-ID: cd4c2fe4e475dba8c56522390492c44a663277a2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJ9evftM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ED601F000DA;
+	Wed, 30 Dec 2026 16:05:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798646754;
+	bh=HajWmugJYxXJDU/7+VorbUGDmLwo3hUbYQGYSc4WfF4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=SJ9evftMw34VWJ8SeE65CEKfmlbsDs1RRvD+nsyhNE3eOOf+rP4BQ9UZqklakbgbK
+	 HIVntgsIM08b71n34xIbs1WYgowWOaXWFZUCLEC5svBZofPtfFS6THe8FQi3vb3phQ
+	 GJjrxaKy5PAEFUTby/sfil9awjhI4tTeCTG5TmxRJNLGb7TPvE9fDD4TccOWvadk+W
+	 /fnIyA45aWVE2jliN1Z0NU2KiPm6PUAXO5PzNb1cgPUqVaDlYldWWtdPUQJchfp2H9
+	 ViAKiKShaohI5UZP8MFgNWLQTho7jLz+F56XM6HO8cJ9P/qFUpC3TI6F4zs+8OAT0B
+	 oF2QBGDb5eKiQ==
+Date: Wed, 30 Dec 2026 08:05:53 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Anandu Padinhare <Anandu.Padinhare@electrifex.com>,
+ "maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>, Lorenzo
+ Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+ <davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>,
+ "pabeni@redhat.com" <pabeni@redhat.com>, "netdev@vger.kernel.org"
+ <netdev@vger.kernel.org>, Nazim Amirul
+ <muhammad.nazim.amirul.nazle.asmade@altera.com>, Rohan G Thomas
+ <rohan.g.thomas@altera.com>, Jakub Raczynski <j.raczynski@samsung.com>,
+ "mcoquelin.stm32@gmail.com" <mcoquelin.stm32@gmail.com>,
+ "alexandre.torgue@foss.st.com" <alexandre.torgue@foss.st.com>
+Subject: Re: [PATCH net] net: stmmac: reset the flow action before parsing
+ it
+Message-ID: <20261230080553.2ef90cb0@kernel.org>
+In-Reply-To: <MA0PR01MB9217AA53B80DEE7EFAA09B3DFD27A@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+References: <MA0PR01MB9217AA53B80DEE7EFAA09B3DFD27A@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,70 +67,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The team generic netlink family sends a notification on its
-"change_event" multicast group whenever an option or a port of a team
-device changes. These notifications are built by the same
-team_nl_send_options_get() and team_nl_send_port_list_get() helpers as
-the replies to TEAM_CMD_OPTIONS_GET and TEAM_CMD_PORT_LIST_GET. They
-carry the option values, the ports with their link state and, in
-loadbalance mode, the traffic counters per hash and per port.
+On Wed, 23 Dec 2026 10:52:54 +0000 Anandu Padinhare wrote:
+> tc_parse_flow_actions() only sets STMMAC_FLOW_ACTION_DROP in
+> entry->action and never clears it. Since commit 5536d7c84363 ("net:
+> stmmac: fix l3l4 filter rejecting unsupported offload requests"),
+> tc_add_flow() returns early when tc_add_basic_flow() rejects a drop
+> rule, e.g. ICMP or IPv6, leaving the parsed DROP on the free entry. The
+> next L3/L4 rule in that entry then gets the inverse match bits, even
+> with "action pass". Without skip_sw the rejection is not reported.
+> 
+> Reset entry->action before parsing the actions.
+> 
+> Found by an AI code review agent. Reproduced without instrumentation
+> on an ADSP-SC598 EZ-KIT (snps,dwmac-5.20), with eth0 up, hw-tc-offload
+> on and an ingress qdisc:
+> 
+>   tc filter add dev eth0 ingress protocol ip flower skip_sw \
+>           ip_proto icmp action drop              # rejected
+>   tc filter add dev eth0 ingress protocol ip flower skip_sw \
+>           ip_proto udp dst_port 5001 action pass
+> 
+> devmem then shows GMAC_L3L4_CTRL(0) = 0x00310000 (L4DPIM0 set, as for a
+> drop rule), and 0x00110000 with this patch. "ethtool -t" passes as before.
+> Kernel selftests were not run.
 
-Both GET commands need CAP_NET_ADMIN, but generic netlink lets any user
-join a multicast group by default. So an unprivileged user in the
-network namespace of the team device can read all of this.
+My LLM-based understanding of what this driver does seems to agree with
+the Sashiko comment. This driver is not implementing "action pass"
+correctly. I mean, the LLM-inferred behavior is that "pass" means
+"drop everything but what we allowed". This does not match TC semantics
+and is therefore incorrect. We should just return EOPNOTSUPP like
+Sashiko suggests and perhaps revisit the pass support in net-next 
+if necessary?
 
-Such a listener can also disrupt changes made by the administrator.
-TEAM_CMD_OPTIONS_SET passes on errors from sending the notification, so
-a failed delivery ends the request with an error and skips the remaining
-options.
+Anandu says "found by AI review agent" so I assume the feature likely
+has no users as implemented.
 
-Mark the group with GENL_MCAST_CAP_NET_ADMIN, as was done for gtp in
-commit db627e71b6da ("gtp: Require 'CAP_NET_ADMIN' when joining the gtp
-multicast group") and for l2tp in commit 41055751bb7b ("l2tp: require
-CAP_NET_ADMIN to join the l2tp multicast group").
-
-The group flag checks CAP_NET_ADMIN in the user namespace owning the
-network namespace, while the GET commands need it in the initial user
-namespace. Every process that can use the GET commands can therefore
-still join. libteam sends TEAM_CMD_OPTIONS_GET right after joining and
-gives up if that fails, so it already needs the privilege.
-
-Tested in a virtual machine: root still joins the group and receives the
-notifications, uid 65534 gets EPERM, and teamd, teamdctl and teamnl work
-as before.
-
-Found by Kinetics (https://kinetics-systems.ch) using automated source
-analysis.
-
-Fixes: 3d249d4ca7d0 ("net: introduce ethernet teaming device")
-Signed-off-by: Daniel L=C3=B3pez Gala <daniel@kinetics-systems.ch>
----
-AI was used to find this bug, write the patch and changelog, and run the
-tests. I reviewed the change and ran the test myself in a VM.
-
- drivers/net/team/team_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
-index fb8ac43f4..5040cd575 100644
---- a/drivers/net/team/team_core.c
-+++ b/drivers/net/team/team_core.c
-@@ -3042,7 +3042,8 @@ int team_nl_port_list_get_doit(struct sk_buff *skb,
- }
-=20
- static const struct genl_multicast_group team_nl_mcgrps[] =3D {
--=09{ .name =3D TEAM_GENL_CHANGE_EVENT_MC_GRP_NAME, },
-+=09{ .name =3D TEAM_GENL_CHANGE_EVENT_MC_GRP_NAME,
-+=09  .flags =3D GENL_MCAST_CAP_NET_ADMIN, },
- };
-=20
- static struct genl_family team_nl_family __ro_after_init =3D {
-
-base-commit: a522a9955927556602df5ed2d8be68cd72531f16
---=20
-2.47.3
-
-
+Maxime, Lorenzon, WDYT?
