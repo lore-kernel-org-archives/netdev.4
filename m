@@ -1,94 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656640;
-	b=YgNRfY9TxQKJ92JCgi76KMRlayX+5vU8NH2ZpgEpLqX/vI44NrZhxCJIANwLjBhpT9gR
-	 AiMleHUTzQAVXjkG4y8eSv9n4JesbcOs1LFt0+M/pOOWcZkXlFZbuvGH48/DB6tN5fgxH
-	 zX9n8aMOdi75jmEmgh6VtSRhg1TQokoYnTPVfB4YNPV+0Hp9U6XdjYN2zpdm25GWoAoWS
-	 20bDmXuWxQeK5ymCstNO7vZ7XS9jsS8nEQgeZJBLbs59mOecximtdTsobR57+MuVveUFR
-	 w5fnQhNg55S/SvxfvaAoynLUGmaHW1o7loG6VtOwFi48IN9qIAjmHeNfjOtP4QgVvyg==
+	t=1798656723;
+	b=Z1CvUkCN0Wa0Wb+Y+8SdDgpGVaiPOg/JtOt4ZosezEUwPgLEhbLRpYBQiRxY1EG/UAyZ
+	 GJ9nMBLMiHdGv1lfyvmAgVbOu7NYpBioLqsSOZN4kvQhm3e8w840n9p1hBEzzc4XoR/z7
+	 I9NN9ABVJT5/J1pfzVdwJVCOp4ndisbTeMK34pdTPBIhWt7DWeqvBTNF/oQLrR6jw48py
+	 7lCoFSmi/5oBrTMvvgaFbIKzMqO7s3uMh/a90GRNKry1sPVx/CtAetEKlhWEooHW0eJ2T
+	 7ahho0xehIehhf6h4FEg8gMDd8AilskDT7g6cR5k0HX+8rae8A1sNQYVCUSGKV+Vtcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656640;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=UrTdn16Xy67M2UeW+oe4mDxTqgX62jVCfGpODy/TOkQ=;
-	b=M2uxQ8SVpd+qZI9+cc4sseTqZm1LQiscz20IC010Gb0wgU/NMhJvTQKVk8a236d6V3ky
-	 9ImDS8GAe764K7cGZBK3ODcquxYxddOOevTbmJfs/imsgmF/Eci7q1cbPS+sv9Ro5CT63
-	 Zo/YWzdq33RTNTkwfnGi5KM2ThJmvNXqZE1TxKDMtVzgfFnSo1OPoZQIEwRvdGtzzsQOd
-	 SQklQCQPZgpzFEjkjvhQehFE+w0XWDmIOScpfwG3abiBFA5UvxyBDrAqpBzk+t1RhAa4y
-	 6xmtCEtAsfzqgICsE6yguT2JypLvdvDtRmaQewvIS4j63wfHq86mOqhTHgMDBSX1Cpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656723;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Sv2Kj8tH/uLTy8n722xfgjDbZsljjE/VY3+hslURbWo=;
+	b=PtE5aUFkW/Cbi2VAlK987NOKyqvcL6uSBf+Jzp/UGUdkHcAfyWK8Wdo27xLEsaKP7hPt
+	 /XVvs+zhB6dgDfzP8hf4U2Y6PTTd/jYh7Gyy/qCR6zQ65ngB2EVLfUB3dQPBFyxXhD1jH
+	 QXd0Jld7LuQj6tELmEmMWgak45XhUCUjEsOojCkj+W5JAx76LmsM49DM4gUqIv1EGfjhA
+	 AXEm0OIZgvLGQQtg2X+PF4q48kbsaAREtcxXMUKFzA3Fg8dmYEJyMulIhjuWemGk1vq0V
+	 +hfbc1hDXOICc9C/lAJabrLP2QjTnO5vraR5/BqKl4UQ4Tq/Yu9cMXbudnDv9R7UyIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=T+Ojv8Nz;
-	arc=none smtp.remote-ip=66.163.184.43
-Received: from sonic317-32.consmr.mail.ne1.yahoo.com (sonic317-32.consmr.mail.ne1.yahoo.com [66.163.184.43])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C7IEt1gx;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82342606A683
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:50:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82342606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E337606A684
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E337606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=T+Ojv8Nz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798656638; bh=UrTdn16Xy67M2UeW+oe4mDxTqgX62jVCfGpODy/TOkQ=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=T+Ojv8NznWOob67QdQNeXYsazVpbxF+xu8OU04zsFSRQSqgs/PErj/VMD368SzC2W4vXU/FPWnS
- EKgm82Jh0QmuZtcMJYN/0dWSvSyMfSPN55rLezRiFMt43SQECBlQWCpv392F3474wKuiJdJJ8HvwW
- RSSYRx1jb7uTMvm/Ml1j4QviJIDMYjAmv4bF0/sesm1XsSLopxAyw5QUFA/G4DKOxYkuyFXYqLvvt
- S191vR45WTYcV25JrQu3ZSVcjtmrmrbQdcq4NSU5ydsEjdF4J2BgR0L6jbO/mcXIufOlFSlf6K7Bo
- Aoq83nYwyLKrUc2PtkYqfB/wxhgesjVrMjsw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798656638; bh=GCJxuS/wUF3pLtBZ6WFyG5z0l5xaPzBABG08Qtrj6FA=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=PuAH+Foqb4wkSr+lS2bEbg2QZjL
- AE5cWHF9X1L6ZxnmaNvHRRO4bKkcUbXCmZumSk8EqTxS7rMHydh4Nd1upAqzbIFL1gJG+M5wIrXGn
- 8VBPxPHTHd2oEIqQ++JbrBNuxy1+6xYyXvWlobTxHv8NtlKgOO1k6QwLX1xlYqS34hvoLrhOm9LLN
- 62DVqpvDtTeONXq0VV6ZSeTPvLpbn+06X6oHf68zeUIOHgS6L8VS8B4Z4boakEI3K3gqA772TZd0Z
- I3jpINlTv00+d9tkbL8Ytkc4+KaCAZcwPfqpzCJ4Y+AsVfkC8WSKh646MOBXn/0NW6aWBIftEgQbJ
- DlOyn4Q==
-X-YMail-OSG: FEdsSq4VM1lFmS_p6C3UpshGRZs3T4EfhfGfN14P4hBtKwVFxqlupGwGgu0gN8p
- m0CJCjNMCFK08BgLkiPVblHyDLbnlTqI0WKwGQ3qv2YU2BskyyYTphNolNHgsAb6kQ3ftdR3vlFU
- NIdgFoevxHedrG6RHgiQrmGFd2VfwHD91yH_6rBZ2akQdoJ7pPloICHQQlJKs1DNT_LEx5gb.bxz
- L3cNFKZY313kTLUx0RZ9yM9N1BzT4ETE.UCf5Htfxe9QuPzhvO4UlTT85OM0.ucLq_GHVgHtrUaX
- raTIjvEItZGOVfsJKeonC73v7XzfEUkdnjyCPrOQC.nKZi4BXyipUgzFSRBkof5NLFSkZi_negz.
- JN0g.ZfmMHQcXZwdPaoPrMrzzmmuDET9MrERI5XKE7lRT7kbjvDARKKVyAFrfIezyFNAzz21MrDm
- 4HJ3ayTEWD3GBUj5zAqIJap8r32taT_HAE9UQPTrBix9buRdykCzI9_z1ZR.mN15Kpg2vXz_2m2k
- MgEI_2Qw4paEtqe0504Y9tltavavbwRNdkjja1PIvfY5KkxsORMvSSy0Pl8yy_XE5XH9d0MBGGb0
- ojvlEJmxZyUH8_vQHlkX1QNH9Z.U5PTq8Z1hPfUQQW_eU6c0mHZCpHH.xahV_1KtsrXnT_PCTY0n
- 9dYERoRFC3QWfADKmFAxtXYzLAb0jpMCSaAYffv46qMsrKaowZeTzEXXwwKB3S1PezuwsexKz2kf
- FVRqjBrPqxqmxCO6i2myojur45PsZC1KZn7549ap0C1OQIZGrPcBVWshJGhbCEl9c0ickEHvZNBR
- 0DSydodjaeep4AQzL.IOec8YslqDcwN6aLFyqD0nU6kR4NbdevtWrABjIJLOxHBooVx8LukYd7GX
- .KC09c8HlGw_Xd4hqHBQRpqFuULerodijDnROP81kpL4ZbJUk0XzuQ8f8bzWVZHZBY17RZ.WfW78
- ANY..6TADIUTi9WsM2dPLmG_NvQRlZwbWsDwnhbIAwENaCLaq42XzoOosZSsi54U_q.CSwAZa1O9
- Em9J2COI262nNQvURJTtxlPWG7.t_Ujcu2WJw9m_G7AiOS00c_9LG4CUyV8rHi9qHL1.v2q.YN4a
- fy5I.bl5GkvzPPLyvvXM4ho6ywCZDJOWpZeKoYbaUhxBUYIL0zCWcBeJLms5XZ7qcmRMpcfUsLCW
- DpIbPK8ZXn4E.jboiORPoci5L9aqmvgIc69fpV3EJ5tFC1iXtuIYvgK5dFVSVyVHRiVL7bKsPblY
- hG1Qi0GTu1OJngouju.YX1iSsWCxWLZePugbM_ccIgmKW_uIMETZlt9nK0oeedcoUzIoG65vd4vS
- vlH_d2BDRgg.cI0.Eo106bP9ac43OIyaGRxrU0ALlM4ddEvL2WU7ZmlN6mZNCcc0fpwx0l6vEpSx
- 8En3hfbMGRjlirBiCdvPe_CTXDdXqA8ELFtzCAhKrrvklGL5ygRjyS1H_GkHjcyS5Qe5mmfpiuo6
- 9ZWnIr.ZUbnsusCmFO5qyCfWleybg4BInyeRi6kJD9uUzerqoPsFzMZb3L4ZLrS6rc4isysFL3xA
- VP1BVCfE._NLxjuqVYpxojt1xCAOsckKI93I.B3I25tvyx7o8a8RFURUdaa3tN4fu6b.Vjrbz3hv
- dJXqsjh3QZ58ygxchsuzGYaU8Njz.XUcNMQ.a6WlmHJCHoOaSMSIowXa8TOLZyFToTr8wsWqQjqP
- AATelR19l4goyIBU60nZ1RZBshBfRh9QmGcwcf1nMCSNuWwehKjkJW2EeI3Vwh6X7d5tajuneEai
- o6XOGOONI8sTsLUksZWeBi4VxwUo9JZ4oGhTUsiPULqQFOAb5sx185e8ENsy8US3iDBQPof9B_zJ
- J12JgCTJUIGGvEvgEUYo0HnQBdSrj826IrRiH9zuqSBEQzspJO5n5GGOjxSDtqI7FpJb.VXpNKVI
- F1T_N.6IsTmB.mwJ6EhDUgPq7QM8W9SrcqlmGJF.r7eHxYdfJA5uP3Ze47zH5Ay7V.IGiAupdcCU
- 28Npha.kXq07yFkE1hJak7e9sKOoaSCm_hWlOvCFM91tjkV.96t3Hoes7SPMubPdeTB9AJYNrUMz
- qY.yw34QeiB0Z4lRUIZbYzbzUENrvxNBsOKTXAJViqsFV0MtG3z1ZIZ3FZvajBNw4tA3TL2WQ8O6
- Oh37dY3JmQNIwXrQcQFN2zMZ5aPaPamwtZmqTOXgkEN.sFgIqFypxH4GEqBg2EPDd4gP7W.PLhtk
- CjD8j4s_fwCwQxJtNiUE.3ZR5_ZNKL6WA9Y8WAEaMAmPqM3XSGqfgLzdPbPnZEa5uLTZt0cWDnpR
- olMB4Rvmn_jM3d.lLgK_WRIy9x_CTkXKRR72Rk4w-
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 048d3b7b-3315-487a-8b00-8e8b5e5c550b
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.ne1.yahoo.com with HTTP; Wed, 30 Dec 2026 18:50:38 +0000
-Received: by hermes--production-ir2-7c4859dc89-l8wgb (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 7e0e7603c99fdd561274aa80212c158a;
-          Wed, 30 Dec 2026 18:50:33 +0000 (UTC)
-Message-ID: <dd024519-2a3d-4654-b6e0-41b5ef1be28d@yahoo.com>
-Date: Wed, 30 Dec 2026 19:50:30 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C7IEt1gx
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-949b0d3232fso1056225185a.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 10:52:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798656722; x=1799261522; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Sv2Kj8tH/uLTy8n722xfgjDbZsljjE/VY3+hslURbWo=;
+        b=C7IEt1gxjfw5qVisDOydCCYVRmev1IbWyk5gDy3lkHVvQ9VuaEvwyyJDvL/VolHc6X
+         8Mh6iNFhj+39S9muL8MH36eDxTZfeAkte/WQXl90jz6ngfyMAeLXjxJ+dGQEYb7pTgg4
+         aaaGJtrX06QKMLdi+qyR16YwGjJHNVaM+BKz6GNMXoOj+ga02CCB/WDn/QkwA6XSiw14
+         iyRTk/ykP91WMyxTVrqMxn2TnqZ3+T6bjVRsckf4BjtHUSmimnZKkCq9Bpa/SiZ24+cD
+         rLcT1wPo1dBSXNVzaou2VfLXdyGjWmwVR+ycZGmtApw0THdb27tVqKHzOzXG+qvbCmVV
+         VVOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798656722; x=1799261522;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sv2Kj8tH/uLTy8n722xfgjDbZsljjE/VY3+hslURbWo=;
+        b=2X1NVI3wRqbjmPSd8Y9OEt9UxPI9ifkvXfy9/gkQXiHWFAmuhR3+pW1kgjRDCwPvKB
+         JirKGbAkkWLVyHP9uGj/j6tnuGyS0obJJ2vdISh/GYtYJWZ4w32BL2f/AKi9fF42W2zw
+         K/WynHSjG5YtC/Hg5peVAcZULn0PR/yoA7+yrslRmLo7QvnNUbpY/xqQA8kGmLcVIi7D
+         BM5LDy3naUqfZVmqSjZa8OIRurExximEZZv7dBPGJHZsvS9CUlmd5txV0X+Rk1kZu7nw
+         bDSDBxf2IQdq5QzpuOqzE4tejwdkHAksMoiRYJAsU/HviznMC0C85T0LQOBUEP1tWavy
+         7NWw==
+X-Forwarded-Encrypted: i=1; AL+hErFUTFQbobUqaetOuRb3k2L4VLe9ivLpmLer0ZR3Bf1kLvS/2RL+GvNjMThLUYk/A70pKPdTNaM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9ROhc2y6brJOH0VMrn8lZ8zSj2C+0ZUKBzzwjMOHxoRLIr7js
+	JHL3c383s6jccVdkhppX1bDpvwYxF2NdBxvKg3HleX4hazhQiGZkPQoZGH8X7Qi2uJPmQYldrsp
+	IFBCbmR3UAw==
+X-Received: from qkkk26.prod.google.com ([2002:a05:620a:7fa:b0:94a:cf62:b883])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:410b:b0:95c:5f1f:88b2
+ with SMTP id af79cd13be357-95c5f1f8988mr3094362685a.27.1798656721802; Wed, 30
+ Dec 2026 10:52:01 -0800 (PST)
+Date: Wed, 30 Dec 2026 13:52:01 -0500
+In-Reply-To: <CANgPUi2SoikKG=_B4d2CfpSbVsan2KnpL=RXVGV7Yk9QYj8GEw@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,95 +79,52 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v25 03/15] net: dsa: realtek: rtl8365mb: refactor
- forcemode handling
-To: Luiz Angelo Daros de Luca <luizluca@gmail.com>
-Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
- <e03b873f-22d9-457a-95e5-c7e09f14b21d@yahoo.com>
- <CAJq09z5uP1NaP9GWmha06Xkpg0r_kOjt5oU9NCRtMq=yv45ebw@mail.gmail.com>
-Content-Language: pl
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-In-Reply-To: <CAJq09z5uP1NaP9GWmha06Xkpg0r_kOjt5oU9NCRtMq=yv45ebw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Mime-Version: 1.0
+References: <20261221180854.2398402-4-bestswngs@gmail.com> <179809259157.179043.1785032580392231265@kernel.org>
+ <CANgPUi2SoikKG=_B4d2CfpSbVsan2KnpL=RXVGV7Yk9QYj8GEw@mail.gmail.com>
+Message-ID: <willemb.aaf6b7aa12af@google.com>
+Subject: Re: [PATCH net] gre: derive GSO outer header length from GRE entry mac_header
+From: Willem de Bruijn <willemb@google.com>
+To: Weiming Shi <bestswngs@gmail.com>, netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	netdev@vger.kernel.org, co+e2314469e27fe82e@bugs.sh, xmei5@asu.edu, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/30/2026 11:37 AM, Luiz Angelo Daros de Luca wrote:
->> Move the external interface force-mode configuration behind struct
->> rtl8365mb_family_info, so that family D can provide its own versions
->> without is_d() checks in the shared code.
-> 
-> Versions? I think it should be singular here.
-> 
->> +static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
->> +                                           bool link, int speed, int duplex,
->> +                                           bool tx_pause, bool rx_pause);
->> +
-> 
-> I believe rtl8365mb_family_c will have multiple function pointers.
-> Instead of forward declaring all of them, forward declare only
-> rtl8365mb_family_c and put rtl8365mb_family_c down the code, after all
-> functions just like other structs that reference functions (for
-> example, *_ops).
-> 
->>  static const struct rtl8365mb_family_info rtl8365mb_family_c = {
->>         .family = RTL8365MB_FAMILY_C,
->>         .jam_table = rtl8365mb_c_init_jam,
->>         .jam_size = ARRAY_SIZE(rtl8365mb_c_init_jam),
->> +       .ext_config_forcemode = rtl8365mb_c_ext_config_forcemode,
->>  };
->>
->>  /**
->> @@ -1649,9 +1654,9 @@ static const struct phylink_pcs_ops rtl8365mb_pcs_ops = {
->>         .pcs_link_up = rtl8365mb_pcs_link_up,
->>  };
->>
->> -static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
->> -                                         bool link, int speed, int duplex,
->> -                                         bool tx_pause, bool rx_pause)
-> 
-> Keep this function as a wrapper (as you did in patches 8 and 13). Be
-> consistent in your designs.
-> 
->> +static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
->> +                                           bool link, int speed, int duplex,
->> +                                           bool tx_pause, bool rx_pause)
->>  {
-> 
-> Best regards,
-> 
-> Luiz
+Weiming Shi wrote:
+> On Thu, Dec 24, 2026 at 2:09=E2=80=AFPM <netdev-bot+sashiko@kernel.org> w=
+rote:
+> >
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue(s) to consider.
+> >
+> > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+> >
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchw=
+ork
+> > know by including "pw-bot: cr" as a separate line at the end of your re=
+ply
+> > (one such reply per series is enough).
+> >
+> > - [High] The fix covers GRE but leaves the UDP-tunnel sibling with the
+> >   same bug.
+> >
+> > --
+>=20
+> Hi,
+>=20
+> Yes, __skb_udp_tunnel_segment() has the same issue (fixing
+> nsh_gso_segment() alone would miss outer NSH). I sent a separate
+> fix for the UDP tunnel path here:
+>=20
+> https://lore.kernel.org/all/20261224130228.2545831-2-bestswngs@gmail.com/
 
-Hi Luiz,
+Applied both.
 
-Thanks for the feedback.
+In the future please bundle such patches in a series (but indeed as
+separate patches). That helps establish that no such gaps remain.
 
-I have prepared a test version of the updated series here:
-
-https://github.com/namiltd/rtl8367d/pull/11
-
-The series is now split into 13 patches. I incorporated the suggested
-direction by:
-
-- replacing rtl8365mb_is_d() with rtl8365mb_get_family() and explicit
-  switch statements;
-- keeping the shared ext_config_forcemode() wrapper;
-- moving family-specific operations behind family_info callbacks;
-- consolidating the refactoring patches where appropriate;
-- keeping the family C successful-path behaviour unchanged.
-
-Could you please let me know whether this overall direction and patch
-structure look suitable before I prepare the formal v26 submission?
-
-Best regards,
-
-Mieczyslaw
