@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798619132;
-	b=L0ys6+WBhwbe8uNpY6l7cRPt46xnncYKcGcMELSYKZvewnoIBOt38M7EJhlKbr9ObRrz
-	 qF8TNnDDr+40T0rLcsI7yGoTJLXMRNmhrzrC8gUmbKvwUJqjkVu6ykP0TQZn8wTzMPSOZ
-	 CQCM3zK5xAgbFjrjgfJE+/c7kQLiHBja3vuI9sb7fhxlm9hpWy/7N1r28NPHqblehGQLW
-	 dGQI4w2sgwm5uiO6GytidQikS9NdakaFRO8z5Uu8S1SRTm+TxY1U7VQewVZCY98m7SQvT
-	 QPo7MP3mP5afa8ZlgLkNGNmVhSmLp+8D3MlRgyeKI4MvP9n5/QUYXBwhfG0g+pMJuDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619132;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iBal/avJj6Q2UO4TUrojASgk2YkTYD+mU0oL547SQgQ=;
-	b=ZgEEceVsyAns6RFGtAYJDphZorzb5od8NtcIv+lbaXMFINNOPRdx5Cu5WjfqWwl/tDlz
-	 /C4wBQrUjbF+pOU7Ag8WQewgtmW/qbhE+Hq1zXMuywhUWoX9rWBDmU2co6FxSZrhkcSZp
-	 7/saZMZUwRA9r7qXxiUdU+GJIAYn/X0rh3FtZ5o5cgzMHaH40g/Hb8TJuIOWU1aaMrlzk
-	 cpCaovofb52rzrYkwYDq+wT4ovTpHob19jf/M+FgmcwU3c4bYZtqodE7fWcKFmf5fkCEn
-	 2/DkiJc4Qdlx7JYaX+ZfxElam5f/DYG1W+hV74HjP32YAk+3twfx0KTAjLPqw8crUPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mN6um15s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.52
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011052.outbound.protection.outlook.com [40.93.194.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798619372;
+	b=xMo4oOH4/AEbgpsxWn4WTZ0fP5ZAcCM4l35H1HYr1oB15PeHh0vmDqDvaGrXzgZCOYH5
+	 +H9H1UtH5dR3EIWeTDhbUDotHMWTgxHc2olVc5pQ/SGMJjKSVJYoWqxbN9qJi+JuR8SsY
+	 HpPelT8oGZ7ySFc3/iWmPQIUOBRj2UogjFA5TRbwxNLTGaWvXwLAJyUwbDaoUstiyPSNg
+	 7dtFAb9fcng5LK/mqMT6UQKRIUNyRJ2JG2X9oRaH4bLXNk8LPgyuNWmWAkvxRsUmyzMv9
+	 YQ5AZ+0a7YjFYUnNkXCCcHrVTDNNRWOR9EH3jhXJa6rZeXZjA2nCC/FgkG6wUa5thUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619372;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
+	b=P0qFho+rG404yZYvbBKoVFEhMr774zyNOpc8p+LdN/yqylPSVqyoIbBr6i0lobHtU6Tw
+	 YwMjHvP4/MoLirQWiuOvg/9K5orliuqq1q6bz3ug9D/s0VGjZkOeHddsOZ12Wf7QCpR4X
+	 tTjMcq3bZe8FSrUnDahLlnIPFlbU0cf3bnt9sOQmIqTyhRN/NOB4/RLVqdfzXBng8Rn5N
+	 YxLdqEQYGTldonNUq/JRkBCDEEAT9TMFYntUoVY000hQOCcB/Kfzbpd1OUr7k8MJVj0MS
+	 n+LAoW9qPRSkF/MzIndgsgJFZAjs3DKnO/y2L+XqMkAEk7xq8kQb1FU7yuK1xV0+PAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y/Lq/vkf";
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4F3606A31F
-	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4F3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EB4606A683
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 08:29:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67EB4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mN6um15s
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ny9BItsHPWvinMdNd3fZBJKjnfQDmF+c1jblWiR6K/VUj3MCieDUnDdIO/1MinGEKYqm1wI4pI4VPgen7yAA/JbZ4iKl2fsFd4xnHPMzpaTvupwwvOTOF2L6tkBjrr59vclfiZ9r325B5FxvwBGWQ7lU6EfM4ZPG2oTyyMJg3dAySJIqF/FG485u8YACsUGwO7y0WXbMI8+URY2/nPlat4cgVrpOmNz6U7A/XnZ2vU50sYjhlTn3ne4Jq4v2kJ1NdbVnbIa7derXVo5tiDtRaWL8jTvOMsJFQhZk1s1V4gwiYBNYO+an50aoE8QWFBMrS0em/e5K8ZZ6dzVIWkftgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iBal/avJj6Q2UO4TUrojASgk2YkTYD+mU0oL547SQgQ=;
- b=JcwOvyYIpXyUyZtzSPdLZAM9al+QOliTxxzc6G2XxftdT8cWDQMBf2KGQtLUjrw0nTZW59cimsSpyO1fY93m/RsT9CvxeWEbf4S7F/7sQ2/JqSnCsUons40OYaxDoXfwV4yy6MIhGwdENhSYFUaeXZK4KlN9u8gwuRS3ZkN9cZxsfiS3h9Zvl4q/9mdjIFhYpfDnpUriXRU/rIifdhPeNWUgiYBJoupYWHFhW87zOtxnnKE7ddCBhgILT7DKDnlwmQsqfWKIi5l2aVZlyFHxCMq2P7SYPRAAvWBtI+Jjex4iSdN7gnyqalMnyXFpreOMTwlvVwpN2YUSIiU6worECw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iBal/avJj6Q2UO4TUrojASgk2YkTYD+mU0oL547SQgQ=;
- b=mN6um15ssqe5UBjInuYWCfLc8BI2+a8bDsatnS1UoyJbab7IaNjsC1j4vz4hv4EhrXTQTIlBtkyWQy43hofP0mqMY5Og6/5QB/XEhSpdj6RbGjgJ61bDdwo4yX5OP4D7FuIkUEYC/1yBNSwMutGbyuZLkV2+UKiUMP061E4K1h6GU5nK3F42Xy8iniatYNvPBeCQ+O7JnEEqY0Q9EvAGjhdIPhtEWXUU6yDDy0ocBzGTz6XymWrpEu4wZdtXC0KgoA7nTUEtTQJI5jNUb3DLyU6CFkcJWTAvxHr0LJ0EYYXNGWcUC3YVJ4Qbwwyt0vC4GNmgRsGB4glXdEbZNnB6jw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by DS2PR12MB9566.namprd12.prod.outlook.com
- (2603:10b6:8:279::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
- 2026 08:25:25 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%2]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 08:25:25 +0000
-Message-ID: <171d6ad1-fa37-41a1-8178-2ef51c40043d@nvidia.com>
-Date: Wed, 30 Dec 2026 16:25:15 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ipsec] xfrm: drop a crypto offload packet on a device
- without its SA
-To: Alexandre Cassen <acassen@corp.free.fr>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Jay Vosburgh <jv@jvosburgh.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Jarod Wilson <jarod@redhat.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Sasha Levin <sashal@kernel.org>,
- netdev@vger.kernel.org, ipsec@lists.linux.dev
-References: <20261229181011.3611142-1-acassen@corp.free.fr>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <20261229181011.3611142-1-acassen@corp.free.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI2PR02CA0014.apcprd02.prod.outlook.com
- (2603:1096:4:194::19) To SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y/Lq/vkf
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce4b60621f4so306447a12.2
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 00:29:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798619372; x=1799224172; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
+        b=y/Lq/vkf2uuB2/4QPuNkfPsu73bFyvTJgxiXm4Ed0mhWwe7ZXj84rw5auFBZjClu38
+         6NbPC5EQVjb2H8Vf3XYQI4tjXrGlIHTmaPBRw2vUPF0euJi0lhQcez4D2K1/pbKgICoX
+         7L9B2J55vM0hWC5rl0E5TxdD19kZXbqE/3Rb2n9nXR8tGeP1Ht2L5HWN3d3cuxJCpG0M
+         SlPU5VL8pYvi3tA0GuDyPSUI6JaJTLCBefX1WXzIHmTBI37F46ObC3E6BhVpIKyZb6pY
+         h56wUy9DqZyG3cVJEoxMfoitxsZji9lGY/kKw2Og6XIugM8Bt5p3CBI2PsedihakzaxC
+         pEJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798619372; x=1799224172;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
+        b=hCXDYLlE8cAsuy91I7M2Xs7j/3iCeGfsJ+43zYoH0r8YlG2KsDcCfnDe5DeZ5L/UBm
+         OFIu1mwj3rK32eI5K4x4XKIY26kYDhhQsPzs3aObg+bsMNU5gbjvAZyvyL/ut6Bhu5/W
+         Jj2s/tS5OqWaVQedLQFfWNHRMkERsh2Ox8i/lDS1/e3t7alvwtPx8H1xCR+I7caGlfRx
+         FP72FzyUPRX7JVgTyKCLwH1RFIQGvofQKpVw4IwnZIlucYREYY4YDXKei1khtJGG/KaN
+         XdOBo0jDD9hI8QGJ5oayI2RdGaIfEXYjiQsQlkJn15uWJHjLGPzdP6TcTe231XQjFMm2
+         A8aQ==
+X-Forwarded-Encrypted: i=1; AL+hErEk8GtSDIzLop/XQ/FGRP34d2Yc03VAE5LjSQqYCq3XK/0Z6dQfJkBDcGvmSKFrg05XGj8TB4c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEihL3tRwEHe0qxE6laF/HcG04iowDRtZ0Jr83WHqCmo3Et3uE
+	X48/6m2cxj9LoPzSDjVPdOWfNz+i02G280I6MAhaKIojRzNINOxMiwuf
+X-Gm-Gg: AZFdTZdrEmixZLoBCdZ4bC7OdZNTFy1AsGSDq9AdeczMV0s5jeExpRb5KAiB6E2bNst
+	EX1/+fn4TNVMpDHD7xILwmdtD2iemM1QP3hV4QKVqJBObvoB2SbASV2VK9JQSqdkmcxWlSZzVdS
+	buqhj0kViwmdjQBz8caB+CGDCt14NDujPEcgmiadLQNEzowvubC/iHycSEq8FlJtoNwdgwSzDFv
+	4qgGgF6uCWSu6N/nrRXPFyykhQEqScLKJNWeVPOySEPOoDvoE8P9W9AE/GjgV2rs5HNZpKzyZqH
+	AdgAIb5CSx4L5M47gaBNesMlCb5LpESb5vGKcCA5EOCi61yyDV3qmnfjj6bY75D+t+0SxbHFZCL
+	AWcckEZi6bFocjVA3KcfKhPC5mKjbINoPp99L63IGy+030foZKFL4XcwNK+WsKMegzkK1V7exMt
+	MNVVue6+iRw/TwCfYjH10RRszKFH/uwWhuG7qxUnoZVgb5rYTLjHyJs1532YUhIKhv8jsm14b5w
+	J682NmSZiqf44+WWQTL0MaZG6yf74S1NvtsY9MeStn6dmAhYL4w5oYhTA8Z0YvAouZz19tmkvt+
+	+OaSlIYoTzJdrGTXbsHKEFF4oqBHwOe6FupJuZxNg8yqUVhHNXJOPl8LruldFl6ihFoj+hQfF/5
+	fOjbZcfpk
+X-Received: by 2002:a17:90a:d2d0:b0:3bc:74d:bab5 with SMTP id 98e67ed59e1d1-3bc074dbc70mr13989137a91.60.1798619371480;
+        Wed, 30 Dec 2026 00:29:31 -0800 (PST)
+Received: from localhost.localdomain ([182.69.132.232])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm42059416a91.13.2026.12.30.00.29.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 00:29:31 -0800 (PST)
+From: Arnav Garg <gargarnav2007@gmail.com>
+To: sgarzare@osdev.it,
+	bobbyeshleman@meta.com
+Cc: mhal@rbox.co,
+	decui@microsoft.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	stable@vger.kernel.org,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-hyperv@vger.kernel.org
+Subject: [PATCH net] vsock: drop the transport of a failed connect() in listen()
+Date: Wed, 30 Dec 2026 13:59:15 +0530
+Message-ID: <20261230082915.47911-1-gargarnav2007@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,82 +106,126 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|DS2PR12MB9566:EE_
-X-MS-Office365-Filtering-Correlation-Id: 30dec91f-088f-41d2-9c50-08df664e73f8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|1800799024|23010399003|366016|376014|7416014|18002099003|22082099003|10067099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|11063799006|56012099006|3023799007|41080700001;
-X-Microsoft-Antispam-Message-Info:
-	/nwXVrew8Rx8mGKNnwW3kcwj71Azy+Wm4ghGK8BvJBovCvWJ69Vc3FWyjdGGceU593ThnJSYtisP/3JPMLpvocLoDGz+pTm7gEQBmxgWSlo2MtbXxYdOWlGRRZIcu3OBgZ+ARojC3ViSKHxNpbMXA3TviC+Zz3F2NXtnzRNdsTlZo6mlRx6bC5GX/N2IHK3KFhiEOYCPo3FZAZzKRPxv+KyYLyn+w6z+N7bU06wQFjadBBOM0N+BxyJmE2SpC7Hv2zAmxVbe7lX1WBwPt/kFRBFQqf4OP/TDEJdEIXy5sVgG2NU252eUcwS8ApKM64zG/RREBFlFKeLNlL43WvL8CJeeqm2AuQu+o+xKxU2lLE3TYneuOMbN3Q+5r1IABzPKeovcJ2mZEbjkkb0xSQ1iaznJM+H0daNnekU5xXU/tygZBY2j+XiAtzXxqlMMKx+6UX+WzDcIR6n3LLv5e8Q3Skw2Qp49qJyIQsyP9JCDhtsST3+q4eN+NCuUYBQsqYoNF9t+cY1YjEw+8HVnVY4/LeAqap4d+dFfV599CbJ2NBs8CeLX4/cMVDzXytjPgzSAlXvP4lh2FZ/57QIlVESznmaX5A1VFDUFM/cYaJRztKfnMoqjG9gCTVLbAlMZBq8WJOVDDSJa/mSBXRB7f753ghaTMa7sEQ87v1Dh47EAiM38ranDetHA3B8oifJ5ffxhtYtRQyBv4NlNmPYiIhHJ8irWYbLlrN/E3D5Io7N2Mog=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(366016)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(11063799006)(56012099006)(3023799007)(41080700001);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ajZ0MmFxOEdGSFVlRXpsdHdSalBhQ0pxbW52NHpRNTNOT04rQUxjSWNITm4x?=
- =?utf-8?B?ZlBFRkcydjJKQmhNTkM4aDZRUTdhRk56c1luTjZpc0FUZ09qanBab0dBaXhR?=
- =?utf-8?B?ekY2ZmpveTNEYWNMdnNxQnZFcTIrMU1aRGh1bDJJN2oreG5NL0pMM2xDY2Y0?=
- =?utf-8?B?QlhIT2ZYbU90bXpDQjBoaG9BdkE5Z3YvTUo3MEt2VDNYTGprMVdlZmVuV21j?=
- =?utf-8?B?R1ZEQ3pQLytOTkpNNG5ZbW1vQWF5VGxJSFB3NDFKQ1dsK01hMi9hUm44d0dI?=
- =?utf-8?B?Ny9qdG16dFhiODZBdVl5OGZBMjZ1WXNyYjQ4d283MUtGWW9JbnRad0dmeWdH?=
- =?utf-8?B?U0VFT01KYXlGVys4Qm9mbm9LZUY4NnE4UE9jU1I2ZjJaYk9WNzNiQVVDWGJC?=
- =?utf-8?B?eEx0VnIzZVdRMkgrQnREUlNzVHV4dlIyUENUZjRPRnFJMWtQczBUMzhaN2Yy?=
- =?utf-8?B?NUJwQ1NuYm1mbnR5VGJQTVlBTXh6bVFxYWJSSDMzNC9BdTFKbWdJQjZteUFm?=
- =?utf-8?B?bDlOZFRVQkxuNlhjRDdLZkg1ZnJuSmRyaU5oWkx1Q0NpZ1pvc29OWm1NVXlR?=
- =?utf-8?B?OHhIRkdGZi9NMWNscDVyUU1udERxbURqekZVNGJiSXU3T1hRWUVHaDdRUXBG?=
- =?utf-8?B?blNaR2wvcE93S3RNTXo2SzROekpjc2NhdEtvbTlsWW5peWg2cVhhYWVJdzA3?=
- =?utf-8?B?L2lNMEM5RUJaVVF1RithZ21keHRVOFNjcGJPT1MrM0tOR1hXVGpOVnI0N1BM?=
- =?utf-8?B?NWZUZHhiR05rZHlkMlhlTUp3Sm1RRnM2eUgyL1dDWnlRQzFYOFNidHhCMmZi?=
- =?utf-8?B?TXRzdUhlZDl1NncrMjZMbGo4a2taUk9pdnVTbVAxYVJDazFnYkVNTFZvMkYx?=
- =?utf-8?B?ZU14eVJVaTV5cG5KWEUyZXJPOS9JVExGbVRYSkloczJncUFTc0ZwSnkvR0Jj?=
- =?utf-8?B?YTF2Mk5uM082WGNUMy8zZnNkc3BzdzIyd2h0LytkajkrNHFWRkhmZndyWDBH?=
- =?utf-8?B?N0VKSDQ3dVprMmNIdXhkOTBQZVZYWlRKa1lVR2pFQTE2UXNIekRGYkJDRXps?=
- =?utf-8?B?UzR5T2VKWlJEZU0zZFdET2dCNENHYkkzaFkvdU8wZjJFSitlSXNyOEtaV2ZR?=
- =?utf-8?B?bU9Vc3QzQ0FHVk5vZGRWR09wajhTV3J6ZlFza0hmcS8ybC9wR2l5dGVaMUF3?=
- =?utf-8?B?ekFzN3JDWUVZQVJGbWZsdUdGWndEOFZKRE1wekNRNGR6b1U3WHNmeUt1cnY3?=
- =?utf-8?B?Ty9UNHpGYURSTGsyTUNObkgxRWNkOG5LQlc1SFVGOVVIRi9CSVBrRmY1ZkJV?=
- =?utf-8?B?ZEs3V2NwUG1JOWpIV2tObmUxU3ZPQjYrc1pPUnM1ZlhZRS9YbDdKdnZ5TVov?=
- =?utf-8?B?OHVISi9ZbXgwOFRZSkNRZGtDMmdMOWNoV2xKV09JbHRGKyt5bG9FRmg1MERt?=
- =?utf-8?B?a01tZERjQVJEZjh5Q0h2d25Lc09JSEh0d0NsUmgyMnlIa3VEVjZCRloyWEI4?=
- =?utf-8?B?R3pMNmxMQnNkU3JYdldRdTBOdWdJREhRdjRiOGNreGZXUGJGRElnanlUTzNn?=
- =?utf-8?B?UXdNbnhOb2N1bWxmOFhKU0d3QmM4MEE5b1ZmTlBkblNJc1gvL1A4bkJ3QXdp?=
- =?utf-8?B?dkxFczBzN2xkbHFpZkRtN3VxWlRlU3hhMDVWUi9FNnIwVzNNOHh2WUtYcThM?=
- =?utf-8?B?cXRrWjMweHljanM0dDl5UG5sQXRZZk8rNjRTK011QTB1ZlpkVXFtbUhPR1lr?=
- =?utf-8?B?emhOMWJtRHlQNm5GTVcrcHRCWEFBTHVWSFZTc3VlWEF2ZFpwY0Y3SHd2aUts?=
- =?utf-8?B?YytTWHMwR0VCbmorSWRQSFFUVWtOczJVOEN0K1hnM3cyVGlhaC91blBHL2RP?=
- =?utf-8?B?QzkzM3FmNHVISlhPTk9CejlCWktCZnBSNmU2cVhKYVovNzZocFAwRDAvVFd3?=
- =?utf-8?B?RGJQR3l4SGN5a0FVb1ROY0lBV0l2R0wvTC9VaVhXenMyeWhGa1VlWjJ0b1Iz?=
- =?utf-8?B?elp1SnpOTzJibzRhVGRZclFOd2c4bVVVeTNKd1J4dzlkcDErcHBKNFV4Rmxn?=
- =?utf-8?B?OWk1eFlTdEllT3RPajhkZlJnZ1JuQitzVGVNNWVxemMvdHhqWjdoZ1lHYm9H?=
- =?utf-8?B?ZGVyZ2U4aHorOVd3RURMWGxvU0tlc1VnTWJtMUhHU215Ym5KbUkvc2R2MGo0?=
- =?utf-8?B?eStmMjVXR1Z3NTFyRDdDb2g1aGVES1ZyczFheVl4TDJUR043cTN1VHliMGNO?=
- =?utf-8?B?V3VrV1Jma1NWY3ZJT2RsSTFSb3ViQjdOcFcwTldzWUN4VFhtdk0vQ0J2ZFY3?=
- =?utf-8?B?NlJtRmlZeHFJWUxRTTBiWVcvcXdtMmZocEpkTGN5aDdoWFN4TVowQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 30dec91f-088f-41d2-9c50-08df664e73f8
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 08:25:25.1666
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: n/BMoFkDaQSfCjIxH5k2U4abaFMBfEcPZybQUiiWaDKm+PuhoPd2IjVZ4fp7Qu76CF1kZZbQVuk51jdPg5OBJg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9566
+Content-Transfer-Encoding: 8bit
 
+If connect() fails, the socket goes back to SS_UNCONNECTED but hangs on to
+its transport. listen() is fine with that, so you can end up with a
+listener that has vsk->transport and vsk->trans set.
 
+The virtio receive path doesn't expect that. It skips the transport check
+for TCP_LISTEN, and virtio_transport_space_update() uses vsk->trans as a
+struct virtio_vsock_sock as long as it isn't NULL. If the failed connect()
+went over virtio too, no harm done. But on a Hyper-V guest vsk->trans is a
+struct hvsock, so a loopback connection to the listener takes tx_lock on
+top of hvsock::vm_srv_id. That starts with the local port, so the lock
+looks taken and the CPU gets stuck. Any local user can hang the guest.
 
-On 12/30/2026 2:10 AM, Alexandre Cassen wrote:
-> validate_xmit_xfrm() returns a packet with XFRM_XMIT as it is on any
-> device. With a crypto offload SA on a bonding device, a TC redirect, a
-> queue_id override or a failover can give this packet to a device that
-> does not hold the SA. That device sends it without encryption or its
-> driver oops on the SA handle.
-> 
-> Drop the packet unless the device is xso.dev or xso.real_dev.
+Drop the old transport in listen(), same as connect() already does when it
+switches to a different one. listen() after a failed connect() still works.
 
-The patch itself looks good to me.
+Fixes: c0cfa2d8a788 ("vsock: add multi-transports support")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Arnav Garg <gargarnav2007@gmail.com>
+---
+I hit this on a plain Ubuntu 24.04 VM on Azure (7.0.0-1027-azure). One CPU
+gets stuck in __pv_queued_spin_lock_slowpath(), under
+virtio_transport_recv_pkt(), and about 30 seconds later the VM is off the
+network. hv_sock and vsock_loopback weren't loaded beforehand, opening an
+AF_VSOCK socket as a normal user pulled both in.
 
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
+I haven't run the fix on Hyper-V yet, only on mainline, with a small fake
+G2H transport that copies struct hvsock and hv_sock's init/connect. The
+crash is gone there, vsock_test over loopback gives the same results as
+before, and KASAN and lockdep are quiet. VMCI looks like it has the same
+problem, but that's just from reading the code.
+
+Michal's "vsock: enforce no-transport invariant for TCP_LISTEN sockets"
+from September would have closed this too. This one is smaller, and doesn't
+break listen() after a failed connect().
+
+I used Claude for a lot of this (finding it, the patch, testing). I have a
+reproducer and will send it to the maintainers off-list.
+
+ net/vmw_vsock/af_vsock.c | 51 +++++++++++++++++++++++++---------------
+ 1 file changed, 32 insertions(+), 19 deletions(-)
+
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 4d37980..6455707 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -575,6 +575,27 @@ static void vsock_deassign_transport(struct vsock_sock *vsk)
+ 	vsk->transport = NULL;
+ }
+ 
++/* Drop the transport left by an earlier connect() so the socket can be reused.
++ * The binding is kept. Must be called with the sock lock held.
++ */
++static void vsock_drop_transport(struct vsock_sock *vsk)
++{
++	struct sock *sk = sk_vsock(vsk);
++
++	if (!vsk->transport)
++		return;
++
++	vsk->transport->release(vsk);
++	vsock_deassign_transport(vsk);
++
++	/* transport's release() and destruct() can touch some socket state,
++	 * let's reset these fields to have a clean state.
++	 */
++	sock_reset_flag(sk, SOCK_DONE);
++	sk->sk_state = TCP_CLOSE;
++	WRITE_ONCE(vsk->peer_shutdown, 0);
++}
++
+ /* Assign a transport to a socket and call the .init transport callback.
+  *
+  * Note: for connection oriented socket this must be called when vsk->remote_addr
+@@ -663,25 +684,11 @@ int vsock_assign_transport(struct vsock_sock *vsk, struct vsock_sock *psk)
+ 	 */
+ 	mutex_unlock(&vsock_register_mutex);
+ 
+-	if (vsk->transport) {
+-		/* transport->release() must be called with sock lock acquired.
+-		 * This path can only be taken during vsock_connect(), where we
+-		 * have already held the sock lock. In the other cases, this
+-		 * function is called on a new socket which is not assigned to
+-		 * any transport.
+-		 */
+-		vsk->transport->release(vsk);
+-		vsock_deassign_transport(vsk);
+-
+-		/* transport's release() and destruct() can touch some socket
+-		 * state, since we are reassigning the socket to a new transport
+-		 * during vsock_connect(), let's reset these fields to have a
+-		 * clean state.
+-		 */
+-		sock_reset_flag(sk, SOCK_DONE);
+-		sk->sk_state = TCP_CLOSE;
+-		WRITE_ONCE(vsk->peer_shutdown, 0);
+-	}
++	/* This path can only be taken during vsock_connect(), where we have
++	 * already held the sock lock. In the other cases, this function is
++	 * called on a new socket which is not assigned to any transport.
++	 */
++	vsock_drop_transport(vsk);
+ 
+ 	if (sk->sk_type == SOCK_SEQPACKET) {
+ 		if (!new_transport->seqpacket_allow ||
+@@ -1994,6 +2001,12 @@ static int vsock_listen(struct socket *sock, int backlog)
+ 		goto out;
+ 	}
+ 
++	/* A failed connect() leaves its transport assigned. Listeners must not
++	 * have one: packets for them can arrive from any transport, which would
++	 * then misinterpret vsk->trans.
++	 */
++	vsock_drop_transport(vsk);
++
+ 	sk->sk_max_ack_backlog = backlog;
+ 	sk->sk_state = TCP_LISTEN;
+ 
+-- 
+2.50.1 (Apple Git-155)
 
