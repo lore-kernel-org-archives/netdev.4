@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798602167;
-	b=ifqyW0SZNu6hE0LGdk3mOOdIs+bNJaotZk/H39o1kUCRWA+Cu1uLPz5FRf4CggL2Mn14
-	 jdAJaDEXMRz4fMN0HcyiDmzh7mryoXNU+nmOqQkPsW7Qhi24wYcgK8VlOAq+dV0YDEaDD
-	 e3WcXLtjMdoZw+FbGSZuWSvwI1N7oyKHXJjZcybUWWMS4Zh8GfyZwkOCny6amiXT8Ql3R
-	 9RHtaYXzg3C8XG64N250mgPzsv4QZviPfQYN12V9D5cDm7NOWlOLCBiXfwZGxBmu5RJMt
-	 smqGZwxIeJqwFWCXnSwON9RcyUc/9McPrx70TUFbyLx6zCPNo1+JvrNQ1IItHVYUwqQ==
+	t=1798602351;
+	b=I8CoC/C1Efz47miuA+5C24/t0EgIBsDjli9/x5ybVxpr0fdknB5DRLR76KU0rnVGM/qV
+	 Ude5LlStGG6nIfeI+Mq+8l/LTMZENnXAGIjW3X22LIZcn2Chh7rS0QPwdI6Q+B3umJTl5
+	 h2tqiXd4i3vNvYTmyqI5F3EdCudXwIv4Dyuz4F+MMzvNOZfyPJyEMi/NNMVB1MeE1ciY4
+	 9s6RrXtdYRoo4HVu5vrsTbbodB0PFSMnt8oF4GTZOzzprtuUwRwFGJzMcZhW+EhLuJFyC
+	 GvDeRsd2M9BBMBBt7+Tehmsl5SnEoUadrvhNFOI/btXDudWy5l7K46lypbbUeYffgIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798602167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798602351;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XI6JBTZsJmiyMQd1iJ3zytENgP/hvWVZyzducb0xtEM=;
-	b=dgpNWr26JE8whYzzlsxj0drhMtJvv2nWhvoXcV7xXZrMm1esJk81NgGI0YmyrcWA70Tx
-	 K/tWBJAns2u9Z7Tdn6b5rWeOg1OL5gLwAOn5FrnEYHZL+fpEPD0n4vpYZUiZCzWnjlruJ
-	 p1zaBppn3IJcZPeI7yR13h69WdJIOAPWGkBtrXLpc6f62nsZTPepLQLufoXbgk4t025GR
-	 Iu6unzJAKlEuyfqDT6VgBz8yXHafpjwcl2HAgSFsZfBPMRY7zqQGUuCVWMGzFKTK0HzS5
-	 5AQidItrPrH0qs6ioRYtXLAM/iUYZ4zo0rpJuHM0Ey4DeRz92UJyOxD11vmpvGqm83w==
+	bh=PYMe4ZIuWb3mJK2/PwKYwWA3jAEa4ZKl5PYKra3Saqk=;
+	b=U+jFPVURLi8ysvSvwZWYqAYCVExp/Kf8Lm4EyQOwD7UHA/GGsGCgLf+jyMxNq3rkpC9Y
+	 t484vhKCUWAN+cBEF3EUYr3dQVI8bfPgyuhIxNd42ONdEzbsjWqMDAUPdbIMjHnx0BfTd
+	 3ff85CfN6yvXEvoHG+s7xiCJpRJ/KeRdTgYu/UgdCm9SyuGnwpMZH3uFaAZNYBTL7Jiu+
+	 r5/Hwr/elAPVScG6Xlep2xNte6XO9CRyDwN6q8O09Fr4+JZf4zGg22AxLobEyr/cxMyqc
+	 YH0e9piTQi7xAUC6y7Xah92p7m81xaGzMTP4GPj57ZKEhf8UnB2NzSDTdbw4yXp2Btw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka6TqxCn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDbC5rUb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D63F9606A31F;
-	Wed, 30 Dec 2026 03:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0E1606A31F
+	for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 03:45:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka6TqxCn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87BB81F000DA;
-	Wed, 30 Dec 2026 03:42:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDbC5rUb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0251F000DA;
+	Wed, 30 Dec 2026 03:45:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798602167;
-	bh=XI6JBTZsJmiyMQd1iJ3zytENgP/hvWVZyzducb0xtEM=;
+	s=k20260515; t=1798602351;
+	bh=PYMe4ZIuWb3mJK2/PwKYwWA3jAEa4ZKl5PYKra3Saqk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ka6TqxCnfzl+H/tlk14iK72iU5tHJdH1rzHVn8ZMiA3pryEOmkbwvlTIsDLtm+6rz
-	 MqxYf4VKQsBvuADO+JXxA53AvMc4Fb++NuZ9umINe/niBMk1uwLcsKoxqIem1u9LWF
-	 TGnSxNMgSY72acssUcyhrrGETeGWbd6GH4zRDjdjmErAcxNHFch+IvqcDGi7saVzjy
-	 8rK4YasWZFONPyh6SFVqnK7/k4L7QKtgMuWZ/UydQBP/JmJHuglZgf/B1ypQpvB13h
-	 crmaPV59xe9nIihL7RLPqaBfPTsSW9FJMhVmrtk1g4vIBTS+IZ8aLYOuq6mANhaDxF
-	 bFAaf5hKwKmPA==
-Subject:
- Re: [PATCH net v3 2/2] selftests: net: add CBS link change notifier test
+	b=UDbC5rUbwXnBNow5dwxyf/NTwJdj3UbZeZeV9DCz6hCUsHPgG9xO0mnuk3ER2Wqga
+	 L4JGrTh/WA4uAGSHaZqE9uogr/uHY/M6iJ8lAbFWLUA4f2NXX1iVNvth/q7JvROVsL
+	 65CJLKyd6fD8toqewgPQGHdk/BL23suK4vpNA35DBZqLSsfA+m4QSqIhk9mKzfwBQg
+	 XFp6jdQEhsm7UV/9sVPGAew3vkoJbIOegdOCqRP2RdxHo1yeKYRe2RHYWyN+EwsD1V
+	 cKIfcMZt+istZpqSKNQzvZrokNwcxKCJGczrnYs9hsOXv6EAIfKkOJPC67MBQlCy3h
+	 WXIKNF9OCRxzw==
+Subject: Re: [PATCH net v3] tipc: reject message whose source address is local
+ node's address in tipc_rcv()
 From: netdev-bot+sashiko@kernel.org
-To: zhiqizhangg@gmail.com
-Cc: vinicius.gomes@intel.com, netdev@vger.kernel.org, xuanqiang.luo@linux.dev,
- victor@mojatatu.com, jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org
-Date: Wed, 30 Dec 2026 03:42:46 +0000
-Message-ID: <179860216610.2435140.13179778943101452279@kernel.org>
-In-Reply-To: <3c7c6d4b97652599d4a1012b14f006e31ae26724.1798346362.git.zhiqizhangg@gmail.com>
-References: <3c7c6d4b97652599d4a1012b14f006e31ae26724.1798346362.git.zhiqizhangg@gmail.com>
-X-sashiko-severity: Medium
+To: tung.quang.nguyen@est.tech
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ edumazet@kernel.org, pabeni@redhat.com, jmaloy@redhat.com, horms@kernel.org,
+ tipc-discussion@lists.sourceforge.net, willemb@google.com
+Date: Wed, 30 Dec 2026 03:45:50 +0000
+Message-ID: <179860235009.2435140.9124816377357532639@kernel.org>
+In-Reply-To: <20261229024908.69105-1-tung.quang.nguyen@est.tech>
+References: <20261229024908.69105-1-tung.quang.nguyen@est.tech>
+X-sashiko-severity: Critical
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,7 +67,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 13 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 5 · Low: 8
+Critical: 1 · High: 4 (1) · Medium: 4 (3) · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,933 +76,648 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [Medium] run_scenario() in tools/testing/selftests/net/cbs_notifier.c
-  checks the post-notification rate only against a lower bound…
-- [Medium] cbs_notifier is registered in TEST_GEN_PROGS and hard-fails on
-  absolute throughput measured over a window of about 48 ms…
-- [Medium] On 32-bit kernels the new test is expected to fail even with
-  the notifier fix applied, and it cannot distinguish the stale 10…
-- [Medium] The fixed 40..60 Mbit/s acceptance range in run_scenario()
-  fails on a correct CBS implementation when high-resolution timers are…
-- [Medium] measure() derives the shaped rate from user-space timestamps
-  taken when the reader thread handles the first and last frame, not…
-- [Low] Missing prerequisites other than the qdiscs, the three commands
-  and /dev/net/tun are reported as FAIL instead of SKIP.
-- [Low] run_scenario() creates the unrelated CBS instance after both
-  target instances, so cbs_dev_notifier() always visits it before either…
-- [Low] If send() fails in the sender thread, measure() never reports it.
-- [Low] have_command() and run() use different search paths when PATH is
-  unset.
-- [Low] selftests: net: poll() busy-spin in set_carrier() and errno
-  overwrite
-- [Low] selftests: net: wrong pthread_create() errno and poll() error in
-  measure()
-- [Low] selftests: net: have_command() uses bare exit() after
-  ksft_print_header()
-- [Low] selftests: net: unchecked if_nametoindex() in measure() and
-  set_carrier()
+- [Critical] The new source checks in tipc_msg_validate_src_addr() and
+  tipc_node_bc_rcv() compare only msg_orignode(hdr) ==…
+- [High] The patch consumes sequenced link packets with a local source
+  address but does not advance l->rcv_nxt.
+- [High] In tipc_link_tnl_rcv(), a bundle dequeued from
+  l->failover_deferdq whose inner message has an invalid source is freed…
+- [High] The rerouted-message exemption in tipc_msg_validate_src_addr()
+  is also applied to messages received on the broadcast link, although…
+- [Medium] The commit message and the comments in tipc_link_input() and
+  tipc_link_tnl_rcv() say that a reassembled message with a local…
+- [Medium] The commit message says discarded TUNNEL_PROTOCOL messages
+  leave l->rcv_nxt, l->rcv_unacked and l->drop_point unchanged, and…
+- [Medium] When a bundle recovered from a fragmented failover tunnel
+  message contains an inner message with an invalid source,…
+- [Medium] tipc: missing break after invalid_src in tipc_link_input()
+  wastes allocations
+- [Low] The new kernel-doc line for tipc_link_tnl_rcv() says
+  '@invalid_src: source address of the skb is local node's address'.
+- [Low] The comment in tipc_msg_validate_src_addr() misdescribes the
+  exemption.
+- [Low] tipc: link receive stats incremented before invalid_src drops
+  packets
+
+Confirmed issues, not fixed yet:
+- [Low] The commit message understates the impact of the bug.
+
+Disputed issues:
+- [High] The new source check runs when a packet arrives, but
+  NAME_DISTRIBUTOR messages are applied later from n->bc_entry.namedq by…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  tipc_link_input() ignores the return value of tipc_data_input() for…
+- [Medium] This problem wasn't introduced by this patch, but
+  tipc_link_input() treats a bundle extraction failure as normal…
+- [Medium] This problem wasn't introduced by this patch, but when
+  tipc_msg_extract() fails for a non-fragmented failover message,…
+- [Medium] This problem wasn't introduced by this patch, but
+  tipc_node_bc_rcv() and tipc_node_bc_sync_rcv() call…
 
 --
 
-selftests: net: add CBS link change notifier test
+tipc: reject message whose source address is local node's address in tipc_rcv()
 
-This commit adds a kselftest that attaches two software CBS qdiscs to a TAP
-device, changes the advertised link speed and measures the shaped throughput
-after NETDEV_UP and NETDEV_CHANGE. The notified rates are compared with the
-rates seen after reapplying the same CBS parameters, and an unrelated CBS
-instance on a second TAP device checks that other devices are skipped.
+This patch rejects messages received from remote nodes whose source address
+is the local node's address. It adds checks in tipc_rcv() and
+tipc_node_bc_rcv(), and also checks the inner messages of TUNNEL_PROTOCOL,
+MSG_BUNDLER and MSG_FRAGMENTER packets at the link layer. Rerouted named
+messages are exempt from the check.
 
-> diff --git a/tools/testing/selftests/net/cbs_notifier.c b/tools/testing/selftests/net/cbs_notifier.c
-> new file mode 100644
-> index 0000000000000..4987765a9329e
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/cbs_notifier.c
-> @@ -0,0 +1,518 @@
+> In the case of a WITHDRAWAL message, it can call kfree_rcu() on
+> a publication that is still linked to a local socket through
+> binding_sock.
 
 [ ... ]
 
-> +static bool have_command(const char *name)
-> +{
-> +	const char *env_path = getenv("PATH");
-> +	char *path, *saved, *dir;
-> +	bool found = false;
-> +
-> +	if (!env_path)
-> +		env_path = "/sbin:/usr/sbin:/bin:/usr/bin";
-
-[ ... ]
-
-> +static void run(char *const argv[])
-> +{
-> +	pid_t pid = fork();
-> +	int status;
-> +
-> +	if (pid < 0)
-> +		fail("fork");
-> +	if (!pid) {
-> +		execvp(argv[0], argv);
-> +		fail(argv[0]);
-> +	}
-
-[Severity: Low]
-Can have_command() and run() in cbs_notifier.c disagree about where to find
-a tool when PATH is unset?
-
-have_command() falls back to "/sbin:/usr/sbin:/bin:/usr/bin", but that value
-is never exported. execvp() in run() then does its own lookup with the C
-library default path, typically "/bin:/usr/bin" on glibc.
-
-If tc or ethtool is installed only in /sbin or /usr/sbin, the prerequisite
-check succeeds, the first execvp() of that command fails with ENOENT, and
-both cases are reported as failures.
-
-[ ... ]
-
-> +static void *send_frames(void *arg)
-> +{
-> +	struct sender *tx = arg;
-> +	int i;
-> +
-> +	for (i = 0; i < COUNT; i++) {
-> +		if (send(tx->fd, tx->frame, SIZE, 0) != SIZE) {
-> +			tx->error = errno;
-> +			break;
-> +		}
-> +	}
-> +	return NULL;
-> +}
-
-[ ... ]
-
-> +static double measure(const char *dev, int tap, int band, const char *phase)
-> +{
-
-[ ... ]
-
-> +	if (pthread_create(&thread, NULL, send_frames, &tx))
-> +		fail("pthread_create");
-> +	while (n < COUNT) {
-> +		if (poll(&pfd, 1, 10000) <= 0) {
-> +			fprintf(stderr, "TAP timeout after %d frames\n", n);
-> +			exit(KSFT_FAIL);
-> +		}
-> +		len = read(tap, buffer, sizeof(buffer));
-> +		if (len < 0)
-> +			fail("TAP read");
-> +		if (len != SIZE || memcmp(buffer, tx.frame, SIZE))
-> +			continue;
-> +		last = timestamp();
-> +		if (!n)
-> +			first = last;
-> +		n++;
-> +	}
-> +	pthread_join(thread, NULL);
-> +	if (tx.error) {
-> +		errno = tx.error;
-> +		fail("send");
-> +	}
-
-[Severity: Low]
-Will fail() print the right error in measure() if pthread_create()
-fails?
-
-pthread_create() returns the error number and does not set errno, but
-fail() calls perror(), which prints whatever errno held before. That can
-be an unrelated error, or "Success". The tx.error path later in
-measure() already assigns errno before calling fail(). Could the return
-value of pthread_create() be handled the same way?
-
-The poll() call in the receive loop just below also mixes up two cases.
-A return value of -1 is treated like a timeout, so an error such as
-EINTR is printed as "TAP timeout after %d frames" and errno is never
-shown. Should negative returns be reported separately, with EINTR
-retried?
-
-[Severity: Low]
-Can this loop in set_carrier() spin if the monitor socket reports an
-error without POLLIN?
-
-poll() always returns POLLERR, POLLHUP and POLLNVAL in revents, even
-though only POLLIN is requested. For a netlink socket, datagram_poll()
-reports EPOLLERR while sk->sk_err is set, for example to ENOBUFS by
-netlink_overrun(). If the receive queue is empty at that point, the
-POLLIN test takes the continue path, so recv() is never called and
-sk_err is never cleared.
-
-Each poll() then returns immediately and the loop burns CPU until the
-5 second deadline expires. The test fails with ETIMEDOUT and the real
-socket error is lost. Could recv() also be called on POLLERR, or the
-error be reported directly?
-
-require_qdisc() has a related problem. It handles a poll() return value
-of -1 the same way as 0 and sets errno to ETIMEDOUT in both cases, so a
-failure such as EINTR or ENOMEM is also reported as a timeout.
-
-[Severity: Low]
-Is this tx.error check in measure() reachable after a failed send()?
-
-If send() fails in send_frames(), for example with ENETDOWN or ENOBUFS, the
-thread records errno in tx->error and stops. Fewer than COUNT frames are then
-queued, but the receive loop needs exactly COUNT matching frames before it
-gets to pthread_join().
-
-The main thread would wait 10 seconds in poll(), print "TAP timeout after %d
-frames" and exit, so the real errno is lost and a transmit error looks like a
-CBS shaping stall.
-
-Could the timeout path look at the sender error as well?
-
-> +	close(tx.fd);
-> +	seconds = (last - first) / 1e9;
-> +	mbps = (COUNT - 1) * SIZE * 8 / seconds / 1e6;
+> - Discarding TUNNEL_PROTOCOL and MSG_BUNDLER messages from genuine
+>   senders, along with their inner messages, at the link layer if any
+>   inner message's source address belongs to the local node. This
+>   prevents the outer messages from changing l->rcv_nxt, l->rcv_unacked,
+>   or l->drop_point. The same exemption for genuine rerouted messages
+>   also applies.
 
 [Severity: Medium]
-Does this calculation in measure() give the shaped rate if the reader thread
-is delayed before its first read()?
+Is this accurate for fragmented tunnel messages?
 
-Both timestamps record when user space handled a frame, not when CBS released
-it. The sender starts in pthread_create() before first is set, and with
-txqueuelen 1000 the TAP ring can hold all 200 frames. A late first read
-shortens the measured window while all 199 intervals are still counted.
+tipc_link_tnl_prepare() fragments failover messages that do not fit the
+tunnel MTU when the peer supports TIPC_TUNNEL_ENHANCED. If the reassembled
+message has a local source address, tipc_link_tnl_rcv() in net/tipc/link.c
+does this:
 
-At 50 Mbit/s the sample takes about 47.8 ms. If the first read is 10 ms late
-and the backlog is then drained, the window is about 37.8 ms and the result
-is about 63 Mbit/s, which fails this check in run_scenario():
+	if (!link_is_bc_rcvlink(l))
+		return tipc_link_fsm_evt(l, LINK_FAILURE_EVT);
 
-    refreshed[band] < 60
+That resets the unicast tunnel link in the middle of the failover.
+invalid_src also stays false on this path, so tipc_link_rcv() still
+advances l->rcv_nxt.
 
-In the other direction, a stale 10 Mbit/s instance needs about 263 ms for the
-sample. If the first read is delayed by roughly 185 to 215 ms, could the
-notified rate check pass with the stale port rate still in place?
-
-[ ... ]
-
-> +static int run_scenario(bool change)
-> +{
+The commit message only mentions a link reset for MSG_FRAGMENTER. Could it
+describe the tunnel case as well?
 
 [ ... ]
 
-> +	if (unshare(CLONE_NEWNET))
-> +		fail("unshare");
+> Note that all the above checks are applied to message fields set by
+> genuine senders, not to fields set by unprivileged senders crafting
+> messages that TIPC receivers cannot handle.
 
 [Severity: Low]
-Should missing prerequisites here be reported as KSFT_SKIP instead of
-KSFT_FAIL? The commit message says:
+This isn't a code bug, but could the commit message state the impact and the
+threat model more directly?
 
-    Skip only when prerequisites are missing.
+In tipc_update_nametbl() in net/tipc/name_distr.c, the WITHDRAWAL branch
+calls kfree_rcu(p, rcu) while p->binding_sock can still be linked on
+tsk->publications. tipc_sk_withdraw() later walks that list, so this is a
+use-after-free that a remote peer can trigger. The text only says
+"unexpected consequences".
 
-main() in cbs_notifier.c checks only geteuid() for privileges, so these cases
-all end up in fail(), which exits with KSFT_FAIL:
+The "genuine senders" wording is also unclear. named_prepare_buf() always
+sets orignode to the sender's own address, so a correctly behaving peer would
+not send a NAME_DISTRIBUTOR message carrying the receiver's address.
 
-    run_scenario(): unshare(CLONE_NEWNET)
-        EPERM without CAP_SYS_ADMIN, EINVAL without CONFIG_NET_NS
-
-    open_tap(): ioctl(tap, TUNSETIFF, &ifr)
-        EPERM without CAP_NET_ADMIN
-
-    measure(): socket(AF_PACKET, SOCK_RAW, htons(0x88b5))
-        EPERM without CAP_NET_RAW, EAFNOSUPPORT without CONFIG_PACKET
-
-> +	tap = open_tap(DEV);
-> +	require_qdisc("prio");
-> +	require_qdisc("cbs");
+> diff --git a/net/tipc/link.c b/net/tipc/link.c
+> index ce6739d6cbba6..44159b848334f 100644
+> --- a/net/tipc/link.c
+> +++ b/net/tipc/link.c
+> @@ -1294,26 +1294,60 @@ static bool tipc_data_input(struct tipc_link *l, struct sk_buff *skb,
 
 [ ... ]
 
-> +	configure_cbs("add", 1);
-> +	configure_cbs("add", 2);
-> +	control = open_tap(CONTROL_DEV);
-
-[Severity: Low]
-This isn't a problem with the current kernel code, but does this creation
-order in run_scenario() leave part of the "skips other devices" check
-uncovered?
-
-cbs_init() in net/sched/sch_cbs.c inserts at the head of the list:
-
-    list_add(&q->cbs_list, &cbs_list);
-
-The control instance is created last, so cbs_dev_notifier() always visits
-control, then band 2, then band 1. A non-matching entry is only ever seen
-before the first match, never after it.
-
-A notifier that stopped comparing devices once found was set, and then updated
-every remaining entry, would pass both cases. Could the control instance be
-created between the two target instances to cover both orderings?
-
-[ ... ]
-
-> +	phase = change ? "after_NETDEV_CHANGE" : "after_NETDEV_UP";
-> +	for (band = 1; band <= 2; band++)
-> +		notified[band - 1] = measure(DEV, tap, band, phase);
-> +	control_after = measure(CONTROL_DEV, control, 1, "unrelated_after");
-> +	configure_cbs("change", 1);
-> +	configure_cbs("change", 2);
-> +	for (band = 1; band <= 2; band++)
-> +		refreshed[band - 1] = measure(DEV, tap, band, "after_identical_tc_change");
-> +	pass = true;
-> +	for (band = 0; band < 2; band++) {
-> +		/* Allow 20% scheduling jitter around the 50 Mbit/s idleslope. */
-> +		bool rate_ok = refreshed[band] > 40 && refreshed[band] < 60;
-
-[Severity: Medium]
-Will this range check in run_scenario() fail on 32-bit kernels even with the
-notifier fix applied?
-
-cbs_dequeue_soft() in net/sched/sch_cbs.c computes the transmission time as:
-
-    q->last = now + div64_s64(len * NSEC_PER_SEC,
-                              atomic64_read(&q->port_rate));
-
-len is an int and NSEC_PER_SEC is 1000000000L, so on 32-bit the product is
-evaluated in 32 bits before it reaches div64_s64(). For the 1500-byte frames
-used here it wraps from 1500000000000 to 1056413696, and the transmission
-time wait almost disappears.
-
-With locredit at -750, the credit deficit is 750 bytes at both 10 Mbit/s and
-100 Mbit/s. That leaves about 120 us per frame, or about 100 Mbit/s, at
-either port speed, so the test also can't tell a stale port rate from a
-refreshed one.
-
-The overflow itself predates this series, but the new test depends on that
-calculation. Could the overflow be fixed first, or affected kernels be
-handled in the test?
-
-[Severity: Medium]
-What happens to this 40..60 Mbit/s range in run_scenario() when
-high-resolution timers are unavailable, either with CONFIG_HIGH_RES_TIMERS=n
-or highres=off?
-
-At 50 Mbit/s the 1500-byte frames need an average spacing of 240 us, and CBS
-resumes transmission from an hrtimer:
-
-    cbs_dequeue_soft()
-      qdisc_watchdog_schedule_ns()
-        hrtimer_start_range_ns()
-
-Without active high-resolution mode, that timer is only serviced from the
-periodic tick by hrtimer_run_queues(). At HZ=1000 this is about one frame per
-millisecond, or about 12 Mbit/s, and less at lower HZ, so a correct CBS
-implementation would fail the > 40 check.
-
-The test doesn't check the timer resolution, and
-tools/testing/selftests/net/config doesn't request CONFIG_HIGH_RES_TIMERS.
-Should it do one or both?
-
-> +
-> +		ksft_print_msg("%s: band=%d refreshed rate within 40..60 Mbit/s\n",
-> +			       rate_ok ? "PASS" : "FAIL", band + 1);
-> +		pass &= rate_ok && notified[band] > refreshed[band] * .6;
-
-[Severity: Medium]
-Should notified[band] have an upper bound here in run_scenario() as well?
-
-If cbs_dev_notifier() stored a port_rate that is too high, or zero, the
-instance would run far above the 50 Mbit/s idleslope. For example, with a
-zero port_rate, credits_from_len() returns S64_MAX and q->last is set to now,
-which leaves the instance effectively unshaped.
-
-In those cases notified[band] is well above refreshed[band] * .6, so the
-check passes and the test reports that both instances track the new link
-speed.
-
-The 40..60 window doesn't catch this, because refreshed[] is measured after
-configure_cbs("change", ...) has already repaired the cached rate:
-
-    cbs_change()
-      cbs_set_port_rate()
-
-The unrelated device check just below is bounded on both sides. Could the
-40..60 window, or another upper bound, be applied to notified[band] too?
-
-> +	}
-> +	ksft_print_msg("%s: both CBS instances track the new link speed\n",
-> +		       pass ? "PASS" : "FAIL");
-> +	control_pass = control_after > control_before * .6 &&
-> +		       control_after < control_before / .6;
-
-[ ... ]
-
-> +	return pass ? KSFT_PASS : KSFT_FAIL;
-
-[Severity: Medium]
-Can this return in run_scenario() report a CBS regression on a correct kernel
-when the machine is slow, for example with KASAN or lockdep enabled or on a
-loaded VM?
-
-Each sample in measure() covers about 47.8 ms at 50 Mbit/s, and the 40 Mbit/s
-limit corresponds to about 59.7 ms. About 12 ms of accumulated delay is
-enough to fail, and CBS recovers little of a stall because recovered credits
-are capped at hicredit, which is 750 bytes here.
-
-The binary is in TEST_GEN_PROGS, so every net kselftest run executes it, and
-there is no retry or KSFT_MACHINE_SLOW check.
-
-Other timing or rate sensitive tests relax the result on slow machines.
-validate_timestamp() in tools/testing/selftests/net/txtimestamp.c does:
-
-    if (!getenv("KSFT_MACHINE_SLOW"))
-            test_failed = true;
-
-and forwarding/sch_tbf_core.sh wraps its shaper rate check in xfail_on_slow.
-Could something similar be used here?
-
-> +}
-
-[ ... ]
-
-> @@ -0,0 +1,518 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/* Standalone CBS notifier regression test. Run as root. */
-> +#define _GNU_SOURCE
-> +#include <arpa/inet.h>
-> +#include <errno.h>
-> +#include <fcntl.h>
-> +#include <limits.h>
-> +#include <linux/if_tun.h>
-> +#include <linux/pkt_sched.h>
-> +#include <linux/rtnetlink.h>
-> +#include <net/if.h>
-> +#include <netpacket/packet.h>
-> +#include <poll.h>
-> +#include <pthread.h>
-> +#include <sched.h>
-> +#include <stdbool.h>
-> +#include <stdint.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <sys/ioctl.h>
-> +#include <sys/socket.h>
-> +#include <sys/utsname.h>
-> +#include <sys/wait.h>
-> +#include <time.h>
-> +#include <unistd.h>
-> +
-> +#include "kselftest.h"
-> +
-> +#define DEV "cbstest0"
-> +#define CONTROL_DEV "cbscontrol0"
-> +#define COUNT 200
-> +#define SIZE 1500
-> +#define CMD(...) run((char *const[]){__VA_ARGS__, NULL})
-> +
-> +static void fail(const char *what)
-> +{
-> +	perror(what);
-> +	exit(KSFT_FAIL);
-> +}
-> +
-> +static bool have_command(const char *name)
-> +{
-> +	const char *env_path = getenv("PATH");
-> +	char *path, *saved, *dir;
-> +	bool found = false;
-> +
-> +	if (!env_path)
-> +		env_path = "/sbin:/usr/sbin:/bin:/usr/bin";
-> +
-> +	path = strdup(env_path);
-> +	if (!path)
-> +		fail("strdup");
-> +
-> +	for (dir = strtok_r(path, ":", &saved); dir;
-> +	     dir = strtok_r(NULL, ":", &saved)) {
-> +		char full[PATH_MAX];
-> +
-> +		snprintf(full, sizeof(full), "%s/%s", dir, name);
-> +		if (!access(full, X_OK)) {
-> +			found = true;
-> +			break;
-> +		}
-> +	}
-> +
-> +	free(path);
-> +	return found;
-> +}
-> +
-> +static void run(char *const argv[])
-> +{
-> +	pid_t pid = fork();
-> +	int status;
-> +
-> +	if (pid < 0)
-> +		fail("fork");
-> +	if (!pid) {
-> +		execvp(argv[0], argv);
-> +		fail(argv[0]);
-> +	}
-> +	if (waitpid(pid, &status, 0) != pid)
-> +		fail("waitpid");
-> +	if (!WIFEXITED(status) || WEXITSTATUS(status)) {
-> +		fprintf(stderr, "command failed: %s\n", argv[0]);
-> +		exit(KSFT_FAIL);
-> +	}
-> +}
-> +
-> +static struct rtattr *add_attr(struct nlmsghdr *nh, unsigned short type,
-> +			       const void *data, unsigned short len)
-> +{
-> +	struct rtattr *attr = (void *)nh + NLMSG_ALIGN(nh->nlmsg_len);
-> +
-> +	attr->rta_type = type;
-> +	attr->rta_len = RTA_LENGTH(len);
-> +	if (len)
-> +		memcpy(RTA_DATA(attr), data, len);
-> +	nh->nlmsg_len = NLMSG_ALIGN(nh->nlmsg_len) + RTA_ALIGN(attr->rta_len);
-> +	return attr;
-> +}
-> +
-> +/* Probe the kernel errno before treating any actual tc command failure as fatal. */
-> +static void require_qdisc(const char *kind)
-> +{
-> +	struct {
-> +		struct nlmsghdr nh;
-> +		struct tcmsg tc;
-> +		char attrs[128];
-> +	} req = {
-> +		.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct tcmsg)),
-> +		.nh.nlmsg_type = RTM_NEWQDISC,
-> +		.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | NLM_F_CREATE | NLM_F_EXCL,
-> +		.nh.nlmsg_seq = 1,
-> +		.tc.tcm_family = AF_UNSPEC,
-> +		.tc.tcm_parent = TC_H_ROOT,
-> +		.tc.tcm_handle = 0x10000,
-> +	};
-> +	struct sockaddr_nl addr = {.nl_family = AF_NETLINK};
-> +	union {
-> +		struct nlmsghdr nh;
-> +		char buf[512];
-> +	} reply;
-> +	struct pollfd pfd = {.events = POLLIN};
-> +	struct nlmsgerr *error;
-> +	ssize_t len;
-> +	int fd;
-> +
-> +	req.tc.tcm_ifindex = if_nametoindex(DEV);
-> +	if (!req.tc.tcm_ifindex)
-> +		fail("prerequisite device");
-> +	add_attr(&req.nh, TCA_KIND, kind, strlen(kind) + 1);
-> +	if (!strcmp(kind, "cbs")) {
-> +		struct tc_cbs_qopt opt = {
-> +			.hicredit = 750,
-> +			.locredit = -750,
-> +			.idleslope = 50000,
-> +			.sendslope = -50000,
-> +		};
-> +		struct rtattr *options = add_attr(&req.nh, TCA_OPTIONS, NULL, 0);
-> +
-> +		add_attr(&req.nh, TCA_CBS_PARMS, &opt, sizeof(opt));
-> +		options->rta_len = (void *)&req + req.nh.nlmsg_len - (void *)options;
-> +	} else {
-> +		struct tc_prio_qopt opt = {.bands = 3};
-> +
-> +		add_attr(&req.nh, TCA_OPTIONS, &opt, sizeof(opt));
-> +	}
-> +	fd = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_ROUTE);
-> +	if (fd < 0)
-> +		fail("prerequisite netlink socket");
-> +	if (sendto(fd, &req, req.nh.nlmsg_len, 0,
-> +		   (struct sockaddr *)&addr, sizeof(addr)) != req.nh.nlmsg_len)
-> +		fail("prerequisite qdisc request");
-> +	pfd.fd = fd;
-> +	if (poll(&pfd, 1, 5000) <= 0) {
-> +		errno = ETIMEDOUT;
-> +		fail("prerequisite qdisc timeout");
-> +	}
-> +	len = recv(fd, &reply, sizeof(reply), 0);
-> +	if (len < 0)
-> +		fail("prerequisite qdisc reply");
-> +	close(fd);
-> +	if (len < (ssize_t)NLMSG_LENGTH(sizeof(*error)) ||
-> +	    reply.nh.nlmsg_len < NLMSG_LENGTH(sizeof(*error)) ||
-> +	    reply.nh.nlmsg_len > len ||
-> +	    reply.nh.nlmsg_type != NLMSG_ERROR || reply.nh.nlmsg_seq != 1) {
-> +		errno = EPROTO;
-> +		fail("prerequisite qdisc reply");
-> +	}
-> +	error = NLMSG_DATA(&reply.nh);
-> +	if (error->error == -ENOENT || error->error == -EOPNOTSUPP) {
-> +		ksft_print_msg("needs %s qdisc support\n", kind);
-> +		exit(KSFT_SKIP);
-> +	}
-> +	if (error->error) {
-> +		errno = -error->error;
-> +		fail("prerequisite qdisc creation");
-> +	}
-> +	CMD("tc", "qdisc", "del", "dev", DEV, "root");
-> +}
-> +
-> +static void configure_cbs(char *verb, int band)
-> +{
-> +	char parent[16], handle[16];
-> +
-> +	snprintf(parent, sizeof(parent), "1:%d", band);
-> +	snprintf(handle, sizeof(handle), "%d0:", band);
-> +	CMD("tc", "qdisc", verb, "dev", DEV, "parent", parent,
-> +	    "handle", handle, "cbs", "idleslope", "50000",
-> +	    "sendslope", "-50000", "hicredit", "750",
-> +	    "locredit", "-750", "offload", "0");
-> +}
-> +
-> +struct sender {
-> +	int fd;
-> +	unsigned char frame[SIZE];
-> +	int error;
-> +};
-> +
-> +static void *send_frames(void *arg)
-> +{
-> +	struct sender *tx = arg;
-> +	int i;
-> +
-> +	for (i = 0; i < COUNT; i++) {
-> +		if (send(tx->fd, tx->frame, SIZE, 0) != SIZE) {
-> +			tx->error = errno;
-> +			break;
-> +		}
-> +	}
-> +	return NULL;
-> +}
-> +
-> +static uint64_t timestamp(void)
-> +{
-> +	struct timespec ts;
-> +
-> +	if (clock_gettime(CLOCK_MONOTONIC, &ts))
-> +		fail("clock_gettime");
-> +	return (uint64_t)ts.tv_sec * 1000000000 + ts.tv_nsec;
-> +}
-> +
-> +static double measure(const char *dev, int tap, int band, const char *phase)
-> +{
-> +	struct sockaddr_ll addr = {
-> +		.sll_family = AF_PACKET,
-> +		.sll_protocol = htons(0x88b5),
-> +	};
-> +	struct sender tx = {};
-> +	struct pollfd pfd = {.fd = tap, .events = POLLIN};
-> +	unsigned char buffer[65536];
-> +	uint64_t first = 0, last = 0;
-> +	unsigned int priority = 0x10000 | band;
-> +	pthread_t thread;
-> +	double seconds, mbps;
-> +	int n = 0;
-> +	ssize_t len;
-> +
-> +	while (poll(&pfd, 1, 0) > 0)
-> +		if (read(tap, buffer, sizeof(buffer)) < 0)
-> +			fail("drain TAP");
-> +	tx.fd = socket(AF_PACKET, SOCK_RAW, htons(0x88b5));
-> +	if (tx.fd < 0)
-> +		fail("socket");
-> +	addr.sll_ifindex = if_nametoindex(dev);
-
-[Severity: Low]
-Should the return value of if_nametoindex() be checked here in
-measure(), and also in set_carrier()?
-
-require_qdisc() checks it for 0, but these two callers don't. In
-measure(), bind() on an AF_PACKET socket accepts sll_ifindex 0 as a
-wildcard, so packet_do_bind() succeeds without a device. The send()
-calls in send_frames() then fail with ENXIO, while the receive loop
-waits 10 seconds in poll() and exits with a TAP timeout message.
-
-In set_carrier(), an index of 0 never matches ifi->ifi_index in any
-RTM_NEWLINK message. The loop runs until the 5 second deadline and
-reports ETIMEDOUT for the carrier notification.
-
-In both cases the lookup failure is hidden behind an unrelated timeout.
-Calling fail() when the index is 0, as require_qdisc() does, would
-report it directly.
-
-> +	if (bind(tx.fd, (struct sockaddr *)&addr, sizeof(addr)))
-> +		fail("bind");
-> +	if (setsockopt(tx.fd, SOL_SOCKET, SO_PRIORITY, &priority, sizeof(priority)))
-> +		fail("SO_PRIORITY");
-> +	memset(tx.frame, band, sizeof(tx.frame));
-> +	memcpy(tx.frame, "\x02\x00\x00\x00\x00\x02"
-> +	       "\x02\x00\x00\x00\x00\x01\x88\xb5", 14);
-> +	if (pthread_create(&thread, NULL, send_frames, &tx))
-> +		fail("pthread_create");
-> +	while (n < COUNT) {
-> +		if (poll(&pfd, 1, 10000) <= 0) {
-> +			fprintf(stderr, "TAP timeout after %d frames\n", n);
-> +			exit(KSFT_FAIL);
-> +		}
-> +		len = read(tap, buffer, sizeof(buffer));
-> +		if (len < 0)
-> +			fail("TAP read");
-> +		if (len != SIZE || memcmp(buffer, tx.frame, SIZE))
-> +			continue;
-> +		last = timestamp();
-> +		if (!n)
-> +			first = last;
-> +		n++;
-> +	}
-> +	pthread_join(thread, NULL);
-> +	if (tx.error) {
-> +		errno = tx.error;
-> +		fail("send");
-> +	}
-> +	close(tx.fd);
-> +	seconds = (last - first) / 1e9;
-> +	mbps = (COUNT - 1) * SIZE * 8 / seconds / 1e6;
-> +	ksft_print_msg("phase=%s dev=%s band=%d frames=%d seconds=%.6f mbps=%.3f\n",
-> +		       phase, dev, band, n, seconds, mbps);
-> +	fflush(stdout);
-> +	return mbps;
-> +}
-> +
-> +static int open_tap(const char *dev)
-> +{
-> +	struct ifreq ifr = {.ifr_flags = IFF_TAP | IFF_NO_PI};
-> +	char ipv6_path[128];
-> +	FILE *setting;
-> +	int tap;
-> +
-> +	tap = open("/dev/net/tun", O_RDWR | O_CLOEXEC);
-> +	if (tap < 0) {
-> +		if (errno == ENOENT || errno == ENODEV || errno == ENXIO) {
-> +			ksft_print_msg("needs /dev/net/tun\n");
-> +			exit(KSFT_SKIP);
-> +		}
-> +		fail("open TAP");
-> +	}
-> +	snprintf(ifr.ifr_name, sizeof(ifr.ifr_name), "%s", dev);
-> +	if (ioctl(tap, TUNSETIFF, &ifr))
-> +		fail("TUNSETIFF");
-> +	snprintf(ipv6_path, sizeof(ipv6_path),
-> +		 "/proc/sys/net/ipv6/conf/%s/disable_ipv6", dev);
-> +	setting = fopen(ipv6_path, "w");
-> +	if (setting) {
-> +		fputs("1\n", setting);
-> +		fclose(setting);
-> +	}
-> +	return tap;
-> +}
-> +
-> +static int link_monitor(void)
-> +{
-> +	struct sockaddr_nl addr = {
-> +		.nl_family = AF_NETLINK,
-> +		.nl_groups = RTMGRP_LINK,
-> +	};
-> +	int fd = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_ROUTE);
-> +
-> +	if (fd < 0 || bind(fd, (struct sockaddr *)&addr, sizeof(addr)))
-> +		fail("link monitor");
-> +	return fd;
-> +}
-> +
-> +static void set_carrier(int tap, int monitor, bool on)
-> +{
-> +	unsigned int carrier = on;
-> +	unsigned int index = if_nametoindex(DEV);
-> +	struct pollfd pfd = {.fd = monitor, .events = POLLIN};
-> +	uint64_t deadline = timestamp() + 5000000000ULL;
-> +
-> +	if (ioctl(tap, TUNSETCARRIER, &carrier))
-> +		fail("TUNSETCARRIER");
-> +	/* Wait for linkwatch's RTM_NEWLINK after its NETDEV_CHANGE notifier. */
-> +	for (;;) {
-> +		char buffer[8192];
-> +		struct nlmsghdr *nh;
-> +		ssize_t len;
-> +
-> +		if (timestamp() >= deadline) {
-> +			errno = ETIMEDOUT;
-> +			fail("carrier notification");
-> +		}
-> +		if (poll(&pfd, 1, 1000) < 0)
-> +			fail("link monitor poll");
-> +		if (!(pfd.revents & POLLIN))
-> +			continue;
-> +		len = recv(monitor, buffer, sizeof(buffer), 0);
-> +		if (len < 0)
-> +			fail("link notification");
-> +		for (nh = (struct nlmsghdr *)buffer; NLMSG_OK(nh, len);
-> +		     nh = NLMSG_NEXT(nh, len)) {
-> +			struct ifinfomsg *ifi = NLMSG_DATA(nh);
-> +			struct rtattr *attr;
-> +			int left;
-> +
-> +			if (nh->nlmsg_type != RTM_NEWLINK ||
-> +			    nh->nlmsg_len < NLMSG_LENGTH(sizeof(*ifi)) ||
-> +			    ifi->ifi_index != (int)index)
+> -		while (tipc_msg_extract(skb, &iskb, &pos))
+> -			tipc_data_input(l, iskb, &tmpq);
+> -		tipc_skb_queue_splice_tail(&tmpq, inputq);
+> +		while (tipc_msg_extract(skb, &iskb, &pos)) {
+> +			if (unlikely(*invalid_src)) {
+> +				kfree_skb(iskb);
 > +				continue;
-> +			left = IFLA_PAYLOAD(nh);
-> +			for (attr = IFLA_RTA(ifi); RTA_OK(attr, left);
-> +			     attr = RTA_NEXT(attr, left)) {
-> +				if (attr->rta_type == IFLA_CARRIER &&
-> +				    RTA_PAYLOAD(attr) >= 1 &&
-> +				    *(unsigned char *)RTA_DATA(attr) == carrier) {
-> +					if (!(ifi->ifi_flags & IFF_UP)) {
-> +						fprintf(stderr, "link was administratively down\n");
-> +						exit(KSFT_FAIL);
-> +					}
-> +					ksft_print_msg("carrier=%u RTM_NEWLINK IFF_UP=1\n",
-> +						       carrier);
-> +					return;
-> +				}
 > +			}
+> +
+> +			if (!tipc_msg_validate_src_addr(l->net, iskb)) {
+> +				/* Drop all inner iskb */
+> +				*invalid_src = true;
+> +				kfree_skb(iskb);
+> +				continue;
+> +			}
+> +			__skb_queue_tail(&innerq, iskb);
 > +		}
-> +	}
-> +}
+
+[Severity: Medium]
+Is there a reason to keep extracting after the first invalid inner
+message in tipc_link_input()?
+
+Once *invalid_src is true the whole bundle is going to be dropped, but
+the continue sends the loop back to tipc_msg_extract(). For each
+remaining inner message that does a GFP_ATOMIC tipc_buf_acquire(), a
+copy and a tipc_msg_validate(), and the result is then freed straight
+away at the top of the loop.
+
+A bundle can carry many small messages, and all of this runs in softirq
+context with a lock held: le->lock or the node write lock for unicast,
+and tipc_bcast_lock() for broadcast. As l->rcv_nxt is not advanced for a
+rejected bundle, each retransmission from the peer repeats the work.
+
+Could the loop stop at the first invalid message instead?
+
+	*invalid_src = true;
+	kfree_skb(iskb);
+	kfree_skb(skb);
+	break;
+
+The outer skb has to be freed explicitly in that case, because
+tipc_msg_extract() only frees it when it returns false. The
+unlikely(*invalid_src) check at the top of the loop could then go away.
+
+[Severity: Medium]
+This is a pre-existing issue, but can this loop in tipc_link_input() lose the
+tail of a bundle when extraction fails?
+
+tipc_msg_extract() returns false at the normal end of a bundle, and also when
+the atomic allocation fails or an inner message does not validate:
+
+net/tipc/msg.c:tipc_msg_extract() {
+    ...
+	*iskb = tipc_buf_acquire(imsz, GFP_ATOMIC);
+	if (!*iskb)
+		goto none;
+    ...
+}
+
+In the failure case the loop ends with *invalid_src false. The messages
+extracted so far are delivered, and tipc_link_rcv() acknowledges the whole
+bundle, so the remaining inner messages are not recovered.
+
 > +
-> +static int run_scenario(bool change)
-> +{
-> +	double notified[2], refreshed[2], control_before, control_after;
-> +	int tap, band, monitor = -1, control;
-> +	const char *phase;
-> +	struct utsname uts;
-> +	bool pass, control_pass;
+> +		if (likely(!*invalid_src)) {
+> +			while ((iskb = __skb_dequeue(&innerq)))
+> +				tipc_data_input(l, iskb, &tmpq);
+
+[Severity: High]
+This is a pre-existing issue, but does tipc_link_input() leak iskb here when
+the inner message is itself a container type?
+
+The return value of tipc_data_input() is ignored, and for these users it
+returns false without queueing or freeing the skb:
+
+net/tipc/link.c:tipc_data_input() {
+    ...
+	case MSG_BUNDLER:
+	case TUNNEL_PROTOCOL:
+	case MSG_FRAGMENTER:
+	case BCAST_PROTOCOL:
+		return false;
+    ...
+}
+
+tipc_msg_validate() does not check msg_user(), so a peer can place such a
+message inside a MSG_BUNDLER. The link advances normally afterwards, so this
+can be repeated until memory is exhausted.
+
+The tipc_data_input(l, skb, inputq) call for the reassembled MSG_FRAGMENTER
+message has the same problem. Since this loop is being rewritten, could the
+return value be checked and the skb freed?
+
 > +
-> +	uname(&uts);
-> +	ksft_print_msg("kernel=%s machine=%s event=%s\n",
-> +		       uts.release, uts.machine,
-> +		       change ? "NETDEV_CHANGE" : "NETDEV_UP");
-> +	if (unshare(CLONE_NEWNET))
-> +		fail("unshare");
-> +	tap = open_tap(DEV);
-> +	require_qdisc("prio");
-> +	require_qdisc("cbs");
-> +	CMD("ip", "link", "set", "dev", DEV, "txqueuelen", "1000");
-> +	CMD("ethtool", "-s", DEV, "speed", "10", "duplex", "full", "autoneg", "off");
-> +	/* The CHANGE case never changes IFF_UP once CBS instances exist. */
-> +	if (change)
-> +		CMD("ip", "link", "set", "dev", DEV, "up");
-> +	CMD("tc", "qdisc", "add", "dev", DEV, "root", "handle", "1:",
-> +	    "prio", "bands", "3");
-> +	configure_cbs("add", 1);
-> +	configure_cbs("add", 2);
-> +	control = open_tap(CONTROL_DEV);
-> +	CMD("ip", "link", "set", "dev", CONTROL_DEV, "txqueuelen", "1000");
-> +	CMD("ethtool", "-s", CONTROL_DEV, "speed", "10",
-> +	    "duplex", "full", "autoneg", "off");
-> +	CMD("ip", "link", "set", "dev", CONTROL_DEV, "up");
-> +	CMD("tc", "qdisc", "add", "dev", CONTROL_DEV, "root", "handle", "1:",
-> +	    "prio", "bands", "3");
-> +	CMD("tc", "qdisc", "add", "dev", CONTROL_DEV, "parent", "1:1",
-> +	    "handle", "10:", "cbs", "idleslope", "5000",
-> +	    "sendslope", "-5000", "hicredit", "750",
-> +	    "locredit", "-750", "offload", "0");
-> +	control_before = measure(CONTROL_DEV, control, 1, "unrelated_before");
-> +	if (change) {
-> +		monitor = link_monitor();
-> +		set_carrier(tap, monitor, false);
-> +	}
-> +	CMD("ethtool", "-s", DEV, "speed", "100", "duplex", "full", "autoneg", "off");
-> +	if (change) {
-> +		set_carrier(tap, monitor, true);
-> +		close(monitor);
-> +	} else {
-> +		CMD("ip", "link", "set", "dev", DEV, "up");
-> +	}
-> +	phase = change ? "after_NETDEV_CHANGE" : "after_NETDEV_UP";
-> +	for (band = 1; band <= 2; band++)
-> +		notified[band - 1] = measure(DEV, tap, band, phase);
-> +	control_after = measure(CONTROL_DEV, control, 1, "unrelated_after");
-> +	configure_cbs("change", 1);
-> +	configure_cbs("change", 2);
-> +	for (band = 1; band <= 2; band++)
-> +		refreshed[band - 1] = measure(DEV, tap, band, "after_identical_tc_change");
-> +	pass = true;
-> +	for (band = 0; band < 2; band++) {
-> +		/* Allow 20% scheduling jitter around the 50 Mbit/s idleslope. */
-> +		bool rate_ok = refreshed[band] > 40 && refreshed[band] < 60;
-> +
-> +		ksft_print_msg("%s: band=%d refreshed rate within 40..60 Mbit/s\n",
-> +			       rate_ok ? "PASS" : "FAIL", band + 1);
-> +		pass &= rate_ok && notified[band] > refreshed[band] * .6;
-> +	}
-> +	ksft_print_msg("%s: both CBS instances track the new link speed\n",
-> +		       pass ? "PASS" : "FAIL");
-> +	control_pass = control_after > control_before * .6 &&
-> +		       control_after < control_before / .6;
-> +
-> +	ksft_print_msg("%s: unrelated CBS instance keeps its own link speed\n",
-> +		       control_pass ? "PASS" : "FAIL");
-> +	pass &= control_pass;
-> +	close(control);
-> +	close(tap);
-> +	return pass ? KSFT_PASS : KSFT_FAIL;
-> +}
-> +
-> +static int run_case(bool change)
-> +{
-> +	int status;
-> +	pid_t pid;
-> +
-> +	pid = fork();
-> +	if (pid < 0)
-> +		ksft_exit_fail_perror("fork");
-> +	if (!pid)
-> +		exit(run_scenario(change));
-> +	if (waitpid(pid, &status, 0) != pid)
-> +		ksft_exit_fail_perror("waitpid");
-> +	if (!WIFEXITED(status))
-> +		return KSFT_FAIL;
-> +
-> +	switch (WEXITSTATUS(status)) {
-> +	case KSFT_PASS:
-> +		return KSFT_PASS;
-> +	case KSFT_SKIP:
-> +		return KSFT_SKIP;
-> +	default:
-> +		return KSFT_FAIL;
-> +	}
-> +}
-> +
-> +int main(void)
-> +{
-> +	bool can_run = true;
-> +	static const char * const cmds[] = { "ip", "tc", "ethtool" };
-> +	unsigned int i;
-> +
-> +	ksft_print_header();
-> +
-> +	if (geteuid()) {
-> +		ksft_print_msg("needs root privileges\n");
-> +		can_run = false;
-> +	}
-> +
-> +	for (i = 0; i < ARRAY_SIZE(cmds); i++) {
-> +		if (!have_command(cmds[i])) {
-> +			ksft_print_msg("missing command: %s\n", cmds[i]);
-> +			can_run = false;
+> +			tipc_skb_queue_splice_tail(&tmpq, inputq);
+> +		} else {
+> +			__skb_queue_purge(&innerq);
 > +		}
-> +	}
 > +
-> +	if (!can_run)
-> +		ksft_exit_skip("missing prerequisites\n");
+>  		return 0;
+>  	} else if (usr == MSG_FRAGMENTER) {
+>  		l->stats.recv_fragments++;
+>  		if (tipc_buf_append(reasm_skb, &skb)) {
+>  			l->stats.recv_fragmented++;
+> +			if (!tipc_msg_validate_src_addr(l->net, skb)) {
+> +				kfree_skb(skb);
+> +				if (link_is_bc_rcvlink(l))
+> +					return 0;
 > +
-> +	ksft_set_plan(2);
-> +	ksft_test_result_report(run_case(false),
-> +				"NETDEV_UP updates all CBS instances\n");
-> +	ksft_test_result_report(run_case(true),
-> +				"NETDEV_CHANGE updates all CBS instances\n");
-> +
-> +	if (ksft_get_xskip_cnt() == 2) {
-> +		ksft_print_cnts();
-> +		return KSFT_SKIP;
-> +	}
-> +	ksft_finished();
-> +}
+> +				/* All fragments have valid source address but
+> +				 * the reassembled message does not have the
+> +				 * valid one. It could be due to memory
+> +				 * issue during reassembly, reset the link.
+> +				 */
+> +				return tipc_link_fsm_evt(l, LINK_FAILURE_EVT);
+> +			}
+
+[Severity: Medium]
+Is a memory issue really the explanation for this case in tipc_link_input()?
+
+Only the outer fragment headers are checked before reassembly.
+tipc_buf_append() strips each of them:
+
+	skb_pull(frag, msg_hdr_sz(msg));
+
+The reassembled orignode is therefore the inner header carried in the first
+fragment's payload, and this is the first time it is inspected. A local
+address here means the peer supplied it. The same comment appears in
+tipc_link_tnl_rcv(), and the commit message uses the same reasoning.
+
+The same condition is also handled in three different ways:
+
+- bundles and unfragmented tunnel messages set invalid_src and leave
+  l->rcv_nxt unchanged
+- unicast reassembled messages advance l->rcv_nxt and reset the link
+- broadcast reassembled messages are dropped silently with l->rcv_nxt
+  advanced
+
+Could the rationale be corrected and the handling made consistent?
+
+>  			tipc_data_input(l, skb, inputq);
+>  		} else if (!*reasm_skb && !link_is_bc_rcvlink(l)) {
+>  			pr_warn_ratelimited("Unable to build fragment list\n");
+> @@ -1336,9 +1370,10 @@ static int tipc_link_input(struct tipc_link *l, struct sk_buff *skb,
+>   * @l: tunnel link
+>   * @skb: TUNNEL_PROTOCOL message
+>   * @inputq: queue to put messages ready for delivery
+> + * @invalid_src: source address of the skb is local node's address
 
 [Severity: Low]
-Should have_command() use ksft_exit_fail_perror() here instead of
-fail()?
+This isn't a bug, but does this line describe the parameter correctly?
 
-main() calls have_command() in the parent process, after
-ksft_print_header() has already started the TAP output. If strdup()
-fails, fail() calls perror() and a bare exit(KSFT_FAIL), so the output
-ends without a "Bail out!" line or the summary counts.
+In tipc_link_tnl_rcv(), *invalid_src is an output. It refers to the inner
+tunnelled or bundled message, or to a deferred failover packet, and not to
+@skb. It also decides whether rcv_nxt and drop_point advance, and it stays
+false on the reassembly path that detects the same condition.
 
-fail() is fine in the children forked by run_case(), because the parent
-turns their exit status into a test result. Nothing does that for the
-parent itself, and run_case() already uses ksft_exit_fail_perror() for
-its own fork() and waitpid() errors.
+tipc_link_input() gained the same parameter with no documentation. It reads
+*invalid_src before writing it, so the caller has to initialize it to false.
+
+>   */
+>  static int tipc_link_tnl_rcv(struct tipc_link *l, struct sk_buff *skb,
+> -			     struct sk_buff_head *inputq)
+> +			     struct sk_buff_head *inputq, bool *invalid_src)
+>  {
+>  	struct sk_buff **reasm_skb = &l->failover_reasm_skb;
+>  	struct sk_buff **reasm_tnlmsg = &l->reasm_tnlmsg;
+> @@ -1361,7 +1396,13 @@ static int tipc_link_tnl_rcv(struct tipc_link *l, struct sk_buff *skb,
+>  					    skb_queue_len(fdefq));
+>  			return 0;
+>  		}
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but what happens to the failover
+sequence when tipc_msg_extract() fails just above in tipc_link_tnl_rcv()?
+
+If tipc_buf_acquire() fails, or the inner message is malformed, this branch
+logs a warning and returns 0. invalid_src is false and l->drop_point is
+unchanged, so tipc_link_rcv() advances l->rcv_nxt and acknowledges the outer
+packet.
+
+If the lost inner packet was the one expected at l->drop_point, later inner
+packets take this path and are not delivered:
+
+	if (unlikely(seqno != l->drop_point)) {
+		__tipc_skb_queue_sorted(fdefq, seqno, iskb);
+		continue;
+	}
+
+> +
+>  		kfree_skb(skb);
+> +		if (!tipc_msg_validate_src_addr(l->net, iskb)) {
+> +			*invalid_src = true;
+> +			kfree_skb(iskb);
+> +			return 0;
+> +		}
+
+[ ... ]
+
+> @@ -1392,10 +1446,14 @@ static int tipc_link_tnl_rcv(struct tipc_link *l, struct sk_buff *skb,
+>  			continue;
+>  		}
+>  
+> -		l->drop_point++;
+> +		*invalid_src = false;
+>  		if (!tipc_data_input(l, iskb, inputq))
+> -			rc |= tipc_link_input(l, iskb, inputq, reasm_skb);
+> -		if (unlikely(rc))
+> +			rc |= tipc_link_input(l, iskb, inputq, reasm_skb,
+> +					      invalid_src);
+
+[Severity: Medium]
+Can a retransmission recover here if iskb is a bundle that was reassembled
+from a fragmented failover tunnel message?
+
+When the last fragment arrives, tipc_buf_append() has already cleared
+l->reasm_tnlmsg:
+
+	*headbuf = NULL;
+	return 1;
+
+If tipc_link_input() then finds an invalid inner source in the bundle,
+tipc_link_rcv() withholds l->rcv_nxt++ for the last fragment only. The
+earlier fragments were already acknowledged, so the peer resends just the
+last one. That retry fails in tipc_buf_append():
+
+	if (!head)
+		goto err;
+
+tipc_link_tnl_rcv() then sees *reasm_tnlmsg as NULL and raises
+LINK_FAILURE_EVT. Does this reset the tunnel link in the middle of the
+failover?
+
+> +
+> +		if (!*invalid_src)
+> +			l->drop_point++;
+> +		if (unlikely(rc || *invalid_src))
+>  			break;
+>  	} while ((iskb = __tipc_skb_dequeue(fdefq, l->drop_point)));
+
+[Severity: High]
+Can l->drop_point get stuck in tipc_link_tnl_rcv() when a bundle taken from
+l->failover_deferdq is rejected?
+
+The queue can hold bundles whose inner messages were never validated, because
+tipc_link_tnl_prepare() moves the failed link's deferred queue into it:
+
+	skb_queue_splice_init(&l->deferdq, fdefq);
+
+A possible sequence is:
+
+  a tunnel packet delivers inner packet A, l->drop_point++
+  the loop dequeues bundle B and sets *invalid_src = false
+  tipc_link_input() frees B and sets *invalid_src = true
+  l->drop_point stays at B and the loop breaks
+  tipc_link_rcv() skips l->rcv_nxt++ for the packet that carried A
+
+B has been freed at this point. If B was gap-acked on the old link, or its
+carrier packet was already acknowledged, nothing resends it. Every later
+inner packet then has seqno != l->drop_point and is parked in
+failover_deferdq, while its outer packet is acknowledged.
+
+The flag also describes B here, although tipc_link_rcv() applies it to the
+current outer packet, whose own inner message was valid and delivered.
+Before this patch, drop_point was incremented before processing.
+
+[ ... ]
+
+> @@ -1806,16 +1865,23 @@ int tipc_link_rcv(struct tipc_link *l, struct sk_buff *skb,
+>  		}
+>  
+>  		/* Deliver packet */
+> -		l->rcv_nxt++;
+>  		l->stats.recv_pkts++;
+> +		invalid_src = false;
+
+[Severity: Low]
+This is a minor accounting issue, but should packets rejected for an
+invalid source address be counted in the link receive statistics?
+
+The patch moves l->rcv_nxt++ in tipc_link_rcv() under the !invalid_src
+check, but l->stats.recv_pkts++ still runs before tipc_link_tnl_rcv() or
+tipc_link_input() has looked at the inner messages. A rejected packet is
+therefore counted as received, and counted again on every retransmission
+while l->rcv_nxt stays where it is.
+
+tipc_link_input() has the same ordering:
+
+- recv_bundles and recv_bundled are updated before the inner messages
+  are checked, even if the whole bundle is then purged
+- recv_fragmented is incremented just before
+  tipc_msg_validate_src_addr() rejects the reassembled message
+
+If these counters are meant to cover accepted traffic only, could the
+increments move after the source address check? If counting rejected
+packets is intentional, could the changelog say so?
+
+[ ... ]
+
+> +		if (likely(!invalid_src)) {
+> +			l->rcv_nxt++;
+
+[Severity: High]
+Does the receive direction of the link stall when l->rcv_nxt is not advanced
+in tipc_link_rcv()?
+
+The skb has already been freed when invalid_src is set, and the link is a
+reliable in-order stream. Every later packet is then blocked behind this
+sequence number.
+
+If the packet arrived in order, the peer resends the same content and it is
+rejected again, until link_retransmit_failure() takes the link down.
+
+If a bundle arrived out of order, it may not be recoverable at all:
+
+  tipc_link_rcv() queues the bundle on l->deferdq, inner headers unchecked
+  __tipc_build_gap_ack_blks() reports it to the peer as received
+  the peer's tipc_link_advance_transmq() unlinks and frees it
+  the gap is filled and the bundle is dequeued
+  tipc_link_input() rejects it and sets invalid_src
+
+The peer no longer has the packet, so it cannot retransmit it and its
+retransmit failure check does not fire. No reset is requested on this side
+either, because tipc_link_input() returns 0.
+
+The new check in tipc_rcv() has a similar effect. It drops sequenced messages
+before the link layer accounts for them, which leaves a gap that identical
+retransmissions cannot fill.
+
+The commit message lists the unchanged l->rcv_nxt as a benefit. Would it be
+better to drop the payload but still advance l->rcv_nxt, or to reset the link
+explicitly?
+
+> +
+> +			if (unlikely(++l->rcv_unacked >= TIPC_MIN_LINK_WIN))
+> +				rc |= tipc_link_build_state_msg(l, xmitq);
+> +		}
+
+[Severity: Medium]
+This is a pre-existing issue, but can the l->rcv_unacked update in
+tipc_link_rcv() race with the broadcast receive path?
+
+For unicast, tipc_rcv() holds the node read lock plus le->lock here.
+tipc_node_bc_rcv() and tipc_node_bc_sync_rcv() in net/tipc/node.c only hold
+the node read lock:
+
+	tipc_node_read_lock(n);
+	tipc_link_build_state_msg(le->link, &xmitq);
+	tipc_node_read_unlock(n);
+
+The two paths can run concurrently on the same unicast link:
+
+CPU0 tipc_node_bc_rcv()              CPU1 tipc_rcv()->tipc_link_rcv()
+  reads l->rcv_nxt for the ack
+                                       l->rcv_nxt++
+                                       ++l->rcv_unacked
+  l->rcv_unacked = 0
+
+The packet counted on CPU1 is not covered by the ack that CPU0 sends.
+Concurrent builders can also race on l->snd_nxt_state and the statistics.
+Should these two callers take le->lock as well?
+
+[ ... ]
+
+> diff --git a/net/tipc/msg.c b/net/tipc/msg.c
+> index b0d52609b03d3..d279763a85bcf 100644
+> --- a/net/tipc/msg.c
+> +++ b/net/tipc/msg.c
+> @@ -866,3 +866,34 @@ void tipc_skb_reject(struct net *net, int err, struct sk_buff *skb,
+
+[ ... ]
+
+> +/**
+> + * tipc_msg_validate_src_addr - check if the source address of the skb is not
+> + *                              local node' address (except the rerouted one)
+
+[ ... ]
+
+> +bool tipc_msg_validate_src_addr(struct net *net, struct sk_buff *skb)
+> +{
+> +	struct tipc_msg *hdr = buf_msg(skb);
+> +	u32 self = tipc_own_addr(net);
+> +
+> +	if (unlikely(msg_orignode(hdr) == self)) {
+
+[Severity: Critical]
+Can a remote message with orignode 0 still get past this comparison in
+tipc_msg_validate_src_addr() and reach the use-after-free?
+
+Other parts of TIPC treat address 0 as the local node or as a wildcard:
+
+net/tipc/addr.h:in_own_node() {
+	return addr == tipc_own_addr(net) || !addr;
+}
+
+net/tipc/name_table.c:tipc_service_remove_publ() {
+    ...
+		if (p->key != key || p->sk.ref != sk->ref ||
+		    (node && node != p->sk.node))
+			continue;
+    ...
+}
+
+For a NAME_DISTRIBUTOR message of type WITHDRAWAL with a valid prevnode and
+destnode, and orignode 0:
+
+tipc_rcv()
+  tipc_msg_validate_src_addr()    0 == self is false, returns true
+  tipc_named_rcv()                node = msg_orignode(hdr), which is 0
+    tipc_update_nametbl()
+      tipc_nametbl_remove_publ()  can match a local publication
+      tipc_node_unsubscribe()     returns early, in_own_node() is true
+      kfree_rcu(p, rcu)
+
+The publication is freed while binding_sock and binding_node are still
+linked. tipc_sk_withdraw(), __tipc_nl_list_sk_publ() and named_distribute()
+can later walk those lists and dereference it. The type, range, port and key
+needed for the match are distributed to peers for cluster scope bindings.
+
+A PUBLICATION with orignode 0 also still inserts a binding attributed to the
+local node. tipc_node_bc_rcv() uses the same explicit comparison and lets
+orignode 0 through as well.
+
+The v3 notes mention replacing in_own_node() with the explicit comparison.
+Is that what leaves this case open?
+
+> +		/* A genuine rerouted message sent by tipc_msg_lookup_dest()
+> +		 * is a named message with data and it does not have error
+> +		 * bit set. It has rerouted bit set to 1.
+> +		 */
+
+[Severity: Low]
+This isn't a bug, but could this comment in tipc_msg_validate_src_addr() be
+made more precise?
+
+tipc_msg_lookup_dest() only looks up a destination and rewrites header
+fields, it does not send anything. The error code and the reroute count are
+both 4-bit fields rather than single bits:
+
+	return msg_bits(m, 1, 21, 0xf);
+
+msg_isdata() classifies the message user and does not check for a payload, so
+"with data" is not quite right either.
+
+There is also a typo in the kernel-doc summary above: "local node' address".
+
+> +		if (msg_isdata(hdr) && msg_named(hdr) && !msg_errcode(hdr) &&
+> +		    msg_reroute_cnt(hdr) == 1)
+> +			return true;
+
+[Severity: High]
+Should this exemption in tipc_msg_validate_src_addr() apply to messages
+received on the broadcast link?
+
+The commit message limits it to rerouted messages received through a unicast
+link. This function has no link argument though, and tipc_link_input() also
+calls it for inner messages when l is the broadcast receive link.
+
+A peer could broadcast a MSG_BUNDLER or MSG_FRAGMENTER whose outer orignode is
+its own address, which passes the check in tipc_node_bc_rcv(). The inner
+message could carry the receiver's address as orignode, type TIPC_NAMED_MSG,
+no error code and a reroute count of 1:
+
+tipc_node_bc_rcv()
+  tipc_bcast_rcv()
+    tipc_link_rcv()
+      tipc_link_input()
+        tipc_msg_validate_src_addr()   returns true
+  tipc_node_mcast_rcv()
+    tipc_sk_mcast_rcv()
+
+tipc_sk_mcast_rcv() in net/tipc/socket.c then widens the lookup:
+
+	if (onode == self)
+		ua.scope = TIPC_ANY_SCOPE;
+
+Does this let a remote sender reach sockets bound with TIPC_NODE_SCOPE?
+
+> +
+> +		return false;
+> +	}
+> +
+> +	return true;
+> +}
+
+[ ... ]
+
+> diff --git a/net/tipc/node.c b/net/tipc/node.c
+> index d066fd95c2a35..d4fe1ab827306 100644
+> --- a/net/tipc/node.c
+> +++ b/net/tipc/node.c
+
+[ ... ]
+
+> @@ -2141,6 +2147,12 @@ void tipc_rcv(struct net *net, struct sk_buff *skb, struct tipc_bearer *b)
+>  			return tipc_node_bc_rcv(net, skb, bearer_id);
+>  	}
+>  
+> +	/* Discard messages whose source address belongs to local node
+> +	 * and they are not rerouted messages
+> +	 */
+> +	if (!tipc_msg_validate_src_addr(net, skb))
+> +		goto discard;
+
+[Severity: High]
+Is checking orignode only on arrival in tipc_rcv() enough for
+NAME_DISTRIBUTOR messages?
+
+They are applied later from n->bc_entry.namedq, and tipc_named_rcv() in
+net/tipc/name_distr.c uses the address without checking it again:
+
+	node = msg_orignode(hdr);
+
+The local address can change in between. After the trial period,
+tipc_disc_addr_trial_msg() only schedules the finalize work and already
+accepts regular discovery, so a link can come up while tn->node_addr is
+still 0:
+
+  the peer sends a WITHDRAWAL with destnode 0 and orignode set to the
+    pending trial address
+  self is 0, so both checks in tipc_rcv() pass
+  tipc_named_dequeue() leaves it queued until its named seqno is expected
+  tipc_net_finalize() sets node_addr to the trial address, and
+    tipc_named_reinit() updates the local publications to match
+  the missing seqno arrives and the queued message is processed
+
+At that point tipc_update_nametbl() can match a local publication,
+tipc_node_unsubscribe() returns early, and kfree_rcu() runs with binding_sock
+still linked. tipc_net_finalize_work() has to take rtnl_lock(), which can
+lengthen the window.
+
+Would it make sense to check orignode again in tipc_named_rcv() under
+nametbl_lock?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1798346362.git.zhiqizhangg%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229024908.69105-1-tung.quang.nguyen%40est.tech
