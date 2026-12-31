@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743051;
-	b=ucmcx1XYnEb0PvDFeWH4WJr4mFOrux36m41wn6qpzAvQrWBFC9+E5fa7YDpTrj/vPfFc
-	 qEGYNQyxB+YijF04+OPQKV980MccoHC6OkwOyjKE6mVyIQH4sxtTyNsc1XUQ9jYbj8M9s
-	 dloihC/M+FQnOWtN42RnaSs2oz1tRkG7nt1xWz9nPV/Ey/JvMEUSl5KvJfeppC2e3anW2
-	 4eywoqh1d5U3/mFmn70p2FQtcShQP+9tidKZ4Rdtn+eTqexzT9R4DmHkT4sO1U2Wy1fVe
-	 ++a2dnhKpN7g8Uq2T2b7yUdD27pOYQM5TO6nDFGlBTFRtmxnRhqRWTKYFCXZaiNTnrA==
+	t=1798743230;
+	b=QDsqfJBVrmdHm9v3gFjCExHf23MhD+oqcBog4mH0sW6XfnUBCe1V7QcaJfSPRiRT4KAY
+	 Y1Zt4/BpOGy3/9XfRCSA0et4fOKFoIbbmR6nze6fekuZFqeUkE3Jfggz/W6jZA6c5GzbI
+	 VvOBG0hGn8iDwZ1Gw36zHVP+Ar0QQNfnms6VqzrqNRRiVvU0OsNsiBYxbATURIVY64Adh
+	 1VaA4qI60cpW2mJLu+sB3Pob/nyFDuQTpsQVCfBu+HufNCdw6MIl74O+sp/vR4mXydKvv
+	 4odOTMC8s8fQlLLlD4bp7esRzFK5TMuLDzAsZraHIHkU5ji1L6ePxz/Q5onFes+WMdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743051;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=cBjjQK+DgHJklfaPeEMqDlSYXAInhreM3A60lrM5i+PEkYSeHe/thKW+lv59uRt7ZEuB
-	 LuN6FItPz5ebnqCgkjoBlXwv7qbhDoCpoN0kFc2Ju98VSakglPJ7edFplnohGvKruOSBJ
-	 Pb3lgDyZ54P2jEMJyz7c61Equr6DAtpi0zaCraNCtUhSVCnOXx57na40iYFOEBMOXOeBc
-	 3a9vqRaa7OE0PUzr0L23vG9a2RuHOJABpc4XpSwxZyFohK6r3nmSVUvmlT5IRj/JzwLoi
-	 Gmmn9AuCHmKTZOkwU0dXOmijdhfH3yNaXbBklg1YkFvo9jOTWtzu2wYaOsV+RmOWAZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743230;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EPQBz0cHX5Q3NsxPWXXfAmOucbQriDO7w0dFGEXaYk4=;
+	b=PPF23oBKqD5l72nCw7KsPiX8Z7xNyn6aOjyAO9rg8lmjnjbonWMNIyTPbIQnGP49UoNg
+	 QMJHUyQvnSHbr/0cF6OOTNJSEz+Ij7kWHAau2hjEXda+3tQ5YEEAnGCuoF8haGG8hoa/n
+	 2+47k3U6CxfVb7WM2BMHOnal0HXpmE9d0h+Jf8nGOSWUraFwh5LwBNAx6nqq7tNvszr5V
+	 gG9WQCpmNDFFQf2RJ4ncb4zrOHZ2K9coLTbfTe54e6dXZ90C3xSWbhptNl12fndlU0tyz
+	 2hDgml1+7dsy+YmCzSFSA8Y/uMQdPGVLCsTTuuhS2eue+qMeoVVzgZ3LYm8n/VJV7DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktRNjjJZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h58n5qca;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6704606A31F;
-	Thu, 31 Dec 2026 18:50:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA72C606A31F;
+	Thu, 31 Dec 2026 18:53:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktRNjjJZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 118121F000C4;
-	Thu, 31 Dec 2026 18:50:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h58n5qca
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D931F000C4;
+	Thu, 31 Dec 2026 18:53:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743050;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ktRNjjJZ2Wt1UuPaYn+LBhF8uwCuFm/F0IjO7bWuDhsznhvoE5Ga8RfS7/0/7UDwz
-	 Bsk3inl1tY7v/QYpTuVnBc0CH5450otQC0/lT6LJTUkO972bTcHN3vMz5nDLFZCnbt
-	 14A7rvKbSr3NDbvrROupevIyns/kW6PpTqk4GoWp+EkCHmuIeLluJo7ujlG6DEYm6a
-	 WrM9/fhl/Fc2ZiWTL1twb4yUeQOm6OuRGVK3/wRgDOebSYbDjNjnJGOq2TDWvd3u6q
-	 roIcAjdOxwy6oLBmpFeJ86LTne3b/q6zPxvdCocOO8EW0GRiCb1z1LNwr8Od/FxFQv
-	 78PGjq0+QwaaQ==
-From: netdev-bot+sinfo@kernel.org
-To: Tristan Madani <tristmd@gmail.com>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, "K . Y . Srinivasan" <kys@microsoft.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, linux-hyperv@vger.kernel.org,
- netdev@vger.kernel.org, stable@vger.kernel.org,
- Tristan Madani <tristan@talencesecurity.com>
-Subject: Re: [PATCH net] hv_netvsc: clamp pkt_alignment_factor to prevent
- shift overflow
-Date: Thu, 31 Dec 2026 18:50:49 +0000
-Message-ID: <179874304956.3287.17606567406320262999@kernel.org>
-In-Reply-To: <20261231184518.4045250-1-tristmd@gmail.com>
-References: <20261231184518.4045250-1-tristmd@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1798743229;
+	bh=EPQBz0cHX5Q3NsxPWXXfAmOucbQriDO7w0dFGEXaYk4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=h58n5qcaSfLYH0A6ya1FMWmlLhaTgfPwpww+heN4ZBQt//nhc7Hinkbb8oYr5evbR
+	 BXhiwLa1ts3CJWsFKIaT0jnIo5hidgwJWszCFsbqcvhO2iDqHWdgWZFqfIj1vXCmev
+	 vXGVbLfmVCRF4b6Ez6XS/RfKXW9f6Z9S11ezFvCpfhx98xVR7foYkU5/GyF71xEEQI
+	 M+sHLBmhVpF2QRpbqVIqoOUSZpdRgh9RXanxN7Uiez2p8n6QwVHaKQ1X1aXkAWUKO/
+	 F3Qp1arNp6d1o+i+nXaS60gUL2uv/0S7OxKTZDt/gQIx0+rehmdJhVy3SQulpvvZE2
+	 AcxreyTyv/bSw==
+Date: Thu, 31 Dec 2026 10:53:48 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: "Ricardo B. =?UTF-8?B?TWFybGnDqHJl?= (SUSE)" <ricardo@marliere.net>, Mat
+ Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
+ Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v2] selftests: mptcp: diag: Wait for all listeners
+Message-ID: <20261231105348.57d0924f@kernel.org>
+In-Reply-To: <8648a31e-c9fc-4cf3-b4fa-171e97eb9f04@kernel.org>
+References: <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
+	<8648a31e-c9fc-4cf3-b4fa-171e97eb9f04@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,26 +64,12 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi!
+On Thu, 31 Dec 2026 12:42:29 +0100 Matthieu Baerts wrote:
+> @Net maintainers: please apply this directly in net-next (I suppose,
+> even if it would help other CIs to have it in -net to avoid flaky
+> results for a few months :) ), and ideally add:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
-
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+net-next is closed, please take this..
