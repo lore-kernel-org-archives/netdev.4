@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745413;
-	b=CIVK9z/dw6ZUpR10kBsnrwaJUXH0SjoPRP74LJY57qpxx3xyFKzCO68Qn2XmrBL8qu79
-	 Myt5+w7BdpyNa6bdx7E5UreRGqcOMIuBiOgtASsaoZQ5Xa7T37p9/oAyv431Tin6m/Sfw
-	 Br5XrjokapNBexMh6PWfAR6Of5AAAA3doNjtwrr4Gjmmp0LfZdfEfMv3BhCZk9LxdrJR1
-	 cEWEkE480kXNYamxySSN+kNzb+HKMraOcmnbTEHloQg1/Y6MMxeZt6HgK+fLME6B0HSje
-	 XzljmUVVvs71cbLd39o24PQWUnPovkqKQrmsT0gShEpMOs9W7LdKTqdqn9QxgaVar+Q==
+	t=1798745421;
+	b=KUbsoa9wQRiXrVuFZxMKKPC0KPhhLzNcy2rMTB1xJJvLLmw0b9Jg1dFfDZn98yYAp7sl
+	 ryfy6wUOwYNaPQ8EG27FmEnLkdQcdfQrx8zyJrSlbmuO/+LZYRxtkhmb+5D9brLeqoK8F
+	 8CdHBgmAiqccf9aVIr2pqtR0Q3/PSiQ6cDz7rGEVq7ZcVXAqK8eyv4yssBust9Bia+R52
+	 tfCXRPdZh/9QmX4GwKz2JRtji5Bha+4ReJMvey1+i9OZFzeEhGQynaN1J5h9wcO9jcquy
+	 lwvAQT4CSvsvmaV0/kMrjNKAwk4FOUV+H0ZbML4fEdDe07vXbqqdqWXA3/ecXAPGwsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745421;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=vV/W1Z4bZIs5jqyvzn1u+Xv/ZL/Vxi5y3rKomqtVdmU=;
-	b=jUR4AWgXBMsRBwSKI/91MP7n+9Y4BqGjg1Ax2z/S8clNNdRF+/Qglmj6S51i7k12u523
-	 +NlMg5skKybHZ/AN4hd001gIE3vB3AHigoeKgHuXltBDKj6qMzMN3acJGKGfNCHRuwSih
-	 uxjuDtMdwcuI33C6h7cZGnxBPeNl9WlhTK7B376HKH3wX3aGBI2PZqiCOuirOKG/pcbbh
-	 3UuAl4ArKbTnd+Bbt/ybpVXehmT6xKHNkwf5R7uHORtLHUZXDzehoLmB4y1kvaTGZU2Ih
-	 0MDZNhhdSFY8vEJPUpblw7xD/6n9+kH/l/gZcvfpOvxU8PuThE3Ipmced4OrDEZjLrw==
+	bh=UCeaxjX4JDC8Fz5mKWKreDX9w3a5ljJalp5enoOziHs=;
+	b=VFqW+wOZa+Xn+vN8KjJre3eLyY5zjLxyPJAnhxowavuGeIXyCmy3RuoxpHQgC4AbI9c8
+	 t+jaD0YFfbwsrtCAylvEIom1yhvZJZyawawQl1xmx0cN/SrnsOLFPb4wMDIhg8BMFKccM
+	 5IVH6kcmi7evewGKTgXFb15nqMtq41ef6vp0xySCDKSIYR0DttLtkK7rypDitCpdHaMxr
+	 XSzVMFEJljE8StGNUgVgW1tlkc9sVMBmdhzYjmPJpztR5Ax95r5C0HkYeO5aAY1w40+b+
+	 vZSvKSD2T5/WNFW5EbSngkGoJr/IlY8s7JF1wRACVSn7sgwEUIjoAu9vHPUypXgWZQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBBdTBnC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+Hj1B1I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6859B606A31F;
-	Thu, 31 Dec 2026 19:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BAC606A6A0;
+	Thu, 31 Dec 2026 19:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBBdTBnC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 429F31F000CA;
-	Thu, 31 Dec 2026 19:30:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+Hj1B1I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE0961F000D3;
+	Thu, 31 Dec 2026 19:30:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745413;
-	bh=vV/W1Z4bZIs5jqyvzn1u+Xv/ZL/Vxi5y3rKomqtVdmU=;
+	s=k20260515; t=1798745420;
+	bh=UCeaxjX4JDC8Fz5mKWKreDX9w3a5ljJalp5enoOziHs=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=EBBdTBnC6U6OWHYKU6FQsoAHFPVHmiOO9nvJsIskAQwBYxKWrbJ8AElA/H4hSBdZl
-	 N88W99/cYtM3ivbAy+iQg721PsdXvbBZqCiQJj34lcmadOWjYMiS/TgOwrk3OWJqw6
-	 ZJuA7KYBQda1IPQSBk64Q335nKMiDCtZE2LHbqZ6/Z+FbHxsJWREHYVs3ReakqLvlS
-	 NGk4hFtee0/E/7KsYnpeA9OnObaiI+q0QeitCy5k1NpyrH4XGWuMIbK8aO+R6zZVEl
-	 u6QUXk/ZHqzE7i2f2oumoHHYDDtI0mrsc+Z4kwgl3qlx52HNDvpvJdBSD/IbODl36i
-	 ShdIO6YWXcYQw==
+	b=g+Hj1B1IHqSoUK5Q/j7fnd6Nw1SEH4QAQWw3I7oLwAGsFHhLuoFV/wj5pO2sIp5VW
+	 Xw7iRV6ZCFGvuE3HW93+0C6fsmLTxM4vWjaYE9O/SEa/Rqu3pRHxn7DiqMvbDEMwTm
+	 OOo+96F9OoTmV3ppCvRDFnHpU2wR5sr3pLFiOSkYABOJNJM1vTs+S/ZE/Rkql4nJx2
+	 Or0kY6gETrbYQQteelAS0Ya3JiypT3ZBlTgAyHXf/N/6M1GNJg92Li4MBVBdZB7aBe
+	 ufDk2dUot5gpJ3AUeIOdU+0hfXjm/MgIaDL5amQjY/GNziZ/GDEw3607n1DXfOfLRL
+	 D4sboiSj+u8Ow==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D0DD380820F;
-	Thu, 31 Dec 2026 19:30:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C45380820F;
+	Thu, 31 Dec 2026 19:30:20 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] hv_sock: release sock lock before sock_put() in
- hvs_open_connection()
+Subject: Re: [PATCH net 0/2] bnge fixes
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179874541178.4157065.1760526459374522709.git-patchwork-notify@kernel.org>
-Date: Thu, 31 Dec 2026 19:30:11 +0000
-References: <20261229055841.218990-1-xyangxi5@gmail.com>
-In-Reply-To: <20261229055841.218990-1-xyangxi5@gmail.com>
-To: Yangxi Xiang <xyangxi5@gmail.com>
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- sgarzare@osdev.it, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+ <179874541927.4157065.841648625503398518.git-patchwork-notify@kernel.org>
+Date: Thu, 31 Dec 2026 19:30:19 +0000
+References: <20261225102830.1689017-1-vikas.gupta@broadcom.com>
+In-Reply-To: <20261225102830.1689017-1-vikas.gupta@broadcom.com>
+To: Vikas Gupta <vikas.gupta@broadcom.com>
+Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
+ vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
+ dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Tue, 29 Dec 2026 13:58:41 +0800 you wrote:
-> In hvs_open_connection(), vsock_find_bound_socket() takes a reference on
-> sk before lock_sock(sk), but the out: path calls sock_put(sk) before
-> release_sock(sk).
+On Fri, 25 Dec 2026 15:58:28 +0530 you wrote:
+> Hi,
+>    This series fixes a few RoCE auxiliary device bugs.
 > 
-> If the socket is closed via __vsock_release() between
-> vsock_find_bound_socket() and lock_sock(sk), it is removed from the
-> bound table and its other references are dropped, leaving
-> hvs_open_connection() with the last reference on sk. When jumping to
-> out: (for example on a state mismatch or vmbus_open() failure),
-> sock_put(sk) can free sk before release_sock(sk), causing a
-> use-after-free.
+> Thanks,
+> Vikas
+> 
+> Dharmender Garg (1):
+>   bnge: detach RoCE auxiliary state before releasing it
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] hv_sock: release sock lock before sock_put() in hvs_open_connection()
-    https://git.kernel.org/netdev/net/c/46c4a1de2142
+  - [net,1/2] bnge: Set the RoCE netdev before adding the auxiliary device
+    https://git.kernel.org/netdev/net/c/af611b44e71c
+  - [net,2/2] bnge: detach RoCE auxiliary state before releasing it
+    https://git.kernel.org/netdev/net/c/f826f3ac1605
 
 You are awesome, thank you!
 -- 
