@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708727;
-	b=jkCD438W8QH8yuCrE774C+gWSSe+4xUZfpZR+IiK7sscBcvpR2UitmB+vtKkgrgHuFfz
-	 g2PVamouDVS3wSRz1HjD0qC2dkPRs1pL0v/jwh06Ibp0Nnm8vfHomzNCzhlxkYsCF2P8J
-	 ZgRsPbVz6YGpsiP46WuTtCkRiSNHbvsGLz/HIkw/LK+PNbADA7TcsgScgTgdKwCZc23wK
-	 mNGjI6dfMe7T+1snloWhBJ3z+z1Cq8nbOnVMWjyKFpRKpnwyZGaf7yYbneUsgJXN2DC1B
-	 Mb4UMAUJKWr96Z8VgH6IjpRZpjigAD11zS9GwUTLU5Heu5QjS5HW7eArdwIwC054L8g==
+	t=1798708998;
+	b=4haXQber8hJHi1XleD8Uz+0XIeEkohspsiQQ4XlvhnClpqg1LwglYIxXWIRw3yEawzWv
+	 Mb/u6cGDctGIVY+9BiQRc4coVvzK3fI9x/cz2Sva5ByYQvvrjXFny+CfOV9MRsxujBroi
+	 rcteWxA3ZSotl7mqvkaBZn0GiujHj1ypq3uMhbnASjN6s0GHl+KyUmOT1u5wPQYGh7HID
+	 Clj5Z5UPaaRYGxagJ0RJN346jSWFlVRoaqHj0R4KIgyd8CD+4DyX7CyM9Dq9rP959zgmZ
+	 JK6q+G+jgzJcxRX6zk6cdew0p9fCsN5bUys5uxQlSF04Ilf2/j6Rge7sh4ldiBPIf0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708727;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=2Ywa+k6csL06JSQg+WMg3kRS9YgEtpzMR23s+E+jwlo=;
-	b=OvXXHZxgGkL+SBLYmwjNdZouUP2PJeE3x1naipkKoOwZ0bODEL3IYLfffSpBI61sCPem
-	 8Bs+IiI9IsqKk7YNAyKnMQ/wZJJkeQzE1sAiM3WB2ccybvj9ZGKn4myMBMF+e9ObVEtx6
-	 lZQvhvsTwMbMh+rjEHUY7NfSUePJTbT9BouY2Ns5tKfLIEd6Zc9+lsbZMArS8b4WDQxDc
-	 5+V/RfZ70Kv5toxE72kivglbAe3HRTeFMJaFlFMLOJjOs/7JoRU1/ieAtcbNlf6d2GAO0
-	 wXsLD9V9V/CjQNUZOezTY5youccB0GgarEIfZGz57ev3LgHTEPsCWk6JwLFXPpQOGEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708998;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=PtNMWaQPafQkh38OI9GCYc+cdR27VbdsEKPf+YQjbEo=;
+	b=dkhC/GgzhYCWBkRtwMk+COV2g20LngahJ5iaH1RIkinDW4dNekfxjKybsLgItoM9IeeV
+	 pfMnbnJdtq3FRuBCj6gdJwSQfPzH8AsmszmGUNccqRvJ0WRgNn9E/0bak2U+h8kbds9YB
+	 r5BsX+cp/XWuRzjxHumT0snw6o05c2OcXlUeC3dEiuprbGEisBTZwByBGLpAGVsb0mncK
+	 OSOVJqN8S72N6aG6ALKi92zgCSp8itezmfK8ulCaNZHL9zA6RW6MLktW/sxa06lEs47ds
+	 h/sufFu318IoMQCdA2BYZth62wY625uVEQdWiLP/Im0cBjaMX6nlXhuTp+Pq+KErgFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.72
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Gl7PuraA;
+	arc=none smtp.remote-ip=117.135.210.6
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDF7606A683
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:18:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CDF7606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-518a783d3ebso1469398fac.0
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 01:18:47 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798708726; x=1799313526;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2Ywa+k6csL06JSQg+WMg3kRS9YgEtpzMR23s+E+jwlo=;
-        b=chmtQMmTGDgIum1TK8ytsk1xLxIc6EmRMBmlNKMF0WUqgnYJiuXK0DkLd9GrL57UpL
-         6qHwgHbMAJVV/mqHqEgpmIlXNOW89bDzx2JYitnSS8QWnZiWRWZTXr5tiNr7mqKUyDXS
-         2+n2Vf7JLItR6OswIqMJXvkYaEQKWzF9PGnxcZYMNFZ5MY7MoA6wT1L+EwIp2IxDWIMf
-         /cEkgi03wwxWALzMfsbtu+ROTWGbbOUR+YhmaWAlXsyYU0bVerH/Lf+4m9Js/K0O22pF
-         0o7dJvil+uLZ4caU44FkchzRryVlwXSf1/GLllB9mMcsg6BLbXR7Vvy3dd4Hs8LQfxQg
-         XWgg==
-X-Forwarded-Encrypted: i=1; AL+hErF/Nq9K/iFo2WyEf2WNBnw+0l9LGdUH6hHWZoHpUGTaSV/X8qOHzcdYKcQOcdGb2fXUuwLimd0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5pUvxM6ZT9GuxyvgGm1YeTRFX+mVfupHGv4fZIb4H4uBeTJZw
-	O2M4eIcvQxXygNFzSdj0u5ywYvjALmacKErp9VfgSYNtqrrXewi4ThTo5Q60FiQxhtkNSPSMSz8
-	fwq3BxLfM86Zq6DlEj/0GK8sY11seWpDNcc9ipLmkAxONuvBiD9vUhFKrx+U=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38760606A683;
+	Thu, 31 Dec 2026 09:23:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38760606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Gl7PuraA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Pt
+	NMWaQPafQkh38OI9GCYc+cdR27VbdsEKPf+YQjbEo=; b=Gl7PuraAENFQQnjRA8
+	eBIUFvvGhF5xUjiyWGWnVQg3TgFy6Km4wSG16FkQUuxJfDyDKqrdr5xeGt3nuYIh
+	t6fdGtuOLEs4W+oFHwvT7e0UOh7pOMgoorxraceJ0TD+Vh4sinTojifnaWV70srM
+	JGyOsOlUwn2SP98nG2PKChVZY=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3LwDQHjZrjO_PFw--.55515S5;
+	Thu, 31 Dec 2026 17:22:30 +0800 (CST)
+From: Linkui Xiao <xiaolinkui@126.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	shuah@kernel.org,
+	sd@queasysnail.net,
+	horms@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	xiaolinkui@kylinos.cn
+Subject: [PATCH net v4 3/3] selftests: net: add VLAN over macsec MTU test
+Date: Thu, 31 Dec 2026 17:22:20 +0800
+Message-Id: <20261231092220.3157792-4-xiaolinkui@126.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261231092220.3157792-1-xiaolinkui@126.com>
+References: <20261231092220.3157792-1-xiaolinkui@126.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,204 +71,333 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3029:b0:598:6702:9479 with SMTP id
- 5614622812f47-598670296d4mr3162045b6e.16.1798708726296; Thu, 31 Dec 2026
- 01:18:46 -0800 (PST)
-Date: Thu, 31 Dec 2026 01:18:46 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b361df6.2d87765f.1a89df.0024.GAE@google.com>
-Subject: [syzbot] [wireless?] WARNING in __cfg80211_bss_update (3)
-From: syzbot <syzbot+250730404ee40d1055e2@syzkaller.appspotmail.com>
-To: johannes.berg@intel.com, johannes@sipsolutions.net, 
-	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, 
-	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3LwDQHjZrjO_PFw--.55515S5
+X-Coremail-Antispam: 1Uf129KBjvJXoWfJw4xGrWUuF1fWry7JFW5KFg_yoWkGF1Upa
+	4kta43KFsFkFyfKrnFkF18uF1rWr4DJF18trna9r98A3W5Wry2krZxCFyxGry7Kwn5Wa1r
+	XFZ7uFyDGa1xGaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjwZ7UUUUU=
+X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBlRYl+2s2Hta4vQAA3N
 
-Hello,
+From: Linkui Xiao <xiaolinkui@kylinos.cn>
 
-syzbot found the following issue on:
+Add a test for the VLAN MTU limit and its propagation over macsec, with
+five cases:
 
-HEAD commit:    7fb701e686ca Add linux-next specific files for 20261229
-git tree:       linux-next
-console output: https://syzkaller.appspot.com/x/log.txt?x=13869511580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=63a20815b6d17cb3
-dashboard link: https://syzkaller.appspot.com/bug?extid=250730404ee40d1055e2
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=16a91587580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=10469511580000
+ - mtu_shrink: shrinking the underlying device MTU must clamp the VLAN
+   MTU to macsec_mtu - 4. Without the fix the clamp target is rejected
+   by vlan_dev_change_mtu() with -ERANGE and the VLAN keeps its old
+   MTU. Fails without the propagation fix.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/d43eb1c3332b/disk-7fb701e6.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/7316fc74252e/vmlinux-7fb701e6.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/cad9938f4918/bzImage-7fb701e6.xz
+ - mtu_shrink_small: shrinking the underlying device MTU by exactly
+   VLAN_HLEN leaves the VLAN MTU equal to the macsec MTU, so the
+   propagation must be scheduled against the reduced limit rather
+   than the raw lower device MTU. Fails without the propagation fix,
+   including a kernel that only converts the clamp target in
+   vlan_dev_work() but not the scheduling condition.
 
-The issue was bisected by AI to:
+ - mtu_shrink_below_vlan_hlen: when the macsec MTU drops below
+   VLAN_HLEN the saturated limit is 0 and the VLAN MTU must be clamped
+   to 0, matching what a VLAN created over such a macsec device gets.
+   Fails without the propagation fix.
 
-commit 9853a55ef1bb66d7411136046060bbfb69c714fa
-Author: Johannes Berg <johannes.berg@intel.com>
-Date:   Tue Nov 15 11:05:11 2016 +0000
+ - mtu_limit_no_wrap: with the macsec MTU below VLAN_HLEN, oversized
+   and boundary (MTU 1) manual VLAN MTU changes must be rejected and a
+   newly created VLAN must get MTU 0 instead of a wrapped-around
+   value. Fails without the saturation fix.
 
-    cfg80211: limit scan results cache size
+ - mtu_shrink_to_zero: a non-macsec lower device reaching MTU 0 must
+   still clamp its VLANs to 0. This guards the existing behavior for
+   lower devices that do not reduce the VLAN MTU; it passes before the
+   series.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=2ae42802-7745-4692-afc1-cdcd02d13374
+The clamp runs in deferred work, so each case busywaits for its target
+value rather than using a fixed sleep. Setup commands and intermediate
+state are checked with check_err; the cases that derive the macsec
+overhead from a live MTU read bail out through log_test when
+create_stack fails, so a failed setup is reported as a failure instead
+of aborting the test list with an arithmetic error. MTU comparisons use
+string equality so an empty lookup cannot pass as MTU 0.
 
-AI-generated root cause summary:
-The cfg80211 module parameter `bss_entries_limit` in `net/wireless/scan.c` lacks
-bounds validation (allowing values such as `0` or `1`), and
-`cfg80211_bss_expire_oldest()` emits `WARN_ON(!oldest)` whenever all entries in
-`rdev->bss_list` are ineligible for expiration. When `bss_entries_limit` is set
-to `1` and an interface joins an IBSS (which holds its BSS entry via
-`cfg80211_hold_bss()` in `__cfg80211_ibss_joined()`), receiving a beacon or
-probe response for another BSS causes `rdev->bss_entries >= bss_entries_limit`
-to succeed and call `cfg80211_bss_expire_oldest()`. Because the sole entry in
-`rdev->bss_list` has a non-zero `bss->hold` count, it is skipped, `oldest`
-remains `NULL`, and `WARN_ON(!oldest)` fires. After the warning,
-`cfg80211_bss_expire_oldest()` returns `false` and `__cfg80211_bss_update()`
-cleanly drops the new BSS entry and returns `NULL`.
+setup_ns() failure exits with the skip status directly, and the
+prerequisite probe creates its VLAN on the dummy device so a regression
+in VLAN-over-macsec stacking is reported by the checked create_stack()
+rather than masked as a missing-feature skip.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=250730404ee40d1055e2
+The test reports SKIP when dummy, macsec or 8021q support is missing.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+250730404ee40d1055e2@syzkaller.appspotmail.com
+This test was written with the help of an AI coding assistant.
+The bug-detecting cases were confirmed to fail on an unpatched
+kernel, and the zero-clamp case passes there.
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 9853a55ef1bb ("cfg80211: limit scan results cache size")
-
-------------[ cut here ]------------
-!oldest
-WARNING: net/wireless/scan.c:513 at cfg80211_bss_expire_oldest net/wireless/scan.c:513 [inline], CPU#1: syz-executor/5798
-WARNING: net/wireless/scan.c:513 at __cfg80211_bss_update+0x12b0/0x2060 net/wireless/scan.c:2117, CPU#1: syz-executor/5798
-Modules linked in:
-CPU: 1 UID: 0 PID: 5798 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:cfg80211_bss_expire_oldest net/wireless/scan.c:513 [inline]
-RIP: 0010:__cfg80211_bss_update+0x12b0/0x2060 net/wireless/scan.c:2117
-Code: c1 e8 03 42 80 3c 38 00 74 08 4c 89 f7 e8 d8 fc be f6 49 ff 06 e9 ae 01 00 00 e8 0b cc 33 f6 e9 a4 01 00 00 e8 01 cc 33 f6 90 <0f> 0b 90 4c 8b 2c 24 48 c7 c0 f0 86 23 92 48 c1 e8 03 0f b6 04 28
-RSP: 0018:ffffc90000a481c8 EFLAGS: 00010246
-RAX: ffff8880203b1f80 RBX: ffff88807c8bcc00 RCX: 8000000000000300
-RDX: 0000000000000100 RSI: 0000000000000001 RDI: 0000000000000000
-RBP: dffffc0000000000 R08: 0000000000000100 R09: 1ffff1100b01f889
-R10: dffffc0000000000 R11: ffffed100b01f88a R12: ffff8880580b0190
-R13: ffff8880580b0190 R14: ffff88807c8bcc00 R15: 0000000000000001
-FS:  0000555578271500(0000) GS:ffff888122d5e000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f0d3f215440 CR3: 0000000078c48000 CR4: 00000000003526f0
-Call Trace:
- <IRQ>
- cfg80211_inform_single_bss_data+0xc50/0x1df0 net/wireless/scan.c:2444
- cfg80211_inform_bss_data+0x25b/0x3be0 net/wireless/scan.c:3305
- cfg80211_inform_bss_frame_data+0x51a/0xae0 net/wireless/scan.c:3401
- ieee80211_bss_info_update+0x791/0xa50 net/mac80211/scan.c:237
- ieee80211_scan_rx+0x552/0xa40 net/mac80211/scan.c:371
- __ieee80211_rx_handle_packet net/mac80211/rx.c:5448 [inline]
- ieee80211_rx_list+0x376d/0x4300 net/mac80211/rx.c:5797
- ieee80211_rx_napi+0x1ad/0x3d0 net/mac80211/rx.c:5822
- ieee80211_rx include/net/mac80211.h:5509 [inline]
- ieee80211_handle_queued_frames+0xe4/0x1d0 net/mac80211/main.c:452
- tasklet_action_common+0x2d7/0x490 kernel/softirq.c:1003
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:817
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1073 [inline]
- sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1073
- </IRQ>
- <TASK>
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0010:deref_stack_reg+0x1/0x220 arch/x86/kernel/unwind_orc.c:418
-Code: ff 48 89 4c 24 18 e8 7e 5c dc 00 48 8b 4c 24 18 e9 f2 fe ff ff 0f 1f 40 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 55 <41> 57 41 56 41 55 41 54 53 48 83 ec 10 48 89 d3 49 89 f0 49 89 ff
-RSP: 0018:ffffc9000330f910 EFLAGS: 00000283
-RAX: fffffffffffffff0 RBX: ffffffff92d0e7a6 RCX: 0000000000000000
-RDX: ffffc9000330fa08 RSI: ffffc9000330fe10 RDI: ffffc9000330f9c8
-RBP: 1ffffffff25a1cf5 R08: ffffc9000330fe10 R09: 0000000000000000
-R10: ffffc9000330fa18 R11: fffff52000661f45 R12: dffffc0000000000
-R13: ffffffff92d0e7a7 R14: ffffc9000330f9c8 R15: ffffc9000330fa10
- unwind_next_frame+0x19bd/0x2550 arch/x86/kernel/unwind_orc.c:-1
- arch_stack_walk+0x11b/0x150 arch/x86/kernel/stacktrace.c:25
- stack_trace_save+0xa9/0x100 kernel/stacktrace.c:122
- ref_tracker_free+0x11e/0x830 lib/ref_tracker.c:306
- __netns_tracker_free include/net/net_namespace.h:393 [inline]
- put_net_track include/net/net_namespace.h:408 [inline]
- __sk_destruct+0x546/0xa30 net/core/sock.c:2405
- sock_put include/net/sock.h:2051 [inline]
- unix_release_sock+0x9c9/0xbd0 net/unix/af_unix.c:757
- unix_release+0x92/0xd0 net/unix/af_unix.c:1218
- __sock_release+0xa0/0x1f0 net/socket.c:733
- sock_close+0x1c/0x30 net/socket.c:1527
- __fput+0x408/0xa40 fs/file_table.c:513
- fput_close_sync+0x11f/0x240 fs/file_table.c:619
- filp_close_sync fs/open.c:1632 [inline]
- __do_sys_close fs/open.c:1655 [inline]
- __se_sys_close+0xa2/0x160 fs/open.c:1642
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007fb00f5a8e07
-Code: 44 00 00 48 83 ec 10 48 63 ff 45 31 c9 45 31 c0 6a 01 31 c9 e8 3a c0 fb ff 48 83 c4 18 c3 0f 1f 44 00 00 b8 03 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 e8 ff ff ff f7 d8 64 89 02 b8
-RSP: 002b:00007ffe3f6f5af8 EFLAGS: 00000246 ORIG_RAX: 0000000000000003
-RAX: ffffffffffffffda RBX: 0000000000000005 RCX: 00007fb00f5a8e07
-RDX: 0000000000000000 RSI: 0000000000008933 RDI: 0000000000000005
-RBP: 0000000000000003 R08: 0000000000000000 R09: 00000000fffffff9
-R10: 0000000000000002 R11: 0000000000000246 R12: 00007ffe3f6f5b80
-R13: 00007fb00f63e9ff R14: 00007ffe3f6f5f20 R15: 0000000000000003
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	ff 48 89             	decl   -0x77(%rax)
-   3:	4c 24 18             	rex.WR and $0x18,%al
-   6:	e8 7e 5c dc 00       	call   0xdc5c89
-   b:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
-  10:	e9 f2 fe ff ff       	jmp    0xffffff07
-  15:	0f 1f 40 00          	nopl   0x0(%rax)
-  19:	90                   	nop
-  1a:	90                   	nop
-  1b:	90                   	nop
-  1c:	90                   	nop
-  1d:	90                   	nop
-  1e:	90                   	nop
-  1f:	90                   	nop
-  20:	90                   	nop
-  21:	90                   	nop
-  22:	90                   	nop
-  23:	90                   	nop
-  24:	90                   	nop
-  25:	90                   	nop
-  26:	90                   	nop
-  27:	90                   	nop
-  28:	90                   	nop
-  29:	55                   	push   %rbp
-* 2a:	41 57                	push   %r15 <-- trapping instruction
-  2c:	41 56                	push   %r14
-  2e:	41 55                	push   %r13
-  30:	41 54                	push   %r12
-  32:	53                   	push   %rbx
-  33:	48 83 ec 10          	sub    $0x10,%rsp
-  37:	48 89 d3             	mov    %rdx,%rbx
-  3a:	49 89 f0             	mov    %rsi,%r8
-  3d:	49 89 ff             	mov    %rdi,%r15
-
-
+Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../testing/selftests/net/vlan_macsec_mtu.sh  | 215 ++++++++++++++++++
+ 2 files changed, 216 insertions(+)
+ create mode 100755 tools/testing/selftests/net/vlan_macsec_mtu.sh
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+Test output on v7.4-rc6 (x86_64 VMware VM).
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+With only this patch applied (i.e. without the fix), exit status 1:
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+TEST: VLAN MTU clamped on lower device MTU shrink                   [FAIL]
+	vlan10 mtu 1464, expected 1364
+TEST: VLAN MTU clamped on small lower device MTU shrink             [FAIL]
+	vlan10 mtu 1464, expected 1460
+TEST: VLAN MTU clamped to zero when macsec MTU below VLAN header size   [FAIL]
+	vlan10 mtu 2, expected 0
+TEST: VLAN MTU limit saturates when macsec MTU below VLAN header size   [FAIL]
+	vlan10 mtu 9000 accepted, expected rejection
+TEST: VLAN MTU clamped to zero over non-macsec lower device         [ OK ]
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+With the full series applied, exit status 0:
 
-If you want to undo deduplication, reply with:
-#syz undup
+TEST: VLAN MTU clamped on lower device MTU shrink                   [ OK ]
+TEST: VLAN MTU clamped on small lower device MTU shrink             [ OK ]
+TEST: VLAN MTU clamped to zero when macsec MTU below VLAN header size   [ OK ]
+TEST: VLAN MTU limit saturates when macsec MTU below VLAN header size   [ OK ]
+TEST: VLAN MTU clamped to zero over non-macsec lower device         [ OK ]
+
+Sabotaging macsec0 creation (an ip wrapper failing the macsec link
+add) makes the four macsec cases report "failed to create macsec0"
+and FAIL with exit status 1, while mtu_shrink_to_zero still passes:
+a failed setup no longer aborts the run with an arithmetic error or
+report a false PASS.
+
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 875ce04438149..ec8414a68b923 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -135,6 +135,7 @@ TEST_PROGS := \
+ 	veth.sh \
+ 	vlan_bridge_binding.sh \
+ 	vlan_hw_filter.sh \
++	vlan_macsec_mtu.sh \
+ 	vrf-xfrm-tests.sh \
+ 	vrf_route_leaking.sh \
+ 	vrf_strict_mode_test.sh \
+diff --git a/tools/testing/selftests/net/vlan_macsec_mtu.sh b/tools/testing/selftests/net/vlan_macsec_mtu.sh
+new file mode 100755
+index 0000000000000..9900540ef4a28
+--- /dev/null
++++ b/tools/testing/selftests/net/vlan_macsec_mtu.sh
+@@ -0,0 +1,215 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Test VLAN MTU propagation over macsec. macsec cannot offload the VLAN
++# header, so a VLAN over macsec may use at most macsec_mtu - 4 bytes.
++# When the underlying device MTU shrinks, the VLAN MTU must be clamped
++# to that limit as well.
++
++# shellcheck disable=SC1091,SC2034,SC2154,SC2317
++source lib.sh
++
++ALL_TESTS="
++	mtu_shrink
++	mtu_shrink_small
++	mtu_shrink_below_vlan_hlen
++	mtu_limit_no_wrap
++	mtu_shrink_to_zero
++"
++
++setup_prepare()
++{
++	setup_ns NS || exit $?
++	defer cleanup_all_ns
++
++	if ! ip -n "$NS" link add name probe0 type dummy 2>/dev/null ||
++	   ! ip -n "$NS" link add link probe0 name probe1 type macsec \
++		encrypt off 2>/dev/null ||
++	   ! ip -n "$NS" link add link probe0 name probe2 type vlan id 1 \
++		2>/dev/null; then
++		log_test_skip "dummy, macsec or 8021q support is missing"
++		exit "$EXIT_STATUS"
++	fi
++	ip -n "$NS" link del dev probe0
++}
++
++create_stack()
++{
++	ip -n "$NS" link add name lower0 type dummy
++	check_err $? "failed to create lower0"
++	defer ip -n "$NS" link del dev lower0
++	ip -n "$NS" link set dev lower0 up mtu 1500
++	check_err $? "failed to bring lower0 up"
++
++	ip -n "$NS" link add link lower0 name macsec0 type macsec encrypt off
++	check_err $? "failed to create macsec0"
++	defer ip -n "$NS" link del dev macsec0
++	ip -n "$NS" link set dev macsec0 up
++	check_err $? "failed to bring macsec0 up"
++
++	ip -n "$NS" link add link macsec0 name vlan10 type vlan id 10
++	check_err $? "failed to create vlan10"
++	defer ip -n "$NS" link del dev vlan10
++	ip -n "$NS" link set dev vlan10 up
++	check_err $? "failed to bring vlan10 up"
++
++	return "$RET"
++}
++
++mtu_get()
++{
++	ip -n "$NS" link show dev "$1" | sed -n 's/.* mtu \([0-9]*\).*/\1/p'
++}
++
++mtu_is()
++{
++	local dev=$1; shift
++	local mtu=$1; shift
++
++	[[ $(mtu_get "$dev") == "$mtu" ]]
++}
++
++mtu_shrink()
++{
++	local overhead macsec_mtu expected
++
++	RET=0
++	create_stack || {
++		log_test "VLAN MTU clamped on lower device MTU shrink"
++		return
++	}
++
++	overhead=$((1500 - $(mtu_get macsec0)))
++	ip -n "$NS" link set dev lower0 mtu 1400
++	check_err $? "failed to shrink lower0"
++
++	# Derive the target from the intended macsec MTU and wait for it, so
++	# a failed shrink cannot alias vlan10's initial MTU and pass trivially.
++	macsec_mtu=$((1400 - overhead))
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 "$macsec_mtu"
++	check_err $? "macsec0 mtu $(mtu_get macsec0), expected $macsec_mtu"
++
++	expected=$((macsec_mtu - 4))
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan10 "$expected"
++	check_err $? "vlan10 mtu $(mtu_get vlan10), expected $expected"
++
++	log_test "VLAN MTU clamped on lower device MTU shrink"
++}
++
++mtu_shrink_small()
++{
++	local overhead macsec_mtu expected
++
++	RET=0
++	create_stack || {
++		log_test "VLAN MTU clamped on small lower device MTU shrink"
++		return
++	}
++
++	# A shrink by exactly VLAN_HLEN leaves the VLAN MTU equal to the
++	# macsec MTU, so the propagation must be scheduled against the
++	# reduced limit, not the raw lower device MTU.
++	overhead=$((1500 - $(mtu_get macsec0)))
++	ip -n "$NS" link set dev lower0 mtu 1496
++	check_err $? "failed to shrink lower0"
++
++	macsec_mtu=$((1496 - overhead))
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 "$macsec_mtu"
++	check_err $? "macsec0 mtu $(mtu_get macsec0), expected $macsec_mtu"
++
++	expected=$((macsec_mtu - 4))
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan10 "$expected"
++	check_err $? "vlan10 mtu $(mtu_get vlan10), expected $expected"
++
++	log_test "VLAN MTU clamped on small lower device MTU shrink"
++}
++
++mtu_shrink_below_vlan_hlen()
++{
++	local overhead
++
++	RET=0
++	create_stack || {
++		log_test "VLAN MTU clamped to zero when macsec MTU below VLAN header size"
++		return
++	}
++
++	# Shrink the lower device until the macsec MTU is below VLAN_HLEN:
++	# the saturated limit is 0 and the VLAN MTU must follow it, matching
++	# the MTU a newly created VLAN gets over such a macsec device.
++	# Without the fix the VLAN keeps its old MTU.
++	overhead=$((1500 - $(mtu_get macsec0)))
++	ip -n "$NS" link set dev lower0 mtu $((overhead + 2))
++	check_err $? "failed to shrink lower0"
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
++	check_err $? "macsec0 mtu $(mtu_get macsec0), expected 2"
++
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan10 0
++	check_err $? "vlan10 mtu $(mtu_get vlan10), expected 0"
++
++	log_test "VLAN MTU clamped to zero when macsec MTU below VLAN header size"
++}
++
++mtu_limit_no_wrap()
++{
++	RET=0
++	create_stack
++
++	# macsec accepts MTUs below VLAN_HLEN (min_mtu is 0). The VLAN limit
++	# must saturate at 0 instead of wrapping around, both for manual MTU
++	# changes and at creation time.
++	ip -n "$NS" link set dev macsec0 mtu 2
++	check_err $? "failed to set macsec0 mtu 2"
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
++	check_err $? "macsec0 mtu $(mtu_get macsec0), expected 2"
++
++	! ip -n "$NS" link set dev vlan10 mtu 9000 2>/dev/null
++	check_err $? "vlan10 mtu 9000 accepted, expected rejection"
++
++	# MTU 1 pins the limit at 0: it would be accepted both by a wrapped
++	# limit and by a limit that forgot the VLAN_HLEN reduction.
++	! ip -n "$NS" link set dev vlan10 mtu 1 2>/dev/null
++	check_err $? "vlan10 mtu 1 accepted, expected rejection"
++
++	ip -n "$NS" link add link macsec0 name vlan20 type vlan id 20
++	check_err $? "failed to create vlan20"
++	defer ip -n "$NS" link del dev vlan20
++
++	mtu_is vlan20 0
++	check_err $? "vlan20 mtu $(mtu_get vlan20), expected 0"
++
++	log_test "VLAN MTU limit saturates when macsec MTU below VLAN header size"
++}
++
++mtu_shrink_to_zero()
++{
++	RET=0
++
++	ip -n "$NS" link add name lower1 type dummy
++	check_err $? "failed to create lower1"
++	defer ip -n "$NS" link del dev lower1
++	ip -n "$NS" link set dev lower1 up mtu 1500
++	check_err $? "failed to bring lower1 up"
++
++	ip -n "$NS" link add link lower1 name vlan30 type vlan id 30
++	check_err $? "failed to create vlan30"
++	defer ip -n "$NS" link del dev vlan30
++	ip -n "$NS" link set dev vlan30 up
++	check_err $? "failed to bring vlan30 up"
++
++	# A lower device that does not reduce the VLAN MTU can legitimately
++	# reach MTU 0; the VLAN must still follow it down to 0.
++	ip -n "$NS" link set dev lower1 mtu 0
++	check_err $? "failed to set lower1 mtu 0"
++
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan30 0
++	check_err $? "vlan30 mtu $(mtu_get vlan30), expected 0"
++
++	log_test "VLAN MTU clamped to zero over non-macsec lower device"
++}
++
++trap defer_scopes_cleanup EXIT
++setup_prepare
++tests_run
++
++exit "$EXIT_STATUS"
+-- 
+2.25.1
+
