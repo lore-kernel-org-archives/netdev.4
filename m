@@ -1,74 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798751762;
-	b=KL6kYzyoZvPW9oJI7YJR3p7CzTCQwyENMgQ+R0btBXoDmy0XwzNjqWVs+7lHwvNp44OV
-	 OGgRAV+JywpdTBaAsKRmXrfmLLDOVbWjR1b7uQe4pQNCszMg7pIPbE1T3VBQoM1o7J+G6
-	 L82gzX62B+HdSoqQB7ni2F5ZbWUt87ZTOYtokjgDKvUbBp8VMefANgaHSI504MQFznGfo
-	 +1Dhk8nn4r6T2HMYA88kL4Xuy57yk6UbVPSqIjuetrBZD70ugvwHQE5kHzLH6hcdIikAE
-	 CcdwnvPlismcdR1NFAFX9sBwPLAHM4r/zEf8A/hJgbI7/ZelqBSh6dGbn4a+kimjdwQ==
+	t=1798751845;
+	b=QE4gmZ5ftdJgM2hW/hhQX0hAqQbMmiHeNwIT9zKkIOXSd5aYGfo078N1zwMDHVfSqnX6
+	 cvmyuR5HaBqCmSjA0N2osQ97rEB+GYqofGCGioiCaTl67v75qyoofQXaCeIXgs97v0W6y
+	 XSANxeUiEEUdlsiHqqrq3ez3xEmDT36WeEPZDx2gZj2sR/3j2X60kQ083q2QGHTHF++3S
+	 JChW4tZ4UPoagum6hev+TlFy+rLbWIxja1cf1glrg93KVktYHycTbOOijhWHOqOLm9J/T
+	 ACTIs4wh9+V0URDPfxwP/pxY2a9v8yR7YfaSvEon3wKdwCYnOadwi/YkDVezkmgjDmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798751762;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=AgIK8pr+gBRoR200AqLp+fN2o2HrZRYWuUR6vIMxPxM=;
-	b=uNuAWin9E74ix7e8MgBoj6QQZ9vRc/mn82jBPYXVtPK0rixW/oYTVg1gc5C9k3fLIq0v
-	 vNNkc8LIX5xh+xIszegsjy8fn/gWAE0drqYjkF3DYon+Bg6A27WawgTlA8C68589JcTX3
-	 MVkLmMMCErhsL2RQd6IAfanon6tUO1U7vOBv02UTCJCApYJyUzJbREFg3RehdxTwZ7GOL
-	 yQpCZTEBmdzxHUTk8rMAB5w5AZxyfzCn4VKKL9hz1T2d2zFIdf0C1+rpwlqex5IVa0Qwr
-	 5GZhqeOb3prv0NefNoc2L3GMdeURV233YmM8JZvIHFPqZeqs13IHGYSdD4naipNh2Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798751845;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=9ssSc4OaHtNkcDRuhkivoJly75xlijEPEZXE6ntelMI=;
+	b=aT91LTCHMvFfamu3Omg+BH/4lipEqxYilmt/OqxbLHKdlTl7rOnW867UB3+gjy4Gbujz
+	 Z7V8ZCNSxG8SShHFkWr7f5EgjubuL6r0Xu3P3Fo2rflFHZ/zp5dHbiIHBvxA7Hm9mOnQx
+	 GRVAOQ0r7Nitj7v9DXg57TQGRE3xY2Um8mkx1IOPlTS7ww82dYWvDBfaf2RuJDSlFMXo9
+	 ALnNbzH9SH7NwVMQY0jg9dGPctMYOqWyGI+p+AvqgKHA+rftQUUvDl6Vu7MpTG2NXzsvl
+	 TtdoGD3j6s2fPsDQoElAb5QZtVUc4uHvPISSGC5Z7eUzx5FEI8wSXMXvrx8wtJBE+og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EshUT3Bd;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYHVtXdr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C36E1606A683
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 21:16:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C36E1606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736B4606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 21:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EshUT3Bd
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9545d18b186so113391585a.2
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 13:16:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798751761; x=1799356561; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AgIK8pr+gBRoR200AqLp+fN2o2HrZRYWuUR6vIMxPxM=;
-        b=EshUT3BdzLKtrqqEvwbLAZVnsENb297M69KONeg/VXdSpmYTUlU334678aAbA50OlU
-         /6xlHC++MDPff2M1wfW0Qxr+TDnJNN1g4H2fz4u/e+7MAmSZseolzTfJmMK6cM5aptsC
-         l2243j4ziA1sU2kkxHoAgKjDUl/KOMiAE39ogd2k0vqnP9ac81zQGc5MeQP6y14m7Sfj
-         BcF2E/kcznRDLsWDrYED/PXYAt9suDaea4X6ljEWvaOGg24XryRAoe77icHxjKwMHJen
-         lPlOZrhqHU3YkniC21byCWhz/K3IK85iaAinhTMbsJQI6BOl/QkMV1uh8TXhDyav3rhA
-         iTKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798751761; x=1799356561;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AgIK8pr+gBRoR200AqLp+fN2o2HrZRYWuUR6vIMxPxM=;
-        b=wvWQJPj8vmw+rbPzHy46JPlAEfwFRvWXQtFkLhT+g3TDqzI6mMhNGpQncEboDzkaxd
-         /kFoagydcqrwEMfByAuqjkfuulDvFbTLYXZ0QJpV2p5ovJhVHiA2oxq56fFOmFH4c70F
-         90SIK8ThQH4/n07jiD+AUcq/iXfSzNS5eU7mJLQfbRHaPZOyGhZdVKSNd9iLN3XW4Own
-         QxOyaDIdQ9J77LA9U6hGIy1LUsl8J4vSpzCgnF4UXXNBD4FEr6QpjIjFC2M98mD8DVEd
-         rYQ5akR15/9E8bH8NbwmYqvdT9YCJdR6G6NgmshvdtAtOUY5GpzTQg/u2kWUQsjhrI6h
-         QGxw==
-X-Forwarded-Encrypted: i=1; AL+hErHs4j8llwDYzKUT4VmBDyUpT4nCuQVc+JHo2x2xxx+k/6Sv7lWfOUse5qdL8r6acUHAgphSKbI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDnbeARQLo6WACjFtDlDsrD3u61tqO8D8WMTQnvEWjCCgup5SR
-	tDYSs6vM0TlAik63WtOlPLajVQWFtbmyeeY8Em/Ocxg+90Lqll8QjLWYbbZHVgOZT8RJIeinGQH
-	bWm6Qzcyt1A==
-X-Received: from qkpm19.prod.google.com ([2002:a05:620a:2913:b0:94a:d393:3d21])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3c17:b0:94c:9f1a:ccbf
- with SMTP id af79cd13be357-9562ad9106emr3808921885a.34.1798751760493; Thu, 31
- Dec 2026 13:16:00 -0800 (PST)
-Date: Thu, 31 Dec 2026 16:15:59 -0500
-In-Reply-To: <20261224-kbug-l2877-v3-1-6d078ed478bc@illinois.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYHVtXdr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DC861F000C4;
+	Thu, 31 Dec 2026 21:17:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798751845;
+	bh=9ssSc4OaHtNkcDRuhkivoJly75xlijEPEZXE6ntelMI=;
+	h=From:Subject:Date:To:Cc;
+	b=YYHVtXdrOY82IT7aOhutMt82S6a3xuDzH+GkIfLRiS6nsiJzJOKE9JZ5F/PoavFdo
+	 gsjrDVc2t3Ur3uhveLxJwXT5ngwTYnwXwNpxragL+LLDKjAyeTWcXwbbxwcNLJ2vkG
+	 GhIzf2Qfo5N9ayO1hxJlz7yMe/gN7PacsBr9bVboAXMaLggFv/5A4uB+Fp4G+eo9R9
+	 QWE+RpQQTp2peOQqDm3KOkskHHa9PYSe6vzRrTSCzaKv23EDgp180Di6YN1xdChZeO
+	 bNcxjWznF3JgHN2D5wVSX3MOKsfRI8DPy3R6LLpAHzDEjQtwRKRRVMAmqOlNMwg8WD
+	 4aJY5T+E6TUMQ==
+From: Linus Walleij <linusw@kernel.org>
+Subject: [PATCH net v3 0/2] net: dsa: fix default and global DSCP APP
+ priority selection
+Date: Thu, 31 Dec 2026 22:17:19 +0100
+Message-Id: <20261231-dcb-app-mask-v3-0-463ac8fb02d4@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,40 +53,58 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261224-kbug-l2877-v3-1-6d078ed478bc@illinois.edu>
-Message-ID: <willemb.35a525d86a040@google.com>
-Subject: Re: [PATCH net v3] r8152: Initialize the read buffer in generic_ocp_read()
-From: Willem de Bruijn <willemb@google.com>
-To: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: hayeswang <hayeswang@realtek.com>, linux-usb@vger.kernel.org, 
-	netdev@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23NSw6CMBSF4a00d8w1tE0fMnIfxkEpF2hQIC1pN
+ IS9m3SkxvHJ958dEsVACRq2Q6QcUlhmaJisGPjRzQNh6KBhIGqhueAaO9+iW1d8uDShlqr1Vik
+ 6dz1UDNZIfXiW3BVm2uBWMRhD2pb4KheZl+l/LXPk6KUWhitnvKXLRHGm+2mJQyll8aGF/dECa
+ zSm160UytZn/aWP43gDRzj9zuwAAAA=
+X-Change-ID: 20261216-dcb-app-mask-635bc855e9df
+To: Oleksij Rempel <o.rempel@pengutronix.de>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Thomas Graf <tgraf@suug.ch>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+ netdev@vger.kernel.org, Linus Walleij <linusw@kernel.org>
+X-Mailer: b4 0.16.0
 
-Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
-> 
-> generic_ocp_read() returns without writing the caller's buffer when the
-> device is inaccessible, and get_registers() accepts a short transfer.
-> Most callers ignore the result, so stack or heap contents can reach user
-> space, for example via ethtool -S.
-> 
-> Zero the buffer before reading, and fail a short transfer with
-> -EREMOTEIO so that it gets the existing 0xff fill.
-> 
-> Found by a static analysis tool.
-> 
-> Fixes: ac718b69301c ("net/usb: new driver for RTL8152")
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-> ---
-> Changes in v3:
-> - Go back to kmalloc() and fail a short transfer with -EREMOTEIO, so
->   that it gets the 0xff fill (Vadim Fedorenko, Sashiko).
-> - v1: https://lore.kernel.org/all/20261214-kbug-l2877-v1-1-8c9b8371f041@illinois.edu/
-> - v2: https://lore.kernel.org/all/20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu/
+Select the highest configured default priority on each DSA port and
+keep global DSCP mappings in sync with the replicated APP entries.
+Both fixes use existing DCB mask helpers. The exported single-match
+helper and its FCoE and iSCSI users are unchanged.
 
-Please rebut Sashiko medium and higher findings or address them in a next version.
+An LLM helped out with the patch series.
 
-pw-bot: cr
+---
+Changes in v3:
+- Use existing DCB mask helpers in DSA and drop the DCB core change.
+- Split out the default priority fix.
+- Limit DSCP reselection to switches that replicate APP entries.
+- Skip unchanged mappings and undo only successful hardware writes.
+- Check APP priority and DSCP bounds before updating the table.
+- Link to v2: https://patch.msgid.link/20261228-dcb-app-mask-v2-0-77f6b3258096@kernel.org
+
+Changes in v2:
+- Prepend a DSA helper fix for DSCP deletion and add/delete rollback.
+- Clarify the development RTL8366RB reproduction and KSZ9893 results.
+- Describe bitmap semantics for FCoE, iSCSI and ixgbe callers.
+- Target net for both bug fixes.
+- Link to v1: https://patch.msgid.link/20261216-dcb-app-mask-v1-1-c362715a7c8e@kernel.org
+
+---
+Linus Walleij (2):
+      net: dsa: select the highest configured default APP priority
+      net: dsa: keep global DSCP mappings in sync with APP priorities
+
+ net/dsa/user.c | 134 ++++++++++++++++++++++++++++++---------------------------
+ 1 file changed, 70 insertions(+), 64 deletions(-)
+---
+base-commit: 8bfefbc8a65696fc8ce2beb5b981bc3bfb298a7b
+change-id: 20261216-dcb-app-mask-635bc855e9df
+
+Best regards,
+--  
+Linus Walleij <linusw@kernel.org>
+
