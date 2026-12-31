@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798754845;
-	b=zo8N23JZrJGKsp4UUkqDUHTxsh0I30a5iGDvHtGhsGvG9SldAHea4x/ZgIjQg0QjVGK6
-	 PMlEhA8l93Nj7vePeS5203ewv2vWWpfE3l82oeKwkJh+UhOh+Xa71xQRSNDA9NRW+rwPT
-	 KpJGemCw/klyGFxIZrc63bfQNMcj7vjJCtOZWvxanPjrXAYBjtcmo9mNJcAraHudGuorJ
-	 T0mSuUSutppnJZW8Op9TMEORmfYSBPVoqlSj2AocMQ6ocFOMJbFZ0mCDsdg1OqW8trPW5
-	 N7w9wfrfFyaLLvehrRffXnnPGtS5Llj3ZSqQX9iokX53Jfb+/Ak+/xplveFeqbu0sYw==
+	b=BTKyRM7E0TF0Ys/Hho53+OdJusDmPS0SZ5UnNTmSefYYOs39ePu4bB3p7icNyv+sobnU
+	 EEbruIdZR7O1GtqIpW7AYnmGda/GmFwMd0LdmyLbP/CLGWry3jrJ3+9/0VDF7mYfzQH0Z
+	 1b1P8Ou13mbmNrViBBH8/GXy+wTkdiUHubJEwMoDeItLIbiXXoKYfDGNQA/GcWWWtaCAI
+	 MHhTo1U8sBOlmXranTkTN80+snxui960ts+6TKVVlaNU+Au6G9j0WqctdtsRuE2ZdpN6t
+	 XNQF9LiT0zBvnCxQ8secC/8e2HcGEsCO5j+NQmktGIchTMs7+r8WVyBwEM7lL0M8pLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798754845;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+CT0W2y35tpeft+oIESISpZI/eLjfWmVnTrA3977mMI=;
-	b=aeD7A72K6M1afrGXsW8T269CtropRhHabYP6hOm/+qs0glxSPk6H450DFbotjsNnh/xW
-	 AeBBLCCkuKLy8iS9FdGBhvwi1vfDNPTVeudI1iWKu/0ycMAt0qu+tgZP+vzsjmHOFt89A
-	 EMBqRE3RW543ONIj8kEPCkHXQy6dMUV/tlTKB6+688uojCXNNQTcdQzPYyGrnXSDR+SJC
-	 7JSdNBP/q3lS4lfx2u+/0nroJLgbM4vajitrLy5tVyPl9EH+qzfgl/XsQPcf7T/g2lnG+
-	 1p59kk4nsHDd0eRZewLjCpChF5TK4bCQtuTp85aRjPn/QQCd+88Hg6CASvHKcoCFJtQ==
+	bh=WZedqmPCKc+rH1aZP0dcgfUr3RMYC9A0B99Ny8bFWYg=;
+	b=k00q3QArtHnUdLag+Te58S4D4FdjbKsXvQcdzpfI9NYoOT8mn5uKWCho2lMGuPTKtrnV
+	 ip1JnUoOLB46E3lC1TVp7yddOFoIAtd1erf8lZDyVodwo6d7ZwRruCLsupDDVTgRnyDtq
+	 ACKt8LsWsDEzEDUUC5lzghEmKO2jwXem5cJ9DZkUpEh9Y1m9QSYRWUx/bD9+HX4qMUZWG
+	 vdcd17QgWczuqmwIhMdJ2IYvc/Gf27tUXbI3BZ6N3kzRh4M5gP8VRwgME2IxqT2s2MwRa
+	 g77kGTyFFNNZivbk4yhKmPPVHXy/aebB4APrVHc7XU3si9F7hcjhbiBCY/nVxNrL9bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=PYs066Hf;
-	arc=none smtp.remote-ip=209.85.216.99
-Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b="BJ/WVP+Z";
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 169AC606A687
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 22:07:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 169AC606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801DF606A68E
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 22:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 801DF606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=PYs066Hf
-Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3bbf844da7dso3126152a91.3
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:07:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=BJ/WVP+Z
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3bcb3cd4095so2207362a91.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:07:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798754843; x=1799359643; darn=vger.kernel.org;
+        d=purestorage.com; s=google2022; t=1798754845; x=1799359645; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+CT0W2y35tpeft+oIESISpZI/eLjfWmVnTrA3977mMI=;
-        b=PYs066Hf+XvU5NBimWklSo2RfuRCiuta6H1CoeI0ncRRUCkb8/yYwH56m788772yto
-         NEvQbBku428gdKijpLca3yDfVAlR4WY4cJRGFvhMKfgptIAsWzLOZdiiLb9x/anosOlA
-         ikUu32a2ebCeoXgc2KOA9LhYzNpqucuS4qqcWazsaqVKpZyu/3Z0yeMv+DjnN7NNofQt
-         yS3iyLoz7YqaS4TUbItZaLupNrwdXJeVH1aBtj13tglYsIArqatH+j5dffjwg/rKTbht
-         Mapw3OK/FG5iULX8AzcUP+PQ8K7eGoj/iTDz4mjgJ7fC7YoHDuik7pG4l+OVsbOAWcxN
-         JpZw==
+        bh=WZedqmPCKc+rH1aZP0dcgfUr3RMYC9A0B99Ny8bFWYg=;
+        b=BJ/WVP+ZOqr3OEOORY+b3+EkRtsdo+/YILbknHooe9TVjnXeZFTb30pCulP06pMlWP
+         AsR+T6+1pMLV56iElojH/lSSXP9luYkjO15+0j/mXjD0J8T36pBOPPvTuTTYw5LxpGgc
+         W71AC8fAiyDhctnrW+D3yy+8Tn1PT3RtBxV+XdXUtozPZn4v16tnYmlJHup3yG/GhhAH
+         lV40dS9jm0utkUH3Hdutv+GIAQbGNzUda/kh+OjqltW3/MXah1eVg4t+P18JnrHdv84v
+         5G22+YuJFPRLnAwv5KvvqmTEoPXBdHLvO2e2xWK6UpYrbwLEEShC3uyOoCZypg0l28yk
+         ozvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798754843; x=1799359643;
+        d=1e100.net; s=20260707; t=1798754845; x=1799359645;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+CT0W2y35tpeft+oIESISpZI/eLjfWmVnTrA3977mMI=;
-        b=k8j2kpIMSKxI0WYSdViN/QsCgbeVkIKzo6cS1qz/tOxePaemVoT2EuaHxUFAPGkflg
-         4Y9nnmD4CedrgVVMw/lyKkpMasX/ca8acBcpZblKFUVkETyDvJxlMhhhHyUa+CfxtsYh
-         M2E/OTWq925eRWQ3CekfmPa4+2bOGqs5TyifIsT1icmVjfUUNsAIjImrCXOIW0q/PsMH
-         0B5if3vyyHyFW1v5HuRzju82YzFNdKgME03XLjznzsUoPZDFehUQNsv0zI/ct9+N5Mev
-         LdpHA6AdcXRgeB6DPZFcLvNqJbjD9rdO3Ruu3SCvdUiNd3bM8m4XO/UtlpyWq/e/icSL
-         tgqg==
-X-Gm-Message-State: AB4q+uGqzipUeqLfrYhEP3t/IrDG6sGNFzKVyGkbY/7O1A3l31RQUSdn
-	JQqlCOgFukiEsDxR6KidtdepneSRFv27XF9htCHW7NgM8ybnggooGj/DRqplAPVnTrn31kVw6vW
-	DJY56Jf6uakaOYHICymm3iqb3DgHfm1ea1t42WoXskPy26ipajZrl
-X-Gm-Gg: AZFdTZeygr6KX+LFiYz8NE6chYl9JwT3tkSKXEKC7rpPOpWt9g+hWwwzsQTOCs/OfJi
-	fKr949ahFr4LVHkuFVk7G1/gjBoGY9Nv3wUjamiXQw9+Xa32+hYcrrPOV8hVTiFq9r+/LV/fBKw
-	K01LtFm/b1uzIhXoUxtYsXvX888mqUv6Wqt/k1d1XJiF+2GymviHOB3rvfEX+OYpZKjPQ6ayccT
-	xrztaP+PSbKx+CCh2JZuexFKddXMsR4ZRhKJ4inyOaApQw1QgNe0NsSYvv27soeI0yR4J5zdsLJ
-	YzMQ3KS5pf2ppUhEY1Uso5InyVQReFYSLvj89lo+qDd/66gW7EqPBDbmeqAidi8FTKpmQX8i53x
-	VTiNTxNILE2N2vl3Uyw1hMSZjk3vDTw==
-X-Received: by 2002:a17:90b:3c83:b0:3b9:7033:7df1 with SMTP id 98e67ed59e1d1-3bbbb7d8e60mr22150528a91.57.1798754843379;
-        Thu, 31 Dec 2026 14:07:23 -0800 (PST)
+        bh=WZedqmPCKc+rH1aZP0dcgfUr3RMYC9A0B99Ny8bFWYg=;
+        b=iViSCxmI4Lx2piFq7p1b5BJm5fNhmPutsBoh8RdpVnTkSRH6SsdbpkRtuq8oN6x6f5
+         Af65ZuzoXxoIEGZ4H/v/1NLXcE2d0fAa55TropPOdORhsm6hbOdJO83s0Tyudn/o4Kxv
+         MwV99UlpRUsG/KrVMzpzqnvjhtO1c9z42qllGHabW4YnMh/68O1f7VzVasvYaLPiUB70
+         xO4EiVU1KX/8LzPnvqi49V0agXsPrfOYBwqKMSsZfpPmqEjKMsCmR59blrqwMoeS2AVa
+         xLlrfS4XOA0FgLIAQSaiDywYc9c/haf11XyGAvzG/fzgQ2B9XMa8S6xGk1+2B16hNOKc
+         1v2g==
+X-Gm-Message-State: AB4q+uGZwtQgoyROlIhkmPwoXN0ILIw70D6YmUj7zw/F/wqe0jhrthRO
+	EpCZ8Bt5191/Nu/RH2ZMIWEIi9HbUF9FJO9LfeaI/f8QzzWp/wxFZ06niAMoxh4zFND28tT1Lvr
+	smllJLDYcVZuPXLsbuSrFbpCnZygEvQVRtg/CSoAGTtr8lixXJ7TL
+X-Gm-Gg: AZFdTZctQr7A4YnUjpbZV45Czs2ZKSNZL7zYkEQmVxyR5QoDf4KuHwhtF/t+AGgbnjq
+	vNyzJAGc72NTnz0+FcABujwGPFJWQOwwh/zGnwbTBTaVdLFy7EVjBUNBCH7xH9tpDkMirufifMF
+	gHljsekve+SE52+mR38rjCbMyuSkDIEDq12szft3N0CUbEksvalOAyoXuUF4BU54xV9fjzIjElT
+	5Tv7pxZvE0xXe2yml00yYJh8zxgrJZeMUwiBcvq1G9ehNNCug/bCsb/4hdWTCPzB32veSvJCIM1
+	uayy709ZdGOkn7AeshFcS8U7geXOApVNL7SpM+Qtb4Js98JMzFT26oP278nICY68nVm0d/JX6Vb
+	S1xy+QinGzS9+u27DUANZRXN1uLai3Q==
+X-Received: by 2002:a17:90a:1057:b0:3bb:bc2d:9a39 with SMTP id 98e67ed59e1d1-3bbbc2d9ecamr16699386a91.5.1798754844918;
+        Thu, 31 Dec 2026 14:07:24 -0800 (PST)
 Received: from c7-smtp-2026.dev.purestorage.com ([2620:125:9017:12:36:3:6:0])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bc3320fd79sm7930966a91.3.2026.12.31.14.07.23
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9b0d4f4aasm27569800a91.4.2026.12.31.14.07.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 14:07:23 -0800 (PST)
+        Thu, 31 Dec 2026 14:07:24 -0800 (PST)
 X-Relaying-Domain: purestorage.com
 Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 6F8C240115;
-	Thu, 31 Dec 2026 15:07:22 -0700 (MST)
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 0FECA40115;
+	Thu, 31 Dec 2026 15:07:24 -0700 (MST)
 Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
-	id 6CF6DDC08EA; Thu, 31 Dec 2026 15:07:22 -0700 (MST)
+	id 0CEC4DC08EA; Thu, 31 Dec 2026 15:07:24 -0700 (MST)
 From: Rishikesh Jethwani <rjethwani@purestorage.com>
 To: netdev@vger.kernel.org
 Cc: Jakub Kicinski <kuba@kernel.org>,
@@ -103,9 +103,9 @@ Cc: Jakub Kicinski <kuba@kernel.org>,
 	linux-doc@vger.kernel.org,
 	Rishikesh Jethwani <rjethwani@purestorage.com>,
 	Shuah Khan <shuah@kernel.org>
-Subject: [PATCH net v6 08/10] selftests: net: test TLS_TX racing with a blocked send()
-Date: Thu, 31 Dec 2026 15:03:45 -0700
-Message-ID: <20261231220634.2990932-9-rjethwani@purestorage.com>
+Subject: [PATCH net v6 09/10] selftests: net: tls_hw_offload: run small_buf for 1000 echoes
+Date: Thu, 31 Dec 2026 15:03:46 -0700
+Message-ID: <20261231220634.2990932-10-rjethwani@purestorage.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261231220634.2990932-1-rjethwani@purestorage.com>
 References: <20261231220634.2990932-1-rjethwani@purestorage.com>
@@ -120,767 +120,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Install TLS_TX while a plaintext send() is blocked on a corked socket.
-Without the TCP fix, TLS data can join an unmarked skb, stalling the
-connection or failing decryption.
+On mlx5, 100 echoes of 512 bytes can finish before the NIC arms its RX
+rule and resyncs. The test then fails with rx_tls_decrypted_packets=0
+despite a successful echo.
 
-Report the byte count over a control socket so the peer knows where
-to start TLS_RX. Until then, drain only leading plaintext to let the
-writer progress. For a full write, require unsent plaintext so TCP
-still has a chance to coalesce the data.
+Raise the client's echo count to 1000. On a CX9 pair the NIC decrypted
+944 packets instead of 0 to 13, and runtime rose from 31 to 59 ms.
+All 13 cases passed in ten consecutive runs.
 
-Verify both TLS records. Send the second after the peer receives the
-first so the next push can service any pending TX resync.
-
-Run five times and require hardware TX and a short write in the same
-run. Allow three attempts per run for setup failures only.
-
-On two mlx5 hosts (TLS 1.2 AES-GCM-128), the test failed in 5 of 5
-executions without the TCP fix and passed all 25 runs with the series.
-
+Fixes: ec7b283e11e4 ("selftests: net: add TLS 1.2 hardware offload tests")
 Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
 ---
- .../testing/selftests/drivers/net/hw/Makefile |   2 +
- .../selftests/drivers/net/hw/tls_hw_offload.c | 527 +++++++++++++++++-
- .../drivers/net/hw/tls_hw_offload.py          |  78 +++
- 3 files changed, 592 insertions(+), 15 deletions(-)
+ .../selftests/drivers/net/hw/tls_hw_offload.py    | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/tools/testing/selftests/drivers/net/hw/Makefile b/tools/testing/selftests/drivers/net/hw/Makefile
-index 809d84358d95..9062d0f6a273 100644
---- a/tools/testing/selftests/drivers/net/hw/Makefile
-+++ b/tools/testing/selftests/drivers/net/hw/Makefile
-@@ -98,6 +98,8 @@ include ../../../net/ynl.mk
- 
- include ../../../net/bpf.mk
- 
-+$(OUTPUT)/tls_hw_offload: LDLIBS += -lpthread
-+
- ifeq ($(HAS_IOURING_ZCRX),y)
- $(OUTPUT)/iou-zcrx: LDLIBS += -luring -lpthread
- endif
-diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-index 262e7200b8d2..a8802750c096 100644
---- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-+++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-@@ -17,11 +17,16 @@
- #include <time.h>
- #include <sys/time.h>
- #include <signal.h>
-+#include <pthread.h>
-+#include <poll.h>
-+#include <arpa/inet.h>
-+#include <sys/ioctl.h>
- #include <sys/types.h>
- #include <sys/socket.h>
- #include <netinet/in.h>
- #include <netinet/tcp.h>
- #include <netdb.h>
-+#include <linux/sockios.h>
- #include <linux/tls.h>
- 
- #include "../../../net/lib/ksft.h"
-@@ -86,6 +91,21 @@ static int verbose;
- 
- static int pause_mid;
- static int cap_rto;
-+static int send_race;
-+
-+#define RACE_PLAIN_LEN		(1 << 20)
-+#define RACE_TLS_LEN		16384
-+#define RACE_BUF_SIZE		65536
-+#define RACE_PLAIN_BYTE		0x5a
-+#define RACE_TLS_BYTE		0xa5
-+#define RACE_EXIT_PRECOND	2
-+
-+/* Only ACCEPTED travels on the data connection. */
-+#define RACE_CTL_ACCEPTED	'R'
-+#define RACE_CTL_GO		'G'	/* Server may read plaintext. */
-+#define RACE_CTL_TLS		'T'	/* Plaintext length, then TLS data. */
-+#define RACE_CTL_MORE		'M'	/* Client may send the second record. */
-+#define RACE_CTL_ABORT		'A'
- 
- /* Upper bound on a helper's lifetime, enforced by SIGALRM. The harness
-  * waits for both helpers with the default 20s cmd()/bkg() timeout and
-@@ -271,13 +291,7 @@ static int install_tls_key(int fd, int direction, int cipher)
- 	return 0;
- }
- 
--/* Open a TCP connection to server_ip:server_port, switch to the TLS
-- * ULP, and install initial TX/RX keys. Works over IPv4 or
-- * IPv6: getaddrinfo() resolves server_ip (honouring any -4/-6 forced
-- * family and %zone scope IDs in link-local addresses). Returns the fd on
-- * success, -1 on error (with the fd already closed).
-- */
--static int client_connect_tls(void)
-+static int client_connect(void)
- {
- 	struct addrinfo hints = {0}, *res, *rp;
- 	char port_str[16];
-@@ -318,6 +332,16 @@ static int client_connect_tls(void)
- 		return -1;
- 	}
- 	printf("Connected!\n");
-+	return csk;
-+}
-+
-+static int client_connect_tls(void)
-+{
-+	int csk;
-+
-+	csk = client_connect();
-+	if (csk < 0)
-+		return -1;
- 
- 	if (setup_tls_ulp(csk) < 0)
- 		goto err;
-@@ -441,13 +465,8 @@ static int do_client(void)
- 	return test_result;
- }
- 
--/* Bind/listen on server_port, accept one client, switch to the TLS ULP
-- * and install initial keys.
-- * Returns the connected fd on success and writes the listener fd to
-- * *lsk_out so the caller can close it. Returns -1 on error, with all
-- * intermediate fds already closed and *lsk_out left at -1.
-- */
--static int server_accept_tls(int *lsk_out)
-+/* On success the caller owns both the connected fd and *lsk_out. */
-+static int server_accept(int *lsk_out)
- {
- 	struct addrinfo hints = {0}, *res, *rp;
- 	int lsk = -1, csk, one = 1;
-@@ -491,6 +510,16 @@ static int server_accept_tls(int *lsk_out)
- 		return -1;
- 	}
- 
-+	/* The receive buffer affects window scale negotiation. */
-+	if (send_race) {
-+		int want = RACE_BUF_SIZE;
-+
-+		if (setsockopt(lsk, SOL_SOCKET, SO_RCVBUFFORCE, &want,
-+			       sizeof(want)) < 0)
-+			setsockopt(lsk, SOL_SOCKET, SO_RCVBUF, &want,
-+				   sizeof(want));
-+	}
-+
- 	if (listen(lsk, 1) < 0) {
- 		printf("SETUP ERROR: listen failed: %s\n", strerror(errno));
- 		close(lsk);
-@@ -522,6 +551,18 @@ static int server_accept_tls(int *lsk_out)
- 		return -1;
- 	}
- 	printf("Client connected!\n");
-+	*lsk_out = lsk;
-+	return csk;
-+}
-+
-+static int server_accept_tls(int *lsk_out)
-+{
-+	int lsk, csk;
-+
-+	*lsk_out = -1;
-+	csk = server_accept(&lsk);
-+	if (csk < 0)
-+		return -1;
- 
- 	if (setup_tls_ulp(csk) < 0)
- 		goto err;
-@@ -730,6 +771,444 @@ static int test_pending_record(int is_server)
- 	return test_result;
- }
- 
-+struct race_sender {
-+	int fd;
-+	const char *buf;
-+	ssize_t ret;
-+	int err;
-+	int entered;
-+	int done;
-+};
-+
-+/* Retrying a short write would send the remaining plaintext through kTLS. */
-+static void *race_send(void *arg)
-+{
-+	struct race_sender *s = arg;
-+
-+	__atomic_store_n(&s->entered, 1, __ATOMIC_RELEASE);
-+	s->ret = send(s->fd, s->buf, RACE_PLAIN_LEN, 0);
-+	s->err = errno;
-+	__atomic_store_n(&s->done, 1, __ATOMIC_RELEASE);
-+	return NULL;
-+}
-+
-+/* A stalled, nonempty queue suggests send() is blocked. */
-+static int race_wait_blocked(int fd, struct race_sender *s)
-+{
-+	int prev = -1, stable = 0;
-+	int i, queued;
-+
-+	for (i = 0; i < 50 && stable < 5; i++) {
-+		usleep(100000);
-+		if (__atomic_load_n(&s->done, __ATOMIC_ACQUIRE))
-+			break;
-+		if (!__atomic_load_n(&s->entered, __ATOMIC_ACQUIRE))
-+			continue;
-+		if (ioctl(fd, SIOCOUTQ, &queued) < 0) {
-+			printf("SETUP ERROR: SIOCOUTQ failed: %s\n",
-+			       strerror(errno));
-+			return -1;
-+		}
-+		if (queued > 0 && queued == prev) {
-+			stable++;
-+		} else {
-+			prev = queued;
-+			stable = 0;
-+		}
-+	}
-+	if (__atomic_load_n(&s->done, __ATOMIC_ACQUIRE) && s->ret < 0) {
-+		printf("FAIL: plaintext send failed: %s\n", strerror(s->err));
-+		return -1;
-+	}
-+	if (stable < 5 || __atomic_load_n(&s->done, __ATOMIC_ACQUIRE))
-+		return 1;
-+	return 0;
-+}
-+
-+static int race_set_cork(int fd, int on)
-+{
-+	if (setsockopt(fd, IPPROTO_TCP, TCP_CORK, &on, sizeof(on)) < 0) {
-+		printf("SETUP ERROR: TCP_CORK failed: %s\n", strerror(errno));
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+static int race_ctl_send(int ctl, char c)
-+{
-+	if (send(ctl, &c, 1, 0) != 1) {
-+		printf("FAIL: control send failed: %s\n", strerror(errno));
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+static int race_ctl_send_len(int ctl, ssize_t len)
-+{
-+	char msg[5] = { RACE_CTL_TLS };
-+	uint32_t be = htonl(len);
-+
-+	memcpy(msg + 1, &be, sizeof(be));
-+	if (send_all(ctl, msg, sizeof(msg)) < 0) {
-+		printf("FAIL: control send failed\n");
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+static int race_ctl_recv(int ctl, const char **why)
-+{
-+	unsigned char c;
-+	ssize_t n;
-+
-+	n = recv(ctl, &c, 1, 0);
-+	if (n != 1) {
-+		*why = n ? strerror(errno) : "EOF";
-+		return -1;
-+	}
-+	return c;
-+}
-+
-+static int race_client(void)
-+{
-+	struct race_sender s = { .fd = -1 };
-+	char *plain = NULL, *tls = NULL;
-+	int want = RACE_BUF_SIZE;
-+	int test_result = -1;
-+	const char *precond;
-+	pthread_t sender;
-+	int started = 0;
-+	int ctl = -1;
-+	int unsent;
-+	int ret;
-+	char c;
-+
-+	plain = malloc(RACE_PLAIN_LEN);
-+	tls = malloc(RACE_TLS_LEN);
-+	if (!plain || !tls) {
-+		printf("SETUP ERROR: failed to allocate buffers\n");
-+		goto out;
-+	}
-+	memset(plain, RACE_PLAIN_BYTE, RACE_PLAIN_LEN);
-+	memset(tls, RACE_TLS_BYTE, RACE_TLS_LEN);
-+	s.buf = plain;
-+
-+	s.fd = client_connect();
-+	if (s.fd < 0)
-+		goto out;
-+	set_io_timeouts(s.fd);
-+	/* Don't let the server accept the control connection first. */
-+	ret = recv(s.fd, &c, 1, 0);
-+	if (ret != 1 || c != RACE_CTL_ACCEPTED) {
-+		printf("SETUP ERROR: no accept notice from the server: %s\n",
-+		       ret < 0 ? strerror(errno) :
-+		       ret ? "unexpected byte" : "EOF");
-+		goto out;
-+	}
-+	ctl = client_connect();
-+	if (ctl < 0)
-+		goto out;
-+	set_io_timeouts(ctl);
-+
-+	if (setup_tls_ulp(s.fd) < 0 || race_set_cork(s.fd, 1) < 0)
-+		goto out;
-+	if (setsockopt(s.fd, SOL_SOCKET, SO_SNDBUFFORCE, &want,
-+		       sizeof(want)) < 0)
-+		setsockopt(s.fd, SOL_SOCKET, SO_SNDBUF, &want, sizeof(want));
-+
-+	if (pthread_create(&sender, NULL, race_send, &s)) {
-+		printf("SETUP ERROR: pthread_create failed\n");
-+		goto out;
-+	}
-+	started = 1;
-+
-+	ret = race_wait_blocked(s.fd, &s);
-+	if (ret < 0)
-+		goto out;
-+	if (ret) {
-+		precond = "plaintext send() did not block";
-+		goto precond;
-+	}
-+
-+	if (install_tls_key(s.fd, TLS_TX, cipher_type) < 0 ||
-+	    race_ctl_send(ctl, RACE_CTL_GO) < 0)
-+		goto out;
-+
-+	pthread_join(sender, NULL);
-+	started = 0;
-+	if (s.ret < 0) {
-+		printf("FAIL: plaintext send failed: %s\n", strerror(s.err));
-+		goto out;
-+	}
-+	if (!s.ret) {
-+		printf("FAIL: plaintext send() made no progress\n");
-+		goto out;
-+	}
-+	if (s.ret < RACE_PLAIN_LEN) {
-+		printf("Plaintext send() stopped after %zd of %d bytes; sending TLS data\n",
-+		       s.ret, RACE_PLAIN_LEN);
-+	} else {
-+		/* Coalescing requires unsent plaintext. */
-+		if (ioctl(s.fd, SIOCOUTQNSD, &unsent) < 0) {
-+			printf("SETUP ERROR: SIOCOUTQNSD failed: %s\n",
-+			       strerror(errno));
-+			goto out;
-+		}
-+		if (!unsent) {
-+			precond = "no unsent plaintext for TLS to join";
-+			goto precond;
-+		}
-+		printf("Plaintext sent, %d bytes unsent; sending TLS data\n",
-+		       unsent);
-+	}
-+
-+	if (race_ctl_send_len(ctl, s.ret) < 0 ||
-+	    send_all(s.fd, tls, RACE_TLS_LEN) < 0 ||
-+	    race_set_cork(s.fd, 0) < 0)
-+		goto out;
-+
-+	/* If the first record triggers an async TX resync, the next push
-+	 * services it. Wait for the peer before sending the second record.
-+	 */
-+	ret = race_ctl_recv(ctl, &precond);
-+	if (ret != RACE_CTL_MORE) {
-+		printf("FAIL: no request for the second record: %s\n",
-+		       ret < 0 ? precond : "unexpected byte");
-+		goto out;
-+	}
-+	if (send_all(s.fd, tls, RACE_TLS_LEN) < 0)
-+		goto out;
-+
-+	if (recv(s.fd, &c, 1, 0) != 0) {
-+		printf("FAIL: expected EOF from the server: %s\n",
-+		       strerror(errno));
-+		goto out;
-+	}
-+	test_result = 0;
-+	goto out;
-+
-+precond:
-+	printf("PRECONDITION: %s\n", precond);
-+	race_ctl_send(ctl, RACE_CTL_ABORT);
-+	test_result = RACE_EXIT_PRECOND;
-+out:
-+	if (started) {
-+		shutdown(s.fd, SHUT_RDWR);
-+		pthread_join(sender, NULL);
-+	}
-+	if (ctl >= 0)
-+		close(ctl);
-+	if (s.fd >= 0)
-+		close(s.fd);
-+	free(plain);
-+	free(tls);
-+	return test_result;
-+}
-+
-+/* Return -1 on a data mismatch, 1 if the stream ended or stalled early. */
-+static int race_recv_expect(int fd, unsigned char byte, int len,
-+			    const char *what)
-+{
-+	char buf[4096];
-+	int total = 0;
-+	ssize_t n;
-+	int i;
-+
-+	while (total < len) {
-+		n = recv(fd, buf, len - total < (int)sizeof(buf) ?
-+			 len - total : (int)sizeof(buf), 0);
-+		if (n <= 0) {
-+			printf("%s recv stopped after %d bytes: %s\n",
-+			       what, total, n ? strerror(errno) : "EOF");
-+			return 1;
-+		}
-+		for (i = 0; i < n; i++) {
-+			if ((unsigned char)buf[i] != byte) {
-+				printf("FAIL: %s mismatch at byte %d\n",
-+				       what, total + i);
-+				return -1;
-+			}
-+		}
-+		total += n;
-+	}
-+	return 0;
-+}
-+
-+static int race_ctl_recv_len(int ctl, long long *len)
-+{
-+	const char *why;
-+	uint32_t be;
-+	ssize_t n;
-+	int c;
-+
-+	c = race_ctl_recv(ctl, &why);
-+	if (c == RACE_CTL_ABORT) {
-+		printf("PRECONDITION: client could not set up the race\n");
-+		return RACE_EXIT_PRECOND;
-+	}
-+	if (c != RACE_CTL_TLS) {
-+		printf("FAIL: %s waiting for the plaintext length\n",
-+		       c < 0 ? why : "unexpected control byte");
-+		return -1;
-+	}
-+	n = recv(ctl, &be, sizeof(be), MSG_WAITALL);
-+	if (n != sizeof(be)) {
-+		printf("FAIL: short plaintext length: %s\n",
-+		       n < 0 ? strerror(errno) : "EOF");
-+		return -1;
-+	}
-+	*len = ntohl(be);
-+	return 0;
-+}
-+
-+/* Drain plaintext so send() can return its length. Until the length arrives,
-+ * stop at the first non-fill byte to leave the TLS header for kTLS.
-+ */
-+static int race_recv_plain(int csk, int ctl)
-+{
-+	struct pollfd pfd[2] = {
-+		{ .fd = csk, .events = POLLIN },
-+		{ .fd = ctl, .events = POLLIN },
-+	};
-+	long long got = 0, want = -1;
-+	unsigned char buf[4096];
-+	int tls_seen = 0;
-+	ssize_t n;
-+	int i, ret;
-+
-+	while (want < 0) {
-+		ret = poll(pfd, 2, io_timeout_s * 1000);
-+		if (ret < 0) {
-+			printf("FAIL: poll failed: %s\n", strerror(errno));
-+			return -1;
-+		}
-+		if (!ret) {
-+			printf("FAIL: plaintext stalled after %lld bytes\n",
-+			       got);
-+			return -1;
-+		}
-+		if (pfd[1].revents) {
-+			ret = race_ctl_recv_len(ctl, &want);
-+			if (ret)
-+				return ret;
-+			break;
-+		}
-+		if (!pfd[0].revents)
-+			continue;
-+		n = recv(csk, buf, sizeof(buf), MSG_PEEK);
-+		if (n <= 0) {
-+			printf("FAIL: plaintext recv stopped after %lld bytes: %s\n",
-+			       got, n ? strerror(errno) : "EOF");
-+			return -1;
-+		}
-+		for (i = 0; i < n && buf[i] == RACE_PLAIN_BYTE; i++)
-+			;
-+		if (i && recv(csk, buf, i, 0) != i) {
-+			printf("FAIL: plaintext recv failed: %s\n",
-+			       strerror(errno));
-+			return -1;
-+		}
-+		got += i;
-+		if (i < n) {
-+			tls_seen = 1;
-+			pfd[0].fd = -1;
-+		}
-+	}
-+
-+	if (want > RACE_PLAIN_LEN || want < got ||
-+	    (tls_seen && want != got)) {
-+		printf("FAIL: read %lld plaintext bytes, client sent %lld\n",
-+		       got, want);
-+		return -1;
-+	}
-+	printf("Client sent %lld plaintext bytes\n", want);
-+	ret = race_recv_expect(csk, RACE_PLAIN_BYTE, want - got, "plaintext");
-+	return ret ? -1 : 0;
-+}
-+
-+/* With stall_ok, a missing go-ahead means setup failed, not TLS. */
-+static int race_ctl_expect(int ctl, int want, int stall_ok)
-+{
-+	const char *why;
-+	int c;
-+
-+	c = race_ctl_recv(ctl, &why);
-+	if (c == want)
-+		return 0;
-+	if (c == RACE_CTL_ABORT) {
-+		printf("PRECONDITION: client could not set up the race\n");
-+		return RACE_EXIT_PRECOND;
-+	}
-+	if (c >= 0) {
-+		printf("FAIL: unexpected control byte %#x\n", c);
-+		return -1;
-+	}
-+	if (stall_ok) {
-+		printf("PRECONDITION: no go-ahead from the client: %s\n", why);
-+		return RACE_EXIT_PRECOND;
-+	}
-+	printf("FAIL: control recv failed: %s\n", why);
-+	return -1;
-+}
-+
-+static int race_server(void)
-+{
-+	int lsk = -1, csk, ctl;
-+	int test_result;
-+
-+	csk = server_accept(&lsk);
-+	if (csk < 0)
-+		return -1;
-+	set_io_timeouts(csk);
-+	if (send(csk, &(char){ RACE_CTL_ACCEPTED }, 1, 0) != 1) {
-+		printf("SETUP ERROR: accept notice failed: %s\n",
-+		       strerror(errno));
-+		close(csk);
-+		close(lsk);
-+		return -1;
-+	}
-+	set_io_timeouts(lsk);
-+	ctl = accept(lsk, NULL, NULL);
-+	if (ctl < 0) {
-+		int stalled = errno == EAGAIN || errno == EWOULDBLOCK;
-+
-+		printf("%s: control accept failed: %s\n",
-+		       stalled ? "PRECONDITION" : "SETUP ERROR",
-+		       strerror(errno));
-+		close(csk);
-+		close(lsk);
-+		return stalled ? RACE_EXIT_PRECOND : -1;
-+	}
-+	set_io_timeouts(ctl);
-+
-+	test_result = race_ctl_expect(ctl, RACE_CTL_GO, 1);
-+	if (test_result)
-+		goto out;
-+	test_result = -1;
-+
-+	test_result = race_recv_plain(csk, ctl);
-+	if (test_result)
-+		goto out;
-+	test_result = -1;
-+	printf("Plaintext received; installing TLS_RX\n");
-+
-+	if (setup_tls_ulp(csk) < 0 ||
-+	    install_tls_key(csk, TLS_RX, cipher_type) < 0)
-+		goto out;
-+
-+	if (race_recv_expect(csk, RACE_TLS_BYTE, RACE_TLS_LEN, "TLS") ||
-+	    race_ctl_send(ctl, RACE_CTL_MORE) < 0 ||
-+	    race_recv_expect(csk, RACE_TLS_BYTE, RACE_TLS_LEN, "second TLS"))
-+		goto out;
-+	printf("TLS data received\n");
-+	test_result = 0;
-+out:
-+	close(ctl);
-+	close(csk);
-+	close(lsk);
-+	return test_result;
-+}
-+
- static int parse_int_arg(const char *arg, int min, int max,
- 			 const char *name, int *out)
- {
-@@ -797,6 +1276,9 @@ static void print_usage(const char *prog)
- 	printf("  -T <sec>      Send/recv timeout, 1..120 (default: %d)\n"
- 	       "                Lifetime bound: %ds, or 2 * <sec> + 15 with -T\n",
- 	       IO_TIMEOUT_S, HELPER_TIMEOUT_S);
-+	printf("  -L            Install TLS_TX while a send() is blocked;\n"
-+	       "                exit %d if that could not be set up\n",
-+	       RACE_EXIT_PRECOND);
- 	printf("  -V            Verbose: log every iteration\n");
- 	printf("  -h            Show this help message\n");
- 	printf("\nExample:\n");
-@@ -834,7 +1316,7 @@ int main(int argc, char *argv[])
- 	is_server = !strcmp(argv[1], "server");
- 
- 	optind = 2; /* skip subcommand */
--	while ((opt = getopt(argc, argv, "s:p:b:r:c:v:n:t:T:PRV46h")) != -1) {
-+	while ((opt = getopt(argc, argv, "s:p:b:r:c:v:n:t:T:LPRV46h")) != -1) {
- 		switch (opt) {
- 		case 's':
- 			server_ip = optarg;
-@@ -842,6 +1324,9 @@ int main(int argc, char *argv[])
- 		case 'V':
- 			verbose = 1;
- 			break;
-+		case 'L':
-+			send_race = 1;
-+			break;
- 		case 'P':
- 			pause_mid = 1;
- 			break;
-@@ -932,6 +1417,12 @@ int main(int argc, char *argv[])
- 		return 1;
- 	}
- 
-+	if (send_race && (test_record_type || random_size_max ||
-+			  pause_mid || send_size_set)) {
-+		printf("ERROR: -L cannot be combined with -t, -r, -P or -b\n");
-+		return 1;
-+	}
-+
- 	if (test_record_type && random_size_max) {
- 		printf("ERROR: -t cannot be combined with -r\n");
- 		return 1;
-@@ -978,6 +1469,12 @@ int main(int argc, char *argv[])
- 	if (test_record_type)
- 		return test_pending_record(is_server) ? 1 : 0;
- 
-+	if (send_race) {
-+		int ret = is_server ? race_server() : race_client();
-+
-+		return ret < 0 ? 1 : ret;
-+	}
-+
- 	if (is_server)
- 		return do_server() ? 1 : 0;
- 
 diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-index 8cc389841c59..22ab9a51807c 100755
+index 22ab9a51807c..e966aa99b6d5 100755
 --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
 +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-@@ -376,6 +376,83 @@ def test_tls_offload_record_type(cfg, record_type):
-     run_tls_test(cfg, record_type=record_type)
+@@ -235,7 +235,8 @@ def verify_tls_counters(stats_before, stats_after, is_dut, hw_directions=()):
+ 
+ def run_tls_test(cfg, cipher="128", tls_version="1.2",
+                  buffer_size=None, random_max=None, ipver="4",
+-                 record_type=None, pause=None, cap_rto=False):
++                 record_type=None, pause=None, cap_rto=False,
++                 num_iterations=None):
+     """Run the TLS offload test.
+ 
+     The DUT runs the TLS client and the remote runs the echo server.
+@@ -288,6 +289,8 @@ def run_tls_test(cfg, cipher="128", tls_version="1.2",
+         client_parts.append(f"-r {random_max}")
+     elif buffer_size:
+         client_parts.append(f"-b {buffer_size}")
++    if num_iterations:
++        client_parts.append(f"-n {num_iterations}")
+     if record_type:
+         client_parts.append(f"-t {record_type}")
+     if pause:
+@@ -357,14 +360,16 @@ def test_tls_offload(cfg, cipher, tls_version, ipver):
  
  
-+RACE_EXIT_PRECOND = 2
-+RACE_ATTEMPTS = 3
-+RACE_RUNS = 5
-+RACE_SHORT_WRITE = "Plaintext send() stopped after"
-+
-+
-+def run_send_race(cfg):
-+    """Collect both helpers even if one fails."""
-+    port = rand_port()
-+    with bkg(f"{cfg.bin_remote} server -L -p {port} -4", host=cfg.remote,
-+             exit_wait=True, fail=False) as server:
-+        wait_port_listen(port, host=cfg.remote)
-+        client = cmd(f"{cfg.bin_local} client -L "
-+                     f"-s {cfg.remote_addr_v['4']} -p {port} -4",
-+                     fail=False)
-+    return client, server
-+
-+
-+def run_send_race_checked(cfg, run):
-+    """Retry only setup failures.
-+
-+    Return whether the passing attempt had a short write with hardware TX.
-+    """
-+    for attempt in range(1, RACE_ATTEMPTS + 1):
-+        before = read_tls_stats()
-+        client, server = run_send_race(cfg)
-+        if client.ret == 0 and server.ret == 0:
-+            hw = stat_diff(before, read_tls_stats(), 'TlsTxDevice') >= 1
-+            short = RACE_SHORT_WRITE in client.stdout
-+            ksft_pr(f"run {run}: HW TX {'yes' if hw else 'no'}, plaintext "
-+                    f"send() {'stopped short' if short else 'completed'}")
-+            return hw and short
-+        # Before GO the server can't distinguish a client crash from a retry.
-+        if (client.ret == RACE_EXIT_PRECOND and
-+                server.ret == RACE_EXIT_PRECOND):
-+            ksft_pr(f"run {run} attempt {attempt}: race not set up, "
-+                    f"retrying")
-+            ksft_pr(client)
-+            continue
-+        raise KsftFailEx(f"run {run} failed\n{client}\n{server}")
-+    raise KsftFailEx(f"run {run}: send() race not set up in "
-+                     f"{RACE_ATTEMPTS} attempts, TLS not tested\n{client}\n"
-+                     f"{server}")
-+
-+
-+def test_tls_offload_tx_send_race(cfg):
-+    """A plaintext send racing TLS_TX must not corrupt the TLS records."""
-+    require_tls_setup(cfg)
-+    if 'Tx' not in cfg.tls_hw_directions:
-+        raise KsftSkipEx("send() race requires DUT TLS TX offload")
-+    cfg.require_ipver("4")
-+
-+    stats_before_local = read_tls_stats()
-+    stats_before_remote = read_tls_stats(host=cfg.remote)
-+    nic_before = read_nic_stats(cfg)
-+
-+    gated = 0
-+    for run in range(1, RACE_RUNS + 1):
-+        gated += run_send_race_checked(cfg, run)
-+    ksft_ge(gated, 1, comment="no run on HW TX offload had its plaintext "
-+                              "send() stopped short")
-+
-+    cfg.wait_hw_stats_settle()
-+    stats_after_local = read_tls_stats()
-+    stats_after_remote = read_tls_stats(host=cfg.remote)
-+    nic_after = read_nic_stats(cfg)
-+
-+    check_path(stats_before_local, stats_after_local, 'Tx', 'DUT',
-+               require_hw=True)
-+    check_hw_crypto(cfg, nic_before, nic_after, ('Tx',))
-+    check_path(stats_before_remote, stats_after_remote, 'Rx', 'Peer',
-+               require_hw=False)
-+    ksft_eq(stat_diff(stats_before_remote, stats_after_remote,
-+                      'TlsDecryptError'), 0,
-+            comment="Peer: TlsDecryptError expected 0")
-+
-+
- PENDING_KILL_WAIT_S = 5
+ @ksft_variants([
+-    KsftNamedVariant("small_buf", 512),
++    KsftNamedVariant("small_buf", 512, None, 1000),
+     KsftNamedVariant("large_buf", 2097152),
+     KsftNamedVariant("random_buf", None, 8192),
+ ])
+-def test_tls_offload_sizes(cfg, buffer_size=None, random_max=None):
+-    """Echo-mode TLS 1.2 across a range of buffer sizes."""
++def test_tls_offload_sizes(cfg, buffer_size=None, random_max=None,
++                           num_iterations=None):
++    """Vary echo sizes, giving small_buf time for RX setup and resync."""
+     run_tls_test(cfg, cipher="128", tls_version="1.2",
+-                 buffer_size=buffer_size, random_max=random_max)
++                 buffer_size=buffer_size, random_max=random_max,
++                 num_iterations=num_iterations)
  
  
-@@ -920,6 +997,7 @@ def main() -> None:
-         # Run link flaps last to allow for slow retraining.
-         ksft_run([test_tls_offload, test_tls_offload_sizes,
-                   test_tls_offload_record_type,
-+                  test_tls_offload_tx_send_race,
-                   test_tls_offload_upper_reroute, test_tls_offload_bond,
-                   test_tls_offload_bond_bounce], args=(cfg, ))
-     ksft_exit()
+ @ksft_variants([
 -- 
 2.50.1
 
