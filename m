@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798676801;
-	b=B4XGYQlw1vNGs/VZHEbIKadAc7xJ2TvSY8qVRP5y8JPfp1aDcwuxziU/OtSxjoiQbo9g
-	 ff6fNXSClG/rh+xmY4u+pKafO1R6fog4MTEB7VqjijXBq+EOFQUtuMYkmpkeoq6nKCmw1
-	 gL+bISr7TEJZO5C7FmaIr1ygmxUdGqDG8pHW2UJ94B4VWFDeqKr18D9R7oRn1aH5pBgx8
-	 TNppC1FlFHV2LPLwz8C32o9NZRn1rXis2O1FNhPumEED9QhQFkcO9CtG8+SghEBpc+HSo
-	 rdZhQAK3kVoIVM1+pxiNszmnVZqQ/ArCrcSfAgczpiBxm8M3yoaGDJ1ozd61AL5b0Ow==
+	t=1798676986;
+	b=dVZZnEfthiBJ5bhk3XvDg7OHYJgTx/raGHEXpSHFTALsLvSUCt5FAN5rPL++23AY8Mw/
+	 emescjbCVqejv76ZWTopdbL++bYRO75ggTR0lQbNZg+4X6D/cVYXraksmIV2fE1pivs/J
+	 iMsIL6hU3bK6Gizz9ouwXSGF5kMj2Oex62P4BvuA6KxAW16JbSv9lekUfKIP7MLH2ZbvX
+	 0luhR147u+oRMgVMr2oiJY5k4JMlzu7E9JXp09rcf4XfFIsqfJiEPs6tbSbI/K2fJqiTp
+	 3T0nNzh81zC0hu/I6oIZUYgnToNt07NO+Yk3jPOxSHX8GiRnZ8uf7Z+hserxUNKSLFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798676801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798676986;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Zdxh8ZQZrrb1lKuABu+AoJIgeHCeIRT3JB6yeMmOjaY=;
-	b=5EsjVItSjaUK/ANssVr2nr6rNdSYMAHmsGqJDKWzjzt+eIQTNjHM0FCBFFSZQzPSIBul
-	 zXHYnEPU7n1RQiNdEVO31vKmqMApqux9aTMSWY6iSc++Ft12dP04JFdYJnFBagznLz00C
-	 e4IDYlUvWAGA/NLk64fNqp3+MH/rIMycUdnvOTMNrejRiM/108rrJHR7touttpDicXoUz
-	 xALIH3BI3a+y1Dr1W+g7GLXk7uA7MkVMnSMbdxSCRS55bgzd34xmUPffpJz+XvUlaCD82
-	 RFKeaSHjRWf9wm31np2efJQHPt/hn2jsGCcQxaw1mFrZHQPR3+QpHKNQl/tjiX0+/6A==
+	bh=C5NSvOhPQZbU2uorLicsTYGcTk1WcCI4BzciXq67270=;
+	b=ys4j9ZqVr5qpPu2hdw20qg9oQe8WgX7p+Zqta6KUzzobIccZ5ZyL90yeKubyN9dIaJHc
+	 /I9Le8HN+iuxhjvNg0A0p8xJSIitrS9T5nUx3SutO5l08mGJcvsf5Wr6hNhtpZgv/+VBv
+	 yImMVMbVwatqRL0D+HNlxgfmfhMzZP6pDSZzH8DX5efG/EZAV+bpK9uVgFE2E6oeKiaZy
+	 pVMzpb44itcioWUtdb3QJQA9cw8PqH0SQCYrOAUzaLEnJaNi75GJfFom3R81mQ6b6/aZ4
+	 BS5CTsav7tY5DJmM2D6tiR2pEN4lS/CqaUN8xG5SuWC7tm9GtwkSMUdr6jcJwo++NpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgR6aROT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOFzFN1z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F58606A697
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 00:26:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 560F6606A31F;
+	Thu, 31 Dec 2026 00:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgR6aROT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 022AC1F000DA;
-	Thu, 31 Dec 2026 00:26:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOFzFN1z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241E51F000DA;
+	Thu, 31 Dec 2026 00:29:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798676801;
-	bh=Zdxh8ZQZrrb1lKuABu+AoJIgeHCeIRT3JB6yeMmOjaY=;
+	s=k20260515; t=1798676986;
+	bh=C5NSvOhPQZbU2uorLicsTYGcTk1WcCI4BzciXq67270=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JgR6aROTyOoPg0OcIpzOqxve5dlhY9nYMTzxI2RZzPdu+0jQ8p0jIgS/OFLdl90BG
-	 r81HyQ0O1JrDurfb7KUfux+6u5a9iMCpDylf4CYie4IdzDfDhm0JQcGDbTUiwcrgDy
-	 gSHBw1PQztBd5eZmSU3laDZXhHnJBIIWYVAhSI2s7GMVjiHHVV2ug4EtBlfd9tmLmK
-	 vGtHQ6piWlCC2AcbapxhTCOens75Qq/xF4kESQ1okvkq9ED13Bd/T5LVErCi/OdNll
-	 cU0v4WUOjjCD62qJwaqFn3g1RtiyO0ih1FTY/KSaxUGCeMHmwMZ++ZxiFTKDbDvB8A
-	 hbGQROyKX0YJA==
-Subject: Re: [PATCH net] ice: identify the eswitch bridge by its net_device
+	b=eOFzFN1zKS4rg9ZUshp8eRzrdbDrjmSqvmthJDDAD1JHFhe9tQpWxWSvDAscktkYs
+	 RC0V7nIr2Os/+0rWBMgktiPn26g1i3pGe5tyJajcufyY2yH5ERLJveFxkm2ktQVeb/
+	 bsVpQboU+AMEqaXK37x3uWEyNMiljDJNgbs2cxAoFJq8AYhDDG82zVEUsi2Nil9mPm
+	 yY6suZRaIpYSy+amLerr+/E7Mw0JqydceRjk9iyhFOiKzu3lgrLeNcFoP623yYE7sI
+	 pug2yCQHroitvfT7L0JwYuI34c8C4EDUmfmgUsmsfVY7gJBFDrbLCWxIjeZ98Idwff
+	 xIIKR20hBljWg==
+Subject:
+ Re: [PATCH net v6 2/3] virtio_net: restore the VLAN filter table on resume
 From: netdev-bot+sashiko@kernel.org
-To: lee@jaeyeong.cc
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- jacob.e.keller@intel.com, aleksander.lobakin@intel.com,
- maciej.fijalkowski@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Thu, 31 Dec 2026 00:26:40 +0000
-Message-ID: <179867680056.2435140.17168723246726935367@kernel.org>
-In-Reply-To: <20261227.bug111.29bea53652b66aca@jaeyeong.cc>
-References: <20261227.bug111.29bea53652b66aca@jaeyeong.cc>
-X-sashiko-severity: Critical
+To: yanhaishuang@cmss.chinamobile.com
+Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
+ eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, kees@kernel.org,
+ fan.jiaming@hotmail.com, virtualization@lists.linux.dev, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 31 Dec 2026 00:29:44 +0000
+Message-ID: <179867698472.2435140.14963090288946814017@kernel.org>
+In-Reply-To: <20261227022852.12286-3-yanhaishuang@cmss.chinamobile.com>
+References: <20261227022852.12286-3-yanhaishuang@cmss.chinamobile.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 1 (4) · High: 4 (2) · Medium: 0 (1) · Low: 0
+Critical: 0 · High: 0 (1) · Medium: 1 (2) · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,483 +79,241 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Critical] ice: UAF in ice_eswitch_br_update() exposed to userns via
-  !ice_dev bridge deinit
-- [High] ice_eswitch_br_init() now takes a net_device reference on the
-  Linux bridge, and only ice_eswitch_br_deinit() drops it.
-- [High] If a later NETDEV_CHANGEUPPER notifier rejects a link that ice
-  has already accepted, ice keeps the br_port, the driver bridge and now…
-- [High] ice: missing Signed-off-by trailer in commit message
-- [High] ice: ice_eswitch_br_port_link() rejects unrelated LAGs via
-  ice_eswitch_br_get()
+New issues:
+- [Medium] A VLAN ID deleted while the device is detached stays set in
+  vi->active_vlans, and virtnet_restore_vlans() programs it back into…
+- [Low] virtio_net: virtnet_restore_vlans() under-reports or skips
+  broken-cvq warning
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the
-  eswitch bridge code never checks that a port belongs to the PF that…
-- [Critical] This problem wasn't introduced by this patch, but
-  ice_eswitch_br_update() loads br_offloads->bridge and checks it for…
-- [Critical] This problem wasn't introduced by this patch, but
-  ice_eswitch_update_repr() tests repr->br_port and then writes…
-- [Critical] This problem wasn't introduced by this patch, but
-  ice_eswitch_update_repr() can change repr->id while the representor is…
-- [High] This problem wasn't introduced by this patch, but
-  ice_eswitch_br_port_link() calls trace_ice_eswitch_br_port_link() with…
-- [High] This problem wasn't introduced by this patch, but
-  ice_prepare_for_reset() uses ice_is_eswitch_mode_switchdev() to decide…
-- [Medium] This problem wasn't introduced by this patch, but
-  ice_eswitch_br_port_link() calls ice_eswitch_br_get() before it checks…
+- [High] This problem wasn't introduced by this patch, but if
+  virtnet_restore() fails, a later unbind, hot-unplug or module unload…
+- [Medium] This problem wasn't introduced by this patch, but the restore
+  path does not reapply the guest offload setting after the device reset.
+- [Medium] This problem wasn't introduced by this patch, but global
+  interrupt coalescing values set with ethtool are not sent to the…
 
 --
 
-ice: identify the eswitch bridge by its net_device
+virtio_net: restore the VLAN filter table on resume
 
-This commit stores the bridge net_device in struct ice_esw_br instead of the
-ifindex, so bridges in different network namespaces are no longer confused.
-It holds a tracked device reference for the lifetime of the driver bridge.
-It also discards an empty driver bridge when a link request has no eligible
-uplink device.
+Suspend resets the device and empties its VLAN filter table, so tagged
+packets are dropped after resume once promiscuous mode is off. This patch
+tracks the VLAN IDs added through ndo_vlan_rx_add_vid() in a bitmap and sends
+them to the device again from virtnet_restore_up().
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch_br.c b/drivers/net/ethernet/intel/ice/ice_eswitch_br.c
-> index 1d8a6b95ccda9..6aa635d96aa89 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_eswitch_br.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_eswitch_br.c
-> @@ -1004,11 +1004,13 @@ ice_eswitch_br_deinit(struct ice_esw_br_offloads *br_offloads,
->  	rhashtable_destroy(&bridge->fdb_ht);
->  
->  	br_offloads->bridge = NULL;
-> +	netdev_put(bridge->netdev, &bridge->netdev_tracker);
->  	kfree(bridge);
->  }
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can the periodic update worker
-use the bridge after this kfree()?
-
-ice_eswitch_br_update() in ice_eswitch_br.c loads the pointer before taking
-RTNL and does not reload it afterwards:
-
-	struct ice_esw_br *bridge = br_offloads->bridge;
-	...
-	if (!bridge)
-		return;
-
-	rtnl_lock();
-	list_for_each_entry_safe(entry, tmp, &bridge->fdb_list, list) {
-
-If the worker sleeps in rtnl_lock() while another CPU removes the last port:
-
-CPU1
-ice_eswitch_br_update()
-   bridge = br_offloads->bridge;
-   rtnl_lock();  <- waits
-
-CPU2, holding RTNL
-ice_eswitch_br_port_unlink()
-   ice_eswitch_br_verify_deinit()
-      ice_eswitch_br_deinit()
-         kfree(bridge);
-
-then CPU1 walks bridge->fdb_list in freed memory. The link and unlink paths
-do not cancel update_work, only ice_eswitch_br_offloads_deinit() does.
-
-The empty bridge teardown added to ice_eswitch_br_port_link() is another way
-to reach the same kfree(). Could ice_eswitch_br_update() load
-br_offloads->bridge after rtnl_lock() instead?
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 1fab45cd8c5d1..091e26caaee88 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
 
 [ ... ]
 
-> @@ -1025,7 +1027,8 @@ ice_eswitch_br_init(struct ice_esw_br_offloads *br_offloads, int ifindex)
+> @@ -4008,6 +4012,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
+>  	__virtio16 *_vid __free(kfree) = NULL;
+>  	struct scatterlist sg;
 >  
->  	INIT_LIST_HEAD(&bridge->fdb_list);
->  	bridge->br_offloads = br_offloads;
-> -	bridge->ifindex = ifindex;
-> +	bridge->netdev = br_netdev;
-> +	netdev_hold(br_netdev, &bridge->netdev_tracker, GFP_KERNEL);
-
-[Severity: High]
-Can this new reference on the bridge net_device be left behind when the ice
-uplink leaves a bond before the bond leaves the bridge?
-
-Consider this sequence:
-
-1. A bond containing a switchdev-mode ice PF is added to br0. This sets
-   pf->br_port and calls netdev_hold() on br0.
-
-2. The PF is released from the bond. The upper device in that event is the
-   bond, so ice_eswitch_br_port_changeupper() in ice_eswitch_br.c ignores it:
-
-	if (!netif_is_bridge_master(upper))
-		return 0;
-
-3. The bond is removed from br0, or br0 is deleted. The lookup in
-   ice_eswitch_br_netdev_to_port() uses the bond's current lower devices, so
-   it no longer finds the PF, and ice_eswitch_br_port_unlink() returns early:
-
-	if (!br_port) {
-		NL_SET_ERR_MSG_MOD(extack,
-				   "Port representor is not attached to any bridge");
-		return -EINVAL;
-	}
-
-ice_eswitch_br_port_deinit() and ice_eswitch_br_verify_deinit() are then
-skipped, and __netdev_upper_dev_unlink() discards the notifier error, so
-nothing retries the cleanup.
-
-ice_eswitch_br_port_event() handles only NETDEV_CHANGEUPPER, so
-NETDEV_UNREGISTER does not drop the reference either. Would deleting br0 then
-wait in netdev_wait_allrefs_any() until switchdev is torn down?
-
-If this happens during network namespace teardown, cleanup_net() would wait
-there while holding pernet_ops_rwsem. ice_eswitch_br_offloads_deinit() calls
-unregister_netdevice_notifier(), which needs the same rwsem for write, so
-could tearing down switchdev still release the reference?
-
-The stale port state was there before this patch, but the pinned net_device
-and the resulting wait are new. The commit message describes avoiding a
-reference left "without a port whose removal would release it", but only the
-link side appears to be covered.
-
->  	bridge->ageing_time = clock_t_to_jiffies(BR_DEFAULT_AGEING_TIME);
->  	xa_init(&bridge->ports);
->  	br_offloads->bridge = bridge;
-> @@ -1034,13 +1037,14 @@ ice_eswitch_br_init(struct ice_esw_br_offloads *br_offloads, int ifindex)
->  }
->  
->  static struct ice_esw_br *
-> -ice_eswitch_br_get(struct ice_esw_br_offloads *br_offloads, int ifindex,
-> +ice_eswitch_br_get(struct ice_esw_br_offloads *br_offloads,
-> +		   struct net_device *br_netdev,
->  		   struct netlink_ext_ack *extack)
->  {
->  	struct ice_esw_br *bridge = br_offloads->bridge;
-
-[Severity: High]
-This is a pre-existing issue not introduced by this patch, but is
-br_offloads->bridge also read in the reset path when br_offloads is NULL?
-
-ice_prepare_for_reset() in ice_main.c relies on the configured mode only:
-
-	if (ice_is_eswitch_mode_switchdev(pf)) {
-		rtnl_lock();
-		ice_eswitch_br_fdb_flush(pf->eswitch.br_offloads->bridge);
-		rtnl_unlock();
-	}
-
-ice_eswitch_mode_set() sets pf->eswitch_mode without allocating br_offloads.
-The allocation happens only when the first representor is attached, through
-ice_eswitch_attach()->ice_eswitch_enable_switchdev(). It is freed again when
-the last representor is detached, while the mode stays switchdev.
-
-Does any reset in switchdev mode with no representors then dereference a NULL
-br_offloads with RTNL held? The NULL check in ice_eswitch_br_fdb_flush()
-covers only the bridge argument, which is computed after the faulting load.
-
-Could br_offloads be checked after rtnl_lock() here?
+> +	clear_bit(vid, vi->active_vlans);
+> +
+>  	_vid = kzalloc_obj(*_vid);
+>  	if (!_vid)
+>  		return -ENOMEM;
 
 [ ... ]
 
-> @@ -1081,7 +1086,7 @@ ice_eswitch_br_port_unlink(struct ice_esw_br_offloads *br_offloads,
->  		return -EINVAL;
->  	}
+> @@ -5839,6 +5875,9 @@ static int virtnet_restore_up(struct virtio_device *vdev)
 >  
-> -	if (br_port->bridge->ifindex != ifindex) {
-> +	if (br_port->bridge->netdev != br_netdev) {
->  		NL_SET_ERR_MSG_MOD(extack,
->  				   "Port representor is attached to another bridge");
->  		return -EINVAL;
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can a VF reset race with this
-unlink path and write into a freed ice_esw_br_port?
-
-ice_eswitch_update_repr() in ice_eswitch.c does an unlocked check and write:
-
-	if (repr->br_port)
-		repr->br_port->vsi = vsi;
-
-It is reached without RTNL from the service task:
-
-ice_process_vflr_event()
-   ice_reset_vf()
-      ice_eswitch_update_repr()
-
-The unlink path clears repr->br_port and frees the port under RTNL in
-ice_eswitch_br_port_deinit(), and the two paths share no lock.
-
-If the unlink runs between the check and the write, the store goes to freed
-memory, or faults on NULL if the pointer is reloaded. What prevents that
-interleaving?
-
-[Severity: Critical]
-This is a pre-existing issue not introduced by this patch, but does unlinking
-a representor leave repr->br_port dangling if its ID changed while it was a
-bridge port?
-
-ice_eswitch_update_repr() in ice_eswitch.c can change repr->id, but it does
-not update repr->br_port->repr_id:
-
-	if (repr->id != vsi->vsi_num) {
-		xa_erase(&pf->eswitch.reprs, repr->id);
-		repr->id = vsi->vsi_num;
-
-ice_eswitch_br_port_deinit() then looks up the representor by the old ID:
-
-		struct ice_repr *repr =
-			ice_repr_get(vsi->back, br_port->repr_id);
-
-		if (repr)
-			repr->br_port = NULL;
-
-When that lookup misses, repr->br_port stays set and br_port is freed.
-
-The subfunction flow seems to reach this in normal use:
-
-1. The SF is created, and its representor gets ID 0 because the VSI has no
-   hardware number yet.
-2. The representor is added to a bridge, which records repr_id 0.
-3. The SF is activated, and ice_sf_dev_probe()->ice_eswitch_update_repr()
-   changes the ID to the non-zero VSI number.
-4. The representor leaves the bridge. br_port is freed, but repr->br_port is
-   not cleared.
-5. The SF is deactivated and activated again, and ice_eswitch_update_repr()
-   writes repr->br_port->vsi into freed memory.
-
-After step 4 the representor would also be refused by any bridge, since the
-dangling pointer makes it look attached. Should br_port->repr_id be updated
-together with repr->id?
-
-[ ... ]
-
-> @@ -1110,7 +1116,7 @@ ice_eswitch_br_port_link(struct ice_esw_br_offloads *br_offloads,
->  		return -EINVAL;
->  	}
+>  	virtio_device_ready(vdev);
 >  
-> -	bridge = ice_eswitch_br_get(br_offloads, ifindex, extack);
-> +	bridge = ice_eswitch_br_get(br_offloads, br_netdev, extack);
-
-[Severity: High]
-Should ice_eswitch_br_get() be called before we know that the LAG has an
-ice uplink?
-
-The notifier registered by ice_eswitch_br_offloads_init() sees
-NETDEV_CHANGEUPPER events from every network namespace, and
-ice_eswitch_br_is_dev_valid() accepts any LAG master. A bond or team
-with no ice members therefore gets here, and the lookup in
-ice_eswitch_br_get_uplink_from_lag() only happens afterwards.
-
-If the eswitch already has a bridge, ice_eswitch_br_get() fails for any
-other bridge:
-
-	if (bridge->netdev != br_netdev) {
-		NL_SET_ERR_MSG_MOD(extack,
-				   "Only one bridge is supported per eswitch");
-		return ERR_PTR(-EOPNOTSUPP);
-	}
-
-__netdev_upper_dev_link() then rolls back the join, so an unrelated bond
-cannot be added to an unrelated bridge. This includes bonds and bridges
-inside a container, where the extack message also reveals that the host
-has an offloaded switchdev bridge.
-
-The ordering problem was there before this patch, but the pointer
-comparison extends it to bridges in other namespaces whose ifindex
-happens to match. Those used to pass the check and reach the !ice_dev
-return 0.
-
-If the eswitch has no bridge yet, the same link allocates a struct
-ice_esw_br, initializes fdb_ht and takes a reference on br_netdev, only
-to undo it all in the !ice_dev branch. An allocation failure there also
-fails the unrelated join with -ENOMEM.
-
-Could ice_eswitch_br_port_link() resolve ice_dev first and return 0 when
-there is none, before calling ice_eswitch_br_get()? The new
-ice_eswitch_br_verify_deinit() call in the !ice_dev branch would then
-not be needed.
-
-[Severity: High]
-What releases the bridge reference taken here if a later NETDEV_CHANGEUPPER
-notifier rejects the link?
-
-The driver can trigger this itself when two PFs have switchdev running. Each
-PF registers a global notifier in ice_eswitch_br_offloads_init(), and
-ice_eswitch_br_port_changeupper() does not check which eswitch owns the port.
-
-For 'ip link set <repr> master br0':
-
-first PF's notifier
-   ice_eswitch_br_port_link()
-      creates the driver bridge, holds br0, sets repr->br_port
-
-second PF's notifier
-   ice_eswitch_br_port_link()
-      sees repr->br_port set and returns -EINVAL:
-
-	if (ice_eswitch_br_netdev_to_port(dev)) {
-		NL_SET_ERR_MSG_MOD(extack,
-				   "Port is already attached to the bridge");
-		return -EINVAL;
-	}
-
-__netdev_upper_dev_link() then rolls back the adjacency without sending an
-unlink event, and br_add_if() goes to err5, which skips
-netdev_upper_dev_unlink().
-
-The representor is not a port of br0 as far as the core is concerned, so
-deleting br0 sends no unlink event for it. Does unregistering br0 then wait
-for the reference until switchdev is torn down?
-
-The missing ownership check and missing rollback handling were there before
-this patch, but holding the net_device across that state is new.
-
->  	if (IS_ERR(bridge))
->  		return PTR_ERR(bridge);
->  
-> @@ -1128,8 +1134,10 @@ ice_eswitch_br_port_link(struct ice_esw_br_offloads *br_offloads,
->  		else
->  			ice_dev = dev;
->  
-> -		if (!ice_dev)
-> +		if (!ice_dev) {
-> +			ice_eswitch_br_verify_deinit(br_offloads, bridge);
->  			return 0;
-> +		}
-
-[Severity: Critical]
-Does this new teardown let an unprivileged user trigger a use-after-free
-in ice_eswitch_br_update()?
-
-ice_eswitch_br_update() in ice_eswitch_br.c loads the bridge pointer
-before taking RTNL and does not reload it afterwards:
-
-	struct ice_esw_br *bridge = br_offloads->bridge;
-	...
-	if (!bridge)
-		return;
-
-	rtnl_lock();
-	list_for_each_entry_safe(entry, tmp, &bridge->fdb_list, list) {
-
-That unlocked load was there before this patch. However, linking a LAG
-with no ice uplink used to leave the new driver bridge allocated. Now,
-when no driver bridge exists yet, each such link publishes one in
-ice_eswitch_br_init() and frees it again here:
-
-CPU1, holding RTNL
-ice_eswitch_br_port_link()
-   ice_eswitch_br_get()
-      ice_eswitch_br_init()
-         br_offloads->bridge = bridge;
-
-CPU0
-ice_eswitch_br_update()
-   bridge = br_offloads->bridge;
-   rtnl_lock();  <- waits
-
-CPU1, still in ice_eswitch_br_port_link()
-   ice_eswitch_br_verify_deinit()
-      ice_eswitch_br_deinit()
-         kfree(bridge);
-
-Once CPU1 drops RTNL, CPU0 walks bridge->fdb_list in freed memory and
-can act on whatever FDB entries it appears to find there.
-
-The netdevice notifier is global and ice_eswitch_br_is_dev_valid()
-accepts every LAG master. A user with CAP_NET_ADMIN only in their own
-user and network namespace can therefore create a bridge and an empty
-bond, then enslave and release the bond in a loop. The window is narrow,
-but it can be retried at will while the PF is in switchdev mode with no
-offloaded bridge.
-
-Could ice_eswitch_br_update() take rtnl_lock() before it loads
-br_offloads->bridge? Resolving ice_dev before ice_eswitch_br_get() would
-also stop unrelated bonds from creating a driver bridge at all, but the
-worker would still need fixing for the normal unlink path.
+> +	/* The device is detached, so active_vlans can't change */
+> +	virtnet_restore_vlans(vi);
+> +
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, but is this branch reachable for an
-unrelated bond when an ice eswitch bridge is already active?
+Can this program a VLAN ID back into the device after the stack has already
+deleted it?
 
-ice_eswitch_br_is_dev_valid() accepts every LAG master, and
-ice_eswitch_br_port_link() calls ice_eswitch_br_get() before it checks for an
-ice uplink. Adding a bond with no ice members to any other bridge then fails
-with -EOPNOTSUPP ("Only one bridge is supported per eswitch"), and
-__netdev_upper_dev_link() rolls back the join.
+The bitmap can't change while the device is detached, but the set of VLANs
+the stack wants still can. Between netif_device_detach() in
+virtnet_freeze_down() and netif_device_attach() in virtnet_restore_up(), the
+VLAN core skips the driver callback:
 
-The new pointer comparison widens this slightly. A bridge in another namespace
-with a matching ifindex used to get past the check and reach this return 0,
-and it is now rejected too.
+net/8021q/vlan_core.c:vlan_kill_rx_filter_info() {
+    ...
+	if (netif_device_present(dev))
+		return dev->netdev_ops->ndo_vlan_rx_kill_vid(dev, proto, vid);
+	else
+		return -ENODEV;
+}
 
-Could ice_dev be resolved before calling ice_eswitch_br_get()? That would also
-make the ice_eswitch_br_verify_deinit() call added here unnecessary.
+so the clear_bit() in virtnet_vlan_rx_kill_vid() never runs. The core entry
+is dropped anyway:
 
+net/8021q/vlan_core.c:__vlan_vid_del() {
+    ...
+	err = vlan_kill_rx_filter_info(dev, proto, vid);
+	if (err && dev->reg_state != NETREG_UNREGISTERING)
+		netdev_warn(dev, "failed to kill vid %04x/%d\n", proto, vid);
+
+	list_del(&vid_info->list);
+	kfree(vid_info);
+    ...
+}
+
+Frozen user tasks don't seem to prevent such a deletion. If a VLAN device was
+moved into a namespace whose last reference was dropped just before suspend,
+the cleanup runs from netns_wq, which is not freezable:
+
+default_device_exit_batch()
+  unregister_vlan_dev()
+    vlan_vid_del(real_dev, ...)
+
+On resume, virtnet_restore_vlans() then sends VIRTIO_NET_CTRL_VLAN_ADD for the
+stale ID, and no VIRTIO_NET_CTRL_VLAN_DEL follows. The device keeps accepting
+that VLAN until the ID is added and removed again or the driver is re-probed,
+and the stale ID is replayed on every later suspend cycle.
+
+Would it work to drop the bits that are no longer in the core VLAN list before
+replaying them, in the same RTNL section that re-attaches the device?
+
+>  	rtnl_lock();
 >  
->  		pf = ice_netdev_to_pf(ice_dev);
->  
-
-[Severity: Critical]
-This is a pre-existing issue not introduced by this patch, but should this pf
-be compared with br_offloads->pf before it is used?
-
-Each PF with switchdev running registers a global notifier that accepts any
-ice netdev or representor. If PF0 has switchdev running and PF1 has never
-enabled it, adding PF1's netdev to a bridge makes PF0's notifier call
-ice_eswitch_br_uplink_port_init() in ice_eswitch_br.c with PF1:
-
-	struct ice_vsi *vsi = pf->eswitch.uplink_vsi;
-	...
-	br_port->vsi = vsi;
-	br_port->vsi_idx = br_port->vsi->idx;
-
-uplink_vsi is assigned only in ice_eswitch_enable_switchdev(), so for PF1 it
-is NULL. Does this fault with RTNL held?
-
-If PF1 had switchdev running earlier, uplink_vsi is stale because it is never
-cleared. PF1's port can then join PF0's driver bridge, and rules are
-programmed on PF0's hardware using a VSI handle local to PF1.
-
-When the VSI indices collide, xa_insert() returns -EBUSY and the error path
-runs this in ice_eswitch_br_port_deinit():
-
-	xa_erase(&bridge->ports, br_port->vsi_idx);
-
-That removes PF0's own entry. If it was the only port,
-ice_eswitch_br_verify_deinit() frees the bridge while PF0's br_port->bridge
-still points to it. Would a later unlink of PF0 then use the freed bridge?
+>  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
 
 [Severity: High]
-This isn't a bug introduced by this patch, but can the trace calls in
-ice_eswitch_br_port_link() dereference a NULL br_port when port init fails?
+This isn't a bug introduced by this patch, but what happens on device removal
+if virtnet_restore() in drivers/net/virtio_net.c fails?
 
-Both branches in ice_eswitch_br.c trace before err is checked:
+virtnet_freeze() has already removed the CPU hotplug instances and deleted the
+virtqueues. If virtnet_restore_up() or virtnet_cpu_notif_add() then returns an
+error, for example on an allocation failure, virtio_device_restore_priv() in
+drivers/virtio/virtio.c only sets VIRTIO_CONFIG_S_FAILED and leaves the driver
+bound.
 
-		err = ice_eswitch_br_vf_repr_port_init(bridge, repr);
-		trace_ice_eswitch_br_port_link(repr->br_port);
-	...
-		err = ice_eswitch_br_uplink_port_init(bridge, pf);
-		trace_ice_eswitch_br_port_link(pf->br_port);
+A later unbind, hot-unplug or module unload still calls virtnet_remove(),
+which repeats the teardown:
 
-The ice_esw_br_port_template event class in ice_trace.h reads port->vsi_idx
-and port->type unconditionally.
+virtio_dev_remove()
+  virtnet_remove()
+    virtnet_cpu_notif_remove()
+      __cpuhp_state_remove_instance()
+        hlist_del(node)
 
-br_port is NULL if ice_eswitch_br_port_init() returns -ENOMEM. It is also NULL
-if xa_insert() fails, since ice_eswitch_br_port_deinit() resets it. With the
-tracepoint enabled, either failure would oops with RTNL held.
+Doesn't this hlist_del() run on a node that the first removal already
+poisoned, and oops with cpus_read_lock() and cpuhp_state_mutex held?
 
-Could the trace calls move after the error check?
+If execution got past that, remove_vq_common()->free_unused_bufs() would use
+the freed virtqueues. As of this commit, vi->rq, vi->sq and vi->ctrl were also
+freed by virtnet_free_queues() during freeze and could be freed again.
+
+The later patch in this series, "virtio_net: keep the XDP program across
+suspend", keeps the queue arrays allocated, which removes the double free of
+the arrays. The second hlist_del() and the stale virtqueue pointers remain.
+
+[Severity: Medium]
+This is a pre-existing issue, but should virtnet_restore_up() in
+drivers/net/virtio_net.c also reapply the guest offload setting here?
+
+The reset and feature negotiation turn all negotiated guest offloads back on.
+If rx-gro-hw was turned off before suspend with:
+
+    ethtool -K <dev> rx-gro-hw off
+
+then virtnet_set_features() sent the reduced mask and saved it in
+vi->guest_offloads, but neither virtnet_restore_up() nor virtnet_restore()
+sends it again. After resume, can the device coalesce packets while the
+feature still reads as off?
+
+The XDP case has the same cause and is fixed by the later patch in this
+series, "virtio_net: keep the XDP program across suspend". That patch only
+calls virtnet_set_guest_offloads() when vi->xdp_enabled is set, so the
+rx-gro-hw case remains at the end of the series.
+
+[Severity: Medium]
+This is also a pre-existing issue, but are the global interrupt coalescing
+values lost across the same reset?
+
+Values set with ethtool -C are sent by virtnet_send_notf_coal_cmds() in
+drivers/net/virtio_net.c and cached in vi->intr_coal_tx and vi->intr_coal_rx.
+Those commands are only sent from the ethtool path, so neither
+virtnet_restore_up() nor virtnet_restore() programs them again.
+
+After resume, ethtool -c still returns the cached values:
+
+	ec->rx_coalesce_usecs = vi->intr_coal_rx.max_usecs;
+	ec->tx_coalesce_usecs = vi->intr_coal_tx.max_usecs;
+
+while the device runs with its reset defaults. The global values are still not
+restored at the end of the series.
 
 [ ... ]
 
-[Severity: High]
-This isn't a problem with the code itself, but the commit message has no
-Signed-off-by trailer. The tag block ends at the Fixes: line.
+> @@ -5824,6 +5830,36 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+>  
+>  static int init_vqs(struct virtnet_info *vi);
+>  
+> +static void virtnet_restore_vlans(struct virtnet_info *vi)
+> +{
+> +	unsigned int vid, failed = 0;
+> +	struct scatterlist sg;
+> +	__virtio16 *_vid;
+> +
+> +	if (!vi->active_vlans || bitmap_empty(vi->active_vlans, VLAN_N_VID))
+> +		return;
+> +
+> +	_vid = kzalloc_obj(*_vid);
+> +	if (!_vid) {
+> +		netdev_warn(vi->dev, "Failed to restore the VLAN filter table\n");
+> +		return;
+> +	}
+> +	sg_init_one(&sg, _vid, sizeof(*_vid));
+> +
+> +	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
+> +		*_vid = cpu_to_virtio16(vi->vdev, vid);
+> +		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
+> +					  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
+> +			failed++;
+> +		if (virtqueue_is_broken(vi->cvq))
+> +			break;
+> +	}
+> +	kfree(_vid);
+> +
+> +	if (failed)
+> +		netdev_warn(vi->dev, "Failed to restore %u VLAN IDs\n", failed);
+> +}
+> +
+>  static int virtnet_restore_up(struct virtio_device *vdev)
+>  {
+>  	struct virtnet_info *vi = vdev->priv;
 
-Documentation/process/submitting-patches.rst requires the submitter to
-certify the Developer's Certificate of Origin with a Signed-off-by line,
-and the patch cannot be applied without one. Nobody else can add it on
-your behalf.
+[Severity: Low]
+This is a minor point, but can this early exit make the warning below
+misleading when the control virtqueue breaks partway through the loop?
 
-Could you resend with your Signed-off-by placed above the --- separator,
-so that it is kept when the patch is applied?
+The break leaves the loop without counting the VLAN IDs that were never
+sent. If several IDs are set in vi->active_vlans and vi->cvq breaks on
+the first command, virtnet_send_command() returns false, failed becomes
+1, and virtnet_restore_vlans() logs "Failed to restore 1 VLAN IDs" even
+though none of them were restored.
+
+The warning can also be missing altogether. The return value of
+virtnet_send_command_reply() depends only on the status written by the
+device:
+
+	ok = vi->ctrl->status == VIRTIO_NET_OK;
+
+If a command completes with VIRTIO_NET_OK and vi->cvq is then marked
+broken before the virtqueue_is_broken() check here, for example on a
+surprise removal, the loop stops with failed still at 0. The remaining
+IDs are skipped and nothing is logged.
+
+The control virtqueue is already unusable at that point, so only the
+diagnostics are affected, but the message would point whoever is
+debugging dropped tagged packets after resume in the wrong direction.
+
+Would it make sense to include the skipped IDs in the count, or to print
+a separate message saying that the restore was aborted because the
+control virtqueue is broken?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227.bug111.29bea53652b66aca%40jaeyeong.cc
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227022852.12286-1-yanhaishuang%40cmss.chinamobile.com
