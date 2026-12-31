@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798676798;
-	b=Od7+aLtWEclEUV+yJRLHucGdkDDvwW/aaCE9xD02r/KQ4MUgiOPr/GkOzMHCBY2MvSeq
-	 QyItYjUUcMz2Eg3M4xFTLvuyrrrNCh0Gdm36p3un5j4DSbMFNZEh4m4HWCFl5tCQjWtbx
-	 iqLujoF1SIJGNMY8MijbsT4kW/kA7Lsz3qlw5fVJ7u2QE29V1wkoqecoINrxgK1OttJH4
-	 qdEW3oW6O/h+q/dZQyW0JsZo1aXa/CSkuknHRRj+5lT849bsPi+ABK/QaM5PIChTGgcdw
-	 b/VsMcn4i53Yf7BYnLIn0UJSUerHfFkW68IGeAgdtDBkOy0ncePbXLbaWuulIRa5Z1w==
+	t=1798676800;
+	b=owKeTEBC9ITPnudOxthsYvY0AW7a1basKc4l/nbic+C9i1+0xasBWGJkLCxjKljPKEgn
+	 Y380RL7Uf+ZgjrTmAU+ytlybT2VMU/Pq9GMoHb9kbBIQWjRqR7QAaK4GCRO6WPJPR3npD
+	 H2MbJOeVDYsCOiKKj8VrucpyHxxTAcaxO40CQ1BwyLYX8TtNf0XIH8ovGVbyHvK+O4ikV
+	 hYgAwyUALLiQFpFAtNX4j9aZeEIRSiqV2QZMo3S4njosznpGcpDP3FwvOVNA/61W5Bxcs
+	 ee+V8sR5NCQ+pqsxQ1sioDAiD+6/ybsDNpafPgVaOR3f9Z7W12iF06lr4xXAjda7zdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798676798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798676800;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7bCiqvKrguXXH71hQ81xSUKPRzYptO4iXi0TlzeGESQ=;
-	b=eAGnfAxiz5Qhbz8wJNQaqQ7m/gYvFl0cHFIHhe/AU4NIXpSGcSBDpdOy3GQwiFz+sQ9b
-	 1eM9qm5e/c7FTI6ICz43OV2+wB3boLDMGrPKiLmxQM1pfcfP66bci7Xx1Lt4kizbMSe+z
-	 20hlXn6CCdomPSKTNzNXwYNGJQHEezTUex7vDfO4ezCP7dY4qS03ltR2PDMjO/9WY0FoF
-	 FcU+UBG3mXdckTxgUO5dlReeBNBldkPATV2dSi5hu6C41wtJ9lYRmIkYwNHT+XA2pH6hs
-	 FwoIu+/5K37dbLuOr9L5yzR80vwAF/IRDc03LBhv/64/RzxAqLuHxy7IJsq//tE7Uvw==
+	bh=tUdAtgrmCaKABPZ004JAHiys3Ux/ElmkpfGCl/+QMY4=;
+	b=eGgerzWwUijvWgAdzl9UKPFNsXHBVLoLXMDcEZs0UpdwWWh4Y3vwRoGXic3xLxI+WNq7
+	 lPzYCmc+Cuho7AeMQvTwUitguNZpZ0I7BaCHzf0qaVXA9bGGJKQLFd9yI2Fty9QEd7n1y
+	 u2HcygOmyuQTP460wVV7XiZ/FRG2ffAuVuWcIJxng28YtGJ8Lm0olVmdrq9qUUFJ4vOrb
+	 OA2G8Q19WS6PUNnEgtDApatffW6RpvrNCUnPH7ijVdVkkMGqNCuzrwKo6LajzADTed+Qh
+	 RTq1QQJncq79IlapE+mCfhwFVo2xr+qB/p4Snpa9l9euiJ6Wf1EP7+2uXLswfWgP9Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUyctzi1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYvvO7TE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA73606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 00:26:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF72606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 00:26:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUyctzi1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5981F000DA;
-	Thu, 31 Dec 2026 00:26:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYvvO7TE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BA5F1F000DA;
+	Thu, 31 Dec 2026 00:26:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798676798;
-	bh=7bCiqvKrguXXH71hQ81xSUKPRzYptO4iXi0TlzeGESQ=;
+	s=k20260515; t=1798676800;
+	bh=tUdAtgrmCaKABPZ004JAHiys3Ux/ElmkpfGCl/+QMY4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EUyctzi1srcNR5ImmvyWo4yzN9XZdho7bLfuTUk9K7ZIQ9F53CPBhqqtkPmH6fqbp
-	 PiGROlSiqEjOkJ+o0ijyaylaTkg4O9Zma9ENPaE1+5Naj+sRU8OW4dTTan9+kh/pPX
-	 Zl9nTWkFKZj0WioJ8QtQwwnDq09FB5HkfxtoCDqwk/B16apC3T5DKq8FfMkeIKroH2
-	 MqjMKrvX/u7migad5BI/Oe/E6czYSLme6HhFRc6XSosq5Z12sXsUfIJh6wkAxsYoBz
-	 08pW7TeNUx64jFIXiGzXtf0YcZkN3/916AJltnwRkwLe4LTS76YBUU/nkDrGC6zQ3C
-	 9iBD/NFJKknSg==
-Subject:
- Re: [PATCH net] atm: br2684: scope device name lookup to the socket netns
+	b=fYvvO7TEseCE5eby0cSal/eeeXxXnT0r8j/YRUFCfjxdSMssyztGa2v/y+6Vd8w83
+	 B0cDO2eSMfur+aRcZgH7b8SwCOdD17KKYaCeDFrxD0UwxZIM/D7Z4XSRhEowLOgONf
+	 gYn4vLl2RvHE14NKKqqMcbL1LVU5HoOKTIknetC7enrbNeIT6sEdYO4N8LkV7U6/Ag
+	 ABxApZh5ylHfHYJ7j4bINkcEvXLvAfwlZL4bDAQzjzUQVQrj1PjIAuzqDew/6QJkTG
+	 dmX/ZbQLjoZZSBomogTyTA/1O77Ba/LKVOPGr+17NWtQXu8g3t5SJjrzqx/VbcS7ua
+	 GHlgelFFl3a9Q==
+Subject: Re: [PATCH net] ixgbe: match redirect targets by net_device identity
 From: netdev-bot+sashiko@kernel.org
 To: lee@jaeyeong.cc
-Cc: netdev@vger.kernel.org, linux-atm-general@lists.sourceforge.net,
- 3chas3@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org
-Date: Thu, 31 Dec 2026 00:26:37 +0000
-Message-ID: <179867679740.2435140.9703491089879166955@kernel.org>
-In-Reply-To: <20261227.bug109.0557ad9597c32ef4@jaeyeong.cc>
-References: <20261227.bug109.0557ad9597c32ef4@jaeyeong.cc>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com, aleksander.lobakin@intel.com,
+ maciej.fijalkowski@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Thu, 31 Dec 2026 00:26:38 +0000
+Message-ID: <179867679883.2435140.15445661022446436851@kernel.org>
+In-Reply-To: <20261227.bug110.abb9718387bc16c1@jaeyeong.cc>
+References: <20261227.bug110.abb9718387bc16c1@jaeyeong.cc>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 (2) · High: 1 (2) · Medium: 0 · Low: 2
+Critical: 0 · High: 1 (4) · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,312 +76,240 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new check in br2684_find_dev() does not fully close the
-  misattachment the commit message describes.
-- [Low] The commit message does not say that the br2684_setfilt() hunk
-  fixes a separate kernel oops.
-- [Low] The commit has no Signed-off-by: tag from the author, Jaeyeong
-  Lee.
+- [High] ixgbe: missing mandatory Signed-off-by trailer in commit message
+- [Low] The commit message understates what the change to
+  handle_redirect_action() fixes.
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  br2684_setfilt() has a use-after-free write in the lookup block the…
-- [Critical] This problem wasn't introduced by this patch, but the VCC
-  teardown path in br2684_push() can free a net_device that another VCC…
 - [High] This problem wasn't introduced by this patch, but
-  br2684_regvcc() does not reject a VCC that already has a br2684…
+  handle_redirect_action()…
 - [High] This problem wasn't introduced by this patch, but
-  br2684_regvcc() publishes a brvcc before initializing it.
+  get_macvlan_queue()…
+- [High] This problem wasn't introduced by this patch, but the install
+  and restore paths compute a VF redirect queue with different strides.
+- [High] This problem wasn't introduced by this patch, but
+  handle_redirect_action()…
 
 --
 
-atm: br2684: scope device name lookup to the socket netns
+ixgbe: match redirect targets by net_device identity
 
-This commit passes the ATM socket's network namespace to br2684_find_dev() and
-checks it when matching a br2684 device by name. The lookup by device number
-is unchanged. It also checks for a failed lookup in br2684_setfilt() before
-converting the net_device to its private data.
+This commit passes the redirect target net_device, rather than its ifindex,
+into handle_redirect_action() and compares device pointers for both VFs and
+offloaded macvlans. This avoids selecting the wrong hardware queue when a VF
+in another network namespace has the same ifindex as the redirect target.
 
-> Pass the ATM socket's namespace to br2684_find_dev() and check it when
-> matching a name. PVC sockets are currently restricted to init_net.
-> Keep the numeric lookup unchanged because br2684 device numbers are
-> allocated globally. Check for a failed lookup before converting the
-> device to its private data in the filter path.
-
-[Severity: Low]
-This isn't a bug in the code, but could the commit message say that the
-br2684_setfilt() change also fixes an oops?
-
-Before this patch, the lookup in net/atm/br2684.c:br2684_setfilt() was:
-
-	brdev = BRPRIV(br2684_find_dev(&fs.ifspec));
-	if (brdev == NULL || list_empty(&brdev->brvccs) ||
-
-netdev_priv() returns the address of dev->priv, so BRPRIV(NULL) is a small
-non-NULL pointer and the brdev == NULL test never fired.
-
-A BR2684_SETFILT request with an ifname or devnum matching no br2684 device
-then reached list_empty() on a near-NULL address with devs_lock held. No
-namespaces are needed to trigger that.
-
-The subject and Fixes: tag only describe the namespace issue, so a backporter
-can't tell that this hunk is a separate crash fix.
-
-> This issue was found with static analysis.
->
-> Fixes: ce286d327341 ("[NET]: Implement network device movement between namespaces")
+> Pass the target net_device through the lookup and compare device
+> pointers in both the VF and macvlan paths. This also avoids dereferencing
+> a NULL driver-data pointer when a VF has no bound driver. The pointer
+> is used only during the existing action lookup and is not retained.
 
 [Severity: Low]
-The commit message ends at the Fixes: tag with no Signed-off-by: tag. Could
-one be added in a resend?
+This isn't a bug, but could the changelog also mention VFs that are bound to
+a driver other than ixgbevf?
 
-The note about LLM assistance is only present below the --- separator, so it
-would be dropped when the patch is applied. Should it move into the commit
-message?
+With vfio-pci, the driver data is not a struct net_device. From
+drivers/vfio/pci/vfio_pci.c:vfio_pci_probe():
 
-> diff --git a/net/atm/br2684.c b/net/atm/br2684.c
-> index 05712c28386af..27c43f3007b44 100644
-> --- a/net/atm/br2684.c
-> +++ b/net/atm/br2684.c
+	dev_set_drvdata(&pdev->dev, vdev);
+
+Here vdev is a struct vfio_pci_core_device, so the old upper->ifindex check
+in handle_redirect_action() read an unrelated field of that structure and
+compared it with the target ifindex.
+
+The new pointer comparison fixes this case as well as the NULL one. Would it
+make sense to describe both the oops and the type confusion?
+
+> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+> index 9ab5336e152f2..3143ec7a8d97b 100644
+> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
 
 [ ... ]
 
-> @@ -136,7 +137,8 @@ static struct net_device *br2684_find_dev(const struct br2684_if_spec *s)
->  	case BR2684_FIND_BYIFNAME:
->  		list_for_each(lh, &br2684_devs) {
->  			net_dev = list_entry_brdev(lh);
-> -			if (!strncmp(net_dev->name, s->spec.ifname, IFNAMSIZ))
-> +			if (net_eq(dev_net(net_dev), net) &&
-> +			    !strncmp(net_dev->name, s->spec.ifname, IFNAMSIZ))
->  				return net_dev;
+> @@ -10070,12 +10070,10 @@ static int get_macvlan_queue(struct net_device *upper,
+>  		struct ixgbe_fwd_adapter *vadapter = macvlan_accel_priv(upper);
+>  		struct ixgbe_adapter *adapter;
+>  		struct upper_walk_data *data;
+> -		int ifindex;
+>  
+>  		data = (struct upper_walk_data *)priv->data;
+> -		ifindex = data->ifindex;
+>  		adapter = data->adapter;
+> -		if (vadapter && upper->ifindex == ifindex) {
+> +		if (vadapter && upper == data->target) {
+>  			data->queue = adapter->rx_ring[vadapter->rx_base_queue]->reg_idx;
+>  			data->action = data->queue;
 
 [Severity: High]
-Can this lookup still return the wrong device while a namespace move is in
-progress?
+This is a pre-existing issue and was not introduced by this patch, but should
+data->action in get_macvlan_queue() hold the rx_ring index instead of
+reg_idx?
 
-br2684_find_dev() reads dev_net(net_dev) and net_dev->name under devs_lock,
-but the writers of those fields don't take devs_lock. The ioctl path holds
-ioctl_mutex and devs_lock, not RTNL.
+The saved action is later decoded as a ring index and translated to reg_idx a
+second time:
 
-__dev_change_net_namespace() runs under RTNL and switches the namespace before
-it replaces a conflicting name:
-
-net/core/dev.c:__dev_change_net_namespace() {
-    ...
-	dev_net_set(dev, net);
-	netdev_unlock(dev);
-	dev->ifindex = new_ifindex;
-    ...
-	if (new_name[0]) {
-		/* Rename the netdev to prepared name */
-		write_seqlock_bh(&netdev_rename_lock);
-		strscpy(dev->name, new_name, IFNAMSIZ);
-		write_sequnlock_bh(&netdev_rename_lock);
+drivers/net/ethernet/intel/ixgbe/ixgbe_main.c:ixgbe_fdir_filter_restore() {
+	...
+	u32 ring = ethtool_get_flow_spec_ring(filter->action);
+	...
+	if (!vf && (ring >= adapter->num_rx_queues)) {
+		...
+		continue;
 	}
-    ...
+	...
+	if (!vf)
+		queue = adapter->rx_ring[ring]->reg_idx;
+	...
 }
 
-Starting from the scenario in the commit message, suppose the old nas0 moves
-back to init_net while the new nas0 exists there. This can happen through
-default_device_exit_net() when the other namespace is destroyed:
+The filter list survives an MTU change:
 
-CPU1
-__dev_change_net_namespace(old nas0)
-    dev_net_set(dev, &init_net);
-    /* dev->name is still "nas0" */
+ixgbe_change_mtu()
+  ixgbe_reinit_locked()
+    ixgbe_configure()
+      ixgbe_fdir_filter_restore()
 
-CPU2
-br2684_regvcc()
-    write_lock_irq(&devs_lock);
-    br2684_find_dev()
-        /* old nas0 is first in br2684_devs and matches both checks */
-    list_add(&brvcc->brvccs, &brdev->brvccs);
+When reg_idx differs from the ring index, can the restore skip the macvlan
+filter or program it to the wrong queue? The two differ when VFs are enabled,
+or when RSS uses fewer queues than the pool stride.
 
-CPU1
-    strscpy(dev->name, new_name, IFNAMSIZ);
+For example, with no VFs and RSS limited to 2, the macvlan in pool 1 has ring
+2 and reg_idx 4. The restore would then program rx_ring[4]->reg_idx, which is
+8 and belongs to pool 2.
 
-The VCC is then left attached to the old device. The by-name lookup in
-br2684_setfilt() has the same window and could set the filter on the wrong
-device.
+The ethtool rule dump in ixgbe_ethtool.c also reports this register index as
+the ring_cookie:
 
-Would it work to take RTNL before devs_lock around the lookup and attach?
-br2684_create() already calls register_netdev() under ioctl_mutex, so that
-lock order exists today.
+	fsp->ring_cookie = rule->action;
 
->  		}
->  		break;
-> @@ -368,9 +370,12 @@ static int br2684_setfilt(struct atm_vcc *atmvcc, void __user * arg)
->  		 * This is really a per-vcc thing, but we can also search
->  		 * by device.
->  		 */
-> +		struct net_device *net_dev;
->  		struct br2684_dev *brdev;
-> +
->  		read_lock(&devs_lock);
-> -		brdev = BRPRIV(br2684_find_dev(&fs.ifspec));
-> +		net_dev = br2684_find_dev(sock_net(sk_atm(atmvcc)), &fs.ifspec);
-> +		brdev = net_dev ? BRPRIV(net_dev) : NULL;
->  		if (brdev == NULL || list_empty(&brdev->brvccs) ||
->  		    brdev->brvccs.next != brdev->brvccs.prev)	/* >1 VCC */
->  			brvcc = NULL;
+Would storing vadapter->rx_base_queue in data->action, and keeping reg_idx
+only in data->queue, match what these consumers expect?
 
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can br2684_setfilt() write to a
-freed brvcc just after this lookup?
+>  			return 1;
 
-The brvcc found by device name or number can belong to a different ATM socket.
-devs_lock is dropped before the filter is written, and no reference is held:
+[ ... ]
 
-net/atm/br2684.c:br2684_setfilt() {
-    ...
-			brvcc = list_entry_brvcc(brdev->brvccs.next);
-		read_unlock(&devs_lock);
-		if (brvcc == NULL)
-			return -ESRCH;
-    ...
-	memcpy(&brvcc->filter, &fs.filter, sizeof(brvcc->filter));
-    ...
-}
-
-If the owning socket is closed between read_unlock() and memcpy(), the object
-is unlinked and freed immediately:
-
-vcc_release()
-  vcc_destroy_socket()
-    br2684_push(vcc, NULL)
-      br2684_close_vcc()
-        kfree(brvcc)
-
-vcc_release() takes lock_sock() on the socket being closed but not
-ioctl_mutex, so it isn't serialized against the ioctl. The memcpy() would then
-put the user supplied prefix and netmask into freed slab memory.
-
-Could the memcpy() be done before read_unlock(&devs_lock)?
-
-> @@ -548,7 +553,7 @@ static int br2684_regvcc(struct atm_vcc *atmvcc, void __user * arg)
->  	 */
->  	atomic_set(&brvcc->qspace, 2);
->  	write_lock_irq(&devs_lock);
-> -	net_dev = br2684_find_dev(&be.ifspec);
-> +	net_dev = br2684_find_dev(sock_net(sk_atm(atmvcc)), &be.ifspec);
-
-[Severity: Critical]
-This is a pre-existing issue, but can br2684_regvcc() find a net_device here
-that br2684_push() is about to free?
-
-When a VCC is destroyed, br2684_push() tests brdev->brvccs without devs_lock
-and doesn't repeat the test once it has the lock:
-
-net/atm/br2684.c:br2684_push() {
-    ...
-		br2684_close_vcc(brvcc);
-		if (list_empty(&brdev->brvccs)) {
-			write_lock_irq(&devs_lock);
-			list_del(&brdev->br2684_devs);
-			write_unlock_irq(&devs_lock);
-			unregister_netdev(net_dev);
-			free_netdev(net_dev);
-		}
-    ...
-}
-
-With one task closing the last VCC on nas0 and another issuing
-ATM_SETBACKEND for nas0 on a different socket:
-
-CPU1
-br2684_push(vcc, NULL)
-    br2684_close_vcc(brvcc);
-    list_empty(&brdev->brvccs) is true
-
-CPU2
-br2684_regvcc()
-    write_lock_irq(&devs_lock);
-    br2684_find_dev() returns nas0
-    list_add(&brvcc->brvccs, &brdev->brvccs);
-    write_unlock_irq(&devs_lock);
-
-CPU1
-    list_del(&brdev->br2684_devs);
-    unregister_netdev(net_dev);
-    free_netdev(net_dev);
-
-The new VCC keeps brvcc->device and its brvccs linkage pointing into the freed
-net_device. Later calls to br2684_push(), br2684_pop() and br2684_close_vcc()
-on that VCC would then access freed memory.
-
-Should the list_empty() test and the list_del() be done together under
-devs_lock?
-
->  	if (net_dev == NULL) {
->  		pr_err("tried to attach to non-existent device\n");
->  		err = -ENXIO;
+> @@ -10097,7 +10096,7 @@ static int handle_redirect_action(struct ixgbe_adapter *adapter, int ifindex,
+>  	/* redirect to a SRIOV VF */
+>  	for (vf = 0; vf < num_vfs; ++vf) {
+>  		upper = pci_get_drvdata(adapter->vfinfo[vf].vfdev);
 
 [Severity: High]
-This is a pre-existing issue, but should br2684_regvcc() reject a VCC that
-already has a br2684 backend?
+This isn't a bug introduced by this patch, but can vfdev be NULL when
+handle_redirect_action() passes it to pci_get_drvdata()?
 
-The checks after this lookup cover a NULL push callback and a device that
-already has a VCC. A second ATM_SETBACKEND on the same connected socket,
-naming a different and unattached br2684 device, passes both of them and
-reaches:
+__ixgbe_enable_sriov() zero-allocates vfinfo and sets num_vfs before any
+vfdev is populated. If pci_enable_sriov() then fails, num_vfs is not reset
+and ixgbe_get_vfs() is never called:
 
-net/atm/br2684.c:br2684_regvcc() {
-    ...
-	atmvcc->user_back = brvcc;
-	brvcc->encaps = (enum br2684_encaps)be.encaps;
-	brvcc->old_push = atmvcc->push;
-	brvcc->old_pop = atmvcc->pop;
-	brvcc->old_release_cb = atmvcc->release_cb;
-    ...
+drivers/net/ethernet/intel/ixgbe/ixgbe_sriov.c:ixgbe_pci_sriov_enable() {
+	...
+	err = pci_enable_sriov(dev, num_vfs);
+	if (err) {
+		e_dev_warn("Failed to enable PCI sriov: %d\n", err);
+		return err;
+	}
+	ixgbe_get_vfs(adapter);
+	...
 }
 
-At that point atmvcc->push, pop and release_cb are already the br2684
-callbacks, so they are saved as their own old callbacks.
+The same state exists briefly on a successful enable, between
+__ixgbe_enable_sriov() and ixgbe_get_vfs().
 
-On the next TX completion, br2684_pop() calls brvcc->old_pop(vcc, skb), which
-is br2684_pop() again with the same brvcc, and this recurses without end.
+In either state, would adding an offloaded cls_u32 filter with action mirred
+egress redirect on the PF oops here? The patch handles NULL driver data, but
+not a NULL vfdev.
 
-If the socket is closed instead:
+ixgbe_check_for_bad_vf() and ixgbe_disable_sriov() already skip these entries
+when walking the same array:
 
-br2684_push(vcc, NULL)
-  br2684_close_vcc(brvcc)
-    brvcc->atmvcc->user_back = NULL
-    brvcc->old_push(brvcc->atmvcc, NULL)
-      br2684_push(vcc, NULL)
-        net_dev = brvcc->device    <-- brvcc is NULL
+	if (!vfdev)
+		continue;
 
-The first brvcc also stays linked on the first device and still points at the
-atm_vcc.
+Could the same check be added to this loop?
 
 [Severity: High]
-This isn't a bug introduced by this patch, but does br2684_regvcc() publish
-the new brvcc before it is initialized?
+This is also a pre-existing issue rather than something this patch
+introduced, but what keeps adapter->vfinfo[] alive while
+handle_redirect_action() walks it?
 
-Later in the function, the zeroed object is added to the list and devs_lock is
-dropped before the fields are set:
+The tc offload path holds RTNL. Writing 0 to sriov_numvfs reaches
+ixgbe_disable_sriov() under device_lock and the PCI rescan/remove lock, but
+not RTNL.
 
-net/atm/br2684.c:br2684_regvcc() {
-    ...
-	list_add(&brvcc->brvccs, &brdev->brvccs);
-	write_unlock_irq(&devs_lock);
-	brvcc->device = net_dev;
-	brvcc->atmvcc = atmvcc;
-    ...
-}
+handle_redirect_action() copies num_vfs to a local variable first, so
+clearing adapter->num_vfs does not stop a walk already in progress:
 
-If the interface is already up and transmits in that window,
-br2684_start_xmit() can pick this brvcc under read_lock(&devs_lock) while
-brvcc->atmvcc is still NULL:
+CPU0 (tc filter add)                 CPU1 (echo 0 > sriov_numvfs)
+handle_redirect_action()
+  num_vfs = adapter->num_vfs;
+                                     ixgbe_disable_sriov()
+                                       adapter->num_vfs = 0;
+                                       vfinfo[vf].vfdev = NULL;
+                                       pci_dev_put(vfdev);
+                                       kfree(adapter->vfinfo);
+                                       adapter->vfinfo = NULL;
+  pci_get_drvdata(
+    adapter->vfinfo[vf].vfdev);
 
-	atmvcc = brvcc->atmvcc;
+Can CPU0 read freed vfinfo memory, index a NULL vfinfo, or pass a NULL or
+released pci_dev to pci_get_drvdata()?
 
-	bh_lock_sock(sk_atm(atmvcc));
+ixgbe_remove() looks exposed in the same way, since it calls
+ixgbe_disable_sriov() before unregister_netdev().
 
-Reading /proc/net/atm/br2684 in the same window has a similar problem, since
-br2684_seq_show() dereferences brvcc->atmvcc->dev->number without a NULL
-check.
+ixgbe_msg_task() holds adapter->vfs_lock across its VF loop and reads num_vfs
+inside the lock. Could this loop do the same?
 
-Could the brvcc fields be filled in before the list_add()?
+> -		if (upper->ifindex == ifindex) {
+> +		if (upper == target) {
+>  			*queue = vf * __ALIGN_MASK(1, ~vmdq->mask);
+
+[Severity: High]
+This is a pre-existing issue and not caused by this patch, but do the install
+and restore paths agree on the queue for a VF redirect?
+
+handle_redirect_action() uses the hardware pool stride taken from vmdq->mask.
+After a reset, ixgbe_fdir_filter_restore() in the same file uses the number
+of queues the PF uses per pool:
+
+	queue = ((vf - 1) *
+		adapter->num_rx_queues_per_pool) + ring;
+
+In 32-pool mode, ixgbe_set_sriov_queues() fixes the mask at a 4 queue stride,
+while num_rx_queues_per_pool can be 2 or 1, for example after
+ethtool -L combined 2.
+
+With num_rx_queues_per_pool at 2, a redirect to VF index 1 gives:
+
+  install:  1 * 4           = queue 4
+  restore:  (2 - 1) * 2 + 0 = queue 2, in the pool of VF index 0
+
+After an MTU change goes through ixgbe_reinit_locked(), can traffic intended
+for one VF be delivered to another?
+
+Should the restore path use the same mask-derived stride as the install path?
+ixgbe_add_ethtool_fdir_entry() in ixgbe_ethtool.c has the same mismatch.
+
+>  			*action = vf + 1;
+>  			*action <<= ETHTOOL_RX_FLOW_SPEC_RING_VF_OFF;
+
+[ ... ]
+
+[Severity: High]
+This isn't a code issue, but the changelog has no Signed-off-by trailer.
+The trailer block ends at the Fixes: tag, and the only text after it is
+the note below the --- separator.
+
+Documentation/process/submitting-patches.rst requires a Signed-off-by
+from the submitter to certify the Developer's Certificate of Origin, and
+the patch can't be applied without one. A maintainer can't add it on the
+author's behalf.
+
+Could you resend with your Signed-off-by placed after the Fixes: tag and
+above the --- line? Anything below that separator is dropped when the
+patch is applied with git am.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227.bug109.0557ad9597c32ef4%40jaeyeong.cc
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227.bug110.abb9718387bc16c1%40jaeyeong.cc
