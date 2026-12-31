@@ -1,187 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=44.245.243.92
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798716468;
-	b=CNaDNmftbq81IiUFBTeFa9bXH+3QndcWCA1kceTHPSr+z7xgQZocI7cjzfJczRxG6/j2
-	 w11cTt0RrR0oitwVlRqU7KpO0pYeHrmAtVqL94QvSWjuKcUPGzVdkM//B0TnCrBaJ1ST4
-	 qC+f9xaiO+a6wiyp7aMzjAqjsB2BVdHMsNacqR8rNKPKU+fBcFGvWN5QPVa2Pnb5d2xLf
-	 UwLfYmM/vSpjM6rE2bVBph2H87728IqZpIBGlwUldseuG7EthPXjgioGTOcmuKM3n0gHT
-	 7ujT1fjjZ9l1xQIynGbnIdhZqmLuH8LAqnJ7+65h0swaXW7RU3FrwVvYgSsSvAgdUnA==
+	t=1798716763;
+	b=bKwEPMIHU+BLG8lR5q++FV/IwWCxX1PL7XgDIQkzUiOspebt2rptXzhRxHnGNxnW+bCB
+	 XTHw+TwcDlimt/AWLKQvKFDgf4DItQo96hST028+GCHBD5NBbLAPnWOe4ZaXK0l/FVR/T
+	 UKR3WsDYfLBwvvHWLahU8vPJfTbVtFYzCzqjB1UmtS8TIbvwDZmPAK5tGgkqab6QIhJv5
+	 nTsGwB2vHvG7V5/hzckAh/wxjU95bmymGt/2d5hZkBKdgWlI4zqqQWVuypOewb5ipviX3
+	 Dz9C076wP8VORzd/8nxGJoOZIjtwsAQpapCQpv/htzqQYWFOrTRXDIRhL5EjA5jhmpg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798716468;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=jD0InpKg89P8qS9AMrBM5FgK4gfvrUR5ksdbu5kHxl8=;
-	b=casEkIPb/dNQdkKGh/yGg5Z71aOT6/CDisCQdqRgE8njd1MSZawrRRYcGwhxQ/K8AP+e
-	 Dq0Z9WwURW4kQLvdslGHvaK9IQfgBAH97Cxfko6U47GPyn3dXmDz9/7Hwrci2Vdy04zbC
-	 g9h+xjGplFfPZbMCugWH5W8XK1sUl3h4yAX531gBTowCXPrEGPz/1bNdvavdnxWkdSZ86
-	 6gxKweWY+Nju5od1cOr6AFgSTH141Z4vRAL6pdgOxEoofLLzUDUtKn/Dbw2HKwq9DB559
-	 7YOlvTFN8WZy65qRixWUyimr619srniCWhom7i0OOPhkDv/MNFYDPyHofd0MvE34guA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798716763;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=aXh2BUY8pnU5IPitXMMIf+wt2gykaePlAO3o4CyPkRo=;
+	b=r1THdmxwZTVKOYKC/kxGgytR2KcGkg0O76szq5qL9f38HeVR7N1r4ceRiok+eVmwQ4NZ
+	 iTqPMFrku+m0s0X0gZGI5UndiaeJu37RkHkpRT5UTUZgKyf10YCXqdZLTEChUcoyWHxtz
+	 R0zIA1VdtAFFczQ5Gmckr7a04Df/yIAFamI/JsSy6WBQwsEt82tyeQw/cCFc4s0UGUCTM
+	 upMJikuKdW0cI10K0WTgB39uinbe9oWebKHJ3HNdleY3lEgLsDj7QskZ93TFNgmmuNFkD
+	 PvNAHwq5hZw72hmb4c2pAiqmAur4QpKqD0XSaBqt58prYoaBizCkH8E2nWmKpKb4Skg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cD+jUpNq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=44.245.243.92
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oxv+U07O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.43
+Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EB2606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 11:27:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24EB2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D6A606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 11:32:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20D6A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cD+jUpNq
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oxv+U07O
+Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-6b8e2d8df4fso4680845eaf.1
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 03:32:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798716762; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bdwxrtWUhDDSaWG5v9yFROG5vDHKdWH4jF/ZGsTQhIDo1Bx8QzDIzRKcNxxVAJtLq+
+         Fiy36cgfhr9QEuN3GGGEQ2b8NB9axhL7jhB55XpMKzPOQY/q6KQzXy3mICLV7OdlxNjt
+         u1I9rHsQr6XuywjxZiR616sYCF7ISs92CbNl9ewzeTXku0h1Zht1AV3JBSGsSjsftG7J
+         NhGVMzzaAQvX98EI+jMEi6zmP8zc6GJi+4mIOvDboxIfpscHQI5OtkrdRRwOtfv/JyfW
+         FRcsNJU6DRTmwH4xPtynJavGHamn+wkiv7Va+iL/1yEPtSD7YgAm1hU0WVG6OWvyLl1g
+         lI1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=aXh2BUY8pnU5IPitXMMIf+wt2gykaePlAO3o4CyPkRo=;
+        fh=XRmwtwxbKvsgaJeo6G7QR9fzb3EhBHaMjeVGqcHWqPA=;
+        b=bhBKubcqZLgk/fdNMUw0/KRPXgbwM8jB03ckHluj1cvnLWgxwF5LKUeGiQLbVL3rEZ
+         f7YRCleUbUVCIA7kot8/IIEDqHcp5Q7mafaubE+x4LTZuvVJxmvxwlvcZ7K+sEFtr01T
+         +nHY+DQaxfH+rUsYjumn4ETwZriyyHXzrxoaxegNpjH4K1E2LXbYRuTzcbsUA8fZSine
+         vmT/El6vNEffmptDJF+14dWtH7pBLiJKNaXqqhYfAf2pXp8GncoVtl5nkhxAPm+cJicI
+         f5OvgjJBf+o8fM5riXASByvueQZ2nyUGDxtCRC4BnfDdjHdtv4Vc2mBNf+N0AZDDrIxL
+         fk/g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798716468; x=1830252468;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=jD0InpKg89P8qS9AMrBM5FgK4gfvrUR5ksdbu5kHxl8=;
-  b=cD+jUpNqA0VC2hgXa7K++ZDY0isA7+kcZONY2e6dDARP1LkeWkWdUBNM
-   nx6E7TKga74zYhKsogbEiPKpz2KkHTwJYZSUd6hkEhyb8sMZY97ioFqB8
-   1R6lpz5m8DsqkqZsaUE1McU0uzoEzg0VbgY7jEYOObOLQNwSj1Kp01IoX
-   lxoSBKY2vkejuRdF0GyhnPHVc1jr98hhtnNeIDnmOHCg/tffaIbCaa4l4
-   mjuRp0yn+KF/5hrqCKx8kZ39BgGIo+j7UTK+a9X7nWggTRzUsEhQ/wmo8
-   XeqCSl1JVgRi0vfxzUiqbJ1uhJIsZI4zYQsDJL9ZlTya5zxKV7t0BmvXU
-   Q==;
-X-CSE-ConnectionGUID: eF8RaDAWTMiEDfbmrd0MWQ==
-X-CSE-MsgGUID: YbG5KxBvSgevXYco14yZpg==
-X-IronPort-AV: E=Sophos;i="6.29,138,1794873600"; 
-   d="scan'208";a="38049071"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 11:27:46 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:18804]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.1.42:2525] with esmtp (Farcaster)
- id b9c468ac-0602-4ebb-a007-42e0d0056d19; Thu, 31 Dec 2026 11:27:45 +0000 (UTC)
-X-Farcaster-Flow-ID: b9c468ac-0602-4ebb-a007-42e0d0056d19
-Received: from EX19EXOUWC002.ant.amazon.com (10.250.64.172) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Thu, 31 Dec 2026 11:27:45 +0000
-Received: from PH0PR07CU006.outbound.protection.outlook.com (10.250.64.168) by
- EX19EXOUWC002.ant.amazon.com (10.250.64.172) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58
- via Frontend Transport; Thu, 31 Dec 2026 11:27:45 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=U0qZPEIovY9zrwfEx80Y4ZfFsO46v9mGAP67qexWFQFltU9IYJfBNuMxWK+A9z+ALMMJHh+L4Ey1trX5P0m5AJ0G3Gug0dRojbEjVTaRTHTjl81Bh9OlfY/EUXcA1WKyk7D50AUlrku6F0Ras95y0ru2JWC1P2q2SEBxTVoOMcqhbpbRiDPXriyG1Uv69uObnu+7zvX0GaoKrozXCufstuesw2vwp2JmTE+cseGwOSrzJv9CpyQj9i72QnhRPNi5wXk8gWaEmtOmpYAJuxPiwGjWhRNvrJU+t90qPNZd8ZkR53Cf3lJMF/05HaIIbSUb4hndPtnJjDLMqVpgAxI3xQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jD0InpKg89P8qS9AMrBM5FgK4gfvrUR5ksdbu5kHxl8=;
- b=YKxl3uwRTGgKyBDyp1zDBUgEkGDz7FEb9uiMWY+hmrVloHDBnNEG1migCbVvUnCSmhhQ7VVDFQsJT6u2ON/ATq+SNBo94pURPVaEkFdNxc9pUeVHo0dgFqdCDsCg6BHNBRCK0UBfO4LGXnUcD5MzPv6Clwh8d+haRaV6Y+X1wZc51kJ/YaQZ/xubGwfN/XxyHzKh45NcS+k0khgGpAD3wpSr2ri5LNDMjEL++YpO0618nbcXzpvOBZQqUtp811VUz05v9/Lk48a2RUQGsGBw0B2wQXLxbniOVyXT/MUM+bjX8GyN3xcwQoFNW+WEXvg6txvJq56pT93ruROZI0yhNw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amazon.com; dmarc=pass action=none header.from=amazon.com;
- dkim=pass header.d=amazon.com; arc=none
-Received: from DS4PR18MB988372.namprd18.prod.outlook.com (2603:10b6:8:34a::21)
- by MW4PR18MB5182.namprd18.prod.outlook.com (2603:10b6:303:1b5::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Thu, 31 Dec
- 2026 11:27:42 +0000
-Received: from DS4PR18MB988372.namprd18.prod.outlook.com
- ([fe80::baa5:616b:7cd7:e316]) by DS4PR18MB988372.namprd18.prod.outlook.com
- ([fe80::baa5:616b:7cd7:e316%5]) with mapi id 15.21.0779.004; Thu, 31 Dec 2026
- 11:27:42 +0000
-From: "Bshara, Saeed [C]" <saeedb@amazon.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "richardcochran@gmail.com" <richardcochran@gmail.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>,
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "mlichvar@redhat.com"
-	<mlichvar@redhat.com>, "shenjian15@huawei.com" <shenjian15@huawei.com>,
-	"shaojijie@huawei.com" <shaojijie@huawei.com>, "tanhuazhong@huawei.com"
-	<tanhuazhong@huawei.com>, "moyufeng@huawei.com" <moyufeng@huawei.com>,
-	"huangguangbin2@huawei.com" <huangguangbin2@huawei.com>,
-	"andrei.botila@oss.nxp.com" <andrei.botila@oss.nxp.com>,
-	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk"
-	<linux@armlinux.org.uk>, "radu-nicolae.pirea@oss.nxp.com"
-	<radu-nicolae.pirea@oss.nxp.com>, "Kiyanovski, Arthur" <akiyano@amazon.com>,
-	"Bernstein, Amit" <amitbern@amazon.com>
-Subject: RE: [PATCH net 3/3] net: phy: nxp-c45-tja11xx: fill system timestamps
- in gettimex64()
-Thread-Topic: [PATCH net 3/3] net: phy: nxp-c45-tja11xx: fill system
- timestamps in gettimex64()
-Thread-Index: AQHdmRnzsbYmA63DIU6tgKQTGovnSA==
-Date: Thu, 31 Dec 2026 11:27:42 +0000
-Message-ID: <DS4PR18MB988372A796BD2BDFA89BC7F837B72FA@DS4PR18MB988372.namprd18.prod.outlook.com>
-References: <20261226114652.3854815-4-saeedb@amazon.com>
- <179863245002.2435140.13095400213108324797@kernel.org>
-In-Reply-To: <179863245002.2435140.13095400213108324797@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amazon.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS4PR18MB988372:EE_|MW4PR18MB5182:EE_
-x-ms-office365-filtering-correlation-id: c733f785-7cce-4385-5143-08df673115c1
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|10070799003|376014|7416014|261223233116899003|18002099003|22082099003|10067099003|261022075727099003|261028144727099003|261022105027099003|261026140227099003|38070700021|261026121527099003|11063799006|4143699003|56012099006;
-x-microsoft-antispam-message-info: Z4dGvpwQ7ZXNh2Xqj/LstuBoQM0qo36FmCjspwDC51/cWYykScDARl6ugMYTMNqZJS4NZgGJQ6LE13zAKqKK+gMC84W2wYbHVcSCrtazVVhrsnq4tsRgokf2owpILUp1tr76PTY/xSyVIr32uNscC31UMGH4mq5wxqfwYBOqtwm9gDk9HJ8+IqmvAzqM35Zo09v2m33ZAMuzeb5Zj/etPHua07y7PqiGvR1z+bCmMGOxKX5eWD6ExuKBhljvnlQJ7bXZnpWl0a/8MZaTf2s4cjBYrrK+gtxrwRl+ECjUSP3F0P2gx9Hg01rtKfwsPxikf1NMwzVG2RJt02o0uN55/3gKaiJ6+/Imx2780LrGuRSWSTRlkzdHykxrin0hIQzzoWX8x94pdwxb9gdCcvzmf4K0uH/caqkCqx+P++y0KKghTQ7mcboV0S7B72pmBS8wpAYp1HH4T6X89vEXbP0Lc0oBgD7XhamDVr+CmerSHVnXFivbA8ZXHkKAnQIT6skis+vlFM/z4d8R3uuH01nEhkh/dZA2dWAllcM9LEvcpy39WDWqnRmgMd59yjSy19WL0NCmSpqCeEZ7oeH0s0Nb3ohY/IHoo3YrjWa62YcjcLtIUlC8gxRm2EljFKzt0Hglon8jyosEfN+vWUOiu+nF8lLiMWcmio6N7WbmCOcUn40wSz6NI7KCXbv1Q3s1bWw/f9lqup0AfKSKMgKUVVt33uFwA2ToY1rcXQQ46qG10Qo=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR18MB988372.namprd18.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(10070799003)(376014)(7416014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(38070700021)(261026121527099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?TTA1WXJKTjVkRWsvNlhTa2IxdG1ONzZzWkgxbks2K0dsbVNrSEVYNnc4bGNV?=
- =?utf-8?B?dHdUKzNRSXJQUlRSdzNnTnRKcngvUW9rMWNhcnNONnZBQnJmVm9aS3BFRENx?=
- =?utf-8?B?TnpydTRVNlRwQjBTclpvNEQ0SCsyOEZCZ3VKQ1FTNUVxNDd3OFlKOWlCL0cy?=
- =?utf-8?B?QStUK1o0dUozV1k2VXpZNGNadlpMSUNGWmJtdTdtS1NoaHk3Q3lGQVV0UjFu?=
- =?utf-8?B?SzZYNXY0TGZFYzE5RWZlOG85d3RUTnZKblZoRGVESEZNSkR5UkRoQ3dROTlo?=
- =?utf-8?B?MUVxbkpZOHpqRm8zdzgyNGVvSjBnZXRTZmJycGZ5ZU9QMHAzYXE5bUV6b0Jm?=
- =?utf-8?B?Y2U4cWVYbjdXbG5uNUtBa3ltODdxbkRzNlZuWGt5L2doMVJiSEp0OHFXME9K?=
- =?utf-8?B?TklXZGZSZWk5WFA2SEtEZVoyRm5CQk0zRXFrRnpWSUx2a1FiMkhkL2ptTzBj?=
- =?utf-8?B?Um1BZS9sUnFaL1lndlNDUDhIWUhWV3ZnQkhReVFVT2diRk4vWVRhT1VCZUtr?=
- =?utf-8?B?WjZmR1FhTnJTazhjV0lSSGZqOVJoS1UvQlRJdWYrOG0zMC9qSXlRUmJXdFVa?=
- =?utf-8?B?VnRVSG9nWG92TGxaSXozNitkTUdzRGdITkg5a3ZmOU1NR3VRSnp5NlkvYUpR?=
- =?utf-8?B?OExPSnNGWTRJWGl0NHVCbDFSQmNjeFlFSmt1K3NmQ0E4eU1Vd3hIajZRbTZm?=
- =?utf-8?B?TFRnTUE5c2NIK3M2VERLem41cTRWOWVqK0dpNFZpZkNCTlp3WGlIS2F5Vzh1?=
- =?utf-8?B?Nkkza21CMWhkTkIyeXZGKys2emQ3K3p1ZFZaRjVDM0MzNkY4RzU5bzYvaXJ1?=
- =?utf-8?B?WGNaRWxyTU5SWW1nL2s5blp6VTZxY0hMbnlzR2JMdGwwV0RaSldqaFN5L0NM?=
- =?utf-8?B?TkdLdFVkWVcvSEs1NzhvVGhkK2hDNmdNNzZMSWt5cFlmUXh5MEJCY3RDLzZS?=
- =?utf-8?B?Tld6SHI0anJUaEpGa0d3YW92ek1UQTNYbDF6VjlaVlE2aHZTZDV6Y2hRUDVk?=
- =?utf-8?B?UDZXSENqd3Exd2NETERNelBHd1BHNHlqa0JCMXRpdVM4SWM1dzlhMjFnUEI4?=
- =?utf-8?B?TmRIeFVHK2ZtcHFsdDQrRGNTdXQ2NisyQmFDeFYzYkQ2M2N0eEZpSFFxMzh1?=
- =?utf-8?B?bUhjUlowemhIZzhKR0hPVENzZGxjL0U2MXFiRklyd0pSaXl4WXBZWWxuMmpB?=
- =?utf-8?B?MVlyTDRpeWJqK1pXcHdMRjZCRFRYTWtjQ3hpMERqWVdPdVRESE4zTlFtTEtB?=
- =?utf-8?B?cWp5Y2RHemFuZFBzNFpYSjZVSWFUQWtoUEs1T1ZLRVlTaHdUSkZRZDZPS3RQ?=
- =?utf-8?B?QjN4NnpJSlBXM3NYa3IvQmZESjhUWXNIWXpFNThrbURqaENPcVgyTWYzRG9E?=
- =?utf-8?B?UnRyVDJmL2E3QUlKdXMrUE1JNTUzYUptSHZFbW5MYnRQWHQxQ0VjU3pyTkVG?=
- =?utf-8?B?aXZXZlhac3h3MzNiV0c3SkxqVVJGZ1cvTUc2V0NWd3ZJZVE3U2Fkc1B2M29x?=
- =?utf-8?B?YWs2SEZoQzZPYzluNmNBdmhXNG5WTVo5Z0ppNHJzN0cyVytqUTZlQ0pGYmNn?=
- =?utf-8?B?THg1TW9ZM1Vua2hvUDhkUDJ4OXRlbUhBcjBINVp1ZFg3c2xSVitvbS9KeUlF?=
- =?utf-8?B?VExhcnhMZ0hhU0lwb0hTR2NlR01jV0ZJazlqRHJIMzBERVQvT0dlQk9kNnBt?=
- =?utf-8?B?NUFHcElPL1pTTnkvUTdOaGhWTnpiV0FNdm45RytnVEh5dUNNY2ZXQTJka1Nw?=
- =?utf-8?B?SFQvczRRUTRBVnlaSXA3cmNmRnlxaXQ5T2pDZ2s5ajJDYU1Ddm5oaGZQMEZM?=
- =?utf-8?B?QnFRdHVwMUJScXZrTVNjZVpLS0U3elg3eVBQZGp2Umlwc0d4TmxWZHdPVVNj?=
- =?utf-8?B?UUFQV1hlK3MvbEVGMk9SS2wzUFhHaEN1dkE0MmtONUFpRndqd1FhaFQwbWJ1?=
- =?utf-8?B?MTNTZHRkdG1VVkp2dER2VE9uWGlJUjBNQm9BUnRweG9zZndHb0h0d1U2c0Jv?=
- =?utf-8?B?MzRMN3Frc2VieXVvZjBBem1LbjJPdnZuejlPNEhXZGl0NFc2MVRnc2FOTHZO?=
- =?utf-8?B?L0Q3aVJYUzR6Z1NQMFhsNG9NTlBYWC8veUIwU0JGcm9Ld3haWmIvakl5eUZN?=
- =?utf-8?B?Vm1MVno0V3A0aUdUYjFYUld2WU83bEI1a01JVTkzWnlSR0VQWGlINW12YkNC?=
- =?utf-8?B?Lzd1bW90RW1TSjdHMkNBUTc3RlBIQ3g1RmpCOXpvOGVpUXMvM0c2WllPbDQ3?=
- =?utf-8?B?dlFhNDhSZjh3RUIvMk9UN2pFaENjSzVTeVNFVExUdlNlbkNERnJmZnozZUlr?=
- =?utf-8?B?dER0R2VsbWI0SFQzVXc3WHVyQ2gwTE0razA5NDhpbHhmdlp6ZnRRcGpDNzFW?=
- =?utf-8?Q?GRRtAPBGBntPU3EsH+CfInRGZbLpeM6WbZsH2?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+        d=gmail.com; s=20260707; t=1798716762; x=1799321562; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aXh2BUY8pnU5IPitXMMIf+wt2gykaePlAO3o4CyPkRo=;
+        b=Oxv+U07ObYFg3fU83jnM7+PEhGH3h/TVYpQ/U6stGiWefDxfC0dTIV/IYsV7gq/j15
+         f9fs7ZSiZ9PkZ7CW63qhPWTn332I9n1tN6XGYDagE8qPIjyN8venjVZt7EgfBDX/wrNF
+         1WF/RdK8GYbXUVeg3idqQk02He3Rvh3r5l9c6WL+JhehDfXNDXPzGvdza+GXwLhKyEjg
+         bDieTkQt8nnjey9OMJ1S8NVvyq1zqdfqg9l4droAcAfxCeOtzmEuGBgP0jSmvIn9jCKr
+         kZBph8Ncxsjr77+GqHquGfPsaKBQ/ktxxs3bgGisznz4qGfkfLZm1tUsk4Rrf3o9SZvp
+         3/iQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798716762; x=1799321562;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aXh2BUY8pnU5IPitXMMIf+wt2gykaePlAO3o4CyPkRo=;
+        b=sCgQa+QjsLB+111locpnd1sHyawDQ9p2ApjmfNYFi85wiP9FcGsw1f2SluEwnvH/b3
+         jWnc0l5ZudxetcDrKPEG9HIbrLBuPs+nd41mwoacTUm3ko/uf+dAKVD6xZYniE81h1ru
+         +xXkihhPhPKoeTwYvc6dE6Txu8HtMmD7hn0D9LN1TnSIS+gggt9z7dKhPRW+OmMc/+sP
+         JPokQUI+LpjpxagVfGJ025/6iCutkZYzxNAHgUmocM3BuJhXdXbHlzLT9OjGd5iXSxKq
+         1YNJ2hDG+FfV8bEy95zy5Vyu3joEd81KoxfePA0ERsCkjXEsYOmz6xygqkQAaavZT/wx
+         RlvA==
+X-Forwarded-Encrypted: i=1; AL+hErGQay8OMXOOKSHYZWVLkm8l47ojks2Eglctz71Ndb2UEmAoTeEw+d0I6XZ2ujHwSTrUzVClCxY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdBB8VtGnk4fXyWECDdVYX5nGRld5UG8srW5RZKpmnwJr8uEW6
+	iIEfsKGzMiUls1XQNLp1hKXYCEDFG2U4WxgcWHGnVg36wGU+fCLIpaaZp+PohyDUTKVrrkKTKwU
+	3b6z47a4d7J4TlQDAVifhVLVV2oVFctw=
+X-Gm-Gg: AZFdTZesME8U/v4BYER8UaJlDuWLQfAx1j4nyEdQZA+y7m0LkAG9FNCcdFC28cxg8Dt
+	q4TRBW70/fYWbh/WiKMsqfh+GKrs7QilO/4BCHjbUMtkLV5ZSZl5YrdLgCD8wv9bCu5L/WQWab+
+	EfKyzRPOdst5mhBYzAJv76Tb4hxFDHGwfURqnPAFN+KUm4yrzPMlyGmViInnWudwLRwLF/ELf/9
+	XNy+6ckr4BEOXvuJBzys7c8l19MBCu4aX+u044uDVS1UpAT2wbNnpxKnKMVxPCyovfr1Wr8Malz
+	rQuMjR9hujUSAyClSPwioG9HCBnbvK1UvCySbGedyOwygBYIhJXfmSyyQUB8nHAV6zk+i7a6Jib
+	7wrVP22DTO5uhGSM75iF1vvqb+DL0XKp4NudNfu1MjoLhWSdwlLoOb4/By/CJ2pLOyyKD7uxdkX
+	XrsRUnYXpDsiKobdyfs2AHoCB9QnhvMIbKOJeMH+nvKhdxFw6MNKS7W1BXyIiH7G+BNCqdQh24
+X-Received: by 2002:a05:6820:83d1:20b0:71d:fab3:60d9 with SMTP id
+ 006d021491bc7-73ac78ca828mr15731415eaf.69.1798716761859; Thu, 31 Dec 2026
+ 03:32:41 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -191,40 +105,339 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: GA6WU2uLSXmONJUPA6BtXpAeb1DZtLtrN6AO+ldGI8jFQA7dRlot50IWtjRjM3xRS5sI5F+gUxqueriLmyWrchfNpr+pr85WKS2bsGQFSZOODGX9CxKv/qr93bt7EKk6MItl4qltmbgYC5l/zAPkNfV0R2DypCI74cy71j7nSb4MkJy8OfQ84PO54G1ttLyMLu3HveJ1dJNGQBaC16HWDY5ZhK0fZpJV42VOvKl6zzkxDKTJoIILknU2oP+tTjl6TDhnt2F0OMHv6a7WaHFY7ly6zx0742vLvaAM+y38oUf22S8QeKm65TS8AqYK4PRzMS3jjCjgHVJySwI8GhtC6w==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR18MB988372.namprd18.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c733f785-7cce-4385-5143-08df673115c1
-X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 11:27:42.5525
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 5280104a-472d-4538-9ccf-1e1d0efe8b1b
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: VqAETsUtEUJF9lyHzuJoNaQe+4Jf7bngpw/G41v+jWOwe5r60iiafqg55IwPpEHsCfmYSWvi9sNzIX/kyaV8jg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR18MB5182
-X-OriginatorOrg: amazon.com
+References: <20220506200142.3329-1-gerhard@engleder-embedded.com>
+ <20220506200142.3329-5-gerhard@engleder-embedded.com> <CAL+tcoC9qpDPCpuB-80p7esb268XSpDNPRwQyjpLYQsb7bqC7Q@mail.gmail.com>
+In-Reply-To: <CAL+tcoC9qpDPCpuB-80p7esb268XSpDNPRwQyjpLYQsb7bqC7Q@mail.gmail.com>
+From: Jason Xing <kerneljasonxing@gmail.com>
+Date: Thu, 31 Dec 2026 19:32:05 +0800
+X-Gm-Features: Aa3M54q4UlukbQI4ZEeRWzgy3DWl5K6eeCL_PwLMs3ttTxaL9fvrrvn28-I9fP8
+Message-ID: <CAL+tcoDB-pZ9bdRosKMWax3ZpEqcG-kJE+=161xdpS2M7zguBg@mail.gmail.com>
+Subject: Re: [PATCH net-next v4 4/6] ptp: Support late timestamp determination
+To: Gerhard Engleder <gerhard@engleder-embedded.com>
+Cc: richardcochran@gmail.com, vinicius.gomes@intel.com, yangbo.lu@nxp.com, 
+	davem@davemloft.net, kuba@kernel.org, mlichvar@redhat.com, willemb@google.com, 
+	kafai@fb.com, jonathan.lemon@gmail.com, netdev@vger.kernel.org, 
+	Eric Dumazet <edumazet@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-PiAgICAgICBueHBfYzQ1X3NldF9yZWdfZmllbGQocHJpdi0+cGh5ZGV2LCAmcmVnbWFwLT5sdGNf
-cmVhZCk7DQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gSXMgdGhlIHdpbmRvdyBpbiBfbnhw
-X2M0NV9wdHBfZ2V0dGltZXg2NCgpIHdpZGVyIHRoYW4gdGhlIGNvbW1lbnQgYW5kDQo+IHRoZSBj
-b21taXQgbWVzc2FnZSAoIlRha2UgdGhlIHRpbWVzdGFtcHMgYXJvdW5kIHRoYXQgd3JpdGUiKSBz
-dWdnZXN0Pw0KVHJ1ZSwgdGhlIHJlYWQgaGFsZiBvZiB0aGUgcmVhZC1tb2RpZnktd3JpdGUgZmFs
-bHMgaW5zaWRlIHRoZSBicmFja2V0Lg0KTmFycm93aW5nIGl0IG1lYW5zIHRha2luZyB0aGUgTURJ
-TyBidXMgbG9jayBhbmQgb3Blbi1jb2RpbmcgdGhlIG1vZGlmeSwgd2hpY2gNCmlzIG1vcmUgdGhh
-biB0aGlzIGZpeCBuZWVkcy4gVGhpcyBwYXRjaCBvbmx5IGFkZHMgdGhlIG1pc3NpbmcgcHJldHMv
-cG9zdHRzDQpjYWxscywgc28gSSdsbCBrZWVwIHRoZSB3aW5kb3cgYXMgaXMuDQoNCg0KPiBbU2V2
-ZXJpdHk6IE1lZGl1bV0NCj4gQ2FuIHRoaXMgcG9zdCB0aW1lc3RhbXAgYmUgdGFrZW4gYmVmb3Jl
-IHRoZSBQSFkgaGFzIGxhdGNoZWQgdGhlIExUQz8NCkkgZG9uJ3QgdGhpbmsgc28uIFRoZSBtZGlv
-YnVzIHdyaXRlIG9wZXJhdGlvbiBpcyBleHBlY3RlZCB0byByZXR1cm4gYWZ0ZXIgdGhlDQp0cmFu
-c2FjdGlvbiBoYXMgY29tcGxldGVkLCBzbyBhIGNvbnRyb2xsZXIgdGhhdCByZXR1cm5zIGVhcmx5
-IHdvdWxkIGJlIGJ1Z2d5DQpvbiBpdHMgb3duLiBUaGUgcmV2aWV3IGFsc28gZGlkIG5vdCBmaW5k
-IGEgYm9hcmQgdGhhdCBwYWlycyB0aGlzIFBIWSB3aXRoDQpzdWNoIGEgY29udHJvbGxlciwgYW5k
-IGJjbS1waHktcHRwLmMgdGFrZXMgaXRzIHBvc3QgdGltZXN0YW1wIHRoZSBzYW1lIHdheS4NCg0K
-DQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBUaGlzIGlzIGEgcHJlLWV4aXN0aW5nIGlzc3VlIGFu
-ZCB3YXMgbm90IGludHJvZHVjZWQgYnkgdGhpcyBwYXRjaCwgYnV0IHNob3VsZA0KPiBfbnhwX2M0
-NV9wdHBfZ2V0dGltZXg2NCgpIGNoZWNrIGZvciBNRElPIGVycm9ycyBoZXJlPw0KPiBbU2V2ZXJp
-dHk6IE1lZGl1bV0NCj4gVGhpcyBpc24ndCBhIGJ1ZyBpbnRyb2R1Y2VkIGJ5IHRoaXMgcGF0Y2gs
-IGJ1dCBjYW4gdHZfc2VjIGJlIHNpZ24tZXh0ZW5kZWQgYQ0KPiBmZXcgbGluZXMgZnVydGhlciBk
-b3duIGluIF9ueHBfYzQ1X3B0cF9nZXR0aW1leDY0KCk/DQpCb3RoIGFyZSB2YWxpZCBidXQgcHJl
-ZGF0ZSB0aGlzIHBhdGNoIGFuZCBhcmUgb3V0c2lkZSB0aGUgc2NvcGUgb2YgdGhpcw0KZml4LCBz
-byBJJ2xsIGxlYXZlIHRoZW0gYXMgdGhleSBhcmUuDQoNCnNhZWVkYg0K
+On Thu, Dec 31, 2026 at 4:48=E2=80=AFPM Jason Xing <kerneljasonxing@gmail.c=
+om> wrote:
+>
+> Hi Gerhard,
+>
+> On Mon, May 9, 2022 at 10:58=E2=80=AFAM Gerhard Engleder
+> <gerhard@engleder-embedded.com> wrote:
+> >
+> > If a physical clock supports a free running cycle counter, then
+> > timestamps shall be based on this time too. For TX it is known in
+> > advance before the transmission if a timestamp based on the free runnin=
+g
+> > cycle counter is needed. For RX it is impossible to know which timestam=
+p
+> > is needed before the packet is received and assigned to a socket.
+> >
+> > Support late timestamp determination by a network device. Therefore, an
+> > address/cookie is stored within the new netdev_data field of struct
+> > skb_shared_hwtstamps. This address/cookie is provided to a new network
+> > device function called ndo_get_tstamp(), which returns a timestamp base=
+d
+> > on the normal/adjustable time or based on the free running cycle
+> > counter. If function is not supported, then timestamp handling is not
+> > changed.
+> >
+> > This mechanism is intended for RX, but TX use is also possible.
+> >
+> > Signed-off-by: Gerhard Engleder <gerhard@engleder-embedded.com>
+> > ---
+> >  include/linux/netdevice.h | 21 +++++++++++++++++
+> >  include/linux/skbuff.h    | 14 ++++++++---
+> >  net/socket.c              | 49 +++++++++++++++++++++++++++++++--------
+> >  3 files changed, 71 insertions(+), 13 deletions(-)
+> >
+> > diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> > index 8cf0ac616cb9..efd136b2d177 100644
+> > --- a/include/linux/netdevice.h
+> > +++ b/include/linux/netdevice.h
+> > @@ -1356,6 +1356,12 @@ struct netdev_net_notifier {
+> >   *     The caller must be under RCU read context.
+> >   * int (*ndo_fill_forward_path)(struct net_device_path_ctx *ctx, struc=
+t net_device_path *path);
+> >   *     Get the forwarding path to reach the real device from the HW de=
+stination address
+> > + * ktime_t (*ndo_get_tstamp)(struct net_device *dev,
+> > + *                          const struct skb_shared_hwtstamps *hwtstam=
+ps,
+> > + *                          bool cycles);
+> > + *     Get hardware timestamp based on normal/adjustable time or free =
+running
+> > + *     cycle counter. This function is required if physical clock supp=
+orts a
+> > + *     free running cycle counter.
+> >   */
+> >  struct net_device_ops {
+> >         int                     (*ndo_init)(struct net_device *dev);
+> > @@ -1578,6 +1584,9 @@ struct net_device_ops {
+> >         struct net_device *     (*ndo_get_peer_dev)(struct net_device *=
+dev);
+> >         int                     (*ndo_fill_forward_path)(struct net_dev=
+ice_path_ctx *ctx,
+> >                                                           struct net_de=
+vice_path *path);
+> > +       ktime_t                 (*ndo_get_tstamp)(struct net_device *de=
+v,
+> > +                                                 const struct skb_shar=
+ed_hwtstamps *hwtstamps,
+> > +                                                 bool cycles);
+> >  };
+> >
+> >  /**
+> > @@ -4761,6 +4770,18 @@ static inline void netdev_rx_csum_fault(struct n=
+et_device *dev,
+> >  void net_enable_timestamp(void);
+> >  void net_disable_timestamp(void);
+> >
+> > +static inline ktime_t netdev_get_tstamp(struct net_device *dev,
+> > +                                       const struct skb_shared_hwtstam=
+ps *hwtstamps,
+> > +                                       bool cycles)
+> > +{
+> > +       const struct net_device_ops *ops =3D dev->netdev_ops;
+> > +
+> > +       if (ops->ndo_get_tstamp)
+> > +               return ops->ndo_get_tstamp(dev, hwtstamps, cycles);
+> > +
+> > +       return hwtstamps->hwtstamp;
+> > +}
+> > +
+> >  static inline netdev_tx_t __netdev_start_xmit(const struct net_device_=
+ops *ops,
+> >                                               struct sk_buff *skb, stru=
+ct net_device *dev,
+> >                                               bool more)
+> > diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+> > index 4d49503bdc4d..878b2631324c 100644
+> > --- a/include/linux/skbuff.h
+> > +++ b/include/linux/skbuff.h
+> > @@ -588,8 +588,10 @@ static inline bool skb_frag_must_loop(struct page =
+*p)
+> >
+> >  /**
+> >   * struct skb_shared_hwtstamps - hardware time stamps
+> > - * @hwtstamp:  hardware time stamp transformed into duration
+> > - *             since arbitrary point in time
+> > + * @hwtstamp:          hardware time stamp transformed into duration
+> > + *                     since arbitrary point in time
+> > + * @netdev_data:       address/cookie of network device driver used as
+> > + *                     reference to actual hardware time stamp
+> >   *
+> >   * Software time stamps generated by ktime_get_real() are stored in
+> >   * skb->tstamp.
+> > @@ -601,7 +603,10 @@ static inline bool skb_frag_must_loop(struct page =
+*p)
+> >   * &skb_shared_info. Use skb_hwtstamps() to get a pointer.
+> >   */
+> >  struct skb_shared_hwtstamps {
+> > -       ktime_t hwtstamp;
+> > +       union {
+> > +               ktime_t hwtstamp;
+> > +               void *netdev_data;
+>
+> When I was trying to support BPF Timestamping 2.0 feature and reading
+> through this part, I realized that the series has severe issues to
+> solve, so I have to revive this thread.
+>
+> Storing a raw driver buffer pointer in skb_hwtstamps(skb)->netdev_data
+> for deferred conversion in recvmsg() (__sock_recv_timestamp() ->
+> get_timestamp() -> ndo_get_tstamp()) triggers both UAF bugs
+> and kernel pointer leaks. I used the local LLM to help me output the
+> following message:
+> 1. Use-After-Free before recvmsg() runs:
+> - In igc_clean_rx_irq() -> igc_construct_skb(), ctx->rx_ts points to
+> the 16-byte inline timestamp at the start of the RX buffer in
+> rx_buffer->page. For any frame <=3D 256 bytes (IGC_RX_HDR_LEN, which
+> covers normal PTPv2 packets), the payload is copied into a newly
+> allocated linear skb and no page reference is taken on
+> rx_buffer->page. Immediately after, igc_put_rx_buffer() recycles that
+> DMA buffer or frees the page via __page_frag_cache_drain(), while
+> netdev_data still points to it. When userspace later calls recvmsg(),
+> igc_get_tstamp() dereferences dangling or overwritten memory.
+> - Similarly, in igc_clean_rx_irq_zc(), igc_construct_skb_zc() saves a
+> pointer into bi->xdp->data in netdev_data right before xsk_buff_free()
+> releases the XSK buffer.
+> - In tsnep_build_skb(), netdev_data points into skb->head. If any
+> intermediate layer calls pskb_expand_head() before recvmsg(),
+> skb_shared_info is copied verbatim while the old skb->head is freed
+> via skb_free_head(), leaving netdev_data dangling when
+> tsnep_netdev_get_tstamp() dereferences it.
+> 2. Kernel pointer leak to userspace:
+> Because void *netdev_data is unioned with ktime_t hwtstamp, any path
+> that reads skb_hwtstamps(skb)->hwtstamp directly without checking
+> SKBTX_HW_TSTAMP_NETDEV -- such as TCP (tcp_update_recv_tstamps()),
+> AF_PACKET (tpacket_get_timestamp()), BPF (__sk_buff->hwtstamp and
+> bpf_sock_ops->skb_hwtstamp), or get_timestamp() itself when
+> dev_get_by_napi_id(skb_napi_id(skb)) returns NULL -- treats the raw
+> kernel pointer as a 64-bit timestamp and exposes the kernel address to
+> userspace (or as a scalar value to BPF programs).
+>
+> Besides, considering its design, I also feel it's not elegant to allow
+> the syscall layer to directly call driver functions...
+>
+> My true intention is just to reuse the hwtstamp field (which would not
+> conflict with my upcoming timestamping feature), but it seems not to
+> be working well. Another plan in my mind is to reorganize the
+> structure and add a new member to help us store one of the dual-timer
+> values (the other one is in the existing hwtstamp, of course). Then we
+> don't need to calculate the value by calling driver interfaces in the
+> syscall layer.
+> @@ -610,8 +613,11 @@ struct skb_shared_info {
+>                 struct skb_shared_hwtstamps hwtstamps;
+>                 struct xsk_tx_metadata_compl xsk_meta;
+>         };
+> +       union {
+> +               u32             tskey;
+> +               ktime_t         hwcycles;
+> +       };
+>         unsigned int    gso_type;
+> -       u32             tskey;
+
+We can adjust hwcycles to u32 since cc->mask(ptp_vclock_cc) is only
+u32 used in timecounter_cyc2time(). Just like this:
+@@ -611,7 +614,10 @@ struct skb_shared_info {
+                struct xsk_tx_metadata_compl xsk_meta;
+        };
+        unsigned int    gso_type;
+-       u32             tskey;
++       union {
++               u32     tskey;
++               u32     hwcycles;
++       };
+
+Is it acceptable to address this problem? If there are no objections,
+I will post a series of fixes soon.
+
+>
+> Any suggestions on how to fix this properly?
+>
+> Thanks,
+> Jason
+>
+>
+> > +       };
+> >  };
+> >
+> >  /* Definitions for tx_flags in struct skb_shared_info */
+> > @@ -621,6 +626,9 @@ enum {
+> >         /* generate wifi status information (where possible) */
+> >         SKBTX_WIFI_STATUS =3D 1 << 4,
+> >
+> > +       /* determine hardware time stamp based on time or cycles */
+> > +       SKBTX_HW_TSTAMP_NETDEV =3D 1 << 5,
+> > +
+> >         /* generate software time stamp when entering packet scheduling=
+ */
+> >         SKBTX_SCHED_TSTAMP =3D 1 << 6,
+> >  };
+> > diff --git a/net/socket.c b/net/socket.c
+> > index 0f680c7d968a..6ee634c01eca 100644
+> > --- a/net/socket.c
+> > +++ b/net/socket.c
+> > @@ -805,7 +805,28 @@ static bool skb_is_swtx_tstamp(const struct sk_buf=
+f *skb, int false_tstamp)
+> >         return skb->tstamp && !false_tstamp && skb_is_err_queue(skb);
+> >  }
+> >
+> > -static void put_ts_pktinfo(struct msghdr *msg, struct sk_buff *skb)
+> > +static ktime_t get_timestamp(struct sock *sk, struct sk_buff *skb, int=
+ *if_index)
+> > +{
+> > +       bool cycles =3D sk->sk_tsflags & SOF_TIMESTAMPING_BIND_PHC;
+> > +       struct skb_shared_hwtstamps *shhwtstamps =3D skb_hwtstamps(skb)=
+;
+> > +       struct net_device *orig_dev;
+> > +       ktime_t hwtstamp;
+> > +
+> > +       rcu_read_lock();
+> > +       orig_dev =3D dev_get_by_napi_id(skb_napi_id(skb));
+> > +       if (orig_dev) {
+> > +               *if_index =3D orig_dev->ifindex;
+> > +               hwtstamp =3D netdev_get_tstamp(orig_dev, shhwtstamps, c=
+ycles);
+> > +       } else {
+> > +               hwtstamp =3D shhwtstamps->hwtstamp;
+> > +       }
+> > +       rcu_read_unlock();
+> > +
+> > +       return hwtstamp;
+> > +}
+> > +
+> > +static void put_ts_pktinfo(struct msghdr *msg, struct sk_buff *skb,
+> > +                          int if_index)
+> >  {
+> >         struct scm_ts_pktinfo ts_pktinfo;
+> >         struct net_device *orig_dev;
+> > @@ -815,11 +836,14 @@ static void put_ts_pktinfo(struct msghdr *msg, st=
+ruct sk_buff *skb)
+> >
+> >         memset(&ts_pktinfo, 0, sizeof(ts_pktinfo));
+> >
+> > -       rcu_read_lock();
+> > -       orig_dev =3D dev_get_by_napi_id(skb_napi_id(skb));
+> > -       if (orig_dev)
+> > -               ts_pktinfo.if_index =3D orig_dev->ifindex;
+> > -       rcu_read_unlock();
+> > +       if (!if_index) {
+> > +               rcu_read_lock();
+> > +               orig_dev =3D dev_get_by_napi_id(skb_napi_id(skb));
+> > +               if (orig_dev)
+> > +                       if_index =3D orig_dev->ifindex;
+> > +               rcu_read_unlock();
+> > +       }
+> > +       ts_pktinfo.if_index =3D if_index;
+> >
+> >         ts_pktinfo.pkt_length =3D skb->len - skb_mac_offset(skb);
+> >         put_cmsg(msg, SOL_SOCKET, SCM_TIMESTAMPING_PKTINFO,
+> > @@ -839,6 +863,7 @@ void __sock_recv_timestamp(struct msghdr *msg, stru=
+ct sock *sk,
+> >         int empty =3D 1, false_tstamp =3D 0;
+> >         struct skb_shared_hwtstamps *shhwtstamps =3D
+> >                 skb_hwtstamps(skb);
+> > +       int if_index;
+> >         ktime_t hwtstamp;
+> >
+> >         /* Race occurred between timestamp enabling and packet
+> > @@ -887,18 +912,22 @@ void __sock_recv_timestamp(struct msghdr *msg, st=
+ruct sock *sk,
+> >         if (shhwtstamps &&
+> >             (sk->sk_tsflags & SOF_TIMESTAMPING_RAW_HARDWARE) &&
+> >             !skb_is_swtx_tstamp(skb, false_tstamp)) {
+> > -               if (sk->sk_tsflags & SOF_TIMESTAMPING_BIND_PHC)
+> > -                       hwtstamp =3D ptp_convert_timestamp(&shhwtstamps=
+->hwtstamp,
+> > -                                                        sk->sk_bind_ph=
+c);
+> > +               if_index =3D 0;
+> > +               if (skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP_NETDEV)
+> > +                       hwtstamp =3D get_timestamp(sk, skb, &if_index);
+> >                 else
+> >                         hwtstamp =3D shhwtstamps->hwtstamp;
+> >
+> > +               if (sk->sk_tsflags & SOF_TIMESTAMPING_BIND_PHC)
+> > +                       hwtstamp =3D ptp_convert_timestamp(&hwtstamp,
+> > +                                                        sk->sk_bind_ph=
+c);
+> > +
+> >                 if (ktime_to_timespec64_cond(hwtstamp, tss.ts + 2)) {
+> >                         empty =3D 0;
+> >
+> >                         if ((sk->sk_tsflags & SOF_TIMESTAMPING_OPT_PKTI=
+NFO) &&
+> >                             !skb_is_err_queue(skb))
+> > -                               put_ts_pktinfo(msg, skb);
+> > +                               put_ts_pktinfo(msg, skb, if_index);
+> >                 }
+> >         }
+> >         if (!empty) {
+> > --
+> > 2.20.1
+> >
