@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709632;
-	b=LnYpkY8D6hqHRVowBRTvl/B8o+mHCBHRFQgTXqYafMLV3NZcePV0Y7MmYysFyIJk4CYF
-	 jZ/cQTd/e/HVsk+2LXZi+rEOhsmptJkxCz1apX3YVgk9/wO1Dr1HMlzuP7Xxu8sCz0DWk
-	 +EqV8w+bQQuLlQXRN6q/dBAWg3U5rrp2HsaKcQWKz1P/ca1pFvxYaKbDm0ENnXPs3Oxn9
-	 lE9pOWin3DqsoOKYj5YVOR09Zz3hmy3WDMcjn8gI1g9btm0pnir0ZdXUz8OzDFDl3+OLx
-	 xXUUAY5eINI2YY0Napn5yDxbIICo9GiBFdIVq+Y+XBch+O76fTFCBn1d4phnqaF6f6g==
+	t=1798709694;
+	b=oVZQTyrL/GKoSPaPkmtRT+VPkzD7QicbMeMe0l2KXCDNRsotucyEL+rd37gQ+KeqS7vI
+	 umuUEO2HmH+yGbd0uRwEhKoG5r9alJ0JHR1Tva044vCHFXQfOB+9Y7Db/DdoINU9nbE5a
+	 b7mmkJ4PwTUdSwyrNMDNzxQU8bsIsROkpz5uVB6kYTxRLLdSA4xWFVbjT/CJqWVq/Wi8k
+	 izWUvMnaL7lihSd4DgWAiKvMcFEPB1Up44oaKU0VxgIu9MKCkskcKKP/5edJm/tgLj8iI
+	 7dRumdVLL91tPbOdW0TJSU/LQNC6uSxp7C6fKiZoMqM5EvL8sy4S7RZERHOwWR4mEFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798709694;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=td2B7c3+F4tDwklYgRSe990KDcHKncKNo0qNkTBJVUU=;
-	b=d+nHkhKaYbHd9WH1GpY3q06+RD1mNdq5UBOEWx2myb1i+G3+H6XELP/mm23jY6qa7r4X
-	 q7JGvsy5+4BwFHYpsk+bl+sZZdkF/LxxY7ERnt1h2sDnE7i+kXKZ37gvGIbAytIP/OdfU
-	 7yA/jdZd0CATrA9RxFaAgbgTB6tMLefxDyzRVLuhl6JVX2FvsbSZMcWNpJFQykH6t4NSY
-	 8NP8nWI4xNG3E8xT/Sp7mUQdk0MltFZ/8jGrEhFjwwZG+8inuj7r+GW2BBront5DMMGI2
-	 0veVnVMu4xb5R5f9o8UBSzEbp/4eTxOWfrreUTQj2T/Lk7Hqqpv8ioAt77w5rWkKZ8A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=O/0ReivVmpuM6g4F9yb4qHYYemej6VYM3Nbnzev4Smo=;
+	b=ZIJh6fk90pC3UGcOyoXgefN+kgQC4mTgm4IbHOJSKhybsAGyN3BM2VTWWm3aRfbapjzb
+	 v/6Ram4tVK6ARShOtCcyDZ10H5zmbyeKHt5VvaTlyy3ZDOb5mkvSpAnysKKjeiCG2S5Z6
+	 d0L4DowMKYWipV+3syc/kLJ+IgszMrEalJTGwMaVjfSiZgzx+qJ13O8o5lnU3gq2htdWP
+	 CQqCzS+pmwownfoVsIGqk1AtZvahcQE+kUSqRLdIc0eU7YIDOO8+/dIFGpzrZvYman5fL
+	 VNm1NO5TQn+UTWlFADCGdVCDkL5Pdgg9vRnOKZya5cawgIc03zDF36XeTXycSaOZq1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=atyvsD9e;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJkbLYS8;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E7C606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:33:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E7C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6165D606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:34:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6165D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=atyvsD9e
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so67320475e9.2
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 01:33:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJkbLYS8
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38abd922fc3so12574716eec.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 01:34:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1798709631; x=1799314431; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=td2B7c3+F4tDwklYgRSe990KDcHKncKNo0qNkTBJVUU=;
-        b=atyvsD9eQRntHNfRtPM0rHv4VQqfo18XAeaQ+2ezTVbtheTD2xBQ21d6F3L7cGgo2H
-         JI5KRDDXA2SANmuFGT3HsVvHQkf8ZMDlVKpC2EPgApAjMdDFDUpUPvWZQATP51FQMh0T
-         um8rscQ5E3fY/c2sePE7Hv94q4p9wNosVf4LoeLLuUHkKKvyLwMr+2gnuV0gxdWVYW8o
-         eTfNcX1fQFJGGYhXvChHG4ITpy55eF2Cma8XiajxvJJHIb4Txm/0Ey0VV6ek4x3d0vTS
-         uU8yKWOGszKn8Vg+5EDTQwaxzidwOKR2sWL2VLG1vP1SLc5C/WQ0Oo6X49h+TB0zR3QK
-         x4Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798709631; x=1799314431;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798709693; x=1799314493; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=td2B7c3+F4tDwklYgRSe990KDcHKncKNo0qNkTBJVUU=;
-        b=ZQL6vLj2oATbi+gsVBH1UzzaTtsvyqpMFyqTQsY7DzQZzbs18j8DZsqnBmuefOBmyp
-         k8m80aLBDIgN5ATjWWOExDiXRsZWKQfbyommnruu5qq0jun9ZIzGMe4/siYiBuaUoHGe
-         b3tOZCOnRF6wB+GAHdwmrup9rgSikgGpGuHovD+ksnOd3NXus3Vy9MC5t7KIjDvpAzz/
-         5cWLZezwOC+S3KfDTmSkHFl+psCUK+vMQ/f4+M3WdGMQ+ZTT+wcaMJMGPKVKr/hKSK5J
-         PDcT4uHdqjQer/cFe7l5E9Kom050NwuMgvXfIJ2gUns8+ofG13e74u3KCqQzoG+dalmh
-         CImg==
-X-Forwarded-Encrypted: i=1; AL+hErFDPquukGyAF0SFrI9pIieWj2HwkjmVEe0LY910zX6nSduMBg6O4hrPYnnegjI4UyNUquxNcHQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHp+HN0rnPfjNKZ2QKqSLKJwkYDmRhD8DbsOnE0H3n5mBuiPcz7
-	H7/WgACg6MMp2zJqva6lsrf1BwaE7nx+qe11avq3+Hc8qkDUIt6giXf4YHd7pfU1sMw=
-X-Gm-Gg: AZFdTZeu7PoCdyMk11xPtIVc3F9yLGOUFgO2y9jNWqkB/p96Bn/nA8bFE0uCHmPa/lO
-	QXE7G/YnD8K8gV4OXMTJOD7Sc5AaRCMuah25dIclOU0Vr4+zgTix1/bjkOdORSlAgVUpKJq73Lq
-	BLQ+y9wsW5MKr3H/GGCvCAeDO9eo4LZg7YrzJ8lHj9uCQE5ZCP7tR1Hl9ynqbLYhXFi454s/ck8
-	B3gZ2xtkPvVhwhGOznp+EBtT9daG3zdFqMEF0iaKoZhnuKSnK42qhdmc6lIOYiYuhtwdebP2Ss8
-	HT+MCAc5uiHYFUPVRsiB3zZb5ohmS50OqOieLDGXktUUp7PS/XdeRqnuHouW3vDsbiizt/BrNiW
-	jcWJ3wfAPXEUv6ZZYxnUf7GkJNNBY0Nh8zgQpUGgyf89rvkuTITdW6EvLSNOee+/Hf6Gw1R/5Yn
-	sXANS0KxODI/cJC2mwwmiTGVA+TX7K7BjJeVsCZjazrIyXeIlsyHOS01kLGqiMPp0hzjyVhSK6d
-	RlB5pJ3QhLBaAVi6JfH45+xoM42LxeLnDyFyF80tc0JV5EerOPlAkoyMNRgUVomkUI7blPnOIyj
-	Ej9bm0cuGOpFy+QpTov2ke/xpCRQRpGPjaaqQ/Qk
-X-Received: by 2002:a05:600c:3f0d:b0:4bd:c97a:7e96 with SMTP id 5b1f17b1804b1-4bdcf8ba039mr397975175e9.30.1798709630670;
-        Thu, 31 Dec 2026 01:33:50 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm941859455e9.0.2026.12.31.01.33.49
+        bh=O/0ReivVmpuM6g4F9yb4qHYYemej6VYM3Nbnzev4Smo=;
+        b=dJkbLYS8DZPNwB5xoKm9ttUsvMJxxUXkdiMWYKmAYA3B+/TcWvEahkw5wdyE/vCuJl
+         HLN8MDSOswkYuyfXBz9oP9ePjCAVknYbQeu/5sERXPrp+c3xWb3TAKQn7PClwcT+azgN
+         /ZaJrhv93Ec+QgPVq7fM1toHqUmhlunT/DXFG+zW/GScc5LaIWI0VO5T2W48eFx5wnBD
+         9r/POmBz5HKN6O3H65EaMoMR0hw7ecG+Bn2O2VH13bQx7D2Te/T0u8vNjvsyC5EpZxxZ
+         uoPlEQc5/o6KY5sZfZltoimRp3eFxHmdIaJ1Oi42ZX9yADHFnoUBk4DTW9gd28P31Qc3
+         fmGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798709693; x=1799314493;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O/0ReivVmpuM6g4F9yb4qHYYemej6VYM3Nbnzev4Smo=;
+        b=UuG+ZfE5/M8flWjlC9S3RQM37y/X4CIVDAq2vqgosCSGQc0Vzk2jNeVhyIB4U+7LoT
+         qJ0X+fWLm7ubmLfhZpKhCw1syUFk9SvO+FOJ6DqPbrZiR4GE5UcL1Yjkc6mTXEjedhAL
+         84nHSA1DMuwSOs6vnJpNf3Me04qDigr3evx6eYw9vLK8tTXCoZcmuiigoA6EWl1FJzQf
+         uA9SjTWnWsdbKa2s5OBmjm9HufQtpuGg7FVS8xaH5BIIzuk+VWk3s29RMH6pgr0ECBSv
+         fGJlS7LuG83poHX99lb5GdrV+b7TSaUkiMsKrpX8yXCdD3wdWtZkBqhec8JVU7ADCyrh
+         xDIw==
+X-Forwarded-Encrypted: i=1; AL+hErHE9Ooo3E95Ai1w5KhzSRjL4qN/01qFNASkrSdcKOnam6ioKlODdMJYIkiYBnVgUnFMXqgZNgI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdKTm87X1DylR0sl6g6qudxYDqdTihrAdOKW8TihWXmvE2tDUF
+	lE51q7rELMzyGCMiZi/qAHKPk9WkUgiiGaSGGCCAuRV1SiuQEIGreUQK
+X-Gm-Gg: AZFdTZfsNB2oERDJqK20+XoTpNGQFR3oQI7CxD40BT9ny4Sp78Uxz4BhGi1kEVAgO3w
+	gWMsU38fyfCO1t9FvndvPo8sG/JuCpYW+kNVGT/snaVrJ90Vhwi8Kp7ZvG3AJmcPuXlCEFXRK5p
+	KmTVFEnYRNu8Tq1rc9oWlRaxd7oPieW4+8XncylQVw37OmyJEOU+6sjjQgx1tTVXAlWXMthuref
+	027J8/uoUuE8HCK+AjuoZepUhxRMb6EH4wkY0uLw/csSu0BDxJr9VZpFoh9qT/41qmgOEjRvRDO
+	yTOfQqXwHHFRLuAji7A/rDADOmEtcnGKW+NNkVTUupaS5uqmm3xvK9zsixQrQR/7hB/c2c8+xN2
+	+HB6xvUNnGLecZ/L3DBImy5Hag1w9MU3qKFqXRTnad7Ue9ustDYiQmIWLHmxO5/iehXfNJHDeu9
+	kfl+BNU8HFXgnxpId17VLIZ+1bhQPn4Dh0g5TnFThZZgLy74/B4pZ2NIlMxrUqlfcN8+UaY/mtt
+	nrV9zG+pMfaSr+1K6dqKRZlrCbE8GdMQ7fevfvNhp5wgSXmy+hCnmBhKbd2rDe7Kj+rtfMs+4M4
+	8DlzVMIa/q+eJksvUe1IzqicTABOsdP6f2XcEFTwfA/Lo992FlbiCKBdFqRSi4YuGQ==
+X-Received: by 2002:a05:7301:9c87:b0:38a:c7c7:8f5b with SMTP id 5a478bee46e88-38b27880cfbmr38395804eec.12.1798709693398;
+        Thu, 31 Dec 2026 01:34:53 -0800 (PST)
+Received: from vineet-kernel.. ([115.242.144.166])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm68805737eec.27.2026.12.31.01.34.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:33:50 -0800 (PST)
-Date: Thu, 31 Dec 2026 12:33:47 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Faizal Rahim <faizal.abdul.rahim@linux.intel.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Dima Ruinskiy <dima.ruinskiy@intel.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Chwee-Lin Choong <chwee.lin.choong@intel.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Simon Horman <horms@kernel.org>, intel-wired-lan@lists.osuosl.org,
+        Thu, 31 Dec 2026 01:34:52 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: willemb@google.com
+Cc: Vineet Thakran <vineet789thakran@gmail.com>,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
 	netdev@vger.kernel.org
-Subject: [PATCH net] igc: fix double free in igc_xmit_frame_ring()
-Message-ID: <azYhe4Qu2S9IWgFA@stanley.mountain>
+Subject: Re: [PATCH net 3/3] packet: fix VLAN TCI extraction on SOCK_DGRAM
+Date: Thu, 31 Dec 2026 09:34:29 +0000
+Message-ID: <20261231093429.197111-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261229164035.659440-4-willemb@google.com>
+References: <20261229164035.659440-1-willemb@google.com> <20261229164035.659440-4-willemb@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,36 +101,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-The skb_padto() function frees the skb on error.  The out_drop path
-frees it a second time.  Set first->skb to NULL and return directly
-instead.
+Hi Willem,
 
-Fixes: 17643482e9ff ("igc: add preemptible queue support in taprio")
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
- drivers/net/ethernet/intel/igc/igc_main.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+I tested this on net (32e1a4804), arm64 under QEMU with KASAN and
+PROVE_LOCKING, comparing the base kernel with patches 1-3 applied. Each
+case was read through PACKET_AUXDATA, TPACKET_V2 and TPACKET_V3, and all
+three agreed.
 
-diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-index a3b153bbb08..69037b325d1 100644
---- a/drivers/net/ethernet/intel/igc/igc_main.c
-+++ b/drivers/net/ethernet/intel/igc/igc_main.c
-@@ -1693,8 +1693,10 @@ static netdev_tx_t igc_xmit_frame_ring(struct sk_buff *skb,
- 	 * padding bytes in mCRC calculation
- 	 */
- 	if (tx_ring->preemptible && skb->len < ETH_ZLEN) {
--		if (skb_padto(skb, ETH_ZLEN))
--			goto out_drop;
-+		if (skb_padto(skb, ETH_ZLEN)) {
-+			first->skb = NULL;
-+			return NETDEV_TX_OK;
-+		}
- 		skb_put(skb, ETH_ZLEN - skb->len);
- 	}
- 
--- 
-2.55.0
+                                   before            after
+  tun, transmit, proto 0x8100      valid, 0xa1b2     not valid
+  rndis_host, transmit, VID 100    valid, 0x0000     valid, 0x0064
+  veth, TCI truncated              valid, 0x0000     not valid
+  veth, VID 100                    valid, 0x0064     valid, 0x0064
+  vlan device, VID 100             valid, 0x0064     valid, 0x0064
 
+0xa1b2 is the first two payload bytes. rndis_host was run against an
+RNDIS gadget on dummy_hcd. No KASAN or lockdep reports.
+
+The cause matches your description: the old test on min_header_len and
+hard_header_len reads at offset 0 on tun, gives up on rndis_host (which
+adds to hard_header_len), and every failure returns 0 while the callers
+still set TP_STATUS_VLAN_VALID.
+
+Non-blocking:
+
+- Changelog: "This not a sound predictor" -> "This is not".
+- One added line in packet_recvmsg() is 90 columns.
+- On tun, the receive side still reports TCI 0xa1b2 for the same bytes,
+  because __netif_receive_skb_core() untags before the taps run, while
+  transmit capture now reports no tag. That is outside this patch, I
+  mention it only in case the difference is not intended.
+
+Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
+Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
+
+Thanks,
+Vineet
