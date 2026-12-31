@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798750573;
-	b=A8hfbSqLKjbcUIWEPqYQPEdyo9LZdsp31/WKmI4D5leAp3QwAesGMzajMo83CKMFPMDr
-	 ZmesU1KFbgcMPWCYgSPDNcfEk27mIqsDMX6OemRGauPKpc33srLg7Q3LZGd7SKw1imVqp
-	 iUbZHc7DqILE5hKf7HgYjz1HOzDIS0TtZFSjtV+TM4M+RI45g1q0Mb8xCrorXlSjHfb1a
-	 SNsv34T2r+LBtxPPsDuDMr5Pg4450frBr/gQ42j+XmC1JXH4SRRmeZ+sRulQZ/2ZLvfzO
-	 96couzCu3D5IzW4MvzSZTSuKO8Cu9gE1wv3MkwzcoSs2qFmORnBljLhyiQR2dB9TWJg==
+	t=1798750577;
+	b=sucAzeAQ5kJ2WroHXrr/YlmIAXCbi1pOs1NPdY81JVzgMDMHJpNGumy3qgipRfBeEMlH
+	 3jnCtRYp8pT5WhZQhOO+oqD0PdYs8/pn6kYvPmshcKjq+FZuQJIf62zCIiPHXIg5uZlLA
+	 LGDrtMFegvc693mRWeug5ks05D9PgKxKZDyaGpCFUcEv8T/qPaefH4bNf7DqpShNeo8B3
+	 zWuWyfRn8rhWfnCA/4IDZqgupKeoSp51cX24nKjBMh6aGIBEda6GMpw/VSBp8XSN1ylyD
+	 vgRus8g96CISTfrsewViJvq6KxoBVxqSJM7aCLTdXW+scpYqtpGiD2z/YYqdRxF4kKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798750573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798750577;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=J7OqdV8QfTA9o9omiZqUEcDpo7CNJ1ezWlwW8CsIABc=;
-	b=c2YFtZXIKhFKzeHsVcvxC1Fr1HKUSj6DXp4npLTUV1425IMmKMCOROfkYlSQHbzM+Rn1
-	 /HA1+qZRSF4mBwFs66IgrKnjjfPnNqtpFvLOoK1qFfz0gDok1PxLsUq0gI9+grBwU0EIx
-	 6zjODBRGZ0ypwOyVc14oDZaNRTgdwTRrOcU6fUzSuE9FsEFvK5JmPVG96UtbIjWScNf1F
-	 jXyiPVeDWE2ss8Xtt77qoS2kJ7kQ3KefbRdh77Fywm7AuEiZ7ukyqigYsVFFsZryAPPZE
-	 W3FbntTSJx3WSrEKoJa7q/L1n+fCTDN9U9r14ehJdjeQrnlDM6uw55mq8rYEVAHKPhQ==
+	bh=r2QrUozmYe09ELn3oEk72fspIZXjdtH0+yYM9J1w+Z0=;
+	b=FCHzu8tX5xF9QJN206JnLHms90naVolBsgmNiQCD6032ADXSSfPWK4648IUGU6zfICy8
+	 8bg3YgAh3jEAjetULAGxVw0ifvn011KeQ8HlUGWCky8EdT6iPqSpGIuPf6D/KkshMkuJP
+	 qznNUImbJciGqUumZGxl4Dt1/VwAsXLbehmpJ9y2/XWq/XWJ3BPt2ncKfK0xLQmQ1mX75
+	 mQ5/tQO/grIu42KDzCivrjLJqhP2hVVAZkx2VByXjv0Quw6LuYRFdlzKguaWunLWZsBA+
+	 jSHn4skqp6t28TMLCPQlpvKrwKOpN2QPlXPIPDeim5z9VuUeh2V6SXHyxdV/o+uSkiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kj8Iq91P;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GAfvF0fu;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E289606A688
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 20:56:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E289606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282A4606A68C
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 20:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282A4606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kj8Iq91P
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38af265f23cso18459349eec.1
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 12:56:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GAfvF0fu
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38abd922fc3so13258407eec.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 12:56:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798750572; x=1799355372; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798750576; x=1799355376; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J7OqdV8QfTA9o9omiZqUEcDpo7CNJ1ezWlwW8CsIABc=;
-        b=Kj8Iq91PxB2JScC3U2H5KBByhvhRGnPOOcAeZl3VVHsCb+YwXXoOWD5a5KqR7YQ7sh
-         j8J01eFlSxc0Wr+SxeP+Hv0IOGF2KektyMxwUCg+q0AOSdxKbyqToW2P0pHCkNQBcm1T
-         nxryWAmIoXLM6wiClJ7EaN7MS/AvydjYZBPSNrULEKtnB7FhRLQ7kHmPwoxMx74qyNau
-         d+SSc6fzga2YpIuWuJcGNoo1cegBDYjAStcTtiPwcSdxy3Fmape+fqj7Z+OTid+dwy7Z
-         wQFWISQae4P2WFmF+CqWI5ItWCBFfjdarLR6HIDORbd00KSoLg+JuvFE26C8DlMxMESv
-         K+/g==
+        bh=r2QrUozmYe09ELn3oEk72fspIZXjdtH0+yYM9J1w+Z0=;
+        b=GAfvF0fuswYdq0OlSlZ94xsUIyG5fyeI8g9b8o0xZLXz5e6bm6DsmTSnT0F4s1ftQY
+         ru7kHMOn8deLeOjjG/i7KKkri5SMenupeTOSY8pgh6npL2+1TJMLUBX/tg6OXPz3OrFB
+         Wbg0scpoXmVwX988QQVy9fbPxvBNybElLKsohmocbwP7OFhBWVxEMHxks0ehz62K8cFA
+         hf5yE6fXjIjrgcfrukCus2pyr3nm6iy1k+4uhzCjWHLW3IEw6xzzmstwK4D3UQ13RgHC
+         WwWm4JS9g7zp+z1jbAoSfkiU/VSI3wbyGbi4EtiwaheJcJnnboDqxMuUr8QQB+D1atLx
+         hY+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798750572; x=1799355372;
+        d=1e100.net; s=20260707; t=1798750576; x=1799355376;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J7OqdV8QfTA9o9omiZqUEcDpo7CNJ1ezWlwW8CsIABc=;
-        b=LY+JtdTwELem7msOlnHPZI3oDHiSpW0CljGZ+TFAMZkQEqUWFx7tklPkBREiTSzLtY
-         3kfk/ocAe03fxgx7/yT+s0GjZbo3lvPD5mmc7XgL/mHZJbZ1SrfZ2OUspLt6tnA3wamX
-         2AB/yTwEaK2lQskaOatZwdgIh9NREDALBnbjgsTMdrZSvegkKnzXf05KHcEzP64CWYiq
-         eYZy5q8gvwQMq+ZX+dKdhlDeTytq3IufHnHdTK0SiXHaMzAOxKY9/RQXRKQ+wiUrqly8
-         IoQ9nmwL5oibrc4vwIVWZO0+tUZKmsoQiM1o83fkOtileBX0vEZeWKxlkaoasKBTBjS+
-         WNLA==
-X-Gm-Message-State: AB4q+uFGw5Yqqh12uW0LrXEaYlVMQl8Eko+cScjJfKSSwIHSG/TImd/n
-	nR033mD8qsBI7bC50ufk2kmq/pdr75FH9Jk+qpGEJIytY4fs2isGTvMSK9K6eQ==
-X-Gm-Gg: AZFdTZe0/+b8XHOsV6SJHvRFQDGQi7Dt5iREe0vL/xpXP4Ve9D62Jn/XrpXV9EEV7D+
-	s10SYWJ5LBkQGRfq4a4GNt5VIowZapVywnjC27O4vs5BbwbuE6Nb1eRGDR7SS8JBJfR/DSipCHC
-	UYZuZzKytltPjLGFD5hBbxEViPV4p+WZvkGMX8NpKt+A3lZhugIJLOoHeOEhCoSdMFJvkcXxsFa
-	6S5BHCoFxpu7DW5bwVlVSe3ODXeNTOU9PMZ8w7kwhhpi4HiMb3lHTPkYm60LZRF4lA7Aa7fzkSG
-	7jPNfMfgPglI7sohAM2LTi5SAkEULChtKjpgF4OK9+U0J+4yeWzvtTgQRU4JvgFkjDTZ5QncG/N
-	pl2PR0u0TQFF6iSwETF5Sg8P1puiU+Sj3lOLezEVkM0kJwjWF6kIHv8keQq8qv+tVIBl4kP5snw
-	GYZe4WS4oBBVt+raTYMj5ke13Lkb8HLYCsU8qBaoj2KC1nw6xnCptg0voEr7nCTw5esNx/aML53
-	QR+wWSA247fATDrEAxmkqkDR281WmngS7HBCGeGfvxj0EvxP7IPSjwt9RTyLMXV+YwyMJeEZ9g4
-	54KBgiMnBdlorffw/7QGGpZiBUHvwg==
-X-Received: by 2002:a05:7300:6d08:b0:38d:13b:21d1 with SMTP id 5a478bee46e88-38d013b2501mr42777905eec.17.1798750572028;
-        Thu, 31 Dec 2026 12:56:12 -0800 (PST)
+        bh=r2QrUozmYe09ELn3oEk72fspIZXjdtH0+yYM9J1w+Z0=;
+        b=iY/23MLy+NjQRDlVA4uEusuN6md2MOh/Dva/Tmpn8jbwTXJfFX6hnwasRPjB2shhDA
+         GZRkv21LHGw0ioay1uD4dMsCYWYCfQNDOHUSoFbh62v8aDhXpmUNv95vX6jGMqEeHN6q
+         WmLfmDzG8xwlriH86Ucxcbzrq1ZJkxZCH7HP+5Rr+5GyvWEJyFOAMEip1khUbRC2DI/8
+         IJUaJ1QZKPdgUGyHKkcYtlKl9YYvww+8Hlb1GLs/RF2KNRw6foNdxFOiba6lbi3YlwSO
+         +TdeNjAnG27T71EHGHoT7zgmHrfb9Kkn0AWHSZ4YdS980LE9g5bzjFqBT402ZF56XUnb
+         hfOA==
+X-Gm-Message-State: AB4q+uHV5tY5EUQWqYBUsN1PdxR0+g7P6hk+J1GIkVdZMPPH6hil98k4
+	842bgyWy/KKQi1IEv8eIPG86Xonqx5suR+LgN6kn3GSF8LTxZ7IgKhDDOppAmg==
+X-Gm-Gg: AZFdTZfozLTx8BZmacWghFaktZU+rOtCNS3dJMOxX8B7q6GcIVyIpjP1EB+wYXdQUzV
+	94Vv81GICqvNZGitIoyZGJiwWOeWoYRalG5lq9L6a5qyuw2yGYr0o4R8C7P6JCza/DOa0xMZ7I4
+	PS4rmz4NHiX4mNff4v0zJIbwV0AjKeLSCG62OhTMjK/NjEy86oPRFq4oAuNN5bLT0WSeHvO7pc+
+	gGIj9rgv8z99a6oMM77FolpktBT/SI/0pBzJD1eGas1b1WIcG/tJkntbk4j1VrnGbCYBp9wfm9a
+	xmNzV01ZcLiC9hod2POQTcsRWHr9Cx15ZQKK9gHULkVkV/ZJiHf4aUOrDg4Ybi4OjWtzNU014Bs
+	+0Ml6eSelZLXIX4uzN+Kb/tHWvcKIkFRE8i/hFWpMRL7kdpzsSRY6KgFyIx6taixTiuSbnvtts0
+	4PyW6UgkbhM8E3/Eex+2bQeoK5yzvVkPFEJh09CjZQBHdlqi+RK/4/5MFfs0mcpXBr0L8vhGtze
+	NcxtirHsY4fUs3j90+d9fJCnqotXcxYfTXxsLDzOBzMjA5ch3h6e2Oixhjxo8AB+TLuCTXEUZxW
+	gtwZkxMMIQpNY3rInRYZaApwcXqflPYvJOujZj/Ub0ItynRHWpY=
+X-Received: by 2002:a05:7300:8c2c:b0:383:f646:9feb with SMTP id 5a478bee46e88-38b181e6c60mr40886521eec.2.1798750576066;
+        Thu, 31 Dec 2026 12:56:16 -0800 (PST)
 Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm86673377eec.11.2026.12.31.12.56.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm86673377eec.11.2026.12.31.12.56.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:56:06 -0800 (PST)
+        Thu, 31 Dec 2026 12:56:13 -0800 (PST)
 From: Florian Fainelli <f.fainelli@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <f.fainelli@gmail.com>,
@@ -99,9 +99,9 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	linux-mips@vger.kernel.org (open list:MIPS),
 	linux-kernel@vger.kernel.org (open list),
 	Manuel Lauss <manuel.lauss@gmail.com>
-Subject: [PATCH net v9 13/15] net: au1000: keep the MAC stopped until the PHY link is ready
-Date: Thu, 31 Dec 2026 12:55:17 -0800
-Message-ID: <20261231205519.1376908-14-f.fainelli@gmail.com>
+Subject: [PATCH net v9 14/15] net: au1000: stop the MAC before PHY suspend during system sleep
+Date: Thu, 31 Dec 2026 12:55:18 -0800
+Message-ID: <20261231205519.1376908-15-f.fainelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261231205519.1376908-1-f.fainelli@gmail.com>
 References: <20261231205519.1376908-1-f.fainelli@gmail.com>
@@ -116,308 +116,297 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An open/close/open sequence on a Meshcube MTX-1 can hang because the
-MAC runs while the LAN83C183 has stopped supplying MII clocks or is
-still recovering from power-down. phy_stop() powers down the PHY on
-close, and the driver enables MAC RX/TX before the PHY resumes.
+MDIO bus PM can power down the PHY without a link-down notification.
+This can remove the MII clocks with RX/TX enabled, the same ordering
+that hangs the MTX-1 on reopen.
 
-Resume a suspended PHY before phy_init_hw(). A reset can change the
-PHY power state even if it fails, but cannot restore driver resources
-such as clocks. Resume first so that an initialization failure can
-be unwound with one matching suspend. If resume itself fails, leave
-the driver's error handling intact and return the original error.
+Manage system sleep for the attached PHY from the MAC. On MTX-1 the
+PHY is at address 31, but probing address 0 can give a spurious
+response. Let platform data exclude that address from the scan so
+an alias cannot suspend the PHY independently. Leave other PHYs,
+including unattached ones on statically configured buses, under
+normal MDIO bus PM.
 
-Only the dynamic search path attaches a PHY, and it uses polling.
-Require PHY_POLL so an IRQ cannot restart the halted state machine
-during setup. Start link management with phy_start_resumed() after
-initializing the MAC so the PHY driver does not resume twice.
+Parent the MDIO bus to the MAC. An independent PHY's resume can
+turn the MAC clock back on for MDIO after the MAC driver resumes.
+Gate it again at PM completion if the interface is still stopped.
 
-Leave RX/TX disabled until the link-up callback programs the duplex
-mode. Keep the acknowledged link settings for watchdog recovery.
-On link-down, wait for the MAC to stop with local interrupts enabled.
+Detach even a down interface to block opens across sleep. Drain the
+IRQ, TX and watchdog work before stopping a running MAC. Propagate
+PHY suspend errors in both cases, allowing a PHY to stay awake for
+WoL. On failure restart a previously running interface here since
+the PM core will skip its resume callback.
 
-On close, hold the PHY mutex across the disable and the entire
-10 ms wait. Otherwise the PHY error worker could observe the
-cleared enable bits and suspend the PHY before the wait ends.
-Drop the spinlock before sleeping and the PHY mutex before
-phy_stop(). Ignore a final link-up in between. This also stops
-RX/TX if phy_stop() delivers no link-down callback.
+Remember whether the IRQ needs enabling. A close during sleep cancels
+the restart. If restart fails, keep the device detached until another
+PM cycle or close and open. Replay filter updates missed while
+detached. A down interface restores its PHY on the next open.
 
-This depends on "net: phy: support MAC-managed PHY startup and suspend",
-"net: phy: preserve the link state on a failed status read" and
-"net: phy: smsc: wait for LAN83C183 power-down recovery".
+This depends on "net: phy: support MAC-managed PHY startup and suspend"
+and "net: au1000: keep the MAC stopped until the PHY link is ready",
+including "net: phy: preserve the link state on a failed status read"
+and the LAN83C183 recovery fix. The close path relies on the clock
+check in "net: au1000: restore receive filtering before enabling RX".
 
-The reopen hang was reproduced on the MTX-1. Sashiko AI review
-identified the stop race and the IRQ and reset error paths. A host
-test reproduced the early suspend during the stop wait. OpenAI
-Codex assisted with implementation and testing.
+Sashiko AI review identified the sleep ordering and error paths.
+The sleep hang was inferred from inspection. Host tests covered WoL,
+unattached PHYs, failed suspend and restart, and close during sleep.
+OpenAI Codex assisted with implementation and testing.
 
-Fixes: be9dad1f9f26 ("net: phy: suspend phydev when going to HALTED")
+Fixes: 0f0ca340e57b ("phy: power management support")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 ---
- drivers/net/ethernet/amd/au1000_eth.c | 143 +++++++++++++++++++++++---
- drivers/net/ethernet/amd/au1000_eth.h |   1 +
- 2 files changed, 128 insertions(+), 16 deletions(-)
+ arch/mips/alchemy/board-mtx1.c                |   2 +
+ .../mips/include/asm/mach-au1x00/au1xxx_eth.h |   1 +
+ drivers/net/ethernet/amd/au1000_eth.c         | 135 +++++++++++++++++-
+ drivers/net/ethernet/amd/au1000_eth.h         |   4 +
+ 4 files changed, 138 insertions(+), 4 deletions(-)
 
+diff --git a/arch/mips/alchemy/board-mtx1.c b/arch/mips/alchemy/board-mtx1.c
+index 88c20c0ca96d..ec14b0adf3c0 100644
+--- a/arch/mips/alchemy/board-mtx1.c
++++ b/arch/mips/alchemy/board-mtx1.c
+@@ -315,6 +315,8 @@ static struct platform_device *mtx1_devs[] __initdata = {
+ };
+ 
+ static struct au1000_eth_platform_data mtx1_au1000_eth0_pdata = {
++	/* Only address 31 is wired. Ignore the spurious reply at 0. */
++	.phy_mask			= BIT(0),
+ 	.phy_search_highest_addr	= 1,
+ 	.phy1_search_mac0		= 1,
+ };
+diff --git a/arch/mips/include/asm/mach-au1x00/au1xxx_eth.h b/arch/mips/include/asm/mach-au1x00/au1xxx_eth.h
+index 9d1c8d5ed4a8..7f7b65691347 100644
+--- a/arch/mips/include/asm/mach-au1x00/au1xxx_eth.h
++++ b/arch/mips/include/asm/mach-au1x00/au1xxx_eth.h
+@@ -11,6 +11,7 @@ struct au1000_eth_platform_data {
+ 	int phy_busid;
+ 	int phy_irq;
+ 	char mac[6];
++	unsigned int phy_mask;	/* MDIO addresses to skip when probing */
+ };
+ 
+ void __init au1xxx_override_eth_cfg(unsigned port,
 diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-index 3ec130d1e47f..b6cac062d16c 100644
+index b6cac062d16c..65d05d2c7b97 100644
 --- a/drivers/net/ethernet/amd/au1000_eth.c
 +++ b/drivers/net/ethernet/amd/au1000_eth.c
-@@ -375,7 +375,7 @@ static int au1000_mdiobus_reset(struct mii_bus *bus)
- 	return 0;
+@@ -32,6 +32,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/netdevice.h>
+ #include <linux/mutex.h>
++#include <linux/rtnetlink.h>
+ #include <linux/etherdevice.h>
+ #include <linux/ethtool.h>
+ #include <linux/mii.h>
+@@ -40,6 +41,7 @@
+ #include <linux/crc32.h>
+ #include <linux/phy.h>
+ #include <linux/platform_device.h>
++#include <linux/pm.h>
+ #include <linux/cpu.h>
+ #include <linux/io.h>
+ #include <linux/iopoll.h>
+@@ -581,6 +583,7 @@ static int au1000_mii_probe(struct net_device *dev)
+ 	}
+ 
+ 	phy_set_max_speed(phydev, SPEED_100);
++	phydev->mac_managed_pm = true;
+ 
+ 	aup->old_link = 0;
+ 	aup->old_speed = 0;
+@@ -1032,11 +1035,12 @@ static int au1000_open(struct net_device *dev)
  }
  
--static void au1000_hard_stop(struct net_device *dev)
-+static bool au1000_disable_rx_tx(struct net_device *dev)
+ /* The IRQ and TX queue must be quiescent before resetting the rings. */
+-static void au1000_stop(struct net_device *dev)
++static int au1000_stop(struct net_device *dev, bool for_pm)
  {
  	struct au1000_private *aup = netdev_priv(dev);
- 	u32 reg;
-@@ -383,9 +383,18 @@ static void au1000_hard_stop(struct net_device *dev)
- 	netif_dbg(aup, drv, dev, "hard stop\n");
+ 	struct phy_device *phydev = dev->phydev;
+ 	unsigned long flags;
++	int ret = 0;
+ 	bool wait;
  
- 	reg = readl(&aup->mac->control);
-+	if (!(reg & (MAC_RX_ENABLE | MAC_TX_ENABLE)))
-+		return false;
-+
- 	reg &= ~(MAC_RX_ENABLE | MAC_TX_ENABLE);
- 	writel(reg, &aup->mac->control);
- 	wmb(); /* drain writebuffer */
-+	return true;
-+}
-+
-+static void au1000_hard_stop(struct net_device *dev)
-+{
-+	au1000_disable_rx_tx(dev);
- 	mdelay(10);
- }
+ 	if (phydev) {
+@@ -1053,9 +1057,14 @@ static void au1000_stop(struct net_device *dev)
+ 			usleep_range(10000, 11000);
+ 		mutex_unlock(&phydev->lock);
  
-@@ -412,11 +421,18 @@ au1000_adjust_link(struct net_device *dev)
- 	u32 reg;
- 
- 	int status_change = 0;
-+	bool wait_for_stop = false;
- 
- 	BUG_ON(!phydev);
- 
- 	spin_lock_irqsave(&aup->lock, flags);
- 
-+	/* A final poll can run between the stop wait and phy_stop(). */
-+	if (aup->stopping && phydev->link) {
-+		spin_unlock_irqrestore(&aup->lock, flags);
-+		return;
-+	}
-+
- 	if (phydev->link && (aup->old_speed != phydev->speed)) {
- 		/* speed changed */
- 
-@@ -463,7 +479,8 @@ au1000_adjust_link(struct net_device *dev)
- 		/* link state changed */
- 
- 		if (!phydev->link) {
--			/* link went down */
-+			/* Stop the MAC before the PHY can remove its clocks. */
-+			wait_for_stop = au1000_disable_rx_tx(dev);
- 			aup->old_speed = 0;
- 			aup->old_duplex = -1;
- 		}
-@@ -474,6 +491,10 @@ au1000_adjust_link(struct net_device *dev)
- 
- 	spin_unlock_irqrestore(&aup->lock, flags);
- 
-+	/* phylib holds its PHY lock until this callback returns. */
-+	if (wait_for_stop)
-+		usleep_range(10000, 11000);
-+
- 	if (status_change) {
- 		if (phydev->link)
- 			netdev_info(dev, "link up (%d/%s)\n",
-@@ -694,7 +715,13 @@ static const struct ethtool_ops au1000_ethtool_ops = {
- 
- static u32 au1000_rx_mode(struct net_device *dev, u32 reg);
- 
--/* MDIO may already have enabled the MAC. Force a reset on every start. */
-+/*
-+ * Reset and initialize the interface.
-+ *
-+ * The PHY must be resumed before initializing the MAC. MDIO accesses
-+ * during PHY resume may have already enabled the MAC clocks and released
-+ * reset. Force a reset regardless of that state.
-+ */
- static void au1000_init(struct net_device *dev, bool restart)
- {
- 	struct au1000_private *aup = netdev_priv(dev);
-@@ -732,12 +759,12 @@ static void au1000_init(struct net_device *dev, bool restart)
- 
- 	wmb(); /* drain writebuffer */
- 
--	control = MAC_RX_ENABLE | MAC_TX_ENABLE;
-+	control = 0;
- #ifndef CONFIG_CPU_LITTLE_ENDIAN
- 	control |= MAC_BIG_ENDIAN;
- #endif
- 	if (dev->phydev) {
--		if (dev->phydev->link && (DUPLEX_FULL == dev->phydev->duplex))
-+		if (aup->old_link && aup->old_duplex == DUPLEX_FULL)
- 			control |= MAC_FULL_DUPLEX;
- 		else
- 			control |= MAC_DISABLE_RX_OWN;
-@@ -747,6 +774,10 @@ static void au1000_init(struct net_device *dev, bool restart)
- 
- 	control = au1000_rx_mode(dev, control);
- 
-+	/* Only use link state acknowledged by au1000_adjust_link(). */
-+	if (!dev->phydev || aup->old_link)
-+		control |= MAC_RX_ENABLE | MAC_TX_ENABLE;
-+
- 	writel(control, &aup->mac->control);
- 	writel(0x8100, &aup->mac->vlan1_tag); /* activate vlan support */
- 	wmb(); /* drain writebuffer */
-@@ -918,25 +949,80 @@ static irqreturn_t au1000_interrupt(int irq, void *dev_id)
- 	return IRQ_RETVAL(1);
- }
- 
-+static int au1000_prepare_phy(struct phy_device *phydev)
-+{
-+	int ret, err;
-+
-+	/* An IRQ could queue PHY_HALTED work before phy_start_resumed(). */
-+	if (phydev->irq != PHY_POLL)
-+		return -EOPNOTSUPP;
-+
-+	/* Restore driver resources before a reset can clear suspended. */
-+	if (phydev->suspended) {
-+		ret = phy_resume(phydev);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = phy_init_hw(phydev);
-+	if (ret) {
-+		err = phy_suspend_for_pm(phydev);
-+		if (err)
-+			phydev_warn(phydev, "failed to suspend after setup error: %d\n",
-+				    err);
-+	}
+-		phy_stop(phydev);
++		if (for_pm)
++			ret = phy_stop_for_pm(phydev);
++		else
++			phy_stop(phydev);
+ 	}
+ 	au1000_reset_mac(dev);
 +
 +	return ret;
-+}
-+
-+static int au1000_start(struct net_device *dev)
-+{
-+	struct au1000_private *aup = netdev_priv(dev);
-+	unsigned long flags;
-+	int ret;
-+
-+	spin_lock_irqsave(&aup->lock, flags);
-+	aup->stopping = false;
-+	aup->old_link = 0;
-+	aup->old_speed = 0;
-+	aup->old_duplex = -1;
-+	spin_unlock_irqrestore(&aup->lock, flags);
-+
-+	/* Restore the MII clocks before starting the MAC or PHY worker. */
-+	if (dev->phydev) {
-+		ret = au1000_prepare_phy(dev->phydev);
-+		if (ret) {
-+			au1000_reset_mac(dev);
-+			return ret;
-+		}
+ }
+ 
+ static int au1000_close(struct net_device *dev)
+@@ -1066,12 +1075,126 @@ static int au1000_close(struct net_device *dev)
+ 
+ 	netdev_work_cancel(dev, AU1000_WORK_TX_TIMEOUT);
+ 	free_irq(dev->irq, dev);
+-	netif_stop_queue(dev);
+-	au1000_stop(dev);
++	if (!aup->irq_suspended) {
++		netif_stop_queue(dev);
++		au1000_stop(dev, false);
++	} else {
++		/* Stay detached during sleep, but allow ifup after a failed resume. */
++		aup->irq_suspended = false;
++		if (!aup->pm_suspended)
++			netif_device_attach(dev);
 +	}
 +
-+	guard(mutex)(&aup->mii_bus->mdio_lock);
-+	au1000_init(dev, false);
 +	return 0;
 +}
 +
- static int au1000_open(struct net_device *dev)
- {
--	int retval;
- 	struct au1000_private *aup = netdev_priv(dev);
-+	int ret;
- 
- 	netif_dbg(aup, drv, dev, "open: dev=%p\n", dev);
- 
--	retval = request_irq(dev->irq, au1000_interrupt, 0,
--					dev->name, dev);
--	if (retval) {
-+	ret = request_irq(dev->irq, au1000_interrupt, 0, dev->name, dev);
-+	if (ret) {
- 		netdev_err(dev, "unable to get IRQ %d\n", dev->irq);
--		return retval;
-+		return ret;
- 	}
- 
--	scoped_guard(mutex, &aup->mii_bus->mdio_lock)
--		au1000_init(dev, false);
-+	ret = au1000_start(dev);
-+	if (ret) {
-+		free_irq(dev->irq, dev);
-+		return ret;
-+	}
- 
- 	if (dev->phydev)
--		phy_start(dev->phydev);
-+		phy_start_resumed(dev->phydev);
- 
- 	netif_start_queue(dev);
- 
-@@ -945,6 +1031,33 @@ static int au1000_open(struct net_device *dev)
- 	return 0;
- }
- 
-+/* The IRQ and TX queue must be quiescent before resetting the rings. */
-+static void au1000_stop(struct net_device *dev)
++static void au1000_multicast_list(struct net_device *dev);
++
++/* Restart a running interface on wakeup or after an aborted suspend. */
++static int au1000_restart(struct net_device *dev)
 +{
 +	struct au1000_private *aup = netdev_priv(dev);
-+	struct phy_device *phydev = dev->phydev;
-+	unsigned long flags;
-+	bool wait;
++	int ret;
 +
-+	if (phydev) {
-+		/* phy_stop() need not deliver a link-down callback. Serialize
-+		 * the whole stop with adjust_link() so PHY_ERROR cannot
-+		 * suspend the PHY while the MAC is still stopping.
-+		 */
-+		mutex_lock(&phydev->lock);
-+		spin_lock_irqsave(&aup->lock, flags);
-+		aup->stopping = true;
-+		wait = aup->mac_enabled && au1000_disable_rx_tx(dev);
-+		spin_unlock_irqrestore(&aup->lock, flags);
-+		if (wait)
-+			usleep_range(10000, 11000);
-+		mutex_unlock(&phydev->lock);
++	ret = au1000_start(dev);
++	if (ret)
++		return ret;
 +
-+		phy_stop(phydev);
-+	}
-+	au1000_reset_mac(dev);
-+}
++	enable_irq(dev->irq);
++	aup->irq_suspended = false;
++	netif_device_attach(dev);
 +
- static int au1000_close(struct net_device *dev)
- {
- 	struct au1000_private *aup = netdev_priv(dev);
-@@ -954,9 +1067,7 @@ static int au1000_close(struct net_device *dev)
- 	netdev_work_cancel(dev, AU1000_WORK_TX_TIMEOUT);
- 	free_irq(dev->irq, dev);
- 	netif_stop_queue(dev);
--	if (dev->phydev)
--		phy_stop(dev->phydev);
--	au1000_reset_mac(dev);
-+	au1000_stop(dev);
++	/* Replay changes made while detached after au1000_init(). */
++	netif_addr_lock_bh(dev);
++	au1000_multicast_list(dev);
++	netif_addr_unlock_bh(dev);
++
++	if (dev->phydev)
++		phy_start_resumed(dev->phydev);
  
  	return 0;
  }
+ 
++static int au1000_suspend(struct device *device)
++{
++	struct net_device *dev = dev_get_drvdata(device);
++	struct au1000_private *aup = netdev_priv(dev);
++	int ret = 0;
++
++	rtnl_lock();
++	if (netif_running(dev) && !aup->irq_suspended) {
++		netif_device_detach(dev);
++		/* Drain TX after the last IRQ that could wake the queue. */
++		disable_irq(dev->irq);
++		aup->irq_suspended = true;
++		netif_tx_disable(dev);
++		netdev_work_cancel(dev, AU1000_WORK_TX_TIMEOUT);
++		ret = au1000_stop(dev, true);
++		if (ret) {
++			int err;
++
++			/* The PM core will not resume a failed suspend. */
++			err = au1000_restart(dev);
++			if (err)
++				netdev_err(dev, "restart after suspend failure: %d\n",
++					   err);
++			goto out;
++		}
++	} else {
++		/* Down or still stopped after a failed resume. */
++		if (dev->phydev)
++			ret = phy_suspend_for_pm(dev->phydev);
++		au1000_reset_mac(dev);
++		if (ret)
++			goto out;
++
++		/* Block opens until resume, including on a PHY-less MAC. */
++		netif_device_detach(dev);
++	}
++	aup->pm_suspended = true;
++out:
++	rtnl_unlock();
++	return ret;
++}
++
++static int au1000_resume(struct device *device)
++{
++	struct net_device *dev = dev_get_drvdata(device);
++	struct au1000_private *aup = netdev_priv(dev);
++	int ret = 0;
++
++	rtnl_lock();
++	aup->pm_suspended = false;
++
++	/* A close during sleep may have freed the IRQ. */
++	if (aup->irq_suspended)
++		ret = au1000_restart(dev);
++	else
++		netif_device_attach(dev);
++
++	rtnl_unlock();
++	return ret;
++}
++
++static void au1000_complete(struct device *device)
++{
++	struct net_device *dev = dev_get_drvdata(device);
++	struct au1000_private *aup = netdev_priv(dev);
++
++	/* An independent PHY may have enabled the MAC clock for MDIO
++	 * after our resume callback, including during suspend rollback.
++	 */
++	rtnl_lock();
++	if (!netif_running(dev) || aup->irq_suspended)
++		au1000_reset_mac(dev);
++	rtnl_unlock();
++}
++
++static const struct dev_pm_ops au1000_pm_ops = {
++	SYSTEM_SLEEP_PM_OPS(au1000_suspend, au1000_resume)
++	.complete = au1000_complete,
++};
++
+ /*
+  * Au1000 transmit routine.
+  */
+@@ -1369,6 +1492,9 @@ static int au1000_probe(struct platform_device *pdev)
+ 		goto err_mdiobus_alloc;
+ 	}
+ 
++	aup->mii_bus->parent = &pdev->dev;
++	if (pd)
++		aup->mii_bus->phy_mask = pd->phy_mask;
+ 	aup->mii_bus->priv = dev;
+ 	aup->mii_bus->read = au1000_mdiobus_read;
+ 	aup->mii_bus->write = au1000_mdiobus_write;
+@@ -1538,6 +1664,7 @@ static struct platform_driver au1000_eth_driver = {
+ 	.remove = au1000_remove,
+ 	.driver = {
+ 		.name   = "au1000-eth",
++		.pm = pm_sleep_ptr(&au1000_pm_ops),
+ 	},
+ };
+ 
 diff --git a/drivers/net/ethernet/amd/au1000_eth.h b/drivers/net/ethernet/amd/au1000_eth.h
-index 2489c2f4fd8a..bf384756707c 100644
+index bf384756707c..f384fb7b13c8 100644
 --- a/drivers/net/ethernet/amd/au1000_eth.h
 +++ b/drivers/net/ethernet/amd/au1000_eth.h
-@@ -88,6 +88,7 @@ struct au1000_private {
+@@ -85,6 +85,10 @@ struct au1000_private {
+ 				* (req. for mdio)
+ 				*/
+ 
++	/* Protected by RTNL. The IRQ stays disabled on resume failure. */
++	bool pm_suspended;
++	bool irq_suspended;
++
  	int old_link;          /* used by au1000_adjust_link */
  	int old_speed;
  	int old_duplex;
-+	bool stopping;
- 
- 	struct mii_bus *mii_bus;
- 
 -- 
 2.53.0
 
