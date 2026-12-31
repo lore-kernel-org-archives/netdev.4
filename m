@@ -1,70 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709620;
-	b=mJTXijxfSyB/Nc/fFkO2+zYVgxraE75566EzXOnzgqRIFPq2RUEDk9cIEQ3w/dM2xAbX
-	 +2pTvQ9/bNcccPgpqcke0/pEXqPxarmC1EXMERtjDy+wAwf102/4RnMq+C5rFLs6+g1fO
-	 sZefWJQs0jH4kSNIqNMukpDnFCVRoNGlmc19v6souHo5BPn4CCn9/Ensa/CKY7ixtDtkp
-	 CGkFrNA+yLMICS/krCn7JJCoqsOmTfmcFODZPLgV1YRpbH+oCl/CGTyuF0g7SOujGhW/K
-	 Pz83KukmpgaDRXEhn/0AoXQ0SeVQsovWLC/23xPKPhYGRLnDi5z3UabVBYgeD1VCksw==
+	t=1798709625;
+	b=slXCTT9ikc/jUxW9aRdwEtdho8RhTItWOr91qkvkTIdwe7Xu7N/ksgSrzXBsMS/UINJq
+	 x/QAtEMXtsIyybKVC6tdaBZSZ9RiZVl+6wF7Cb3NZMw6xTkfFppnaFNG0mylevo3lEt7E
+	 uYbQbebr8EIqRgfyX0UOjziNTGSl6KZVWyerpvuQBMLNstBEVm3xPO1zM3NPTDbfq5SzC
+	 OI2YraBfXVaBGr41BU1gv9N+y3CvOpECnmn06wCc0LBGXnX6Mfo1QYI4i71llKjQdVLZe
+	 oQejVnk0UzcTCHyASiXZ49+fuPqmQvePSmGP5YzHLnEtOcUEKSroqlS3pK0i90juk2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709620;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 CC:In-Reply-To:References:Date:Message-ID:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=9jRj/KKJlyhP3RrqCRNiNAXrXjnCYrbnITT9CcE4Fks=;
-	b=LTJtP6o/JIISujDvo71biCFSLKhmC3+Bnx6bisM0YubMiSZPbLU7AjpXvJMLBRqtxAFM
-	 gd10ddodo2/tQlVBqrS6kiDlxOurGx867kltb3hkCckJACsvDq00CcD3eYd96+bPv4moU
-	 zaPubJ5aPgNsMaYulX81FIFUB1oxKxAx/zuzeDLxgvQ7L1SZ8XUiAkFSN5P76tlIxOT+G
-	 6+EZ0V8fHro3EqxJACm3taG3cyyKPUEhXyWRtAWfiZmrWEC3y1Wq7Qw+aR11GPnsIbOYn
-	 2g21vjrwVw4h9vna+egBR9i5Jn1EV7XVE8hn1Eo9hQ0KDKto8YJCqNbTBFGQBlkp1nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798709625;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=+ot5GsO6oCJCOE40WyDwn+wxBkbkaol1EoRUWRAwZuo=;
+	b=r8Bnv+nMkuh/Nf8efB0aEVxiZLTeAhwMEWXh43kY+raSDSsFxNyHJHvmhR6Qm+hjxsOw
+	 DGGiUJwNR9tVdhjMAxweEpACMYwfl1RzyfwxXYqeyrEDPGumi5l7RoL94Lc4dUH306yvn
+	 g+map8No0g58XXrll1Upg6XMNfay8eEfKqe8KiHRp08uxtU0v950QzRiyiRLQfpyOEBq+
+	 neRxi2niKzNcdaesnJTRX4fEJ1irwruzeTGUShNSp4A67hHxSXrvWbhEO7JkH8Eg/z8mH
+	 sQe9zi4mVPJqjbTrMgLkCMK2HP8wsbGy5aTyTB4pLpDP9+NC//3HJWppU2pv/ysXJcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=DTAQGqJD;
-	arc=none smtp.remote-ip=44.246.77.92
-Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=cNHn6Dor;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC687606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:33:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC687606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D094606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D094606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=DTAQGqJD
+	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=cNHn6Dor
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so64929835e9.2
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 01:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798709619; x=1830245619;
-  h=mime-version:content-transfer-encoding:subject:from:to:
-   cc:in-reply-to:references:date:message-id;
-  bh=9jRj/KKJlyhP3RrqCRNiNAXrXjnCYrbnITT9CcE4Fks=;
-  b=DTAQGqJDbWH622IKKTy9QaJA+bzWTsTQa9r4lp7hi1eWrm0I57d/YEWG
-   IbmAbb5y219NOL8o/M0EzqOgUenUlOOtrEGTrkoxBLfjTDFkiHz+lTTiU
-   Bxa9zyM0Cj4evs5g97FFos1Kwm3Ip0E6JEJ/otB3kq3vX3LW3VsXahlck
-   9A85YnE/jwvVENu+CaJ8slIMVhoGMOE4UtCTJ2mBhJ41ZB3/Zg8pguAmU
-   83kx1r+WhBt9VdqMjqPR4kh11FHOqNIlbyNN1L5kyua9eGDyF1dlcuUxU
-   yQqmPl14kvqoBv3JT2V68RC8svuoK/xTWtcGxJXfWsgcmcDtnCk0n68k8
-   A==;
-X-CSE-ConnectionGUID: BX3KzgsYS+G/MvkT0U3vQw==
-X-CSE-MsgGUID: glkUaGIYTx6tw6gczJ3S/w==
-X-IronPort-AV: E=Sophos;i="6.29,138,1794873600"; 
-   d="scan'208";a="38472372"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 09:33:37 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:3095]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.171:2525] with esmtp (Farcaster)
- id e2fa3c89-f016-4cf0-bb04-184ede4f0119; Thu, 31 Dec 2026 09:33:29 +0000 (UTC)
-X-Farcaster-Flow-ID: e2fa3c89-f016-4cf0-bb04-184ede4f0119
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Thu, 31 Dec 2026 09:33:29 +0000
-Received: from dev-dsk-akiyano-1c-2138b29d.eu-west-1.amazon.com (172.19.83.6)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Thu, 31 Dec 2026 09:33:26 +0000
+        d=pereq.eu; s=google; t=1798709624; x=1799314424; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+ot5GsO6oCJCOE40WyDwn+wxBkbkaol1EoRUWRAwZuo=;
+        b=cNHn6DorFHoj5adjl4toDhasf2Iv2r7yCp/A8xs7Hyh29jmXn7we8O65XCHw7C+lNl
+         39HPzGT12TB8az4HVKumqSm1Wi3xqI0AWC0FstsEZMW4nK+8a2K/WFk0YpkRIyBZ+qzP
+         N0SQ7LOKuzk90sYJEfUSt8DzTu3WxL0yvB1906QzWAg16MFO/g7QSmbBiDLiJ8r6RLgp
+         wp8wUqh1ajUmW8yYiQM/zOUGwumIh3OxEbKdCRiM0Ou04Oedae/3KCQF2Xz4jvebjPm8
+         Vuw8++e7IcTOU5Bq5zPUJh9AzigWlBtc4HBDzageeqmy2t79vvnMTbNNJFLwESLX4+YJ
+         vkCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798709624; x=1799314424;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+ot5GsO6oCJCOE40WyDwn+wxBkbkaol1EoRUWRAwZuo=;
+        b=h2j94FLQ96teCsCsOfy4kPsjAsU1Uz5yMHdAbEalHkVPaSzY+aY85xga3Ld23zmg3v
+         qguzb0cF0rFRPubUJLRW85QjGqtDKBULlJepTS16L9t+fk9BJyMDL4AhhZKnNzrm9oKk
+         7jbwa35+zkt66mW7OY80xpjsbfKJQMkE3AR2KsPjtNFEYFv/BjstVm4gbOhsTZdj7GXd
+         4yKsAQTGhqT1zawSy8r7vRshQjNNn7nN8+CZrO7u/oJX0VRx4fWqJzPnoKC0zKAyyeLS
+         3zwxQ1hhUZnpJpTAN/xR3KKtygmYpZxYzvSdvR6lEVKeTn1rxUtb/iiPcmXVgXxL/dZ4
+         4UJw==
+X-Forwarded-Encrypted: i=1; AL+hErFWhiCox/z3H5dTtYjpMZ7yG999MRsUN7ujda3JjQ7yxVTAYxcSJfbAfBaG0gmDHTJr8z7x1z4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVbQo+IxVnrhuJEBsb5yG8jdCLEuBlRNMK2dTHyfvkll/DEhw8
+	xE+gj9Wbx3ITZSXmEvse2fqQUFqTLntXn4uiw8NKR4Z1/D2D12uUeM2Rhy7XfMFYp38=
+X-Gm-Gg: AZFdTZeh6NMdh7EpDhwJRxb92n2klGEaHCAGz0rbxAQLQTRGCudOZaUbA2C0Nmt+cYg
+	t7U6CoPSlCIlURrgQMsdAYd49lWpSKr4ySJFk25fU4+ySoMdU+zEdZWz59RfH8PaZOTWmNvLRZg
+	8G3rttm23P1mS56KiLDoESmzp2LhvSczDBTh3dZr9ttx3QM1F7zkLfmZ6FtwrtyLoVApCzgNonh
+	J0/BN2wJHOzapu1hSLgVeEXPVzNNecTN4iGo5VLEzh6TfwrkjMFPukAPidkNm7hjtrWOdVRlT5B
+	myRm+5W2J3UpjQ7D3evUhv/HcBeThrEQrh+/LL1yV5w9c3x1ymE7Ge2wD+xCovyOkaE6/fJL4cy
+	D8fvrff7UB3voBsXpGWX2YUduZ1PZ92HZgkSlQZpIpDqZbmorW7lqt7gGg2W+yvMYJ94rftBwAS
+	39DwQES069ymh207EIBhRq51KIwwxVPxnnzdf32ioYMA1g9dZW4PON6eb2ZQ0BE0uReewakyZNY
+	13yc8ug/zCiatlRJ6caFIMXse3445rkWzGYFC2EJrsNpI2gb8OTNX6MXE4FuesQNow8qGGf22xX
+	VAXVHyX7R15siB/m2fBQNzWOVVchkJMnQi2GTv2H
+X-Received: by 2002:a05:600c:4e91:b0:4bd:b6b5:6a33 with SMTP id 5b1f17b1804b1-4bdcf8bd5f0mr472643875e9.7.1798709623647;
+        Thu, 31 Dec 2026 01:33:43 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm870012065e9.15.2026.12.31.01.33.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 01:33:42 -0800 (PST)
+Date: Thu, 31 Dec 2026 12:33:37 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: Joshua Hay <joshua.a.hay@intel.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Emil Tantilov <emil.s.tantilov@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Madhu Chittim <madhu.chittim@intel.com>,
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
+Subject: [PATCH net] idpf: fix NULL dereference in idpf_idc_vdev_mtu_event()
+Message-ID: <azYhcfY6DUqgFQ3l@stanley.mountain>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,152 +105,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 net] net: ena: extend support to 256 reset reasons
-From: Arthur Kiyanovski <akiyano@amazon.com>
-To: Gilad Ben Yakov <giladben@amazon.com>
-CC: Jakub Kicinski <kuba@kernel.org>, <netdev@vger.kernel.org>, Eric Dumazet
-	<edumazet@google.com>, Paolo Abeni <pabeni@redhat.com>, David Woodhouse
-	<dwmw@amazon.com>, Zorik Machulsky <zorik@amazon.com>, Alexander Matushevsky
-	<matua@amazon.com>, Saeed Bshara <saeedb@amazon.com>, Matt Wilson
-	<msw@amazon.com>, Anthony Liguori <aliguori@amazon.com>, Nafea Bshara
-	<nafea@amazon.com>, Evgeny Schmeilin <evgenys@amazon.com>, Netanel Belgazal
-	<netanel@amazon.com>, Ali Saidi <alisaidi@amazon.com>, Benjamin Herrenschmidt
-	<benh@amazon.com>, Arthur Kiyanovski <akiyano@amazon.com>, David Arinzon
-	<darinzon@amazon.com>, Evgeny Ostrovsky <evostrov@amazon.com>, Ofir Tabachnik
-	<ofirt@amazon.com>, Yuval Sarna <ysarna@amazon.com>, Shai Brandes
-	<shaibran@amazon.com>, <ena-linux-upstream-maintainers@amazon.com>, "Osama
- Abboud" <osamaabb@amazon.com>
-In-Reply-To: <20261231091402.3128-1-giladben@amazon.com>
-References: <20261231091402.3128-1-giladben@amazon.com>
-Date: Thu, 31 Dec 2026 09:33:15 +0000
-Message-ID: <179870959517.431.13985755632446147532.b4-review@b4>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-# Add your code comments below. There is no need to trim or delete
-# any existing content -- just insert your comments under the relevant
-# lines of code. Lines starting with "> " are quoted diff context and
-# lines starting with "| " are comments from other reviewers.
-# The final email will be reformatted automatically to include only
-# the sections that have your comments.
-#
-> The driver writes the reset reason to bits 28-31 of the DEV_CTL
-> register, which holds only 16 reasons (0-15). Reason 16,
-> ENA_REGS_RESET_RX_DESCRIPTOR_MALFORMED, added in [1], does not fit
-> and is written as 0, so the device sees a normal reset.
-> 
-> Extend the reset reason to 8 bits. Devices that advertise the
-> ENA_ADMIN_EXTENDED_RESET_REASONS capability read the 4 most significant
-> bits of the reason from bits 24-27. Bits 28-31 keep the 4 least
-> significant bits, so reasons 0-15 are written as before. On a device
-> without the capability, a reason above 15 is sent as
-> ENA_REGS_RESET_GENERIC.
-> 
-> [1]: See Fixes.
-> 
-> Fixes: b37b98a3a0c1 ("net: ena: Add validation for completion descriptors consistency")
-> Signed-off-by: Osama Abboud <osamaabb@amazon.com>
-> Signed-off-by: Gilad Ben Yakov <giladben@amazon.com>
->
-> diff --git a/drivers/net/ethernet/amazon/ena/ena_admin_defs.h b/drivers/net/ethernet/amazon/ena/ena_admin_defs.h
-> index 898ecd96b96a..f504e6468121 100644
-> --- a/drivers/net/ethernet/amazon/ena/ena_admin_defs.h
-> +++ b/drivers/net/ethernet/amazon/ena/ena_admin_defs.h
-> @@ -70,6 +70,7 @@ enum ena_admin_aq_caps_id {
->  	/* ENA SRD customer metrics */
->  	ENA_ADMIN_ENA_SRD_INFO                      = 1,
->  	ENA_ADMIN_CUSTOMER_METRICS                  = 2,
-> +	ENA_ADMIN_EXTENDED_RESET_REASONS	    = 3,
->  };
->  
->  enum ena_admin_placement_policy_type {
-> diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/ethernet/amazon/ena/ena_com.c
-> index 9b14cddf4432..4ee853b8811b 100644
-> --- a/drivers/net/ethernet/amazon/ena/ena_com.c
-> +++ b/drivers/net/ethernet/amazon/ena/ena_com.c
-> @@ -2358,6 +2358,7 @@ void ena_com_aenq_intr_handler(struct ena_com_dev *ena_dev, void *data)
->  int ena_com_dev_reset(struct ena_com_dev *ena_dev,
->  		      enum ena_regs_reset_reason_types reset_reason)
->  {
-> +	u32 reset_reason_msb, reset_reason_lsb;
->  	u32 stat, timeout, cap, reset_val;
->  	int rc;
->  
-> @@ -2383,8 +2384,26 @@ int ena_com_dev_reset(struct ena_com_dev *ena_dev,
->  
->  	/* start reset */
->  	reset_val = ENA_REGS_DEV_CTL_DEV_RESET_MASK;
-> -	reset_val |= (reset_reason << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT) &
-> -		     ENA_REGS_DEV_CTL_RESET_REASON_MASK;
-> +
-> +	/* For backward compatibility, device will interpret
-> +	 * bits 24-27 as MSB, bits 28-31 as LSB
-> +	 */
-> +	reset_reason_lsb = FIELD_GET(ENA_RESET_REASON_LSB_MASK, reset_reason);
-> +
-> +	reset_reason_msb = FIELD_GET(ENA_RESET_REASON_MSB_MASK, reset_reason);
-> +
-> +	reset_val |= reset_reason_lsb << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT;
-> +
-> +	if (ena_com_get_cap(ena_dev, ENA_ADMIN_EXTENDED_RESET_REASONS))
-> +		reset_val |= reset_reason_msb << ENA_REGS_DEV_CTL_RESET_REASON_EXT_SHIFT;
-> +	else if (reset_reason_msb) {
-> +		/* In case the device does not support intended
-> +		 * extended reset reason fallback to generic
-> +		 */
-> +		reset_val = ENA_REGS_DEV_CTL_DEV_RESET_MASK;
-> +		reset_val |= (ENA_REGS_RESET_GENERIC << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT) &
-> +			      ENA_REGS_DEV_CTL_RESET_REASON_MASK;
-> +	}
->  	writel(reset_val, ena_dev->reg_bar + ENA_REGS_DEV_CTL_OFF);
->  
->  	/* Write again the MMIO read request address */
-> diff --git a/drivers/net/ethernet/amazon/ena/ena_com.h b/drivers/net/ethernet/amazon/ena/ena_com.h
-> index 64df2c48c9a6..e0253b4d263d 100644
-> --- a/drivers/net/ethernet/amazon/ena/ena_com.h
-> +++ b/drivers/net/ethernet/amazon/ena/ena_com.h
-> @@ -19,6 +19,8 @@
->  #include <linux/wait.h>
->  #include <linux/netdevice.h>
->  
-> +#include <linux/bitfield.h>
-> +
->  #include "ena_common_defs.h"
->  #include "ena_admin_defs.h"
->  #include "ena_eth_io_defs.h"
-> @@ -42,6 +44,14 @@
->  #define ADMIN_CQ_SIZE(depth)	((depth) * sizeof(struct ena_admin_acq_entry))
->  #define ADMIN_AENQ_SIZE(depth)	((depth) * sizeof(struct ena_admin_aenq_entry))
->  
-> +/* Macros used to extract LSB/MSB from the
-> + * enums defining the reset reasons
-> + */
-> +#define ENA_RESET_REASON_LSB_OFFSET			    0
-> +#define ENA_RESET_REASON_LSB_MASK			    0xf
-> +#define ENA_RESET_REASON_MSB_OFFSET			    4
-> +#define ENA_RESET_REASON_MSB_MASK			    0xf0
-> +
->  #define ENA_CUSTOMER_METRICS_BUFFER_SIZE 512
->  
->  /*****************************************************************************/
-> diff --git a/drivers/net/ethernet/amazon/ena/ena_regs_defs.h b/drivers/net/ethernet/amazon/ena/ena_regs_defs.h
-> index 51068dc1cc2a..2624500c5936 100644
-> --- a/drivers/net/ethernet/amazon/ena/ena_regs_defs.h
-> +++ b/drivers/net/ethernet/amazon/ena/ena_regs_defs.h
-> @@ -104,6 +104,8 @@ enum ena_regs_reset_reason_types {
->  #define ENA_REGS_DEV_CTL_QUIESCENT_MASK                     0x4
->  #define ENA_REGS_DEV_CTL_IO_RESUME_SHIFT                    3
->  #define ENA_REGS_DEV_CTL_IO_RESUME_MASK                     0x8
-> +#define ENA_REGS_DEV_CTL_RESET_REASON_EXT_SHIFT             24
-> +#define ENA_REGS_DEV_CTL_RESET_REASON_EXT_MASK              0xf000000
->  #define ENA_REGS_DEV_CTL_RESET_REASON_SHIFT                 28
->  #define ENA_REGS_DEV_CTL_RESET_REASON_MASK                  0xf0000000
->
+The idpf_idc_vport_dev_down() function sets vdev_info->adev to NULL but
+keeps vdev_info.  A later MTU change calls idpf_idc_vdev_mtu_event(),
+which does device_lock(&vdev_info->adev->dev) before it checks adev
+for NULL.  Check for NULL first and use the local adev pointer.
 
-Reviewed-by: Arthur Kiyanovski <akiyano@amazon.com>
+Fixes: ed6e1c8796a4 ("idpf: implement IDC vport aux driver MTU change handler")
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+---
+ drivers/net/ethernet/intel/idpf/idpf_idc.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_idc.c b/drivers/net/ethernet/intel/idpf/idpf_idc.c
+index b6cd1c25ae5..bba595b994e 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_idc.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_idc.c
+@@ -160,11 +160,14 @@ void idpf_idc_vdev_mtu_event(struct iidc_rdma_vport_dev_info *vdev_info,
+ 		/* RDMA is not enabled */
+ 		return;
+ 
++	adev = vdev_info->adev;
++	if (!adev)
++		return;
++
+ 	set_bit(event_type, event.type);
+ 
+-	device_lock(&vdev_info->adev->dev);
+-	adev = vdev_info->adev;
+-	if (!adev || !adev->dev.driver)
++	device_lock(&adev->dev);
++	if (!adev->dev.driver)
+ 		goto unlock;
+ 	iadrv = container_of(adev->dev.driver,
+ 			     struct iidc_rdma_vport_auxiliary_drv,
+@@ -172,7 +175,7 @@ void idpf_idc_vdev_mtu_event(struct iidc_rdma_vport_dev_info *vdev_info,
+ 	if (iadrv->event_handler)
+ 		iadrv->event_handler(vdev_info, &event);
+ unlock:
+-	device_unlock(&vdev_info->adev->dev);
++	device_unlock(&adev->dev);
+ }
+ 
+ /**
 -- 
-Arthur Kiyanovski <akiyano@amazon.com>
+2.55.0
+
