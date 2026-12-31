@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798684096;
-	b=KCdREfoETGOAFh1+tdvG2xI1npgryX8noub9Q57xK+E4AoIj+nw5kJ/pNlnlZyfHUwBN
-	 rArhmpzxn4Mjy//4vRW8ou78r5LEyla1OGqa2RsvW1NIg+sguYP/W85YKwdRrndJm36c7
-	 rZJWO90nIvoDe1aOwyi77v4EgQqdXZFZaKbfdjiVUoJcXOUxZxN4f0Pz0RRCaesRj8TAd
-	 m5lr0o6yXYj+tE807d1/Aa+6OZlMyELSSsG0qtsalRBF8aZkeTsh7OIBqiSNKuE/z66ZD
-	 XXT6ZWs+2ZYipbeej/ObEXq4J66tbNC6ZeEvZVRCsQbrRZh4rfeCUxsCaIY/O4pm+/g==
+	t=1798684432;
+	b=emoB0Y2YGmI4AzgK5lbanlolIh+QD6wKWZ7GPahTEF1YhkKKUMN1a/12r8UWsJautQGL
+	 uyW+cuAcJpzhume38fNa3dzLXpGtS7qiCliaY57REfobN0dWRnJK/96eeQbhDdJadRdhR
+	 rvPe7wznmtEfijrFKny0TaSDyuPwrWD9k2+OOiC8PzL3p5fOe8wmQ0jbe0gyo1uTilmUO
+	 ohAw7T7ou9in37/ZftdlS9Rr5/4fHeLYwvkTbZyYEuCz7AB5N4vX7y9QEysLOk3QOLK7m
+	 IBGp5yaC6crSYLylNInX3knp5yt2UoeoCxlYlymdsQ3DivMEoAhoOCaidOpXT/DUuqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798684096;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=QmfnK3SBulMFPRKtKqjQaClAmECBnBIWJpYaVJnKKzQ=;
-	b=LJvh47aMBTxGd1VvRLDkFd/mYjLJlArmcuR/xeQbxuBBMgvo5CwtdlbsDYJiUGNW3/ea
-	 slHgbrzIjp55IijHd4WvZDoSPxRcRU8EMeAVBBumS8MEhpr763FoQK3niQ6OL2qPRd/VA
-	 l6qvm5qGVcAjqZmJavKSiB9ZgGHGpecfc16kGoqMMy4zTwZH8VSDt4mb+vc86qSW13AOo
-	 PDlGy4B7Eji7Ab5ANCs7k+UzAqBTIdCHgcAiwP0V7INyKEs+6vG9ArAgBA+dV/57OXqL9
-	 fWCKzCu9DUUtbqz/KlHADCpSM+XRbQiM65+6KbOgRLZcuc99qyuhe5Ox3IW/zx2+bmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798684432;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pjluYBZcqkkHn7q+oF5iQKu8okaxL28PhaY9AYkMoQM=;
+	b=qTCzJEfwTMzP6QG8Q+DV51JVmXF1sosceE1LATJYSZ6+cY7EYuqafzqwNB8r2RXzh45y
+	 fXZ+fawiqIhfZHWFFvg6QQLEQ9Xg7BsDhUJ8qIP7/iDUv6t/gebG4AT14PK7Re3p5e1da
+	 w9J72TRrPJyZKKVN4HEePChp1kSEUFgtQJxqVReS1jNCe5zwc4ZQUv6TIZjoBlukAIAIx
+	 zQ66lo5h8Q+rrGJs9yMb7tEoWDd9HYTvzjCxzNIU82rLNmAFLQfkJWG7c0RKlcRWV8Tq+
+	 jOP6hweJAALnNhl9fBOQ2W9qF4Bj40vWvcST2su2YT2eWMJpV5O2k+aOo6u+cictIAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYb6re9c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qbur1Rtr;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E811606A686;
-	Thu, 31 Dec 2026 02:28:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9060D606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 02:33:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9060D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYb6re9c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9DE1F000DB;
-	Thu, 31 Dec 2026 02:28:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798684096;
-	bh=QmfnK3SBulMFPRKtKqjQaClAmECBnBIWJpYaVJnKKzQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LYb6re9cnD+wvT3MkqK1r49MNi/7gFAbvqvc5IWWH/mS0eYl3kIUowTtrfil63opn
-	 YUUL/gm9wBU0qUKCOH/Sxj7/SndI+O48C4PwCKleH/+oWLpsSvMdUriptigjXJIBh1
-	 skD//3CKY+dIwuqnYGkcnf5eN/Y73La51RQqdA5lLMRpBqjCwj+O1WQw1s+jpFg1MP
-	 HtYQNQiFBq4p4JZ/xpe/X11QE/UZsJ7bipd+7brS6zSal5VEkF3whCJml4Qhbj+m3O
-	 R7yuba9eh+aIG/TXc/rm2R/iwYjqWYjrCbQVTfXax6hMutYdQS7gnjAtckQuUszZ9c
-	 GgsjUuOg6SNKQ==
-Subject: Re: [PATCH net v3 2/2] selftests: tc-testing: add qfq reentrant
- qlen_notify tests
-From: netdev-bot+sashiko@kernel.org
-To: pikaball@foxmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, victor@mojatatu.com, shuah@kernel.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Jeremy.Jean@oss.cyber.gouv.fr
-Date: Thu, 31 Dec 2026 02:28:14 +0000
-Message-ID: <179868409497.2435140.15824820272233738375@kernel.org>
-In-Reply-To: <tencent_676E2DF7C1541956F9B48EA6B52C08C45109@qq.com>
-References: <tencent_676E2DF7C1541956F9B48EA6B52C08C45109@qq.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qbur1Rtr
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38ab487eddaso2382806eec.1
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:33:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798684431; x=1799289231; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pjluYBZcqkkHn7q+oF5iQKu8okaxL28PhaY9AYkMoQM=;
+        b=Qbur1Rtrr3d8ulCs2DWJH1CLWnHGbRWHQ3X6I0DK80p2aU1J8hkchrbDc0x0aYlolY
+         vE5+h60/dpgFiqvEvegmh9ErHc1gx9mndY4x8CGWesVnn4mwu/cTU0LiIVc9kwsGGmfX
+         tLUCTt4xufRBvC0/Q2P68Z+8+YmNvLlsW9uHEygL+mWRJwqOMedBgEWuydAHfVP9A+jr
+         xrZgp1oHv5epwxh57LZvGQZB3bTHHHTKf22mpjwaSVO6aZ3Wp29pqZLPbvHNNdGwlQ8d
+         TxRStjZyq0cP3zinKRNDPZZQXQyF2ESmi0b1WQH989QwIu+NuTBc/LL11gklMqgQpelL
+         HmBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798684431; x=1799289231;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pjluYBZcqkkHn7q+oF5iQKu8okaxL28PhaY9AYkMoQM=;
+        b=FP+NcFWf3egd/2FacttyqjXIX8FfQbiGOiBPt20EQwsHzYKYuubyq4MvR8DZ3Kfc9E
+         FexfdEwLNVgzi4YSxxjLTg5JnLVXaEf13uR9c6naeudlQT19xrrGININvUfq5fyrzs0G
+         B0ldARqmBdvf81p7L2//jEjYJquZ1iCHoqwN44D5CwWLWbWthVyH1RJTTEZvwbQgWrI8
+         2NBn1Jx+SBmVeWSElPlSKvYTJ+rV0sbNDmqXbJuAKU5bC9t9ms2fNiHwzTxxtnsh4jv0
+         DGyfdGRk+TM9D9qL2CBxshuip9KogOpE0ve+d/daTQg4aB4z0MgKlO0nymuhULe2zfxF
+         vg8A==
+X-Forwarded-Encrypted: i=1; AL+hErFZDvQHSHV3E16FGwfCDpSIgApENChpzzvxJyyIcfyT115h/i4J7YS830QDYn96svHU7hrDu2o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaKnohMpZ9etlg7oioYe60j8H7sbFbShcHvq/5DBryHmwprCSA
+	oLiK9tVraxjpBzyvhE2j5eWZTNyAm5UwnG7lDWIlBdUIHE3lpYZDg+TZ
+X-Gm-Gg: AZFdTZctZ9aRlLUhx0FQyCdULxQsW2LhWuryshroE+msosmalqgYqb4vMbfbnjC4u/g
+	aUPmyY0YL0nx798BBCHAE86EMXRu0EFW6MPdSc6EDfRViKVz3uUonBuIFiRRnSRU77gVHD0uM7C
+	aTOAXQOerEhtnVylFgDqrNkmC0VICklwcFvXuTc6cEQNIOFJVRcU5WfxWRTIY1Afccd/O4rI14B
+	1vonpFOnysAXLAShNTauQGq8oJmn/s5fpuHhSDj1pZ0sXDWUqHK9Phuf/OUsBYMgMIJ/XWERdAB
+	KDbzbTQo93qByu/Hh67yvCb3z9gUh2P5x0soIaouXEwaZXRRLwfWhissRWyUWLRIvXrMhReiy9P
+	lXWZqsd/XA4gXePZkW/quETnlkT97AoLa0QOzbiTeeo2l5ELWfy1wU3j7uQnpfa460iWbJ9Eoa6
+	GnTPd8wXX8KQvsxVUqpQ8K8cScM2HFVnnlsYNGugMQQol0A5Rmu5450EyEOXBSO1uSSGN5R86J9
+	USWg2R22yDJKMxT0EujDozSYG52VB2/2dzbDSUUdUfg28Pq17jByZ5ikRkCX0ePGCx4WvsKegHj
+	8JvtUMLok4rkSmHS8xLQqJcYzzeSBYT2oxPojamk4CUoVGLiJjZmGAO/ckN++96M3+PHRY0Xm80
+	VF/+blm9i+gaFkZEaVlZTPHRFP7hQjA==
+X-Received: by 2002:a05:7300:7486:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-38b182d1fc9mr39547519eec.6.1798684430488;
+        Wed, 30 Dec 2026 18:33:50 -0800 (PST)
+Received: from localhost.localdomain (c-24-5-74-208.hsd1.ca.comcast.net. [24.5.74.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm33087491eec.5.2026.12.30.18.33.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 18:33:50 -0800 (PST)
+From: "R. A. Yin" <ryingp@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Hui Peng <benquike@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"R. A. Yin" <ryingp@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] ppp: pptp: fix out-of-bounds read on short payload_len in pptp_rcv_core()
+Date: Wed, 30 Dec 2026 18:31:45 -0800
+Message-ID: <20261230-pptp-short-payload-v2-1-ryingp@gmail.com>
+X-Mailer: git-send-email 2.46.0.windows.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,190 +102,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: Hui Peng <benquike@gmail.com>
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+payload_len is the payload size that the sender wrote in the packet.
+pptp_rcv_core() pulls headersize + payload_len bytes into the linear
+data, and then looks at the payload without checking that it is long
+enough:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+ - If the sequence number is old, it reads payload[0] to payload[4], to
+   let LCP echo packets through.
+ - If the packet is accepted, it reads payload[0] and payload[1], and
+   removes them if they are the PPP address and control fields.
 
-New issues:
-- [Medium] tdc case 7e33 is named 'Nested QFQ agg_dequeue preserves outer
-  active state on inner drop-on-peek', but it never checks that state.
-- [Medium] tdc cases 7e31, 7e32 and 7e33 put traffic-dependent assertions
-  in the 'setup' list ('tc -s qdisc show ... | grep -q ...' at lines…
-- [Low] tdc case 7e33 in tools/testing/selftests/tc-testing/tc-
-  tests/qdiscs/qfq.json can pass without reaching the inner…
+If payload_len is smaller than that, the bytes were never pulled.  The
+code then reads whatever is in the buffer after the linear data.
 
---
+The second case can also panic.  If the stale bytes look like the address
+and control fields, the code calls skb_pull(skb, 2).  The skb->len < 3
+check before it does not help: skb->len also counts data in fragments,
+while skb_pull() can only remove linear data and otherwise hits the BUG()
+in __skb_pull().  This can be triggered from another machine:
 
-selftests: tc-testing: add qfq reentrant qlen_notify tests
+  kernel BUG at ./include/linux/skbuff.h:2840!
+  RIP: 0010:skb_pull+0x32/0x40
+  Call Trace:
+   pptp_rcv_core
+   __sk_receive_skb
+   gre_rcv
+   ip_protocol_deliver_rcu
 
-This commit adds three tdc regression tests to qfq.json for synchronous
-qfq_qlen_notify() reentrancy during qfq_dequeue(). Cases 7e31 and 7e32 cover
-drop-on-peek in qfq_peek_skb() with one and with multiple remaining
-aggregates. Case 7e33 covers a nested qfq where qdisc_peek_len() in the inner
-agg_dequeue() drops a trailing oversized packet.
+Do the first test only if payload_len is at least 5, and the second only
+if it is at least 2.  The bytes are then known to be linear, both for
+reading and for skb_pull().  A shorter payload cannot contain what the
+tests look for.  Do not drop it, because a single byte can be a valid
+frame with a compressed protocol field.
 
-> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-> index c956439298414..4785b1012a2c2 100644
-> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-> @@ -276,5 +276,123 @@
->          "teardown": [
->              "$TC qdisc del dev $DUMMY handle 1: root qfq"
->          ]
-> +    },
-> +    {
-> +        "id": "7e31",
-> +        "name": "QFQ dequeue handles reentrant qlen_notify with one remaining aggregate",
+Check payload_len and not skb->len, because only payload_len bytes of the
+payload are known to be linear.
 
-[ ... ]
+The panic was found by an AI code review (Claude), which also prepared
+this version of the patch.  It was triggered on an unmodified v7.4
+kernel, in User Mode Linux with a tap device and between QEMU machines
+(e1000, e1000e, virtio-net and pcnet32; not on real hardware).  With the
+patch the reproducers no longer have any effect (checked with the tap
+device, e1000 and e1000e), and 24 test packets (IP and LCP, with and
+without ack, compressed protocol field, fragments, old sequence numbers)
+are delivered to PPP exactly as before.  pptp.c is the same in v7.4 and in
+current mainline (f69035c81d74).  The selftests were not run; none of
+them covers PPTP.
 
-> +            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-> +            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 20:' | grep -q 'backlog [1-9]'",
+Fixes: 00959ade36ac ("PPTP: PPP over IPv4 (Point-to-Point Tunneling Protocol)")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Hui Peng <benquike@gmail.com>
+[R. A. Yin: keep one-byte payloads, rewrite the changelog, test]
+Signed-off-by: R. A. Yin <ryingp@gmail.com>
+---
+v2:
+  - do not drop one-byte payloads, a compressed protocol field alone is a
+    valid frame (Sashiko review of v1)
+  - check payload_len >= 2 at the address/control test instead
+  - describe the panic, add Cc: stable
+v1: https://lore.kernel.org/netdev/20260919212856.3241262-1-benquike@gmail.com/
 
-[Severity: Medium]
-What happens to the rest of the test batch if this grep -q in the 7e31 setup
-list doesn't match?
+Sent with Hui's agreement. Hui is still the author.
 
-The same question applies to the netem 20: and netem 30: backlog checks in the
-7e32 setup, and to the bfifo 5: 'dropped 1,' check in the 7e33 setup.
+I will send the reproducer to the maintainers privately.
 
-When the expected backlog or drop count is absent, grep -q returns 1 and
-prepare_env() raises PluginMgrTestFail. run_one_test() in tdc.py has no
-try/finally around the setup call:
+ drivers/net/ppp/pptp.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-    pm.call_pre_case(tidx)
-    prepare_env(tidx, args, pm, 'setup', "-----> prepare stage", tidx["setup"])
-
-so the exception skips all of this:
-
-    prepare_env(tidx, args, pm, 'teardown', '-----> teardown stage', tidx['teardown'], procout)
-    pm.call_post_case(tidx)
-    ...
-    # Restore names
-    NAMES['NS'] = ns
-    NAMES['DEV0'] = dev0
-    ...
-
-test_runner() then catches the exception and breaks out of its loop, so the
-remaining tests in the batch are reported as skipped.
-
-In multiprocess mode, a worker that picks up another batch would also keep the
-already suffixed NAMES entries. From reading the harness, the next test would
-then derive device names such as v0p1id7e31idXXXX, which are over the 15
-character limit, so device creation could fail as well.
-
-The missing cleanup is existing tdc behaviour, but these checks depend on
-packet timing and delivery rather than on configuration.
-
-Could this state be checked through verifyCmd/matchPattern instead, so that a
-mismatch is an ordinary test failure and cleanup still runs?
-
-> +            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
-> +        ],
-
-[ ... ]
-
-> +    {
-> +        "id": "7e33",
-> +        "name": "Nested QFQ agg_dequeue preserves outer active state on inner drop-on-peek",
-
-[ ... ]
-
-> +            "$TC qdisc add dev $DUMMY parent 4:1 handle 5: bfifo limit 1100",
-
-[ ... ]
-
-> +            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
-> +            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
-> +            "ping -c 1 -W 1 -s 1158 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
-> +            "$TC qdisc change dev $DUMMY root handle 1: tbf rate 400bit burst 2600b limit 20000",
-> +            "ping -c 1 -W 1 -s 22 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-> +            "$TC -s qdisc show dev $DUMMY | grep -A 2 'qdisc bfifo 5:' | grep -q 'dropped 1,'"
-
-[Severity: Low]
-Can 7e33 pass without reaching the inner agg_dequeue() drop it was written to
-cover?
-
-All the pings are masked with '|| true', and the only traffic check is that
-bfifo 5: shows 'dropped 1,'. The 1200 byte packet exceeds the 1100 byte limit
-on its own, so bfifo_enqueue() rejects it whether one or two 1000 byte packets
-came before it.
-
->From reading the code, with both 1000 byte packets present the drop happens in
-the intended place:
-
-    inner qfq_dequeue()
-      agg_dequeue()            <- takes the second 1000 byte packet
-        qdisc_peek_len()       <- drops the 1200 byte packet
-
-If one of the two '-s 958' pings emits no packet, the drop moves to:
-
-    inner qfq_dequeue()
-      qfq_peek_skb()           <- drops the 1200 byte packet
-
-and the inner agg_dequeue() is never reached. The drop count is still 1, and
-the final match on 'qdisc qfq 2: parent 1:1' still succeeds. In that sequence
-a kernel without the fix would appear to pass too.
-
-Would it make sense to also check that both 1000 byte packets were sent, for
-example by matching 'Sent 2000 bytes 2 pkt (dropped 1,' on bfifo 5:?
-
-> +        ],
-> +        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 2:1",
-> +        "expExitCode": "0",
-> +        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
-> +        "matchPattern": "qdisc qfq 2: parent 1:1",
-
-[Severity: Medium]
-Does this pattern verify the behaviour in the test name, "preserves outer
-active state on inner drop-on-peek"?
-
-It matches whenever the outer qfq is still attached, so it doesn't show
-whether class 2:1 stayed active. The test would catch the original list
-corruption oops, but a silent loss of the outer activation looks like it would
-go unnoticed.
-
-For example, suppose qfq_dequeue() went back to calling qdisc_qlen_dec()
-before agg_dequeue(), while this recheck in agg_dequeue() stayed:
-
-    else if (cl->deficit < qdisc_peek_len(cl->qdisc) &&
-             cl_is_active(cl)) {
-
->From reading the code, the sequence would be:
-
-    outer agg_dequeue()
-      qdisc_peek_len(qfq 3:)
-        inner qfq_dequeue()        <- qlen decremented early, now 1
-          inner agg_dequeue()      <- takes the second 1000 byte packet
-            qdisc_peek_len()       <- drops the 1200 byte packet
-              qdisc_tree_reduce_backlog()
-                qfq_qlen_notify()  <- deactivates outer class 2:1
-
-The second 1000 byte packet is then stored in the gso_skb list of qfq 3:, so
-class 2:1 is inactive with a packet still queued.
-
-The later delete of parent 2:1 returns early from qfq_qlen_notify():
-
-    if (list_empty(&cl->alist))
-        return;
-
-so tc exits 0, the pattern still matches once, and the test passes.
-
-Could the test match the qfq 2: backlog after the delete instead? By my
-reading, the working case leaves the second packet held in qfq 2:, showing
-'backlog 1000b 1p', while the regressed case has no backlog there.
-
-> +        "matchCount": "1",
-
-[ ... ]
-
+diff --git a/drivers/net/ppp/pptp.c b/drivers/net/ppp/pptp.c
+index a797a0606f6b..7aca03ef737a 100644
+--- a/drivers/net/ppp/pptp.c
++++ b/drivers/net/ppp/pptp.c
+@@ -317,16 +317,19 @@ static int pptp_rcv_core(struct sock *sk, struct sk_buff *skb)
+ 	payload = skb->data + headersize;
+ 	/* check for expected sequence number */
+ 	if (seq < opt->seq_recv + 1 || WRAPPED(opt->seq_recv, seq)) {
+-		if ((payload[0] == PPP_ALLSTATIONS) && (payload[1] == PPP_UI) &&
+-				(PPP_PROTOCOL(payload) == PPP_LCP) &&
+-				((payload[4] == PPP_LCP_ECHOREQ) || (payload[4] == PPP_LCP_ECHOREP)))
++		if (payload_len >= 5 &&
++		    payload[0] == PPP_ALLSTATIONS && payload[1] == PPP_UI &&
++		    PPP_PROTOCOL(payload) == PPP_LCP &&
++		    (payload[4] == PPP_LCP_ECHOREQ ||
++		     payload[4] == PPP_LCP_ECHOREP))
+ 			goto allow_packet;
+ 	} else {
+ 		opt->seq_recv = seq;
+ allow_packet:
+ 		skb_pull(skb, headersize);
+ 
+-		if (payload[0] == PPP_ALLSTATIONS && payload[1] == PPP_UI) {
++		if (payload_len >= 2 &&
++		    payload[0] == PPP_ALLSTATIONS && payload[1] == PPP_UI) {
+ 			/* chop off address/control */
+ 			if (skb->len < 3)
+ 				goto drop;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A%40qq.com
+2.34.1
+
