@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798731414;
-	b=3chsocODDpuGxHEyr/RA6cQVV4Ol+DkgBFwmt5z/tLvgmp1BtJD3nLDnttaeuJ2Yemw5
-	 dQJbLl9HlBSYu0zcQ264lAuIx2YvU7WtoX5VaMfZ30REWiOCs2sRHcuHA4rIiOn/VXeV6
-	 2jFOcF0cME7Fr7zewcOm/mBnTtfgdgAVTemyACNOJeaasvb4XQxog7zeBVovItCAHnb/3
-	 H7+ZD9iwVUKlmxZ5YJiyMB9+jv2zkq35sFnt7kz6MCoIgO6heuT6SQ2TeMZyr4GdIdHzW
-	 n67DNAQHRKhOf/0ohJjBognz84tMgDb2o8asMKtrkENofIHa9Z5PLmQUEC15FgOB9Og==
+	t=1798731493;
+	b=YWl3JZEZuG2tbUQ5x7ksQSjD2jOwqDz3lr/SY8X4qwXppYKQ7r9g2ti2nWCyDyn4F7rh
+	 mJniECVYqxtLxeQPlj+9Pt3ApAMiLfTYl8/HGIgnHVMUZlf7r2afl1EHg4adfs397vwWw
+	 ROprYubH5AnTbBu50lznHenoKhc6Zx7pOWFGIiyESwMB6EZ41LwpgtAMKTYoRRRw4L05z
+	 AjfsZFjur2FKsNu3DnGrJDBnVO5a+wZ+3aogg8qFQ/wTJYM3Pfpt6z806rbJTkcTZKi8x
+	 W4Ij60yg1aOPv44mLVv/LlOKJg/hLBwVZwqEhVFjBt3FVsnLKRebfVKcXoyfSuUa94A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798731414;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iUi8k1sRaeCFstTzBP78BcKbSIXRpxOGRTaUnAAVkOw=;
-	b=d5awIBPuBJ/jmSSN8Dzwu8QNLpx49Tt4nDDn3PBMhjIGVrta03loxIvdtkOHeLUYtuIv
-	 JbvRWmj+O4292fdI6y/d7Tpuo7mpXTZo68T1DuCrfteWv5fIO/gZKwEuQ2pr5JSggCiU8
-	 wo/yW/+rXWbZs/8KwN3pYwDYElbKxdyCscFHSdPRD4PTtCUEmqlWM2HbCLKKsBC8uxe03
-	 qJrBKrkfqqgyQMMzzT4vU0R3eNwgaV60DZWFrL3beAd+bvV0jES8/2r5ai0l0UPJX57uT
-	 e5Op/yYTbVva0RkKBDHgaI431Dxa9D4ztpZCphuLSK0JUKN5Nnjwe0nqnk5xXiZKnPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798731493;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9FRVPt6Nr1s6xiUWL5BgEe94FPo+eKz4WmUxtpwAcck=;
+	b=W1ezRF18OaMuo2hfYF6DfdG6OAA9VvAu9euUbhr2m4MDcd5jyH2QpSyN/PYb7OKzrh93
+	 wolQop/ngbRSmrmPDCKlVCYhiYjNLWKBsfgyCPBfBtTB8S3LHF0iOlCQDw/5FhY8HPp9f
+	 nYqdXnpsaXvL3vY4AlOFICWWaAGs6iSV0uOr+2l84TjdfN1UBfhlXuh6OfhQ21xkp1gKk
+	 79wMzjgt2QKl744FN53hRQtmrJZFIlTUz4yI2rEF7n86uXbGoLwq/OINdDWfmpQE4lwLR
+	 E3FLOJVePpnd6pDvMm81wgDEXiBaiBi7UvIjgYs+uyzUEw8JN5Bndeh8abL2lUQv01g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=msp0xzMX;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPnpmdMO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97791606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 15:36:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97791606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05179606A31F;
+	Thu, 31 Dec 2026 15:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=msp0xzMX
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9248b332c86so79111856d6.2
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 07:36:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798731412; x=1799336212; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iUi8k1sRaeCFstTzBP78BcKbSIXRpxOGRTaUnAAVkOw=;
-        b=msp0xzMX8rSnGGQ70PqFnHRID0jtpNGhXX6SSX34zS5e1g6JDUHXUgeV7uJwEdqFTE
-         7T2WJ+saGU0LO1JJGwT4guCy8V7aEQNeH1Xx+m8KxsLSCgSMG74jxNuXqcocabYydV7z
-         HWHq9JkOXxgVpIFOJZ1P5TFHHB+OvBexMNoY/vlmfGMnr/F8d6xSVVrHmn17KqIbTbe5
-         wv5RS/BR53Ip7QfLqiNpdUAWI3cqe9JxDJ8hL6ORV4mtww07FMspFuqYoM59CT4Ng4X2
-         5yV2ViEfXu0rYc7QX/uU9jUxpd51KpgQ3Z4vtqizS8ObScsN4mvYXJj+96Dp6AsSG0LE
-         aF5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798731412; x=1799336212;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iUi8k1sRaeCFstTzBP78BcKbSIXRpxOGRTaUnAAVkOw=;
-        b=Z0R3L3yv5r/6iQOTva5HYPQ8x5LyDHKof6adgTOIwjPkeuUxs8WxY3gkQPtAPKhXbV
-         bNjrMb3q0rASrgMqtIpzf0TOIJj6UdNChvdFyzCMtkAT/tmhXIVvZrzfuSVF7tzIZ5+m
-         pqDAKqMszMpvOX4DO0aaeS7Ibh+itPezheb3tRDuVBpSJ9VP+Ab+KmSVBdnF7znwRPY0
-         Oof7cpb47ckIrd4HeK1FtlAXS//ITGfUxKUbmVUYjuNmNsQDcUVv1TWunQQ5XodaF+p9
-         i0XRLL6KYCu01fcy3r8rL3aWJCDMVZBrQF0Vy1IegoynYWQohprCI0CBctCEEUkZeZxL
-         wo9w==
-X-Forwarded-Encrypted: i=1; AL+hErHt7K8q4osay8OejHx/zNPSBxnQCOZNFtj4Xw76QmhOeYHJyXhr50lpOdC1pUyXx8M2t/ZGyH8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOfQNL7ay33dkFTJRkKeXTYNoUeGUAj524mX05o1ghyHXNyHa0
-	jT42Wgji1EvhxfGH3oNgTds95wtvsb1GzVQBDcsmfa8iHFtBmHTaEvDq
-X-Gm-Gg: AZFdTZczRwOLG4zedQqhvzv5TRnP0as2udAOa+IJtsCqGPq5xvVyuMKRZwAu/x12itF
-	0TOGuTQdZEfjY9FuqRVc6PTgmQAgbtDUpixAQldgILxppaw3HwwR7Par7sSBB85LQjbpCk9q086
-	2JRLx4cFjHlham3CSV18ebKx6QKeZn/VLpzUAVvQNjUwMQOjixFuDaGOJ6EcPyIL0hVmv5yEaJn
-	pvUQzQ1sQaCGuNnKMvNurKvHXZDPYRU6GxXgL7CaDnjfm4dygHOEplSfxq74mT21pCRVe9vX0JL
-	u+h8mauk/jX6cFsmm3bxdfWHjf4hXsNdZTRFdBlya0y/D4i8M6ZM223ugBtDBXxoIGoJlH0pGZf
-	KvxjT2KuvUaTUap3vbA5ETqwfJplkyjeGcUMJAuHXg44woy4vJTbGfLpol6nsWKTeTB/lRAvYpC
-	Fly+PLEW5Rec13ltleqNs/w6wmhpA0iZEYglmC7koMYko9oinFl5l/X7a5Ly2U0P/5gICUmQb90
-	ogPj7myVnk2XgBTXVWiL4tDx9CXj19lCm6+9GQj0onkA9BxdfghYyll/BmWPBQUyjTU/A2FEuSl
-	HT2bxz4DA0e+1lJ8LnwNnAqNXT57+CQMijY4J1B/4uI/MjQRfzR5OQ==
-X-Received: by 2002:a05:6214:19cb:b0:924:954b:a0a8 with SMTP id 6a1803df08f44-9249fd058f8mr556094886d6.47.1798731412071;
-        Thu, 31 Dec 2026 07:36:52 -0800 (PST)
-Received: from mac.lan ([154.22.168.166])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264c9049a1sm234758486d6.31.2026.12.31.07.36.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 31 Dec 2026 07:36:51 -0800 (PST)
-From: Isaac Gounton <igounton@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev
-Subject: [PATCH ipsec] xfrm: keep only per cpu states in the input state cache
-Date: Thu, 31 Dec 2026 10:36:27 -0500
-Message-ID: <20261231153627.53601-1-igounton@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPnpmdMO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E05961F000C4;
+	Thu, 31 Dec 2026 15:38:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798731492;
+	bh=9FRVPt6Nr1s6xiUWL5BgEe94FPo+eKz4WmUxtpwAcck=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RPnpmdMOnuYMx8OeZLliCruUn0zOdG1ZbjViLw6fucsxlklwBPyQkY6Iu1lFOoqDL
+	 u5mcktt1YdzsvMvrAxBZNB186e6KPcXhVDW9zp+s3A34+dOapl3tSmOngoYPSS5F/q
+	 k3h/AewtB2ffTGxJD7pkia6PqkbmCTA9lcwhSvxzEbLaoDv3vQmYZMPtesfddlNYoO
+	 BT8ImBtSoL3g2HpWnupfmK0IKg3XXkelUcyYKpsrU8DyAoUPvfjVVtOD1VdAozgEW5
+	 yiZasDYLyA/RcVHwJSaBILuMJW1tkxfRhiXyUZoidbexGcleX5cCqe5/YPFm5NDObR
+	 E4tCuUXI+zE7w==
+Subject: Re: [PATCH net 1/2] net/sched: em_meta: do not read the VLAN tag from
+ the network header
+From: netdev-bot+sashiko@kernel.org
+To: james@jamessawyer.co.uk
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, stephen@networkplumber.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org, syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com
+Date: Thu, 31 Dec 2026 15:38:11 +0000
+Message-ID: <179873149148.2435140.8798696780403407074@kernel.org>
+In-Reply-To: <20261230-tc-vlan-ingress-v1-1-80bb9c34e2b4@jamessawyer.co.uk>
+References: <20261230-tc-vlan-ingress-v1-1-80bb9c34e2b4@jamessawyer.co.uk>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,73 +64,231 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-xfrm_input_state_lookup() walks a per cpu list of cached states before
-it looks into the hash table. The list was added for per cpu SAs, but
-every state that receives a packet is put on it and stays there until
-it is deleted. With many SAs in use, each received packet walks a list
-of all the states that its cpu has seen.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-A Wi-Fi calling gateway (ePDG) under a load test with 9000 simulated
-phones, six SAs each, and 3000 calls lost 3.5% of the voice packets on
-7.4.0-rc4, before they reached the stack. Two of 16 cpus were at 100%
-in softirq, the others were not. On a 7.0 distribution kernel, which
-fails the same way, perf shows about 90% of the time of these two in
-xfrm_input_state_lookup(). The same load on 6.1 lost nothing.
+Critical: 0 · High: 1 · Medium: 1 (1) · Low: 0
 
-To reproduce, add N transport mode SAs from 127.0.0.1 to 127.0.0.1 and
-time a raw socket that sends one ESP packet to each SPI in turn. The
-packets fail the ICV check, after the lookup. Time for each packet on
-7.4.0-rc4, x86, median of 3 to 5 runs:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-      SAs      before       after
-        1     1465 ns     1469 ns
-      100     1545 ns     1549 ns
-     1000     4017 ns     2152 ns
-    10000   173229 ns     1645 ns
-    50000   912791 ns     1875 ns
+- [High] tcf_vlan_get_tag() (include/net/pkt_cls.h, lines 28-29) returns
+  -ENODATA whenever there is no accelerated tag and skb->protocol is not…
+- [Medium] net/sched: tcf_vlan_get_tag() parses vlan_ethhdr on non-
+  Ethernet devices
 
-Only cache states that are bound to a cpu. All others go straight to
-the hash table, as they did before the cache was added, and no longer
-take xfrm_state_lock when their packets move to another cpu. A host
-with many per cpu SAs still walks a long list.
+Pre-existing issues:
+- [Medium] At this commit, flow_get_vlan_tag() in net/sched/cls_flow.c
+  (line 236) still calls vlan_get_tag().
 
-Found in a load test and confirmed with the test above, both on an
-unmodified kernel. With this patch the load test loses nothing, in 18000
-call records, and iperf3 over a single SA is
-unchanged, at 4.2 to 4.4 Gbit/s. A single SA with pcpu-num set still
-works. selftests/net/xfrm_policy.sh passes.
+--
 
-An AI assistant (Claude) analysed the problem, wrote the patch and this
-text, and ran the tests.
+net/sched: em_meta: do not read the VLAN tag from the network header
 
-Fixes: 81a331a0e72d ("xfrm: Add an inbound percpu state cache.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Isaac Gounton <igounton@gmail.com>
----
- net/xfrm/xfrm_state.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This commit stops meta(vlan) from reading skb->data as a VLAN Ethernet header
+when there is no accelerated tag. It adds tcf_vlan_get_tag(), which uses the
+accelerated tag if present, and otherwise requires a VLAN skb->protocol and
+reads the tag at the MAC header with a length check.
 
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index d7b00be32..7b271aebd 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -1274,7 +1274,11 @@ struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
- 	xfrm_hash_ptrs_get(net, &state_ptrs);
- 
- 	x = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr, spi, proto, family);
--	if (x) {
-+	/*
-+	 * The cache is a plain list: keep it to per cpu states. All others
-+	 * are found faster in the hash table once there are many.
-+	 */
-+	if (x && x->pcpu_num != UINT_MAX) {
- 		spin_lock(&net->xfrm.xfrm_state_lock);
- 		if (x->km.state != XFRM_STATE_VALID) {
- 			/*
+> diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
+> index 68ea87271c4c9..a4abdd115c9d5 100644
+> --- a/include/net/pkt_cls.h
+> +++ b/include/net/pkt_cls.h
 
-base-commit: 40f7f119586979589eaa2d7943ada386cee8f16e
+[ ... ]
+
+> @@ -13,6 +14,29 @@
+>  
+>  /* Basic packet classifier frontend definitions. */
+>  
+> +/* skb->data is the network header on ingress and on devices without an
+> + * Ethernet header, so __vlan_get_tag() must not be used by classifiers.
+> + */
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but does
+cls_flow still break the rule stated in this comment?
+
+At this commit, flow_get_vlan_tag() still calls vlan_get_tag():
+
+net/sched/cls_flow.c:flow_get_vlan_tag() {
+	u16 tag;
+
+	if (vlan_get_tag(skb, &tag) < 0)
+		return 0;
+	return tag & VLAN_VID_MASK;
+}
+
+When skb->dev->features lacks NETIF_F_HW_VLAN_CTAG_TX, the call chain with
+the vlan-tag key configured is:
+
+flow_classify()
+  flow_key_get()
+    flow_get_vlan_tag()
+      vlan_get_tag()
+        __vlan_get_tag()
+
+__vlan_get_tag() in include/linux/if_vlan.h reads skb->data as a struct
+vlan_ethhdr, with no skb->protocol or length check.
+
+On tc ingress, or on egress of a device without an Ethernet header, can IPv4
+source address bytes then be taken as the TPID and TCI, giving a wrong flow
+key? A short frame can also cause a read of uninitialized data.
+
+This is resolved later in the series by the commit "net/sched: cls_flow: fix
+reading of the VLAN tag", which replaces the call with tcf_vlan_get_tag().
+
+> +static inline int tcf_vlan_get_tag(const struct sk_buff *skb, u16 *vlan_tci)
+> +{
+> +	const struct vlan_ethhdr *veth;
+> +	struct vlan_ethhdr _veth;
+> +
+> +	if (!__vlan_hwaccel_get_tag(skb, vlan_tci))
+> +		return 0;
+> +
+> +	if (!eth_type_vlan(skb->protocol))
+> +		return -ENODATA;
+
+[Severity: High]
+Can this check in tcf_vlan_get_tag() (include/net/pkt_cls.h) cause meta(vlan)
+to stop matching frames that really are tagged?
+
+With no accelerated tag and a non-VLAN skb->protocol, it returns -ENODATA
+without looking at the MAC header. int_vlan_tag() in net/sched/em_meta.c then
+sets *err = -1, and em_meta_match() reports no match.
+
+On Ethernet egress skb->data is the MAC header, so the old __vlan_get_tag()
+call read an in-payload tag correctly whatever skb->protocol was. Filters
+using 'protocol all' or 'protocol ip' matched those frames before this patch.
+
+The commit message says:
+
+> A frame with a VLAN header in the payload but another skb->protocol no
+> longer matches. Only a packet socket that sets the wrong protocol should
+> produce that.
+
+Is this accurate? There appear to be other in-tree paths that produce this
+state.
+
+1) DSA conduit egress, for ordinary IP traffic:
+
+dsa_8021q_xmit()
+  vlan_insert_tag()       <- documented not to change skb->protocol
+dsa_enqueue_skb()
+  dev_queue_xmit()        <- on the conduit
+
+net/dsa/user.c:dsa_enqueue_skb() {
+	...
+	/* Queue the SKB for transmission on the parent interface, but
+	 * do not modify its EtherType
+	 */
+	skb->dev = dsa_user_to_conduit(dev);
+	dev_queue_xmit(skb);
+	...
+}
+
+For ocelot-8021q and vsc73xx-8021q, and for sja1105 when it is VLAN-aware, an
+IP packet reaches the conduit's tc egress with a real VLAN header and
+skb->protocol == htons(ETH_P_IP).
+
+2) An AF_PACKET SOCK_DGRAM sender on a VLAN device with REORDER_HDR off.
+vlan_dev_hard_header() builds the in-payload tag and sets skb->protocol to
+the VLAN protocol. packet_snd() then overwrites it with the sender's payload
+protocol, which is the correct one for that socket type.
+
+This affects filters on the VLAN device, and also on the real device if it
+lacks VLAN TX offload.
+
+3) An ingress mirred redirect from a VLAN device with REORDER_HDR off to the
+egress of an Ethernet device. vlan_do_receive() puts the tag back in the
+payload and clears the accelerated tag, but does not update skb->protocol.
+tcf_mirred_to_dev() then restores the MAC header and forwards the frame.
+
+The packet socket case also seems relevant to filtering policy. packet_snd()
+copies sll_protocol into skb->protocol without comparing it to the frame, and
+macvlan_queue_xmit() passes the skb to the lower device unchanged.
+
+Can a container with CAP_NET_RAW in its own user namespace then send a tagged
+frame marked ETH_P_IP over macvlan, and skip a host-side meta(vlan) drop or
+police rule that matched before this patch?
+
+The flow dissector also starts from skb->protocol, so flower already misses
+these frames, but meta(vlan) did match them on Ethernet egress. The testing
+listed in the commit message (veth, tun, routed sender) does not cover the
+paths above.
+
+For devices with an Ethernet header, could the helper validate the ethertype
+at the MAC header, keeping the length check, and require a VLAN skb->protocol
+only where there is no Ethernet header?
+
+The helper is unchanged at the end of the series, and the later cls_flow
+commit extends the same check to flow_get_vlan_tag().
+
+> +
+> +	veth = skb_header_pointer(skb, skb_mac_offset(skb), sizeof(_veth),
+> +				  &_veth);
+> +	if (!veth || !eth_type_vlan(veth->h_vlan_proto))
+> +		return -ENODATA;
+
+[Severity: Medium]
+Can this still read network header bytes as a VLAN tag on devices
+without an Ethernet header?
+
+The comment above tcf_vlan_get_tag() mentions such devices, but once
+eth_type_vlan(skb->protocol) passes, the helper reads a struct
+vlan_ethhdr at skb_mac_offset(skb) without checking that skb->dev uses
+Ethernet framing.
+
+On egress, __dev_queue_xmit() calls skb_reset_mac_header() before the
+classifiers run. On an L3 device (tun, ipgre, ppp, ...) the MAC header
+offset is then 0 and points at the network header. For IPv4, bytes
+12..15 are the source address, so 129.0.x.y is read as h_vlan_proto ==
+ETH_P_8021Q with x.y as h_vlan_TCI.
+
+The skb->protocol check does not rule this out, as there appear to be
+several ways to get a VLAN skb->protocol on such a device with no
+accelerated tag:
+
+1) A mirred egress redirect from an Ethernet or VLAN device to an L3
+device, for a packet with an in-payload tag (for example from a VLAN
+device with REORDER_HDR off):
+
+tcf_mirred_to_dev()
+  skb_pull_rcsum(skb_to_send, mac_len)  <- drops Ethernet + VLAN headers
+                                           skb->protocol stays 802.1Q
+  dev_queue_xmit()
+    __dev_queue_xmit()
+      skb_reset_mac_header()            <- now the IP header
+
+2) An AF_PACKET sender on a non-Ethernet device with sll_protocol set to
+ETH_P_8021Q or ETH_P_8021AD. packet_parse_headers() only looks for a
+VLAN header on ARPHRD_ETHER, and skb->protocol is left as given.
+
+3) An act_mpls pop on an L3 device with a VLAN protocol configured.
+skb_mpls_pop() resets the MAC header to the payload and sets
+skb->protocol to next_proto.
+
+In these cases meta(vlan) can match a packet that has no VLAN tag at
+that point, if bytes 12..13 happen to be 0x8100 or 0x88a8. This is the
+same misclassification the commit message describes, in a narrower form.
+skb_header_pointer() bounds the access, so the result is a wrong match
+and not an out-of-bounds read.
+
+Should the helper return -ENODATA when skb->dev is not Ethernet framed,
+before reading the header? tcf_ife_is_eth_skb() in net/sched/act_ife.c
+accepts only ARPHRD_ETHER and ARPHRD_LOOPBACK before it treats the MAC
+header as Ethernet. Would a similar check work here, or is there a
+non-Ethernet device type where an in-payload tag is expected to match?
+
+The later commit "net/sched: cls_flow: fix reading of the VLAN tag" adds
+cls_flow as a second caller without changing the helper, so the vlan-tag
+flow key would be affected in the same way.
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230-tc-vlan-ingress-v1-0-80bb9c34e2b4%40jamessawyer.co.uk
