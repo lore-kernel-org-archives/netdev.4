@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741704;
-	b=iHzB6z00DTRl4diROLaHG2f/f8L8HybpEZI5ZIb06PPEScEsgezXNWQQce9PxqQt3Zvn
-	 BIcjPeUmrFcEj5DUtdngilzY6J9szMSZkzstCkQxHC0KmJTkSJTm8I7QdiNA8C+/FSvp3
-	 0mM2sBgcgPMRtmEsgCcJWUVKfPyxyRDx8+Fgd3LXJmfuJxCNpWsrXzucU7EhKdwZiVhgB
-	 f6UG6Qg2871SMitLdOAVE4a3PZH0VqKCKeu0/dHRrbqFLR5LrqL//AfJCXIg7AXyqZLEW
-	 ybQK3DLQFwquYIqJjO56fn8ceqK6lwQimfjBYRkmgLHdnewC7NhWtF2j2xm4I7mbTqQ==
+	t=1798742092;
+	b=GLk+d3AqEeoNhxFVEhexGGv1OEtcesDgrNwlXHN+C4h68guQzQdqPvwO+PkQ0/SQiTXZ
+	 mHrX3hMg01lNZPp7vNTJpG34W9I/yIXp/eqPfMH6ERmFczy9xkjXpxmOYjryG9+LlMzJd
+	 YoVxFsg6rE+x19KgvQgaZENf+CO7rTXT4TgqUNcrDq0d7nHATJbgxGueLHP6pNVlkr+mH
+	 nWlI5uuoDhEAeUrrSM8s2teqqoXZpxWtKMSzuxNpkUlzqs95NBJwb9zlZ8byW0ApKd7jy
+	 yhMFaeVC58TQAbQdTyTDHDeHdkQFQavQXse2RAn5wHZ+XjDbl+rKVHXbuEIXOgRCggA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742092;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Vd7c4StS/IJpExdh3RqXIT5c8pTVl7EYLHip65EA/wM=;
-	b=UtGgaOubhrD9t+xTZnPRSWe+YFkCcJ25zoKxx17IqWl9FAMRanrz/kxszQK5/DXDdQqM
-	 gKRVV1xVXnxQBRsnRCaAK/IEM7zNY+hpQySPZY2tbHv5hdXP4KGsUT8kP2hq0SWAbLJBA
-	 Lk6tlSA+Tn1Q44dDlsl4lSMnBwQ96V0bY84+VkxRqNjVGACEAn+lfgq/n9pdYFn41EL0o
-	 uMXpe0klLd6xXk8fFVlcPOjjAJw9ghvOLyFddp+KaxKeJAjHxiBTTGiw2xrVxXZ/r1hwx
-	 uTfp91Fb3wh6Cqf1Rfnhl+olLqksi7XdHNZ9DAf9uoS2EU7zNAmdELnSVg5iUZE0AhQ==
+	bh=TbmgQHkfl4rerErFu6O5wBFKHCuAPGnnjOpsDjWP+OU=;
+	b=zQUo2gY+QMSVWQctYRSVYVGqP0Dx+BJDtwbkKCHuBbPRslwdxFX/8afTjFgwr7HKOR72
+	 M+sTxFjtP3N6X3yS8bq/AopwQw45enbk00Q3EczqZ/RSgyEnAx+pZthEMtd1aVNjv0JlC
+	 k75VmrC1WRs8Shl5iaCeigpOC6i5A6/PzeBh10qpJoajrofyogEeaKbCbm1/JSMNPE6cD
+	 e8qTOBSs4J0Uvctdj0hs9CrcDuEr9ezzVICwPKQKBMusX12QQZrqcXQ9E76cwjCsxfCgj
+	 FqMfyNsgwpvMCLIgsAtvHmUbWc32x1oSlqn4G34oDlA2jamlhV2Ui9PG0H7/EynDY/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UslyWu4N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOKO9bY9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20111606A31F;
-	Thu, 31 Dec 2026 18:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B40B606A31F;
+	Thu, 31 Dec 2026 18:34:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UslyWu4N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 670651F000D1;
-	Thu, 31 Dec 2026 18:28:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOKO9bY9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71FEA1F000C4;
+	Thu, 31 Dec 2026 18:34:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798741703;
-	bh=Vd7c4StS/IJpExdh3RqXIT5c8pTVl7EYLHip65EA/wM=;
+	s=k20260515; t=1798742091;
+	bh=TbmgQHkfl4rerErFu6O5wBFKHCuAPGnnjOpsDjWP+OU=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UslyWu4NbRHt1vn3BeqaBgNL/mmS1vf2emlqM4aDZJXpfb55MS5keIfadorMreoHy
-	 4QRiQGFKFAL21BVT+ab04EFk3Fe9xG0pFiLJqYTtP72IAUcu5m4iQEagtFCaXkx8wr
-	 iVqtk/9VIzUUKYc2X8x8yus6U6LbVpy30IRRd2irEoez4LtwSyiD5whrmXfv/Dlh+V
-	 Etew5Va0/WaqpGh9vU/DfVMiOD5cWyUS5XZ0OGWUw0qPrLaFredXTEkrtbDt8VU9SI
-	 1DzcmSNe1Ztj8r3ST39XSrKCGjkZRpdQtppf1sxm9dqgyMxk67VunHms+LZzMxNMYY
-	 qLsntZFtUyqdA==
-Date: Thu, 31 Dec 2026 10:28:22 -0800
+	b=aOKO9bY94Kgx0f2VufDFy33vkVRV0at0VXorwkZSeZ89VzAH/lFXk57Bl2HpRhGAN
+	 bHAggWJRU/hnQ+RMV2putRtDgyGzNWtesAA+EBPw6XGzrkQaNK2JYvQ40hIwNkM3rG
+	 7CLaDGlF73C4Z8MJGGm5hKr8ulFVa08fRUTu9HEjnNor7hoKpcI3wDNGkrlKfL2eW3
+	 xsMG2BpMJLjO0/zBKaoNxGJFMIUN0/eId6PCfgYw19qv/RX8akSIhBPgc/xwJK8YFo
+	 2i5UdYEWeEFfn9dNGktD/EJqDawOLMcAZN/8FDNtrfcXEieYsHKz5p9EKpmTRkQmwj
+	 1cktZOzX9jNMQ==
+Date: Thu, 31 Dec 2026 10:34:50 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Finn Thain <fthain@linux-m68k.org>, Geert Uytterhoeven
- <geert@linux-m68k.org>, netdev@vger.kernel.org,
- linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3] net: macmace: free IRQs and DMA rings in
- mace_close()
-Message-ID: <20261231102822.55dc8de6@kernel.org>
-In-Reply-To: <20261231073810.2236865-1-0xbeac@gmail.com>
-References: <20261231073810.2236865-1-0xbeac@gmail.com>
+To: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ rds-devel@oss.oracle.com, Allison Henderson <achender@kernel.org>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
+ Horman <horms@kernel.org>
+Subject: Re: [PATCH net v2] rds: isolate congestion maps by network
+ namespace
+Message-ID: <20261231103450.0587dad1@kernel.org>
+In-Reply-To: <20261231.bug107.v2.signoff.ae034a255665537a@jaeyeong.cc>
+References: <20261227.bug107.ce099c3dc12d3d25@jaeyeong.cc>
+	<20261231.bug107.v2.signoff.ae034a255665537a@jaeyeong.cc>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,13 +66,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 15:38:10 +0800 Yuansheng Yang wrote:
-> mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
-> and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
-> them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
-> and dma_free_coherent() for both rings.
+On Thu, 31 Dec 2026 05:07:25 +0000 Jaeyeong Lee wrote:
+> RDS congestion maps are stored in a global tree keyed only by address.
+> RDS-TCP connections in different network namespaces can therefore share
+> the same map. A full receive queue at an address in one namespace can
+> set a congestion bit that makes an unrelated send in another namespace
+> fail with -ENOBUFS. Closing a socket can similarly clear another
+> namespace's congestion state.
 
-Please stop sending this. It's an ancient and likely unused driver and
-you can't get the fix right in 3 attempts.
+1. since you're just mindlessly posting LLM patches please don't
+have more than 3 outstanding at a time. So you don't make the same
+mistakes 10 times on 10 different submissions.
+
+2. v2 patches should start a new thread not be posted in reply to
+previous one on netdev.
+
+I'm giving you a 2 month ban from the list, we'll review what's
+already posted but please don't post anything new, not even
+new revisions. Please use this time to learn at least the process
+if not programming :/
 -- 
-pw-bot: reject
+pv-ban: 2mo
