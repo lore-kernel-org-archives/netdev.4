@@ -1,98 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798748947;
-	b=NzZmEC4ZKaBfkj5si2bgWdMNJPF4xn02wOeotSeJNTyqF4Z2YOuwATpvzqN3c7ZvdkQb
-	 GDu6fMyEaXePqKwgYEOGF5VhO2ujhMKQkyd89g3t+FjZLayG6vuYv4OVs759isYA5fwqG
-	 KSFKorZkgKytkD/8NRD85w7XkiazzAjE99mlat3TzRobfn0seDUK3VMwR0cXjRrB6WIUk
-	 VFKIXZWgJRwOzw9AZ1RJ7NCGNUdBS+dui36NDFlhUTKpGqe9hAd2hKXM98FRxOXv+iKC4
-	 BBbmHK1++qwEyhhuUxDbDqDpHbADyrr2ykyvoC3V2/OGqkDZIQh35dT0l9SkimJX97A==
+	t=1798749069;
+	b=coH2+vIU9la88dJMxNp8Fszj3SD9bwXLdfQjqbTx84UnNO8ijVZjSQ+i9wpJgkjhvV/U
+	 dP8dw0zaJnL5aFeLHJ5XHGLVETK8Es3ZB0YwT+WENQxgwkzqEPGgzewgwdhfShdmbtj4S
+	 1tHKORQ4O8NxDurYCkAGbLBYI9tU6vUUfWMbfaac7B+Nis9S8o8qb81qJG6EfoFqObrhQ
+	 CGeJs6LaeUxBsPIUTV4V1jG6bmR0Tm4UivzatlaptMXuTM6IZmDGJMz2dpMohOp1xRYv4
+	 zUMTzvUB/6l2mfE3hBJZUe/BGZM8sFtjHcFpndchB9aMZfbPd5yn3hJBONIw5U8Sllg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798748947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749069;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=s+ZdcIqugwlH+spcY4wPgxX763IZ1ESZdM2SZi88bdg=;
-	b=h+pf8yfdoBM9rv7X86Xy37HINagLHLrjUPnXrhMhJRRTZKOtIj38xs5tRIn3DV5PsiIL
-	 fYiHdXi5CsYZNx2Dag3bBnLmNKTrV1QQfXy1SnTEwL118hP+UIsWoL0GmS7wh7gFsQoZe
-	 0CxetYNnL68zPOYBJCnlCJcvAC7LakwXkdvnsJJQYkXzvYNFd2u2lShW+DCCG1LHUmCQk
-	 RQ1fkHFq1sENil1W2kUMWk9q/6mD3qMDiIXiORPtqM7/EVz4yzj+Wsf+hbhXitsPTm/Ob
-	 xl5kxTqNDZ0z5SqtezjB59NNf18CLUxdAWaGefATTmHyOgAxJK9G413JqzIIo4Zctgw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=4A7HXSIAV2qm1xVszD/6IfQabc2AJ7H4Wd/YnoV6kDQ=;
+	b=bcoctJcM3c2BFLTPgbV48HrAa6QMaWGAREcMy8c53qqcAOGv3S/ievYKTEWk4AWkqx81
+	 k2NPmIeWuqEekmOeLQ2iSWBx/xA+cjNMInUgb7+Yi9heXrIbS08S+EvtnVER08AjxaU/y
+	 JQ74cGw1LaiQxy3+QxkFzQffLFyhPQNUvRBXBvkhGAb3qHL4xeHce7yI7vUlYmZSgE0nS
+	 iojL0dSHCiAjpEhq+a0Xydqb1qoJxTg4dudpbqYN13i+dy79jHiv5XKAqsv0RXVKWRdq/
+	 aUlUma7iUqxlyyYzkZe7HYjYduZ1b103ddIk57zGKHpAVvdmzvxLLmo1whfH80nWHNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIUW3zMg;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mNAqtFXR;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACC2606A684
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 20:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACC2606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2850D606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 20:31:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2850D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIUW3zMg
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38431138772so9890422eec.1
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 12:29:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mNAqtFXR
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9249fad1d57so150624266d6.3
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 12:31:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798748946; x=1799353746; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s+ZdcIqugwlH+spcY4wPgxX763IZ1ESZdM2SZi88bdg=;
-        b=xIUW3zMg6ee/0weASgFtqiNByoGT6GP/sgDHKEBVnC9lyxyrA+ErDwlNWc0Gp3PvKZ
-         FbOS/JxYE79eI0yNTy558FokURkp62Zl7wRn0PMhWWq4K3FdaNxgUg2fFli3kNPLLS8z
-         zGQD9hNgcFeuFejBY2NAy1Y71nkudrwUaufrJ35onmOKKiYn09Wm4QvIRCuPDEo7O3Qg
-         yo0a5wkD5R8bwp8n5c+awLVXcdfHJdHA2oWHeARaBLaEjPb+48yZrf7mCF3GIIzzp4PN
-         a7q2flVejNHqrJRb8IEHOGnl5Ii6ca0JrJZQswNGSz/iFYRr0a54gQz07uwHgkeEuFmC
-         PuKw==
+        d=google.com; s=20260707; t=1798749068; x=1799353868; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4A7HXSIAV2qm1xVszD/6IfQabc2AJ7H4Wd/YnoV6kDQ=;
+        b=mNAqtFXRLqD9iJMnwBOY57TkcJF1hC9uANrn8h5B1QLo+Xuze+3HWjt9Ok9SjnbdTa
+         eH3FdE+CcFMNxBYXTj9T5RgZ02TiRD2qFPAIfS7z4x7zf02SmeNvbaEMpBxz/q1Hz1J8
+         5w1mzLMekj2o9pZAWDvqFH/wZpJ2CCyv8AIJMV4CREzGw0g5a2zVF9KZCM3ByXLcvxa5
+         qZmrHpyjwPvU2MqP/sX8gLb8gPtVzXBH9XiSKXfHoDCuxDQqTM0TYcPFNtviwQ4+z/0z
+         fF76cGVxF5fOCXqFrMMlv8sX+51TinA13tNTsXVI32JuMz3PKvWe6+66DaWqdU8RHJn1
+         5zHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798748946; x=1799353746;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798749068; x=1799353868;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s+ZdcIqugwlH+spcY4wPgxX763IZ1ESZdM2SZi88bdg=;
-        b=imtCwOjPvucGoLxtyIC56A0p8e1EKrkSAVBEeCpQCK5OtURtK5XujZ5wkp1hHEFT4J
-         1GeVrh/zojfckh0tMSUP0LXEu2Dwuvqh50S3xRyci0hXYlz+doRGJWh2bUy6VkvrA8uc
-         rcR88n9BSRhvEyvyAygSiiqAUpupx4PBEtsZCSDJEHDWAo/eJ98L/rh7vnL0WVvF2sKi
-         X5qg9jex/w8y4lf2rMyBmuKGvlqK3TW5UqxWeqwKujv78xH2Ff5Rm0PWiHmc+52aLv2h
-         r+9nLKyfZOOU5rnM81WSCg1s3/S6v295ahANUziInEMzE6RM7N5BcNkqLmvL5aMSEFGJ
-         6inQ==
-X-Forwarded-Encrypted: i=1; AL+hErHWBWdjS7/TsbY0AAdTm6TUWkuQABkAm84CxvWLcX6LYpJ2EO3TlxlFeiXOMtJrVZLPBUHdlUo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGM27t+WEY3wM6n46hIsnz07hz0onmklQzQ2mILv3nXafeOw1M
-	8zSHtRPRTmNoyxb9U1Dmds+4rFB7s76nAtDbDhOuxrRvetM56K/PUvN0fzCrZKiU/E8=
-X-Gm-Gg: AZFdTZeY9zwPpF+ebjBvRhuy+7J6wjvIuoYc0ErPmxmEcPoGJgDa/luuNl/aT4mvjyl
-	/Gq3I8Ame8M8DhdpHA5ar/aOsWx3a5KonpeG0BQCtyPA9ckhOvUp5NUupvvs3LFdeFucu6+An32
-	nYj/PN3S6L8j5tOSy8GqGIMTQXSWaMsFxFIOLm4L7BKhxj/4IaAOe5renxqQ1wpiMMPo5R1KGYc
-	65ie7wXUQRkm3s6qoV1vipQ15DTGJ5fGRDTuaIP5wXpCrY3sfDw9C+plhRtWFu4jFjv2lFBl5I8
-	4OxfhSekWlB95fKarO1UMGQhGV2E26oRXD4vvD7GV9jHyujhhODry+x8V3HSDn2X97hqhYjmwE9
-	oZJs3C7wO9kaZ5ZoMTjkhypRqhUWH+vdainj2Z7UpJyCf6GQMgCBY0aHS+fDL+CYc8VMYmv7RE6
-	JGQ1ZfV0fmAIqrfDRc1sgpsLQKkOCzh7NnlXAleX0xjdb+YcOLdaXff8sRpq2cWDu8IrrmF3KIs
-	DN22I6kgXjj56r6TNFqDZ+UuEdz1c5PRDGWJ7oJPcZq1SwvjKWzyOUSIHRSNPkmjKUMEncc7eDU
-	w4MwlDmsOoGFDFbBvr00uJZwBwSQZq7Vw2c=
-X-Received: by 2002:a05:7300:541:b0:38a:b962:e631 with SMTP id 5a478bee46e88-38b2796e5c4mr43145420eec.28.1798748946046;
-        Thu, 31 Dec 2026 12:29:06 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm67556246eec.26.2026.12.31.12.29.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:29:05 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH] xfrm: policy: keep held skb alive across xfrm_lookup()
-Date: Fri,  1 Jan 2027 04:28:59 +0800
-Message-ID: <20261231202859.3225436-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        bh=4A7HXSIAV2qm1xVszD/6IfQabc2AJ7H4Wd/YnoV6kDQ=;
+        b=ISqMHfuHBfrJlUe7La8byzK1XjP9VB+6ApClaHOSqVc0IP4EyVHutSkrRmccOQst2D
+         Zz8OPC8HUADcRCyZ6e8IsYJHc2RKgpLAZEA40fn3i1rE9iflB7yWLyOiclJK50Q/t0BJ
+         zmSQ1rM/D3un2bfEnaQLkk31OHsXcyilaf/UHYFDHo4llvj6bVT03ptw/dEgGfRX3Yjj
+         C0xYZwEZ7ZYYHEjD0C6lRuYNxWdPow46WBRP/fqB8TO5BdpOESq1K8v3Gjf1UtLhc3Za
+         zj/wFow4raroxRCh9PMbxhpAfqgCf4Ih/tU2uqZ92qTjwa9sCgkIst1cpHJ9ShvgEsOQ
+         EcFQ==
+X-Forwarded-Encrypted: i=1; AL+hErHDt7x/PYyuDKxG0mHbQ7TP54iBOlJdY4WQF6ADavWHeuikhO0i0apOVOo5HtRcXubDCUQ6450=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvtOABHFJHNvLy7r0DBcDZay2hcLLMctCTZLLRrWmsNqvhxojp
+	v7WrqTJuKsrV3YDIH9NqAPtvIcGOxrW/VPfHIVej4NlLj4qChQ9/3v+T7+/uQT6llk8a12pR+cO
+	Ka8pLmpIlrw==
+X-Received: from qval3-n2.prod.google.com ([2002:a05:6214:8383:20b0:926:5001:293f])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4012:b0:924:8848:5f23
+ with SMTP id 6a1803df08f44-9249fe620d8mr547510076d6.32.1798749067791; Thu, 31
+ Dec 2026 12:31:07 -0800 (PST)
+Date: Thu, 31 Dec 2026 15:31:07 -0500
+In-Reply-To: <20261231133024.745436-1-18983559317@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,50 +77,89 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261231133024.745436-1-18983559317@163.com>
+Message-ID: <willemb.ff8d88e7d6eb@google.com>
+Subject: Re: [PATCH net v1] gtp: Take RCU read lock in gtp_genl_send_echo_req()
+From: Willem de Bruijn <willemb@google.com>
+To: Binbin Deng <18983559317@163.com>, osmocom-net-gprs@lists.osmocom.org, 
+	netdev@vger.kernel.org
+Cc: pablo@netfilter.org, laforge@gnumonks.org, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	Binbin Deng <18983559317@163.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-xfrm_policy_queue_process() peeks the first skb from the policy hold queue,
-takes its dst and socket, drops the queue lock and passes the socket to
-xfrm_lookup().  A concurrent policy deletion calls xfrm_policy_kill(),
-which uses asynchronous timer_delete() and purges the hold queue, freeing
-the skb and its socket before xfrm_lookup() uses the socket.
+Binbin Deng wrote:
+> gtp_genl_send_echo_req() resolves GTPA_LINK through gtp_find_dev(), which
+> calls dev_get_by_index_rcu() and returns the struct gtp_dev embedded in
+> the matching net_device without taking a reference.  dev_get_by_index_rcu()
+> requires the caller to hold the RCU read lock (see its comment in
+> net/core/dev.c).  The other users of gtp_find_dev() comply:
+> gtp_genl_new_pdp() calls it under rtnl_lock(), and the del/get paths call
+> it inside the rcu_read_lock() section they already hold for
+> gtp_find_pdp().  gtp_genl_send_echo_req() calls it with neither, and then
+> keeps using gtp->sk_created, gtp->dev->flags, gtp->sk0/gtp->sk1u and
+> dev_net(gtp->dev), allocates an skb on gtp->dev with
+> netdev_alloc_skb_ip_align() and transmits it on gtp->sk0/gtp->sk1u.
+> 
+> If the device is deleted concurrently (RTM_DELLINK for the gtp interface,
+> or the exit of the network namespace), rollback_registered_many() unlists
+> the net_device and calls synchronize_net(), then runs ndo_uninit()
+> (gtp_dev_uninit(), which releases gtp->sk0/gtp->sk1u through
+> gtp_encap_disable()); netdev_run_todo() later runs priv_destructor()
+> (gtp_destructor(), which frees the two pdp hash tables) and free_netdev().
+> The synchronize_net() calls only wait for readers that are inside an RCU
+> read-side critical section, so the echo request path can read gtp->dev
+> or use a socket after it has been released, or hand
+> netdev_alloc_skb_ip_align() a device whose private data is about to be
+> freed.
+> 
+> Fix by entering an RCU read-side critical section before the lookup and
+> holding it until the skb has been transmitted.  Nothing in that section
+> sleeps: netdev_alloc_skb_ip_align() uses GFP_ATOMIC, and the same
+> ip4_route_output_gtp() followed by udp_tunnel_xmit_skb() sequence is
+> already run under rcu_read_lock_bh() by gtp_xmit_ipv4()/gtp_xmit_ipv6(),
+> so the xmit path has always been an RCU reader; this change puts the
+> echo request path on the same footing.
+> 
+> Requires CAP_NET_ADMIN in the user namespace that owns the network
+> namespace (GTP_CMD_ECHOREQ is GENL_ADMIN_PERM): GTP_CMD_ECHOREQ racing
+> with the deletion of the GTP device.
+> 
+> Fixes: d33bd757d362 ("gtp: Implement GTP echo request")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Binbin Deng <18983559317@163.com>
+> ---
+>  drivers/net/gtp.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
+> index 69fe571..373ba2d 100644
+> --- a/drivers/net/gtp.c
+> +++ b/drivers/net/gtp.c
+> @@ -13,6 +13,7 @@
+>  
+>  #include <linux/module.h>
+>  #include <linux/mutex.h>
+> +#include <linux/cleanup.h>
+>  #include <linux/skbuff.h>
+>  #include <linux/udp.h>
+>  #include <linux/rculist.h>
+> @@ -2366,6 +2367,8 @@ static int gtp_genl_send_echo_req(struct sk_buff *skb, struct genl_info *info)
+>  	dst_ip = nla_get_be32(info->attrs[GTPA_PEER_ADDRESS]);
+>  	src_ip = nla_get_be32(info->attrs[GTPA_MS_ADDRESS]);
+>  
+> +	guard(rcu)();
+> +
+>  	gtp = gtp_find_dev(sock_net(skb->sk), info->attrs);
+>  	if (!gtp)
+>  		return -ENODEV;
+> 
 
-Take a reference on the held skb before dropping the queue lock and drop
-it after xfrm_lookup() returns.  This keeps both dst and skb->sk alive for
-the duration of the lookup.
+This patch does not apply cleanly to net.
 
-Fixes: a0073fe18e71 ("xfrm: Add a state resolution packet queue")
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
- net/xfrm/xfrm_policy.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Because it was run against too old a kernel.
 
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index d2e938d..fc2389f 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -2915,6 +2915,11 @@ static void xfrm_policy_queue_process(struct timer_list *t)
- 		spin_unlock(&pq->hold_queue.lock);
- 		goto out;
- 	}
-+	/* Keep the skb (and thus dst and skb->sk) alive across the unlocked
-+	 * xfrm_lookup() call in case the policy is killed and its hold_queue
-+	 * purged concurrently.
-+	 */
-+	skb_get(skb);
- 	dst = skb_dst(skb);
- 	sk = skb->sk;
- 
-@@ -2927,6 +2932,7 @@ static void xfrm_policy_queue_process(struct timer_list *t)
- 
- 	dst_hold(xfrm_dst_path(dst));
- 	dst = xfrm_lookup(net, xfrm_dst_path(dst), &fl, sk, XFRM_LOOKUP_QUEUE);
-+	kfree_skb(skb);
- 	if (IS_ERR(dst))
- 		goto purge_queue;
- 
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
--- 
-2.53.0
+The issue has already been fixed since 7.4-rc1 in commit a204e9c001df
+("gtp: hold RCU in gtp_genl_send_echo_req()").
 
