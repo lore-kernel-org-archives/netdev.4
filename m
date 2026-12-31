@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693816;
-	b=A847fwCeyIcTFLzgFl3w6aOHflikqv16/Embd6PAwzkesxLUGJPTpEbWrxYQzgt90+KV
-	 jrPyEvz2YQVrJaO3iM4UPGNAI6Clkce8+s9kz9U1mHSn1QfCCIB2m7JrvnWiX7V9o1CpK
-	 3+YYUip8nTAhgaes+A/z4t/Zpz8E++PLzsBGZUSl3Ck92oGUeCraBRTzIWXcUDUtA/KdJ
-	 JXmVNOBwFs2eEU+3I/eiIRltyQNNdz985JkkkHjyVpH9gPRzhRU8WdYOHCX9j0GC7rq0N
-	 l8nC/k400XG6pyOqxQc2zT5pQ1mIlT8zkpKBXi8kvGg/+++h9pEj2NODI0tX/J6duqw==
+	t=1798693825;
+	b=MgKZ6VRHy35AbmSbh7H1mk01elmxS5/Ho/IB2PSpk5Co8Yhge2tbLujd1tFucj2yekjt
+	 dNO7WnPvmtssZlQvIK9ZJNiBDjy1ALbk4mm/yg1j4jkzq8iHp1u9CMQZgabrvhFPrftTi
+	 5jFf92seWfBUfkmgkRo441NYIHkjRm0Jw7gb0YMKI0UciPCOizRpfempb8z0yK4bayrIZ
+	 cBAnFNGOsdxDv7RgnDznvq8lx8SRJIMswmfolmyD6k/cRDuwQByt36wVReIdFAE+55UXv
+	 hkGsFQpFjF8gvM/5k/KRV6AHTpKqC4xFzuXjL/4oWRofF280poDXjl1vNRded++iCfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798693825;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
-	b=jaGJNGY00ULq6WD6qMQXk9VxZEUrEwj5rGKoBxP1AFVYfb/o2Y+g9l6IxMaw8YEFCgYs
-	 4ciygZrhP2hN6IaYGSSGTiuKrRaj8q3yAHpZBvmFuVokZR0BYLPZ5sfL/+Bj+7olcqamM
-	 ixZCOjga454Ne9aKGtADnC/H/OK9MZATRrPDDxt5N37Pde+GfBhT7MKjrLulBn4HfEePW
-	 CCeT0nIkGVHWjkIvnSQoYZnxxx/k9LBBIPzOqzQnUh7kMB6XoExRkAez9V2mJqZiWGzUw
-	 hBATC16Jha35s713ijEScFPfQ8boa4uh4kHjttdWnNVT9VS16v6hIa1YAUFPPjtezCw==
+	b=JXsClJxtRgXTzPn+LUvt+fh8p5iMTN5ljOcEg3xotTQ3A2paex8yhhd1evcqubDgf5jo
+	 53dD55iSQP2PJfguToBPqvM0inXE0/kb+z2qnXkZnsmh7MG6el6v2iYsvqwdxPKUhQtUg
+	 DV9Pvwz57aRfIK51h81ITmmg5XsGwbB87Sc+KC1tagobn/qdW47H/3zNgPGK0wh1VqP8Z
+	 c3e/lj2o/051deOTiq46aXhHj3JZIQAtB8QEDJqH7ciXtla9T8FWEdtvKblSNKOIgodiy
+	 mv3XYYO2gqLp+EhrDWxMICynjs8ITfw1XTGD0st7dCkW/ktSFcvJDVit0hE1APKtFVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3ikD5Hg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0qslkkN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E854606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 05:10:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F59606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 05:10:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3ikD5Hg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53AE1F000DB;
-	Thu, 31 Dec 2026 05:10:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0qslkkN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB6F1F000DA;
+	Thu, 31 Dec 2026 05:10:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798693816;
+	s=k20260515; t=1798693824;
 	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R3ikD5HgKQpxQsiJ/Mvh2ESg+l4EjWgEaE0DbDfJ0PRXzmry/9ArAsWYb9EV0nFNI
-	 V0fEkrUn0kUXG9DGKUxviqjBAjLyMnFiWHbBZ4mJ5gxXqqN8j/tkONYy+Ag8yObp2w
-	 G5mkXuuJ/gVHynZtYEktwZ7YBgeI3lJYQfroTBMAJTCijOv0vY7B4zgD7dR1uNuPKR
-	 u/FUUMciaTX5mPAMhHKeks7NRhMv96IRmvH1KdvrtinJzhiNpMy7gzK39A4YoK5ncJ
-	 /2AHJNlw8c4SDtxUHbcFugffWLheRJFUprpZ70mSH4AzJIp3pQknO7tOtH8NgL+xVF
-	 KwYOpcLFQ/Aiw==
+	b=T0qslkkNqTXX26IxWmguPEv90096W1u/hzKEEDggPNWMGmYpp/TuMODg9TTYu+myp
+	 tTaIuFZjbdOcQ6zryt6uRmPUmVDbVu4G8Y1/IyZa2qo/n5J6T1xCczW9vL/Z69gNMp
+	 BUuhihe+F94240jSCOPeBIyEKyzM3yp5TIQ0RBViCvwR1KbrJWX0M+SaF45Em0QMgl
+	 mK9flcMsUkSMZd8GMHlHwXgMt8U6speOXymkIfPHNFMbqD80u1po5L9V3+uh0pZWm0
+	 o5ql6L7LCvAi5wTPpc/aYV4z7fz9PRpHNEwKWsCXTfEDi1tXIHiUVFS1lOk7JuqR3F
+	 rxMmsgbfxJmZA==
 From: netdev-bot+sinfo@kernel.org
 To: Jaeyeong Lee <lee@jaeyeong.cc>
 Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
@@ -51,13 +51,12 @@ Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
  Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>
-Subject: 
- Re: [PATCH net v2] ixgbe: match redirect targets by net_device identity
-Date: Thu, 31 Dec 2026 05:10:15 +0000
-Message-ID: <179869381545.3287.11901277389902523634@kernel.org>
-In-Reply-To: <20261231.bug110.v2.signoff.5944b21b86de798d@jaeyeong.cc>
-References: <20261227.bug110.abb9718387bc16c1@jaeyeong.cc>
- <20261231.bug110.v2.signoff.5944b21b86de798d@jaeyeong.cc>
+Subject: Re: [PATCH net v2] ice: identify the eswitch bridge by its net_device
+Date: Thu, 31 Dec 2026 05:10:23 +0000
+Message-ID: <179869382363.3287.7093314743148017495@kernel.org>
+In-Reply-To: <20261231.bug111.v2.signoff.c9cfbdb65dc6e0df@jaeyeong.cc>
+References: <20261227.bug111.29bea53652b66aca@jaeyeong.cc>
+ <20261231.bug111.v2.signoff.c9cfbdb65dc6e0df@jaeyeong.cc>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
