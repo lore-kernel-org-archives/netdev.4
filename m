@@ -1,60 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798689217;
-	b=OH+DoLrz1Shap76kdd9a/uS25CMQStgd74oq8pTzOFcZSeddh5V2ThJjI/85CgZVka0U
-	 r24ef6An+oMtLPjZtX8TdZMv7/8I7lUTxKR6PdCs9i6ilJk4aFmNvzSUC6tlooLurj6XZ
-	 jCKWIkXQOGtREmITOibaCvaWQIq1pDWeF45YFhnTRIqj1AN3CE53vWkfEIsbsBs+IAaNF
-	 vtMu1cRFbJZoXvviXVFkzKPv7uf5yTne1gpFMMErscX+2uz3tV1H2/r27zmAzmgCRtFHc
-	 H0F7wJ0tXmgepnUvixV95Ta/eh8V71bJGpztW+SFjBkUuffBzj3PAMZWk0Vfnxg8dAQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798689217;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cjpJgU7ouBXsBNTHddlexoAM088harTJpRB2cwFDj24=;
-	b=F+juAcx8TMzAbI19dhnJ7HPucokhQbi19PAu//nkVixpHHZgkwB3O403SW6DyyFBKhqw
-	 3Hj/d6h2KRLkUmkCKL9S+fKpTPpBofhuQ5YXDo2jA1Nypeza4EW+GKg89L3cppe3wQcjX
-	 f7coA/R7nhOl70+Q3ejbADGDZY3PqMfT3bIWBRzoiZlBeGv5SFFHA4IMsJ2CgkO2hRfmi
-	 n+bJiNplSqi1GY6lG+4H2xTeS7PmrqqsXglSLsVmcpMumArwrs/l614ItM/HjWmwOK3EE
-	 gdwAcEqoVh14ApmimcE6VUcM72JqF+FNGzziMGgtiwxcZIgkYKX5xJ8UtpsbZ4Czppg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=dqybsjoaa5fyzepvpqubupvxu4.protonmail2 header.b=scyAE7AW;
-	arc=none smtp.remote-ip=79.135.106.31
-Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798689247;
+	b=0ZLGcQDiBdV3k/ZfU324DyAdQ5BTOw1kCERfooMCQbH9SsPFUVt+PAEnBrKRJWwNSe5I
+	 y513nu9ARl15eYDhdB4XvBKEkoaosrH0PMP9zs9kndT6Bteidop8paCZb4wFEFetrCUZv
+	 N82ECf/1jOdNvpf9AaCazbZoVGigEezmoB8EESCRLe5YZBLAAbBB+rajNyAVvpd2miYZk
+	 HbkfWE2aHDhW77Jjs85DcYYtE5v111wwmKkGxzvUlClOUqAKeRnzBRfBhgYU0lbiQ86zX
+	 mJPSkJpBJWB3TbzzQ2OHDP9ThuxJgnBXYUUmUMYsPDfENLRriOQRoNzCge8R5eaPb7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798689247;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-OriginalArrivalTime:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-SET-LOWER-SCL-SCANNER:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RlI5byz3Zg4m8+p0QQaFSy0NJry10GTdbUN82SAAkGg=;
+	b=hR/T0sQvqKlkWltmSPllHuAxZkPRILvZueJTqFd4VK6ZGb5GS8pq+W/C0p8Tw8P67mja
+	 ZXJeZ9jdGkdZrewuOHAsgIZN+yt2zgkJgeJgkZY7skJw3dGICYzPkRagJgQrZgH/8RWW/
+	 xkxkFoj7SvH7CpM2iLJxF/AY8SCuigWDsKkyNI1shu1mdY0ACOx8UddtEMA2cABVIFwWX
+	 pHWdo6IPhvLU/HOg+DJFMQDl+5Vl0vunTKHV/bE7K+ESPLUD6+LgZmBB6pudaMnApjH/c
+	 zmOvf4Z2Hptuz2jcu0HVFckActT+9Hj9E38J3vTmq6hixq0JP8axYfHwv6VkbulDSLQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=leica-geosystems.com;
+	spf=fail smtp.mailfrom=leica-geosystems.com;
+	dkim=pass header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=N5b4rqdY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.32
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011032.outbound.protection.outlook.com [52.101.65.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAD8606A31F;
-	Thu, 31 Dec 2026 03:53:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FAD8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C151606A31F;
+	Thu, 31 Dec 2026 03:54:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C151606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=leica-geosystems.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=leica-geosystems.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=dqybsjoaa5fyzepvpqubupvxu4.protonmail2 header.b=scyAE7AW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=dqybsjoaa5fyzepvpqubupvxu4.protonmail2; t=1798689213;
-	x=1798948413; bh=cjpJgU7ouBXsBNTHddlexoAM088harTJpRB2cwFDj24=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=scyAE7AWemkLnsOqkATresi5C1HnCxwCmEftAbKgnwo8W7LfIHAaH7pQu9Dh7UxdJ
-	 Vsbr5rPnQZuseydZTXaPRHQnu5b9tinr1WD8Ft0glRa0iNgnFPsy8QtUa8DqZj7NCC
-	 +HiwSmgYR00QNeyZ4ssp9jMzpIKYeuU3jprnNuDIGpZuJgGLXh1ldg8Lal4WcUr4fD
-	 hBPXnxeqjb+/9NbYxf1PmbUpFc7DYO0oLlU/iBZzYoC4bUhaF3/6fDWgCoPApCIHYV
-	 tZnWk2u1ZSUL8Lr5Wkd+XbwA5TN3NUTXF88S1JLWBe9e0H9SRccNzHTLYq0qpaiaQd
-	 JXnUf9+iYQWLQ==
-Date: Thu, 31 Dec 2026 03:53:26 +0000
-To: netdev@vger.kernel.org
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: bpf@vger.kernel.org, Andrea Mayer <andrea.mayer@uniroma2.it>, "David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Stefano Salsano <stefano.salsano@uniroma2.it>, Hangbin Liu <hangbin.liu@linux.dev>
-Subject: [PATCH net v4 3/3] selftests/bpf: test End.DT6 decapsulation in End.BPF
-Message-ID: <20261231125250.989844-3-leegun25@proton.me>
-In-Reply-To: <20261231125250.989844-0-leegun25@proton.me>
-References: <20261231125250.989844-0-leegun25@proton.me>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: da545ff44fb2c09dd5bbccd4689365c698eb3450
+	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=N5b4rqdY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vkQmxojoWzjt/Ujbi1FacvRpbJhL7od4Q1u2WsH6QBHjaF56rXLGpF0djBZLywttR17vFq48SPamuPsUC2NwucXOchj27mij5Bwato9RAIIEZ/VmVtiswu0zroES8meureqdGb/XBWLF0dbGbRsRcaNp28eBQFIHiAr7Zef2tisKS8HfotQk+XrnhzmDiF3vxbZhDSo3ABWSpV9UbDULogQbcaVeRU8bZPSgKIh8lqvOw8Kany8A5vB3B2p8qIKsKQFIPXMCJjke0hW6SpaNyml+U+Yf2UJcguAAPK41Q+g5s11bB1DgmJILQLiWqvV/FmCJuQVJjaKc8ndRQqe5Pg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RlI5byz3Zg4m8+p0QQaFSy0NJry10GTdbUN82SAAkGg=;
+ b=HmCiO8TB7C6Ntbut97O3+CkJkcswV5h3KnZ4r3AL2B2xloJC410unzYAkaemPGuCHzieWnOhQjRfWDXufOtOcQC0ZsIVM9RjOwDWN68i6t+yuTOvqIEpS/zlB1G7mtmdby0QtF8M4eC/AjuSJ7CIh8LvFqBYjTDpnyzBydXxuERTOii88tYUSdsdZj8TiLrBaz9YMO4oRWL2aBa5H7tGN8NkEYe+mlPz/siCIg+NF7yhPzczvOVbZkR6xPjkvTqgESokUtacd1OR+52dZ8YZv+VhksUjASTYBFbiPna2Qp+BKGL9JDh1JczWXVPRYVffSUSQwvc/L9wgN/ZXdXjLLw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 193.8.40.99) smtp.rcpttodomain=vger.kernel.org
+ smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
+ action=none header.from=leica-geosystems.com; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RlI5byz3Zg4m8+p0QQaFSy0NJry10GTdbUN82SAAkGg=;
+ b=N5b4rqdY5O2oH9HjaIPUs+nYFdHJxP+S4yA9jgZZIMywKTRPzwPkqkyq7r96ZQHfKyhu2oYd0CdeQ5GPc3exjLtI7z7z3S82QmU2lqg9DwIw8etqOB7nnUwGFG91KQmwcBTNAr/qDKulr4d3twvwZuX+TlszHEK4V2w83RnMaZA=
+Received: from DU2PR04CA0165.eurprd04.prod.outlook.com (2603:10a6:10:2b0::20)
+ by DBAPR06MB7048.eurprd06.prod.outlook.com (2603:10a6:10:1b0::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Thu, 31 Dec
+ 2026 03:54:03 +0000
+Received: from DB1PEPF000509ED.eurprd03.prod.outlook.com
+ (2603:10a6:10:2b0:cafe::94) by DU2PR04CA0165.outlook.office365.com
+ (2603:10a6:10:2b0::20) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
+ Dec 2026 03:54:03 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 193.8.40.99) smtp.mailfrom=leica-geosystems.com; dkim=none (message not
+ signed) header.d=none;dmarc=pass action=none
+ header.from=leica-geosystems.com;
+Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
+ designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
+ client-ip=193.8.40.99; helo=hexagon.com; pr=C
+Received: from hexagon.com (193.8.40.99) by
+ DB1PEPF000509ED.mail.protection.outlook.com (10.167.242.71) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.8 via Frontend Transport; Thu, 31 Dec 2026 03:54:02 +0000
+Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
+	 Thu, 31 Dec 2026 04:53:59 +0100
+From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+To: Ding Hui <dinghui1111@163.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	dinghui@lixiang.com,
+	xiasanbo@lixiang.com,
+	yangchen11@lixiang.com,
+	liuxuanjun@lixiang.com,
+	fujiahui@lixiang.com,
+	zhoujing3@lixiang.com
+Subject: Re: [PATCH net v8 3/4] net: stmmac: restore RX descriptor buffer addresses on resume
+Date: Thu, 31 Dec 2026 03:53:59 +0000
+Message-ID: <20261231035359.2680496-1-johannes.schneider@leica-geosystems.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <52672e4d879760b1434a92e12f3c7d5b2287e086.1795096430.git.dinghui@lixiang.com>
+References: <52672e4d879760b1434a92e12f3c7d5b2287e086.1795096430.git.dinghui@lixiang.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,363 +124,134 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-OriginalArrivalTime: 31 Dec 2026 03:53:59.0978 (UTC) FILETIME=[9158A0A0:01DD98DA]
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509ED:EE_|DBAPR06MB7048:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: a1b605a4-bc21-46db-cc6c-08df66f1b52b
+X-SET-LOWER-SCL-SCANNER: YES
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|261223233116899003|376014|1800799024|36860700016|5023799004|11063799006|56012099006|22082099003|18002099003|261102123227099003|261028144727099003|261026121527099003|261021121427099003|261009223027099003|261021135927099003|261022075727099003|261022105027099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	vhrzMbEie0TGFmzABAz05jOpvWZFSwhC0zd8qrqr4mfxLzAFdvZklUTAq372MvfDeUHcOaor9HG5K9ZlQEDNkrfB85e0uaq+OJiUPe8w42tKhh+vscRFbeyOdk/JYsfYGhm9OOfiCANQAHuPpZh4v6UmOQtZ5nNsL1caAAQyQExF4BmjyLlNsSEUTZ9H2PvlznipHMEl2ADy27016+livia/an2qVBBm4gu+b+utBp4vSfgQ4przLYukpFQ/mOThfNu4TH1gtFtHnUcK7QudY9LWGBhsd/zx7LEM5XC1aunEEusXiWKTHKY1TOQ8dWN9uMhE4J0pSkbrkSYuvqbRCJ7/7w1D/er4cXxHLzqyhLMQKzUQSd8Mmd3fd8A3Pv2XlzUvNiTAEswEN3VMtBPWzYwgHzCvSxid1VgpubR5HhAAtDP5O1mWOrR0tLXde60c26rHiwSBWNfdLa4MgE8bWnz08Dc3FJriVz3uGGe7rDr0hHdktN+D2T3AdA9hlGq2XM2qYemMWgU/1IVwYP5Egowy+dYAOcyisvXOFz89a7fC7Td1l2X2zyJ390cuGkj/BGr77mMEzGT3QAhh51YWNDuI/qZbMPASHTSAvbx6Rgr9QRlKJfZlVHfGHmjS2Ypvn7fNWxzc+bOWHPpxKFilxLqD0twACA4wsiWcDR6QLhVf22sma3foNFFzcUWpqoRGlF/fDdPFkavM7UJUFiHnUg==
+X-Forefront-Antispam-Report:
+	CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(261223233116899003)(376014)(1800799024)(36860700016)(5023799004)(11063799006)(56012099006)(22082099003)(18002099003)(261102123227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261009223027099003)(261021135927099003)(261022075727099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	2o+0L8S+Wy/Tu3LlyiyGSTTRUTdw6dINwMQPwoKqbWNxpXfgHOuRBbRHkFyy7bcg3CxnUQtjx54WtOKGCJDDojEte3hc7spK/geOve1Cac85IiZ+rawQ1Id7apT1zv68z9LYAKfw1OCQi1O7kogMjbhFAIJAafJNCkqMtS4xVBN5zqIaqBBsJkym3qri8e/sUWKwyVvGwnoUzu5sCREZ3SECnpgNeqXjXWt3+7NWWRsGAxTen8FKz6iBK3ATcah3HcZh5Fu5ljlKTWnU8vI7zLjEYuY7eW9E4tNP0P6fngFAB4JI8Ifi5Jxz27B3VNQzlhemzR1PdS44cf8+Vs+jV36Ww1RoHH5LQQv72QX81MkekB8jLfQx1/YHOCRB7S9IE5E3Jpgy+uWW09tHSktwlQW2W+sB4uSNKm9VQ9WgfhHtYF2TP63+Nv3hisis4Pns
+X-OriginatorOrg: leica-geosystems.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 03:54:02.1137
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a1b605a4-bc21-46db-cc6c-08df66f1b52b
+X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509ED.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR06MB7048
 
-Add two local-delivery subtests to lwt_seg6local. Use a VRF
-because seg6_lookup_nexthop() rejects loopback routes.
+Hi Ding Hui,
 
-end_dt6_local checks UDP delivery after decapsulation.
+I tested patches 1-3 on an i.MX8MP board (dwmac-imx, RMII, DP83826 PHY,
+100 Mbit/s, no XSK), backported to v7.3.9. 1/4 and 2/4 applied as posted,
+the refill-loop hunks of 3/4 needed manual placement.
 
-end_dt6_ip6cb sends an outer IPv6 packet with a Hop-by-Hop header
-and an SRH. Without the IP6CB reset, nhoff points into the inner
-payload instead of the IPv6 nexthdr field.
+Normal path, all passed:
+- 30 suspend-to-RAM cycles with ~20k packets/s unicast RX running across
+  every suspend and resume
+- 10 hibernation cycles
+- 40 further suspend-to-RAM cycles
+- no bus error, no RX stall, link back after every resume
 
-Check the raw socket payload with or without the inner IPv6 header
-so the test does not depend on the transport header fix. Write
-to skb->cb to exercise control block save and restore.
+Without any RX address restore the same board fails, at a rate that
+depends on the RX load during suspend:
+- ~20k packets/s:  3 of 30 suspend-to-RAM cycles
+- ~140k packets/s (64-byte frames, 100 Mbit/s line rate): 6 of 20
+With the series (plus the one-line change below) at ~140k packets/s:
+0 of 20.
 
-Disable DAD on veth addresses to avoid source address selection
-failures. Include linux/seg6.h after the selftest headers to
-avoid IPv6 type redefinitions on musl.
+It does not show as a fatal bus error here, which supports the review
+remark that the commit message frames the bug too narrowly. No DMA
+error interrupt is logged; shortly after link-up on resume an unrelated
+allocation oopses, 13 of 14 times at the same place:
 
-Each new subtest failed without its corresponding fix and passed
-with that fix alone. All three subtests pass with both fixes
-applied.
+  Unable to handle kernel paging request at virtual address ffff8000811f6ed0
+  Internal error: Oops: 0000000096000047 [#1] SMP
+  pc : queued_spin_lock_slowpath+0x418
+  lr : _raw_spin_lock_irqsave+0x74
+    refill_objects
+    __pcs_replace_empty_main
+    __kmalloc_noprof
+    usb_alloc_urb
+    usb_control_msg
+    hub_ext_port_status
 
-Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
----
-Changes in v4:
-- Disable DAD on veth addresses to avoid source address selection
-  failures.
-- Fix the include order for musl builds.
-- Fix the multi-line comment style.
+That is consistent with RX DMA writing through descriptors that hold
+write-back status in place of buffer addresses, i.e. memory corruption
+on a platform where the stray address happens to be writable.
 
- .../selftests/bpf/prog_tests/lwt_seg6local.c  | 191 ++++++++++++++++--
- .../selftests/bpf/progs/test_lwt_seg6local.c  |  25 +++
- 2 files changed, 198 insertions(+), 18 deletions(-)
+For patches 1-3, with the caveat about the backport:
+Tested-by: Johannes Schneider <johannes.schneider@leica-geosystems.com>  # i.MX8MP
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c b/tools=
-/testing/selftests/bpf/prog_tests/lwt_seg6local.c
-index 1b25d5c5f8f..b7470cd4e74 100644
---- a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
-+++ b/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
-@@ -19,16 +19,24 @@
-  * - fd00::3 : apply an End.T action to fd00::4, through routing table 117
-  *
-  * fd00::4 is a simple Segment Routing node decapsulating the inner IPv6 p=
-acket.
-- * Each End.BPF action will validate the operations applied on the SRH by =
-the
-- * previous BPF program in the chain, otherwise the packet is dropped.
-+ * In forwarding, each End.BPF action validates the previous program's SRH
-+ * changes, otherwise the packet is dropped.
-  *
-- * An UDP datagram is sent from fb00::1 to fb00::6. The test succeeds if t=
-his
-- * datagram can be read on NS6 when binding to fb00::6.
-+ * A UDP datagram is sent from fb00::1 to fb00::6. The forwarding test
-+ * receives it in NS6, while end_dt6_local receives it in NS5 via a VRF
-+ * local route after End.DT6 decapsulation. In local-delivery tests, fd00:=
-:3
-+ * runs End.DT6 instead of End.T.
-+ *
-+ * The end_dt6_ip6cb test sends an IPv6 packet with a Hop-by-Hop
-+ * header and an SRH from NS4, and verifies delivery of the inner
-+ * packet to a raw socket in NS5.
-  */
-=20
- #include "network_helpers.h"
- #include "test_progs.h"
-=20
-+#include <linux/seg6.h>
-+
- #define NETNS_BASE "lwt-seg6local-"
- #define BPF_FILE "test_lwt_seg6local.bpf.o"
-=20
-@@ -61,9 +69,9 @@ static int setup(void)
- =09=09SYS(fail, "ip -n %s%d link set dev veth%d up", NETNS_BASE, next_ns, =
-peer_id);
-=20
- =09=09/* All link scope addresses to veths */
--=09=09SYS(fail, "ip -n %s%d -6 addr add fb00::%d%d/16 dev veth%d scope lin=
-k",
-+=09=09SYS(fail, "ip -n %s%d -6 addr add fb00::%d%d/16 dev veth%d scope lin=
-k nodad",
- =09=09    NETNS_BASE, ns, local_id, peer_id, local_id);
--=09=09SYS(fail, "ip -n %s%d -6 addr add fb00::%d%d/16 dev veth%d scope lin=
-k",
-+=09=09SYS(fail, "ip -n %s%d -6 addr add fb00::%d%d/16 dev veth%d scope lin=
-k nodad",
- =09=09    NETNS_BASE, next_ns, peer_id, local_id, peer_id);
- =09}
-=20
-@@ -111,29 +119,151 @@ static int setup(void)
-=20
- #define SERVER_PORT 7330
- #define CLIENT_PORT 2121
--void test_lwt_seg6local(void)
-+#define IP6CB_TEST_PROTO 253
-+
-+static int bind_server_vrf(int fd, void *opts)
- {
-+=09const char *device =3D opts;
-+
-+=09return setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE,
-+=09=09=09  device, strlen(device) + 1);
-+}
-+
-+enum dt6_test {
-+=09FORWARDING,
-+=09DT6_LOCAL,
-+=09DT6_IP6CB,
-+};
-+
-+/* Keep the stale nhoff within the inner packet to avoid relying on KASAN.=
- */
-+static int send_hbh_packet(void)
-+{
-+=09struct {
-+=09=09struct ipv6hdr outer;
-+=09=09struct ipv6_opt_hdr hbh;
-+=09=09__u8 padding[6];
-+=09=09struct ipv6_sr_hdr srh;
-+=09=09struct in6_addr segments[3];
-+=09=09struct ipv6hdr inner;
-+=09=09char payload[7];
-+=09} pkt =3D {};
-+=09struct sockaddr_in6 dst =3D { .sin6_family =3D AF_INET6 };
-+=09size_t len =3D offsetof(typeof(pkt), payload) + sizeof(pkt.payload);
-+=09struct nstoken *nstoken;
-+=09int fd, err, ret =3D -1;
-+=09ssize_t bytes;
-+
-+=09nstoken =3D open_netns(NETNS_BASE "4");
-+=09if (!ASSERT_OK_PTR(nstoken, "open sender ns"))
-+=09=09return -1;
-+
-+=09fd =3D socket(AF_INET6, SOCK_RAW, IPPROTO_RAW);
-+=09if (!ASSERT_OK_FD(fd, "raw socket"))
-+=09=09goto out;
-+=09err =3D setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE,
-+=09=09=09 "veth7", sizeof("veth7"));
-+=09if (!ASSERT_OK(err, "bind raw device"))
-+=09=09goto close_fd;
-+
-+=09pkt.outer.version =3D 6;
-+=09pkt.outer.payload_len =3D htons(len - sizeof(pkt.outer));
-+=09pkt.outer.nexthdr =3D IPPROTO_HOPOPTS;
-+=09pkt.outer.hop_limit =3D 64;
-+=09inet_pton(AF_INET6, "fb00::78", &pkt.outer.saddr);
-+=09inet_pton(AF_INET6, "fb00::87", &pkt.outer.daddr);
-+=09/* Eight-byte HBH header with six Pad1 options. */
-+=09pkt.hbh.nexthdr =3D IPPROTO_ROUTING;
-+=09pkt.srh.nexthdr =3D IPPROTO_IPV6;
-+=09pkt.srh.hdrlen =3D (sizeof(pkt.srh) + sizeof(pkt.segments)) / 8 - 1;
-+=09pkt.srh.type =3D IPV6_SRCRT_TYPE_4;
-+=09/* Three segments, including the initial local destination. */
-+=09pkt.srh.first_segment =3D ARRAY_SIZE(pkt.segments) - 1;
-+=09pkt.srh.segments_left =3D pkt.srh.first_segment;
-+=09inet_pton(AF_INET6, "fd00::4", &pkt.segments[0]);
-+=09inet_pton(AF_INET6, "fd00::3", &pkt.segments[1]);
-+=09pkt.segments[2] =3D pkt.outer.daddr;
-+=09pkt.inner.version =3D 6;
-+=09pkt.inner.payload_len =3D htons(sizeof(pkt.payload));
-+=09pkt.inner.nexthdr =3D IP6CB_TEST_PROTO;
-+=09pkt.inner.hop_limit =3D 64;
-+=09inet_pton(AF_INET6, "fb00::1", &pkt.inner.saddr);
-+=09inet_pton(AF_INET6, "fb00::6", &pkt.inner.daddr);
-+=09memcpy(pkt.payload, "foobar", sizeof(pkt.payload));
-+
-+=09dst.sin6_addr =3D pkt.outer.daddr;
-+=09bytes =3D sendto(fd, &pkt, len, 0, (struct sockaddr *)&dst, sizeof(dst)=
-);
-+=09if (ASSERT_EQ(bytes, len, "send HBH packet"))
-+=09=09ret =3D 0;
-+close_fd:
-+=09close(fd);
-+out:
-+=09close_netns(nstoken);
-+=09return ret;
-+}
-+
-+static void run_lwt_seg6local(enum dt6_test test)
-+{
-+=09struct network_helper_opts server_opts =3D {
-+=09=09.proto =3D test =3D=3D DT6_IP6CB ? IP6CB_TEST_PROTO : 0,
-+=09=09.post_socket_cb =3D bind_server_vrf,
-+=09=09.cb_opts =3D "vrf-dt6",
-+=09};
-+=09bool local_dt6 =3D test !=3D FORWARDING;
- =09struct sockaddr_in6 server_addr =3D {};
- =09const char *ns1 =3D NETNS_BASE "1";
--=09const char *ns6 =3D NETNS_BASE "6";
-+=09const char *server_ns =3D local_dt6 ? NETNS_BASE "5" : NETNS_BASE "6";
- =09struct nstoken *nstoken =3D NULL;
- =09const char foobar[] =3D "foobar";
- =09ssize_t bytes;
--=09int sfd, cfd;
--=09char buf[7];
-+=09int sfd, cfd =3D -1;
-+=09char buf[sizeof(struct ipv6hdr) + sizeof(foobar)];
-=20
- =09if (!ASSERT_OK(setup(), "setup"))
- =09=09goto out;
-=20
--=09nstoken =3D open_netns(ns6);
--=09if (!ASSERT_OK_PTR(nstoken, "open ns6"))
-+=09if (local_dt6) {
-+=09=09SYS(out, "ip -n %s5 link add vrf-dt6 type vrf table 118", NETNS_BASE=
-);
-+=09=09SYS(out, "ip -n %s5 link set dev vrf-dt6 up", NETNS_BASE);
-+=09=09SYS(out, "ip -n %s5 link set dev veth8 master vrf-dt6", NETNS_BASE);
-+=09=09SYS(out, "ip -n %s5 -6 addr replace fb00::87/16 dev veth8 scope link=
- nodad",
-+=09=09    NETNS_BASE);
-+=09=09SYS(out, "ip -n %s5 -6 addr add fb00::6/128 dev vrf-dt6 nodad", NETN=
-S_BASE);
-+=09=09SYS(out,
-+=09=09    "ip -n %s5 -6 route add fd00::3 table 118 encap seg6local action=
- End.BPF endpoint obj %s sec end_dt6 dev veth8",
-+=09=09    NETNS_BASE, BPF_FILE);
-+=09=09if (test =3D=3D DT6_IP6CB) {
-+=09=09=09SYS(out, "ip -n %s4 -6 route add fb00::87 dev veth7", NETNS_BASE)=
-;
-+=09=09=09SYS(out, "ip netns exec %s5 sysctl -wq net.ipv6.conf.all.seg6_ena=
-bled=3D1",
-+=09=09=09    NETNS_BASE);
-+=09=09=09SYS(out, "ip netns exec %s5 sysctl -wq net.ipv6.conf.veth8.seg6_e=
-nabled=3D1",
-+=09=09=09    NETNS_BASE);
-+=09=09=09SYS(out,
-+=09=09=09    "ip netns exec %s5 sysctl -wq net.ipv6.conf.vrf-dt6.seg6_enab=
-led=3D1",
-+=09=09=09    NETNS_BASE);
-+=09=09=09SYS(out,
-+=09=09=09    "ip -n %s5 -6 route replace fd00::3 table 118 encap seg6local=
- action End.BPF endpoint obj %s sec end_dt6_cb dev veth8",
-+=09=09=09    NETNS_BASE, BPF_FILE);
-+=09=09}
-+=09}
-+
-+=09nstoken =3D open_netns(server_ns);
-+=09if (!ASSERT_OK_PTR(nstoken, "open server ns"))
- =09=09goto out;
-=20
--=09sfd =3D start_server_str(AF_INET6, SOCK_DGRAM, "fb00::6", SERVER_PORT, =
-NULL);
-+=09sfd =3D start_server_str(AF_INET6, test =3D=3D DT6_IP6CB ? SOCK_RAW : S=
-OCK_DGRAM,
-+=09=09=09       "fb00::6", test =3D=3D DT6_IP6CB ? 0 : SERVER_PORT,
-+=09=09=09       local_dt6 ? &server_opts : NULL);
- =09if (!ASSERT_OK_FD(sfd, "start server"))
- =09=09goto close_netns;
-=20
- =09close_netns(nstoken);
-+=09nstoken =3D NULL;
-+
-+=09if (test =3D=3D DT6_IP6CB) {
-+=09=09if (!ASSERT_OK(send_hbh_packet(), "send HBH"))
-+=09=09=09goto close_server;
-+=09=09goto receive;
-+=09}
-=20
- =09nstoken =3D open_netns(ns1);
- =09if (!ASSERT_OK_PTR(nstoken, "open ns1"))
-@@ -146,7 +276,7 @@ void test_lwt_seg6local(void)
- =09close_netns(nstoken);
- =09nstoken =3D NULL;
-=20
--=09/* Send a packet larger than MTU */
-+=09/* Send the UDP payload through the SRH processing chain. */
- =09server_addr.sin6_family =3D AF_INET6;
- =09server_addr.sin6_port =3D htons(SERVER_PORT);
- =09if (!ASSERT_EQ(inet_pton(AF_INET6, "fb00::6", &server_addr.sin6_addr), =
-1,
-@@ -158,14 +288,29 @@ void test_lwt_seg6local(void)
- =09if (!ASSERT_EQ(bytes, sizeof(foobar), "send packet"))
- =09=09goto close_client;
-=20
-+receive:
- =09/* Verify we received all expected bytes */
- =09bytes =3D read(sfd, buf, sizeof(buf));
--=09if (!ASSERT_EQ(bytes, sizeof(buf), "receive packet"))
--=09=09goto close_client;
--=09ASSERT_STREQ(buf, foobar, "check udp packet");
-+=09if (test =3D=3D DT6_IP6CB) {
-+=09=09/*
-+=09=09 * The raw socket may also receive the IPv6 header
-+=09=09 * if the transport header has not been fixed.
-+=09=09 */
-+=09=09if (!ASSERT_TRUE(bytes =3D=3D sizeof(foobar) ||
-+=09=09=09=09 bytes =3D=3D sizeof(struct ipv6hdr) + sizeof(foobar),
-+=09=09=09=09 "receive raw packet"))
-+=09=09=09goto close_client;
-+=09=09ASSERT_MEMEQ(buf + bytes - sizeof(foobar), foobar,
-+=09=09=09     sizeof(foobar), "check raw payload");
-+=09} else {
-+=09=09if (!ASSERT_EQ(bytes, sizeof(foobar), "receive packet"))
-+=09=09=09goto close_client;
-+=09=09ASSERT_MEMEQ(buf, foobar, sizeof(foobar), "check udp packet");
-+=09}
-=20
- close_client:
--=09close(cfd);
-+=09if (cfd >=3D 0)
-+=09=09close(cfd);
- close_server:
- =09close(sfd);
- close_netns:
-@@ -174,3 +319,13 @@ void test_lwt_seg6local(void)
- out:
- =09cleanup();
- }
-+
-+void test_lwt_seg6local(void)
-+{
-+=09if (test__start_subtest("forwarding"))
-+=09=09run_lwt_seg6local(FORWARDING);
-+=09if (test__start_subtest("end_dt6_local"))
-+=09=09run_lwt_seg6local(DT6_LOCAL);
-+=09if (test__start_subtest("end_dt6_ip6cb"))
-+=09=09run_lwt_seg6local(DT6_IP6CB);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c b/tools=
-/testing/selftests/bpf/progs/test_lwt_seg6local.c
-index fed66f36adb..27a18a3753a 100644
---- a/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c
-+++ b/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c
-@@ -425,4 +425,29 @@ int __inspect_t(struct __sk_buff *skb)
- =09return BPF_REDIRECT;
- }
-=20
-+static __always_inline int end_dt6(struct __sk_buff *skb)
-+{
-+=09int table =3D 118;
-+
-+=09if (bpf_lwt_seg6_action(skb, SEG6_LOCAL_ACTION_END_DT6,
-+=09=09=09=09&table, sizeof(table)))
-+=09=09return BPF_DROP;
-+
-+=09return BPF_REDIRECT;
-+}
-+
-+SEC("end_dt6")
-+int __end_dt6(struct __sk_buff *skb)
-+{
-+=09return end_dt6(skb);
-+}
-+
-+SEC("end_dt6_cb")
-+int __end_dt6_cb(struct __sk_buff *skb)
-+{
-+=09/* Exercise BPF control block save and restore. */
-+=09skb->cb[0] =3D 0;
-+=09return end_dt6(skb);
-+}
-+
- char __license[] SEC("license") =3D "GPL";
---=20
-2.56.1
+Failure path of 3/4:
 
+The Sashiko review of this patch asked whether NAPI stays disabled when
+stmmac_resume_descriptors() fails. It does, and the close hangs as
+predicted there. I forced it to return -ENOMEM once (a debug module
+parameter, nothing else changed) and suspended to RAM.
 
+1. Resume returns -12 as intended ("PM: failed to resume: error -12").
+
+2. The next "ip link set <if> down" never returns, and holds rtnl:
+
+     napi_disable_locked+0x128/0x180
+     napi_disable+0x30/0x60
+     __stmmac_disable_all_queues+0xac/0x108 [stmmac]
+     __stmmac_release+0x70/0x278 [stmmac]
+     stmmac_release+0x48/0xa0 [stmmac]
+     __dev_close_many+0xc8/0x200
+     __dev_change_flags+0xbc/0x1f0
+
+   NetworkManager and a kworker then hang on rtnl behind it; the
+   interface needs a reboot.
+
+   This makes the close return (tested, one fault cycle):
+
+     error_unlock:
+     	stmmac_legacy_serdes_power_down(priv);
+    +	stmmac_enable_all_queues(priv);
+     	mutex_unlock(&priv->lock);
+
+3. The close also warns, with and without the change above:
+
+     called from state HALTED
+     WARNING: drivers/net/phy/phy.c:1670 at phy_stop+0x128/0x188
+       phy_stop
+       phylink_stop
+       __stmmac_release
+       stmmac_release
+
+   phylink_suspend() stopped the PHY and phylink_resume() was skipped.
+
+4. With the device left detached, "ip link set <if> up" fails with
+   -ENODEV after the close. A transient allocation failure at resume
+   takes the interface away until the driver is rebound.
+
+Questions:
+1. Should error_unlock re-enable NAPI as above, or should the failure
+   path close the device (dev_close()) so that nothing is left half
+   suspended?
+2. Is the permanent detach in 4. intended? Re-attaching and refilling at
+   the next open would let the interface recover.
+
+I can test a v9 on this board, including the forced failure.
+
+Prepared with help from an LLM-based assistant.
+
+Best regards,
+Johannes
