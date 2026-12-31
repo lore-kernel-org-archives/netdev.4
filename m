@@ -1,105 +1,99 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798726409;
-	b=w9KDzB5Buj9/gEe+MDrQdfjM+iz+uQkm2A9I0RZly9HBElQ9LQFnkDlNu/ZLx2KK7G0F
-	 5PHb6t2CU1ClRQVb03WwSRJlAiopO7rjILw/P7DFRWyh8SulcjPMaq7GmPAzBZzi1yBcS
-	 YLMyH2iALtc+C5S7jdTwTw/DMOX3BMNKNzhCGdRG9fo+jgePoOMLkPqekfuJ7TvUfQJit
-	 +yRBgG1eHmQmYbkY9ylcJ8RpeXfqpka1iurYASoTr2frDvGqazozXhDMz/lSlGK99DtVN
-	 WIMnJSBMoyi4tQmeK+283F/QCd/CTctYuIfl9LV7iRf5TwHk5QJHOAcPaxrkfonPeMA==
+	t=1798726640;
+	b=Jhv3NpgiOcusB1CClMIYbbb4MPVy87IcWklyLWpEzk0bDTR8BAQw+9Q/O3cfD10oKhuz
+	 Zvph2Fwic6/0P2fSuq25IXfF5Os2iKP3BionlIidyxfo8VBQ31W+HAZsWSsKAuUZObYwW
+	 XR5Iyrxak+AWRZeXGyAdPn6irduKKA4cfk64IpL29QNj1G9Y0WDGJcJAeGJKn+pLhdquc
+	 yP3WEtootdVYnDF82QMiUFe5OVEawWFLmkZ9EYsdKsYwFyCeF2/BsmZlLKdv2ejRq0tZ7
+	 YycqTngSDulsR3Z4ao1j6jMg05jPrCaOpAw7ILvyCh2M35+QqInKe/ZW9x0O80DdLLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798726409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798726640;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hVRLRccXxbBCsFXmcW620AL7qL3u9v+SRgrYa0Ef9RI=;
-	b=R9kiv/aEHoEWLAg2dIc1qHQHAMAM8amGi15r0QOd3yBsvgzGBEwJCnDulIzS491718TJ
-	 HXHFJNtXNfBSNbEm0lCakVdpY1zu0SU2b6e9Ek9lj9aaDQzA5X3ajBHdFmx8yetvtIp6N
-	 3ke0AMuyH2q8+LkGrAxPofwJUMV34scTh2hgORMreM4QpPgFOXz6tUhZQiwNw4BTAwsyi
-	 eJxCMCtUIWnQLwXA6/dFcme54cI/fvZ7Hxq0jfALu92Q1F/ey+24TfKsKc6VrI2s+OlLT
-	 xHwA7hsXWXQAC58CZGlR9uvU2do3RcGWPAXsQGiWL52niQZNgL1JJvEIByWGKheZTmg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6hC5itd9JbqlgbG9KuWw3d/9jzyxsFM3eKf6J/LR85s=;
+	b=yVgQNgRGxQnSzTASdE2NDih47Fa986hEcHx0uNDSq0EsSFnnHRLsjytPw/eHyHUPZjTx
+	 IN6hbqfCX3FcS6Tiqce/VqyObcMyuiF8ciTh5+FNrx301ppLyOPdt63LQPbJCAcWGlWbA
+	 Ct94QCYrhZJ9oY1lPHn+t4xXv1B42Tt/bpQ4vEOb11YpJEEv1JFQ5+MNp0yCOU86IKSI3
+	 0b8HdAxD6tD3Z9oZyoPcjla+UrHTxTI1MeN6VZTwjPHywg0Ms5WjO9cWr9oZN6VVW0Hp4
+	 Est3yxrPvapenszTXxPh2HhiXh2FJQjfsVT+Xc1GTQaH4Q2gYGzNVTzUpG8SEVn2Wag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZtiPiGhp;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xz7+Rdnb;
 	arc=none smtp.remote-ip=209.85.221.54
 Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6439C606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6439C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAE5606A683
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:17:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EAE5606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZtiPiGhp
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso5228273f8f.3
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 06:13:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xz7+Rdnb
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f13c94e364so3666065f8f.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 06:17:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798726408; x=1799331208; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hVRLRccXxbBCsFXmcW620AL7qL3u9v+SRgrYa0Ef9RI=;
-        b=ZtiPiGhpL8a/QCwcQareycsMxQFJ5tSuljwyjg2stcUmCOWMvBJ5a1pcHu8LgrBu1Z
-         jArJcN8MeXBN9Gsha0S+j4Y+sL/Oqu6ikP/3QJ63CIEdERU0jRA7GHZhfCw1J1++wZX5
-         VLbRawXWzl4hF7zFoCQnFfIH4Wwd4xuDqvkIyalLAErCyfao6/hf1ZO9vEniCMbktIyH
-         0hQLb8MX0CxOcb/hGIY3CddPdRMFAw1AjOTeSJ9ynHuTOLZ5NBn6G03LsbBPWNx6CVXW
-         dOYQwiYgy+0pz5qyvtUPt5BAmjLIWDWfiqI8MkwG4g08nOjKdhGPPGczxz4lz6Acbf75
-         gqXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798726408; x=1799331208;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798726639; x=1799331439; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hVRLRccXxbBCsFXmcW620AL7qL3u9v+SRgrYa0Ef9RI=;
-        b=yIfTjdr3+Nm+ubLqIY+5mcvFNLEGOrcsZEiM80NBIXZqFmKbhRErfwOYUh7ivIO1gz
-         PlNMQ7aHkj6rCdbdMIPILVYLkiIthipTZ2+NajhkM6GuahLpfJIrxb5Dpo1Jfna9ZFaG
-         N11eiaFk20D8+7V4K1uG2kXPHrNeV0Xc874i6RZV88464m8OkF/cCtoTJ1vcNU73FhHo
-         T4gw1t11XNwyOxQMh2XJmk9xmgt0GZm2IuLpUCJCQuHEL7nQLPj680NqASvHlnkeXBNu
-         kU8feXc1vHc9soIuoa0keZaH3bIZLRIord4C07vRTZRQ6OHwxxHmrHWqURIWOG0XZ1c7
-         nZpw==
-X-Forwarded-Encrypted: i=1; AL+hErHpWfzAirgEeMDGV05rHA/VeIrYReTQg1nFNxVgxbIz9hZzvMgrl5XTQkW0yWhsm3nVTiO1Bgs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPhQ+9PlI66gIHkpmMl2EE23JUNOXxYl6E+CyX6emYg+ptkicG
-	n5vuYkqdTJtZxc1J+ARI0GCz1OtnV6eKZIRPpGdZItYD4LFvBVsbNcTBdIUqMEuZNHFnn/Z4
-X-Gm-Gg: AZFdTZfrkSf10VXnMUmD2AKRRuNC0GJPJeIoTacRjnxqXttiZGs7ZqqRpwcpnxRiWyT
-	LEPJ0eXRZss5K375mOoWMOY2pjjroJQM48pSikS+gG8VB/ak/JvMNjvb7nfvAAlUQf8RvYOXziT
-	V+HxLuOkmHpNY44b1NG+aRxy0F3V3NwGhw7n8cxI+AcQ+fEibOwZ6mkaAO6oEAwpxIKP8VpS/F2
-	xN71vxrKxPZ2a8thQ8Yy8sj+4bNihSYtX3DGTeOp3DLFoanFKLka+GeYeffxZHdZiUv42Aj1S2r
-	K8WBq6/0nV1QqYhv6TCSgl4+Vhz7C6NWaqhP6+wRVuckBhqHOtxmtls8BRqpTUGJUkPZqYRlXOg
-	bKTVuf/RE8TK3ACf5Zm3UyFxk1guJpbie1nWJ6dPu08dn+GXlmGb+2DTFsurx9sYzPHY7bLGAJZ
-	WeUz06mMShAfwPEKQS/82nAb0spUV415ySJrp7kp6MjxvLWtHjLaLBiUibpKalqSN8WJNGAav7T
-	QkeOHjxp/TP4cHN8NavYyMrDYikpFqjaEt+uOmVas2E5/SWkRkxnbtWCYGp7dhwOcJt01gvHVeq
-	sVsVXV5IjNyHKi7cj7xpWyIzSDLeThE=
-X-Received: by 2002:a5d:5887:0:b0:4f1:5b9e:9234 with SMTP id ffacd0b85a97d-4f15b9e988fmr31131505f8f.13.1798726407788;
-        Thu, 31 Dec 2026 06:13:27 -0800 (PST)
+        bh=6hC5itd9JbqlgbG9KuWw3d/9jzyxsFM3eKf6J/LR85s=;
+        b=xz7+Rdnb+I9Npo3nepcqetCuw6vYVhZZsK+y4UkPu1ndec/9kbJ0+JOP6lngNGk7/G
+         E/V1glKMLu4Qed8nDz7nZRMheGSJrFexy1AXcj6BPMHhEwVKpL9N42XaLHejnXxYUMeQ
+         tQMahi3tQ2nZgJs4FzbFPhbbQvM4xAdcj7XnRgMBISnIqvFn+GEVhCxozsQgQRAqWq5B
+         FkUThMzJwvUMXWdCYIOAlqLOufH2tM4I/Eahy3/IilPXizgJ96rb9ZB2rEagjL1GgI3u
+         D5oiK9lDbYAin4LVbtk/iDmT7+lSyINHCPhjkW19hkTS1Lqg+tJe5Xs2Tr1xjmXbokr1
+         kNuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798726639; x=1799331439;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6hC5itd9JbqlgbG9KuWw3d/9jzyxsFM3eKf6J/LR85s=;
+        b=GRtsJB1ds46p15kE55XFHoZgsPWFncN4RSUual6gqEnpXUUIcXAwgaYNS3u/FgGi3Y
+         HdT+APWCGC0mVZaOD+5fh4ZzlQn2M+owtd5QJ82XUN18CzCayu/94HTGOBa0hDNZ1jfI
+         vP+6Y1q8ez1D2e/hWcLvi56xOm8+ELIDJsf6suwa25fqYUdgiOX+w02BHfetqlg9TYAq
+         rnnYDdC9hqd8Lh31YWVDW5XGqIpFDGOgpuiL9h0MgZ6Zeu/z4WY4/0UVBvakBwcNXKyL
+         LD0miom5DWoBBxa6HZkLPvFN92MrV0e4rrP20quaLX3yEa6dngvt1H+qHHm1rwuFC3e3
+         ej7A==
+X-Forwarded-Encrypted: i=1; AL+hErGPj27T1HuQjQ2rPbFXHBT4UVhkZgaL6gOfkePKhOjn4EH8JXXCeGNh7rSM2fZ1g2onEbG/3cU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG360ptoxRk1raufmiF54bGVM0nyh1XSDikOFcRviohbz4ogC93
+	1L3nQRyI8ozlplZYY12TzHOWOxymDgc1zWImx+xYRAqWomuZiRVulcOS
+X-Gm-Gg: AZFdTZe8J/4UgQdvGgoTNgZMzPSOQcsj2SX/THVQv2O9yOU7xe/6nVF7Y/+WHxci0eH
+	axDjpXpPJQbGIi44PzNoKgTFBSjxNg2hVl1LMQwx09nf9OlW9SK5XR1pqZDVuQ4/UIOvOKWRNxJ
+	juK5d9cvsWmSLzDf9SxRbSB1NTO1XPhQuu9QpZfYY2hOh8gfF/ZUbfiibR/y8lDYBAr81tRtXrO
+	FS0xPxpVaKB5fwF0duaaA3aKjN0QB8amQPTRQHN6jBtSlIdbBejV9O+foYVkeyMTYIZ505Zsy9z
+	8ZPsD1qDIMNekvsBL9v/yYE0Ixyl8j8oo+DWQIypfBq4tabDKPMl76igDUIgM6qr1st4YbDdMHd
+	MlPSK7lIT7cqIgUv6Dh0ykfO6uYl+DqXO87QsUFKz2WKFs3fTrGfjKp3KJ74Ts4AUfL1pJYCe9c
+	Wc9qEwlc7VaU68ZHuafmaOWVloFUgwvARrbsw2UhdqW0x9RKkUdwJI4LaeWWMFGq+qjlFOdjooa
+	v40B3OST57n5GGZeYV2EIB8MOYMOZjyn+Dh2kZUoEvKFEE9W9Vsh+LLCmU3Kuh5JarL/rLPuzmj
+	9CldGvLYpHhRpdusqaSSTwSC3K/lZMwV
+X-Received: by 2002:a05:6000:2409:b0:4f1:5f15:6fe5 with SMTP id ffacd0b85a97d-4f15f157272mr27285809f8f.54.1798726638862;
+        Thu, 31 Dec 2026 06:17:18 -0800 (PST)
 Received: from metepc ([2a02:6ea0:da08:3030::14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm70405369f8f.42.2026.12.31.06.13.25
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm75457010f8f.23.2026.12.31.06.17.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:13:27 -0800 (PST)
+        Thu, 31 Dec 2026 06:17:18 -0800 (PST)
 From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
+To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Avinash Dayanand <avinash.dayanand@intel.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	Ashish Shah <ashish.n.shah@intel.com>
-Subject: [PATCH iwl-net v2 3/3] i40e: check the number of queue pairs a VF configures
-Date: Thu, 31 Dec 2026 17:10:08 +0300
-Message-ID: <20261231141228.366722-5-omermetekaya0@gmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Mahesh Bandewar <maheshb@google.com>,
+	Petar Penkov <peterpenkov96@gmail.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net] tun: don't batch zerocopy packets
+Date: Thu, 31 Dec 2026 17:15:42 +0300
+Message-ID: <20261231141633.368934-2-omermetekaya0@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231141228.366722-2-omermetekaya0@gmail.com>
-References: <20261231141228.366722-2-omermetekaya0@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,37 +106,45 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i40e_vc_config_queues_msg() accepts up to I40E_MAX_VF_QUEUES entries and
-checks that each queue ID is valid, but not that IDs are unique. A VF can
-repeat an ID to get vsi->num_queue_pairs set to a value above its
-allocation. i40e_vsi_stop_rings() uses that number for the Rx queues, so
-the next reset of the VF also stops queues of other VSIs.
+A zerocopy skb sent with MSG_MORE can sit in sk_write_queue until the next
+packet arrives. vhost_net_flush() waits for all outstanding zerocopy
+buffers, so stopping the backend at that point hangs in uninterruptible
+sleep.
 
-Reject requests with more queue pairs than the VSI owns.
+Flush the queue right away for zerocopy skbs.
 
-Found by Sashiko. Compile tested only.
+Found by Sashiko. Tested in QEMU with
+vhost_net.experimental_zcopytx=1, with rx-frames and with IFF_NAPI:
+VHOST_NET_SET_BACKEND hung before and returns after the change.
 
-Fixes: 5f5e33b69709 ("i40e: set num_queue_pairs to num configured by VF")
+Fixes: 5503fcecd49f ("tun: rx batching")
+Fixes: 943170998b20 ("tun: enable NAPI for TUN/TAP driver")
 Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
 ---
- drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c | 4 ++++
- 1 file changed, 4 insertions(+)
+How to test: zerocopy with rx-frames set, stop the backend after a packet sent with MSG_MORE
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
-index 2c17b29997..5e03b13e0d 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
-@@ -2372,6 +2372,10 @@ static int i40e_vc_config_queues_msg(struct i40e_vf *vf, u8 *msg)
- 			aq_ret = -EINVAL;
- 			goto error_param;
- 		}
-+	} else if (qci->num_queue_pairs >
-+		   pf->vsi[vf->lan_vsi_idx]->alloc_queue_pairs) {
-+		aq_ret = -EINVAL;
-+		goto error_param;
- 	}
+ drivers/net/tun.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index 684b9b86f..a72a42258 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -2000,10 +2000,12 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		skb->protocol = eth_type_trans(skb, tun->dev);
  
- 	vsi_id = qci->vsi_id;
+ 	/* copy skb_ubuf_info for callback when skb has no error */
+-	if (zerocopy)
++	if (zerocopy) {
+ 		skb_zcopy_init(skb, msg_control);
+-	else if (msg_control)
++		more = false;
++	} else if (msg_control) {
+ 		net_zcopy_complete(NULL, msg_control, false);
++	}
+ 
+ 	skb_reset_network_header(skb);
+ 	skb_probe_transport_header(skb);
 -- 
 2.43.0
 
