@@ -1,88 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708454;
-	b=c5aT38jv7CJRS7WjwyFfEmKM+I09jMamkJfbRTF2cqGwP1Vh8LiCyiGf5RIFJOgWB7Xm
-	 fPZwottTTrvcBpFXSK5BARhnbhiMcQ45qy9UDPxJHpq9tuNbpRkq8GKZ2ZoL5M8PKapLz
-	 0hTnc60NvR/EHgRaAaWgvWJPzpONiHTwIXCwQ1bcuIdxARWiL5wvM6tue3xHmgFzoKUO6
-	 H2JJ5i50GRdIfLULEYOCLYqa61t6OR+wfvjQwTL/d08QBdvx7weRxD4OlItdpD7YcxMer
-	 FE291kSp/hgWOmLDVoGmosfqWt+3IlC2JAOLuXIn3Wwx6R2KB5KqttwMiZxPz8j0wqQ==
+	t=1798708592;
+	b=1mnbelD01xAHRYmwn0g4eJyshOQj0tyTAVgBLwPt8tcBz4BCdYOS/G7i9HnM2L1TO5RU
+	 rDqONjAGTl+X9UuKdNC5Todmk1cxF6oMvtM4Ulo2CunvOmNMhVXeG482PsGKBU8JiOpom
+	 HM5JE5ClbLUuA7NWk2EmWSYm4NcOPqWNurUgVrjNUDfVlkn0bvkW0UWdpk4J1d2QGmDfG
+	 CHWe4ryVEQp8HQPKP35Gm/Asll3HOhDKndQtNRHJfXMvnbZyODBDKKVatD5RR+GJBMKEV
+	 fhDu4EZPuE/mpRKGlEJu+0Py07r6LKHcbwPxmLZCD7xYktdkVZqWxOSnNDQeQmK+Gaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708454;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=bbMyX59ucl3m5EouE44F8oZB8CDR4944G5q5OTuVjTk=;
-	b=1d6SDRwjPZgbQbhmdPMhfAofi52oB6thI7N0wSob7OpylWI8faDzNc+5ug3vi5MF9SR4
-	 Ai4GDpOtyMaB81d104KhAIdIli/TNfV5qd1OXZLF9+doCKwSIdJyYGWVGczIzzDEGim/q
-	 ruYCvPqIB+oEulMYHFxL+tICEjxwf1Y8Ifo3EEizz/1NrYPRL2W4kaIhTXwqTF2Ta8D0m
-	 rU+2dFqobPEnenVlDGhK0lwyr2Q00AJf2yCPMVFwwdJpAnplcprxl8iWKCuPby1MdPJNw
-	 vMShScu6VGOb00c6lNMLEv/taTWnM3F28TApMyD0J/6W/R9DNarKZZTcvxhC32YrClg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708592;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=uBPg+pMtTbnAsop7uiZd9I7DDyhC7PPJPziRqiht5C3KEyZUP4Rug4IYyOdNIXJV3qEf
+	 1hUrGSeKN7XdVKY4MFexsnl4F+tTjjfPI7wMApoZFqE9j+ALlILUNBe4GEGVzLZ6yLeob
+	 Gl5EKxJReaOkhMl9tpG8Zatqj39S618PWYjp9Nveh2ZjWLrSLitvRckWPZJ3US5TdDMfE
+	 m0hvJOgmyOb5e31RgUtcdpwFhH4B6gh1IqgdH9CH3C0vUfYXKZldl7gngW8kKcyl77WKW
+	 DgcEbgxeYQ1bqfl33i0xYO8ju+g77hN8pw1y971PQiyms2fGt4OW6pL3MpJPgTSjaSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="Oe/aD0+5";
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K4piW/OJ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182B1606A690
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 182B1606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D75606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:16:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Oe/aD0+5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798708454; x=1830244454;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=bbMyX59ucl3m5EouE44F8oZB8CDR4944G5q5OTuVjTk=;
-  b=Oe/aD0+5E1Q8wOZwLDgXxMdH4SvCAs9TNnDP9YTqERwIIVcIP7XD1jdU
-   S6NPVEokHfImZR892tkDmRgQt0PMRs5PFaC3e6DIn0OGJ/sZ5aWkhoIEJ
-   67BCghEiLVW1WYmBDQEaJjBFVloS0ygKG1a+2A/nVP4Sw66EEgQUWi+qc
-   7RxxtUrmCprQWcKTPlARduCMH+8/gi9lKyZn23t9yae6eQDBDwfAyJ2za
-   WCrF+1viLDcVDR8QVKBa9ccYArdXeSvl+YmneqtEyv0RVkpwnY1oham/n
-   jrPv8nyZtpEXRl+WQ6VBUJ3806dDUxHJVx2RCJFO7EQmjIHCnFKi3nKDh
-   Q==;
-X-CSE-ConnectionGUID: 7MToVcf5SYiUKJx2aFE49w==
-X-CSE-MsgGUID: a9JvcJjZSsuoieB99p6sQg==
-X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
-   d="scan'208";a="38502126"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 09:14:11 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:23977]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.171:2525] with esmtp (Farcaster)
- id 4349cc21-2427-4911-b847-3480741b102e; Thu, 31 Dec 2026 09:14:11 +0000 (UTC)
-X-Farcaster-Flow-ID: 4349cc21-2427-4911-b847-3480741b102e
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Thu, 31 Dec 2026 09:14:11 +0000
-Received: from dev-dsk-giladben-1b-8ae09a52.eu-west-1.amazon.com (10.13.227.3)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Thu, 31 Dec 2026 09:14:07 +0000
-From: Gilad Ben Yakov <giladben@amazon.com>
-To: Jakub Kicinski <kuba@kernel.org>, <netdev@vger.kernel.org>
-CC: Gilad Ben Yakov <giladben@amazon.com>, Eric Dumazet <edumazet@google.com>,
-	Paolo Abeni <pabeni@redhat.com>, David Woodhouse <dwmw@amazon.com>, "Zorik
- Machulsky" <zorik@amazon.com>, Alexander Matushevsky <matua@amazon.com>,
-	Saeed Bshara <saeedb@amazon.com>, Matt Wilson <msw@amazon.com>, "Anthony
- Liguori" <aliguori@amazon.com>, Nafea Bshara <nafea@amazon.com>, "Evgeny
- Schmeilin" <evgenys@amazon.com>, Netanel Belgazal <netanel@amazon.com>, "Ali
- Saidi" <alisaidi@amazon.com>, Benjamin Herrenschmidt <benh@amazon.com>,
-	Arthur Kiyanovski <akiyano@amazon.com>, David Arinzon <darinzon@amazon.com>,
-	Evgeny Ostrovsky <evostrov@amazon.com>, "Ofir Tabachnik" <ofirt@amazon.com>,
-	Yuval Sarna <ysarna@amazon.com>, Shai Brandes <shaibran@amazon.com>,
-	<ena-linux-upstream-maintainers@amazon.com>, "Osama Abboud"
-	<osamaabb@amazon.com>
-Subject: [PATCH v1 net] net: ena: extend support to 256 reset reasons
-Date: Thu, 31 Dec 2026 09:13:58 +0000
-Message-ID: <20261231091402.3128-1-giladben@amazon.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4piW/OJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08F381F000DB;
+	Thu, 31 Dec 2026 09:16:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798708592;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=K4piW/OJbLzOkuvQPqUGas0K12J2G9oV6fF2r0tGBtnXjX6HVaaGkYnI/bgM+Jv9w
+	 AMVI+Wt+KlfbRJlJBDCEJYAWI21GCgepJXvvgi9mIMJPRhMJEphUj9AX0DRoIMKfFf
+	 qaQVAybGBq7p80FO9AY/kbnqLxhvKMR/C8t3zlvogB2ubEbMoWakgP1dzkmlbABPYZ
+	 rsj5KD92fj4DWjKkrw6VfWEy0ytOIwSnBLBEaLB/A6e53PihC/C/XbjZHRFZuo6sh2
+	 HL+2Yti1h/WG37pOJDbiMGpLjL0j8+RmGAI0ipYY6wVIV+hwsH5gLtTHGyyBcqPYkT
+	 lNi1ORpX4svXA==
+From: netdev-bot+sinfo@kernel.org
+To: Gilad Ben Yakov <giladben@amazon.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
+ Eric Dumazet <edumazet@google.com>, Paolo Abeni <pabeni@redhat.com>,
+ David Woodhouse <dwmw@amazon.com>, Zorik Machulsky <zorik@amazon.com>,
+ Alexander Matushevsky <matua@amazon.com>, Saeed Bshara <saeedb@amazon.com>,
+ Matt Wilson <msw@amazon.com>, Anthony Liguori <aliguori@amazon.com>,
+ Nafea Bshara <nafea@amazon.com>, Evgeny Schmeilin <evgenys@amazon.com>,
+ Netanel Belgazal <netanel@amazon.com>, Ali Saidi <alisaidi@amazon.com>,
+ Benjamin Herrenschmidt <benh@amazon.com>,
+ Arthur Kiyanovski <akiyano@amazon.com>, David Arinzon <darinzon@amazon.com>,
+ Evgeny Ostrovsky <evostrov@amazon.com>, Ofir Tabachnik <ofirt@amazon.com>,
+ Yuval Sarna <ysarna@amazon.com>, Shai Brandes <shaibran@amazon.com>,
+ ena-linux-upstream-maintainers@amazon.com, Osama Abboud <osamaabb@amazon.com>
+Subject: Re: [PATCH v1 net] net: ena: extend support to 256 reset reasons
+Date: Thu, 31 Dec 2026 09:16:30 +0000
+Message-ID: <179870859054.3287.8684365588948964101@kernel.org>
+In-Reply-To: <20261231091402.3128-1-giladben@amazon.com>
+References: <20261231091402.3128-1-giladben@amazon.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,129 +71,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-The driver writes the reset reason to bits 28-31 of the DEV_CTL
-register, which holds only 16 reasons (0-15). Reason 16,
-ENA_REGS_RESET_RX_DESCRIPTOR_MALFORMED, added in [1], does not fit
-and is written as 0, so the device sees a normal reset.
+Hi!
 
-Extend the reset reason to 8 bits. Devices that advertise the
-ENA_ADMIN_EXTENDED_RESET_REASONS capability read the 4 most significant
-bits of the reason from bits 24-27. Bits 28-31 keep the 4 least
-significant bits, so reasons 0-15 are written as before. On a device
-without the capability, a reason above 15 is sent as
-ENA_REGS_RESET_GENERIC.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-[1]: See Fixes.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Fixes: b37b98a3a0c1 ("net: ena: Add validation for completion descriptors consistency")
-Signed-off-by: Osama Abboud <osamaabb@amazon.com>
-Signed-off-by: Gilad Ben Yakov <giladben@amazon.com>
----
- .../net/ethernet/amazon/ena/ena_admin_defs.h  |  1 +
- drivers/net/ethernet/amazon/ena/ena_com.c     | 23 +++++++++++++++++--
- drivers/net/ethernet/amazon/ena/ena_com.h     | 10 ++++++++
- .../net/ethernet/amazon/ena/ena_regs_defs.h   |  2 ++
- 4 files changed, 34 insertions(+), 2 deletions(-)
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-diff --git a/drivers/net/ethernet/amazon/ena/ena_admin_defs.h b/drivers/net/ethernet/amazon/ena/ena_admin_defs.h
-index 898ecd9..f504e64 100644
---- a/drivers/net/ethernet/amazon/ena/ena_admin_defs.h
-+++ b/drivers/net/ethernet/amazon/ena/ena_admin_defs.h
-@@ -70,6 +70,7 @@ enum ena_admin_aq_caps_id {
- 	/* ENA SRD customer metrics */
- 	ENA_ADMIN_ENA_SRD_INFO                      = 1,
- 	ENA_ADMIN_CUSTOMER_METRICS                  = 2,
-+	ENA_ADMIN_EXTENDED_RESET_REASONS	    = 3,
- };
- 
- enum ena_admin_placement_policy_type {
-diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/ethernet/amazon/ena/ena_com.c
-index 9b14cdd..4ee853b 100644
---- a/drivers/net/ethernet/amazon/ena/ena_com.c
-+++ b/drivers/net/ethernet/amazon/ena/ena_com.c
-@@ -2358,6 +2358,7 @@ void ena_com_aenq_intr_handler(struct ena_com_dev *ena_dev, void *data)
- int ena_com_dev_reset(struct ena_com_dev *ena_dev,
- 		      enum ena_regs_reset_reason_types reset_reason)
- {
-+	u32 reset_reason_msb, reset_reason_lsb;
- 	u32 stat, timeout, cap, reset_val;
- 	int rc;
- 
-@@ -2383,8 +2384,26 @@ int ena_com_dev_reset(struct ena_com_dev *ena_dev,
- 
- 	/* start reset */
- 	reset_val = ENA_REGS_DEV_CTL_DEV_RESET_MASK;
--	reset_val |= (reset_reason << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT) &
--		     ENA_REGS_DEV_CTL_RESET_REASON_MASK;
-+
-+	/* For backward compatibility, device will interpret
-+	 * bits 24-27 as MSB, bits 28-31 as LSB
-+	 */
-+	reset_reason_lsb = FIELD_GET(ENA_RESET_REASON_LSB_MASK, reset_reason);
-+
-+	reset_reason_msb = FIELD_GET(ENA_RESET_REASON_MSB_MASK, reset_reason);
-+
-+	reset_val |= reset_reason_lsb << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT;
-+
-+	if (ena_com_get_cap(ena_dev, ENA_ADMIN_EXTENDED_RESET_REASONS))
-+		reset_val |= reset_reason_msb << ENA_REGS_DEV_CTL_RESET_REASON_EXT_SHIFT;
-+	else if (reset_reason_msb) {
-+		/* In case the device does not support intended
-+		 * extended reset reason fallback to generic
-+		 */
-+		reset_val = ENA_REGS_DEV_CTL_DEV_RESET_MASK;
-+		reset_val |= (ENA_REGS_RESET_GENERIC << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT) &
-+			      ENA_REGS_DEV_CTL_RESET_REASON_MASK;
-+	}
- 	writel(reset_val, ena_dev->reg_bar + ENA_REGS_DEV_CTL_OFF);
- 
- 	/* Write again the MMIO read request address */
-diff --git a/drivers/net/ethernet/amazon/ena/ena_com.h b/drivers/net/ethernet/amazon/ena/ena_com.h
-index 64df2c4..e0253b4 100644
---- a/drivers/net/ethernet/amazon/ena/ena_com.h
-+++ b/drivers/net/ethernet/amazon/ena/ena_com.h
-@@ -19,6 +19,8 @@
- #include <linux/wait.h>
- #include <linux/netdevice.h>
- 
-+#include <linux/bitfield.h>
-+
- #include "ena_common_defs.h"
- #include "ena_admin_defs.h"
- #include "ena_eth_io_defs.h"
-@@ -42,6 +44,14 @@
- #define ADMIN_CQ_SIZE(depth)	((depth) * sizeof(struct ena_admin_acq_entry))
- #define ADMIN_AENQ_SIZE(depth)	((depth) * sizeof(struct ena_admin_aenq_entry))
- 
-+/* Macros used to extract LSB/MSB from the
-+ * enums defining the reset reasons
-+ */
-+#define ENA_RESET_REASON_LSB_OFFSET			    0
-+#define ENA_RESET_REASON_LSB_MASK			    0xf
-+#define ENA_RESET_REASON_MSB_OFFSET			    4
-+#define ENA_RESET_REASON_MSB_MASK			    0xf0
-+
- #define ENA_CUSTOMER_METRICS_BUFFER_SIZE 512
- 
- /*****************************************************************************/
-diff --git a/drivers/net/ethernet/amazon/ena/ena_regs_defs.h b/drivers/net/ethernet/amazon/ena/ena_regs_defs.h
-index 51068dc..2624500 100644
---- a/drivers/net/ethernet/amazon/ena/ena_regs_defs.h
-+++ b/drivers/net/ethernet/amazon/ena/ena_regs_defs.h
-@@ -104,6 +104,8 @@ enum ena_regs_reset_reason_types {
- #define ENA_REGS_DEV_CTL_QUIESCENT_MASK                     0x4
- #define ENA_REGS_DEV_CTL_IO_RESUME_SHIFT                    3
- #define ENA_REGS_DEV_CTL_IO_RESUME_MASK                     0x8
-+#define ENA_REGS_DEV_CTL_RESET_REASON_EXT_SHIFT             24
-+#define ENA_REGS_DEV_CTL_RESET_REASON_EXT_MASK              0xf000000
- #define ENA_REGS_DEV_CTL_RESET_REASON_SHIFT                 28
- #define ENA_REGS_DEV_CTL_RESET_REASON_MASK                  0xf0000000
- 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.47.3
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
