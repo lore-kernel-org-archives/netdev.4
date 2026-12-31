@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714074;
-	b=3aCnXEAvftaIJaOsDmPw2FDjqIw+5jrQfoP9dXClt2u/xJFWNuwsD5DAwpVPj55P5klU
-	 FVif22W7HvwXRGfHaWIix6W6CHe936UUcILekJ/l/7r/FXkBMccGa3tAu3q7Vuk5Sbf2O
-	 TuJqWIo1CBlcYXB2bcCAyTqNKnMz/qC5EXa9Mymju/Dh+bZZvnmJUUpT6OfZRZsjRQD1c
-	 UhcBBJ/V/PNhHu6Uo2WWZTP7j/LnZOXcOgx5ZQaHGDwYmM4f654TJOm0zvzUgnNgYYlQT
-	 gbOZYhM3KUhuiaJAXNN8VJahVm6qoZOPzA9mvsk26GazdyLedEz+D21BUbr2S1e9IVw==
+	t=1798714556;
+	b=V16x4Cw8kx3BXt6fFoAOvdkXkJ8UwLrVqauFUfDdheWPStcHF9qmcEskiyPa8C3o/nSk
+	 s8TcKpdJpWS2oTL4KA1nKPfDJ22CryQLPjxByQYm83EpQZCISMUwczhEbfurQj4pvbM16
+	 0xAi+cN4stQk8wxPq048RI2ERP73sHP0BEVHSzcohdvEBjC1nVj+AARjhC56GLyejAtd4
+	 5dEd0Q1IraJo/TToNmoAXOpE74K0NuuNkoJnbGLArJ27sMa6Krf6tpq5fOULbTSCZpX41
+	 MKttdm28+GIF2aq2AenN5opfbt/4pmmZfF2DM0uuEqnuLNLbhwrbccE7DVKHdCJoTug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714074;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xXI7lxUfnrqeOABLM+GyUXFUMM2qKfzVCv12EvSr0/w=;
-	b=SeKKZbd9CcALkgpRatskScpCfpg/VjAAg4hiq4Up2xfJ7qvedQ+pWriciOrpiIGosCqe
-	 WG3YXCvZPV1KFFYeH6Vj6lK4j0mUs2gpwywZKsneSmOK2yUJ340Fws7fA4aNakH9nxuQV
-	 gXutkFnhaHCLmuTm2wWMq/wCTlrgk3cQM2UQ/PkUPHTZJ3D5MnStdj6W4rjsWwizncw1W
-	 yfIDvihWqGof7ZijfsjOddK93qlJfHRFZT+HRtjOUy2HcJE7M1Dzfs9G6Elz3t3F8lvsA
-	 LgYQZbbBJ6iCA6aIR1DPaAXRBv9ppb3iU9/5jPTU9BYK1Tz43yooGQAIYkAT1OAO9xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714556;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oU4eo2guZnNYhCMtL78ValHnRbh0uRDquGiE12j6avE=;
+	b=D8krbe1R4CSwvhCDrTTpHI5gB0cEqekOf5vCqgNFsSvaD1z+iYpnpTIemykio7pSBjGY
+	 02dNRCXmnMUUMFFoGFXUp6HIwi1xa/lDGiFK4UFunOgjeTQMQqt4CS58CFGAW/vOJ2ALL
+	 vfHLaYvkPmzhCCdq2T7084eoStcEs0o3qna8bwZOr6GiRYkERHJPH7ye1dEXpNBizQXvS
+	 5AQu11fuLlEUIITm51BwJbFQUdmURbLkbjOVY2oaed40k6CyzlcXIo04LG8mUOsbUT6xi
+	 Hr/bzE82KBvBMVGTl9nYK9BH6pU61maf1qeDNYnMvybXmbywNrCIwY10wKCWK4IaDww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZzrTdu5/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxVKM9uh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4062606A31F;
-	Thu, 31 Dec 2026 10:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5801B606A31F;
+	Thu, 31 Dec 2026 10:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzrTdu5/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C4DD1F000DA;
-	Thu, 31 Dec 2026 10:47:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxVKM9uh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A911F000DA;
+	Thu, 31 Dec 2026 10:55:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798714074;
-	bh=xXI7lxUfnrqeOABLM+GyUXFUMM2qKfzVCv12EvSr0/w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZzrTdu5/rgEYXthSTDaXu3MPDs+46hFtZOKSmCryCt6kg0k7FQwksVy9zin92YzeR
-	 6loeMmsuuNcSGOAbKHf4EgTDkYxNCdtc6ojn0slR8ZhiDrVN19+p+RMs7vh2WKhx+t
-	 0wyhUfdV3WtSSV4L50yms+mY+Y/uAuc6FMw5AYTvftHF4Bi6E2zZwdwlESdFF+Jw8t
-	 wh6mXM6mmsoJIGhTSmJ3D83vrvFhfTNzkgu8tmKemDcSgohzSXx9dPMtiGS7khogRF
-	 guGScuGBcuIiry3+GCeQXYW3bcV6ytS3mHY11TS1DI/WchvewkIbcwhJisxErLK8Mz
-	 VijnVWRYNkBMQ==
-Message-ID: <46e45123-a45f-4418-8a03-efdaed7c5f10@kernel.org>
-Date: Thu, 31 Dec 2026 11:47:42 +0100
+	s=k20260515; t=1798714556;
+	bh=oU4eo2guZnNYhCMtL78ValHnRbh0uRDquGiE12j6avE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=DxVKM9uhaRxu+32GZ9+Ds5hv5Spr4djcbFRmjjipTczWfVlhfYkyfCNjHKFvbh/On
+	 A2oxSVt9dySMyftAD1P3N0UR8G2xX4Py4MeXmW5zeiW8pGqhe0q/uStY1V2QTVm5wS
+	 EBDjQ9LJt5bC9Zzyel3ZzokSsrnHSCbbhqt6WQzYW33BBYy7udXA/OUkdVAH6mYRdG
+	 jz7wfEPr5S4bg/IyK9JTzDUl5AS642nZqO20KOU72JcxsRYhSh4YhJhTNGXnLkKV4g
+	 MNl/qK3cMQGeiG02rcbIw3xl69X10CPp1xtlHHi7FPfxYErftAZOS67R9NYPK0Jhhg
+	 AHwindtGND/YQ==
+Subject: Re: [PATCH net] net: phonet: protect GPRS socket callbacks with RCU
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: courmisch@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 31 Dec 2026 10:55:55 +0000
+Message-ID: <179871455514.2435140.7565029904359505541@kernel.org>
+In-Reply-To: <179852005539.515.13262833247922613396.phonet-gprs-rcu-v1@b4>
+References: <179852005539.515.13262833247922613396.phonet-gprs-rcu-v1@b4>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,146 +62,321 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH bpf v3 1/2] bpf, lsm: fix bpf_setsockopt() on a half set
- up child in inet_csk_clone
-Content-Language: fr
-To: Stanislav Fomichev <sdf.kernel@gmail.com>,
- Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: bpf@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>,
- Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- Xu Kuohai <xukuohai@huawei.com>, Stanislav Fomichev <sdf@fomichev.me>,
- netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org
-References: <20261130041156.295524-1-jiayuan.chen@linux.dev>
- <aw210V3gzbekQ0zu@devvm16445.scu0.facebook.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <aw210V3gzbekQ0zu@devvm16445.scu0.facebook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Stan, Jiayuan,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-(sorry for the delay, I missed your question)
+Critical: 0 · High: 0 · Medium: 1 (4) · Low: 2
 
-On 30/11/2026 18:45, Stanislav Fomichev wrote:
-> On 11/30, Jiayuan Chen wrote:
->> security_inet_csk_clone() is called at the end of inet_csk_clone_lock().
->> The child is locked, which is why the hook is in
->> bpf_lsm_locked_sockopt_hooks, but it is not set up yet. So
->> bpf_setsockopt() from a lsm_cgroup prog is wrong there for:
->>
->>  - SO_KEEPALIVE, TCP_KEEPIDLE: arm the keepalive timer before
->>    tcp_init_xmit_timers() sets it up.
->>  - IPV6_TCLASS: writes to the ipv6_pinfo of the listener.
->>  - TCP_CONGESTION: puts icsk->icsk_ca_ops, which the child holds no
->>    reference on.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-(...)
+- [Medium] The smp_rmb() in gprs_write_space() is documented as pairing
+  with rcu_assign_sk_user_data() in gprs_detach(), but that call gives…
+- [Low] The patch changes the "attached" message in gprs_attach() from
+  printk(KERN_DEBUG) to netdev_dbg(), but leaves the matching "detached"…
+- [Low] The smp_wmb() added in gprs_attach() to publish sk_user_data
+  before the callbacks has no matching read barrier on the lockless…
 
->> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
->> index 00677fb3efcd..a0fd3ce812c8 100644
->> --- a/net/mptcp/subflow.c
->> +++ b/net/mptcp/subflow.c
->> @@ -1602,6 +1602,10 @@ static void subflow_write_space(struct sock *ssk)
->>  {
->>  	struct sock *sk = mptcp_subflow_ctx(ssk)->conn;
->>  
->> +	/* bpf_setsockopt() on a passive subflow that has no msk yet */
-> 
-> This one maybe reword to '/* bpf_setsockopt from security_inet_csk_clone */'?
-> (unless MPTCP people have some ideas how to make it work properly)
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but while GPRS
+  is attached, gprs_write_space() and gprs_state_change() act only on…
+- [Medium] This problem wasn't introduced by this patch, but
+  gprs_attach() installs gprs_data_ready() and returns without draining…
+- [Medium] This problem wasn't introduced by this patch, but gprs_xmit()
+  charges the full skb->truesize to the PEP socket with…
+- [Medium] This problem wasn't introduced by this patch, but gprs_xmit()
+  calls netif_stop_queue(dev) and then re-checks pep_writeable(sk) with…
 
-@Stan: I don't have a better idea than this NULL check, and I think
-nothing is lost by returning early here, e.g.
+--
 
-- SO_SNDBUF: the value is kept on the subflow, and the msk takes it into
-  account later
+net: phonet: protect GPRS socket callbacks with RCU
 
-- TCP_NOTSENT_LOWAT: sk_write_space() is only called to wake up writers,
-  and there are none yet
+This commit protects sk->sk_user_data with RCU in the GPRS socket callbacks,
+so that gprs_write_space() called from sock_wfree() no longer races with
+gprs_detach(). It also moves the pn->ifindex updates, the sock_hold() and the
+detach check under lock_sock(sk).
 
-Maybe setting "conn" before the LSM hook could help, but I don't think
-it is a good idea: it looks complex and wouldn't fit well here.
+> diff --git a/net/phonet/pep-gprs.c b/net/phonet/pep-gprs.c
+> index 7f68d8662cfb0..7680c52310d32 100644
+> --- a/net/phonet/pep-gprs.c
+> +++ b/net/phonet/pep-gprs.c
 
-(About the comment, I would keep the current one: a BPF CC can also
-reach this check without the LSM hook according to the commit message, no?)
+[ ... ]
 
+> @@ -137,23 +141,41 @@ static int gprs_recv(struct gprs_dev *gp, struct sk_buff *skb)
 
-@Jiayuan: thank you for this fix! It looks like this NULL deref is a
-different bug, reachable since v5.15 without the LSM hook. Can you
-eventually fix it in a dedicated patch of this series, with only the
-second Fixes tag, please?
+[ ... ]
 
-That will also help the backports: this check can be applied as is,
-while moving the LSM hook needs more work in the stable versions still
-having DCCP and chtls.
+>  static void gprs_write_space(struct sock *sk)
+>  {
+> -	struct gprs_dev *gp = sk->sk_user_data;
+> +	void (*write_space)(struct sock *sk) = NULL;
+> +	struct gprs_dev *gp;
+>  
+> -	if (netif_running(gp->dev))
+> -		gprs_writeable(gp);
+> +	rcu_read_lock();
+> +	gp = rcu_dereference_sk_user_data(sk);
+> +	if (gp) {
+> +		if (netif_running(gp->dev))
+> +			gprs_writeable(gp);
 
+[Severity: Medium]
+This is a pre-existing issue, but can a task already sleeping in
+pep_sendmsg() miss its wakeup while GPRS is attached?
 
-BTW, and not for this series: from what I see in the code (not tested),
-a BPF CC can also call bpf_tcp_send_ack() from set_state(), when it is
-called by tcp_ca_openreq_child(). If yes, mptcp_established_options()
-would then use the same NULL msk. But if I'm not mistaken, it doesn't
-look safe with plain TCP either: rcv_mss is still 0, so
-__tcp_select_window() would divide by 0 without window scaling, no?
-Should this helper be refused at this stage?
+When gp is set, gprs_write_space() only wakes the netdev queue, and
+gprs_state_change() only stops the queue and drops the carrier. Neither calls
+the saved old_write_space or old_state_change callback.
 
-Cheers,
-Matt
+If one thread is waiting for credits here:
+
+net/phonet/pep.c:pep_sendmsg() {
+    ...
+	done = sk_wait_event(sk, &timeo, atomic_read(&pn->tx_credits), &wait);
+    ...
+}
+
+and another thread then enables PNPIPE_ENCAP_IP, a later credit grant or pipe
+disconnect does not wake sk_sleep(sk).
+
+gprs_detach() restores the callbacks without waking anyone, so the task would
+stay asleep after detach until a signal or another event arrives. Should these
+callbacks also forward to the saved ones, or should gprs_detach() issue a
+wakeup?
+
+> +	} else {
+> +		/* Pairs with rcu_assign_sk_user_data() in gprs_detach(). */
+> +		smp_rmb();
+> +		write_space = READ_ONCE(sk->sk_write_space);
+> +	}
+> +	rcu_read_unlock();
+> +
+> +	if (write_space && write_space != gprs_write_space)
+> +		write_space(sk);
+>  }
+>  
+>  /*
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but could gprs_xmit(), which
+follows gprs_write_space() in net/phonet/pep-gprs.c, leave the TX queue
+stopped while credits are available?
+
+net/phonet/pep-gprs.c:gprs_xmit() {
+    ...
+	netif_stop_queue(dev);
+	if (pep_writeable(sk))
+		netif_wake_queue(dev);
+    ...
+}
+
+There is no full barrier between setting the queue's XOFF bit and reading
+tx_credits. On a weakly ordered CPU this seems possible:
+
+CPU0 gprs_xmit()                    CPU1 pipe_rcv_status()
+  reads tx_credits == 0
+                                      sets tx_credits = 1
+                                      gprs_write_space()
+                                        queue not seen as stopped,
+                                        wake is skipped
+  XOFF bit becomes visible
+
+Would smp_mb__after_atomic() between the two calls close this, as
+netif_txq_try_stop() does?
+
+[Severity: Medium]
+This is a pre-existing issue, but does the gprs_xmit()->pep_write() path leave
+sk->sk_wmem_alloc elevated for skbs that carry a frag_list?
+
+gprs_xmit() charges the full truesize to the PEP socket:
+
+net/phonet/pep-gprs.c:gprs_xmit() {
+    ...
+	skb_orphan(skb);
+	skb_set_owner_w(skb, sk);
+	len = skb->len;
+	err = pep_write(sk, skb);
+    ...
+}
+
+On a pipe that is not aligned, pep_write() then reduces truesize while the
+socket still owns the skb:
+
+net/phonet/pep.c:pep_write() {
+    ...
+	skb->len -= flen;
+	skb->data_len -= flen;
+	skb->truesize -= flen;
+    ...
+}
+
+When the skb is freed, sock_wfree() uncharges only the reduced truesize, so
+flen stays charged for each such packet.
+
+gprs_setup() advertises NETIF_F_FRAGLIST, and gprs_recv() builds frag_list
+skbs for misaligned data, so forwarding between two gprs interfaces looks like
+one way to get here.
+
+After gprs_detach() and close(), would sk_wmem_alloc then never reach zero, so
+that the PEP socket is never freed?
+
+[ ... ]
+
+> @@ -273,18 +295,22 @@ int gprs_attach(struct sock *sk)
+>  		err = -EINVAL;
+>  		goto out_rel;
+>  	}
+> -	sk->sk_user_data	= gp;
+> +	sock_hold(sk);
+>  	gp->old_state_change	= sk->sk_state_change;
+>  	gp->old_data_ready	= sk->sk_data_ready;
+>  	gp->old_write_space	= sk->sk_write_space;
+> -	sk->sk_state_change	= gprs_state_change;
+> -	sk->sk_data_ready	= gprs_data_ready;
+> -	sk->sk_write_space	= gprs_write_space;
+> +	rcu_assign_sk_user_data(sk, gp);
+> +	/* Ensure sk_user_data is published before installing callbacks. */
+> +	smp_wmb();
+
+[Severity: Low]
+Which read barrier does this smp_wmb() in gprs_attach() pair with?
+
+The lockless reader does:
+
+sock_wfree()
+  sk_write_space = READ_ONCE(sk->sk_write_space);
+  sk_write_space(sk);
+    gprs_write_space()
+      gp = rcu_dereference_sk_user_data(sk);
+
+There is no read barrier between the two loads, and the smp_rmb() in
+gprs_write_space() comes after the sk_user_data load. A weakly ordered CPU
+could run the newly installed gprs_write_space() and still see the old NULL
+sk_user_data.
+
+The new NULL check makes this harmless as far as I can tell, but the comment
+describes an ordering that the reader does not get.
+
+Could gprs_write_space() use an smp_rmb() before loading sk_user_data?
+Alternatively, could the smp_wmb() be dropped, with a comment saying that NULL
+is tolerated during attach?
+
+> +	WRITE_ONCE(sk->sk_state_change, gprs_state_change);
+> +	WRITE_ONCE(sk->sk_data_ready, gprs_data_ready);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but what happens to packets already
+in sk->sk_receive_queue when gprs_attach() installs gprs_data_ready()?
+
+gprs_attach() returns without draining the queue. With
+PN_ONE_CREDIT_FLOW_CONTROL, a data packet queued before attach has already
+used the only RX credit:
+
+net/phonet/pep.c:pipe_do_rcv() {
+    ...
+		pn->rx_credits--;
+		queue = &sk->sk_receive_queue;
+		goto queue;
+    ...
+}
+
+On the GPRS side the credit is only returned by pep_read(), which is only
+called from gprs_data_ready(). The peer has no credit to send the data packet
+that would trigger that call.
+
+Can GPRS receive stall here until a control request arrives or userspace calls
+recvmsg() on the socket?
+
+> +	WRITE_ONCE(sk->sk_write_space, gprs_write_space);
+> +
+> +	ifindex = dev->ifindex;
+> +	WRITE_ONCE(pep_sk(sk)->ifindex, ifindex);
+> +	netdev_dbg(dev, "attached\n");
+
+[Severity: Low]
+Was it intended to convert only the attached message in gprs_attach()?
+
+The matching message in gprs_detach() is still an unconditional printk:
+
+	printk(KERN_DEBUG"%s: detached\n", dev->name);
+
+Without DEBUG or an enabled dynamic debug site, the log will show
+"gprsN: detached" with no earlier "gprsN: attached". Could both sites use the
+same helper?
+
+>  	release_sock(sk);
+> -	sock_hold(sk);
+> -
+> -	printk(KERN_DEBUG"%s: attached\n", dev->name);
+> -	return dev->ifindex;
+> +	return ifindex;
+
+[ ... ]
+
+> @@ -294,14 +320,22 @@ int gprs_attach(struct sock *sk)
+>  
+>  void gprs_detach(struct sock *sk)
+>  {
+
+[ ... ]
+
+> +	WRITE_ONCE(sk->sk_state_change, gp->old_state_change);
+> +	WRITE_ONCE(sk->sk_data_ready, gp->old_data_ready);
+> +	WRITE_ONCE(sk->sk_write_space, gp->old_write_space);
+> +	rcu_assign_sk_user_data(sk, NULL);
+
+[Severity: Medium]
+Does rcu_assign_sk_user_data(sk, NULL) in gprs_detach() provide the ordering
+that the smp_rmb() in gprs_write_space() relies on?
+
+The comment there says:
+
+		/* Pairs with rcu_assign_sk_user_data() in gprs_detach(). */
+		smp_rmb();
+
+but rcu_assign_pointer() skips the release for a constant NULL:
+
+include/linux/rcupdate.h:rcu_assign_pointer() {
+    ...
+	if (__builtin_constant_p(v) && (_r_a_p__v) == (uintptr_t)NULL)
+		WRITE_ONCE((p), (typeof(p))(_r_a_p__v));
+	else
+		smp_store_release(&p, RCU_INITIALIZER((typeof(p))_r_a_p__v));
+    ...
+}
+
+The sk_user_data wrapper passes __tmp1 | __tmp2, which an optimized build is
+expected to fold to constant zero, and it adds no barrier of its own.
+
+That would leave the sk_write_space restore and the sk_user_data clear
+unordered. On a weakly ordered CPU, a concurrent sock_wfree() that already
+loaded gprs_write_space could then do:
+
+gprs_write_space()
+  gp = rcu_dereference_sk_user_data(sk);       <- NULL
+  smp_rmb();
+  write_space = READ_ONCE(sk->sk_write_space); <- still gprs_write_space
+  if (write_space && write_space != gprs_write_space)
+      write_space(sk);                         <- skipped
+
+Can the wakeup be lost this way, leaving a task waiting for send buffer space
+or EPOLLOUT on the PEP socket asleep after detach?
+
+Would an smp_wmb() before clearing sk_user_data, or clearing it with
+smp_store_release(), fix this? The pairing comment would need an update to
+match.
+
+> +	WRITE_ONCE(pep_sk(sk)->ifindex, 0);
+>  	release_sock(sk);
+>  
+>  	printk(KERN_DEBUG"%s: detached\n", dev->name);
+
+[ ... ]
+
 -- 
-Sponsored by the NGI0 Core fund.
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179852005539.515.13262833247922613396.phonet-gprs-rcu-v1%40b4
