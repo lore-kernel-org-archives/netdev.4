@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798739193;
-	b=ho2JZQwtNHkowAIKcRsvg3AT/n6QB2dyYpM9ZvCzuotpvfRLh8ndYjj2yvOZIHCbaIfM
-	 EeH7Rt/4BnBiSp4sZopKwOcA81E8OjoM8z6v5SDrU4tnskpapdw1uLKevarGQnfUcNMyp
-	 +aMdHFLXecABShjcWrsfc1rjByYKRkGJLq8ZAUxCtqmNwIGYJGlK67eANVUgFsnKxj40C
-	 H6x09GB/eroM0GqyNLDTwq5xx5A0t+T+3eOHZMJU1as/I+DIzWBRe5W+VBVbZ9SG7LC4v
-	 +VmKOGzVglvMMxbMCwRkLwj/wsV84w4wvU6HnzW/+9NuA+3vQV3nJirB6R6AqI1fsHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739193;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798739202;
+	b=mvFW7S65LBzEY4hrl18bfN7mt9Wv+DNNWs1x7NhEx4oWQgC0KfZIroYMWxC2+3xnlQcR
+	 8T9I+xMPLnW0PE04WcgMIf6IMExEKd/C2xYa7xEyGzALHB5vskCPpF3yGSlTzFaO+DQO4
+	 jjqRh0Ps9xtLGEZgtsS/mua41kWuNRSNHPXmD766RWbD/lSMmp0XVN3hkH/2oyJbry6Mi
+	 4aKA1xL/UcsJYHli65gyAaQBftRI3akmshLDkyhq8LXxoxYH0uKe/QIMSYDaFd782s67o
+	 CGWN8lAlXK23YZRR7/p9nB3of/j72GBMD094W0dde0zPh0xUHoG3c1CAgppdVdMTiPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739202;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=O/Y+FHZ7jF/NELGRxfIzjnGnLQEsJ3jxLeXlYOk/C/E=;
-	b=j5FvZfSr9XaNqCzlLvMaRi7gWcaIn75EZpveQ48VcsZBNHOally6+SlEkM7WikH7w+IY
-	 nazykf+FLlnMkY24EWsvdHP7G+j0HEyCk/aC127ZBioLH7SM45JmvF4a5osySn0fsHcAa
-	 gTd1FKn27UWFo3zvoeXKASHAwPBEM6FPk1Me/wGnads16+Oi3S6TIgGFQOMi7shdgyqpV
-	 bdRKaIn4EGi3lM4hiMh5QA5s4BwWyif+80qD8c7Fj+xHo/RDhsYvOIYQtfl0Xe0n2s5Dc
-	 WQRW2BxqbO5N4Ku814LxuUln1pHSf0XZ8wZYj4ShvQrCh2djeOheNWRmMZG7inT5yKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EMPjvkxmPNg5nUXebjQQ/pOVltu43f1VY0MISjBujvw=;
+	b=c8eksKJkKsA476c4WT/jYXAIZoAYclvIDG/AurYjHcYyt+XWFwYlsx8FmfIZ6/r8ENHW
+	 5sNeYedSIcD/yZxjiJ4RB79gTe73RZ7eWTE1oIse3IP4jR7eQcUirbAZA3XoHFHQQUU6V
+	 kWy4QNPsy1Yb+816FSms7UD9tfZnN/pvNI0y6VwszLb0JNN7jR+udTPDGvjnSVO/9aMUq
+	 uAWWRxLaSP+KjxQALxErJBob3LqZJ2tnKvSMOS/LQx5P2B87EENFr3w2XRctaSp1qbRB1
+	 4coBcG2yxC9xFOzLJ9GtQwHt9vDMadnqR8tLDSmsvlW+Yp8aQgx8hW7FFDi9xcVPzDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jl3XhwEf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
-Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ib68i52v;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF79606A685
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:46:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DF79606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D06C606A685
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:46:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D06C606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jl3XhwEf
-Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-679a0b1c35eso2987963d50.0
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:46:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798739192; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NLeJI8yeyxCSIOl4YDbxt7K2a5SR3Gs7+nrK9s2UAIUi0wApYR+9K/Q1N3W5r1Ht6h
-         FRzHk4bbFB6VQuA1hlpNjTCCg/TjA0zs2XRu2KE8JdMPBSXUtjK482EL/2ir1weJOnR/
-         T5y9l9Cut241htMvG8H75T1rqQVEIOlu+qCvAHTWXntbBfA0/4LYYpBOfATG61cwLzO8
-         26eh+mPNAp2UEaJr8Rgoho9tnwtnybpaTRfiTsnjbtrBzRpWyqcU6BzULpDgsJARf8Es
-         ULfuRyShe10ts7YGDzjXxQ2axjFnKLTk1vVXHTn5g0XARczzx3b8zhOlJugzaCdB89u+
-         GUzQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=O/Y+FHZ7jF/NELGRxfIzjnGnLQEsJ3jxLeXlYOk/C/E=;
-        fh=Mwz1nV5zxhdcMcvZtU0KItovRkkyu06qUn985CS3o9c=;
-        b=bWpIBPcviKtNEA64N30dlkFFNuQp43qjXc0xFQ77Z8tQgSVHaWSQYK8JfSZM2Nko0E
-         ogjB+tzGsLRfmLegoh81EVRbiuARCSIzDVu5hN8Y+J+wHp+9qigWU6C43LXpJJvPLrPs
-         ZoiQjNQ8j/Cvb+PrVuzqghp720ADlF/6TRxfp+RPN62dExdZ1ioRXHPPNTGcn3jvL7VT
-         lXi6PgNmrc0Gm7qrlMf/gIEKOzOGlg+xoNk4NbawH2mUoEcY3HXDVo+XpGQ7vP5uYYP9
-         vZ39DJ6CGF+UQrCb7azqAfaoPnV0QTnZ2prpPyT49K7JA2ArYYiSptIxYrsAfUXfbWuJ
-         yT/w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ib68i52v
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so67756765e9.2
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:46:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798739192; x=1799343992; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=O/Y+FHZ7jF/NELGRxfIzjnGnLQEsJ3jxLeXlYOk/C/E=;
-        b=jl3XhwEf3SD313cEZq/bGWy3yX/C6mSiB6jcQbRMlqkl2Pb67roDXEuJaGVxYrgzgz
-         NS2AIjN8WpCU5G5uqqbrBvAkF318mkH6m9JSGC1U33NuW1vQPtYV+ab3zFakBPVOrCE/
-         lBf0Yu/xBXNFYKJRLZpgkd42dTpgN62h93piT92m7GWm4/gH1bitVOppKJdAnmAcESu3
-         +UpUXUik6euYxIhGKNFyOj7aOR2BxvGFT+yY5w8xhA8TKoR4OjF57GGIdsFhOdznVKwk
-         v96PrfwqV3UGixlnK65uwU9JmTL1K7Z8plbF5+cloTTa3gCRqCFGKL03RYQUWUZilzJF
-         FNfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739192; x=1799343992;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798739200; x=1799344000; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=O/Y+FHZ7jF/NELGRxfIzjnGnLQEsJ3jxLeXlYOk/C/E=;
-        b=fyLyuEA6PkR+qr1inffVKlNxg+b7c4JaUDSe/h5/XmcP5+1OVTqPkRASnAfY2yx7bz
-         QGDwGqWBdE/xyZhVK4Pv8bV48djO+GetOVYISwF4KGFbDb3+VjAYiJ23zF/uDQPsQCTk
-         Y5DzwlAk6PXmZkod346ICry4XQSMT4syHYDI/eMLaEd2iR5H3MZyzoi4FtdcJHIUsZSh
-         FtgomHhia8U+ayuknVX1BOb/81LvZmnxLhRjNZi0HBVzUgKNK8DmT/mt7H6p7fI/M0Bg
-         wfRFQT0unRauTo9LQNL1EmoNcbizXIQyu6+3SruxPC9vjvnAjSgOOfTg2bnvIBjUZrKH
-         2vHw==
-X-Forwarded-Encrypted: i=1; AL+hErEwJnRYBf5guqgVniXiXdpLc1rtKGI0tQd7Ovjzb6w5TtiukOHSmA7wMuhZkWGgjg+N/JYhSyQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFx6IXIiPzhAO6hMPDcOiS8Uqtk95z6UU/98yqVvv0uTmimzTa+
-	0eh5SQb/JjqjuavMo5Ql79/phDmplgruHkWHp6asl67O341JPyXobQlz00cJOwfUAoM96dOFDAh
-	vNT2BSKxL746OYQ6srYHy0WmQqxB1+9U=
-X-Gm-Gg: AZFdTZebtJ2BqSIOyZkYsziwUZQJnPju8Ms9RHp6pITykmnm2MWN1VxKWdszbH9Itzd
-	ym/Ybp/aPkKAOKfFWr4L+Z3pkItpZJ3sC39TAq0P0p2lF6on0djGQIbNkVxYKC4bB/KG+ibagBr
-	OLj8oyiF19UyfRthplnouPM1gvEOdL+DScYY+4Mnc+tOVgqj06CD6GCu9zRhMCCFuoun5jWzUdw
-	83PeRCWjIzOzAlVQRm2JC2QJvplboYl1f+Rk35V9rtjY9kBqGj8cW75gltE404uxC8Hyh44kk4n
-	XLNYghs3NDlwLwJ3K0USFJcn2WhjWKLiezrfqrNLe5b1oZLsZNritDrGPJtYy9ALoodqI6kUW94
-	moQCLAB4lGdFfpsiGoD3XXECVkgMPHPvVOix76OKO5lIZggl3wopzDRw=
-X-Received: by 2002:a05:690e:408d:b0:682:3a5:c301 with SMTP id
- 956f58d0204a3-6820eb5db18mr7516383d50.86.1798739192093; Thu, 31 Dec 2026
- 09:46:32 -0800 (PST)
+        bh=EMPjvkxmPNg5nUXebjQQ/pOVltu43f1VY0MISjBujvw=;
+        b=Ib68i52vyr4abuAfCfZHSujb7txwwhmJg+ibn1eNgs/MIbO7C56TOD/O0QFRuPrEgc
+         u6sIa+IUeLPwabg0X/TFptlXWppzPSJXSfUkXWLHx2n1fP5ogmuqv92SRNeRs3ogigcR
+         Q8PYZxbJ+EtwfTVnwdJuhO/EoP8DtNql4mrdAKiaH0Qaf5Hyqx5ouMDjSqvnSEMiQkYA
+         pZelK3EuwECvTBRGqbllNtaXSd5n0jogVPENczDvTSJUwlJwaSN1nBriXY/JpULiucd7
+         rK00x4Ny2ywTdiCrmw3rtZhujhaycppQUqNO9gRAR3rAnOkLPjvF87TV4kLBIavOFNXR
+         zJ7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798739200; x=1799344000;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EMPjvkxmPNg5nUXebjQQ/pOVltu43f1VY0MISjBujvw=;
+        b=YQMP5zrogH5S4gD3uuMLp1Imty1H2SPg6yV1TIXYHJShViuEKX6RXt4FqVAIJmiENc
+         MGLGodaOHMOG2joEgiOZO1DLJSF/V/weoqiFxgBEL5IysoldiD0T1waUVxowUZ3SWN95
+         TCUa3OB4AfwDU26Mn5Bcyb3rZUj1SPWGcP155sE+LCxyVNl6n4id3m96UWMjokd9HVkS
+         EFcqJ10mVTHkliQxXRBzd2mFM8lzqvrVz0FR0XX+rcWmWfjVlns2lHe8RLpSaiV/pDHY
+         yDL4hU9ihMi9p5MLmMJfAMuhnidEuHghhfdUd0MW0mQSInFgTTyRxu7cf3/u+qtimMfB
+         wbHA==
+X-Forwarded-Encrypted: i=1; AL+hErHyZ9HyZU7c5mDDeIXhIRTkaUuCeh/86CgW7cB2EHZuEEg6y9TtnjbkpHu6/gjBzDtNXYA3M0k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEH3CVp6vKrbtHtGmu4xxnhH8D6ryxDHHYF+84/VyP5dDHiogIf
+	mqdJS3YVYOJVednXY1BZVT2COqMLXKG10cKCz6wpE6MaZ5Cy1xm6V70Q
+X-Gm-Gg: AZFdTZfR2jw/5OsZ0yqw7620+Cv8cnxbJ5STjnj4rtA8Qdmjye/ARYJBODOGgduKiSk
+	LOEVW77FFqK+eJtiTKoj8d0ZvsBn8GjXorOSIBYuOTiywzVtGcoE+7QaZsdxOfT44JpK1V/sZ/m
+	VcHHPaMTx00i1KAvxxoRuIKvXwucPa+Zqr8y43DMX0nO2vnMwzAFIGYqm21+B2RmOtSNm8iD+yt
+	JYD/4NshnnE1NpBmk1C62g0+23bhaF0DTHWUGQqvMA+OxNkDTgavCnLmpKB44kgalMfgfQsbOta
+	avYjYEjOQAgqhg9GblVfk48gvgcauGteusgEfK1kyqq2285PxvxOrIZXwtmQso6ncZijlrRjkEV
+	9095CsHlNhsOqkG/+j+aCd47qjnCO2RkdhEh3xrNcsn0nbM6i/s0x4jISp2xoFC58lYLhaFVGyE
+	11jyjt6GgJyrpAdGD4TDNEImNuOIipaZmFQw32IUohrNRONEXpTLbvklEmlxcloYxf3x/Cd9ssa
+	XJDkolSXtIVVlRfEZr/40ieC879XAYo4pD3HrkcUgpLMVs433ZbCix+yyNOnPFrdWQyUb2v3Dsh
+	prhF4Rm62jJKqvzLC7h3vzOVw3sYJISka5M/lHQBtim4v2YgZxPSycLJUVpDBMPrHiHdbGyz/g2
+	U8KLqgA==
+X-Received: by 2002:a05:600c:1d01:b0:4bc:39de:955 with SMTP id 5b1f17b1804b1-4bdcf8d6685mr494757745e9.23.1798739200338;
+        Thu, 31 Dec 2026 09:46:40 -0800 (PST)
+Received: from [192.168.18.21] ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm73469932f8f.21.2026.12.31.09.46.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 09:46:40 -0800 (PST)
+Message-ID: <c7506ae2-85fd-48a0-beb6-528065850fc3@gmail.com>
+Date: Thu, 31 Dec 2026 20:46:37 +0300
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,151 +93,109 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230-pptp-short-payload-v2-1-ryingp@gmail.com> <e7da0c26-9ec7-4e8f-aecd-27b08766059e@linux.dev>
-In-Reply-To: <e7da0c26-9ec7-4e8f-aecd-27b08766059e@linux.dev>
-From: "R. A. Yin" <ryingp@gmail.com>
-Date: Thu, 31 Dec 2026 09:46:20 -0800
-X-Gm-Features: Aa3M54rObQHn51si5kfjp1qWFBKtXC3qgDkuBREz86UfJV_G6A4iC5Jv7EK4H-g
-Message-ID: <CAJZZNz2e=b=BzGUS=XFs5+2ZNJfM0K_CNZRiXzMN86zLfd=tsA@mail.gmail.com>
-Subject: Re: [PATCH net v2] ppp: pptp: fix out-of-bounds read on short
- payload_len in pptp_rcv_core()
-To: Qingfang Deng <qingfang.deng@linux.dev>
-Cc: Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, 
-	Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Hui Peng <benquike@gmail.com>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	linux-ppp@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 1/2] virtio_net: do not count XDP queues without
+ VIRTIO_NET_F_MQ
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stanislav Fomichev
+ <sdf@fomichev.me>, Andrew Melnychenko <andrew@daynix.com>,
+ netdev@vger.kernel.org, virtualization@lists.linux.dev, bpf@vger.kernel.org,
+ Dust Li <dust.li@linux.alibaba.com>
+References: <20261229175058.577998-1-omermetekaya0@gmail.com>
+ <20261229175058.577998-2-omermetekaya0@gmail.com>
+ <OS3PR01MB1025123589AF82B6503B4D6E9E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Language: en-US
+From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
+In-Reply-To: <OS3PR01MB1025123589AF82B6503B4D6E9E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 8:48=E2=80=AFPM Qingfang Deng <qingfang.deng@linux.=
-dev> wrote:
->
-> Hi,
->
-> On 2026/12/31 10:31, R. A. Yin wrote:
-> > From: Hui Peng <benquike@gmail.com>
-> >
-> > payload_len is the payload size that the sender wrote in the packet.
-> > pptp_rcv_core() pulls headersize + payload_len bytes into the linear
-> > data, and then looks at the payload without checking that it is long
-> > enough:
-> >
-> >   - If the sequence number is old, it reads payload[0] to payload[4], t=
-o
-> >     let LCP echo packets through.
-> >   - If the packet is accepted, it reads payload[0] and payload[1], and
-> >     removes them if they are the PPP address and control fields.
-> >
-> > If payload_len is smaller than that, the bytes were never pulled.  The
-> > code then reads whatever is in the buffer after the linear data.
-> >
-> > The second case can also panic.  If the stale bytes look like the addre=
-ss
-> > and control fields, the code calls skb_pull(skb, 2).  The skb->len < 3
-> > check before it does not help: skb->len also counts data in fragments,
-> > while skb_pull() can only remove linear data and otherwise hits the BUG=
-()
-> > in __skb_pull().  This can be triggered from another machine:
-> >
-> >    kernel BUG at ./include/linux/skbuff.h:2840!
-> >    RIP: 0010:skb_pull+0x32/0x40
-> >    Call Trace:
-> >     pptp_rcv_core
-> >     __sk_receive_skb
-> >     gre_rcv
-> >     ip_protocol_deliver_rcu
-> >
-> > Do the first test only if payload_len is at least 5, and the second onl=
-y
-> > if it is at least 2.  The bytes are then known to be linear, both for
-> > reading and for skb_pull().  A shorter payload cannot contain what the
-> > tests look for.  Do not drop it, because a single byte can be a valid
-> > frame with a compressed protocol field.
-> >
-> > Check payload_len and not skb->len, because only payload_len bytes of t=
-he
-> > payload are known to be linear.
-> >
-> > The panic was found by an AI code review (Claude), which also prepared
-> > this version of the patch.  It was triggered on an unmodified v7.4
-> > kernel, in User Mode Linux with a tap device and between QEMU machines
-> > (e1000, e1000e, virtio-net and pcnet32; not on real hardware).  With th=
-e
-> > patch the reproducers no longer have any effect (checked with the tap
-> > device, e1000 and e1000e), and 24 test packets (IP and LCP, with and
-> > without ack, compressed protocol field, fragments, old sequence numbers=
-)
-> > are delivered to PPP exactly as before.  pptp.c is the same in v7.4 and=
- in
-> > current mainline (f69035c81d74).  The selftests were not run; none of
-> > them covers PPTP.
-> >
-> > Fixes: 00959ade36ac ("PPTP: PPP over IPv4 (Point-to-Point Tunneling Pro=
-tocol)")
-> > Cc: stable@vger.kernel.org
-> > Assisted-by: LLM
-> > Signed-off-by: Hui Peng <benquike@gmail.com>
-> > [R. A. Yin: keep one-byte payloads, rewrite the changelog, test]
-> > Signed-off-by: R. A. Yin <ryingp@gmail.com>
-> > ---
-> > v2:
-> >    - do not drop one-byte payloads, a compressed protocol field alone i=
-s a
-> >      valid frame (Sashiko review of v1)
->
-> This may be a pre-existing issue, not caused by your patch: Is PFC
-> (Protocol Field Compression) or ACFC (Address-and-Control Field
-> Compression) on PPTP tested on architectures with strict memory
-> alignment requirements?
->
-> Enabling either PFC or ACFC misaligns the outer IPv4 header on
-> transmission. If MPPE is not enabled, it also misaligns the inner IPv4
-> header on reception. Will it cause performance regressions or kernel
-> panics on those architectures?
->
-> Please rerun your tests on QEMU MIPS32r2, with
-> /sys/kernel/debug/mips/unaligned_action set to 2.
->
-> Best regards,
->
-> Qingfang
->
 
-Hi Qingfang,
 
-Thanks for looking. Yes, you are right, and it is a pre-existing issue. I
-had not tested PFC and ACFC with alignment in mind.
+On 12/31/26 18:30, Jiaming Fan wrote:
+>> A device can offer VIRTIO_NET_F_RSS and several queue pairs without
+>> VIRTIO_NET_F_MQ. virtnet_set_queues() then returns 0 without changing
+>> curr_queue_pairs, but virtnet_xdp_set() still sets xdp_queue_pairs.
+>>
+>> is_xdp_raw_buffer_queue() then takes regular send queues for XDP queues.
+>> They are not cleaned from the RX NAPI and stall: attaching XDP and sending
+>> regular traffic triggers the netdev watchdog on queue 0. The next patch
+>> selects the XDP send queue by xdp_queue_pairs and would then also skip the
+>> tx lock or index sq[] out of bounds.
+>>
+>> Share the regular queues if the number of queues cannot be changed.
+>>
+>> Pointed out by Jiaming Fan and Sashiko in review. 
+> 
+> hmmm... What I mean is, that virtnet_set_queues() finds there is no MQ, does nothing, but returns 0.
+> 
+> Maybe this is the root cause, right ?
+> 
+Right, the root cause is in virtnet_set_queues(), I can reproduce
+the ethtool -L problem too: it returns 0, but only 2 queue pairs are used.
+> Why don't we fix it there?
+> 
+> And even v2 applied, on a mq=off,rss=on, ethtool -L has the same problem
+> 
+> eg.
+> - ethtool -L eth0 combined 8 // succeeds
+> - ethtool -l eth0 // combined is still 2
+> 
 
-I tested v7.4 with and without this patch on QEMU Malta (24Kf, MIPS32r2,
-big endian). For each case, 10 UDP packets go out through ppp0 without
-MPPE and are fed back in through a tap device. These are the unaligned
-accesses per packet, from unaligned_instructions in debugfs:
+will send v3, thanks.
 
-  PFC  ACFC   send   receive
-   0    0       0       0
-   1    0      24      26
-   0    1      15      17
-   1    1      24      26
+>> Reproduced in QEMU with
+>> mq=off,rss=on, 8 queue pairs and 2 CPUs under XDP_TX, XDP_REDIRECT and
+>> regular TX load: the watchdog fires without this patch and stays quiet
+>> with it.
+>>
+>> Fixes: c7114b1249fa ("drivers/net/virtio_net: Added basic RSS support.")
+>> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+>> ---
+>> New in v2.
+>>
+>>  drivers/net/virtio_net.c |   10 +++++++---
+>>  1 file changed, 7 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+>> index 5eef2c3159..8c805c1f3f 100644
+>> --- a/drivers/net/virtio_net.c
+>> +++ b/drivers/net/virtio_net.c
+>> @@ -6110,7 +6110,7 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+>>  	unsigned int max_sz = PAGE_SIZE - room - ETH_HLEN;
+>>  	struct virtnet_info *vi = netdev_priv(dev);
+>>  	struct bpf_prog *old_prog;
+>> -	u16 xdp_qp = 0, curr_qp;
+>> +	u16 xdp_qp = 0, curr_qp, max_qp;
+>>  	int i, err;
+>>  
+>>  	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
+>> @@ -6140,10 +6140,14 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+>>  	if (prog)
+>>  		xdp_qp = nr_cpu_ids;
+>>  
+>> +	/* virtnet_set_queues() cannot add queues without VIRTIO_NET_F_MQ */
+>> +	max_qp = virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ) ?
+>> +		 vi->max_queue_pairs : curr_qp;
+>> +
+>>  	/* XDP requires extra queues for XDP_TX */
+>> -	if (curr_qp + xdp_qp > vi->max_queue_pairs) {
+>> +	if (curr_qp + xdp_qp > max_qp) {
+>>  		netdev_warn_once(dev, "XDP request %i queues but max is %i. XDP_TX and XDP_REDIRECT will operate in a slower locked tx mode.\n",
+>> -				 curr_qp + xdp_qp, vi->max_queue_pairs);
+>> +				 curr_qp + xdp_qp, max_qp);
+>>  		xdp_qp = 0;
+>>  	}
+>>  
+>> -- 
+>> 2.43.0
+>>
 
-The numbers are the same with and without the patch. With
-unaligned_action set to 2, the register dumps are mostly from
-ip_send_check() on send, and from ip_rcv_core(), ip_rcv_finish_core() and
-udp_rcv() on receive. None are from pptp_rcv() or pptp_rcv_core().
-
-There is no panic: MIPS emulates the accesses, and all packets arrive. So
-on MIPS it costs performance. I did not measure how much, and I did not
-test other architectures.
-
-I also reran the tests for this patch on MIPS with unaligned_action set
-to 2. The reproducer panics the unpatched kernel and has no effect on the
-patched one, and the 24 test packets are delivered the same by both.
-
-This patch only adds length checks in front of byte reads, so I would
-keep it as it is and fix the alignment separately. Would you like to do
-that, or should I?
-
-The tests and this reply were prepared with the help of an AI (Claude).
-
-Thanks,
-R. A. Yin
