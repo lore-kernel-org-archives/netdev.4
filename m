@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714751;
-	b=iSFRtKMncXjus7wBoAaXZzDYuUgvgW8/Am0eY4z5gm8Q8cwWdLFlBPXRYVht7cxxV0jd
-	 NUckKNBlfKCWi4hBxI48fgLSUszrfcosTLloHOooGmJgyeDVW8MfQvHJoAKRllz3GDlVg
-	 aNvRLzogB/HepB3fQfbywpPCv4oUWGxZqb0+ar4v/kbhOVRTHHN8VQk2M1IWP2+ux7WcX
-	 rOrJN68AaqZ5xtNkHQNtIflEDbKYlmixqLyHS9XlWJJcIF1ZMUPrkrL1v1/B2SKeLcaj9
-	 L/OqHq14Dmho3JZmjyeSHKinZzoV+0l23cgWFBNLPtwUoOz+LaHEoLrK5OrV8J5q+bQ==
+	t=1798714759;
+	b=txbsCaF7jIkCL9nKCHZWxRLtR9GLxTbwESPco5uhkLoElUtBR5VBFEfVr0xTP3cfW5fB
+	 1X7WIi9rdrs97b6/I+QSJL/ntHNzBoXHXfmef3S74YJ87u6doe4HG+zQJ/jM5DmZmB2AY
+	 aWdUX1l1udtL4rs/NRVXtwWw0fZLX+q6Xau+4j/fynf3djhYeHOSfpMl6U44mJpCS2UcC
+	 JkxpCnb8dF73tgvGDJSISfyYBsHfzKBHkDf8NTPcvdrewf5W/xxWE4zBbRrYyrU6U4tKk
+	 UUlL5vPBUr6/QrnEcyXpk3blnhyBHCa17w6JdsMcTJHcvQ/o7+8O0kccvPdOV4U2+Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714759;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XydKQWYbd17dGz137iB9b1u/GvVTU+HAECzuymYSGV8=;
-	b=wh2OeQTyrjZC5OdxJUOCmn0Pc3e4E1+6+8poJXZ0/C0nKyHlerUtYe23bjejFHOfA6IC
-	 JPYL27TRDaBKDUFnruG2qF95PCFDyQpw4kty2Tm6pOg6Kbx94jiCr06+SizSNGZMBqST1
-	 jmSsKKq/JodytNIrUj56VKhDnuISAh03zrtyslYt+6U3F3euMlA9nFg/oxV5x7RMkK1hD
-	 f0/aZUA5d8a90efq/CY1vt6cv3MK3Xh6aVW4+BA/tbKG0EeMgL5FcuerfNYYvZU6LjFZ8
-	 Ve6QvP5B1+c0KN83gNI2XxBJqwnhQRsnK0Haiy+DAUt5pvcyiXAMHGuo6PNwDQnEekA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XfCyGfbWlHFLiokm9ZjO6NDxOfu/tp4KzFUGX0QjNeA=;
+	b=ovMQ39lPV8UAS592FYdCVrfDhJAaIKM1/X5g7USp39AnGRZ8CaO7xfAG/c+feQ9t0Ibg
+	 sCGbWr8EmzPU0gh2rYUusJK8YhAMrUXlDqeqRr2+4dBPwacBWnqq7Y/8DltvzPnYq0KgF
+	 fUqIOWruP+AyUkbQon9uaq0EYZnsydsoxwvlV9NcgeKZQS1B1lDaN6Tp2+0NMJyMM8OdK
+	 mmBPnzqRSDvK+wT2K2iXuPqN5ckOZmNqh3KpVICnmL9WzybfiCTlqKIi4P+Te4enY48V0
+	 sCLwoPqQTjPekzntRUupmfmWftU4DtaapfRJ3V2WgJNUn3zP+DQ59prThr578oRfw1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xVN3Ck01;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kbDY85cO;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AF9606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 10:59:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7AF9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB78606A68A
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 10:59:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB78606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xVN3Ck01
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f7309e15a4so64838075ad.3
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 02:59:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kbDY85cO
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f59f770a06so45547855ad.1
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 02:59:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798714750; x=1799319550; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XydKQWYbd17dGz137iB9b1u/GvVTU+HAECzuymYSGV8=;
-        b=xVN3Ck01/QVd90bJZEPmZZU1poYgWnQh3XnpgB6DYHiR6GEihRp4MYjj9B91yrkSlB
-         vPcQhqqEXwtDchPAf2Zgyzz03jkuhn33+HI1pugeclTDNkjFLUuJL/nj1EjNZBw8PuMx
-         Zg+IO2a6XM9/YfLpiLHICN+PauIp4pmYkWIstSH4+96aZGdDRKA1U6JrlCwvPflkshPW
-         m/F5VLRnvKLIx7oOY/K2Cu7FMN9oeMOtm56/62NN3kFLXNyO+rXbkQK39ig2lhYoMebB
-         sognkGRg8EK0WtT9HOlxNNQerL7y2a7Gk2Q1PI/f3KdUkYSs1TO0Z8WQiTS8I3w0GveN
-         145A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798714750; x=1799319550;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798714758; x=1799319558; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XydKQWYbd17dGz137iB9b1u/GvVTU+HAECzuymYSGV8=;
-        b=iogtdQo9/tn1XVSTj+S8T0grxjtFQ9ipxk2OEogm1Wj2FwnMhOZilWmtKBP6lUde2p
-         712LzenJeHp9Zn88hAqZyRJvzKuQVbSiUOPoswJPS+GR0d9Al0k3nlbTg9KaHx/XSvEF
-         ZQ83szG0SQ0uTDtctHLjyjpW2+PUXb9LnM/eTrC7A0ayu6g3HbT1y8xK3IVg8Ys3cS9k
-         4hI7OfPT1V7iBPwNbjt/YZDD/z2njHkrg+i7dBfEOieKOK9mNLSYhtR4+NCBzzZFsdrc
-         oHpNd5ta+Q+8NwhIKCCr9razrDZUYuK6rzp6ZRPo8oqy0LxfZNr1P38D+prgRezdqmn8
-         sEMQ==
-X-Forwarded-Encrypted: i=1; AL+hErFlxNglAK+1/fDAszeIGTQmgEEoM6UtG5Nn7XYJujVk8UnH+Floel+A7nGyrN3UzaP1PgRUae0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuJqf9GLs8uN0qAZktVfjPBMeHHP8o9tIrE2aOhzlOlNIEaDcl
-	cZuaHlqKW/u4QTutshnJAasMDjhOMES5uwWqVPnil7hGXLY3XF+MFjJg
-X-Gm-Gg: AZFdTZcKTQ+FIfh524q4zP1zF4LU4vEQUU5bl6w6BwF/o2lzyian1qJ69UlorU0tQ+z
-	4fVqcdFjsIR4gv7Tu+ljd5hyszB2EjzfPGtR9x5Ws6Wz03yspMIMT9Put1RCESOgI0yIY7TJ0qW
-	csc06ygBxY00TP4PmiALjzLBuWuDB78QOHX2SWdMTdVK/kq+hjTVrj8hNZJS2HuIc1/SnzDJPjm
-	U1+b1awVhsjf+ldldtSbZVFJouC9Xcax8Xlfh8hsLYROzVtguFGUg5JRandHje4h3dW2lpahnY8
-	tvOCEizniRuOgOuxFpY+A9CPcKjx7fDft/SOwsBCCEsV2eKYS8OpkXosEZCHM/L76NdEd+LSxxr
-	dvnaT1qc00FTQMsjtXhnBBAPVWjodLf71ChosWDCGs4f+g4w+1ufHACf51RfNYxGG8wHA20PLtW
-	kPWk7CLreCM13kOdRQ0KOQPnlsudx0Gbo88AIQ4erzQc8zkPJMOIoO22ZRHWH3dk0+Rzp3KUZhb
-	ZyFnxqf70XNK2LBNCvhN4G50jK6LYJ8XbVYgF0QcWEsf1AxKFBWO0eVcvLjO4c0tZ/OBeeKeIYR
-	3ZzTX6d6n8n26dVu1vkgxqeFuXsrCpzXL57EObDVuFJRt54acFLYZrNsqFAJTPWO6w==
-X-Received: by 2002:a17:903:19e5:b0:2e7:4a2f:68e6 with SMTP id d9443c01a7336-2f772375d48mr264322205ad.39.1798714750321;
-        Thu, 31 Dec 2026 02:59:10 -0800 (PST)
+        bh=XfCyGfbWlHFLiokm9ZjO6NDxOfu/tp4KzFUGX0QjNeA=;
+        b=kbDY85cOEm7aoJeGVCWZZV442M91lZedqozfYEwrmYoO4lKfcbtTbuNrXI/UdVt1h3
+         oAWmWVgLsc/8PDlwkt9ZD9yDoLAvcSgjzxBMlrTE/SMX2ifCt6ZHJ0D/Emxh0m9sqX3N
+         fjuzySmKAb3Fkib/MSFZwkLiMJt5ov59RMn6UNmWfoWgGtpuqbbIFFfiNcMnOF3JS43y
+         0iIXxBSRBcFRAuiva7/2z10w3FXgShU9bHHHqQ4lBJywGEkIGBAbqIFhAbAReYWYQJRR
+         KghI8aujROtdKVtk20H+FFCUfaKo4UTDtAqwhlgBa1aP894WErFd32Jnz772RZ7OcSJ8
+         bAkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798714758; x=1799319558;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XfCyGfbWlHFLiokm9ZjO6NDxOfu/tp4KzFUGX0QjNeA=;
+        b=2bBVgrIU6aHJ2IDs/SHqP10e63L1aL6QsMnfXfCBNyKietzsz6V4et1nMCpIyYdMV0
+         oYnLEXBrwzwcerHAF9WCBgUWWNCfx2oLpxXMeJzfmJBlFh9inSm2TE96x0twIa1XEZyg
+         6cvDMQrQ8MnE20WEwtjS3ROxEQL/R84JArIBD95Eit7+lG+SIxR3cUS7aANXUxURiKmt
+         S53JhWx80zXR5R0CoeuN6KXlMVqunmRXF+gP1oLeMi9yooxIs5n9AX8vgqMV/8NEgPbf
+         TCdchTvWyhBuDu3/5HWM+zfbAPhSeiRUUgXgUq5G//tiXAFr2vzpKIq8WZ5hofC68TBs
+         2cWw==
+X-Forwarded-Encrypted: i=1; AL+hErEy4ufG+SHucNaNmZqd8x/bQWeE7w14J8yjbe3his8N822Z3oi6pqN8SuDgxa8H4BowZj+ZE0A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfpmTAbJIIKrm/e1WJlDixnujq4Be7aK5LT+GZ1OEg7bQel8B0
+	yBBMTJ8wI50kaNO8PAppLm7Mdu4i2G5kXJXVoF3qOogWNqjjhtNAZkPw
+X-Gm-Gg: AZFdTZcySJJOBlv+MhCaXq5Arm3hDb2vuaNhssUaBoyXYEV8J+5AjJdyqVRTucb0vfC
+	Gdo+8ETDbA6tr5daDWwhphsmh18HuJWz+V1RPQktDiuJQKKBsyl7lU4nUYbsrNRFXu279yWWCGW
+	6UyvM93vY4077lXCzdM54Mt23bC6bPFDvi2ZVfo2DTB8vBDmrGA7LfZgQ6Rl9UlH/hiWP3Y6TH6
+	q4UmN7cAZQ6lzD5uT5Y55B8bB+Cc+SucvYTYaxI+ErPaVWZuVqH/VJammkNFgjDmPsQZyoElF/1
+	KejM4xhDZMGpLlBeAOR9XrTnTkXG4TJHD/+hiQUep9dbxINUZh3o2roNU0AXfsPchPWXMyL3/0Q
+	zSBcoBZKAsl9cgNZ1FnVg7c8yMwAWiZLlRT81UEA+T62K1lOZJj1hc073Ss/6Ea9SSND22gNaHK
+	V4lIC/41gv65idD4cY7+Rt7YuXI7GmONcDvYHP653joZplUbfLkCONK5XAzd4Pj0h4r+QIjk5Wj
+	+pi1uW8OZCq5Y4W5A01iD46Fb9bPNMkOadh/a0qgwQcRL4t9/h3JaFSezoHxeiSSuoO80T0/W2z
+	EeaSmnCB8r8oJYnZJW5xFg9nBPOWXMmCELov0capf8vcQ2sMePGR0omEXCMLqNbQwA==
+X-Received: by 2002:a17:903:284:b0:2f7:22bf:39a with SMTP id d9443c01a7336-2f77210f139mr224282555ad.12.1798714758051;
+        Thu, 31 Dec 2026 02:59:18 -0800 (PST)
 Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm248742355ad.60.2026.12.31.02.59.07
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm248742355ad.60.2026.12.31.02.59.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 02:59:10 -0800 (PST)
+        Thu, 31 Dec 2026 02:59:17 -0800 (PST)
 From: Minjun Choi <sbfmt06@gmail.com>
 To: Eric Dumazet <edumazet@kernel.org>,
 	David Ahern <dsahern@kernel.org>,
@@ -90,11 +91,14 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	Magnus Karlsson <magnus.karlsson@intel.com>,
 	Vineet Thakran <vineet789thakran@gmail.com>,
 	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>
-Subject: [PATCH net v2 0/2] net: fix use-after-free of sockets with IP fragments
-Date: Thu, 31 Dec 2026 19:59:01 +0900
-Message-ID: <20261231105903.1151-1-sbfmt06@gmail.com>
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2 2/2] ip: fix use-after-free of sockets when fragmenting a frag_list
+Date: Thu, 31 Dec 2026 19:59:03 +0900
+Message-ID: <20261231105903.1151-3-sbfmt06@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <20261231105903.1151-1-sbfmt06@gmail.com>
+References: <20261231105903.1151-1-sbfmt06@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,41 +110,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both patches fix a use-after-free of a socket. An unprivileged user can trigger
-them in a user and network namespace. The first bug also reaches the host from
-a container that only has CAP_NET_RAW, if the host sends the packets of the
-container through the ct action of openvswitch.
+ip_do_fragment() and ip6_fragment() have a fast path for skbs with a
+frag_list. Each fragment gets the socket of the head and sock_wfree() as
+its destructor. This is only right if the truesize of the whole skb is
+charged to the socket. With netem it is not, because skb_orphan_partial()
+replaces the charge with a reference to the socket and sock_efree().
 
-The IP fragment code assumes that skb->truesize is charged to skb->sk, or
-that the destructor of the skb does not matter. This is not true for skbs
-from AF_XDP, which have their own destructor, and for skbs that went through
-netem, which only hold a reference to the socket.
+A vrf with a netem qdisc passes such skbs to ip_do_fragment(). If the user
+has closed the socket by then, the first fragment drops the last reference
+and the others use the socket after it was freed:
 
-Large pings through a vrf with a netem qdisc, if conntrack reassembles them,
-also fail with "No buffer space available" without these patches, and pass with
-them.
+  BUG: KASAN: slab-use-after-free in sock_wfree (include/linux/instrumented.h:82 include/asm-generic/bitops/instrumented-non-atomic.h:141 include/net/sock.h:1067 net/core/sock.c:2720)
+  Read of size 8 at addr ff11000000fa4aa0 by task swapper/0/0
+   sock_wfree (include/linux/instrumented.h:82 include/asm-generic/bitops/instrumented-non-atomic.h:141 include/net/sock.h:1067 net/core/sock.c:2720)
+   skb_release_head_state (net/core/skbuff.c:1188)
+   sk_skb_reason_drop (net/core/skbuff.c:1208 net/core/skbuff.c:1224 net/core/skbuff.c:1263)
+   ip_rcv_core (include/linux/skbuff.h:1352 net/ipv4/ip_input.c:606)
+   ip_rcv (net/ipv4/ip_input.c:619)
 
-I sent the reproducers for v1 to the maintainers separately.
+An unprivileged user can do this in a user and network namespace, with one
+large UDP packet.
 
-v2, mostly for the Sashiko review of v1:
- - 1/2: Charge skbs with sock_efree() through inet_frag_wmem_reserve() only,
-   v1 went past its limit for the last fragment
- - 2/2: Name the commit that is needed first in 6.18 and older
- - 2/2: Add the tags of Vineet Thakran, who tested both v1 patches on arm64.
-   The code of 1/2 is different now, so I did not take over the tags there
- - Decode the stack traces
- - Move the notes about the AI assistant below the --- of the patches
-v1: https://lore.kernel.org/netdev/20261229015145.221-1-sbfmt06@gmail.com/
+Take the slow path for these skbs. It charges each fragment to the socket.
 
-Minjun Choi (2):
-  inet: frags: fix use-after-free of sockets in reassembly
-  ip: fix use-after-free of sockets when fragmenting a frag_list
+With CONFIG_IPV6=m, 6.18 and older need commit f0de88303d5e ("net: make
+is_skb_wmem() available to modules") first.
 
- net/ipv4/inet_fragment.c | 21 +++++++++++++++++++--
- net/ipv4/ip_output.c     |  4 ++++
- net/ipv6/ip6_output.c    |  4 ++++
- 3 files changed, 27 insertions(+), 2 deletions(-)
+Fixes: f6ba8d33cfbb ("netem: fix skb_orphan_partial()")
+Cc: stable@vger.kernel.org # f0de88303d5e: net: make is_skb_wmem() available to modules
+Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
+Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+The bug was found, and this fix and changelog were written, with the help of an
+AI assistant (Claude). It was tested in QEMU on x86-64, on mainline and 6.18.71.
 
+ net/ipv4/ip_output.c  | 4 ++++
+ net/ipv6/ip6_output.c | 4 ++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index cc192ced800..89fca30fd58 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -826,6 +826,10 @@ int ip_do_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 		struct sk_buff *frag, *frag2;
+ 		unsigned int first_len = skb_pagelen(skb);
+ 
++		/* sock_wfree() below needs a truesize that is charged to sk */
++		if (skb->sk && !is_skb_wmem(skb))
++			goto slow_path;
++
+ 		if (first_len - hlen > mtu ||
+ 		    ((first_len - hlen) & 7) ||
+ 		    ip_is_fragment(iph) ||
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 9efc336e3a0..b79d4921e45 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -965,6 +965,10 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 		struct ip6_fraglist_iter iter;
+ 		struct sk_buff *frag2;
+ 
++		/* sock_wfree() below needs a truesize that is charged to sk */
++		if (skb->sk && !is_skb_wmem(skb))
++			goto slow_path;
++
+ 		if (first_len - hlen > mtu ||
+ 		    ((first_len - hlen) & 7) ||
+ 		    skb_cloned(skb) ||
 -- 
 2.43.0
 
