@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745421;
-	b=KUbsoa9wQRiXrVuFZxMKKPC0KPhhLzNcy2rMTB1xJJvLLmw0b9Jg1dFfDZn98yYAp7sl
-	 ryfy6wUOwYNaPQ8EG27FmEnLkdQcdfQrx8zyJrSlbmuO/+LZYRxtkhmb+5D9brLeqoK8F
-	 8CdHBgmAiqccf9aVIr2pqtR0Q3/PSiQ6cDz7rGEVq7ZcVXAqK8eyv4yssBust9Bia+R52
-	 tfCXRPdZh/9QmX4GwKz2JRtji5Bha+4ReJMvey1+i9OZFzeEhGQynaN1J5h9wcO9jcquy
-	 lwvAQT4CSvsvmaV0/kMrjNKAwk4FOUV+H0ZbML4fEdDe07vXbqqdqWXA3/ecXAPGwsw==
+	t=1798745416;
+	b=mR78bMBmFKN+Z+5rHMcYKRE/xhAsIRREb7qVLMF/bPIqFhOzGYKft6EIFP4VnyNEGNZw
+	 U5kj0PUn6HY2dPeavYvxEDxEob5nnGUyag8ejOy5NTU9ZMi5uWMimzs7ikrxUeJpDvKtd
+	 jI7Jg9MnuvrQd0Tqk0ep6Rk6NGuX9FOQJE/aWyZvxsHDHe1x/ZGIYomyTTnvJVv/E9u3H
+	 /eeAnYZ3iZLPpnSVTHHOZFIc8K7fp0aL543yV77jXbO1W/MtKyzD1nT7Y2kaufKH6RKAr
+	 z+YEosthMn0Fc3l5qlMG09G7ol+u4lbmpx8asxV+d4mf7x2ZwJzAAYbJdl38QaMa1BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745416;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=UCeaxjX4JDC8Fz5mKWKreDX9w3a5ljJalp5enoOziHs=;
-	b=VFqW+wOZa+Xn+vN8KjJre3eLyY5zjLxyPJAnhxowavuGeIXyCmy3RuoxpHQgC4AbI9c8
-	 t+jaD0YFfbwsrtCAylvEIom1yhvZJZyawawQl1xmx0cN/SrnsOLFPb4wMDIhg8BMFKccM
-	 5IVH6kcmi7evewGKTgXFb15nqMtq41ef6vp0xySCDKSIYR0DttLtkK7rypDitCpdHaMxr
-	 XSzVMFEJljE8StGNUgVgW1tlkc9sVMBmdhzYjmPJpztR5Ax95r5C0HkYeO5aAY1w40+b+
-	 vZSvKSD2T5/WNFW5EbSngkGoJr/IlY8s7JF1wRACVSn7sgwEUIjoAu9vHPUypXgWZQA==
+	bh=sd9PwJIq0SWtL8wR9Q3hLqrsOYoGD0L2mWMMTfHXDHM=;
+	b=A2zkEBThT6vVKWlgSHQD08jEEoLlZ243h+CzDJbFq4uQ2Hsg8GkT/wsGdvFSD28D8btF
+	 VtdAk3ntGt7Gc+5YlPGV3luBfHj9ayoWuOVS1Fs01v2QDs9DkfZ8PMjbJ6HM1QiwVg+OB
+	 +jopdUvQJxdvoyytGZpVlpW3knmniYz0jGzH2WCQIXqGCBwb2eColxPBedqEwrnJZaCyk
+	 qabcQe2Bqa9E5frjMCKbVgvolNfHNBeaL1D71TuQfl53ju1h2cJraX32LbiAjFk0ffSn7
+	 u0ndSBdnLZUiVEllcCE99xIl0s9LwpGvGxKtTL7Goo0DInvG9aXybGXxTkdp7p89dbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+Hj1B1I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auk63pIN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BAC606A6A0;
-	Thu, 31 Dec 2026 19:30:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9682F606A695;
+	Thu, 31 Dec 2026 19:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+Hj1B1I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE0961F000D3;
-	Thu, 31 Dec 2026 19:30:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auk63pIN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448CC1F000C4;
+	Thu, 31 Dec 2026 19:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745420;
-	bh=UCeaxjX4JDC8Fz5mKWKreDX9w3a5ljJalp5enoOziHs=;
+	s=k20260515; t=1798745416;
+	bh=sd9PwJIq0SWtL8wR9Q3hLqrsOYoGD0L2mWMMTfHXDHM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=g+Hj1B1IHqSoUK5Q/j7fnd6Nw1SEH4QAQWw3I7oLwAGsFHhLuoFV/wj5pO2sIp5VW
-	 Xw7iRV6ZCFGvuE3HW93+0C6fsmLTxM4vWjaYE9O/SEa/Rqu3pRHxn7DiqMvbDEMwTm
-	 OOo+96F9OoTmV3ppCvRDFnHpU2wR5sr3pLFiOSkYABOJNJM1vTs+S/ZE/Rkql4nJx2
-	 Or0kY6gETrbYQQteelAS0Ya3JiypT3ZBlTgAyHXf/N/6M1GNJg92Li4MBVBdZB7aBe
-	 ufDk2dUot5gpJ3AUeIOdU+0hfXjm/MgIaDL5amQjY/GNziZ/GDEw3607n1DXfOfLRL
-	 D4sboiSj+u8Ow==
+	b=auk63pIN3O0JTaxD1JBgUVc/spbmiAnlLX0xFvHoGKlhhVjdbmMR9xoqD3KzUC1Uv
+	 UAyb7ASJPPXvZysOE9q4Z/lwi+T4WEgg6++dx1Wjm0lGB9uvjPwzn4tdyARp7w9w6v
+	 rCekKY90ffvbrJhz+NITnll7liBhY9RiAiZAktm6HLiI9zJxyezOQfaUry/eiJWE1F
+	 QSS3bNXZP6dsJRYVlmLeRzZ8v6h7bRH7eg5a6GhPZDKsCS4XOCZ/lf7MIutm40nDAO
+	 SUjVPc7nSrrxYgnq+X+adkmqY71PBckqhsEao9nrvW3LTulxRWMN5c/NvPOPkDaZOo
+	 kzb9xuR+EtlZA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C45380820F;
-	Thu, 31 Dec 2026 19:30:20 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CE50380820F;
+	Thu, 31 Dec 2026 19:30:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,43 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/2] bnge fixes
+Subject: Re: [PATCH net] net: use a bounce buffer for copying SO_RXQ_OVFL
+ dropcount
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179874541927.4157065.841648625503398518.git-patchwork-notify@kernel.org>
-Date: Thu, 31 Dec 2026 19:30:19 +0000
-References: <20261225102830.1689017-1-vikas.gupta@broadcom.com>
-In-Reply-To: <20261225102830.1689017-1-vikas.gupta@broadcom.com>
-To: Vikas Gupta <vikas.gupta@broadcom.com>
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
- vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
- dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
+ <179874541477.4157065.1313858791837502819.git-patchwork-notify@kernel.org>
+Date: Thu, 31 Dec 2026 19:30:14 +0000
+References: <20261226142601.2162702-1-i@rainchan.win>
+In-Reply-To: <20261226142601.2162702-1-i@rainchan.win>
+To: Guoping Luo <i@rainchan.win>
+Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
+ willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Fri, 25 Dec 2026 15:58:28 +0530 you wrote:
-> Hi,
->    This series fixes a few RoCE auxiliary device bugs.
+On Sat, 26 Dec 2026 14:26:01 +0000 you wrote:
+> skbuff_fclone_cache is created via kmem_cache_create() without a
+> usercopy whitelist, unlike skbuff_head_cache which whitelists the cb[]
+> field in commit 79a8a642bf05 ("net: Whitelist the skbuff_head_cache
+> "cb" field").
 > 
-> Thanks,
-> Vikas
-> 
-> Dharmender Garg (1):
->   bnge: detach RoCE auxiliary state before releasing it
+> When an skb allocated from skbuff_fclone_cache (for example, a fast-
+> cloned TCP skb encapsulated into UDP over a virtual interface) is
+> queued onto a UDP socket with SO_RXQ_OVFL enabled and a non-zero
+> dropcount, sock_recv_drops() passes &SOCK_SKB_CB(skb)->dropcount
+> directly to put_cmsg().  Under CONFIG_HARDENED_USERCOPY=y this fails
+> __check_heap_object() and triggers usercopy_abort() / BUG():
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/2] bnge: Set the RoCE netdev before adding the auxiliary device
-    https://git.kernel.org/netdev/net/c/af611b44e71c
-  - [net,2/2] bnge: detach RoCE auxiliary state before releasing it
-    https://git.kernel.org/netdev/net/c/f826f3ac1605
+  - [net] net: use a bounce buffer for copying SO_RXQ_OVFL dropcount
+    https://git.kernel.org/netdev/net/c/2f45c0174c40
 
 You are awesome, thank you!
 -- 
