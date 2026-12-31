@@ -1,64 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740613;
-	b=vBJ4SB1wsToCxfHtL4HFeXA9fyEKaJfcWqPUFt6PC3lOYoBUUW3JS0e3tJxu29L3DmP1
-	 idtP8cl+4B0NakvA0fQM4T+kp4SJGzsORlVlZx9TfSOFYU0QFmUQt+V5P1+8scaUXhCQo
-	 KSYXHpTnpShyYkABFSM5+HDpcuonlk3cmsJvW5eliO/CcTUsVf8suZ43FbHUgz3rSh4Bm
-	 /8u+ug13dsapgT51B4nA0A0lLHqJN/12jTKQrCzZLGMk5K9O+Mbeb0YHGH76ym9xTloAp
-	 9/TTkhGZBk7GVKCNpPVK6kNCTMt4XeuwEyzkJStpGvOivK+3ztanYoO6EMT9fr6wW2w==
+	t=1798740720;
+	b=Gi0mmQXeZpZeGzK7B6S5/2NTczy5FTIe6OJsVqr5JPOkxLudznqfLWOJ/kk0y96ZlkzG
+	 cUxpWCMyx4y1fBRXj+omaaRbaYAkDJdYdmx5Ayu7/7aIeWIhIAVZ5AfZoeJrqCchubmGs
+	 mREwEPp/9GVtfQWWlr7U16nuwCXlo3C4jX/7tjmsG4VvaIebp2SwCS/3d4yYDfCI8wTj4
+	 NTZw6HdPkVbZT5xRuYirPFZZ8FADy6nH4N8wyn3YQMeLamuiOgjrIzkkNwGWavUvryUVB
+	 U6SZs8I0zidTqTCM6A0vcMD17uETtuEkCaWaLMW5voDrXK68CXxbuuE2ij1N/mh0llA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740613;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=xsLIZla55CHP1Xkm94zlUhmjgb7yvik4/YwRR6nDxR4=;
-	b=XdX1vU6UyrJRl2JGRESrOmn8f5Y2IT9NnM6aG+h0OmoWKTtjSlK6vT6Zjx/KDMX2+fw9
-	 r1OwxU3vBy4xtwfbPDF/qMLpud2JBKpySdXzPpRXuwOF7z0vq9Hb9xnayFXn1gJrwS4T6
-	 uCTce1lotR2t9c+fZ6rZQoj35Tkkq63oDkPN3oq6qOZTiEqs0XPuCkbash6NKcv9eow/X
-	 DQ1bi7+b3m0tRRKWprRxBCccIUrVdfBYNRnAeM8Hi/Qr7i3DsUeeS+TQg/k5D5uMXJuwS
-	 mHdpr0Xagf5gPnepJOAf7GJNYZViR8M2enjBDb/yX+WbPD6VCxVBtDJQf6hlSy1YA3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Content-Transfer-Encoding:Mime-Version:Subject:From:
+	 In-Reply-To:Cc:Date:Message-Id:References:To:X-Mailer;
+	bh=x4WBLE4fhcxjumG5qHyf2QZi1UYeXFFPCqP5na0nWXQ=;
+	b=1V8rOTT69I9ZK3iJfsF938tmJAA2xPPmuoLeSdUlXoF8iHzeY2JcDt261CC6OmJCQNzY
+	 RmgvCpccqJ5erSQqmviVFzkC7GfkEmZbRblqvJqSGKyZy+46Su880uf96jzbMm/v4O690
+	 OyQ/wyv5dKf0R9MYIXBGkGDsB2lxdiolVFwlstesszww8EetGHs+7qHj7DKiICpYK02bW
+	 HlgNapAY2hrR0yCDqfKHgX6/soWOoXsvQ2mekCRJ3Uq1uUjZ7ck+IZ4QkGHPjLW6sMFWR
+	 BGE0JpzBgmFzGfhYK7M/bFArO3hVON33pD2qESfRMqNDdsn9rd+RMfojqJJ03vlvUgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUJTzEQp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J2djUwfT;
+	arc=none smtp.remote-ip=209.85.160.50
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31778606A683;
-	Thu, 31 Dec 2026 18:10:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B56606A685
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 18:11:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B56606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUJTzEQp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D4221F000CA;
-	Thu, 31 Dec 2026 18:10:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798740613;
-	bh=xsLIZla55CHP1Xkm94zlUhmjgb7yvik4/YwRR6nDxR4=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=IUJTzEQpfG5WU445sprKIkurcXa/0OINo0L5zKBNJjkVKEBXq19T5soVz+uCWqtRy
-	 BtZBvZ2wF+0crL/KR5NOsC55G259ZVmFD2WouHTEfV18NpRHOPx7Ksh/arv3qlsyXL
-	 6RLGFU7qLBg9mGwG7oATAAIHby+z7Ma21lJ7v+xPaPCiHd4a/8RsoeXd44c6E5tn3A
-	 KkQgPY4hh9oo89EMCLBJMIh1cjplNSBJ3j8aKel9KfH+tJ2GV985wTMDCF3w5VE12j
-	 crgdzYdnUm55z09QD3XD0HSekvYcATAXRlD6o3WZEJWLGXYdXgKb6b1VgUizt6sMZ+
-	 xkioDqRdP8cJA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 009283808211;
-	Thu, 31 Dec 2026 18:10:12 +0000 (UTC)
-Subject: Re: [GIT PULL v2] vhost,virtio: fixes, memcg accounting
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261230165138-mutt-send-email-mst@kernel.org>
-References: <20261230165138-mutt-send-email-mst@kernel.org>
-X-PR-Tracked-List-Id: <virtualization.lists.linux.dev>
-X-PR-Tracked-Message-Id: <20261230165138-mutt-send-email-mst@kernel.org>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
-X-PR-Tracked-Commit-Id: 17761b73b318d3d4b512ec6bc22dd7199bdfe1f2
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 35dd26af0359382df4ac31d93fd97c1111730014
-Message-Id: <179874061167.4125937.15307830351865768412.pr-tracker-bot@kernel.org>
-Date: Thu, 31 Dec 2026 18:10:11 +0000
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, bobbyeshleman@meta.com, cuitao@kylinos.cn, flyingpenghao@gmail.com, flyingpeng@tencent.com, mst@redhat.com, oss.patchbox@gmail.com, physicalmtea@gmail.com, pulpannie@gmail.com, stable@vger.kernel.org, stjepan.poljak@gmail.com, yangguikun19@qq.com, yhlee@isslab.korea.ac.kr
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J2djUwfT
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-5279dbc0db5so1711613fac.3
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 10:11:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1798740719; x=1799345519; darn=vger.kernel.org;
+        h=to:references:message-id:date:cc:in-reply-to:from:subject
+         :mime-version:content-transfer-encoding:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=x4WBLE4fhcxjumG5qHyf2QZi1UYeXFFPCqP5na0nWXQ=;
+        b=J2djUwfTm5lgUJC527A5UKEs3bZ2Rz6yRuCNaJPIYQXm8/CnDgXTZZuIEAWqMzm0Vk
+         INTmU6BY7V/XqawoNclsdexdltKpD4rJSw1a9s20YqXoApPAMycO2eS4Y2S/ZRbwRVn3
+         /NXF1uX8u3kIU0o/Iiuijzei819nIUw/BvomHMEVp4BiM/eVI4s94rDW8WeQ3TIsB7Pi
+         fjrJpDZqgQsFzWwbNni+fYxDCHibrP43O4PqdPwCX/++1jAsm0uLSyYuqwXLDB1vSLD+
+         Lyx31Mn/VkPHTef8ETjj/t7HXJ151pzc5fzwwbtUS34dKeE4xF4KMkYrYdtoKJC5Nnxc
+         g3TA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798740719; x=1799345519;
+        h=to:references:message-id:date:cc:in-reply-to:from:subject
+         :mime-version:content-transfer-encoding:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x4WBLE4fhcxjumG5qHyf2QZi1UYeXFFPCqP5na0nWXQ=;
+        b=oDxqfGVn/dFn9QQcm5OdcFpagrn5Fp7uKQLT+b+JXbMyJXg1uZNbg4h9zth4wK0rlg
+         5FgVcBBad+98pcPgrDDXnSgOQbFMv15Z1nnhJ1/XOIDlyScMpBtSyXsHdTmm/LJF3fir
+         9ERwgffAVRF0hLXodPa6lImqOFoIaiDPlqibRvPFYn1KtkHbXKdxNiqN67ajejiBggjv
+         kOb404FflKvXuBrBXThxqd8ZIllawdnQOxKyxeW5TVjHlfFrI2gHWaKue/Xbk2ITGCkS
+         4LWwU7myOHwwmOrpn74m2HZ6xAjBxE5GEjbgV1vzgWhc+NWwHEFwNQpwIvr6wyRsLhT6
+         Ekrw==
+X-Forwarded-Encrypted: i=1; AL+hErGO6RxGPntla1E1sSSJdqRdZI3ruSr3W/fPe0I7WWVXl5c3j+N2flo4R/zr8Ws4FcicuiVNr2A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4qh09BtH53Jki46BxrMe6BAXSXVLULM6MixjoQIu9UdX0aN8X
+	9YjUZn6XaNFUYl692cbpaNa8c9MpFUIhCOAtWblAtCMZhsQNWQerntSxmp2WEVMXqA==
+X-Gm-Gg: AZFdTZeb6Ms+2aA14qINJmcZOQr1jOFXU8zUG74JZt7blq+ikNzBQrlvI5Lfc2jltPa
+	FeTBn0tMgP+CVRcD7Gm6EgIpLFVCAnhp1wgzCKMwXjo6a2Utc+WQ8+kOEPZLL0uehJX+AcDLJJD
+	XXLQe4zDpnzzeADQdMnLoj3EeAhZ1ABTZLQJgi7IIOgt7+ZsxiTHHwYdihOWxfcRnW3Jg4kU/7t
+	seeQoh9Uof0pFHpRi0CqwOVgGGb+VyGspoMie/GWVXydVpkAhl5Q9j0nZxdCt4KMXbqDWIFxhxk
+	xsY1KFjs7MFx8ITmTUx1LGMQ/DV6LrnjhiagJ5sYculYigiQjFpUQ+Htr0HLesPjahg1rYD8NGK
+	KwNuDsvFfCdHQc8+BPLZk90qZmAB0P9g9YqG5akJWl/Zs+XwSwRoRKwPwnlqCDXYqdST6/s0eIB
+	VZnBKWvX4o8t8mJRzEoCkJ/phnOe66W0VnvXBANn659ERDp8RUDQytc3PC54Xq/qZUH58tjbfGi
+	56dpPGuRfPj2UV7iUE2hq3o0YApCUgzbtbo9zmfE2Afq2G7nOAaz40rCnNyL5+1a8RYasiTl6VM
+	YhjWDssLNxWnx4XS/sxc0NBtqGUZ0Z5mGBK/jJNhf/f7mCb+AtLMIiQc639IXatRklRJ14sOptj
+	xznBH
+X-Received: by 2002:a05:6871:8781:b0:4b3:fa81:e2bc with SMTP id 586e51a60fabf-51a716f5581mr24007202fac.4.1798740718573;
+        Thu, 31 Dec 2026 10:11:58 -0800 (PST)
+Received: from smtpclient.apple ([172.58.167.242])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5290ea024a9sm14312690fac.13.2026.12.31.10.11.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 10:11:57 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,16 +90,152 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
+From: Andy Lutomirski <luto@amacapital.net>
+In-Reply-To: <d9c3b55f6f9f7f8ab9b1ac992ec58b82fdfe3924.camel@HansenPartnership.com>
+Cc: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>,
+ Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
+ Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>,
+ Sarai Aleksa <aleksa@amutable.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
+ =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?utf-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
+ Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Eric Dumazet <eric.dumazet@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Abeni Paolo <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Simon Horman <horms@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 31 Dec 2026 12:11:40 -0600
+Message-Id: <925A8842-D565-46E8-B554-7081DEA326D4@amacapital.net>
+References: <d9c3b55f6f9f7f8ab9b1ac992ec58b82fdfe3924.camel@HansenPartnership.com>
+To: James Bottomley <James.Bottomley@hansenpartnership.com>
+X-Mailer: iPhone Mail (24B156)
 
-The pull request you sent on Wed, 30 Dec 2026 16:51:38 -0500:
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/35dd26af0359382df4ac31d93fd97c1111730014
+> On Dec 31, 2026, at 11:38=E2=80=AFAM, James Bottomley <James.Bottomley@han=
+senpartnership.com> wrote:
+> =EF=BB=BFOn Thu, 2026-12-31 at 10:52 -0600, Andy Lutomirski wrote:
+>>=20
+>>> On Dec 31, 2026, at 9:20=E2=80=AFAM, James Bottomley
+>>> <James.Bottomley@hansenpartnership.com> wrote:
+>>> =EF=BB=BFOn Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
+>>>> On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io>
+>>>> wrote:
+>>> [...]
+>>>>> - Only the process that opened a file can seal it now, instead
+>>>>> of everybody with the same uid.  Otherwise a child could use it
+>>>>> against its parent (G=C3=BCnther).
+>>>> I continue to think that this is problematic.  And I still kind
+>>>> of think the best solution is to make sealing be an open/reopen-
+>>>> time operation instead of something that one does to an existing
+>>>> OFD.
+>>> For container managers that's not going to work because a container
+>>> manager likely wants to do privileged operations on the fd before
+>>> sealing it and passing it on to the container (say
+>>> creation/modification of configuration or attestation data and
+>>> passing it on read only).  If the system only trusts the container
+>>> manager so far, the latter may only have the bare fd to work with
+>>> and so might not have enough access to reopen ... unless we add
+>>> some kind of new O_REOPEN flag to openat that actually does a
+>>> reopen of the underlying struct file*.
+>>=20
+>> That=E2=80=99s more or less what I meant.  Imagine a syscall like
+>> reopen_sealed(fd, seals, =E2=80=A6).  It opens a new OFD referring to the=
 
-Thank you!
+>> same underlying object but with seals attached.
+>=20
+> Well, sys_dup<n> does that but it installs a new fd with the same
+> underlying file object.  What you want is a new fd with a new struct
+> file pointing at the same object as the original.  There are marginal
+> uses for this outside sealing (like a process wanting two fd's with
+> separate offsets into a file) so I suppose adding an O_DUP (instead of
+> O_REOPEN) would cover this.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Yes, although I=E2=80=99m not convinced that shoving it into openat is bette=
+r than having a new API.
+
+>=20
+>> Windows has had DuplicateHandle, which does approximately this, since
+>> the early days of NT.  I grew up programming on Win32, and this is
+>> one of the things that I thought Windows did much better than Linux.
+>>=20
+>> FWIW, Windows has handles that have privilege masks, and multiple
+>> differently privileged handles can refer to the same opened file
+>> (called FILE_OBJECT).  We could do this too - put our =E2=80=9Cseals=E2=80=
+=9D or
+>> privilege on the fd, cloexec-style, instead of on the struct file.
+>=20
+> Struct file has no uniqueness requirements.  If a process does two
+> opens of the same file, it will get two struct file objects (with two
+> different fds).
+>=20
+>> In fact, I like that idea. I think we will also want bits like on on
+>> cwd, root, and the results of path-lookup operations that never
+>> create a struct file (all the syscalls that look up a path and do
+>> something like readlink, chmod, etc).  Having a privilege mask that=E2=80=
+=99s
+>> an independent object as opposed to a field in struct file might give
+>> a cleaner implementation.
+>=20
+> Well fd is an integer in table pointing to a structure (currently
+> struct file), so what you're suggesting is effectively splitting struct
+> file in two.  I suppose we're sort of already accepted this by adding
+> the close on exec bitmap; however, I don't really see the benefit of
+> the split since we can do everything you want with a unitary struct
+> file.  If we really could save resources by having a light and heavy
+> version of the split where most ops only needed the light version,
+> perhaps that would be more appealing.
+
+I think the file position thing is a bit silly, and it seems mire legit to w=
+ant to grant partial access to an already open file without sharing the posi=
+tion than to so with the position shared.
+
+I=E2=80=99m actually thinking of the split for a different reason: we have l=
+ots of struct files where the interesting bit is the file and not the inode o=
+r where the inode doesn=E2=80=99t really want extra struct files.  Off the t=
+op of my head, anon_inode, chardevs and sockets are all in this category.
+
+In principle, the entire network stack could learn to accept multiple struct=
+ files for the same socket, but that would be a big, nasty change. Similarly=
+, maybe we could teach eventfd, etc to have multiple files sharing ->private=
+_data.  I suppose, in the LLM era, it=E2=80=99s not entirely implausible tha=
+t this rewrite could happen=E2=80=A6
+
+But none of that would solve the file-less case. Imagine we had:
+
+struct objprivs;
+
+And all these new bits live in there. We could associate objprivs with cwd, r=
+oot, and our choice of struct file or an fd or a file-light thingy.  At leas=
+t if we keep them out of struct file then we can have a nice, non-confusing w=
+ay to handle sockets, files and cwd.  I really don=E2=80=99t want to see an A=
+PI where you look up an object and you get back a struct file * and an objpr=
+ivs and there is another file->objprivs that you=E2=80=99re supposed to igno=
+re.
+
+>=20
+>> Sometimes a good way to design something is to find an existing
+>> system that already did it well :)
+>=20
+> Heh, I'll tell my colleagues that ... they like to hear about Windows
+> doing stuff better than=20
+
+I could give a longer list :)  I can also give a big list of things that Win=
+dows does worse.
+
+> Regards,
+>=20
+> James
