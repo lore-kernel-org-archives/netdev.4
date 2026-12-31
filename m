@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798735872;
-	b=3TDkqbKf93mFem+wAsR7pRyPKeOF7PSJKnPaLPRR9kCZ/8NI0M9kFkRtXVkQ8vNomAoH
-	 6hCqv1GYmEXmVLxy+MpX6TzJVSsmN3no13ApQcdCUBoHxoFqxx8K2d4180fJ7fmNcIT2y
-	 X31ennuhz1S5whH8euFDqHZdkIHCpPMP1/s/EKnRGWrjevbP3L7Pr2r/628GduM4M1Yv2
-	 RRaJ5uOLkd/1OCGjlVx+Tym6JLs7sRML4wiqW/QXbWITUk/pjcjjJgWRMeYCjapX4d7C6
-	 lz40AWW1lWjQtk410SnNeq1o7rAGni2MwcNBfo0cf9Qytr02YFhRuBuRxm3H5G1xctw==
+	t=1798735964;
+	b=5ZIxJ8LIMACTCvQaHWQq/i3eHyq0g2LXLMod/OaQO9MY90YWpPMevItHHrc/6z9LlC49
+	 yezMPcertfS0hJN3osjzKkIABM0KpYDJjF4JJ+qIwtpZE+qkX/uuMaAexw87RQXhaPA4D
+	 YeMkps0Hd/mNFiAlCSnWI9WoSSDQYGQNxIgZYNujO6mm7mu5rK585Uymbd/JIu1VL4frP
+	 eSCBvrGhD8YayvL6C+rsT49e9onrDRu0BVfLuCd7QYAMMiIoAlS9KX/vYJTW4zJAIlhcR
+	 Oqc/rwRTZzUfkxl6w5Ff9AkBreMtisWeZ8G6NBcGZOOiXOaasMe7z2/V8vgl7yj8ang==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798735872;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oKdtlG190uWrBuplZ3SmjE5suUcQblMoLiwAZ4TeL18=;
-	b=xRANZ7BzAGw0Cq6ty/KE/99IrTPD3Y5bmY/h42l3OiccJabtIezbvor5eXMJdzCbWiFn
-	 Ws6mc67ZzGoyTjfbDxt1R2016BpRmF7ihAGeb7gLqpsN9Sy1ZHmeieMjWIhNo5s1B1G4b
-	 bdo3+a4jAPMOZ1jSN8Gu6u7FAeAv8kB9FvM07VxRF3rAGlSIReEacHhAykqyaG8vabTHa
-	 3b5lu/fQjbBFpRM8yN49twdsb4SQ9repRssm+bS1CPcD7aKqKsmsfHiUvO91fIUtZaAne
-	 M8SYqiqp5ANxjShY0NCypLrf/yWjkxxBxANbvmouKPXEy9OKBW+SvQ1kVzi8sM1L49g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798735964;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
+	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
+	bh=u/KrAVUX/I6cfJQC4z6f6i6iOYLLDoAKCvrLWEsJ00g=;
+	b=as7F3uVqSMR2qIqu8R+O7GZsK33/JXyjOlRzIXzcNGcdgdOOKI7Mii/uoFB4iOtnmyr4
+	 1uxCfKaWoIX++WbqFgQjfLFkk3QdGbaoc+44brtSWb/k9vGCwuAsrZgUGXbrNbsobXumB
+	 IoHmME3TNuafsXaN/srZmkhvFmlOVoRd3323dFJgOnpk6C06XIknu+p/rA5LxS2AxVbaV
+	 h/C8msQPrhvf9OtZKeYuYdtqfVyE224opYkxBaY9bYDLSNWr8fuvGlVCEXcjHYoawrD1T
+	 1wtQs64UAq4Q6/cSN4B5oyieEOohC5Wts1Z9nTSP+f2AmZiH1dPr4TMalXdTuC7LFcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDlJyP4C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XupB+yda;
+	arc=none smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49013606A683;
-	Thu, 31 Dec 2026 16:51:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93550606A684
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93550606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDlJyP4C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 728331F000C4;
-	Thu, 31 Dec 2026 16:51:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798735871;
-	bh=oKdtlG190uWrBuplZ3SmjE5suUcQblMoLiwAZ4TeL18=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LDlJyP4C5OBdDJf9TfRwFqsfMx8GPus2J1l9IB22sJLHk8Tb0S9htNsO7lWSrpzCW
-	 HS/24c8zB1ZN5RefINWe5Dya8rhIvQp60DmtSCBtdKcVDpqyOilMdGs/C5faMY9i7z
-	 1ROlgqWm0FLAEuBRAQE8z6QB8GPU8O+xSbC83O06WzmfEYceDujDhiIJtKHLk322oX
-	 o+Gj6sYKY39XC/3hNDzIPtnjL7obZQMypADd8MntbRWzjhSuYi5CD71Z1STj5s8MXT
-	 WqN4Uh1+JQMh+p4pauHccN0QLe9R1lsGwT4UflhQIdBGKkq2SCqNdaDTgx/BT+0Ye4
-	 413wXk5Oh+xgQ==
-Subject: Re: [PATCH net] net: macmace: free IRQs and DMA rings in mace_close()
-From: netdev-bot+sashiko@kernel.org
-To: 0xbeac@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 16:51:10 +0000
-Message-ID: <179873587098.2435140.2217055208939640700@kernel.org>
-In-Reply-To: <20261229045003.2619124-1-0xbeac@gmail.com>
-References: <20261229045003.2619124-1-0xbeac@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XupB+yda
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-48eee44b908so4472037fac.1
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 08:52:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1798735962; x=1799340762; darn=vger.kernel.org;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u/KrAVUX/I6cfJQC4z6f6i6iOYLLDoAKCvrLWEsJ00g=;
+        b=XupB+ydaZQBgaZ8u7m9CQSj5duyIhgqnbWxUVNIkKXHpEvFfzUgabJJNtVPZL/jCyl
+         x11/qHyNUvIVoILrK/+YiFCLi3Sr9fglxfNhrX/3xsrZ4pYlxhDcIG21yciRgzewvuO/
+         AnsDvnLMYgx7mZxYyIMjf5GcLwsSYyz2qq9k3FT82ig/tHSzJgFBGySlU6n0Ny/8sVha
+         hQvEU2M5istbH0yoFIYSO5q7BPTlZggghG7PvlqyyrX7rZqn2XqB1KPV2BSEP49VuC2z
+         7Hz3yqQ0xlZqk0rN4MK6I3qBfD5Xl2eIyRk3ldtg2x142AFtQMTJ73EOQWWC+8/1VNdA
+         SAPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798735962; x=1799340762;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u/KrAVUX/I6cfJQC4z6f6i6iOYLLDoAKCvrLWEsJ00g=;
+        b=Ha1ZrNmdOgbgf7AuWQSJborekqB0r9i+KiniBQwyCRn5eQtYJHfBiOwpfFWlcBYOUi
+         MewQaUJ1GT239RwAXHBu3VtHFFYYd3mbOrmK9ZGNAoOdubDduBAefzLdhYGM/zKi4x/H
+         Ag++EIlVcRBANV22lJxrpOsVAMbt3f/sPLltFA3AbamzMOFnVS5vYggIYsFMDg3CGhG5
+         fbg/4T/i5bNwIRKpPvd2TVuZGyA2JrVOIgyIPAf+hF4DNKkDBhoU/fkiqqSFkvaH2imy
+         WeA0MzMknL8Vjr68TQcH2Kqcka8mRIhmzrqTDlyhQJlRlII7H4k5kEU/0p/s2rk3JW4d
+         ngzg==
+X-Forwarded-Encrypted: i=1; AL+hErE0XeXiLwQdRdLvI5LrYTe9lmD+5a8EEr8k3IsIsO7ynKgmV8mGcASJ3gslA6n/mAKwo8uCcbE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH75x31So66BwUZO1y0rjoQ1gfnSsZqDEYVUYET87bEGyciUfgB
+	Z1Mb1s9eNrt0xoI8Hc+hzEzBrzP2AT7TwD9lQDIReuFtHNdir79bx68A6eJOUQFTBQ==
+X-Gm-Gg: AZFdTZd9TAtqXGKJIgWA2QgH2pGi1OTPAS0ZwHoyxefXKXlea8kIFn9q3anYL9dqBPv
+	noLqQ36HgmbzOei0DtAWp7JwxxjXtDOu9rtzgUpMqzLMXvxYVgitm/4kgI5TBN//C/Qs1z+r+so
+	ffwhD17KxftNw3lcXV8BlzhAPU2cktVJRzUiFlHBjDLv1eQ5jI7mcTl706Cd3t25RqYwozEEsSl
+	CA36407ReRuiuaf9kF3BHYIX0Zexk2L8aHIJyNRSDVKrKwNIRuZKNXxiIuMAUMRDHDPz5pGZFGI
+	fva768TzTwyk6DcAeslA0jPQTD7ICtd286c/wIoJuIAWLFgRPIBj91Rhl31RTqLGptnMD9tLzby
+	mlq9iva19roFFIQSrKhWEPFEd216By1k7QPHO8oRTrznsISQree/4taYB9qr9VI86an8LcAiwlq
+	JdCuH+CyH3DaVB7ZIQrHMPMO618X+xYBEDotvw1mLKvN3K2ONBZjLjkByf0Ji7bVILyYwyGvXMX
+	Slzzy87rUQHCUhKleAEkmycl/QpTMXhq/+mprL4UUt0sMq3gM6XrlSNgJYQP8Jd/NWw3bxiBlZd
+	CbsAydXqrplKAaQAmUdQCbgkexZ2/hfXbKjLE422oUKrwybnGCYOwMdv3jFjtX9yCgApnOrvgOB
+	MLWnb
+X-Received: by 2002:a05:6870:174c:b0:494:9254:5b75 with SMTP id 586e51a60fabf-51a7741b88amr24382904fac.27.1798735962538;
+        Thu, 31 Dec 2026 08:52:42 -0800 (PST)
+Received: from smtpclient.apple ([172.58.167.242])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-51b31a3c9acsm23307754fac.3.2026.12.31.08.52.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 08:52:40 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Andy Lutomirski <luto@amacapital.net>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,223 +91,90 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
+Date: Thu, 31 Dec 2026 10:52:26 -0600
+Message-Id: <0B59E4AA-3E2B-4CFD-BABA-86873AD477F5@amacapital.net>
+References: <104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
+Cc: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>,
+ Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
+ Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>,
+ Sarai Aleksa <aleksa@amutable.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
+ =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?utf-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
+ Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Eric Dumazet <eric.dumazet@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Abeni Paolo <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Simon Horman <horms@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
+To: James Bottomley <James.Bottomley@hansenpartnership.com>
+X-Mailer: iPhone Mail (24B156)
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 3 (1) · Low: 0
+> On Dec 31, 2026, at 9:20=E2=80=AFAM, James Bottomley <James.Bottomley@hans=
+enpartnership.com> wrote:
+>=20
+> =EF=BB=BFOn Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
+>> On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wro=
+te:
+> [...]
+>>> - Only the process that opened a file can seal it now, instead of
+>>> everybody with the same uid.  Otherwise a child could use it
+>>> against its parent (G=C3=BCnther).
+>>=20
+>> I continue to think that this is problematic.  And I still kind of
+>> think the best solution is to make sealing be an open/reopen-time
+>> operation instead of something that one does to an existing OFD.
+>=20
+> For container managers that's not going to work because a container
+> manager likely wants to do privileged operations on the fd before
+> sealing it and passing it on to the container (say
+> creation/modification of configuration or attestation data and passing
+> it on read only).  If the system only trusts the container manager so
+> far, the latter may only have the bare fd to work with and so might not
+> have enough access to reopen ... unless we add some kind of new
+> O_REOPEN flag to openat that actually does a reopen of the underlying
+> struct file*.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+That=E2=80=99s more or less what I meant.  Imagine a syscall like reopen_sea=
+led(fd, seals, =E2=80=A6).  It opens a new OFD referring to the same underly=
+ing object but with seals attached.
 
-- [Medium] If the interface is closed while a transmit is in flight, the
-  Tx queue is still stopped after the interface is re-opened.
-- [Medium] mace_close() stops the PSC DMA channels with mace_dma_off()
-  while the PSC DMA interrupt (mp->dma_intr) is still enabled, then…
-- [Medium] mace_open() enables the DMA interrupt with
-  request_irq(mp->dma_intr) before it allocates the rings and before it…
+Windows has had DuplicateHandle, which does approximately this, since the ea=
+rly days of NT.  I grew up programming on Win32, and this is one of the thin=
+gs that I thought Windows did much better than Linux.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  mace_dma_rx_frame() copies a received frame using an unchecked length.
-- [Medium] This problem wasn't introduced by this patch, but mace_open()
-  ignores a failed chip reset.
+FWIW, Windows has handles that have privilege masks, and multiple differentl=
+y privileged handles can refer to the same opened file (called FILE_OBJECT).=
+  We could do this too - put our =E2=80=9Cseals=E2=80=9D or privilege on the=
+ fd, cloexec-style, instead of on the struct file.
 
---
+In fact, I like that idea. I think we will also want bits like on on cwd, ro=
+ot, and the results of path-lookup operations that never create a struct fil=
+e (all the syscalls that look up a path and do something like readlink, chmo=
+d, etc).  Having a privilege mask that=E2=80=99s an independent object as op=
+posed to a field in struct file might give a cleaner implementation.
 
-net: macmace: free IRQs and DMA rings in mace_close()
+Sometimes a good way to design something is to find an existing system that a=
+lready did it well :)
 
-This commit moves the free_irq() and dma_free_coherent() calls from
-mac_mace_device_remove() into mace_close(), and clears the ring pointers
-after freeing. It is intended to fix invalid frees when removing a device
-that was never opened or whose open failed, and the -EBUSY failure when
-re-opening after a close.
+=E2=80=94Andy
 
-> diff --git a/drivers/net/ethernet/apple/macmace.c b/drivers/net/ethernet/apple/macmace.c
-> index 8989506e62482..fa44c8ac874d3 100644
-> --- a/drivers/net/ethernet/apple/macmace.c
-> +++ b/drivers/net/ethernet/apple/macmace.c
-> @@ -417,7 +417,8 @@ static int mace_open(struct net_device *dev)
->  
->  out2:
->  	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
-> -	                  mp->tx_ring, mp->tx_ring_phys);
-> +			  mp->tx_ring, mp->tx_ring_phys);
-> +	mp->tx_ring = NULL;
->  out1:
->  	free_irq(dev->irq, dev);
->  	free_irq(mp->dma_intr, dev);
-
-[Severity: Medium]
-This is a pre-existing issue, but should mace_open() also have an error path
-for a failed chip reset?
-
-If SWRST stays set in biucc for the whole polling loop, mace_reset() in
-drivers/net/ethernet/apple/macmace.c gives up early:
-
-	if (!i) {
-		printk(KERN_ERR "macmace: cannot reset chip!\n");
-		return;
-	}
-
-That return happens before interrupts are masked, the FIFOs are configured
-or the MAC address is programmed.
-
-Since mace_reset() returns void, mace_open() can't see the failure. It goes
-on to request the IRQs, arm PSC DMA, set ENXMT | ENRCV and return 0, so the
-interface is reported as up with a partly initialised MAC.
-
-Could mace_reset() return an error, so that mace_open() fails before
-requesting IRQs or arming DMA?
-
-> @@ -437,6 +438,16 @@ static int mace_close(struct net_device *dev)
->  	mb->imr = 0xFF;		/* disable all irqs	 */
->  	mace_dma_off(dev);	/* disable rx and tx dma */
->  
-> +	free_irq(dev->irq, dev);
-> +	free_irq(mp->dma_intr, dev);
-> +
-
-[Severity: Medium]
-Can the Tx queue be left stopped after a re-open if mace_close() runs while a
-transmit is in flight?
-
-mace_xmit_start() stops the queue for every packet because there is only one
-Tx buffer, and relies on the completion interrupts to wake it:
-
-	netif_stop_queue(dev);
-	...
-	mp->tx_count--;
-
-mace_close() turns off the transmitter, masks the MACE interrupts, stops the
-PSC Tx channel and now frees both IRQs, so that completion never arrives.
-
-On re-open, mace_open()->mace_txdma_reset() sets tx_count back to N_TX_RING,
-but mace_open() never calls netif_start_queue(), and the core open path does
-not clear __QUEUE_STATE_DRV_XOFF. sch_direct_xmit() then sees a stopped queue
-and doesn't call the driver.
-
-It looks like transmit stalls until an unrelated MACE interrupt reaches
-netif_wake_queue() in mace_interrupt(), or until the Tx watchdog calls
-mace_tx_timeout() and resets the chip. The reset in that path also clears the
-multicast filter and rewrites maccc without PROM.
-
-Before this patch the re-open failed with -EBUSY, so this path was not
-reachable.
-
-Would it make sense to call netif_stop_queue() in mace_close() and
-netif_start_queue() at the end of a successful mace_open()?
-
-> +	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
-> +			  mp->rx_ring, mp->rx_ring_phys);
-
-[Severity: Medium]
-Could Rx DMA still be armed on rx_ring_phys when mace_close() frees the ring
-here?
-
-mace_dma_off() runs while the PSC DMA interrupt (mp->dma_intr) is still
-enabled. Setting mb->imr to 0xFF only masks the MACE chip's own interrupt.
-
-mace_dma_intr() re-arms Rx DMA without checking whether the device is being
-closed:
-
-	if (status & 0x2000) {
-		mace_rxdma_reset(dev);
-	} else if (status & 0x0100) {
-		...
-			psc_write_word(PSC_ENETRD_CMD + mp->rx_slot, 0x9800);
-
-If that interrupt is taken partway through mace_dma_off(), or after it but
-before free_irq(mp->dma_intr, dev), it can undo the shutdown:
-
-mace_close()
-  mace_dma_off()
-    <interrupt>
-    mace_dma_intr()
-      mace_rxdma_reset()
-        mace_load_rxdma_base()   writes rx_ring_phys, then 0x9800
-  free_irq()
-  dma_free_coherent()            Rx descriptor set may still be active
-
-I couldn't confirm whether the PSC still reports 0x0100 or 0x2000 after the
-stop writes, or whether it transfers data once ENRCV is off. If it does, the
-device could write into freed memory.
-
-Before this patch mace_close() did not free the rings.
-
-Would it be safer to clear maccc and imr, free both IRQs, then call
-mace_dma_off(), and only then free the rings?
-
-> +	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
-> +			  mp->tx_ring, mp->tx_ring_phys);
-> +	mp->rx_ring = NULL;
-> +	mp->tx_ring = NULL;
-
-[Severity: Medium]
-What happens on the next mace_open() if a PSC DMA interrupt was latched while
-the source was masked?
-
-rx_ring is NULL at this point, but rx_ring_phys, rx_tail and rx_slot keep
-their old values. mace_open() then enables the DMA interrupt before it
-allocates the rings and before it calls mace_dma_off():
-
-	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
-	...
-	mp->rx_ring = dma_alloc_coherent(mp->device,
-	...
-	mace_dma_off(dev);
-
-In arch/m68k/mac/psc.c, psc_irq_disable() and psc_irq_enable() only write
-pIER. Neither clears a pending pIFR bit, so a stale event could be delivered
-as soon as request_irq() enables the source.
-
-With status 0x0100 and rx_tail < head, mace_dma_intr() would pass an address
-based on a NULL rx_ring to mace_dma_rx_frame(). With status 0x2000,
-mace_rxdma_reset() would program the freed rx_ring_phys and start both sets.
-
-I couldn't confirm whether a DMA event can be latched after close with those
-status bits still set. The request_irq() ordering is older than this patch,
-but re-open previously failed with -EBUSY.
-
-Could mace_open() call mace_dma_off() and allocate both rings before
-requesting the IRQs, with the error unwinding reordered to match?
-
-> +
->  	return 0;
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can mace_dma_rx_frame() in
-drivers/net/ethernet/apple/macmace.c read past the end of the Rx ring?
-
-The length is built from the received frame's status bytes and can be as
-large as 4095. It is used without a bounds check:
-
-	unsigned int frame_length = mf->rcvcnt + ((frame_status & 0x0F) << 8 );
-	...
-	skb_put_data(skb, mf->data, frame_length);
-
-Each ring slot is MACE_BUFF_SIZE (2048) bytes and starts with a 16-byte
-struct mace_frame header, which leaves 2032 bytes of data.
-
-If the hardware reports a frame_length above 2032, the copy reads into the
-neighbouring slot. For the last slot, it reads past the end of the rx_ring
-allocation, in interrupt context.
-
-The earlier check of frame_status doesn't appear to filter these frames,
-since it tests an 8-bit status value against masks from 0x1000 to 0x8000.
-
-I couldn't confirm whether the MACE/PSC can report such a length, for example
-through an oversized frame or a corrupt status header.
-
-Should the frame be dropped and counted in rx_length_errors when frame_length
-exceeds MACE_BUFF_SIZE - sizeof(struct mace_frame)?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229045003.2619124-1-0xbeac%40gmail.com
+>=20
+> Regards,
+>=20
+> James
+>=20
