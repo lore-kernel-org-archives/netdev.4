@@ -1,97 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798728975;
-	b=36pw3mvLMOi34pRilDQL3ft5kOlualmTUxSUloIJqWk/t9QRpsmuqEdMwJLL+xv05Vyk
-	 0KZl9QJ/UGA70QsIBZ1j6QSN3A6Hyqa6MxjDpazWG/URaZuGQadhDbXaEcZg/0y62p91O
-	 JTV38mdE+gTjwmI5PsQJdmdY9ijLgLu87kYA1AjQ4WfinxG57bvdeP59v88jgT3DEoh+U
-	 it1Jjd4B0jF2jkGz6K7gkxP34bOu5NLILYbQwp9VSL+qlQQjylogFJEAdbyO5F4pB1UUH
-	 2KRbF8yj6N2Xdlojo0ApjPDM7yJz0Cp0TtxC1yXYks9gecer4yMA8/XmQvstEAV2R8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728975;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2cL7pV84yt0QRrRiZyAIIiZTqhmNw41ZqhIWEtk1vmU=;
-	b=L23rbPwlEapLT+Ssktpsw3XJYq5WifI6qxVILFI0/cgSTwLwjgJ4BgvLlaIwx5gM9qmm
-	 waVR6gP0T9YJCN4d3NNDAiTg/ce0zI+/Ooqv2tIPqZQVds8wCN0rYCVQZalX1svULdApC
-	 +Co38HzHg8ZaxdB40bakUsXPAT4H+MQiOXr0Gyk5wobQNblLxom7OwwQl+Oy762z4PPd7
-	 F+qxEE3yK9onZxKyPv4CP738H3t5hl/2JI9nkVbdA+eZ/o1ExbplldtAtwc79/vOzzeGm
-	 FSRQnPuDuLw0L5gmCyqBQh/m2bUiJgg7dFD1R+Y9zjb9dQYUE7QSrYFZUwCjaS0LiiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=FEmQ6zNe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.1
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010001.outbound.protection.outlook.com [52.103.66.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.146
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798729093;
+	b=skXSWdpUCtIceIfNvRfhAmi4EZ6WzEujLpNrlHy1gn/TLTx+P1qJtwvfXhDYZfV5FTYt
+	 9EGu2v45/pmED/IN/JLPK7eGEJGln5ZFPf+0UIWIyjwU/lB00EOw3NwUesUbE5hkImXlE
+	 26lTcC0zq6VK5Kx86rIZ9Btid3S9AvJ+LafDjaC0z4Nojsy0SBbkVYmTt3WhSZnCi8LjK
+	 KK+d4UJL+fEn36lNzz8XJ62bwJsVqxZHaAFziEilCK1t8YeVs0QmlF3HcpWqDmpaK4IBS
+	 VHWFi8a8ciXiwtYTMIzhLKqdSki91aAxAt1B4OftF4hIfnYTYL9n+xfEqnFOmDUwJZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798729093;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:References;
+	bh=VQo0CZVsJaArLCj+2yvD+FfhyLAqvwbMIqnmgJbAYBo=;
+	b=ald4qcgXoOG6OnBi8skx/icyL3cR6mp4XKoSj6/S51exe9xmUTt+b9jenqrBiqDJKP/0
+	 xNKy7wLy/npS52gqmrj28xVAuANwyfJQD/5gJjoE8vj0opD/Uldrf89wwAkixwFSKAQw5
+	 J/+4XnLZyNYwzTGhqKKcc00gNBk6lJaXhbexLedJVDUFbBm4GolioUZ4sOj8bWfy0G8Mw
+	 qvJJP+AwbmaC4zgstE2wTfIV5jKZl0egmtleHl5fIYx9rPW6t+mZmZIYpPdRsxZxIFo/8
+	 Mu/I/8nMqeEvP1/P12IikPq6SBzJwlPbbu4AD6vRCYU7jBd7kjMag7dKKgdJyhUwBYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r6KqC+6D;
+	arc=none smtp.remote-ip=66.163.187.146
+Received: from sonic316-20.consmr.mail.ne1.yahoo.com (sonic316-20.consmr.mail.ne1.yahoo.com [66.163.187.146])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F7D606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F7D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C38D606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:58:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C38D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=FEmQ6zNe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HR12o/rUNf+vGIHGgv2A62eyeFvtRE75yVllh4uOGUOrTV3aWPgtyIoo3PyLbDqTB1pzywwmRIuQ7YnoJwLhhyrLX2O4Fi/5BUV2/CouwXdtbYOaZq9b6qQBfIogVgfipwG4TqWCtIlanxD+SF0G274GoF3HKOKZjWkcnTQihqFFhibvijY9FErXtQd6epRZj03GpHNU1JoD/idIy1xM1pwPweBvFRfys9cGnuqQrUP0yoDUn4jY0KRn3fmAs2LACdsVqKt5T5Ncb/XMmXrz4sh4d/BxN6XJ+HvpuJsrKzZT3MZiA15Bn9mLM9FDQ36mygL4oDJXQJtTTMxYByIbvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2cL7pV84yt0QRrRiZyAIIiZTqhmNw41ZqhIWEtk1vmU=;
- b=tTfcILFCuHmPf7WhI1SXVJkgwZlgQ/CTvLBuqwDQ/hMGm4JS276B5zlbTUwYh9fYGrv1Q9WmL1ujurH3TDM54gP+reuru4T7PqadRXQS20PxZk17mtWQ7DFqT9JLb9/fuuFyxIyPLjIaaOURMiqhDfTywhxE/9ulRzWUo5FBxLhpiD6i5G/ThlUskxFKr2Py5VuPi4x86OjXUlGr7se3bV6SRPXjJKPGqxGokpLhiPpPpPddOmcEx+o2BwTCKZ+QijzNGIW05Jj5tu88cljuIsuJlOwR8DGYYeVNafSuzkr4FKkDYOwFYHW0TpL4L14IM1JAtYJ/p8k/2qN3K+HPAA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2cL7pV84yt0QRrRiZyAIIiZTqhmNw41ZqhIWEtk1vmU=;
- b=FEmQ6zNelicI8TuNPgekVItNF2y0+Ok7dV8zxelaKyHFLMEcxUL8mFDoYHgW68DjiV7k2btxeLfYYW6jCaI2JyRxKvcnOQodGKyzXh62EJfxTnxXIPyG0fpxVv6xVr7wyoUwewDdIScy0mwGGzBJZLsADJ/Zr6Me+cdxXa4WdZcT7Qc1sPVIaPtx2cVAoLuct0+bNUblfO6we9dSZsPJ8pc1duxARwR6YD/eIxHyzjXtmsqsgJY3nPLdhYcOhvmtGeTqFsNEbSQMcFEqnFT1ix6S/8iK/NSzCsXECdYkEs9cqYXgshPYSL/IZc4tGOW5S0T/5RQxF3UxL2wlHaGdyQ==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by OS9PR01MB666023.jpnprd01.prod.outlook.com (2603:1096:604:513::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Thu, 31 Dec
- 2026 14:56:10 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0779.010; Thu, 31 Dec 2026
- 14:56:10 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: =?us-ascii?Q?Re:_[PATCH_net_v3]_virtio=5Fnet:_fix_teardown_and_?=
-	=?us-ascii?Q?queue_access_after_a_failed_restore?=
-Message-ID:
- <OS3PR01MB1025181BFDD3132A36DE0D733E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: "Jakub Kicinski" <kuba@kernel.org>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	"Jason Wang" <jasowangio@gmail.com>, 
-	"=?utf-8?Q?Eugenio_P=C3=A9rez?=" <eperezma@redhat.com>, 
-	"Paolo Abeni" <pabeni@redhat.com>, <netdev@vger.kernel.org>, 
-	<virtualization@lists.linux.dev>
-In-Reply-To: <20261230121632.6bdd9c58@kernel.org>
-References: <OS3PR01MB1025190F862B9F9BF43E20297E723A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-	<20261230121632.6bdd9c58@kernel.org>
-Date: Thu, 31 Dec 2026 14:56:05 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TPYP295CA0044.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:7::18) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <832054d4-a010-4342-a2d5-bde2c9c89d00@milk.local>
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r6KqC+6D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798729092; bh=VQo0CZVsJaArLCj+2yvD+FfhyLAqvwbMIqnmgJbAYBo=;
+ h=From:To:Cc:Subject:Date:References:From:Subject:Reply-To:Content-Type; b=r6
+ KqC+6D0BtD4LwR6JZfgUliQNnyydx2iJPFP75kwXeDcSOF0LqwiX7XoPRXVsTXXe5xW0X9Kqducfo
+ NlTgKhwb7mtnzgtGVIjvHHt723xlOkSmw/47mGloV9srUwp+FxMCL+sfGTe1K1556ej9uUOYsex2V
+ KuevItBKIJx5wTWdqKSSdrAoldQJbJjbXXKirMdZ+ONa9KDT+lDWWssP55CP786Vmwc0XUZaWYLWr
+ 2TU0uSyapD7ZSvQb1NTgSDykOfIYsHkgnKKaTptFJTjL/MMrWROWFQjDeGKl0Cdu8OMe235uhNZHj
+ 1WwqZAaN/LZHGT+xfiHvdCwO7KXWt/sA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798729092; bh=GzP+wyMC7xnVnViZZCMst4vQMp20Tzum8CM6VwzwuOE=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=IYONgaijgt+zzkZoYhBHpgplPJp
+ R0n5/FhJz6VfNylbex9m/DrTYZAUm5MWAUWLfOhmKTeIVpM/AFYfU68ecdKnTCFO8Fg032QJKJW/5
+ mQreiNToHUNG1P+efwGCZFWO22NtokOjC6xgQVO3egP//SH6PgP6V2TH3ONCJPsmcR79tJ1gy6rrv
+ cubEXdnYo0EYU3lhe8Mjv1ia/DP06ZE/PNsHjcZzOQbLJSTn73UZvoCPCGZPrVvV5OoODzbZcX9oY
+ bjKtJdcDxkqR7CThCsrFkvcm45mGgHNXZArKPdeMO231YF1+koOzwngqn68smmpCD1EILik54Prjx
+ C3kVUqw==
+X-YMail-OSG: VYuIpHYVM1lnVBLq6gepGCio9sA3YxyZhbdugE2NqCHJPAbasHO1ayWFrB0sysZ
+ EVhiOUWstF9G05.OHIqxJ_zp2wD3QcwPj7aJXJmNMmlMGRmzgpfKmp.mIXlyWYOiB8xtNHm0_int
+ vC7b5MDgfY.oDGoirsVntH3CqeDPb3LKq2EKPn1jZvTuhWSTY2lSxHggwMAXX0_0iYQFd0jTPEPd
+ GBLQlyjF.fyJ_evgO857jd76AxHL47kUG_MaXPPsFXY3FlTHf0zUP.KeW.OL.RwAfbpkGwgux1Qh
+ KHyy8l8s1XyIXXSERY73iUjX1aFf16qnqglHa_1hO1sEJPUTNi0dR8lbRwu2rXMaL9ZQqBcd5E7X
+ dqKYsBVa1Z1_6JdOOWle_33ln8uvy6bQEzCsbinuXeU4Yluzgntdzba2rQ5xthvPoRSZG93C81bM
+ ly0D9N0o20N4zEJANDhZ4vq2_tTRRUsh831j6mwualZFFWzwtSC6oumPDK_3A.uB9zE.k6ynX9eZ
+ 1g1DLTM3h3zSwJefR90ZVfGkOT6XAfio5NlikAnujMbPxszAPGGaJsnYnuhdFs1qRDrqz9ZsQRR0
+ zlFLNgmnp10EDvgz8gfQddub1K8few1AUeE2Bgi0ydKIf4xgQxdMthY9uv6h8dh2U92wyhmE4f5T
+ RTH6s8lE21OtuR4eS2CVO5fDKZtiZ16I3AmawS1H3uM6zL4dmq792CllvpcuE4xmF_7cQkDVMcX7
+ MCTbx.fkhKLH08ES90DA5xCEhz8KqyNvcL_i2fmr82M0h2XtJOhAGhWco6HpqN0ZcJ8fuaHexr.C
+ B61UczB0lEWcaNBtUUpKv1stT7gQjDxyYpTMejDBc7xowGpx7IcbiuSnKL_9d5CWFqFWxw5vOKZl
+ IM9sHtAEXlwsuVuXm8RzHIX5yhtksrosJDQlxSVcRDVJzwZ7yzTMLT.2uuM3PD8YhHL.iEAssgBe
+ DACrXiGbqZZUC3z6yR5LMrk5foD0UPdIGh95Urh7aCHOsY4K7AYuCLvNTdEAuYVjW5d7lq_gcO19
+ O6gCGOr85y6jZZpv0Vh_VHGrb1utwoQWFbNfC1w.YvI8alwtadjsJxVZQbUTAJOCtSoFIiI6ejPW
+ .ttUTxYvmJ6N8Rxc89taJ6rzioeQyygPQUcIkuieCeFot2oitLBqqRuTwVSRcnhTsSbsTUtcOXMi
+ r_aCcOTl5slJ22MxcSQCiVB0o4MRZ1Qdpu_BDpczl5.OuCrdhqFq8W0mp9_yzDNJbIxBlL3532WQ
+ LacQEQ9zyDaYuF8GtYsHa8mxW.c1Zet.0goGROcbmyOQDRCTZjDxSNwhvOOGTHVnqm2.Bk3KvzPn
+ NfrU5bSa_u_6SFhDXN5xkksznakOloGhzo2NrmNS5Z6x8aDkzSzwyG6k_y2dELxKSSD7puSaTw81
+ Ir0qjrIQmFxWXiytL5wEUCeULr8Ask48ql3tMR6lF9VQSpXP1_bKx2saBY5fZg.A2Ff.07OZCSCN
+ 61KXJM_VNDHkN24dJanUH.aJKs9or9KafqMhAhiyfnuixtIYPpSFpnL7dJISnfQpp.9NQQHLAXsi
+ 8bT7oGHN1mHzUQqe91P.D3W3xOIXAfU4D7oNTJVikbY5DWXgL0lqkxB668xmUjJG0ml593msqIAE
+ Igmvf3iCb4BztdSyTiD58S.0WOEKCzfpaLE0to58sofJVyGqA49s8mOR43NpGggkT7EPeTJxZblX
+ RNFm2bnjkAcHy05_3uFIWXIHwzH8NmeIBtwugb5YguGc.BDwz.hcYMQpefSoK18x2k4oSImlIjpf
+ j3cyRnuxbNXwrdYFY7Bpxbe_dVPZkG7qWxB1GnUavg.DhqGMW_7sB0HHigtzuhekfOFAYRjH6RqA
+ q6qc2qbtjVJM1QXte2KzMUczf_6ZAXucFrL_O_Iyrga3rX.HdD5ZdSTQKjxI6HX.i8OM5AX4YXWf
+ bCE1H1CPpj.nJBme4TS.C4KFT0hrJdxNaqKiT_IS1.qVt7dPmY8JqItxdOcneVK00ELY_K9HisNK
+ S6ZSaFc5ox96aQ_Hvk30R9o13.1Er5mgjFWkd7kO7_.SoRiqm5lFV5A5Ge53XLcHVLIHx3KLelpf
+ pi7KbsaHgFPFludmuvgN57XhRMPAUJtLdqWKv3ar4qykqNdDyW8Z8n.JXaCR1j0UDAPDtPdM6NR3
+ xTdH9sny46rUjV8sfoH9ijKAXWhk9OH07LI5JGHAgH.61ZfYOp5fTv2iLOVkM._SCuk_21dCNZ5b
+ lJokAeg4u1tvKCt878aw5jcSrqVYGol.7wW4w7yiVuw--
+X-Sonic-MF: <elik@yahoo.com>
+X-Sonic-ID: dc5ab277-bd6c-4d37-87f5-7d684236cf54
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic316.consmr.mail.ne1.yahoo.com with HTTP; Thu, 31 Dec 2026 14:58:12 +0000
+Received: by hermes--production-bf1-8768df57c-pmft9 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 7eb0208db4b9a01aadb36f55216f6c86;
+          Thu, 31 Dec 2026 14:58:07 +0000 (UTC)
+From: Eli Kizhnerman <elik@yahoo.com>
+To: Sukhdeep Singh <sukhdeeps@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	David Miller <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Eli Kizhnerman <elik@yahoo.com>
+Subject: [PATCH net] net: atlantic: use kvzalloc_objs() for ring buffer metadata
+Date: Thu, 31 Dec 2026 09:58:06 -0500
+Message-ID: <20261231145806.4151692-1-elik@yahoo.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,228 +108,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OS9PR01MB666023:EE_
-X-MS-Office365-Filtering-Correlation-Id: e13a452c-0861-450f-4929-08df674e34ac
-X-MS-Exchange-SLBlob-MailProps:
-	P1EfU6pZOd/ur0QDa6YmBjuOVf78JKon7osI/bjZeTac+OR3SqCkVqvrnQTqjUKaHq940YdXRJP+6Ro98b1Nsf9vEm0gh5f040oRfF2KUQbIrUlxgTBk7D7BfE4ce5sud4P2PDDX4KszMaWU9vFVpgmrCbNPcAvO0NKU7pKCLlFWyQKwN6a/vuH0FjqqfQ2rZ+d2BJ4Ikuq9sqOBVojdNL5elyyNbjNYE6vXnG2Y6osHl2h/gV6Enn7CnTsQ5T/0oEYh2oXn5o0KhufmIIo46wy02JmyYba/Aw+0SSfLHUFo3wonru4bwgtUBwlqxS+ZuotyhCbUTIHHYHRi2xy8UaPGY4h8tF0AkRboeKOgvLpSLJfK5TxNDAvPZL4WedGG/4b4aEoRmbfbE1dF2Ftk3U5MBRJiA0hzO1ab0LxD9+c7xOjuocN3ZIzK5uvFauF7QmprsO5+w/kC9NMGuHmRI/2FA64J8v7bKIoMrlS8HvJ9sl/+ldydbqCowt8/TqAkJrE443LPi/56fX9BMmRPsCcWMbIP4xcPRDl/G53OtvyDPWfcm4lls8ErAsIMM4tEHFzo+NYGBE+re7JKWGHvbx2+kZvqBkTXi2yLhMbIBnDrOFkW0Dqv4ms3KfZtufuI/15isgfeKsayyweVsIZARRAohGRife/qTbUsXzU3CSl+A3tXBLuAFDd6GTk5uztxHVQxkcEgoPFc+lFiofdb4UO2F7HL2VRTeMZ/aQgrijIsUUdDu04zAiDjD9c4mvYqRMi3ffMB9ayagBoet22EEDCZCf34TaxeE48zNNBmW25E8B3b2EoYqg==
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|6090799003|8060799015|19110799012|261223233016899003|51005399006|5072599009|55001999006|15080799012|25031999004|22091999003|23021999003|24121999003|24021099003|25010399006|3412199025|440099028|10035399007|4302099013|40105399003|12091999003|1602099012;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?aldLeGdsY2J0WjlXUzZXMmNoeE5Kbko1MmVLcThya2M3YUlQQ3ZweUpFeU04?=
- =?utf-8?B?WFZnRkI2Rk1NM3d6VnhvSG5ZdlR1RW5HUzU5MUZudVpLYjZnTDhCQ241SzBk?=
- =?utf-8?B?ZERTWVVyUzNVQ3pqZk82cWZTZ04yVjc3TVNLQi9MMUpmbkVnS0VFQk9EcnJz?=
- =?utf-8?B?S3VaYzR5YUNvSGJiNzlzb1Fia2ZNd3EvK3k2Q1FLc1R6U2lqbCtkbWt0WXBP?=
- =?utf-8?B?WUhWRVFpckg5RXhGUXdlVDlndG9mM3dhQjBZVktVaGIvWS9ZRTVNSG9SQm5Q?=
- =?utf-8?B?WXd1UlVxUm9xUjgzVnRCVjFQRHBqb1JZWXJkV1ZVVFZkMDBvemFPVWhGZ3dH?=
- =?utf-8?B?cWJuczlnb1psYjh5T1VHd3B5MzZmMG1HTmtEN2VSMHp3YmRZRnpuTk9rSm1x?=
- =?utf-8?B?K3FlS3BBZTJPRWNNczRneEx3YjZhSEZ1dEtNUkRVczJNZHlTazN0ZUhLV3ZC?=
- =?utf-8?B?T0Fqd2lIUlhoQjhseGpMdDl2SW5ZQy9TWjdaOXpmeWEwcCs2SFRncS9CNUNz?=
- =?utf-8?B?eXA5eSttNllxUTcxRVVkQXM3NCthMEJFOEhzKzRqU3pJZSs0Q0J5N09weFkv?=
- =?utf-8?B?TGtSNzlWaE9nUk51UFlFMS9hMmJmc280SjRlSit5Q0Q4UWhtNUNNcFpnU2Rm?=
- =?utf-8?B?Z2czWDZTcFhXMVhKbFNBOFVZVS9KYVBtWXA5TG14aVpKZXdkaVVZcE80UmhS?=
- =?utf-8?B?NWNJOVRaTmtVL0tjK2tSbEFsM3NxblZLamMwcjBVOVdZUEprRWRMckM4TnJX?=
- =?utf-8?B?MHFXWjlBUVh0QUZQN3NiNUVPMzR6bHg1a3Q3M3JGeE9rRHU2YjFEaGl5YjBq?=
- =?utf-8?B?NU9DQytNaS90bEZnT25DTGlLdkFFS0xWZ0VIMGE3VWNVVmo4WlFsWllFbG50?=
- =?utf-8?B?R2ZMTnVqMTg0UTJzbE1xZFhIQ252K2JhYVIwSU5JSVB3czJwWDRpRDBSQWRO?=
- =?utf-8?B?TkFPbjFEa2lsMDhFRXQxNFBJODRYSnBoQnVkRlNRWmdURW92UWtxY2Y1d1RH?=
- =?utf-8?B?Q0JyWkxtb01mNUx2alpaa1FFaTI4anhzUXQzbnFlUmtCQy9DWW9aNHlQMFJO?=
- =?utf-8?B?NDc5U0RuZUxTUGkvWmQzSjZZcjdpUEpTaUNhTWVXemNPbmkzT3QxbzN0R0N3?=
- =?utf-8?B?ZFVDdng5N0ErUlpwd3lxcVdSOFNCUUVabGF5RmZiYVVMNjNQallTdElDMUZj?=
- =?utf-8?B?c1N2SDZydjdUeG51blBiT3E1VnNGS09kME0yNC9aeGRPN1Z5YnlLeC9vMXN0?=
- =?utf-8?B?UnZheTBldCszVWt4RkRyYmM0TzdYWXJ2RGNoRGdvRWFVZTljN1Z0TGVJRTlv?=
- =?utf-8?B?M3hxZU5BenBITXRyUGdreHRDS3o3cnZYT1YrenQrRGtRTmpLTVRKRHFrNith?=
- =?utf-8?B?S0hCQ0o2SDlzMVdlajVGRlAvcTk0UzQvQnRIZzY2SkdLakoyZmVzQUV1N1Ir?=
- =?utf-8?B?RjFFaWpVZVVSYkYxUHpZQzg2UUtqL0RidXdROXQ5TDcxN3V4eS9ka29sUXZh?=
- =?utf-8?B?cDNtVFhnVDY4TDZBL3lQOStsbTJCUWdsaVFESEZCZGt6YjA4ZkxYbVgyQUFC?=
- =?utf-8?Q?dylmPl6G7Ekz6z7Ogu5OL7zzA=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QWtFRkZMRXUxNU5FVlczT3NweHFDMStnU1Vua0U4dVdEOHgramFmQUJUNlJN?=
- =?utf-8?B?S1ErNzg2T0dMKzlNRmNjODVXSVF4VC9vU1doaGwyNkJ3aDhJeWF1TjlXZklT?=
- =?utf-8?B?LzZMSy93RlFwTlJMMjlMU1J3L3BGaUVLUWdUcTVjcTdQKzE5QTkvSThlU3dt?=
- =?utf-8?B?NXkvKzQ0azNTMkJUcUJZNnhjMVRXVFFFcHNpYTRiMnpZais0ejhZT2dnS1pI?=
- =?utf-8?B?MzBhK1pQY1RZMWNPdnp5eE9EVFdhYW8rVlhzeDEyMFhmSk8zeTd4N2I4RUl0?=
- =?utf-8?B?Zzc2bm9SYjNtNkY4bWozdndVanR0K1J6aEFlMk5PUzJEdkk3Z1RTUVAydHIr?=
- =?utf-8?B?TlZzeW85VFhKV0lZMGw1enIzL1hGUHpUSTFYWnBFNXNubm92N1Y4MnR0NGJD?=
- =?utf-8?B?OTdIQ2t1Z3NOMmVOZWVhR0N6UytuT2lhNHFPN3lzNjltQjd1T1Zjc0NsMGpH?=
- =?utf-8?B?UlNxSVVyVmxZMlV5ZkFFQ2wzRHF4NE50eE9oNmc4d2lRU0dzZ01pNWZQNUFZ?=
- =?utf-8?B?RzZWSmZxTjZhMjEzRlJ5MUNXbHlvWlF2V1k3SUFMK01ic1V0cTlJTnlBMm45?=
- =?utf-8?B?bisxNHhxQzZuWDF2cnoxSVp5WXFCbUpZS1RUc3NZUXpLcFFPbXVMUWJXdW5N?=
- =?utf-8?B?RlpTVkZYZUdEcWZMaHloTGs2YXRtaFZRUVd0eER3ek1lQ1gwY3l6SXowVkp1?=
- =?utf-8?B?NEFuL2hEQnl6K1FvaWdYYUJ5by9MSFVSeGtpdUpGMHBGTFlkc2JXcEV6aVBO?=
- =?utf-8?B?YXQyRGdJQnM1bUczV0wzUGVOM2llUHRyU0lJVHJjU2RDTldhRWNleVZxUThy?=
- =?utf-8?B?bytPNXBpZ2lMQXpjN1YzRXBjQ0ZlQkJKZmFoZEpJZ3IxdnpOVXo2aXdQZDlZ?=
- =?utf-8?B?UXdUNFZpZlNUYUxsK3NyS05FaE00d3UybGRUcUxSVzgreHhjaExVYyt3aHhU?=
- =?utf-8?B?Ky9VWDdxSXR0eFE4dmE4ZmlqaWFVUHU3RVU4WE5VUGdTUFJ2NUo3VW0yc1Fv?=
- =?utf-8?B?YXpoNWZzeUV1QzJvVzZsVEQ4U2VqTjh4UjRXQzlRV0JYMzBIV1VUNGhPUmN6?=
- =?utf-8?B?blJCL3ZPRHlFQVRpbktEaHd3QW5wMm9PYzhHUmUyblJZTzFVbWphVTgrVG14?=
- =?utf-8?B?THRZNHd0bnhtWVBJSk8yWGowYWJKenZoK2MxTHdGQ2Y4RHFocTdmSU1mbGtN?=
- =?utf-8?B?ZmNmV0crRmpYYW9rdHJxc0cwVGNKQXJPOUNXeFJOa09aU3hNS2tzSitQei90?=
- =?utf-8?B?UEo2WUxlRTM4QS9nS3R3SnZUUTBlZm55OWRvRXU2elhDNHNNc0RORzJHZFlx?=
- =?utf-8?B?aGx3SW9oUEhrQ09RRlFtMUh3SnZmNGw0N2lxLzR1aVdQV004dVg4ZHN2Ykw5?=
- =?utf-8?B?NjVZQjhiY29oMi9qQmp1cWxvSmt1NVBCdGhRL1R4bjRHU2lCYmFXNUZ1Q0pN?=
- =?utf-8?B?U3FySUpEb2FzbjJtdk5NcnUzNkhlamsxWGxPVkRGenltcTMydHRMNlBKcERS?=
- =?utf-8?B?RlJnZGk1QTJxdmp0QTFDbzdRelBDS0dMTTEyWUtJQWRmbDI5UnNqK05HaWJh?=
- =?utf-8?B?WUsweE4yNjVjRUlFckx6UzJPSkpSMzUwTGptZm9rbDBWdVpqY1RPdnFMQkZM?=
- =?utf-8?B?VGljSFZyL0ZaeVpmY2lSQWdsNnUySFExMGlKU2pxQ3h1dlNqUjI3cDBUSnhl?=
- =?utf-8?B?ZTlVTjZJTUdHRTBmaURxSTR4SHFLcVBvdHAzZGxYWmoxeVdNaVd2UWZkb2Zu?=
- =?utf-8?B?S1lBUzBEbDJyZXJhbHJaWWNCenpicENNS1BKNXAzMW5lbmtZejhTS01rQlRh?=
- =?utf-8?B?cnBISE0raFVVZm9hbXZpUllZdlF5VVBvZzBDK0ZTNjM1L0l0LzZ2bi9iZFp5?=
- =?utf-8?B?U21QRTNGdTdEb25kSS84cEVGcDRZRFJXS3NWa1RYWjJUSVE0Tlo2TlkvR1Bj?=
- =?utf-8?Q?D7SmajUxzPnrZy/uj7D4pKuK8eIAX+tB?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: e13a452c-0861-450f-4929-08df674e34ac
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 14:56:10.2826
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB666023
+Content-Transfer-Encoding: 8bit
+References: <20261231145806.4151692-1-elik.ref@yahoo.com>
 
-> On Sun, 27 Dec 2026 06:12:37 +0000 Jiaming Fan wrote:
-> > On suspend, freeze tears down the queues. If restore then fails, the
-> > queues are gone but the driver does not know it. Reading the stats late=
-r
-> > uses the freed queues (use-after-free), and unbinding the driver does
-> > the teardown a second time (oops).
-> >=20
-> > freeze sets the detached flag on the netdev, and it stays set until
-> > restore succeeds. So use that flag: if it is set, do not touch the
-> > queues.
-> >=20
-> > Open and attach must be atomic, so do both under RTNL. Otherwise close
-> > can run after open but before attach. It still sees a detached netdev,
-> > so it does nothing, and NAPI stays enabled on a netdev that is down.
-> >=20
-> > Found by an AI code review agent while looking at the virtio_console fi=
-x
-> > for the same failure [1]. Reproduced in QEMU by injecting an allocation
-> > failure with failslab; the kernel was not modified. The reproducer
-> > passes with the fix. The kernel selftests were not run.
->
-> Maybe this is correct but I think we should step back and first ask what
-> state we want to leave the device in after failed resume.
+aq_ring_alloc() allocates the software descriptor metadata array
+buff_ring (struct aq_ring_buff_s, 42 bytes per entry on x86_64) using
+kzalloc_objs(). With the default 4096 TX and 2048 RX descriptors across
+8 vectors, each TX ring requires 172,032 bytes (order-6, 256 KiB) and
+each RX ring requires 86,016 bytes (order-5, 128 KiB), scaling up to
+343,728 bytes (order-7, 512 KiB) at the 8184 descriptor maximum.
 
-Stepping back is exactly what I was hoping for.=20
+Because aq_suspend_common() frees all rings via aq_nic_deinit(),
+atl_resume_common() must reallocate them during S3 resume while
+pm_restrict_gfp_mask() limits allocations to GFP_NOIO. Under memory
+fragmentation this triggers order-6 page allocation failures and causes
+pci_pm_resume() to fail with -ENOMEM (-12), leaving the interface
+detached.
 
-I don't like this patch myself. And indeed, it was written by AI, while=20
-reviewing Jia Jia's virtio_console patch [6].
+buff_ring stores only CPU-side software metadata (DMA addresses, skb/XDP
+pointers, RX page tracking, flags) and is never passed to DMA or
+virt_to_page(). Both aq_ring_alloc() and aq_ring_free() run only in
+sleepable contexts. Switch buff_ring to kvzalloc_objs() and kvfree() so
+it still uses kmalloc when contiguous pages are available and falls back
+to vmalloc under fragmentation.
 
-I think the key question is: what state is the device in when restore
-fails?
+Observed on a machine in real use (Lenovo ThinkStation P620 with
+Aquantia AQtion AQC107 [1d6a:07b1] rev 02, subsystem [17aa:1046],
+firmware 4.2.44). Tested on the same hardware with ethtool -G ring size
+transitions (512, 1024, 2048, 4096, and 8184 descriptors), 12 S3
+rtcwake -m mem cycles under buddy fragmentation, and 9 days of normal
+desktop usage (18 additional S3 suspend/resume cycles) with no resume
+failures.
 
-On suspend the driver does two things:
-1. mark eth0 as detached
-2. tear down the queues
-Restore does the same in reverse
+Fixes: 018423e90bee ("net: ethernet: aquantia: Add ring support code")
+Signed-off-by: Eli Kizhnerman <elik@yahoo.com>
+---
+ drivers/net/ethernet/aquantia/atlantic/aq_ring.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-When restore fails, eth0 is still detached and the queues are still gone,=20
-the same as during suspend. No state transition is needed.
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+index 6ff916fe2..2d7b26675 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+@@ -20,6 +20,7 @@
+ #include <linux/netdevice.h>
+ #include <linux/etherdevice.h>
+ #include <linux/rcupdate.h>
++#include <linux/slab.h>
+ 
+ static void aq_get_rxpages_xdp(struct aq_ring_buff_s *buff,
+ 			       struct xdp_buff *xdp)
+@@ -139,7 +140,7 @@ static int aq_ring_alloc(struct aq_ring_s *self,
+ 	int err = 0;
+ 
+ 	self->buff_ring =
+-		kzalloc_objs(struct aq_ring_buff_s, self->size);
++		kvzalloc_objs(struct aq_ring_buff_s, self->size);
+ 
+ 	if (!self->buff_ring) {
+ 		err = -ENOMEM;
+@@ -991,7 +992,7 @@ void aq_ring_free(struct aq_ring_s *self)
+ 	if (!self)
+ 		return;
+ 
+-	kfree(self->buff_ring);
++	kvfree(self->buff_ring);
+ 	self->buff_ring = NULL;
+ 
+ 	if (self->dx_ring) {
+-- 
+2.98.0
 
-The other two options are to close the netdev or to unregister it. Both
-need one more step in the code to get there, and that may not be a good
-idea:
-
-1. The failure may be just this once. The hardware may be fine, and the
-   next suspend/resume may bring it back. Rafael said [1]:
-
-     In many cases the device that failed to resume will not work
-     correctly in the working state, but attempting to suspend it again
-     may be fine. It may recover after the next suspend-resume cycle even
-     sometimes.
-
-   If we close it, the next resume can work and the netdev still stays
-   down.
-
-2. Up or down is the user's call. It should read:
-
-     eth0: <NO-CARRIER,BROADCAST,MULTICAST,UP> ... state DOWN
-
-   The NIC can't be used now, so "state" should become DOWN. UP should
-   stay, because that is what the user asked for.
-
-   `Documentation/networking/operstates.rst` says:
-     Administrative state is the result of "ip link set dev <dev> up or
-     down" and reflects whether the administrator wants to use the device
-     for traffic.
-
-   v3 doesn't do this yet. Let's settle the state first.
-
-3. A virtio NIC resumes like this:
-
-     virtio_pci_restore()
-       virtio_device_restore()
-         virtnet_restore()
-
-   Close or unregister would naturally go in virtnet_restore(). If
-   virtio_pci_restore() fails first, not a line of it runs.
-
-I looked at other drivers. fbnic keeps IFF_UP when resume fails [2].
-Should virtio_net do the same?
-
-I couldn't find any agreement on what a failed resume means. Some don't
-close (bcmgenet [3], ngbe [4]), some do (wireless [5], and on some errors
-vmxnet3_resume() and skge_resume()).=20
-
-Rafael thinks drivers differ too much for the PM core to handle it in a uni=
-form way [1].=20
-So every driver falls into the same hole, and everyone fixes it differently=
-.
-
-virtio doesn't define this case either, so I sent an RFC to discuss it
-[7].
-
-So my answer is: if restore fails, treat the device as still suspended.
-
-So, what do you think, Jakub?
-
-I=E2=80=99d like to nail down the direction first, and then post v4.
-
-[1] https://lore.kernel.org/all/CAJZ5v0hSohUZvJcVcQzy_DdSyPVppOABk0HELsa3dp=
-vf12LMPQ@mail.gmail.com/
-[2] 4bcc4a92c603 ("eth: fbnic: reset num_napi when the napi vectors are fre=
-ed")
-[3] 1c1f51c3ee9c ("net: bcmgenet: recover from a failed resume")
-[4] 6986ff35f5bb ("net: ngbe: propagate resume errors to the PM core")
-[5] 65bec836da83 ("cfg80211: shut down interfaces on failed resume")
-[6] https://lore.kernel.org/all/20261211042721.28865-1-physicalmtea@gmail.c=
-om/
-[7] https://lore.kernel.org/all/OS3PR01MB10251C014940337C397CE8A51E75F2@OS3=
-PR01MB10251.jpnprd01.prod.outlook.com/
-
-
-> My intuition is that we should unregister or at least close the dead
-> netdev?
->
-> > @@ -5830,17 +5857,24 @@ static int virtnet_restore_up(struct virtio_dev=
-ice *vdev)
-> > =20
-> >  	virtio_device_ready(vdev);
-> > =20
-> > +	rtnl_lock();
-> >  	if (netif_running(vi->dev)) {
-> > -		rtnl_lock();
-> >  		err =3D virtnet_open(vi->dev);
-> > -		rtnl_unlock();
-> > -		if (err)
-> > +		if (err) {
-> > +			rtnl_unlock();
-> >  			goto err_destroy_pools;
-> > +		}
-> > +	} else {
-> > +		/* The device may have been closed while detached, leaving the
-> > +		 * queues stopped by detach. Attach only wakes a running device.
-> > +		 */
-> > +		netif_tx_start_all_queues(vi->dev);
->
-> We are starting queues on a device which is not open?
-> The comment you(r LLM) added is impenetrable to my human mind.
-> It should explain why you're starting queues on a closed device.
-> --=20
-> pw-bot: cr
->
