@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683289;
-	b=D9pv6QGf/kwKEyqkwJmJ00OaF8uxQuQD/MQr+KvKIE2fxrmx5e06l1RTj8mOiAI268hz
-	 HfooP/Tj3IUubqSSaK9AKDdgNswq/OPNrcmmG73WxxjAkKWxdehn2yfnfg8bS/sbWzDOz
-	 7lusXp73gyeX+WlcfCde1XId/wtRDSLsF1t7n1U9sJHsWNais5NZU5jVWo1IENmKObkmF
-	 Z3AWxhjkhWXoksYb2QjmydUTnm28pIn8jK6LPox+P2IaEhOeHg532K91I6KNEDr9eX9cP
-	 NeGkSFFQEPPOEp4Bfu9BgNuQPnB8bWKj2cuHRT4VnapDAsIr3wbkf4i5qVAYKy9SNgg==
+	t=1798683394;
+	b=4AhZrjJ2lpPr5jiaOvHNiEkDaFkG/KzjKOaXGpLTlhbfvp2hB/XjJyZdfYyZW1r1PK+q
+	 ZGjmGurDj4nJ9QFRm8V8yXIePGxFQH+D36P+fZonXko7VaScYsqzCPMR4qDs7qJ35/pco
+	 JjrIufy4M9chfdl/dqE8S+CvPxNKPFE/YJf9boVInReOV3ONG1bAdsNETPw8eqhcVEvqT
+	 05kmBkveeJitMfbdnIGKAbij8ejN6+3SwWlAHNGuw8FNQ/VdY9dPpDDnJ6oFTEsaeyWH3
+	 Jih4b7jLdOCX0BQEZ/v3RHf5rJ9DNbBh5TvlgMp5JNxlF2KE4B6xaQCls6s7bHC6qUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683289;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=POqYvMMxELCdzXuB0lcFeO1K0E6QodlWzw63F90PqEE=;
-	b=WNF8AacxFxRr8ND8fzGCcgg0Aw/svg4uCvslMOeSUMa0HxRujQn31xP5g/KaWBITHXNL
-	 bCoZUPW2enXh27RJOd/S7caQLD2caoXcvkqt2UC0drcp8nNJK6lrZkc4Nlkq/JHNUH3TZ
-	 lTj7dHv/D6dE1bkxtgcDwZ3Ck7erlfcPmgYIE4IvOIh1AjRQtIGbY2OiAYlMd6S7LeQj9
-	 AuWH0DKffHkP53bizvr+6y9lBmBYwo1iin81BQXTzXTb4U2UZkDILnw1yVS0vAAbAeO2j
-	 0rKFeK6w+zIXnGP7ToB3OoKG9dOTibUdxoWq5RtiIb0GUPkyPXvV3DOCJeEC8YIflIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683394;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aXNGNooWnl4jfUuTQwKd0sSPJjX2RPaIFTP0hs9V32U=;
+	b=exV02aSlaipp+Vb9AGnj1ki6zSZexprD7ukGSBnb939ds/Zkz2R5HKPiToitzFB9C0Dk
+	 Gi22q7lnOkJNZHMtepH0dIee1entOZSoCeMtZ4uEUJKAj1OApQfSU8hT2Mwv16aotrNmM
+	 z9EiAmNgEiJhivAmqXmI+ZpBqQYF5F/gNGMb245oRdlHrUu4WyI2e+XxrejsvXAHaqIwE
+	 RH+BB4T2aJfs6oVo3ErX9T7woFp701e8benrZI/BzY5iDH1XxPma4uMZfy+Ki2B/aaxSh
+	 Sf5Sh1m/nEBF0IrjJl3ib/7YwbSzo041R3jMV806zk1Zcqv2YVrbVyJAQ9r0LRn8vaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fbWbrc18;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0qY9LkM;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52A0606A696
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 02:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D52A0606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0629E606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 02:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0629E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fbWbrc18
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=PO
-	qYvMMxELCdzXuB0lcFeO1K0E6QodlWzw63F90PqEE=; b=fbWbrc18fdNtA8dWUL
-	HDJECFpbD3x0fNr0oy71+nZprnENYmuTpw6WSqNcL/dPvvI1SVuw3v+VgJYKRmmo
-	bD/SQXZDbDBxHjKP4MJPh7O3+aWp9xHwXD81E+2BBvyJaHhLehBd2+qxhmYu5rOs
-	IN4vIVsvVw38Up6pC9cIxx1J4=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3v3p5ujVr1MLBSQ--.6815S2;
-	Thu, 31 Dec 2026 10:14:17 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: netdev@vger.kernel.org
-Cc: courmisch@gmail.com,
-	davem@davemloft.net,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0qY9LkM
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-15ea896ddc8so9281792c88.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:16:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798683393; x=1799288193; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aXNGNooWnl4jfUuTQwKd0sSPJjX2RPaIFTP0hs9V32U=;
+        b=v0qY9LkM8GtB2AmkT4cHNwzEIjGOjyWjY3ipRVtucTm/gAyHAcG6qXiSnAy49nLSY8
+         9wFQpoii35sDOIi5U0sltEFdtSZJcCTOLdAwSJMPF5+oBbzAryg/U7GKzbp3f9+q7c4N
+         zLpsHrfjeSdeQjkXXvqgDhgBVRRTfGRh/4kiTchV8riPVOqtcj0mo+Kmr2Dv4IwklVt4
+         JOGiQKiHP+e+5lL/v3hWGxTLMMP/wdPfervFpijbYAh9IUeNYX9Sy05c5zWKZVIQLWtE
+         GgGY+DW6wt5eDQMmvxpViIxj8TL0zBeoU/jXROGYCspRumzAfIod53gNX5LxhkHhQ74E
+         HfUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798683393; x=1799288193;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aXNGNooWnl4jfUuTQwKd0sSPJjX2RPaIFTP0hs9V32U=;
+        b=kBzVsfK4bIPm8O7HPPC5fWH2XuW+bvhVJWqMNZ57osbE0o6QV1aluSNZvTi4CIHHpd
+         QH1PAzOEQ6PTcfuKoRafcNokRRpwTyA6Ux7LyhXmHVzKMldbKCrdSSGgvNJg/W1KAaBv
+         D3JTMbnhMp1PDCV2gsaZCnspRgzSMv2xsEdplQsSGD4kDKbRxezU64WdcxmzenFExw4h
+         XWXTqpPbVEFglEcBnJXgFS0XWi2ohkkimEaoM2BYLmMg16rj+ckVtgrubVL6kdwe4kq8
+         V1jm0GmN4cWmSf5/wN/k5Zij1WYBQFA1UgFYIEVhS2pMDxSa4qoVyr20JHZiK2Lbh+mQ
+         OqdQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlsl6gvfC0ER239ihCMSjYAt5+Fw9Yx5Dkc2UbPoig1kPrJRAouVOcaRYrzv2yNxk4/UPuqQw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSlEadRKNr6gaJVjkl91rkLSpJGvPB6FUX/IFZoHaBUxbIREEF
+	N0upWAEBz9o8b5uSItwTrHPul62nacpDGcalVgle+23itpKzkfHcnu8/
+X-Gm-Gg: AZFdTZf/+AOJEHZgHxW/hZhyeEPqfLFJKzNY72gtJBZGO7sM31EtwkbsKWUBt4Bx1Ds
+	Dtw+xD4nKzjGECcEDYGEGsEMFP0HxpF8o2gQA4QPJisxsP0n97H2Li9jpxT+AAe1D6DaYbApH0u
+	pXLnqOydXItyTMgyM1WE3jRG8cUX6+PR4E6955aHcwaAbI8RKBzeUb0WjVLPkavyH+2WmUOA1in
+	iikzJNQ440pCN1Yh/tznOAIUw2O1VWuCxNYI4/9KBieSahWEcxzR5ieaf0VAHRIULJ9gV8l8oqD
+	xG0atKSp4C+9Ba6WdPJuTHMRSgtLPKrPEH3euvm+qKpn96cKgwG+A02zJZhw4AwgL+/jKAzoy1k
+	VvDyNegsbjJi8ALEoO8kGJ9GztQyenkzxLcHssRwc2RSROn+HQzrebVBoM0O9z9i7IaXZHR1a/7
+	iBGdMpyfQJUO8GKG5+AxSNwWKcWVvK+CdnxI1zx9Eo33E8pWlKah+s3l8tfWjSAIWE6fWdG0ci/
+	esccTIT/LlFuKWOEJffUbmS7alz0wmZ6nCym25YQTz+XLNFu4J5mZ7zpt1PDmQi29cx7UkNvCor
+	uXT6+zrPzhdcMEtM2QreGXdMH5Ke+Xc56ZUAq7XzAkJDzJODiiTh0QVKmRXZclotBWFFa22P
+X-Received: by 2002:a05:701b:4192:20b0:1b7:8093:dd15 with SMTP id a92af1059eb24-1c9b7bc8242mr28605546c88.19.1798683393004;
+        Wed, 30 Dec 2026 18:16:33 -0800 (PST)
+Received: from ubuntu.. ([2405:201:a414:19d6:dde6:c54d:b49f:3c15])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm92296880c88.2.2026.12.30.18.16.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 18:16:32 -0800 (PST)
+From: mdshahid03@gmail.com
+To: andrew+netdev@lunn.ch
+Cc: davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Subject: [PATCH net] phonet: drop frames queued after PEP disconnect
-Date: Thu, 31 Dec 2026 02:14:17 +0000
-Message-Id: <20261231021417.1002222-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	netdev@vger.kernel.org,
+	Mohammad Shahid <mdshahid03@gmail.com>
+Subject: [PATCH net-next v3] net: cxgb: fix uninitialized MDIO read values
+Date: Thu, 31 Dec 2026 07:46:10 +0530
+Message-ID: <20261231021610.142829-1-mdshahid03@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,59 +99,59 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v3p5ujVr1MLBSQ--.6815S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur1Uury8Zr1kJr48XF43Wrg_yoW8ZF15pF
-	yfGFZrKrWqg34xJrZ3Xrs7Wr4ruws3Ar17Cr4q9w1fAas5Xr4SqFW8Kryjgr47Wr92kayI
-	vr1DWan0gryDZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jFwZ7UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hr0A2s1unp4LAAA3V
 
-pipe_do_rcv() changes a pipe socket to TCP_CLOSE_WAIT when it processes a
-disconnect request. If userspace owns the socket, later frames can already
-be queued on the socket backlog and are delivered after the disconnect when
-release_sock() drains it. The BUG_ON assumes no frame can arrive after the
-state change, so this valid backlog ordering can panic the kernel.
+From: Mohammad Shahid <mdshahid03@gmail.com>
 
-Drop frames delivered to a disconnected pipe and account for them in the
-socket drop counter.
+Initialize the MDIO read variables to avoid using uninitialized
+values when TPI register reads fail.
 
-Code inspection identified the assumption that no PEP frame can arrive
-once the pipe reaches TCP_CLOSE_WAIT. A QEMU backlog test held the socket,
-queued a disconnect followed by PNS_PIPE_DATA, then released the socket.
-The baseline hit the BUG_ON; the patched kernel dropped the later frame.
-The test used a temporary in-kernel hook not part of this fix. No dedicated
-Phonet PEP selftest covers this path.
+Discovery:
+- The original issue was identified by Clang Static Analyzer.
+- Follow-up Sashiko analysis identified additional instances of
+  potentially uninitialized MDIO read values.
 
-Fixes: 9641458d3ec4 ("Phonet: Pipe End Point for Phonet Pipes protocol")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+Testing:
+- Ran Clang Static Analyzer on the cxgb driver.
+- cxgb driver source compilation with LLVM succeeded.
+- Hardware testing was not performed.
+
+Fixes: 8199d3a79c22 ("[PATCH] A new 10GB Ethernet Driver by Chelsio Communications")
+Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
 ---
-Tested: In QEMU, an in-kernel test queued a PEP disconnect followed by a
-PNS_PIPE_DATA frame while the socket was user-owned, then released the
-socket. The baseline hit `kernel BUG at net/phonet/pep.c:342`; the patched
-kernel completed the same backlog test after dropping the later frame.
+ drivers/net/ethernet/chelsio/cxgb/subr.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Reproduction material: https://gist.github.com/shaos26/28f12c7c00a3ddfb369c1ce21fadbeaf
-
- net/phonet/pep.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/net/phonet/pep.c b/net/phonet/pep.c
-index bd1cdd00edfa5..a2418ee93da58 100644
---- a/net/phonet/pep.c
-+++ b/net/phonet/pep.c
-@@ -339,7 +339,11 @@ static int pipe_do_rcv(struct sock *sk, struct sk_buff *skb)
- 	struct sk_buff_head *queue;
- 	int err = 0;
+diff --git a/drivers/net/ethernet/chelsio/cxgb/subr.c b/drivers/net/ethernet/chelsio/cxgb/subr.c
+index d4488e400bc6..e3ca11032a8e 100644
+--- a/drivers/net/ethernet/chelsio/cxgb/subr.c
++++ b/drivers/net/ethernet/chelsio/cxgb/subr.c
+@@ -253,7 +253,7 @@ static int mi1_wait_until_ready(adapter_t *adapter, int mi1_reg)
+ 	int attempts = 100, busy;
  
--	BUG_ON(sk->sk_state == TCP_CLOSE_WAIT);
-+	if (sk->sk_state == TCP_CLOSE_WAIT) {
-+		sk_drops_inc(sk);
-+		kfree_skb(skb);
-+		return NET_RX_DROP;
-+	}
+ 	do {
+-		u32 val;
++		u32 val = ~0;
  
- 	switch (hdr->message_id) {
- 	case PNS_PEP_CONNECT_REQ:
+ 		__t1_tpi_read(adapter, mi1_reg, &val);
+ 		busy = val & F_MI1_OP_BUSY;
+@@ -288,7 +288,7 @@ static int mi1_mdio_read(struct net_device *dev, int phy_addr, int mmd_addr,
+ {
+ 	struct adapter *adapter = dev->ml_priv;
+ 	u32 addr = V_MI1_REG_ADDR(reg_addr) | V_MI1_PHY_ADDR(phy_addr);
+-	unsigned int val;
++	unsigned int val = ~0;
+ 
+ 	spin_lock(&adapter->tpi_lock);
+ 	__t1_tpi_write(adapter, A_ELMER0_PORT0_MI1_ADDR, addr);
+@@ -330,7 +330,7 @@ static int mi1_mdio_ext_read(struct net_device *dev, int phy_addr, int mmd_addr,
+ {
+ 	struct adapter *adapter = dev->ml_priv;
+ 	u32 addr = V_MI1_REG_ADDR(mmd_addr) | V_MI1_PHY_ADDR(phy_addr);
+-	unsigned int val;
++	unsigned int val = ~0;
+ 
+ 	spin_lock(&adapter->tpi_lock);
+ 
 -- 
-2.34.1
+2.43.0
 
