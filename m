@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798727046;
-	b=WmXndudY7r7DHZNG+qd63oWUtAXmM9QWj/odu0SsnHbV9hkoU2H5MHbFITq3bHOEFZDZ
-	 UXanAmTyuLUgypfg+p07Yan3Hf3fbCek3VEfg2oUKysRnoKerKZzlYvM3VHNxBm3403vc
-	 /CQyGXQPa7ui1qyegFEHXB0HjZDnFfF3Ry9dqiO4d3smWa8kUEe9D8H6qNCk/Xejgq6oz
-	 cCNGd/8K/jEPBuG6SakAe7CCSM3vkfN1ylXXW/jsk0f32dzCM8FZgSme6Itd5fYYwrNNP
-	 PtmbOFI3xVMCBT9qATzDb5dIBOYiX1g+q0EQWq9EQGzdEYW8PAL9ppKe1DZ7ofRJM8w==
+	t=1798727050;
+	b=KFeg1lA1PsVjXMQ/EDYLkObEwlvSQHHNFTNYR7JQUes3J7sHrMwE/2ZrFmWemFsHUKLB
+	 /di8gIBYpBf1KYmWjwjG1/q6pu96T1ys01Vd/E6qsYR6JGVds87c+FuarhbWxbzZLMF0A
+	 SS2wRb5C6nG3f1XsNv0gDRf7fp6C3IRSNNh87llqc/2Tq/vvqVai75xIWMmBaZVkAyWBH
+	 htf0YHYjMcw4i4IIV73+5/zX1Rjt4tK/MxKNtjoMCacf956LCuDA63n+Ihh9qYihdCB9z
+	 UA6nM7v1My6gQ42Z3CPNGQQFaVuqKsEkilORsP0X7+C3gEw3qExVAQg65Np8Naz5xpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798727046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798727050;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VkrFmQgW4CxRbwJdUDf0R/zwcIJ8mdwaLoQ9DQUjNpc=;
-	b=MHdfyp9bb/BBcUipAMrYv3IC1G3x2MZ3Tsi5ElKdhiNbxrsLTKU1ApzXkPBfLl4FlHqC
-	 PkmeCJxlVnLI7Rt5XC7WtUIr1jIkvlptUvWmSmjuEkxS+9BRcV3h6WZX4WEzApc/C/YFL
-	 8iOz3Lfp2xjqEyBbkLa6VvzLSCFXumMZpW5d/2nDt2h071dIVxzfjEgc7emQqpnSH72C+
-	 F5UNTrWyNZidmjuuqg4haVuydXxBTBxCMzaD0s73S8nYuUW0VV9A3BgbpHhXWeguQDo8E
-	 qvnlyrWyxMK95CCc86f1oYbUg0XWWkMZ3uvER/Wwmrr+xPUrWRVRpluPeWNp5hTvtTA==
+	bh=5IOYM84/6PcKoa3nkUO3Pc6883yDs8MJ3BoIxhNKcT4=;
+	b=hYWNhRyg45zOulaKw6eKsjpW6k/srV6JV0oGw6OlWDZ87gvCrgxB681dgwJUYo2fWJje
+	 ZEI3asLTqa31w1iQ+4i13qoDluKPPSxW/8BKzTmI9cloGwVmkPHHN5/x7uPS9v9DqZEpR
+	 jUynUQsYe2R7/UYC/W9lfPPVK51orwzOsV7z/buYPJREf6b8Vm4KVwSUaY2q58UrgJ8Qm
+	 9hSGtkZ2YC2q4tbQYO5ozks0ctppzqsbEmj2m+V3wyBU+WVou30tUUxuaGntVZy1zB+CE
+	 P/oeWldPnK518BbGP38KTmBaNTwXdPKj6CtdAnVde3iOgWwa08it7FWZqiqn+jNBIQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pf3XcMnt;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fzY5EHx2;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00746606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00746606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BF1606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12BF1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pf3XcMnt
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-33e48934fa8so3644424eec.0
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 06:24:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fzY5EHx2
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a456f1491so543660eec.1
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 06:24:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798727045; x=1799331845; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798727049; x=1799331849; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VkrFmQgW4CxRbwJdUDf0R/zwcIJ8mdwaLoQ9DQUjNpc=;
-        b=Pf3XcMntKs0+fYW1k0mhI0YHUhfIdGTEGnAA1Ulq/D9SJM6alM7hVCID4X2wKpLcao
-         rFCS7l2KxYl5QJW+BDqFMEvRn5ddjP8aNXnKa8ldCCAJNn/zYNotZn+89zT3H8hktStT
-         T1wJjbqXoGPx3QJzka3aeFAsi+0aT4Z/9e5J5p+quOE58yxbOV/lxlqfW5zgabY+IAgV
-         +vjumbQqrt2cSe2urxBdw0XqenBsewezDEwwvzrjhsTL5pBA+4vr+6klT1vWOEepEbbn
-         yxYqUHekMuaH7kxNq+HdkSMdb8YqaJut1jSSnESQSlJ4cqVaYrPgovyHaJT6l+kO+JzE
-         oTJA==
+        bh=5IOYM84/6PcKoa3nkUO3Pc6883yDs8MJ3BoIxhNKcT4=;
+        b=fzY5EHx2sAllMQrVzYS1kioO4rxA8PYfq0bh0CzFM4uU8qmzDLf842HZu3MpOOJk5F
+         XLl7deax3ot53x/v7nlSLr2h0iXf/+tjm19K7YvUiIQoKA7zykz1/ufRHCTtcLRjF1Pv
+         QXREMXWBy8SnvsCSX/1unOB9YAnyvNqsFuthMOUHdy0kkeaK1FMBuIWLXV9XkNgFGEjV
+         Qd49sMLh6ZRwMIictasolk8mqGD6Ro6ZBvXExENM5yjiba95qM6KFc1l717UMDoDTvpB
+         KBQmvuD73ce0Wxw2ocuT7sFbs2CJr5jUKDrH9qHh2PWNBsg0fK5eaQ29wvgX+jamNHYB
+         4jfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798727045; x=1799331845;
+        d=1e100.net; s=20260707; t=1798727049; x=1799331849;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VkrFmQgW4CxRbwJdUDf0R/zwcIJ8mdwaLoQ9DQUjNpc=;
-        b=hbUWTMMyfPKagHNhtesYXE1jiv0nGbbklPm9lzOx0+iB3uSWqO4+8xzJpdvZ1L+IuJ
-         Sc2fHtgesnzqh8/bCw7unj5jBDWRyY8uhA2d4wC0b56Kt2+3WpY2CvDFHOOGhmHC83Vq
-         yvmB5sOgJkmJAZCunWwjfLrTXyNcGBc2PPKUQa4mhBPrg4JNZlCYbaDB6Rez1M53YOOO
-         gVhSKfEvv0HHqhWjg5xswovV7F03B+Zn46CAbBYVH3EunDf8OyojZxJJMP4hUc1I2+YW
-         br7FAEpA7qdIc1Ie1ZzrN2h3GuXb08CtUFvun3DYn6S+FQfkwRl3UPcDBQIpKEsQyCVq
-         /6fA==
-X-Forwarded-Encrypted: i=1; AL+hErFEGlBpBf8xSbQiucy//HWJsVWZ4hO2EISnM0KzY40m8XmDjuDOPbLi9xHo7YrPh7sozlxfkKU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZufj8wdBYlIg1uV56uafZPsSRK6vE7zFczoMjH0BRfJqzvX0+
-	wAMBF39E0aFVcf5+JyJeDWqyNScay2RLRcn1zzytWvnr4leoECO0H3c=
-X-Gm-Gg: AZFdTZeRzPIcj2CJ+YjFuI3fKGGbD0u/6DhjKAakAL0pfgMOxSZMlm3+M0D6+rEPG12
-	lKhRYHDEqW07wVDVIyIk/RGM20mJBtNhYVJ03iYEdj80H2Rh3OEhxh75BI1kHp9NZSOv0Xe/sNO
-	8hq/wuPtSFHBM/2HSBMSGpKIVXgL7Sz/8RlDtjJZgCYmKkvSIDW8IEa8qu9arZxdgaMJu3Msb34
-	p15TPBrpV82cjvDWb+s18Tr20N1rETbHqwqlquZV5kHXCtEkds7s6z2nYmoHhkn78s4csziSl62
-	6sWFg3kgf2qSaecKhgIYRudIgjecnJ1s7ImIeBHBq2n/bG2v5NOJmlG+xqkgQpgtyETo6CBEWLf
-	xlupCGBCG3AW1fabOyuZBK2nj1gBcmmEop+aCiUj79FZVnk9p9hXRzg+dOr8CWnPVJm6d+tAu7s
-	tSSbHjwJ5Gjm6nyAS/kgcsqKKX1kM3cz4qlE6wtpwMSF+7OKwgaV3Z5dbl+WJ91XRz1Puup0lQF
-	/S0orxycOL18QS10NpIcRYKhYIQNuA9ASI0pd6JvvIW4ovKKYYGVdgI09mOImWSxnV/lkIWdkGs
-	NiMtsUVfoRG0O5fiY+XbYWFevxsZXvYozRkd/eINmrSC/OnHx3RKudXQmkMRHczx
-X-Received: by 2002:a05:7300:2d06:b0:389:cc60:a569 with SMTP id 5a478bee46e88-38b180cdf07mr47937700eec.3.1798727044826;
-        Thu, 31 Dec 2026 06:24:04 -0800 (PST)
+        bh=5IOYM84/6PcKoa3nkUO3Pc6883yDs8MJ3BoIxhNKcT4=;
+        b=gwKjI8FHqtK2okPIlpof5DMWcBX8VcrXM5OUGddBLjU/ys7jyenN4gcZ0YculZooVD
+         XVidiYLb2lqqCpWHCUVSm65OT++L7KKy3/kPupBdq88w5T0JPh9QyGvNp8fRJPEUznBF
+         NwplKYivIzSdL0HLaHjBIlXfS/nQPm/oRllXy3rlhwnkZsHFX6SPXdAx9G+7f+lRHeW1
+         m+6uZjCmeGdvweJ9elpUqtbSQVDdP91Cn6P9IdzBT62FUJZ2DRDuzjylu394SdqNQTet
+         0MYtVY1p0kaQLHxyj8S+pCg5qPSuxjLO3kZo8LCCbUZsWrkxMfg8CMfgZP18jULazeCp
+         OHUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFWGpRaz0O2Oop6OnEAYsqBMAJ3FYK4zbzolZTN60o6DdyCAzpVvXLLOIfTtGuXYLTtIo2MwnU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHiP0r0c7zS7dcVYasQooHYWVtnbG+IKHBpD0Uuca2MPtWA3Dd2
+	+XmlhU0KhXs3jYKOhi1kNZd7l4oQlb0WWT8gM+1NEN2zWfAm60BnVk0=
+X-Gm-Gg: AZFdTZfzkKvhjbsKpMAljbrQcNxU6hX5b6lRjtr8/rMR2n/G71wzIqS7wpEbERu2O+N
+	Ph/g73gSwHrepvKvZqQqbGfVCak4A5guSWS3+ioqfU9VBIWp3OFB3vztbc7a7R8iWzQ5/w325mw
+	HjwBSw8KICswFASO9U1sF9o5aw/BJ5eQaylrZj6qDBKd7LBIH1x91+6czNFUvGoWeZ/db1V9fZx
+	7Ql2k33GFteFb7uFsgxQwZq2AKTmLFxlMAEY8xQuiDVC2IvU+g0c5m9eCRE0t/v9GR89rAVj+mb
+	kdYIg9qZrvOxh5+w2qANiRf3mPoqzILdJR2f7MpEC3+5g3z7hXt/++4GyG74dVysIcifbzNP/QM
+	fenHRflbE5zmJXdJHb3nMnXENLsCqX9u0l9MM16RleHLdQCuzm/P1XpevPIcuO7Dpb4DKOCJV0Q
+	pWD4RYoj/vbqSqhOUP/Y4Hx1S/SEbEkkeIDqdM8KES3vCp38luI4njmkV30eTrRpKmH7LN2V2RD
+	nlDvLRBwhvNt5499/YYY7wNK1qG4StMozfLj5RMsKjcUXoLQT3ctuKfAtcV1tJMr3zno1rwX15m
+	Jif1aJ4e5jAvMJWrevTKc/HA8R0H8SmZlKKVqwZocA==
+X-Received: by 2002:a05:693c:2202:20b0:38c:ff4f:45a7 with SMTP id 5a478bee46e88-38cff4f46f4mr32153543eec.1.1798727049037;
+        Thu, 31 Dec 2026 06:24:09 -0800 (PST)
 Received: from localhost ([2a09:bac1:36c0:108::1c6:5])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm83263435eec.11.2026.12.31.06.24.01
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm83263435eec.11.2026.12.31.06.24.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:24:04 -0800 (PST)
+        Thu, 31 Dec 2026 06:24:08 -0800 (PST)
 From: Murali Krishna <muralikrishna2444b@gmail.com>
 To: elder@kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -88,9 +88,9 @@ Cc: andrew+netdev@lunn.ch,
 	crimson1984@foxmail.com,
 	netdev@vger.kernel.org,
 	Murali Krishna <muralikrishna2444b@gmail.com>
-Subject: [PATCH net v4 7/8] net: ipa: ignore BYE before the modem's node is known
-Date: Thu, 31 Dec 2026 19:52:02 +0530
-Message-ID: <20261231142242.67398-8-muralikrishna2444b@gmail.com>
+Subject: [PATCH net v4 8/8] net: ipa: drop the INIT_DRIVER response of a modem that has crashed
+Date: Thu, 31 Dec 2026 19:52:03 +0530
+Message-ID: <20261231142242.67398-9-muralikrishna2444b@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231142242.67398-1-muralikrishna2444b@gmail.com>
 References: <20261231142242.67398-1-muralikrishna2444b@gmail.com>
@@ -105,154 +105,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ipa_server_bye() ignores a BYE for another node only once the modem's
-QMI service has been seen. ipa_qmi_setup() adds the IPA QMI server
-before it adds the lookup for the modem's service, and nothing in the
-driver orders the modem's INDICATION_REGISTER request after
-ipa_client_new_server(), so the modem can register for the INIT_COMPLETE
-indication first. A BYE for another node in that window still clears
-indication_requested, so ipa_qmi_ready() never sends INIT_COMPLETE or
-calls ipa_modem_start(), and the modem network device is not created
-until the modem restarts.
+init_driver_work sets modem_ready only if modem_gen hasn't changed since
+it sent INIT_DRIVER, and modem_gen changes when the modem's QMI service
+comes or goes. But when the modem crashes or is shut down, remoteproc
+stops its subdevices in reverse order, and the modem's SSR subdevice is
+added after its GLINK one. So ipa_modem_notify() gets
+QCOM_SSR_BEFORE_SHUTDOWN, and ipa_modem_crashed() stops the modem,
+before GLINK is torn down, so possibly before the name server has sent
+the modem's DEL_SERVER and BYE. (On a graceful stop the modem may drop
+its service first; an extra change of modem_gen is harmless then.)
 
-Record the modem's node when it first shows up: always from its QMI
-service in ipa_client_new_server(), and from the INDICATION_REGISTER
-and DRIVER_INIT_COMPLETE handlers while no node is known yet. Requests
-from the local node are already ignored, so only a remote node can set
-it this way. Compare a BYE against the recorded node, ignore any BYE
-until a node is known, and forget the node when the flags are reset.
+A response the modem sent before it went down can complete the
+transaction in that window. modem_gen is unchanged, so the work sets
+modem_ready, and since uc_ready survives a modem restart and
+initial_boot is false after the first boot, ipa_qmi_ready() starts the
+modem again for an instance that is gone. When the next instance
+finishes its handshake, ipa_modem_start() finds the modem already
+running and does nothing, so the modem runs without that instance's
+INIT_DRIVER.
 
-The flags ipa_server_bye() resets are set only once the node is known:
-indication_requested in the same locked section that records it, and
-indication_sent only after indication_requested. So a BYE that comes
-before then has nothing to reset. And once the modem has sent a
-request, its own BYE is handled even if its QMI service was never seen,
-so a modem that registers for the indication and goes away early
-doesn't leave indication_requested set for its next boot.
+Add ipa_qmi_modem_crashed(), called from ipa_modem_crashed(), which
+clears modem_ready and changes modem_gen under the mutex, so a response
+from the instance that went down is dropped. modem_sq is left for the
+DEL_SERVER that follows, which resets it in order with the next
+NEW_SERVER. The SSR notifiers are called from an SRCU notifier chain,
+and ipa_modem_crashed() already sleeps, so it may take the mutex.
+Nothing waits on the link to the modem with the mutex held, since
+ipa_server_init_complete() drops it while sending, so the notifier can't
+be held up behind a send that only tearing down the link would end.
 
-Nothing in a request identifies the modem, so this takes the first
-remote node to send one before the modem's service appears to be the
-modem. Normally only the modem sends them. Another remote processor
-that sent one in that window, or a privileged process using
-/dev/qrtr-tun, would be taken for the modem until the modem's QMI
-service appears and sets the node.
-
-Alex Elder pointed this case out, and the Sashiko AI review suggested
-recording the node from the requests. This is build-tested only (arm64
-with W=1); I have no IPA hardware.
+The Sashiko AI review found this while reviewing an earlier version of
+this series. It is build-tested only (arm64 with W=1); I have no IPA
+hardware.
 
 Fixes: 530f9216a953 ("soc: qcom: ipa: AP/modem communications")
-Suggested-by: Alex Elder <elder@kernel.org>
 Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
 ---
- drivers/net/ipa/ipa_qmi.c | 28 +++++++++++++++++++++++++---
- drivers/net/ipa/ipa_qmi.h |  9 ++++++++-
- 2 files changed, 33 insertions(+), 4 deletions(-)
+ drivers/net/ipa/ipa_modem.c |  4 ++++
+ drivers/net/ipa/ipa_qmi.c   | 17 +++++++++++++++++
+ drivers/net/ipa/ipa_qmi.h   | 12 +++++++++++-
+ 3 files changed, 32 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
+index d84c1dbd3b1a8..751e7755f0f68 100644
+--- a/drivers/net/ipa/ipa_modem.c
++++ b/drivers/net/ipa/ipa_modem.c
+@@ -19,6 +19,7 @@
+ #include "ipa_endpoint.h"
+ #include "ipa_mem.h"
+ #include "ipa_modem.h"
++#include "ipa_qmi.h"
+ #include "ipa_smp2p.h"
+ #include "ipa_table.h"
+ #include "ipa_uc.h"
+@@ -413,6 +414,9 @@ static void ipa_modem_crashed(struct ipa *ipa)
+ 	/* Prevent the modem from triggering a call to ipa_setup() */
+ 	ipa_smp2p_irq_disable_setup(ipa);
+ 
++	/* The handshake with this modem instance is over */
++	ipa_qmi_modem_crashed(ipa);
++
+ 	ret = pm_runtime_get_sync(dev);
+ 	if (ret < 0) {
+ 		dev_err(dev, "error %d getting power to handle crash\n", ret);
 diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
-index 36aab61849465..1352a5450f4b8 100644
+index 1352a5450f4b8..28e7cda1a2fa9 100644
 --- a/drivers/net/ipa/ipa_qmi.c
 +++ b/drivers/net/ipa/ipa_qmi.c
-@@ -189,6 +189,16 @@ static void ipa_qmi_ready(struct ipa_qmi *ipa_qmi)
- 		dev_err(ipa->dev, "error %d starting modem\n", ret);
+@@ -682,6 +682,23 @@ int ipa_qmi_setup(struct ipa *ipa)
+ 	return ret;
  }
  
-+/* Record the modem's QRTR node.  Its QMI service always does; a request
-+ * from the modem does while no node is known, which can happen before
-+ * the service has been seen.  Called with ipa_qmi->mutex held.
-+ */
-+static void ipa_qmi_modem_node_set(struct ipa_qmi *ipa_qmi, u32 node)
++void ipa_qmi_modem_crashed(struct ipa *ipa)
 +{
-+	ipa_qmi->modem_node = node;
-+	ipa_qmi->modem_node_known = true;
++	struct ipa_qmi *ipa_qmi = &ipa->qmi;
++
++	mutex_lock(&ipa_qmi->mutex);
++
++	/* The modem instance we have been talking to is gone, and its BYE
++	 * and DEL_SERVER may not have been handled yet.  Make an INIT_DRIVER
++	 * response from it fail the check in ipa_client_init_driver_work(),
++	 * and don't treat it as ready any more.  DEL_SERVER resets modem_sq.
++	 */
++	ipa_qmi->modem_ready = false;
++	ipa_qmi->modem_gen++;
++
++	mutex_unlock(&ipa_qmi->mutex);
 +}
 +
- /* A QRTR node has gone away; the modem's, if it shut down or crashed. */
- static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
+ void ipa_qmi_stop(struct ipa *ipa)
  {
-@@ -206,10 +216,16 @@ static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
- 
- 	mutex_lock(&ipa_qmi->mutex);
- 
--	/* We get a BYE when any QRTR node goes away, not just the modem.
--	 * Once we know the modem's address, ignore the others.
-+	/* The server is added before the lookup for the modem's service,
-+	 * so a BYE can arrive before the modem has sent us a request or its
-+	 * QMI service has been seen.  The flags below are set only after the
-+	 * node is known, so there is nothing to reset then.
- 	 */
--	if (ipa_qmi->modem_sq.sq_family && node != ipa_qmi->modem_sq.sq_node)
-+	if (!ipa_qmi->modem_node_known)
-+		goto out_unlock;
-+
-+	/* We get a BYE when any QRTR node goes away, not just the modem */
-+	if (node != ipa_qmi->modem_node)
- 		goto out_unlock;
- 
- 	/* The modem's address and modem_ready belong to the client handle;
-@@ -219,6 +235,7 @@ static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
- 	 */
- 	ipa_qmi->indication_requested = false;
- 	ipa_qmi->indication_sent = false;
-+	ipa_qmi->modem_node_known = false;
- 
- out_unlock:
- 	mutex_unlock(&ipa_qmi->mutex);
-@@ -257,6 +274,8 @@ static void ipa_server_indication_register(struct qmi_handle *qmi,
- 				ipa_indication_register_rsp_ei, &rsp);
- 	if (!ret) {
- 		mutex_lock(&ipa_qmi->mutex);
-+		if (!ipa_qmi->modem_node_known)
-+			ipa_qmi_modem_node_set(ipa_qmi, sq->sq_node);
- 		ipa_qmi->indication_requested = true;
- 		ipa_qmi_ready(ipa_qmi);		/* We might be ready now */
- 		mutex_unlock(&ipa_qmi->mutex);
-@@ -292,6 +311,8 @@ static void ipa_server_driver_init_complete(struct qmi_handle *qmi,
- 				ipa_driver_init_complete_rsp_ei, &rsp);
- 	if (!ret) {
- 		mutex_lock(&ipa_qmi->mutex);
-+		if (!ipa_qmi->modem_node_known)
-+			ipa_qmi_modem_node_set(ipa_qmi, sq->sq_node);
- 		ipa_qmi->uc_ready = true;
- 		ipa_qmi_ready(ipa_qmi);		/* We might be ready now */
- 		mutex_unlock(&ipa_qmi->mutex);
-@@ -552,6 +573,7 @@ ipa_client_new_server(struct qmi_handle *qmi, struct qmi_service *svc)
- 		return -EPERM;
- 
- 	mutex_lock(&ipa_qmi->mutex);
-+	ipa_qmi_modem_node_set(ipa_qmi, svc->node);
- 	ipa_qmi->modem_sq.sq_family = AF_QIPCRTR;
- 	ipa_qmi->modem_sq.sq_node = svc->node;
- 	ipa_qmi->modem_sq.sq_port = svc->port;
+ 	struct ipa_qmi *ipa_qmi = &ipa->qmi;
 diff --git a/drivers/net/ipa/ipa_qmi.h b/drivers/net/ipa/ipa_qmi.h
-index 5367235a7e7f7..21cb0f5ffc4f6 100644
+index 21cb0f5ffc4f6..1608895d78f0c 100644
 --- a/drivers/net/ipa/ipa_qmi.h
 +++ b/drivers/net/ipa/ipa_qmi.h
-@@ -18,9 +18,12 @@ struct ipa;
-  * struct ipa_qmi - QMI state associated with an IPA
-  * @client_handle:	Used to send an QMI requests to the modem
-  * @server_handle:	Used to handle QMI requests from the modem
-- * @mutex:		Protects @modem_sq, @modem_gen, the readiness flags and @stopped
-+ * @mutex:		Protects the modem's node, @modem_sq, @modem_gen, the
-+ *			readiness flags and @stopped
+@@ -21,7 +21,8 @@ struct ipa;
+  * @mutex:		Protects the modem's node, @modem_sq, @modem_gen, the
+  *			readiness flags and @stopped
   * @modem_sq:		QMAP socket address for the modem QMI server
-  * @modem_gen:		Changes whenever the modem's QMI service comes or goes
-+ * @modem_node:		QRTR node of the modem, once known
-+ * @modem_node_known:	True once the modem's node has been recorded
+- * @modem_gen:		Changes whenever the modem's QMI service comes or goes
++ * @modem_gen:		Changes whenever the modem's QMI service comes or goes,
++ *			or the modem shuts down or crashes
+  * @modem_node:		QRTR node of the modem, once known
+  * @modem_node_known:	True once the modem's node has been recorded
   * @init_driver_work:	Work structure used for INIT_DRIVER message handling
-  * @initial_boot:	True if first boot has not yet completed
-  * @uc_ready:		True once DRIVER_INIT_COMPLETE request received
-@@ -42,6 +45,10 @@ struct ipa_qmi {
- 	u32 modem_gen;
- 	struct work_struct init_driver_work;
+@@ -75,6 +76,15 @@ struct ipa_qmi {
+  */
+ int ipa_qmi_setup(struct ipa *ipa);
  
-+	/* The modem's node, from its QMI service or its requests */
-+	u32 modem_node;
-+	bool modem_node_known;
++/**
++ * ipa_qmi_modem_crashed() - The modem is shutting down or has crashed
++ * @ipa:	IPA pointer
++ *
++ * Called from the SSR notifier before the modem's QRTR link goes away,
++ * so possibly before its BYE and DEL_SERVER have been handled.
++ */
++void ipa_qmi_modem_crashed(struct ipa *ipa);
 +
- 	/* Flags used in negotiating readiness */
- 	bool initial_boot;
- 	bool uc_ready;
+ /**
+  * ipa_qmi_stop() - Keep the QMI handshake from starting the modem
+  * @ipa:	IPA pointer
 -- 
 2.43.0
 
