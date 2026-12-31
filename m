@@ -1,60 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693340;
-	b=kWzE9xY5BA1nMgRb+VAdB/+12NsbPdqerGGsG1gASmzW/1XBe9ckXPGHjJt6flr/698i
-	 ybZP22TW1YDXfOU4jOPeIoSdh01I0NnxIWtXcfM79TDxzuXajMj3U9X39fBzW1IiopNGR
-	 5FI4lE8WZovzOqCWY52F7x1cTPBGEjBHJWoQ4395ROqL+9fbwvaP+BZ34rXjNF7vj/DlE
-	 LeOBy67vpbOwXMAc8NcC3qKsIG7vHO89o/NjjW2QHGrRNziY2sZoVscl7x/kl6k57vRCQ
-	 HnRdZ//KRHGJ7hg/+j6+phvy4zhHNSJN6wej4SDGd+ovyFsNcekJXtPTOeyTUXXSkUw==
+	t=1798693409;
+	b=OV32zSgeYXaEcObX/H8coTZ80nxANdkexcTL2v2t7cqx3EYPrGRzyeQVFBTxg6XfMUAl
+	 FVxgwYDMaMk2JaeAV44bMPnxm/gxPfgni8oZ/GxYOsSdhCBpYHqZmWtqkY2q2z67YbXBX
+	 XLwtlN+jpebnNMmf/WvbtasmjxPsbiBDTzbuF+K46dMrPKW8RfYW9XQekQFHvBDmqlCLC
+	 nBb+AyP4u61OysJmBCsQqCJfMWEHWYbBOBcDw+Pj9FRiWHirBZ7GuFQNp7gr0PXCMxV3n
+	 Xtef8JKga040YcevXbKJuK3lK/pD4kUm23PnVBtrGNclibAM2BGR383x8lcv4LfTmzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693340;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=L+o0Y5TP33lv0xdS8oy97Gbng4SBTst1Qpzj19Bghaw=;
-	b=fyvGteF4eenp8kiEvvS1U7wIsOIDJXu3itZJDNk054TwwAfjTmr6pzQzTmj9Myu13/6V
-	 WpvLb5e9vjDischN13tnRBzWjyxy4O4U6ocgcuQOw474Z4LYNZAP6Oq8KdVLxKJscVCUp
-	 sT9g/cF/lFYHNJdhnwoE77qBDWMetFMGLNja4lcqId1xxansq8OZ4OCYoN7iTCXUISfFU
-	 q2ViQKxhh2XqGsvQIzx9GnqDyf2cYgMv52krMhSIpuWFI26L6aHl6qbZmsxF+/fWu+osq
-	 h0MEjeA03sQ+HAfsZBBCv+BUn9Dr8CgaDxMJuAY7jz2dXt41kZGeIcUzMtptEPXvIxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798693409;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Al3hu9jqBre+1th/ipiAgz6MFBrtyPNl4WaxUU8fGm0=;
+	b=GNRE3mWSE5L9A8UyTCGqGNkcxXyFFthCleSv84GcsJj8sm+oORlX68BjPjAtyGUVXKqB
+	 K0TngYmEVFe7Va0vdEpM/X33/+KfnehUcA1LxqKd+ErI06/mLjxm0ZSdV6xrD+MZyXcKH
+	 UT4rggb9/XcQHdVdvmSvIAsVGFLIdQ36Zmtv04Yhxg/N59syUl8WX62bV86Xe6dgpeOf4
+	 v1dMS81zXXccU4RUNSBAI1jY7w3sUitGSEqKa3v5msWZ0T8szsSYjghVNebZy7f8SNrWv
+	 MCwFysJRlXA3t7Vha8akqkwY/JTwmypXyHltiwqooxV53DIBeBKapS+OH+2pXtamlbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jaeyeong.cc;
-	spf=pass smtp.mailfrom=jaeyeong.cc;
-	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=h+4ya8eZ;
-	arc=none smtp.remote-ip=109.224.244.21
-Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l1epedD+;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C859C606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 05:02:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C859C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96DC9606A686
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 05:03:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96DC9606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=h+4ya8eZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1798693336; x=1798952536;
-	bh=L+o0Y5TP33lv0xdS8oy97Gbng4SBTst1Qpzj19Bghaw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=h+4ya8eZx+sR01+subdJYvGNpWhoeVagff8tYHFGbz99vAnQMyfhH4rJejAg2duFh
-	 1hoKyPRJXeoiWBVGVdmWDQJI1bFSRl6QdqpC7WVHF3KButZa/Q5nTDThTYxq1aH4Bu
-	 T+u3KNPcO2q9+6PUBi1jadzBD5yVL6hVUaVyVA507jZ7ji8GJc1AKoCwct4mMPBVRZ
-	 N9i/ib1lSFcBmhS/97KRln8QNb2Wuu139wKkJE+ApqBOC5WyfT3TCQvMbGWZWPRhJ1
-	 V0K7Uwye9b9E82gOYwfSbucUcSgWvQm3vPVJwq2CYvxjaHpsGlV6ktXYj8GC1N4CI5
-	 SWYx7BilmeRCQ==
-Date: Thu, 31 Dec 2026 05:02:11 +0000
-To: netdev@vger.kernel.org
-From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Subject: [PATCH net v2] net: linkwatch: look up the lower device in its own netns
-Message-ID: <20261231.bug105.v2.signoff.47cd1d40b1f85317@jaeyeong.cc>
-In-Reply-To: <20261227.bug105.2ce961a6b6ae77d4@jaeyeong.cc>
-References: <20261227.bug105.2ce961a6b6ae77d4@jaeyeong.cc>
-Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: 54d5cdc42c763a065ac525788c9e10b8a5fd8a62
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l1epedD+
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so3291105a12.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 21:03:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798693408; x=1799298208; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Al3hu9jqBre+1th/ipiAgz6MFBrtyPNl4WaxUU8fGm0=;
+        b=l1epedD+rpiJ6S3sKOwB5BwBbpnGvJ2pE5P9ZCmqtlHqT3bjxywbkjhDVLNEjyHSqt
+         gqYC3M97adXd95jJHlwIrm8elMW9il/v15PfawUoKwxDjGdMPnYbOuDP5+TcFSE4dHhK
+         /jGbfkbrZfZJttruWs7J0jinfUykRLmlAlkgyERFY86IYXLcxQXJU6RnF058wuIMS+g+
+         OUacp9M6u1qu8DkSADwDNnT5T2xRs4QfBMNsn9P3S+JG0S9t1PQaQB/CEbBBlma2C/j6
+         bbSXInKF/7Njtf9UKw5ht5nVwQ/n0q9rBvb+GsEcpTGyguVM1POySywGn/xSfhZ3AZ1c
+         OSag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798693408; x=1799298208;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Al3hu9jqBre+1th/ipiAgz6MFBrtyPNl4WaxUU8fGm0=;
+        b=rUZZReTEw5ZkkYf8XjsCh4A3C+T/60bLiI2imDqjD6vh8ikWDYB+haVAGezrhDS+Rx
+         YAdpKgXCNmGbKFRukC1Nmj/r4w+ZdlvBe820rTsAMCd0Xo3FXbgzVxeB0iKyx7+WdwSE
+         pz5RsXNw0laYyQA9+gzo0leLnKBhFqQFU+wQsYvpqH2wjqYYYLZIaV2B3RziCEqL/6mT
+         iCU0Wpc/LGHrc/sOdbYZb+SCgO3j64lBqWL6Ufh5lTsvYgs/JJ4Fmxs+cr3JmzaIg9XT
+         uHd/XijghNHXBvv6fFgx24W0jjGrmSShzGRidhSKDxtkpi0lBv8pmj7SN2P6Lu7lWLcv
+         oPYQ==
+X-Forwarded-Encrypted: i=1; AL+hErE0q1HNnNshPsB9luHfXEexnrEczv4MtlPvVgWoyd3Y+jTeCulNpD34t2xPbS+YZ7//5qdKfnY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFi7n3+KUv+um3kMcLxRsTX4qxTdlB6OdcmaWyWWdxVakQI0cEd
+	kNpDcVMO8v30d5sLtx7ssU5OL1lylPaWzyXP/avc1/urbbE6+L9rRpYL
+X-Gm-Gg: AZFdTZcs9SmQCtVbJ0/BAc35yQHNJwKxzObr3rHZFVtP/WqwYYVCHmeRapaEgN5iAzG
+	npMUN8ahnewgm9S+La2h1jRcf3vwa6ISXTOkMEHTPfSARzX7qieTdBpSAdP+7VAaEhguCT2n+dY
+	EvPYuVWP27bfLCQD4ZQiE75gYE+6TjTv3dKqgyxg14JzlvCHGPhGTJoYXE0yhCRrYwY0JM15EaQ
+	toHpASG+sQEGkMUruxVC7kFuIduW5NNJpzEXbVhPV38eTvAo4nXLGNsWqeUNxK0lr3Ov4O5KDZd
+	SB9Hq+RLbpNi59JqR2kOeie+L3DjDdG4jXlYzK8rVXG+U46zmaLqHA8kwCA3ZcXufqbDSvHUaDd
+	plT+mTciCBHWoiyaGPGByA7RFryiE4xKzryyJpzrtVIcrGDysGo9VzyKVmtKcwoi0VA8M0fYd2H
+	szhHbquDetxG/1Yq8P8YUNpHoeYSpcr2RGkLwTcQL9q4zWXdtrZZvk1t8692aQ8bJQC5VUZSR8G
+	/TzqjQqaD2Ka2x7IOIK0PbJ6ztJV7E1Xbod8A92HNBnhP7qjjUaqSWlnlQ1QNXyRIxoTENmP4BQ
+	NyatX0BScIbe6Y/hNp0ITyuHY5nttltw5LqDt1KU39kMNhjYQT0b8FK1/ccyh0j4iRIg6UcQMxU
+	09C8mS2Tk5nHialxHqQaDMtRTQM/QSS5ZMFQ5oUVBa6uq233dgvP+tXcyTx9N7FfWXvF2+qU2rP
+	jLVUHsNU+5iKTf6GypcxtXU5EoAut6UkgnjG86wGJYikrRNip11LJcXqHKrpbFj/xQ+nERfbeeV
+	9+dkDZ4gvyOTzjlf2hwqavDyKXwxST9RQ==
+X-Received: by 2002:a17:90b:3ec1:b0:3bb:a714:b459 with SMTP id 98e67ed59e1d1-3bbbb7ca3f4mr20917563a91.33.1798693407718;
+        Wed, 30 Dec 2026 21:03:27 -0800 (PST)
+Received: from desktop-ukjw9at.dns (ec2-18-136-141-157.ap-southeast-1.compute.amazonaws.com. [18.136.141.157])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm25463690a91.1.2026.12.30.21.03.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 21:03:27 -0800 (PST)
+From: Bin Luo <luob87709@gmail.com>
+To: hch@lst.de,
+	sagi@grimberg.me,
+	kch@nvidia.com,
+	cel@kernel.org,
+	kbusch@kernel.org,
+	hare@suse.de
+Cc: john.fastabend@gmail.com,
+	sd@queasysnail.net,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	corbet@lwn.net,
+	linux-nvme@lists.infradead.org,
+	kernel-tls-handshake@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 0/2] nvmet-tcp, net/handshake: fix TLS handshake teardown and module unload races
+Date: Thu, 31 Dec 2026 13:03:15 +0800
+Message-ID: <20261231050317.452-1-luob87709@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,111 +114,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-default_operstate() follows dev_get_iflink() to find out whether the
-lower device is the reason why an upper device has no carrier. The
-returned ifindex belongs to the netns the lower device lives in, but it
-is looked up in the netns of the upper device.
+This series fixes module unload and teardown UAF races for nvmet-tcp
+queues waiting in NVMET_TCP_Q_TLS_HANDSHAKE, and pins modular TLS
+handshake consumers in net/handshake across asynchronous tlshd
+completion callbacks.
 
-When the two devices are in different namespaces, the lookup finds
-either nothing or an unrelated device that happens to have the same
-ifindex, and the carrier of that unrelated device decides whether
-"down" or "lowerlayerdown" is reported.
+Patch 1/2 captures THIS_MODULE automatically via macro wrappers around
+the tls_*_hello_*() entry points and adds an hp_cancel hook to
+struct handshake_proto, ensuring all modular consumers (nvmet_tcp,
+nvme_tcp, and sunrpc) stay pinned until ta_done() returns, cancellation
+succeeds, or socket teardown destroys the request.  It also updates
+Documentation/networking/tls-handshake.rst, kernel-doc return values,
+and net/handshake/handshake-test.c KUnit coverage.
 
-The check for iflink =3D=3D dev->ifindex has the same problem. It is meant
-to catch devices without a lower device, but ifindexes are only unique
-within a netns, so it also matches a lower device in another netns that
-has the same number.
+Patch 2/2 cancels pending TLS handshakes during nvmet-tcp port removal
+and module exit, checks tls_handshake_cancel() before releasing the
+extra handshake reference, holds a local queue reference and checks
+queue->state under state_lock before arming tls_handshake_tmo_work,
+serializes socket callback installation with lock_sock(), and waits for
+nvmet_tcp_queue_list to drain before flushing nvmet_wq on exit.
 
-With a veth pair whose peer was moved to another netns and then brought
-down, /sys/class/net/<dev>/operstate shows:
+Changes in v3 (addressing Sashiko AI review on v2):
+- Patch 1/2:
+  * Replace opt-in tls_handshake_args.ta_owner with macro wrappers
+    around tls_*_hello_*() that capture THIS_MODULE automatically,
+    covering nvme_tcp and sunrpc in addition to nvmet_tcp.
+  * Add Fixes: 2fd5532044a8 alongside Cc: stable@vger.kernel.org.
+  * Document module pinning and -ENODEV in
+    Documentation/networking/tls-handshake.rst and net/handshake/tlshd.c
+    kernel-doc.
+  * Extend net/handshake/handshake-test.c KUnit tests to verify
+    hp_destroy on early -EINVAL and hp_cancel on cancellation vs.
+    completion races.
+- Patch 2/2:
+  * Fix post-submission UAF / live-timer-free race in
+    nvmet_tcp_tls_handshake() by holding a local queue kref across
+    tls_server_hello_psk() and arming tls_handshake_tmo_work under
+    queue->state_lock only while queue->state == NVMET_TCP_Q_TLS_HANDSHAKE.
+  * Propagate the nvmet_tcp_tls_handshake() error into ret in
+    nvmet_tcp_alloc_queue().
+  * Clarify the commit message and nvmet_tcp_schedule_release_queue()
+    comment regarding nvmet_tcp_tls_handshake_timeout() and caller
+    socket shutdown ordering.
 
-  peer location, state of the unrelated device     before  after
-  same netns                                       LLD     LLD
-  other netns, no device with the peer's ifindex   down    LLD
-  other netns, unrelated device has no carrier     LLD     LLD
-  other netns, unrelated device has carrier        down    LLD
-  other netns, peer has the same ifindex as dev    down    LLD
+Testing:
+- W=1 compilation with 0 errors and 0 warnings across net/handshake
+  (including handshake-test.o), drivers/nvme/target/tcp.o (both
+  CONFIG_NVME_TARGET_TCP_TLS=y and =n), drivers/nvme/host/tcp.o, and
+  net/sunrpc/{svcsock,xprtsock}.o.
+- scripts/kernel-doc -none: 0 warnings.
+- QEMU KVM (KASAN + PROVE_LOCKING + KUnit):
+  * KUnit Handshake API tests: 17/17 passed (0 failed).
+  * nvmet-tcp TLS teardown / handshake_done vs. rmmod / timeout /
+    concurrent connection regression suite: all cases passed, 0 KASAN
+    or lockdep warnings.
 
-  (LLD =3D lowerlayerdown; unrelated device =3D local device that has the
-   same ifindex as the peer)
+v2: https://lore.kernel.org/all/179828528297.375.18240648583500908070.nvmet-tcp-tls-teardown-v2-0@b4/
 
-Use the link netns provided by rtnl_link_ops->get_link_net() for the
-lookup, and treat an equal ifindex as "no lower device" only if both
-namespaces are the same.
+Bin Luo (2):
+  net/handshake: pin consumer module across TLS handshake callbacks
+  nvmet-tcp: cancel pending TLS handshakes on teardown
 
-This issue was found with static analysis.
+ Documentation/networking/tls-handshake.rst |  7 +-
+ drivers/nvme/target/tcp.c                  | 63 +++++++++++++--
+ include/net/handshake.h                    | 29 +++++--
+ net/handshake/handshake-test.c             | 55 ++++++++-----
+ net/handshake/handshake.h                  |  1 +
+ net/handshake/request.c                    |  6 ++
+ net/handshake/tlshd.c                      | 93 +++++++++++++++++-----
+ 7 files changed, 200 insertions(+), 54 deletions(-)
 
-Fixes: 8c55facecd7a ("net: linkwatch: only report IF_OPER_LOWERLAYERDOWN if=
- iflink is actually down")
-Link: https://lore.kernel.org/netdev/879af1e3232451feee4a306c1e757bef188b0e=
-e4.1600770261.git.sd@queasysnail.net/
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
----
-Changes in v2:
-- Add the missing Signed-off-by trailer.
-- No code changes; this resend only corrects the missing sign-off.
-
-LLM assistance was used for the patch and commit message.
-
- net/core/link_watch.c | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
-
-diff --git a/net/core/link_watch.c b/net/core/link_watch.c
-index 9c35aac..689f619 100644
---- a/net/core/link_watch.c
-+++ b/net/core/link_watch.c
-@@ -33,6 +33,19 @@ static DECLARE_DELAYED_WORK(linkwatch_work, linkwatch_ev=
-ent);
- static LIST_HEAD(lweventlist);
- static DEFINE_SPINLOCK(lweventlist_lock);
-=20
-+/*
-+ * The ifindex returned by dev_get_iflink() belongs to the netns the lower
-+ * device lives in, which is not necessarily the netns of @dev.
-+ */
-+static struct net *linkwatch_iflink_net(const struct net_device *dev)
-+{
-+=09if (dev->netdev_ops->ndo_get_iflink && dev->rtnl_link_ops &&
-+=09    dev->rtnl_link_ops->get_link_net)
-+=09=09return dev->rtnl_link_ops->get_link_net(dev);
-+
-+=09return dev_net(dev);
-+}
-+
- static unsigned int default_operstate(const struct net_device *dev)
- {
- =09if (netif_testing(dev))
-@@ -43,6 +56,7 @@ static unsigned int default_operstate(const struct net_de=
-vice *dev)
- =09 */
- =09if (!netif_carrier_ok(dev)) {
- =09=09struct net_device *peer;
-+=09=09struct net *link_net;
- =09=09int iflink;
-=20
- =09=09/* If called from netdev_run_todo()/linkwatch_sync_dev(),
-@@ -53,11 +67,17 @@ static unsigned int default_operstate(const struct net_=
-device *dev)
- =09=09else
- =09=09=09iflink =3D dev->ifindex;
-=20
--=09=09if (iflink =3D=3D dev->ifindex)
-+=09=09if (iflink =3D=3D dev->ifindex &&
-+=09=09    (dev->reg_state > NETREG_REGISTERED ||
-+=09=09     !dev->netdev_ops->ndo_get_iflink))
- =09=09=09return IF_OPER_DOWN;
-=20
- =09=09ASSERT_RTNL();
--=09=09peer =3D __dev_get_by_index(dev_net(dev), iflink);
-+=09=09link_net =3D linkwatch_iflink_net(dev);
-+=09=09if (iflink =3D=3D dev->ifindex && net_eq(link_net, dev_net(dev)))
-+=09=09=09return IF_OPER_DOWN;
-+
-+=09=09peer =3D __dev_get_by_index(link_net, iflink);
- =09=09if (!peer)
- =09=09=09return IF_OPER_DOWN;
-=20
+-- 
+2.43.0
 
