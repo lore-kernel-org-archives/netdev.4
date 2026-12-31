@@ -1,92 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678841;
-	b=AesRXi/xk9nZswX3a85JlCxhaaDkt027OtkxWSSh7/S0ARbtVA0W46M/kQnlaPpbrUOL
-	 +yk/+KjHZtfNsUuE7VSv9f5rkjYlJE7mp7j32sxZyNBp4mBa5qSFXxD5sUSFk7BU92BI6
-	 Aa52PgVtdcBx90s1MoXNI0kYLcgt5gT1+M8UUzUxLhEjuYJ3WZRQjOBAgz6dP47kj6x35
-	 eKryriJC5aDQcWpHpjGQ++1nHJFKsMt48A2NAnxioTxCMPBujFcYcEygssp+cUa8S/vFU
-	 2ZBiI4y5olIrV9RFE9IxJ4NOsOWoa5Bp8VMqBVFBqvIadaDNrgwkYL3SxyZqR/V6xNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678841;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=UiE7YEwPLlPsxVtfLPu3C+Nck8f8dhyU9tYxUjQ4tII=;
-	b=SonKMioBv6SAwRdeNlp1ssR8CQcJysJDt5zxU0A6gpe0FhPK+bIszn4gzJhWRqV3Rv3E
-	 P1rAdz0GxagnHPMTEhCQoejxLUnuAcTxCYMRX3drlsaVeVNzOzyleehjBDLvegjloY0ux
-	 ElUL+bSEQx0lvBpDS7hUGiDc5j15+p3xb+jXbyybaZh0rA8hK3HYE9/01v9GuYbHUbgO4
-	 i5xsxP2ovMhTbkdRaHtAsAvajbIzH+c5cxGe9koB4Hu/bXhUJy0nmEi2sWikMY/HDNLts
-	 zMVnlWD8890dAon0KZ9ZYgIQYkNCodz+ARNXBTfQ26bbBa4ijS+rDNtU9R68MAsiodw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N6peizA;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798679495;
+	b=CR+rajSrC66QyjfhTFuapktpNjvh6tg4CL/3dlC5p6d1BoTtaRvKiYMe5dK9szS8K+vm
+	 WzuxyTykVYyUi4p+zzn8T9xb24NC1tRotx0Y5e3IQL+zdPer1OPLReiP1p5D+VeUyrJj3
+	 e/69bwRGLN9XwHgWUSvuNSLMLbDgiHz9WVb0g/fqFE+ArKFZf7hbqFD4FBfvOcUD2vq+P
+	 s3zprZqqTL33Jv0F9ZJVfaBV5Pvu0TU2x1qjMYU/gfndHQCmZYeyF0ftv8gIa1X8E0Mst
+	 GsZob6tZoT4LZDOCReZyPFXm3Rd2bUwr52Y59Ij4rO8xv63Ixv7zjv4rPvIQKGQSw1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=d/7hUBY2J8qwAa4NKG+3DcjDaQzg7kpcANlSQ1xbzZM=;
+	b=N0ZgP2eHktS+4C87+sLbhoCQrjP97Hpyb8t8vOX6KRH3zkOej3aY7tEUj50sLhGUzdDE
+	 MVRKVGuE2QdQO6Rs63LHqtR+Zpe813OonWZPmp+uzYGU/wCq0Ez5k7ZbmJJqD6qkfyHK4
+	 LKUuR4C98izydy+dYzyqyQ48TEnHOnoWZJU3d+MrTC+e2uwaVOprWGl4OsMjb8c5bCANS
+	 VkWzjXcEjW3oFZmPbYD5uSp9nuzOP5rmPjkPZvpLc2IesWP+INsES96bc4ImpKuHKjZQJ
+	 yK5FUFgUohvwqg4ScRtGdT2LTl7HsWe8qwajoQy+Wv8AFSe0BkNBl+tJkr2fEo9g3Mw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FcEhbvbQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF2D606A31F;
-	Thu, 31 Dec 2026 01:00:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF2D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720C5606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 01:11:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 720C5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N6peizA
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 88A9F14001A3;
-	Wed, 30 Dec 2026 20:00:39 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-08.internal (MEProxy); Wed, 30 Dec 2026 20:00:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798678839; x=1798765239; bh=UiE7YEwPLlPsxVtfLPu3C+Nck8f8dhyU9tY
-	xUjQ4tII=; b=2N6peizA3smvN5gOhaLiOzXACngWQo6xUJR0v24aFH7UUL/jsKc
-	NFN7gyPtk8mJKuJORwOoR9vhhtV/rs7AqFs2IRFAeDkhwotqhTRhTsUIeDqJ9bcv
-	oFHRCNJzPWhyat2hFkvfzw7HlQSqPkM+7taq24EN6cop/b+vkOnvrCzxAuB0OA0u
-	bWLxz+7jAlbV0YRqcGdcu5lAdyWdmSpb2NP1A8i/dFpo7/Jn7kFgNIhWnJjTdjoQ
-	1lqyapvUQpctfPqFw+4SL5/htib0SU/ggvwbcWhKTG16Ng4q1pfR2X4A4cnp8eiq
-	wVdojy7TdQyAgxTg2YS9o8wDGod5LgQHPQQ==
-X-ME-Sender: <xms:N6k1a37dZ6gir952o_iXrEk9539tuUjmRrCpN5Fpd_kvx2gAXE4uFA>
-    <xme:N6k1a4vtkTbSmgwwbUaUlmZl4XQjRpigFY_pQpbh2_3ielDKHfMnpDR4F_j9hT1Im
-    k74fIQfJV6Dv7tdFfljUiH5_fGt9wLiG3KwtvNpovlK3gklo-mWBGuFzQ>
-X-ME-Received: <xmr:N6k1a50_AqbnOQp18yKUeG1rPAKSZSXPHhDUhekjr1x6WcMFBlBBguxE9qIbNnEsvALqTfJkIuCzD3C8Nzi4_VfPSZFwm9tr6Y8>
-X-ME-Proxy-Cause: dmFkZTG0I0lEpRT1K2VERK7soFJ/+cYtGsSU+mZw/NE20q5JBeDeO081PlgLRAVEsoJzl6
-    X1NwK5G9X5+zXeuftWSA/GiY1d0ATiUouiypJxmfjmPKoTcW2uTZ3eiNI/sihI4S2wLgKu
-    GT+q1Gk98qRUOdCJVIUtrnTYVyvUV3c90wIve1W7G5I5byG1FJc1yRtF9v3/xWBwSIcB15
-    UCYS++7qSuOZ0tTxB88AVOArZzhHeolZKAmp9Qikelys8RXRik+goO65SVNcLXlz82nkVy
-    xoa0IQA+Mw2n5NfwCp0/F3HhRblIrtiI+jSABViWdyJG3+BFut3NxS4qF6UQLMTiZQGPda
-    oRg9aUCLMciJFRmwdK2vux9P7/hUPKzsPOlegezhHYCGbfHhDoAjeA2YJQvn9OptNSn61m
-    eHF5KpdLKRxWb012BxOf3Nf4ifDn2kOd6MUCaqMtS6Gw99glur1aHD7catoFTp0mQgmqwX
-    mPcsSp6pg/DYYH3iNOsVZ9Iwaeg3rTS7L8mpdjGfyTjU+hLN1hXT/4lumau6G1YHfZrwQ8
-    Lo0NYEA44/Li2Ra6uRvDBXYbdTJIF25u5st/7IfQuZvSLTN0GthrjWm6Nom0f+HqjoJjHH
-    Oh1WXPx0C/vynm+LOmAamEGNiobSJXbPstzRPiZ4vfCi2QpNLDbPJJ7E5bQg
-X-ME-Proxy: <xmx:N6k1axphhrGP2PDfRfD8wcdNMAIzRzFHfvSkm_FI4CMDoExkc_G6Aw>
-    <xmx:N6k1a5JK96ckvaR1jk7U4hexealnZBWIoyTdPpsaXcx2Sg5ewfGgew>
-    <xmx:N6k1a9S94DYszcG-5enKbNke6kilD5Wb78PQkfPuBK26RqesBIcKFQ>
-    <xmx:N6k1axNZRum3VUV9l8wDTZq7rSHi1LrKzn69r3IniYJ7Ox5iXY06qw>
-    <xmx:N6k1azpSlCP9IW8VFq_rY8dUv6xk2tXhy6ICmzSz9-DrGyCzLaLumXXI>
-Feedback-ID: i58a146ae:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 20:00:37 -0500 (EST)
-Date: Thu, 31 Dec 2026 12:00:38 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: Yuansheng Yang <0xbeac@gmail.com>
-cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
-    "David S. Miller" <davem@davemloft.net>, 
-    Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-    Paolo Abeni <pabeni@redhat.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-    netdev@vger.kernel.org, linux-m68k@lists.linux-m68k.org, 
-    linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net: macmace: free IRQs and DMA rings in
- mace_close()
-In-Reply-To: <20261230071235.1412991-1-0xbeac@gmail.com>
-Message-ID: <a365e915-a94c-bc1b-ce3d-bb627713b25d@linux-m68k.org>
-References: <20261230071235.1412991-1-0xbeac@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FcEhbvbQ
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so8293922b3a.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 17:11:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798679495; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ieFdXOoXVi0MIrf2hU/iOtBWpwe6VerE49dMCVzoJd6BGAELPHVY+xJIulzXvg2cy/
+         2Xa4kWNTRis1SwC+rPyM2Y514pyEVjVCpfR0SEAJbJoN/d56mv4CA30qly9CgmIkfR6I
+         R1nfRjipzfITdArYKzlVTRfbkbfLoY088aZ0Mq4M+2Uuq6tO77Lw58C0bb49uadb1gLn
+         LQ26x+s6iGjVjpL9MlSfpeppiur+Y7WnxePfHfmvU+bsNBt6a7KgjgedEbL1RRuBO4h2
+         4MUSpFchRzDhSoCVoyH842/MFD2BBQBBnHmTIdHih158YT2O6jCdVE8FGqIK36cf5vHc
+         khHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=d/7hUBY2J8qwAa4NKG+3DcjDaQzg7kpcANlSQ1xbzZM=;
+        fh=BjDZLsvI5OjB8fQVOnUtibr5yvjcHeo7BJsWnZYq5Z4=;
+        b=PtpbZBq+rO502hb2f7Y4F4ErjZGmoVtMPA/n1VpJUI/0063Fg8piOcEclV0qEtopxP
+         fx7HACtYScF2Pgw8geoCELEOCOZIs1yWpnAcXmbGS35mG79S9xWVtHdiil3dUwAzg657
+         7ec1YcjqkpPUfVSYJGtHHV6bACRpVFjvOgzgJYEMC/djIkZPGdUF85i4UdH6vGfir7bI
+         yT+0ZbvUjwgj62ca4e9EB/bFKB5A5N3p67ch8ddkePBi6LHK9c7/DZe6cThyL1qQ4Z6S
+         hDDVmnmZjwOrd8/ZktZloP0iiI47wwQ6W5SJevLkjlRdKvyKs0jY+fHR96Y9iWU6eLh5
+         2djg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798679495; x=1799284295; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d/7hUBY2J8qwAa4NKG+3DcjDaQzg7kpcANlSQ1xbzZM=;
+        b=FcEhbvbQ5NPMpsNwELSqKw/pqIytInuPfI/P6OKKy4Jq7pNpfMGNN9r7DXBRaFpUFJ
+         osyYq0yr8otIOJrxn1w7Jbi0tf0GpblzVy9lJ3JwUgOlcwr+8y5wUaKm48O65Cd/vp7A
+         H3+vUyKkphT8rYe+8lM5/3I16CzDWRLgCY3Zb9ep8AZPanXcnGVmcHEbGe21IHJhY5kw
+         TRS4AunhDsk3WKBE++y8xMRKLez85uWPMSVPMAHsuDL3dmlUxu+9aK/Dbr2JvF6N7JpS
+         BMG9IzFd7rzSrp9jI8QWZ18uw8i5a5cutGH+7lWGkJ+yKAYwoXqYTCzmdCnSoxAGArKI
+         R6IA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798679495; x=1799284295;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d/7hUBY2J8qwAa4NKG+3DcjDaQzg7kpcANlSQ1xbzZM=;
+        b=GBQNGgoc6WgYllypnhSZlJLaFfMwYntj/6xirWx2MCrQjmpg0T2HZpjh4943Dkqehv
+         QHb1i+UWojbz3be94+Yf04CVkpBhYBdKwnB7Mn9KkcjdUHJ1vltEwKwit5cUq7kWw+qL
+         LKCICk8wFlMof1g4WZiQ1HWX2TNpTpCQauPTUnohAmX3oaBvVeY3iAlvyo/sC5FPVx2s
+         OudHkU9W0p5TLCdPGhyxdCkgYvm0J1oX3KySxMHHrsz+pH9VbMbr9NQx7uGUvD2esAOh
+         tX2OzZN/3tKB/6+KNglM9GGNp8QlhqxL50VEf6f2k5VdHdyedX/0s2cMPT1KvsYn+KDI
+         vltQ==
+X-Forwarded-Encrypted: i=1; AL+hErGjVygTc6y+fNt3YaUxZzjZkZbJ3shxiMjza3vk+N+sK6jsky9IsT17k+R79rMFhBN6MdW2YeM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGH9IGL0yirnkRah3n2VKxfQaCqIhd09j52vlsNI2vZ/lRH8RsG
+	RmSzjMYKVVdm0d2MlPScPLUwJgEGKKvgR79NmwtgI4vzxMPgf2I7Sr5KQnxfuPOiaLGJmbb0eLi
+	28lJXetsPlWjT7/bOVvVzDBoIcz0Vx7o=
+X-Gm-Gg: AZFdTZd12yWqpbiSiC/EMgOd8G0DSH84xwxo8F16UeNc2FVa8mBTetUtydXQlZZRiFc
+	wq6H6alzqtNFad6haRR534RgEIWw9GM5tzIEbCC+vnc2gHFkqRLX9RBpJatM78AsHb4foos2Lpz
+	82aN5AYUQ0hJ+V5VvxuzA2e+vbcCPCFEHJGdwU6F+osrzzYzCuUThGBaFhBJEIX/JkhHlEsvssr
+	bkAKKm93h3ct8bMuosmI2PCBelOZorAdFwnT8YCCFUSRwt32DBLh2lItnEZA25QfHon8JC/rypf
+	n1N/kDk540f9RCO3oTAQEhmuyOlBoxCbXQS7K/AZwoRbdEVa/afhpFwSW8x5pYygoHl02vBsqWp
+	w5o0sE/LBSc9Pn0RH88Zr1TVbjTLHSbHjqpxGx3xxMItrJuyBvZ2BEcd/xyZjmrV3GgRp3RZKWH
+	QYsBYrShhLMqK8iHXKSv3Q+OkQHBx7SzM9fKVIu1TiqrJ/mWTNB7lanQ==
+X-Received: by 2002:a05:6a00:4f93:b0:879:2178:b312 with SMTP id
+ d2e1a72fcca58-8f274dca539mr21648798b3a.21.1798679494706; Wed, 30 Dec 2026
+ 17:11:34 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,63 +105,115 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+References: <20261226235438.466890-1-austin.linux@gmail.com>
+In-Reply-To: <20261226235438.466890-1-austin.linux@gmail.com>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Wed, 30 Dec 2026 20:11:22 -0500
+X-Gm-Features: Aa3M54rmzAxIN9OFmO7dXmTlPycObtzFfySabwBZzPo6lqbM-onFvN2FV0xP4sg
+Message-ID: <CADvbK_cojusAiNF8j4os4OySWirK7FF85MR95F_JmbCyQp-nMQ@mail.gmail.com>
+Subject: Re: [PATCH net] sctp: take the RCU read lock in sctp_bind_addr_state()
+To: Austin Schuh <austin.linux@gmail.com>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-On Wed, 30 Dec 2026, Yuansheng Yang wrote:
-
-> mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
-> and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
-> them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
-> and dma_free_coherent() for both rings.
-> 
-> Removing a device that was never opened frees unrequested IRQs and NULL
-> DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
-> frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
-> mac_mace_device_remove() later double-frees them. Re-opening after close
-> also fails request_irq() with -EBUSY.
-> 
-
-Thanks for fixing that bug.
-
-> Move the free_irq() and dma_free_coherent() calls back into mace_close()
-> and clear the ring pointers and DMA addresses after freeing. Allocate
-> the DMA rings and disable PSC DMA before requesting IRQs in mace_open(),
-> and call mace_dma_off() again after free_irq() in mace_close(), so an
-> in-flight or early mace_dma_intr() cannot access unallocated or freed
-> rings or re-enable RX DMA into buffers about to be freed. Also pair
-> netif_start_queue() in mace_open() with netif_stop_queue() in
-> mace_close() so the TX queue does not remain stopped across reopen if
-> closed while a frame was in flight.
-> 
-> This issue was discovered by static analysis and verified by manual code
-> inspection; it was not dynamically triggered. The fix was compile-tested
-> with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
-> (`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
-> and was not tested on physical Macintosh hardware.
-> 
-
-I can test patches for this driver on the relevant hardware. But I have a 
-couple of questions.
-
-> Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
-> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+On Sat, Dec 26, 2026 at 6:54=E2=80=AFPM Austin Schuh <austin.linux@gmail.co=
+m> wrote:
+>
+> With CONFIG_PROVE_RCU_LIST, an ABORT that arrives while the application
+> is using the socket can trigger this warning:
+>
+>   WARNING: suspicious RCU usage
+>   net/sctp/bind_addr.c:419 RCU-list traversed in non-reader section!!
+>   1 lock held:
+>    #0: (sk_lock-AF_INET){+.+.}-{0:0}, at: sctp_setsockopt
+>   Call Trace:
+>    sctp_bind_addr_state
+>    sctp_sf_do_9_1_abort
+>    sctp_do_sm
+>    sctp_assoc_bh_rcv
+>    sctp_backlog_rcv
+>    __release_sock
+>    release_sock
+>    sctp_setsockopt
+>
+> sctp_bind_addr_state() used to take the RCU read lock itself.  That was
+> removed because its callers were thought to always hold it, as the
+> packet receive path does.  But if the application owns the socket when a
+> packet arrives, the packet goes on the socket backlog.  release_sock()
+> processes it later, without the RCU read lock.
+>
+> We found no way for this to cause more than the warning.  The backlog
+> runs with the socket lock held, and addresses are only removed from an
+> association's list under that lock.
+>
+> Take the RCU read lock in sctp_bind_addr_state() again, as
+> sctp_bind_addr_match() and sctp_bind_addr_conflict() do.
+>
+> Found by the tests of our userspace SCTP message bridge application, on
+> a kernel with lockdep.  A small program that aborts associations while
+> other threads call setsockopt() on them triggers the warning on net/main
+> in every 20-second run, and in none with this patch.
+>
+> Fixes: 3cab2afb149c ("sctp: remove rcu_read_lock from sctp_bind_addr_stat=
+e")
+> Signed-off-by: Austin Schuh <austin.linux@gmail.com>
 > ---
-> v2:
->   - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
->     to recipients.
->   - Disable PSC DMA before request_irq() in mace_open() and again after
->     free_irq() in mace_close() so mace_dma_intr() cannot leave DMA active
->     on freed rings (Sashiko).
+> The fix and this message were written by an LLM coding agent (Claude)
+> working with me.  I reviewed them before posting.
+>
+> Tested on net/main in a virtme-ng VM with KASAN, lockdep and kmemleak:
+> the reproducer above, sctp_ifwdtsn.sh, sctp_vrf.sh, lksctp-tools
+> func_tests (v4 and v6) and the bridge's own tests pass without reports.
+>
+>  net/sctp/bind_addr.c | 13 +++++++++----
+>  1 file changed, 9 insertions(+), 4 deletions(-)
+>
+> diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
+> index 31737f144c7f..0b20dac2df1e 100644
+> --- a/net/sctp/bind_addr.c
+> +++ b/net/sctp/bind_addr.c
+> @@ -411,19 +411,24 @@ int sctp_bind_addr_state(const struct sctp_bind_add=
+r *bp,
+>  {
+>         struct sctp_sockaddr_entry *laddr;
+>         struct sctp_af *af;
+> +       int state =3D -1;
+>
+>         af =3D sctp_get_af_specific(addr->sa.sa_family);
+>         if (unlikely(!af))
+> -               return -1;
+> +               return state;
+>
+> +       rcu_read_lock();
+>         list_for_each_entry_rcu(laddr, &bp->address_list, list) {
+>                 if (!laddr->valid)
+>                         continue;
+> -               if (af->cmp_addr(&laddr->a, addr))
+> -                       return laddr->state;
+> +               if (af->cmp_addr(&laddr->a, addr)) {
+> +                       state =3D laddr->state;
+> +                       break;
+> +               }
+>         }
+> +       rcu_read_unlock();
+>
+> -       return -1;
+> +       return state;
+>  }
+>
+>  /* Find the first address in the bind address list that is not present i=
+n
+>
+> base-commit: d1073e098336e9e00a8621ca7b39ea029e87bc31
+> --
+> 2.47.3
+>
 
-This patch adds a redundant call to mace_dma_off() in mace_close().
-Also, the existing driver does so in mace_open(), so I'm not sure what 
-you're trying to say here. I can't find a review from sashiko-bot.
+This is actually a revert of the commit in the 'Fixes' tag, which assumed
+sctp_backlog_rcv() is called with rcu_read_lock() incorrectly.
 
->   - Allocate tx_ring and rx_ring before request_irq() in mace_open() and
->     clear *_ring_phys on teardown so an early DMA IRQ cannot see stale or
->     NULL rings, and unwind in reverse order on failure.
-
-The physical addresses are used by the chip not the interrupt handlers. 
-How does clearing *_ring_phys help when there is no NULL check? I don't 
-get it.
+Acked-by: Xin Long <lucien.xin@gmail.com>
