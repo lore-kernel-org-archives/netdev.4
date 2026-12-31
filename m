@@ -1,104 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717287;
-	b=DWa0D66iPw93KTqKTeFS5RSJnXXWLDZJJSSwlTkTyAG+4AmIj9POrBrow6n/VZ2rPFKi
-	 c1FggqEIdgDH5wbPX/aVrnakXyA+LevkkN5y+tbkRa6LWjJELUA4bRr7By+Cq4JxR+nGU
-	 yQtFrLecpeRmXBzNiUegbsBfKX3aOTcLT1hF4cWF7Ug/z9tFvH6dEmRPIn5ZvQImu2qOm
-	 OavA77Jfb6IobFeIDuOjpd1U62OBgqPrQukXcQy/4sEMbkCbIhwxtvk+8ijpikIFSbZS4
-	 e4QGhZ/Ksb//wp1sNV5cQmY9vVnaP5/Bcp4jbOXGqzHw0QvwEb/XzZF+tpAFywh5I2A==
+	t=1798717356;
+	b=TFwA925cCw4zyFnze8SmudUJUDj8Ww2eg3/u+1d+lk+uxSNDdNxfW0BYsvBTtf0BwRjn
+	 wT03K+sJ/xSMlEDlWCT7l5vl7/23JmoR5ybyA42wozJrDz2Rf46jI0t0Qz221UKXLYHWt
+	 wSoPRk0JFjNazn3DLZ02qk6IU3BPJ9GcT7SxY/8EX3dt7dwKP5NqUOVPoYo5gs9Jyo4c5
+	 8KI79BaCiY5jr4D9YQMZ8/Ut6hJuK74Bz1k1EY3i4aar8uZkP16K60FoWps7tdUG1UAT/
+	 QdBrxb3hoHoUBneFgvn7KmfRbgq2kKVyxdvOHel0dY3zzzUC7eY/5pnbXOf61+p0Eig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717287;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jwSSmfuPybUA/54MC3QBqKZThNj+jwGjPdSCgMXg7HE=;
-	b=WmY1NScH5C/6EQNptJpn9tD6Cdn1kMmjBjxWwKgjRPSegb9j9QDTZDuQDTiehTGXMcMA
-	 1l4vdcPkO+d5vCl7D3hikKNiX8OclnpFukq31wF/FbMAkFx8yIjtRc+5kCeS8vteMYWZh
-	 kCOg/VMmD3ICoD90Al82O+9PzUqwn6JF4MOQHkTshSgUIXlLyyg1y6/5v795drtmzfKTS
-	 v5NaWc2oaT5hmMBuFgUhjDgZOwAR5vAH7q5lis35j4uycMfVnbknOLIoAFpXUuPNtOz9c
-	 QTT6My5b1oPjFNtomQS1KQ6Y8ION5gU9hDtJZYoRF2CMhtdUBOtFG6cKGSfIqLiz94w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717356;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=x9NCcF5g7W4WQHCORYd9lqkTZaqN848UMzuvJU13L04=;
+	b=gOZArcKZ/9rnoThgOrcU8hfBMwFdX29BPwvcOQORlhnUoqr4LH60YQus8Nv+CMDNjt+Q
+	 URAkos2tvtLKShNI0gQrCz39j1SfZmejsvoOlgQAC5tDtn8KiFQbpWyCwO5HIhAQaV1w9
+	 xzwuteUOpjHERHy6QThFPG8AlFM2JqPzmQnJgCJm189smaWIY301cNavcznO+00gzi9Cr
+	 b6L1vUEqAYABpYPxLzzQJjrFItQSLrSTrE4rMCZS/Bn3uQY+Bs5RX+NLuSX3oRJ257E0i
+	 owyu7aOsQJ93Mn+WIaNCEtpFQIr2dbnb5w6AiDe4yTsGzrxKPWTs1lMmWDdbWbzIImQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UtAoJe5I;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BI4EW+Xu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BB8606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 11:41:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03BB8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9AB606A695;
+	Thu, 31 Dec 2026 11:42:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UtAoJe5I
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1d6231bbce7so4611207c88.0
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 03:41:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798717286; x=1799322086; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jwSSmfuPybUA/54MC3QBqKZThNj+jwGjPdSCgMXg7HE=;
-        b=UtAoJe5IRBiRFz9K822mA+93/BcdI1UNQNoizqPJm6e7Ou7OWOEubnJQ3hARXdCoTS
-         NIQuYV8D41Ooie6+OPIyRaArbxR+lTd4Bk5Mb+lhKUimFa8jz+nnjSwqFGEdHcrMZaZ4
-         QGUaR1AkWO17epK9I+uxrbhZjjrpl/0oyZXRS3iTLKDq6EfT+qd52ViuTKJ7jQj6Sse0
-         P9wPwL5oOb26bVb7T+DhIUJsq8s4HDKPZDtnLDGSK/vQVE9pwuCiEpeOB5hUCZjzlwKZ
-         fW/1I7tPe/nBvj8bSFywdk/awZSw5/ng3HqgoSoHW1jhASROwcVzDsTdWuMkcrW4Tx2u
-         gy1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798717286; x=1799322086;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jwSSmfuPybUA/54MC3QBqKZThNj+jwGjPdSCgMXg7HE=;
-        b=Wg2hKrY1L2fRKilrO6/s9CZv5pPcL3uCkOZc1xzrscpbvhMWDcSwaKwV6YrGnvIvob
-         shEKpUr1OarfIS/jsAhehXqGCqJXOrTrI/4OL+ZKKWxIEwj40wckv65NO+mwupjzZfrn
-         3qCTc7pO8HUwle7JDSgqj1W5qD92Los7WgT/sPpOo0/T5d0X2+bvV/GAygu6cGV/7P2v
-         vFMLqHj7LJA7b9t9Jo2hIBI9O2JL8HkKrgA/ps8lZQgN4vCPh17hsRfLeH75F2eOTaOP
-         KDVVDkozT+f+TwWGb/htqG2pJgViYHgUBmEid41vEJYIg7H5D3hkQG68eWKe1/5diE/b
-         4eOw==
-X-Forwarded-Encrypted: i=1; AL+hErFTWdIB+2uNjjo54j0RVy6C+j/wxXEGshsdtMt2R1D7TD+LtO3LMUi2oqQbt1wz3Ip5ant+fTU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNm3C8NjLAq9aIE8UxmYs5FFAw5C3Ulm3ZV05nHThQcxcHpQCp
-	TyvMpx3tQiLU6VW3jV5F1fHuLfbY74tgGPswCZa5dNT6XMypiYZ+tppJ
-X-Gm-Gg: AZFdTZdoZHOGrJAS28AiYWKXrPqcfrFn+j+CdyV4QxXgZ7SRjxlEFAka/wxdDx6AOJK
-	xeR8ASrQNxhUZYjnYWm8erdbwPNvqJrwBI0xFannnGRz1hISH1v1i4gAF/NcQpjdpruaNxhb4V5
-	K6ZQY2rLDGW9fSBrCYkLtpRY4rRoIiV39bzgWoCFFuLKU1Bfhyh/gJVj2x1UILKvl87cJYZIuD8
-	uSvysRjWNHP2RfCosDFUM8qihyA8Bfet22rratRO8SgUpKqJQoq7b6j9e3Onnid5G5jGMTObAwT
-	yNR49ZefEUEht+aJjOH6fbgPpnTcXfl+r2zDBcJOE/89YXPiyFMCMlTV8uwU6HbsiFfrwsPVbUY
-	kzviuJMj1FyF5DxpWRrtMZZtphWVhqiIth8TXZfux1ZEgTlMJlt2dFgvZSCebAkopw/qeA+8Qd1
-	6xRUTDQW/eO0l0pTLa2Pmz+LZns/aXiODvxAz+6yeOB/tDxuZ2YdASFNZG65Qrba/sRha801V6l
-	SGIE860YpihJBrG965tA4jaG5CRx++/Yg2W3ajcCDmovMka81lSjxuXZUUPe+kKKQlD+1AK9cnk
-	oWirv8gGK/pbZiGeFD034m+BJFLRk+sqvuOqJO6BQNyQ8PyQAz5AkwFlMgS26q9/
-X-Received: by 2002:a05:693c:8809:20b0:38d:1c2:d943 with SMTP id 5a478bee46e88-38d01c2daf6mr27695124eec.29.1798717286068;
-        Thu, 31 Dec 2026 03:41:26 -0800 (PST)
-Received: from vineet-kernel.. ([115.242.144.166])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm103748318c88.12.2026.12.31.03.41.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 03:41:25 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Minjun Choi <sbfmt06@gmail.com>
-Cc: edumazet@kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	fw@strlen.de,
-	magnus.karlsson@intel.com,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: Re: [PATCH net v2 2/2] ip: fix use-after-free of sockets when fragmenting a frag_list
-Date: Thu, 31 Dec 2026 11:41:18 +0000
-Message-ID: <20261231114118.466712-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261231105903.1151-3-sbfmt06@gmail.com>
-References: <20261231105903.1151-1-sbfmt06@gmail.com> <20261231105903.1151-3-sbfmt06@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BI4EW+Xu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346BE1F000DC;
+	Thu, 31 Dec 2026 11:42:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798717355;
+	bh=x9NCcF5g7W4WQHCORYd9lqkTZaqN848UMzuvJU13L04=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=BI4EW+Xu2xGU/YVo1xP6IitOkZGd5E3I9k4ExP1e/+gO4GX1XXso5dqrpShV+D5eW
+	 fkQqa68BsMZcQwVdkPPdmfu7lGhVGh4deT1P4SKvIuFPbU35jgRklYP4ptMGdTrFam
+	 wzXT8AIak+BBA8xV10Lycu0PrBFQDRzw1Gytu1OyCk9+knCWirII47E0c4huBFOQDe
+	 /MqhKaSLt+xAezNc0lwruRTBoooqyQgAPwyo6ENUYaJkZ54FMnZYuaiAuy9NkHN5ib
+	 o/FCPKU2mBTHdtPvm/hhWLSj1L0u7Eh/EnBzrERrF1MJ6lk/vKackREFQIDEUxWcYO
+	 Rul+OHC67d1Mw==
+Message-ID: <8648a31e-c9fc-4cf3-b4fa-171e97eb9f04@kernel.org>
+Date: Thu, 31 Dec 2026 12:42:29 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,30 +51,120 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH v2] selftests: mptcp: diag: Wait for all listeners
+Content-Language: fr
+To: =?UTF-8?B?UmljYXJkbyBCLiBNYXJsacOocmUgKFNVU0Up?= <ricardo@marliere.net>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, linux-kselftest@vger.kernel.org
+References: <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Minjun,
+Hi Ricardo,
 
-I rechecked v2 2/2 with the reworked 1/2 and it behaves as v1 did. A
-small point on the stable note, not a reason to respin by itself:
+On 31/12/2026 10:53, Ricardo B. Marlière (SUSE) wrote:
+> The "many listener sockets" check starts 100 mptcp_connect servers in the
+> background and only waits for the last port to listen before counting the
+> listening sockets. The servers are independent processes, so the earlier
+> ones are not guaranteed to be listening when the last one is. On a loaded
+> or low-CPU machine, ss then reports fewer than 100 sockets and both "many
+> listener sockets" subtests fail, e.g.:
+> 
+>   31 many listener sockets - mptcp      [FAIL] expected 100 found 88
+>   32 many listener sockets - subflows   [FAIL] expected 100 found 98
+> 
+> Commit f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
+> replaced a wait for each port with this wait for the last one, since
+> listing all sockets once per port is slow enough on debug kernels for the
+> listeners to reach their poll timeout.
+> 
+> The "many msk socket present" check before it starts 100 servers the
+> same way. A client whose server is not listening yet fails to connect
+> and exits, so the expected number of msk sockets is never reached.
+> 
+> Instead, in both places, count the listening TCP sockets with one ss
+> call every 100 ms until all servers are listening, for at most 10
+> seconds.
 
-> With CONFIG_IPV6=m, 6.18 and older need commit f0de88303d5e ("net: make
-> is_skb_wmem() available to modules") first.
+Thank you for the patch, it looks good to me:
 
-I think it is needed with any config. There is_skb_wmem() lives in
-net/core/sock_destructor.h, which ip_output.c and ip6_output.c do not
-include, so on 6.18.71 the patch alone does not build:
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-  net/ipv4/ip_output.c:826:33: error: implicit declaration of function 'is_skb_wmem'
-  net/ipv6/ip6_output.c:943:33: error: implicit declaration of function 'is_skb_wmem'
 
-The stable tag already names the right commit. Note that f0de88303d5e did
-not apply cleanly to 6.18.71 for me: the include/net/tcp.h and
-net/core/skbuff.c hunks needed small fixups (skbuff.c needs the
-net/tcp.h include). With those, ip_output.o and ip6_output.o build.
+@Net maintainers: please apply this directly in net-next (I suppose,
+even if it would help other CIs to have it in -net to avoid flaky
+results for a few months :) ), and ideally add:
 
-For 5.10, 5.15, 6.1, 6.6 and 6.12 I only read the source: is_skb_wmem()
-is in the same private header there.
+Fixes: f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
 
-Thanks,
-Vineet
+
+@Ricardo: for next time, please check:
+
+  https://docs.kernel.org/process/maintainer-netdev.html
+
+e.g. designate the tree in the prefix, Fixes tag, don’t repost your
+patches within one 24h period.
+
+
+FYI, I have another fix for a different issue with diag, see:
+
+https://lore.kernel.org/20261127-mptcp-cmason-fixes-v4-9-3f393ea8c48d@kernel.org
+
+(I have a new version I need to send.)
+
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
+
