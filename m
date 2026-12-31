@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798676135;
-	b=hLUdT745RDznOU5FrB1AF7Ad1tG0ojRAV50tBvHlwNoNkONCZcCzoR6D77tDcFwkg2Ea
-	 MQs1/2eW6FxW6TCq39OhVHZxjj1k0kgUj2xx8tBrHVT5fpI+xLa1SrMsbMqNuZ9G3xlx6
-	 LHFV2DnlMCTV6jZYAQmckXAuxqe92yGwB/GCJHG0NJGQ/vka14B39HeN2nSQ11uka5Mi3
-	 FvSMr6J1ReP9kGiw5b4RjlluUV+7jvHZA9Op9YtxGJWY8JU5KgwSGF2lC/DnyMIQbydkK
-	 XF7gVQB6n/YAFLNA+5WNTB1RkK/Uxgaz9LIZMwhUnhS6K2Y9H6koIkiS/qBt3p1IHZg==
+	t=1798676180;
+	b=1ni2l7HO552xLKQGqJdn2r1O2P1FwoR3wtCspUYHveFAFhhcl06QF2erPvw+yzLx8f6N
+	 FgVwBHDHHzbEy8aEHyP5f8z2Ri5CjPjjlL55QcSxrTZ6ulrpdZ3XJIfnsZY/RrI3jJPeO
+	 JO37Itkz6ETIIvbJZdmygFZQ4ovlbnErYgvgZOvjQTHOGbr9loPS4M9j5Vdo2m4o7a6uB
+	 /DXcyMxkN74w/agtr7Szod1HuXrx1XLwUsOFm0QFlJvAEcNqTnVblZNlPzqxaft5gDr2p
+	 mdGm6iG5Tl164ceIfIapttWoEfdtY1NQm7KlAXcCMSgMLkvIbJVpcFKN9m/PgpVwGZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798676135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798676180;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qrseN4fJXt/Rk20o2E8tn3f1KjDuiCOBacPBAEVcXDQ=;
-	b=oIF1tAEOjNk5Z0A7aQAcFg4zSM4kTddFt0Q9rVfVhSAce1CDQKHivDu68JHLxz4sXpC7
-	 r6YJ7InmCvWhk77wEOHkzhz09Zjl8KVS6VrvL2vUosnPMho0Xf0MfTZLdhHUHPqqtwY7p
-	 gNfF01RenWdgD+f7DydIqaCJcuAv9pMiWT+NzdmNqpHjE2LEIR+UTiFBBtl18/UAYrJbV
-	 oCwcqcAOjuLJYvQhcah9dvNhQQ20Pm0AFUE0ty/I5g93DrUXn3RqH0d6NYpTAB69q8Twd
-	 0mCWmbXtDmLiPj3my6GvshxH+xAEPNyxj0y+N/JUSKRzAu8l1x1LzJBDDJO3NuL0J2A==
+	bh=yLah1MXExG5GOy5wbYH00elXeJsXoynGwAe+yfqQ2cM=;
+	b=zhZ4JHXuGUzT2mcLHdyRJtvomrGkvdQNBOnPESriGwXmyb6yF5uPLZE08++CW9E6pxPR
+	 LkEuQLvyUekO0pT56J+HbJrifOl9Hwk2tVASTMUjBzxMVrHswIqq0WN7b9845iQWlU1BD
+	 QmCO3l/R9uU4YdZYWiAXcRepfHlHv1WFsYegi48RERIXiGry3B7lDwBUTDUQcPib0YtNk
+	 f29LN1YIC9c6IH/STI9faeAbrCQWV7O2h5plZd8gMiVeT/LagjanFj/PKdA1fdLqjYbtw
+	 fOw0lYcYfdH0ws18ABhvAL80gO8PKDULYsMNQCSXvVw7jtvTnH+OkCRJFP7QxcOX4eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JOvTu9ol;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fwPP3igP;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E9B6606A684
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 00:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E9B6606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF008606A683
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 00:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF008606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JOvTu9ol
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38ab327ff1bso4876912eec.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 16:15:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fwPP3igP
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso11817348c88.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 16:16:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798676134; x=1799280934; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798676179; x=1799280979; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qrseN4fJXt/Rk20o2E8tn3f1KjDuiCOBacPBAEVcXDQ=;
-        b=JOvTu9olvNSORbByywgsGXKrC8H2vVxBaDtKYuwHk3HswMDi0kSJ5D6t2m7NfX8PyW
-         I/qbtzKvMrCPCAOYvEtiQ6mTHsb2qivMfG6MBRsu6t/XI9wsXTohzoHUTPTbeaV+QrZN
-         +tMbSCsOioOiJ4bG1FhojXQ8JXX31xlemXJYUMSZL8X+sB3KlUQ3OmzsV09fpTgx0qXA
-         FbWN0CCUXfi6UKhRt/gd3eEjOchyfFJHAf1RjOlI8U+lIoAw7SJ1yzXqBUGBn8qktWUn
-         5YW95nuFmX5k1BPURqzePsEOnGMf1p5tqwTJ7t0IKnPzCFXWBrftjgBLt1vqyN+7n2JZ
-         NvoA==
+        bh=yLah1MXExG5GOy5wbYH00elXeJsXoynGwAe+yfqQ2cM=;
+        b=fwPP3igP62dfq0RWbEJwGCQlnHJSOSd358S+jw4f6Y8Ocoj+LPU36Ba04V/RS0clXX
+         aD6GhlNWuiTAqFDBJGOhpNm1pcQ1kbZ0oKUARpTRHbgPKrzkIjb5Wl7bHMdcG3NzMd4z
+         VxLNrYoTlmRhZl8dzq9998+CCjoxesDK9i58xExQM+lQ2SKQBUWCFJxRCr2SlOBDxdUF
+         OR8r49TmuQeqzTzurELefAQts1hK/oaUddzjxXkqzYB0xj9ff88tmAagKh7pdqvWVDpY
+         wSW6eUeERrxvoP0wio+wMbA/d5NZqPvWyFRlABPGjkiJi41Vr0XQdaOVVV3UW4CI5OcI
+         /jCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798676134; x=1799280934;
+        d=1e100.net; s=20260707; t=1798676179; x=1799280979;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qrseN4fJXt/Rk20o2E8tn3f1KjDuiCOBacPBAEVcXDQ=;
-        b=MPpu+47cckdmB0vZIhHPkp4C/LAfPENupNUedcEc9eCa8DKPEM0rQAznZVjkMa33at
-         MBoOKDEM/zEIkwcY03DVSIW28n0iq93uOtWw1NTbHv0wrL7AQzuK6kapwt3JFZSGa4cl
-         T13fhDl3ON7ABoy7ovQDGnHD4tMsw+22LpGOFetmCNG5HaEjSBlFCN5dZkbPtxdoPtbJ
-         yIX3Qvc2xb+U0iFDjcDetj/B+aIgPggK1XOHX5OjkwCrqBlTMMuc/6yMUaxSkjuyNEnp
-         /YyYXW2ImgrVbmvzLrQmNtykgr5pzhlNGo1LPwvGhrY6VK9HoLBSgnwaaMmUkc06SIxt
-         BM1g==
-X-Gm-Message-State: AB4q+uExRJEuONsA3my8magPmAF349jhffD+uwrXJ2apIDjVLhHlhGTs
-	tKaLmSLVyf9N9OmyODvxJDU2U38/TDly4u4UEC7pEyBT+diJFifQw208
-X-Gm-Gg: AZFdTZcDDJggxkSqMyhkcjg9QEgCADefI6rBnbfHKqbfPkLYELBZ2JvWGxHLyQxhdIR
-	LpapbXImohObI3A5Q0ekjny9YG1kXVAqrY2EDJeK7/wkgg50uaQz7E1jObdirgVsSPa+VgQETCt
-	GbORM/nC5gn5axXimyiyJ/Y3kGXCJVLka+adUas0U0V781C/1TfwKPIkTC0EDlEkXJlR0wgoRZ4
-	Haa92NoqMOIUcYsO0DA/AeAVJrkfJSK+lvVJ40wbPOkQdm1XqGDYEz6Uz+Dm87KHP351jZnfD55
-	baAAUON6U0DgQUr6AbXBkIbiVACPxPIqxoyxZpzgE8y3uM/0kwwrPNASH6IpsT77bGQCBWEgXpi
-	ahOZ7WY9TFNlxPq2qPckiCA+nBhNREL+7sjfn90SNJLFZaI7DN4sM2VC9PXyjs7DKBMWh2FoDrX
-	tWWGPfL1kQ+ieijmn4StFcV3y4KFWDKkCRBM8dVI7aIdDcGsGOrW88oS07zSkSdlIZW6AK/oJkK
-	pTxVNaPZTc2drggZsciFIgcOaMt5sgn7Ls4k0KkwLHsazKo1N6/uF5t6RkW7pDvRtbMuUvE06hh
-	Ocv4YRJP2uxTmc8mBMNcdcIXjqcRppi3IvpjFAiguYXjfVY+wgK+jdY5/mzsbuzGo9RRj/0CuYE
-	xEKspO6oMtVB6Qhkfc2F4Iw==
-X-Received: by 2002:a05:7300:d709:b0:38a:ca28:64b6 with SMTP id 5a478bee46e88-38b279310f1mr43095725eec.9.1798676134160;
-        Wed, 30 Dec 2026 16:15:34 -0800 (PST)
+        bh=yLah1MXExG5GOy5wbYH00elXeJsXoynGwAe+yfqQ2cM=;
+        b=tCzNyGIBa3uO4yZGDGh2unVaP88iK3orNpsW1PmbKbh5j2Hms4ElZWSS37nJo/QZ7y
+         o+0MhhXnAbDaPiVLMmOZfcWT0dA6rHx15C2nZYvyqHMW7KSLTFypGPXgmA9zLEEvvsdN
+         zhFYxQKRHmejjuIqb8a7ofI9mUDbtOAx/VEjTNVRDh6sQZiSP/Od/7m/UsgdU8jgJbbw
+         tRTWdDCAulD96uZvC986q4pg+mBwYVB0LlyN1M8KjHca0Bn38GYM936/kMqp3Tk5eyr7
+         pMq4oKNQWk6sNBoO0RlyjZA75+M2qAU9A8DRLnWxk89h2mt4Sl/L/tUlSndbYRBWGhX0
+         VMhA==
+X-Gm-Message-State: AB4q+uHhswunz/QdoptPJsYthIr3AL8klAMTnQPecx42yAqRoPrbqq6O
+	+mznoAMigu0jXVAHBOtavOsUUN2n3MjEU9dI1fG01ivhWSRNK1UwwEoj
+X-Gm-Gg: AZFdTZfa87+vrfPb5mDWgqCJJ6gMmIX+idQeOzQw/cXnKBWdfkPqrUMuUT6p68R2eyu
+	EMgb6AFfgZK++B9hCejOgp3eJNCrcTnXhzNlwIQ4tTIqXwTk7VvqKKbxmjvD6HvVG+p7sPIpMkd
+	82JsBeN8ZpQGyZfc3ypX5iI/0603UY1jiG5AL3sgyhE0Oco52EYW1MBFbT0eWzyI7i+EKpOKyKI
+	GIg+IyflvBvTNd+T2FfbgmuEbpP0r20bimj7+y9XQMjNdsE5pL/MGWruiwDQpIKXWkgMLo6on1r
+	NpsF7GEZPZFsTw41iQJvzo2r+84rJ0KbfjkFnshBaAcxE7cm8etoktlMAmzAiRRlcLaKZNKxU+q
+	4j3/lw6MRgHlBolmWvutb2aAyzZX7f5N0wAK2Hs+Bu5R6Zq64wvFnC83HcIzqUb+Pk56GqXr+yo
+	UA1Wy2hVpuydQ/3oROoBDRnEH+WIRozfz0kNcRqupuzrSp1IrbN60GB+rJFfARURhOK6w79odjA
+	BudN9HHzDSwzfumiDOJUuGfShfwswSUk8YJMWzMamx7qTjownFRGwHBb6wT9FUfkWhRlf7pCvyH
+	1Vm1bqWrRukvg6onuT5FCFMcmT/qb7xqmefKldXOjupNPyflrdxbhiKquhDGIHo8XCmfbIRPAJp
+	9yF6i/aVxwEgW8xUpL8VI0Pm2Az5hDp3kNfk8oNXvImM=
+X-Received: by 2002:a05:701a:694c:20b0:1b5:283:79c8 with SMTP id a92af1059eb24-1c9b3640253mr29382673c88.4.1798676178989;
+        Wed, 30 Dec 2026 16:16:18 -0800 (PST)
 Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm91280342eec.15.2026.12.30.16.15.32
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm109616124c88.10.2026.12.30.16.16.17
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 16:15:33 -0800 (PST)
-Message-ID: <a55e9a69-7938-4dcb-b1a6-e864f88cddbb@gmail.com>
-Date: Wed, 30 Dec 2026 16:15:32 -0800
+        Wed, 30 Dec 2026 16:16:18 -0800 (PST)
+Message-ID: <52a15cd3-6153-45e1-9c79-e8ed964426fa@gmail.com>
+Date: Wed, 30 Dec 2026 16:16:16 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,8 +92,8 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v8 06/12] net: au1000: restore receive filtering
- before enabling RX
+Subject: Re: [PATCH net v8 07/12] net: au1000: restore RX buffer addresses
+ when restarting the MAC
 To: netdev-bot+sashiko@kernel.org
 Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -102,11 +102,11 @@ Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  hvr@gnu.org, danny.kukawka@bisect.de, mugunthanvnm@ti.com,
  sebastian.hesselbarth@gmail.com, linux-kernel@vger.kernel.org,
  manuel.lauss@gmail.com
-References: <20261222174133.2885567-7-f.fainelli@gmail.com>
- <179818811512.179043.15173953077303562078@kernel.org>
+References: <20261222174133.2885567-8-f.fainelli@gmail.com>
+ <179818811675.179043.8717262079110886578@kernel.org>
 Content-Language: en-US
 From: Florian Fainelli <f.fainelli@gmail.com>
-In-Reply-To: <179818811512.179043.15173953077303562078@kernel.org>
+In-Reply-To: <179818811675.179043.8717262079110886578@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
@@ -119,70 +119,35 @@ On 12/25/2026 12:41 AM, netdev-bot+sashiko@kernel.org wrote:
 > 
 > Low priority / nit picks for your consideration:
 > 
-> - [Low] In drivers/net/ethernet/amd/au1000_eth.c this patch moves the RX-
->    filter logic out of the ndo_set_rx_mode callback…
+> - [Low] In drivers/net/ethernet/amd/au1000_eth.c, the patch makes
+>    au1000_init() reload each RX DMA buff_stat register with writel():…
 > 
 > --
 > 
-> net: au1000: restore receive filtering before enabling RX
+> net: au1000: restore RX buffer addresses when restarting the MAC
 > 
-> The patch moves the RX filter programming out of au1000_multicast_list()
-> and into a new helper, au1000_rx_mode(). au1000_init() now calls that
-> helper before the control write that enables RX, so promiscuous and
-> multicast settings survive a watchdog reset. au1000_init() takes the
-> address-list lock before aup->lock, and au1000_multicast_list() now
-> holds aup->lock while it updates the control register.
+> The MAC DMA engine advances each RX descriptor's address as it transfers
+> data. Before this patch, au1000_init() only set RX_DMA_ENABLE on whatever
+> address was left in the descriptor. The patch reloads each RX descriptor
+> from rx_db_inuse before enabling it.
 > 
 >> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
->> index 60631f0dce183..ea2766343d518 100644
+>> index ea2766343d518..ec28ed33bf698 100644
 >> --- a/drivers/net/ethernet/amd/au1000_eth.c
 >> +++ b/drivers/net/ethernet/amd/au1000_eth.c
-> 
-> [ ... ]
-> 
->> @@ -738,11 +741,14 @@ static int au1000_init(struct net_device *dev)
->>   		control |= MAC_FULL_DUPLEX;
->>   	}
+>> @@ -724,7 +724,8 @@ static int au1000_init(struct net_device *dev)
 >>   
->> +	control = au1000_rx_mode(dev, control);
->> +
+>>   
+>>   	for (i = 0; i < NUM_RX_DMA; i++)
+>> -		aup->rx_dma_ring[i]->buff_stat |= RX_DMA_ENABLE;
+>> +		writel(lower_32_bits(aup->rx_db_inuse[i]->dma_addr) |
+>> +		       RX_DMA_ENABLE, &aup->rx_dma_ring[i]->buff_stat);
 > 
 > [Severity: Low]
-> This isn't a bug, but calling the shared helper from au1000_init() also
-> brings in the unconditional KERN_INFO message that au1000_rx_mode()
-> inherited from au1000_multicast_list():
-> 
-> drivers/net/ethernet/amd/au1000_eth.c:au1000_rx_mode() {
->      ...
-> 	} else if ((dev->flags & IFF_ALLMULTI)  ||
-> 			   netdev_mc_count(dev) > MULTICAST_FILTER_LIMIT) {
-> 		reg |= MAC_PASS_ALL_MULTI;
-> 		reg &= ~MAC_PROMISCUOUS;
-> 		netdev_info(dev, "Pass all multicast\n");
->      ...
-> }
-> 
-> When IFF_ALLMULTI is set, or the multicast list is longer than
-> MULTICAST_FILTER_LIMIT, the message now appears on every TX watchdog
-> reset:
-> 
-> au1000_tx_timeout()->au1000_init()->au1000_rx_mode()
-> 
-> On every open it appears twice. It is printed once from
-> au1000_open()->au1000_init()->au1000_rx_mode(). It is printed again
-> when __dev_open() calls dev_set_rx_mode() right after ndo_open:
-> 
-> dev_set_rx_mode()->au1000_multicast_list()->au1000_rx_mode()
-> 
-> Before this patch, only the ndo_set_rx_mode path printed it. The commit
-> message does not mention this change. It is also still present at the end
-> of the series: au1000_init() still calls au1000_rx_mode(), and the
-> netdev_info() is still in the helper.
-> 
-> Would it make sense to move the netdev_info() back into
-> au1000_multicast_list(), or turn it into a netif_dbg()?
+> This isn't a functional bug, but should this use the same accessor as the
+> other writes to buff_stat?
 
-Yes I suppose it would be adequate to make that a netif_dbg() print instead.
+Ideally yes, and this can be done as a subsequent change.
 -- 
 Florian
 
