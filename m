@@ -1,43 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.78.21.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744048;
-	b=nc/b+bm9VyYirZ6TIkIf7fOyfokcbVN46J7kbczxzHNWijmfTT23sT2rPpbZcoVWLcg9
-	 GjvvwO8IzFS77Fjz5VK3Ku7VXjVXQmYjSzaW0WgTOW+dckJWJdC2hJC9BMVQCBLtaxdm6
-	 vEXGU39uT7TLZn3GKWBBSJPGcYanKP7o3bMpvLD3A9CzxoUdj1f2Bq6+7b64gJKb7vJOm
-	 QYhxsmTH++VBz856dXqnZMNO8xm+jxif2b4LLIeAkS78wuUPyyrjXAmW8OC/2bxU6NydT
-	 lTLUJ7thJ3X18JbTzS3J2zmtXQzI6Yr0vPmD5jCqElmACYVpq4qTnMeLRzHVxX31DIw==
+	t=1798744420;
+	b=xuNBulx7nzIcBp/4Siv6KL5KGRNyv8oSnN4bN6tiJO8EdXWuC/a+C9SuhC7BIgtnocBE
+	 Tj8XeMe8/KFvcdGZoN26cjiyXdqz7OLLar4WQJWXxjVlBdc29MSuDx9kjQg7xcCEUeMQZ
+	 TmNhB/Vni/VDnnQUnT0yfIUIOzy9zzQKKyDYHhjIhRUSu9H+38ZBHo70BlXPWTAkl3txx
+	 Ub0WzoZZEbrxr9hnQS+QYlkH+vID5V5qv9GkiGDHmvu+LBGuXqIRJneR7jIPDxr6bdJKR
+	 p/JqeTOoWBH8ifKcTaQUPFGsQBOXlGp5dfThu3Gwqqw8TiFlecBbJZErfPkTT4VfwpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744048;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=96n8m8VX2rGab2vu1cAsnLQF7NGCVBURZ1bkAhROtMk=;
-	b=0w9XwSCLhKFgExR1TaFxbPO4GRz9JjFIatAAn69YwL7H1ecmO3BLKFVzPOoMmpMkEVNC
-	 kAz/pnmVGUGh4DQ+LBriFpHAy6eLd0qGN0rhauIjY6tqZfV0bTXKYM7t4PjNPx4opAwEt
-	 Cu8qgP0wWg1Jerj4vxAquZo9gjZK3iBJcyUOcCFrMOe3i35Qh6WRdmynSlnX1WnDS2L38
-	 usXjDde7rUvfXr3a1pISO/TvQnrg9UwMvbV1hKilsW1XAv3H/w8Y+bCMhuEPphPRwqbje
-	 0b7MlUgM7wqSwbr0+PguEp8GInGUFSsKQAWVwZ3MpnXl+DICLG1Kdy5Rz5E3x2S7wyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798744420;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hNUlEuV4afVLlJCCSryzFytYZtLd8QwRhVhq4q+SvMY=;
+	b=W0A7R0QZIOGEcRrkfUYX0uN4q+5ZsIePPdQx4mTo7dWNTHyPoz5yI4KQoPPmYUv+BMRm
+	 P1lmncs2P0OIDeTSpDyO+w3FXDckr+4qclM2txoM/vqRp7Eos0HWWnR0NvyXDdbNwCEUG
+	 dGE0AP0+7VCPfzoVGahP+Tc/llew5Su31L5Z64+4sUjv1ZEIDTK+m33Rw/btwBbA0HZGl
+	 sJBy+Rag7MQilVUEvi3VzywnIDN05yMRAkAShz9zgBshzbkBxdLNtAt5csj+/enKkDFsV
+	 jqbjmLo2zk0wN1n6XWVuSZYeVi4M1g+kFF8JiwA/IcpXzOxcMtXk6vzCNznXgPcSOjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=workingcode.com;
-	spf=pass smtp.mailfrom=workingcode.com;
-	arc=none smtp.remote-ip=50.78.21.49
-Received: from carlson.workingcode.com (carlson.workingcode.com [50.78.21.49])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2CffcVz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB7C606A31F;
-	Thu, 31 Dec 2026 19:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB7C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=workingcode.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=workingcode.com
-Received: from [192.168.254.12] (ryzen.workingcode.com [192.168.254.12])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by carlson.workingcode.com (Postfix) with ESMTPSA id 827DF1E201C0;
-	Thu, 31 Dec 2026 14:07:20 -0500 (EST)
-Message-ID: <a13e39a9-00ac-4cc7-aecb-69e5dbdd22e9@workingcode.com>
-Date: Thu, 31 Dec 2026 14:07:20 -0500
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BDF606A31F;
+	Thu, 31 Dec 2026 19:13:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2CffcVz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC3BE1F000C4;
+	Thu, 31 Dec 2026 19:13:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798744420;
+	bh=hNUlEuV4afVLlJCCSryzFytYZtLd8QwRhVhq4q+SvMY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=n2CffcVzsK0zzUXmORRLW4ZQYdumJWPEcXD8/4brzTVmbhoSuQfHDpt0t3ESQqXqS
+	 I4M6N8eZAlLZzrMrBxHNIW6FCaAGkBlFR2gdahVFjQV0kxZF6G0NgoB+tvEVxQBAjX
+	 w6zpZZlKbG1Nvjnsqytn0OKfuPlaVDc5wHgs3HRPPBim10bCrnJmDhbDSekI5x6vU6
+	 s+FchswLd76ieIRttjoHUuzt0QFSleEeAblHbPTYQC5eiLrFSJPk66LC4Zxf7F4fc+
+	 SJRioqK14nhbsEv1csRkoTyYG4dty1ewWnB3LrU+AdKglbthZ8QyFsUNKso2OizPcr
+	 UGnOtsJ9pJ2tw==
+Date: Thu, 31 Dec 2026 11:13:39 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Fan Gong <gongfan1@huawei.com>
+Cc: Wu Di <wudi234@huawei.com>, Teng Peisen <tengpeisen@huawei.com>, Mingfa
+ Kang <kangmingfa1@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
+ <davem@davemloft.net>, "Eric Dumazet" <edumazet@google.com>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ioana Ciornei <ioana.ciornei@nxp.com>, "Maxime
+ Chevallier" <maxime.chevallier@bootlin.com>, Mohsin Bashir
+ <mohsin.bashr@gmail.com>, Dimitri Daskalakis
+ <dimitri.daskalakis1@gmail.com>, Harshitha Ramamurthy
+ <hramamurthy@google.com>, Larysa Zaremba <larysa.zaremba@intel.com>, Vadim
+ Fedorenko <vadim.fedorenko@linux.dev>, <linux-kernel@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, Zhou Shuai <zhoushuai28@huawei.com>, Wu Like
+ <wulike1@huawei.com>
+Subject: Re: [PATCH net-next v02 0/3] net: hinic3: Fix resource leak on
+ close and port state locking
+Message-ID: <20261231111339.11c8dc35@kernel.org>
+In-Reply-To: <cover.1798280541.git.gongfan1@huawei.com>
+References: <cover.1798280541.git.gongfan1@huawei.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -47,52 +69,18 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
-To: Qingfang Deng <qingfang.deng@linux.dev>, james@jamessawyer.co.uk,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Paul Mackerras <paulus@ozlabs.org>
-Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
- <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
-Content-Language: en-US
-From: James Carlson <carlsonj@workingcode.com>
-In-Reply-To: <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On 12/30/26 4:09 AM, Qingfang Deng wrote:
->>   drivers/net/ppp/ppp_generic.c | 16 ++++++++++++++++
->>   1 file changed, 16 insertions(+)
-> 
-> I don't think PPP Multilink has any active Linux users these days, as it 
-> was designed for slow serial links, not for modern networks.
-> 
-> Given that it's outdated, unmaintained, and flawed, I'll consider 
-> removing it sometime later.
+On Sat, 26 Dec 2026 18:15:17 +0800 Fan Gong wrote:
+> hinic3_open() allocates the NIC I/O resources through
+> hinic3_init_nicio_res() and hinic3_setup_num_qps(): the CI table, the
+> SQ/RQ doorbell addresses and the per-queue MSI-X entry array.
+> hinic3_close() only releases the channel resources, so every open/close
+> cycle leaks these allocations and the per-queue MSI-X vectors are never
+> returned to the per-function vector pool.
 
-I'd agree with that. Though it's designed in a fairly general-purpose 
-way, the big motivator for multilink PPP was ISDN. The residential 
-version of ISDN ("Basic Rate ISDN" - BRI) had two 64kbps synchronous 
-channels that were just about perfect for multilink.
-
-It's technically possible to do multilink PPP using other serial 
-connections, but it comes with issues that make it less advantageous. In 
-particular, any variance in delay between the links gets magnified by 
-reassembly and avoidance of reordering, which means that if you have 
-typical error-correcting modems in the way, it won't be pretty.
-
-Given that ISDN carrying PPP (sync HDLC, V.120, V.110) has pretty much 
-run its course almost everywhere in the world -- I think plain old 
-dial-up is more common at this point -- I'd be surprised if anyone needs 
-it except for a very niche application. And even then, you might well be 
-better off with good OS support for parallel links at the network (IP) 
-layer rather than down in the data-link layer.
-
-It had a good run.
-
--- 
-James Carlson     42.703N 71.076W FN42lq08    <carlsonj@workingcode.com>
+net-next is closed until Jan 4th. But the first 2 patches are close
+enough to being fixes to apply to net during the merge window.
+I will take them and please repost patch 3 next week truly for
+net-next.
