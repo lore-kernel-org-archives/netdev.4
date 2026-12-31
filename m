@@ -1,104 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798729093;
-	b=skXSWdpUCtIceIfNvRfhAmi4EZ6WzEujLpNrlHy1gn/TLTx+P1qJtwvfXhDYZfV5FTYt
-	 9EGu2v45/pmED/IN/JLPK7eGEJGln5ZFPf+0UIWIyjwU/lB00EOw3NwUesUbE5hkImXlE
-	 26lTcC0zq6VK5Kx86rIZ9Btid3S9AvJ+LafDjaC0z4Nojsy0SBbkVYmTt3WhSZnCi8LjK
-	 KK+d4UJL+fEn36lNzz8XJ62bwJsVqxZHaAFziEilCK1t8YeVs0QmlF3HcpWqDmpaK4IBS
-	 VHWFi8a8ciXiwtYTMIzhLKqdSki91aAxAt1B4OftF4hIfnYTYL9n+xfEqnFOmDUwJZQ==
+	t=1798730419;
+	b=A714Y0wrFkkLxEKtCcGTkUYgQH9h0bBsn0WbhJdrowTLSaOwPptTfGzGdUFElsGwG1X9
+	 9UBLYjLb3S26ov8ZiTgsLAOvdPDrjzjeuhWpaWT9NY0oWEBI0Oyp0su5paMg3cHRs86iN
+	 S4aRAy5NSQ2ZeDZFEBmD/lYvPajXksnVOuU6MPRmNFjnI+VrD0tymf5XIYwS9aWIC2MHy
+	 rQO03TUMzG8TMkr/js1Wg+eLzMa+bNOK9ClHSxiSwCy4Av5T+QeIDSkm7iimSPshTsHd6
+	 IJPz13JeU+U69d7LhruQSObx+ukZvetTulliyGoKZBoiYonPlr5saYFA1JKKBFJpo2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798729093;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:References;
-	bh=VQo0CZVsJaArLCj+2yvD+FfhyLAqvwbMIqnmgJbAYBo=;
-	b=ald4qcgXoOG6OnBi8skx/icyL3cR6mp4XKoSj6/S51exe9xmUTt+b9jenqrBiqDJKP/0
-	 xNKy7wLy/npS52gqmrj28xVAuANwyfJQD/5gJjoE8vj0opD/Uldrf89wwAkixwFSKAQw5
-	 J/+4XnLZyNYwzTGhqKKcc00gNBk6lJaXhbexLedJVDUFbBm4GolioUZ4sOj8bWfy0G8Mw
-	 qvJJP+AwbmaC4zgstE2wTfIV5jKZl0egmtleHl5fIYx9rPW6t+mZmZIYpPdRsxZxIFo/8
-	 Mu/I/8nMqeEvP1/P12IikPq6SBzJwlPbbu4AD6vRCYU7jBd7kjMag7dKKgdJyhUwBYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798730419;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=wBrHBoVAs3SKThSUL5Y5X6IAfXpYb0GgLMJv7EeLWFM=;
+	b=cB5P9ea0mWs4GuJTmIJczaw9B20ViWtfieh1iGrQXYuK+7QgfvCt3bSKXeIcpha6ywlw
+	 fbcHMeo+UWz3KFIgMQ/jBkvP+CNYPes92HWgp+tytFtjCxXGOAE2hzxdJaVqQXzubvnV5
+	 GBApt6zpYrlBqobZQjYX++6PY1qPN1xps0/kOJkkvGkNV3PQWHmYyCfl3DZUCb9J0jzav
+	 IvluqENRcYEYejX8Vhm2BDrIdTUdoUFx1bVKvLHHU0sNiQNVDe7eJVLsB8cflxvweuruk
+	 ephLFmFllziMkEbquKJQVI48m+4OmycfRnkFzl7Ws25TglUktGIO00W3xYXnQeUs5pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r6KqC+6D;
-	arc=none smtp.remote-ip=66.163.187.146
-Received: from sonic316-20.consmr.mail.ne1.yahoo.com (sonic316-20.consmr.mail.ne1.yahoo.com [66.163.187.146])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=GMDORGJC;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C38D606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:58:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C38D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBCD606A684;
+	Thu, 31 Dec 2026 15:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CBCD606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r6KqC+6D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798729092; bh=VQo0CZVsJaArLCj+2yvD+FfhyLAqvwbMIqnmgJbAYBo=;
- h=From:To:Cc:Subject:Date:References:From:Subject:Reply-To:Content-Type; b=r6
- KqC+6D0BtD4LwR6JZfgUliQNnyydx2iJPFP75kwXeDcSOF0LqwiX7XoPRXVsTXXe5xW0X9Kqducfo
- NlTgKhwb7mtnzgtGVIjvHHt723xlOkSmw/47mGloV9srUwp+FxMCL+sfGTe1K1556ej9uUOYsex2V
- KuevItBKIJx5wTWdqKSSdrAoldQJbJjbXXKirMdZ+ONa9KDT+lDWWssP55CP786Vmwc0XUZaWYLWr
- 2TU0uSyapD7ZSvQb1NTgSDykOfIYsHkgnKKaTptFJTjL/MMrWROWFQjDeGKl0Cdu8OMe235uhNZHj
- 1WwqZAaN/LZHGT+xfiHvdCwO7KXWt/sA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798729092; bh=GzP+wyMC7xnVnViZZCMst4vQMp20Tzum8CM6VwzwuOE=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=IYONgaijgt+zzkZoYhBHpgplPJp
- R0n5/FhJz6VfNylbex9m/DrTYZAUm5MWAUWLfOhmKTeIVpM/AFYfU68ecdKnTCFO8Fg032QJKJW/5
- mQreiNToHUNG1P+efwGCZFWO22NtokOjC6xgQVO3egP//SH6PgP6V2TH3ONCJPsmcR79tJ1gy6rrv
- cubEXdnYo0EYU3lhe8Mjv1ia/DP06ZE/PNsHjcZzOQbLJSTn73UZvoCPCGZPrVvV5OoODzbZcX9oY
- bjKtJdcDxkqR7CThCsrFkvcm45mGgHNXZArKPdeMO231YF1+koOzwngqn68smmpCD1EILik54Prjx
- C3kVUqw==
-X-YMail-OSG: VYuIpHYVM1lnVBLq6gepGCio9sA3YxyZhbdugE2NqCHJPAbasHO1ayWFrB0sysZ
- EVhiOUWstF9G05.OHIqxJ_zp2wD3QcwPj7aJXJmNMmlMGRmzgpfKmp.mIXlyWYOiB8xtNHm0_int
- vC7b5MDgfY.oDGoirsVntH3CqeDPb3LKq2EKPn1jZvTuhWSTY2lSxHggwMAXX0_0iYQFd0jTPEPd
- GBLQlyjF.fyJ_evgO857jd76AxHL47kUG_MaXPPsFXY3FlTHf0zUP.KeW.OL.RwAfbpkGwgux1Qh
- KHyy8l8s1XyIXXSERY73iUjX1aFf16qnqglHa_1hO1sEJPUTNi0dR8lbRwu2rXMaL9ZQqBcd5E7X
- dqKYsBVa1Z1_6JdOOWle_33ln8uvy6bQEzCsbinuXeU4Yluzgntdzba2rQ5xthvPoRSZG93C81bM
- ly0D9N0o20N4zEJANDhZ4vq2_tTRRUsh831j6mwualZFFWzwtSC6oumPDK_3A.uB9zE.k6ynX9eZ
- 1g1DLTM3h3zSwJefR90ZVfGkOT6XAfio5NlikAnujMbPxszAPGGaJsnYnuhdFs1qRDrqz9ZsQRR0
- zlFLNgmnp10EDvgz8gfQddub1K8few1AUeE2Bgi0ydKIf4xgQxdMthY9uv6h8dh2U92wyhmE4f5T
- RTH6s8lE21OtuR4eS2CVO5fDKZtiZ16I3AmawS1H3uM6zL4dmq792CllvpcuE4xmF_7cQkDVMcX7
- MCTbx.fkhKLH08ES90DA5xCEhz8KqyNvcL_i2fmr82M0h2XtJOhAGhWco6HpqN0ZcJ8fuaHexr.C
- B61UczB0lEWcaNBtUUpKv1stT7gQjDxyYpTMejDBc7xowGpx7IcbiuSnKL_9d5CWFqFWxw5vOKZl
- IM9sHtAEXlwsuVuXm8RzHIX5yhtksrosJDQlxSVcRDVJzwZ7yzTMLT.2uuM3PD8YhHL.iEAssgBe
- DACrXiGbqZZUC3z6yR5LMrk5foD0UPdIGh95Urh7aCHOsY4K7AYuCLvNTdEAuYVjW5d7lq_gcO19
- O6gCGOr85y6jZZpv0Vh_VHGrb1utwoQWFbNfC1w.YvI8alwtadjsJxVZQbUTAJOCtSoFIiI6ejPW
- .ttUTxYvmJ6N8Rxc89taJ6rzioeQyygPQUcIkuieCeFot2oitLBqqRuTwVSRcnhTsSbsTUtcOXMi
- r_aCcOTl5slJ22MxcSQCiVB0o4MRZ1Qdpu_BDpczl5.OuCrdhqFq8W0mp9_yzDNJbIxBlL3532WQ
- LacQEQ9zyDaYuF8GtYsHa8mxW.c1Zet.0goGROcbmyOQDRCTZjDxSNwhvOOGTHVnqm2.Bk3KvzPn
- NfrU5bSa_u_6SFhDXN5xkksznakOloGhzo2NrmNS5Z6x8aDkzSzwyG6k_y2dELxKSSD7puSaTw81
- Ir0qjrIQmFxWXiytL5wEUCeULr8Ask48ql3tMR6lF9VQSpXP1_bKx2saBY5fZg.A2Ff.07OZCSCN
- 61KXJM_VNDHkN24dJanUH.aJKs9or9KafqMhAhiyfnuixtIYPpSFpnL7dJISnfQpp.9NQQHLAXsi
- 8bT7oGHN1mHzUQqe91P.D3W3xOIXAfU4D7oNTJVikbY5DWXgL0lqkxB668xmUjJG0ml593msqIAE
- Igmvf3iCb4BztdSyTiD58S.0WOEKCzfpaLE0to58sofJVyGqA49s8mOR43NpGggkT7EPeTJxZblX
- RNFm2bnjkAcHy05_3uFIWXIHwzH8NmeIBtwugb5YguGc.BDwz.hcYMQpefSoK18x2k4oSImlIjpf
- j3cyRnuxbNXwrdYFY7Bpxbe_dVPZkG7qWxB1GnUavg.DhqGMW_7sB0HHigtzuhekfOFAYRjH6RqA
- q6qc2qbtjVJM1QXte2KzMUczf_6ZAXucFrL_O_Iyrga3rX.HdD5ZdSTQKjxI6HX.i8OM5AX4YXWf
- bCE1H1CPpj.nJBme4TS.C4KFT0hrJdxNaqKiT_IS1.qVt7dPmY8JqItxdOcneVK00ELY_K9HisNK
- S6ZSaFc5ox96aQ_Hvk30R9o13.1Er5mgjFWkd7kO7_.SoRiqm5lFV5A5Ge53XLcHVLIHx3KLelpf
- pi7KbsaHgFPFludmuvgN57XhRMPAUJtLdqWKv3ar4qykqNdDyW8Z8n.JXaCR1j0UDAPDtPdM6NR3
- xTdH9sny46rUjV8sfoH9ijKAXWhk9OH07LI5JGHAgH.61ZfYOp5fTv2iLOVkM._SCuk_21dCNZ5b
- lJokAeg4u1tvKCt878aw5jcSrqVYGol.7wW4w7yiVuw--
-X-Sonic-MF: <elik@yahoo.com>
-X-Sonic-ID: dc5ab277-bd6c-4d37-87f5-7d684236cf54
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic316.consmr.mail.ne1.yahoo.com with HTTP; Thu, 31 Dec 2026 14:58:12 +0000
-Received: by hermes--production-bf1-8768df57c-pmft9 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 7eb0208db4b9a01aadb36f55216f6c86;
-          Thu, 31 Dec 2026 14:58:07 +0000 (UTC)
-From: Eli Kizhnerman <elik@yahoo.com>
-To: Sukhdeep Singh <sukhdeeps@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	David Miller <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Eli Kizhnerman <elik@yahoo.com>
-Subject: [PATCH net] net: atlantic: use kvzalloc_objs() for ring buffer metadata
-Date: Thu, 31 Dec 2026 09:58:06 -0500
-Message-ID: <20261231145806.4151692-1-elik@yahoo.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=GMDORGJC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1798730416;
+	bh=pkGWZo658Rr3XS4xVhYXnmG+9cfkv9pZHcNbpSO6flI=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=GMDORGJCLZHdANi+EoN9iJ3uLw2TshJ2hIUr++5Mj+YtukpDW6UJNGuRx70hrIYxW
+	 BbY7Iz2hKV8RWQKo1VYXMMRuGS19J1kBskH6V54RbMSzvcTYbhGhkBPUe4rxKVioro
+	 LNSML85CibFap2TvaxmK2ZOHCrbKpuRVshN51vIg=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id A3B7C1C01C3;
+	Thu, 31 Dec 2026 10:20:15 -0500 (EST)
+Message-ID: <104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
+Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro	
+ <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton	
+ <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein	
+ <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai	
+ <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
+ =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?=	 <mic@digikod.net>,
+ =?ISO-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,  Colin Walters
+ <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, Serge Hallyn
+ <sergeh@kernel.org>,  David Howells <dhowells@redhat.com>, Jarkko Sakkinen
+ <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, Eric Dumazet
+ <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, Paolo
+ Abeni	 <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, "David
+ S. Miller"	 <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon
+ Horman	 <horms@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Jiri Slaby	 <jirislaby@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
+	netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 31 Dec 2026 10:20:15 -0500
+In-Reply-To: <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+	 <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,74 +113,29 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-References: <20261231145806.4151692-1-elik.ref@yahoo.com>
 
-aq_ring_alloc() allocates the software descriptor metadata array
-buff_ring (struct aq_ring_buff_s, 42 bytes per entry on x86_64) using
-kzalloc_objs(). With the default 4096 TX and 2048 RX descriptors across
-8 vectors, each TX ring requires 172,032 bytes (order-6, 256 KiB) and
-each RX ring requires 86,016 bytes (order-5, 128 KiB), scaling up to
-343,728 bytes (order-7, 512 KiB) at the 8184 descriptor maximum.
+On Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
+> On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wro=
+te:
+[...]
+> > - Only the process that opened a file can seal it now, instead of
+> > everybody with the same uid.=C2=A0 Otherwise a child could use it
+> > against its parent (G=C3=BCnther).
+>=20
+> I continue to think that this is problematic.=C2=A0 And I still kind of
+> think the best solution is to make sealing be an open/reopen-time
+> operation instead of something that one does to an existing OFD.
 
-Because aq_suspend_common() frees all rings via aq_nic_deinit(),
-atl_resume_common() must reallocate them during S3 resume while
-pm_restrict_gfp_mask() limits allocations to GFP_NOIO. Under memory
-fragmentation this triggers order-6 page allocation failures and causes
-pci_pm_resume() to fail with -ENOMEM (-12), leaving the interface
-detached.
+For container managers that's not going to work because a container
+manager likely wants to do privileged operations on the fd before
+sealing it and passing it on to the container (say
+creation/modification of configuration or attestation data and passing
+it on read only).  If the system only trusts the container manager so
+far, the latter may only have the bare fd to work with and so might not
+have enough access to reopen ... unless we add some kind of new
+O_REOPEN flag to openat that actually does a reopen of the underlying
+struct file*.
 
-buff_ring stores only CPU-side software metadata (DMA addresses, skb/XDP
-pointers, RX page tracking, flags) and is never passed to DMA or
-virt_to_page(). Both aq_ring_alloc() and aq_ring_free() run only in
-sleepable contexts. Switch buff_ring to kvzalloc_objs() and kvfree() so
-it still uses kmalloc when contiguous pages are available and falls back
-to vmalloc under fragmentation.
+Regards,
 
-Observed on a machine in real use (Lenovo ThinkStation P620 with
-Aquantia AQtion AQC107 [1d6a:07b1] rev 02, subsystem [17aa:1046],
-firmware 4.2.44). Tested on the same hardware with ethtool -G ring size
-transitions (512, 1024, 2048, 4096, and 8184 descriptors), 12 S3
-rtcwake -m mem cycles under buddy fragmentation, and 9 days of normal
-desktop usage (18 additional S3 suspend/resume cycles) with no resume
-failures.
-
-Fixes: 018423e90bee ("net: ethernet: aquantia: Add ring support code")
-Signed-off-by: Eli Kizhnerman <elik@yahoo.com>
----
- drivers/net/ethernet/aquantia/atlantic/aq_ring.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
-index 6ff916fe2..2d7b26675 100644
---- a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
-@@ -20,6 +20,7 @@
- #include <linux/netdevice.h>
- #include <linux/etherdevice.h>
- #include <linux/rcupdate.h>
-+#include <linux/slab.h>
- 
- static void aq_get_rxpages_xdp(struct aq_ring_buff_s *buff,
- 			       struct xdp_buff *xdp)
-@@ -139,7 +140,7 @@ static int aq_ring_alloc(struct aq_ring_s *self,
- 	int err = 0;
- 
- 	self->buff_ring =
--		kzalloc_objs(struct aq_ring_buff_s, self->size);
-+		kvzalloc_objs(struct aq_ring_buff_s, self->size);
- 
- 	if (!self->buff_ring) {
- 		err = -ENOMEM;
-@@ -991,7 +992,7 @@ void aq_ring_free(struct aq_ring_s *self)
- 	if (!self)
- 		return;
- 
--	kfree(self->buff_ring);
-+	kvfree(self->buff_ring);
- 	self->buff_ring = NULL;
- 
- 	if (self->dx_ring) {
--- 
-2.98.0
-
+James
