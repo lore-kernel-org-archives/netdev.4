@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742837;
-	b=I6JzxZgPd8OVNOY2Arw7E3f6REGIygHff0m0QekzGw5SVzG/poqTbGStjlqpAZ2o4vCK
-	 2y1A2hG2O6KWCx6/sy7r6eiOA5rBJ8VXGPLvRcgPiWJpfOKL+lU8vyxC6j7h0Hj/KRIRJ
-	 QbEie1sDJ3HWPl7u+BTWpSEbvVd4V9gjJm0oSaoRSi3pbhNuhUQavaqNp1O+z6DWho/O6
-	 juxeYu59AYLZUqXloCwscXH23RDRxgtEkl05sBMqAB2hhsOgcMury4m9aX4bc8pYhBDBH
-	 hB5E3vSaAHIbMfuLsp9mT67xgNGcFNWUiNHfoU9xlUqC8MQHdz4oX241slrXUm+nZQg==
+	t=1798743051;
+	b=ucmcx1XYnEb0PvDFeWH4WJr4mFOrux36m41wn6qpzAvQrWBFC9+E5fa7YDpTrj/vPfFc
+	 qEGYNQyxB+YijF04+OPQKV980MccoHC6OkwOyjKE6mVyIQH4sxtTyNsc1XUQ9jYbj8M9s
+	 dloihC/M+FQnOWtN42RnaSs2oz1tRkG7nt1xWz9nPV/Ey/JvMEUSl5KvJfeppC2e3anW2
+	 4eywoqh1d5U3/mFmn70p2FQtcShQP+9tidKZ4Rdtn+eTqexzT9R4DmHkT4sO1U2Wy1fVe
+	 ++a2dnhKpN7g8Uq2T2b7yUdD27pOYQM5TO6nDFGlBTFRtmxnRhqRWTKYFCXZaiNTnrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742837;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XRz8NMd4QPhoNspVUJQpm/vrTNc27u3e5k15jh12O9o=;
-	b=wZDveCC57s+9ptPj3/7nO9eQQEdlF9pPgUHITAOtDkmcJy9nSlCVxSkxkKsaqc9jz/TW
-	 V9XvM/jd0GTv9ij5CUa+yzrdV0KHVGZSBLiTRx7R9cWyTIhJ+oeLue5ch2qHzprgNEMLa
-	 jdVjNKZtRgwA2r/+4tIAOK5I6l88nx0ChrGEZL3b60zcnGYpmcqid+Xg0g8VWimMmoFFC
-	 cRihfGv8u38dOqQRCtBIpighGztFSEgzKd//tiFfYpFl58kkxneIrsczLK7iatdRycpnn
-	 lQtb6cyaYbgolhX2CPKh2RN7t6S5L9pnFWXz8fmLr0uKGHbeWDRLNtWo0zdXFU5FUJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743051;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=cBjjQK+DgHJklfaPeEMqDlSYXAInhreM3A60lrM5i+PEkYSeHe/thKW+lv59uRt7ZEuB
+	 LuN6FItPz5ebnqCgkjoBlXwv7qbhDoCpoN0kFc2Ju98VSakglPJ7edFplnohGvKruOSBJ
+	 Pb3lgDyZ54P2jEMJyz7c61Equr6DAtpi0zaCraNCtUhSVCnOXx57na40iYFOEBMOXOeBc
+	 3a9vqRaa7OE0PUzr0L23vG9a2RuHOJABpc4XpSwxZyFohK6r3nmSVUvmlT5IRj/JzwLoi
+	 Gmmn9AuCHmKTZOkwU0dXOmijdhfH3yNaXbBklg1YkFvo9jOTWtzu2wYaOsV+RmOWAZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWWY1P9b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktRNjjJZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1300606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 18:47:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6704606A31F;
+	Thu, 31 Dec 2026 18:50:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWWY1P9b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F6561F000CA;
-	Thu, 31 Dec 2026 18:47:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktRNjjJZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 118121F000C4;
+	Thu, 31 Dec 2026 18:50:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798742837;
-	bh=XRz8NMd4QPhoNspVUJQpm/vrTNc27u3e5k15jh12O9o=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oWWY1P9buB+B7aYV05vN/MhaklArrXG+ewTWO5LzNqm7fIt2AUAsAyzJDeNr2Flw9
-	 KAuDyD43U3IVRoHo8gEX65Red+J/OYu4du2hOPI4ZH0ufs3jDrv46oztzkaVu530pN
-	 v7v2/Wk9hkKLcy1vEWmwCaw4GWFPLcYVZYfK6jNQGKprEvCQy8WKCdK6nnwuEYd5OT
-	 OdvtTI5yXMzD6Bje+UCJO7GeAPCCW3JanNnFvRRBbGK6lxSBgbYR+SkG3S1hB/Oiej
-	 ye3y4ShODLyLu2VwyPO+e4U0MBvlq6+eVujE7gakPZ9EeOvWGVCwzuRWarOcjaBGdm
-	 KZZn2e2ZU/Ykg==
-Date: Thu, 31 Dec 2026 10:47:16 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Ahmad Byagowi <ahmadexp@gmail.com>
-Cc: netdev@vger.kernel.org, richardcochran@gmail.com,
- vadim.fedorenko@linux.dev, andrew+netdev@lunn.ch, horms@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
- willemb@google.com, jiri@resnulli.us, arkadiusz.kubalewski@intel.com,
- jonathan.lemon@gmail.com, milena.olech@intel.com
-Subject: Re: [PATCH net v10 00/12] ptp: ocp: fix SMA routing and DPLL
- selector reporting
-Message-ID: <20261231104716.06fb1e22@kernel.org>
-In-Reply-To: <CAOQiBWM6eKaZ9_iz=LRT5DiQGgPM21zV6rH-ycxg0BzVo2GoWQ@mail.gmail.com>
-References: <20261219143319.46964-1-ahmadexp@gmail.com>
-	<20261229161946.41d1ac4e@kernel.org>
-	<CAOQiBWM6eKaZ9_iz=LRT5DiQGgPM21zV6rH-ycxg0BzVo2GoWQ@mail.gmail.com>
+	s=k20260515; t=1798743050;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ktRNjjJZ2Wt1UuPaYn+LBhF8uwCuFm/F0IjO7bWuDhsznhvoE5Ga8RfS7/0/7UDwz
+	 Bsk3inl1tY7v/QYpTuVnBc0CH5450otQC0/lT6LJTUkO972bTcHN3vMz5nDLFZCnbt
+	 14A7rvKbSr3NDbvrROupevIyns/kW6PpTqk4GoWp+EkCHmuIeLluJo7ujlG6DEYm6a
+	 WrM9/fhl/Fc2ZiWTL1twb4yUeQOm6OuRGVK3/wRgDOebSYbDjNjnJGOq2TDWvd3u6q
+	 roIcAjdOxwy6oLBmpFeJ86LTne3b/q6zPxvdCocOO8EW0GRiCb1z1LNwr8Od/FxFQv
+	 78PGjq0+QwaaQ==
+From: netdev-bot+sinfo@kernel.org
+To: Tristan Madani <tristmd@gmail.com>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, "K . Y . Srinivasan" <kys@microsoft.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, linux-hyperv@vger.kernel.org,
+ netdev@vger.kernel.org, stable@vger.kernel.org,
+ Tristan Madani <tristan@talencesecurity.com>
+Subject: Re: [PATCH net] hv_netvsc: clamp pkt_alignment_factor to prevent
+ shift overflow
+Date: Thu, 31 Dec 2026 18:50:49 +0000
+Message-ID: <179874304956.3287.17606567406320262999@kernel.org>
+In-Reply-To: <20261231184518.4045250-1-tristmd@gmail.com>
+References: <20261231184518.4045250-1-tristmd@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,23 +67,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 10:24:02 -0800 Ahmad Byagowi wrote:
-> It covers SMA initialization before sysfs publication, fixed-direction
-> capability, DCF and ART frequency table corrections, preserving ART
-> state on rejected routes, and leaving routes alone on repeated DPLL
-> direction requests. I left the broader selector and locking changes
-> out. I also dropped the FB clear-both change: in the model, disabling
-> an input could stop an IRIG or DCF output on the other GPIO bank.
-> 
-> All six applied cleanly to net at 32e1a480465c. Modeled regression tests
-> passed at each patch boundary, including 100 teardown/shared-PPS runs
-> on the final stack. The relevant objects built with GCC on x86_64 and
-> i386 (allmodconfig and allyesconfig) and with Clang on x86_64 (OCP and
-> DPLL), with W=1 and KCFLAGS=-Werror. Strict checkpatch was clean. No
-> physical hardware was tested for this revision.
+Hi!
 
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Spare the LLM generate summary. Nobody will read this anyway.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
+
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
