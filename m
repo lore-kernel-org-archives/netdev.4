@@ -1,83 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728107;
-	b=YdTh5cl85p0qje/TqAAtvjrIus7WhYNpnc8GpjKo0SXzZBwsHq+bdKXSorW+iaRsdxrG
-	 qziBg+/yAc9qaFS8Y5TdKrItYPkP3wpdVTH/75d9vSkmo0Q8kNPoduLkBvA0hAFub8fKs
-	 Nk24MTAJMaPBTCQ+CBoBGBAVQblixUeCWqCg7Bj7Se4jFnJZWahpGd4GZ9Kf8owJ0T7AR
-	 Kmbh7wueTaigKXqeyijKsQP+HzmFead4naChfL582r5dlcLMPxl+32V9+yNwd9EjxeJe/
-	 mo275kdD5FIvHpbnIQ28Tr70c5O1tYsLPTIMBAbeLgXNbwpoDTIzzawhEEzj8/QNIeg==
+	t=1798728272;
+	b=qxOMc4QnQxkD0hc0cyg7NcARcuqKgCMt3LsB9Fy7fLWk6Uu1pe+i59KRTGLkDs0RPvf4
+	 N/bcrUtv/FIZyPDq/hEdcyEK6bXRxcyJmdvjT0JlbwwICRhqvLF2VMchQPR8P9h4kTK/x
+	 au77EDVOssYGslLVTB9mH0X0DFARJmnzw9zh08PyIPP/MasAP3dyGzYayCT62PHnnHllh
+	 77vf4PJsIw7DG2HSNaSeUcQqCsufm0ICykwf58AWSdfSeNsW2tdyf/PKSpXxSMaV+qDUi
+	 LIixvVJLfgvheAD4Vi2EMXPXv59E8xfx8vaeB9ulU6E9uT76oRXs+WuVElyuuTqmtQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728107;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Content-Type:MIME-Version:From:To:Subject:Date;
-	bh=HlB/Uv/jRcME3GO68KGZ5iFYire+O5TIWUMjJWP0+4A=;
-	b=zJKdF0NCqFYaSqD4ZhDGIvrHuALnaSz4fHhTgOQgvuB/zvoCEi7xccPvADRpbSgOw+/M
-	 9bYU2kTiGSmMsWGIiCj55ePrI898iKSofay/K4vcMmd9WSk0ZN/qNMhClvk2GNmCkGzh/
-	 rQNaqIEcAAbLHUWzVIlyDFuKTHZ9c5MqSTOoSZdiDLMVHBuPbN1rujlfLxGzohGV0aQ3H
-	 /pwl4aMudaEg3tty9ycDJ/Zc9KBULhlq6gS981fDaGINC+EO8EqEn+wI3vksApEp6w9cr
-	 3c6wRYTpRKMpW6jrp1e4RkU3qQbR4IItL8fXuqcOU8vhNWTHAs31QVOAEFOdqSSArEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728272;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=oCq4KQiWcfi5yFblVqZNFb3+nM2oQiKpRVeK06FFRoA=;
+	b=eMcUDGOWGZ+nNGRqcqvkUUI3Np2gHF1G8Goz5rkXnG5Uqel5QKaELFkUfCWOKU2QjvMN
+	 SLQlqUWVkhtmxfs68qma3yNYcFzbuiXL3pgir2M7C6w8bA3awHT+odvYOyvnATy0QBCWB
+	 HXecpgVm3R/YN4zPtwipx203KPqvfTjwCXwrI+CvcxcSfRwqajJrtR55CjvMvDavs4P4I
+	 yNsU5A/lfTEsv3wR3OOgB4qgpmbd0VtMthbayhxjgtzdTfqMClDXqMzODu7OQO5fUYPFa
+	 eUEE4xT4QduT2vmqZQ8zJEktz3TTHRnKTA4gk3/LcTtqnsOMl8r3ZPDbPZiq7vCwE0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kywFzWmV;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E02606A683
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:41:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15E02606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kywFzWmV
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso3485595a12.2
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 06:41:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798728106; x=1799332906; darn=vger.kernel.org;
-        h=date:subject:to:from:mime-version:content-type:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=HlB/Uv/jRcME3GO68KGZ5iFYire+O5TIWUMjJWP0+4A=;
-        b=kywFzWmVpN7j1WV8wPhwKK6lwPr2lQxz6pPDHR2ONVvAjJKHlVsrVq/cskQDtqaK4R
-         C5UX/IqorbOlm8TemEOsCEE0wjpS98d7pwfuYQyrUSlrSOuszX+lkw6j3jD7Z1zvLFk3
-         jyaQ9L6NfYeBNb0oG++BhwO48yy0gQfZz/aogv6G7pjNzR0nSWVPq+0FMxYyIiqe+yWp
-         VZrm7CRhrrK55rIgD1U+DyqlrSwyNMm1PNFY87WeN7fJGtnu5lx97YI2xsslkk1Zewfe
-         Igpt0nNY2mDpAOanuBYrZfbqdxl76lCBa2DiI66u3tFb0ILHZ5lANsfleDkQiZoRtOrt
-         oofQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798728106; x=1799332906;
-        h=date:subject:to:from:mime-version:content-type:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HlB/Uv/jRcME3GO68KGZ5iFYire+O5TIWUMjJWP0+4A=;
-        b=Tgc77ldTuTbEM2fp+C8g1Ob+ACDaPl58793j/gDfGezGh7re4d1y2TUc3oZO/WPeoF
-         9O4v1bau0SuUJrX5cLfPP21mQp68W0vtKVmEV3tMUy4Uug3UZFpkqlGLnpIhYV4CrnnU
-         pDnEizGiQF01iJZHHH3pacCgjkvzkzNEmb5xZrO/WhxLiKa24cjp/iVCQIRGXBh1MWVP
-         IBqNkzBugKw7Ei2IpC5n/U3p9L/EeT5mxdKHRyiJ4Gsapu26hyl2zklgRlj/yu0QqCp0
-         hQuKbSkKytJVlIzPayf05SK8ZKTxhNJ+qhWjh1MmxOWsRhvAOLEYjvFHC/XUAyiPdSP1
-         9qNQ==
-X-Forwarded-Encrypted: i=1; AL+hErGwwMTEDBuU3X2Fq53XtvB58As5IFEchWoind/l8+VwvKTABUx++pTNWNl2nTUt14dOpdkVNSA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHo6z5xIqq/RUDLOw2L6YcRg3Iv5ZC4e56zbSPJ0JT3qKi7vu3F
-	sR4w/ChodsddSVMynWP1uKPiwBJxyRVcg44rhgu5UduWazdgUCfpczCa
-X-Gm-Gg: AZFdTZfnSx1n3nxjRdg7oZLRTycOwSPPleBEtChi3JkjQlcliefOPiWFOex4E2am2xD
-	/ICmz0PmZQKDJ5ARpIYtvU26RzfxQyM9hhfin0q10VYJBps4udNUoFZmX3drRSMVv+5US5odEqU
-	gLIVtnpecSLIap8J8bsc5HwznpaDbknzMsefe02wliFzFdOaJMR39zzFjKhRExvZUoZgYFrJuLR
-	tF5Wl3yocQ+hlN/czfIS2RpWirrgzkmPL+NX54INV76QbonW9eJlP0ljYvKwRweC2gEIQu1zZ7u
-	NgrXXmLhSVSUzsJURSMAnuA/eAxziSEumRBB+FoJL3wojoa1Ilchuh/mRWBG26YuHDWbCWQEcsv
-	pvhG918hwd9Hm4ZjSThj0aWFHIBaRkxUT2E4tKlYYwIBK3NHzSfCTRUTTIIf6kqmPsh1N3jonXH
-	DtwbJIl4utcScApXtEz3F5ocnJWZvbDGPwMDWHZ2oD3zcXKBGThJr15FzHJYnqMCtXyXX+CLXtD
-	GxmX27jvRxitg0MX5t0HaIrYSMtiURAROMnf7FEATgcMViLRy7999KS1QY53VeibsG0wSTfgEhg
-	JX1QnVNMQN6sqlRZgKyL+F6uEW9jzIkIWruYA1Pgbd3A2ZmiLuLi5jhTStc=
-X-Received: by 2002:a17:90b:4a12:b0:3b9:7cd0:2eac with SMTP id 98e67ed59e1d1-3bbbb0e89bbmr21204676a91.9.1798728106235;
-        Thu, 31 Dec 2026 06:41:46 -0800 (PST)
-Received: from [127.0.1.1] ([2409:8a00:2450:73b0:a6ba:70ff:fec4:ab5d])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm60919475a91.17.2026.12.31.06.41.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:41:45 -0800 (PST)
-Message-ID: <6b3669a9.5eecfb6a.1ac6ea.5a0d@mx.google.com>
-Content-Type: multipart/mixed; boundary="===============5210533998011776269=="
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C9B606A31F;
+	Thu, 31 Dec 2026 14:44:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C9B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-01 (Coremail) with SMTP id qwCowABnV5A6ajZrl4A4AA--.24624S3;
+	Thu, 31 Dec 2026 22:44:10 +0800 (CST)
+From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+To: romieu@fr.zoreil.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Cc: hdanton@sina.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH net v5] net: sis190: fix lost TX queue wakeup between xmit and
+ completion
+Date: Thu, 31 Dec 2026 14:44:10 -0000
+Message-ID: <179872825012.3164963.4075560631934696169@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,116 +52,252 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: dontbalabala@gmail.com
-To: Allison Henderson <achender@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
-Subject: [PATCH] net/rds: honour receive buffer congestion on loopback
-Date: Thu, 31 Dec 2026 22:41:37 +0800
+X-CM-TRANSID:qwCowABnV5A6ajZrl4A4AA--.24624S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3GFW3Jw48tFyUCF47KF48Zwb_yoWDJrW8pF
+	W8Ga98Ar4vqan3Zw4xtF47WFyFgas3Wry3Crs5C3yrZw15Kr1j9FyIkaySqr47CrWku348
+	Xr4Fyrsru34UJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmYb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY
+	1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
+	xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2
+	jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7
+	AKxVWUtVW8ZwCY02Avz4vE14v_Xryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
+	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
+	AY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
+	cVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
+	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
+	Ja73UjIFyTuYvjxUyHGHUUUUU
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
---===============5210533998011776269==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+sis190_start_xmit() and sis190_tx_interrupt() run concurrently
+without a shared lock and coordinate TX queue stop/wake and ring
+slot reuse through tp->cur_tx, tp->dirty_tx, and the queue XOFF bit.
+Three issues in this handshake can stall TX until dev_watchdog fires
+sis190_tx_timeout() or corrupt the TX ring on a false wakeup:
 
-cmRzX3JlY3ZfcmN2YnVmX2RlbHRhKCkgcmV0dXJucyBlYXJseSBmb3Igc29ja2V0cyBib3VuZCB0
-byBhIGxvb3BiYWNrCmFkZHJlc3MgKCJsb29wIHRyYW5zcG9ydCBkb2Vzbid0IHNlbmQvcmVjdiBj
-b25nZXN0aW9uIHVwZGF0ZXMiKSwgc28gYQpyZWNlaXZlciBvbiB0aGUgc2FtZSBob3N0IG5ldmVy
-IHJlcG9ydHMgY29uZ2VzdGlvbiBhbmQgdGhlIHNlbmRlcidzCnJkc19jb25nX3dhaXQoKSBuZXZl
-ciB3YWl0cy4gIHJkc19sb29wX3htaXQoKSBhbHNvIHJlbGVhc2VzIHRoZQpzZW5kZXIncyBzZW5k
-IGJ1ZmZlciBhcyBzb29uIGFzIHRoZSBtZXNzYWdlIGhhcyBiZWVuIHF1ZXVlZCBvbiB0aGUKcmVj
-ZWl2ZXIsIHNvIG5laXRoZXIgU09fU05EQlVGIG5vciBTT19SQ1ZCVUYgYm91bmRzIHRoZSBhbW91
-bnQgb2YKZGF0YSBhIHBhaXIgb2YgbG9vcGJhY2sgc29ja2V0cyBjYW4gbWFrZSB0aGUga2VybmVs
-IGhvbGQuICBPbiBhIGtlcm5lbAp3aXRoIFJEUyAoYnVpbHQgaW4gb3IgbG9hZGVkKSwgYW55IGxv
-Y2FsIHVzZXIgd2l0aCB0d28gQUZfUkRTIHNvY2tldHMKYm91bmQgdG8gMTI3LjAuMC4xIGNhbiBx
-dWV1ZSBtZXNzYWdlcyB1bnRpbCB0aGUgbWFjaGluZSBydW5zIG91dCBvZgptZW1vcnk6IHdpdGgg
-U09fUkNWQlVGIHNldCB0byA4MTkyIG9uIHRoZSByZWNlaXZlciwgYW4gdW5wcml2aWxlZ2VkCnNl
-bmRlciBxdWV1ZXMgYWxsIG9mIDUwMDAgeCAxMDAwMDAgYnl0ZXMgKDUwMCBNQikgaW4gMzc5IG1z
-IG9uCnY3LjQtcmM3IGFuZCBpbiA3MDUgbXMgb24gbWFpbmxpbmUgYXMgb2YgYTc5NTQzYzEwYjIg
-d2hpbGUgdGhlCnJlY2VpdmVyIG5ldmVyIHJlYWRzLCBhbmQgTWVtQXZhaWxhYmxlIGRyb3BzIGJ5
-IGFib3V0IDQxMCBNQiBhbmQKNDQ5IE1CIHJlc3BlY3RpdmVseS4gIEFsbCBvZiBpdCBpcyB1bmNo
-YXJnZWQga2VybmVsIG1lbW9yeSwgcmVsZWFzZWQKb25seSB3aGVuIHRoZSByZWNlaXZpbmcgc29j
-a2V0IGNsb3Nlcy4KClRoZSBsb29wIHRyYW5zcG9ydCBkZWxpdmVycyBvbiB0aGUgc2VuZGluZyBj
-b25uZWN0aW9uIHdpdGggdGhlCmFkZHJlc3NlcyBzd2FwcGVkLCBzbyB0aGUgcmVjZWl2aW5nIHNv
-Y2tldCdzIHBvcnQgbGl2ZXMgaW4gdGhhdApjb25uZWN0aW9uJ3MgZmFyIGNvbmdlc3Rpb24gbWFw
-LCB3aGljaCBpcyBhbHNvIHRoZSBtYXAgdGhlIHNlbmRlcgp3YWl0cyBvbi4gIFVzZSB0aGF0IG1h
-cCBmb3IgdGhlIGxvb3AgdHJhbnNwb3J0IGF0IHRoZSB0aHJlZSBjYWxsCnNpdGVzIGFuZCBkcm9w
-IHRoZSBlYXJseSByZXR1cm4sIHNvIGEgbG9vcGJhY2sgc2VuZGVyIGlzIHRvbGQgdG8gd2FpdApl
-eGFjdGx5IGFzIGl0IGlzIG92ZXIgUkRTL1RDUDogbm9uLWJsb2NraW5nIHNlbmRzIGZhaWwgd2l0
-aCBFTk9CVUZTCm9uY2UgdGhlIHJlY2VpdmVyJ3MgcXVldWUgZXhjZWVkcyByZHNfc2tfcmN2YnVm
-KHJzKSAodGhlIFNPX1JDVkJVRgp0aGUgY2FsbGVyIGFza2VkIGZvciwgaS5lLiBoYWxmIG9mIHNr
-X3JjdmJ1ZiksIGFuZCBibG9ja2luZyBvbmVzIHdhaXQKdW50aWwgaXQgaGFzIGRyYWluZWQgdG8g
-YmVsb3cgaGFsZiBvZiB0aGF0LiAgVGhlIGNvbmdlc3Rpb24gdXBkYXRlCm1lc3NhZ2UgdGhlIGxv
-b3AgY29ubmVjdGlvbiBub3cgY2FycmllcyBpcyBhbHJlYWR5IGNvbnN1bWVkIGJ5CnJkc19sb29w
-X3htaXQoKS4gIFZlcmlmaWVkIHdpdGggdGhlIHJlcHJvZHVjZXIgZGVzY3JpYmVkIGFib3ZlOiB3
-aXRoCnRoZSBwYXRjaCBhIG5vbi1ibG9ja2luZyBzZW5kZXIgZ2V0cyBFTk9CVUZTIGFmdGVyIHRo
-ZSBmaXJzdCBtZXNzYWdlCmFuZCBhIGJsb2NraW5nIG9uZSB3YWl0cyBhZnRlciBpdCwgYW5kIGEg
-Y29uY3VycmVudCByZWFkZXIgYnJpbmdzIGFsbAo1MDAwIG1lc3NhZ2VzIHRocm91Z2ggb24gYm90
-aCB2Ny40LXJjNyBhbmQgbWFpbmxpbmUuCgpUaGUgcmVtb3RlIHNpZGUgaXMgdW5jaGFuZ2VkOiBh
-IHBlZXIgdGhhdCBpZ25vcmVzIFJEUyBjb25nZXN0aW9uCnVwZGF0ZXMgY2FuIHN0aWxsIGdyb3cg
-dGhlIHJlY2VpdmUgcXVldWUgb2YgYW55IGJvdW5kIHNvY2tldCBvdmVyClJEUy9UQ1Agd2l0aG91
-dCBib3VuZDsgdGhhdCBtZW1vcnkgaXMgcmVsZWFzZWQgb25seSB3aGVuIHRoZSByZWNlaXZpbmcK
-c29ja2V0IGNsb3Nlcy4gIFdoZXRoZXIgdG8gYWRkIGEgaGFyZCBsaW1pdCB0aGVyZSwgYW5kIHdo
-YXQgdG8gZG8gd2hlbgppdCBpcyBoaXQsIGlzIGxlZnQgdG8gdGhlIG1haW50YWluZXJzLgoKVGhp
-cyBwYXRjaCBpcyBpbmRlcGVuZGVudCBvZiB0aGUgMjAyNi0xMi0yNyBwcm9wb3NhbAoiW1BBVENI
-IG5ldF0gcmRzOiBpc29sYXRlIGNvbmdlc3Rpb24gbWFwcyBieSBuZXR3b3JrIG5hbWVzcGFjZSIs
-IHdoaWNoCmNoYW5nZXMgd2hpY2ggY29uZ2VzdGlvbiBtYXAgYSBjb25uZWN0aW9uIGhvbGRzOyBp
-dCBvbmx5IHJlYWRzIHRoZQpjb25uZWN0aW9uJ3MgZXhpc3RpbmcgbG9jYWwvZmFyIG1hcCBwb2lu
-dGVycywgc28gdGhlIHR3byBhcHBseSBpbgplaXRoZXIgb3JkZXIuCgpBSSBhc3Npc3RhbmNlOiB0
-aGlzIGJ1ZyB3YXMgZm91bmQgd2l0aCBhbiBBSSBjb2RpbmcgYXNzaXN0YW50CihHTE0gNS40IG1v
-ZGVsKSBhdWRpdGluZyBuZXQvcmRzOyB0aGUgcmVwcm9kdWNlciB3YXMgcnVuIGFuZCB0aGUgZml4
-IGJ1aWx0CmFuZCBib290LSB0ZXN0ZWQgaW4gUUVNVSBieSB0aGUgc2FtZSB0b29scyAocGxhaW4g
-YW5kIEtBU0FOK2xvY2tkZXAgYnVpbGRzCm9mIHY3LjQtcmM3IGFuZCBvZiBtYWlubGluZSBhcyBv
-ZiBhNzk1NDNjMTBiMikuIFRoZSBudW1iZXJzIGFib3ZlIGNvbWUgZnJvbQp0aG9zZSBydW5zOyB0
-aGUgcGF0Y2ggaXMgZ2VuZXJhdGVkIGFnYWluc3QgbWFpbmxpbmUgYXMgb2YgYTc5NTQzYzEwYjIK
-KDIwMjYtMTItMjQpIGFuZCBhcHBsaWVzIHRvIHY3LjQtcmM3IHdpdGggb2Zmc2V0cy4KCkFzc2lz
-dGVkLWJ5OiBHTE0gNS40IDxkb250YmFsYWJhbGFAZ21haWwuY29tPgpTaWduZWQtb2ZmLWJ5OiBN
-aW5naHVpLlFpIDxkb250YmFsYWJhbGFAZ21haWwuY29tPgotLS0KIG5ldC9yZHMvcmVjdi5jIHwg
-MjEgKysrKysrKysrKysrKystLS0tLS0tCiAxIGZpbGUgY2hhbmdlZCwgMTQgaW5zZXJ0aW9ucygr
-KSwgNyBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9uZXQvcmRzL3JlY3YuYyBiL25ldC9yZHMv
-cmVjdi5jCmluZGV4IDk2YzBkMzAuLjYzYTY0NjMgMTAwNjQ0Ci0tLSBhL25ldC9yZHMvcmVjdi5j
-CisrKyBiL25ldC9yZHMvcmVjdi5jCkBAIC0xMDAsNiArMTAwLDE3IEBAIHZvaWQgcmRzX2luY19w
-dXQoc3RydWN0IHJkc19pbmNvbWluZyAqaW5jKQogfQogRVhQT1JUX1NZTUJPTF9HUEwocmRzX2lu
-Y19wdXQpOwogCisvKiBUaGUgY29uZ2VzdGlvbiBtYXAgdGhhdCBob2xkcyB0aGUgcmVjZWl2aW5n
-IHNvY2tldCdzIHBvcnQuICBUaGUgbG9vcAorICogdHJhbnNwb3J0IGRlbGl2ZXJzIG9uIHRoZSBz
-ZW5kaW5nIGNvbm5lY3Rpb24gd2l0aCB0aGUgYWRkcmVzc2VzIHN3YXBwZWQsCisgKiBzbyB0aGUg
-cmVjZWl2aW5nIGFkZHJlc3MgaXMgdGhlIGNvbm5lY3Rpb24ncyBmYXIgYWRkcmVzcyB0aGVyZS4K
-KyAqLworc3RhdGljIHN0cnVjdCByZHNfY29uZ19tYXAgKnJkc19yZWN2X2NvbmdfbWFwKHN0cnVj
-dCByZHNfaW5jb21pbmcgKmluYykKK3sKKwlpZiAoaW5jLT5pX2Nvbm4tPmNfdHJhbnMtPnRfdHlw
-ZSA9PSBSRFNfVFJBTlNfTE9PUCkKKwkJcmV0dXJuIGluYy0+aV9jb25uLT5jX2Zjb25nOworCXJl
-dHVybiBpbmMtPmlfY29ubi0+Y19sY29uZzsKK30KKwogc3RhdGljIHZvaWQgcmRzX3JlY3ZfcmN2
-YnVmX2RlbHRhKHN0cnVjdCByZHNfc29jayAqcnMsIHN0cnVjdCBzb2NrICpzaywKIAkJCQkgIHN0
-cnVjdCByZHNfY29uZ19tYXAgKm1hcCwKIAkJCQkgIGludCBkZWx0YSwgX19iZTE2IHBvcnQpCkBA
-IC0xMTUsMTAgKzEyNiw2IEBAIHN0YXRpYyB2b2lkIHJkc19yZWN2X3JjdmJ1Zl9kZWx0YShzdHJ1
-Y3QgcmRzX3NvY2sgKnJzLCBzdHJ1Y3Qgc29jayAqc2ssCiAJZWxzZQogCQlyZHNfc3RhdHNfYWRk
-KHNfcmVjdl9ieXRlc19yZW1vdmVkX2Zyb21fc29ja2V0LCAtZGVsdGEpOwogCi0JLyogbG9vcCB0
-cmFuc3BvcnQgZG9lc24ndCBzZW5kL3JlY3YgY29uZ2VzdGlvbiB1cGRhdGVzICovCi0JaWYgKHJz
-LT5yc190cmFuc3BvcnQtPnRfdHlwZSA9PSBSRFNfVFJBTlNfTE9PUCkKLQkJcmV0dXJuOwotCiAJ
-bm93X2Nvbmdlc3RlZCA9IHJzLT5yc19yY3ZfYnl0ZXMgPiByZHNfc2tfcmN2YnVmKHJzKTsKIAog
-CXJkc2RlYnVnKCJycyAlcCAoJXBJNmM6JXUpIHJlY3YgYnl0ZXMgJWQgYnVmICVkICIKQEAgLTQ1
-MCw3ICs0NTcsNyBAQCB2b2lkIHJkc19yZWN2X2luY29taW5nKHN0cnVjdCByZHNfY29ubmVjdGlv
-biAqY29ubiwgc3RydWN0IGluNl9hZGRyICpzYWRkciwKIAlpZiAoIXNvY2tfZmxhZyhzaywgU09D
-S19ERUFEKSkgewogCQlyZHNkZWJ1ZygiYWRkaW5nIGluYyAlcCB0byBycyAlcCdzIHJlY3YgcXVl
-dWVcbiIsIGluYywgcnMpOwogCQlyZHNfc3RhdHNfaW5jKHNfcmVjdl9xdWV1ZWQpOwotCQlyZHNf
-cmVjdl9yY3ZidWZfZGVsdGEocnMsIHNrLCBpbmMtPmlfY29ubi0+Y19sY29uZywKKwkJcmRzX3Jl
-Y3ZfcmN2YnVmX2RlbHRhKHJzLCBzaywgcmRzX3JlY3ZfY29uZ19tYXAoaW5jKSwKIAkJCQkgICAg
-ICBiZTMyX3RvX2NwdShpbmMtPmlfaGRyLmhfbGVuKSwKIAkJCQkgICAgICBpbmMtPmlfaGRyLmhf
-ZHBvcnQpOwogCQlpZiAoc29ja19mbGFnKHNrLCBTT0NLX1JDVlRTVEFNUCkpCkBAIC01MDQsNyAr
-NTExLDcgQEAgc3RhdGljIGludCByZHNfc3RpbGxfcXVldWVkKHN0cnVjdCByZHNfc29jayAqcnMs
-IHN0cnVjdCByZHNfaW5jb21pbmcgKmluYywKIAlpZiAoIWxpc3RfZW1wdHkoJmluYy0+aV9pdGVt
-KSkgewogCQlyZXQgPSAxOwogCQlpZiAoZHJvcCkgewotCQkJcmRzX3JlY3ZfcmN2YnVmX2RlbHRh
-KHJzLCBzaywgaW5jLT5pX2Nvbm4tPmNfbGNvbmcsCisJCQlyZHNfcmVjdl9yY3ZidWZfZGVsdGEo
-cnMsIHNrLCByZHNfcmVjdl9jb25nX21hcChpbmMpLAogCQkJCQkgICAgICAtYmUzMl90b19jcHUo
-aW5jLT5pX2hkci5oX2xlbiksCiAJCQkJCSAgICAgIGluYy0+aV9oZHIuaF9kcG9ydCk7CiAJCQls
-aXN0X2RlbF9pbml0KCZpbmMtPmlfaXRlbSk7CkBAIC04NDcsNyArODU0LDcgQEAgdm9pZCByZHNf
-Y2xlYXJfcmVjdl9xdWV1ZShzdHJ1Y3QgcmRzX3NvY2sgKnJzKQogCiAJd3JpdGVfbG9ja19pcnFz
-YXZlKCZycy0+cnNfcmVjdl9sb2NrLCBmbGFncyk7CiAJbGlzdF9mb3JfZWFjaF9lbnRyeV9zYWZl
-KGluYywgdG1wLCAmcnMtPnJzX3JlY3ZfcXVldWUsIGlfaXRlbSkgewotCQlyZHNfcmVjdl9yY3Zi
-dWZfZGVsdGEocnMsIHNrLCBpbmMtPmlfY29ubi0+Y19sY29uZywKKwkJcmRzX3JlY3ZfcmN2YnVm
-X2RlbHRhKHJzLCBzaywgcmRzX3JlY3ZfY29uZ19tYXAoaW5jKSwKIAkJCQkgICAgICAtYmUzMl90
-b19jcHUoaW5jLT5pX2hkci5oX2xlbiksCiAJCQkJICAgICAgaW5jLT5pX2hkci5oX2Rwb3J0KTsK
-IAkJbGlzdF9tb3ZlKCZpbmMtPmlfaXRlbSwgJnRvX2Ryb3ApOwotLSAKTWluZ2h1aS5RaQo=
+1. Stale queue_stopped snapshot in sis190_tx_interrupt() (reachable
+   even under sequential consistency):
+   sis190_tx_interrupt() computes queue_stopped = (pending ==
+   NUM_TX_DESC) before reclaiming descriptors. If the ring holds
+   NUM_TX_DESC - 1 entries when sis190_tx_interrupt() starts,
+   queue_stopped is false. While the reclaim loop runs,
+   sis190_start_xmit() can queue one more frame, reach NUM_TX_DESC,
+   call netif_stop_queue(dev), re-read the unchanged tp->dirty_tx,
+   and leave the queue stopped. When sis190_tx_interrupt() then
+   publishes tp->dirty_tx, queue_stopped is false so it skips
+   netif_wake_queue(dev).
 
---===============5210533998011776269==--
+2. Missing store-load ordering on the stop/wake handshake:
+   In sis190_start_xmit(), smp_rmb() after netif_stop_queue(dev)
+   does not order the XOFF store before re-reading tp->dirty_tx on
+   weakly ordered architectures (arm64, powerpc, riscv). Once
+   sis190_tx_interrupt() replaces the stale snapshot with a
+   post-reclaim netif_queue_stopped(dev) check, smp_mb() is also
+   required after publishing tp->dirty_tx to order that store before
+   checking XOFF.
+
+3. No entry ring-full guard or acquire/release slot-reuse ordering:
+   As documented in include/net/netdev_queues.h, lockless queue
+   waking does not prevent a delayed netif_wake_queue() from waking
+   a ring that was concurrently refilled. Because sis190_start_xmit()
+   only checks desc->status & OWNbit at entry, a false wakeup when
+   the NIC has cleared OWNbit on an unreclaimed slot can overwrite
+   tp->Tx_skbuff[entry] (leaking the skb and DMA mapping) and break
+   the (tp->cur_tx - NUM_TX_DESC) == dirty_tx equality test; if
+   OWNbit is still set, that branch calls netif_stop_queue(dev)
+   without a barrier or re-check. In addition, advertising reclaimed
+   slots via tp->dirty_tx must use release/acquire ordering so
+   sis190_unmap_tx_skb()'s memset(desc, 0) and Tx_skbuff[entry] =
+   NULL complete before sis190_start_xmit() reads desc->status or
+   reuses the slot.
+
+Fix the handshake on both sides:
+- In sis190_tx_interrupt(), drop the pre-reclaim queue_stopped
+  snapshot, read tp->cur_tx with READ_ONCE(), publish tp->dirty_tx
+  with smp_store_release() (ordering descriptor and Tx_skbuff
+  cleanup before making slots visible), issue smp_mb(), and wake
+  the queue if netif_queue_stopped(dev) and
+  (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC.
+- Add sis190_tx_avail() using smp_load_acquire(&tp->dirty_tx) and
+  use netif_subqueue_maybe_stop(dev, 0, sis190_tx_avail(tp), 1, 1)
+  both at the start of sis190_start_xmit() (logging the ring-full
+  race per Documentation/networking/driver.rst and returning
+  NETDEV_TX_BUSY before touching Tx_skbuff[] or desc->status) and
+  after advancing tp->cur_tx with WRITE_ONCE(). Reword the OWNbit
+  check message to reflect a descriptor/index mismatch rather than
+  a full ring.
+
+Pre-existing issues noted by Sashiko review in unrelated paths
+(cur_tx release/acquire ordering, tx_timeout, remove_one,
+rx_interrupt dma_rmb(), dma_map_single() failure handling, and
+half-duplex descriptor status updates) are intentionally left out
+of this fix.
+
+Found by static analysis and manual code review. Verified with LKMM
+herd7 7.58: slot-reuse stale OWNbit changes from Sometimes 1 3 (v4)
+to Never 0 3 (v5), Tx_skbuff clobber from Sometimes 1 2 (v4) to
+Never 0 2 (v5), and stop/wake handshake Never 0 5 (v5). Disassembly
+of the isolated barrier helpers confirmed stlr/dmb ish/ldar on
+arm64 and fence rw,w / fence rw,rw / fence r,rw on riscv64.
+Full sis190.o cross-compile was not re-run for v5; not tested on
+real sis190 hardware.
+AI assistance was used for review triage and drafting.
+
+Fixes: 890e8d0a3ded ("[PATCH] sis190: resurrection")
+Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+---
+Changes in v5:
+- Publish tp->dirty_tx with smp_store_release() (keeping smp_mb()
+  after it) and read it with smp_load_acquire() in sis190_tx_avail()
+  so slot cleanup (memset(desc, 0) and Tx_skbuff[entry] = NULL) is
+  ordered before sis190_start_xmit() reads desc->status or reuses
+  the slot (addressed Sashiko AI review on v4).
+- Move the "BUG! Tx Ring full when queue awake!" log to the entry
+  netif_subqueue_maybe_stop() guard per Documentation/networking/driver.rst
+  and reword the OWNbit branch to report a descriptor/index mismatch.
+
+Changes in v4:
+- Add sis190_tx_avail() and an entry netif_subqueue_maybe_stop()
+  check in sis190_start_xmit() so lockless false wakeups on a full
+  ring return NETDEV_TX_BUSY cleanly instead of overwriting
+  unreclaimed Tx_skbuff[] entries or hitting the unprotected OWNbit
+  stop branch.
+- Use netif_subqueue_maybe_stop() on the post-xmit stop path as well
+  and mark lockless tp->cur_tx / tp->dirty_tx accesses in the
+  handshake with READ_ONCE()/WRITE_ONCE().
+- Clarify the commit message to distinguish the pre-patch
+  sis190_start_xmit() store-load hole from the smp_mb() needed by
+  the newly added netif_queue_stopped() check in
+  sis190_tx_interrupt().
+
+Changes in v3:
+- Fix the completion side in sis190_tx_interrupt() by dropping the
+  stale pre-reclaim queue_stopped snapshot and checking
+  netif_queue_stopped(dev) after smp_mb().
+
+Link: https://lore.kernel.org/netdev/179851203077.207009.14027593771425007674@otcaix.iscas.ac.cn/
+Link: https://lore.kernel.org/netdev/179810094455.2581819.8787085895799823873@otcaix.iscas.ac.cn/
+Link: https://lore.kernel.org/netdev/179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn/
+Link: https://lore.kernel.org/netdev/179782946958.3834726.1650924786462437855@otcaix.iscas.ac.cn/
+
+ drivers/net/ethernet/sis/sis190.c | 53 ++++++++++++++++++++++++---------------
+ 1 file changed, 33 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/net/ethernet/sis/sis190.c b/drivers/net/ethernet/sis/sis190.c
+index ed5276d..7df14ae 100644
+--- a/drivers/net/ethernet/sis/sis190.c
++++ b/drivers/net/ethernet/sis/sis190.c
+@@ -35,6 +35,7 @@
+ #include <linux/dma-mapping.h>
+ #include <linux/slab.h>
+ #include <asm/irq.h>
++#include <net/netdev_queues.h>
+ 
+ #define PHY_MAX_ADDR		32
+ #define PHY_ID_ANY		0x1f
+@@ -688,15 +689,9 @@ static void sis190_tx_interrupt(struct net_device *dev,
+ {
+ 	struct net_device_stats *stats = &dev->stats;
+ 	u32 pending, dirty_tx = tp->dirty_tx;
+-	/*
+-	 * It would not be needed if queueing was allowed to be enabled
+-	 * again too early (hint: think preempt and unclocked smp systems).
+-	 */
+-	unsigned int queue_stopped;
+ 
+ 	smp_rmb();
+-	pending = tp->cur_tx - dirty_tx;
+-	queue_stopped = (pending == NUM_TX_DESC);
++	pending = READ_ONCE(tp->cur_tx) - dirty_tx;
+ 
+ 	for (; pending; pending--, dirty_tx++) {
+ 		unsigned int entry = dirty_tx % NUM_TX_DESC;
+@@ -721,9 +716,12 @@ static void sis190_tx_interrupt(struct net_device *dev,
+ 	}
+ 
+ 	if (tp->dirty_tx != dirty_tx) {
+-		tp->dirty_tx = dirty_tx;
+-		smp_wmb();
+-		if (queue_stopped)
++		/* Ensure descriptor and Tx_skbuff cleanup completes first. */
++		smp_store_release(&tp->dirty_tx, dirty_tx);
++		/* Pairs with netif_subqueue_maybe_stop() in sis190_start_xmit(). */
++		smp_mb();
++		if (netif_queue_stopped(dev) &&
++		    (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC)
+ 			netif_wake_queue(dev);
+ 	}
+ }
+@@ -1177,15 +1175,35 @@ static int sis190_close(struct net_device *dev)
+ 	return 0;
+ }
+ 
++static u32 sis190_tx_avail(struct sis190_private *tp)
++{
++	/* Pairs with smp_store_release() in sis190_tx_interrupt(). */
++	u32 used = tp->cur_tx - smp_load_acquire(&tp->dirty_tx);
++
++	return used < NUM_TX_DESC ? NUM_TX_DESC - used : 0;
++}
++
+ static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
+ 				     struct net_device *dev)
+ {
+ 	struct sis190_private *tp = netdev_priv(dev);
+ 	void __iomem *ioaddr = tp->mmio_addr;
+-	u32 len, entry, dirty_tx;
++	u32 len, entry;
+ 	struct TxDesc *desc;
+ 	dma_addr_t mapping;
+ 
++	/*
++	 * Lockless wakeups can race with a full ring; stop and re-check
++	 * before touching Tx_skbuff[] or the next descriptor.
++	 * Pairs with smp_mb() in sis190_tx_interrupt().
++	 */
++	if (unlikely(!netif_subqueue_maybe_stop(dev, 0, sis190_tx_avail(tp),
++						1, 1))) {
++		netif_err(tp, tx_err, dev,
++			  "BUG! Tx Ring full when queue awake!\n");
++		return NETDEV_TX_BUSY;
++	}
++
+ 	if (unlikely(skb->len < ETH_ZLEN)) {
+ 		if (skb_padto(skb, ETH_ZLEN)) {
+ 			dev->stats.tx_dropped++;
+@@ -1202,7 +1220,7 @@ static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
+ 	if (unlikely(le32_to_cpu(desc->status) & OWNbit)) {
+ 		netif_stop_queue(dev);
+ 		netif_err(tp, tx_err, dev,
+-			  "BUG! Tx Ring full when queue awake!\n");
++			  "BUG! Tx descriptor still owned by device!\n");
+ 		return NETDEV_TX_BUSY;
+ 	}
+ 
+@@ -1233,19 +1251,14 @@ static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
+ 			desc->status |= cpu_to_le32(EXTEN | BSTEN); /* gigabit HD */
+ 	}
+ 
+-	tp->cur_tx++;
++	WRITE_ONCE(tp->cur_tx, tp->cur_tx + 1);
+ 
+ 	smp_wmb();
+ 
+ 	SIS_W32(TxControl, 0x1a00 | CmdReset | CmdTxEnb);
+ 
+-	dirty_tx = tp->dirty_tx;
+-	if ((tp->cur_tx - NUM_TX_DESC) == dirty_tx) {
+-		netif_stop_queue(dev);
+-		smp_rmb();
+-		if (dirty_tx != tp->dirty_tx)
+-			netif_wake_queue(dev);
+-	}
++	/* Pairs with smp_mb() in sis190_tx_interrupt(). */
++	netif_subqueue_maybe_stop(dev, 0, sis190_tx_avail(tp), 1, 1);
+ out:
+ 	return NETDEV_TX_OK;
+ }
+
