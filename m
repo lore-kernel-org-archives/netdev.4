@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682494;
-	b=VTyYpzNskc2wU+UZo7IabBLHLJk1Zww/LSet+iAHgFov1RFI8EfQtbTmnu9Zwf5GCLh4
-	 4NUvQKpDWtR5OCsW8thPwJvncmx3VGZ/WHq4zcJL8VaFSS+C897/mv9hMu5H2Pzk3wRPe
-	 AAvu3C6+b125rmSHmirkGv2SLge1JkJ+nO/geM9+ek/sbG1Lu0a/H751VxB3NIzhvZYSm
-	 kN/9R/u0qKuACO+ZFMINJtQ4V3Uh8U0Lkgc+Xd+Ljo/RIzbM32e/J2vGfryvgTZGslLqq
-	 xkAA+QE4mDMQBtjyUWPZaj2xKRtjwRYApM/gJYQxTtcvJOwlQUR0aIx/jp1fUWUO9cw==
+	t=1798682495;
+	b=EbF0Ix4KIYtEnYz2yT7jX1ccvouPE/0JmTAWpgDPcwcnOezeTgXMO699wAZsXEJc3QZ/
+	 UHQYANO+sj2peRzaNpG0oEVhe/BK5i7k39PuULPBBB2SstZkszAbF87w2zXPtxbh0zxNU
+	 OGwbbOTFALRIiNVhQbam1Mw/H4XkCtgUHI/9BKjVbIO5yvU4FqihrluoUjLxhO16ZIiC8
+	 2dba2zrwYR0erBSIaCjQnJjRRVqdQdI1CexVVcXNH/Nr3/r83cdLIwjDiMJI1Y3jWH5qS
+	 ewr3V5APXtrLNT3+02PNT1ormbQQeu/7da1i6GZhfpHv3PHd9Eh/jlKHEdG9NBQQHvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682495;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zh8mi06keV9APcTlHV3Wmi9ZYCaBUUqoSJ9PU+5VOWA=;
-	b=tX0UllkzsScAyZTl+o4CpqwiScaksr0cS/3t031itoggrQKwGwuZa9BU7l/afVHEH52H
-	 Z8V+wGlmTkfRtJu7QyYB25YzlCj7uBSTJcmVlvjUuwLASB5RdavxQI0BbxX6WIajfXvF4
-	 kVJ5zdiQUVzoaIoEBMyrc8btVhNSCM+jc078mzzxSqyy/l3xgf/h2JJbAz6WBSvQWeoZl
-	 x1WOm93hsK770sfCUAXEvg79WwObUzjwca4fN4/p/zQQS0hCvbtro6FyqBm4SewSL4Xwx
-	 /JkJYwZX1x+dEsXitg0BOsCfsmqHPPC7ufYyE5Ppd9NPZ8K66Qg4G/X09LhGVxiHGtw==
+	bh=wkJnohW4QlTmqldt4esO0ziVchwRpnlPZuhfULLb3x4=;
+	b=peHiRJIp9icgjPygE1SQUHvtZ/SzJrt/6KK8lmzdmP1meH+/GGlKJZ8giJXxAtY+GgZY
+	 v/g66nBRXYLRnUipcpXy34Dbrwz6XfknUcJYiGkK8kea7+1IFU9LVx6xFU4K3rpiCotmo
+	 iYwufOYHBugpl/0Um9TLu172e63H2UJXAg4dXoV3DxhPBvI+wZrjGtFtgOaVXxBEeK1Ny
+	 rw6namqoh2Hgk/FUNRd+FvcnghiL5MSq/lPRwIMYxz9tdVVbzS22o5EDJeeWMf8HpuU60
+	 Ak712QXPiew1d+dH/dE0ZzeJQdt3qe0Lu9Z0XrGdTPUdFy1NMGtcj2JOOo3UwFpQLdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZdOO/4BL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9uRjFC4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A2C606A68A
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 02:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F85A606A686
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 02:01:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdOO/4BL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C07E1F000DB;
-	Thu, 31 Dec 2026 02:01:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9uRjFC4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B4C01F000DD;
+	Thu, 31 Dec 2026 02:01:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798682494;
-	bh=zh8mi06keV9APcTlHV3Wmi9ZYCaBUUqoSJ9PU+5VOWA=;
+	s=k20260515; t=1798682495;
+	bh=wkJnohW4QlTmqldt4esO0ziVchwRpnlPZuhfULLb3x4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZdOO/4BLM9pgd2NI9dfwAve5YAjyd6FC0Z7wm89fN9BZvdPek1+jj/8yV1SaVwW7I
-	 xIYkHfL0FbCbJ48pabLvE9OVkjnxKM2iia1KMeKhHLLk9/vYsHjG+rdBVH1+koXMw4
-	 CFxRlWxHFZUWaQYBszuYTOoITggt1T6bnlK8mxT3hth7TnFbAO40ejHyeiCRgFv4cy
-	 FVQp1gWXkVyOQYwOsXfkHczoDrwVJaEguowYsOITbwGm1KyfKcs00xRgT7zQC4Uzkc
-	 EIxTZTWtU+fvMkeyxxR2rU+4OJihQYgXM+j0/yF2S5bzHHL7Md4T5I0esUBqxL4FXK
-	 LVNfkmFrK2w5w==
+	b=P9uRjFC4zAq8CiBCWA+tu/bXMNk6/m9cYp6AEndHKInBpv3OLjP02JtJezvdhEnX5
+	 fSnuPBuQkiLyWgDT7AGFQUpSYC183eNvENpbPUzhTJkOTUC0melXPYZ8iXhzL2z8W0
+	 YQwxeYtrsIoH5/ugRPaSC154PHsihnM9NdCK8G6yBSv1I5ehKEcZ0s8HVodY0vos7n
+	 MLkaEaPubT4zAar1NE5enCnmFdjv590neP5fjEudjBRS302FnsVCbMG4lbXK0xe9uE
+	 rwrTXEN1nQOXV5gtrqncNmr9pZSRUdC8L0HbOjkxOEn9Q9CIvtsJvt1U8BodXw9AZ8
+	 ggOcT2HnsvpdQ==
 From: Sasha Levin <sashal@kernel.org>
 To: Shahed Shaikh <shshaikh@marvell.com>,
 	Manish Chopra <manishc@marvell.com>,
@@ -49,9 +49,9 @@ To: Shahed Shaikh <shshaikh@marvell.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
 Cc: netdev@vger.kernel.org
-Subject: [PATCH net v3 1/2] qlcnic: remove PCI error recovery for 82xx adapters
-Date: Wed, 30 Dec 2026 21:01:29 -0500
-Message-ID: <20261231020130.320460-2-sashal@kernel.org>
+Subject: [PATCH net v3 2/2] qlcnic: don't sleep under RCU in qlcnic_restore_indev_addr()
+Date: Wed, 30 Dec 2026 21:01:30 -0500
+Message-ID: <20261231020130.320460-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261231020130.320460-1-sashal@kernel.org>
 References: <20261231020130.320460-1-sashal@kernel.org>
@@ -66,251 +66,199 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-qlcnic_82xx_io_slot_reset() takes RTNL and calls qlcnic_attach_func(),
-which takes it again in qlcnic_up() if the interface is up. So since v4.7
-the recovery from a fatal PCI error hangs once the firmware is back, and
-so do all other RTNL users. Nobody can be using this, so remove it.
+qlcnic_restore_indev_addr() holds rcu_read_lock() while it programs the
+IPv4 addresses of the VLAN devices. Only SR-IOV VFs advertise
+NETIF_F_HW_VLAN_CTAG_FILTER, so only they have bits set in adapter->vlans
+and run this loop. Programming an address on a VF takes a mutex and waits
+for the PF to reply, so the task sleeps inside an RCU read-side critical
+section, for example on "ip link set <vf> down" with an addressed VLAN on
+top.
 
-A fatal error now only stops and disables the adapter, also during the
-driver's own firmware recovery or "ethtool -p". Keep error_detected() and
-slot_reset() for the iSCSI and FCoE functions of the card: the PCI core
-gives up on them too if the first is missing or the second fails. Remove
-and shutdown don't disable it again. 83xx and 84xx recovery stays as it is.
+On all adapters, firmware recovery and resume also walk the address list
+of the main device after qlcnic_up() has dropped RTNL. An address that is
+deleted at that moment can be freed while it is still in use.
 
-Found by code review. Tested in an x86_64 VM on a modified kernel: a test
-harness runs the 82xx handlers on a stand-in SR-IOV VF, and aer_inject
-reports a fatal error. Without this patch, where the harness skips the
-interrupt setup and firmware restart, the recovery hangs. With it the VF is
-disabled, also in the two cases above, and another function of the device
-recovers. Not tested on QLogic hardware or with selftests.
+Make qlcnic_restore_indev_addr() require RTNL, which also keeps the VLAN
+devices and their addresses in place, and use RCU for the VLAN device
+lookup only. On the paths that do not hold RTNL, bring the device up and
+restore its addresses in one RTNL section, and do neither if the interface
+was closed meanwhile.
 
-Fixes: 50d65d78897f ("qlcnic: protect qlicnic_attach_func with rtnl_lock")
+The sleep was found with slockdep, a static lock-order checker, the
+unprotected walk by code review. Both were reproduced in an x86_64 VM on a
+modified kernel: a test harness added to the driver registers a stand-in
+SR-IOV VF without QLogic hardware. The "ip link set" case above triggers
+the might_sleep() and lockdep reports, with no delay added. The harness
+makes the address commands abort before they wait for a PF, so in the
+address deletion tests it sleeps for 2 seconds after each one that the
+restore sends. Deleting an address of the main device during
+qlcnic_sriov_vf_attach() then triggers a KASAN use-after-free report. With
+the fix neither is seen, and deleting an address of the main or the VLAN
+device is clean in all five changed callers. Tested only with stand-in VFs
+on modified kernels, not on QLogic hardware or with selftests.
+
+Fixes: af19b49152bd ("qlcnic: Qlogic ethernet driver for CNA devices")
+Fixes: 91b7282b613d ("qlcnic: Support VLAN id config.")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-v3: Remove the recovery instead of fixing the deadlock. This also drops
-    the shared "AER resume handler not registered" message, which 82xx
-    would now log after every non-fatal error.
-v2: New patch.
-v2: https://lore.kernel.org/all/20261224125259.3896312-2-sashal@kernel.org/
+v3: No change.
+v2: Hold RTNL for the address walks, cover the main device too.
+v2: https://lore.kernel.org/all/20261224125259.3896312-3-sashal@kernel.org/
 
- .../net/ethernet/qlogic/qlcnic/qlcnic_main.c  | 138 ++++--------------
- 1 file changed, 25 insertions(+), 113 deletions(-)
+ drivers/net/ethernet/qlogic/qlcnic/qlcnic.h   |  2 ++
+ .../ethernet/qlogic/qlcnic/qlcnic_83xx_init.c |  9 ++----
+ .../net/ethernet/qlogic/qlcnic/qlcnic_hw.c    |  7 ++---
+ .../net/ethernet/qlogic/qlcnic/qlcnic_main.c  | 31 +++++++++++++------
+ .../qlogic/qlcnic/qlcnic_sriov_common.c       | 13 +++-----
+ 5 files changed, 33 insertions(+), 29 deletions(-)
 
+diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic.h b/drivers/net/ethernet/qlogic/qlcnic/qlcnic.h
+index 9728d583b8919..ac2c6a5f59cd2 100644
+--- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic.h
++++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic.h
+@@ -1681,6 +1681,8 @@ void qlcnic_set_eswitch_port_features(struct qlcnic_adapter *,
+ int qlcnic_setup_tss_rss_intr(struct qlcnic_adapter  *);
+ void qlcnic_down(struct qlcnic_adapter *, struct net_device *);
+ int qlcnic_up(struct qlcnic_adapter *, struct net_device *);
++int qlcnic_up_and_restore_addr(struct qlcnic_adapter *adapter,
++			       struct net_device *netdev);
+ void __qlcnic_down(struct qlcnic_adapter *, struct net_device *);
+ void qlcnic_detach(struct qlcnic_adapter *);
+ void qlcnic_teardown_intr(struct qlcnic_adapter *);
+diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_83xx_init.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_83xx_init.c
+index ff337a917243b..918aae48c85f2 100644
+--- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_83xx_init.c
++++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_83xx_init.c
+@@ -429,12 +429,9 @@ static void qlcnic_83xx_idc_attach_driver(struct qlcnic_adapter *adapter)
+ {
+ 	struct net_device *netdev = adapter->netdev;
+ 
+-	if (netif_running(netdev)) {
+-		if (qlcnic_up(adapter, netdev))
+-			goto done;
+-		qlcnic_restore_indev_addr(netdev, NETDEV_UP);
+-	}
+-done:
++	if (netif_running(netdev))
++		qlcnic_up_and_restore_addr(adapter, netdev);
++
+ 	netif_device_attach(netdev);
+ }
+ 
+diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_hw.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_hw.c
+index e58176badc1f2..8ececcdd5ab94 100644
+--- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_hw.c
++++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_hw.c
+@@ -1673,11 +1673,8 @@ int qlcnic_82xx_resume(struct qlcnic_adapter *adapter)
+ 		return err;
+ 	}
+ 
+-	if (netif_running(netdev)) {
+-		err = qlcnic_up(adapter, netdev);
+-		if (!err)
+-			qlcnic_restore_indev_addr(netdev, NETDEV_UP);
+-	}
++	if (netif_running(netdev))
++		err = qlcnic_up_and_restore_addr(adapter, netdev);
+ 
+ 	netif_device_attach(netdev);
+ 	qlcnic_schedule_work(adapter, qlcnic_fw_poll_work, FW_POLL_DELAY);
 diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-index 6c48cdaf25c0f..60b15c4e56165 100644
+index 60b15c4e56165..2a898da380795 100644
 --- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
 +++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-@@ -81,7 +81,6 @@ static void qlcnic_82xx_dev_request_reset(struct qlcnic_adapter *, u32);
- static irqreturn_t qlcnic_82xx_clear_legacy_intr(struct qlcnic_adapter *);
- static pci_ers_result_t qlcnic_82xx_io_slot_reset(struct pci_dev *);
- static int qlcnic_82xx_start_firmware(struct qlcnic_adapter *);
--static void qlcnic_82xx_io_resume(struct pci_dev *);
- static void qlcnic_82xx_set_mac_filter_count(struct qlcnic_adapter *);
- static pci_ers_result_t qlcnic_82xx_io_error_detected(struct pci_dev *,
- 						      pci_channel_state_t);
-@@ -588,7 +587,6 @@ static struct qlcnic_hardware_ops qlcnic_hw_ops = {
- 	.read_phys_port_id		= qlcnic_82xx_read_phys_port_id,
- 	.io_error_detected		= qlcnic_82xx_io_error_detected,
- 	.io_slot_reset			= qlcnic_82xx_io_slot_reset,
--	.io_resume			= qlcnic_82xx_io_resume,
- 	.get_beacon_state		= qlcnic_82xx_get_beacon_state,
- 	.enable_sds_intr		= qlcnic_82xx_enable_sds_intr,
- 	.disable_sds_intr		= qlcnic_82xx_disable_sds_intr,
-@@ -2106,6 +2104,10 @@ int qlcnic_diag_alloc_res(struct net_device *netdev, int test)
- 	int ring;
- 	int ret;
+@@ -1902,6 +1902,22 @@ int qlcnic_up(struct qlcnic_adapter *adapter, struct net_device *netdev)
+ 	return err;
+ }
  
-+	/* A PCI error has disabled the adapter */
-+	if (test_bit(__QLCNIC_AER, &adapter->state))
-+		return -EIO;
++int qlcnic_up_and_restore_addr(struct qlcnic_adapter *adapter,
++			       struct net_device *netdev)
++{
++	int err = 0;
 +
- 	netif_device_detach(netdev);
++	rtnl_lock();
++	if (netif_running(netdev)) {
++		err = __qlcnic_up(adapter, netdev);
++		if (!err)
++			qlcnic_restore_indev_addr(netdev, NETDEV_UP);
++	}
++	rtnl_unlock();
++
++	return err;
++}
++
+ void __qlcnic_down(struct qlcnic_adapter *adapter, struct net_device *netdev)
+ {
+ 	int ring;
+@@ -3616,14 +3632,9 @@ qlcnic_attach_work(struct work_struct *work)
+ attach:
+ 	qlcnic_dcb_get_info(adapter->dcb);
  
- 	if (netif_running(netdev))
-@@ -2746,7 +2748,8 @@ static void qlcnic_remove(struct pci_dev *pdev)
- 	qlcnic_release_firmware(adapter);
- 
- 	pci_release_regions(pdev);
--	pci_disable_device(pdev);
-+	if (pci_is_enabled(pdev))
-+		pci_disable_device(pdev);
- 
- 	if (adapter->qlcnic_wq) {
- 		destroy_workqueue(adapter->qlcnic_wq);
-@@ -2763,7 +2766,8 @@ static void qlcnic_shutdown(struct pci_dev *pdev)
- 	if (__qlcnic_shutdown(pdev))
- 		return;
- 
--	pci_disable_device(pdev);
-+	if (pci_is_enabled(pdev))
-+		pci_disable_device(pdev);
- }
- 
- static int __maybe_unused qlcnic_suspend(struct device *dev_d)
-@@ -3731,89 +3735,6 @@ void qlcnic_fw_poll_work(struct work_struct *work)
- 	qlcnic_schedule_work(adapter, qlcnic_fw_poll_work, FW_POLL_DELAY);
- }
- 
--static int qlcnic_is_first_func(struct pci_dev *pdev)
--{
--	struct pci_dev *oth_pdev;
--	int val = pdev->devfn;
--
--	while (val-- > 0) {
--		oth_pdev = pci_get_domain_bus_and_slot(pci_domain_nr
--			(pdev->bus), pdev->bus->number,
--			PCI_DEVFN(PCI_SLOT(pdev->devfn), val));
--		if (!oth_pdev)
--			continue;
--
--		if (oth_pdev->current_state != PCI_D3cold) {
--			pci_dev_put(oth_pdev);
--			return 0;
--		}
--		pci_dev_put(oth_pdev);
--	}
--	return 1;
--}
--
--static int qlcnic_attach_func(struct pci_dev *pdev)
--{
--	int err, first_func;
--	struct qlcnic_adapter *adapter = pci_get_drvdata(pdev);
--	struct net_device *netdev = adapter->netdev;
--
--	err = pci_enable_device(pdev);
--	if (err)
--		return err;
--
--	pci_set_master(pdev);
--	pci_restore_state(pdev);
--
--	first_func = qlcnic_is_first_func(pdev);
--
--	if (qlcnic_api_lock(adapter))
--		return -EINVAL;
--
--	if (adapter->ahw->op_mode != QLCNIC_NON_PRIV_FUNC && first_func) {
--		adapter->need_fw_reset = 1;
--		set_bit(__QLCNIC_START_FW, &adapter->state);
--		QLC_SHARED_REG_WR32(adapter, QLCNIC_CRB_DEV_STATE,
--				    QLCNIC_DEV_INITIALIZING);
--		QLCDB(adapter, DRV, "Restarting fw\n");
--	}
--	qlcnic_api_unlock(adapter);
--
--	err = qlcnic_start_firmware(adapter);
--	if (err)
--		return err;
--
--	qlcnic_clr_drv_state(adapter);
--	kfree(adapter->msix_entries);
--	adapter->msix_entries = NULL;
--	err = qlcnic_setup_intr(adapter);
--
--	if (err) {
--		kfree(adapter->msix_entries);
--		netdev_err(netdev, "failed to setup interrupt\n");
--		return err;
--	}
--
 -	if (netif_running(netdev)) {
--		err = qlcnic_attach(adapter);
--		if (err) {
--			qlcnic_clr_all_drv_state(adapter, 1);
--			clear_bit(__QLCNIC_AER, &adapter->state);
--			netif_device_attach(netdev);
--			return err;
--		}
--
--		err = qlcnic_up(adapter, netdev);
--		if (err)
+-		if (qlcnic_up(adapter, netdev))
 -			goto done;
 -
 -		qlcnic_restore_indev_addr(netdev, NETDEV_UP);
 -	}
-- done:
--	netif_device_attach(netdev);
--	return err;
--}
--
- static pci_ers_result_t qlcnic_82xx_io_error_detected(struct pci_dev *pdev,
- 						      pci_channel_state_t state)
- {
-@@ -3826,47 +3747,40 @@ static pci_ers_result_t qlcnic_82xx_io_error_detected(struct pci_dev *pdev,
- 	if (state == pci_channel_io_normal)
- 		return PCI_ERS_RESULT_RECOVERED;
++	if (netif_running(netdev))
++		qlcnic_up_and_restore_addr(adapter, netdev);
  
--	set_bit(__QLCNIC_AER, &adapter->state);
--	netif_device_detach(netdev);
-+	/* There is no recovery, so the bit is never cleared */
-+	if (test_and_set_bit(__QLCNIC_AER, &adapter->state))
-+		return PCI_ERS_RESULT_DISCONNECT;
+-done:
+ 	netif_device_attach(netdev);
+ 	adapter->fw_fail_cnt = 0;
+ 	adapter->flags &= ~QLCNIC_FW_HANG;
+@@ -3995,16 +4006,18 @@ void qlcnic_restore_indev_addr(struct net_device *netdev, unsigned long event)
+ 	struct net_device *dev;
+ 	u16 vid;
  
-+	dev_err(&pdev->dev, "PCI error, disabling the adapter\n");
++	ASSERT_RTNL();
 +
-+	/* The work can attach the interface again, so stop it first */
- 	cancel_delayed_work_sync(&adapter->fw_work);
+ 	qlcnic_config_indev_addr(adapter, netdev, event);
  
-+	rtnl_lock();
-+	netif_device_detach(netdev);
-+
- 	if (netif_running(netdev))
--		qlcnic_down(adapter, netdev);
-+		__qlcnic_down(adapter, netdev);
- 
- 	qlcnic_detach(adapter);
- 	qlcnic_teardown_intr(adapter);
-+	rtnl_unlock();
- 
- 	clear_bit(__QLCNIC_RESETTING, &adapter->state);
- 
--	pci_save_state(pdev);
- 	pci_disable_device(pdev);
- 
--	return PCI_ERS_RESULT_NEED_RESET;
-+	return PCI_ERS_RESULT_DISCONNECT;
+-	rcu_read_lock();
+ 	for_each_set_bit(vid, adapter->vlans, VLAN_N_VID) {
++		rcu_read_lock();
+ 		dev = __vlan_find_dev_deep_rcu(netdev, htons(ETH_P_8021Q), vid);
++		rcu_read_unlock();
+ 		if (!dev)
+ 			continue;
+ 		qlcnic_config_indev_addr(adapter, dev, event);
+ 	}
+-	rcu_read_unlock();
  }
  
- static pci_ers_result_t qlcnic_82xx_io_slot_reset(struct pci_dev *pdev)
+ static int qlcnic_netdev_event(struct notifier_block *this,
+diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_sriov_common.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_sriov_common.c
+index 72d0258cff00e..b556ce29ba147 100644
+--- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_sriov_common.c
++++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_sriov_common.c
+@@ -1707,10 +1707,8 @@ static void qlcnic_sriov_vf_attach(struct qlcnic_adapter *adapter)
  {
--	pci_ers_result_t res;
--
--	rtnl_lock();
--	res = qlcnic_attach_func(pdev) ? PCI_ERS_RESULT_DISCONNECT :
--					 PCI_ERS_RESULT_RECOVERED;
--	rtnl_unlock();
--
--	return res;
--}
--
--static void qlcnic_82xx_io_resume(struct pci_dev *pdev)
--{
--	u32 state;
--	struct qlcnic_adapter *adapter = pci_get_drvdata(pdev);
-+	/* Another function asked for the reset. Make sure that this one is
-+	 * stopped, and don't let its vote fail the recovery of the others.
-+	 */
-+	qlcnic_82xx_io_error_detected(pdev, pci_channel_io_frozen);
+ 	struct net_device *netdev = adapter->netdev;
  
--	state = QLC_SHARED_REG_RD32(adapter, QLCNIC_CRB_DEV_STATE);
--	if (state == QLCNIC_DEV_READY && test_and_clear_bit(__QLCNIC_AER,
--							    &adapter->state))
--		qlcnic_schedule_work(adapter, qlcnic_fw_poll_work,
--				     FW_POLL_DELAY);
-+	return PCI_ERS_RESULT_NONE;
+-	if (netif_running(netdev)) {
+-		if (!qlcnic_up(adapter, netdev))
+-			qlcnic_restore_indev_addr(netdev, NETDEV_UP);
+-	}
++	if (netif_running(netdev))
++		qlcnic_up_and_restore_addr(adapter, netdev);
+ 
+ 	netif_device_attach(netdev);
  }
+@@ -2146,11 +2144,8 @@ static int qlcnic_sriov_vf_resume(struct qlcnic_adapter *adapter)
  
- static pci_ers_result_t qlcnic_io_error_detected(struct pci_dev *pdev,
-@@ -3903,8 +3817,6 @@ static void qlcnic_io_resume(struct pci_dev *pdev)
+ 	err = qlcnic_sriov_channel_cfg_cmd(adapter, QLCNIC_BC_CMD_CHANNEL_INIT);
+ 	if (!err) {
+-		if (netif_running(netdev)) {
+-			err = qlcnic_up(adapter, netdev);
+-			if (!err)
+-				qlcnic_restore_indev_addr(netdev, NETDEV_UP);
+-		}
++		if (netif_running(netdev))
++			err = qlcnic_up_and_restore_addr(adapter, netdev);
+ 	}
  
- 	if (hw_ops->io_resume)
- 		hw_ops->io_resume(pdev);
--	else
--		dev_err(&pdev->dev, "AER resume handler not registered.\n");
- }
- 
- 
+ 	netif_device_attach(netdev);
 -- 
 2.53.0
 
