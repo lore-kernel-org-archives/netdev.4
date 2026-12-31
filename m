@@ -1,63 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798748626;
-	b=UCozvclbgyNzYIgrRm2TZx5lpCNJqA5VoEmQJ/FcOC4txq04ZucYlzNaFuUD8lvW4qft
-	 JRPWMSGWUONRKdz8xVsKxUR5p9myN1d4ce+r+5GpmfW3P2gDoWDSi6pbh1xE/eaCMqE4q
-	 teyzd6LvvIo4K+kYv/uwHqhe9xxbN+YyYoKKgcgScCX53bEvTmTIAuYRbISn7lzv80gSI
-	 MgomfiUqN+DakwZ/1BLaFdZMYZ2Fm2TUiBQo0xKGDTiFY/G8D9kTZwG/y3qH++qmfX89n
-	 aQsdeDAjjnT+RrPx9RS99hNYxraXWwIClRSs/yzmmVXGPo8WF340p9MUQGBj7CbQrYg==
+	t=1798748681;
+	b=IGXcFhH0INKADWYzOK1Lc2KkJ607FdR36Ge8Nhauo9NMZyaF5h6jdfHA+C19E89gDWDE
+	 poMafj6ZGD2aj2+vQgWKrCpw6RfE4GOHh2aiNKumZd9fNyNJoQDzMY2cZvEQ8RGve8mjG
+	 1x4QilD6b1W45VPwqx3omxbqv/6MQBJqQlTO24prZghsA8D+/u0aZbqi6X0F/f7URjair
+	 30lRBHzYxU340uF9erAbTI7ErndxcwFA433LRzcN/cDruoA86nr6YOa4DbAGfvQtOC21y
+	 UjIQE0Hb8DDp+rd0v6Fg8r0+5wPMnPS5nHZsEVBN6Y97nmgauaMST/UWdr+fvDUe9YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798748626;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eO4lg734ce1nSpcaw4/OYqSPt94/Le83qleAoNPxol8=;
-	b=SASQJrvVLzqMOT48znX8mMx495nTAUmUcHZHDnbYtedyRXk1Bg0rDkm57ArexQJp3VoS
-	 BYM5WtHTTEZD0rHmHeuk/7WaMbsq5kR36t/NRBPB2+QWl2EI7/leRYNljrlae/TG0o4rv
-	 2fMZZgR1tSG/jNAh57Dypby4ifDWCBdpTizclDj4d4G4SqZ+01nF8PmBSui3SCpi3cFUl
-	 zpKGiQGAISd8aJvL2JSHcQ8goH1nKKSmEeXod4EhXX0sgTBdaUZvIo5mpevjYYfSXZgN3
-	 JT2ZDHPfQMoN4vUC1ZxDhCO5cABvTwQbSFAFusu/4W3WQxbla1gNIdhWt8q5Vkascnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798748681;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=RaPQq2PUQ1OjjzYISUqmeSK9SOCoBTvO6v4xP7A2f0c=;
+	b=HfuGvrLLZwGV7cdplyg5CsSQYH7hmXnsPK9lq+GomKwQvZA2PESrE3SJpjZBdt+euKm1
+	 XwY8vxVBXeBmdJk71Z+628i4FeVeLCOgHtF1KV6/7nAcy41lpgtezcfnrxyqBiRqYX0hX
+	 +BwGQ+9Zc8DMZWTpTPyeUyafQxDynPvi0GCE7cG/pKoaajuaLyzLdS5VA2mP0sRbASSZa
+	 GLc4KknvWGOMhya5EuFQNXBT/q4ZQhi/7c6l+oJYiu9q7YCc7FzXAr+kluotOBimbmPgT
+	 X4i95TpF0vfgGpm19dK4G1GAMa9LINWQ+xsXyIQSswtgw8zxixXvVIyfKCB1nkGlNyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZvT0LsU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NqdhPnP8;
+	arc=none smtp.remote-ip=209.85.160.199
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B1B606A699;
-	Thu, 31 Dec 2026 20:23:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1299606A686
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 20:24:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1299606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZvT0LsU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF65A1F000D3;
-	Thu, 31 Dec 2026 20:23:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798748625;
-	bh=eO4lg734ce1nSpcaw4/OYqSPt94/Le83qleAoNPxol8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YZvT0LsU2mRoWyNeqsJSoq3EJe2QtMkQAdNuSnWA1kEGb0SLiMNjjJsgD+vixmzzC
-	 YrSPcLaobJf9S/O0B8AQTvE0QNm9C/gaqeVSTqWiaNGkzb6q4IrcS+ctApTj/Z5m38
-	 Vl1mZN/YZVbQabnpTTKUY9U7MCQrysRzXoh5L+VDk9IYo8LLOxSteBosVNFvTG+jRa
-	 LkCJkPryHIBXf0CTXr5TY6AhHkvwaGe8RVunziHXoh8MZWkvSc0LPp4RCZZUlT/3tW
-	 nTY/qroIb0HyQn0LnL9a9eBpjKO1hZsvSdjnXXh7KxNPRW7pFD8LlLFGxBFXmD684H
-	 Z4uDE6g9gd08A==
-Subject: Re: [PATCH v3 2/2] NFSv4: reject id_resolver keys not requested by
- the idmapper
-From: netdev-bot+sashiko@kernel.org
-To: titouan.ameline@gmail.com
-Cc: netdev@vger.kernel.org, linux-nfs@vger.kernel.org,
- keyrings@vger.kernel.org, dhowells@redhat.com, jarkko@kernel.org,
- trondmy@kernel.org, anna@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, linux-kernel@vger.kernel.org,
- wang840925@gmail.com, willemb@google.com, horms@kernel.org,
- jlayton@kernel.org, bcodding@hammerspace.com, stfrench@microsoft.com,
- blum@kernel.org, nibi8z@proton.me
-Date: Thu, 31 Dec 2026 20:23:44 +0000
-Message-ID: <179874862443.2435140.6987144357235648048@kernel.org>
-In-Reply-To: <20261230194743.427843-3-titouan.ameline@gmail.com>
-References: <20261230194743.427843-3-titouan.ameline@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NqdhPnP8
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-5608e3fc383so84014591cf.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 12:24:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798748680; x=1799353480; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RaPQq2PUQ1OjjzYISUqmeSK9SOCoBTvO6v4xP7A2f0c=;
+        b=NqdhPnP800DhKMIczx/ejda23yOnNeJbSxpNxghiznhomaT0b0oA1jq9TQq0o9NnNH
+         hoAcVseRbluSrWjzCy70oDTAq2t5+o6hEd9H+mYwLn7NNQyDbDdNAGHFg7QiF9AjM+0y
+         8oddlEUhAr+7B+ySOD0F56E/gS7SthSUAuo/OOMq3pSN89Q7rRt8ivrD3728J8szzkLl
+         ROTL1RTu917c9pnfpnWuvPMmZ6CcGOGKQqhOR/GAiAi3C3hQH7f2KdTNk0/XZOkXSSfc
+         C3jkmEjZzUI7+9Y4mDTiynMUP9VXyOJwUJsQ2G4D27IRlmMtvSUQMz6ci+bZQ88FRUuC
+         b61w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798748680; x=1799353480;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RaPQq2PUQ1OjjzYISUqmeSK9SOCoBTvO6v4xP7A2f0c=;
+        b=0NT7cBo4w11rk2kxCWJGfu/yByj3/ixvImdLTP9JHSJ5Y/GyMp4RLxBLeLpRYB8xFz
+         2VgAcyTENOEPYqR0DwB08wQ+8AELNrYUz3ydoZYZy54hn1Po/snPm80VnRfB9QNPxsTm
+         CZhw2Vys+N+lQ8QOyL+Omex4Amr9yypEm+KoA2KPaK0Q1w02kpM00hEfr7yHWuTig+fz
+         6K3mC5wbU06y65xQz3/3cA8x6aJJetcGpRlxy+vMvf+YUZjKUvZoZmQdnHa1FpA7xXPm
+         /T8ahVg4Qnef/JaJ0LO81dKj/dD3BE2wHlSDmcRxACqWFCuoR9kY3CLD1tEIUl7DN621
+         odmQ==
+X-Forwarded-Encrypted: i=1; AL+hErGRdcInGS1aAt9NTFBUwdxfADTJ0yfvuYy7BtDEOS7kLiuHI9WR881spEVzArSUMQoTOKEPUck=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8K45SN6I3SWZPD7NUYPrcN64l+lFkYYFurB2t23MDrXYLLYhs
+	YmNpRHTtwP3BIOwD6ojPsFuSIjL+RnQCwbcwIjMD8s6o/4XXDHfl5WhglJT9r+bRZno47fzGj76
+	ncP0X2ALeYQ==
+X-Received: from qvnq9.prod.google.com ([2002:a0c:fa09:0:b0:926:4c54:fc00])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:507:b0:560:7599:80c7
+ with SMTP id d75a77b69052e-5608f48ba0bmr556721411cf.44.1798748679568; Thu, 31
+ Dec 2026 12:24:39 -0800 (PST)
+Date: Thu, 31 Dec 2026 15:24:38 -0500
+In-Reply-To: <20261230121347.672-1-yimingqian591@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,154 +77,157 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261230121347.672-1-yimingqian591@gmail.com>
+Message-ID: <willemb.3a89da322caf6@google.com>
+Subject: Re: [PATCH] net: core: add shared-frag marker GRO regression test
+From: Willem de Bruijn <willemb@google.com>
+To: Yiming Qian <yimingqian591@gmail.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Yiming Qian wrote:
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+For future: add target-tree: [PATCH net-next]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> skb_gro_receive() must preserve SKBFL_SHARED_FRAG when it moves shared
+> frags into an aggregate or chains the incoming skb into frag_list.  The
+> frag_list path otherwise leaves the aggregate with the marker clear,
+> even though its child retains shared page-cache or user-backed frags.
 
-New issues:
-- [High] Double key_put() on the `.id_resolver` keyring in the error path
-  of nfs_idmap_init() (fs/nfs/nfs4idmap.c).
-- [Low] The commit message is not self-contained and does not state the
-  impact or the full behaviour change.
+The commit message describes both moving shared frags and chaining into
+frag_list, yet the test only covers the frag_list fallback with lp == p.
 
---
+In skb_gro_receive() the trickier case from commit 48f6a5356a33 ("net:
+skbuff: propagate shared-frag marker through frag-transfer helpers") is
+moving frags into an existing frag_list tail (lp != p), where both p and
+lp must receive SKBFL_SHARED_FRAG, alongside the sibling
+skb_gro_receive_list() helper.
 
-NFSv4: reject id_resolver keys not requested by the idmapper
-
-This commit adds a vet_description() hook to the id_resolver key type so that
-keys can only be created with the idmapper's own credentials. It also moves
-the setup of the cache credentials ahead of key type registration in
-nfs_idmap_init(), so the hook does not see a NULL id_resolver_cache.
-
-> The id_resolver key type has exactly the same shape as dns_resolver. No
-> vet_description() and no ->request_key(), so an unprivileged task can
-> create an id_resolver key with a description it chooses, and the kernel
-> runs /sbin/request-key for it.
->
-> This patch is more defense in depth of the same kind of patterns !
->
-> Did the same as first patch about publish cache credentials before
-> registering the key type so the new vet_description cant observe a
-> NULL cache during module load
-
-[Severity: Low]
-This isn't a bug in the code, but could the commit message be made
-self-contained and describe the full behavior change?
-
-"Did the same as first patch" doesn't identify the related commit. Could it be
-named by subject, "keys, dns: reject dns_resolver keys not requested by the
-kernel"?
-
-The message calls this "defense in depth", but it also carries Fixes: and
-Reported-by: tags and describes an unprivileged task triggering
-/sbin/request-key. What does that upcall give the caller for id_resolver, and
-is this meant as a security fix or as optional hardening?
-
-The message only mentions unprivileged tasks, but the check in
-id_resolver_vet_description() applies to every caller:
-
-	if (current_cred() != id_resolver_cache)
-		return -EPERM;
-
-Creating an id_resolver key with add_key(2) or request_key(2) now fails with
--EPERM for root as well, for example when testing the request-key.conf rule
-with keyctl. Can the message say that all userspace creation of this key type
-is now refused?
-
-On the reordering, the same check already returns -EPERM when
-id_resolver_cache is NULL. Could the message mention that the hook fails
-closed in that window?
-
-> diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-> index bc397110d977f..e8a270fc13e8d 100644
-> --- a/fs/nfs/nfs4idmap.c
-> +++ b/fs/nfs/nfs4idmap.c
-
-[ ... ]
-
-> @@ -217,6 +225,11 @@ int nfs_idmap_init(void)
->  		goto failed_put_cred;
->  	}
+Consider extending this test (or adding cases) to cover the frag-move path
+(including lp != p) and skb_gro_receive_list().
+ 
+> The production propagation is already present.  Add a KUnit regression
+> test which exercises the frag_list path and checks that both the
+> aggregate and the chained skb retain the shared-frag state.
+> 
+> Signed-off-by: Yiming Qian <yimingqian591@gmail.com>
+> ---
+>  net/core/gro.c      |  2 ++
+>  net/core/net_test.c | 53 +++++++++++++++++++++++++++++++++++++++++++++
+>  2 files changed, 55 insertions(+)
+> 
+> diff --git a/net/core/gro.c b/net/core/gro.c
+> index c093fe388df..7ff101a82af 100644
+> --- a/net/core/gro.c
+> +++ b/net/core/gro.c
+> @@ -5,6 +5,7 @@
+>  #include <net/busy_poll.h>
+>  #include <trace/events/net.h>
+>  #include <linux/skbuff_ref.h>
+> +#include <kunit/visibility.h>
 >  
-> +	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-> +	cred->thread_keyring = keyring;
-> +	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-> +	id_resolver_cache = cred;
-> +
->  	ret = register_key_type(&key_type_id_resolver);
->  	if (ret < 0)
->  		goto failed_put_key;
-> @@ -225,15 +238,12 @@ int nfs_idmap_init(void)
->  	if (ret < 0)
->  		goto failed_reg_legacy;
+>  #define MAX_GRO_SKBS 8
 >  
-> -	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-> -	cred->thread_keyring = keyring;
-> -	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-> -	id_resolver_cache = cred;
+> @@ -230,6 +231,7 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
+>  	NAPI_GRO_CB(skb)->same_flow = 1;
 >  	return 0;
+>  }
+> +EXPORT_SYMBOL_IF_KUNIT(skb_gro_receive);
 >  
->  failed_reg_legacy:
->  	unregister_key_type(&key_type_id_resolver);
->  failed_put_key:
-> +	id_resolver_cache = NULL;
->  	key_put(keyring);
->  failed_put_cred:
->  	put_cred(cred);
+>  int skb_gro_receive_list(struct sk_buff *p, struct sk_buff *skb)
+>  {
+> diff --git a/net/core/net_test.c b/net/core/net_test.c
+> index 80b41a2b6d7..905da0594d9 100644
+> --- a/net/core/net_test.c
+> +++ b/net/core/net_test.c
+> @@ -5,6 +5,8 @@
+>  /* GSO */
+>  
+>  #include <linux/skbuff.h>
+> +#include <linux/netdevice.h>
+> +#include <net/gro.h>
+>  #include <net/gso.h>
+>  
+>  static const char hdr[] = "abcdefgh";
+> @@ -25,6 +27,56 @@ static void __init_skb(struct sk_buff *skb)
+>  	skb_shinfo(skb)->gso_size = GSO_TEST_SIZE;
+>  }
+>  
+> +static void gro_shared_frag_frag_list_test(struct kunit *test)
 
-[Severity: High]
-Can this error path in nfs_idmap_init() now drop the .id_resolver keyring
-reference twice?
+This inserts a GRO test in the GSO test section.
 
-keyring_alloc() returns the keyring with a single reference, and
+Better to add a new GRO section.
 
-	cred->thread_keyring = keyring;
 
-now hands that reference to the cred before either register_key_type() call,
-without an extra key_get().
+> +{
+> +	struct net_device *dev;
+> +	struct sk_buff *p, *skb;
+> +	struct page *page;
+> +	int err;
+> +
+> +	dev = alloc_netdev_dummy(0);
+> +	KUNIT_ASSERT_NOT_NULL(test, dev);
+> +
+> +	p = alloc_skb(64, GFP_KERNEL);
+> +	skb = alloc_skb(64, GFP_KERNEL);
+> +	page = alloc_page(GFP_KERNEL);
+> +	if (!p || !skb || !page) {
+> +		if (page)
+> +			__free_page(page);
+> +		kfree_skb(p);
+> +		kfree_skb(skb);
+> +		free_netdev(dev);
+> +		KUNIT_FAIL(test, "failed to allocate skbs");
+> +		return;
+> +	}
+> +
+> +	p->dev = dev;
+> +	skb->dev = dev;
+> +	skb_put(skb, 1);
+> +	skb_fill_page_desc(skb, 0, page, 0, 8);
+> +	skb->data_len = 8;
+> +	skb->len += 8;
+> +	skb->truesize += 8;
 
-If registering id_resolver or id_legacy fails, for example with -EEXIST
-because a key type of the same name already exists, the unwind does:
+Use skb_add_rx_frag
 
-nfs_idmap_init()
-  failed_put_key:
-    key_put(keyring)                      <- drops the only reference
-  failed_put_cred:
-    put_cred(cred)
-      put_cred_rcu()
-        key_put(cred->thread_keyring)     <- second put on the same key
+> +	skb_shinfo(p)->gso_size = 1;
+> +	skb_shinfo(skb)->flags |= SKBFL_SHARED_FRAG;
+> +	NAPI_GRO_CB(p)->last = p;
+> +	NAPI_GRO_CB(p)->count = 1;
+> +	NAPI_GRO_CB(skb)->count = 1;
+> +
+> +	err = skb_gro_receive(p, skb);
+> +	KUNIT_EXPECT_EQ(test, err, 0);
+> +	if (!err) {
+> +		KUNIT_EXPECT_TRUE(test, skb_has_shared_frag(p));
+> +		KUNIT_EXPECT_TRUE(test, skb_has_shared_frag(skb));
+> +		consume_skb(p);
+> +	} else {
+> +		kfree_skb(p);
+> +		kfree_skb(skb);
+> +	}
+> +
+> +	free_netdev(dev);
+> +}
+> +
+>  enum gso_test_nr {
+>  	GSO_TEST_LINEAR,
+>  	GSO_TEST_NO_GSO,
+> @@ -1929,6 +1981,7 @@ static void alloc_skb_with_frags_test_tail(struct kunit *test)
+>  }
+>  
+>  static struct kunit_case net_test_cases[] = {
+> +	KUNIT_CASE(gro_shared_frag_frag_list_test),
+>  	KUNIT_CASE(alloc_skb_with_frags_test_tail),
+>  	KUNIT_CASE_PARAM(gso_test_func, gso_test_gen_params),
+>  	KUNIT_CASE_PARAM(ip_tunnel_flags_test_run,
+> -- 
+> 2.34.1
+> 
 
-Would this underflow the key refcount, or write to freed memory if the key
-garbage collector has already freed the keyring by the time put_cred_rcu()
-runs?
-
-Before this patch, cred->thread_keyring was only assigned after both
-registrations succeeded, so the error path did a single put.
-
-Could the key_put(keyring) be dropped here, since put_cred(cred) now releases
-the keyring, or could cred->thread_keyring be set to NULL before the
-key_put()?
-
-init_dns_resolver() in net/dns_resolver/dns_key.c has the same double put
-after the companion commit "keys, dns: reject dns_resolver keys not requested
-by the kernel":
-
-	failed_put_key:
-		dns_resolver_cache = NULL;
-		key_put(keyring);
-	failed_put_cred:
-		put_cred(cred);
-
-Does it need the same fix?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230194743.427843-2-titouan.ameline%40gmail.com
+pw-bot: cr
