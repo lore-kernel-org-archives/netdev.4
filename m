@@ -1,59 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728033;
-	b=SMPW5qxGm9HSsi07vmUHyVFCxYQY/Cf+R3VcXYus4wx7QPdEgPi3bHzNI/iSFGAb6Hwl
-	 n7hxhpRV34JpAsxCzJIbu/vRtw8z+JwF0eRwpozkDw8YI1Wur4x/rolAkGOd5mOhOGDLX
-	 R7BWX+JFeCG9/qEWisiz/xsbSbTitmKD0fGuDPZRj9bkg9ybdKDdYszh13DRIP7YYgpoF
-	 19q5/rjWCxWNfj8XupRiQCjO0VxHOhE5GtzWD55csJsC4xDpObOs9shcltqVNH+ljjogk
-	 iF+e86NrZryD34SN0zUE0Q2My/9Q6u5UMaoPIMWavZBDME/GN9lzt+IeAxQa4p/k4Qg==
+	t=1798728093;
+	b=xdG/HSOzU8ASBQAomUSwpe13T/jhDj4E+QMgAlWYF9gdJ++KZRVQmPJgPnEjXc7J1hk9
+	 O1xX/pJL2eENeCpiwwa62hW7mWq/i2e4FPUty0z0mUhLfoOMDGRGcGSe3Ey1HEM3F1oIx
+	 EL9EMtn5pKdQ5pGB24BA+2edYQNkIF5xzzd63M1QhwTZUzl0CMpySQvTYvDmbgjzOnzZ1
+	 7NLVrRT26bjdP5jb2Jk721gnnmUjcQwtv81VoiGFHGFZfm+l0AjD5ezPRJQnqDBfsjrtV
+	 62V4HXqCIIT2ywKqrHELYH4Z77pxAtpidOtWGg10V4CnDRncSTPjzWzZc+8RysEUfUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728033;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=93dHoJqDFDTclVn2HdHVFSy+20uK0cRUfQB+sEI2IQw=;
-	b=vNC5CY6DNIUWkFCvQJ+OHoyjRJnmDXl+ZIp7+ZHadu0lUBA+M5gGsBSOe5t2oprm/SGh
-	 VW6mmhGmFiFA3HCx6SrhHpXstvjJ9/u6aqZWZT1WDWX2dn1mdYyviXk6SUs/0XKRhdHrr
-	 SB7SUnz6lW6U62fqU6k4ngCcgK5s4yl5XINrHg+i5f51v7n92yXIYvLJpwyadAfreoNWJ
-	 UZ9VkcIwzF6KzQd3Hd8GM/zeyTfKistqZPIHmCz1nJY3SzCacVhKUrAtaBUOZYVcsvZtD
-	 EHCq49m9mFrtGr0hTdT6+FfKvs/Y+IybuU3E1s/2fQv+Y58eHkKUL7NfTVPlShfiOPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Content-Type:MIME-Version:From:To:Subject:Date;
+	bh=K+H2Ey6uq42cyIzZtOkmwFK2gzTnP+gKcMDETjGhTm4=;
+	b=vszXy+XtFolG2WjVgeLPhmY+pRivN+HcfVNw0F5243Zp1ihZ5AX6jOWLjuQJvni4xM5S
+	 Z+15OBatMbO8G5q5s0rT3Q0zju+LpjT3vh3u0d7tzh5MoYUb968lkmhLsNAXSXrJTt5BI
+	 UfwTnfNpL72rSkMxwrJqmjW5SO4fXNnAAvckq1FYkU++umB2sL8wV+C5GyqO5uw5flNQC
+	 sfauEOXUg1XAdNB2PVJzHn/cdzyOLkrj0A/Zgyoba65PLGlHaODjwuCAEixI8noPVl3N3
+	 QlokW5m2co9lHYy6AqovKZ4kO1IUArc4WcnWcfcdmYkztDranjMgdMAu8slo7SmBA/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBg+McBk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXXIYT84;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57301606A31F;
-	Thu, 31 Dec 2026 14:40:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3018606A685
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:41:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3018606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBg+McBk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751151F000DA;
-	Thu, 31 Dec 2026 14:40:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798728033;
-	bh=93dHoJqDFDTclVn2HdHVFSy+20uK0cRUfQB+sEI2IQw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iBg+McBkje5N0Rfxb8WavrOxTQWBkbof+HFRa/Ev9QQF58i4Thf+4MQmPHeXpd5Zt
-	 xxRBCBLfQO+htBNish5z76tnLq7GcIQsLAAHQTOvk5CfbIAFDB2weMF9BjqRcC7981
-	 XAGnI885BIfqa47xlnjFsRF+Bzw8T8/VjorPPVl1/uaMyBPIRyrPSYHKslavn4jPkc
-	 MU62t9ToMrGom8cUFlMaaHHSIiViTxiPlEIeLpdP5yYmLKrpwMG3ULDLovDkrSzB1+
-	 8RqNKZQCAnGEVZqg02a9c5uljR0+YYSovRLrbvkv2lQMRN513opC4ywzfLeEH0lFmu
-	 rFiC4dEI11txg==
-Subject: Re: [PATCH net v3] net: via-rhine: pair full memory barriers on TX
- queue stop and wake
-From: netdev-bot+sashiko@kernel.org
-To: wangyang25@otcaix.iscas.ac.cn
-Cc: kevinbrace@bracecomputerlab.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 14:40:32 +0000
-Message-ID: <179872803202.2435140.8183678533378861771@kernel.org>
-In-Reply-To: <179851203060.207009.10057302332342784320@otcaix.iscas.ac.cn>
-References: <179851203060.207009.10057302332342784320@otcaix.iscas.ac.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXXIYT84
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f87a29ea46so9057045ad.1
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 06:41:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798728092; x=1799332892; darn=vger.kernel.org;
+        h=date:subject:to:from:mime-version:content-type:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=K+H2Ey6uq42cyIzZtOkmwFK2gzTnP+gKcMDETjGhTm4=;
+        b=dXXIYT84SiSPHk2W9Shp8vXtyDaY56E6/TG64ZPpVzwy3TXQd6RHiLWTQPL8FjXOSM
+         DfG82mG6H79JhV9CQlORA+12PhX3t7GWBCtSsYkSlsVmcrWGsDQ8sFzpBB6/pd0Gvu2O
+         bYvJV6aRRHlcmoeaX30tSu7xKmL2OPuJavi+AdyACrzsrqXaqGlXg3NuwtyOsyCzCFUw
+         f/wrt/XVvszI6Sko1Ph3hfxDjDvjQdI25T63NFXg0aQOZ+RylAAcBiEbf5lLh15R86oI
+         LrGQzTTfUyaaxn5N3En3RY+MiOeLT7PrSAervEQgOg+MYSwi95xg5qpkmMJaTfjffAfG
+         RrSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798728092; x=1799332892;
+        h=date:subject:to:from:mime-version:content-type:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K+H2Ey6uq42cyIzZtOkmwFK2gzTnP+gKcMDETjGhTm4=;
+        b=JwkM/O2UoDXokpoNvhQwrZxyULaVAOAIgBi6GOljQ/n2YRE0knU5/jYj6sm8XxN3bi
+         kZOVvb3DUtSQ4KRuM2S7fDZb0c2smStzKTVZ2rIPOFodkiy/iboje9SKAzUXcFl2Nkb1
+         868jjFNlhAgIMCnMn3bg8MQq8ClmW+D9IHGCnZy5IlYuVl95HOg6HFnqfko59zfZxB7V
+         WC2bQdLWsPh5fZjVNGxy8JWERtiqgaVeJGwj2NFNDau8YCzUGUFkDGTHBrzMz3buN7UU
+         xjVAU8X67AbYh9hgQG0AyZ6JxerTWoQjWKATVCRWveCWULUUMW4B3b5FX2u2w3agrk/f
+         ywYQ==
+X-Forwarded-Encrypted: i=1; AL+hErHu1pCKL8jKlzSYsxVQleD6AKqWPNtKF9ZUc21IPrGzQ1loDdBdTLQ1YRZjignONUDM/rnmApQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8DSTQ839aGGZF7kzK0Iaxxrq4mz7kG+l0R70s+Ca3nCev7cZJ
+	u1YR8HQ9EJ1glR/B4J7Be9VgQokQyAO+tEtKtJnLrtE79+L1MSBUMy7j
+X-Gm-Gg: AZFdTZfyO2DYSNoD+xXfkLTrstCroHDUkeqvxxJdYpEuVMtw/mtYNam2eKNjR9CCEQH
+	QRjNG77gWetJycvxdh7nWheU/PrJyaWioj1B2jaInt18kUMfbcWd8+miHhhX72GEJBUzS/GHcyv
+	jmlT1dEHyjpYnsw2T0Fek256iZWz5MbfgPTZBaIqiiAUVpFr2zTH0aLOqvQu1vBs01RINQnkxV2
+	RTz1S37OaRpoZIKjn1GAvp2GGKaOFeLXRkPvMBjJ/6ShUIxn0x9tSaFalR4gX+Z36yYK0dZUNIe
+	+UX/KxJhnFAaUfgQqyy5JgNOv+xtRbnqL1S55T3crtH9gUvNZYWoyHrduAVqYInPPrbtPy5DTWH
+	heeFvoo1uAKA+Q5RHC60ZDIs3JjPT0vejhRRqQj8CHP7d3Ii9JTyQRtgfEj3mJQLPsQl2FGfqgL
+	8nXayb91s7c2tkaOehFGo+LFEx1bAdhRl8yyjAx5OJEov5nUtgdP3uK+WQsEXsr5hP1B2jFnXGM
+	RlPeZPSvX3WKy+/41avzPYgneOL5fqQrM+id4qebg84StCWo2fPzUCP2vx77tlFDM47+t4nJczK
+	T2bPIR9QLM24mbC0udOCQ/301Efl6WtCrIDIa++DM5Flmk+VWodweKPV+GQ=
+X-Received: by 2002:a17:903:ad0:b0:2f0:ea79:1280 with SMTP id d9443c01a7336-2f772286145mr174168155ad.41.1798728092117;
+        Thu, 31 Dec 2026 06:41:32 -0800 (PST)
+Received: from [127.0.1.1] ([2409:8a00:2450:73b0:a6ba:70ff:fec4:ab5d])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7e3ea3a54sm128035245ad.66.2026.12.31.06.41.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 06:41:31 -0800 (PST)
+Message-ID: <6b36699b.4f39eae3.1766b.c958@mx.google.com>
+Content-Type: multipart/mixed; boundary="===============9072932260337766718=="
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,385 +87,128 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 (1) · High: 1 (4) · Medium: 0 (2) · Low: 0 (2)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [High] The lost-wakeup race this patch claims to close is still
-  reachable when rhine_tx() reclaims a batch made up only of zero-length…
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  rhine_start_tx() leaves a dangling skb pointer when dma_map_single()…
-- [High] This problem wasn't introduced by this patch, but
-  rhine_start_tx() dereferences the skb after giving up ownership.
-- [High] This problem wasn't introduced by this patch, but
-  rhine_reset_task(), the TX-timeout recovery path, releases DMA buffers…
-- [High] This problem wasn't introduced by this patch, but
-  rhine_start_tx() can send stale kernel memory as Ethernet padding.
-- [High] This problem wasn't introduced by this patch, but rhine_tx() has
-  a misplaced read barrier in the TX descriptor ownership protocol.
-- [Medium] This problem wasn't introduced by this patch, but ChipCmd1 is
-  updated by unserialized ioread8()/iowrite8() read-modify-write…
-- [Medium] This problem wasn't introduced by this patch, but rhine_tx()
-  loses the VLAN tag when it re-arms a descriptor for retry after a TX…
-- [Low] This problem wasn't introduced by this patch, but the stop/wake
-  handshake it repairs accesses rp->cur_tx and rp->dirty_tx locklessly…
-- [Low] This problem wasn't introduced by this patch, but the driver's
-  'IIId.
-
---
-
-net: via-rhine: pair full memory barriers on TX queue stop and wake
-
-This commit changes the barriers used in the TX queue stop/wake handshake in
-via-rhine. rhine_start_tx() now uses smp_mb__after_atomic() after
-netif_stop_queue(), and rhine_tx() uses netdev_txq_completed_mb() in place of
-smp_wmb() plus netdev_completed_queue(). The goal is to close a lost-wakeup
-race that leaves the TX queue stopped until the watchdog fires.
-
-Link: https://lore.kernel.org/netdev/179810094455.2581819.13924401429044723392@otcaix.iscas.ac.cn/
-Link: https://lore.kernel.org/netdev/179782946958.3834726.11712716810685720988@otcaix.iscas.ac.cn/
-
-> diff --git a/drivers/net/ethernet/via/via-rhine.c b/drivers/net/ethernet/via/via-rhine.c
-> index dbbbaf7f20ac9..2580cab3051e8 100644
-> --- a/drivers/net/ethernet/via/via-rhine.c
-> +++ b/drivers/net/ethernet/via/via-rhine.c
-
-[ ... ]
-
-> @@ -1868,7 +1869,8 @@ static netdev_tx_t rhine_start_tx(struct sk_buff *skb,
->  	/* dirty_tx may be pessimistically out-of-sync. See rhine_tx. */
->  	if (rhine_tx_queue_full(rp)) {
->  		netif_stop_queue(dev);
-> -		smp_rmb();
-> +		/* Pairs with netdev_txq_completed_mb() in rhine_tx(). */
-> +		smp_mb__after_atomic();
-
-[Severity: Critical]
-This is a pre-existing issue, but can rhine_start_tx() leave a freed skb in
-rp->tx_skbuff[entry] when dma_map_single() fails?
-
-The skb is stored in the ring before the mapping is attempted, and the error
-branch doesn't clear it:
-
-drivers/net/ethernet/via/via-rhine.c:rhine_start_tx() {
-    ...
-	rp->tx_skbuff[entry] = skb;
-    ...
-		if (dma_mapping_error(hwdev, rp->tx_skbuff_dma[entry])) {
-			dev_kfree_skb_any(skb);
-			rp->tx_skbuff_dma[entry] = 0;
-			dev->stats.tx_dropped++;
-			return NETDEV_TX_OK;
-		}
-    ...
-}
-
-cur_tx isn't advanced here, so rhine_tx() doesn't visit the slot. However,
-free_tbufs() walks every ring entry and frees any non-NULL pointer:
-
-drivers/net/ethernet/via/via-rhine.c:free_tbufs() {
-    ...
-		if (rp->tx_skbuff[i]) {
-			if (rp->tx_skbuff_dma[i]) {
-    ...
-			}
-			dev_kfree_skb(rp->tx_skbuff[i]);
-		}
-    ...
-}
-
-If rhine_close(), rhine_reset_task() or rhine_resume() calls free_tbufs()
-before another transmit overwrites that slot, is the skb freed twice?
-
-Should this branch set rp->tx_skbuff[entry] = NULL, as the oversized packet
-path already does?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but is the skb still safe to
-dereference in rhine_start_tx() after DescOwn is set and cur_tx is advanced?
-
-drivers/net/ethernet/via/via-rhine.c:rhine_start_tx() {
-    ...
-	rp->tx_ring[entry].tx_status |= cpu_to_le32(DescOwn);
-	wmb();
-
-	rp->cur_tx++;
-    ...
-	if (skb_vlan_tag_present(skb))
-		/* Tx queues are bits 7-0 (first Tx queue: bit 7) */
-		BYTE_REG_BITS_ON(1 << 7, ioaddr + TQWake);
-    ...
-}
-
-If the TX engine is still working through earlier frames, it can complete this
-one before the Cmd1TxDemand write.
-
-rhine_napipoll()->rhine_tx() on another CPU takes neither the TX queue lock
-nor rp->lock. It could see DescOwn clear and call dev_consume_skb_any(skb)
-before skb_vlan_tag_present(skb) is evaluated.
-
-Could the VLAN-present state be saved in a local variable before DescOwn is
-set?
-
-[Severity: High]
-This is a pre-existing issue, but can rhine_start_tx() transmit stale bounce
-buffer contents as padding for frames shorter than ETH_ZLEN?
-
-skb_padto() zeroes the tail without changing skb->len. The mapping then covers
-only skb->len bytes, while the descriptor asks the NIC for at least ETH_ZLEN:
-
-drivers/net/ethernet/via/via-rhine.c:rhine_start_tx() {
-    ...
-	if (skb_padto(skb, ETH_ZLEN))
-		return NETDEV_TX_OK;
-    ...
-			dma_map_single(hwdev, skb->data, skb->len,
-				       DMA_TO_DEVICE);
-    ...
-	rp->tx_ring[entry].desc_length =
-		cpu_to_le32(TXDESC | (skb->len >= ETH_ZLEN ? skb->len : ETH_ZLEN));
-    ...
-}
-
-When the mapping goes through SWIOTLB, swiotlb_tbl_map_single() copies only
-the mapped length into the slot. The zeroed padding isn't copied, so the NIC
-would read up to ETH_ZLEN - skb->len bytes left over from earlier use of the
-slot.
-
-Would skb_put_padto() work here, or mapping and unmapping
-max(skb->len, ETH_ZLEN) consistently in all of the TX paths?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but what serializes the
-read-modify-write updates of ChipCmd1?
-
-rhine_start_tx() does this holding only the TX queue lock:
-
-	iowrite8(ioread8(ioaddr + ChipCmd1) | Cmd1TxDemand,
-	       ioaddr + ChipCmd1);
-
-rhine_check_media() changes the duplex bit in the same register, holding only
-rp->task_lock when called from the slow event, ethtool or ioctl paths:
-
-	if (rp->mii_if.full_duplex)
-	    iowrite8(ioread8(ioaddr + ChipCmd1) | Cmd1FDuplex,
-		   ioaddr + ChipCmd1);
-	else
-	    iowrite8(ioread8(ioaddr + ChipCmd1) & ~Cmd1FDuplex,
-		   ioaddr + ChipCmd1);
-
-rhine_restart_tx() also updates ChipCmd1 from NAPI without a lock.
-
-If rhine_start_tx() reads ChipCmd1 just before rhine_check_media() changes
-Cmd1FDuplex, can its write put the old duplex setting back and leave the MAC
-mismatched with the PHY?
-
-[Severity: Low]
-This is a pre-existing issue, but the "IIId. Synchronization" comment at the
-top of via-rhine.c doesn't match the scheme used here:
-
-    The send packet thread has partial control over the Tx ring. It locks the
-    netdev_priv(dev)->lock whenever it's queuing a Tx packet.
-    ...
-    If at least half of the entries in
-    the Rx ring are available the transmit queue is woken up if it was stopped.
-
-rhine_start_tx() never takes rp->lock, and rhine_tx() wakes the queue as soon
-as the TX ring is no longer full.
-
-Could the comment be updated to describe the barrier-based handshake?
-
->  		/* Rejuvenate. */
->  		if (!rhine_tx_queue_full(rp))
->  			netif_wake_queue(dev);
-> @@ -1989,10 +1991,9 @@ static void rhine_tx(struct net_device *dev)
->  	}
->  
->  	rp->dirty_tx = dirty_tx;
-> -	/* Pity we can't rely on the nearby BQL completion implicit barrier. */
-> -	smp_wmb();
-> -
-> -	netdev_completed_queue(dev, pkts_compl, bytes_compl);
-> +	/* Pairs with smp_mb__after_atomic() in rhine_start_tx(). */
-> +	netdev_txq_completed_mb(netdev_get_tx_queue(dev, 0),
-> +				pkts_compl, bytes_compl);
-
-[Severity: High]
-Can rhine_tx() still miss the wakeup when a completion batch contains only
-zero-length skbs?
-
-The commit message says:
-
-    (every queued frame has skb->len > 0, so bytes_compl is non-zero
-    whenever dirty_tx advances)
-
-Is that enforced anywhere? skb_padto() in rhine_start_tx() pads the tail
-without increasing skb->len, and the core transmit path doesn't appear to
-reject a zero-length skb after the egress hook.
-
-One way to get there seems to be a 14-byte untagged SOCK_RAW frame combined
-with a TC egress vlan pop_eth action:
-
-packet_snd()
-  __dev_queue_xmit()
-    sch_handle_egress()
-      tcf_vlan_act()
-        skb_eth_pop()         <- pulls ETH_HLEN, skb->len becomes 0
-    ...
-      rhine_start_tx()        <- desc_length is still raised to ETH_ZLEN
-
-rhine_tx() then advances dirty_tx and pkts_compl, but bytes_compl stays 0. In
-that case netdev_txq_completed_mb() issues no barrier with either BQL setting:
-
-include/net/netdev_queues.h:netdev_txq_completed_mb() {
-	if (IS_ENABLED(CONFIG_BQL))
-		netdev_tx_completed_queue(dev_queue, pkts, bytes);
-	else if (bytes)
-		smp_mb();
-}
-
-include/linux/netdevice.h:netdev_tx_completed_queue() {
-    ...
-	if (unlikely(!bytes))
-		return;
-    ...
-	smp_mb(); /* NOTE: netdev_txq_completed_mb() assumes this exists */
-    ...
-}
-
-The rp->dirty_tx store would then be unordered against the
-netif_queue_stopped() load. If that batch drains the ring while
-rhine_start_tx() is stopping the queue, can the queue stay stopped until
-dev_watchdog fires?
-
-Could rhine_tx() guarantee a full barrier whenever pkts_compl is non-zero, for
-example with an smp_mb() fallback when bytes_compl is 0? Another option might
-be ensuring a positive skb->len before queueing, for example with
-skb_put_padto().
-
-[Severity: High]
-This isn't a bug introduced by this patch, but is the smp_rmb() at the top of
-rhine_tx() in the right place?
-
-drivers/net/ethernet/via/via-rhine.c:rhine_tx() {
-    ...
-	smp_rmb();
-	cur_tx = rp->cur_tx;
-	/* find and cleanup dirty tx descriptors */
-	while (dirty_tx != cur_tx) {
-		unsigned int entry = dirty_tx % TX_RING_SIZE;
-		u32 txstatus = le32_to_cpu(rp->tx_ring[entry].tx_status);
-    ...
-}
-
-rhine_start_tx() publishes DescOwn, then wmb(), then cur_tx. On the reader
-side nothing orders the cur_tx load before the tx_status load, since the loop
-condition is only a control dependency between two loads.
-
-On a weakly ordered CPU, can rhine_tx() see the new cur_tx together with an
-older tx_status that has DescOwn clear? It would then unmap and free an skb
-that the NIC still owns.
-
-The rp->tx_skbuff[entry] load has the same problem and could return a stale
-NULL, which is then dereferenced for skb->len.
-
-Is an smp_rmb() or dma_rmb() needed after the cur_tx load and before the first
-tx_status load?
-
-[Severity: High]
-This is a pre-existing issue in the TX timeout recovery path, but can
-rhine_reset_task() unmap and free TX buffers while the NIC is still reading
-them?
-
-drivers/net/ethernet/via/via-rhine.c:rhine_reset_task() {
-    ...
-	napi_disable(&rp->napi);
-	netif_tx_disable(dev);
-    ...
-	/* clear all descriptors */
-	free_tbufs(dev);
-	alloc_tbufs(dev);
-
-	rhine_reset_rbufs(rp);
-
-	/* Reinitialize the hardware. */
-	rhine_chip_reset(dev);
-    ...
-}
-
-napi_disable() and netif_tx_disable() only quiesce software, and the TX and RX
-engines aren't stopped until rhine_chip_reset().
-
-free_tbufs() clears tx_status before each free, but that doesn't help for a
-descriptor the NIC has already fetched.
-
-rhine_close() writes CmdStop to ChipCmd before it calls free_tbufs(). Should
-the reset path also stop or reset the chip before the buffers are unmapped and
-the rings are rebuilt?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does rhine_tx() lose the VLAN
-tag when it re-arms a descriptor after a TX FIFO error?
-
-rhine_start_tx() keeps the tag in tx_status and the insert request in
-desc_length:
-
-	rp->tx_ring[entry].tx_status = cpu_to_le32((vid_pcp) << 16);
-	/* request tagging */
-	rp->tx_ring[entry].desc_length |= cpu_to_le32(0x020000);
-
-The retry path in rhine_tx() overwrites the whole tx_status word:
-
-	rp->tx_ring[entry].tx_status = cpu_to_le32(DescOwn);
-	break; /* Keep the skb - we try again */
-
-rhine_restart_tx() still finds 0x020000 set in desc_length and wakes the VLAN
-queue. If the NIC takes the tag from tx_status on the retry, as it does on the
-first attempt, would the frame go out with VID 0 and PCP 0?
-
-This is inferred from how the driver programs the first attempt, and wasn't
-checked against a datasheet. Should the re-arm rebuild the VID/PCP bits from
-the skb?
-
->  
->  	/* cur_tx may be optimistically out-of-sync. See rhine_start_tx. */
->  	if (!rhine_tx_queue_full(rp) && netif_queue_stopped(dev)) {
-
-[Severity: Low]
-This is a pre-existing issue, but should the lockless accesses to rp->cur_tx
-and rp->dirty_tx in this handshake be annotated?
-
-rhine_start_tx() runs under the TX queue lock and rhine_tx() runs from NAPI
-without it, so these plain accesses can overlap:
-
-rhine_tx_queue_full():
-	return (rp->cur_tx - rp->dirty_tx) >= TX_QUEUE_LEN;
-
-rhine_start_tx():
-	rp->cur_tx++;
-
-rhine_tx():
-	cur_tx = rp->cur_tx;
-	...
-	rp->dirty_tx = dirty_tx;
-
-KCSAN can report these as data races. The example in
-Documentation/networking/driver.rst uses READ_ONCE() for the index loads:
-
-	u32 used = READ_ONCE(dr->prod) - READ_ONCE(dr->cons);
-
-Would READ_ONCE() and WRITE_ONCE() be appropriate here as well?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179851203060.207009.10057302332342784320%40otcaix.iscas.ac.cn
+From: dontbalabala@gmail.com
+To: Allison Henderson <achender@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
+Subject: [PATCH] net/rds: bound the ping/pong messages queued for a
+ non-reading peer
+Date: Thu, 31 Dec 2026 22:41:27 +0800
+
+--===============9072932260337766718==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+RnJvbTogTWluZ2h1aS5RaSA8ZG9udGJhbGFiYWxhQGdtYWlsLmNvbT4KU3ViamVjdDogW1BBVENI
+XSBuZXQvcmRzOiBib3VuZCB0aGUgcGluZy9wb25nIG1lc3NhZ2VzIHF1ZXVlZCBmb3IgYQogbm9u
+LXJlYWRpbmcgcGVlcgoKcmRzX3NlbmRfcHJvYmUoKSBhbGxvY2F0ZXMgYSBtZXNzYWdlIGZvciBl
+dmVyeSBwaW5nIGl0IGFuc3dlcnMgd2l0aCBhCnBvbmcgKGFuZCBmb3IgZXZlcnkga2VlcGFsaXZl
+IHBpbmcgaXQgc2VuZHMpIGFuZCBxdWV1ZXMgaXQgb24gdGhlCmNvbm5lY3Rpb24gcGF0aCdzIHNl
+bmQgcXVldWUuICBOb3RoaW5nIGJvdW5kcyB0aGF0IHF1ZXVlLiAgQSBwb25nIHRoYXQKY2Fubm90
+IGJlIHRyYW5zbWl0dGVkIGJlY2F1c2UgdGhlIHBlZXIncyBUQ1Agd2luZG93IGlzIGNsb3NlZCBz
+dGF5cwpxdWV1ZWQgdW50aWwgdGhlIHBlZXIgcmVhZHM7IG9uIGRpc2Nvbm5lY3QgcmRzX3NlbmRf
+cGF0aF9yZXNldCgpIG1vdmVzCml0IGJhY2sgdG8gY3Bfc2VuZF9xdWV1ZSBpbnN0ZWFkIG9mIGRy
+b3BwaW5nIGl0LCBhbmQgaXQgaXMgb25seSBmcmVlZAp3aGVuIGEgbGF0ZXIgY29ubmVjdGlvbiBv
+ZiB0aGUgc2FtZSBwZWVyIHBhaXIgcmVhZHMgdGhlIGJhY2tsb2csIG9yCndoZW4gdGhlIG5ldHdv
+cmsgbmFtZXNwYWNlIGlzIHRvcm4gZG93bi4KCkEgcGVlciB0aGF0IHNlbmRzIGhlYWRlci1vbmx5
+IHBpbmdzICg0OCBieXRlcyBlYWNoKSBhbmQgbmV2ZXIgcmVhZHMKdGhlcmVmb3JlIGdyb3dzIHRo
+ZSBzZW5kZXIncyBrZXJuZWwgbWVtb3J5IHdpdGhvdXQgbGltaXQ6IG9uIGEgcGxhaW4KdjcuNC1y
+YzcgYnVpbGQgaW4gYSAyIHZDUFUgS1ZNIGd1ZXN0LCA1MCwwMDAgcGluZ3MgKDIuNCBNQiBvbiB0
+aGUKd2lyZSkgZnJvbSBvbmUgY29ubmVjdGlvbiBsZWZ0IDQzIE1CIGluIGttYWxsb2MtMWsgYWZ0
+ZXIgdGhlIHNvY2tldAp3YXMgY2xvc2VkLCAxMDAsMDAwIHBpbmdzIDkzIE1CLCB3aXRoIG5vdGhp
+bmcgZnJlZWQgd2hpbGUgdGhlIHBlZXIKc3RheWVkIHNpbGVudCwgYW5kIGEgY29ubmVjdGlvbiBz
+dXN0YWlucyBhYm91dCBvbmUgbWlsbGlvbiBwaW5ncyBwZXIKc2Vjb25kLiAgVGhlIGxpc3RlbmVy
+IGlzIHBlciBuZXR3b3JrIG5hbWVzcGFjZSAoSU5BRERSX0FOWToxNjM4NSksClJEUy9UQ1AgaGFz
+IG5vIGF1dGhlbnRpY2F0aW9uLCBhbmQgcmRzX3N5c2N0bF9waW5nX2VuYWJsZSBkZWZhdWx0cyB0
+bwoxLCBzbyBhbnkgaG9zdCB0aGF0IGNhbiByZWFjaCB0aGUgcG9ydCBvZiBhIGtlcm5lbCBidWls
+dCB3aXRoCkNPTkZJR19SRFMgKG1vZHVsZSBvciBidWlsdC1pbikgY2FuIGRvIHRoaXM7IGFuIHVu
+cHJpdmlsZWdlZCBsb2NhbAp1c2VyIGNhbiB0cmlnZ2VyIGl0IGZyb20gYSB1c2VyIG5hbWVzcGFj
+ZSBieSBsb2FkaW5nIHRoZSBtb2R1bGUKdGhyb3VnaCBzb2NrZXQoQUZfUkRTKS4KCkNvdW50IHRo
+ZSBwaW5nL3BvbmcgbWVzc2FnZXMgcXVldWVkIG9uIGEgcGF0aCBhbmQgZHJvcCBhIG5ldyBvbmUK
+KC1FTk9CVUZTKSBvbmNlIFJEU19NQVhfUEVORElOR19QUk9CRVMgKDI1Nikgb2YgdGhlbSBhcmUg
+cGVuZGluZy4gIFRoZQpjb3VudCBpcyB0YWtlbiB1bmRlciBjcF9sb2NrIG5leHQgdG8gdGhlIHF1
+ZXVlIGluc2VydGlvbiBhbmQgcmV0dXJuZWQKaW4gcmRzX21lc3NhZ2VfcHV0KCksIHRoZSBzaW5n
+bGUgcGxhY2Ugd2hlcmUgYSBxdWV1ZWQgbWVzc2FnZSBpcwpmaW5hbGx5IGZyZWVkLCBzbyB0cmFu
+c21pdHRlZCBhbmQgYWNrZWQgcG9uZ3MsIHBvbmdzIGRyb3BwZWQgYnkKcmRzX3NlbmRfcGF0aF9k
+cm9wX2Fja2VkKCkgYW5kIHRoZSBwdXJnZSBpbiByZHNfY29ubl9wYXRoX3F1aWVzY2UoKSBhbGwK
+Z2l2ZSB0aGUgc2xvdCBiYWNrLiAgQSByZWFkaW5nIHBlZXIgaXMgdW5hZmZlY3RlZDogNSwwMDAg
+c2VxdWVudGlhbApwaW5nL3Bvbmcgcm91bmQgdHJpcHMgYWdhaW5zdCBhIHBhdGNoZWQga2VybmVs
+IHdlcmUgYWxsIGFuc3dlcmVkLCBhbmQKdGhlIHNhbWUgMTAwLDAwMC1waW5nIGZsb29kIGxlZnQg
+bm8gdHJhY2UgaW4gdGhlIHNsYWIgdG9wIGxpc3QuCgpBIHRyYW5zbWl0dGVkIHBvbmcgd2FpdHMg
+b24gY3BfcmV0cmFucyBmb3IgYW4gYWNrIGxpa2UgYW55IG90aGVyCm1lc3NhZ2U7IG92ZXIgVENQ
+IHRoYXQgYWNrIGlzIFRDUCdzIG93biwgZGVsaXZlcmVkIHRocm91Z2gKcmRzX3RjcF93cml0ZV9z
+cGFjZSgpIC0+IHJkc19zZW5kX3BhdGhfZHJvcF9hY2tlZCgpLCB3aGljaCBpcyB3aHkgdGhlCmNv
+dW50ZXIgcmV0dXJucyB0byB6ZXJvIHdpdGggYSByZWFkaW5nIHBlZXIuICBBIHBlZXIgdGhhdCBu
+ZXZlciBhY2tzCmF0IGFsbCBzZWVzIGZ1cnRoZXIgcG9uZ3MgZHJvcHBlZCBvbmNlIDI1NiBhcmUg
+cGVuZGluZywgd2hpY2ggaXMgd2hhdAp0aGUgYm91bmQgaXMgZm9yLgoKQUkgYXNzaXN0YW5jZTog
+dGhpcyBidWcgd2FzIGZvdW5kIHdpdGggYW4gQUkgY29kaW5nIGFzc2lzdGFudAooR0xNIDUuNCBt
+b2RlbCkgYXVkaXRpbmcgbmV0L3JkczsgdGhlIHJlcHJvZHVjZXIgd2FzIHJ1biBhbmQgdGhlIGZp
+eCBidWlsdAphbmQgYm9vdC0gdGVzdGVkIGluIFFFTVUgYnkgdGhlIHNhbWUgdG9vbHMgKHBsYWlu
+IGFuZCBLQVNBTitsb2NrZGVwIGJ1aWxkcwpvZiB2Ny40LXJjNykuIFRoZSBwYXRjaCBpcyBnZW5l
+cmF0ZWQgYWdhaW5zdCBtYWlubGluZSBhcyBvZiBhNzk1NDNjMTBiMgooMjAyNi0xMi0yNCksIGFw
+cGxpZXMgdG8gdjcuNC1yYzcgd2l0aCBvZmZzZXRzLCBhbmQgdGhlIGZsb29kIG51bWJlcnMgYWJv
+dmUKY29tZSBmcm9tIGEgdjcuNC1yYzcgYnVpbGQgd2l0aCBpdCBhcHBsaWVkLiBTaWduZWQtb2Zm
+LWJ5OiBNaW5naHVpLlFpCjxkb250YmFsYWJhbGFAZ21haWwuY29tPgotLS0KIG5ldC9yZHMvY29u
+bmVjdGlvbi5jIHwgIDEgKwogbmV0L3Jkcy9tZXNzYWdlLmMgICAgfCAgMyArKysKIG5ldC9yZHMv
+cmRzLmggICAgICAgIHwgIDkgKysrKysrKysrCiBuZXQvcmRzL3NlbmQuYyAgICAgICB8IDE2ICsr
+KysrKysrKysrKysrKysKIDQgZmlsZXMgY2hhbmdlZCwgMjkgaW5zZXJ0aW9ucygrKQoKZGlmZiAt
+LWdpdCBhL25ldC9yZHMvY29ubmVjdGlvbi5jIGIvbmV0L3Jkcy9jb25uZWN0aW9uLmMKaW5kZXgg
+OGM0ZGY3ZC4uY2ZjN2U1YSAxMDA2NDQKLS0tIGEvbmV0L3Jkcy9jb25uZWN0aW9uLmMKKysrIGIv
+bmV0L3Jkcy9jb25uZWN0aW9uLmMKQEAgLTE2NSw2ICsxNjUsNyBAQCBzdGF0aWMgdm9pZCBfX3Jk
+c19jb25uX3BhdGhfaW5pdChzdHJ1Y3QgcmRzX2Nvbm5lY3Rpb24gKmNvbm4sCiAKIAljcC0+Y3Bf
+Y29ubiA9IGNvbm47CiAJYXRvbWljX3NldCgmY3AtPmNwX3N0YXRlLCBSRFNfQ09OTl9ET1dOKTsK
+KwlhdG9taWNfc2V0KCZjcC0+Y3BfcHJvYmVfcGVuZGluZywgMCk7CiAJY3AtPmNwX3NlbmRfZ2Vu
+ID0gMDsKIAljcC0+Y3BfcmVjb25uZWN0X2ppZmZpZXMgPSAwOwogCWNwLT5jcF9jb25uLT5jX3By
+b3Bvc2VkX3ZlcnNpb24gPSBSRFNfUFJPVE9DT0xfVkVSU0lPTjsKZGlmZiAtLWdpdCBhL25ldC9y
+ZHMvbWVzc2FnZS5jIGIvbmV0L3Jkcy9tZXNzYWdlLmMKaW5kZXggY2VhNDhhZC4uNGVlNzkxNSAx
+MDA2NDQKLS0tIGEvbmV0L3Jkcy9tZXNzYWdlLmMKKysrIGIvbmV0L3Jkcy9tZXNzYWdlLmMKQEAg
+LTIxNSw2ICsyMTUsOSBAQCB2b2lkIHJkc19tZXNzYWdlX3B1dChzdHJ1Y3QgcmRzX21lc3NhZ2Ug
+KnJtKQogCQlCVUdfT04oIWxpc3RfZW1wdHkoJnJtLT5tX3NvY2tfaXRlbSkpOwogCQlCVUdfT04o
+IWxpc3RfZW1wdHkoJnJtLT5tX2Nvbm5faXRlbSkpOwogCisJCWlmICh0ZXN0X2JpdChSRFNfTVNH
+X1BST0JFLCAmcm0tPm1fZmxhZ3MpKQorCQkJYXRvbWljX2RlYygmcm0tPm1faW5jLmlfY29ubl9w
+YXRoLT5jcF9wcm9iZV9wZW5kaW5nKTsKKwogCQlyZHNfbWVzc2FnZV9wdXJnZShybSk7CiAKIAkJ
+LyogQSBmaW5hbCBwdXQgaW4gYXRvbWljIGNvbnRleHQgY2Fubm90IGRpcnR5IHRoZSBvcHMnCmRp
+ZmYgLS1naXQgYS9uZXQvcmRzL3Jkcy5oIGIvbmV0L3Jkcy9yZHMuaAppbmRleCBmNDc2MTY4Li4w
+MjQwZmUzIDEwMDY0NAotLS0gYS9uZXQvcmRzL3Jkcy5oCisrKyBiL25ldC9yZHMvcmRzLmgKQEAg
+LTEzMSw2ICsxMzEsNyBAQCBzdHJ1Y3QgcmRzX2Nvbm5fcGF0aCB7CiAKIAl1bnNpZ25lZCBpbnQJ
+CWNwX3VuYWNrZWRfcGFja2V0czsKIAl1bnNpZ25lZCBpbnQJCWNwX3VuYWNrZWRfYnl0ZXM7CisJ
+YXRvbWljX3QJCWNwX3Byb2JlX3BlbmRpbmc7CiAJdW5zaWduZWQgaW50CQljcF9pbmRleDsKIH07
+CiAKQEAgLTIxNSw2ICsyMTYsMTMgQEAgdm9pZCByZHNfY29ubl9uZXRfc2V0KHN0cnVjdCByZHNf
+Y29ubmVjdGlvbiAqY29ubiwgc3RydWN0IG5ldCAqbmV0KQogI2RlZmluZSBSRFNfRkxBR19FWFRI
+RFJfRVhURU5TSU9OCTB4MjAKICNkZWZpbmUgUkRTX01BWF9BRFZfQ1JFRElUCQkyNTUKIAorLyoK
+KyAqIFVwcGVyIGJvdW5kIG9uIHBpbmcvcG9uZyBtZXNzYWdlcyBxdWV1ZWQgYnkgcmRzX3NlbmRf
+cHJvYmUoKSBmb3IgYQorICogY29ubmVjdGlvbiBwYXRoLiAgVGhleSBjYXJyeSBubyBkYXRhLCBz
+byB0aGVyZSBpcyBubyByZWFzb24gdG8gbGV0IHRoZW0KKyAqIHBpbGUgdXAgd2l0aG91dCBib3Vu
+ZC4KKyAqLworI2RlZmluZSBSRFNfTUFYX1BFTkRJTkdfUFJPQkVTCQkyNTYKKwogLyogUkRTX0ZM
+QUdfUFJPQkVfUE9SVCBpcyB0aGUgcmVzZXJ2ZWQgc3BvcnQgdXNlZCBmb3Igc2VuZGluZyBhIHBp
+bmcKICAqIHByb2JlIHRvIGV4Y2hhbmdlIGNvbnRyb2wgaW5mb3JtYXRpb24gYmVmb3JlIGVzdGFi
+bGlzaGluZyBhIGNvbm5lY3Rpb24uCiAgKiBDdXJyZW50bHkgdGhlIGNvbnRyb2wgaW5mb3JtYXRp
+b24gdGhhdCBpcyBleGNoYW5nZWQgaXMgdGhlIG51bWJlciBvZgpAQCAtNDA3LDYgKzQxNSw3IEBA
+IHN0YXRpYyBpbmxpbmUgdTMyIHJkc19yZG1hX2Nvb2tpZV9vZmZzZXQocmRzX3JkbWFfY29va2ll
+X3QgY29va2llKQogI2RlZmluZSBSRFNfTVNHX01BUFBFRAkJNgogI2RlZmluZSBSRFNfTVNHX1BB
+R0VWRUMJCTcKICNkZWZpbmUgUkRTX01TR19GTFVTSAkJOAorI2RlZmluZSBSRFNfTVNHX1BST0JF
+CQk5CiAKIHN0cnVjdCByZHNfem5vdGlmaWVyIHsKIAlzdHJ1Y3QgbW1waW4JCXpfbW1wOwpkaWZm
+IC0tZ2l0IGEvbmV0L3Jkcy9zZW5kLmMgYi9uZXQvcmRzL3NlbmQuYwppbmRleCAzNGRlNDA0Li44
+ZWQ1OTdmIDEwMDY0NAotLS0gYS9uZXQvcmRzL3NlbmQuYworKysgYi9uZXQvcmRzL3NlbmQuYwpA
+QCAtMTU4NSw2ICsxNTg1LDIyIEBAIHJkc19zZW5kX3Byb2JlKHN0cnVjdCByZHNfY29ubl9wYXRo
+ICpjcCwgX19iZTE2IHNwb3J0LAogCQlnb3RvIG91dDsKIAogCXNwaW5fbG9ja19pcnFzYXZlKCZj
+cC0+Y3BfbG9jaywgZmxhZ3MpOworCS8qCisJICogQSBwaW5nIG9yIHBvbmcgaXMgYmVzdC1lZmZv
+cnQgYW5kIGNhcnJpZXMgbm8gZGF0YSwgYnV0IGl0IHN0YXlzCisJICogb24gdGhlIHNlbmQgcXVl
+dWUgKGFuZCBhZnRlciBhIHJlY29ubmVjdCBvbiB0aGUgcmV0cmFuc21pdAorCSAqIHF1ZXVlKSB1
+bnRpbCB0aGUgcGVlciByZWFkcyBpdC4gIEEgcGVlciB0aGF0IHN0b3BzIHJlYWRpbmcgbXVzdAor
+CSAqIG5vdCBiZSBhYmxlIHRvIG1ha2UgdXMgcXVldWUgYW4gdW5ib3VuZGVkIG51bWJlciBvZiB0
+aGVtOiBkcm9wCisJICogdGhpcyBvbmUgb25jZSB0aGUgcGF0aCBob2xkcyBSRFNfTUFYX1BFTkRJ
+TkdfUFJPQkVTIG9mIHRoZW0uCisJICogVGhlIGNvdW50ZXIgaXMgZHJvcHBlZCBhZ2FpbiBpbiBy
+ZHNfbWVzc2FnZV9wdXQoKSB3aGVuIHRoZQorCSAqIG1lc3NhZ2UgaXMgZnJlZWQuCisJICovCisJ
+aWYgKGF0b21pY19yZWFkKCZjcC0+Y3BfcHJvYmVfcGVuZGluZykgPj0gUkRTX01BWF9QRU5ESU5H
+X1BST0JFUykgeworCQlzcGluX3VubG9ja19pcnFyZXN0b3JlKCZjcC0+Y3BfbG9jaywgZmxhZ3Mp
+OworCQlyZXQgPSAtRU5PQlVGUzsKKwkJZ290byBvdXQ7CisJfQorCWF0b21pY19pbmMoJmNwLT5j
+cF9wcm9iZV9wZW5kaW5nKTsKKwlzZXRfYml0KFJEU19NU0dfUFJPQkUsICZybS0+bV9mbGFncyk7
+CiAJbGlzdF9hZGRfdGFpbCgmcm0tPm1fY29ubl9pdGVtLCAmY3AtPmNwX3NlbmRfcXVldWUpOwog
+CXNldF9iaXQoUkRTX01TR19PTl9DT05OLCAmcm0tPm1fZmxhZ3MpOwogCXJkc19tZXNzYWdlX2Fk
+ZHJlZihybSk7Ci0tIApNaW5naHVpLlFpCg==
+
+--===============9072932260337766718==--
