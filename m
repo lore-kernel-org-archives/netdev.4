@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798735144;
-	b=gARepiSyvih+Qe4b4nLVMWkFSuWgd0bHOdly+wXTsyWqmS0qhUaivZs2iKW5juRrpx+T
-	 VfZvKfCnzVT8V67dEfJnkNnjjBrETO9RcDZgtAb9vOwJunQ3/Gu5T/KBc4K5r7YoXfNyr
-	 TkHboE2jJj4i8f4XUd5CuVNhBNIIoIohqxpBNqXvaV4tFrHhD594gZ3sdhWdtlRCBZr/y
-	 GqiVWT973uqWSRyqXyYgb+nS/fCGc3ASfCTjPFH5Z3WtI2ucEkdCRczeuXj5ZXC9xNGGV
-	 9W/eszQkXLs2OD9dzsnRgyPNLZaA/y+atHj2JF/8Od4OCTXGs/azlRlHstBWA0plm4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798735144;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Jk1Prxc/deDKvsXP3LGu66MntZadJH3V84Y5O1u4GDg=;
-	b=qR0YiG13DB2Sbw0KEqrjW2hFQk4JUa34DnzkT9uwzyDB1gAPQyVPjmU+iimWf3BWAn9z
-	 Ui1CUj+P6VrAXwfxETETrPUqBSwuB9PBTTyz6PpzMgaacpvleiSOvDbFZ/hcciDnkvYgR
-	 gQck2/Djfaqy+PxWpVzsw/gqrqv3BocV5+YD6HJksZ3s9Cteuh+WgDvInJbecYCO6fzwl
-	 8MRoJoHalKG6OiOzBgxcikIgPErfVGm3kBRGtW+oSD/x3D5MhsGV+K9DN0VDC5YpbUs6S
-	 k5501eFJmygQsOfefXhMQZTVQ+fP8UWh/SMx6JchrZPROpXay4XaVlg8em5khi3hfug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hs9VHE+P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798735400;
+	b=N8k7Hx+z6fbhz2NzPnDaip2jGsu10d6PWxWmU9Bshs6wBF/hXf+4xc5Y+CG2kmBdsE2h
+	 +kA+7RMiXZv5dnekno5Vk84QX1ljcjSefskyb5gV8rXm1E0u0jUMF7T83xw0zdTz/ghJN
+	 sw/zVStei6Fmxn2ODe0teqVSwTENaWObPH+2Rmh6XINH7KXsIi5lUrlKI97F2Jq+cE/rs
+	 iZ/nn6Jrf488V6iKwDnWSYK23ka3OLlW1Fw4eeTOfwDgj77Ck/VMdsNKaoQOmlMOjsLZ/
+	 4v6RD/qD8826mzxr+zDBLiY1XIFRpsuo8OWomxb53foC1nEL9q0dJ7s9LavZTYrWeRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798735400;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=agiuShlFKNsIvt5ndBCPhN066W3hmFMQL6x8q30uolA=;
+	b=28bm/Bz3PL6inBhe+xy6YnmeO3CA28+So2skJig4wTQ52glb3jy1rNnoLvPlOSr3qOpN
+	 HLf75G9NIwi1Ipmmy2ARiKImuDTqqUh/W0PEnUW23cJ7GYxSRt16fPDlV9vpYtCs+JiNc
+	 7dudfM56YUuiM/FoIBpAHxRdZbOHlZXHGcTkYR2WFX6fkZKBZnOU3XT55b17Ey9gArRyg
+	 KwgNsHGY4/ydCUNea0Hw6yVjOTClF0Svez40XpMvaSB3k9mS3kPg05OxqRvc7ts/MkFg4
+	 uEu2uiIGrxf3wDBhm5NHYBM6YDgwRi2bk/GvuFZuFZc0CDEps8MUOS2x+uqS7vhjKBg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Upuqippj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685DD606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802E5606A684
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:43:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 802E5606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hs9VHE+P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AFC11F000C4;
-	Thu, 31 Dec 2026 16:39:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798735144;
-	bh=Jk1Prxc/deDKvsXP3LGu66MntZadJH3V84Y5O1u4GDg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hs9VHE+PmRNsAETxvG1SASvjN+U7CVDt12c45Z5l1rd0JnMQfmpPDQHBU82VZnXcX
-	 j+iODAjd/PVc+lI57XvKqhA2ePQv2uIZMLlPuxaIqU4yd/vME2QAfXaBrja1w7FDLi
-	 AghK1IOIA5iiFXkL+yk8dsft3gQPdteDlbU7y5QtZdwgNUS+6bPQXwCBdKhA5SCYGi
-	 IkxqJSSOoD08Vaqzwn4xuKqaZEeQvbab9+cqsxGzkoJOuTqSCLcpeXmYXuJuemiI5C
-	 fqBtGueU7ONHaum6G0UATvMg8Tf1WCPPjBhvWnaGBqonqyD97S3HfkcVwuw87cxmjX
-	 +xe0WFwrURX1Q==
-Subject:
- Re: [PATCH net] ip6_tunnel: validate inner protocol before copying DSCP
-From: netdev-bot+sashiko@kernel.org
-To: 1328216639@qq.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org
-Date: Thu, 31 Dec 2026 16:39:02 +0000
-Message-ID: <179873514298.2435140.5562577211376246373@kernel.org>
-In-Reply-To: <tencent_EDDB8B52D7789EE4DFC50F8F36CCEDBF6107@qq.com>
-References: <tencent_EDDB8B52D7789EE4DFC50F8F36CCEDBF6107@qq.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Upuqippj
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so2816158f8f.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 08:43:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798735399; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZWgVEibfSaXMKZ8pK7+5kB2BGLpDEh2ZqHJ9RYZJBWEx0voglX+IBhuaCGB01ZXE7/
+         HoGt3J6LVV+ArhCHcsglg4CaJJlvg35NwblN4L/d9UtsmcYFPCeM+ZUhboQxsw/rsUst
+         N7tZNhWVrNgnkxpPUgqMrKKf+PFSiysgPTivjQaO9AHp6cRgTMhWeFQkcMptHgXQy9ln
+         jp402vEKlutPrsnFVa3VoUE0GY7bum7XNcuqTTQ9wk5fU8A1GX2+RizrKGNu2TIM7li+
+         nlNt6rEaw8s+IqWD4GRYrIUzpaNDI2UmCCb/gVfZ9VEvIhc3/mFkZOkrjt3vtlKSwK5o
+         KOKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=agiuShlFKNsIvt5ndBCPhN066W3hmFMQL6x8q30uolA=;
+        fh=BmNqEqt45RuJrVuBm/AYPFJGAoOAOKqybfZmQS6tU7s=;
+        b=NsUzBeGbJkLqBx72Ut8kmb1YZG8Rfd07HmUb4b1dOgFdyV4fM4xd/fbvRwyzfR6NSj
+         fbCglYrF+xH1+0qTbnbUlYeFHo3tx1u5CEHyRaeFTr3UHDw/Pyfw9Mt8NBA5+EmHExAw
+         BrmBtKZiOB0/v3cMnMLVMbTKUzYY8oeUP6tZKzwu5Ltr8MbZK4JG+0tzCdlgmtI9u39X
+         EWhdDeFNIEvyAPjx+yDJREfD4BMHBG2tFsyvoyl2wpuQzwiwiI1j3wOf4FDjZ+yPYntM
+         FqBwfFnR97Qxd9s1sa0FnMX0ibGPXcl2NwjsPPsLrv0cC9Kq9wT5Va29mcN/UlopxEv4
+         IIdw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798735399; x=1799340199; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=agiuShlFKNsIvt5ndBCPhN066W3hmFMQL6x8q30uolA=;
+        b=UpuqippjF308pYl1Uuzo+gAR0yENjyMpn6eE3CebInqkxYRX6xNP2OVuCKtQYrEYtF
+         pV2/6hO450jfI8Y9RCyDNtYgv7Yw7gQSt4mY2RiZNCwlA1IDyq1vJatwJzNbtDTNUdt8
+         fBP6r3YDbOCi5vJiFWS4CjR8cxIiGw7wgdyRl83ZkZqOJVG//JBXCkEBXegWruJ/zXBb
+         Oi19otN/ID99m8qMTcs1XDjnkbWuZn2GjZUYB5MFtvwGFxSeQKjCaerqF1JcGS2Z0bR9
+         UZlvjpivsgnXh+ZB9VJoCjdMaRyc61WPRoN5wN1yDe3iOvcgvsQfzwDJ5fZ+rxX9z1od
+         mSSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798735399; x=1799340199;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=agiuShlFKNsIvt5ndBCPhN066W3hmFMQL6x8q30uolA=;
+        b=yVgdpqamop4vWOiLV6dDwVmSHMe2sRYU3FbdVp1YAr4eP7eR8C22ss0GuMrm4WiWBZ
+         90tt1FKjV+tfMmeSHsZUelYvG80Cai3+FG4ahLAL7egD3N5RKVN0GCm+QKetMRTjIISH
+         45w2Zs72N5MeXJXlHSrCswNotoKS3ZLbFLORqXk/jsB2wxcRyapzQU/TNUjjwSyz6CaD
+         WL4MffQIjvwm6SeSRcnas1kRlZtERnLxO/wLtWlzvoXRb0mF7Lv4og8ARCq7WzpzsEvL
+         tfTCFeSjmoRRmYBwc9jVQa5KqCQYyh1OGdzucsRokWNglBvPkFnUjQTOqtqeIJ3SLwaK
+         xI+Q==
+X-Forwarded-Encrypted: i=1; AL+hErG64zLllZhgACPu5TPPrEFtrXnd9v9LXy2NBTwPNXGLyb5gV6jEwZ+1XBCBPnuqMviFBKxMZuM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSI6RpqZnkgR1P8kIfpva5s21edM+zLLT8DCrcPuzhc9zGcSm2
+	b8xsNsBGEMONOnSEIbaIPPIOmHm/3m5aeXr73Gq1G4rKBhtg8gcOCKCjw9GrolICitsjauvNpFX
+	OgfcG+3jzvMLBABHb3ORNK47YY6F+rq4=
+X-Gm-Gg: AZFdTZeDPGH41QoAT6pvl3b4jYxsw7g5kWS2nm3PMboc4aKcyi5YmYU31qTbxig4gTP
+	7bc1VwqoRWxhzw9bs8aXX/tLSYFchxvUhLihex90uiYPnArCPskUbiZcFhbWP10My1MoYURtnFN
+	RvGxp1jp6+St5Aq/kepVz5K5EzqTvi7RFKTarVth25pZXekmKnFOAtRI5BoIkS9WMkrBUNin4KK
+	P2ZBs9AbNrFVbgri/p+f6MTr/RVRrynix6Jxkc0nJgGFFyB1q25pVSCT+hLEf8To01cxSHDEcHA
+	J3TzWTnc7yWvgHta5GQ4cYPEp0M2GhEwGk//zd9Fbn3Ii7s0JWv6ddOK7qRVYOL7XFD0qg3tBMR
+	neqAp2FFJ4LqbqU2VqHvAUNVGSmG05yq7uX2SN4vXByo7Y/7J2+8N2dn5k4pJ55Fv0G/8TmTBoW
+	IItGuUKgFAzHHA
+X-Received: by 2002:a05:6000:2881:b0:4ef:b417:8a8f with SMTP id
+ ffacd0b85a97d-4f00dbfa333mr40893606f8f.56.1798735398777; Thu, 31 Dec 2026
+ 08:43:18 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,246 +104,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261231153734.410780-1-shirzady.1934@gmail.com> <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org>
+In-Reply-To: <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org>
+From: Nima Shirzady <shirzady.1934@gmail.com>
+Date: Thu, 31 Dec 2026 20:13:07 +0330
+X-Gm-Features: Aa3M54o8R6EIlrLeB34dERPbfkr6jvu1C0aZr1aRCCGwFcXPzHMQ8YGogfemDcY
+Message-ID: <CAPHwvGOKPrLfURF1jOge4Y=r8unWVCfnzmZcKjfDLF1whTN3sw@mail.gmail.com>
+Subject: Re: [PATCH net] net: bridge: orphan a prefetched socket before forwarding
+To: Nikolay Aleksandrov <razor@blackwall.org>
+Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, bridge@lists.linux.dev, 
+	netdev@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Thu, Dec 31, 2026 at 7:34 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+> No, this is *NOT* a bridge bug! Sprinkling these orphans in various
+> drivers is absolutely the wrong thing to do. BPF sk code has no place
+> in the bridge whatsoever, this must be fixed at the root of the
+> problem, go and fix it in bpf_sk_assign. You can check my bpf sk
+> reference patchset, it can be augmented to fix this too.
 
-Critical: 0 · High: 1 · Medium: 1 (2) · Low: 1 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The new guard in ip6ip6_dscp_ecn_decapsulate()
-  (net/ipv6/ip6_tunnel.c:742-744) does not reliably identify the inner…
-- [Medium] IP6_TNL_F_RCV_DSCP_COPY ('dscp inherit') is silently ignored
-  for inner IPv4 packets on ip6gretap/ip6erspan devices.
-- [Low] The commit message describes the impact only for non-IP inner
-  protocols ('For a non-IP inner protocol ...', 'closes the non-IP inner…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  ip6ip6_dscp_ecn_decapsulate() (net/ipv6/ip6_tunnel.c:742-744) rewrites…
-- [Medium] This problem wasn't introduced by this patch, but
-  ip4ip6_dscp_ecn_decapsulate() (net/ipv6/ip6_tunnel.c:731-733) and…
-- [Low] This problem wasn't introduced by this patch, but
-  ip4ip6_dscp_ecn_decapsulate() (net/ipv6/ip6_tunnel.c:731) and…
-
---
-
-ip6_tunnel: validate inner protocol before copying DSCP
-
-This commit adds a skb_protocol(skb, true) check to
-ip4ip6_dscp_ecn_decapsulate() and ip6ip6_dscp_ecn_decapsulate(), so that
-DSCP is only copied from the outer header when the inner protocol matches
-the header type being written. It is meant to stop the DSCP copy from
-touching data that is not an inner IP header when the tunnel has
-IP6_TNL_F_RCV_DSCP_COPY set.
-
-> For a non-IP inner protocol, skb_vlan_inet_prepare() does not ensure
-> that an inner IP header is present. Copying DSCP through an IP header
-> pointer can therefore access data outside the inner packet.
-
-[ ... ]
-
-> This closes the non-IP inner protocol gap left by commit 8d975c15c0cd
-> ("ip6_tunnel: make sure to pull inner header in __ip6_tnl_rcv()") and
-> commit 81c734dae203 ("ip6_tunnel: use skb_vlan_inet_prepare() in
-> __ip6_tnl_rcv()").
-
-[Severity: Low]
-This isn't a bug in the code, but could the commit message also mention the
-effect on valid inner IPv4 packets?
-
-For ip6gretap and ip6erspan, tpi->proto is never ETH_P_IP, so ip6_tnl_rcv()
-always selects ip6ip6_dscp_ecn_decapsulate(). Before this patch, with
-IP6_TNL_F_RCV_DSCP_COPY set, that helper ran ipv6_copy_dscp() on inner IPv4
-headers too.
-
-ipv6_change_dsfield() in include/net/dsfield.h does:
-
-	*p = (*p & htons((((u16)mask << 4) | 0xf00f))) | htons((u16)value << 4);
-
-On an IPv4 header this overwrites the IHL nibble and the top two TOS bits,
-and leaves the IPv4 checksum stale. With an outer DSCP of 0, the IHL becomes
-0 and the packet is invalid.
-
-The patch changes behavior for that traffic, but the message only describes
-non-IP inner protocols.
-
-> diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-> index d743904425f81..7fb4f54935ef3 100644
-> --- a/net/ipv6/ip6_tunnel.c
-> +++ b/net/ipv6/ip6_tunnel.c
-> @@ -728,7 +728,8 @@ static int ip4ip6_dscp_ecn_decapsulate(const struct ip6_tnl *t,
->  {
->  	__u8 dsfield = ipv6_get_dsfield(ipv6h) & ~INET_ECN_MASK;
->  
-> -	if (t->parms.flags & IP6_TNL_F_RCV_DSCP_COPY)
-> +	if ((t->parms.flags & IP6_TNL_F_RCV_DSCP_COPY) &&
-> +	    skb_protocol(skb, true) == htons(ETH_P_IP))
-
-[Severity: Low]
-This is a pre-existing issue, but can this lockless read of t->parms.flags,
-and the same read in ip6ip6_dscp_ecn_decapsulate(), race with a changelink on
-an ip6gre, ip6gretap or ip6erspan device?
-
-net/ipv6/ip6_gre.c:ip6gre_changelink() {
-    ...
-	ip6gre_tunnel_unlink_md(ign, t);
-	ip6gre_tunnel_unlink(ign, t);
-	ip6gre_tnl_change(t, &p, !tb[IFLA_MTU]);
-    ...
-}
-
-ip6gre_tnl_change() reaches ip6gre_tnl_copy_tnl_parm(), which does a plain
-store:
-
-	t->parms.flags = p->flags;
-
-There is no synchronize_net() between the unlink and the change, so a
-receiver that looked up the tunnel before the unlink can still be using it.
-ip6erspan_changelink() follows the same sequence.
-
-The effect here looks limited to an in-flight packet seeing either the old or
-the new DSCP copy setting, plus a possible KCSAN report.
-
-Would it make sense to add synchronize_net() between the unlink and the
-change, as ip6_tnl_update() and the ip6gre ioctl path do, or to annotate the
-accesses with READ_ONCE()/WRITE_ONCE()?
-
->  		ipv4_change_dsfield(ip_hdr(skb), INET_ECN_MASK, dsfield);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but is it safe to write the inner
-header in place here when the skb is cloned? The ipv6_copy_dscp() call in
-ip6ip6_dscp_ecn_decapsulate() has the same pattern.
-
-If an AF_PACKET tap on the underlay device holds a clone, both skbs share the
-same data, and the DSCP rewrite (plus the IPv4 checksum rewrite) is visible
-to the tap as well.
-
-Nothing on the receive path seems to make the data private for a non-GSO skb
-with linear headers:
-
-  - ip6_rcv_core() only calls skb_share_check(), which gives a private
-    struct sk_buff but not private data
-  - iptunnel_pull_offloads() only calls skb_unclone() for GSO skbs
-  - pskb_may_pull_reason() does not copy headers that are already linear
-
-Could this call skb_ensure_writable() up to the end of the inner IP header
-before the write, and then recompute ipv6h since skb->head may move?
-
->  
->  	return IP6_ECN_decapsulate(ipv6h, skb);
-> @@ -738,7 +739,8 @@ static int ip6ip6_dscp_ecn_decapsulate(const struct ip6_tnl *t,
->  				       const struct ipv6hdr *ipv6h,
->  				       struct sk_buff *skb)
->  {
-> -	if (t->parms.flags & IP6_TNL_F_RCV_DSCP_COPY)
-> +	if ((t->parms.flags & IP6_TNL_F_RCV_DSCP_COPY) &&
-> +	    skb_protocol(skb, true) == htons(ETH_P_IPV6))
-
-[Severity: High]
-Does skb_protocol(skb, true) return the real inner protocol here when an
-ip6gretap or ip6erspan device receives a VLAN-tagged inner frame?
-
-In __ip6_tnl_rcv(), eth_type_trans() pulls the inner Ethernet header, so for
-a tagged frame the layout is:
-
-	skb->data + 0	VLAN TCI
-	skb->data + 2	encapsulated EtherType
-	skb->data + 4	inner L3 header
-
-skb->mac_len still describes the outer frame, which is 14 on an Ethernet
-underlay. The VLAN lookup starts from that value:
-
-net/core/skbuff.c:__vlan_get_protocol_offset() {
-	unsigned int vlan_depth = skb->mac_len, parse_depth = VLAN_MAX_DEPTH;
-    ...
-		vlan_depth -= VLAN_HLEN;
-    ...
-		type = vh->h_vlan_encapsulated_proto;
-		vlan_depth += VLAN_HLEN;
-    ...
-}
-
-This reads the EtherType from skb->data + 12, which is offset 8 of the inner
-L3 payload, and returns a depth of 14. skb_vlan_inet_prepare() uses the same
-lookup and sets the network header to skb->data + 14.
-
-If the sender places 0x86dd at skb->data + 12 in a long enough tagged frame,
-the new check passes and ipv6_copy_dscp() rewrites the bytes at
-skb->data + 14 and + 15. For example, a tagged IPv6 packet whose source
-address starts with 86dd: would have bytes 2 and 3 of that address modified.
-
-The write stays inside the pulled area, so this is in-bounds payload
-corruption and not an out-of-bounds access.
-
-Ordinary tagged IPv4 and IPv6 frames would normally match neither EtherType,
-so they get no DSCP copy and no ECN decapsulation.
-
-The VLAN offset mismatch predates this patch, but the new check relies on the
-lookup being correct. The commit message says:
-
-    ensuring DSCP is only written when skb_vlan_inet_prepare() has already
-    pulled a matching IPv4 or IPv6 inner header.
-
-Does that hold for tagged inner frames?
-
-[Severity: Medium]
-Will IP6_TNL_F_RCV_DSCP_COPY now be silently ignored for untagged inner IPv4
-packets on ip6gretap and ip6erspan devices?
-
-ip6_tnl_rcv() picks the helper from the GRE protocol:
-
-	dscp_ecn_decapsulate = ip6ip6_dscp_ecn_decapsulate;
-	if (tpi->proto == htons(ETH_P_IP))
-		dscp_ecn_decapsulate = ip4ip6_dscp_ecn_decapsulate;
-
-For ETH_P_TEB and ERSPAN that is always ip6ip6_dscp_ecn_decapsulate().
-__ip6_tnl_rcv() then updates the protocol from the inner frame:
-
-	skb->protocol = eth_type_trans(skb, tunnel->dev);
-
-For IPv4 in Ethernet, this helper therefore runs with ETH_P_IP. The new check
-fails, there is no IPv4 branch, and DSCP is not copied.
-
-skb_vlan_inet_prepare() has already pulled a valid IPv4 header by then, and
-IP6_ECN_decapsulate(), called next in the same helper, does handle that
-header for ECN.
-
-The old code corrupted the IPv4 header in this case, so the patch is an
-improvement, but the configured setting still has no effect.
-
-Could the DSCP copy switch on the inner protocol the way
-IP6_ECN_decapsulate() does, calling ipv4_change_dsfield() or ipv6_copy_dscp()
-as appropriate?
-
->  		ipv6_copy_dscp(ipv6_get_dsfield(ipv6h), ipv6_hdr(skb));
-
-[Severity: Medium]
-This is a pre-existing issue, but does skb->csum need an update here when
-skb->ip_summed is CHECKSUM_COMPLETE?
-
-ipv6_copy_dscp() and ipv6_change_dsfield() only take the header pointer, so
-they cannot adjust skb->csum, and the IPv6 header has no checksum of its own
-to offset the change. IP6_ECN_set_ce() in include/net/inet_ecn.h does handle
-this:
-
-	if (skb->ip_summed == CHECKSUM_COMPLETE)
-		skb->csum = csum_add(csum_sub(skb->csum, (__force __wsum)from),
-				     (__force __wsum)to);
-
-When the outer and inner DSCP differ and the inner IPv6 packet is delivered
-locally, ip6_protocol_deliver_rcu() subtracts the modified header from a sum
-computed over the original one, leaving skb->csum off by the DSCP delta.
-
-It looks like __skb_checksum_validate_complete() would then reject the
-hardware sum for a valid packet, and __skb_checksum_complete() would
-recompute it in software and call netdev_rx_csum_fault().
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_EDDB8B52D7789EE4DFC50F8F36CCEDBF6107%40qq.com
+Ok, the root fix belongs in bpf_sk_assign, not in the bridge. I'll drop
+this patch, and I won't send the OvS/macvlan/nft ones either.
+I'll read your sk reference series. Do you want me to try extending it
+to cover this case, or are you handling the root fix there?
+I have a KASAN reproducer for the bridge case. I can test your series
+against it.
