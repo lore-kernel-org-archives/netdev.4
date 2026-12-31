@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798731494;
-	b=dRvlGMzi+3P0+hzIIPGFCP11s2ldKXQ4hTjLk7cLlwloJFt9RnkP+MJA/GfTdvBZUXPt
-	 3qJbj5yTLVZ34m+BKdjJ6hUxBr6r2mKGB327XKrsvqsqgKwDgWRAz68ADIZAFTP0qd0OL
-	 aA0XV62Jr+TQFsaEvNHaBL+BLKsEItGO+2BSjcns/Eo2O0k6tgjpmgZJV/AgnWMcQ00/Y
-	 Ums2uB+Vml1CQ/w+xD8IhgTnVX1Jmjcx9nUA/5u+nq7i1j78Jz9wRlbtgbMJVL0Yzt5Ks
-	 QNH8+LdbGyNByE6tADTw9u/K+3MZcj32sMtxWMECXPsMVOhYcfFl2toS7Wm+6TEAGwg==
+	b=1viDSwvGCrN3NMbF/55WIc3LTG9Ehkd6qV7muH8T/KEk7WshhuMAHPAZXg4zP7yUF+nS
+	 Stq0CiA2WyJJGEs+JZkJKXsaHZ4ko5iVZb3VLB9tl63pYZWVfQ4drJmXddkDG/Yxr6wPN
+	 /YS++BI3fJUPc2VR3QHegAR/EGkelIJoNu3wzpmg6dVsdOWnJtIp6Ylk0NUYZVkJFaltS
+	 JwkWI5Wid5bNxrDPq4npHqeZX/xGcLiaBBiytOtNWwc/jz/uU3P06uPKlvQuRPUH++pP6
+	 l26b5HevkTZp51coAUv99M0vrPMTb+kXBMBJJ0SZFDNz8Di+kjoZ7eGzUpEq25fA4hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798731494;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PavUqVPC+OXWFyrShmu7LaIxF9e/FzxdsRHGiagKgpQ=;
-	b=CZXkJL611l1RE3uT1pESO3W21iw83jdHKWTHoWiQxRWx217ca1pztsjFZLS1runOzfjE
-	 7TJY/3tXdQde7JNbTpfa7COEPYWZulnCckjJqUKGSfRAZGW8yoT7vdz71MuH9T9mv/6XZ
-	 W8F5oaABBzgl15nGzZdF5DAXU0fpC4eyLWkgfDn8cbaxPgd6UFRDQZKc4QpDbS6fbhWqe
-	 0xC0tRIzQML+/yWV4k/fh2kvwdUK7O/EHaMAkot/rd8cqPr92GuNkchb7dGcqMzCmo/Pu
-	 aZYs2NrdNDszWB72YwHujYGZAgPOJU6a21BfIZYK1o18VBUvIlEeUKr0VsHKBUosx7g==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DIYZKF0ow+2HY5XPI4moIv2mEQTcf/qMxP8xf5UfoqM=;
+	b=LCja2RMZabKFdEbxxDyLIpj38t2L/RlrYdHAxaXJSv+147sgtc1LWO2gwR9lhEJUhM6N
+	 CGvi8PSEus4h4Y4I44avzWcvwApH/U2kODYNVsOwIwp0zCy/3nnsu3+3PQonmIV82VMrE
+	 WNcEOS6+ncox/Ta6MFET8noa/Pi5dYlXBkIyR5G00TNBXVKROK0db+g1tr3UbIv+EsXeu
+	 QMAZ8GElG5fOoIk63vyRCPF0YMRnx3uWEiADPS3otHiKONn656qwXJfpKbBTagJZKAASd
+	 8B22pWMMzKyFLpT2mQxydO72KeIYCaelKwGs5ibL4sg4M5qPG4qOFEtM28bXYvwuxbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEDHQpML;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FgC7gomo;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003D6606A68B;
-	Thu, 31 Dec 2026 15:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5437B606A692
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 15:38:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5437B606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEDHQpML
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279661F000C4;
-	Thu, 31 Dec 2026 15:38:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798731493;
-	bh=PavUqVPC+OXWFyrShmu7LaIxF9e/FzxdsRHGiagKgpQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iEDHQpMLo6beakF7uxNUUtROtKHNmv8iav21FRkVbkOpI59C+GfKqed6Y7dE6Nasc
-	 9hkbp9F1YWkak7VgZy2ek/jzxy4fkvumXEgcvkvR7DVA5ZJa+oyzRsyGfLWvSoNI1w
-	 UeVZ4UntASRuXrRwsOo9xS5hvREMfxpsa/ZL2Ez9PI9qBgCNPBqtGdwqPKJuwJjpo0
-	 cyEF1Etr3DS6IA9jSl+APlBaRHoS6pnE44JbmjJWnVA5T2CmQQiEAElmdgHDqTS8Xh
-	 tCyuS6cCVXxbyLtdBdNCVpdKe+PaSZDXrrxt6h5jhLF2DQpjDwMgcn7xTEqxJNmRIV
-	 ejVPOIz7DXCQQ==
-Subject: Re: [PATCH net 2/2] net/sched: cls_flow: fix reading of the VLAN tag
-From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, stephen@networkplumber.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com
-Date: Thu, 31 Dec 2026 15:38:12 +0000
-Message-ID: <179873149271.2435140.2494492271743376641@kernel.org>
-In-Reply-To: <20261230-tc-vlan-ingress-v1-2-80bb9c34e2b4@jamessawyer.co.uk>
-References: <20261230-tc-vlan-ingress-v1-2-80bb9c34e2b4@jamessawyer.co.uk>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FgC7gomo
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso5265777f8f.3
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 07:38:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798731493; x=1799336293; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DIYZKF0ow+2HY5XPI4moIv2mEQTcf/qMxP8xf5UfoqM=;
+        b=FgC7gomoPqOmDjo9yPjohR5M9KluTaakH9QUH+tu/fDVuPsyoO/SBGv5vibcNh3ugU
+         27T92Y7ECDYj2Z8pS4FoZnmtIUy7pvSPmYX58vUolAzBynV0hoZ+uK7kD+t88AAFvRRz
+         Eka/yeYlNSWylNsW2E2fqfcCrRJCACbspjm8yj5pp5xPSFbFc1Nu0uNH/TIKXGBEdpK7
+         w+3G5zgqKitoZLQ2yYuoh9rB/aYnRSnrNl4HP25XeMmAHclp+NNr3a7v7QZ8wJ3gpuHI
+         LljBQGNET8AX5EQB+EPpwwX2a+5b2MQB6YMaA2y/q85O3ZndWL41gnSTUKzTk5zxWuN7
+         2cOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798731493; x=1799336293;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DIYZKF0ow+2HY5XPI4moIv2mEQTcf/qMxP8xf5UfoqM=;
+        b=mKLYcbD+su6XYlfkejsMxkQeYecAXZ4NlZFbfjbcvRXfO81/xuZOMwRbMTOj9EsflB
+         yBaFl857rH/rwWLjta9H7RelJCs6XU/uHV0sfNyWfwLC4ryKCLG7ikc3VJ1Leb47edkp
+         KP4yhQNoCCvpVkyP8j9UjJstwacV/xffWNo6A5cepkJYG6IxEcUL9nlkEZ9NNp13+IUL
+         u12uG1PQNeKjqI/pc7qrur5kjMMMC3oxa6/Sj9/XsWramO+LKgTEvh1rvUhY8LPcsggj
+         LJ591CBXr3zPdNojsmVp8ssCXKfmfwIQ0qxxChZ55BiRRBsi/ZsyRdBTC2SgpQjn97Ll
+         o2Yg==
+X-Forwarded-Encrypted: i=1; AL+hErFzk0tETVVPeHaYU6ANXe5OFyklNPmX+KeUZd/HgR6/atboavN3JRaeMF3VhWoG6JvEh0zupbQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmLXGdaseRURkIa6Qs+oOMbifxo6JEyr+oAZnT8vy+yFZU/mcX
+	NimSy8Ww4hNAWUIu2euTW/Najlavr/tMilk5yjIQZvWfrXN2JPeHc953
+X-Gm-Gg: AZFdTZfPKyA57b08BR6dpDSkyvZWyM6KNFmBEYTebF1SYAPAoP5+5+mbw23Bj1/jBwj
+	wNlJ9RyEKnVXjEvJlTwanAjkWgz/4OQXUpIvTBt+sXQLYjK5Ju4krb/Br+1bzFn3Wg/Yk/pwF7M
+	a1Z/tmx3Q561nc2T1uDvV1Nn838KzpQXT8F0arX/V+Rq1y1BBa8hMhKzMKdHILaATmAtQ1fxyXG
+	uT+mc+epJxlS6xaslUjljSAw1qVM5poJV/gLBSRZF7ilG6RpGixBGLNtubkjlv7rC8z5xWhKDPA
+	URGISHx7UDJ2a7HIV15Ne0HHtZQn2uuAT+KHX5dsF7Sy0Yg3zoUIuiV/XncRFTOmmuOWSB/ZEpl
+	X7qY9vb9HjubvKs8G/eaacVkNIbB2ScH3us+UJ3tCoVTLg5AS3tMI4Df4xYm5E9iHyQJ/0L2e9f
+	1jd2Qca2du1mkLbCoBipxr/mvR6HJA666/H5U5KnMk5DnYKRbm8A+GGomeobLkyH7gD1cWAtAJD
+	Bwaezm0KHlYLpNTYlVKw4c4QVyNsWmNdHl6XLPw2XwsIN1qP2Pk2b6CBZXZsxaa9qOozcwpKAI4
+	933yIsHEvPtXgekEAFEkzFQYuu2EF7LEebZYjvWzqxjWn8GcDjb5SRVEsRPZRfk5Nq7f39PPrSZ
+	zERwd5U5xaI3JknWK0SINHw==
+X-Received: by 2002:a05:6000:1868:b0:4a6:bc53:2466 with SMTP id ffacd0b85a97d-4effbcba6f2mr47869928f8f.16.1798731492596;
+        Thu, 31 Dec 2026 07:38:12 -0800 (PST)
+Received: from fedora.router.cpe ([178.252.165.162])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm64134390f8f.26.2026.12.31.07.38.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 07:38:12 -0800 (PST)
+From: Nima Shirzady <shirzady.1934@gmail.com>
+To: Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	bridge@lists.linux.dev,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Nima Shirzady <shirzady.1934@gmail.com>
+Subject: [PATCH net] net: bridge: orphan a prefetched socket before forwarding
+Date: Thu, 31 Dec 2026 19:07:34 +0330
+Message-ID: <20261231153734.410780-1-shirzady.1934@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,153 +104,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+bpf_sk_assign() can attach an RCU-borrowed listener to an skb at tc
+ingress. Such a socket is held without a refcount and is only valid
+within the RCU read-side section.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+The bridge rx_handler runs after tc ingress, so an skb that carries
+such a socket can enter the bridge. For a unicast forward, and for the
+last port of a flood, __br_forward() forwards the original skb rather
+than a clone; br_forward_finish() -> br_dev_queue_push_xmit() then calls
+dev_queue_xmit(), which queues the original skb past the current RCU
+section. The skb, and its sock_pfree() destructor, can then run after
+the borrowed socket has been freed, i.e. a use-after-free.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+setup_pre_routing() already orphans such an skb ("Must drop socket now
+because of tproxy"), but only on the CONFIG_BRIDGE_NETFILTER path; the
+native forward path does neither. skb_do_redirect() and act_mirred
+orphan a prefetched skb for the same reason, see commit 47a06e426ed8
+("net/sched: act_mirred: orphan a prefetched socket before redirect").
+A clone never carries a socket (skb_clone() clears skb->sk), so only
+the forwarded original needs orphaning. Orphaning earlier, before the
+rx_handler, would break local delivery, which consumes the assigned
+socket synchronously within the RCU section (br_pass_frame_up() ->
+netif_receive_skb()); __br_forward() is the single point on the
+forwarding arm that every non-cloned skb reaches.
 
-- [High] flow_get_vlan_tag() (net/sched/cls_flow.c:236) now returns 0 for
-  a frame that has a real 802.1Q tag in the payload whenever…
+Orphan a prefetched socket before forwarding, as the sibling paths do.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the user
-  namespace restriction in flow_change() (net/sched/cls_flow.c:441) does…
+Verified with KASAN (generic): a cls_bpf filter on a bridge port
+ingress assigns a listener to injected SYN frames via bpf_sk_assign()
+with no action attached, so the frames continue into the bridge, which
+floods the unknown-unicast destination to the second port with the
+original skb. A plug root qdisc on that port buffers the forwarded skb
+indefinitely. Closing the listener, waiting out the RCU grace period
+and then releasing the plug frees the skb afterwards; without this
+change KASAN reports slab-use-after-free in sock_pfree() from
+skb_release_head_state(), with it there is no report.
 
---
+I investigated this issue with the help of an AI assistant. Prompted to
+sweep the forwarding paths that can carry a socket prefetched by
+bpf_sk_assign() for ones the act_mirred fix did not cover, it identified
+the native bridge forward path and drafted this change; the KASAN
+reproducer described above was also written with its help. I reviewed
+the analysis and the patch, and verified the fix on a KASAN kernel
+myself.
 
-net/sched: cls_flow: fix reading of the VLAN tag
+Fixes: 7ae215d23c12 ("bpf: Don't refcount LISTEN sockets in sk_assign()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nima Shirzady <shirzady.1934@gmail.com>
+---
+ net/bridge/br_forward.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-This commit replaces vlan_get_tag() with tcf_vlan_get_tag() in
-flow_get_vlan_tag(). The aim is to classify on both accelerated and payload
-VLAN tags regardless of device features, and to avoid reading skb->data as a
-VLAN Ethernet header without a length check.
-
-Closes: https://lore.kernel.org/all/6b2fbdf1.61d2ff64.2be1a.0016.GAE@google.com/
-
-> diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
-> index 2e1825f09ea17..e3661fa72fcad 100644
-> --- a/net/sched/cls_flow.c
-> +++ b/net/sched/cls_flow.c
-> @@ -233,7 +233,7 @@ static u32 flow_get_vlan_tag(const struct sk_buff *skb)
->  {
->  	u16 tag;
->  
-> -	if (vlan_get_tag(skb, &tag) < 0)
-> +	if (tcf_vlan_get_tag(skb, &tag))
->  		return 0;
-
-[Severity: High]
-Can this regress classification to VLAN 0 for frames that carry a real 802.1Q
-tag in the payload, but whose skb->protocol is not a VLAN EtherType?
-
-tcf_vlan_get_tag() returns before it looks at the MAC header in that case:
-
-include/net/pkt_cls.h:tcf_vlan_get_tag() {
-	...
-	if (!eth_type_vlan(skb->protocol))
-		return -ENODATA;
-
-	veth = skb_header_pointer(skb, skb_mac_offset(skb), sizeof(_veth),
-				  &_veth);
-	...
-}
-
-and flow_get_vlan_tag() in net/sched/cls_flow.c turns the -ENODATA into 0.
-
-Two in-tree egress paths appear to produce such frames.
-
-The first is the DSA tag_8021q taggers, ocelot_xmit() in
-net/dsa/tag_ocelot_8021q.c and vsc73xx_xmit() in
-net/dsa/tag_vsc73xx_8021q.c:
-
-ocelot_xmit()
-  dsa_8021q_xmit(skb, netdev, ETH_P_8021Q, ...)
-    vlan_insert_tag()      <- skb->protocol is not updated
-
-dsa_enqueue_skb() in net/dsa/user.c then queues the skb on the conduit:
-
-	/* Queue the SKB for transmission on the parent interface, but
-	 * do not modify its EtherType
-	 */
-	skb->dev = dsa_user_to_conduit(dev);
-	dev_queue_xmit(skb);
-
-An IPv4 packet therefore reaches the conduit's qdisc with an 802.1Q tag at
-the MAC header and skb->protocol == ETH_P_IP.
-
-The second is an AF_PACKET SOCK_RAW sender that supplies htons(ETH_P_IP) with
-an 802.1Q frame. packet_parse_headers() in net/packet/af_packet.c only
-derives the protocol from the frame when it is 0:
-
-	if (!skb->protocol && sock->type == SOCK_RAW)
-		skb->protocol = dev_parse_header_protocol(skb);
-
-On a device without NETIF_F_HW_VLAN_CTAG_TX, the old code read the tag from
-skb->data and returned the right VLAN ID for these frames. With this change
-they get key 0.
-
-On a device with NETIF_F_HW_VLAN_CTAG_TX, the payload tag in these frames is
-still ignored, as it was before.
-
-The commit message says:
-
-    Use tcf_vlan_get_tag(), which handles all of these.
-
-Is that accurate given the skb->protocol condition?
-
-The preceding patch, "net/sched: em_meta: do not read the VLAN tag from the
-network header", says "Only a packet socket that sets the wrong protocol
-should produce that", which the DSA path seems to contradict.
-
-Could the helper handle payload tags whose skb->protocol was not updated when
-a valid Ethernet MAC header is known to be present? If not, could the commit
-message describe the limitation and the behaviour change?
-
->  	return tag & VLAN_VID_MASK;
->  }
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but does
-the user namespace restriction in flow_change() in net/sched/cls_flow.c test
-the wrong bits?
-
-net/sched/cls_flow.c:flow_change() {
-	...
-	if ((keymask & (FLOW_KEY_SKUID|FLOW_KEY_SKGID)) &&
-	    sk_user_ns(NETLINK_CB(in_skb).sk) != &init_user_ns)
-		return -EOPNOTSUPP;
-	...
-}
-
-The FLOW_KEY_* constants in include/uapi/linux/pkt_cls.h are sequential enum
-indices, not bit masks. FLOW_KEY_SKUID is 14 and FLOW_KEY_SKGID is 15, so the
-expression tests 0xf, which covers the SRC, DST, PROTO and PROTO_SRC keys.
-
-A filter using only the SKUID and/or SKGID keys has keymask bits 14 and/or 15
-set, so it passes this check from a non-initial user namespace.
-
-flow_get_skuid() and flow_get_skgid() then classify on initial namespace IDs:
-
-	return from_kuid(&init_user_ns, skuid);
-	...
-	return from_kgid(&init_user_ns, skgid);
-
-Can the owner of a user and network namespace learn those IDs from the
-selected class, for sockets whose packets cross its qdiscs or ingress hooks?
-
-The same check also rejects SRC, DST, PROTO and PROTO_SRC with -EOPNOTSUPP
-from those namespaces.
-
-Should the mask be the following instead?
-
-	(1 << FLOW_KEY_SKUID) | (1 << FLOW_KEY_SKGID)
-
+diff --git a/net/bridge/br_forward.c b/net/bridge/br_forward.c
+index 321e634955..e2d70637e3 100644
+--- a/net/bridge/br_forward.c
++++ b/net/bridge/br_forward.c
+@@ -14,6 +14,7 @@
+ #include <linux/skbuff.h>
+ #include <linux/if_vlan.h>
+ #include <linux/netfilter_bridge.h>
++#include <net/sock.h>
+ #include "br_private.h"
+ 
+ struct br_fwd_dst {
+@@ -110,6 +111,11 @@ static void __br_forward(const struct br_fwd_dst *fwd,
+ 			kfree_skb(skb);
+ 			return;
+ 		}
++		/* A socket assigned by bpf_sk_assign() at tc ingress may be
++		 * held without a reference, don't let it leave the RCU section.
++		 */
++		if (skb_sk_is_prefetched(skb))
++			skb_orphan(skb);
+ 		br_hook = NF_BR_FORWARD;
+ 		skb_forward_csum(skb);
+ 		net = dev_net(indev);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230-tc-vlan-ingress-v1-0-80bb9c34e2b4%40jamessawyer.co.uk
+2.98.0
+
