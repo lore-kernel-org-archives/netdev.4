@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745422;
-	b=vP50K9rHy+9iSEdYKJ7DONwYAJcO+O0hhw+9jpB0UVcyMM3ML4QtO4hQn2+uR0iwZkFz
-	 fsfHFkdiPhyCthyUQp1ZM22MM2DGwMwA7claBqptJ7UtD3uvR69AhGqX1c5CW/hrqcCEv
-	 /+UEt/HA9ZDwPhph2AnxImf/xCRlL54Lx4gBPh9qoEXG+3nen1c0mXBh4fZDBS+74PDhq
-	 jno3VqYF6tmtQu9n/f2KnOJWxnTzWCOh7cl7KwYn3L4ySJAUCpWC7Z5ON31rYY4rD/MFa
-	 jAyECUUNVh0Ki0YAU9dg/VneQt08rvKpLwv9Slpk2d+xOKra6w4f7EChKNyx4DA81hg==
+	t=1798745424;
+	b=tfrX+HwkKEYZwRRCpQveJKykMidC+nMFSmXmu1A3OjksPx+IgcASXEmBQ9EIlxq/i0hg
+	 0lgfi6zlPr37GuUnPoME0lVu1CRqAJuYcFNeRhGSLkA2pVZjkFULgb4sB4uArZoamHppO
+	 WFzrGDeqkMTuGxBnP7TCyyC9KWi0RjzHe4Q0FhOysr0x0zLhBJhLH5t8ZyaSBGMfWX2If
+	 Og+C7k66NcWkmqVoQDFRojS/YA9UIBqwkze+aOh6v5qU47Q9KtvAbazSQFDnU43ApRPGV
+	 qN4EthB1kZFighbr+0P3LfjakJzMYcFlrrgL6z6vB+T2TXzjE9JZMveOHLLAjCT5/Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745424;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=V1RFWaAuZNqd8MNyDpIWNgJ+mMKj71AAQwsKd9agMQ8=;
-	b=oJa5/2miL8SP1H9wc5Ky5x4LvwctifBlKFSmZOmLLhsdi/2DvufhAD20oOhi3S4CFhGy
-	 +SALX1ansJWuAqRB6vt/dYvWny5XJeSh96Ok54Rs5enDQrSaQIAgzGOUBbnUZjdottwrJ
-	 gOMafDoIn4vIEJ9HyawJv5NdYer1YSq0Nc10w4p+LkSrayiqNN3DLehrKFhjiChklF1nz
-	 9FG2ab9INDaHeuCd9pcA5qNuyxQ/2NJAVGlga2yiHPfvGBOP/ZUO7p+jGXltTEg7yKtAR
-	 +RN4xk3zf3hO5GYpP4dARyljTrEx1bxLL5b1RR+XvLK3m7vcfxZ+gGT1iOw/708J64g==
+	bh=y+ICQ1Iju+vs6+PNGAD8IVwTqeffoYNBe0VKosrhJH8=;
+	b=MsRk1HtODIMnbpt+/q1Yf5amdlgQc5cR7ZM1W3l54BpHb8ly4WFMxRJzDZgV2nfq00OL
+	 V5VvumxCWtbX4DvPJtcPQ6ITvV++WgF631Qdyl6C2xGMawy26rYWff0fprA45k15PlDVy
+	 hEOFPbbUE7DNtaztbArzoRRdlqE5+tMB1uuV/AIHFXIc6exAl1mTUg92ZHt+g186tdMrk
+	 1tYzN0aw+UIPlgD+TqujasNlVE10KoL+ar330CmvvRoCfpeiiqKx/C5BHxcNf9zCYwqtW
+	 JHvI0PEIQ1KJJ3K+X76KiPL/HPcs7F2zLANlsUrVst31UlEnL5eiALpCkZ01efCjH3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jK7iG77H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J3II9cz/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED32606A68F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 19:30:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FF9606A6A4
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 19:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jK7iG77H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 464FE1F000D2;
-	Thu, 31 Dec 2026 19:30:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3II9cz/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD5971F000D2;
+	Thu, 31 Dec 2026 19:30:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745422;
-	bh=V1RFWaAuZNqd8MNyDpIWNgJ+mMKj71AAQwsKd9agMQ8=;
+	s=k20260515; t=1798745423;
+	bh=y+ICQ1Iju+vs6+PNGAD8IVwTqeffoYNBe0VKosrhJH8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=jK7iG77HGMu2xRfsYiUoqfALBK+PK52xxojS6bpHk8BcoGXS5I3QEil5+tWW+4nP6
-	 MosSVJJrF25Yc804GnM1na5evdnbX3Nb15sD0hWX/z7ITwcVAalUIENY3X9XuUacOp
-	 WtskrcbimIsOKjP9P6q6Ym82hNwkt5FTknKxyf5+2qCy7JUhKFFcaWIs0WRK3rYM9m
-	 0ptXoQjOhSXcQpMMksIdlFsb/MablgJ1/FQQsOj5yrknyg6ee0JOe7JOtEweDUe4Cc
-	 nChSNLV8vSxzWIIwFvl/ljYeb5G2CNViiY/8mUMHPuWxnzwit+75ufc74youLg1Gud
-	 jrTQHiQo4NnDg==
+	b=J3II9cz/1tow4EBS1gIOmGNbvRikJ6wumc7mToYGQTdX4igNiuq0+uUU8uhg83Nzx
+	 nMR3eqedct+cj9PyuLDnMm6G6KwH3xo7IsHxoBklleOkp1a9F6JwdwU+LK2fwtnFYu
+	 MTxiuecrv1bl/ThhfJoW33BhTMlSTR/nEHnpM9t8Q2z6Sl7a3OkDHtIoUTBapvmh55
+	 rmYc33KKAoQWlFY9JOSouknVdYWFl5hEIav++88NvUPderHKdL+QBZihHfnVmUIb/n
+	 WMrw0fubbFeN66LalU/QGeDDNKUk0lfmuIhJ9RA7FGEZodS/4TkL/KH+uvUy3wcnoe
+	 U7RJqht1XkYgA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CC9F380820F;
-	Thu, 31 Dec 2026 19:30:22 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6BD7380820F;
+	Thu, 31 Dec 2026 19:30:23 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2 1/1] ipv6: icmp: set selectors before preferred
- source
- lookup
+Subject: Re: [PATCH net] ipv6: Do not mark temporary addresses as permanent
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179874542078.4157065.5951263724283180663.git-patchwork-notify@kernel.org>
-Date: Thu, 31 Dec 2026 19:30:20 +0000
-References: 
- <3b0369ef74252f6fb1952d4d998a17455d93f171.1798307349.git.zzyy19904204639@163.com>
-In-Reply-To: 
- <3b0369ef74252f6fb1952d4d998a17455d93f171.1798307349.git.zzyy19904204639@163.com>
-To: Ren Wei <weir@nebusec.ai>
-Cc: netdev@vger.kernel.org, idosch@nvidia.com, dsahern@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, code@timstallard.me.uk,
- vega@nebusec.ai, zzyy19904204639@163.com
+ <179874542228.4157065.13286637397474599655.git-patchwork-notify@kernel.org>
+Date: Thu, 31 Dec 2026 19:30:22 +0000
+References: <20261229091217.664217-1-idosch@nvidia.com>
+In-Reply-To: <20261229091217.664217-1-idosch@nvidia.com>
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, edumazet@kernel.org, willemb@google.com, horms@kernel.org,
+ dsahern@kernel.org, alex000young@gmail.com, patrick.difa@gmail.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 30 Dec 2026 00:59:22 +0800 you wrote:
-> From: Darong Lu <zzyy19904204639@163.com>
+On Tue, 29 Dec 2026 11:12:17 +0200 you wrote:
+> RTM_NEWADDR marks the address as permanent unless the request carries a
+> finite valid lifetime. This is also true when the request replaces an
+> existing temporary address, resulting in a temporary address that is
+> also permanent.
 > 
-> icmp6_send() probes for a route preferred source before it has populated
-> the flow with the reply mark, output interface, UID, ICMP type, and ICMP
-> code. The partially populated flow can result in the kernel sending the
-> ICMPv6 error with the wrong source address.
+> When keep_addr_on_down is enabled, addrconf_ifdown() removes such an
+> address from the temporary address list, but keeps the address since it
+> is permanent. A subsequent deletion of the address calls ipv6_del_addr()
+> which tries to remove the address from the temporary address list again,
+> resulting in a general protection fault [1].
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2,1/1] ipv6: icmp: set selectors before preferred source lookup
-    https://git.kernel.org/netdev/net/c/d1a477d05572
+  - [net] ipv6: Do not mark temporary addresses as permanent
+    https://git.kernel.org/netdev/net/c/ea17fa2a0064
 
 You are awesome, thank you!
 -- 
