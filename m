@@ -1,89 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798733076;
-	b=urpb2e/o+rAoDBUfPYdlxd83JsvbxnZmIs4XK2hHGsvWga2EKJ168wPqSX5vCob0WKLV
-	 g8H+DSj3VQqKu3V1YdNwJ78hlUak3ooQI1kY9Il9trn0woJUbl/KZLcQx6UY120irh2aD
-	 ygbPxXmQW913a9K8DkUi9k7PR/wln2kpVdhylfd2sdUX6n2tetM/X5+S091Betj56OVdY
-	 LG6TNw6E8F2cRfa9b+HnDJKyDszZ3z4yPGEDOTsGA/D5jwf9MDb5IjJIaGj1pTvmcF8p0
-	 z7FmJ/kB1PLCXIObHdMGBWmtH9sfh7kV/P3Af/L+4z9mdPIhM8OKrfQrDL01Dp8Yt/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798733076;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CU+lMX8RKh8RV/JaudXwHmljlIB5r6IjOxGtb3ZnmLY=;
-	b=Ydrtq4LRqdNdLvdOUBr8MVvI5c1Xb2mERZVr3/Dl8VkUrlyXtUodHt+W32FxqVZbjLU6
-	 HLtSgcLuoOUvV2VmGUvSi1rxnWOA6MOcN+shoucfeG1d7QxekIqGxWWkGA4BzLeJrQLmv
-	 l4Nl7aeQ/+pERdTWAVLusids1YSleYd+jgrgkhMHmLsx9RMkuHGTr+jhEMtRsE58V0sPn
-	 5V46KSsAfBYFy4V59j7J1Mxx7jqQqoA4xZHRDsAq6Y56aVLqIVggbS6X448gra2fO0gdr
-	 HSg/SUP38+Fyv/g7BgNn+n+zIwApNMWyS7NGCYXbKbL3GwWPnQJbroBlRaTw5mZORHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=GfQhSKm4;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798733134;
+	b=GLYnSkct4XIbtikNvMT8FW/YEfZdQ6YRBr9NWo75UnrlyGLk5F1YqMwLHK1UvqLe12L/
+	 o8b1YstS6z1d0Bi3/I+ZaDzbbGf4JGQ8mJ3R7S8SH0W6g/C/YUF3T2FiLhfdDxnd2UVfB
+	 RDA9zLxdSOEy10xEk/CR5tajlvevtfaJleYD9cb9/x4Pp1GaTZI3RIw3wo9Cl2WXVUrL3
+	 vF3y9ttsiq7maVR9QjcX73oqcyl3aEmdJoq8gb0lVwDFwt4k5afWcGu7yA1tOz11OcMyp
+	 bJ2GF4ukVLEmRc06Jqvw3pCRqGfadULbtACpz4lxtcAI/2ArHe2FGMJ37ZRWbJzkelQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733134;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ls0zFl8Ma1BHwsEG+ReBI/J4WzmC9mneyyxsJ3lOg+4=;
+	b=v7UHaMMt/XQ0464H38mSTwcKCBLTTkyPE9fyOCys8/1lkd2LbV5e1f00ivTvbsoqx3PK
+	 T3y4S05TEeKg8Y6q0WpABpSV9xvK5ISiGdcdFR1++7OldAWu/JmcMTKRUrf4y0Zy/ViFP
+	 aHigz4EKFcbpi9BkgU5iokrEd1NjDEsB0Mwy9vgOcpXPR29BKv3s2pX1atdo512qcj4/M
+	 D7caZ7Gn50OFwbgcNdMD3rJ641lCx6BulhuXZERYijGBmq8qgLKQyw21AuCXlsNSCydl5
+	 MHcH2tCNMjgosRyTdcjVg7daA2n6IKq3xamyM43Rixy9iQIy7MM0wXw/2Pk7F4BeEGw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ajaJWzK9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.13
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011013.outbound.protection.outlook.com [52.101.57.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC869606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC869606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99425606A31F;
+	Thu, 31 Dec 2026 16:05:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99425606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=GfQhSKm4
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so4564664f8f.0
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 08:04:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1798733074; x=1799337874; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CU+lMX8RKh8RV/JaudXwHmljlIB5r6IjOxGtb3ZnmLY=;
-        b=GfQhSKm469txXYVmatT6Ddk/2fNZrXh1Fo8/dHF5VD95C5n+xNLHv2aXt/Am14RpK7
-         +EkIm1CiKrWNy/rQZEBdRV5LRE+WhR5rBKle0d0yh1nO+1JK1Px1oriFFJZjcoMGW19Q
-         SYoBhCMY/wgKMEPF13cmtW0HdxeLk6m+rNA+jlLsdX0Thfsj8dmLWgyGKr/bfQLsFogV
-         kD3SSkGUJ6UzTK5CHdukpzJwZ0rKhvOu9pbQWoZauYKXhsyCObDZQZA+OogSRfqNRBTo
-         gGtrDqyv8nJHNIC6fSyLGGjzjL9Kz54pZqit3AddO6tgsqPd5OpHOe6n0gFZZdRK9QiH
-         qkCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798733074; x=1799337874;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CU+lMX8RKh8RV/JaudXwHmljlIB5r6IjOxGtb3ZnmLY=;
-        b=G7iPSl8Iabyo8B/skHHDooenh3st9GhlE0JRbcvWbk48lPHmgCdqrPi1Ezxv3ceaE6
-         PmEgkLCw1PbSVzCeMDPPKG+haRpU0Jtbo6fyAoxnbRweok0RP2pafervG000wKjBcHjC
-         UvNGaADmEktTd6cjekTiBpon/82snbqiFeOaiyo0+WHNsN4s46lfHcahcQu6y3PXK6v1
-         oV8z2Bhi/bDEk1fMPVxG2LeQp0HSk9tNzN3yWDjtC59g/XhxHBdI8knwlT23UlfJ+vqn
-         BqA2qMNq2MrG2ZRnMjH0DCLcBzr6fTiuHTb6O8NqaHh/QHgOAksTwHSHpDw5piSQ+Qsr
-         +gng==
-X-Forwarded-Encrypted: i=1; AL+hErEj4nmatjjzsAyPIusntjmSJoQWCo6DKYhY4y9+qjjGi2qxbgnYklvDC1r1qnxY02v+l+vCMnw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHD09eROVJ/jJt1pNCHhW1xBDTDAGwSBtgbWr63eDKpegVYSGzV
-	TY2FjPgWFnhDSFjZD/9rV6j5QOmM3XjBuARRl0qoOR647kHAnqOyyxLVSebWGWJjq1k=
-X-Gm-Gg: AZFdTZcSMGH3u1w5zyGWDgvRGVSNqWED+W/ZFo41GvBndkCqMTyLC4ZdETU5Cn8Y7V9
-	itrcmnY0pZ1Jxt2AINC6CJGMABqD6XNm2K/4ySqTHy8G0Xi8t4HZ/+m3IYEuC+eIRAVNIaKN8LX
-	28YG3oYqkrftVjz1SIM3j9rk1z296pVMj26ZmW8viPs16hrQeweVBiiVdlL0oOPn9eO1rZLVm7K
-	U8a6CpqIbEpVzMeN2GVmK+16mOmItiKrzYETWN5OEVO67mks+crSgFUKxO1EdKldhwfAteWBfES
-	MKwpAHRYVMN1NuVLs0YQYCKrh/Gu6xx6SHMpMni98T4hY9HloUmGfiVZ6wXyfgfmjN/li23hIq/
-	2E4QuZCQ7Vup0N5azsd+5ytZhX0KvNBjh+9AchZk/Umj0YgqKcHy4mHuImv26kgxjcnwMbw3esp
-	LC/3wVXJS9xcNSCEltfahGXC/A9RrBfRL58kfk4/6EvUT/o/o1LqlUdgOnfdiZ9dIRsx0Z2wH83
-	5QYv+758QrwRa/HBeR8qoxcMusN6b/e6JJVs88uj7GhO3WPDOgqBwV1OkdqA38yWnphBwb01izx
-	qPFDlTP6k9BZWww7mmpe909lDAdmNmC7gfXoqOncRui/Ib0/izPwhsUD+mizPqc24PVGnKHkH9W
-	I
-X-Received: by 2002:a05:600d:8492:b0:4bd:cccd:44f with SMTP id 5b1f17b1804b1-4bdcf8b8a7amr308514235e9.28.1798733074102;
-        Thu, 31 Dec 2026 08:04:34 -0800 (PST)
-Received: from [192.168.0.102] ([109.160.72.185])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm715971255e9.10.2026.12.31.08.04.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 08:04:33 -0800 (PST)
-Message-ID: <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org>
-Date: Thu, 31 Dec 2026 18:04:31 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ajaJWzK9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=soHzFJbVvzwzzsuKpx2lE/WpBa7F/jEhf5uorGTybia83hIGyHgr3dw3I6CETl5nK+dWHYxwccLjSXBfo4yZBxag4CnF/iwN9n1LtnIC0A1jZWsvOfYiLjVYI5dGEiTHdiuE8b76ChYaq525gYVG9nOX54JGhxi5HqSH5SPkrbC5k90EI9AXXBHip5yQk93gNnNOjX/wWiX/95/xtECgowZ2FbDRT+fbH4q01aC8yRPdQNzbA+qbvwZIaA/5GzTncFENT97FxX68SR7PZV3NhkZp749kOgDNpBqQX+/+Y6vIbWSKw98t6Qf6iq95NQmdPrbbssDmRv/pIc4XCsmPAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ls0zFl8Ma1BHwsEG+ReBI/J4WzmC9mneyyxsJ3lOg+4=;
+ b=c+bnAMJ0btJZjtyA4Rt3I2+GX35RFcrr7y2BEsSTXRMe5ZL2V0iHSA9ZYGo4rKamZSMS4SpyDQaHDgqgT0h8AnFvV9G0Cw68PJHDDm75KO7qN8AS2N5NRPG12WQvTOVcXN9XiZBfLlhgwlVF9n49nYhAtu+TseFILuCKM4ciBRLq4i6ccYBK/1cbJSigoLD+chfsOms9NquqNCo2m6GtMjoJegOyBrrQPh5IRvDyqm6IVpXlAMY9rRSUAFOBZ4KHLlg5Y8bEBkPUX2SubyoY5XOfBp8rE61VZ70jNZ/pPALTbjlj4L8zm3C0JXbkhzS/W976wy1GGLtBeIctP/G4fg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ls0zFl8Ma1BHwsEG+ReBI/J4WzmC9mneyyxsJ3lOg+4=;
+ b=ajaJWzK9o6pkl79CIEYQot6C3nkUvSYoHEhwcSO7+rRDrgr1i0/L1LdRlpqisl1GTnbsjALvbKrJrjZlGk6P6LRsTFhQWm9gxL6orTHs18tZpAby4vGn+HuWeJxc3cTA3LwFQvno7Hy5lp60w7q+0ToHkWzfJZfQ1K1cC66GjLYEBcvEGNO5eSqOoOJtpHPLBuWPcrAO8553NhVTZ9P8Q8ZiP0Ud0RaPqHS23Yg/jYcWpBG7stSKvvNnBJgUp+s2v0s/3IAmhSytbpTeS0ufav2Raj6vZM2a7Sc7yhjXui6BNg7onHU9KJccc/bVni2Xsx4KZ85PCjBQXrk3NuWoPg==
+Received: from DS7PR03CA0036.namprd03.prod.outlook.com (2603:10b6:5:3b5::11)
+ by SN7PR12MB6670.namprd12.prod.outlook.com (2603:10b6:806:26e::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Thu, 31 Dec
+ 2026 16:05:27 +0000
+Received: from CY7PEPF000000F0.namprd05.prod.outlook.com
+ (2603:10b6:5:3b5:cafe::17) by DS7PR03CA0036.outlook.office365.com
+ (2603:10b6:5:3b5::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
+ Dec 2026 16:05:27 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CY7PEPF000000F0.mail.protection.outlook.com (10.167.247.148) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.804.2 via Frontend Transport; Thu, 31 Dec 2026 16:05:27 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 31 Dec
+ 2026 08:05:10 -0800
+Received: from vdi.nvidia.com (10.126.230.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 31 Dec
+ 2026 08:05:08 -0800
+From: Chris Babroski <cbabroski@nvidia.com>
+To: <kuba@kernel.org>
+CC: <andrew+netdev@lunn.ch>, <cbabroski@nvidia.com>, <davem@davemloft.net>,
+	<davthompson@nvidia.com>, <edumazet@kernel.org>,
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, <pabeni@redhat.com>
+Subject: Re: [PATCH net-next v1 0/2] mlxbf_gige: disable MAC after panic
+Date: Thu, 31 Dec 2026 11:04:57 -0500
+Message-ID: <20261231160457.538837-1-cbabroski@nvidia.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261216154348.7dad8b55@kernel.org>
+References: <20261216154348.7dad8b55@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,104 +112,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: bridge: orphan a prefetched socket before
- forwarding
-To: Nima Shirzady <shirzady.1934@gmail.com>, Ido Schimmel <idosch@nvidia.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, bridge@lists.linux.dev,
- netdev@vger.kernel.org, bpf@vger.kernel.org
-References: <20261231153734.410780-1-shirzady.1934@gmail.com>
-Content-Language: en-US
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261231153734.410780-1-shirzady.1934@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000F0:EE_|SN7PR12MB6670:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0c20793d-24ed-4504-1218-08df6757e2b8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|23010399003|36860700016|1800799024|376014|82310400026|18002099003|22082099003|10067099003|261026140227099003|261022105027099003|261028144727099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	9aVyEj0qwWRK5qkGxEL9KEsJ/MDp79R8kUDHs0PTLWYaLRCIi/S/iyVa9wAwIpcOijcoKl8l+NRr4eGPKwrmb+7e6ISVJYaAzlLzFetsqjnDis64nH95JQkN0DT40zAMwrg37De4CoMuPaS7EwpGpFt+cmT53smLUARkI2GT5A/gNZGjNd5lRiL9QsA4V4uUGTSgng+LZManrgEy1ZIW64s3ar577h2NpkGPN8ne67mf/lzyYMmq/ca8mJrQQu/QHB4+c5oj9ME/7CYBpYzRuPKR0a0hE8DSklc6TV+9OUs6IivfJxLDgfaae9GGKQzdu3MSHHr2gpZ21uK8tS+P7x8NHYNf1CeP+VEmLTRE/vpTZF4VF4vvSEGkSrSzj6uyWgWg/bzeFMFKVo1oDMQarDW0fCM5g3qVrmW2tMZNHixy8vylds0MihHSJbTqw0iSS5UeUVmLHS1qPuVJqIxCnZOOnaRGL64P4gwTIDPohA7MCj3Y4ryjYLICAxxAyx6YOFXEGTUi9AQR5+K/hH34EH0JOQFrNQK0rnR1/49XEaFUc3cUN06exlvTkqsgWDVHTodZ8c3F1/QIe5vs7i6IF4sE2rWjeTzvZTDSR0EOiUajA8JeQsOfEpmqLq6OelJ7mQNnXRe/EjG77EO3cX7Lnpqz/JPE30nf7mX6PAIDsjsuSLPmm0dUTOO8dgZIEPlv93kl/1OSRD0StCo+VjuhGg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261026140227099003)(261022105027099003)(261028144727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	nE9Awn584aPCH1xxkKNWk7GLDAi2NoReq2S/AgSn1G7QwlUoef1kIw+azBrkDbxN0gq3o4K9fwusJpfOWvWEC4t6Yz65ZuTkB+9+YGtUWpZrnJpmWGaXexLDPOs6Y+jxbnx5ahBiwW8cARLF+FIICcyJG1SYEVbpmAD/vuppAgLgxG7ge8ZegD+FyfQWIrqAGZ1lzQy+mGH78uwz9hk8UMJsD3z1EQ+gWVg3Hi2x1yrB0/Z+85XkyD7WBjCtlDkY6xrZebd1cSAlqF5rndfC8ZUbG07B31VrAH47DlkA5Ap2/DBtKHpvCz/OOvDwTlqujBsw5ke+vbgONtSNSB3IsySKlQYiyWKG21ZsTSiMegbwmHvjDeQQlVJPUgg/sabm5kf4GOCaJyztb1DmQYb+Vy1+6VxItirjycrNT306KX7hIZwl/e+nSpQukBfhB3E+
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 16:05:27.2422
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0c20793d-24ed-4504-1218-08df6757e2b8
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY7PEPF000000F0.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6670
 
-On 12/31/26 17:37, Nima Shirzady wrote:
-> bpf_sk_assign() can attach an RCU-borrowed listener to an skb at tc
-> ingress. Such a socket is held without a refcount and is only valid
-> within the RCU read-side section.
-> 
-> The bridge rx_handler runs after tc ingress, so an skb that carries
-> such a socket can enter the bridge. For a unicast forward, and for the
-> last port of a flood, __br_forward() forwards the original skb rather
-> than a clone; br_forward_finish() -> br_dev_queue_push_xmit() then calls
-> dev_queue_xmit(), which queues the original skb past the current RCU
-> section. The skb, and its sock_pfree() destructor, can then run after
-> the borrowed socket has been freed, i.e. a use-after-free.
-> 
-> setup_pre_routing() already orphans such an skb ("Must drop socket now
-> because of tproxy"), but only on the CONFIG_BRIDGE_NETFILTER path; the
-> native forward path does neither. skb_do_redirect() and act_mirred
-> orphan a prefetched skb for the same reason, see commit 47a06e426ed8
-> ("net/sched: act_mirred: orphan a prefetched socket before redirect").
-> A clone never carries a socket (skb_clone() clears skb->sk), so only
-> the forwarded original needs orphaning. Orphaning earlier, before the
-> rx_handler, would break local delivery, which consumes the assigned
-> socket synchronously within the RCU section (br_pass_frame_up() ->
-> netif_receive_skb()); __br_forward() is the single point on the
-> forwarding arm that every non-cloned skb reaches.
-> 
-> Orphan a prefetched socket before forwarding, as the sibling paths do.
-> 
-> Verified with KASAN (generic): a cls_bpf filter on a bridge port
-> ingress assigns a listener to injected SYN frames via bpf_sk_assign()
-> with no action attached, so the frames continue into the bridge, which
-> floods the unknown-unicast destination to the second port with the
-> original skb. A plug root qdisc on that port buffers the forwarded skb
-> indefinitely. Closing the listener, waiting out the RCU grace period
-> and then releasing the plug frees the skb afterwards; without this
-> change KASAN reports slab-use-after-free in sock_pfree() from
-> skb_release_head_state(), with it there is no report.
-> 
-> I investigated this issue with the help of an AI assistant. Prompted to
-> sweep the forwarding paths that can carry a socket prefetched by
-> bpf_sk_assign() for ones the act_mirred fix did not cover, it identified
-> the native bridge forward path and drafted this change; the KASAN
-> reproducer described above was also written with its help. I reviewed
-> the analysis and the patch, and verified the fix on a KASAN kernel
-> myself.
-> 
-> Fixes: 7ae215d23c12 ("bpf: Don't refcount LISTEN sockets in sk_assign()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nima Shirzady <shirzady.1934@gmail.com>
-> ---
->  net/bridge/br_forward.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/net/bridge/br_forward.c b/net/bridge/br_forward.c
-> index 321e634955..e2d70637e3 100644
-> --- a/net/bridge/br_forward.c
-> +++ b/net/bridge/br_forward.c
-> @@ -14,6 +14,7 @@
->  #include <linux/skbuff.h>
->  #include <linux/if_vlan.h>
->  #include <linux/netfilter_bridge.h>
-> +#include <net/sock.h>
->  #include "br_private.h"
->  
->  struct br_fwd_dst {
-> @@ -110,6 +111,11 @@ static void __br_forward(const struct br_fwd_dst *fwd,
->  			kfree_skb(skb);
->  			return;
->  		}
-> +		/* A socket assigned by bpf_sk_assign() at tc ingress may be
-> +		 * held without a reference, don't let it leave the RCU section.
-> +		 */
-> +		if (skb_sk_is_prefetched(skb))
-> +			skb_orphan(skb);
->  		br_hook = NF_BR_FORWARD;
->  		skb_forward_csum(skb);
->  		net = dev_net(indev);
+Hi Jakub,
 
-No, this is *NOT* a bridge bug! Sprinkling these orphans in various drivers is absolutely the wrong thing to do.
-BPF sk code has no place in the bridge whatsoever, this must be fixed at the root of the problem,
-go and fix it in bpf_sk_assign. You can check my bpf sk reference patchset, it can be augmented to
-fix this too. This patch is also wrong, but that is even besides the point, I'm guessing you will sprinkle
-these in OvS, macvlan, nft etc next, which would be wrong, too. 
+> These patches fell between the cracks.
+> If none of the AI complaints are legit please update the commit
+> messages and repost.
 
-Nacked-by: Nikolay Aleksandrov <razor@blackwall.org>
+Some of the complaints look valid; I'll work on v2 and post again when
+net-next is open again.
 
+Thanks,
+Chris
