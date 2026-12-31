@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702649;
-	b=N1qA+/uTsBwuVOczJIXkpoomNtDS/C3ki2y/qjkUAgPhGBnxs4FRooKmSjHgJQfCVNAS
-	 UBs1OyT+c4C0YjH1mohZ/b7Y9ZDLD9swUB7zpN2pz6Dc2jn5mnz29nYnQ+oP2KSQ+l0yh
-	 v5hwgBw5hJbzwyCz6Z0mStutsciv0vjezpZVJKCY+cgq1F7w/5w04otShxhbvQ7YMbNET
-	 sJh2fYRgooy+WZbUsMsfx1aXtxExb8tLvGB0pwqQgn9u2IC66I5SX1aavOPYEPbfTkpnY
-	 4KZtFaJEG7/0pUEoPYAbKjJi7AtzEEfpQuk34Xwh9eGD1cgFogFlGK/leLtrMpUN6UQ==
+	t=1798702689;
+	b=WJV+AXUyNeNNSTIEQBopWfyWE/Q+5AwamP50JDlw2RXugxgx2Ybxo+asIsyxl5r7lkdq
+	 +aBV/kDW2oGMlkXKQVCwBkGWeAmnqUN7aY3pGmwiAySPfOtfaqvQH8YTSnE2n/iOtUifr
+	 Cbrmv8R5cMHiZ+LNQX6rxbC7wGK7gRG4a9kWbbVQaFjNrM8fRTROHLqkPwZf5Q39kopII
+	 z/3tFxIknfpiR6Kxtm9p3tRWYR10ZYLjFqkiIjYTDMKLoLsqZFqjpO580QmYxSSHMRf9K
+	 roQ0ssgTa1PylOuwndzqZkxa1GhfQgvX3WtvdlsYLn2BdRKTwS+wCkXymmwkh6QTJPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702649;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=I6RkjOFz7MPunz0eWxPn8i9yjZuly6Xy4Qh6TEdoyeg=;
-	b=fc74sY/KHi0bDjAbjmd42yWtJoPN7u2+c6ANxAF+pchNy0OJgzcyMKckSdP3y1Bw6adw
-	 dJWOKS21nsWUrE7xJSrsRUwVeqg8g7ZVE+SrzH9XWZm5pyyiiTlLeplyQQI1ZWrxnh/pQ
-	 dKU6gXuKpH9OHJl5+KlhEbD6MJ0tPTfi8czJBx1PoK4Nlxujgyyl43wkQ5Fl9E+TetWTB
-	 FwTwWuoVBtzgK0avvXr9AxxabTeC+c0nfYh5fkmOYgW1sRLiperFg47cLYx0IKoaFb98Q
-	 BWuRZNseDshV7woSpYlXXYKj73In2vtu0OdBdlnq560iCKQWPVKSjGsFH9ZxU/fdKYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702689;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8P7/YHXtXnPcBVaDMaraT8IeXWzH9GbK7JEohWjO4wQ=;
+	b=dzmHqw2s+4OKeOTZFJ1Wdg04iarhmsS71iog/9enjRljYasBAodhfUP+UDbg04lOhzbN
+	 rNrIywgWU+ocYoETr8j41aAsxu165J5rzF+P308YAdyShj9GP3HxdW+3+hPvEBh8X+6ts
+	 +GJOAmL8atnBb7ibN9bsllWFesGMDMatkLj4xtFkTl/GZ1xGuBPQ/57F5u1+yTdTBRVa/
+	 m4FDHaF6K8AHmVrIqxSxYB9iBKCkOT5NRzEwiNaZThd6M+PeYJS0mTvopOAFQg527PGuS
+	 ArDP0VQLlOoyXOoUYkbDRejJNtySg4sk2RRfn3j7oc6t1vKQd3CsxxMKalCZn8NNz4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DcF+MN+9;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z57sNoOu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCCA1606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 07:37:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCCA1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F01D606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 07:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DcF+MN+9
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ccca948203aso2587491a12.3
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 23:37:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798702648; x=1799307448; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I6RkjOFz7MPunz0eWxPn8i9yjZuly6Xy4Qh6TEdoyeg=;
-        b=DcF+MN+9vVK8jAfLvI0G0NfReEQOgNMS7DVscJ8IVCUCVp/YEZtknXZO6AumDjhgP0
-         HS1oT+1vPlKrsp43kgjUfY+VLQOk7J6GNlGdgEFtBkIchP4rB+A6iZcZ4/dApLzNJMM0
-         4I1LJYFVCOey1w7my/cBS+Pan3jLF6iLknY2aua3HN+FXZb+kQMOVprY1xMR0/+LQs2b
-         eXA0r4R0uQCUQoYdHTZUncWzvz80axCCZoCix3D4J73OOikYmOG4c4B5RALcOmSTDm6H
-         BFU9c7xNQ27IXFffQa/V3JgL22FXqwyMakNf05v/HubtEI2xK7/3KwIeV+HndG/FzLNQ
-         rXIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798702648; x=1799307448;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I6RkjOFz7MPunz0eWxPn8i9yjZuly6Xy4Qh6TEdoyeg=;
-        b=AKGVJpuLcY4MbTH0S8a3oEqqOpTJMPm4xnzxmAUCgJpcsptPas5iv/BxgEd0GRL95L
-         8LLeCixfw4yzfxwOiIWf2+orOz5mLwSMb9o4kPIFhPb5PGX6G4IUjpemPIpGRcI2BqRK
-         Geon3QKOBhHahOmfdvB9ME9X1uoJWV/rjfbsepulKLafeVwt9z4W+CXDdat6sdMpXeih
-         5aAQjDx99h8EtlbDVcokzLnHEkYLs/doCE6+vhhx0Ek6PQ+aXJlWvsTIukbpjzLWYS5J
-         jjgv25voe06Vzbi5uB9kMWZ4RSftdEeyHL+BF2MMlJbu6gUCexDC42nFBwG1049skFXR
-         XC7w==
-X-Forwarded-Encrypted: i=1; AL+hErGWO0VU5knS9jj1Od+mXpRIlnC4pVqrYzbJtLycxKG0NCMCXtpE8VLLe3dmCRKqtos90mqnp+Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZutnxVyv5Koldv+FHIaPrW8dPoZlSJh/h7PdbWUPZ5mRsyRB7
-	HnZqk0TIgu3ENaRqHSfoGv14lju0aaLPq8bRkzmb0n+SyLyaMtUTNcjL
-X-Gm-Gg: AZFdTZdEkEJHdBlfs+XaGKbZX5GvbCP49x9AsRZOuPGnq/Ktt6XpPcH+1D/vbaTIeth
-	byBBwFVD0AbSJOCBgEhugEsLaf34Gah2Jyrz/XTKKaKsr5Oo+/JBzAO0FZBgbTqbC8gDNwL1BKC
-	tdRdC8M5OSZjZv2Zj35qSytiC//ZEc8VDPEXurvBWq+3N4HpHiEnb/r4DCUzOFRaU3ZNkMHBNLi
-	eYdWtG12PZhO5F7939ZvNrXqN6R3wAjQZOS2MwWY9LYOPsuTwzDeoCsHDvZ4qLRVXdO5Ww0xaN0
-	LynglzHyvJiwdu0Gf1HAomSz24ec0jzzh6CmT+TP6KvinURuxOQxSJMlxjFOTrKtTlmwmF510qF
-	YnjhPfzgGRMBTTUz6HwALy4Krpb3IIH+rubyxw2Cwszmm1JO8oHho+QWUtZoMDwO0PC7W60EoPC
-	tFkQAD67ePymeWHYWL+R4TahM1enqNkaozffy2ptW243Im9lScQu2NbeDEiVqG2ZH0J7J89eo5z
-	cCfVagWWRH5gDgxG5RAVhH+zs4yzNNhFkzOBzrTj2+fKdcPFhlv7GZt2DGGqjgklxkHA3K3DrHD
-	jDpfU+yITa32+9XuhL0HHJl5D400Sc6+DgI=
-X-Received: by 2002:a17:90b:528e:b0:3bb:fb50:21d6 with SMTP id 98e67ed59e1d1-3bbfb5028d7mr16903697a91.27.1798702648112;
-        Wed, 30 Dec 2026 23:37:28 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm26555585b3a.22.2026.12.30.23.37.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 23:37:27 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Finn Thain <fthain@linux-m68k.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	netdev@vger.kernel.org,
-	linux-m68k@lists.linux-m68k.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] net: macmace: free IRQs and DMA rings in mace_close()
-Date: Thu, 31 Dec 2026 15:37:21 +0800
-Message-ID: <20261231073721.2236379-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <a365e915-a94c-bc1b-ce3d-bb627713b25d@linux-m68k.org>
-References: <20261230071235.1412991-1-0xbeac@gmail.com> <a365e915-a94c-bc1b-ce3d-bb627713b25d@linux-m68k.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z57sNoOu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996621F000DA;
+	Thu, 31 Dec 2026 07:38:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798702689;
+	bh=8P7/YHXtXnPcBVaDMaraT8IeXWzH9GbK7JEohWjO4wQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Z57sNoOue/L3pPzVwsv7nNb+6QCOQE9kmq/Jmtc1KPdDqqPTocO63L7uN4CLWlv6W
+	 Z2vxAp8w1bKEEByMfCph0hxjl41yvvB2ICSwW+OXAIqftlZilPiS98qnpo5v8HLJ6l
+	 ++04R/ItCpLW/FT75OUbBVb6E2oKkD6ARrX65CrdGDm4UzqLrBfx2oNLnnMa1Ecc1G
+	 BxVionWLLQOZkG3J0bI2CrpzW2V6A+R6/cxvQc0MikRVdLEA42+vD+103IeZT31b+u
+	 oaJZOYAqZRKVGoQg4Eqo58ywDmaz9mTqdS5aaZAbWotfSObfDzQGFBxUctngB+k7SF
+	 H1qHzLzBffWTQ==
+Subject:
+ Re: [PATCH net 1/3] packet: hold device reference in packet_sendmsg_spkt()
+From: netdev-bot+sashiko@kernel.org
+To: willemb@google.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Date: Thu, 31 Dec 2026 07:38:08 +0000
+Message-ID: <179870268815.2435140.3308361434035317591@kernel.org>
+In-Reply-To: <20261229164035.659440-2-willemb@google.com>
+References: <20261229164035.659440-2-willemb@google.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,67 +62,265 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Thu, 31 Dec 2026 12:00:38 +1100, Finn Thain wrote:
-> On Wed, 30 Dec 2026, Yuansheng Yang wrote:
-> > This issue was discovered by static analysis and verified by manual code
-> > inspection; it was not dynamically triggered. The fix was compile-tested
-> > with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
-> > (`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
-> > and was not tested on physical Macintosh hardware.
-> >
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 3 (1)
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] packet: dev refcount held across memcpy_from_msg() in
+  packet_sendmsg_spkt()
+- [Low] The commit message does not describe the user-visible impact of
+  the bug or its relationship to the earlier partial fix.
+- [Low] The patch adds a new caller of dev_get_by_name() in
+  packet_sendmsg_spkt().
+- [Low] Removing the retry loop in packet_sendmsg_spkt() also removes the
+  post-copy check of the absolute frame size for VLAN-tagged frames.
+
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but
+  packet_sendmsg_spkt() derives the skb layout (reserved headroom, hhlen…
+
+--
+
+packet: hold device reference in packet_sendmsg_spkt()
+
+This commit replaces the RCU lookup and retry loop in packet_sendmsg_spkt()
+with a device reference held across sock_wmalloc() and memcpy_from_msg().
+This keeps the skb layout and the transmitting device consistent if the
+device name moves to another device while the sender sleeps.
+
+> packet_sendmsg_spkt() looks up the device under RCU, drops RCU to sleep
+> in sock_wmalloc() and memcpy_from_msg(), then retries the lookup by
+> name.
 >
-> I can test patches for this driver on the relevant hardware. But I have a
-> couple of questions.
+> If the name moves to another device across the retry, the skb headroom,
+> tailroom, and network header layout match the old device rather than the
+> one being transmitted to.
 
-Thank you, hardware testing on an AV Mac would be very helpful.
+[ ... ]
 
-> > Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
-> > Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
-> > ---
-> > v2:
-> >   - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
-> >     to recipients.
-> >   - Disable PSC DMA before request_irq() in mace_open() and again after
-> >     free_irq() in mace_close() so mace_dma_intr() cannot leave DMA active
-> >     on freed rings (Sashiko).
+> Found during an LLM analysis and verified with a custom repro that stalls
+> memcpy_from_msg() via userfaultfd, renames spkt0 from tun (hhlen=0) to veth
+> (hhlen=14) and resumes.
 >
-> This patch adds a redundant call to mace_dma_off() in mace_close().
-> Also, the existing driver does so in mace_open(), so I'm not sure what
-> you're trying to say here. I can't find a review from sashiko-bot.
+> Fixes: 1a35ca80c1db ("packet: dont call sleeping functions while holding rcu_read_lock()")
 
-Good catch, calling mace_dma_off() twice in mace_close() is redundant.
+[Severity: Low]
+This isn't a bug in the code, but could the commit message say what the
+repro showed after the rename from tun to veth? For example, was it a crash,
+a KASAN report, a malformed frame, or only a wrong network_header offset?
 
-What I was trying to avoid is mace_dma_intr() firing before
-free_irq(mp->dma_intr, dev) finishes and re-enabling RX DMA (via
-mace_rxdma_reset() or PSC_ENETRD_CMD) after mace_dma_off() has already
-run, right before dma_free_coherent(). Instead of calling mace_dma_off()
-twice, moving the single existing mace_dma_off(dev) call to after both
-free_irq() calls in mace_close() should handle that cleanly.
+Could it also mention commit 03390aa32e66 ("packet: use consistent
+hard_header_len in non-ring send paths"), which was Cc: stable?
 
-For mace_open(), the changelog phrasing was unclear -- I only meant
-moving the existing mace_dma_off(dev) call (together with the ring
-allocations) ahead of request_irq(), rather than adding a new one.
+That commit added this logic to packet_sendmsg_spkt() in
+net/packet/af_packet.c, which this patch deletes:
 
-As for Sashiko, that comment came from the sashiko.dev web review of v1
-which wasn't emailed to the list. Sorry for the confusing attribution.
+	/* Keep the allocation-time header length across retry. */
+	if (!skb)
+		hard_header_len = READ_ONCE(dev->hard_header_len);
 
-> >   - Allocate tx_ring and rx_ring before request_irq() in mace_open() and
-> >     clear *_ring_phys on teardown so an early DMA IRQ cannot see stale or
-> >     NULL rings, and unwind in reverse order on failure.
->
-> The physical addresses are used by the chip not the interrupt handlers.
-> How does clearing *_ring_phys help when there is no NULL check? I don't
-> get it.
+The hunks here also depend on the local hard_header_len variable and
+LL_RESERVED_SPACE_EX() from that commit, while the Fixes: tag points only at
+the much older 1a35ca80c1db.
 
-You're right, clearing *_ring_phys (and *_ring) doesn't add any
-protection since nothing checks them and mac_mace_device_remove() no
-longer touches them; the open/close ordering is what actually prevents
-an ISR from seeing unallocated or freed rings.
+> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+> index 5aa539d04eaad..019e4d11db70e 100644
+> --- a/net/packet/af_packet.c
+> +++ b/net/packet/af_packet.c
 
-I'll send a v3 that keeps a single mace_dma_off() after free_irq() in
-mace_close() and drops clearing *_ring / *_ring_phys.
+[ ... ]
 
-Thanks,
-Yuansheng
+> @@ -2019,12 +2021,9 @@ static int packet_sendmsg_spkt(struct socket *sock, struct msghdr *msg,
+>  	 */
+>  
+>  	saddr->spkt_device[sizeof(saddr->spkt_device) - 1] = 0;
+> -retry:
+> -	rcu_read_lock();
+> -	dev = dev_get_by_name_rcu(sock_net(sk), saddr->spkt_device);
+> -	err = -ENODEV;
+> +	dev = dev_get_by_name(sock_net(sk), saddr->spkt_device);
+
+[Severity: Low]
+This isn't a functional bug, but should packet_sendmsg_spkt() use
+netdev_get_by_name() here? The comment above dev_get_by_name() in
+net/core/dev.c says:
+
+/* Deprecated for new users, call netdev_get_by_name() instead */
+
+The new reference is untracked and is released with plain dev_put() on both
+the success and error exits. It is held across sock_wmalloc(GFP_KERNEL) and
+memcpy_from_msg(), which can both sleep.
+
+If the reference delays unregister_netdevice(), the reference tracker output
+can't attribute it to this function.
+
+Would netdev_get_by_name(net, name, &tracker, GFP_KERNEL) paired with
+netdev_put(dev, &tracker) work here? The current form does match the
+dev_get_by_index() and dev_put() use in packet_snd() and tpacket_snd().
+
+>  	if (dev == NULL)
+> -		goto out_unlock;
+> +		return -ENODEV;
+>  
+>  	err = -ENETDOWN;
+>  	if (!(dev->flags & IFF_UP))
+> @@ -2043,58 +2042,53 @@ static int packet_sendmsg_spkt(struct socket *sock, struct msghdr *msg,
+>  		extra_len = 4; /* We're doing our own CRC */
+>  	}
+>  
+> -	/* Keep the allocation-time header length across retry. */
+> -	if (!skb)
+> -		hard_header_len = READ_ONCE(dev->hard_header_len);
+> +	hard_header_len = READ_ONCE(dev->hard_header_len);
+>  
+>  	err = -EMSGSIZE;
+>  	if (len > dev->mtu + hard_header_len + VLAN_HLEN + extra_len)
+>  		goto out_unlock;
+>  
+
+[ ... ]
+
+> +	reserved = LL_RESERVED_SPACE_EX(dev, hard_header_len);
+> +	hhlen = dev->header_ops ? hard_header_len : 0;
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but can
+the layout computed here in packet_sendmsg_spkt() still become stale on the
+same device?
+
+The device reference pins the net_device, but not its hard_header_len,
+header_ops or type. A bond with no slaves can change these in place when its
+first slave has a different link type:
+
+bond_enslave()
+  bond_setup_by_slave() or bond_ether_setup()
+
+For example, bond_setup_by_slave() in drivers/net/bonding/bond_main.c does:
+
+	bond_dev->header_ops	    = slave_dev->header_ops ?
+				      &bond_header_ops : NULL;
+
+	bond_dev->type		    = slave_dev->type;
+	bond_dev->hard_header_len   = slave_dev->hard_header_len;
+
+If that happens while the sender is stalled in memcpy_from_msg(), nothing
+afterwards compares the layout with the current device state. Would the skb
+then be sent with a network_header offset that doesn't match the bond's new
+link-layer format?
+
+The old retry loop also kept the original layout in this case, and
+packet_snd() uses the same snapshot pattern. The later commit in this series,
+"packet: validate TX header length against snapshotted hard_header_len",
+handles concurrent header length changes by validating against the snapshot.
+
+> +
+> +	err = -ENOBUFS;
+> +	skb = sock_wmalloc(sk, len + reserved + dev->needed_tailroom, 0,
+> +			   GFP_KERNEL);
+
+[ ... ]
+
+> +	err = memcpy_from_msg(skb_put(skb, len), msg, len);
+> +	if (err)
+> +		goto out_free;
+>  
+>  	if (!dev_validate_header(dev, skb->data, len) || !skb->len) {
+>  		err = -EINVAL;
+> -		goto out_unlock;
+> +		goto out_free;
+>  	}
+>  	if (len > (dev->mtu + hard_header_len + extra_len) &&
+>  	    !packet_extra_vlan_len_allowed(dev, skb)) {
+>  		err = -EMSGSIZE;
+> -		goto out_unlock;
+> +		goto out_free;
+>  	}
+
+[Severity: Medium]
+Can a stalled user copy in packet_sendmsg_spkt() now pin the device
+indefinitely?
+
+The reference from dev_get_by_name() is held across sock_wmalloc() and
+memcpy_from_msg(), and is only dropped by dev_put() on the exit paths.
+If the message buffer is backed by a FUSE mapping or a userfaultfd
+region, memcpy_from_msg() can sleep for as long as userspace likes. The
+old code held no device reference while sleeping there.
+
+packet_create() only requires CAP_NET_RAW in the user namespace that
+owns the netns. With CONFIG_USER_NS=y, could an unprivileged user do the
+following?
+
+  - create a veth pair with veth0 in netns1 and veth1 in netns2
+  - stall a SOCK_PACKET sendmsg() to veth0 in memcpy_from_msg()
+  - destroy netns2
+
+Tearing down veth1 also unregisters its peer veth0, which then waits for
+the reference held by the stalled sender:
+
+cleanup_net()
+  default_device_exit_batch()
+    veth_dellink()
+    rtnl_unlock()
+      netdev_run_todo()
+        netdev_wait_allrefs_any()
+
+With CONFIG_DEBUG_NET_SMALL_RTNL=y the wait would instead be in
+rtnl_net_flush_workqueue().
+
+cleanup_net() runs on the single-threaded netns_wq and holds
+pernet_ops_rwsem for read. While it is stuck, no other network namespace
+on the host can be destroyed, and down_write(&pernet_ops_rwsem) callers
+such as register_pernet_subsys() and unregister_pernet_subsys() block
+too, which affects module load and unload. In the
+netdev_wait_allrefs_any() case the log also fills with repeated
+"waiting for %s to become free" messages.
+
+packet_snd() and tpacket_snd() already hold a device reference across
+sleeping allocations or user copies behind the same capability check, so
+this isn't a new class of exposure for AF_PACKET. It is new for the
+SOCK_PACKET path, though.
+
+Is matching packet_snd() an intentional tradeoff here? Or could the name
+change be handled without holding the reference across the copy, for
+example by repeating the lookup afterwards and failing or rebuilding the
+skb if the device or its header layout has changed?
+
+[Severity: Low]
+With the retry loop gone, can packet_sendmsg_spkt() now send a VLAN-tagged
+frame that exceeds the current MTU plus VLAN_HLEN?
+
+This check now runs only before sock_wmalloc() and memcpy_from_msg():
+
+	if (len > dev->mtu + hard_header_len + VLAN_HLEN + extra_len)
+		goto out_unlock;
+
+The remaining check after the copy uses the live dev->mtu, but it is bypassed
+when packet_extra_vlan_len_allowed() returns true. That helper looks only at
+dev->type and the 802.1Q EtherType, not at how far the frame exceeds the MTU.
+
+For example, on an Ethernet device:
+
+  - a 1518 byte tagged frame passes the first check at MTU 1500
+  - the MTU is lowered to 1400 while memcpy_from_msg() is stalled, so the
+    limit becomes 1418
+  - the frame still reaches dev_queue_xmit()
+
+The old code would have repeated the first check after the copy and returned
+-EMSGSIZE.
+
+Should the full bound be repeated on the held device after the copy?
+packet_snd() has the same post-copy check without an upper bound, and the old
+check was also not atomic with the MTU update in __netif_set_mtu().
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229164035.659440-1-willemb%40google.com
