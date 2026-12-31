@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712680;
-	b=CS4O0peNHh+Y3m/Z1eN9LQfnjkXJw3sbnqZ6Pf5L5is+QLxRrY2GrswKr9XniQA5s8Xo
-	 TuwpUFU0J/fUeQvdx0eJS0dlO0f4BVUX+CqWkIy4RO6Nqz6WyngeGSUSQRO9acgOjatz/
-	 1ff2L6repVZLwTKRNi1D5DK3uuulvgjE6p6ghyfInpVqdiaheRbmZvFdGsDkPnm0gWpmz
-	 hm1rMnLdGj6h/C+DoxxQYKF2EGLAuNXrQdZH5htqBzSuQJEcZMQDEIaBIPNUaOSTiqMVs
-	 2ZlOys/R8eg8rCojwPzpr9T30b7fiB8qili0XV7bizbp/fwxPTDb+N82UMuWI0QdsYA==
+	t=1798712979;
+	b=YBjCo6e9wipXYkFIiTzEpEj83tFJyWQsl4i4og+WX34hlETUaZQOPo70PeYrR0+/HG9I
+	 cXHM9ucTYPFThX5VdHIRpN+1FHm2alGqlLV1kkm6oCIWU7CcfTYp2jz4IofkRKs9a8ILF
+	 sxYMHAaCokK6nYCKbPJzJdQ8D1pT6B4LXDfSEFlbpkjfVGvFXBoAGWe3rs/I9qjrWHGw3
+	 G6reA8gbxXHPjKQ1zels8PAs8+uBQilgiuSFV9H7zYpi3gM0khuB08GHMIvk07/zRx4re
+	 Jd4xL3IbCNdb/DqqfnBsBP5UVYuS1MXdb2QTnBwDyHxA323eUH53SkJS2mRx89x1WEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ea+aNTRZ93JGnbiWUaTyScD9t69pcmt7WEpAqLjRufw=;
-	b=3rTZDDvan3n84bfi3bfUm6UllvGvMf2oRHES5SFNEp7R8OTYboiHkq15icaNOND7dYQT
-	 DRj9gvdF+8wxgHub59JNcfXDyxie5uhFqOmvVWjnaUYF1lhAa8OtIjUYXW4str2JvYWqD
-	 SIfnxJ5pajOuWCUAe1213SJDIL/67qjqPSgYzlbERDOzzCwthwpTE7BxVx6iqE+33hK1t
-	 F637EWe0ZANbp5C2vzP3TLkSAs01/v5zqidqpHDqBfcRF5I7E+hojPuh+ioWY/3Y3mlzY
-	 6P5Rm+hjHFQfnHavLJ9FelkWwEwwi2h07IojZwW0j9ErunHFqJfFTPpxe6g3bYwyaUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712979;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=SAivnZQH2BKNA5lOZd7SihgZcUrhGydshf0ltvmFQ+g=;
+	b=IgizFMBpVLjsyJeVw271yTiks1XYHLco+3ZtLygxjucgB89PpWyTt+5rffN1B8L/FiDw
+	 a8JoQSRG9WGzNt2b6unccslQ4CpfBRDbKyIsC9U5n1FGDOQo5mmCaTB/yWxgpi/54P9k+
+	 MjubK1e7lZIkDewVqK3qyDIE0dm87R/s8g2W5BfwLMCLbWVcfFPywuyXPdhBCFRGLTlAU
+	 Ajd9R5uDWKBV8xaMivBDPNXSKxQZRnWSolGXvMXBQwLAXip+WL9UnJzyMEu4WZekZJXrR
+	 YvXwHYWLr3u5RcIHXMaEHpzChHKmHpnvoEQfnNQkf17S0WLUOlWtfZQSRqcRzkXn9Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Uw06EN5;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=GysnIqnS;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="dGAo/kcA";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=GysnIqnS;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="dGAo/kcA";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0CC606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 10:24:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD0CC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE92606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 10:29:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDE92606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Uw06EN5
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a3a7cb097so14890317eec.0
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 02:24:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798712679; x=1799317479; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ea+aNTRZ93JGnbiWUaTyScD9t69pcmt7WEpAqLjRufw=;
-        b=0Uw06EN5GokpEwidkcYinNWFHuasODKiqIAj6i6np0YSmR9ZO2e3eJ4ovGfga2X26d
-         wbEV2v5O4U4oaB+XokEf4PVbKH11OsEo5XnI6jSorGYlkqX1hklmW8ltAbZyA1kX/apA
-         yua/u1G9wDViidjXWzuDbhco4TJfcJdrqppzs81Dsgr93x2hQBUi4eAbebXzwfE7gWcS
-         LP6vcKt+lpnB+P4xU563fXQGIBnxSRVeUTHIFKxzFoQuZSO2V7Sj2MkBTAs1fs2c7oqo
-         8SPXmv7iZN6EU0hNhNZhgAYvGROSecQ37Hw3FD5hSIAEJ1n6ZRKBN1QUck+BPdKMim/Y
-         Bgwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798712679; x=1799317479;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ea+aNTRZ93JGnbiWUaTyScD9t69pcmt7WEpAqLjRufw=;
-        b=vVKsV9VVCogbOKW1JUpTu43Ca8Yg7dEpUvPxySMNPoYiIcuQ/wxofvStUAaJGj830M
-         w+FFVcr5MLL1ANb5cEu5aglr9n8pfTFfETq+XsxIvajs5THSTmGDxbUIRAIHFSAAxb0u
-         kueuUvS++K1Xw1OSJgu/z+40kWPucXbKudfIGsrnhXULa/FC7snMl236pvNq5wDt5xkq
-         F76kx8XDazsXvR8JFWLTBv7mOAYElh8ovHskN4/Bhd8kU6sv2Zt5I1G8opvtRzAzJUNW
-         GTD9o+Z7OwzTevzEzikS0Q41KKLRd3mQe2k42ayY7wIH5IwcmjA0eYJ6xzKS2NMJ41x3
-         yH/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGzGbG1Y2tXvppLhU7L1LElKPcAkBz1cKcJBopQDLQpa8+q+Vz0hMxTjPqQxjrG+Jk29y5nhZ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoptggEa3ZXWavYAvp3NulOwo1CazxG9xmSqbmimEmSXPvmBVN
-	YrM/uox502Eh2yqI0zeAfLFkS9Xs3SmngaVJnAWVkQKpfAngmYaeu3IH
-X-Gm-Gg: AZFdTZdkX6HBRtj4ZG4n1Wtxt4z/Dtatudmpo6iOWks1xJoVrfZRRO8OVmRaUBlrZkT
-	Xzc3THGZmGdFTmInFSrfA+sGy2zeIVxk1Z3UmEpKK/GWZpSEIiFIpEkuIq98N7t2qyPQzPmMvYH
-	nXdqRn4LY6LiwUsrf1DMkU7XAAJqff1CfpC0UTrC9s8ijD05VfPsQ7WfvN2iTC/XMg4SlM/ebtj
-	oEHSDyeyDpRa9gxO2STie076fD8bkgIfreJ3K2yFPtplBLoKg/J4SsqzJJrw8lS7E9turSafwiF
-	NOQzxAufO4lBKspJ+ehbcma7TYJy34wgIAvaXxJ6TpbeDHgUgkEqRfvkn0GzEMUsrb1+1aoe8yu
-	Q876C06rgkIF/fMNq1W7p1qJKGU8GxhfxDpbisqtNHNnj9WjE53nEII/RoE6l1smVhGVJDy6Im/
-	29Nfj6HJw7MJ7xPLc7f4ucu/QxjPHozHPAG/TjcCcH9j+GBmcACEAjSDSKMxWZ7XCKBu5al6u6j
-	QMcyO5uWtBGcv1UXLOcyBuUPpAKAGqDVUv0DfLgvgY9sQotVOG/cTcDh5qrDi8V0zmYhRKLcOCv
-	dnUUaOrd2xVCK8gfKTaVSex5ncr5LG6ae8fwXEvP9g0DlP5OnL0RTUbYfNhgZ45y
-X-Received: by 2002:a05:7300:7313:b0:38d:19f9:e110 with SMTP id 5a478bee46e88-38d19f9e322mr31599082eec.23.1798712678662;
-        Thu, 31 Dec 2026 02:24:38 -0800 (PST)
-Received: from vineet-kernel.. ([115.242.144.166])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm68866215eec.20.2026.12.31.02.24.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 02:24:38 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: willemb@google.com
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: Re: [PATCH net 3/3] packet: fix VLAN TCI extraction on SOCK_DGRAM
-Date: Thu, 31 Dec 2026 10:24:17 +0000
-Message-ID: <20261231102417.299810-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261229164035.659440-4-willemb@google.com>
-References: <20261229164035.659440-1-willemb@google.com> <20261229164035.659440-4-willemb@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=GysnIqnS;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dGAo/kcA;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=GysnIqnS;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dGAo/kcA
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 5BE331F388;
+	Thu, 31 Dec 2026 10:29:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1798712971; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SAivnZQH2BKNA5lOZd7SihgZcUrhGydshf0ltvmFQ+g=;
+	b=GysnIqnSwelSdZwZhVD4Bhcrg/WDpVZig9E/5aElcviIfp3t1DniZ+smrrfSocJFEuLywj
+	UVUEhxGPSsfrNYflCJ730lWvb2oG9B4NIbhZ9+L9EJuIE+VboMXVwG7ElYpiHwXwtaQ1Np
+	ozzVo4BIZ6XSWjHoBxlZKdoElS80GT8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1798712971;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SAivnZQH2BKNA5lOZd7SihgZcUrhGydshf0ltvmFQ+g=;
+	b=dGAo/kcAqBYEBtazFbjx6eWIlnO/OXjVuGPs+D8kTjSQGCdFLOkA2Kkw2nL8mgfX8wA3zM
+	CbivPWKP4BUaWjCw==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1798712971; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SAivnZQH2BKNA5lOZd7SihgZcUrhGydshf0ltvmFQ+g=;
+	b=GysnIqnSwelSdZwZhVD4Bhcrg/WDpVZig9E/5aElcviIfp3t1DniZ+smrrfSocJFEuLywj
+	UVUEhxGPSsfrNYflCJ730lWvb2oG9B4NIbhZ9+L9EJuIE+VboMXVwG7ElYpiHwXwtaQ1Np
+	ozzVo4BIZ6XSWjHoBxlZKdoElS80GT8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1798712971;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SAivnZQH2BKNA5lOZd7SihgZcUrhGydshf0ltvmFQ+g=;
+	b=dGAo/kcAqBYEBtazFbjx6eWIlnO/OXjVuGPs+D8kTjSQGCdFLOkA2Kkw2nL8mgfX8wA3zM
+	CbivPWKP4BUaWjCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D4EF413316;
+	Thu, 31 Dec 2026 10:29:30 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id MdR6LoouNmt+ewAAD6G6ig
+	(envelope-from <fmancera@suse.de>); Thu, 31 Dec 2026 10:29:30 +0000
+Message-ID: <1f9dc3e2-12e4-4e2c-a95f-73c2eca5d48b@suse.de>
+Date: Thu, 31 Dec 2026 11:27:35 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,102 +106,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 00/16] Allow compiling an IPv6-only kernel
+ network stack
+To: Willem de Bruijn <willemb@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, maze@google.com
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261216113212.GA1917794@shredder> <willemb.332bb7b19078e@google.com>
+ <20261219063938.29ef2848@kernel.org> <20261230124838.GA1367402@shredder>
+ <20261230070320.04e72f37@kernel.org> <20261230164157.GA1549845@shredder>
+ <20261230114359.61b94281@kernel.org> <willemb.170fe3c77b90@google.com>
+Content-Language: en-US
+From: Fernando Fernandez Mancera <fmancera@suse.de>
+In-Reply-To: <willemb.170fe3c77b90@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -13.29
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.998];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Level: 
 
-Hi Willem,
+On 12/31/26 3:04 AM, Willem de Bruijn wrote:
+> Jakub Kicinski wrote:
+>> On Wed, 30 Dec 2026 18:41:57 +0200 Ido Schimmel wrote:
+>>> On Wed, Dec 30, 2026 at 07:03:20AM -0800, Jakub Kicinski wrote:
+>>>> On Wed, 30 Dec 2026 14:48:38 +0200 Ido Schimmel wrote:
+>>>>> We are left with some hyperscalers that "liked the idea" and others that
+>>>>> "raised interest".
+>>>>
+>>>> If you mean me - I don't see any practical use of IPV4=n within Meta
+>>>> today or "known future".
+>>>
+>>> No. I was referring to the users that Fernando mentioned:
+>>
+>> My bad.
+>>
+>>>> It's more that for me the patch set lines up with the general industry
+>>>> scare about security. I'm not sure we're doing enough strategically.
+>>>
+>>> So far nobody said that they are going to run with CONFIG_IPV4=n.
+>>> Distributions will keep it enabled, so most users will not benefit from
+>>> it. They will only be impacted by failed or incorrect backports.
+>>
+>> Ack. Only use case I can imagine today is someone building a sandbox
+>> for an AI agent and intentionally trying to cut the configs down.
+>> No broad-use kernel can compile v4 out in this decade for sure.
+>> Chances are sandbox builders will vibe code a new kernel in ${language
+>> of the week} anyway, so yeah, not very strong argument in the first
+>> place.
+> 
+> Not mobile? Or cloud instances. I can see uses for IPv6 only.
+> And it does cut down on the attack surface.
 
-Sashiko posted a review on this patch before my Reviewed-by/Tested-by,
-and I hadn't read it when I sent that tag. I've now gone through all of
-it, testing what I could reproduce. Status on each point:
+I do see some use cases in Cloud and Edge/Embedded/IoT. I am CC'ing 
+Maciej Żenczykowski from Google here too. He provided plenty of feedback 
+about how Google is using all the technologies Ido mentioned to have an 
+IPv6-only environment on runtime in their datacenters.
 
-[High] dev->type == ARPHRD_ETHER is not proof of a real 14-byte header
--- confirmed, reproducible.
+> 
+> My bad for saying ifdef. I meant what Andrew proposes.
+> ~1000 loC is still non-trivial, but perhaps worth the cost.
 
-Set up a tun device, call TUNSETLINK(ARPHRD_ETHER) while it's down (so
-hard_header_len stays 0 and header_ops stays ip_tunnel_header_ops),
-bring it up, then send an untagged frame on it claiming
-sll_protocol = ETH_P_8021Q. A SOCK_DGRAM tap on the same device, arm64
-under QEMU with KASAN:
-
-                 VLAN_VALID  TPID_VALID   TCI     TPID
-  before (base)      1           1       0x4500  0x8100
-  after (patched)    1           1       0x0000  0x8100
-
-Both report a "valid" tag; neither is real. 0x4500 and 0x0000 are
-payload bytes read at offset 0 and offset 14 respectively -- the patch
-only moved where the garbage comes from on this specific
-misconfiguration, it didn't close it. This is the same bug class the
-changelog describes, just reached through a tun whose type was changed
-without ever getting a real header.
-
-[Medium] the new check covers vlan_get_tci() but not
-vlan_get_protocol_dgram() -- confirmed, by reading current net:
-
-  vlan_get_tci() (line 550):   gates on dev->type, ARPHRD_ETHER/LOOPBACK only
-  vlan_get_protocol_dgram() (line 571): no such gate, runs off
-      eth_type_vlan(skb->protocol) alone
-
-Both are called together to fill in a received SOCK_DGRAM frame's VLAN
-info (tpacket_rcv() and packet_recvmsg()), so on a headerless device
-they can now disagree: vlan_get_tci() correctly says "no tag" while
-vlan_get_protocol_dgram() still parses an in-band header. I haven't
-built a scenario where this produces a user-visible wrong answer, but
-the structural gap is real.
-
-[Medium] vlan_get_tci() accepts any 4 readable bytes, no EtherType
-check -- partially tested, mixed result.
-
-Tried the SOCK_RAW-spoofed-protocol sub-case: untagged real Ethernet
-frame over veth, sender claims sll_protocol = ETH_P_8021Q. All three
-capture methods (recvmsg, TPACKET_V2, TPACKET_V3) reported
-VLAN_VALID=0 on the patched kernel -- did not reproduce this specific
-way. I haven't traced why (my guess is packet_parse_headers() re-derives
-the real EtherType from the wire bytes before this check runs and
-overrides the lie, but I haven't confirmed that in the source).
-I did not test the second sub-case (an 802.1ad device with
-REORDER_HDR disabled).
-
-[Medium] sll_hatype is never populated for TP_STATUS_COPY skbs (the
-copy_skb path memsets sa.ll and never refills it) -- not independently
-tested. You noted yourself that this matches the old code's net
-result for this case (a failed ifindex-0 lookup gave the same "no
-tag" outcome before), so I didn't chase it further.
-
-[Low] whether the changelog's "zeroed TP_STATUS_COPY skbs" wording is
-accurate -- not independently verified. Lowest priority of the list,
-didn't get to it.
-
-Pre-existing (not introduced by this patch, not pursued): whether the
-"skb data starts after VLAN headers" comment holds on ARPHRD_LOOPBACK,
-and the tp_len/aux.sa.origlen MSG_PEEK race in packet_recvmsg(). Both
-flagged as non-blocking by the bot itself, left alone.
-
-One more thing, following up on my own non-blocking note about tun rx
-vs tx: I traced why, since it's the same theme as the bot's High
-point. Same bytes, same tun device, before and after this series:
-
-                 VLAN_VALID  TPID_VALID   TCI     TPID
-  tx capture (before)  1          1       0xa1b2  0x8100
-  tx capture (after)   0          0       0x0000  0x0000
-  rx capture (before)  1          1       0xa1b2  0x8100
-  rx capture (after)   1          1       0xa1b2  0x8100
-
-tx changed as intended; rx is completely untouched by this series,
-on both kernels. The reason is that rx goes through
-net/core/dev.c:__netif_receive_skb_core(), which does
-
-  if (eth_type_vlan(skb->protocol))
-          skb = skb_vlan_untag(skb);
-
-unconditionally, with no dev->type check at all, before any packet tap
-ever sees the frame. That's a core rx-path function used by every
-protocol handler, not something specific to packet sockets, so I don't
-think it belongs in this series -- just confirming the mechanism now
-that I have it, rather than leaving it as a guess.
-
-So: the scenarios I actually tested and tagged are still correct, but
-the High-severity one is a real residual case of the bug this patch
-targets. Let me know if it'd help to have a reproducer script for it.
-
-Thanks,
-Vineet
+Yes, it is completely doable. I can prepare a v6 to see if we can get 
+consensus on that approach.
