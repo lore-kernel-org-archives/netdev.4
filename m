@@ -1,76 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798697335;
-	b=OhIyCNCYfBGwr0StwiZZYZAQe8Y7jgliG0daoPl8BY7RGVCg4O451dKmy/XIVMR0zQoA
-	 ZeihUy7Hdp8vlRbiSyhZxZRHMvYTwgiEoWT5ASU6SFO9EFlALIzbs0qsG27eaNSaRisFH
-	 l3JAWTzkN5ZCX4DXJXKNq1IU1xpbSw5cN5w/yRa/t05ALPZ/a3l5dWGQTicy3DLKkpBkA
-	 TAHdYhFfAQLWtomhxa0XLDk0T/tO+9iFFUTd44t/kQNbmu28pTQuNTyV/peux1CO7mhWp
-	 z5Rwdjy58fwL7HKpZb3O8jWx28UVyUBMR2fQy9RFbrDess54lQed23Ghu6ibgwvHQEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798697335;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=LMv7rpTXcUqZVNDDA3cKMrpt+hmpNmNyX02y1hVp7RQ=;
-	b=2lidhwEAV6960JYdh/p6JxQ/jbbp1KVC/Xxcdy2urslJHynDtr6fM6DWE8ooXX82VV0L
-	 oj4dye+CqQmIQvTuIZPdYXucNCES0DJggXCzUNnGtswxUcuijTtIcQq3DWHt9H9fNjLTU
-	 Shqeqotf2jyON+jDn2MMGTvZ66ZNtaD9WzxAF4e9d3CBuU4mjlEOsoGZhXvDUBSmxEBGi
-	 2AkaeAPkSedqX+zqOA8S/bVFqG3Z52waWYln6jYggvRcjMRAXfMBQBavGY7wbhIlzQB/D
-	 yYgZT4uhhgk0ACMnr1V1wBEXYMAf2QETVsmJyOWPdUpfqpswD2miTpeMd2NpZyK6qnw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=aQ445pEj;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798698123;
+	b=FnQaXGgs/lt0Fqb6OUUKC/UdHju23ne/edde3Lik/dbgPMXVridD+/lKwE9QdoibkB1S
+	 AylgRwWNexy8QTevBZRLvVUcvab83uFAc+v5IHXmXDJbgGwLMhe0BzEF9hayBUz1Hsadz
+	 0ytlb5P6YewqJXUegaJyrd1mB11mGQvuXRMtJtXyotnDguoASogqKSQXVlUbv+xdi42eG
+	 oeFoIrfSFjYH7hNflUsTyEdYF6/02LbVIRMP0asRnCG1Mtascp5GyziNnoEPHke4tnrzj
+	 eSr6RvKY8+HsAWfOv+iRBBMfesme/WYm5Q1JYkj0KMENtaGV65EsXkdG0SeDdHmrteQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798698123;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
+	 To:Cc:References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis;
+	bh=7vsbOWCmnAagXFowMGFgNh1MQhsRDA6tV8ECyIZtRVA=;
+	b=Yqq8DVxKu5jb6tZpBK61PJflFD06ocaN9w2OEyKSiVtQ7FILVC6g1128mLEadg17n+4e
+	 592HSncYQKsLXSk9tU+0K7Ge/fKg91RQZvwAWWPLH6VccChp0924N0UuI0Pc3A49KsZlF
+	 ABObOUNPizj+BeYb0i2KlNLLXLgTH9y6greKOIXkgSKY6v/f/OPswKyHeSSNt9NsFgLnZ
+	 o59Ll39evHcOy3ykfhOpCsi4BcdouFwsqHrNkOHP9kq+o7yfAn5wrDLhNAyztHEylBlFV
+	 OXxe/ygInJ0qdE99q91ruJdypLatsDILjs/4cvD/7jbpS4GmpIFOCC61a2+GVpXNK5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=TAuRcqxc;
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=EHWi1+LJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
+Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3290606A31F;
-	Thu, 31 Dec 2026 06:08:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3290606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5753A606A31F;
+	Thu, 31 Dec 2026 06:22:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5753A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=aQ445pEj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1798697332; bh=0xMp/mfYohqHo+wrZu2ihgXEgb6yJhTMer35CGhU7PQ=;
-	h=From:To:Cc:Subject:Date:From;
-	b=aQ445pEj9t6Gqkgwor9XDcjbKtCYdO7VtBXz4DmpgRzxCt4Cc4s5cjzqQTukY3Y1i
-	 e9hHFzhmuPkc71nkHJXdnBn+BqpZBhFyBWjzahyfUhmwAHqTtlf+kLYK1S4moOjLPT
-	 dTkk+78MDEabzdrS9H++573SWraIoc1jWh6uG5lWkQqWfjTk3kC3jHqEd2wst5BdFu
-	 UoxpF1dptW3XyUjD9C7aKFDTugKfC1+1qn2kPU/qZlJUivduNaJV7sK4tfwSXC2Rji
-	 QLHWoGg/BhdLgGqeOCJ57vNYQp9IZssV+TeiRPYYiBawfE4sbijJIAmVac0rCFyeK/
-	 NVWaZ6id4xW8Q==
-Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 51B1944C0126;
-	Thu, 31 Dec 2026 07:08:52 +0100 (CET)
-From: Alexandre Cassen <acassen@corp.free.fr>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Boris Pismenny <borisp@nvidia.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Gal Pressman <gal@nvidia.com>,
-	Carolina Jubran <cjubran@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jarod Wilson <jarod@redhat.com>,
-	Jay Vosburgh <jv@jvosburgh.net>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: [PATCH net v4] net/mlx5e: IPsec, fix NULL deref on xmit of a decrypted packet
-Date: Thu, 31 Dec 2026 07:08:45 +0100
-Message-ID: <20261231060846.629806-1-acassen@corp.free.fr>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=TAuRcqxc;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=EHWi1+LJ
+Received: from pps.filterd (m0333521.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV4j1Ju3095085;
+	Thu, 31 Dec 2026 06:21:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	corp-2026-11-19; bh=7vsbOWCmnAagXFowMGFgNh1MQhsRDA6tV8ECyIZtRVA=; b=
+	TAuRcqxcYvTtp5VXI0KS3m2lZNL8ql/Nzt6exeRwTSWp4dqR13sJxR4vswxzyiN7
+	d+bXO2SGMt0yFYgWHiVHDVGbdF8bn3SERY42YfmsRY6jDeZOEU+oYYMKdZaMYMU0
+	vzRteIOyvLlMafViGlHRSmtxofIIO189tXm4Rm5EYWcr3NPV3Xil13bWBGau3213
+	T5TaYDx+MoGsZITCmjMqF/lULMgl7aFpEg6e86oX5hHygYkIcfHZ9+KqH/vG1fvv
+	WzTHIDRO1gjmiDB5VPOMOn3x+JD8GdhdKazFDUAhBfP2xGqTkMXJip6jkjGLDQs4
+	vk/As5reA9g3e3h7un56Xg==
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt4g9casr-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Thu, 31 Dec 2026 06:21:46 +0000 (GMT)
+Received: from pps.filterd (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV5wg0M3366354;
+	Thu, 31 Dec 2026 06:21:46 GMT
+Received: from byapr05cu005.outbound.protection.outlook.com (mail-westusazon11010070.outbound.protection.outlook.com [52.101.85.70])
+	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jwcn0dgqs-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
+	Thu, 31 Dec 2026 06:21:46 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V8ropLWCqB33n82gXIeFLYfGYHKw/cydnlxWFSa+Uz/21ud7S8vz3Qv2NJdr5zUNEFtE5QmASGufPCdYxEBtTh2TFp7XDY64RSBTTe86XhQfXYqeK4UzyMlUneQmwo53UweDJH0is9glgZrSOBNBBQuMpPtfytEqIT4gwxcvQXaRiFlKg9gtXsNmiznaNvyOn+rZY/rvMYWAfTddKBeehwIw+ZM1+N6rWyNfKizZmvHINC6E+oWmNzhyRzaEbrRw4bnVjBAsFcqlL6XX6zUCPzPN3vtPj0tKhaXgNb4mqUnnLSimoDmc1z/zODy15eMy88sk1e1eC3CBQCYRusMP+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7vsbOWCmnAagXFowMGFgNh1MQhsRDA6tV8ECyIZtRVA=;
+ b=ZSh08Th55HebS/B+FzC4PXwC3p67C3eZObIqKBPf7DJa3RexmHf9hNv+eH6m9GYVnVoxSwhzBNDDPYjuKuu3C4SMgt/UsOZ6iX/7SHWQspIOEi7LuOjQ7tw5fTIQChuvlpviwQJw1/tloWDCvGG08YS0ZKd9M8Kx2ehExtZ+5qWay5Vx00a1RS+l2SM6NRM4pohW7oV/5GHSNUxg9+7wXBoRicQmuoTGMZwwijWOdguGW0oz2hQni4eF2+EzMraEIf7NoWbGTyZiTMT3irnmErpTyUwgRsFc+17sCPKOuLyVIlZ2ChA+q8zEnuoqhMfXHHFkqpP/RR6NAWRUeSquwQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7vsbOWCmnAagXFowMGFgNh1MQhsRDA6tV8ECyIZtRVA=;
+ b=EHWi1+LJO8vdR3hz/WuvD79XCL8Gm+kbcf4nAnKk2yIcvyij1KAvLy0/8Pz2LnXNPtOhA3IxCA4BbWpRZoyg5Fad8Zmc0B7SsTo94B2Al6sO6C2r5AZujYUy38zU4BUPo+7V1it/qxCOP11C7U41vXD7wN35ghQgMWD7zBQBz+g=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oracle.com;
+Received: from SJ0PR10MB5834.namprd10.prod.outlook.com (2603:10b6:a03:3ee::16)
+ by SA2PR10MB4795.namprd10.prod.outlook.com (2603:10b6:806:11d::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
+ 2026 06:21:41 +0000
+Received: from SJ0PR10MB5834.namprd10.prod.outlook.com
+ ([fe80::2444:1d33:3ce:d83a]) by SJ0PR10MB5834.namprd10.prod.outlook.com
+ ([fe80::2444:1d33:3ce:d83a%5]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
+ 06:21:41 +0000
+Message-ID: <c71859b1-88bd-49e8-b0e7-32b5b3457955@oracle.com>
+Date: Thu, 31 Dec 2026 11:51:29 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 net] selftests: virtio_net: fail on MAC assignment type
+ read errors
+To: netdev-bot+sashiko@kernel.org
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+        xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        shuah@kernel.org, jiri@resnulli.us, petrm@nvidia.com,
+        netdev@vger.kernel.org, virtualization@lists.linux.dev,
+        linux-kselftest@vger.kernel.org
+References: <20261228053828.1970602-1-harshit.m.mogalapalli@oracle.com>
+ <179866328965.2435140.129966516860999937@kernel.org>
+From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Content-Language: en-US
+In-Reply-To: <179866328965.2435140.129966516860999937@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: AM0P309CA0025.EURP309.PROD.OUTLOOK.COM
+ (2603:10a6:20b:28f::10) To SJ0PR10MB5834.namprd10.prod.outlook.com
+ (2603:10b6:a03:3ee::16)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,220 +135,257 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR10MB5834:EE_|SA2PR10MB4795:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1bcf99ed-fb9a-444a-e403-08df67065576
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|261223233116899003|18002099003|22082099003|10067099003|261102123227099003|261028144727099003|261021135927099003|261022075727099003|261026140227099003|261022105027099003|261021121427099003|261026121527099003|261009223027099003|6133799003|4143699003|5023799004|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	6+uCvcCzPf90Fd9XWBhxePy6/6fnG1EMbpUKO5rMoDTSdbyasoVX70N5Zm1taL0F7BfaZRQuNzxotBGlMDJoUP7Jzk21ZUzurmPs36N10eh0I7dR1pGmYbuOmhEE9eQHGtCL+wOU+xzKSIp5sRTufX4k1cEMu0yF8LneO7imVqu/YbsWO9pJWxhSgaTo/gtGf7LiEkBgt5ra6vvJNbSt9XQBjMsG4cE+pfPqh44kLhwHE4V/O5uN/XgEyvky383OLYkdSlYsx68oBq9v055oMpVsVidVDWW7IbLtQ4Z0sxaeEBMhjlJDdFOqZyyvcY8UVA7/qGhPBeCMj2FaGPErUu1tGpx6TxayjO73Xm0mc9z13dlnkxioxFgE4pjOVJuAXf9gsixC150lefyyh7NNdu+2Jk4Suqw7N1MwDaO6RdXjLfVVv6CnYW4Wva84gPxPP+9brRHNcMdvDuvohO2FqCc77YKo+UoDtD/q/I5eYtSXalNSaUKxNYlxiTWIvrKWAvH7QDhIjHUJ8o7Q64O6MNsK21rSHEcAy/LlRcyCfNAltzZEjNjttKwf+lf/yedkv7oATRb8vCcXvAt7lkPxlLGYhU7mlo4FF9sBdmEJdrs2Edbd7wfI/6Ne8+d8jIS7
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR10MB5834.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261102123227099003)(261028144727099003)(261021135927099003)(261022075727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261026121527099003)(261009223027099003)(6133799003)(4143699003)(5023799004)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cnhuSmVTVkhrY1dXaWVzdEM0dlk2cmhCNzFzVHpTVVIwdnJIZ3B4NW1ySHZv?=
+ =?utf-8?B?R2NubEFUK05JSkd0WkhDbDRsemRIc3dDU0lUcWo0Q0xOVFBlSDdiOWhGNjBy?=
+ =?utf-8?B?YUNJbDA4YytGMDRrQUJJREtYa0UzQ1JTQjlxNjVCWVE2c2k0Qk5TWnZXbGsw?=
+ =?utf-8?B?V3prbGUzaEtVZW9LV2w4OEFNYXFGRFlOVnBzcUJoVFczejhlMkZnSGtRZTFh?=
+ =?utf-8?B?QUt2dkJtS3Rhdk1ORWdiMjVndEMvOFJPK3Qrd0Y0RkFTSW5JK3Fva2ZwRFdL?=
+ =?utf-8?B?OEcwUkIyOC9tcko5Zk5VSS9qdkhXOVZieEY3d094alMyS3U2RHFQK0craUk3?=
+ =?utf-8?B?V0F4U3NncXRMaSswQmxyS0VnZC81VTlPZTc5d0NBc3J0OTFkbllPOTJJRk9s?=
+ =?utf-8?B?ajlEZ0ZGeWUxSnlRc0lKa1NpY1JNU3hqV2FxU2lWUjViR3ZHTUluY3liS2Ew?=
+ =?utf-8?B?WDRwYkRBRVZZVHNNWDN3Mnp2bkpITmZzM2lTNnkwclZraEI1Zno0UlZGZjk0?=
+ =?utf-8?B?Z2xaU1RDdnFnekxmcG1KRUZUcktQNkRyc3BsK01GQmlHdkoyMmpCVDNLanRJ?=
+ =?utf-8?B?WHFmTUhYdjY5dFdGZ0k5VHN6bFNjZkQvbkZhc1krOW9veHdsUmd3NlV1UmhK?=
+ =?utf-8?B?S3ZxZ1V5T3NZK1dnMzQ0ampmWFFBTTNtdHZra0xrVmtWcjVIeDBaOVgvQmZZ?=
+ =?utf-8?B?cFlqenZlODNmQS9IV09QTW1nL0RxTmhtL3hmcjFQRmlOQ1VieW9yOE1aSHU2?=
+ =?utf-8?B?bllaRGV4R3J0UFVvcnpIdXZCS3JlMHdZQmdUeXI3UmF1N1pVK21kTE53WkE0?=
+ =?utf-8?B?WjhwSzFMKzJIKys3TDB1dkltT25sY2tPMmRhQ1pNVjZFeTBpTFlKZUU3bUxL?=
+ =?utf-8?B?bUxPcEJhY0oxbUE1RzdSOGd0alExeXZuSHB0a1VzYTFPNE5LWVhabVRPaFVu?=
+ =?utf-8?B?UlFLMlFqNHZTam1NSUJxRlg3elc4V3pWelhHT2hDSUNsTTNRRTdla1Vxc1FE?=
+ =?utf-8?B?Wlh1eHdMQVozMkZmUUprYVVFbGMzaWkrL2c5UG5GMkZSUHJaOFdFTUJFR0Ev?=
+ =?utf-8?B?OWdpZGkvaWo3anZpWHk0L2NiOFptWTJGSnplQUh5VlM4aG9sZC9EcElRbmx3?=
+ =?utf-8?B?Y3QyZXlWc25CK0JkR083RFhMUUgvU3IyNnBBWkJuRm5raGlQSStGcGlyVUds?=
+ =?utf-8?B?SXg3Q25iWFNsM1M4cmQrVlBqNjJXSUpPbzB2NlJSNXBiekFBVVBCaGR6WDc0?=
+ =?utf-8?B?MUc4cGhJaWdueUNpM1N6dWpodGlTOWpFNnE0TFQ2WHhWVTd3SzhJTzRTaWU3?=
+ =?utf-8?B?cmpsTFhnUjNrNGx0Zk1yejY2eFB6TDJkY0VZUTFZbzlZTjdCdlJHczk1KzFx?=
+ =?utf-8?B?UURPMEpzcXhYYm5tdHE4YmFaelV5cmY4YmRNNGw1MzlWZ2IrMzdZUTF3eWFr?=
+ =?utf-8?B?aHRPd1FMNWlnbHZpbjBWckw1Sm9NM28zc2VhVUdFTUZBUTlVNWtXQlAyQ2JD?=
+ =?utf-8?B?U2NIMUFXT1pDdGtEdzRKamJNZ01SQ1lnVEZCQXA4K0Q2eDBRYzMxM0ZIVjQ3?=
+ =?utf-8?B?U1FtTjlwVWZDeDd3bkpOeTZwbFpmTE8yelA1c2Z5d0JTaXZXcGtCVE1xaGk2?=
+ =?utf-8?B?VXdtWWRBSkp6cHRFSWtoNnNFWHlsQWtkWUJFaDRLYUhDS0Ezc0lETTFPZHla?=
+ =?utf-8?B?Z0doajlQb3FpaWwyQmtES3hKS2xWdXNHOVpSU1ZtYkdwL2diWFMwc3hOU2tC?=
+ =?utf-8?B?MVZQaXZhSUllWUxsTjhIWUQ2Yzc0K0RZc3JEVEs1Z0thRGVrTzFqR0pnb2dy?=
+ =?utf-8?B?YVhoS2ozVXBtRVo3dUdoRFp4Kzdnem1CODNoWVZnQUUrWnMxbDhMQVE2Qyth?=
+ =?utf-8?B?Y1l1eFNtZlQ4Z3liVStqdHk1cjhnbXZUQk40a2owWWZ5UTdMMVpoUlVJVWVD?=
+ =?utf-8?B?dDN4L3plMU8wL0tNT3p5elVyUEtHbVhEREUxOURSSTJXVG9Qc2VWSTZzUVVp?=
+ =?utf-8?B?NmFvdE1rcHpkU1RKMFdIMFZaVnFNZkpoclhtZ2pXKzErYmNjSitHaE95RjBw?=
+ =?utf-8?B?MFltVW1FTzdWTzNMWDFJYlc2dFJJOGY3SWRZZEpqaCtUdGJ5bkZtZ2FHSm41?=
+ =?utf-8?B?b1NFM2E2eG9VcHBJb1RWS2tLVGRKTEdDVTVjVkQvSHprU0U3N1ZrQllHNVNB?=
+ =?utf-8?B?aXB0S3BLZ2ZVQlBneGZKd0hDcEVwME00dlVCOXZoT09ZMU1UaXk3M1ZxVmtD?=
+ =?utf-8?B?dHV6aGZyRS9LaDZRbml5OTRLdnZqUm9paUZtSmw3V2d2RWNkRkRlRVVLUis5?=
+ =?utf-8?B?MzJDclNSblpKRW5GenZkVUhKZ2NMWnluZHZGR0srNCtXaW5DaG9DcU1hSWRF?=
+ =?utf-8?Q?2saoTSY6e6URql3sy1jAQcJG37eqQzih8GXka?=
+X-Exchange-RoutingPolicyChecked:
+	oJ9lHc5KtfoYAEpVU/8M9Ov3LaHDc2DMEqoPiUF2IEdCY02sUXBJoaPFRpKQaggebmsK6kWXSByzgwvS8gflVTZwtYXzLQOLcwx8GiQ/fJYq4o8OCyk8ZkFDyBkB/ympE+N1v2GWnzTOlf7K3jjcwlcGkrkPidVtMTFUsX/AIaTldFarpslm0XEbF8UWLUfzTKzXQOLRao17xj6oFW0Xl1QKnsOxSlP2e2hRob6BzXGH66xNhPyYNKIZLma6q/gqkYjNFqAaF1fakPCmmMnymG74QWTtcelfww1av5CeKnOHV+pRDf/eWJ68yLuVwb99mUM/u3pB7GjnQ85bVq5lOA==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	Q3muFCWzrIMklF32HBwdEb5Kb+2r/Zb5TdSJ587NOePK9s0KX+W0wrfcvv5DmcAWzohWsSFq/Fqad2s0QkYimtVCMWyY2ow18K6BzfrENokXlia7nX2zFK88LMsoU+ohusWLiOFP3w1dKdzwNtmjr9QkdBQSTAhXIm1A7DlLDgTrnI5aROztXsauPcGGw3DsfrgShqa4gXVtTRC5I3Q1gkV7qHaujLiCEwH6+QapbAIVHZSIOK8Xhfo/jxlkIub9iLDcbQuOx6ChYYMYFhDObcLsxPJ/KwrVkN4c3fGB0b/BjTdSwDOFMMm0GBtTSk+VcwnpwWP3fdMuFY79qYC/Bnw7BM60FHFZ0peYAD/a7oVn6s8qeF1/3t67WDT/MAizbjG5lV/+XAvey1f1i8AGMZJIyIKkSlc9RHYKCmNmzzLR74fOe1AZRyAboJlZBog1OTPTQDXWhfY9s7fBCBeTCBma+/rZQGoVXCS2GUXeLG7dlK30hHhcGqYUjnGaSuCtvY0zRFxIAMhGJYSoiBxxZhb9nmUI1aDgSkGiVNoNv/UElrhtWHLXTjUXuJWae/2JMvjo6QlAi//dH+heKwkeMjVTKupfj1g9qaSV5+ZQfzY=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1bcf99ed-fb9a-444a-e403-08df67065576
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR10MB5834.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 06:21:41.3756
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nINX/qHualCmpknvM2PaouSUzeoksbf3KAln+csQd/MSF5HjxS5AL6jBl0mvQI8IKh+j1XFN8UwfNlt4C2i/A57cmdiE7rEcgZMbbjfclB9jxO1acZxHWsG45CNx/yXI
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR10MB4795
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ bulkscore=0 mlxscore=0 adultscore=0 mlxlogscore=999 lowpriorityscore=0
+ suspectscore=0 malwarescore=0 spamscore=0 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.22.0-2612040000 definitions=main-2612310025
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAyNSBTYWx0ZWRfXxbFmJhiY93u2
+ hzqeC6fj9rSbyJloeJvEhcOk5+kRK5wSkoQBA1K/Zln8EdyHTqjWRlVLY4ArSPbyyaueQ9znFHc
+ yFMbHHvQjzKud/uQo6rovVb9AVcOf9JzRyp56odjyHRz/RhWKh3o
+X-Proofpoint-GUID: 38MHmQyIDClIsu5Yoc6ha1Mz2b28Rw7f
+X-Proofpoint-ORIG-GUID: 38MHmQyIDClIsu5Yoc6ha1Mz2b28Rw7f
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAyNSBTYWx0ZWRfXyiL3b+Oib2BI
+ tYSI+PwtL00S6AHSXoM0ZVzIn+x/sJV/YbFjVOhRgKFRENJ+6h3tEknUn24NY097yzn44xmwRoi
+ 1cka50oPfGlT2F2nbhzGXFYLD1lhMAH9SjoE3hPrmdlaIaaJzGRaAI7Nd1jIvlLBLe6gNLOKs7v
+ VkiaHkgpVlxrNT0F0s0HcKV3HdIqlmokuPt2T8AJfsCCjxxiSU7CRajwPon/g+L8oqN7Dn1uH1m
+ QW0S6+0pKK0P3pIlTvyjMoIOKEUwvZUuyTz5kiWDiEQMfFA2GcFnJZOCrIHdfZpi1vWhfXGu9iH
+ TRWINzmuyFV/AT+Yn1j3L+XPSz+mdeXAkfWCW0pVatSY8AGJskwJw56zp72ahG88NGG5junO+90
+ 5kCueAIPsRO9cwRY6xNrsYNJhZm91lApfw53ESoDnOGeu7fBWjs+t2wNTuSwd+HX7xaQgmX7PoZ
+ 83DQiHFOOL5lvMxOO2Q==
+X-Authority-Analysis: v=2.4 cv=Dd2COftW c=1 sm=1 tr=0 ts=6b35f47a b=1 cx=c_pps
+ a=WeWmnZmh0fydH62SvGsd2A==:117 a=WeWmnZmh0fydH62SvGsd2A==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=jiCTI4zE5U7BLdzWsZGv:22 a=x0eKOSpe3m1H3M0S9YoZ:22 a=VwQbUJbxAAAA:8
+ a=jwVnKSMUdhIvSI7oySAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=WmVTiCyuxqgg3mnwYu6p:22
 
-found while running non-regression tests for TC offload with IPsec
-packet offload. A TC ingress filter that redirects an IPsec decrypted
-packet in software passes it to xmit with the secpath of its RX SA.
-The TX data-path takes any secpath for a crypto offload request. It
-calls sa_entry->set_iv_op, which only a TX crypto offload SA has.
+Hi,
 
-Skip the IPsec TX handlers for a packet with XFRM_GRO and for a packet
-that RX packet offload already decapsulated. Drop an RX crypto offload
-packet because it would leave with a clear text payload. This also drops
-a transport mode packet that is forwarded with GRO off.
+On 31/12/26 2:11 am, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 (2) · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> New issues:
+> - [Medium] The filtered checks in f_mac_test() (basic_features.sh lines
+>    76-79) accept addr_assign_type 3 (NET_ADDR_SET) as evidence that…
 
-Run the TX handler on every queue and drop the packet when the queue has
-no IPsec support. Build the IPsec eseg only after the handler accepted
-the packet.
+Not really a new issue. This is gap, I will send a separate fix for it, 
+nice find.
 
-Reproduce with a 2 nodes setup:
-[node1]
-  ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
-      reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
-      0x000102030405060708090a0b0c0d0e0f10111213 128 \
-      offload packet dev p0 dir in
-  ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir in \
-      tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel \
-      offload packet dev p0
-  tc qdisc add dev p0 ingress
-  tc filter add dev p0 ingress protocol ip flower skip_hw \
-      dst_ip 198.51.100.50 action mirred egress redirect dev p1
+> 
+> Pre-existing issues:
+> - [Medium] This problem wasn't introduced by this patch, but f_mac_test()
+>    in tools/testing/selftests/drivers/net/virtio_net/basic_features.sh…
 
-[node2]
-  ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
-      reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
-      0x000102030405060708090a0b0c0d0e0f10111213 128
-  ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir out \
-      tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel
-  ping -c1 -I 203.0.113.1 198.51.100.50
+This is already fixed in a different patch. 
+https://lore.kernel.org/all/179865840454.3642763.10186278266361315961.git-patchwork-notify@kernel.org/
 
-On node1, following kernel panic is observed (same result with crypto
-offload with GRO off and a filter that matches the outer ESP packet):
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  #PF: supervisor instruction fetch in kernel mode
-  #PF: error_code(0x0010) - not-present page
-  PGD 0
-  Oops: Oops: 0010 [#1] SMP
-  CPU: 9 UID: 0 PID: 0 Comm: swapper/9 Tainted: G        W           7.4.0-rc6+ #1 PREEMPT(full)
-  Tainted: [W]=WARN
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
-  RIP: 0010:0x0
-  Code: Unable to access opcode bytes at 0xffffffffffffffd6.
-  RSP: 0018:ff50426100348460 EFLAGS: 00010206
-  RAX: ff3950b6c9aacc00 RBX: ff3950b6c28c1300 RCX: 00000000ffff74c0
-  RDX: ff3950b71522a038 RSI: ff3950b6c7b8a300 RDI: ff3950b6c28c1300
-  RBP: ff504261003484b0 R08: ff3950b71449d04e R09: 0000000000000010
-  R10: 0000000000000000 R11: ff3950b6c53e7e28 R12: ff3950b6c7b8a300
-  R13: ff50426100348500 R14: ff3950b71522a038 R15: ff3950b6e7288000
-  FS:  0000000000000000(0000) GS:ff3950be618a4000(0000) knlGS:0000000000000000
-  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  CR2: ffffffffffffffd6 CR3: 00000002e723b005 CR4: 0000000000771ef0
-  PKRU: 55555554
-  Call Trace:
-   <IRQ>
-   mlx5e_ipsec_handle_tx_skb+0xe9/0x2e0 [mlx5_core]
-   mlx5e_xmit+0x6d0/0xd80 [mlx5_core]
-   ? mlx5e_tx_skb_update_ts_flags+0x2b/0x60 [mlx5_core]
-   ? validate_xmit_skb+0x284/0x680
-   ? netdev_pick_tx+0x101/0x2e0
-   dev_hard_start_xmit+0x5e/0x1c0
-   sch_direct_xmit+0x157/0x400
-   __dev_queue_xmit+0xf7f/0x1100
-   ? fl_mask_lookup+0x8b/0x1d0
-   ? fib_table_lookup+0x283/0x720
-   dev_queue_xmit+0xb/0x10
-   tcf_dev_queue_xmit+0xd/0x20
-   tcf_mirred_to_dev+0x29b/0x540
-   tcf_mirred_act+0x150/0x740
-   ? __xfrm4_dst_lookup+0x73/0xb0
-   tcf_action_exec+0x7f/0x160
-   fl_classify+0x1e8/0x1f0
-   ? rcu_do_enqueue+0xbe/0x760
-   ? kfree_skbmem+0x69/0x80
-   ? kmem_cache_free+0x2fe/0x3a0
-   ? skb_free_head+0x4d/0x80
-   ? kfree_skbmem+0x69/0x80
-   ? sk_skb_reason_drop+0x59/0x130
-   ? xfrm_output+0x537/0x5a0
-   ? nf_hook_slow+0x40/0xe0
-   ? xfrm4_output+0x52/0x110
-   ? xfrm4_rcv_encap_finish+0x44/0x70
-   tcf_classify+0x161/0x440
-   tc_run+0x95/0xf0
+> - [Medium] This problem wasn't introduced by this patch, but f_mac_test()
+>    never waits for udev to finish processing the rebound devices.
+> 
 
-Fixes: cb01008390bb ("net/mlx5: IPSec, Add support for ESN")
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
----
-Tested on ConnectX-7 in NIC mode with lockdep and KASAN. A redirected
-RX packet offload packet is sent and an RX crypto offload one is dropped.
-TX crypto offload SA get the same IV as before, with and without ESN.
+This needs to be looked at separately.
 
-v4:
-- Build the IPsec eseg only after the TX handler (Jianbo)
-- Drop a redirected packet of a crypto offload RX SA (Sashiko [4])
-- Drop the packet on a queue without IPsec support (Sashiko [4])
-- Remove patch 2, xfrm handles the SA of another device [3] (Jianbo)
+So no V3 planned as of now for this as all these issues are not new issues.
 
-v3:
-- Also skip a packet with XFRM_GRO (Sashiko [2])
 
-v2:
-- Test the direction of the SA and not XFRM_XMIT (Sashiko [1])
-- State the filter match for crypto offload with GRO off (Jianbo)
+thanks,
+Harshit
 
-v3: https://lore.kernel.org/netdev/20261228143421.2496980-1-acassen@corp.free.fr/
-v2: https://lore.kernel.org/netdev/20261223001236.2696968-1-acassen@corp.free.fr/
-v1: https://lore.kernel.org/netdev/20261217212006.1833772-1-acassen@corp.free.fr/
-[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217212006.1833772-1-acassen%40corp.free.fr
-[2] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223001236.2696968-1-acassen%40corp.free.fr
-[3] https://lore.kernel.org/netdev/20261229181011.3611142-1-acassen@corp.free.fr/
-[4] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228143421.2496980-1-acassen%40corp.free.fr
-
- .../ethernet/mellanox/mlx5/core/en_accel/en_accel.h   |  7 ++++---
- .../ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c | 10 ++++++++--
- .../ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h | 11 ++++++++++-
- 3 files changed, 22 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-index 799e67d746a3..540add70bf80 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-@@ -133,8 +133,9 @@ static inline bool mlx5e_accel_tx_begin(struct net_device *dev,
- #endif
- 
- #ifdef CONFIG_MLX5_EN_IPSEC
--	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) && xfrm_offload(skb)) {
--		if (unlikely(!mlx5e_ipsec_handle_tx_skb(dev, skb, &state->ipsec)))
-+	if (mlx5e_ipsec_skb_is_offload(skb)) {
-+		if (unlikely(!mlx5e_ipsec_handle_tx_skb(dev, sq, skb,
-+							&state->ipsec)))
- 			return false;
- 	}
- #endif
-@@ -182,7 +183,7 @@ static inline void mlx5e_accel_tx_eseg(struct mlx5e_priv *priv,
- #endif
- 
- #ifdef CONFIG_MLX5_EN_IPSEC
--	if (xfrm_offload(skb))
-+	if (accel->ipsec.xo)
- 		mlx5e_ipsec_tx_build_eseg(priv, skb, eseg);
- #endif
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
-index 6056106edcc6..1ee9b7dc1dd2 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
-@@ -259,7 +259,7 @@ void mlx5e_ipsec_tx_build_eseg(struct mlx5e_priv *priv, struct sk_buff *skb,
- }
- 
- bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
--			       struct sk_buff *skb,
-+			       struct mlx5e_txqsq *sq, struct sk_buff *skb,
- 			       struct mlx5e_accel_tx_ipsec_state *ipsec_st)
- {
- 	struct mlx5e_priv *priv = netdev_priv(netdev);
-@@ -268,6 +268,11 @@ bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
- 	struct xfrm_state *x;
- 	struct sec_path *sp;
- 
-+	/* Not every queue and representor supports IPsec */
-+	if (unlikely(!test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) ||
-+		     !priv->ipsec))
-+		goto drop;
-+
- 	sp = skb_sec_path(skb);
- 	if (unlikely(sp->len != 1)) {
- 		atomic64_inc(&priv->ipsec->sw_stats.ipsec_tx_drop_bundle);
-@@ -275,7 +280,8 @@ bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
- 	}
- 
- 	x = xfrm_input_state(skb);
--	if (unlikely(!x)) {
-+	/* RX crypto offload leaves an ESP packet with a clear text payload */
-+	if (unlikely(!x || x->xso.dir == XFRM_DEV_OFFLOAD_IN)) {
- 		atomic64_inc(&priv->ipsec->sw_stats.ipsec_tx_drop_no_state);
- 		goto drop;
- 	}
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-index 57aabd5e61ec..ebeebe881bba 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-@@ -57,7 +57,7 @@ void mlx5e_ipsec_set_iv_esn(struct sk_buff *skb, struct xfrm_state *x,
- void mlx5e_ipsec_set_iv(struct sk_buff *skb, struct xfrm_state *x,
- 			struct xfrm_offload *xo);
- bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
--			       struct sk_buff *skb,
-+			       struct mlx5e_txqsq *sq, struct sk_buff *skb,
- 			       struct mlx5e_accel_tx_ipsec_state *ipsec_st);
- void mlx5e_ipsec_handle_tx_wqe(struct mlx5e_tx_wqe *wqe,
- 			       struct mlx5e_accel_tx_ipsec_state *ipsec_st,
-@@ -82,6 +82,15 @@ static inline bool mlx5e_ipsec_eseg_meta(struct mlx5_wqe_eth_seg *eseg)
- 	return eseg->flow_table_metadata & cpu_to_be32(MLX5_ETH_WQE_FT_META_IPSEC);
- }
- 
-+/* RX packet offload leaves a plain packet with the secpath of its SA */
-+static inline bool mlx5e_ipsec_skb_is_offload(struct sk_buff *skb)
-+{
-+	struct xfrm_offload *xo = xfrm_offload(skb);
-+
-+	return xo && !(xo->flags & XFRM_GRO) &&
-+	       xfrm_input_state(skb)->xso.type != XFRM_DEV_OFFLOAD_PACKET;
-+}
-+
- void mlx5e_ipsec_tx_build_eseg(struct mlx5e_priv *priv, struct sk_buff *skb,
- 			       struct mlx5_wqe_eth_seg *eseg);
- 
--- 
-2.43.0
+> --
+> 
+> selftests: virtio_net: fail on MAC assignment type read errors
+> 
+> This commit changes the filtered F_MAC check in f_mac_test() so that a
+> failure to read addr_assign_type is no longer treated as success. It now
+> requires a whole-line match for NET_ADDR_RANDOM (1) or NET_ADDR_SET (3), the
+> latter because userspace can replace the random MAC after the rebind.
+> 
+>> diff --git a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
+>> index cf8cf816ed48c..e74aa056908db 100755
+>> --- a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
+>> +++ b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
+>> @@ -72,10 +72,11 @@ f_mac_test()
+>>   	virtio_filter_feature_add $h2 $VIRTIO_NET_F_MAC
+>>   	setup_prepare
+> 
+> [Severity: Medium]
+> This isn't a bug introduced by this patch, but should the second feature
+> guard earlier in f_mac_test() be checking $h2 instead of $h1?
+> 
+> tools/testing/selftests/drivers/net/virtio_net/basic_features.sh:f_mac_test() {
+>      ...
+> 	virtio_feature_present $h1 $VIRTIO_NET_F_MAC
+> 	if [ $? -ne 0 ]; then
+> 		log_test_skip "$test_name" "Device $h2 is missing feature $VIRTIO_NET_F_MAC."
+> 		return 0
+> 	fi
+>      ...
+> }
+> 
+> virtio_feature_present() only looks at the device passed as its first
+> argument, so $h2 is never examined.
+> 
+> If only $h2 lacks VIRTIO_NET_F_MAC, virtnet_probe() calls
+> eth_hw_addr_random() for it and addr_assign_type is 1. The unfiltered
+> baseline check then reports a failure where a skip was intended:
+> 
+> 	grep -q 0 /sys/class/net/$h2/addr_assign_type
+> 	check_err $? "Permanent address assign type for $h2 is not set"
+> 
+> Would passing $h2 to the second virtio_feature_present() call fix this?
+> 
+>>   
+>> -	grep -q 0 /sys/class/net/$h1/addr_assign_type
+>> -	check_fail $? "Permanent address assign type for $h1 is set when F_MAC feature is filtered"
+>> -	grep -q 0 /sys/class/net/$h2/addr_assign_type
+>> -	check_fail $? "Permanent address assign type for $h2 is set when F_MAC feature is filtered"
+>> +	# Userspace may replace the random MAC after the device is rebound.
+>> +	grep -Eqx '1|3' /sys/class/net/$h1/addr_assign_type
+>> +	check_err $? "Expected a random or userspace-set MAC address on $h1 after filtering F_MAC"
+>> +	grep -Eqx '1|3' /sys/class/net/$h2/addr_assign_type
+>> +	check_err $? "Expected a random or userspace-set MAC address on $h2 after filtering F_MAC"
+> 
+> [Severity: Medium]
+> Can these two checks in f_mac_test() pass when VIRTIO_NET_F_MAC was not
+> actually filtered out?
+> 
+> netif_set_mac_address() sets the type on every successful MAC change,
+> whatever the previous type was:
+> 
+> net/core/dev.c:netif_set_mac_address() {
+>      ...
+> 	dev->addr_assign_type = NET_ADDR_SET;
+>      ...
+> }
+> 
+> So a value of 3 doesn't show whether the earlier MAC was random or permanent.
+> 
+> If the filter had no effect, virtnet_probe() would take the F_MAC branch and
+> leave the type at 0. A userspace MAC change between the rebind and this read
+> would then turn it into 3, and the test would still pass. This depends on
+> timing, since a MAC change before the unfiltered baseline read would already
+> fail the test there.
+> 
+> The previous grep for 0 with check_fail also passed on 3, so this isn't lost
+> coverage.
+> 
+> The virtio device's sysfs features bitstring reports the negotiated features
+> directly. Could the test also assert that bit 5 (VIRTIO_NET_F_MAC) is 0 after
+> the rebind, and keep the addr_assign_type check alongside it?
+> 
+>>   
+>>   	ping_do $h1 $H2_IPV4
+>>   	check_err $? "Ping failed"
+> 
+> [Severity: Medium]
+> This is a pre-existing issue, but can this ping in f_mac_test() fail
+> intermittently if userspace replaces the MAC on $h2 while it is running?
+> 
+> The addr_assign_type check above now tolerates an asynchronous MAC change,
+> but nothing waits for udev to finish with the rebound devices.
+> setup_prepare() only waits for the interface names to appear:
+> 
+> 	virtio_device_rebind $h1
+> 	virtio_device_rebind $h2
+> 	wait_for_dev $h1
+> 	wait_for_dev $h2
+> 
+> If the MAC on $h2 changes after $h1 has resolved it via ARP and before the
+> ping completes, $h1 can keep sending to the old address:
+> 
+> arp_netdev_event()
+>     NETDEV_CHANGEADDR: neigh_changeaddr() flushes entries only on the
+>     device whose MAC changed
+> 
+> inetdev_event()
+>     NETDEV_CHANGEADDR: no gratuitous ARP unless arp_notify is enabled
+> 
+> The test would then report "Ping failed" without a kernel defect.
+> 
+> Would running udevadm settle after the rebind in setup_prepare() close this
+> window for udev-driven changes?
+> 
 
