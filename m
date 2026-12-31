@@ -1,49 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798700857;
-	b=oLsnyu/icWCJt9dnX1u3kR8zd+bOzrtc03ZVnmTjSTblWwOX3VwLBF8AM20GfPZ4Fsfb
-	 k9GYNXBuRQ/6TATO/I73tckEUw42ph/ZWcAJKqes7w+ap2/tAufn8owy7+LcVE+X1Lx4s
-	 0yi8gF4+7iyegMKZXuSWjtuYTF4pUhSPNYZTa4g2PqrcHEfg8uFsGYWOpdkRovgT6yieJ
-	 UhrenMDRhUJ3ubfTDiZtKWRld0msiaCn3/b9aZu25IBW9n8pb/1A3autPIDsKpUgQEl+G
-	 drW6kQQcgerKeGaVzQtdtL81D9b//8F2PJ2nsidJeXtUbRblHi/7ghDNXQzOkrYip0Q==
+	t=1798701797;
+	b=dkpBVPletYSMQBS7qG8OdgD3sq1chkXRHVds6f8W9uJ/+4uHrghshxY2jQ8JMRbHcYwf
+	 vup6wZJhncHPLqPHkn56uNhTdR1GIz3eAmqno2RzQa45As3oQRsagLMPKz0mAeZydNAk2
+	 41CeuxyqTnUvk/p524EUmAGyHdFwhTZtyKoeZO+YbMWBRMdmnqhTGkpjpE2J4FK+pcwik
+	 AcriiYQ5sLRQRphL6cHoqrguvG1MqE7LCNXBkbSmJPAv4jvoshLIBnyn81YwUQZUKFtvS
+	 UK36UJ+4lXlKKxQ0syBW+e4bdubO8udBa2F7nLBs1nGIKIZ0XKVM/ZA1KZeC7Qv65Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798700857;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=UBNeP5+5riDOJe51ICgYd6UetA75wVORAEjpeExD17w=;
-	b=W2bEj2QrPRVIiFBGYFCqEmJzXoUsesvwCPiTA9d5FGjJxUlk9XIwM3VU+hkIjCBgvPjz
-	 hOIvW6nz9ABFTT7QnlB7JDVwJHilaeqwal/b//l+sOwa42cKV4h9juccO7QtagQegIRbv
-	 4Qp2c1/DGjeC8Q5U69z70TYlVLIAIXFAXRfLO8r/7+pBambjq8Q1p81bIBV8W1w8mXZeO
-	 s3Xj9lngrguIY2vdFZlnHZ5OnSJ2Nyzhaj7OiOfqaosqu7VWfHEjlKUji+4Syd9gfv8X8
-	 hHALz0ZMZVMdCpoUCXeRKt/wAcEocrFhxLUT4TFpDP8jIDcA2KrOQE81439PkgBl4cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798701797;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Abeu5ARO8UDvZoLnaRoWFw/zB5/eWu5rIiDy6nineiU=;
+	b=kKHE5u/i2wK3419fRz9OADj6lqef9mB2K+vgFFNnzZIJ0O+9Zer5gbAK8qCmCFtTHG+6
+	 mzvq7yuCYlceqT2wFjtKObNPgAMXaH1M3QehccrpFH8CwrYkVfFuYtJIXxME4cnZKJw+L
+	 LyXX/GwPtu2sKtd5g++0re6eP/w001ayT4+qS22BPwqueAZWQ8CFW6oNZq1w7v5nIlwlV
+	 XGBMdZdKvsMK6IqGc7j+D2DcNtgP/KManQOqzlEJiCO643Kchgso4XcfHd6URHWQlyqCi
+	 YzipEYlQrW7zfH6cARlDzsAxHkxnLBj4jVGoxIPiysGQOjnDXyvwG0iFkplL0kwhrBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=RBXLISxE;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E53F5606A31F;
-	Thu, 31 Dec 2026 07:07:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E53F5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Zx0VDArA;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61A4E606A684;
+	Thu, 31 Dec 2026 07:23:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61A4E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=RBXLISxE
-Received: from [10.26.7.43] (unknown [4.213.232.16])
-	by linux.microsoft.com (Postfix) with ESMTPSA id AEAAE20B7167;
-	Wed, 30 Dec 2026 23:07:26 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AEAAE20B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798700851;
-	bh=UBNeP5+5riDOJe51ICgYd6UetA75wVORAEjpeExD17w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=RBXLISxE22n1sPnbKAn/geRCzaKpFHx8EGr/HROgOIGN69IphYIsXJXxuOVFoUzvw
-	 WQLOCCNktwkUw8tVAhO4EiQ1OC1isGXZdF5u7rINAKzumx+4f5I35DrmO2AunSqKFU
-	 fn65sppspt8mCg64jc1umc7rMpq7+0x9Gg2Mg73I=
-Message-ID: <3b6d9cc2-1e44-4d2e-8616-477e4c6e435a@linux.microsoft.com>
-Date: Thu, 31 Dec 2026 12:37:29 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Zx0VDArA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=Abeu5ARO8UDvZoLnaRoWFw/zB5/eWu5rIi
+	Dy6nineiU=; b=Zx0VDArAkOUGSKH3OUIHwi19gdgkfBpIT+DP5t9zRxA0GRWuDn
+	OnmIfLhhm5ERrvxSm5dBSeVcbYiJYm76HtHHd1kfIxIBezGtkHzo1X31zMnGlT/w
+	lVYHlxbxwo4kBvdR4p+F+EV9esctv/DZRAp0YI8q5Q/DAu1cf5mNaw9eY=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web2 (Coremail) with UTF8SMTPA id yQQGZQCX8LXRAjZrYz4yAA--.31886S2;
+	Thu, 31 Dec 2026 15:22:57 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Arthur Kiyanovski <akiyano@amazon.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	ena-linux-upstream-maintainers@amazon.com,
+	David Arinzon <darinzon@amazon.com>,
+	Frank Liang <xiliang@redhat.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: ena: fix devl_lock deadlocks with PHC devlink param updates
+Date: Thu, 31 Dec 2026 15:22:52 +0800
+Message-ID: <20261231072252.15899-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <179863814902.2933.15545353804064224483.b4-review@b4>
+References: <20261229213255.9878-1-wang-p23@mails.tsinghua.edu.cn> <179863814902.2933.15545353804064224483.b4-review@b4>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,36 +69,32 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device
- reset
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, kotaranov@microsoft.com, horms@kernel.org,
- ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
- mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
- schakrabarti@linux.microsoft.com, leitao@debian.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
- <20261229172046.33bc4dbf@kernel.org>
-Content-Language: en-US
-From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-In-Reply-To: <20261229172046.33bc4dbf@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQCX8LXRAjZrYz4yAA--.31886S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOb7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26w1j
+	6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxV
+	W0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWl
+	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
+	8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
+	jcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY02Avz4vE14v_GF4l42xK82
+	IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_
+	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
+	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0
+	I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I
+	8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73
+	UjIFyTuYvjxU2BOJUUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQERCWs1GdUqJgACsE
 
-On 30-12-2026 06:50, Jakub Kicinski wrote:
-> On Mon, 21 Dec 2026 03:26:15 -0600 Sahil Chandna wrote:
->> After device reset is issued due to TX drain timeout in
->> mana_dealloc_queues(), hardware channel (HWC) state is non-functional.
->> However, the driver continues to issue HWC commands (mana_disable_vport_rx,
->> mana_fence_rqs, mana_destroy_wq_obj) which will each wait for a
->> completion that never arrives.
-> 
-> Bots tell me this no longer applies (besides the first sashiko report
-> looks legit at the surface). Please respin.
-Thanks for checking, I am discussing the sashiko timeout specific
-comment with hardware team, will send a v7 based on agreement on timeout.
+On Wed, Dec 30, 2026 at 01:42:29PM +0000, Arthur Kiyanovski wrote:
+> We will send our own fix and add you as "Reported-by:".
+
+Dropping the write-back looks like a simpler fix for both deadlocks.
+Thanks for taking this on, Arthur.
+
+Best regards,
+Pei Wang
+
