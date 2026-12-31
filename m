@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798695241;
-	b=ScN3z6t79CglULHhIKvLmPBxFPjy+5VNJwFB4qf733f+uwcPSrfF8G1ADOs+WunmEwyA
-	 83x9KwnUrpKbf2Gv9d8e5K+jpbhF16tLjHW91skIJHvxDk++nAfNqaLRQpjH3AL3xoOhb
-	 06/8DSxCafdmF/UMS+Iw2ams6Ii4z8ev8ndOAlkq1o05Orz8Ua8m5HMEpRKjRMd8Lhp0o
-	 YUEfQQHdsQ1wGPo2tUtboda9rxUa9QdwFiWw9vjC5uIZS2s39jjh/o7YR8LhHW7TDSx2G
-	 D+SXX+ioyc4P5Vt5EVLs2XcugNCYv+J5OlFVZ9bBwCg6nUGW+bHUECFWSYWLuoVW0fQ==
+	t=1798695496;
+	b=gl57o4w2pk1qv8BDwYK8AKnPjKJCrHeHcZ1lezbsbfDtDP5/n3HcH/xsgW61jIrT0Rvq
+	 v4G3Q1sBZMsfmM+8q99paphSA/Z4Zr1vVX4HIKpMWfDkIK1Ih2yfKbM9fpwqmqUdRjY/7
+	 JAR1W5sURQ5tj+dusOObfHY5hdkw/bt/WpY2lxrk+CatEAwMpzppiyQBC7ViixTVmCYPq
+	 SAp1L5OcYiT1Jc1C8wolg8fWT9At7SANWlte2Zdupsw819W+uGZMBs9+aP5hB01tY2QIR
+	 J+YvNEGjE86d19eCmN97boL1TnG+DPC8YCbNUmxloLDZhq6C3BnHjnFI3Bk5SUP1wLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798695241;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=963l3LN18R2Gtow1LLcP15nWUs8cuGiuZHSLzUmZHdQ=;
-	b=kG1U9Z5YSnM0nAqKhpoQCklCgtAvF22121JaO6nQecjFH0ECwnq+MLfkVQF90yOcPq5B
-	 VytWVLo/4RYc8wUTfF9A3XxsNcH86HG+aOjYTkkDGAvXlBCLea/UlDa5Y4w59vpWUnPvo
-	 DdH29ZW7QrzLKxMKYCktcFADOQ/6UZz4oAtBi3MkYOvOeYDTxDrCyCzWODtJRgzyiVrOQ
-	 bGSgYUcV2INnqkF9KuNZy0ok925KCFR+aHUDXIkPnLFXs9J2JpVVfWwX8Zttcysg/IGeP
-	 l8AlTm2dYQHRpnEoX1pacWCTK77FUStB4pkJVejqs94q84HwJ7GPxXg5DPKrj9WmG3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798695496;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IqCLXkOWlQMRPddNjIL8MunUH1dwknmAcl4AG+vN9FU=;
+	b=VmMdAFq9diqt7PAEbQtxLkatdp5XfuAVUDuC8cl+0mgg8YsQrqjckVCrMlHDRSGVOfWF
+	 lNo1h9HMrr47MV1sPHr8GtSgPKdyl5l5UDEZ0m0JnjPu9aQ6e0QQm5L+eOAGFEvvlY+Yr
+	 Sqf0PeOk6rhMv+/vVr1MGvRrqPNEzoQ07aoVTww8HsLd9vzlt5hQoJww2R/k9OrSFiWko
+	 iMuJnwwj51ihOIJ7aoCfDWGqaVkn+sSHzu39MXuhB0pDp1EukEIOQ0fQ87jCu2AUigR/K
+	 Jw6FgMYv/4BD7p4hnKzVL/sKb0JNXltZTZ83sePr1XPwr0TS2S9wtus1yV1xRiFhx8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=XNPwa5Jd;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D77C606A31F;
-	Thu, 31 Dec 2026 05:34:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D77C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=C4f6ysgG;
+	arc=none smtp.remote-ip=109.224.244.22
+Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C64606A683
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 05:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67C64606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=XNPwa5Jd
-Received: from [100.79.32.129] (unknown [4.194.122.144])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 873DE20B7167;
-	Wed, 30 Dec 2026 21:33:51 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 873DE20B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798695235;
-	bh=963l3LN18R2Gtow1LLcP15nWUs8cuGiuZHSLzUmZHdQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=XNPwa5JdBJY+Ug4D0EMWkhxbfw1gJagRfzspuHZrjPnCpujMEoogi1fQUt3SiUlcT
-	 tB7FJBp+lkdLJvBdDYMvKOfTS/pVS4BgoyOq05l6Jb+TtLFWMGO3dv8bIMp+DfgJPB
-	 XDFsFctWXNIVC+wSq/x/KjHLhbP21/tCcJeIX7a0=
-Message-ID: <ec269af8-bc39-4fcc-a2c7-7db2db3a1dfa@linux.microsoft.com>
-Date: Thu, 31 Dec 2026 11:03:53 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=C4f6ysgG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1798695494; x=1798954694;
+	bh=IqCLXkOWlQMRPddNjIL8MunUH1dwknmAcl4AG+vN9FU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=C4f6ysgGn65zP+JgpkgrMIQtH9AEVwufUwTWIKJstMoyTzpDjLiSjmQkjPEws/21m
+	 0jZpdNqo88fmHeJggZei0JXuavYAz5zM3vihvL8sGhlqdPaMS/iuOfRxL3m53sql99
+	 UjOavyYs8wlvXOIgB8WvznUIQoTKvWX224Exm1A3uGp9J3am5ir8TWq//9G9NwfbvW
+	 6+dEVJdjzbNJqx2frEA6Lq+2iKpyb85tcKaY7KVUwy4YAq82HPOPX5SVyly+O1s8Ul
+	 HkivPa26LcPp7jSpwoLLKJENIwlphiM+73l61+B9c/iITAZ/NAo8gntwabrfUJ3Ixu
+	 NAMfpDMZna84g==
+Date: Thu, 31 Dec 2026 05:38:09 +0000
+To: netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Shay Drori <shayd@nvidia.com>
+Subject: [PATCH net v2] net/mlx5: Skip released devcom components during lookup
+Message-ID: <20261231.mlx5-devcom-v2.01739fd7af332e7f@jaeyeong.cc>
+In-Reply-To: <26587e06-8baf-462c-bc52-a254e284b249@nvidia.com>
+References: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc> <26587e06-8baf-462c-bc52-a254e284b249@nvidia.com>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: 9ca82a80b07b81f914fa6f393ed53583df050c8c
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,43 +64,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, shradhagupta@linux.microsoft.com, horms@kernel.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com,
- Amir Boussejra <amir@boussejra.com>,
- Sahil Chandna <sahilchandna@linux.microsoft.com>
-References: <20261217062839.273246-1-gargaditya@linux.microsoft.com>
- <20261226125350.154e8bf9@kernel.org>
-Content-Language: en-US
-From: Aditya Garg <gargaditya@linux.microsoft.com>
-In-Reply-To: <20261226125350.154e8bf9@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 27-12-2026 02:23, Jakub Kicinski wrote:
-> On Wed, 16 Dec 2026 22:28:29 -0800 Aditya Garg wrote:
->> +		/* Validate the saved table against the granted channels. */
->> +		restore_rss_table = netif_is_rxfh_configured(ndev) &&
->> +				    dev_info->rss_indir_size ==
->> +				    ndev_ctx->rx_table_sz;
-> 
-> There's seem to be a number of checks for indir table size in this
-> patch. Please TAL at ethtool_rxfh_indir_can_resize() etc.
+A devcom component can reach a zero reference count before its release
+callback takes comp_list_lock and removes it from the global list.
+Registration can find that component in the meantime and increment its
+zero reference count. The release callback can subsequently free an
+object that the new registration is using.
 
-Hi Jakub,
-Thanks for the review.
+Use kref_get_unless_zero() in devcom_component_get() and skip components
+whose reference count has already reached zero. Lookup holds
+comp_list_lock, so the release callback cannot remove or free a
+component while its reference count is being checked. Registration can
+reuse another live match or allocate a new component if none exists.
 
-I've posted v5, which uses the ethtool_rxfh_indir_can_resize() and
-ethtool_rxfh_indir_resize() helpers.
+This issue was found with static analysis.
 
-v5: 
-https://lore.kernel.org/netdev/20261231052638.1594501-1-gargaditya@linux.microsoft.com/T/#u
+Compile-tested devcom.o on x86_64 with Clang 22. Not tested on real
+hardware.
 
-Regards,
-Aditya
+Fixes: 88d162b47981 ("net/mlx5: Devcom, Infrastructure changes")
+Suggested-by: Shay Drori <shayd@nvidia.com>
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+---
+LLM assistance was used for the patch and commit message.
+
+Changes in v2:
+- Use kref_get_unless_zero() during lookup, as suggested by Shay Drori.
+- Keep the existing kref_put() sites and release callback unchanged.
+- Rebase onto net (32e1a480465c).
+
+ drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c b/drivers=
+/net/ethernet/mellanox/mlx5/core/lib/devcom.c
+index aed9e2a74..e4df44d6b 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
+@@ -224,7 +224,8 @@ devcom_component_get(struct mlx5_devcom_dev *devc,
+ =09devcom_for_each_component(comp) {
+ =09=09if (devcom_component_equal(comp, id, attr)) {
+ =09=09=09if (handler =3D=3D comp->handler) {
+-=09=09=09=09kref_get(&comp->ref);
++=09=09=09=09if (!kref_get_unless_zero(&comp->ref))
++=09=09=09=09=09continue;
+ =09=09=09=09return comp;
+ =09=09=09}
+=20
+
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
+
