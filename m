@@ -1,126 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798752287;
-	b=wp7pstfclbqgoY7lWWgc3qoyRqQAUo6h+60ANyZ9okr5mZgcrBbQlLh/xwmPg34OQ8iU
-	 hT1cv9ozNYCPMxYimOHhz+HXdQ+Y0qyKJ6XTUcUqZ+QnKrmcQwEwJrLujXmiJkDK0Rczj
-	 uOqKQViCNDCXm3y9mXUHgY6whRbYnRWRIgLdpZs4y4JSAOr9sKbP5tKqb4fAqlzCFA8mk
-	 raJ9jIdpjoOWAkbCMtNyBX1/i/6hzp8s02kavibewjG2XwLC58pnUaoGVkRnsgLyQvISZ
-	 mXkXuCWNtxOQLbsIlH5zJEuM9kXRK1jeukSsocd2cwPFgK9zBoaXXIYnkkBMU5zcKlg==
+	t=1798752340;
+	b=xNxHKoXnOLwH7Y/8WCD/w23UmCSQh9BAE6HO9+20mnK6ZpNFdFxSU3QnjxVxhguslCZI
+	 gGnicCvwe0nFMA5C4fCSSNcHRcVvdaBO8KIzJNDx5qIhFU2uMao8dSDnmCxneEt1OLPiH
+	 7FF5lHoGPlxxBAPiFfbKVHQrc6rGTwWokJ2M9LcUY929PpOl1a49vzvrEU+f/Kd/2qOdA
+	 2xxKJgAy68VCELXi+kjz/jzPTbRzUvzR4H4KE1yftqRNC0Nh+5e4p10qPdn7Xe51JF3zJ
+	 96DU211Qqnr/y1VsINbbbM+LqFlQPxGbl2WtEl3RCArCXGPSsHIs0gOD4Dh3dbP70ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798752287;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=t5hQi7eJRgSm6kXV8xfBHp9uc0Qles3NAaeOesEEkX0=;
-	b=b0aZuTKYbLL7xH/u+pCZiE55KnWQpcnXUVkeaMHg5HJkWecZa/lU+cLZc+bs4A5CvkqY
-	 6Gabu9VxFYHUboOJ5urPwfVm9LmbmPLx4AJB4k6cHlUNVqrkkyMkSBXcoyWgz+wCSGydr
-	 PwCevw7xuaoR2BVDpi0ldbP84G+5YpVCaMkzG+BefhSz9XKlIsYoUApAZIxaODWTNJTP3
-	 GC4ZPd85tG8d0BU4Tj89RIJM0ZN+WWUA/7/7KedC49pZrfdCbQVVXC1x+2OBNYyM1JMsO
-	 K+IwPEHOjxuDC1EyCzhfZSI73UNH0vxvug/94JRe89lzPsPkUc1RnYQy5hEIaHAF4tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798752340;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=eTaKGpDr14RTqQ3k2ew+pOlfAswPfjH89s74EzjWLqE=;
+	b=l25s0QC4D0rfQVRlC9GlMJyIz/ZenRonLWeeLelSU3bR0l7W0GQBZnrmxR8U4+rThhmt
+	 0ylACjSVAcslqtvQ+eWkjta/gNGi8xzZBb6vk3rs9s/g73HsbI/lM2t9XKjiTUz6R/bjS
+	 hXMGqDhMiPHklDRvtdQvb+Mxu5qSe+RDIy79hsb9bvZrseLImDHjbFg6WnT0kM050b9gl
+	 jH6sVE8T6AaI3oomn5619JVMBQye6MzXplgQMnh4p/7MUwCnsJkZzC4XWLFOB4J755RMX
+	 lOYrhB2FWEMFxOypKygUAjZ7EAhBR9M3c9n4ChDUlqRG+KkOn1pBmYyS63Z9V/FmB3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=t4t.net;
-	spf=pass smtp.mailfrom=t4t.net;
-	dkim=pass header.d=t4t.net header.i=@t4t.net header.a=rsa-sha256 header.s=fm3 header.b=YKSTWjFf;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AHjYxyZI;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1FU6a9Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CEB606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 21:24:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CEB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=t4t.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t4t.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFEF606A68B;
+	Thu, 31 Dec 2026 21:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=t4t.net header.i=@t4t.net header.a=rsa-sha256 header.s=fm3 header.b=YKSTWjFf;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AHjYxyZI
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 0965514001DC
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:24:46 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 31 Dec 2026 16:24:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=t4t.net; h=cc:cc
-	:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm3; t=1798752286; x=1798838686; bh=t5hQi7eJRgSm6kXV8xfBH
-	p9uc0Qles3NAaeOesEEkX0=; b=YKSTWjFfuOlnsK/pxVsF6d/ooeccaQe1VF0wF
-	Ch7GuRaNnwnF0PAdOdynxX5wAhYRGiq+QKMIfdfldE18QXXbRZ0V9LWpR9WEKur6
-	wBgZ7ADc6yGJOOB8XVnTIR49iUfpuNEWuup5eahV2VMZWvftcJD89FYSE0+wDgCF
-	5OsqTKgNOd7xUwFWIeT9QUQSRVWA7WnEcbrM3+6p2ois/rW3fVLO5FhoMRt1Iy1N
-	w6xZBOTRKt8Th2J2/Q8SbGeVspXR7xqAEpheHrT1hoVjSUtAUxmT7eoEDX6uodyf
-	A3R3PKtWrKu4ywawevaPKAshM9RWTRKbFM6y4f4OKxfr0QodA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798752286; x=1798838686; bh=t5hQi7eJRgSm6kXV8xfBHp9uc0Qles3NAae
-	OesEEkX0=; b=AHjYxyZIsGNClOk4xXcZ8AmWrsBAOBS8IK+4+Vz+2pFJjRcknzJ
-	VNRasYlmUHwJ6GIDfR4XZZMSKfbpGh6yCDUd91gQfkorzKyM+BBJiDCeP2MdkE/o
-	2tPwkMC4x34Ub9+tIFvfnKsYc99uENLBmdDoccw08ylWYKa7/5T+cA9oPlzU1Vy9
-	fpdGTSGc2n9i0ZrwMJMxd+/1oqOEAJ0nVNZLCL7P0FMupj/oeN4QKcY7tMeyuhjM
-	YD1nDQdqg/uMRjGQytxKTDBJLQziywT2e9e/ekWw9IEFPTBoQsec5medzFcqn2db
-	G+bbf3tOauEpeN78rL1dPnQ+oH4VHMEfLgA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=t4t.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798752286; d=t4t.net;
-	mf=PGVsbGllQHQ0dC5uZXQ+; rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:LFfTLr80bcjS47QoyNv+hZt6EO/Mno3npO3fY86mASxABQi
-	FxTVmgJACQUFi3xgGPj2uoiYL4lvBa3LTKC8Ff6ytJJEwobj0/D2ldHwVQ6q192j
-	zm4HijyjlxXdYV/QJqUu71MwYrblreSJgCEvFaFp5lBzC23d3YU4J1LfpsE0fLBa
-	Yl8+xC4IE2klJbWIU8+/IpeZ5QqVrvVvLlWSSGW/PJ/e2c6s5y3RMiv6YV/YaYGz
-	3amO1fBUGPv269XFLMG5EbIQ/jx2DyRx7s87my1ZC0LZZoDlgWk89ikM0P8sfRkW
-	amU2d1X4jWCskPl61FI2EMvQ0dXSfSy0DugKKdQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:anKuOM9rnm0Ek+jSUqFmMvPErl9cfohym8Jv9ZUKVKI=:tZO8Wz0OPOvzIk12ewiOJkLxJ5Ex1jHvOWiFpbME/k8=;
-X-ME-Sender: <xms:Hcg2ayYYbZ1m1llt0ucecL35tExRsGd2nzK0ti2didT_6O8ipW9hUQ>
-    <xme:Hcg2a74Lm6cQu3NJJm6ApX_Uuz9UVh-bp5LxZ_fXmuEFMTSzOJ1WFu8XZb3gGueuI
-    OZ4SrHeJtk8i7x_TkXNnC0P1GgKe4lNEHmExsQH0rpbGtECH_UAO4NB>
-X-ME-Received: <xmr:Hcg2a6--otkkEatEgKTi5zjmN7McmRAkj3ErOM0y9OSjCjwdw12lEg7qsK5r7pndkSHfYyImEPdSp3u8GLZcku_Hb2pRlqCkD8DC4FM0cp7oQ7-qBA>
-X-ME-Proxy-Cause: dmFkZTGOJhiB6acec1ai9L68HK5FwAxXm7M8va9+Jd7GirTPPm4DlwMygIh9niDxOozTIY
-    Iwtio1kFovTXQQhtCipt3Y5kjHsIVVV4VHWHRYUQTJHtSBGegQ61GZVoxjtkjzdQd3q2Ny
-    PN0ZCWDRgEs9btUWEWdEr6mb0VZ16JBrv8fFwpnzgBuqroC7qrf9eWwVgPooyaL3xfUfh0
-    miDt1tuMSd2kuCqER/WqNGAxpJ4PwzxpJPQh24P4HN5gyfP4vhz4BH0tqC964bFkbzF6Bh
-    cKxHO23uV+u4OK1TUcWV2yImO1Sizcsj/mU416Ivf7WnkvklWKYVTKGpngnTGjCTpi9ylh
-    robWsEq+p8KXSBjR8HOG4Ia4lHy7ZbX5UOSXBkiaQEpXeNWJHxU5KcPCN6xPzZBauYM6v5
-    mK06+Lwm/zw6bvHTrehwk/X0+ik/4MS/fTmCJYRsP2uJcHxgk8eZDyv7DkVLj2s4V2q/u0
-    bv+GcjWYxd36K24SqAq25uXAcOBsLGK8V/fWnwXEAesmpUiqyg6i4tj5z7lYrHfWn7igOd
-    luX8YViK1prrRovz7PdOdSVTljR/5guB0Y8Q/Pw4HyjY6QhKML1M8V8wjbLXvEZWDH0xRf
-    bEmOC4tOWA6w3dQFQBYS/yRpCzpI5PwGnL5NSn7e2KqHBeZpTaxYSjdG0vVQ
-X-ME-Proxy: <xmx:Hcg2a3a2mnpA7s2GSC3Y157ayRkZxoOdBGDR516MPmbgzDGqg5X8mA>
-    <xmx:Hcg2az6XgzZ-4ujQAam_YowtvMe3JvjAFd4688DYyopEAb6vjqR0IA>
-    <xmx:Hcg2a8kM1z77smgm68Yr-eFY8EckShL8fq4qk32e84DKAXdUiYvOoQ>
-    <xmx:Hcg2azFV0NWATw6kFmQ0FtpacHIR5T2bGyM41aiXyCW8plhOzPfraA>
-    <xmx:Hsg2a3ihuat3Sy23xBardS6MQeeV9M6Iu-mONSX5sPg_Kx0sSuWoakBs>
-Feedback-ID: id3064826:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 31 Dec 2026 16:24:44 -0500 (EST)
-From: Ellie Ford <ellie@t4t.net>
-To: anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	jacob.e.keller@intel.com,
-	intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org,
-	aleksander.lobakin@intel.com,
-	maciej.fijalkowski@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	Ellie Ford <ellie@t4t.net>
-Subject: [PATCH iwl-net] ice: preserve DOUBLE_VLAN_ENA in ice_lag_set_swid()
-Date: Thu, 31 Dec 2026 13:24:36 -0800
-Message-ID: <20261231212436.40332-1-ellie@t4t.net>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1FU6a9Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1851F000D0;
+	Thu, 31 Dec 2026 21:25:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798752340;
+	bh=eTaKGpDr14RTqQ3k2ew+pOlfAswPfjH89s74EzjWLqE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=T1FU6a9ZHefS0caDFiU1xnQNix6ZXYQG3mgq9LnE6HMsjN7PPjY/HsymqOv0dM3K6
+	 T/g7y1FUuzUADJzth+2BEKKvwyPCO1cEyyPYnCRVQX6zUmSu6KAQQfKDbHCmotNzkv
+	 ZLjY2OfyL+cnFvLiHnaoeVmf6dzv9gxwl4wK/O1/MlARt2QDBKXvhI1WbYYFetdklV
+	 /xUyeccaXz2wqmEvg4p01rHi0cDarUQOHFSfZQkRm2RHnzDNm9YLavGKiYEqzR7NCH
+	 mwPR6WiFW4m1307XLhSmwH/7fXRdVBYVJyib6qrAImtJSaS/DFo97uj+3V6s9CnoJW
+	 QY1F4DKIApbtA==
+From: Chuck Lever <cel@kernel.org>
+Date: Thu, 31 Dec 2026 16:25:30 -0500
+Subject: [PATCH v3 1/2] SUNRPC: Keep aged transports on sv_tempsocks until
+ they are closed
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -130,55 +53,108 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261231-intake-v3-1-c2bdf11f6013@kernel.org>
+References: <20261231-intake-v3-0-c2bdf11f6013@kernel.org>
+In-Reply-To: <20261231-intake-v3-0-c2bdf11f6013@kernel.org>
+To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
+ Bin Luo <luob87709@gmail.com>
+Cc: NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
+ linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.17-dev-9c833
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2966; i=cel@kernel.org;
+ h=from:subject:message-id; bh=vzSj8QFZolU7gp4aB5yd6KmLrbES2lwiCxR5a1Ky+Cc=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrNshRgAGsugF+Mnajr2oJUPyVjFojtVORx3b8W
+ BA3Z+o1zy+JAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCazbIUQAKCRAzarMzb2Z/
+ l967D/4/u9ohhX2MuBHh3ZTGMi9ei4ILWeh8meOY6C3d/M8+d4FNYIrDSUs/uCNT6gOQ0Ld06gs
+ r5UJ+Z/D/U54fV8xPGbwyJR+m8++PETApYu4AB2Sb6tX7CVRUOLrh26i7L4NGY2wHSgl3veM4Cd
+ X/c3kkcWPRGEK2AKxv+Ubv1yC0eLI23UQjHsIrn2tczfB3AENRrzyOwkwhPZfpL7epXzP+0nR9F
+ lRzyslcQBrDlDBKj6HeejbXsFZueFuu0DAGCj6KFu+48XEUoyJS6mYrfpNSPVLtDzgXbIruAkrk
+ IGTxjvZWDrvb6dbvPRIxJ+xDM3Lm+mN8PKdYwDvS3sDmwWjxqPdjqG2ov8cTYtBdfIZLWa7dbw2
+ g4EubSlH6G5s2NiX2sjv0TLALJRsUjKd9TdAJ4lexKtTwQKMCNN/rPp1IT3MbzKBV1/jgxPVzjy
+ ztlL+H45fT9ZfFg8D8D1WVsligUA0PBUFQHbImRS3r9GFhMDpmOI8aYWonpeUwt7BfjLzlvKAMK
+ ou5pkHlVSCgAyBImdWx67cKVERJCubzwMGtbe0MFlIUL7uGSrpTCf0GsflYlQNdbmzCaX3/gucl
+ YrnhGBBgL0Dk+FKMAZWQauu1Z4CsBFL53PWa5qy7TdrmURXRvjdkW2PmSbINM7MpTiWVoI0OeUU
+ wPHF6O9heZYobOQ==
+X-Developer-Key: i=cel@kernel.org; a=openpgp;
+ fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-When a secondary PF joins a LAG, ice_lag_set_swid() sends the Set Port
-Parameters AQ command (0x0203) with only cmd->swid populated and
-cmd->cmd_flags left as 0. Unlike swid and local_fwd_mode, cmd_flags has
-no validity bit, so firmware overwrites the port flags and clears
-ICE_AQC_SET_P_PARAMS_DOUBLE_VLAN_ENA.
+svc_age_temp_xprts() and svc_age_temp_xprts_now() unlink a transport
+from sv_tempsocks, set XPT_CLOSE, and leave the close to a service
+thread. svc_xprt_destroy_all() waits only for transports on
+sv_permsocks and sv_tempsocks, so svc_xprt_destroy_all() can return
+before the close.
 
-On hardware running in Double VLAN Mode (DVM), this silently flips the
-secondary PF into Single VLAN Mode (SVM) while the primary PF remains
-in DVM and hw->dvm_ena stays true. In Active-Active SR-IOV VF LAG,
-VF VSIs program outer port-VLAN insertion (port_based_outer_vlan), so
-VF Tx queues remaining on the primary lport exit properly tagged while
-Tx queues moved to the secondary lport skip outer port-VLAN insertion
-and escape untagged.
+svc_age_temp_xprts_now() also unlinks an XPT_BUSY transport. When an
+IP address is removed during lockd shutdown, the lockd thread can
+still be receiving on the unlinked transport. svc_xprt_received()
+then queues the transport after svc_xprt_destroy_all() returns.
+svc_recv() checks for a stop request before dequeuing, so the thread
+can exit without closing the transport. The svc_sock, its socket,
+and its module and network namespace references then leak. The
+sequence was found by inspection and has not been reproduced.
 
-Preserve ICE_AQC_SET_P_PARAMS_DOUBLE_VLAN_ENA in cmd->cmd_flags when
-ice_is_dvm_ena() is true, matching ice_aq_set_port_params().
+Leave the transport on sv_tempsocks for svc_delete_xprt() to unlink.
 
-Tested on an E810-XXVDA2 (NVM 5.20, ice_lag DDP 1.3.2.0, switchdev +
-802.3ad A/A VF LAG, Linux 6.18.71) with multi-queue VFs on a bridge
-port VLAN: before this fix, VF flows hashing onto secondary-lport Tx
-queues exited untagged; after this fix, all VF traffic exits tagged on
-the configured port VLAN across both active ports.
-
-Fixes: 1e0f9881ef79 ("ice: Flesh out implementation of support for SRIOV on bonded interface")
-Signed-off-by: Ellie Ford <ellie@t4t.net>
+Fixes: c3d4879e01be ("sunrpc: Add a function to close temporary transports immediately")
+Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_lag.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ net/sunrpc/svc_xprt.c | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_lag.c b/drivers/net/ethernet/intel/ice/ice_lag.c
-index dd0c4cf..c945812 100644
---- a/drivers/net/ethernet/intel/ice/ice_lag.c
-+++ b/drivers/net/ethernet/intel/ice/ice_lag.c
-@@ -1517,6 +1517,11 @@ ice_lag_set_swid(u16 primary_swid, struct ice_lag *local_lag,
- 	cmd = libie_aq_raw(&desc);
- 	ice_fill_dflt_direct_cmd_desc(&desc, ice_aqc_opc_set_port_params);
+diff --git a/net/sunrpc/svc_xprt.c b/net/sunrpc/svc_xprt.c
+index 4e7e49e0392f..e99ebd2acab6 100644
+--- a/net/sunrpc/svc_xprt.c
++++ b/net/sunrpc/svc_xprt.c
+@@ -1136,7 +1136,6 @@ static void svc_age_temp_xprts(struct timer_list *t)
+ {
+ 	struct svc_serv *serv = timer_container_of(serv, t, sv_temptimer);
+ 	struct svc_xprt *xprt;
+-	struct list_head *le, *next;
  
-+	/* Set Port Parameters rewrites all port flags; preserve VLAN mode */
-+	if (ice_is_dvm_ena(&local_lag->pf->hw))
-+		cmd->cmd_flags =
-+			cpu_to_le16(ICE_AQC_SET_P_PARAMS_DOUBLE_VLAN_ENA);
-+
- 	cmd->swid = cpu_to_le16(ICE_AQC_PORT_SWID_VALID | swid);
- 	/* If this is happening in reset context, it is possible that the
- 	 * primary interface has not finished setting its SWID to SHARED
+ 	dprintk("svc_age_temp_xprts\n");
+ 
+@@ -1147,9 +1146,7 @@ static void svc_age_temp_xprts(struct timer_list *t)
+ 		return;
+ 	}
+ 
+-	list_for_each_safe(le, next, &serv->sv_tempsocks) {
+-		xprt = list_entry(le, struct svc_xprt, xpt_list);
+-
++	list_for_each_entry(xprt, &serv->sv_tempsocks, xpt_list) {
+ 		/* First time through, just mark it OLD. Second time
+ 		 * through, close it. */
+ 		if (!test_and_set_bit(XPT_OLD, &xprt->xpt_flags))
+@@ -1157,7 +1154,6 @@ static void svc_age_temp_xprts(struct timer_list *t)
+ 		if (kref_read(&xprt->xpt_ref) > 1 ||
+ 		    test_bit(XPT_BUSY, &xprt->xpt_flags))
+ 			continue;
+-		list_del_init(le);
+ 		set_bit(XPT_CLOSE, &xprt->xpt_flags);
+ 		dprintk("queuing xprt %p for closing\n", xprt);
+ 
+@@ -1178,15 +1174,12 @@ static void svc_age_temp_xprts(struct timer_list *t)
+ void svc_age_temp_xprts_now(struct svc_serv *serv, struct sockaddr *server_addr)
+ {
+ 	struct svc_xprt *xprt;
+-	struct list_head *le, *next;
+ 
+ 	spin_lock_bh(&serv->sv_lock);
+-	list_for_each_safe(le, next, &serv->sv_tempsocks) {
+-		xprt = list_entry(le, struct svc_xprt, xpt_list);
++	list_for_each_entry(xprt, &serv->sv_tempsocks, xpt_list) {
+ 		if (!rpc_cmp_addr(server_addr, (struct sockaddr *)
+ 				&xprt->xpt_local))
+ 			continue;
+-		list_del_init(le);
+ 		set_bit(XPT_CLOSE, &xprt->xpt_flags);
+ 		set_bit(XPT_KILL_TEMP, &xprt->xpt_flags);
+ 		dprintk("svc_age_temp_xprts_now: queuing xprt %p for closing\n",
+
 -- 
 2.56.1
 
-
-base-commit: efbde24d4ad31c5bcf05e082a1fb1d932b1c35c3
