@@ -1,90 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798699899;
-	b=1XEc+Fn/1CGZjIkJoK1FN8cOWHLBuk6tVQyDCSHeO9tWVm1XzKGJwb+bqE6tJ58auvND
-	 5rz866GsGBsLJhXJlSF3mr3a0RANFDvR1S6T6y+ccG9ExsfILHMZeSjf9PQDmeZ+vZ9Y6
-	 W7DC9g5Pd3DI8E8tytrhIBpoJHp4dXz4UDZeTUC6yV/9j7KjG4Z9K3WmBimGl9VL7OoQ/
-	 f7AqZdSlC06PaxDP2PG2AAjyZkqsQSXVnt1b1RilglEfYOQs8YQb3A2d1CoNvWONvpgh2
-	 LZFVJuX4VWJyqnLRVCUwyEbkGSLz33cpQDxKwihNRimAaXh041PEzt+Kvb4AiQwO6sQ==
+	t=1798700317;
+	b=Sm32zEc5VpdZ0MBrj4M28cDKut4mOfQDNyjwwjhNRG3aA8qf/lS6WQG/faLKJPIj2H9V
+	 yHpaop11JfpgkXRNOH9Ku+Ilp/dFFrdRQ0RergUcLcjTCwpZ86JL6rbG//uKgvlhXOmev
+	 hWXARwFcLkzJmcFirAuQnCkfQWxKGoNdCIQ+RC/6sH3einhRpkCgLKEHEXBbkJ0bTYFvg
+	 IrE10rhJvQwZac9i0wi/isrifKgb0pyAa+QLq4WBWAqOCfuohnLIFuRFQiw0aSS0cI4tH
+	 OU4HiYKhxyeoQH+0j7c6Gkqu8+NJCBn24qfyakCBXcF7I9QKWHBB2PGpoo5FO5U4p6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699899;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TU20HIOe3IG3iwcaE0aRZxpibbazGlOZKYYKRc8uGq8=;
-	b=4otNUQ/cYDgSdllgyNrPUuMQP4NAcbPkv7pTpNK8pOLGSAedu8XyX6DKH4o9YJ6y95s8
-	 iLYZ2Vk5PDiGJjWy2F6mrreUnjGlDa8P3Cff+KNtzSO5hLpsh5G1o/2edbEY6q6egh2eI
-	 yRKnxISiu9YkHWxLxRkDcYTjfVcQn/Evb5ZvYUJE3DwKSChDEaZB1hwjo70RgB+uybMMr
-	 eXBMgz/sOz0nOmyHRWRIiVZfhtigOtyouTN6I/bVaW/q8x9NnFiSIy7x96h4NrumH5BoX
-	 vGRJ2C5lzC2223mf/fTh+FRT8GAopLEnoj1ixnseD2NJvwiedaeCZpMQpQvPmVnRmdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798700317;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Bx50ClDuZX/eTiYSy1OxsxjvjCw08mO27b+LFwSO/k4=;
+	b=muKCJGXI4cccEJppywghoRZGpSu4wBPrH51ZK1J5x9+JnPussmOdfaJaL7/wsmA30AXW
+	 HdxK9P2LHOrX4+Ilv0SAmlKelhSY0HjH2SVPIRHmYNduGh8+DDQin2TsF9UyxRL82BjaU
+	 w0LrMppClIEywHEZ107vlyLRvDLNZLuAMLKzehgnWyWUB9zrqtn+7U/KBa021vNs5GpCW
+	 g+FT7pV6P/Qx7Kgjh980s0QjHHSPtprivCIrdDzOiILHzHQnuwfTNdG6mbH0gwaQxiClf
+	 /MBLN1CSKZE2HlW3hkGK1rORx9OLTDMgw6Z8loNGltAngsUabgUSfysw9D4BrCoftkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bRpJLJLg;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrPiJwjR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9F1606A693;
-	Thu, 31 Dec 2026 06:51:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD9F1606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2117A606A31F;
+	Thu, 31 Dec 2026 06:58:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bRpJLJLg
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV60CgZ2887749;
-	Thu, 31 Dec 2026 06:51:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=TU20HIOe3IG3iwcaE0aRZxpibbazGlOZKYYKRc8uG
-	q8=; b=bRpJLJLgGEoOVh4DOKEq6Yjm1XV/nOJ5sP3CTdioEC69fBvSPLruF8WCE
-	8Vm1eignZUn6JOHbk+Zp6Fbqfm0jMc5cLDceBB6WTIT+kkvFdJh7XW0RZbk1U/o/
-	W+PExNZON2KRdImP5aU9zLhwvYdJ0ABhMLkVqfa0Kr+7xxo3bUuuNatx6QwUus+S
-	7aAZpHoL+ck0+dlanjnSNpGLsEQ7/k9lHZbHbAt5G36wEjkvtMj93Ye7PinV9zSE
-	DBR/PEJZYiGRFh06YYMiXFJ/jUMYOy7SMLPAkJDCtAWJZnWl2OPXdczHMLpi7MZ8
-	A0dJThdDhtl5Z/9sE4dspOUGWd8GA==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58r8vcr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 31 Dec 2026 06:51:24 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV64SkR2519440;
-	Thu, 31 Dec 2026 06:51:24 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtsdgxe7e-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 31 Dec 2026 06:51:24 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BV6pM7v49349060
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 31 Dec 2026 06:51:22 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3EBAA58068;
-	Thu, 31 Dec 2026 06:51:22 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C06525805A;
-	Thu, 31 Dec 2026 06:51:18 +0000 (GMT)
-Received: from t83lp71.lnxne.boe (unknown [9.87.84.240])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 31 Dec 2026 06:51:18 +0000 (GMT)
-From: Nagamani PV <nagamani@linux.ibm.com>
-To: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
-        kuba@kernel.org, pabeni@redhat.com
-Cc: wintera@linux.ibm.com, aswin@linux.ibm.com, hca@linux.ibm.com,
-        gor@linux.ibm.com, agordeev@linux.ibm.com, borntraeger@linux.ibm.com,
-        svens@linux.ibm.com, kees@kernel.org, linux-s390@vger.kernel.org,
-        netdev@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
-        Sashiko <sashiko-bot@kernel.org>, stable+noautosel@kernel.org
-Subject: [PATCH net v2] s390/ctcm: Serialize fsm_timer event and argument updates
-Date: Thu, 31 Dec 2026 07:51:12 +0100
-Message-ID: <20261231065112.224366-1-nagamani@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrPiJwjR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 110D41F000DA;
+	Thu, 31 Dec 2026 06:58:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798700316;
+	bh=Bx50ClDuZX/eTiYSy1OxsxjvjCw08mO27b+LFwSO/k4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PrPiJwjRgFJrukogGR1eJB1c+P2lnt4RL7CEuPDyuQn2urYtIats4UJdEayyQKObq
+	 tAmtA0pqF5MRwXzii9IVzdn2rfo/MCfeqjLkNIzmdI3tuINnwczWPiwfZLbltMlM6u
+	 yZaP4Hh9241hpMFzgjqRxVuHtHwvkkJMyXNw+9uUmi/J1jnrl/eLyiCQeWrn9lSwWm
+	 FeP0bUhbyf0owuT+JKiRS2xirsK/51szgwffXxoKiBfZMCkZokF9uSN3l5Nu3Lq7fG
+	 reJWs3Rae1csw9AJszh4QVIedw+eM9dNGUMsIKUsWwuqJ41Lia96Q6MMQHgozBJr0e
+	 8xLqVkO8mp0TA==
+Subject: Re: [PATCH net] virtio-net: require CTRL_VQ for DEVICE_STATS and
+ CTRL_GUEST_OFFLOADS
+From: netdev-bot+sashiko@kernel.org
+To: 17868388227@163.com
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ netdev@vger.kernel.org, virtualization@lists.linux.dev,
+ xuanzhuo@linux.alibaba.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, byu@xidian.edu.cn, 26031212613@stu.xidian.edu.cn,
+ kuba@kernel.org
+Date: Thu, 31 Dec 2026 06:58:35 +0000
+Message-ID: <179870031561.2435140.580110528101943573@kernel.org>
+In-Reply-To: <20261228065653.506891-1-17868388227@163.com>
+References: <20261228065653.506891-1-17868388227@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,234 +65,193 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAyNSBTYWx0ZWRfXzTEYclUk2c71
- eKHG4Ca347bU3iBDny2bh5OqXrAWAcw+nexTKcARUie4URIuYk3CWsCv7tOUfV+rs/5D5VXFr1A
- 9s+r1LuvTx5dXxZrZjsFQ6AL+/NK7XvD2hGDaXkymPAMG+OQUgkbquqhHuY/lX/CiDB0e/wS7ha
- SUv7Nbu0nYDrxD9x/W93mCBFQoK5qSe723hVS5mkWyFaWsPol64Iuq9jMoZt3JLIMfsZnFFjSEs
- guoCHRq5EJwKdC2zSBJhTTUAT8Vs1Ey7ry4vl9dKKXEbj7Ms+Gk+mz7WY/bBaA6H2fbhgYHeLCi
- pCzqRik3layPtp+SZn/wwgjwMufGOCMT93lg/+32ag7zUamLkS9Udx09ieorY67H7LIWpUzBIQg
- aM1Gjzshq856qfgulOsJUSeo/v379kt6VEem6tWpoUs7Pq/3kJZBT9SE/8lJfqC9S0h1JH7HQIw
- ijoLozb7Bg5UzMnAI5g==
-X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b35fb6d cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=_vdG8Gygvd47dAtajX8A:9
-X-Proofpoint-GUID: cVdWzmfXMQPeqeYNbFLZJk0ZVGrvXWmu
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAyNSBTYWx0ZWRfX1c8ehj4onI1U
- lMQAzsBNIb4lNEF37IqJ9beoBj49GpRYLp9JS+H/QE4oLnGZ6RV1Ke9/3D83Uwe7tecOOR9WVym
- t1pMJsXjTDQ0CI+shKxkwWBSo0HtTmQ=
-X-Proofpoint-ORIG-GUID: kYC-MWar7LdImX0SJrE1Jenhy3Zvd7oB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
- spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310025
 
-fsm_addtimer() and fsm_modtimer() store expire_event and event_arg with
-plain stores before mod_timer(), while fsm_expire_timer() reads them in
-timer softirq context.  If a timer is re-armed while it expires on
-another CPU, the callback can read the new expire_event with the old
-event_arg, or deliver an arm that has not expired yet.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-In ctcm only priv->restart_timer is armed with different events
-(DEV_EVENT_START, DEV_EVENT_RESTART and DEV_EVENT_STOP), always with the
-net_device as argument; the other fsm_timers use a fixed pair.  RESTART
-and STOP are armed only by the MPC group code, and START only from
-dev_action_restart(), so this is limited to MPC mode.  The MPC code arms
-RESTART and STOP with a 500 ms delay on purpose, because halting
-outstanding I/O at once can leave VTAM with an inoperative PU.  A re-arm
-that races with an expiry can deliver the new event early, and again
-when its delay expires.  I found no path from the mismatch itself to a
-crash or memory corruption.
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
 
-Protect the pair with a per-timer spinlock taken by the arming functions,
-fsm_deltimer() and the callback.  The callback skips delivery if the
-timer is pending again, because that re-arm delivers the pair; as
-fsm_deltimer() also clears an ->armed flag, a re-arm cancelled in the
-meantime is not delivered by the earlier expiry.  An arm cancelled
-before the callback claims it is never delivered.  A delivery that has
-already started is not waited for, as with timer_delete(); a
-timer_delete_sync() would deadlock, since FSM actions call
-fsm_deltimer() from the callback.  fsm_event() runs after the lock is
-dropped, so FSM actions can re-arm or cancel the timer.  A re-arm that
-races with an expiry before the callback claims the pair supersedes it
-(latest arm wins).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This relies on fsm_addtimer() no longer calling timer_setup() on an
-initialized timer; see commit 10c339aff290 ("s390/ctcm: Fix timer
-corruption in fsm_addtimer()").
+- [High] The guest-offloads control command can still hit
+  BUG_ON(!VIRTIO_NET_F_CTRL_VQ) after this patch.
+- [Medium] For VIRTIO_NET_F_CTRL_GUEST_OFFLOADS, the patch replaces a
+  crash that needs an explicit admin action with an unconditional probe…
+- [Low] The patch combines two independent fixes with different stable
+  ranges in one hunk of virtnet_validate_features().
 
-Not seen on real hardware.  Found by code review and reproduced with a
-test module that re-arms one fsm_timer from several CPUs, not through
-the driver's own paths.  On the unpatched code it showed a few
-mismatches per minute on 8 CPUs, and many more with delays injected to
-widen the window; with this patch it showed none.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  virtnet_config_changed_work() lets a device-supplied config value…
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/r/178900839135.219967.4379937251971534684@kernel.org
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: <stable+noautosel@kernel.org> # not seen outside a test module
-Signed-off-by: Nagamani PV <nagamani@linux.ibm.com>
----
-Changes in v2:
-  - Close the re-arm/cancel race reported by Sashiko: fsm_deltimer() now
-    takes the per-timer lock and clears ->armed, and the callback delivers
-    only if armed and not pending.
-  - Document the latest-arm-wins semantics.
-  - Commit message: state the effect of the race and how it was reproduced.
-  - Drop Aswin Karuvally's Reviewed-by, as the patch changed substantially.
-  - Link to v1: https://lore.kernel.org/r/20261221102720.4009317-1-nagamani@linux.ibm.com
+--
 
-Tested with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on s390x z/VM under ctcm
-traffic and link flaps: no lockdep or sleeping-function reports.
----
+virtio-net: require CTRL_VQ for DEVICE_STATS and CTRL_GUEST_OFFLOADS
 
- drivers/s390/net/fsm.c | 40 +++++++++++++++++++++++++++++++++++++++-
- drivers/s390/net/fsm.h |  7 ++++++-
- 2 files changed, 45 insertions(+), 2 deletions(-)
+This patch extends virtnet_validate_features() so that devices offering
+VIRTIO_NET_F_DEVICE_STATS or VIRTIO_NET_F_CTRL_GUEST_OFFLOADS without
+VIRTIO_NET_F_CTRL_VQ are rejected at probe time. The goal is to keep the
+control commands used by those features from reaching the BUG_ON() in
+virtnet_send_command_reply().
 
-diff --git a/drivers/s390/net/fsm.c b/drivers/s390/net/fsm.c
-index 936ed0bc8401..2b0fcff2e566 100644
---- a/drivers/s390/net/fsm.c
-+++ b/drivers/s390/net/fsm.c
-@@ -134,17 +134,42 @@ static void
- fsm_expire_timer(struct timer_list *t)
- {
- 	fsm_timer *this = timer_container_of(this, t, tl);
-+	unsigned long flags;
-+	int event;
-+	void *arg;
-+
- #if FSM_TIMER_DEBUG
- 	printk(KERN_DEBUG "fsm(%s): Timer %p expired\n",
- 	       this->fi->name, this);
- #endif
--	fsm_event(this->fi, this->expire_event, this->event_arg);
-+	/*
-+	 * The latest arm owns the stored pair.  If the timer is pending
-+	 * again, it was re-armed while this expiry was in flight; let the
-+	 * new arm deliver the pair when it expires.  fsm_deltimer() clears
-+	 * ->armed under the same lock, so an arm cancelled before this
-+	 * callback claims it is never delivered; a delivery already started
-+	 * is not waited for.  A timer cannot run concurrently with itself,
-+	 * so the next expiry runs only after this callback has returned.
-+	 */
-+	spin_lock_irqsave(&this->lock, flags);
-+	if (!this->armed || timer_pending(&this->tl)) {
-+		spin_unlock_irqrestore(&this->lock, flags);
-+		return;
-+	}
-+	this->armed = false;
-+	event = this->expire_event;
-+	arg = this->event_arg;
-+	spin_unlock_irqrestore(&this->lock, flags);
-+
-+	fsm_event(this->fi, event, arg);
- }
- 
- void
- fsm_settimer(fsm_instance *fi, fsm_timer *this)
- {
- 	this->fi = fi;
-+	spin_lock_init(&this->lock);
-+	this->armed = false;
- #if FSM_TIMER_DEBUG
- 	printk(KERN_DEBUG "fsm(%s): Create timer %p\n", fi->name,
- 	       this);
-@@ -155,25 +180,34 @@ fsm_settimer(fsm_instance *fi, fsm_timer *this)
- void
- fsm_deltimer(fsm_timer *this)
- {
-+	unsigned long flags;
-+
- #if FSM_TIMER_DEBUG
- 	printk(KERN_DEBUG "fsm(%s): Delete timer %p\n", this->fi->name,
- 		this);
- #endif
-+	spin_lock_irqsave(&this->lock, flags);
-+	this->armed = false;
- 	timer_delete(&this->tl);
-+	spin_unlock_irqrestore(&this->lock, flags);
- }
- 
- int
- fsm_addtimer(fsm_timer *this, int millisec, int event, void *arg)
- {
-+	unsigned long flags;
- 
- #if FSM_TIMER_DEBUG
- 	printk(KERN_DEBUG "fsm(%s): Add timer %p %dms\n",
- 	       this->fi->name, this, millisec);
- #endif
- 
-+	spin_lock_irqsave(&this->lock, flags);
- 	this->expire_event = event;
- 	this->event_arg = arg;
-+	this->armed = true;
- 	mod_timer(&this->tl, jiffies + msecs_to_jiffies(millisec));
-+	spin_unlock_irqrestore(&this->lock, flags);
- 	return 0;
- }
- 
-@@ -181,15 +215,19 @@ fsm_addtimer(fsm_timer *this, int millisec, int event, void *arg)
- void
- fsm_modtimer(fsm_timer *this, int millisec, int event, void *arg)
- {
-+	unsigned long flags;
- 
- #if FSM_TIMER_DEBUG
- 	printk(KERN_DEBUG "fsm(%s): Restart timer %p %dms\n",
- 		this->fi->name, this, millisec);
- #endif
- 
-+	spin_lock_irqsave(&this->lock, flags);
- 	this->expire_event = event;
- 	this->event_arg = arg;
-+	this->armed = true;
- 	mod_timer(&this->tl, jiffies + msecs_to_jiffies(millisec));
-+	spin_unlock_irqrestore(&this->lock, flags);
- }
- 
- EXPORT_SYMBOL(init_fsm);
-diff --git a/drivers/s390/net/fsm.h b/drivers/s390/net/fsm.h
-index 6a0b47ca87f0..7bca3a074f36 100644
---- a/drivers/s390/net/fsm.h
-+++ b/drivers/s390/net/fsm.h
-@@ -10,6 +10,7 @@
- #include <linux/sched.h>
- #include <linux/string.h>
- #include <linux/atomic.h>
-+#include <linux/spinlock.h>
- 
- /*
-  * Define this to get debugging messages.
-@@ -90,6 +91,8 @@ typedef struct {
- typedef struct {
- 	fsm_instance *fi;
- 	struct timer_list tl;
-+	spinlock_t lock;	/* serializes arming against expiry */
-+	bool armed;		/* an arm has not been consumed yet */
- 	int expire_event;
- 	void *event_arg;
- } fsm_timer;
-@@ -238,7 +241,9 @@ void fsm_settimer(fsm_instance *fi, fsm_timer *this);
-  * fsm_deltimer - Clears a pending timer of an FSM instance
-  * @timer: The timer to clear
-  *
-- * Stops and removes the timer. Safe to call on an inactive timer.
-+ * Stops and removes the timer.  An expiry that has not yet claimed the
-+ * stored event is not delivered; one that has is not waited for.  Safe to
-+ * call on an inactive timer.
-  */
- void fsm_deltimer(fsm_timer *timer);
- 
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 5eef2c3159638..2551d79741c22 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -6733,6 +6733,10 @@ static bool virtnet_validate_features(struct virtio_device *vdev)
+>  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_NOTF_COAL,
+>  			     "VIRTIO_NET_F_CTRL_VQ") ||
+>  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_VQ_NOTF_COAL,
+> +			     "VIRTIO_NET_F_CTRL_VQ") ||
+> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_DEVICE_STATS,
+> +			     "VIRTIO_NET_F_CTRL_VQ") ||
+
+[Severity: Low]
+Would it make sense to split this into two patches, each with its own Fixes:
+tag?
+
+The two checks added to virtnet_validate_features() in
+drivers/net/virtio_net.c have different stable ranges:
+
+    Fixes: 3f93522ffab2 (July 2017) covers the CTRL_GUEST_OFFLOADS check
+    Fixes: 941168f8b40e (April 2024) covers the DEVICE_STATS check
+
+Stable trees that predate device stats, such as v6.6, have the first problem
+but do not define VIRTIO_NET_F_DEVICE_STATS, so this line would not compile
+there.
+
+With a split, the CTRL_GUEST_OFFLOADS part could be backported on its own.
+
+> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS,
+>  			     "VIRTIO_NET_F_CTRL_VQ"))) {
+
+[Severity: High]
+Can the guest offloads command still reach the BUG_ON() when the device
+offers neither VIRTIO_NET_F_CTRL_GUEST_OFFLOADS nor VIRTIO_NET_F_CTRL_VQ?
+
+This check in virtnet_validate_features() only looks at the
+CTRL_GUEST_OFFLOADS bit, but virtnet_probe() in drivers/net/virtio_net.c
+fills vi->guest_offloads without looking at either feature:
+
+	fbit = virtio_offload_to_feature(guest_offloads[i]);
+	if (virtio_has_feature(vi->vdev, fbit))
+		set_bit(guest_offloads[i], &vi->guest_offloads);
+
+virtnet_clear_guest_offloads() and virtnet_restore_guest_offloads() then send
+the command whenever that mask is non-zero:
+
+	if (!vi->guest_offloads)
+		return 0;
+
+	return virtnet_set_guest_offloads(vi, offloads);
+
+virtnet_xdp_set() returns -EOPNOTSUPP when CTRL_GUEST_OFFLOADS is missing,
+but only if one of TSO4, TSO6, ECN, UFO, CSUM, USO4 or USO6 is present. These
+guest_offloads[] entries are not covered by that test:
+
+	VIRTIO_NET_F_GUEST_HDRLEN,
+	VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_MAPPED,
+	VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_CSUM_MAPPED,
+
+For example, take a device offering VIRTIO_F_VERSION_1 and
+VIRTIO_NET_F_GUEST_HDRLEN, with none of the seven listed bits and neither
+CTRL_GUEST_OFFLOADS nor CTRL_VQ. It passes validation, and the first XDP
+program attach would go:
+
+virtnet_xdp_set()
+  virtnet_clear_guest_offloads()
+    virtnet_set_guest_offloads()
+      virtnet_send_command()
+        virtnet_send_command_reply()
+          BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
+
+Could the offload helpers be made conditional on CTRL_GUEST_OFFLOADS, or the
+virtnet_xdp_set() test be extended to cover every entry in guest_offloads[]?
+
+>  		return false;
+
+[Severity: Medium]
+Is failing probe intended for a device that offers
+VIRTIO_NET_F_CTRL_GUEST_OFFLOADS without VIRTIO_NET_F_CTRL_VQ?
+
+Before this patch, such a device could bind and pass traffic, provided it
+offered no other feature tied to CTRL_VQ. The only use of the bit in
+virtnet_probe() sends no control command:
+
+	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS) &&
+	    (vi->guest_offloads_capable & GUEST_OFFLOAD_GRO_HW_MASK))
+		dev->hw_features |= NETIF_F_GRO_HW;
+
+The BUG_ON() was only reached later, by an XDP attach or detach in
+virtnet_xdp_set() or a GRO_HW change in virtnet_set_features().
+
+With this check, virtnet_validate() returns -EINVAL and the guest has no
+interface. VDUSE looks like an in-tree source of such feature sets, since
+features_is_valid() in drivers/vdpa/vdpa_user/vduse_dev.c forbids CTRL_VQ for
+net devices and does not filter the bits that depend on it.
+
+DEVICE_STATS is different, because probe always sends
+VIRTIO_NET_CTRL_STATS_QUERY and would have hit the BUG_ON() anyway.
+
+virtnet_validate() already clears optional features it cannot use:
+
+	if (virtio_has_feature(vdev, VIRTIO_NET_F_STANDBY) &&
+	    !virtio_has_feature(vdev, VIRTIO_NET_F_MAC)) {
+		...
+		__virtio_clear_bit(vdev, VIRTIO_NET_F_STANDBY);
+	}
+
+Could CTRL_GUEST_OFFLOADS be cleared the same way, provided the
+virtnet_xdp_set() test also covers every guest offload?
+
+If rejection is intended, could the commit message describe and justify the
+behaviour change, given the Cc: stable tag?
+
+>  	}
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can a
+device-supplied config value reach the same BUG_ON() through
+virtnet_config_changed_work() in drivers/net/virtio_net.c?
+
+When VIRTIO_NET_F_STATUS is negotiated, the work item acts on the status
+field without checking for VIRTIO_NET_F_GUEST_ANNOUNCE or
+VIRTIO_NET_F_CTRL_VQ:
+
+	if (v & VIRTIO_NET_S_ANNOUNCE) {
+		netdev_notify_peers(vi->dev);
+		virtnet_ack_link_announce(vi);
+	}
+
+virtnet_ack_link_announce() then sends the command unconditionally:
+
+	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_ANNOUNCE,
+				  VIRTIO_NET_CTRL_ANNOUNCE_ACK, NULL))
+
+If a device offers STATUS without CTRL_VQ and sets VIRTIO_NET_S_ANNOUNCE in
+its config space, bringing the interface up looks sufficient to trigger it:
+
+virtnet_open()
+  virtio_config_driver_enable()
+    virtnet_config_changed()
+      schedules config_work
+
+virtnet_config_changed_work()
+  virtnet_ack_link_announce()
+    virtnet_send_command()
+      virtnet_send_command_reply()
+        BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
+
+The existing GUEST_ANNOUNCE entry in virtnet_validate_features() does not
+cover this, because the status bit is honoured even when GUEST_ANNOUNCE was
+not offered.
+
+Would it be worth sending the ack only when vi->has_cvq is set and
+GUEST_ANNOUNCE was negotiated?
+
 -- 
-2.50.1 (Apple Git-155)
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228065653.506891-1-17868388227%40163.com
