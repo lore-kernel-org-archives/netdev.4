@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693119;
-	b=JtoIhwfnPsB1YFouxXAbMfvFQF8n7zvm/8aGpNeJI9stMYVJHBlPiaDFed3VUXMIqf5W
-	 feUv7XdfpOhvTstifIHBgfTpfZjK/pzU71IoB0i1weHf1YJFrCZgI5VO/zb1AWoBbzBIh
-	 aq+DrdehlzqKkb+n67yTkgriiFc6swzeIEcVYhpiCaVjQ41rkWs2bmtqL2aP0TBnCRVRb
-	 eLydVhpZ0UUrM/C9Bn8nPwWLZyZZQrFdP1LcqkF1qS1VNblgIiAqP02/tFp7BSdvrkvXR
-	 qbjzsvnu9fnDfb9HMpnyaV7h1NAd68tiIWsmT0O4R2ipVzZkXrXwSw9mPpm9lbLP8SA==
+	t=1798693340;
+	b=kWzE9xY5BA1nMgRb+VAdB/+12NsbPdqerGGsG1gASmzW/1XBe9ckXPGHjJt6flr/698i
+	 ybZP22TW1YDXfOU4jOPeIoSdh01I0NnxIWtXcfM79TDxzuXajMj3U9X39fBzW1IiopNGR
+	 5FI4lE8WZovzOqCWY52F7x1cTPBGEjBHJWoQ4395ROqL+9fbwvaP+BZ34rXjNF7vj/DlE
+	 LeOBy67vpbOwXMAc8NcC3qKsIG7vHO89o/NjjW2QHGrRNziY2sZoVscl7x/kl6k57vRCQ
+	 HnRdZ//KRHGJ7hg/+j6+phvy4zhHNSJN6wej4SDGd+ovyFsNcekJXtPTOeyTUXXSkUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693119;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2s1mhQRDzC2NRVeRrWEIHrzGnamqK1dczUSnSz0By24=;
-	b=skieiHv68QTTb3593jO2Gni5EcL8bbHYtpw8V4/JrmpVc3dn1FXueO4XXNZk/eziHMGP
-	 CizVaMQXVqTnUXLs+R/EABmmIoaG5WZobArZ6XTB3c/atyfUse8d3CTieHBVV+/z704+Q
-	 KJaBIVVAvfr/xvw1nCvEpB5GEwpgqoBCrBQyVQqoOVjUsDgjyefEjthLt9h+Lxu5o7EF9
-	 F9jgBI+I9duJHAyjWwslkTdv169jPZ4QEMgGSeQYh8qisvlJrXaiIQr2y3+EtoznqjCb5
-	 4NOXpxx/IBUCM5jTJb8MDSZMcouOgaTVkTmLR6amqUwqCa/oK+mDgN7wlYblircp6cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798693340;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=L+o0Y5TP33lv0xdS8oy97Gbng4SBTst1Qpzj19Bghaw=;
+	b=fyvGteF4eenp8kiEvvS1U7wIsOIDJXu3itZJDNk054TwwAfjTmr6pzQzTmj9Myu13/6V
+	 WpvLb5e9vjDischN13tnRBzWjyxy4O4U6ocgcuQOw474Z4LYNZAP6Oq8KdVLxKJscVCUp
+	 sT9g/cF/lFYHNJdhnwoE77qBDWMetFMGLNja4lcqId1xxansq8OZ4OCYoN7iTCXUISfFU
+	 q2ViQKxhh2XqGsvQIzx9GnqDyf2cYgMv52krMhSIpuWFI26L6aHl6qbZmsxF+/fWu+osq
+	 h0MEjeA03sQ+HAfsZBBCv+BUn9Dr8CgaDxMJuAY7jz2dXt41kZGeIcUzMtptEPXvIxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B4RBuhNG;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=h+4ya8eZ;
+	arc=none smtp.remote-ip=109.224.244.21
+Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB7C2606A683
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 04:58:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB7C2606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C859C606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 05:02:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C859C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B4RBuhNG
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38aa42d64daso13071310eec.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 20:58:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798693118; x=1799297918; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2s1mhQRDzC2NRVeRrWEIHrzGnamqK1dczUSnSz0By24=;
-        b=B4RBuhNGfXwal7duO/cpwtqAfs8zT9t1M/rYMt9aQ6FGiZjG3odNzCYJO6GFoN0Adi
-         K5iacsCbuFtPND0RwtAfseyMxRP6j18J8UpkYvQIcKTO8gxnbqsgMkD/1IJKzHexEXDD
-         v9DEINRLAMrAEp5qCaNe5FMn/XPvHs/HRRF1OjBp98MN46xQmWrZPur+GJKSY1ldU6QK
-         AA1wZ8ciwOxoP6cyMC1P9Yy3NkbJY8Y4QhLgbeKnpvn5jGWKG6+KkfrQ4vKu6fpHOKBY
-         0Tcu3+V2CJlnoeMPNBUVG9NZfnqjXTtZ/rbjyxcNO0SnC7D4V5cUTNCKyXA3Xob+8fU4
-         dCOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798693118; x=1799297918;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2s1mhQRDzC2NRVeRrWEIHrzGnamqK1dczUSnSz0By24=;
-        b=Xbgsyy/3TYvfoifHpdSlPyCMpKhgUKWrmwPZf+QqBcQR/ogJcK6gMuV6wS916ovPC+
-         BbvJfZa4+HnsuJjt+rW521FgL0Gu8yB5u+EUUIztV010Fm9bgEmmFjBmQEo66mjJr3x5
-         IsV9voA438GF2Xf2K73UBOXkmmbRL6230MxT3/F8B4QBAS/rlUYCQb6afJMdi/IexCi0
-         086juHMvEwuipZMzMVrTF6GwV1W1iZTzb3a00maKS3JM1zNzOw5PNyCb9K3Gwf1mpXKD
-         jznITBVkCoSNwXs/yo9N3OXJHceSQlVkjzyZNc2jyyZvaGiV2OHQGNoce6czGK/6F281
-         E1CA==
-X-Gm-Message-State: AB4q+uFjoVMmtqZFdB5fsdCip+B/G8UewTZxjzNDE0A1r7jOvCXdQQ93
-	+o10mDx3ttMhvSx5afaCvcZjvfARjZoplTbLhkZ77vWSgZM3K5Y7moSB86eK5w==
-X-Gm-Gg: AZFdTZehz4ztP2DOnvScHBGf4gpOZI3zK44H6s63iEMZCw2b7Ddu9dClx0frN9LXxlj
-	+Bfez0laauliUloQ9BW4N4uyGY6N1jvkwMr9FhmipZydGN0HI7O3lYXLtBCiraX2Xcx5zckiONq
-	wk6eSdpU15TCg3T8yqve0T1xZH3PEYdWOM1HFeeZA8/ruHWJuwEZBEvKACSQzrtNw/lv17Benxp
-	tjur/17cB97u1KxxY6DEM/bdamVQwZtkggOQ/oXfs6W17iGzNsbZPnzzorYJemRoQOCDwaTokMa
-	Fx8Z7lJdgX08p4bpVRfpwdMlioMAkM2K+qzPyr64MkUyDF3XRLArzr4vJtvr9VogctJQOFpxiKa
-	MAogbDMGe+vPyFgS4hOCWNCDvbCtrKJx/0+RsNEhlj0cht8LecK74645vi4wgOk+LAxY+qsfM3s
-	HGyVXSJWaff51mbECNxZzSwryP3eKF9Eh9WqdVT1mi7jNFwN+T2dStxZVYaIWxDoF4paXqByHbn
-	/QUX1KYa8h34aDDt0H9UIQsnsYHICofH3A9T5cyTlh5W7WeYbxueQW8tW9ClVC5PwkSTD67DPvo
-	7/Mx//aMk3BkWHY2uWSsNTEQC04oQ+MEN0qlRyT1w+8sPQ==
-X-Received: by 2002:a05:701a:699f:10b0:1b5:f642:c9ac with SMTP id a92af1059eb24-1c9b8b31eb3mr27014621c88.19.1798693117824;
-        Wed, 30 Dec 2026 20:58:37 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm109122968c88.0.2026.12.30.20.58.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 20:58:37 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: slip: handle negative return from tty->ops->write()
-Date: Thu, 31 Dec 2026 11:58:31 +0700
-Message-Id: <20261231045831.535518-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=h+4ya8eZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1798693336; x=1798952536;
+	bh=L+o0Y5TP33lv0xdS8oy97Gbng4SBTst1Qpzj19Bghaw=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=h+4ya8eZx+sR01+subdJYvGNpWhoeVagff8tYHFGbz99vAnQMyfhH4rJejAg2duFh
+	 1hoKyPRJXeoiWBVGVdmWDQJI1bFSRl6QdqpC7WVHF3KButZa/Q5nTDThTYxq1aH4Bu
+	 T+u3KNPcO2q9+6PUBi1jadzBD5yVL6hVUaVyVA507jZ7ji8GJc1AKoCwct4mMPBVRZ
+	 N9i/ib1lSFcBmhS/97KRln8QNb2Wuu139wKkJE+ApqBOC5WyfT3TCQvMbGWZWPRhJ1
+	 V0K7Uwye9b9E82gOYwfSbucUcSgWvQm3vPVJwq2CYvxjaHpsGlV6ktXYj8GC1N4CI5
+	 SWYx7BilmeRCQ==
+Date: Thu, 31 Dec 2026 05:02:11 +0000
+To: netdev@vger.kernel.org
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Subject: [PATCH net v2] net: linkwatch: look up the lower device in its own netns
+Message-ID: <20261231.bug105.v2.signoff.47cd1d40b1f85317@jaeyeong.cc>
+In-Reply-To: <20261227.bug105.2ce961a6b6ae77d4@jaeyeong.cc>
+References: <20261227.bug105.2ce961a6b6ae77d4@jaeyeong.cc>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: 54d5cdc42c763a065ac525788c9e10b8a5fd8a62
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,63 +64,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-sl_encaps() and slip_transmit() pass the return value of
-sl->tty->ops->write() directly into arithmetic on sl->xleft and
-sl->xhead without checking for negative error codes.
+default_operstate() follows dev_get_iflink() to find out whether the
+lower device is the reason why an upper device has no carrier. The
+returned ifindex belongs to the netns the lower device lives in, but it
+is looked up in the netns of the upper device.
 
-If the underlying TTY driver returns a negative errno, sl->xleft grows
-beyond the remaining buffer length and sl->xhead moves before sl->xbuff,
-leading to out-of-bounds reads on subsequent writes or buffer
-reallocation in sl_realloc_bufs().
+When the two devices are in different namespaces, the lookup finds
+either nothing or an unrelated device that happens to have the same
+ifindex, and the carrier of that unrelated device decides whether
+"down" or "lowerlayerdown" is reported.
 
-Check for actual < 0 in both sl_encaps() and slip_transmit(). On error,
-clear TTY_DO_WRITE_WAKEUP, reset sl->xleft to 0, increment tx_errors,
-and wake the netdev TX queue.
+The check for iflink =3D=3D dev->ifindex has the same problem. It is meant
+to catch devices without a lower device, but ifindexes are only unique
+within a netns, so it also matches a lower device in another netns that
+has the same number.
 
-Found by code inspection; compile-tested with W=1
-(not triggered at runtime).
+With a veth pair whose peer was moved to another netns and then brought
+down, /sys/class/net/<dev>/operstate shows:
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+  peer location, state of the unrelated device     before  after
+  same netns                                       LLD     LLD
+  other netns, no device with the peer's ifindex   down    LLD
+  other netns, unrelated device has no carrier     LLD     LLD
+  other netns, unrelated device has carrier        down    LLD
+  other netns, peer has the same ifindex as dev    down    LLD
+
+  (LLD =3D lowerlayerdown; unrelated device =3D local device that has the
+   same ifindex as the peer)
+
+Use the link netns provided by rtnl_link_ops->get_link_net() for the
+lookup, and treat an equal ifindex as "no lower device" only if both
+namespaces are the same.
+
+This issue was found with static analysis.
+
+Fixes: 8c55facecd7a ("net: linkwatch: only report IF_OPER_LOWERLAYERDOWN if=
+ iflink is actually down")
+Link: https://lore.kernel.org/netdev/879af1e3232451feee4a306c1e757bef188b0e=
+e4.1600770261.git.sd@queasysnail.net/
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
 ---
- drivers/net/slip/slip.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Changes in v2:
+- Add the missing Signed-off-by trailer.
+- No code changes; this resend only corrects the missing sign-off.
 
-diff --git a/drivers/net/slip/slip.c b/drivers/net/slip/slip.c
-index baa205a50826..da136c012a6a 100644
---- a/drivers/net/slip/slip.c
-+++ b/drivers/net/slip/slip.c
-@@ -407,6 +407,13 @@ static void sl_encaps(struct slip *sl, unsigned char *icp, int len)
- 	 */
- 	set_bit(TTY_DO_WRITE_WAKEUP, &sl->tty->flags);
- 	actual = sl->tty->ops->write(sl->tty, sl->xbuff, count);
-+	if (actual < 0) {
-+		clear_bit(TTY_DO_WRITE_WAKEUP, &sl->tty->flags);
-+		sl->xleft = 0;
-+		sl->dev->stats.tx_errors++;
-+		sl_unlock(sl);
-+		return;
-+	}
- #ifdef SL_CHECK_TRANSMIT
- 	netif_trans_update(sl->dev);
- #endif
-@@ -442,6 +449,14 @@ static void slip_transmit(struct work_struct *work)
- 	}
- 
- 	actual = sl->tty->ops->write(sl->tty, sl->xhead, sl->xleft);
-+	if (actual < 0) {
-+		clear_bit(TTY_DO_WRITE_WAKEUP, &sl->tty->flags);
-+		sl->xleft = 0;
-+		sl->dev->stats.tx_errors++;
-+		spin_unlock_bh(&sl->lock);
-+		sl_unlock(sl);
-+		return;
-+	}
- 	sl->xleft -= actual;
- 	sl->xhead += actual;
- 	spin_unlock_bh(&sl->lock);
--- 
-2.25.1
+LLM assistance was used for the patch and commit message.
+
+ net/core/link_watch.c | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/net/core/link_watch.c b/net/core/link_watch.c
+index 9c35aac..689f619 100644
+--- a/net/core/link_watch.c
++++ b/net/core/link_watch.c
+@@ -33,6 +33,19 @@ static DECLARE_DELAYED_WORK(linkwatch_work, linkwatch_ev=
+ent);
+ static LIST_HEAD(lweventlist);
+ static DEFINE_SPINLOCK(lweventlist_lock);
+=20
++/*
++ * The ifindex returned by dev_get_iflink() belongs to the netns the lower
++ * device lives in, which is not necessarily the netns of @dev.
++ */
++static struct net *linkwatch_iflink_net(const struct net_device *dev)
++{
++=09if (dev->netdev_ops->ndo_get_iflink && dev->rtnl_link_ops &&
++=09    dev->rtnl_link_ops->get_link_net)
++=09=09return dev->rtnl_link_ops->get_link_net(dev);
++
++=09return dev_net(dev);
++}
++
+ static unsigned int default_operstate(const struct net_device *dev)
+ {
+ =09if (netif_testing(dev))
+@@ -43,6 +56,7 @@ static unsigned int default_operstate(const struct net_de=
+vice *dev)
+ =09 */
+ =09if (!netif_carrier_ok(dev)) {
+ =09=09struct net_device *peer;
++=09=09struct net *link_net;
+ =09=09int iflink;
+=20
+ =09=09/* If called from netdev_run_todo()/linkwatch_sync_dev(),
+@@ -53,11 +67,17 @@ static unsigned int default_operstate(const struct net_=
+device *dev)
+ =09=09else
+ =09=09=09iflink =3D dev->ifindex;
+=20
+-=09=09if (iflink =3D=3D dev->ifindex)
++=09=09if (iflink =3D=3D dev->ifindex &&
++=09=09    (dev->reg_state > NETREG_REGISTERED ||
++=09=09     !dev->netdev_ops->ndo_get_iflink))
+ =09=09=09return IF_OPER_DOWN;
+=20
+ =09=09ASSERT_RTNL();
+-=09=09peer =3D __dev_get_by_index(dev_net(dev), iflink);
++=09=09link_net =3D linkwatch_iflink_net(dev);
++=09=09if (iflink =3D=3D dev->ifindex && net_eq(link_net, dev_net(dev)))
++=09=09=09return IF_OPER_DOWN;
++
++=09=09peer =3D __dev_get_by_index(link_net, iflink);
+ =09=09if (!peer)
+ =09=09=09return IF_OPER_DOWN;
+=20
 
