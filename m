@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741207;
-	b=k2KH+nizUcXY2hViOAvmsiHdGJbrq0S56gynutpf5mV1LQkd74X2tSUOz7Ch9F8Re5Dc
-	 aHrjBGJMw70+ZfCaCMq+/Exv3TgVWqkdFOkA+XOoh5YtBxa7R0qhivNCJAp02TYMLQFM6
-	 VXxu/+4d/xMxyAokYitXyHYsMVt8/+clDXXeIesK/TgJ6mNfae9MkXGeZ+ia+v3tccJ/9
-	 36J2zWtmy1Fs9k8+Uz/VjzA+Kp3NNwDpB2wSfDHopmgwOZwcjpKKXj4WinR/OnlLJFkDt
-	 8CeMf+JFCEKvlraqUCvDnRsbAh9bfL8WkJ6HfSKdZ5QE8jN+sycFjE56w0Og6L6F3UA==
+	t=1798741350;
+	b=jBdBGaXzNvkVv6hjJ4UTyVOGxPamw0OSl+m6hyYPFRVF+hStCkjrlOtoIKNzt6h6YiZo
+	 VXZe81vQuVdrlfni4zh7GoqvQvDcwbiMjiwXJYdwSrNAdiAd7SLcW+S8qL7CVgFdXD35r
+	 kXHf7DvgtCmlhGCpixjJEEtI7hbX0DxgUCXpYXZOlIW2NzcGpWxe7tHusBtf8hSs8GPZS
+	 0nVH5RlIuy9/Sq4u5uLk4kNgdqMMI7JnNIzMu+2JgcErt+yG2NfWErrGVY1/WuWLGaAzv
+	 loWE89fKXqqhRPRJ/sEG1o1hL0P2IyBG5BWwXokdNtA5vlkn0qoQXeZbosSwGdP61+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741207;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cYWrUXqohiVGt8if1y/GIUOtST911KZxezusBtt1RDA=;
-	b=aFM3w+QAT8FkOgP146IwsN/CiboZkqEZU6/FRaNDCNMaooUQbHMmzRbLmiLXctheeaQT
-	 J7TQCdRxg/+keGKRletO+fBQ3FYHYRJVSHVR1GbYfoQ+1ltADzuqeOa2PxH7z6+//tz1u
-	 9EQ+qk+oGsbCVqQ/hJrNQ9vpEY+Hu55X1GvINgPprf1lsiG31zObRed5OwzvAv1cuorGQ
-	 QYg0C8jdzQgrShmZbWbKTrjdLAYKJ3+FrZbKnePaMlOY5z1vWujj0O0SxZWUzfNT+w0wn
-	 B7rtWM/xYCyMYTsS4lGzapSDeQG+bp1bOCw2KHWqM5SH10PTctiau5flXySiLsAy2CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798741350;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=FfRRxh2KpvD9BGSGpKFwiiSLbWL5gbiM1TpS5ZwWdhA=;
+	b=gxhXSnCQdeHygiDg/RmZf4ZRPeg6kIE06RTWY908afU8JjvbhomqxFpVlXr7NRE5wtPt
+	 m99xLHSqzRkiW2gdy4gHPQHxhPY948XmQVs+uMbSP6bLroAQpSBlkiFzHmeR3frbR6Uvr
+	 sq7cqeSyj3Xi18s//ueQYvxDpELBS0WFf9T/Kl/rskeQurvRBulZ8EOM/DRoLbGp5u7W+
+	 kWodQd/Qb1ebq2C4eeix0cha16ej+p+cCkl6ns7KcJFwjUQIqzddwop99O6n/vaGad5zs
+	 tk/9UU+PJtFTSg1REEq9E7g9DBwt5DD4DWusrIXLiWOX0ZnJo3OxOBp7gK1v7EvO1pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnY+Guwv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=f1YPmLy5;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE64D606A31F;
-	Thu, 31 Dec 2026 18:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9B0606A31F;
+	Thu, 31 Dec 2026 18:22:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A9B0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnY+Guwv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552FE1F000CA;
-	Thu, 31 Dec 2026 18:20:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798741206;
-	bh=cYWrUXqohiVGt8if1y/GIUOtST911KZxezusBtt1RDA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YnY+GuwvAromXOWXseE2YzexIJc3dv0VaCbB5IteoOxBNN8LwGj3/tASgj6apxeh4
-	 54yFH8/XzRRoA5l3d6U3OK3b4q+rHgGhej2DFjtIqU29tTzSnBQ7N0qpFvMCbmJ/CD
-	 E9dda/6hhaunpUB/ZaZB4Zm9KvzJaH/LXeDeqf1OniXJu80UP5bGSRSEOnSXOgoavu
-	 Rnp4TVkpmN8icQWRKRzBKW8jMoMculTV8SNIgpAabD61B9eA56odUUPGMjMxdWgYg1
-	 tRKA4isIoj1rb2+ahEVYgZTJziUarKdZJq0gv3a7/rm+RpgBfqqNMVH+Pl8UNgqbju
-	 UACjDbPPikbrg==
-Date: Thu, 31 Dec 2026 10:20:05 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Jason Wang"
- <jasowangio@gmail.com>, "Eugenio =?UTF-8?B?UMOpcmV6?="
- <eperezma@redhat.com>, "Paolo Abeni" <pabeni@redhat.com>,
- <netdev@vger.kernel.org>, <virtualization@lists.linux.dev>
-Subject: Re: [PATCH net v3] virtio_net: fix teardown and queue access after
- a failed restore
-Message-ID: <20261231102005.6b87517b@kernel.org>
-In-Reply-To: <OS3PR01MB1025181BFDD3132A36DE0D733E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-References: <OS3PR01MB1025190F862B9F9BF43E20297E723A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-	<20261230121632.6bdd9c58@kernel.org>
-	<OS3PR01MB1025181BFDD3132A36DE0D733E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=f1YPmLy5
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=FfRRxh2KpvD9BGSGpKFwiiSLbWL5gbiM1TpS5ZwWdhA=; b=f1YPmLy5p1e9vy8klQBnkO25cd
+	DM+NbQQr4y9fTQP9s3zYfa1NeM/n40gPQDy8+XyoI3oH4k4Fwfwf2n12VUv4g4QpTdhSVT8CleO/7
+	3yWCtbO+mgYS6XnBLjb+nShpGmcViazKIOGUVt5AC73dhKgG30xJjxd8Wl68wwa/J9YQ=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xjKmb-007kto-9M; Thu, 31 Dec 2026 19:21:49 +0100
+Date: Thu, 31 Dec 2026 19:21:49 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v3] net: phy: realtek: Reset after clock enable
+Message-ID: <41e02dba-9777-47a1-ac8d-30914daeefbb@lunn.ch>
+References: <179874026250.2065838.6055071206807447815@benettiengineering.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,15 +68,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179874026250.2065838.6055071206807447815@benettiengineering.com>
 
-On Thu, 31 Dec 2026 14:56:05 +0000 Jiaming Fan wrote:
-> So, what do you think, Jakub?
+> +	/* The PHY needs a reset once its input clock is running */
+> +	if (priv->clk) {
+> +		phy_device_reset(phydev, 1);
+> +		phy_device_reset(phydev, 0);
+> +	}
+> +
 
-What's your role in this equation if I'm doing the thinking and LLM is
-writing the code?
+It would be normal to have a sleep of some length after asserting the
+reset. And another sleep after clearing the reset. You need to ensure
+the PHY is actually ready to accept MDIO bus transactions, since MDIO
+has no way of determining if the PHY accepted a transaction or not.
 
-My intuition is that taking the device fully down is the best option.
-Network Manager or systemd is more likely to bring it back up from
-fully closed than correctly guess from no carrier that reset is needed.
+    Andrew
