@@ -1,108 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.68
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798737598;
-	b=p0n/F9uVl1lMQulNYkYXFiV+hPJfpk15d9PEd0q6MPmu4Hw1qQ335DVDkQHnSujNd0Pu
-	 TX1gUMCMjNfSDn/Vo7IJqKxj7rhz739eXVIcCYaB0HoYyF72l8znGWHC5KSAWr5K5vUrK
-	 gI8LDjXUy3N0y37NeGPnSw8N2j2VEP8TwzDJqbCFeoAbUTzD7turLmViLovtyXJXrQi8W
-	 3iuwYwHlp5ghPwtY0BNG75zU8ViohwPlSg2tgpPLgH7HspGYpW4YZFx+SYIJeIVrgrI3W
-	 80z/CSJqnj1ZpuKGwigmYS9xWIydI9m1epkzRoJ0r6x/NUxev+j7yugmst4cwKnXdCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798737598;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VR7S/FBznn8ae333VlKD6VXeqBDwJurN762NVRTOtdY=;
-	b=yykBpTOzrVFDxgQojc1wuyHVEq2WQYBC+y8H6MdSwNECP/8hZvBIMwaajdFIoEqaAdHU
-	 bcGUH0rwWWovxrxIa3RK4qGUVsDfVPgLyFomoZyEFKWB093HdwuIOwuhP651ozqk78epJ
-	 shyZUr3V2xAC78jDcwmO+B4h8as/WmOXKZq9nfsm8Z1+otyNJYyrfj6VU7vei+7kQFFBx
-	 +JNMAozAkUd3mFjdF0CIn1jKGeE0gf0tJHjrD3q5iJYzlH1vuLF0p2kNZytbokfEnJXcw
-	 XvW+CUaE2VYzdI9Vqs/Oo/iUB7k4xqHPGra+iBel6UlBwIJy2IDJiv3Q8f4UP/JKvCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lEcPIgkJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.68
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010068.outbound.protection.outlook.com [52.101.61.68])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798738714;
+	b=zIvLLLSWKui5Iy2otb0K69ZD1Nx+sz0GuTIC0G1Q/pTnJ+KnfBWeUOnCcnra6tNmNPPc
+	 9MI5/dgAegpygfh5gcHQNCstRjBMyhwV+YpteMukRA8UYOvJ4JDPGQjfAPFkco5rJxWVL
+	 NH/gFHIwgrTpPGEc9D0YZmC5IY40vqNsTF7VqM/GlAYsMbtbJxWdE7O7Dr+lJE+x6zXlg
+	 U7GhcVyE1uRn7MwmiPZmEutP8/yVnMHyFZd9vMmIRPJRcO+CGeBq2YxTkZe28BCr5pXhe
+	 7okv9T66Byj3PzndHwBrh6q4WacXlmeLdFUbGIbpSUhNKX2CuuO+ngxtqGaURcHp2wQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798738714;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=T879z+6yg2zbCQ0ElhbtRELRO8wH4qVranVGBOEOIVY=;
+	b=XPJH+Yv+8VomIczXQCvMGV0FYL3Aykc1RNZD8VNfVHWRY0lU5hCjdqkYcsKhSijKPm1x
+	 xQ3l6DLIQwRqbdTNsLFsS2iDCObBFbNORs5MWsGb796GIg7+MbVXS3NRsJLNvYMRv7WSI
+	 CiI9t3UvrD7Ag6P61yLM/JTHGQ8+FiwSc9Xj5/F4IRI44WTAydfNMqi61sT8xCmNf6euX
+	 oOI/eSIvZF7ikC9EsoCD4VKAVADNDSaC1MN5cYOcFu4k3J79fODHl5q3UwmJwAqvQGF+D
+	 MsYKjqkmI9LmIQofxaEEOSjgFs2ftE/oy2W8w+3dHNBinJ8eJGzVBMzlFpfnbzdHuEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b="h/BcSDPq";
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A90A606A31F;
-	Thu, 31 Dec 2026 17:19:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A90A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA9AD606A31F;
+	Thu, 31 Dec 2026 17:38:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA9AD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lEcPIgkJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=s9pTWmbEtXRtJEwJuZecFrpHv8FMhQRZJYp3rnaKhC0ak+UzRI2le4ur+eAtmweDN9ycDF07hSRkWo7d3g40EdwLZsowK1kcAw+eDjzL1MjDGQzi+rtqOPsx9AQEqaVTJCdWK95cXel1guwlC/HBfOvdBhZibxyT4wQ8DVQxHegRisMaft0xgXVl7+zDKcg1+B+5JMezZV8RR+Qj/68u7Iu65yinTgFOAYUgM3BtIlw5pC6wiqqhYVsCroPALCTVxybHtipnl4YZGjpzFA5xr5MvpTaxTW7K+wpIxu5NR5FSMFohwOz3XQQb+Sg7cAZhJZQqwUJtFLYbvJZBbzOEdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VR7S/FBznn8ae333VlKD6VXeqBDwJurN762NVRTOtdY=;
- b=TFLSM6jKIA9NMOvdc58So76Jn4VKDNsmCuWU62g4UNTj8kGbQNatIh3VdMYF+Ag9AEyb/bJ1/35HKUfwELt9jnfVde4Dv9NSGvw7UzWJTo2kvXtgnKRtUJeyBGz/olG7HWLfPSCdUayR8ApV9d/hnrThyMwCgkg2oV1gR2ClwzaYR7gm/TMYCAskdJZZizHi0+ydgBaqYjb7mW9sD5g4dkGF/WJblq4zmdHw8a9bGBYgIHV33GhY0HmdzD3mZvGGAp9VU23c2pZeex5BokwBY2m/yihOricXS6qtHaCfyQ+/rsqDWy453HlOXHhvKeVemszbr5Ev1tuKwut2E1cMvg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VR7S/FBznn8ae333VlKD6VXeqBDwJurN762NVRTOtdY=;
- b=lEcPIgkJUkH1X9+yKjZBNHHs3SELBfOvyvJvpUoOVdUvILu5t/1L1HuOuDD9EbjDi9woWAXejoEanzZVj2WIysCYyHcEqJR3BDlzsfBIWbLn/sZOkfhTFVmO6PtAn8IW0TSJkGDZnmV3+UbCEaVSNUpDzN7DEk2elQwdMMO1K4I/+y3sU3KrERcoQ0AhYm2jwAJo6BoVSMPQ03tK0M42nSlwMHN1oqEZpjY7Fy1ulOXdgKnGk2PurP9tCxvGaixa9DJWzXtu5BlHsp27ec5ppYradqbK2t3FxMKhftxRoITw+ViSXNaVCqyX1O2L5OYd1VlQV7itrLTVrwS6/dATRA==
-Received: from CY5P220CA0001.NAMP220.PROD.OUTLOOK.COM (2603:10b6:930:ed::12)
- by IA4PR12MB929686.namprd12.prod.outlook.com (2603:10b6:207:110::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
- 2026 17:19:54 +0000
-Received: from EA8PEPF0000000C.namprd05.prod.outlook.com
- (2603:10b6:930:ed:cafe::9) by CY5P220CA0001.outlook.office365.com
- (2603:10b6:930:ed::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.10 via Frontend Transport; Thu,
- 31 Dec 2026 17:19:53 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- EA8PEPF0000000C.mail.protection.outlook.com (10.167.249.235) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.804.2 via Frontend Transport; Thu, 31 Dec 2026 17:19:53 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 31 Dec
- 2026 09:19:36 -0800
-Received: from vdi.nvidia.com (10.126.230.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 31 Dec
- 2026 09:19:34 -0800
-From: Chris Babroski <cbabroski@nvidia.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <andrew+netdev@lunn.ch>, <cbabroski@nvidia.com>, <davem@davemloft.net>,
-	<davthompson@nvidia.com>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, <pabeni@redhat.com>
-Subject: Re: [PATCH net-next v1 1/2] mlxbf_gige: protect against MAC disable during TX
-Date: Thu, 31 Dec 2026 12:19:23 -0500
-Message-ID: <20261231171923.590005-1-cbabroski@nvidia.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <179555306048.3135.18299984453276873378@kernel.org>
-References: <179555306048.3135.18299984453276873378@kernel.org>
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h/BcSDPq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1798738712;
+	bh=Fo6DQq6lONhcMkGxRp5uGo0zTUoBbIlMPYzNeSkymy0=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=h/BcSDPq6I5f9RWFL//Ane+RvNoT08Q0zauZY+EMR/iAz05XCsNiYDvavO51UIujg
+	 TjWLOQE2WIDPB8ijoV0jS50krg/JdA5Y31iOLimTxSz7ORcjSgBhF/QZgh5QCQmQ1t
+	 WKeqvptEN5lPNSDN6S5ByIs23tS1W/FSnxjtEGvA=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 7F43C1C0388;
+	Thu, 31 Dec 2026 12:38:31 -0500 (EST)
+Message-ID: <d9c3b55f6f9f7f8ab9b1ac992ec58b82fdfe3924.camel@HansenPartnership.com>
+Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>, 
+ Christian Brauner	 <brauner@kernel.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Jan Kara	 <jack@suse.cz>, Jeff Layton
+ <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,  Amir Goldstein
+ <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, Sarai Aleksa
+ <aleksa@amutable.com>,  Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+ =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?=	 <mic@digikod.net>,
+ =?ISO-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,  Colin Walters
+ <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, Serge Hallyn
+ <sergeh@kernel.org>,  David Howells <dhowells@redhat.com>, Jarkko Sakkinen
+ <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, Eric Dumazet
+ <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, Abeni
+ Paolo	 <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, "David
+ S. Miller"	 <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon
+ Horman	 <horms@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Jiri Slaby	 <jirislaby@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
+	netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 31 Dec 2026 12:38:30 -0500
+In-Reply-To: <0B59E4AA-3E2B-4CFD-BABA-86873AD477F5@amacapital.net>
+References: 
+	<104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
+	 <0B59E4AA-3E2B-4CFD-BABA-86873AD477F5@amacapital.net>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,67 +115,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EA8PEPF0000000C:EE_|IA4PR12MB929686:EE_
-X-MS-Office365-Filtering-Correlation-Id: 763dc676-63ed-4819-d950-08df676248bf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|36860700016|82310400026|376014|261223233116899003|22082099003|18002099003|10067099003|261022075727099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	gZSyQdrfZIK9VPFl8Vg5LvIPI0QT7jRg4Tdu8ydRQLN7POGsGHUL0XE/Z7PeJsYG9c7ojShpcTVH91OKrv4Rg9wrHet0+q1zRAUohEhJH9gv34sX1RMGuRIpd2Sk3Y4GxGn60BBKBKXeS2whNqRYiIdiZ/eU7CIeQhFDkoijh5wYUgzCYhCaWx/jQy+Yo9hIsCa7dg8Hvs8ECIkds2g2YKDK+lW6j7AP71BweWcsMIV0KBGy8lB38tBc1n4lXEFqGKwG4R23LhSpug/dE+6VHuCESVZBlUqKE8nemlwPztqKVK5Jg/jBovHEO2fqy7gvuUJoGaS7tng5iN20uM/I+Acd4PcrVZjooTIPL2jQZaKgdfrw9PAn71DOUBbAkUmQVqiVkArEtOKLkAS39lxRsuznUOE+Wglc/fyTKo0jXCxBHako+wGs9UK4Ne9gTm+xxpCrnq3umsa1bdnVoLGYCoUlYuKXzETGJS8HOsyxoWCN13g2NEQcK4dYhj04zn3gPMavNhAoXHGoVcBOjcob6vMZgln+N2U+LzvODT5e2NTgo4kd3b+2AWrH8kAVF0+qewVupxbxuD2au8fwNmqPuyTAgCNzh++3V2RDqEeDtv8L6rZrB9GahT4HcNekq1C3Wxbi+Kp8X6IpSEMsc+ZOLWpLk6nec2DDfA++eM1aXIJpcXNVrIGlLmktBQz2/cEXnzTnxMUzF8oI/nWA3jBLVA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(82310400026)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261022075727099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	8N3waO39D7AasS9GBrsVjXymwFgZQ87Q7e1ZWVyT/jo4STJZdoUtNpUpUHqZZerzHyTvZJ/+Lse/eaXMbU3UOQOWnko738wI0X4VbQMGcdz5/zRkOZWFkorQWjHVBcbT1f8PWPEAA2ezLn7HufEdA6F1faG02UOZVZe9nMBZGS3LU96Va8is14IF8dZo/E7NwjcvnKMf/htUTw7I+A95bBG2xpYHvwtbb6PaGG995u9uSZIh44vC1X/WRd1q4KRDcammJoY08aCmKrPBLuPnx+3n1SJi28THU7XuQIJ/zP4bXXvrSfmJu2QNbwEhwS6y7P69ehgzy7CxVGF07aXvxrI7DQk0ownY2jZDTEOcL9rRX7xe0ggZogkfb27m4KyC+MgMC7IQl8YiOhZS3vq1JlsTWYC7CpKdcSCn4bobex1DhxH65caI8uWH5UJ6vId0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 17:19:53.3929
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 763dc676-63ed-4819-d950-08df676248bf
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	EA8PEPF0000000C.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB929686
 
-> [Severity: Low]
-> This fixes a NULL pointer dereference in NAPI context, so should it carry
-> a Fixes: tag? The unbounded loop and the unconditional
-> priv->tx_skb[tx_wqe_index]->len dereference both come from:
-> 
-> Fixes: f92e1869d74e ("Add Mellanox BlueField Gigabit Ethernet driver")
+On Thu, 2026-12-31 at 10:52 -0600, Andy Lutomirski wrote:
+>=20
+> > On Dec 31, 2026, at 9:20=E2=80=AFAM, James Bottomley
+> > <James.Bottomley@hansenpartnership.com> wrote:
+> >=20
+> > =EF=BB=BFOn Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
+> > > On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io>
+> > > wrote:
+> > [...]
+> > > > - Only the process that opened a file can seal it now, instead
+> > > > of everybody with the same uid.=C2=A0 Otherwise a child could use i=
+t
+> > > > against its parent (G=C3=BCnther).
+> > >=20
+> > > I continue to think that this is problematic.=C2=A0 And I still kind
+> > > of think the best solution is to make sealing be an open/reopen-
+> > > time operation instead of something that one does to an existing
+> > > OFD.
+> >=20
+> > For container managers that's not going to work because a container
+> > manager likely wants to do privileged operations on the fd before
+> > sealing it and passing it on to the container (say
+> > creation/modification of configuration or attestation data and
+> > passing it on read only).=C2=A0 If the system only trusts the container
+> > manager so far, the latter may only have the bare fd to work with
+> > and so might not have enough access to reopen ... unless we add
+> > some kind of new O_REOPEN flag to openat that actually does a
+> > reopen of the underlying struct file*.
+>=20
+> That=E2=80=99s more or less what I meant.=C2=A0 Imagine a syscall like
+> reopen_sealed(fd, seals, =E2=80=A6).=C2=A0 It opens a new OFD referring t=
+o the
+> same underlying object but with seals attached.
 
-Yes, will add with v2.
+Well, sys_dup<n> does that but it installs a new fd with the same
+underlying file object.  What you want is a new fd with a new struct
+file pointing at the same object as the original.  There are marginal
+uses for this outside sealing (like a process wanting two fd's with
+separate offsets into a file) so I suppose adding an O_DUP (instead of
+O_REOPEN) would cover this.
 
-> > @@ -143,7 +144,8 @@ bool mlxbf_gige_handle_tx_complete(struct mlxbf_gige *priv)
-> >  	 * to be supported, that is TX consumer index wrapped from 0xFFFF
-> >  	 * to 0 while TX completion index is still < 0xFFFF.
-> >  	 */
-> > -	for (; priv->prev_tx_ci != tx_ci; priv->prev_tx_ci++) {
-> > +	for (entry = 0; priv->prev_tx_ci != tx_ci && entry < priv->tx_q_entries;
-> > +	     priv->prev_tx_ci++, entry++) {
-> 
-> [Severity: Medium]
-> When the indices are out of sync, can this loop run past tx_pi into slots
-> that mlxbf_gige_start_xmit() owns?
+> Windows has had DuplicateHandle, which does approximately this, since
+> the early days of NT.=C2=A0 I grew up programming on Win32, and this is
+> one of the things that I thought Windows did much better than Linux.
+>=20
+> FWIW, Windows has handles that have privilege masks, and multiple
+> differently privileged handles can refer to the same opened file
+> (called FILE_OBJECT).=C2=A0 We could do this too - put our =E2=80=9Cseals=
+=E2=80=9D or
+> privilege on the fd, cloexec-style, instead of on the struct file.
 
-[...]
+Struct file has no uniqueness requirements.  If a process does two
+opens of the same file, it will get two struct file objects (with two
+different fds).
 
-> Would bounding the walk by tx_pi - prev_tx_ci, sampled under priv->lock,
-> keep it out of producer-owned slots?
+> In fact, I like that idea. I think we will also want bits like on on
+> cwd, root, and the results of path-lookup operations that never
+> create a struct file (all the syscalls that look up a path and do
+> something like readlink, chmod, etc).=C2=A0 Having a privilege mask that=
+=E2=80=99s
+> an independent object as opposed to a field in struct file might give
+> a cleaner implementation.
 
-Yes, it looks like this is a real issue and this suggested fix would
-work as a simpler solution. Will update with v2. It should also help
-resolve other related AI comments for this patch.
+Well fd is an integer in table pointing to a structure (currently
+struct file), so what you're suggesting is effectively splitting struct
+file in two.  I suppose we're sort of already accepted this by adding
+the close on exec bitmap; however, I don't really see the benefit of
+the split since we can do everything you want with a unitary struct
+file.  If we really could save resources by having a light and heavy
+version of the split where most ops only needed the light version,
+perhaps that would be more appealing.
 
-Chris
+> Sometimes a good way to design something is to find an existing
+> system that already did it well :)
 
-pw-bot: cr
+Heh, I'll tell my colleagues that ... they like to hear about Windows
+doing stuff better than Linux ...
+
+Regards,
+
+James
