@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739405;
-	b=z4K8DWqbK7Kd4y+WLJByUFteGlfYfJbUAIWGDN8PHgsvEYcMZ5d/hQEg5QN6mEivRVah
-	 ibHUJ5z2hvYC7kDz1Ggjl5oqWEd4NxqP8R8nOwYTRillFbGYBS6vcojcQl3nng4kulKYd
-	 +tu5LM57rG3EHs1r4n9MjI6pYcFa+TA6K2ZeNR2Bsp8Az7iE/R7OSUeYh4JUG1Wb8gXBt
-	 suusOiidykWv7Za1SocBHiTCU6+c0mc3ytRLyXyggl/Ceti7+a+Jxa3mRbXqEMU+9m+Pq
-	 kCaEo3gSkYRYr/4fICWE1BMl+GkZeaCrw1f9BEYV79xqIDpdVjO0R5sM7w3Cs4niWpA==
+	t=1798739738;
+	b=CmQH5DAQTS9VlcxPY2GaHLvway0GrVSBBE5B5ifWIdqTagZkSFht2bqAxkyDUv77nTY9
+	 vkCALQyUOkGhmUyXTo91YI5lpwmsnNtHemv2P6GiUxIUxs/cY2yrV8uyoCjpgyt+IJYMZ
+	 eoJDaSAZCt5OvZk5/SanAFOaPxIygnpYwa0Ko4YDI38fZOyU5AoPXwONx1/xKBiaLqlfk
+	 L3FQjSULYrfoI9Jnveki3M8mctRUnIaXkmNBpbYZXc/YtLxzqvMaVeWGyX6EI8EJiViCu
+	 ntLl/tkPgzI4zwbt8saQ+k/hysWwP87zvhptDb2nQE7YMpvsDVrIW+t7SjZT2ol1Gqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739405;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=bsQULt4AO+7MwnCfQhsHnu4aw8xczwbR7Wr8RC/FmAc=;
-	b=TYzW2a/pMY86rHXi6dDKC/R0W9BQGTCAL9Bvoqb7Thb4h3EMAMpu5GIeUz4a1QrODyTP
-	 uSguVP70gS041HIlv60qhZUZzVAt138S0L/N384fOtUMb71n5kbaEhSbSe+fGsC2Vw92O
-	 KSl3CrcaOey8c6WfGEgm/5cIRTvifhDbd5v6VLGXAdN7a+N17n9KnoRHMXFaE7VatMmjr
-	 iQNN83Qa4w/WKAjRvnIMcnxOntkfryxbokFLUpLnQBzqyvUVwn1OWN4aYJLP/mT6i1bUd
-	 VtX9ynK7+D4ImLyeq67ebMLcTsFQsHBQESAzB+/WZkVB1blPVNZxpYtkLVc5XgPLs5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739738;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pxG/rZtwm2j8r66CCwoMblEqh2924JPycA0AqUnqm38=;
+	b=19rMwW+9/Y00dkiHSb6/5zFC4ax0rEHqZCIqo7BcPf3eKaZ5cVu62JZ3biBKX8FSU4Rh
+	 kyTTCjoNIWcmg4JcR0NDAnLIiyMvFxPH4hpCaJ4J5rDqMObckHpxaKwkvSfSJ3ZYcYaKf
+	 lGPzRg2i/6tB5pbF8qHcJz1ntyqC7tBumTnbnUjUz8TXAFn6i0ERhG2SHOvWFyayzduNw
+	 96piTGq+VIJM/WU4GuFavi7rOk5xBSVDL3+tC+xjMhucSqmYcAps9P78VDYFurFlSb33I
+	 iS39XCr/mPCFwXb5fEfp7nGDWbbSw+RfONCmkvTBtvWtMssf6DyLIbOHpNP8X0BA/7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=AvurxUSW;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JYXgoHk6;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C16606A683;
-	Thu, 31 Dec 2026 17:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C16606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB4A606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:55:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DB4A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=AvurxUSW
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id E01265340570;
-	Thu, 31 Dec 2026 18:49:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798739393;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=bsQULt4AO+7MwnCfQhsHnu4aw8xczwbR7Wr8RC/FmAc=;
-	b=AvurxUSW4wfhlaYrx9jrj5KvByzO0w6wjTu9r2iCwdUh+eylGuQGRlEXb/jkw55IVRQQuU
-	Ql30BAQvYMwcX6TtZagXHjeP9+MHK+3NmIO9ti+H4xun8UxYfOUNW/9rwXsTSqV2+bKw9T
-	64eLPMK6UWFRBo173xBPimGJMJP+bm4=
-Message-ID: <9c54e93d-366c-4bea-814d-4a05aba092d7@ixit.cz>
-Date: Thu, 31 Dec 2026 18:49:52 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JYXgoHk6
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bf49fea8a8so4342695e9.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:55:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798739737; x=1799344537; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pxG/rZtwm2j8r66CCwoMblEqh2924JPycA0AqUnqm38=;
+        b=JYXgoHk60YCpI/0po4pSs1Ac3Qao1hMTzcO0OxFIJAUO+AWMciFNw9/T/VAMwJh3El
+         utdWQB+fHJTxIaEGFKO0ockkc+SaFr10BOY72V9C2TyeCbexRoTS/o8O17Upv0Wn7xhT
+         FB0rxDdWWXcRosfjjnPugBglKtUNSCfLwIVPoc3ZM8wvXNuVQiF0uYOrK3asoKT8PdaO
+         7sNm3j+dm4ZOGm4rb5LxOjFaMqt/Sgboa+oAo3QOYJ+Gwme8xGxFBqhEhgpogJfcnjDK
+         QJL/he33DtIlFnccfs88PErP44YXs2mU3okQ3u2irclAMRAYJUyipy7Kora5qCJahIif
+         bP6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798739737; x=1799344537;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pxG/rZtwm2j8r66CCwoMblEqh2924JPycA0AqUnqm38=;
+        b=z0H+X6WKF/Tk/eZGlUWJNlmyqSpFjradmNAVxDgkuHUtq9UIe5oZ8VQDi+H7Hl6tR/
+         WNXXdmlfLMxn1PmoYOEur4BLbb3q/VweedcjDtAR6D7AHC/5+vkipz6mnjl+hZO4mHDj
+         dq48j4eyNqK/YPPZp7NvkO2DlDApv+MWCc72OoeMXpVVDuT9PGMBU5kxwIPY1EyZnheX
+         nK64Rb5vcZtKcxUHILnSmO5q0EpB9ZEbnq5B2W2GduU8058X+lONdNNEW7ZbLMwIUwX/
+         UoHnSLfSPv5tccJejVr64rbL+jk2gzH+os9SIj72arUYW1/Kkju9rkYotmXTQNkOCO0F
+         XEGQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBuFMxnipGrLLDVQ+0HzJnk8zUXjLj6KAj0ynskd1qgyJ35F8fXykewTyvzUi+0DV41LjF6yM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEumngZC9yVkO3ehkDnLVt7QoholEMZi9o5gxRgFBUKDs3q9dMX
+	FbGDlHhL+dONzLrpadrJ7UxOA/oyOsxp5+k6Fn0NwuIFfbSeS0oDU4nw
+X-Gm-Gg: AZFdTZcMJs+MOOXT3h05X85eONxX8ZRcFQidsq6Z2t5D6ID2PILXUGFhwigwOl9bY3N
+	F7ZqRGnRqo9hvBMzFB1Jd/M7RPuTxViTdypqjTvywXDTKpVnxS/ELZQb8mCUssEPWdQ/8E1h/J/
+	kLnolUx5ViprC60d1rygci3uGJAoLRZXIpngX/8dCkBl74Zav0KsH+LHZBzdsFnGsqdJ6D3IhNy
+	ESvhFpEP/HKna5K2HgseM6kEjESn2dMGwmaWoLGla0b+g73yrd/qXWgWfMMNVCb7IKXXgVcc31C
+	M+05qrV05LSecASdDFS+mknDQW+nxNCl3XWphJwH64P1YADlEV+DwkV3HfxsAlDjPU+HjraXJmt
+	lpQynx6L/bnWknD11m5US48wXcF7DrslGnl7+wHJm2XfrhujCTGr9luCQ0bb3NdchwErxy7qdNa
+	spHOYMDWVldOrJlnq2lkSClWRqujuvVNeTptaRvSVrhoKzhdQjAbvQHChpCvgskuVK2u3Fd/9ow
+	U/vafkkhlwMyishLEyx2e7ETdw2rINVHtTQDWZOZFtX15rZo7nahmX933TkUFk1tnmxln0etJAw
+	ztILPMuj7VQ7LS2i+0cCnZI06rcLLuwgOlVCO821kYDz47BhWQxm0xHAUaFPswOcavbIoA==
+X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr466988355e9.0.1798739736613;
+        Thu, 31 Dec 2026 09:55:36 -0800 (PST)
+Received: from metepc ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm641499755e9.3.2026.12.31.09.55.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 09:55:36 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Mahesh Bandewar <maheshb@google.com>,
+	netdev@vger.kernel.org,
+	Matteo Croce <mcroce@redhat.com>
+Subject: [PATCH net v2 0/2] ipvlan: fix L3 header parsing and an skb leak
+Date: Thu, 31 Dec 2026 20:50:58 +0300
+Message-ID: <20261231175502.432864-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,107 +100,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 1/2] nfc: llcp: free the SDRES TLV list if the netlink
- message allocation fails
-To: Cong Nguyen <congnt264@gmail.com>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, oe-linux-nfc@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261224140550.1456835-1-congnt264@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261224140550.1456835-1-congnt264@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 24/12/2026 15:05, Cong Nguyen wrote:
-> nfc_genl_llc_send_sdres() owns the SDRES TLV list it is given: on
-> success it unlinks and frees each entry, and on the nla_put_failure and
-> free_msg paths it calls nfc_llcp_free_sdp_tlv_list(). The nlmsg_new()
-> failure path returns -ENOMEM without freeing the list.
-> 
-> Both callers, nfc_llcp_sdreq_timeout_work() and nfc_llcp_recv_snl(),
-> ignore the return value and pass an on-stack list of entries they have
-> already unlinked, so the entries and their ->tlv buffers are leaked.
-> 
-> Free the list on that path as well, like the other error exits of the
-> function.
-> 
-> Fixes: d9b8d8e19b07 ("NFC: llcp: Service Name Lookup netlink interface")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
-> ---
->   net/nfc/netlink.c | 4 +++-
->   1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/net/nfc/netlink.c b/net/nfc/netlink.c
-> index 224bdfa2dd0d..8ee7da80eb7f 100644
-> --- a/net/nfc/netlink.c
-> +++ b/net/nfc/netlink.c
-> @@ -371,8 +371,10 @@ int nfc_genl_llc_send_sdres(struct nfc_dev *dev, struct hlist_head *sdres_list)
->   	int i;
->   
->   	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
-> -	if (!msg)
-> +	if (!msg) {
-> +		nfc_llcp_free_sdp_tlv_list(sdres_list);
->   		return -ENOMEM;
+Patch 1 fixes the L3 header parsing on transmit, which lets packets bypass
+the private mode isolation. Patch 2 fixes an skb leak on the same path
+when CONFIG_IPV6 is disabled.
 
-Hello Cong,
+The bypass with a raw socket and a mismatching sll_protocol, which Sashiko
+pointed at, is older than this series and not addressed here.
 
-could you use goto and jump to the end of the function instead of returning here?
+Changes in v2:
+- Patch 1: correct the commit message, no code change
+- Patch 2: new
+v1: https://lore.kernel.org/netdev/20261228194305.385455-1-omermetekaya0@gmail.com/
 
-With this change, LGTM.
-
-Thanks
-David
-
-> +	}
->   
->   	hdr = genlmsg_put(msg, 0, 0, &nfc_genl_family, 0,
->   			  NFC_EVENT_LLC_SDRES);
+  ipvlan: pull the L3 header relative to the network header
+  ipvlan: free IPv6 packets when IPv6 is disabled
 
