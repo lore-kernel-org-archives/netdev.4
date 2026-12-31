@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703214;
-	b=VE9ydAU0OJds/w19OYAXIlkFMExMHEgNunSYY8AFbw0D17aC+1xLwN3MCNiCvb4+k2vn
-	 X+zX/tJL6hMweOSyrDERpi2wQ1iCZLcHOLeeR0HY+k7CuSdx2PyDAtxBdIfGhn/27ilR9
-	 whYl7BFSWc/CSTQGxh8DXkQqPWwcW3prJmVhR/jCXlr9PZJoKm2TJpN+fUIndfBMK+HKF
-	 mpnrTIf9HnBMAO6FkuT1XG/vIsoReNjNYo8doeR2BVQEISbHsfIc+n8eHNc5WZigD/R8M
-	 5uH93XeRdhrphgWsyIbjK90Ihj0bbbp2eTIVxqtqMJYISRLdus29Xb0PV+z/eaPsyyQ==
+	t=1798703243;
+	b=h0ggvF3/cuaXOiQ3tDqztMp4h+Jq3B3Ma8xPD2gbvEJMLpqAFRvGrX/EmcMJnSMMe+Mx
+	 rrMowj1I2Nb0vtm6qCSzwf1bcvQ3mVyAglJ1jKTmabXEPWX8n8TYGHpYNNd8A/kCKvngU
+	 igemiXvX1kYIeXa8KUHPqwG2nVV6Qse3R+9bZO0Q34++b1BoiIuD/cKlklsLGccuHU1cQ
+	 4/zQltkxk7rC2mPTWiGhgG6G15HvaVBPSgHjgIg62eqtnu4W9VBsK1qucuhTN+Z3qIv0n
+	 vYgZi0oHqC1PN9ThxOBYcKLq0TdluvQ2QJaQm4ry9WOSZSvQt6+HTrImTzAUz2Bp1tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703243;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PbMrEan3pv6kZNXGXJCzxlKJzoQJHtPe27llY715ZNQ=;
-	b=qnH6KLZSazRPVS8BA5/jbVuJGLgecPpcoXo5SwRaiR04kba7j7fUmtUxiSK2Sv8bxNTJ
-	 XeXTLDIAQunq6pc24+kfJ2s/MH6NGuSb+ne8xgSpcnqH9NWKjMrDqRWZ6v6G1k4ukzZrE
-	 0vdYe6TOsP7fM4v7KKWR5LvJ20J+IYn/RqGh/S3GBuTJJApgx/J7b1+Wk81b6Y87Yn31v
-	 RDtptgUzzz0tBfl1yOypNkjyXDKjVJrZUujSEH5RU2ADQble8mV2kgZsJb8Co+AfcWnDz
-	 11vWw6cyWH1EZC82zExk0F6b+9vSmrSND/G0oN3M106O4txU1IuUdPWq2b6nAZFMCCg==
+	bh=mv3gvTxJnRN7AEdFF7GKkhR1lhPHp4ULtgu7CIk5bMU=;
+	b=lFKiYXR+uKSwo4MmjZynYzteRpX9wrVlpgfdvW3vQ1LyN66jswFEqtlHMbxYlju8CYn0
+	 hzIePlaIcEQhjx26D76BtuUTHjX/acR8nzNDW9wmlilJYAWfv+giKomLof5QGgW8yEgQC
+	 k8JsQDS4rvkg6IGhY3i1jeFi/wk/X+g1TcrCqVowZaKZ8w+DlvdAqzgjeeALP9wn2UXCg
+	 GkO0k4ambtS0BQ6X6/i2CAYxoEUuQbV5S45W7P4zX9rHoTgtjygZQPh4+OeEIHEGwBA6+
+	 UHFmVYruANRCaES9tqDbOht3m62bnvY+m8GAfhWdpL0/wDqzv/JJfO4sfcb0XZEVa6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="droxTTw/";
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dd5OJleB;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB9D6606A687
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 07:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB9D6606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E06E606A683
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 07:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E06E606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=droxTTw/
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so3589311a91.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 23:46:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dd5OJleB
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f7a7d28898so51889675ad.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 23:47:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798703213; x=1799308013; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798703242; x=1799308042; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PbMrEan3pv6kZNXGXJCzxlKJzoQJHtPe27llY715ZNQ=;
-        b=droxTTw/3yaOZ1ZkniJsr4khS8tzYquQhEeqYI99ZJjVyi8m9y3c7eTa7XH7kG0aZ8
-         nFHk1LNMm/N/miVhwXpbW4jwSfXjWaheLhHsjhXg0ejcvTJZFjNyFb3xY/eC36Xc5Gvb
-         wuREI1bts2RPtCcFAqIfX/Fc0ZohRYujFfj+RMFjM9RRx0lhEj7+UsJnm1NWzwnvyIt/
-         cF7rQqdGej2AwZyQ241Fq1FFLZIecmDNZ12xmzV6Q2g3pE+iMUuQJv9MYq9tPYGr38IY
-         C0s9B7tv9g4oyqxLp4I8PjMEIrV99BjYswTHT9Pstcbx2r365qtHdKLUbuZgZFeXqzBS
-         +5zQ==
+        bh=mv3gvTxJnRN7AEdFF7GKkhR1lhPHp4ULtgu7CIk5bMU=;
+        b=dd5OJleB4sRzVGDZ1ecwo/Axm1P7AdrtQ1plk2tctGdYtm7Zc64ByAdR1oNHUmBb8T
+         YtIe6+xT+zARFfijLcncxi1Q5K54aSU+bTdFJsvzI3GBxjSYUkKxShrSuEvovQi9hDXU
+         W4NNiZBe/jnKaPvQBJpW4JdXT8t3v+0JcVuGJXm3viHRyDmqCdWbINDeYELklIk9BlU5
+         J3ylhg5zvWaOeMlptOGHZifLHs2Kc0o9LVaeNaXFGwWO/HtpZM5FePHCpW8lioKV6aUs
+         icPUnn0gSU27/OvFAMOwIZo3xhamXr9sg3QPyuZE5u+yuX18vVC+UDnwr56pxiDZYUnG
+         dAiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798703213; x=1799308013;
+        d=1e100.net; s=20260707; t=1798703242; x=1799308042;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PbMrEan3pv6kZNXGXJCzxlKJzoQJHtPe27llY715ZNQ=;
-        b=NPZ+oTSnQN2nvz131qWyAQ7aFx+lv+e74HHyLGbNCVC1E9k3xFfZgXHQLDMBIcnFTv
-         EtJ65TSvqxOkJvkTajxxpqbs336kDSbOhoh3wi8KgzLB4H/bFOAZbJJYkz8bdZTVBf4/
-         WGhvI+rKLPRyEWCqKfXsAl8JH+In9cUUmvBNlgx9E5Sh8SGLfnvKnHre5RCL7cRD2kb4
-         kJIld7VHbz0OHYCZodaADUchxeeXSiFc7ShUZT51M26gl9zSVx4EBXhD5eGAmfCnfXIf
-         yUYYJUzM+Tb2L99euhIcD/UEBGbmVbLLnQXNIoDXI6VAll17AT9sWLNX/p6UB/yR/m6b
-         uOYg==
-X-Forwarded-Encrypted: i=1; AL+hErH5TdXUpkfh3K/0LUpZOec+/P/9+U3oPCq0a5uCV0WKi/Ayf2dnLVTzNzBsyBU+kllx8W3lfiI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2RWfYsmGIOSQOIPFqklQZJps0nwmrra5QbclnNqMr6E13Y7VT
-	VeZHX/Y0/YBhd2gQ3U6DiBM82ldHNwTw1tZCjBfVdhb5vVL6dP3zuHw=
-X-Gm-Gg: AZFdTZdsEkUQ4yTbNB9ZbQ8iRSRtJ0SR+RlVkulUuxlhuhp8EFowF+1HtLVDlZxlXHX
-	8lvPjYU0c2T291+/X8x2e7jO5qL/ugNECZwmlo7fxVnlontaVCTuamOImbwyco7hkVMQ4FJ4aTQ
-	FVcbwb6rZdLt6h3F/jLLpBr4siL+W7RrOVABGp3iOkx8jW1bnbE49lPyh0I06vXyTKMdecauJUa
-	9aZzlevbC+nAr3OWU1tNMT8ndhUgRIKji0/Qa7vnJIDLPkvmwPshHeqbAr1MRwz2Dms7xgbnl3W
-	dWcHgNG5BOinr9N/XbydwEBNrIJhg8DM1nEn9LyKcNsk+uQlGOZCeQwb+AzF2xOnaez0Hy7r+q/
-	ryM53SQFKsbAY/Txhp9nb1US0/xc7ztPEyCqUcNkEfFNBcBMWOIlIoAScAIfiYzSL9KQTLjLcU7
-	q3cXiOT5JDj5P8w6LQcQwBXSb4BG0ZXQCKQkKgeHiZ4ZB41YaWaaQa+Zc8mIjhW/qD5CUCVp9AG
-	R87k9lbDR0HBepu9u4jzVcW7Wg9m8f+y0sHCGwipCTk99ZzBeQGEso7UQH1EltFoD6DLQzxQz2B
-	revukvMbMsqfLxDKMljdvs6B0YZjEbQyeqBanrUlAIguwM9fDFvQlHDmn6E/HWSoOdTeibiWg62
-	dlv/uYipDJiVH
-X-Received: by 2002:a17:90b:3d92:b0:3ba:3145:1892 with SMTP id 98e67ed59e1d1-3bbbb48b26amr20772627a91.12.1798703213084;
-        Wed, 30 Dec 2026 23:46:53 -0800 (PST)
-Received: from MalHyuk.localdomain ([211.201.32.99])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb8c08bab0sm32789814a91.3.2026.12.30.23.46.50
+        bh=mv3gvTxJnRN7AEdFF7GKkhR1lhPHp4ULtgu7CIk5bMU=;
+        b=h+yT78vvgbq12CHYd9P9LdRX7Dva7eD5bBNph4ABFxBL0GtfPE9juAebU/+9qDNBA2
+         KOJ+huIszrw79zHUwk802G4/ekw4T2lkS9zHNZ2fFodjyFuRWJm53tpR5I+H5UD88zl9
+         deCEbLB7lFN6f4pObRajwWm6Mmylk5+oCjn+gNGRE5/ntmbzOK3lYLKvjIsWKw0YOSyI
+         yO+x4GSiyxf4m/oVVWZt8ow90FRCZtVIWysYPhkoj/Fwmc2KcyfmKoM0QOhNSg/o9BIv
+         YPsoP9XqxNPn6Ztfg//MQ62S5mn1iVy+UP6OO6aEdMI65whNo8qmwdy4Ac0w/NOnUf4r
+         xWJg==
+X-Forwarded-Encrypted: i=1; AL+hErFzgSorBAc9POEO9gtU4C9VcVxtvrgsN2Qlyj3nyuyb0eeJ0Xmb6Fj685gO99HIXKLuLDB7YQk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZ/JaDDUsrm3b1mkMtTV9DuoeWEPTLJ2F1v+hI04F44B5yGRP4
+	84GwCvodExA46wd/BhWhAtmxa+UBT8TSZ0qy1kriuz/QYe1f/GEKRWEt
+X-Gm-Gg: AZFdTZfjhcSKr3fqAcm0QsMy6FGLJW1rh6cyFAoz4PqpjBlnopuJceWIYxM6Ir5RRKB
+	cEhSBNEJzTPMp8elMp4eMJ8VpLibPgIA/+TfoK8Ubz72VMzJa8qh0DFoD7GZbAEB8j0yQC+9shl
+	t0Pf9nu2ciAXrd71IR6dzTdTRk/mwR33gcK2GLSiJb0PR14suElGHC0/EheTjnbPLW0kwfu7anP
+	zuqyyvGxvZ8ayIKZf2D6WwvM8sXeYK0nsHPQwZ72Qf7emjsJuKoU9Hpnu+SipaO32TclJOQMezl
+	W9U3JeeRVSkUXXS815ne5uTkErqiMQm5l5VmZxBTNCRb6yojTBMvztt//SD/2+HNvzswyutSs6x
+	ThlXVSyQNPDu8pvxRxZBxcFy7Vw4k6kKMQOjcGrc6CfEbuOiRRV82jfzWvi5QGf9CR59ead6sDU
+	2TYOG3dQ6Tlkm70/evHSHLuV5ShNeayLUZwCSKkIi0JrRVIR8WhIGkQsilo+jE779iqKyfq9K92
+	rzk+r1T0YnS8cK3r9JUstuCgnjsYC3VcvHjEfAaN7jHf2reABQwEEPtLLhwwFzM/Sh5Sad4Drks
+	e2G1x+uocXU0wrnFz0oi2A65pTzi+zfAROMoBeBZx9zcb3CuTCjqWOQ8Abfe7h/7hw==
+X-Received: by 2002:a17:902:ce92:b0:2f5:a03b:1c2b with SMTP id d9443c01a7336-2f772161d59mr263780455ad.58.1798703241738;
+        Wed, 30 Dec 2026 23:47:21 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm242316955ad.30.2026.12.30.23.47.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 23:46:52 -0800 (PST)
-From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
+        Wed, 30 Dec 2026 23:47:21 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Jon Maloy <jmaloy@redhat.com>,
+	Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+Cc: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] netlink: don't let a socket filter trim broadcasts for other listeners
-Date: Thu, 31 Dec 2026 16:46:45 +0900
-Message-ID: <20261231074645.2739675-1-malhyuk97@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	tipc-discussion@lists.sourceforge.net,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] tipc: orphan packets that arrive from a device
+Date: Thu, 31 Dec 2026 16:47:13 +0900
+Message-ID: <20261231074714.2001-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,99 +105,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-do_one_broadcast() can hand the same skb to more than one socket:
+A packet from a device such as veth or tap can still be charged to the
+socket that sent it when it reaches TIPC, for example to an AF_PACKET or a
+tun socket. TIPC keeps the reference and tipc_buf_append() then breaks the
+accounting of that socket. It adds the truesize of each fragment to the
+first one, but the fragments in the frag list stay charged to the socket as
+well.
 
- - if nobody else holds a reference, the first listener gets the original
-   skb and later listeners get clones of it;
- - if a listener's receive buffer is full, the skb prepared for it is
-   reused for the next listener.
+When the message is put in the receive queue of a TIPC socket, the first
+fragment is orphaned and uncharges the whole message. If the sending socket
+is closed after that, it is freed. The other fragments still point to it.
+When the message is read, sock_wfree() writes to sk_wmem_alloc of the freed
+socket and calls its sk_write_space():
 
-sk_filter() runs before that and may trim the skb, so the other listeners
-receive a message cut to the length the filter returned. Any user can join
-the rtnetlink and uevent groups, so an unprivileged process can truncate
-what root daemons receive there. With a filter that returns 20 and a full
-receive buffer, a uid 0 listener on RTNLGRP_LINK sees
+ BUG: KASAN: slab-use-after-free in sock_wfree (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:400 include/linux/refcount.h:389 include/linux/refcount.h:427 net/core/sock.c:2741)
+ Write of size 4 at addr ff11000012244294 by task tipc-frag-uaf/57
+ sock_wfree (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:400 include/linux/refcount.h:389 include/linux/refcount.h:427 net/core/sock.c:2741)
+ skb_release_head_state (net/core/skbuff.c:1188)
+ kfree_skb_list_reason (net/core/skbuff.c:1208 net/core/skbuff.c:1284 net/core/skbuff.c:1306)
+ skb_release_data (net/core/skbuff.c:1144)
+ sk_skb_reason_drop (net/core/skbuff.c:1210 net/core/skbuff.c:1224 net/core/skbuff.c:1263)
+ tsk_advance_rx_queue (include/linux/skbuff.h:1352 include/linux/skbuff.h:1361 net/tipc/socket.c:280)
+ tipc_recvmsg (net/tipc/socket.c:1989)
+ __sys_recvfrom (net/socket.c:1152 net/socket.c:1174 net/socket.c:2331)
 
-  recv 20 bytes, nlmsg_len 1496
+Drop the reference to the sending socket when TIPC gets the packet, as
+ip_rcv() does.
 
-for every link change, and only 20 bytes of each uevent.
-
-systemd-udevd (v255) drops such uevents ("Invalid message length (20),
-ignoring message"). With a uid 1000 process doing this it handled 0 of 6
-change events in a VM, and 6 of 6 with this patch.
-
-Give the first listener a clone too, and don't reuse a trimmed clone after a
-failed delivery. Run tx_filter() before the clone, it does not modify the skb
-and a rejected listener then costs nothing.
-
-An unshared skb now needs one clone for the first listener, where before it
-needed none, and that clone can fail.
-
-Tested on mainline (f69035c81d74): with the patch the uid 0 listener gets the
-complete messages in both cases.
-
-Found with an LLM-assisted code audit.
-
-Fixes: b1153f29ee07 ("netlink: make socket filters work on netlink")
+Fixes: b97bf3fd8f6a ("[TIPC] Initial merge")
 Cc: stable@vger.kernel.org
-Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
-v2: run tx_filter() before the clone, keep reusing a clone that was not
-    trimmed, mention the extra clone in the changelog
-v1: https://lore.kernel.org/netdev/20261225193259.969893-1-malhyuk97@gmail.com/
+v2: only the comment and the changelog changed, for the review by Tung and
+    Sashiko:
+ - Say that packets from tap can be charged too, not only from veth
+ - Decode the stack trace
+ - Use the Fixes tag that Tung asked for
+ - Remove the sentence about unprivileged users
+ - Move the note about the AI assistant below the ---
+v1: https://lore.kernel.org/netdev/20261229015223.359-1-sbfmt06@gmail.com/
 
---- a/net/netlink/af_netlink.c
-+++ b/net/netlink/af_netlink.c
-@@ -1475,19 +1475,13 @@
- 		return;
- 	}
- 
-+	if (p->tx_filter && p->tx_filter(sk, p->skb, p->tx_data))
-+		return;
-+
- 	sock_hold(sk);
--	if (p->skb2 == NULL) {
--		if (skb_shared(p->skb)) {
--			p->skb2 = skb_clone(p->skb, p->allocation);
--		} else {
--			p->skb2 = skb_get(p->skb);
--			/*
--			 * skb ownership may have been set when
--			 * delivered to a previous socket.
--			 */
--			skb_orphan(p->skb2);
--		}
--	}
-+	/* sk_filter() may trim the skb, other sockets must not see that. */
-+	if (p->skb2 == NULL)
-+		p->skb2 = skb_clone(p->skb, p->allocation);
- 	if (p->skb2 == NULL) {
- 		netlink_overrun(sk);
- 		/* Clone failed. Notify ALL listeners. */
-@@ -1497,12 +1491,6 @@
- 		goto out;
- 	}
- 
--	if (p->tx_filter && p->tx_filter(sk, p->skb2, p->tx_data)) {
--		kfree_skb(p->skb2);
--		p->skb2 = NULL;
--		goto out;
--	}
--
- 	skb_reset_network_header(p->skb2);
- 	skb_reset_mac_header(p->skb2);
- 	if (sk_filter(sk, p->skb2)) {
-@@ -1523,6 +1511,11 @@
- 		netlink_overrun(sk);
- 		if (nlk_test_bit(BROADCAST_SEND_ERROR, sk))
- 			p->delivery_failure = 1;
-+		/* The next socket can use it unless it was trimmed. */
-+		if (p->skb2->len != p->skb->len) {
-+			kfree_skb(p->skb2);
-+			p->skb2 = NULL;
-+		}
- 	} else {
- 		p->congested |= val;
- 		p->delivered = 1;
+The bug was found, and this fix and changelog were written, with the help of an
+AI assistant (Claude). It was tested with KASAN in QEMU on x86-64: v2 on net
+main, with packets from veth and from tap, and v1 also on 6.18.71. I sent the
+reproducer to the maintainers with v1.
+
+ net/tipc/bearer.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/net/tipc/bearer.c b/net/tipc/bearer.c
+index bad8a513d91..6949ec50241 100644
+--- a/net/tipc/bearer.c
++++ b/net/tipc/bearer.c
+@@ -716,6 +716,11 @@ static int tipc_l2_rcv_msg(struct sk_buff *skb, struct net_device *dev,
+ 		rcu_dereference(orig_dev->tipc_ptr);
+ 	if (likely(b && test_bit(0, &b->up) &&
+ 		   (skb->pkt_type <= PACKET_MULTICAST))) {
++		/* The packet can still be charged to the socket that sent it,
++		 * e.g. when it comes from veth or tap. Reassembly changes the
++		 * truesize, which would break the accounting of that socket.
++		 */
++		skb_orphan(skb);
+ 		skb_mark_not_on_list(skb);
+ 		TIPC_SKB_CB(skb)->flags = 0;
+ 		tipc_rcv(dev_net(b->pt.dev), skb, b);
 -- 
 2.43.0
+
