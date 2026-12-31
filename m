@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798707301;
-	b=tQ759IfrYnqdFtvzLbsdw5qqUQtLQZNSFJsQ11vWRDxPNLGorZuzUD2awj2Gytu1wpUq
-	 zCH9XCLX90NBGfJhgrRdrv3tHoiXv/iVZuFC9aiLo1gGivAsEgqVecCT6W0ujJzmils40
-	 xazbW1f1jfOlhhjWCLHoYNvVLzb+wSwLeeAaBJPIU4Rc+6Gx4oNzuoBsbHW4IngvDAcWw
-	 XLON1T2eGK48t58/+3yKzQWlCvom8RCDysbl3287qHycuw7UgMAAYMnwzmsKp3Mo0FFfN
-	 4WTZ9D7TxnUum35QONUKIBL0XBP4A2KU1q7fvnQg18sTdMJSYP13UTRR09aKnGVBKwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798707301;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Bn5mIqd10GpEx8mw91K9XKoRloC9KrCM7oCTCYrqTOc=;
-	b=0g47bq38b+wF/6Gsvi+NEifkp1UROdh8NmONYPcstulesVep9fNKe1u0gJI2LQAesXO0
-	 QLPgjG92mPYwz0NlGfT1XtuinDDM4rOGHwLZ0BZv9WGyDIGQ3d0pKNISUV8Geg60EsFAp
-	 SP/jWakbW/PEp428od7aNaze3Gzwv/KT/vWNo4cUn3l33+B6L6/+HsXeddjOJ9BJvUl71
-	 HC/bi2uUfv6USCsVGj/nHfxOueW8z747oTJbRBBkuivk2zveuTZB9ottEX1zY9tjGc3I0
-	 97coPl9h99I+LrNVA2aBatJJQlhDSBFWSb6tx+/LdMGnFU3sLntGZb1SFhEi8OZ/x1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ec2E2YgB;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798708197;
+	b=J1LPG2FmtyX7s45AwWdcpdo27BCc0pWQZjEDdklogRSa34yyAiX+wU/Azzit188ggTTv
+	 kMTYiQ0Q4GPspWBJ10PiUruAarY5dQJbwm7q7QERKnyjr3JuChuKyDHXwara1exE/hD5e
+	 uIPRbhpv/zfbdh5OlsZ7j4/6APfwFXi4CuomnveH3ku88MSrjZe+JR71SnTpHyXR/wTCK
+	 a5z08kCtkJNyHmvCuVjfgai9z61yWTleY4Cq0KSRzHibQ+K1ZlE5eUNzhnmOjGikohZky
+	 YsggNJPpNf32uZi4ClTdHeZJJucbVteenfnjpveifIHJAXA13KPSctbxFGLsC7ewGew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708197;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=dmShS457zT5KBZwe8Uq5z5tA7zT6mCrmG7HrKk1Ryvg=;
+	b=hjZ+LMHPUSl7sQQtoscqt90ZlwcTv0SQXtbSV01KdmJOokwx3eeuFSiTqF8y8wxDqqtU
+	 T1/h1Sl9qv7GReLj1jpv0Ks68e4TfaQ5BJCiH8M1t4mreft3N5anEZXx6QyQhya6FMvkR
+	 kkrdGbdgTb4JqjWGdn2P0z8Rf+NqwSNzA4WB4Z3nkGqr64tiut4mAsOKxgRTPLGBoKgWC
+	 2eg5PtT9WUMOEj57XRCblIHIltiOfuzeJvF4sJA7b3gUul8UnlpeGRFLZKC8XYWJ6LGoR
+	 9+rDdI0RdgnnnAgJYBsGwrKoV0VBip2cddhniazh8Yu395FdCOEzO2KIqgWENWnguBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHF+lt84;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1789C606A683;
+	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHF+lt84
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798708196;
+	b=oEctGc498jb850o2zXwyqD0mMGar8yKvxNOI3xi+EsKGqoFVmv2D2/ps2Rj82tleT7aK
+	 3F5qvZaUMV804bCG+T466vxnZ1l7mIrIPaTCV6JJKNL6kw/199rP7HQemMaOWQbKD/Uyx
+	 kdEUxV59N1VMVWMgyQBRWiDUIi81rTVin+u9A64kllDGQME81/n5dNZxl6tDFpdEDIf79
+	 VseUKZoK2Ap6pQQiFMWFieOfzaycryY+ElGL5taj2lYsS222oEnXMCbcizZ6t7S7QzxVv
+	 WPQ01Lux5Sk2da/bUtSf0r7OvoZpuI8mzbJRKKAKOeeXgNDwqQphC07ZT+KZND02ApQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798708196;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=dmShS457zT5KBZwe8Uq5z5tA7zT6mCrmG7HrKk1Ryvg=;
+	b=xGXq0AG/8cETSH0n6T3AJOkaK7TMCM+GD1OAyo+SPq2TfFHvzIGpk0N2U0nyFrKqw7pm
+	 ZkmY3+gTl1uHBUMu2mMpmaCE2oivhUu8mCnptRCGKZTE8t7faGS5RGCUrD9gwQ268hc8Z
+	 IlzW5SDi1inwQUEN/KU+sqQAF48RjE3m12TV5h46Fb07fmZTfKimHIZUnw9zbaDvAAoY2
+	 qEm6lyVVy9//TJBSTVQacs85XjSjrrTypXlxdBXcDIX6omUU2rfp4CJt3IqxItTymtui2
+	 j/FGUw3ejNOGFeKzJLI6qC2dLanpcRP6HZGrerS6e0VHzwrsA3Wh4Tu9Lyz7iVoMj3g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BFF606A31F;
-	Thu, 31 Dec 2026 08:54:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2BFF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ec2E2YgB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Bn
-	5mIqd10GpEx8mw91K9XKoRloC9KrCM7oCTCYrqTOc=; b=Ec2E2YgBBJEjYpWkqn
-	RsGJAXMiyfwB2p+FxhiP/CuqdzYaFE2pX9QmNZzNCKUx2AhmxZctKV/J4IGmuZvJ
-	cAxk74E5c+jYRXNjbymlpRlyhQF2FAX6tehI6IHcxG3vTN/SoazIGeovPKMeW2O2
-	WTAB15L0EhHs+5fFkg69qwE58=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAHC5UxGDZrHg_UOw--.63872S2;
-	Thu, 31 Dec 2026 16:54:10 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Tal Gilboa <talgi@nvidia.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev
-Subject: [PATCH net v2] net: dim: clear dev->irq_moder and free after unregister_netdev
-Date: Thu, 31 Dec 2026 16:54:08 +0800
-Message-ID: <20261231085408.2924370-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 1BFC91F000DB;
+	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798708196;
+	bh=dmShS457zT5KBZwe8Uq5z5tA7zT6mCrmG7HrKk1Ryvg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=aHF+lt8478Nht4/JGK+Tgd/e/m5BPlkp9OclK99W2a5VOqdCzXeTwxbV3WyQltrVp
+	 qRc3AakMRhT36MJlw19gShA8KPyuhCtd3MpZS0M0h7azeu520eaJqVHIDAnTqtUlDC
+	 jb8nrIP1EJe/jTVXPzJT4d/Cc2dDQtA0t2Y3iqdo2A4dAWrzXUHQjiQ7KNhh8acRB1
+	 TaeqrZsIqKcwmV8/OYbpMRRAZhalCaSJIGDz4wy5ekjDc+iLxIWScKBruK05f+4bOA
+	 8r35EKCaZFOzdfhdAWxD2BiH5rPboWg334fGH51m+saRt1638F7Nne79Keh2RUNu1z
+	 +C4I/qRTYhmeQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 706B958E08;
+	Thu, 31 Dec 2026 09:09:55 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Subject: [PATCH net 0/2] net: dsa: mt7530: two fixes for the TBF offload
+Date: Thu, 31 Dec 2026 09:09:52 +0000
+Message-Id: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,127 +83,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAHC5UxGDZrHg_UOw--.63872S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4fur4kCF43Kw48uF47XFb_yoWrAF4kpa
-	n8Gan5Jr48J3s0gFZ7GFy8JFy2q3y8G3WfuryUW347uFZIyrZYyryjvrW2qasFvrs5Aw4U
-	Kr4rCws7Xa4q9F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbzV8UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hN6yms2GDMrXwAA3P
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM2wrCMBBEf6Xss4u5YCP+ivQhSTc2glGyqwil/
+ 25i32aGM2cFppqJ4TKsUOmTOT9LK/owQFx8uRHmuXUwyozaWI0PcSerUELCQoLeuTQqd7bKEbT
+ Tq1LK37/wCg2AaR/5He4Upas6FjwThupLXPoUqIUji6/SzbBtP6iLHEGZAAAA
+X-Change-ID: 20261231-mt7530-tbf-net-a77f6078307e
+To: "Chester A. Unal" <chester.a.unal@arinc9.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Russell King <linux@armlinux.org.uk>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708194; l=1158;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=O2bBEaBoGWKNNZkINd1wVt8vG67Pis77TqUb2S16Zw4=;
+ b=kmDiyKiNGtATyEHur/lbJLk/8X/ndIwabOwcLGWXhB5SzyNXr4tP8jom9dXOGW7UD6DbJHAn3
+ ZDQ2o+p0JnYBx+NvmnM82jOrb5UBxUb0rUU2riMvtlDN0qjOE9755KF
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
 
-net_dim_free_irq_moder() frees dev->irq_moder without clearing it.
-net_dim_init_irq_moder() also leaves the pointer dangling on -ENOMEM.
+Two fixes for the TBF qdisc offload of the MT7530 family, both found
+on a ZBT-Z8102AX (MT7981B with MT7531AE).
 
-virtnet_remove() calls virtnet_free_irq_moder() before
-unregister_netdev(). After RTNL drops and before virtnet_close() runs,
-an RX DIM worker or ethtool coalesce request can read the freed
-dev->irq_moder or a NULL rx_profile, causing a use-after-free.
+Patch 1: on MT7531 the token bucket mode is selected by another bit
+than on MT7530, and without it a port is limited to about 13 Mbit/s
+whatever the configured rate is.
 
-Clear dev->irq_moder on both paths and document that callers must hold
-RTNL on an unregistered netdev. Move virtnet_free_irq_moder() after
-unregister_netdev() so ethtool access stops and RX DIM workers finish
-before moder is freed.
+Patch 2: replacing the qdisc by one with another handle removed the
+limit that the new qdisc had just programmed.
 
-Found by LLM-assisted static analysis; this issue has not been triggered
-as a runtime crash. Tested in QEMU on virtio-net-pci with concurrent
-ethtool coalesce updates and PCI unbind/bind (KASAN and PROVE_LOCKING
-enabled, 0 warnings); not tested on physical hardware.
+Both were tested on that board on net/main, with and without the
+patches; the numbers are in the changelogs. MT7988 is changed by
+patch 1 on the strength of the vendor switch utility alone. No other
+switch of the family was at hand.
 
-Fixes: f750dfe825b9 ("ethtool: provide customized dim profile management")
-Fixes: dcb67f6a9ead ("virtio-net: support dim profile fine-tuning")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Claude (Fable 5.2) assisted with the analysis and the changelogs.
+
 ---
-v1 -> v2:
- - Use plain dev->irq_moder = NULL and kfree(moder) instead of
-   WRITE_ONCE() and kfree_rcu_mightsleep(), since dev->irq_moder is not
-   RCU-protected (Sashiko AI review).
- - Document the RTNL and unregistered-netdev preconditions in
-   include/linux/dim.h and lib/dim/net_dim.c.
- - Clarify static discovery and runtime testing status in the commit
-   message (netdev-bot+sinfo).
+Gleb Pesin (2):
+      net: dsa: mt7530: select the token bucket mode on MT7531
+      net: dsa: mt7530: keep the rate limit of a replaced TBF qdisc
 
-v1: https://lore.kernel.org/r/20261230064942.2565771-1-zihengw03@163.com
- drivers/net/virtio_net.c |  4 ++--
- include/linux/dim.h      |  3 +++
- lib/dim/net_dim.c        | 17 ++++++++++-------
- 3 files changed, 15 insertions(+), 9 deletions(-)
+ drivers/net/dsa/mt7530.c | 10 ++++++++++
+ drivers/net/dsa/mt7530.h |  4 ++++
+ 2 files changed, 14 insertions(+)
+---
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
+change-id: 20261231-mt7530-tbf-net-a77f6078307e
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index ed20e76fbc4c..f042f40f0932 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -7216,10 +7216,10 @@ static void virtnet_remove(struct virtio_device *vdev)
- 	flush_work(&vi->config_work);
- 	disable_rx_mode_work(vi);
- 
--	virtnet_free_irq_moder(vi);
--
- 	unregister_netdev(vi->dev);
- 
-+	virtnet_free_irq_moder(vi);
-+
- 	net_failover_destroy(vi->failover);
- 
- 	remove_vq_common(vi);
-diff --git a/include/linux/dim.h b/include/linux/dim.h
-index 06543fd40fcc..c96900ebc440 100644
---- a/include/linux/dim.h
-+++ b/include/linux/dim.h
-@@ -253,6 +253,9 @@ int net_dim_init_irq_moder(struct net_device *dev, u8 profile_flags,
- /**
-  * net_dim_free_irq_moder - free fields for irq moderation
-  * @dev: target network device
-+ *
-+ * Must be called under RTNL lock after unregister_netdev() or on a
-+ * probe error path before register_netdev().
-  */
- void net_dim_free_irq_moder(struct net_device *dev);
- 
-diff --git a/lib/dim/net_dim.c b/lib/dim/net_dim.c
-index d8d4f6553559..29105081a954 100644
---- a/lib/dim/net_dim.c
-+++ b/lib/dim/net_dim.c
-@@ -140,28 +140,31 @@ int net_dim_init_irq_moder(struct net_device *dev, u8 profile_flags,
- free_rxp:
- 	kfree(rxp);
- free_moder:
-+	dev->irq_moder = NULL;
- 	kfree(moder);
- 	return -ENOMEM;
- }
- EXPORT_SYMBOL(net_dim_init_irq_moder);
- 
--/* RTNL lock is held. */
-+/* RTNL lock is held; @dev must not be registered. */
- void net_dim_free_irq_moder(struct net_device *dev)
- {
-+	struct dim_irq_moder *moder = dev->irq_moder;
- 	struct dim_cq_moder *rxp, *txp;
- 
--	if (!dev->irq_moder)
-+	if (!moder)
- 		return;
- 
--	rxp = rtnl_dereference(dev->irq_moder->rx_profile);
--	txp = rtnl_dereference(dev->irq_moder->tx_profile);
-+	rxp = rtnl_dereference(moder->rx_profile);
-+	txp = rtnl_dereference(moder->tx_profile);
- 
--	rcu_assign_pointer(dev->irq_moder->rx_profile, NULL);
--	rcu_assign_pointer(dev->irq_moder->tx_profile, NULL);
-+	rcu_assign_pointer(moder->rx_profile, NULL);
-+	rcu_assign_pointer(moder->tx_profile, NULL);
-+	dev->irq_moder = NULL;
- 
- 	kfree_rcu(rxp, rcu);
- 	kfree_rcu(txp, rcu);
--	kfree(dev->irq_moder);
-+	kfree(moder);
- }
- EXPORT_SYMBOL(net_dim_free_irq_moder);
- 
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
 
