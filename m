@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705611;
-	b=wdxA9AtIa90ezts5Q4m33fIWnGoX/uzHQPhuI2L55wd+5mGTDWDCrBv1+V5O1WWIGjOo
-	 U/JGAA0HON9GmCFrvDz6Bt4ccD8IXwgVz64BoLMGj0e7MGb/aLoIPbW2A9Cy+pqSYChm6
-	 sez5aeIHXpXX+2oxjzp936vaAlv/znNJY4jgZpCD6F8198HIaD93PhWXXgUb/qZTBTm6t
-	 74rVJCitUnOiJrNHica/4dPOUDCR0wZYd690rLP750TRJX4uGTcB26FmK96Wf2b8SNUfw
-	 Td/lylBRng3rZzLoH7VLrsZU1vv5PDFuNtFsXzblYp2G8AB8n4F6CZ4nIIoSJMEmNKw==
+	t=1798705730;
+	b=hQDG7D7kdGe0ndX2fUnIfl8WkfDNB2mhrWTTnGnQ03Gm9cJIBh1wYEduz2bXgJqlNRaV
+	 Tewph9HuOyR8027qeYJgQo4ctlu06aKqDOu2fJ71AsKQHCSx4UecEc4/0T4SbJmA5SLCe
+	 JNGIlyINYay7TgzOcEeQKS42mqeDZ6h/llwyCf59IhHNi3OEoZqsayqjHcW23Wxf4mFe2
+	 FlUa74Fh9qjLSVUx/U1icYhzpAgrDcEgTdKj1FdEhIP1REW/Ih1q9zDpvvERZgoP20zqW
+	 SjVkDPjhgjFGn4JZFaLENOavV/jzvzP0Ya6+54CyZfpX6eoIMVADeVxZMjLITBrkixQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705611;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=F5kIEjhwiuCo7XUEGiJwHH/fi6fBkxSR09MRglNSJWg=;
-	b=SVeMNOs9jsWVaeyWaZYo4ht3l88BT4EsHVe5DwqZmjK9Qm3RbRaaesy1qzs4UMjItGeP
-	 5jyODOfRBRUus+7SeGLkOMlsWQyCJhYmiVpf3P4+Q4g/EhQo3HOrhMSqyUMOc059YlKow
-	 FtHW8umPQBonkJTdSZiYhYNZCLRGciRNVhI+Bj6uOrnU1xd6HR4QvMI+CtVcGTYwyHdSL
-	 CZCNt8yJEnhBs5vN3f88vK3IYKKcb+xuVSRLsdnunv8pWjWZ2pzuBrcpc7j1h/uvPaRmh
-	 2FhJBgR1IrG2I30n2TeC89g2EysTAIvflBIl6MI8gt8/l0lVeaBGoG1e7TLU26O95Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705730;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/dt39vYajjCx2kxB5buvOIDsw9EE1EdzvrYC2sQX2Ok=;
+	b=V+Sv14vdgbW9kp6DQkc6cOJCsRAemgT5eTY2CsqFvZB+XZ2XvDkc8ucTt20gSbbg+ttF
+	 z8xaiSKpI77YHNvVQruAydZTH2U0m0Lgcaasjhn0c013QKnZ4pXGP0fXWDjxH9ebPOJiG
+	 edGchRXK26EwmCobt1QXn+wZFj78PbF1Jkdy8ApYiPjaEP3jmUB9Q+XIp4DuoTmminTzM
+	 JZnqVMEhv4lZ0m1HvL9jfn8PrqwOLX0wMYpdikqEN+lXhmsvvh1nDDV7B4obDh6Wf5KZ4
+	 O7b9kacDrLlqHpirTYBLGA6HBqFwtQbCb6NAbKApV7xc3hzP2DhxztfiRUtdFd9Qdzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFpQTBKz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HDsnKJog;
+	arc=none smtp.remote-ip=95.215.58.110
+Received: from out-110.mta1.migadu.com (out-110.mta1.migadu.com [95.215.58.110])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD77606A691;
-	Thu, 31 Dec 2026 08:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC0B606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 08:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC0B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFpQTBKz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800F21F000E7;
-	Thu, 31 Dec 2026 08:26:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705611;
-	bh=F5kIEjhwiuCo7XUEGiJwHH/fi6fBkxSR09MRglNSJWg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dFpQTBKzusSTmFWZLmR8fLuvvslCpoP5LhrWHqv5K1z7m4lR9hP5Vrxijdtv0FPyv
-	 JsXOgyG9bUDmJxtGrU7lixvtnJoqaB5WkGSaION4CUevpvglAdBxUt5yOMXFzfdm88
-	 Gv2DJb2NI97D/ADIf+g/py64tiKmWv+JeRH92Q1hCHUZDHOTk2xaV26dBrxTIRc3tN
-	 Gc6XHZMljpKgarE15TeHAAquqNF2ipySQAlQknh/mrv0uOtnFlE1kcgCYKTi9KJJfY
-	 qGjvUFe8iW5Fgt2mLjSqpbkl9IWgLVjbIZpv65KT4VrzJO1BffqqMHXiy5bH5AQx3W
-	 6/enEJXP78oDg==
-Subject: Re: [PATCH ipsec-next v4 2/3] xfrm: do not take a decapsulated packet
- for an encapsulated one
-From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, willemb@google.com, shuah@kernel.org, cratiu@nvidia.com,
- z2ad0nam@gmail.com, antony@phenome.org, lucien.xin@gmail.com,
- netdev@vger.kernel.org, ipsec@lists.linux.dev,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 08:26:50 +0000
-Message-ID: <179870561007.2435140.5523586749923281007@kernel.org>
-In-Reply-To: <fd6a8d88ffa3fd810e4d8df31b6edb3ea8930e54.1798466595.git.julius@bairaktaris.de>
-References: <fd6a8d88ffa3fd810e4d8df31b6edb3ea8930e54.1798466595.git.julius@bairaktaris.de>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HDsnKJog
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wAgP9reTZGdFbJOZTt12rhVfIs8mJUxTT2KPeuwqUvQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798705727; v=1; x=1799310527;
+ b=HDsnKJog+fX4YobZE/AhFC6FDK4BkPBnO4h+l5UNpsMmkspMJQaqyEjNgUcljAaw+uc1QKBT
+ ulA4FpdN3ZKChPN/mxwFHCzM4I4vIR3GkqCbCraCPF8IF3U2M9glcvhVnUdl47xOJDzrYVX5Obf
+ xC+oA5LitsgQlH368LtC/vEY=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 2b1812a2525b7bfc;
+	Thu, 31 Dec 2026 08:28:46 +0000
+X-Mizu-Trace-ID: 2b1812a2525b7bfc
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 31 Dec 2026 16:28:31 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+	pabeni@redhat.com, edumazet@kernel.org, willemb@google.com,
+	horms@kernel.org, dsahern@kernel.org, alex000young@gmail.com,
+	patrick.difa@gmail.com
+Subject: Re: [PATCH net] ipv6: Do not mark temporary addresses as permanent
+Message-ID: <azYSL9gQTyjS9OO2@fedora>
+References: <20261229091217.664217-1-idosch@nvidia.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,201 +65,94 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229091217.664217-1-idosch@nvidia.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 0 (2) · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [High] The fix in xfrm_output() (net/xfrm/xfrm_output.c:816) only
-  clears inner_protocol when skb->encapsulation is 0.
-- [Low] The comment added in xfrm_output() (net/xfrm/xfrm_output.c:815,
-  "A removed tunnel leaves inner_protocol set.") and the changelog treat…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  iptunnel_pull_offloads() (include/net/ip_tunnels.h:672) clears…
-- [Medium] This problem wasn't introduced by this patch, but for packets
-  that are still encapsulated (skb->encapsulation == 1, inner_protocol…
-
---
-
-xfrm: do not take a decapsulated packet for an encapsulated one
-
-This commit makes xfrm_output() clear skb->inner_protocol when
-skb->encapsulation is not set. The aim is that a decapsulated GSO packet
-forwarded into a tunnel mode SA with ESP offload is no longer segmented
-before ESP.
-
-> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index 3a0e8ab44b388..2a5c3a853c8a8 100644
-> --- a/net/xfrm/xfrm_output.c
-> +++ b/net/xfrm/xfrm_output.c
-> @@ -812,6 +812,9 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->  		sp->xvec[sp->len++] = x;
->  		xfrm_state_hold(x);
+On Tue, Dec 29, 2026 at 11:12:17AM +0200, Ido Schimmel wrote:
+> RTM_NEWADDR marks the address as permanent unless the request carries a
+> finite valid lifetime. This is also true when the request replaces an
+> existing temporary address, resulting in a temporary address that is
+> also permanent.
+> 
+> When keep_addr_on_down is enabled, addrconf_ifdown() removes such an
+> address from the temporary address list, but keeps the address since it
+> is permanent. A subsequent deletion of the address calls ipv6_del_addr()
+> which tries to remove the address from the temporary address list again,
+> resulting in a general protection fault [1].
+> 
+> Fix by not setting IFA_F_PERMANENT on temporary addresses. Do not reject
+> such requests as they are currently accepted and user space might
+> inadvertently rely on that.
+> 
+> [1]
+> Oops: general protection fault, probably for non-canonical address 0xdead000000000108: 0000 [#1] SMP
+> [...]
+> RIP: 0010:ipv6_del_addr (include/linux/list.h:264 include/linux/list.h:275 net/ipv6/addrconf.c:1344)
+> [...]
+> Call Trace:
+>  <TASK>
+>  inet6_addr_del.isra.0 (net/ipv6/addrconf.c:3163)
+>  inet6_rtm_deladdr (net/ipv6/addrconf.c:4864)
+>  rtnetlink_rcv_msg (net/core/rtnetlink.c:7169)
+>  [...]
+> 
+> Fixes: f1705ec197e7 ("net: ipv6: Make address flushing on ifdown optional")
+> Reported-by: zhuorao yang <alex000young@gmail.com>
+> Closes: https://lore.kernel.org/netdev/20261201122605.8080-1-alex000young@gmail.com/
+> Reported-by: Patrick Di Fazio <patrick.difa@gmail.com>
+> Tested-by: Patrick Di Fazio <patrick.difa@gmail.com>
+> Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+> ---
+> 
+> Notes:
+>     Sashiko:
+>     
+>     [Severity: Low]
+>     A temporary address replaced with an infinite lifetime is no longer
+>     permanent, so had_prefixroute is false when it is replaced again and the
+>     old prefix route is not updated or cleaned up.
+>     
+>     Answer:
+>     
+>     Pre-existing. A single "ip address replace" with a different metric
+>     already leaves a stale prefix route for any address with a finite
+>     lifetime. Unlikely with temporary addresses as it requires two replaces.
+>     Can be fixed separately by not relying on IFA_F_PERMANENT to determine
+>     if the address had a prefix route.
+>     
+>     Sashiko:
+>     
+>     [Severity: Medium]
+>     Temporary addresses with an infinite lifetime are no longer skipped early
+>     by addrconf_verify_rtnl(), which now takes a lock and calculates the age
+>     of each one.
+>     
+>     Answer:
+>     
+>     Not pre-existing, but noise. It is one more lock in a slow path, only for
+>     temporary addresses that were replaced without a finite lifetime.
+>     Autoconfigured addresses with an infinite lifetime already take this path.
+> 
+>  net/ipv6/addrconf.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+> index 28870650f928..2f0085058bf0 100644
+> --- a/net/ipv6/addrconf.c
+> +++ b/net/ipv6/addrconf.c
+> @@ -4957,6 +4957,9 @@ static int inet6_addr_modify(struct net *net, struct inet6_ifaddr *ifp,
+>  	if (!(ifp->flags & IFA_F_TENTATIVE) || ifp->flags & IFA_F_DADFAILED)
+>  		cfg->ifa_flags &= ~IFA_F_OPTIMISTIC;
 >  
-> +		/* A removed tunnel leaves inner_protocol set. */
+> +	if (ifp->flags & IFA_F_TEMPORARY)
+> +		cfg->ifa_flags &= ~IFA_F_PERMANENT;
+> +
+>  	if (cfg->peer_pfx &&
+>  	    memcmp(&ifp->peer_addr, cfg->peer_pfx, sizeof(struct in6_addr))) {
+>  		if (!ipv6_addr_any(&ifp->peer_addr))
+> -- 
+> 2.98.0
+> 
 
-[Severity: Low]
-Is this comment complete? Packets whose tunnel header is still present can
-also reach xfrm_output() with encapsulation == 0 and inner_protocol set.
-
-For a non-GSO skb without CHECKSUM_PARTIAL, iptunnel_handle_offloads() in
-net/ipv4/ip_tunnel_core.c does:
-
-	if (skb->ip_summed != CHECKSUM_PARTIAL) {
-		skb->ip_summed = CHECKSUM_NONE;
-		...
-		skb->encapsulation = 0;
-	}
-
-vxlan_build_skb() in drivers/net/vxlan/vxlan_core.c then still sets
-inner_protocol through udp_tunnel_set_inner_protocol(). It also clears
-encapsulation itself in its non-GSO remote checksum offload branch.
-
-For these live VXLAN-over-ESP packets, inner_protocol is now zeroed in every
-SA mode. That changes the result of checks such as this one in
-xfrm4_tunnel_encap_add():
-
-	if (!skb->inner_protocol) {
-		skb_set_inner_network_header(skb, skb_network_offset(skb));
-		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-	}
-
-The inner offsets now describe the VXLAN packet's own IP/UDP headers instead
-of the headers inside VXLAN. Drivers such as mlx5 program these offsets into
-hardware in mlx5e_ipsec_set_swp().
-
-No harm was found from this, and for mlx5 the new offsets look like an
-improvement. The changelog only describes forwarded, decapsulated GSO packets
-in tunnel mode, though.
-
-Could the comment and the changelog also mention the still-encapsulated
-non-GSO case?
-
-> +		if (!skb->encapsulation)
-
-[Severity: High]
-Can a decapsulated packet still get here with skb->encapsulation set? The
-changelog says "A tunnel that decapsulates a packet clears
-skb->encapsulation", but the netfilter flowtable IPIP/IP6IP6 fast path does
-not appear to do that.
-
-nf_flow_ip_tunnel_pop() in net/netfilter/nf_flow_table_ip.c only does:
-
-	skb_pull(skb, ctx->tun.hdr_size);
-	skb_reset_network_header(skb);
-
-	if (ctx->tun.inner_proto == IPPROTO_IPIP)
-		skb->protocol = htons(ETH_P_IP);
-	else
-		skb->protocol = htons(ETH_P_IPV6);
-
-For a packet built by GRO, ipip_gro_complete() or ip6ip6_gro_complete() has
-set encapsulation, and inner_protocol is set as well. Both survive the pop,
-as do the SKB_GSO_IPXIP4/6 bits.
-
-If the egress of the flow is an xfrm dst, the skb then goes through:
-
-nf_flow_queue_xmit4() or nf_flow_queue_xmit6()
-  nf_flow_xmit_xfrm()
-    dst_output()
-      xfrm_output()
-
-It arrives with encapsulation == 1 and inner_protocol != 0, so the new check
-does not fire. With a tunnel mode SA accepted by xfrm_dev_offload_ok(), this
-condition still selects segmentation before ESP:
-
-	if (skb->inner_protocol && x->props.mode == XFRM_MODE_TUNNEL)
-		return xfrm_output_gso(net, sk, skb);
-
-Should nf_flow_ip_tunnel_pop() reset the tunnel offload state the way
-iptunnel_pull_offloads() does? Otherwise, could the changelog limit its claim
-to tunnels that decapsulate through iptunnel_pull_offloads()?
-
-> +			skb->inner_protocol = 0;
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but would
-it make sense to clear inner_protocol in iptunnel_pull_offloads()
-(include/net/ip_tunnels.h) instead? That helper clears skb->encapsulation and
-leaves inner_protocol stale, and xfrm_output() is not the only place that
-trusts the value.
-
-skb_mpls_push() in net/core/skbuff.c rejects packets with encapsulation set,
-but then does:
-
-	if (!skb->inner_protocol) {
-		skb_set_inner_network_header(skb, skb_network_offset(skb));
-		skb_set_inner_protocol(skb, skb->protocol);
-	}
-
-Take a GSO packet that was VXLAN-encapsulated on the same host, crossed a
-veth and was decapsulated. It still has inner_protocol == ETH_P_TEB. If
-act_mpls or Open vSwitch then pushes a label, the stale value is kept.
-
-When the egress device needs software MPLS segmentation, mpls_gso_segment()
-in net/mpls/mpls_gso.c does:
-
-	skb->protocol = skb->inner_protocol;
-
-skb_network_protocol() would then read an Ethernet header where the inner IP
-header is. Does that leave skb_mac_gso_segment() without a matching handler,
-so that the packet is dropped? This was traced in the code and not
-reproduced.
-
-skb_mpls_pop() already clears inner_protocol for a similar reason. Doing the
-same in iptunnel_pull_offloads() would cover the MPLS case, and also the
-xfrm_output() case for tunnels that use that helper.
-
->  		xfrm_get_inner_ipproto(skb, x);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can the inner L4 type and the
-inner header offsets describe different headers for packets that are still
-encapsulated?
-
-Consider a locally generated CHECKSUM_PARTIAL TCP packet sent over VXLAN into
-a tunnel mode SA with crypto offload on mlx5. Here encapsulation is 1 and
-inner_protocol is kept.
-
-xfrm_get_inner_ipproto() in net/xfrm/xfrm_output.c records the protocol of
-the VXLAN outer IP header, which is IPPROTO_UDP:
-
-	xo->inner_ipproto = ip_hdr(skb)->protocol;
-
-xfrm4_tunnel_encap_add() and xfrm6_tunnel_encap_add() skip updating the inner
-offsets because inner_protocol is set. The offsets keep pointing at the
-innermost IP and TCP headers.
-
-mlx5e_ipsec_set_swp() in
-drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c then combines
-the two:
-
-	case IPPROTO_UDP:
-		eseg->swp_flags |= MLX5_ETH_WQE_SWP_INNER_L4_UDP;
-		fallthrough;
-	case IPPROTO_TCP:
-		/* IP | ESP | IP | [TCP | UDP] */
-		eseg->swp_inner_l4_offset = skb_inner_transport_offset(skb) / 2;
-
-mlx5e_ipsec_txwqe_build_eseg_csum() also requests MLX5_ETH_WQE_L4_INNER_CSUM
-based on inner_ipproto alone.
-
-If the device follows these fields literally, could it write a UDP checksum
-into the TCP header before encryption? The mismatch is visible in the code,
-but the effect on hardware is inferred and was not tested.
-
->  		skb->encapsulation = 1;
->
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1798466594.git.julius%40bairaktaris.de
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
