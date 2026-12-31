@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798680807;
-	b=jXEdv0in+KQajyhEDLhXzbrSPAwMJzivddGGYE+MO7NANcO4jInZCW97vCZUdW8la0ik
-	 KzyNOkutRQ/ZoeJCrPeFvXinpQtaZ6d16ipT2nHhf+iuvLXlrZLnARQpWr2WP7gzg6wdd
-	 8/OjyTtzStGYF1mA8SQzQ0h3Q7Z2dcAX1s7X/TNHHTBceP1p7/3EPR67B8edpQ2OKC/I+
-	 LVxn1PkcpS+qSXepjNO2rOrEOrOAwirr/wLDldAmFlMKNt2sZqP9UmMYY0M6HGBCMVlao
-	 JNwggKOkp0l527dKCdXlZVn2gVpO4AoSWmh4qdP7h1rADKe/WNi72CeEqHcZpEGWWuA==
+	t=1798680812;
+	b=4KEjxMSEyHau/ebHKl+Gjs+ZTnyT20S4r0kKvv17MS4dreQU6vdCbD5QoIwZioHjFM3r
+	 LkEyvgm+M8RehBfNCdNFqXtSAlASXzfuSwpUbKojixAQRlQmRXnKeEJNWeIUTGUUqEMj7
+	 38QLStEZ+Jz9M2SLdk/RVka17WcgrQVqJoFgzwjZDU1Mu24N0pkIdJ95XAWvqfCNjIQIF
+	 Db57TwCeo7rAk47yaBVAUMbZi0NjuMMTI7/BCpSlR8x1UD5uJ161x1hqsY/ZXmu5XlGB3
+	 nNZVVip5K8Zo8y3TZPJZgToEMyrovz1nFHxNhOo7PoNXId2tchTo1VQnINHtmXU6MXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798680807;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=//G8QZ6OydyWvjgWJTKQAH7Mvw/jr16pNlzgkKJfCOI=;
-	b=nfFTpN7fvxfbT/7BzE9A/HWroiiUQln3Tp0Hw3WOTdIT07GTM+mVAWQ3EmRj33/GwOin
-	 M6TSpeecKzABomWl9hlM79MU4pZC1AmD0BktJxHH65vx3Llr9Sb0fA1S8e125cH73Qy7M
-	 HdWC8V8p4CMj1CahrFiYud5hYlbC0vte4EvWchhbB9uqH3by7rDG2yQr/GHbbSMG9h7tt
-	 pCuatjCX+kCsFztd1YuSGOtU9f/5it/+H5sKha2QE67c9dXgNGYlvlwwmMy6i/eMqby9P
-	 Q0lyQnyTN+9jICRpz1VRtn9wlMJExdlaqh+Gf6GdgibauMO0DJvj7uQ905dchmGR3qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798680812;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1Xtom0lqg+1eOR29JylFyiAIl1hr0RkkcMsGIZya3PA=;
+	b=H3PTu42eSunC8+6C2ZBAWZVP7wtt+6xBueC+UADsTR5nsnJfsMB9ILth6s01ZFMGP9kL
+	 YgvFKCoC3WnNEnWrAdfxchgJFJQzMY2WJePeLJafjrv5yfigDSp1iWUxnkkMJUkcWnL62
+	 n5zcuYQ7rlbZGyQTyebnYowGGArJHZkIzFdFCQMcQewjJydNX4Jk35XdjuloS9n5BAH6z
+	 AL/JqM0sGsSWd4sWicdBwLHNR52XspKbhyYB8wTZBZ1q3y265FNfho0ZORq2b6cHQcDvI
+	 b95XAu6mbE2l8k+Jos9bJQuwnGCFkZH6ZsOUv9juNtbPVoqu8M8ZeXvhXXJumMxJV7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=5ph3anmdzneapfot2zm4opn5gm.protonmail2 header.b=mhV3UdHy;
-	arc=none smtp.remote-ip=79.135.106.120
-Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mh0yTJfi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B96A606A683
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 01:33:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B96A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0641606A31F;
+	Thu, 31 Dec 2026 01:33:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=5ph3anmdzneapfot2zm4opn5gm.protonmail2 header.b=mhV3UdHy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=5ph3anmdzneapfot2zm4opn5gm.protonmail2; t=1798680798;
-	x=1798939998; bh=//G8QZ6OydyWvjgWJTKQAH7Mvw/jr16pNlzgkKJfCOI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=mhV3UdHy/g1OzAAlrFLTwq03crB1dzc9GoNQmQm2TL8mgScc81ejBRYoNyooQKMkJ
-	 syazPNo3o5twSc9r06GCa9TN9hNTDUGbG1as72IUO2HeDZ0owbI6TJDFba5pWyX9cI
-	 FB4J8v8LSueQ09pLOnqu2545s2rBu3VsvRb4sPIZiNAGjmEXH/sKgd9x8ZFYHejEX8
-	 BsAWVmk/krQNGKHzxzoobwLFwZ1a/3RXN372a3IxPqtGb1iaLo/NYSlNfobkUoXdom
-	 0q9mdXKL0LcoK0KrdQvxBQqagY4hbG/DaIUnDyuSVBjEdYVzt8b8i0Vkp4+8dUaAYC
-	 KgW9GEWS2LxHQ==
-Date: Thu, 31 Dec 2026 01:33:13 +0000
-To: netdev-bot+sashiko@kernel.org
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: alex.aring@gmail.com, miquel.raynal@bootlin.com, linux-wpan@vger.kernel.org, netdev@vger.kernel.org, kuba@kernel.org
-Subject: Re: [PATCH net] mac802154: record TX failures in tx_result
-Message-ID: <2J9QthVMT4dkzxQjiJRWkFBIwhf5l5VtPaaWTm5kP2U9VClVnTz1k76ejqLA5hZwuX5DncUGBUsMay8ak6VPbl9MP5JXGUzZ6RtOtb6xv1k=@proton.me>
-In-Reply-To: <179850587700.2435140.17880711332621874050@kernel.org>
-References: <YVrdzOuZQjjon2QjCwLUF1ZjZ0-ZrP3BSSx3BtEbUBfFMdy6V__lPvpFjrZ9BrDpcKOSLShg3C18MVyA1D230r2YCmOV6AmRslpvvJGY0lI=@proton.me> <179850587700.2435140.17880711332621874050@kernel.org>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: 48578a3cbba3c430958fa2eb5c530c326c7bdf6b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mh0yTJfi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7F21F000DA;
+	Thu, 31 Dec 2026 01:33:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798680812;
+	bh=1Xtom0lqg+1eOR29JylFyiAIl1hr0RkkcMsGIZya3PA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mh0yTJfi6UYmJEvX+Zq3ITtNLMV3jD08tFvjT4pi6TYDd3p1uHNVrdRU//15c//FL
+	 wodpUCjKbhrGhIrSXVJeUtMi+Isey2/KhpBEuA/FA2vhyJZQvDw7jusIqyzkuZKg45
+	 V9PLgK36JDxwKdvRZsFuIoDThP3ytxyPdcXbDMX+kceCCiOxPQ5POn0qjln0sIeANR
+	 FdylqkWMnpEF1i8mBwK/0qLDlx2MV4BtYvdun3x8tLLc1Hya5HVwxQo/vEpCzTHO98
+	 kmHBjMGvkmTbHK5Y0VkVn0REBK1NL4nz8Dv4IRzZBzOe+XjQXYtGRqBE0skyJcRyEt
+	 N2Usmn+AbwCUA==
+Subject:
+ Re: [PATCH net v3 2/3] seg6: fix transport header after End.BPF decapsulation
+From: netdev-bot+sashiko@kernel.org
+To: leegun25@proton.me
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me, stefano.salsano@uniroma2.it,
+ hangbin.liu@linux.dev
+Date: Thu, 31 Dec 2026 01:33:31 +0000
+Message-ID: <179868081106.2435140.7235901179119123302@kernel.org>
+In-Reply-To: <20261228163024.2263747-2-leegun25@proton.me>
+References: <20261228163024.2263747-2-leegun25@proton.me>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,337 +66,230 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-On Tuesday, December 29th, 2026 at 09:57, netdev-bot+sashiko@kernel.org <ne=
-tdev-bot+sashiko@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->=20
-> Critical: 0 (2) =C2=B7 High: 1 (1) =C2=B7 Medium: 0 (1) =C2=B7 Low: 1
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [High] After this patch, ieee802154_sync_queue() can still return
->   another frame's result for a failed MLME transmission.
-> - [Low] The commit message says an skb expansion failure for the FCS can
->   make ieee802154_sync_queue() return a stale result and stall=E2=80=
-=A6
->=20
-> Pre-existing issues:
-> - [Critical] This problem wasn't introduced by this patch, but two
->   drivers keep a dangling TX skb after ->xmit_async() returns an error,=
-=E2=80=A6
-> - [Critical] This problem wasn't introduced by this patch, but
->   ieee802154_xmit_sync_worker() dereferences skb->dev after the blocking=
-=E2=80=A6
-> - [High] This problem wasn't introduced by this patch, but adf7242_xmit()
->   leaves the transceiver interrupt disabled when TX setup fails.
-> - [Medium] This problem wasn't introduced by this patch, but
->   ieee802154_sync_queue() reads local->tx_result with a plain load after=
-=E2=80=A6
->=20
-> --
->=20
-> mac802154: record TX failures in tx_result
->=20
-> This commit records driver TX failures and FCS skb expansion failures in
-> local->tx_result, so that ieee802154_sync_queue() does not return a stale
-> result from an earlier transmission. Driver failures now go through
-> ieee802154_xmit_error(), and a failed skb expansion sets tx_result to
-> -ENOMEM.
->=20
-> > When a driver TX callback fails or skb expansion for the FCS fails,
-> > mac802154 drops the skb without updating local->tx_result.
-> > ieee802154_sync_queue() can then return a stale result from an earlier
-> > transmission. If that result is zero, association can wait 10 seconds
-> > for a response despite the TX failure.
->=20
-> [Severity: Low]
-> Can the skb expansion failure described here actually be reached from the
-> association path?
->=20
-> ieee802154_tx() in net/mac802154/tx.c only expands the skb when the tailr=
-oom
-> is too small for the FCS:
->=20
-> =09if (unlikely(skb_tailroom(skb) < IEEE802154_FCS_LEN)) {
->=20
-> The MLME senders in net/mac802154/scan.c, including
-> mac802154_perform_association(), use small alloc_skb(..., GFP_KERNEL)
-> allocations. kmalloc_reserve() in net/core/skbuff.c rounds those up:
->=20
-> =09*size =3D SKB_SMALL_HEAD_CACHE_SIZE;
->=20
-> That appears to leave roughly 100 bytes or more of tailroom, so only data
-> frames could take the expansion branch, and no caller consumes tx_result =
-for
-> those.
->=20
-> The driver TX failure half looks like a real, reachable fix. Could the
-> changelog describe the -ENOMEM assignment as hardening, or name an MLME p=
-ath
-> that reaches it?
->=20
-> > diff --git a/net/mac802154/tx.c b/net/mac802154/tx.c
-> > index 4d13f18f6f2ca..6360955ede8d0 100644
-> > --- a/net/mac802154/tx.c
-> > +++ b/net/mac802154/tx.c
-> > @@ -42,12 +42,8 @@ void ieee802154_xmit_sync_worker(struct work_struct =
-*work)
-> >  =09return;
-> >
-> >  err_tx:
-> > -=09/* Restart the netif queue on each sub_if_data object. */
-> > -=09ieee802154_release_queue(local);
-> > -=09if (atomic_dec_and_test(&local->phy->ongoing_txs))
-> > -=09=09wake_up(&local->phy->sync_txq);
-> > -=09kfree_skb(skb);
-> >  =09netdev_dbg(dev, "transmission failed\n");
-> > +=09ieee802154_xmit_error(&local->hw, skb, res);
->=20
-> [Severity: Critical]
-> This isn't a bug introduced by this patch, but can dev already be freed w=
-hen
-> ieee802154_xmit_sync_worker() in net/mac802154/tx.c uses it after
-> drv_xmit_sync() returns?
->=20
-> The worker takes dev from skb->dev, and ieee802154_tx() queues sync_tx_wo=
-rk
-> without taking a reference on the net_device. This applies to drivers tha=
-t
-> only provide xmit_sync, such as adf7242 and cc2520.
->=20
-> If two interfaces are open on the same PHY and the transmitting one is
-> deleted:
->=20
-> ieee802154_if_remove()
->   synchronize_rcu()
->   mac802154_flush_queued_pkts()     <- only flushes RX work
->   unregister_netdevice()
->     mac802154_slave_close()
->       if (!local->open_count) {     <- not zero, so no TX drain or flush
->=20
-> Nothing then waits for sync_tx_work, and the worker can still be inside
-> drv_xmit_sync() when the net_device is freed. Afterwards it runs either:
->=20
-> =09DEV_STATS_INC(dev, tx_packets);
-> =09DEV_STATS_ADD(dev, tx_bytes, skb->len);
->=20
-> or the netdev_dbg() in the error path.
->=20
-> Would it make sense to hold a netdev reference from queue_work() until th=
-e
-> worker finishes, or to drain sync_tx_work whenever an interface is remove=
-d?
->=20
-> [Severity: High]
-> This is a pre-existing issue, but does adf7242_xmit() in
-> drivers/net/ieee802154/adf7242.c leave the transceiver interrupt disabled
-> when TX setup fails and this error path is taken?
->=20
-> =09disable_irq(lp->spi->irq);
-> =09...
-> =09ret =3D adf7242_write_fbuf(lp, skb->data, skb->len);
-> =09if (ret)
-> =09=09goto err;
->=20
-> =09ret =3D adf7242_cmd(lp, CMD_RC_CSMACA);
-> =09if (ret)
-> =09=09goto err;
-> =09enable_irq(lp->spi->irq);
->=20
-> If adf7242_write_fbuf() or the CMD_RC_CSMACA command returns an error, th=
-e
-> goto skips the only matching enable_irq(). The err label puts the radio b=
-ack
-> into RX, but its interrupt stays masked.
->=20
-> Received frames would then not be serviced, and each later transmission w=
-ould
-> time out after HZ / 10 with -ETIMEDOUT. The disable/enable pairs in
-> adf7242_stop()/adf7242_start() and adf7242_soft_reset() are balanced, so =
-they
-> would not correct the extra disable depth.
->=20
-> Should those two error paths re-enable the interrupt?
->=20
-> >  }
-> >
-> >  static netdev_tx_t
-> > @@ -67,6 +63,7 @@ ieee802154_tx(struct ieee802154_local *local, struct =
-sk_buff *skb)
-> >  =09=09=09=09consume_skb(skb);
-> >  =09=09=09=09skb =3D nskb;
-> >  =09=09=09} else {
-> > +=09=09=09=09local->tx_result =3D -ENOMEM;
-> >  =09=09=09=09goto err_free_skb;
-> >  =09=09=09}
-> >  =09=09}
-> > @@ -87,8 +84,10 @@ ieee802154_tx(struct ieee802154_local *local, struct=
- sk_buff *skb)
-> >  =09=09unsigned int len =3D skb->len;
-> >
-> >  =09=09ret =3D drv_xmit_async(local, skb);
-> > -=09=09if (ret)
-> > -=09=09=09goto err_wake_netif_queue;
-> > +=09=09if (ret) {
-> > +=09=09=09ieee802154_xmit_error(&local->hw, skb, ret);
-> > +=09=09=09return NETDEV_TX_OK;
-> > +=09=09}
->=20
-> [Severity: High]
-> Can ieee802154_sync_queue() in net/mac802154/tx.c still return another
-> frame's result for a failed MLME transmission after this change?
->=20
-> ieee802154_mlme_tx_locked() ignores the submission result and reads the
-> shared status later:
->=20
-> =09ieee802154_tx(local, skb);
-> =09return ieee802154_sync_queue(local);
->=20
-> mac802154_send_association_resp_locked() and mac802154_transmit_beacon() =
-in
-> net/mac802154/scan.c call it without ieee802154_mlme_op_pre(), so data fr=
-ames
-> are not excluded. For an association response, could this happen?
->=20
-> CPU1 (MLME)                          CPU2 (data)
-> ieee802154_tx()
->   drv_xmit_async() fails
->   ieee802154_xmit_error()
->     local->tx_result =3D reason
->     ieee802154_release_queue()
->                                      ieee802154_tx()
->                                        atomic_inc(ongoing_txs)
-> ieee802154_sync_queue()
->   wait_event(ongoing_txs =3D=3D 0)
->                                      ieee802154_xmit_complete()
->                                        tx_result =3D IEEE802154_SUCCESS
->   ret =3D local->tx_result
->=20
-> mac802154_process_association_req() would then see 0 and add the child to
-> wpan_dev->children, although the response was never sent. The sync worker
-> error path appears to have the same window.
->=20
-> Callers of ieee802154_mlme_tx_one_locked() hold and drain the queue first=
-, so
-> the association request scenario in the changelog does look fixed.
->=20
-> There may also be a new race in the other direction. The added line
->=20
-> =09local->tx_result =3D -ENOMEM;
->=20
-> also runs for ordinary data frames, before ieee802154_hold_queue() and th=
-e
-> ongoing_txs increment. Can a data frame that fails skb expansion make a
-> delivered, unheld MLME frame look failed?
->=20
-> Returning the submission error from ieee802154_tx() to
-> ieee802154_mlme_tx_locked() would cover async submission failures. Would =
-the
-> sync worker and async completion results also need a per-operation result=
-, or
-> a queue hold spanning both the transmission and the read?
->=20
-> [Severity: Critical]
-> This isn't a bug introduced by this patch, but do mcr20a and ca8210 keep =
-a
-> pointer to the skb that this error path frees?
->=20
-> In drivers/net/ieee802154/mcr20a.c, mcr20a_xmit() sets its TX state and t=
-hen
-> returns the spi_async() error without clearing it:
->=20
-> =09lp->tx_skb =3D skb;
-> =09...
-> =09lp->is_tx =3D 1;
-> =09...
-> =09return spi_async(lp->spi, &lp->reg_msg);
->=20
-> The sequence-idle command was never sent in that case, so the radio keeps
-> receiving. If a received frame then raises RXIRQ, TXIRQ and SEQIRQ before=
- the
-> next mcr20a_xmit(), mcr20a_irq_clean_complete() treats it as a TX complet=
-ion:
->=20
-> mcr20a_irq_clean_complete()
->   if (lp->is_tx)
->     mcr20a_handle_tx_complete()
->       ieee802154_xmit_complete(lp->hw, lp->tx_skb, false)
->=20
-> Would that use and free the already freed skb, and decrement ongoing_txs =
-and
-> hold_txs a second time?
->=20
-> In drivers/net/ieee802154/ca8210.c, ca8210_xmit_async() similarly leaves
-> priv->tx_skb and priv->async_tx_pending set when ca8210_skb_tx() fails. A
-> later confirm with a handle matching priv->nextmsduhandle would make
-> ca8210_async_xmit_complete() complete the freed skb. The failed request n=
-ever
-> reached the radio, so this one needs a spurious or malicious confirm from=
- the
-> device.
->=20
-> Should both drivers clear their TX state before returning an error, as
-> atusb_xmit() does?
->=20
-> [Severity: Medium]
-> This is a pre-existing issue, but is there anything ordering the read of
-> tx_result against the read of ongoing_txs in ieee802154_sync_queue() in
-> net/mac802154/tx.c?
->=20
-> =09wait_event(local->phy->sync_txq, !atomic_read(&local->phy->ongoing_txs=
-));
-> =09ret =3D local->tx_result;
->=20
-> When the condition is already true, wait_event() breaks out without a bar=
-rier,
-> and atomic_read() is relaxed. On a weakly ordered CPU, tx_result could be
-> loaded before ongoing_txs is seen as 0, returning the result of a previou=
-s
-> transmission.
->=20
-> The writer side looks correctly ordered, since ieee802154_xmit_error() an=
-d
-> ieee802154_xmit_complete() store tx_result before atomic_dec_and_test(). =
-This
-> comes from reading the code against the memory model and has not been obs=
-erved
-> at runtime.
->=20
-> Would atomic_read_acquire() in the wait condition, or smp_rmb() before re=
-ading
-> tx_result, be appropriate here?
->=20
-> >
-> >  =09=09DEV_STATS_INC(dev, tx_packets);
-> >  =09=09DEV_STATS_ADD(dev, tx_bytes, len);
->=20
-> [ ... ]
->=20
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/YVrdzOuZQjjon2QjCwLUF1ZjZ0-ZrP3BSSx3BtEbUBfFMdy6V__lPvpFjrZ9BrDpcKOSLSh=
-g3C18MVyA1D230r2YCmOV6AmRslpvvJGY0lI%3D%40proton.me
->=20
+Critical: 0 · High: 0 · Medium: 1 (3) · Low: 0 (1)
 
-Confirmed both findings.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The shared tx_result race predates this patch. I'll clarify that v2 only ad=
-dresses sequential TX failures and handle concurrent TX separately.
+New issues:
+- [Medium] The commit message says forwarded TCP GSO packets can be
+  dropped with SKB_BAD_GSO after BPF End.DT6 decapsulation, but that…
 
-The MLME allocations have sufficient FCS tailroom. I'll drop the -ENOMEM as=
-signment in v2.
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but the
+  SEG6_LOCAL_ACTION_END_DT6 case in bpf_lwt_seg6_action()…
+- [Medium] This problem wasn't introduced by this patch, but the BPF
+  END_DT6 action cannot deliver decapsulated packets to an ordinary…
+- [Medium] This problem wasn't introduced by this patch, but after BPF
+  End.DT6 decapsulation a locally delivered inner IPv6 packet that…
+- [Low] This problem wasn't introduced by this patch, but the uAPI
+  documentation for bpf_lwt_seg6_action() does not list…
 
-The other pre-existing issues will be addressed separately.
+--
 
-pw-bot: cr
+seg6: fix transport header after End.BPF decapsulation
+
+This commit changes the End.DT6 action in bpf_lwt_seg6_action() so that the
+transport header is set just after the inner IPv6 base header, instead of at
+the start of the inner IPv6 header. It addresses locally delivered UDP packets
+being dropped and forwarded TCP GSO packets being dropped with SKB_BAD_GSO.
+
+Link: https://lore.kernel.org/r/179789762672.3133.8399021972368326013@kernel.org
+
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 77019262a2126..d226b753a92f3 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -7131,7 +7131,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
+>  		__skb_pull(skb, hdroff);
+>  		skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
+>  		skb_reset_network_header(skb);
+> -		skb_reset_transport_header(skb);
+> +		skb_set_transport_header(skb, sizeof(struct ipv6hdr));
+
+[Severity: Medium]
+The commit message says:
+
+    Forwarded TCP GSO packets can also be dropped with SKB_BAD_GSO,
+    as noted by Andrea Mayer.
+
+Can that drop still happen when the inner IPv6 packet has an extension header
+in front of TCP?
+
+ipv6_gro_receive() skips Routing, Destination Options and Hop-by-Hop headers
+through ipv6_gro_pull_exthdrs(), so TCP GSO packets with inner extension
+headers can reach bpf_lwt_seg6_action() in net/core/filter.c. The fixed offset
+then points at the extension header, not at TCP.
+
+Since skb->encapsulation is also cleared, the transmit path reads a TCP header
+from that offset:
+
+net/core/dev.c:qdisc_pkt_len_segs_init() {
+	...
+	if (!skb->encapsulation) {
+		...
+		hdr_len = skb_transport_offset(skb);
+	...
+		th = (const struct tcphdr *)(skb->data + hdr_len);
+		tlen = __tcp_hdrlen(th);
+		if (tlen < sizeof(*th))
+			return SKB_DROP_REASON_SKB_BAD_GSO;
+	...
+}
+
+With an inner SRH, the TCP data offset is taken from a byte of segments[0].
+For a segment such as fd00::1 that byte is 0, so tlen is 0 and
+__dev_queue_xmit() drops the packet.
+
+With an 8-byte Destination Options header, the byte comes from the TCP
+sequence number, so the result varies from packet to packet.
+
+The new offset looks right for local delivery, and it matches ip6_rcv_core()
+and the legacy mode of input_action_end_dt6().
+
+Would it make sense to handle the extension headers in the transmit-side
+parsing, or otherwise to limit the GSO statement in the commit message to
+inner packets without extension headers?
+
+[Severity: Medium]
+This is a pre-existing issue, but what happens on local delivery when the
+inner IPv6 packet starts with a Hop-by-Hop Options header?
+
+The transport header now points at the Hop-by-Hop header, and
+input_action_end_bpf() in net/ipv6/seg6_local.c resets IP6CB so that nhoff
+refers to the IPv6 nexthdr field. It then calls dst_input() directly, which
+skips this step:
+
+net/ipv6/ip6_input.c:ip6_rcv_core() {
+	...
+	if (hdr->nexthdr == NEXTHDR_HOP) {
+		if (ipv6_parse_hopopts(skb) < 0) {
+	...
+}
+
+Neither transport_header nor nhoff is moved past the options, so
+ip6_protocol_deliver_rcu() uses NEXTHDR_HOP as the protocol:
+
+net/ipv6/ip6_input.c:ip6_protocol_deliver_rcu() {
+	...
+	nexthdr = skb_network_header(skb)[nhoff];
+	...
+	ipprot = rcu_dereference(inet6_protos[nexthdr]);
+	...
+}
+
+No handler appears to be registered for Hop-by-Hop there. Is the packet then
+discarded with SKB_DROP_REASON_IP_NOPROTO, unless a raw socket accepts it,
+without reaching its upper-layer protocol?
+
+The legacy mode of input_action_end_dt6() also calls dst_input() without
+parsing these options.
+
+>  		skb->encapsulation = 0;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should the End.DT6 case in
+bpf_lwt_seg6_action() also clear the tunnel bits in skb_shinfo(skb)->gso_type
+here?
+
+A GRO-aggregated SRv6 packet arrives with those bits set:
+
+net/ipv6/ip6_offload.c:ip6ip6_gro_complete() {
+	skb->encapsulation = 1;
+	skb_shinfo(skb)->gso_type |= SKB_GSO_IPXIP6;
+	...
+}
+
+Only skb->encapsulation is cleared by the helper, so the packet leaves as a
+plain TCPv6 GSO skb that still has SKB_GSO_IPXIP6 set.
+
+On an egress device with TSO6 but without NETIF_F_GSO_IPXIP6, net_gso_ok()
+would then fail and the packet would fall back to software segmentation.
+i40e_tso() and ice_tso() also select tunnel handling from gso_type without
+checking skb->encapsulation.
+
+The native path does this cleanup in decap_and_validate(), in
+net/ipv6/seg6_local.c, by calling iptunnel_pull_offloads():
+
+include/net/ip_tunnels.h:iptunnel_pull_offloads() {
+	if (skb_is_gso(skb)) {
+		...
+		err = skb_unclone(skb, GFP_ATOMIC);
+		if (unlikely(err))
+			return err;
+		skb_shinfo(skb)->gso_type &= ~(NETIF_F_GSO_ENCAP_ALL >>
+					       NETIF_F_GSO_SHIFT);
+	}
+
+	skb->encapsulation = 0;
+	return 0;
+}
+
+Could the BPF path call iptunnel_pull_offloads() as well, and handle its error
+return?
+
+>  		srh_state->reset_ip6cb = true;
+>  
+
+[Severity: Medium]
+This is a pre-existing issue, but can the BPF End.DT6 action deliver a
+decapsulated packet to an ordinary local address, outside of a VRF?
+
+Just after this hunk, bpf_lwt_seg6_action() does its lookup with:
+
+	return seg6_lookup_nexthop(skb, NULL, *(int *)param);
+
+seg6_lookup_nexthop() in net/ipv6/seg6_local.c always passes false for
+local_delivery, which has this effect:
+
+net/ipv6/seg6_local.c:seg6_lookup_any_nexthop() {
+	...
+	if (!local_delivery)
+		dev_flags |= IFF_LOOPBACK;
+
+	if (dst && (dst_dev(dst)->flags & dev_flags) && !dst->error) {
+		ip6_rt_put_flags(dst_rt6_info(dst), flags);
+		dst = NULL;
+	}
+	...
+}
+
+ip6_rt_get_dev_rcu() returns the loopback device for local routes unless an L3
+master is involved, so the route is replaced by ip6_blk_hole_entry. If the
+program returns BPF_OK, input_action_end_bpf() repeats the lookup through
+seg6_lookup_nexthop_noref(), which also passes false.
+
+The native input_action_end_dt6() passes true instead. The end_dt6_local
+selftest uses a VRF master, so it would not show this difference.
+
+Commit fd1fef0c453d ("seg6: allow local packet processing for SRv6 End.DT6
+behavior") says that DT* should be able to deliver to local addresses. It kept
+seg6_lookup_nexthop() restrictive for compatibility, mentioning DX6 but not
+the BPF helper.
+
+Is the restriction intended for the BPF helper? If so, could it be documented?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the helper documentation for
+bpf_lwt_seg6_action() does not list SEG6_LOCAL_ACTION_END_DT6.
+
+The list following "*action* can be one of:" in include/uapi/linux/bpf.h has
+only END_X, END_T, END_B6 and END_B6_ENCAP. The copy in
+tools/include/uapi/linux/bpf.h has the same omission.
+
+The action was added by commit 486cdf21583e ("bpf: add End.DT6 action to
+bpf_lwt_seg6_action helper"), and the helper requires param_len to be
+sizeof(int) for it.
+
+Could both copies gain an END_DT6 entry that mentions the decapsulation and
+has "Type of *param*: **int**"?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228163024.2263747-0-leegun25%40proton.me
