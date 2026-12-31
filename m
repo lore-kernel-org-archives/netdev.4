@@ -1,73 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798687193;
-	b=cjAN187eQpXLmjtHO99y4KRtueN7V6AziWiMb1cm8T3OlQNwgzx/DMKGn7BvxdyFsKCg
-	 mh+gP/73kEr9dB3Uh7ckthUaBqjIGeGYPJ1Kv4pwtwxIbqccugPCGeALD/d4QZUmXurlk
-	 AQuZDc80ycKp/aTpeus5xhodgDDL2Vw4T6C8VCnnuhKnV0Scy+PAZIz1MJgJ4i3Y+Y27h
-	 SB5Ft3zNIlCh3bOVlq79tKEiZG6fqMnk2SCUSZIpirypEuJJ/ny4z2x4CzfdNY1pSfJs4
-	 1DQsawnQwBBcWP3VHpeZk6k/pHyytFu+0h8NMJOB82/96h0sxCRGAZxslg5o3wRWyYA==
+	t=1798687261;
+	b=zgmQDKpFo1Zvs2tlxZugUAeHgo/QcFV9GPzPdv9X67md0GvA5q+zdbOpJLyKHpDVybDp
+	 c5h8eYNVhT/O6qkgy+CnkYivCU4Vy8dRwreNJ7fZwqfG1oywiS2dhleZgBADTETmsIOvJ
+	 71/4kd1/ftIyPQDIhyGgRDje7P69qO7WsEz/mE0H2kkddHvmUCECWHGwmsJq0mKTl73X5
+	 kXWbsDPMGyUlOEC/ZacJwfrhZTM7HXCQctqgAlP9JTHisTcpthjQTaapLNb/rn/JQsThf
+	 zK0feu7R4W+xL1L/jpmbMPaigYeSuKrLGPa7nxDI36wr9zEmU5LvJama3PTOPvlqKtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798687193;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687261;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MKQDIgMLg1pCya4VhuzQrN9dLxucSl4jHvC6kx/Vm0U=;
-	b=n/Jm+jk2HdUoRRxOOB/IUvdel6TLk4rVvjqV5EgAYgRAHHjNvm2FtkXQFs9Z6XXrtY1e
-	 +ptDBi9X9J0uW3QTHiQfEM8I2ExQYAM8Urno1KhfiXfKz3Rz3oVRJykjYNB4DeUeS2tUy
-	 u/Pi3/CQA1lhwYTD59rADNFT81uRzgO1JkpYHo4hlXT4EnOIxxAsTHWg68pMvily/sC7E
-	 ih6RCz0vOKKQrG8NmP6SLfC8PWFL2qfHxxkadmaFc7BXFuBNCv4t7poJGw3RkDXYGtOWr
-	 E43pR80LfkRUKDDPHaEd6roLb2eBupl97TJb0UQWbtslWfsZI0h23lXWGIvBjBsT1Jw==
+	bh=NtBKPHkrOWnFrxjjQ6yViCxhUxT0NsR6rAnngtjD9Es=;
+	b=QB31uUBSS99z7LE0Z0TN0MYc+2ib0y8Nv1fHle/muNLhQSuSAB+XvCMXcUJRV8Uov0FH
+	 LTLT819CEdFdhlZmY3N39CK8FYe3q9qVjAm3yiJ5Hc3UexFuF+WXNvso9bDHiH3a3aGm8
+	 6WAqX7mscHreO4WlWuDiICPegEZ5YaWfAReIodvMAGuuoNgNsXyl6EYjYJ+NUdT9RIx+c
+	 NT01PTjBgYONfvJ0YQlri7GdTeSqtZAFmRcddcrRuoWm9dxmrXcsAdn2eM3lwQmZQfP2A
+	 b+lg3Yl2jOjJLgqsj+6iC5lF1xG44qJB8AR0CeyBvhNhX405jbZFSQABwpxMDPomPzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TnF2ybQC;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96642606A685
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 03:19:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96642606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 06740f6404c911f29a56ed5b684f684d-20261231
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:1d8fd190-f989-4f83-bbcb-3b32ca918b4a,IP:20,
-	URL:25,TC:0,Content:-25,EDM:0,RT:8,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
-	ION:release,TS:28
-X-CID-INFO: VERSION:1.3.19,REQID:1d8fd190-f989-4f83-bbcb-3b32ca918b4a,IP:20,UR
-	L:25,TC:0,Content:-25,EDM:0,RT:8,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:28
-X-CID-META: VersionHash:7db8b62,CLOUDID:5f1a8d27c3b9c781137e0737ea1c32de,BulkI
-	D:261231111948AAW36IBO,BulkQuantity:0,SF:17|19|66|78|102|127|153|850|865|8
-	98,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:11|82|99|1,File:nil,RT:nil,B
-	ulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR
-	:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 06740f6404c911f29a56ed5b684f684d-20261231
-X-User: zhangminghui01@kylinos.cn
-Received: from localhost.localdomain [(114.244.3.119)] by mailgw.kylinos.cn
-	(envelope-from <zhangminghui01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 578288207; Thu, 31 Dec 2026 11:19:44 +0800
-From: Minghui Zhang <zhangminghui01@kylinos.cn>
-To: netdev@vger.kernel.org
-Cc: edumazet@kernel.org,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Subject: [PATCH net v2] tcp_cubic: validate runtime beta changes
-Date: Thu, 31 Dec 2026 11:19:21 +0800
-Message-Id: <20261231031921.338100-1-zhangminghui01@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0AE606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 03:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C0AE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TnF2ybQC
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f5a104417eso61217325ad.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 19:21:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798687260; x=1799292060; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NtBKPHkrOWnFrxjjQ6yViCxhUxT0NsR6rAnngtjD9Es=;
+        b=TnF2ybQCzuCHfZBHEKCZ6Fhrh6se74d2VFl5HWDBiLzBKdUIdhPdIX0F/TUE7dsTCz
+         iEr3SzwAXINyIrH0+tBtXb1zuASTLMx0ZAmZMzL4ZrSq4nzVng3I6JXHbfBcA/9o4jeY
+         yEVBHuOGembuMLnIVOlkTim+6LEiuBDt36qGaCFhE/BM77foCn6SNgqDriwbTkElPTIW
+         qAqD8F18yjeWdH3fAUwjHUSCb39Sx27Hb6jMw/nNhwXoO1XXW3FqBOA2qr7w6+izi7z+
+         tDEBgAXmpqIlO1bWxSlmcjwC1Z3xwVayCHNQfF/JdYgK1Tkd8uuuyNdFs/Si9enInzdk
+         V4XQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798687260; x=1799292060;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NtBKPHkrOWnFrxjjQ6yViCxhUxT0NsR6rAnngtjD9Es=;
+        b=jPbkEfle8tCYByru2kpugAH4LwUPNocwiDEVZZQIwFnxGsNeCxHuWrWFI31J6qLj9s
+         SueIYB/18Q7U2hIyWVAATZRIvJ1Fpkb8e5RzmFIu6kPGYo8w9Wk+d/E4N0XwtJZ7fwHn
+         M1UHww8XLU3MjGSKWnzWDag1FCK6MWDgOjxazwOLFh/lAD2Lsm/uZAEf2qpUThm5bGIW
+         D/01DIpnw9JQXSToa6IY7EcXUcfyGaFmsnxgdFxKpqrlR1KekQCyvdzXsA+xOht7Xxg5
+         h0zhFqU4LlHQtVv/QJrzoNFXhVrYSxHKpzGOFh6uDgq3DteNc/qjyqI3qppE6oIU/kHs
+         wDtg==
+X-Forwarded-Encrypted: i=1; AL+hErGIF0YQwhRe7WPNaB5dbx4vXIDnCiPlNLsSPLs/LUwyuMuiSoYQm93mDcWcYMaaBzHfrKnYViQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvHgI2aQ3411vJV+oUxR/6xgyOXXtikzHhkUy8h3zKZlV6aPGn
+	0OAAfpyMcs6H43sdzu/NsPA3j1TEPYrEfOBPQnfo5JTibYl3OGSKq3bU
+X-Gm-Gg: AZFdTZfWmCPJbGvxL0x96V4VlqySum0DiQzxbx+j3R3N5XlBquWObYZKiNiySFYGEow
+	25062jUqCjByK6SF3B0xKOdMa+dfadin8xd7gPJj8/WvD3X8FU09SgBheC6DqtLx2xehX+DMJwG
+	WpMxm98C7Lgtuu+3KtOkNNlh8ZKklgEESvuYpckck/1lrqdgmFfubEeUidS6NKLZYyZXS+jzeUj
+	Ta5Ca30fHC9PsGxCcqEZ/Xz2c4v97xkV8vtAn5sPH+jps+T0KKE9MewPXRc155cmYnBTZIovA0D
+	k0Bgd55vovFZdGmt3VYGL92m4O8YyPwjGeGM5SMRcJoGKf0q51TsCjp8MKtJQLKOTqXXNYWqKSO
+	p0XJV6kSbZ/raZ4vnVVfxkwCMhJCpAJ4dAR4ePHc+fgYbM++A5Z/bqcngzmPgYvBmMZ2sf7yEqt
+	I65QaM+X9PkoDyeOA5Ve32Gij7lvCviY2fmOV9bxUcuDE+V+u+cB5DY2RYZwNDCZM2dBXt/b9d2
+	JcBMo+G9G5vj/fqMUo/ZvfWXNyBp5KPsrnqPouzuOjs6VnIo6xcR0CZEjFuyJpHnTDQcz40vs3X
+	UPSiYf9ncch1aS06f8tTFqzPx4cliN0vgSDgqHlBODnQoyY+In2KF14=
+X-Received: by 2002:a17:902:e811:b0:2f5:33bf:1f0e with SMTP id d9443c01a7336-2f77213c462mr171456445ad.13.1798687260361;
+        Wed, 30 Dec 2026 19:21:00 -0800 (PST)
+Received: from cqian-s3.. ([175.159.214.250])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm226464455ad.53.2026.12.30.19.20.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 19:20:59 -0800 (PST)
+From: Ginger Li <ginger.jzllee@gmail.com>
+To: Chas Williams <3chas3@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	linux-atm-general@lists.sourceforge.net,
+	netdev@vger.kernel.org
+Subject: [PATCH net] atm: br2684: Set up a VCC under devs_lock
+Date: Thu, 31 Dec 2026 11:20:55 +0800
+Message-Id: <20261231032055.728828-1-ginger.jzllee@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,119 +102,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cubictcp_register() checks beta at module init. But beta is still a
-writable module parameter. After init, root can write an invalid value
-through sysfs. cubictcp_recalc_ssthresh() then uses it directly.
+br2684_regvcc() adds the new VCC to the list of the device, drops
+devs_lock, and only then fills in the fields:
 
-If beta is negative, it is converted to unsigned in the multiply and
-ssthresh becomes very large. If beta is 1024 or larger, ssthresh can be
-equal to or larger than cwnd, so packet loss may not reduce the window.
+  CPU0 br2684_regvcc()      CPU1 br2684_start_xmit()
+  list_add(&brvcc->brvccs, &brdev->brvccs)
+  write_unlock_irq(&devs_lock)
+							read_lock(&devs_lock)
+							brvcc = pick_outgoing_vcc(skb, brdev)
+								list_entry_brvcc(brdev->brvccs.next)
+							atmvcc = brvcc->atmvcc
+							bh_lock_sock(sk_atm(atmvcc))
+							-> NULL pointer dereference
+  brvcc->atmvcc = atmvcc
 
-Keep the parameter writable because it is already part of the module
-interface. Add a module_param_cb() setter which validates the 0..1023
-range. Use READ_ONCE() and WRITE_ONCE() so a loss event sees one
-beta value and does not race with a sysfs write.
+Fix this race by initializing all vcc fields inside devs_lock.
 
-The setter is also called for boot parameters, so beta is validated
-before cubictcp_register() runs. The init-time check is dead code;
-remove it. For CUBIC built in, an out-of-range boot value is now
-rejected while parsing the command line, so beta keeps its default and
-cubic still registers; previously the value was stored unchecked and
-made cubictcp_register() fail, leaving the system on Reno. For modular
-CUBIC, modprobe passes the value at module load; a bad value still
-fails the load, now during parameter parsing.
+Found by an experimental static analyzer for concurrency bugs. The
+bug was further examined through source-code inspection.
 
-Fixes: 6b3d626321c1 ("[TCP]: TCP cubic v2.2")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260930100937.206377-1-jiayuan.chen%40linux.dev
-Signed-off-by: Minghui Zhang <zhangminghui01@kylinos.cn>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
 ---
-v2:
- - remove dead beta check in cubictcp_register()
- - document boot-time behavior
-v1: https://lore.kernel.org/netdev/20261224093647.671557-1-zhangminghui01@kylinos.cn/
+ net/atm/br2684.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Tested in qemu-system-aarch64: an out-of-range tcp_cubic.beta= boot
-value is rejected at parse, cubic still registers, and sysfs writes
-re-validate the 0..1023 range; a valid boot value is kept.
----
- net/ipv4/tcp_cubic.c | 37 +++++++++++++++++++++++++++++--------
- 1 file changed, 29 insertions(+), 8 deletions(-)
-
-diff --git a/net/ipv4/tcp_cubic.c b/net/ipv4/tcp_cubic.c
-index a88e4bf86150..81f37fa68057 100644
---- a/net/ipv4/tcp_cubic.c
-+++ b/net/ipv4/tcp_cubic.c
-@@ -61,11 +61,32 @@ static u32 cube_rtt_scale __read_mostly;
- static u32 beta_scale __read_mostly;
- static u64 cube_factor __read_mostly;
- 
-+static int beta_param_set(const char *val, const struct kernel_param *kp)
-+{
-+	int new_beta;
-+	int err;
-+
-+	err = kstrtoint(val, 0, &new_beta);
-+	if (err)
-+		return err;
-+
-+	if (new_beta < 0 || new_beta >= BICTCP_BETA_SCALE)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(beta, new_beta);
-+	return 0;
-+}
-+
-+static const struct kernel_param_ops beta_param_ops = {
-+	.set = beta_param_set,
-+	.get = param_get_int,
-+};
-+
- /* Note parameters that are used for precomputing scale factors are read-only */
- module_param(fast_convergence, int, 0644);
- MODULE_PARM_DESC(fast_convergence, "turn on/off fast convergence");
--module_param(beta, int, 0644);
--MODULE_PARM_DESC(beta, "beta for multiplicative increase");
-+module_param_cb(beta, &beta_param_ops, &beta, 0644);
-+MODULE_PARM_DESC(beta, "beta for multiplicative decrease (0..1023)");
- module_param(initial_ssthresh, int, 0644);
- MODULE_PARM_DESC(initial_ssthresh, "initial value of slow start threshold");
- module_param(bic_scale, int, 0444);
-@@ -339,17 +360,19 @@ __bpf_kfunc static u32 cubictcp_recalc_ssthresh(struct sock *sk)
- {
- 	const struct tcp_sock *tp = tcp_sk(sk);
- 	struct bictcp *ca = inet_csk_ca(sk);
-+	int beta_val = READ_ONCE(beta);
- 
- 	ca->epoch_start = 0;	/* end of epoch */
- 
- 	/* Wmax and fast convergence */
- 	if (tcp_snd_cwnd(tp) < ca->last_max_cwnd && fast_convergence)
--		ca->last_max_cwnd = (tcp_snd_cwnd(tp) * (BICTCP_BETA_SCALE + beta))
-+		ca->last_max_cwnd = (tcp_snd_cwnd(tp) *
-+				    (BICTCP_BETA_SCALE + beta_val))
- 			/ (2 * BICTCP_BETA_SCALE);
- 	else
- 		ca->last_max_cwnd = tcp_snd_cwnd(tp);
- 
--	return max((tcp_snd_cwnd(tp) * beta) / BICTCP_BETA_SCALE, 2U);
-+	return max((tcp_snd_cwnd(tp) * beta_val) / BICTCP_BETA_SCALE, 2U);
- }
- 
- __bpf_kfunc static void cubictcp_state(struct sock *sk, u8 new_state)
-@@ -505,10 +528,8 @@ static int __init cubictcp_register(void)
- 
- 	BUILD_BUG_ON(sizeof(struct bictcp) > ICSK_CA_PRIV_SIZE);
- 
--	if (b < 0 || b >= BICTCP_BETA_SCALE ||
--	    bic_scale <= 0 || bic_scale > INT_MAX / 10) {
--		pr_err("tcp_cubic: invalid beta %d or bic_scale %d\n",
--		       b, bic_scale);
-+	if (bic_scale <= 0 || bic_scale > INT_MAX / 10) {
-+		pr_err("tcp_cubic: invalid bic_scale %d\n", bic_scale);
- 		return -EINVAL;
+diff --git a/net/atm/br2684.c b/net/atm/br2684.c
+--- a/net/atm/br2684.c
++++ b/net/atm/br2684.c
+@@ -583,8 +583,6 @@ static int br2684_regvcc(struct atm_vcc *atmvcc, void __user * arg)
+ 		else
+ 			dev_addr_mod(net_dev, 2, &one, 1);
  	}
+-	list_add(&brvcc->brvccs, &brdev->brvccs);
+-	write_unlock_irq(&devs_lock);
+ 	brvcc->device = net_dev;
+ 	brvcc->atmvcc = atmvcc;
+ 	atmvcc->user_back = brvcc;
+@@ -599,6 +597,10 @@ static int br2684_regvcc(struct atm_vcc *atmvcc, void __user * arg)
+ 	atmvcc->release_cb = br2684_release_cb;
+ 	atmvcc->owner = THIS_MODULE;
  
--- 
-2.25.1
-
++	/* br2684_start_xmit() uses the vcc as soon as it is on the list */
++	list_add(&brvcc->brvccs, &brdev->brvccs);
++	write_unlock_irq(&devs_lock);
++
+ 	/* initialize netdev carrier state */
+ 	if (atmvcc->dev->signal == ATM_PHY_SIG_LOST)
+ 		netif_carrier_off(net_dev);
+--
+2.46.0
