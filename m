@@ -1,62 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740269;
-	b=BvN02NOPAePXJj00GKhPo8J0tpQqQ0jFzVhBbxdnwUv2hn9+CAn8R0zbWe+Jqqx1UmN3
-	 S2kECKOT0HdTWXQ9GZvQyiAQjwBUojzku2U6GRL74qi8DJ8ha0oGxPMuCUJk6QYQVS1x8
-	 3XrEM6NO2YtgSZiJeZyqgKVHXZg/ZuHnenFAJOpNRVvRDnvPGvIz/ixWSlhcmJW9PMPy7
-	 2WTOJKbQ4aQeL93plq71NCCY04NQdkkwloe528M5dNC1vHeC4KboENHSuddNbhIo1JmkT
-	 88Zc1G4u6g1pckCwd6HriPq466Krvif1oSCMegMXycW23f2aJ1Nj8WRXG1ytdePxDwA==
+	t=1798740613;
+	b=vBJ4SB1wsToCxfHtL4HFeXA9fyEKaJfcWqPUFt6PC3lOYoBUUW3JS0e3tJxu29L3DmP1
+	 idtP8cl+4B0NakvA0fQM4T+kp4SJGzsORlVlZx9TfSOFYU0QFmUQt+V5P1+8scaUXhCQo
+	 KSYXHpTnpShyYkABFSM5+HDpcuonlk3cmsJvW5eliO/CcTUsVf8suZ43FbHUgz3rSh4Bm
+	 /8u+ug13dsapgT51B4nA0A0lLHqJN/12jTKQrCzZLGMk5K9O+Mbeb0YHGH76ym9xTloAp
+	 9/TTkhGZBk7GVKCNpPVK6kNCTMt4XeuwEyzkJStpGvOivK+3ztanYoO6EMT9fr6wW2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740269;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Message-ID:Subject:To:
-	 Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=bETyVJ0qqTNMXOcXDyR3GxIXizqx4u59HypU/JepU6Y=;
-	b=dtrw20/iriXT0F/cZUDsZWMAXSQ8lvXnszddXhRemtZ/EBfBoMmMvttAPz+USW7CAPDl
-	 0OJXK+K0p82m+nAizUSDpekA1tc8pvbJeAqIM0YDtYAJUU0R9Br2j17b9RGn9CsTDu7h/
-	 83vK9QPZxqd1BV4ATP8vbCqZTFpJ9gfSXyB4IO1S4sIPeDViCaT03Jzs2N7m+NvbVrOrc
-	 z2RFAHNzSS5pto63wIgJ6IjanNxQgIrzrrI6NsaGYnEsrMQmRJ+7aHjxta4cXX0LU9xbv
-	 sKQgi72OiUgGcNbBklnmPsNZBbiaEte2/wjD2pSCWz0CoIbidTyaKFo5X8GFAjMQmMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740613;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=xsLIZla55CHP1Xkm94zlUhmjgb7yvik4/YwRR6nDxR4=;
+	b=XdX1vU6UyrJRl2JGRESrOmn8f5Y2IT9NnM6aG+h0OmoWKTtjSlK6vT6Zjx/KDMX2+fw9
+	 r1OwxU3vBy4xtwfbPDF/qMLpud2JBKpySdXzPpRXuwOF7z0vq9Hb9xnayFXn1gJrwS4T6
+	 uCTce1lotR2t9c+fZ6rZQoj35Tkkq63oDkPN3oq6qOZTiEqs0XPuCkbash6NKcv9eow/X
+	 DQ1bi7+b3m0tRRKWprRxBCccIUrVdfBYNRnAeM8Hi/Qr7i3DsUeeS+TQg/k5D5uMXJuwS
+	 mHdpr0Xagf5gPnepJOAf7GJNYZViR8M2enjBDb/yX+WbPD6VCxVBtDJQf6hlSy1YA3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=LFE4jJUG;
-	arc=none smtp.remote-ip=62.149.158.218
-Received: from smtpcmd01-sp1.aruba.it (smtpcmd01-sp1.aruba.it [62.149.158.218])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUJTzEQp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43848606A683
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 18:04:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43848606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31778606A683;
+	Thu, 31 Dec 2026 18:10:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=LFE4jJUG
-Received: from beng-casa.benettiengineering.com ([87.2.175.133])
-	by Aruba SMTP with ESMTPSA
-	id jKVix12fULOpzjKVixQCoi; Thu, 31 Dec 2026 19:04:24 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798740265; bh=4eqXb2w2fBbLPtdU9ka0hsYmbMIqllR3nag0u36kXMs=;
-	h=From:Date:Subject:To:MIME-Version:Content-Type;
-	b=LFE4jJUGcNE8rmfKoecYNrQLtSfr0HRjiTjWS5ZDOtHKZhudKrYDSCWpSxFT860GL
-	 0Rw/MPaNhWRRQLCWR0jRF9XWYL1l0QENw4789lmwj1oHv0k8+zPwqjPUGuvYxlHq9H
-	 7vW0h33yh9sQpM8hkGS1AME96k0UgOHjKeV7AIOAmu+JWLK1yUSeDMIap2IKoa4VLK
-	 vw1/4bkEt5svsbEE9gXQRHvkSz6LqQUK9qN4cZMJhfTgIGuKVbqMmwS6sniiGyXuBb
-	 0Lel2tO/mHOrWk+AhkP4IRJTRWAv4vKv51v7gplLGveeqZmR47XpkBlMSYEDSZ51DT
-	 h7CpgnNBCdsZg==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Thu, 31 Dec 2026 19:04:22 +0100
-Message-ID: <179874026250.2065838.6055071206807447815@benettiengineering.com>
-Subject: [PATCH net v3] net: phy: realtek: Reset after clock enable
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUJTzEQp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D4221F000CA;
+	Thu, 31 Dec 2026 18:10:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798740613;
+	bh=xsLIZla55CHP1Xkm94zlUhmjgb7yvik4/YwRR6nDxR4=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=IUJTzEQpfG5WU445sprKIkurcXa/0OINo0L5zKBNJjkVKEBXq19T5soVz+uCWqtRy
+	 BtZBvZ2wF+0crL/KR5NOsC55G259ZVmFD2WouHTEfV18NpRHOPx7Ksh/arv3qlsyXL
+	 6RLGFU7qLBg9mGwG7oATAAIHby+z7Ma21lJ7v+xPaPCiHd4a/8RsoeXd44c6E5tn3A
+	 KkQgPY4hh9oo89EMCLBJMIh1cjplNSBJ3j8aKel9KfH+tJ2GV985wTMDCF3w5VE12j
+	 crgdzYdnUm55z09QD3XD0HSekvYcATAXRlD6o3WZEJWLGXYdXgKb6b1VgUizt6sMZ+
+	 xkioDqRdP8cJA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 009283808211;
+	Thu, 31 Dec 2026 18:10:12 +0000 (UTC)
+Subject: Re: [GIT PULL v2] vhost,virtio: fixes, memcg accounting
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261230165138-mutt-send-email-mst@kernel.org>
+References: <20261230165138-mutt-send-email-mst@kernel.org>
+X-PR-Tracked-List-Id: <virtualization.lists.linux.dev>
+X-PR-Tracked-Message-Id: <20261230165138-mutt-send-email-mst@kernel.org>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
+X-PR-Tracked-Commit-Id: 17761b73b318d3d4b512ec6bc22dd7199bdfe1f2
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 35dd26af0359382df4ac31d93fd97c1111730014
+Message-Id: <179874061167.4125937.15307830351865768412.pr-tracker-bot@kernel.org>
+Date: Thu, 31 Dec 2026 18:10:11 +0000
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, bobbyeshleman@meta.com, cuitao@kylinos.cn, flyingpenghao@gmail.com, flyingpeng@tencent.com, mst@redhat.com, oss.patchbox@gmail.com, physicalmtea@gmail.com, pulpannie@gmail.com, stable@vger.kernel.org, stjepan.poljak@gmail.com, yangguikun19@qq.com, yhlee@isslab.korea.ac.kr
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,81 +67,16 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfA+46LRBPe/WKeOFgNM2Oj6FrTKy2CnsRQrmZc9u9OCebxhndsAlJkRhdngI0Gp/Cmk/WGDslHNnx0FFlXyK0GgaIomibVxVjAy3wUbPoWFbH7N2mTS0
- IMoD/RkWN/Vaykc3cLWWAZSONSH2SCaWG2Y1F5KjEftAS7KMxKglvDpJv1bGlFqqu+LvWjabcb9jNg9jm67aTOEX4Ll7DjSArgP5jejpvwmdcd13BurEPBiT
- si/YcE6+/uiDVcCq3QW0yJsJD59nNwzIfr4HbDWHvqhlolJeVhWIdfjRi5OLZrGqZnbrrigBTYcMLTPhFXD3uicYg3JGtWU3ap+Sl4tK6F4ur77Bls2T3LOH
- 8WseEx6S41KCsBf8pGQZk+jpomotTf9wi/z2EAkxgZAmu1GrDHMDxxHltfz7b2VflOkDHZUzRP7A7/+ceQq0KjM5byrqU2pbKJXt0H801oP3FcP0fmJNshpD
- oJ1di4nItgqaxqrVNGfGmODVmGoOWjdSdGWIIKsupJ/V5u+o0PookbdPFlEuEw2PM9q+UXgm62rGnZOku334Xl1Cp5gTxgzfL1GK5WBDF4u0oCtrvU31JosK
- JT1O6eP0gF9v6J5FQ73ZFGVI
 
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
+The pull request you sent on Wed, 30 Dec 2026 16:51:38 -0500:
 
-On Radxa ROCK 4D boards we are seeing some issues with PHY detection and
-stability (e.g. link loss or not capable of transceiving packages) after
-new board revisions switched from a dedicated crystal to providing the
-25 MHz PHY input clock from the SoC instead.
+> https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
 
-This board is using a RTL8211F PHY, which is connected to an always-on
-regulator. Unfortunately the datasheet does not explicitly mention the
-power-up sequence regarding the clock, but it seems to assume that the
-clock is always-on (i.e. dedicated crystal).
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/35dd26af0359382df4ac31d93fd97c1111730014
 
-By doing an explicit reset after enabling the clock, the issue on the
-boards could no longer be observed.
+Thank you!
 
-The Rongpin PRO-T507 has the same problem: the clock of its RTL8211F
-comes from the Allwinner T507, and the PHY is out of reset before the
-driver enables it. Autonegotiation completes, but the link drops within
-a second at 100 Mbps and never comes up at 1 Gbps. With a reset while
-the clock is running the link is stable at 1 Gbps.
-
-Fixes: 7300c9b574cc ("net: phy: realtek: Add optional external PHY clock")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20250724-phy-realtek-clock-fix-v2-1-ae53e341afb7@kernel.org
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-[only reset if there is a clock, only at probe, add the PRO-T507]
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
-Tested on the Rongpin PRO-T507 with Linux 7.4 and 7.3.11. I don't have a
-ROCK 4D.
-
-Changes in v3:
-- Only reset if there is a clock (Russell King, Florian Fainelli)
-- Back to phy_device_reset(): with PHY_RST_AFTER_CLK_EN the FEC driver
-  would also start to reset this PHY
-- Drop the reset in rtl821x_resume(): it also runs when the interface is
-  brought up, after config_init(), and would undo part of that setup
-- Add the Rongpin PRO-T507 to the commit message
-- Drop the Reviewed-by tags from Andrew Lunn and Florian Fainelli, as the
-  code changed
-- Rebase
-- Link to v2: https://lore.kernel.org/r/20250724-phy-realtek-clock-fix-v2-1-ae53e341afb7@kernel.org
-
- drivers/net/phy/realtek/realtek_main.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
-index 460184e1e6d5..47839d9768c8 100644
---- a/drivers/net/phy/realtek/realtek_main.c
-+++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -747,6 +747,12 @@ static int rtl821x_probe(struct phy_device *phydev)
- 		return dev_err_probe(dev, PTR_ERR(priv->clk),
- 				     "failed to get phy clock\n");
- 
-+	/* The PHY needs a reset once its input clock is running */
-+	if (priv->clk) {
-+		phy_device_reset(phydev, 1);
-+		phy_device_reset(phydev, 0);
-+	}
-+
- 	priv->enable_aldps = of_property_read_bool(dev->of_node,
- 						   "realtek,aldps-enable");
- 	priv->disable_clk_out = of_property_read_bool(dev->of_node,
-
-base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
 -- 
-2.47.3
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
