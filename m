@@ -1,68 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798675417;
-	b=s8ZFwFJUVT7GHOPpNh0sEDuFpD3J9IZB0UYjKmV6e56O5yK4KU6BRlbcXR9a7fZD+4Cw
-	 zLIOKRSICAT2MdiDf36B4MjCQ+P5SSj0J7yCitePGuq0zATJKlXb3qF6PTVe+NxxiSmuL
-	 uectvXe80kkExxBccS/hQmpltKOxHZAJwvDr6WNzrzsMrZ6RNqaQBZ3wVCtFDC2aMbPlr
-	 lYXMXXw6QewZgsuyBbWhGsaU+E4LGvhF7o74vFO8+1xs8y2sVy7WLywE7zlNs5k0k1kji
-	 q8Un5vBWnbHVvLKuO6MctsZtlEMvBQSjnoY/UDtYvS4wmDD9p2haKMLPPVg0zc8HJhg==
+	t=1798676135;
+	b=hLUdT745RDznOU5FrB1AF7Ad1tG0ojRAV50tBvHlwNoNkONCZcCzoR6D77tDcFwkg2Ea
+	 MQs1/2eW6FxW6TCq39OhVHZxjj1k0kgUj2xx8tBrHVT5fpI+xLa1SrMsbMqNuZ9G3xlx6
+	 LHFV2DnlMCTV6jZYAQmckXAuxqe92yGwB/GCJHG0NJGQ/vka14B39HeN2nSQ11uka5Mi3
+	 FvSMr6J1ReP9kGiw5b4RjlluUV+7jvHZA9Op9YtxGJWY8JU5KgwSGF2lC/DnyMIQbydkK
+	 XF7gVQB6n/YAFLNA+5WNTB1RkK/Uxgaz9LIZMwhUnhS6K2Y9H6koIkiS/qBt3p1IHZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798675417;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=MzhfTta5K5rZqq1MEgWieUpnzQRZf4aC0xnqN4G83bU=;
-	b=qfUkTisEwy7AVXf3Cs/5ib+gV0Ac2q+meWYUpNcNPM/poVNElj6U510ZtasRB9KJaLhx
-	 9jsp6gpEb+PqKiAPnS6y4MEWKZDwYjsx56KpMuRDy+lq46LIjDR51Ey4EPUvSj852Mj5w
-	 Fq1C7YXdsJQk6HrCVdk3C6/caI4hpAIaQvKHL2jVQf9b/ZkMkswwFryRAzQeV8ZY+mlpu
-	 yqvGWsu+tkwGxu3ducThGUaL7SvsB128Xyd2s+gtaz1oLCdfkKdKeXYgtzxGifRbN6gCH
-	 jlfJwvvmqhIIF3Q3kiJ2k8M0iKtLj95YcvcX02W+jyxluiS4oduT4cV00JkeFJNGy5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798676135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qrseN4fJXt/Rk20o2E8tn3f1KjDuiCOBacPBAEVcXDQ=;
+	b=oIF1tAEOjNk5Z0A7aQAcFg4zSM4kTddFt0Q9rVfVhSAce1CDQKHivDu68JHLxz4sXpC7
+	 r6YJ7InmCvWhk77wEOHkzhz09Zjl8KVS6VrvL2vUosnPMho0Xf0MfTZLdhHUHPqqtwY7p
+	 gNfF01RenWdgD+f7DydIqaCJcuAv9pMiWT+NzdmNqpHjE2LEIR+UTiFBBtl18/UAYrJbV
+	 oCwcqcAOjuLJYvQhcah9dvNhQQ20Pm0AFUE0ty/I5g93DrUXn3RqH0d6NYpTAB69q8Twd
+	 0mCWmbXtDmLiPj3my6GvshxH+xAEPNyxj0y+N/JUSKRzAu8l1x1LzJBDDJO3NuL0J2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=YhGKe1nx;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JOvTu9ol;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD7A5606A31F;
-	Thu, 31 Dec 2026 00:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD7A5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E9B6606A684
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 00:15:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E9B6606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=YhGKe1nx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=MzhfTta5K5rZqq1MEgWieUpnzQRZf4aC0xnqN4G83bU=; b=YhGKe1nxwp026m3ZzAR93Gjm3f
-	3FhSXji9d2rfuzken6RqJlDqcmHxCTlLPmi64iC4W+J+ot6wetl8K/O91G+qW30cgFyKEBlMIYdkp
-	yYSQ/KXlTW8gONdoQMd7UCh3axF0K6u28AM4LG6H/SCyBCwURznI8bZr3F0Ba0UPxgFI=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xj3dZ-007fXq-8Z; Thu, 31 Dec 2026 01:03:21 +0100
-Date: Thu, 31 Dec 2026 01:03:21 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Minjun Choi <sbfmt06@gmail.com>
-Cc: Nikolay Aleksandrov <razor@blackwall.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-	Ido Schimmel <idosch@nvidia.com>, Jay Vosburgh <jv@jvosburgh.net>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	bridge@lists.linux.dev, bpf@vger.kernel.org
-Subject: Re: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for
- Ethernet devices
-Message-ID: <c23ea81a-e34d-4934-b495-ca90ca5af7ac@lunn.ch>
-References: <b768de97-473c-4e5b-9ab1-324bc57971d0@lunn.ch>
- <20261230232746.1618-1-sbfmt06@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JOvTu9ol
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38ab327ff1bso4876912eec.0
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 16:15:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798676134; x=1799280934; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qrseN4fJXt/Rk20o2E8tn3f1KjDuiCOBacPBAEVcXDQ=;
+        b=JOvTu9olvNSORbByywgsGXKrC8H2vVxBaDtKYuwHk3HswMDi0kSJ5D6t2m7NfX8PyW
+         I/qbtzKvMrCPCAOYvEtiQ6mTHsb2qivMfG6MBRsu6t/XI9wsXTohzoHUTPTbeaV+QrZN
+         +tMbSCsOioOiJ4bG1FhojXQ8JXX31xlemXJYUMSZL8X+sB3KlUQ3OmzsV09fpTgx0qXA
+         FbWN0CCUXfi6UKhRt/gd3eEjOchyfFJHAf1RjOlI8U+lIoAw7SJ1yzXqBUGBn8qktWUn
+         5YW95nuFmX5k1BPURqzePsEOnGMf1p5tqwTJ7t0IKnPzCFXWBrftjgBLt1vqyN+7n2JZ
+         NvoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798676134; x=1799280934;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qrseN4fJXt/Rk20o2E8tn3f1KjDuiCOBacPBAEVcXDQ=;
+        b=MPpu+47cckdmB0vZIhHPkp4C/LAfPENupNUedcEc9eCa8DKPEM0rQAznZVjkMa33at
+         MBoOKDEM/zEIkwcY03DVSIW28n0iq93uOtWw1NTbHv0wrL7AQzuK6kapwt3JFZSGa4cl
+         T13fhDl3ON7ABoy7ovQDGnHD4tMsw+22LpGOFetmCNG5HaEjSBlFCN5dZkbPtxdoPtbJ
+         yIX3Qvc2xb+U0iFDjcDetj/B+aIgPggK1XOHX5OjkwCrqBlTMMuc/6yMUaxSkjuyNEnp
+         /YyYXW2ImgrVbmvzLrQmNtykgr5pzhlNGo1LPwvGhrY6VK9HoLBSgnwaaMmUkc06SIxt
+         BM1g==
+X-Gm-Message-State: AB4q+uExRJEuONsA3my8magPmAF349jhffD+uwrXJ2apIDjVLhHlhGTs
+	tKaLmSLVyf9N9OmyODvxJDU2U38/TDly4u4UEC7pEyBT+diJFifQw208
+X-Gm-Gg: AZFdTZcDDJggxkSqMyhkcjg9QEgCADefI6rBnbfHKqbfPkLYELBZ2JvWGxHLyQxhdIR
+	LpapbXImohObI3A5Q0ekjny9YG1kXVAqrY2EDJeK7/wkgg50uaQz7E1jObdirgVsSPa+VgQETCt
+	GbORM/nC5gn5axXimyiyJ/Y3kGXCJVLka+adUas0U0V781C/1TfwKPIkTC0EDlEkXJlR0wgoRZ4
+	Haa92NoqMOIUcYsO0DA/AeAVJrkfJSK+lvVJ40wbPOkQdm1XqGDYEz6Uz+Dm87KHP351jZnfD55
+	baAAUON6U0DgQUr6AbXBkIbiVACPxPIqxoyxZpzgE8y3uM/0kwwrPNASH6IpsT77bGQCBWEgXpi
+	ahOZ7WY9TFNlxPq2qPckiCA+nBhNREL+7sjfn90SNJLFZaI7DN4sM2VC9PXyjs7DKBMWh2FoDrX
+	tWWGPfL1kQ+ieijmn4StFcV3y4KFWDKkCRBM8dVI7aIdDcGsGOrW88oS07zSkSdlIZW6AK/oJkK
+	pTxVNaPZTc2drggZsciFIgcOaMt5sgn7Ls4k0KkwLHsazKo1N6/uF5t6RkW7pDvRtbMuUvE06hh
+	Ocv4YRJP2uxTmc8mBMNcdcIXjqcRppi3IvpjFAiguYXjfVY+wgK+jdY5/mzsbuzGo9RRj/0CuYE
+	xEKspO6oMtVB6Qhkfc2F4Iw==
+X-Received: by 2002:a05:7300:d709:b0:38a:ca28:64b6 with SMTP id 5a478bee46e88-38b279310f1mr43095725eec.9.1798676134160;
+        Wed, 30 Dec 2026 16:15:34 -0800 (PST)
+Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm91280342eec.15.2026.12.30.16.15.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 16:15:33 -0800 (PST)
+Message-ID: <a55e9a69-7938-4dcb-b1a6-e864f88cddbb@gmail.com>
+Date: Wed, 30 Dec 2026 16:15:32 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,62 +91,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230232746.1618-1-sbfmt06@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v8 06/12] net: au1000: restore receive filtering
+ before enabling RX
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ shaojijie@huawei.com, runyu.xiao@seu.edu.cn, mmyangfl@gmail.com,
+ hvr@gnu.org, danny.kukawka@bisect.de, mugunthanvnm@ti.com,
+ sebastian.hesselbarth@gmail.com, linux-kernel@vger.kernel.org,
+ manuel.lauss@gmail.com
+References: <20261222174133.2885567-7-f.fainelli@gmail.com>
+ <179818811512.179043.15173953077303562078@kernel.org>
+Content-Language: en-US
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <179818811512.179043.15173953077303562078@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 08:27:46AM +0900, Minjun Choi wrote:
-> On Tue, Dec 29, 2026 at 11:42:21PM +0100, Andrew Lunn wrote:
-> > So if we do need to add a hot path check it should be in ntf fwd.
+
+
+On 12/25/2026 12:41 AM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
 > 
-> I agree, the bridge should not pay for this. But mirred gives the same
-> packets to the bridge and to bonding, so nft fwd alone is not enough.
-> Jamal, would it be OK for you if mirred gets the check too?
+> Low priority / nit picks for your consideration:
 > 
-> I would start with only this:
+> - [Low] In drivers/net/ethernet/amd/au1000_eth.c this patch moves the RX-
+>    filter logic out of the ndo_set_rx_mode callback…
 > 
-> - nft fwd, nft dup and mirred drop a packet that has no Ethernet header,
->   if the target needs one.
-
-I'm not you sure this is correct. Where did such a packet come from?
-Is such a packet legitimate? Generally, you try to make sure all the
-ingress points to the network stack do the necessary validate, and
-drop invalid packets as soon as possible. That means the core can then
-assume it only needs to handle sensible packets.
-
-We should assume any hardware interface will drop ethernet frames
-which don't actually contain an ethernet header. They should in fact
-drop any packet which is smaller than 64 bytes, since 802.3 defines
-such packets as runts.
-
-So most attention needs to be on software injection points. A tap
-interface should validate that the user passed a sensible number of
-bytes. When a tunnel decapsulates the packet, does the decapsulated
-packet have a sensible number of bytes? etc.
-
-> - When mirred gives such a packet to the ingress side, it adds an empty
->   Ethernet header instead. A drop would break [1] and [2], which
->   redirect from a tun device to the ingress of eth0 and of lo.
-
-Does redirecting a tun devices to an ethernet device make sense? tun
-is layer 3, ethernet is layer 2? That seems like an invalid
-configuration to me. You can however redirect a tap device to an
-ethernet device. This is another example of what i said, you can
-mirror a CAN device to another CAN device, a ppp device to a ppp
-device. But it makes no sense to mirror an L3 device to an L2 device.
-
-> > Does the qdisk look inside the frame? How does it know if there is a
-> > header?
+> --
 > 
-> fq_codel and cake look for flows, but they start at the network header,
-> which is set before the packet gets to ifb. So they don't need to know.
+> net: au1000: restore receive filtering before enabling RX
 > 
-> > When does the OE bit happen?
+> The patch moves the RX filter programming out of au1000_multicast_list()
+> and into a new helper, au1000_rx_mode(). au1000_init() now calls that
+> helper before the control write that enables RX, so promiscuous and
+> multicast settings survive a watchdog reset. au1000_init() takes the
+> address-list lock before aup->lock, and au1000_multicast_list() now
+> holds aup->lock while it updates the control register.
 > 
-> Below ppp0, so packets on ppp0 never have the Ethernet header.
+>> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
+>> index 60631f0dce183..ea2766343d518 100644
+>> --- a/drivers/net/ethernet/amd/au1000_eth.c
+>> +++ b/drivers/net/ethernet/amd/au1000_eth.c
+> 
+> [ ... ]
+> 
+>> @@ -738,11 +741,14 @@ static int au1000_init(struct net_device *dev)
+>>   		control |= MAC_FULL_DUPLEX;
+>>   	}
+>>   
+>> +	control = au1000_rx_mode(dev, control);
+>> +
+> 
+> [Severity: Low]
+> This isn't a bug, but calling the shared helper from au1000_init() also
+> brings in the unconditional KERN_INFO message that au1000_rx_mode()
+> inherited from au1000_multicast_list():
+> 
+> drivers/net/ethernet/amd/au1000_eth.c:au1000_rx_mode() {
+>      ...
+> 	} else if ((dev->flags & IFF_ALLMULTI)  ||
+> 			   netdev_mc_count(dev) > MULTICAST_FILTER_LIMIT) {
+> 		reg |= MAC_PASS_ALL_MULTI;
+> 		reg &= ~MAC_PROMISCUOUS;
+> 		netdev_info(dev, "Pass all multicast\n");
+>      ...
+> }
+> 
+> When IFF_ALLMULTI is set, or the multicast list is longer than
+> MULTICAST_FILTER_LIMIT, the message now appears on every TX watchdog
+> reset:
+> 
+> au1000_tx_timeout()->au1000_init()->au1000_rx_mode()
+> 
+> On every open it appears twice. It is printed once from
+> au1000_open()->au1000_init()->au1000_rx_mode(). It is printed again
+> when __dev_open() calls dev_set_rx_mode() right after ndo_open:
+> 
+> dev_set_rx_mode()->au1000_multicast_list()->au1000_rx_mode()
+> 
+> Before this patch, only the ndo_set_rx_mode path printed it. The commit
+> message does not mention this change. It is also still present at the end
+> of the series: au1000_init() still calls au1000_rx_mode(), and the
+> netdev_info() is still in the helper.
+> 
+> Would it make sense to move the netdev_info() back into
+> au1000_multicast_list(), or turn it into a netif_dbg()?
 
-Maybe look into this some more. It would make sense to pass a PPPoE
-packet to a qdisc, because it has an ethernet header, and the qdisc
-just processes it as normal.
+Yes I suppose it would be adequate to make that a netif_dbg() print instead.
+-- 
+Florian
 
-     Andrew
