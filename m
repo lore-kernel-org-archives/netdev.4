@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738714;
-	b=zIvLLLSWKui5Iy2otb0K69ZD1Nx+sz0GuTIC0G1Q/pTnJ+KnfBWeUOnCcnra6tNmNPPc
-	 9MI5/dgAegpygfh5gcHQNCstRjBMyhwV+YpteMukRA8UYOvJ4JDPGQjfAPFkco5rJxWVL
-	 NH/gFHIwgrTpPGEc9D0YZmC5IY40vqNsTF7VqM/GlAYsMbtbJxWdE7O7Dr+lJE+x6zXlg
-	 U7GhcVyE1uRn7MwmiPZmEutP8/yVnMHyFZd9vMmIRPJRcO+CGeBq2YxTkZe28BCr5pXhe
-	 7okv9T66Byj3PzndHwBrh6q4WacXlmeLdFUbGIbpSUhNKX2CuuO+ngxtqGaURcHp2wQ==
+	t=1798739151;
+	b=d9Q8erEAZkSNfierkwGuvSnBdoeAC7unPDhxBxeZa8WiCcrniBvgHaxsEHchhFu7t5GD
+	 8lpjXnMbxD58JRTuK2kKtFiFC6ChLgI18+NTWEvcJdoz70nSsQjnjohnEd9y3dWfO/oih
+	 +tFUpcyCf/DfBENT/tTTnT31yzaV2zhv7yL4NJm10D2/KGE/T9n4/YLGcQ6SVbZbua4gA
+	 2LunAnxaAtlCVZqIWaXip6/TjlYhb4duxC7lTHaST9gU3wcepkjRFK79/pP0Hr9w/3STT
+	 cIeGr5kN4VZPfjStYU0gMBT5RObtov9pMRruRx6xluBISuRG7l8JMFYNsg0zIsSw+OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738714;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=T879z+6yg2zbCQ0ElhbtRELRO8wH4qVranVGBOEOIVY=;
-	b=XPJH+Yv+8VomIczXQCvMGV0FYL3Aykc1RNZD8VNfVHWRY0lU5hCjdqkYcsKhSijKPm1x
-	 xQ3l6DLIQwRqbdTNsLFsS2iDCObBFbNORs5MWsGb796GIg7+MbVXS3NRsJLNvYMRv7WSI
-	 CiI9t3UvrD7Ag6P61yLM/JTHGQ8+FiwSc9Xj5/F4IRI44WTAydfNMqi61sT8xCmNf6euX
-	 oOI/eSIvZF7ikC9EsoCD4VKAVADNDSaC1MN5cYOcFu4k3J79fODHl5q3UwmJwAqvQGF+D
-	 MsYKjqkmI9LmIQofxaEEOSjgFs2ftE/oy2W8w+3dHNBinJ8eJGzVBMzlFpfnbzdHuEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739151;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oRobFvcAiwurvLYz0l6rqO38AmwgnIzxdNMtbQbF+tk=;
+	b=PxesyrzW7Mk73L0703HtqqYVGA92F8w6hJciUgMZKG6i42MMGXRmZxb+hlFXspWpWiFK
+	 HJNWmdLW4xonFPAla4rE79dXy5CmsbRCdXY8uL41kYAE6UReiZPyDKb03JYlo6299I1pl
+	 fQv6ggq+WVRWBvtAY0sQdXq8Y/6aZMB3+R83478tIMxve7UGVzqC4e7fL4GdfAuqcDNe7
+	 rsNSlOUaLaHa4l8mrAHIpuw7SObzIMelMMSxamunj9ujKIFMryBiPhhQh2GZ1tWk/R+/w
+	 o9gthOxTg9y6X/C7snbcHdr6OwaFFfBrt+TYMTTXmpxeNL0x7EX73uOt7aOb00Oj8gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b="h/BcSDPq";
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6Gm50bP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA9AD606A31F;
-	Thu, 31 Dec 2026 17:38:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA9AD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D248D606A31F;
+	Thu, 31 Dec 2026 17:45:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h/BcSDPq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1798738712;
-	bh=Fo6DQq6lONhcMkGxRp5uGo0zTUoBbIlMPYzNeSkymy0=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=h/BcSDPq6I5f9RWFL//Ane+RvNoT08Q0zauZY+EMR/iAz05XCsNiYDvavO51UIujg
-	 TjWLOQE2WIDPB8ijoV0jS50krg/JdA5Y31iOLimTxSz7ORcjSgBhF/QZgh5QCQmQ1t
-	 WKeqvptEN5lPNSDN6S5ByIs23tS1W/FSnxjtEGvA=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 7F43C1C0388;
-	Thu, 31 Dec 2026 12:38:31 -0500 (EST)
-Message-ID: <d9c3b55f6f9f7f8ab9b1ac992ec58b82fdfe3924.camel@HansenPartnership.com>
-Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>, 
- Christian Brauner	 <brauner@kernel.org>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Jan Kara	 <jack@suse.cz>, Jeff Layton
- <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,  Amir Goldstein
- <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, Sarai Aleksa
- <aleksa@amutable.com>,  Alexander Mikhalitsyn <alexander@mihalicyn.com>,
- Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
- =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?=	 <mic@digikod.net>,
- =?ISO-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,  Colin Walters
- <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, Serge Hallyn
- <sergeh@kernel.org>,  David Howells <dhowells@redhat.com>, Jarkko Sakkinen
- <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, Eric Dumazet
- <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, Abeni
- Paolo	 <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, "David
- S. Miller"	 <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon
- Horman	 <horms@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Jiri Slaby	 <jirislaby@gmail.com>,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 12:38:30 -0500
-In-Reply-To: <0B59E4AA-3E2B-4CFD-BABA-86873AD477F5@amacapital.net>
-References: 
-	<104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
-	 <0B59E4AA-3E2B-4CFD-BABA-86873AD477F5@amacapital.net>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6Gm50bP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FF2F1F000C4;
+	Thu, 31 Dec 2026 17:45:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798739151;
+	bh=oRobFvcAiwurvLYz0l6rqO38AmwgnIzxdNMtbQbF+tk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=k6Gm50bPt1qi7Lug3nPuHc2KQsRKo5kaHq920E82QsAg0b6JD3mOymxQ9AWWTyhmc
+	 fyBIcVxpSuMLdqaSHKg6/+1ewGHISI7zyhRo4bO2GkX7pA2AiiGMAH6RWJOWZTz9/E
+	 v7JfY7n3GBpFRIcpypBuOBIdAnLmYHV4GckFwFMCz6sIFcAMUcFCUSdLZiXDEzVNrd
+	 wLak3RdklOQ+8ewObQp00Z36tBKWspPXqS1tqpDJGkj1wf459fDj6I5Gk10z3zwbnS
+	 IP2x/6yTrBF+C0fTTfHXRnKI6KV9hyR5O4pW9TzHrPA99RToG3NJXhUN8y+4ram442
+	 4XaURcmlacxIQ==
+Subject:
+ Re: [PATCH net v2] net: gro: do not inflate truesize of socket-owned skbs
+From: netdev-bot+sashiko@kernel.org
+To: james@jamessawyer.co.uk
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, netdev@vger.kernel.org, bpf@vger.kernel.org
+Date: Thu, 31 Dec 2026 17:45:50 +0000
+Message-ID: <179873915018.2435140.7396886698341555945@kernel.org>
+In-Reply-To: <20261229-gro-truesize-v2-1-b507997b07dc@jamessawyer.co.uk>
+References: <20261229-gro-truesize-v2-1-b507997b07dc@jamessawyer.co.uk>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,84 +65,184 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, 2026-12-31 at 10:52 -0600, Andy Lutomirski wrote:
->=20
-> > On Dec 31, 2026, at 9:20=E2=80=AFAM, James Bottomley
-> > <James.Bottomley@hansenpartnership.com> wrote:
-> >=20
-> > =EF=BB=BFOn Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
-> > > On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io>
-> > > wrote:
-> > [...]
-> > > > - Only the process that opened a file can seal it now, instead
-> > > > of everybody with the same uid.=C2=A0 Otherwise a child could use i=
-t
-> > > > against its parent (G=C3=BCnther).
-> > >=20
-> > > I continue to think that this is problematic.=C2=A0 And I still kind
-> > > of think the best solution is to make sealing be an open/reopen-
-> > > time operation instead of something that one does to an existing
-> > > OFD.
-> >=20
-> > For container managers that's not going to work because a container
-> > manager likely wants to do privileged operations on the fd before
-> > sealing it and passing it on to the container (say
-> > creation/modification of configuration or attestation data and
-> > passing it on read only).=C2=A0 If the system only trusts the container
-> > manager so far, the latter may only have the bare fd to work with
-> > and so might not have enough access to reopen ... unless we add
-> > some kind of new O_REOPEN flag to openat that actually does a
-> > reopen of the underlying struct file*.
->=20
-> That=E2=80=99s more or less what I meant.=C2=A0 Imagine a syscall like
-> reopen_sealed(fd, seals, =E2=80=A6).=C2=A0 It opens a new OFD referring t=
-o the
-> same underlying object but with seals attached.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Well, sys_dup<n> does that but it installs a new fd with the same
-underlying file object.  What you want is a new fd with a new struct
-file pointing at the same object as the original.  There are marginal
-uses for this outside sealing (like a process wanting two fd's with
-separate offsets into a file) so I suppose adding an O_DUP (instead of
-O_REOPEN) would cover this.
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-> Windows has had DuplicateHandle, which does approximately this, since
-> the early days of NT.=C2=A0 I grew up programming on Win32, and this is
-> one of the things that I thought Windows did much better than Linux.
->=20
-> FWIW, Windows has handles that have privilege masks, and multiple
-> differently privileged handles can refer to the same opened file
-> (called FILE_OBJECT).=C2=A0 We could do this too - put our =E2=80=9Cseals=
-=E2=80=9D or
-> privilege on the fd, cloexec-style, instead of on the struct file.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Struct file has no uniqueness requirements.  If a process does two
-opens of the same file, it will get two struct file objects (with two
-different fds).
+New issues:
+- [High] The fix is incomplete.
+- [Low] The author knows that the skb_try_coalesce() 'delta < len'
+  warning stays reachable after this patch, but says so only below the…
+- [Low] The debug output quoted in the changelog (truesize=37760
+  new_truesize=65792 skb_end_offset=65216) does not match the packet it…
 
-> In fact, I like that idea. I think we will also want bits like on on
-> cwd, root, and the results of path-lookup operations that never
-> create a struct file (all the syscalls that look up a path and do
-> something like readlink, chmod, etc).=C2=A0 Having a privilege mask that=
-=E2=80=99s
-> an independent object as opposed to a field in struct file might give
-> a cleaner implementation.
+--
 
-Well fd is an integer in table pointing to a structure (currently
-struct file), so what you're suggesting is effectively splitting struct
-file in two.  I suppose we're sort of already accepted this by adding
-the close on exec bitmap; however, I don't really see the benefit of
-the split since we can do everything you want with a unitary struct
-file.  If we really could save resources by having a light and heavy
-version of the split where most ops only needed the light version,
-perhaps that would be more appealing.
+net: gro: do not inflate truesize of socket-owned skbs
 
-> Sometimes a good way to design something is to find an existing
-> system that already did it well :)
+This commit makes skb_gro_receive() fall back to the frag_list merge path
+when the truesize of an incoming skb does not cover both its head and its
+payload. This can happen when GRO pulls headers into the head of a
+socket-owned skb, because pskb_expand_head() does not update truesize in that
+case. The change avoids a delta_truesize wrap and the resulting sk_wmem_alloc
+underflow.
 
-Heh, I'll tell my colleagues that ... they like to hear about Windows
-doing stuff better than Linux ...
+> net: gro: do not inflate truesize of socket-owned skbs
 
-Regards,
+[ ... ]
 
-James
+> socket. An IPv6 packet carrying a few KB of extension headers, sent
+> from an AF_PACKET socket with a 14 byte linear part over a veth with
+> GRO enabled and a jumbo MTU, gets its extension headers pulled by
+> ipv6_gro_pull_exthdrs() and hits this. A debug print in this branch
+> showed, at MTU 65535:
+> 
+>         truesize=37760 new_truesize=65792 skb_end_offset=65216
+
+[Severity: Low]
+This isn't a bug in the code, but do these numbers match the packet described
+just above them?
+
+A skb_end_offset of 65216 is a 64K kmalloc head minus skb_shared_info. For
+__pskb_pull_tail() and pskb_expand_head() to pick that bucket, more than about
+32 KB has to sit between skb->head and the end of the pulled headers, which is
+well beyond a few KB of extension headers.
+
+A single extension header chain also can't get there on this tree, since
+net/ipv6/ip6_offload.c:ipv6_gro_pull_exthdrs() stops after 12 headers of at
+most 2048 bytes each, or 24576 bytes in total:
+
+	if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
+		break;
+
+Were these values taken on a kernel without that limit, or with nested
+encapsulation? Could the changelog name the kernel and packet layout used, or
+quote values from the current tree?
+
+[ ... ]
+
+> 7.0.0-48-generic kernel as root. With this patch the reproducer gives no
+> refcount warning and no KASAN report, TCP trains of such packets no
+> longer trigger the skb_try_coalesce() warning, and a GRO fuzzer still
+> sees aggregation with all stream data verified. A reproducer is available
+> to the maintainers on request.
+
+[Severity: Low]
+This isn't a bug in the code, but should the commit message also record that
+the skb_try_coalesce() warning can still be reached after this patch?
+
+The note below the --- line says that a single packet whose headers GRO pulls
+while a socket still owns it keeps a truesize that is too small, and that TCP
+then still triggers the delta < len warning, with or without this patch.
+
+That text is dropped when the patch is applied. What stays in git history
+mentions the warning only as resolved, and doesn't say that the underlying
+behaviour in net/core/skbuff.c:pskb_expand_head() is unchanged:
+
+	if (!skb->sk || skb->destructor == sock_edemux)
+		skb->truesize += size - osize;
+
+Could the remaining limitation and its cause be moved into the commit message
+body, so that stable backporters can see it?
+
+> diff --git a/net/core/gro.c b/net/core/gro.c
+> index c093fe388dfe8..a529d2dbec940 100644
+> --- a/net/core/gro.c
+> +++ b/net/core/gro.c
+> @@ -135,6 +135,16 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
+>  		if (nr_frags > MAX_SKB_FRAGS)
+>  			goto merge;
+>  
+> +		/* all fragments truesize : remove (head size + sk_buff) */
+> +		new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
+> +
+> +		/* pskb_expand_head() does not grow the truesize of a socket-owned
+> +		 * skb, so what is left for the frags can be less than their size,
+> +		 * or even negative. Keep the skb and its whole charge then.
+> +		 */
+> +		if (unlikely(skb->truesize < new_truesize + len))
+> +			goto merge;
+> +
+
+[Severity: High]
+Can the aggregate still end up undercharged when the held packet p, rather
+than the incoming skb, is the one whose head was enlarged by the GRO header
+pull?
+
+This check in net/core/gro.c:skb_gro_receive() only looks at the charge of the
+incoming skb. If p already has a truesize that is too small, a correctly
+charged follow-up skb passes the check and its frags are spliced into p. Then
+truesize and len grow together:
+
+	p->truesize += delta_truesize;
+	p->len += len;
+
+so the existing deficit in p can carry over to the aggregate.
+
+A mixed train from one AF_PACKET socket over veth looks like it can do this,
+because net/packet/af_packet.c:packet_snd() takes the linear size from each
+send:
+
+	linear = __virtio16_to_cpu(vio_le(), vnet_hdr.hdr_len);
+	linear = max(linear, min_t(int, len, hard_header_len));
+
+first segment, 14 byte linear part:
+  ipv6_gro_pull_exthdrs()
+    __pskb_pull_tail()
+      pskb_expand_head()
+        head grows, truesize is not updated
+  dev_gro_receive() holds it as p
+
+second segment, hdr_len covering exactly all headers:
+  skb_gro_receive()
+    skb->truesize covers head and payload, so no goto merge
+    frags are moved into p
+
+For example, with 4K pages, four 2048 byte extension headers and a 20 byte TCP
+header, the head of p lands in the 16K bucket and SKB_TRUESIZE(head) is 16640.
+The charge for p is then short by at least about 3.3 KB. If the second payload
+is a multiple of the page size, that deficit is unchanged after the merge.
+
+The resulting aggregate has no frag_list, so the early return for frag_list
+skbs in net/core/skbuff.c:skb_try_coalesce() doesn't apply. Once TCP has
+pulled its header, would tcp_try_coalesce() reach this warning?
+
+	delta = from->truesize - SKB_TRUESIZE(skb_end_offset(from));
+	...
+	if (WARN_ON_ONCE(delta < 0 || delta < len))
+		return false;
+
+The commit message describes this symptom as part of what is being addressed,
+and the note below the --- line says that only packets GRO does not merge
+remain affected. It looks like merged packets can be affected too, and that an
+unprivileged user could trigger this from a user namespace. This comes from
+reading the code and was not reproduced at runtime.
+
+Would it work to charge the head growth to the socket where GRO pulls the
+headers, as net/core/skbuff.c:skb_expand_head() already does for wmem-owned
+skbs?
+
+	if (sk && is_skb_wmem(skb)) {
+		delta = skb_end_offset(skb) - osize;
+		refcount_add(delta, &sk->sk_wmem_alloc);
+		skb->truesize += delta;
+	}
+
+That would cover p, the incoming skb and the single packet case, and the check
+added here might then no longer be needed.
+
+>  		offset -= headlen;
+>  		pinfo->nr_frags = nr_frags;
+>  		skbinfo->nr_frags = 0;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229-gro-truesize-v2-1-b507997b07dc%40jamessawyer.co.uk
