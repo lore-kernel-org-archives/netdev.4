@@ -1,93 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683394;
-	b=4AhZrjJ2lpPr5jiaOvHNiEkDaFkG/KzjKOaXGpLTlhbfvp2hB/XjJyZdfYyZW1r1PK+q
-	 ZGjmGurDj4nJ9QFRm8V8yXIePGxFQH+D36P+fZonXko7VaScYsqzCPMR4qDs7qJ35/pco
-	 JjrIufy4M9chfdl/dqE8S+CvPxNKPFE/YJf9boVInReOV3ONG1bAdsNETPw8eqhcVEvqT
-	 05kmBkveeJitMfbdnIGKAbij8ejN6+3SwWlAHNGuw8FNQ/VdY9dPpDDnJ6oFTEsaeyWH3
-	 Jih4b7jLdOCX0BQEZ/v3RHf5rJ9DNbBh5TvlgMp5JNxlF2KE4B6xaQCls6s7bHC6qUw==
+	t=1798683823;
+	b=bLbQ4TE9ajvyAwC53hz7yCQhaFjIM5uVOAxQetlRnPWT9FWyuP1rmH4qlyksEoMjMNUl
+	 6US/BMGWVmx3Qrmrw8J9JpKjYAb84PmMen4oJoXKGlbyEqhKSftL1bW63uGoYB4jYxzyj
+	 xLg21HaD7cxXnpLVC9NgAreVeKfbnQ2oH1mVu1AUlfMbbEJ6/9lERfivmlyPvIdDmDNtF
+	 0AuKQbJGk8VfBhiTrxQDCP4Cp/JCa5o2nj3SMnV7B9cZ1KfBsk1ho6noQV+t5bXC4bFln
+	 7s4HjohSoVhID+Fo6LgnzrPUVNwBhaALNrVve+Rn13HMeiVOfz/FM77DzcbZSWBo5ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683394;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683823;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aXNGNooWnl4jfUuTQwKd0sSPJjX2RPaIFTP0hs9V32U=;
-	b=exV02aSlaipp+Vb9AGnj1ki6zSZexprD7ukGSBnb939ds/Zkz2R5HKPiToitzFB9C0Dk
-	 Gi22q7lnOkJNZHMtepH0dIee1entOZSoCeMtZ4uEUJKAj1OApQfSU8hT2Mwv16aotrNmM
-	 z9EiAmNgEiJhivAmqXmI+ZpBqQYF5F/gNGMb245oRdlHrUu4WyI2e+XxrejsvXAHaqIwE
-	 RH+BB4T2aJfs6oVo3ErX9T7woFp701e8benrZI/BzY5iDH1XxPma4uMZfy+Ki2B/aaxSh
-	 Sf5Sh1m/nEBF0IrjJl3ib/7YwbSzo041R3jMV806zk1Zcqv2YVrbVyJAQ9r0LRn8vaA==
+	bh=nlM5Ld4TgVpT13sRB2SubuVEKDo7s+ynwU/1ypldQlA=;
+	b=tt8dkqx65QlYA262NNdyzOwwn/4wUnL6h0YmpCBKQGcMKMIfpLsGzpIfSE1cjxm5ccDs
+	 nDDtVzA2WlVXp7guw/qhuwUIqSXk0dRsq863lJU+hvUJQqDhLls6EluLLCt8FhSw4irrB
+	 EU5FTnVbZ9hu7Kto5uNs5lt9TQzJ0QXOozwUc+cogM4KJ6q1ubltjlkRW9nWl/U1xVjSx
+	 6tFfhIctDwmdTkUGcD768M6aUaa/Rz1HAIykrJHccDg/aaG5z9gjkMtiZ8qKgOvA6fJ8K
+	 zYiw5T4vhjLZg3I4qZqy54wKvGLcjs0xdQg0PgL/rHJbdIUW9FxP/93lW5UxpCPb5qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0qY9LkM;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0629E606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 02:16:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0629E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0qY9LkM
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-15ea896ddc8so9281792c88.0
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 18:16:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798683393; x=1799288193; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aXNGNooWnl4jfUuTQwKd0sSPJjX2RPaIFTP0hs9V32U=;
-        b=v0qY9LkM8GtB2AmkT4cHNwzEIjGOjyWjY3ipRVtucTm/gAyHAcG6qXiSnAy49nLSY8
-         9wFQpoii35sDOIi5U0sltEFdtSZJcCTOLdAwSJMPF5+oBbzAryg/U7GKzbp3f9+q7c4N
-         zLpsHrfjeSdeQjkXXvqgDhgBVRRTfGRh/4kiTchV8riPVOqtcj0mo+Kmr2Dv4IwklVt4
-         JOGiQKiHP+e+5lL/v3hWGxTLMMP/wdPfervFpijbYAh9IUeNYX9Sy05c5zWKZVIQLWtE
-         GgGY+DW6wt5eDQMmvxpViIxj8TL0zBeoU/jXROGYCspRumzAfIod53gNX5LxhkHhQ74E
-         HfUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798683393; x=1799288193;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aXNGNooWnl4jfUuTQwKd0sSPJjX2RPaIFTP0hs9V32U=;
-        b=kBzVsfK4bIPm8O7HPPC5fWH2XuW+bvhVJWqMNZ57osbE0o6QV1aluSNZvTi4CIHHpd
-         QH1PAzOEQ6PTcfuKoRafcNokRRpwTyA6Ux7LyhXmHVzKMldbKCrdSSGgvNJg/W1KAaBv
-         D3JTMbnhMp1PDCV2gsaZCnspRgzSMv2xsEdplQsSGD4kDKbRxezU64WdcxmzenFExw4h
-         XWXTqpPbVEFglEcBnJXgFS0XWi2ohkkimEaoM2BYLmMg16rj+ckVtgrubVL6kdwe4kq8
-         V1jm0GmN4cWmSf5/wN/k5Zij1WYBQFA1UgFYIEVhS2pMDxSa4qoVyr20JHZiK2Lbh+mQ
-         OqdQ==
-X-Forwarded-Encrypted: i=1; AL+hErHlsl6gvfC0ER239ihCMSjYAt5+Fw9Yx5Dkc2UbPoig1kPrJRAouVOcaRYrzv2yNxk4/UPuqQw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSlEadRKNr6gaJVjkl91rkLSpJGvPB6FUX/IFZoHaBUxbIREEF
-	N0upWAEBz9o8b5uSItwTrHPul62nacpDGcalVgle+23itpKzkfHcnu8/
-X-Gm-Gg: AZFdTZf/+AOJEHZgHxW/hZhyeEPqfLFJKzNY72gtJBZGO7sM31EtwkbsKWUBt4Bx1Ds
-	Dtw+xD4nKzjGECcEDYGEGsEMFP0HxpF8o2gQA4QPJisxsP0n97H2Li9jpxT+AAe1D6DaYbApH0u
-	pXLnqOydXItyTMgyM1WE3jRG8cUX6+PR4E6955aHcwaAbI8RKBzeUb0WjVLPkavyH+2WmUOA1in
-	iikzJNQ440pCN1Yh/tznOAIUw2O1VWuCxNYI4/9KBieSahWEcxzR5ieaf0VAHRIULJ9gV8l8oqD
-	xG0atKSp4C+9Ba6WdPJuTHMRSgtLPKrPEH3euvm+qKpn96cKgwG+A02zJZhw4AwgL+/jKAzoy1k
-	VvDyNegsbjJi8ALEoO8kGJ9GztQyenkzxLcHssRwc2RSROn+HQzrebVBoM0O9z9i7IaXZHR1a/7
-	iBGdMpyfQJUO8GKG5+AxSNwWKcWVvK+CdnxI1zx9Eo33E8pWlKah+s3l8tfWjSAIWE6fWdG0ci/
-	esccTIT/LlFuKWOEJffUbmS7alz0wmZ6nCym25YQTz+XLNFu4J5mZ7zpt1PDmQi29cx7UkNvCor
-	uXT6+zrPzhdcMEtM2QreGXdMH5Ke+Xc56ZUAq7XzAkJDzJODiiTh0QVKmRXZclotBWFFa22P
-X-Received: by 2002:a05:701b:4192:20b0:1b7:8093:dd15 with SMTP id a92af1059eb24-1c9b7bc8242mr28605546c88.19.1798683393004;
-        Wed, 30 Dec 2026 18:16:33 -0800 (PST)
-Received: from ubuntu.. ([2405:201:a414:19d6:dde6:c54d:b49f:3c15])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm92296880c88.2.2026.12.30.18.16.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 18:16:32 -0800 (PST)
-From: mdshahid03@gmail.com
-To: andrew+netdev@lunn.ch
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E973A606A685
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 02:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E973A606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 2e4e885004c111f29a56ed5b684f684d-20261231
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:765141ea-8538-49b4-9e57-d33a1d0ab5db,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:4f1e641ff271a49b5a207742318a379c,BulkI
+	D:nil,BulkQuantity:0,SF:102|136|865|898,TC:nil,Content:0|15|50|99,EDM:-3|-
+	100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 2e4e885004c111f29a56ed5b684f684d-20261231
+X-User: xiongweimin@kylinos.cn
+Received: from xwm-tianyi510pro-14imb.. [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <xiongweimin@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 2040829109; Thu, 31 Dec 2026 10:23:35 +0800
+From: Xiong Weimin <xiongweimin@kylinos.cn>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
 	netdev@vger.kernel.org,
-	Mohammad Shahid <mdshahid03@gmail.com>
-Subject: [PATCH net-next v3] net: cxgb: fix uninitialized MDIO read values
-Date: Thu, 31 Dec 2026 07:46:10 +0530
-Message-ID: <20261231021610.142829-1-mdshahid03@gmail.com>
+	virtualization@lists.linux.dev
+Subject: [PATCH net] virtio_net: reject unsupported adaptive RX coalescing
+Date: Thu, 31 Dec 2026 10:23:35 +0800
+Message-ID: <20261231022335.1439685-1-xiongweimin@kylinos.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -100,58 +72,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Mohammad Shahid <mdshahid03@gmail.com>
+On a vdpasim_net device, ethtool -C eth0 adaptive-rx on succeeds
+but ethtool -c eth0 still reports Adaptive RX as off. The same
+happens when setting adaptive RX on an individual queue.
 
-Initialize the MDIO read variables to avoid using uninitialized
-values when TPI register reads fail.
+Both setters use virtnet_coal_params_supported() when the
+corresponding notification coalescing feature was not negotiated.
+Reject adaptive RX in that fallback with -EOPNOTSUPP.
 
-Discovery:
-- The original issue was identified by Clang Static Analyzer.
-- Follow-up Sashiko analysis identified additional instances of
-  potentially uninitialized MDIO read values.
+In a QEMU guest with vdpasim_net, both requests now report
+"Operation not supported", and adaptive-rx off still succeeds.
 
-Testing:
-- Ran Clang Static Analyzer on the cxgb driver.
-- cxgb driver source compilation with LLVM succeeded.
-- Hardware testing was not performed.
+Fixes: 6208799553a8 ("virtio-net: support rx netdim")
 
-Fixes: 8199d3a79c22 ("[PATCH] A new 10GB Ethernet Driver by Chelsio Communications")
-Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
+Signed-off-by: Xiong Weimin <xiongweimin@kylinos.cn>
 ---
- drivers/net/ethernet/chelsio/cxgb/subr.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/net/virtio_net.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb/subr.c b/drivers/net/ethernet/chelsio/cxgb/subr.c
-index d4488e400bc6..e3ca11032a8e 100644
---- a/drivers/net/ethernet/chelsio/cxgb/subr.c
-+++ b/drivers/net/ethernet/chelsio/cxgb/subr.c
-@@ -253,7 +253,7 @@ static int mi1_wait_until_ready(adapter_t *adapter, int mi1_reg)
- 	int attempts = 100, busy;
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 5eef2c3159638d6870227bae887f005c4a2d34fd..ffba54f9e51ff4491c9bb4b84f282d796028c1e1 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -5432,7 +5432,8 @@ static int virtnet_coal_params_supported(struct ethtool_coalesce *ec)
+ 	/* usecs coalescing is supported only if VIRTIO_NET_F_NOTF_COAL
+ 	 * or VIRTIO_NET_F_VQ_NOTF_COAL feature is negotiated.
+ 	 */
+-	if (ec->rx_coalesce_usecs || ec->tx_coalesce_usecs)
++	if (ec->rx_coalesce_usecs || ec->tx_coalesce_usecs ||
++	    ec->use_adaptive_rx_coalesce)
+ 		return -EOPNOTSUPP;
  
- 	do {
--		u32 val;
-+		u32 val = ~0;
- 
- 		__t1_tpi_read(adapter, mi1_reg, &val);
- 		busy = val & F_MI1_OP_BUSY;
-@@ -288,7 +288,7 @@ static int mi1_mdio_read(struct net_device *dev, int phy_addr, int mmd_addr,
- {
- 	struct adapter *adapter = dev->ml_priv;
- 	u32 addr = V_MI1_REG_ADDR(reg_addr) | V_MI1_PHY_ADDR(phy_addr);
--	unsigned int val;
-+	unsigned int val = ~0;
- 
- 	spin_lock(&adapter->tpi_lock);
- 	__t1_tpi_write(adapter, A_ELMER0_PORT0_MI1_ADDR, addr);
-@@ -330,7 +330,7 @@ static int mi1_mdio_ext_read(struct net_device *dev, int phy_addr, int mmd_addr,
- {
- 	struct adapter *adapter = dev->ml_priv;
- 	u32 addr = V_MI1_REG_ADDR(mmd_addr) | V_MI1_PHY_ADDR(phy_addr);
--	unsigned int val;
-+	unsigned int val = ~0;
- 
- 	spin_lock(&adapter->tpi_lock);
- 
--- 
-2.43.0
-
+ 	if (ec->tx_max_coalesced_frames > 1 ||
