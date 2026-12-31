@@ -1,59 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706526;
-	b=sOUqQs1W0/rwpo1s4a1n1dBnkNJjgR+h8p09t+LE/3iiwS1mKM2K5JwtW8dl37EMVPgY
-	 AgsREVmOZZAS9QqMMKRPe7FbBSSWorgTLzCmPAxEmVeSMvk1CcuhY3Qeu026QXd2qHBsi
-	 rpcVBDhsDxmCXEWaaFFyfgrfqphl2jx9oRUoEVwDSu6JOcNlb7ucjHEzXuYEEOq7wpmEe
-	 X4c6/SO2RtlwC9kwGU+Aqp/HiuCXdTKg5cKISgBOOwd9cPP/+NMIdsWGotOpwVGQR6VCv
-	 vHRI7XHojNIBa4RU7/wROBXefZZ44HqdeIp9urTxAYt+yua9WHIsit/hooQYdNODpSw==
+	t=1798706912;
+	b=Rvym588IhpiLdEWTOI340ZpycnpXcACmA+DZKRdW3Y0ER67dTMuUmEWgQl/U8U6wC932
+	 aEzvJRR7U0Y8jdtm2Gj5SifkWL9S/21px5E2tJnIZn0l1lZYFZHa++jjEDA45QN2iPG2t
+	 pBib7Y6JLPmKXgtv8J8f0VGGq/YLutU62fVAd56uB4EMfIjIL6Kl4vu+pHBE+TO/zp4rv
+	 LUMj5kydrBEVvwv6hpq01icxaTewm1HjZrTtjzDjuUfUPWrJgOHjF60XecD5kNvNNXSpE
+	 qUoc/1CtOK7IwtPQ6dE3fK+CVdGlfDxkey7xEbWXMUHYKbkFY4qMgWYxv6xYi7f0tbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706526;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=k/wRvRbd6fwRMGKlJ7SRp4wiLTy43wZSzn09FVGY7gI=;
-	b=Kv2OEv/VIccGvs7MPZjpk45LEe1g+htgl6bTJ3fl70Nqq3HvdSpzsoZjmVkwi4ZpXYCy
-	 g7pCjUqcOj6PMQPr0BYpnqDrSrlgF9SbSNdliwYVK3/z9t56e7eZnuq4be+jlrhz7Ux1T
-	 485cZkdTKE9WAoMJOAGWVi9e2Y2MWRDFzqNi54rgwJErENeWP4lCsdj3Qz2U6VaeaAlBG
-	 TwGsj4XJ8A3Qe1VaWD2yeYfnHJqiStq9x1VttkxvwHxFqUEr6VywcxnPgxQzw1PTkH1GP
-	 Tz1Zrol5evx25NOzQBbUxT/XET1MhXPBDRBfCvKg4NBK4JF4kyPAeEzgAAkT7pxceMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706912;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=8ymUUorxQpVhtmiU9jUkPu6LfAjOAqrJiqv1SAuXFS4=;
+	b=bEThzQ0DI9NVNmYwS3ZQBwZRB4OaMwExVBXhI9hjO4YfTMLMEdTR6/X3MFcIoVz7xdjv
+	 FlB4Q6Oc3YiOc3P2g11GN0q3q/ainmQxYlk/Vs7/Jw2wx2gKBwqx0V/5RlkSneE3c6Phs
+	 wF8KSEy8fZ58OXA8mf2lv5/7AWok6NUyIylNgcNjInCxzEtlk7fnp7tc6nLNE0SLxQv77
+	 UYE3bQ3Nxvyj/Bc4lhNtmVzyWtnT8HO6Ij1cvgXjkabnvraa9ZJwxxPZHAq3Xws/xVJxX
+	 kHdAThke3RqahdW4LVZ2sIjrOLgCIk7GeaVYUy+A392+DxEx617oXA6GQuesl7LL+AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQt2HjwP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=HvxEp+uQ;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92180606A31F;
-	Thu, 31 Dec 2026 08:42:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80FF606A683
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 08:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E80FF606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQt2HjwP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9A71F000DA;
-	Thu, 31 Dec 2026 08:42:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798706526;
-	bh=k/wRvRbd6fwRMGKlJ7SRp4wiLTy43wZSzn09FVGY7gI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XQt2HjwPFS89q23eVitSuMFcE48HWs+lbHXcSHy1dly2fhpf3jXUzDbg9gUtV48Ta
-	 Wee5luVU1xKX59hycbTMp64lWBLSw3Ga7NfrEuq/9PXe2/HHL6EN3503AlGgTUOK7r
-	 lLfoSDd5FITWopH5vUiMWo61OibRvSiZzN1pYKsEPNEhiY6rOP7KKj1CsUubAa2Kx3
-	 +aK06vz4RRb1HrQa/WCG2jUUefo+Tsc8ANPzShK7g7W31CoSGiXU8sZRf/pWleWYrQ
-	 TLPgHLWNGy9worTLL5bQEjvlpTZhitxFahwix6Fe2RBGJqc0QOYXlo4tJ3pazhLUZo
-	 Tpr7Jgeo6akKQ==
-Subject: Re: [PATCH net v4] net: sis190: fix lost TX queue wakeup between xmit
- and completion
-From: netdev-bot+sashiko@kernel.org
-To: wangyang25@otcaix.iscas.ac.cn
-Cc: romieu@fr.zoreil.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, hdanton@sina.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 08:42:05 +0000
-Message-ID: <179870652526.2435140.4482255652810982785@kernel.org>
-In-Reply-To: <179851203077.207009.14027593771425007674@otcaix.iscas.ac.cn>
-References: <179851203077.207009.14027593771425007674@otcaix.iscas.ac.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=HvxEp+uQ
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=8ymUUorxQpVhtmiU9jUkPu6LfAjOAqrJiqv1SAuXFS4=;
+	b=HvxEp+uQrgg2ON8o1nVK5kQkQ/yqj+lZmgFG7HQ8WMaxSKXq+MT1ks+5VVvO4a3a1pEBAoimm
+	wkDiirob93LsV3B5j/kdwFRcJTPa9kd77AHYZ0d3S/wxPO8NTHRMHDP4vn5TIc1/TQyL7nl8XwI
+	PelvJPbjUY5R2bSEWY6WMEU=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4k0LCL63T7zLlSk;
+	Thu, 31 Dec 2026 16:46:38 +0800 (CST)
+Received: from kwepemk100014.china.huawei.com (unknown [7.202.194.62])
+	by mail.maildlp.com (Postfix) with ESMTPS id EA96E4059E;
+	Thu, 31 Dec 2026 16:48:26 +0800 (CST)
+Received: from huawei.com (10.50.85.128) by kwepemk100014.china.huawei.com
+ (7.202.194.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 31 Dec
+ 2026 16:48:26 +0800
+From: Yue Haibing <yuehaibing@huawei.com>
+To: <dsahern@kernel.org>, <idosch@nvidia.com>, <davem@davemloft.net>,
+	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
+	<willemb@google.com>, <horms@kernel.org>, <petrm@nvidia.com>
+CC: <netdev@vger.kernel.org>, <yuehaibing@huawei.com>
+Subject: [PATCH net] nexthop: cancel resilient upkeep during nexthop replacement
+Date: Thu, 31 Dec 2026 17:12:30 +0800
+Message-ID: <20261231091230.473119-1-yuehaibing@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,427 +69,172 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (4) · Medium: 0 (4) · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [High] The patch makes tp->dirty_tx the gate that lets
-  sis190_start_xmit() reuse a TX slot, but dirty_tx is published and…
-- [Low] The new ring-full guard at the top of sis190_start_xmit()
-  (drivers/net/ethernet/sis/sis190.c:1198-1200) returns NETDEV_TX_BUSY…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  sis190_tx_timeout() (drivers/net/ethernet/sis/sis190.c:1573-1584) can…
-- [High] This problem wasn't introduced by this patch, but
-  sis190_remove_one() (drivers/net/ethernet/sis/sis190.c:1943-1946)…
-- [High] This problem wasn't introduced by this patch, but tp->cur_tx is
-  published and consumed without the ordering needed to protect the…
-- [High] This problem wasn't introduced by this patch, but
-  sis190_tx_timeout() (drivers/net/ethernet/sis/sis190.c:1565-1584)…
-- [Medium] This problem wasn't introduced by this patch, but when
-  dma_map_single() fails, sis190_start_xmit()…
-- [Medium] This problem wasn't introduced by this patch, but on half-
-  duplex links sis190_start_xmit()…
-- [Medium] This problem wasn't introduced by this patch, but
-  sis190_tx_timeout() (drivers/net/ethernet/sis/sis190.c:1577-1579)…
-- [Medium] This problem wasn't introduced by this patch, but
-  sis190_rx_interrupt() (drivers/net/ethernet/sis/sis190.c:590-593)…
-
---
-
-net: sis190: fix lost TX queue wakeup between xmit and completion
-
-This commit reworks the lockless TX queue stop/wake handshake between
-sis190_start_xmit() and sis190_tx_interrupt(). It drops the stale
-queue_stopped snapshot on the completion side, adds smp_mb() after publishing
-tp->dirty_tx, and adds sis190_tx_avail() with netif_subqueue_maybe_stop()
-checks at the start and end of sis190_start_xmit().
-
-Link: https://lore.kernel.org/netdev/179810094455.2581819.8787085895799823873@otcaix.iscas.ac.cn/
-Link: https://lore.kernel.org/netdev/179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn/
-Link: https://lore.kernel.org/netdev/179782946958.3834726.1650924786462437855@otcaix.iscas.ac.cn/
-
-> diff --git a/drivers/net/ethernet/sis/sis190.c b/drivers/net/ethernet/sis/sis190.c
-> index ed5276d492b97..29a2b94053cde 100644
-> --- a/drivers/net/ethernet/sis/sis190.c
-> +++ b/drivers/net/ethernet/sis/sis190.c
-
-[ ... ]
-
-> @@ -688,15 +689,9 @@ static void sis190_tx_interrupt(struct net_device *dev,
->  {
->  	struct net_device_stats *stats = &dev->stats;
->  	u32 pending, dirty_tx = tp->dirty_tx;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but is a dma_rmb() missing in
-sis190_rx_interrupt(), just above this function?
-
-drivers/net/ethernet/sis/sis190.c:sis190_rx_interrupt() {
-    ...
-		if (le32_to_cpu(desc->status) & OWNbit)
-			break;
-
-		status = le32_to_cpu(desc->PSize);
-    ...
-}
-
-The NIC writes the receive result into PSize before releasing the descriptor
-through status. The branch on OWNbit doesn't order the two loads, so a weakly
-ordered CPU can see OWNbit clear and still use the PSize value from before the
-write-back.
-
-sis190_give_to_asic() sets PSize to 0 when arming the descriptor. With that
-stale value, would sis190_rx_pkt_err() see CRCOK missing, count a good frame
-as a CRC error and drop it?
-
-[ ... ]
-
-> @@ -721,9 +716,11 @@ static void sis190_tx_interrupt(struct net_device *dev,
->  	}
->  
->  	if (tp->dirty_tx != dirty_tx) {
-> -		tp->dirty_tx = dirty_tx;
-> -		smp_wmb();
-> -		if (queue_stopped)
-> +		WRITE_ONCE(tp->dirty_tx, dirty_tx);
-
-[Severity: High]
-Is the slot cleanup in sis190_tx_interrupt() ordered before this dirty_tx
-store on weakly ordered SMP systems?
-
-With this patch, dirty_tx decides when sis190_start_xmit() may reuse a slot.
-The reclaim loop does this for each slot:
-
-		sis190_unmap_tx_skb(tp->pci_dev, skb, txd);
-		tp->Tx_skbuff[entry] = NULL;
-		dev_consume_skb_irq(skb);
-
-where sis190_unmap_tx_skb() ends with a memset() of the descriptor. The new
-smp_mb() comes only after dirty_tx is published, so it doesn't order those
-stores before it.
-
-On the transmit side, sis190_tx_avail() uses READ_ONCE(), and
-netif_txq_maybe_stop() issues no barrier when space is available. Nothing
-orders the dirty_tx load before the desc->status load.
-
-Can the cleanup overwrite a newly queued frame?
-
-CPU0 sis190_tx_interrupt()          CPU1 sis190_start_xmit()
-  dirty_tx store becomes visible
-                                      sees the new dirty_tx, slot is free
-                                      Tx_skbuff[entry] = skb
-                                      fills desc, sets OWNbit
-  Tx_skbuff[entry] = NULL lands
-  memset(desc) lands
-
-That would lose the new skb pointer and its descriptor.
-
-Can CPU1 also see the new dirty_tx but a stale OWNbit? It would then take this
-branch, which stops the queue with no re-check:
-
-	if (unlikely(le32_to_cpu(desc->status) & OWNbit)) {
-		netif_stop_queue(dev);
-
-If CPU0 has already made its last wake decision, TX would stay stopped until
-dev_watchdog() fires.
-
-Would it work to publish dirty_tx with smp_store_release() (or put smp_wmb()
-before the store) while keeping the smp_mb() after it, read it with
-smp_load_acquire() in sis190_tx_avail(), and re-check after stopping in the
-OWNbit branch?
-
-> +		/* Pairs with netif_subqueue_maybe_stop() in sis190_start_xmit(). */
-> +		smp_mb();
-> +		if (netif_queue_stopped(dev) &&
-> +		    (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC)
->  			netif_wake_queue(dev);
->  	}
->  }
-
-[Severity: High]
-This is a pre-existing issue, but can sis190_tx_timeout() free TX skbs while
-sis190_tx_interrupt() is still using them on another CPU?
-
-drivers/net/ethernet/sis/sis190.c:sis190_tx_timeout() {
-    ...
-	/* Disable interrupts by clearing the interrupt mask. */
-	SIS_W32(IntrMask, 0x0000);
-
-	/* Stop a shared interrupt from scavenging while we are. */
-	spin_lock_irq(&tp->lock);
-	sis190_tx_clear(tp);
-	spin_unlock_irq(&tp->lock);
-    ...
-}
-
-Neither sis190_irq() nor sis190_tx_interrupt() takes tp->lock, and there is no
-synchronize_irq() here, so a handler that is already running isn't excluded:
-
-CPU0 sis190_tx_timeout()            CPU1 sis190_tx_interrupt()
-                                      skb = tp->Tx_skbuff[entry]
-  sis190_tx_clear()
-    sis190_unmap_tx_skb(skb)
-    Tx_skbuff[entry] = NULL
-    dev_kfree_skb(skb)
-                                      reads skb->len
-                                      sis190_unmap_tx_skb(skb)
-                                      dev_consume_skb_irq(skb)
-
-Could this lead to a use-after-free and double free of the skb? If CPU1 loads
-Tx_skbuff[entry] after it was cleared, could it dereference a NULL skb
-instead?
-
-sis190_down() does call synchronize_irq() before sis190_tx_clear().
-
-[Severity: Medium]
-This is also a pre-existing issue, but should sis190_tx_clear() be calling
-dev_kfree_skb() when sis190_tx_timeout() holds tp->lock with interrupts
-disabled?
-
-drivers/net/ethernet/sis/sis190.c:sis190_tx_clear() {
-    ...
-		sis190_unmap_tx_skb(tp->pci_dev, skb, tp->TxDescRing + i);
-		tp->Tx_skbuff[i] = NULL;
-		dev_kfree_skb(skb);
-    ...
-}
-
-dev_kfree_skb() is consume_skb(), and the comment in include/linux/netdevice.h
-says that must not be called with hardware interrupts disabled. This happens
-on every TX timeout that has frames pending in Tx_skbuff[].
-
-Would dev_kfree_skb_any() or dev_kfree_skb_irq() be a better fit?
-
-> @@ -1177,15 +1174,31 @@ static int sis190_close(struct net_device *dev)
->  	return 0;
->  }
->  
-> +static u32 sis190_tx_avail(struct sis190_private *tp)
-> +{
-> +	u32 used = tp->cur_tx - READ_ONCE(tp->dirty_tx);
-> +
-> +	return used < NUM_TX_DESC ? NUM_TX_DESC - used : 0;
-> +}
-> +
-
-[Severity: High]
-This isn't a bug introduced by this patch, but does sis190_tx_timeout() unmap
-and free the TX buffers before the NIC is known to have stopped?
-
-drivers/net/ethernet/sis/sis190.c:sis190_tx_timeout() {
-    ...
-		SIS_W8(TxControl, tmp8 & ~CmdTxEnb);
-    ...
-	SIS_W32(IntrMask, 0x0000);
-    ...
-	sis190_tx_clear(tp);
-    ...
-	/* ...and finally, reset everything. */
-	sis190_hw_start(dev);
-    ...
-}
-
-The TxControl and IntrMask writes are posted. The only register reads between
-them and sis190_tx_clear() are netif_info() arguments, evaluated only when
-tx_err logging is enabled, which it isn't by default. The soft reset happens
-later, in sis190_hw_start().
-
-If the timeout fires with descriptors still owned by the NIC, can it still be
-reading those buffers by DMA when they are freed?
-
-The indexes also look exposed to a handler that is still running. If
-sis190_tx_interrupt() stores its old dirty_tx after sis190_tx_clear() has done:
-
-	tp->cur_tx = tp->dirty_tx = 0;
-
-then cur_tx is 0 and dirty_tx is non-zero, so used wraps to a very large value
-and sis190_tx_avail() returns 0.
-
-With the new entry guard, would the next transmit then stop the queue and
-return NETDEV_TX_BUSY on an empty ring until another timeout?
-
-Could the chip and the interrupt handler be quiesced before the ring is
-cleared?
-
->  static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
->  				     struct net_device *dev)
->  {
-
-[ ... ]
-
-> +	/*
-> +	 * Lockless wakeups can race with a full ring; stop and re-check
-> +	 * before touching Tx_skbuff[] or the next descriptor.
-> +	 * Pairs with smp_mb() in sis190_tx_interrupt().
-> +	 */
-> +	if (unlikely(!netif_subqueue_maybe_stop(dev, 0, sis190_tx_avail(tp),
-> +						1, 1)))
-> +		return NETDEV_TX_BUSY;
-
-[Severity: Low]
-Should this new check in sis190_start_xmit() log the ring-full case?
-
-When a false wakeup hits a full ring, sis190_tx_avail() returns 0 and this
-returns NETDEV_TX_BUSY silently. The existing message further down is now
-reached only when at least one slot was just reported free:
-
-	if (unlikely(le32_to_cpu(desc->status) & OWNbit)) {
-		netif_stop_queue(dev);
-		netif_err(tp, tx_err, dev,
-			  "BUG! Tx Ring full when queue awake!\n");
-		return NETDEV_TX_BUSY;
-	}
-
-At that point the ring isn't full. The branch means that OWNbit disagrees with
-the cur_tx/dirty_tx indexes.
-
-The example in Documentation/networking/driver.rst puts this warning on the
-descriptor availability check. Could the message move here, and the OWNbit
-branch get its own wording?
-
-> +
->  	if (unlikely(skb->len < ETH_ZLEN)) {
->  		if (skb_padto(skb, ETH_ZLEN)) {
->  			dev->stats.tx_dropped++;
-
-[Severity: Medium]
-This is a pre-existing issue, but what happens to the skb in
-sis190_start_xmit() when dma_map_single() fails?
-
-drivers/net/ethernet/sis/sis190.c:sis190_start_xmit() {
-    ...
-	if (dma_mapping_error(&tp->pci_dev->dev, mapping)) {
-		netif_err(tp, tx_err, dev,
-				"PCI mapping failed, dropping packet");
-		return NETDEV_TX_BUSY;
-	}
-    ...
-}
-
-The message says the packet is dropped, but NETDEV_TX_BUSY asks the stack to
-retry it. sch_direct_xmit() calls dev_requeue_skb(), which reschedules the
-qdisc, and dequeue_skb() picks the same skb first because the queue was never
-stopped.
-
-If mapping keeps failing, for example when swiotlb slots run out, does this
-retry repeatedly and block all TX behind that packet?
-
-Should this path free the skb, increment tx_dropped and return NETDEV_TX_OK?
-
-> @@ -1233,19 +1246,14 @@ static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
->  			desc->status |= cpu_to_le32(EXTEN | BSTEN); /* gigabit HD */
->  	}
->  
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but on half-duplex links, is
-sis190_start_xmit() modifying the descriptor after handing it to the NIC?
-
-	desc->status = cpu_to_le32(OWNbit | INTbit | DEFbit | CRCbit | PADbit);
-	if (tp->negotiated_lpa & (LPA_1000HALF | LPA_100HALF | LPA_10HALF)) {
-		/* Half Duplex */
-		desc->status |= cpu_to_le32(COLEN | CRSEN | BKFEN);
-
-If the TX engine is still running from an earlier packet, it may be able to
-fetch the descriptor before COLEN, CRSEN and BKFEN are set. This depends on
-when the hardware fetches descriptors.
-
-Could the read-modify-write also overwrite a completion status written back by
-the NIC and set OWNbit again, so that reclaim stops at that entry?
-
-Would it be safer to build the full status in a local variable and write it
-once after the wmb()?
-
-> -	tp->cur_tx++;
-> +	WRITE_ONCE(tp->cur_tx, tp->cur_tx + 1);
->  
->  	smp_wmb();
-
-[Severity: High]
-This is a pre-existing issue, but is the OWNbit store to desc->status ordered
-before this cur_tx store in sis190_start_xmit()?
-
-The wmb() is before the desc->status store and the smp_wmb() is after the
-cur_tx store, so nothing separates the two. The reader has a similar gap,
-because its barrier comes before the cur_tx load:
-
-drivers/net/ethernet/sis/sis190.c:sis190_tx_interrupt() {
-    ...
-	smp_rmb();
-	pending = READ_ONCE(tp->cur_tx) - dirty_tx;
-
-	for (; pending; pending--, dirty_tx++) {
-    ...
-		u32 status = le32_to_cpu(txd->status);
-    ...
-}
-
-On a weakly ordered SMP system, can sis190_tx_interrupt() see the new cur_tx
-together with the zeroed status left by an earlier reclaim of that slot?
-
-The OWNbit check would then pass for a frame that hasn't been sent. The
-handler would either unmap and free an skb the NIC is about to read, or
-dereference a NULL Tx_skbuff[entry] when reading skb->len.
-
-The READ_ONCE()/WRITE_ONCE() annotations added here don't provide this
-ordering. Would smp_store_release() for cur_tx here and smp_load_acquire() in
-sis190_tx_interrupt() close it?
-
->  
->  	SIS_W32(TxControl, 0x1a00 | CmdReset | CmdTxEnb);
->  
-
-[ ... ]
-
-> +	/* Pairs with smp_mb() in sis190_tx_interrupt(). */
-> +	netif_subqueue_maybe_stop(dev, 0, sis190_tx_avail(tp), 1, 1);
->  out:
->  	return NETDEV_TX_OK;
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can phy_task run after the
-netdev is freed when sis190_remove_one() is called with the interface up?
-
-drivers/net/ethernet/sis/sis190.c:sis190_remove_one() {
-    ...
-	cancel_work_sync(&tp->phy_task);
-	unregister_netdev(dev);
-	sis190_release_board(pdev);
-}
-
-After cancel_work_sync() returns, both sis190_phy_timer() and a LinkChange
-interrupt in sis190_irq() can still call:
-
-	schedule_work(&tp->phy_task);
-
-Those sources are stopped only later, through this path:
-
-unregister_netdev()
-  sis190_close()
-    sis190_down()
-    free_irq()
-
-Nothing cancels the work a second time. sis190_release_board() then calls
-iounmap() and free_netdev(), and the work_struct is embedded in the freed
-netdev private data.
-
-If the work is still pending, or blocked in rtnl_lock() at that point, would
-sis190_phy_task() then access freed memory?
-
-Could the cancel_work_sync() move to between unregister_netdev() and
-sis190_release_board()?
-
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk100014.china.huawei.com (7.202.194.62)
+
+replace_nexthop_single() swaps the old and new nh_info pointers, and its
+caller replace_nexthop() then drops the temporary nexthop object through
+call_rcu_hurry(), but unlike group replacement it does not cancel the
+resilient group upkeep delayed work:
+
+  nh_res_table_upkeep_dw()             /* events_power_efficient */
+    -> nh_res_table_upkeep()
+       -> nh_res_bucket_migrate()
+          -> call_nexthop_res_bucket_notifiers()
+             oldi = old_nh->nh_info     /* no RTNL, no RCU read lock */
+             newi = new_nh->nh_info
+             -> nh_notifier_res_bucket_info_init()
+                -> kzalloc_obj(GFP_KERNEL)        /* may sleep */
+                -> __nh_notifier_single_info_init(oldi/newi)
+
+  rtm_new_nexthop(NLM_F_REPLACE)
+    -> replace_nexthop()
+       -> replace_nexthop_single()
+          rcu_assign_pointer(old->nh_info, newi)
+          rcu_assign_pointer(new->nh_info, oldi)
+          ... replace_nexthop_single_notify_res() ...
+       if (!err) {
+          -> nh_rt_cache_flush(net, old, new)
+          -> __remove_nexthop(net, new, NULL)
+          -> nexthop_put(new)
+             -> call_rcu_hurry(&new->rcu, nexthop_free_rcu)
+                -> nexthop_free_single(new)
+                   /* nhi = rcu_dereference_raw(new->nh_info) == oldi */
+                   -> kfree(oldi)
+       }
+
+If the upkeep worker sleeps in kzalloc_obj() after loading oldi, the
+concurrent replace and RCU callback can free oldi, causing a
+slab-use-after-free:
+
+  BUG: KASAN: slab-use-after-free in __call_nexthop_res_bucket_notifiers
+  Read of size 8 at offset 32 in kmalloc-192
+  Workqueue: events_power_efficient nh_res_table_upkeep_dw
+  Call Trace:
+   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+   kasan_report (mm/kasan/report.c:595)
+   __call_nexthop_res_bucket_notifiers (net/ipv4/nexthop.c:101 net/ipv4/nexthop.c:328 net/ipv4/nexthop.c:354)
+   nh_res_bucket_migrate (net/ipv4/nexthop.c:399 net/ipv4/nexthop.c:1824)
+   nh_res_table_upkeep (net/ipv4/nexthop.c:1880)
+   process_one_work (kernel/workqueue.c:3522)
+   worker_thread (kernel/workqueue.c:3606 kernel/workqueue.c:3687)
+   kthread (kernel/kthread.c:436)
+   ret_from_fork (arch/x86/kernel/process.c:158)
+   ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+
+  Allocated by task 135:
+   kasan_save_stack (mm/kasan/common.c:57)
+   kasan_save_track (mm/kasan/common.c:79)
+   __kasan_kmalloc (mm/kasan/common.c:412 mm/kasan/common.c:429)
+   __kmalloc_cache_noprof (./include/linux/kasan.h:268 mm/slub.c:5750)
+   rtm_new_nexthop (./include/linux/slab.h:984 ./include/linux/slab.h:1305 net/ipv4/nexthop.c:2962 net/ipv4/nexthop.c:3027 net/ipv4/nexthop.c:3350)
+   rtnetlink_rcv_msg (net/core/rtnetlink.c:7208)
+   netlink_rcv_skb (net/netlink/af_netlink.c:2591)
+   netlink_unicast (net/netlink/af_netlink.c:1342 net/netlink/af_netlink.c:1368)
+   netlink_sendmsg (net/netlink/af_netlink.c:1927)
+   ____sys_sendmsg (net/socket.c:798 net/socket.c:816 net/socket.c:2711)
+   ___sys_sendmsg (net/socket.c:2768)
+   __sys_sendmsg (net/socket.c:2800)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:39)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:258)
+
+  Freed by task 137:
+   kasan_save_stack (mm/kasan/common.c:57)
+   kasan_save_track (mm/kasan/common.c:79)
+   kasan_save_free_info (mm/kasan/generic.c:599)
+   __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
+   kfree (./include/linux/kasan.h:240 mm/slub.c:2807 mm/slub.c:6704 mm/slub.c:7014)
+   nexthop_free_rcu (net/ipv4/nexthop.c:517 net/ipv4/nexthop.c:527)
+   rcu_core (kernel/rcu/tree.c:2651 kernel/rcu/tree.c:2920)
+   handle_softirqs (kernel/softirq.c:669)
+   __irq_exit_rcu (kernel/softirq.c:703 kernel/softirq.c:542 kernel/softirq.c:794)
+   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:431)
+   asm_sysvec_apic_timer_interrupt (./arch/x86/include/asm/idtentry.h:674)
+
+Cancel upkeep for all resilient groups using the replaced nexthop before
+swapping nh_info, and resume upkeep on both the success and error rollback
+paths, matching replace_nexthop_grp_res().
+
+Fixes: 7c37c7e00411 ("nexthop: Implement notifiers for resilient nexthop groups")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yue Haibing <yuehaibing@huawei.com>
+---
+ net/ipv4/nexthop.c | 38 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
+index 829f5b4f7951..b947d35272cf 100644
+--- a/net/ipv4/nexthop.c
++++ b/net/ipv4/nexthop.c
+@@ -2445,6 +2445,40 @@ static int replace_nexthop_single_notify(struct net *net,
+ 	return -EINVAL;
+ }
+ 
++static void nh_res_group_cancel_upkeep(struct nexthop *nh)
++{
++	struct nh_grp_entry *nhge;
++
++	list_for_each_entry(nhge, &nh->grp_list, nh_list) {
++		struct nexthop *nhp = nhge->nh_parent;
++		struct nh_res_table *res_table;
++		struct nh_group *nhg;
++
++		nhg = rtnl_dereference(nhp->nh_grp);
++		if (!nhg->resilient)
++			continue;
++		res_table = rtnl_dereference(nhg->res_table);
++		nh_res_table_cancel_upkeep(res_table);
++	}
++}
++
++static void nh_res_group_resume_upkeep(struct nexthop *nh)
++{
++	struct nh_grp_entry *nhge;
++
++	list_for_each_entry(nhge, &nh->grp_list, nh_list) {
++		struct nexthop *nhp = nhge->nh_parent;
++		struct nh_res_table *res_table;
++		struct nh_group *nhg;
++
++		nhg = rtnl_dereference(nhp->nh_grp);
++		if (!nhg->resilient)
++			continue;
++		res_table = rtnl_dereference(nhg->res_table);
++		nh_res_table_upkeep(res_table, true, true);
++	}
++}
++
+ static int replace_nexthop_single(struct net *net, struct nexthop *old,
+ 				  struct nexthop *new,
+ 				  struct netlink_ext_ack *extack)
+@@ -2470,6 +2504,8 @@ static int replace_nexthop_single(struct net *net, struct nexthop *old,
+ 	if (err)
+ 		return err;
+ 
++	nh_res_group_cancel_upkeep(old);
++
+ 	/* Hardware flags were set on 'old' as 'new' is not in the red-black
+ 	 * tree. Therefore, inherit the flags from 'old' to 'new'.
+ 	 */
+@@ -2513,6 +2549,7 @@ static int replace_nexthop_single(struct net *net, struct nexthop *old,
+ 		}
+ 	}
+ 
++	nh_res_group_resume_upkeep(old);
+ 	return 0;
+ 
+ err_notify:
+@@ -2528,6 +2565,7 @@ static int replace_nexthop_single(struct net *net, struct nexthop *old,
+ 		replace_nexthop_single_notify(net, nhp, old, newi, oldi, NULL);
+ 	}
+ 	call_nexthop_notifiers(net, NEXTHOP_EVENT_REPLACE, old, extack);
++	nh_res_group_resume_upkeep(old);
+ 	return err;
+ }
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179851203077.207009.14027593771425007674%40otcaix.iscas.ac.cn
+2.34.1
+
