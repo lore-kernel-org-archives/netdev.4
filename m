@@ -1,68 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708998;
-	b=IzUxLgxE+msWJ/sQoJHM9HqqD5ffQHfzSY2bra7d5g/56EY97P/8R8Z8h25WAS/furtM
-	 La3NIbqP2nssI6TsIdacULPLox341BHEukfCcjzOpplsAtcZtbPn7feGrcxYryQqVioZl
-	 x47BQfd0jKFFeMSPNWQHblbnY5HU/elRPu/JEiOWeH5DBVljDPKVb44HIjDywVYl6LQSa
-	 S8htRRivHq3XbCfHB0wDFuCwuwhIDdq+HFjbaVDdu1kmC3iW69mrWC3yQ1nvQHMrlus2R
-	 tsiiTyYxaOdyqwex8qMIyQEjfh3CTAHNQJvdakQjBZk5IIcWhO2tBVqzKOCx/dhv25g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708998;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=OHXOpjLuJZE5HLBtM70MNcdOGMUtvkinzgpduLOHwHA=;
-	b=EIA9tKG14CAfwwfhnHO2AbbVYJS6i6Pw20iwVObq3zYpxSwNLNAWfg65OmPhfWMnBQ6h
-	 jYBYRiQb2dzhT+1pKZl6srrf4aq52m3NyPBaIGb4d9su8C7tXfb7Y4mPHIv5vlHIoMXgI
-	 6092wbZpagcYAlASPkC3JKXFqQrjOSMNdyiUpka/cwZKlOpH8aR/Fcjf0G8F0LytIW19A
-	 lZM/pGuBZsHGaIiYSeJqZ+rZMxfEn2yl79ktb+qFJ2c80S5UsLxrpSPXv9kKJXFgtKBOj
-	 2GMzVbKnOeQYq+KLKFZOeVk4qelx1pnBru6VTVLDD44/fg2oUJMw7+EWupo3sfWTT5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=neIcERmE;
-	arc=none smtp.remote-ip=220.197.31.7
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.21
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798709009;
+	b=GgY1lduyBbD6MGlpHzmd+rL5lGO/DeIqQzG+3NuuHZ7jIO509Cx9H7jsCP7GoaDIjBd5
+	 ZwVTkPGeoYL0qvqjFX1MPs4D+YRO1vWMrOTsVX2y2x0a9lImYcsURG6oMpxrBjTHcrIik
+	 Qoz+LtEKklX/BEPyGWuTlZt6rY/9H7v6QTEjndNPGl8WdQwMUMoXM1+DQIIyusuhfj8ZY
+	 aeoS/ZAzhEyWyM9XeS1KabYK6RGABpMTz7OGw5pS0XLijJAD/n2NCPk3XDZZNwXJloWha
+	 y2TC766MkmoWd48Q7GrIgHbOMKZWMSWHWTYCHx7g+1ppPbtU22SoyGhna0LoTdIuGpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798709009;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1kxkrCh6JdYy6UU120ZCFW2CnmYS6pp+9xzf/rDjsWg=;
+	b=ZPLKmOd4zFNPKioK2eoeD1gJ3FqGbCOnwxw4VNO195KxlkvZ92kQlENAixRFU+KCksvH
+	 MIUkMD2zfhbvpLRt+4EqCNmhB7Efn2wyISRkBDY3niaH/vgpBFci250KBDgsaS0IIbGVu
+	 D90zZqtx3F7jpNkJAs4fdwDZ1zbeCb0BdNqu2MtCayH92cSTUikIZ6Indc1vEp6GXKr6+
+	 nCdQszT2zP0Mbf8tXvsP59/+DbZAxMmUU6X4yFQtdwZZlk784HNZIOSzkxEqu/ntrH6Gq
+	 HT6Epv68+wRBkIlSsTfRAJAKKSg729w1QzkZm+Oj8AEIY64Tnly4EwX7LiLmH9tqTcA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=IS6fgvRV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.21
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazolkn19010021.outbound.protection.outlook.com [52.103.7.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B9E606A31F;
-	Thu, 31 Dec 2026 09:23:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B9E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CB7606A688
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68CB7606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=neIcERmE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=OH
-	XOpjLuJZE5HLBtM70MNcdOGMUtvkinzgpduLOHwHA=; b=neIcERmEXoaJCWSmA8
-	5REQTLgUAm95EiEwKSmlVSn/xEwjcaG8hX2oDBad+q69bvxYjigKsDJY+0Zwk2mD
-	j7SF5CqgX+0Tuw2ATI/7bbb4iJvfgARIk3e0NHZHD08bfirFJevv1ZnOmp4ObQ6C
-	Fjk4i6jfAhg/f4SWUu+fziugQ=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3LwDQHjZrjO_PFw--.55515S3;
-	Thu, 31 Dec 2026 17:22:27 +0800 (CST)
-From: Linkui Xiao <xiaolinkui@126.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	shuah@kernel.org,
-	sd@queasysnail.net,
-	horms@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	xiaolinkui@kylinos.cn,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH net v4 1/3] vlan: fix MTU limit and propagation over macsec
-Date: Thu, 31 Dec 2026 17:22:18 +0800
-Message-Id: <20261231092220.3157792-2-xiaolinkui@126.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261231092220.3157792-1-xiaolinkui@126.com>
-References: <20261231092220.3157792-1-xiaolinkui@126.com>
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=IS6fgvRV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PnrChDze6484aK9VZg1rPzFTYkNHOXZzlJb4Z+xoTaZSpIik0Ugba+lZeTSBWyFrASalIpbbKEJ3xVj9inqh/3PDS2lWjlQu50VleilN6nmHjHalLVxAhbk3s0/HpsP5QD9eg9ESeEuXJbqW6L09WuI6FMc5Z9QsHVlfqdG8zryFVYETkpmvoDKGhycazn/Ur2bMeeozL3TeQ05Cd1jkVdlFMzkN6KncyNGBWjOBrwYB1CsoZqSWmIGNwi5QRgKrN/X2/oK9JLxyww5YdKW0OOVe1QVzZDm1bhKypDbvo9UzId4T+PtOGiQqQqb7XMTwtMbyrvL/ep2r4f9ZWHf7pw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=1kxkrCh6JdYy6UU120ZCFW2CnmYS6pp+9xzf/rDjsWg=;
+ b=v6/6JaxW1a6D1vXVlNHgcClOt2dyqMVTwApk905fwnp38WmKKihidjc7qVTo/IcBhSocwQtaZLMkmxnl4irgvKA19xVeu43UzwrYdp+A+LQBdHosU84g6a6jPjVAbdA5X0J1m5XNJ1MmnDbkj7ko8zsH+N0Kqejn7pp3EQvtOtwf0cnVaLjg1S6dzd0YIeXqCoSs43BrjSZoybP+DRD2Rl4D4kjRPb7mrBIEUvmkgZXtlqUODclrQmNZlfMOoNOG9MTim/b92QGTOs6uCvPtbHHXYyQbhOweE6bOZ3GYVZkF61qxjJYirtfi92Yqwgv9Wzx2NrTiSfvmEEviME782Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1kxkrCh6JdYy6UU120ZCFW2CnmYS6pp+9xzf/rDjsWg=;
+ b=IS6fgvRVZpJVtG2XrpE7Zv9rkU+N+l+gEdSPG96MG36PWg3jdQR4xpHyQ08rQIqeNWtukwtnxHoB7xzf9u1szPmNpYA/PSmvfZxVc+DHdvABcrF+Iyc2wmcpciVEroRkqpBOa3qvjSHTtllsQl+CUKlYGkISF+CQNxaOrgvZ8qDx8XeXDEt0hBRJJbUYfHsv97Q9p8ncoI/ygDq7xDgsI2wV3VrkB89LMH0bzCKGbJzwNgptcARu3ydzlKTHy9x1guP9oCRN3+WVQ9Ble3BEXvJOIfog/2AG2WeLRNmBw9pga6N9xWENMnSsFwZ7Ha6XLpSBFoMqQQcKoqD23Jy7Ow==
+Received: from LV4PPF63A47B47A.namprd05.prod.outlook.com
+ (2603:10b6:40f:fc02::846) by MW4PR05MB8617.namprd05.prod.outlook.com
+ (2603:10b6:303:120::20) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 31 Dec
+ 2026 09:23:27 +0000
+Received: from LV4PPF63A47B47A.namprd05.prod.outlook.com
+ ([fe80::4fde:af7:eb75:8cfb]) by LV4PPF63A47B47A.namprd05.prod.outlook.com
+ ([fe80::4fde:af7:eb75:8cfb%8]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
+ 09:23:27 +0000
+From: Roi Levi <roeilev321_@outlook.com>
+Date: Thu, 31 Dec 2026 11:23:11 +0200
+Subject: [PATCH net v2] ethernet: enc28j60: fix overwrite of ETXND before
+ retransmit during late collision
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID:
+ <LV4PPF63A47B47AB9AE9259E9D55A824F7DDD2FA@LV4PPF63A47B47A.namprd05.prod.outlook.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12MvQ6CMBgAX4V8syVQSitOgsDkwORiHIAWqUpLy
+ o8mhHcXcHO8y+Um6ISRooODNYERo+ykVgvgnQVlnau7QJIvDNjB1MWei/T4NqgouL8P3IA4jMO
+ StkZU8rNtrqBED7ef7IbiIcp+HaxZZXSD+tqIfHueLyTLUuqFhEWEhX7CCKVp7DoEBwnzooCe4
+ hiz8PgX2ipvWsMd326N5rYe+pfWT7vUDczzFzuOZ7HSAAAA
+X-Change-ID: 20261231-ovwr-bbd58919407d
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Claudio Lanconelli <lanconelli.claudio@eptar.com>, 
+ Jeff Garzik <jeff@garzik.org>, Daniel Machon <daniel.machon@microchip.com>, 
+ =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>
+Cc: netdev@vger.kernel.org, Roi Levi <roeilev321_@outlook.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2299;
+ i=roeilev321_@outlook.com; h=from:subject:message-id;
+ bh=8r5assXJ2SgxWWpWCkJzHdlYsNUOANaMoDXjtYJVjag=;
+ b=owEBbQKS/ZANAwAKATIXy9B/tlUpAcsmYgBrNh8MpZctT5ynIqnxc/9QXuQPtiv77AT42lZTj
+ NJFK4R2K6+JAjMEAAEKAB0WIQSqi3nxdf5lP4zPhA0yF8vQf7ZVKQUCazYfDAAKCRAyF8vQf7ZV
+ KdRQD/0YE1aohGXVPN+lo2A4tb3NgruEg4Qw1DplQDjuFG54zNmal/rJadw9mQ6i5lqghLwuGFG
+ Ygd0M9u0fZufs9774kIOvrWHlybiT0kRMm++waO7m9e/oD+h+5FNgr4PzGSEAOlYQ8P6gsEXIZG
+ e+LaljtOaHkKpVd07BbKjlWT6aaWdEQiIRree0vrKLdZxOwuYk279NtX/BFekiq25+V0DkqnFg/
+ I/1RnYzQ6OXX4cV1VE7jc+khGaNzR0VtkSbyYcvrgEkPKZz+PPPRfj8dp2XC1WaHAJjYmc0DQUw
+ 7CbuIF2qd+1MBw6vxoodewo/wllA+CJyt4qZKPDGpe60nJqMpSgfovpIVG5t+t62p7S6S4V7EZ2
+ T1NGvPswQ5cS7LnTmzfgzBngneW/LCb9RZ0MNLZvrfUs4LS36PZvNIAbNR/7zrB2YkixF6zTXyW
+ CseaxIUiSsBOb5B1coG2NLYgC1BNQiyKqFog1VXcySs/FZ+Sf8TmhpMypyd/haBAd/FNd68J4el
+ PqwX6ZxDhKWYWeR27s5gYCK6vVXusRrwk3u1GpHPm39nCCMPzI6KDRkW7OFD+fXCySPRqECGYkU
+ Ow+iCpvlDz5NB37XV3sIDUZ7w5AbKp8gdPw5x+o+C6XLm7njVpGRsfSoTgM+jeoU0Dpwc+56ems
+ 23DRu0hHjDTxArA==
+X-Developer-Key: i=roeilev321_@outlook.com; a=openpgp;
+ fpr=99EBC610AD231A9101972BBB501BCC5F276528E9
+X-ClientProxiedBy: TL2P290CA0015.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::18) To LV4PPF63A47B47A.namprd05.prod.outlook.com
+ (2603:10b6:40f:fc02::846)
+X-Microsoft-Original-Message-ID: <20261231-ovwr-v2-1-5a5060b50cd0@outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,201 +120,140 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3LwDQHjZrjO_PFw--.55515S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtrW5AF17AFW5WryxXrWxXrb_yoW3WrWrpF
-	W0kF9rKrWktasY9F1v9w48WF1Fqw4kJw4IkrnYy3WFk3y5XFyfZrW0ga9xGFy8ZFWvyFy5
-	tFsrZr4DKF4DCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UVrWwUUUUU=
-X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBlBMk+ms2HtOkVQAA34
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV4PPF63A47B47A:EE_|MW4PR05MB8617:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9f0038a4-6a8e-4f49-e428-08df671fb9d3
+X-MS-Exchange-SLBlob-MailProps:
+	AlkLxVwsndm0VyxXF8Qt58maZsxVls0aii5BMCJJ2xgrcZ7KAuMh8vGWSbTq8FQZgQ+4KjeWI5/TPe+XlYWCskgQGxghh91ZJmXD2wiS/RnXA2vuzeQSPpUZlWZfSSXQV4JXbx7ytA///rMSOX/sEB8ETdn5dKCYS+1bZj3opSihpiTIRfVzsqQLj2IjgJLRUcLgU9istrmxsE/lbw6sRiVUcjg3B68mrzIQKXEjAsOi4lRyUP0f8grCRfcEFDa8j5hXHL3mMrP2qBdrZ7X5gLVHXgkfS+IqyfMUH1MUPQw0wBI2YDagQkSx3SYMcYPFc5NfP8sg+xwqBw6dU3JMJtrp5Qvq09K6CjK8BMv6q/wNuSdmxsXjWKfb0iB7VgAZTh6xRk1dvdUtAdkpo5Z3MNXQz4RwA7/GOLrEvu2akttMPHcpRVpWMUYo07Zm8W5etGfWWBydurLPsugoQLTRx0lYUcbsqPwRaMRqI81N+B0SmCQdbnJb/aW+f933XX63FdSQ3JhB4tgqwYWGk8MuN0eKQTycpUvFRE7gUtHzrIAwAGUj5fmYF8fsOpY/wvxnvOdXpoDopiNlYy+ujpxKAzPzUhdeM6KTXVdocLEaR65Js4qg8UmcvJ+OYXBUoyhRs8GcZ9JjPmyZJQ7eKOA7gvSTs1Py2Xepg9LAC7gpgPoWq/DYDn+MMwzYM4LV/I8EoRpeG2vUruQlxj8HIo1GkiVuC6OpbrnhR9Q/x8P0pmrtzbqOT5XqkEGKAakd+QamufgkTeUH3SmtlU6HYzJBBXZ6zrTbYVT5
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|51005399006|8060799015|19110799012|260925184616899003|25010399006|5062599005|23021999003|5072599009|15080799012|6090799003|24021099003|12121999013|261223233016899003|40105399003|1602099012|3412199025|26104999009|10035399007|440099028|4302099013|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?Y3FZNURpTmhWWlYzM2FML0xteDVPeEwrRlBNR1RoV0hVekRsYndBNDNPUTcx?=
+ =?utf-8?B?bWppd2tVM2lkZnAwUmJ6emJPbXJkZlJBaGVpSmZWVENWamRGc1FORThGQWI0?=
+ =?utf-8?B?MjFKZ0xGM3FRRWRmbk5Lai9WMXQ2WUpuMm9WL3BVRXZmNERveDVYd0dmSWtL?=
+ =?utf-8?B?M0Rqb0RVT3VveEtiTkM3cnlGeTNWZ1U5UElwOFNWSnh4SlhVRkNIaDF0cG54?=
+ =?utf-8?B?YjhsMnh5SnExTDlzYXlGNDg4MjV5bUlWQnFha3M1VHlVcnV5WmY2K1VlNDhh?=
+ =?utf-8?B?RXpNMXRtNjJxdWpMRU1UK0pqZE9GNnFKSEQ1eTBiWW1WYm5NcWF0V1RJQWJp?=
+ =?utf-8?B?blk5WnJPS1FleXdrdXpJNUdIZXBpcUpsWVlCRmNEaEJsTlFRRVkyS0RVU2w4?=
+ =?utf-8?B?ZXRlMjMyYWJOeGZnRVA3cTc0ZWZiN2tOWERNcW84VDZWR3Q0Ulp3WmIxUTd3?=
+ =?utf-8?B?MnQwWnh5bTMyMTFhS1ZVRVE0K2t3emkrZU9RRllqSjhHT24zdThSZjBzeXJi?=
+ =?utf-8?B?NlJsMmF0UWxQRXQ1MmFxNUJxRUJWcWVpRm9ZWXlCVmk5NCtuR0Jlc2xteCtn?=
+ =?utf-8?B?YU5aZFlxaVptNTUvK29rbXExYjNKZ1lUS3N0WGZ6dThpdTFTUTBqeVZ0UmhJ?=
+ =?utf-8?B?K0dzSnFjZUxvQmVZdGNlVjBxamRYa0ZEcUtYQml5dithZFJNUFR1U1pPTnRp?=
+ =?utf-8?B?NitlQ2RIa1BSc1pDNFhRMEsxVEIwemFWYXJ4czNySGtDRFhiOXRhQUdtL1Z6?=
+ =?utf-8?B?TTFoSnh4NlRHQ2FrYXZIZitJM1l0cG1RKzJFRnJNc21VWHNlT0lMZ1dHaXFQ?=
+ =?utf-8?B?UkIrQ2ZyUXl4SmczbnRNZGtCNi8reEhNL3lxNHlsdWlHdW1JMC9sdUNnaStt?=
+ =?utf-8?B?WUtCS2pYbk4waVk0M0VtTURGQnN6TEF3QnpvV1lkN3JwZ3dwQ29QSjVWSDBw?=
+ =?utf-8?B?ejJoWVE5dmJDZTd6Si9DeXhVNjBIVEF5NU1kNnk0bi9pbWRGclhia0liTGNt?=
+ =?utf-8?B?MzlsWkhnQ3FXelcwaEQwdjJ2RzVwZVB5RmpPd3dMV1JTOWFWTUZlTXZCT3Za?=
+ =?utf-8?B?K2xoNnhpSVZpMGhDbkpPVXlUU3B3SkRlZVNXaXBwenFDdTdUS3JXL01kRUxr?=
+ =?utf-8?B?WmF6bWNNdVJNTUhIQS8rbExHSDJTZWFaU0ViZWlNTVh2bTVJVUV6VStPcVJ3?=
+ =?utf-8?B?ZUNya3hlb0lIWitBbmlSazBjb2hmWERrUHFqQzNVVTJob2xEMjdRQU1rSm1I?=
+ =?utf-8?B?ZmEvbjZvczhVQUFIcUM1c3pTMmFzNldzK1ZLZnpSQTJnbEs5cC8xOVRmMmNO?=
+ =?utf-8?B?dG95Yzgwek9YaWZXWGdSaTlDR0R6dngzRkdwK1U2aFB3clRIUXhMMmdINUtz?=
+ =?utf-8?B?U2ZtZDBaYzI2d0EweHZqMHIxOUFqRlo2OFdwYnM2TTl0MFNhUmhsWDdwWlgy?=
+ =?utf-8?B?STBublJ4Y2t0UHQyTXJDQW5zZFNkZjBhTWh6OS9UclVteDlyYjArQ1lNMTlO?=
+ =?utf-8?Q?Ea5NG0=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NEpJSnBxeER2TFhzek1HQ2dWVis0djFhL2hKVzhWeTB4cmlGbmFWemNYem05?=
+ =?utf-8?B?T0dXNW0wQy9HWmViVVpGRHJBOGlPRTYxZExheGhCZnp6V1J2Yi9WejhCSVRx?=
+ =?utf-8?B?Y2tsTlQvNnVjV1F5d2hxb0pSTVh2ZUNWQmRCRExGUE1rUFdNNzdraGtIRHFu?=
+ =?utf-8?B?dXVaOUhteEhvSlpSYmhSZDBPT2ZPdkd4d0FxK3FISm0xZ3F1ckZMdmt2VnJF?=
+ =?utf-8?B?NlVJZGR0S3R6REJGV0pEOHR4Qko3eENBU2d6eWFhN2VDRXdoajlTSXkzdDZJ?=
+ =?utf-8?B?RmVEaXVLbDA2dW82TGtEVDZoWVlyWWpkNWF6Um1BRGFFUFp6RDVhM1VEemhV?=
+ =?utf-8?B?MUZxTzNkd1dSMEZqZnM5QjBzbGFCbXhjSHVYdnI0R1BScUs5bEVaQWVveWdj?=
+ =?utf-8?B?aTViZTk4aHVONTlwdGtmODdDQmdOUU96amNOanJNMmlNQjBXYVFzWThoTVpE?=
+ =?utf-8?B?MjRzSy91VnY3RDhvVFVidTUrbzJ3cnhXbW1ISVAvdDhsaUkwbG5hR2tXZlBF?=
+ =?utf-8?B?OHhyY2RMQmdwbktUSjh6S1dTbzVSVkJSRlJvTTB6MHdzamg4OXN0bW1uQVJK?=
+ =?utf-8?B?YUZkTk9NYlZQOVdISlJndHpQb2NadGxUdnlVSHVlOWVYSzl5VktoZGlKT0px?=
+ =?utf-8?B?TDhBRnNrWGpuOFVhWUNlMUNGYnRvU04waU42NDYzQkRDSGcvWU9QOFJpVUN1?=
+ =?utf-8?B?dXNMTkJrWmFlV0tKVXJNa01pa0hBL3J4bGg4a21UWmlEK0VTbndYWEFUOXY0?=
+ =?utf-8?B?N3JFWGZrKzhOVFZUSFRBMUQ4b0NzSHVOMlJLUjNRRXIyZ281alFsSmpVeVpl?=
+ =?utf-8?B?TmtFdVB4R3JwTFJOaEFkdE9vRm5hS3dzQzBvOWhGa0pVeGVQT1VQNWVYRVRM?=
+ =?utf-8?B?SUgzV1VKOE1qb29QZWkzYm1WRkVqQ0JKLzdWRzNTTVpBVFYxTUhxeENsT1l4?=
+ =?utf-8?B?ZmNtL0NITDR4elJYMWI3NXNna3V2eEFRM1BhRG1SdEViQ3NteGwzOFJQb24y?=
+ =?utf-8?B?c3MyYXNlQ2c3Tm13UjQ5cGI1SE41dkxiMXVyeVduSWxBUHVTQXNWSjNuR0J4?=
+ =?utf-8?B?c2dpRmo2RTBmTWpEUzBhd2Y4Mmk2NjROSjNLOHpLNGRYVGNHWVBsQTFSNlgw?=
+ =?utf-8?B?WnJoYXlSZ1FuM0VGVG9BYlZ6YW5hdUJOWkRkM3JFYkl4UE5YSVVBN1haenVH?=
+ =?utf-8?B?Q1VVNE5tVzBPZnZVZC96d0pIRHRFM01USzJGM01WSUJPZ2FiaVBYQTI0enB5?=
+ =?utf-8?B?K0hpMC8zOHBSMEdwdTMrS2xLZUVNSVliN2FhOWl0QkZLM2tvN05Rdm9FNE00?=
+ =?utf-8?B?MWR5M3VlZmNUOE9kT1JZNkFsYzBOR2QvcHNpM1VkdVl3eGxrM1loZFJxQnE4?=
+ =?utf-8?B?bm9qaVgxa0FVVWhCK2h5U1RmZEpuYi9mcWxOa0NKcVp1bk4vNjZoNUZ0aERu?=
+ =?utf-8?B?d1BudERySVBCTmx0S3N3dDhIa2NrSFRhME5xVzY4QU91ZFB1dnF5d0Y3NzAw?=
+ =?utf-8?B?RDAvdkN6c1BBQ0hqT0grUC90MG80SFRWd0loU0FuZy9zMWFkTlAzQnhyUDgw?=
+ =?utf-8?B?bXc0T0ZxNEdEVWt2YTlEVnR6WWo3QW9uNlZ4dDBmUXUvM3Q0YkN0aXNsOWc4?=
+ =?utf-8?B?aVFFOC84ZHdLc1FqV05YOTVDZ012UUNNMzc0R2VleXk2UXpUOFoyZFhwQmpY?=
+ =?utf-8?B?SzlxWW9BTTBRUkJNSFF5d0M3dkE2em1vaHdhSVRHU2p4VWs4THVFN2tOelhT?=
+ =?utf-8?B?RGRlbTlIVlEvZ21tTVVlWjVGZlY5NlF1ellLZjRkTEdodVpPQjdhRXNsMWVt?=
+ =?utf-8?B?bkJGM1lHVU9rVEdBZDVsRTgyVkppWXU3YnRRWmJFVEsrWnRpNVVDaUZyZWZU?=
+ =?utf-8?B?dTJvU3ZoTEhZOTNSNTN2R09wVEUzTG85L1lZT2Q5NUlQcDdNRVVhdStZL05M?=
+ =?utf-8?Q?0x0+XiJWqE+gEv2K3CGkI3Sb4Q7zlOyf?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f0038a4-6a8e-4f49-e428-08df671fb9d3
+X-MS-Exchange-CrossTenant-AuthSource: LV4PPF63A47B47A.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 09:23:27.0896
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR05MB8617
 
-From: Linkui Xiao <xiaolinkui@kylinos.cn>
+In enc28j60_irq(), in case of an EIR_TXERIF, the error handler attempts to
+retransmit if the reason for abortion of the packet was late collision.
 
-vlan_dev_change_mtu() and vlan_newlink() compute the largest MTU a VLAN
-may use over its lower device as real_dev->mtu - VLAN_HLEN when the
-lower device cannot offload the VLAN header (macsec). The subtraction
-is unsigned and does not saturate.
+nolock_txfifo_init() is called before the retransmit and it overwrites the
+previously written ETXND pointer which should point to the last byte of the
+data payload of the packet to be retransmitted.
 
-macsec sets min_mtu to 0 and macsec_change_mtu() only checks the upper
-bound, so the lower MTU can legitimately end up at or below VLAN_HLEN:
+According to the data sheet, ETXND should be properly set before starting
+the transmission process by setting the TXRTS bit, and the underlying
+hardware depends on it to see where the packet's data ends.
 
-  ip link set macsec0 mtu 2
-  ip link add link macsec0 name v type vlan id 10
+Also, to reset the transmission logic, the data sheet only talks about
+setting the TXRST bit and clearing it right after. There's no mention for
+resetting the ETXND pointer back to its default configuration, so I assumed
+it was safe to just remove it.
 
-v then gets MTU 4294967294 (0xfffffffe), above its own max_mtu of
-ETH_MAX_MTU, and "ip link set v mtu 9000" passes the -ERANGE check as
-well. Both values were confirmed on an unpatched kernel.
+Note that ECON1_TXRTS fires without a call back to enc28j60_hw_tx(), so no
+enc28j60_packet_write() adjustment is done.
 
-The automatic MTU shrink propagation does not enforce the limit
-either: vlan_device_event() only schedules VLAN_WORK_MTU when
-vlandev->mtu > dev->mtu, and vlan_dev_work() clamps to real_dev->mtu.
-For a macsec lower device that target is rejected by
-vlan_dev_change_mtu() with -ERANGE, the error is ignored, and the VLAN
-device keeps an MTU that the lower device can no longer carry,
-blackholing full-size packets:
+This patch was compile tested only, no hardware test was performed. Found
+during manual code inspection.
 
-  ip link add lower0 type dummy
-  ip link set lower0 up mtu 1500
-  ip link add link lower0 name macsec0 type macsec encrypt off
-  ip link set macsec0 up
-  ip link add link macsec0 name vlan10 type vlan id 10
-  ip link set vlan10 up
-  ip link set lower0 mtu 1400
-  # macsec0 clamps to 1368, vlan10 stays at 1464 instead of 1364
-
-Add a vlan_max_mtu() helper in vlan.h that performs the
-netif_reduces_vlan_mtu() check and saturates the subtraction at 0, and
-use it in vlan_dev_change_mtu(), vlan_newlink() and both propagation
-paths, so all four sites compute the limit the same way. A VLAN
-created over such a macsec device gets MTU 0, oversized manual MTU
-changes are rejected with -ERANGE, and the propagation paths clamp to
-vlan_max_mtu(real_dev) whenever the VLAN MTU exceeds it.
-
-When the macsec MTU drops to VLAN_HLEN or below, the saturated limit is
-0, which is a valid VLAN MTU: vlan_setup() sets min_mtu to 0. Clamping
-existing VLANs to 0 keeps creation, manual changes and propagation
-consistent, and preserves the pre-existing clamp-to-0 behavior for a
-macsec device at MTU 0. Lower devices that do not reduce the VLAN MTU
-keep following real_dev->mtu, including down to 0.
-
-The limit enforcement and the propagation paths are changed in a
-single patch on purpose: converting only vlan_dev_change_mtu() first
-would make the propagation clamp fail for macsec MTUs 1 to 3, which
-used to succeed through the wrapped limit, leaving a bisection window
-with an oversized VLAN MTU.
-
-The netif_set_mtu() return value in vlan_dev_work() stays ignored:
-with the propagation paths and vlan_dev_change_mtu() computing the
-same limit, the -ERANGE failure described above can no longer occur.
-A clamp can still fail silently, e.g. when a notifier vetoes the change
-(netif_set_mtu() only logs errors that carry an extack message), and
-the VLAN then keeps its old MTU as before. Do not add a print here: an
-unratelimited one could be triggered repeatedly from userspace. Update
-the VLAN_WORK_MTU comment to match the new behavior.
-
-Both issues were confirmed with the reproducers above on an unpatched
-kernel. The fix was developed with the help of an AI coding assistant
-(Codex CLI). Build tested; the selftest in patch 3 covers these cases
-and fails on an unpatched kernel.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179690193271.3148.7137054189173343652@kernel.org/
-Closes: https://lore.kernel.org/netdev/179854006632.2435140.7600000369400430933@kernel.org/
-Fixes: 18d3df3eab23 ("vlan: use a valid default mtu value for vlan over macsec")
-Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+Fixes: 3ec9c11da033 ("add driver for enc28j60 ethernet chip")
+Signed-off-by: Roi Levi <roeilev321_@outlook.com>
 ---
- net/8021q/vlan.c         |  7 +++++--
- net/8021q/vlan.h         | 12 +++++++++++-
- net/8021q/vlan_dev.c     | 13 +++++++------
- net/8021q/vlan_netlink.c |  3 +--
- 4 files changed, 24 insertions(+), 11 deletions(-)
+Changes in v2:
+- Add Fixes tag
+- Add CC list of Microchip authors
+- Answer questions by series info bot
+- Link to v1: https://lore.kernel.org/netdev/LV4PPF63A47B47A5E7466FD10429E73B96CDD27A@LV4PPF63A47B47A.namprd05.prod.outlook.com/
+---
+ drivers/net/ethernet/microchip/enc28j60.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-Tested on v7.4-rc6 (x86_64 VMware VM): the four bug-detecting selftest
-cases fail without the fix and all five cases pass with the full
-series. The full selftest output is included below the --- line of
-patch 3, and the manual verification of the legacy ioctl creation
-path in patch 2.
+diff --git a/drivers/net/ethernet/microchip/enc28j60.c b/drivers/net/ethernet/microchip/enc28j60.c
+index 5266912fbfa4..f4c7849a1d0b 100644
+--- a/drivers/net/ethernet/microchip/enc28j60.c
++++ b/drivers/net/ethernet/microchip/enc28j60.c
+@@ -1185,7 +1185,6 @@ static irqreturn_t enc28j60_irq(int irq, void *dev_id)
+ 			mutex_lock(&priv->lock);
+ 			nolock_reg_bfset(priv, ECON1, ECON1_TXRST);
+ 			nolock_reg_bfclr(priv, ECON1, ECON1_TXRST);
+-			nolock_txfifo_init(priv, TXSTART_INIT, TXEND_INIT);
+ 			mutex_unlock(&priv->lock);
+ 			/* Transmit Late collision check for retransmit */
+ 			if (TSV_GETBIT(tsv, TSV_TXLATECOLLISION)) {
 
-diff --git a/net/8021q/vlan.c b/net/8021q/vlan.c
-index ec9a7cc8afc74..de146e27ba814 100644
---- a/net/8021q/vlan.c
-+++ b/net/8021q/vlan.c
-@@ -415,14 +415,17 @@ static int vlan_device_event(struct notifier_block *unused, unsigned long event,
- 		}
- 		break;
- 
--	case NETDEV_CHANGEMTU:
-+	case NETDEV_CHANGEMTU: {
-+		unsigned int max_mtu = vlan_max_mtu(dev);
-+
- 		vlan_group_for_each_dev(grp, i, vlandev) {
--			if (vlandev->mtu <= dev->mtu)
-+			if (vlandev->mtu <= max_mtu)
- 				continue;
- 
- 			netdev_work_sched(vlandev, VLAN_WORK_MTU);
- 		}
- 		break;
-+	}
- 
- 	case NETDEV_FEAT_CHANGE:
- 		vlan_group_for_each_dev(grp, i, vlandev)
-diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
-index 4930e6e861091..a8eae98e11078 100644
---- a/net/8021q/vlan.h
-+++ b/net/8021q/vlan.h
-@@ -115,6 +115,16 @@ static inline netdev_features_t vlan_tnl_features(struct net_device *real_dev)
- 	return 0;
- }
- 
-+static inline unsigned int vlan_max_mtu(struct net_device *real_dev)
-+{
-+	unsigned int max_mtu = real_dev->mtu;
-+
-+	if (netif_reduces_vlan_mtu(real_dev))
-+		max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
-+
-+	return max_mtu;
-+}
-+
- #define vlan_group_for_each_dev(grp, i, dev) \
- 	for ((i) = 0; i < VLAN_PROTO_NUM * VLAN_N_VID; i++) \
- 		if (((dev) = __vlan_group_get_device((grp), (i) / VLAN_N_VID, \
-@@ -126,7 +136,7 @@ void vlan_filter_drop_vids(struct vlan_info *vlan_info, __be16 proto);
- /* netdev_work events propagated from the real device, see vlan_dev_work(). */
- enum {
- 	VLAN_WORK_LINK_STATE	= BIT(0), /* sync up/down with real_dev */
--	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to real_dev's */
-+	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to vlan_max_mtu(real_dev) */
- 	VLAN_WORK_FEATURES	= BIT(2), /* re-inherit real_dev features */
- };
- 
-diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
-index 401ae08f16f47..768a8fe1dd19a 100644
---- a/net/8021q/vlan_dev.c
-+++ b/net/8021q/vlan_dev.c
-@@ -179,11 +179,8 @@ static netdev_tx_t vlan_dev_hard_start_xmit(struct sk_buff *skb,
- static int vlan_dev_change_mtu(struct net_device *dev, int new_mtu)
- {
- 	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
--	unsigned int max_mtu = real_dev->mtu;
- 
--	if (netif_reduces_vlan_mtu(real_dev))
--		max_mtu -= VLAN_HLEN;
--	if (max_mtu < new_mtu)
-+	if (vlan_max_mtu(real_dev) < new_mtu)
- 		return -ERANGE;
- 
- 	WRITE_ONCE(dev->mtu, new_mtu);
-@@ -1096,8 +1093,12 @@ static void vlan_dev_work(struct net_device *vlandev, unsigned long events)
- 		}
- 	}
- 
--	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
--		netif_set_mtu(vlandev, real_dev->mtu);
-+	if (events & VLAN_WORK_MTU) {
-+		unsigned int max_mtu = vlan_max_mtu(real_dev);
-+
-+		if (vlandev->mtu > max_mtu)
-+			netif_set_mtu(vlandev, max_mtu);
-+	}
- 
- 	if (events & VLAN_WORK_FEATURES)
- 		vlan_transfer_features(real_dev, vlandev);
-diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
-index 8c0c33cff4539..47fdb14fe0866 100644
---- a/net/8021q/vlan_netlink.c
-+++ b/net/8021q/vlan_netlink.c
-@@ -178,8 +178,7 @@ static int vlan_newlink(struct net_device *dev,
- 	if (err < 0)
- 		return err;
- 
--	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
--						     real_dev->mtu;
-+	max_mtu = vlan_max_mtu(real_dev);
- 	if (!tb[IFLA_MTU])
- 		dev->mtu = max_mtu;
- 	else if (dev->mtu > max_mtu)
--- 
-2.25.1
+---
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
+change-id: 20261231-ovwr-bbd58919407d
+
+Best regards,
+--  
+Roi Levi <roeilev321_@outlook.com>
 
