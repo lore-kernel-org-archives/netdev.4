@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798725300;
-	b=bZy7tqSKeigM87NFEpr4cwAvzV1sDJ+2EzOmfn1E9H45ap8jSeUavqnDaHNYXmi6hPvI
-	 HbL2h1S+fxc6YCIvdRlCI7TLaQ7YJGGW5GtSa7AE2vJyTomGZt8+L8ECnU5hi4RDaM+g0
-	 MkEzL/Ogpu/3HkUMK+mRGrd35lwS0mMTLKoW1H2WBsyHzhO6c1MmoxCA08DSqfzh8XDJw
-	 10MBQWZw/iTFAgeeOwvtA2Lpqj6i4ASARoX/VQjpsWijvtVIDJ3vRxlF9b79Q1ULxJB1/
-	 BXXCwdpxivV/A3ZRLTlgwQtdYA2oK715Bjhdgp+r70p4NvX/aGQ5io9UyZvd0T88GYg==
+	t=1798726396;
+	b=CbDySC4TFrifsuyZ+d7W8zQPQck2rpp6MQGFcr9vTlCmk3YgKG2C4KchojgZU6UKX6zb
+	 0bNWH+eaxlLdrOZ+51bYMbgubyrx43k6Fq107oyZ7VVJEZFQzXDuZz0Y+g3sfOxR4DwtR
+	 F6CjBuvimYfn7gSXY6Cnk7asBk4d6yzK9LKCROLSP1wEH504oRkjLdh6X+4fckiDB6Fyq
+	 gcTbgGTQMu1ZnqrSO6M4etqD8VTcFnAGHMD4RgjqTCWocF8oxeSj4RyD6PmsNzczgjXjD
+	 t/wv3/g2DROksmX0yEQHYeeHsFqtR0zIeY3U03kuTeo0pCmGzshOX6FXFph0dwiTccg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798725300;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=I9eTKQwF+UzNgR5IPbMc1/8eNlFll8FYSbXUZmYpOJE=;
-	b=lW8AVyLUCUPi+NexJ5motOMQ83czqSQVq5s25KtvNmiUUFCpD9ZZZ1M6gOeQgyC6Hjj4
-	 wawJA+AKNKEaA/7Zk+4zIDf5WhgyqkqEVCm+sfxZ2+QbP+fHDMeDGzZitrGg2eEJ+L8Sw
-	 Apd4poxoYeeNLHjp3dFytMO4O0d1Fgbts3gSTsju0ic2bfQO6iVfo01Dp29tNxcBOw++p
-	 MMqdmoADQdsykEGpm7btKJP/fbrayARgZSuNVDS55Vou4ovvoXXKlZHb7DQZEp2VR4UTB
-	 3U2CNd6dzbyNnzkPEs4DS3BL9xujQiTExcUske1UZCiwIy0HBcUu67MNFmkeKq9ACgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798726396;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RhQmiV03scsLACDdAXqniYiTMTUOfEbbJukLf7oo7JE=;
+	b=Q6CWDcukVRKiu4s+X1W8F2sOkm5UmjgFN3Ls0NGg67bhAlwI2XIoowJjMFzFpyxWZ6oK
+	 mDFOhSF1jyqjbbZErDvOhD0XjXViDuaVHomM7oxiijD/bggmfedF8wnbgDKE3m9gXl3u+
+	 h3jkWtZGkMCF3yoRDpiTI+rjPIlpbhnOC/ObGx4NHEeq5OQ/6esYij4f5tI+zNysrUZ/o
+	 nLDXZg8g5G0MBmb7ZqEpoSxGXdTSKAthiQvHQURYCmdard1GpTxum9ZnVQwUIPZzWxzHj
+	 2iNsHZ8Q2zlj4RPylhv5LI2R4AlcAcmkSQngq1CXsJpDoQZYT2q2mBRGUThpcbE6HZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaZ7gpJ0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZXLxG3E;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDF3606A31F;
-	Thu, 31 Dec 2026 13:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6CC606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 14:13:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6CC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaZ7gpJ0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 070441F000DB;
-	Thu, 31 Dec 2026 13:54:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798725299;
-	bh=I9eTKQwF+UzNgR5IPbMc1/8eNlFll8FYSbXUZmYpOJE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IaZ7gpJ0FCmtiNq4RsWxt8B9d5OSrFMkMh+MtfUGjZqjzbq1YMKwpKYRBhpt6NqKo
-	 E7uxA6TQxd62TBeHYo6L6j6i3eL/rDU2zO5HBlPT1bsNpYDHSZUOuL45As0j8e9r3p
-	 PU6dhqSU0G9K0IE7fHJObFIFZCE0T5AILXpPHbQxmo9iokc4+bcdmF+dvOBJ9qtzoU
-	 IeK34BhUDfUx4cVVUUf5io/evX+1vc/E4hLGhTpw8es6dTRM5PplIHArnPt1XXinSf
-	 uwFTEhtVMqTT75OPPxyq7S/iCAlAajwk9eJ4yHqfNE7hjOIBzDim7cSL4HdNw9qwnO
-	 gsmuMv2dFbfpQ==
-Subject:
- Re: [PATCH net] net: qrtr: Don't let remote nodes change local services
-From: netdev-bot+sashiko@kernel.org
-To: kernel@phwe.de
-Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, andersson@kernel.org,
- courtney.cavin@sonymobile.com, loic.poulain@oss.qualcomm.com,
- muralikrishna2444b@gmail.com, linux-arm-msm@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 13:54:58 +0000
-Message-ID: <179872529853.2435140.7385141542959783491@kernel.org>
-In-Reply-To: <20261229135304.454244-1-kernel@phwe.de>
-References: <20261229135304.454244-1-kernel@phwe.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZXLxG3E
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso29069555e9.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 06:13:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798726394; x=1799331194; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RhQmiV03scsLACDdAXqniYiTMTUOfEbbJukLf7oo7JE=;
+        b=UZXLxG3ESMWxfLVyCjp3UBwkAAweCNkVf3Lfa/SGiRNsjHsg1RPatgypyl1QFC4Amh
+         KPr5hLMp4/fv/ahifpL/i7A5R6uBQoJHsIcXPEKXZiwTM1yoT0bIf3n+/2SACcleIqo1
+         zY7uUwgt4fMyW8Nmj6H9SvdE/6rRJYIEgMGpzJ9VowfJtgGlWicGNkoI1mmNxQVPT2Mc
+         lWKpit367Hb/5OCAzJv1CeAWRc49Yo+zio4/eq8C94gglzz6N6F/bN6PPmjpxMxiIL4f
+         qqMx/FSQXp2+FjvYV7umRxpXMxDbDSu3SmFR5GKDmvQ+DIonYGTl1mg3auDjiglUIYk8
+         +tnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798726394; x=1799331194;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RhQmiV03scsLACDdAXqniYiTMTUOfEbbJukLf7oo7JE=;
+        b=DpoQxDVib28aUOLWEMk+IgV5+3sGipTjl68fM9OKm/8IaCqFDC0fkTrqoTIKL1doSE
+         M3WcLZwD+fIQMArV1dTXk5fKMFCJM38W6NsUn1mYjgeIUOdN7OONen88Ws/eY2sesnwp
+         ELNbWsykxwXD3w0A9fm1FkLo9bysf/DxpkTkE1C0y6keHhCjS7ogbw8S68oJN55BQYCV
+         MfSZ93Eknm/VpsQCSEPY4VVvqdAxZG+9JOvcXMd+HKmOnKIKjrD9cbOYncBiX9JDGbfV
+         Tvq6SpLJ48oMYBJqK5PovSzgPQOmIGA7XL2Y6Ni+E9GIjANEh/2GK/q6AfhlAjUVSTfe
+         je0g==
+X-Forwarded-Encrypted: i=1; AL+hErGq5NmV4HCOuqp9zxHZZMutfXX47cnVr4taKPBf8kiFNRJw/+rLqhV2Rc//J1yqH5h7gRGDTXU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOoYiE1wGVxLcPJfzHfJT0BJgrFhLfFoEn5fqfJSYBiK+cy/Ki
+	rQekGg6qgC9jbcMjrmQS5KLYw7KtoQ/zWGlpVZ95vkVJAceZ94dzFwC47+q4rT2mbTlHhw==
+X-Gm-Gg: AZFdTZcWzSkVIih7ABWtPv/CIWHsbthfK/sWikce1+rvjppnjwZvawbNkF2YvdRXNXY
+	zA/aVO7Q2+w5ocZH05TCYVHQRSB/LMEn5bCEwnqxGlkA7AOJ5fYWa9rYSKWCLmySCvsL7NzbszQ
+	67ph51VUq646EGrAe75JHSy9KFfON28dAolaEAYXEgAbRSJCQqNZNZDFyJpH9Eqy4aULWQnXCOh
+	kUmqWFFoC+sAuVwjhVbSd8lAvSHzkCtSQxT34Eb5xI7KKipOU0rCqMeNL6g1O2hRJ3OukfJZDgu
+	6a+5CJ5+SWzgalLwCmt7NA353YEgS0C/4NbL23MXEODFqR0nziO6DufhM1BRLoZBitKAYrdoBDs
+	An7BMnSAn/woFIzMeFpYEnayNSKDf62fFLZRS7iKvMrNy3cWGGWq0BgryeHHDnCMXvqjnpR1a2b
+	EC6seJHX4OBigf39GBDYXDq0YwclfP6bRy/z3SMOGdf6XTn+dXAAZRSy4SI9krxJPKanoCCin9I
+	Yiw05E9gTMWKkIAdEM6xwcmyDhmM24kM/gdMOhUy3zsR6VzTIEum7qIljjriSUAEnjpyOOVy37g
+	mMe9f01P2gvB5T2hhHyfvooi2t96VJ3p
+X-Received: by 2002:a05:600d:82e3:b0:4bd:d38b:41fa with SMTP id 5b1f17b1804b1-4bdd38b463dmr446211725e9.24.1798726393989;
+        Thu, 31 Dec 2026 06:13:13 -0800 (PST)
+Received: from metepc ([2a02:6ea0:da08:3030::14])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm70405369f8f.42.2026.12.31.06.13.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 06:13:12 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Avinash Dayanand <avinash.dayanand@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	Ashish Shah <ashish.n.shah@intel.com>
+Subject: [PATCH iwl-net v2 0/3] i40e: validate queue requests from VFs
+Date: Thu, 31 Dec 2026 17:10:05 +0300
+Message-ID: <20261231141228.366722-2-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,236 +106,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+An untrusted VF can make the PF touch queues that belong to other VSIs.
+Patch 1 keeps a rejected ADq request from changing the VF state, patch 2
+limits queue enable and disable requests to the queues the VF owns, and
+patch 3 rejects a configuration with more queue pairs than the VF has.
 
-Critical: 0 · High: 0 · Medium: 1 (4) · Low: 0 (1)
+The handlers still do not take a lock against a concurrent VF reset. That
+is older than this series and also affects the LAN VSI, so it is not
+addressed here.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Compile tested only, do not have the hardware.
 
-- [Medium] The fix is incomplete in the endpoint layer: a remote node can
-  still claim the local node's ID through the NEW_SERVER payload.
+Changes in v2:
+- New patch 1, patch 2 reworked after the Sashiko review
+v1: https://lore.kernel.org/netdev/20261229180318.585680-1-omermetekaya0@gmail.com/
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  qrtr_ns_worker() (net/qrtr/ns.c:651) interprets every received message…
-- [Medium] This problem wasn't introduced by this patch, but name service
-  nodes and servers are not cleaned up on endpoint removal if they were…
-- [Medium] This problem wasn't introduced by this patch, but
-  ctrl_cmd_del_server() (net/qrtr/ns.c:536) looks up the node with…
-- [Medium] This problem wasn't introduced by this patch, but
-  qrtr_ns_remove() (net/qrtr/ns.c:789-808) does not free the name…
-- [Low] This problem wasn't introduced by this patch, but the check under
-  the comment 'Local servers may only unregister themselves' in…
+  i40e: validate the whole ADq request before changing VF state
+  i40e: only enable and disable queues owned by the VF
+  i40e: check the number of queue pairs a VF configures
 
---
-
-net: qrtr: Don't let remote nodes change local services
-
-This patch drops packets from remote endpoints that use the local node ID as
-their source. It also makes the name service reject NEW_SERVER and DEL_SERVER
-commands from remote nodes when the payload names the local node.
-
-> diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
-> index 45cb8e8c36ca2..7bc9049b57f9c 100644
-> --- a/net/qrtr/af_qrtr.c
-> +++ b/net/qrtr/af_qrtr.c
-> @@ -531,6 +531,10 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, const void *data, size_t len)
->  	    cb->type != QRTR_TYPE_RESUME_TX)
->  		goto err;
->  
-> +	/* Only local sockets can use the ID of the local node */
-> +	if (cb->src_node == qrtr_local_nid)
-> +		goto err;
-> +
-
-[Severity: Medium]
-Can a remote node still claim the local node ID through the NEW_SERVER
-payload? This check only looks at cb->src_node, but a few lines further down
-qrtr_endpoint_post() also assigns the node ID from the payload:
-
-	if (cb->type == QRTR_TYPE_NEW_SERVER) {
-		...
-		pkt = data + hdrlen;
-		qrtr_node_assign(node, le32_to_cpu(pkt->server.node));
-	}
-
-qrtr_node_assign() only filters out QRTR_EP_NID_AUTO, so with server.node set
-to the local ID, the remote endpoint's node is inserted into qrtr_nodes under
-that ID. ctrl_cmd_new_server() rejects the command later in the worker, but
-nothing removes the mapping again.
-
-When the endpoint goes away, qrtr_endpoint_unregister() queues a BYE for each
-index that maps to the node:
-
-	src.sq_node = iter.index;
-	...
-	qrtr_local_enqueue(NULL, skb, QRTR_TYPE_BYE, &src, &dst);
-
-One of these then has the local node as its source.
-
-In this tree, the check in ctrl_cmd_bye() rejects that BYE:
-
-	if (from->sq_node == qrtr_ns.local_node)
-		return -EINVAL;
-
-That check was added by commit 955ca0b401da ("net: qrtr: ns: reject BYE from
-local sockets"), which has no stable tag. This patch does have one, and it
-doesn't name 955ca0b401da as a prerequisite.
-
-If a stable tree takes this patch without 955ca0b401da, wouldn't the BYE
-delete all services of the local node and broadcast the removals? The commit
-message says:
-
-    With the fix, a remote node can't add or
-    remove a service of the local node anymore.
-
-Would it make sense to skip the assignment, or drop the packet, when
-pkt->server.node is qrtr_local_nid? The check in the name service would still
-be needed for packets whose header type differs from the payload command.
-
->  	skb_put_data(skb, data + hdrlen, size);
->  
->  	qrtr_node_assign(node, cb->src_node);
-
-[Severity: Medium]
-This is a pre-existing issue, but can name service nodes and servers outlive
-the endpoint that created them if the header type and the payload command
-differ?
-
-Right after this line, qrtr_endpoint_post() registers the payload node ID only
-if cb->type is QRTR_TYPE_NEW_SERVER, while qrtr_ns_worker() dispatches on
-pkt->cmd.
-
-If a remote sends a QRTR_TYPE_DATA packet to QRTR_PORT_CTRL with cmd set to
-NEW_SERVER and an arbitrary non-local server.node:
-
-qrtr_endpoint_post()
-    payload node ID is not added to qrtr_nodes
-
-qrtr_ns_worker()
-    ctrl_cmd_new_server()
-        server_add()
-            node_get(node_id)    <- allocates the node
-
-qrtr_endpoint_unregister()
-    no qrtr_nodes entry for this ID, so no BYE is sent for it
-
-The node and its server then stay after the endpoint is gone. Lookups still
-report the server, and the node keeps counting against QRTR_NS_MAX_NODES.
-
-> diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
-> index 61310933fa1db..d925bb37f9d1f 100644
-> --- a/net/qrtr/ns.c
-> +++ b/net/qrtr/ns.c
-> @@ -484,6 +484,9 @@ static int ctrl_cmd_new_server(struct sockaddr_qrtr *from,
->  	if (from->sq_node == qrtr_ns.local_node) {
->  		node_id = from->sq_node;
->  		port = from->sq_port;
-> +	} else if (node_id == qrtr_ns.local_node) {
-> +		/* Remote nodes can't change the servers of the local node */
-> +		return -EINVAL;
->  	}
->  
->  	srv = server_add(service, instance, node_id, port);
-
-[Severity: Medium]
-This is a pre-existing issue, but can service, instance, node_id and port be
-left over from an earlier message here?
-
-qrtr_ns_worker() allocates recv_buf zeroed once and reuses it for every
-message in the loop. It only checks msglen for negative values before reading
-the buffer as a full struct qrtr_ctrl_pkt:
-
-	pkt = recv_buf;
-	cmd = le32_to_cpu(pkt->cmd);
-
-qrtr_endpoint_post() enforces the minimum size only for two header types:
-
-	if ((cb->type == QRTR_TYPE_NEW_SERVER ||
-	     cb->type == QRTR_TYPE_RESUME_TX) &&
-	    size < sizeof(struct qrtr_ctrl_pkt))
-		goto err;
-
-A 4-byte DEL_SERVER from a remote node, or a 4-byte NEW_SERVER command under
-another header type such as QRTR_TYPE_DATA, passes this check.
-
-If it is handled in the same worker run as an earlier full message, wouldn't
-ctrl_cmd_del_server() or ctrl_cmd_new_server() act on the fields of that
-earlier message, possibly from another sender? Should the worker compare
-msglen with the size that the command needs?
-
-> @@ -521,6 +524,9 @@ static int ctrl_cmd_del_server(struct sockaddr_qrtr *from,
->  	if (from->sq_node == qrtr_ns.local_node) {
->  		node_id = from->sq_node;
->  		port = from->sq_port;
-> +	} else if (node_id == qrtr_ns.local_node) {
-> +		/* Remote nodes can't change the servers of the local node */
-> +		return -EINVAL;
->  	}
->  
->  	/* Local servers may only unregister themselves */
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but can the check under this
-comment in ctrl_cmd_del_server() ever reject anything?
-
-	if (from->sq_node == qrtr_ns.local_node && from->sq_port != port)
-		return -EINVAL;
-
-For a local sender, the block above has already set port to from->sq_port, so
-the comparison is always false. A local DEL_SERVER with another port isn't
-rejected. The supplied port is ignored and the sender's own server is removed.
-
-[Severity: Medium]
-This is a pre-existing issue, but does a DEL_SERVER for an unknown node ID
-create a node here? A little further down, ctrl_cmd_del_server() does:
-
-	node = node_get(node_id);
-	if (!node)
-		return -ENOENT;
-
-	server_del(node, port, true);
-
-node_get() allocates and stores a new node if the ID is unknown. server_del()
-then finds no server and returns -ENOENT, which is ignored, so the empty node
-stays in the nodes xarray.
-
-qrtr_endpoint_post() doesn't add DEL_SERVER payload IDs to qrtr_nodes. Unless
-the ID is registered in another way, qrtr_endpoint_unregister() sends no BYE
-for it and the node is never freed.
-
-If a remote sends DEL_SERVER with enough distinct unknown IDs, node_count
-reaches QRTR_NS_MAX_NODES and node_get() fails for legitimate new nodes, even
-after that remote has disconnected.
-
-Could this path use xa_load() instead of node_get()?
-
-[Severity: Medium]
-This is a pre-existing issue outside of the quoted hunks, but does
-qrtr_ns_remove() in net/qrtr/ns.c leak the nodes, servers and lookups of the
-name service when the qrtr module is unloaded?
-
-	cancel_work_sync(&qrtr_ns.work);
-	synchronize_net();
-	destroy_workqueue(qrtr_ns.workqueue);
-	...
-	sock_release(qrtr_ns.sock);
-
-Nothing here walks the nodes xarray, the servers xarray of each node or the
-qrtr_ns.lookups list.
-
-The entry of the local node always remains once node_get() has created it,
-since ctrl_cmd_bye() is the only function that frees a node and it returns
--EINVAL for the local node.
-
-Remote nodes and lookups can remain as well, if their BYE or DEL_CLIENT
-messages are still queued when cancel_work_sync() cancels the pending work.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229135304.454244-1-kernel%40phwe.de
