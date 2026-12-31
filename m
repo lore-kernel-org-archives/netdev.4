@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745416;
-	b=mR78bMBmFKN+Z+5rHMcYKRE/xhAsIRREb7qVLMF/bPIqFhOzGYKft6EIFP4VnyNEGNZw
-	 U5kj0PUn6HY2dPeavYvxEDxEob5nnGUyag8ejOy5NTU9ZMi5uWMimzs7ikrxUeJpDvKtd
-	 jI7Jg9MnuvrQd0Tqk0ep6Rk6NGuX9FOQJE/aWyZvxsHDHe1x/ZGIYomyTTnvJVv/E9u3H
-	 /eeAnYZ3iZLPpnSVTHHOZFIc8K7fp0aL543yV77jXbO1W/MtKyzD1nT7Y2kaufKH6RKAr
-	 z+YEosthMn0Fc3l5qlMG09G7ol+u4lbmpx8asxV+d4mf7x2ZwJzAAYbJdl38QaMa1BQ==
+	t=1798745422;
+	b=vP50K9rHy+9iSEdYKJ7DONwYAJcO+O0hhw+9jpB0UVcyMM3ML4QtO4hQn2+uR0iwZkFz
+	 fsfHFkdiPhyCthyUQp1ZM22MM2DGwMwA7claBqptJ7UtD3uvR69AhGqX1c5CW/hrqcCEv
+	 /+UEt/HA9ZDwPhph2AnxImf/xCRlL54Lx4gBPh9qoEXG+3nen1c0mXBh4fZDBS+74PDhq
+	 jno3VqYF6tmtQu9n/f2KnOJWxnTzWCOh7cl7KwYn3L4ySJAUCpWC7Z5ON31rYY4rD/MFa
+	 jAyECUUNVh0Ki0YAU9dg/VneQt08rvKpLwv9Slpk2d+xOKra6w4f7EChKNyx4DA81hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745422;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=sd9PwJIq0SWtL8wR9Q3hLqrsOYoGD0L2mWMMTfHXDHM=;
-	b=A2zkEBThT6vVKWlgSHQD08jEEoLlZ243h+CzDJbFq4uQ2Hsg8GkT/wsGdvFSD28D8btF
-	 VtdAk3ntGt7Gc+5YlPGV3luBfHj9ayoWuOVS1Fs01v2QDs9DkfZ8PMjbJ6HM1QiwVg+OB
-	 +jopdUvQJxdvoyytGZpVlpW3knmniYz0jGzH2WCQIXqGCBwb2eColxPBedqEwrnJZaCyk
-	 qabcQe2Bqa9E5frjMCKbVgvolNfHNBeaL1D71TuQfl53ju1h2cJraX32LbiAjFk0ffSn7
-	 u0ndSBdnLZUiVEllcCE99xIl0s9LwpGvGxKtTL7Goo0DInvG9aXybGXxTkdp7p89dbw==
+	bh=V1RFWaAuZNqd8MNyDpIWNgJ+mMKj71AAQwsKd9agMQ8=;
+	b=oJa5/2miL8SP1H9wc5Ky5x4LvwctifBlKFSmZOmLLhsdi/2DvufhAD20oOhi3S4CFhGy
+	 +SALX1ansJWuAqRB6vt/dYvWny5XJeSh96Ok54Rs5enDQrSaQIAgzGOUBbnUZjdottwrJ
+	 gOMafDoIn4vIEJ9HyawJv5NdYer1YSq0Nc10w4p+LkSrayiqNN3DLehrKFhjiChklF1nz
+	 9FG2ab9INDaHeuCd9pcA5qNuyxQ/2NJAVGlga2yiHPfvGBOP/ZUO7p+jGXltTEg7yKtAR
+	 +RN4xk3zf3hO5GYpP4dARyljTrEx1bxLL5b1RR+XvLK3m7vcfxZ+gGT1iOw/708J64g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auk63pIN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jK7iG77H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9682F606A695;
-	Thu, 31 Dec 2026 19:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED32606A68F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 19:30:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auk63pIN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448CC1F000C4;
-	Thu, 31 Dec 2026 19:30:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jK7iG77H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 464FE1F000D2;
+	Thu, 31 Dec 2026 19:30:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745416;
-	bh=sd9PwJIq0SWtL8wR9Q3hLqrsOYoGD0L2mWMMTfHXDHM=;
+	s=k20260515; t=1798745422;
+	bh=V1RFWaAuZNqd8MNyDpIWNgJ+mMKj71AAQwsKd9agMQ8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=auk63pIN3O0JTaxD1JBgUVc/spbmiAnlLX0xFvHoGKlhhVjdbmMR9xoqD3KzUC1Uv
-	 UAyb7ASJPPXvZysOE9q4Z/lwi+T4WEgg6++dx1Wjm0lGB9uvjPwzn4tdyARp7w9w6v
-	 rCekKY90ffvbrJhz+NITnll7liBhY9RiAiZAktm6HLiI9zJxyezOQfaUry/eiJWE1F
-	 QSS3bNXZP6dsJRYVlmLeRzZ8v6h7bRH7eg5a6GhPZDKsCS4XOCZ/lf7MIutm40nDAO
-	 SUjVPc7nSrrxYgnq+X+adkmqY71PBckqhsEao9nrvW3LTulxRWMN5c/NvPOPkDaZOo
-	 kzb9xuR+EtlZA==
+	b=jK7iG77HGMu2xRfsYiUoqfALBK+PK52xxojS6bpHk8BcoGXS5I3QEil5+tWW+4nP6
+	 MosSVJJrF25Yc804GnM1na5evdnbX3Nb15sD0hWX/z7ITwcVAalUIENY3X9XuUacOp
+	 WtskrcbimIsOKjP9P6q6Ym82hNwkt5FTknKxyf5+2qCy7JUhKFFcaWIs0WRK3rYM9m
+	 0ptXoQjOhSXcQpMMksIdlFsb/MablgJ1/FQQsOj5yrknyg6ee0JOe7JOtEweDUe4Cc
+	 nChSNLV8vSxzWIIwFvl/ljYeb5G2CNViiY/8mUMHPuWxnzwit+75ufc74youLg1Gud
+	 jrTQHiQo4NnDg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CE50380820F;
-	Thu, 31 Dec 2026 19:30:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CC9F380820F;
+	Thu, 31 Dec 2026 19:30:22 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: use a bounce buffer for copying SO_RXQ_OVFL
- dropcount
+Subject: Re: [PATCH net v2 1/1] ipv6: icmp: set selectors before preferred
+ source
+ lookup
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179874541477.4157065.1313858791837502819.git-patchwork-notify@kernel.org>
-Date: Thu, 31 Dec 2026 19:30:14 +0000
-References: <20261226142601.2162702-1-i@rainchan.win>
-In-Reply-To: <20261226142601.2162702-1-i@rainchan.win>
-To: Guoping Luo <i@rainchan.win>
-Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
- willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179874542078.4157065.5951263724283180663.git-patchwork-notify@kernel.org>
+Date: Thu, 31 Dec 2026 19:30:20 +0000
+References: 
+ <3b0369ef74252f6fb1952d4d998a17455d93f171.1798307349.git.zzyy19904204639@163.com>
+In-Reply-To: 
+ <3b0369ef74252f6fb1952d4d998a17455d93f171.1798307349.git.zzyy19904204639@163.com>
+To: Ren Wei <weir@nebusec.ai>
+Cc: netdev@vger.kernel.org, idosch@nvidia.com, dsahern@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, code@timstallard.me.uk,
+ vega@nebusec.ai, zzyy19904204639@163.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Sat, 26 Dec 2026 14:26:01 +0000 you wrote:
-> skbuff_fclone_cache is created via kmem_cache_create() without a
-> usercopy whitelist, unlike skbuff_head_cache which whitelists the cb[]
-> field in commit 79a8a642bf05 ("net: Whitelist the skbuff_head_cache
-> "cb" field").
+On Wed, 30 Dec 2026 00:59:22 +0800 you wrote:
+> From: Darong Lu <zzyy19904204639@163.com>
 > 
-> When an skb allocated from skbuff_fclone_cache (for example, a fast-
-> cloned TCP skb encapsulated into UDP over a virtual interface) is
-> queued onto a UDP socket with SO_RXQ_OVFL enabled and a non-zero
-> dropcount, sock_recv_drops() passes &SOCK_SKB_CB(skb)->dropcount
-> directly to put_cmsg().  Under CONFIG_HARDENED_USERCOPY=y this fails
-> __check_heap_object() and triggers usercopy_abort() / BUG():
+> icmp6_send() probes for a route preferred source before it has populated
+> the flow with the reply mark, output interface, UID, ICMP type, and ICMP
+> code. The partially populated flow can result in the kernel sending the
+> ICMPv6 error with the wrong source address.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: use a bounce buffer for copying SO_RXQ_OVFL dropcount
-    https://git.kernel.org/netdev/net/c/2f45c0174c40
+  - [net,v2,1/1] ipv6: icmp: set selectors before preferred source lookup
+    https://git.kernel.org/netdev/net/c/d1a477d05572
 
 You are awesome, thank you!
 -- 
