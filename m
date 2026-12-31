@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710012;
-	b=SUWb4J8x37R0UO2FE8nXd1Vt/b4E3v83q/HxPg7pSQi4/diPqLdR0HjLjCaiCapNrR4g
-	 JY8s62ncqsEsL1eJbVF3STWapH/Jmj35sAPVS2JOJ6Zon4/4/Z1+69gthJ/QSUsPJaIHU
-	 l7leZPJYDsbctYOHI7zWJr7913GxzPTJFYMwdiLgfTDxseb0WqqypyENoDB3E+VIGp5Vm
-	 Gd+PmCCAMPOyjdBHp0/ueTy6Jr4qbccuvngLebdOqDbgSeiiTKF7rlvQ75OJWOLH0Av60
-	 6K+RuBmIk9Zg/GTkQzxE1K4Khz0DMXBQaC2FotnUi3pM/2I0X9I1/4WckHOZC7dm+/g==
+	t=1798710046;
+	b=vEGpCf7uCrz5z6F2wZa0TpKYa4AorLOjzGPdaWMWfJc/eXv6KccnNbN02K9pZCQ/aIEF
+	 /Ax20TBY8WVWlp17PqMcaXtyBMqUHrkFQkhyXB5Js8sLVo6jgJICgVdBvjjeLiRAnhUcy
+	 V88nJANsDnd8TAj7fmNEbnGlhx6VGbC88rG+rKJq+m2nvIO7u3TMeGnGrtXlsfAZfDan1
+	 h+0vvfp/dpUOAGr/U/8HJ4kW5fu2jYFwDzfgyk968F7JWr4RlWWJRrWcE7lW0S2+51kML
+	 npT9ypQjvfIV/9HZGyi1Sd6zgJW5gjAPvB7vpFwUEAOAohBaj4ZJ6NwCOEe2D+Y7Byw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710012;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vKl+VD4iMvwunD0dNt6NQ4litz+wk1R4k0pl9FAdR6s=;
-	b=g+B/QlzfwighMUChQtO5KU/pY1pJDCP0n/79CwZuoymM9LueyHxasUCstLkZIkN+VJWS
-	 VCvG2kInHyUR6ZtKnd3KDsvvlX4cN2Eqe+VGWYxC4ktpULa1VnzcAkNuBOvWHZ0aoTWP3
-	 qu+xw2ixJ5IGSZWP6iaay1FAf9mcLa4T8hdk+YNw1Bu2IRWyJyEjRk+eHb8zhHT4R2Zz+
-	 ZBr31Vj99NDbvgkR/97KMMphIe7oZhNtz+NE6x4e1Bbr9iK7eyqzu7Y33F7xYsSoUqC7i
-	 XYeOudROyr7AERPrPmsHS5B48mE9mJaoC6jmGBdXIleNdBY/KTrTQRBUUgihIHluU2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710046;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=XxGp0bDgHReplpXQz7MNwWjej/oO20cgndwrxomM95I=;
+	b=OUmAR4UCaABSRUry3QtnAd4BSSOrkc4IZOH/NIAIjv+lrtiC97VWmJVk75RYkkO7d6ye
+	 ZebFfdgc6oxUs8An4/CXWuUWE40/KC1w+ZmXmX4K4mW8aA8hQo1yNKFcOY5ugoWPPGhSF
+	 Uc5F+tron0vVHN4uIMQgQN32hRvqA8Y63yCus3l23RSi2kkh+5f8X2CHOAc+HGhyrI70D
+	 DYsTpkdPn867lBIUaCp0dH6AIyMpKSp+RMSKOStJDHq+OFm4UaZNk9KpUrFvY+2t4x8/d
+	 mQUOL0OlG8R4bmp+QFolvGbMCBJbEN1ZekJyzvw0tUMOnTLqDVrgFl8G+fuv/llaYvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZyqdO7KQ;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=DBqdApqA;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5034A606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5034A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77481606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:40:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77481606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZyqdO7KQ
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f151f8c807so4807958f8f.3
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 01:40:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798710011; x=1799314811; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vKl+VD4iMvwunD0dNt6NQ4litz+wk1R4k0pl9FAdR6s=;
-        b=ZyqdO7KQFcHn0xr2i+7VNYFCDkzI0ow64raeza9fwKwz938n0I4wD8ybRp1zkxtqKH
-         bpylXUpjzJmYhhorZejA9HAzuLyNY7rJ7L8vSvSvdj5mc4efWkr+CDLujVibS55ic7Bz
-         0sMMYSbdnHPeJLc4a+Kjws+8qJR8nWkhvSp+cSsD5H72LDKpG0ai9WBHWkONcCrdHIfP
-         mMNxEHglAg37ufiPDCsS368WsY4oM5SyPaMBiICgpI/MO2Xp7ZQo5gMnJXACph1XuJWH
-         JdvIsAsGEjEq8zJDOb9mxScz2UAMO6GQswJisieIBzULkZ7Pgfrqap3tCxt7eCIhcL+a
-         nSQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798710011; x=1799314811;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vKl+VD4iMvwunD0dNt6NQ4litz+wk1R4k0pl9FAdR6s=;
-        b=gM62B5EHKhyj6RoiImY5RAzQfhDeERQVovibBW+6OWcseQDsrhhq/WM7CzuKMHNFhC
-         M3keowgJ3mWJKJTl/g1HCbnHVD2KHZMWc35LvecQ26LF6WVHpMGe0nPbvuDRsTC3Xlok
-         +chBh4kAaLyN/98etwLeMp2NZpOR019mPE+VlwgiOCAdieDdXhjFx1qeuzaelhhDRQav
-         4XUBIWgIfm7C0B75G1hPPQNrnXMGJUyuA4SZv8cUxfV4tuCtbpMuTCEbfNdsXMGmtIFw
-         yq7KNJ1c4ofyouxVSHYyhqzQ+eA4u9GUwwldwrL5c/KQtZ7DjHB3zwT28ZingSG+4Za8
-         Mbdg==
-X-Forwarded-Encrypted: i=1; AL+hErELxedCuYKrSInwtCbLlse7tHn8Ba0ps9mWEAm7kXvq4rymUr0/AGViKnMOgYOjDx01G/NdeVg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkood7XLJH6+1Nfgv27uXHDlr0t7L696MIKXoVh8FJyc2TjjdP
-	pdMSa9abqHo4m9Huy1QUp+++vbD36tV73zz+JBH3D26o0zIR2KbRiOO+
-X-Gm-Gg: AZFdTZdeK5bk1eCvLcBSLdSmjOwoN8FLQFgxQHM8YwMGAfYry+vlgWDDgUaRTzYS5Q4
-	9kNYa9OTaMRuQJhrtZXDNNz9hkP4w516aNR7q88niNo4iVyIcXCtasagdDhq1mxED7YWw64q5es
-	ps13l7pi76272PvtW5LKTnBxkwqIyV1lSKdO56edCj79F9XZjhY8d8uku++KQNxCCQAm82OwSwG
-	Yx7I/UonM8O6FxF/sRk2ZNspX9OuukC6BFkxWyKjhaf/b6mZHV5xIMJA5pTIjRmzjFW+eEUmjvZ
-	PE/FagaMWFdSa7EN47kjXN5mXUcDL8jB4sEAtYWrS2wQBHXsO+1acJB613BKLA8OKJrqYhYAgw8
-	TYfNdd+AQzL4QPRhSLH9Sl3PWAr3XVyodtDm1BnNmPAnx0ig2Os4P0ymaX/OTekcOhpihso6Mht
-	N/vEEDAKpRixuoWFHLABC6XRNSvJmShdoTNyZVP0/t87gpE/AoaMgz/OXpHgJpMkfNjVB07emFb
-	pyC3GehrYcMyfmU3x140Mexve8yIQZNTM7kFgBXcENG0knKi09+OTwgOK0YbPfv/eOEec/0cc6H
-	+5n1jnAwbPR6e0xkH56zlX8dc7VjRvg1P7ZjznDTZTHSwPzM
-X-Received: by 2002:a05:600c:8b41:b0:4bf:379e:e89b with SMTP id 5b1f17b1804b1-4bf379eeb06mr190210915e9.12.1798710010640;
-        Thu, 31 Dec 2026 01:40:10 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm925692685e9.5.2026.12.31.01.40.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:40:10 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org
-Subject: [PATCH net v2 2/2] net/sched: cls_route: look up fromif filters in the right bucket
-Date: Thu, 31 Dec 2026 12:35:07 +0300
-Message-ID: <20261231093729.297940-3-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231093729.297940-1-omermetekaya0@gmail.com>
-References: <20261231093729.297940-1-omermetekaya0@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=DBqdApqA
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=XxGp0bDgHReplpXQz7MNwWjej/oO20cgndwrxomM95I=;
+	b=DBqdApqAFhEgEjGZ8HshtQ5NeSw0KybNJbkOOSzEGABIfeJJeOGrJ/UgaNxYuOm989ntKUi+6
+	qodAlMLl1JTUgfZx4EBsXI6WRdjm0nSRPtNoqM+Rp7A7ycEmBP94lXDoVgvvSIJhM/cakGYHZjl
+	MNo2+S5+rvyUJGk8MxOO6JU=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4k0MMg2HFWz1T4GS
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:38:55 +0800 (CST)
+Received: from kwepemk100014.china.huawei.com (unknown [7.202.194.62])
+	by mail.maildlp.com (Postfix) with ESMTPS id 9C1EA40581
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:40:36 +0800 (CST)
+Received: from [10.174.176.236] (10.174.176.236) by
+ kwepemk100014.china.huawei.com (7.202.194.62) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 31 Dec 2026 17:40:36 +0800
+Message-ID: <6b74ec2c-541a-4ad4-84cb-3e0d9fd55081@huawei.com>
+Date: Thu, 31 Dec 2026 17:40:35 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,41 +62,99 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] ipv6: Do not mark temporary addresses as permanent
+To: <netdev@vger.kernel.org>
+References: <20261229091217.664217-1-idosch@nvidia.com>
+Content-Language: en-US
+From: Yue Haibing <yuehaibing@huawei.com>
+In-Reply-To: <20261229091217.664217-1-idosch@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk100014.china.huawei.com (7.202.194.62)
 
-from_hash() puts a "fromif" filter into bucket 16 + (ifindex & 0xF), but
-route4_hash_iif() searches bucket 16 + ((iif >> 16) & 0xF). A filter can
-only name an ifindex up to 0x7FFF, so the lookup always uses bucket 16.
-The filter is accepted and dumped, but it never matches unless the ifindex
-is a multiple of 16.
+On 2026/12/29 17:12, Ido Schimmel wrote:
+> RTM_NEWADDR marks the address as permanent unless the request carries a
+> finite valid lifetime. This is also true when the request replaces an
+> existing temporary address, resulting in a temporary address that is
+> also permanent.
+> 
+> When keep_addr_on_down is enabled, addrconf_ifdown() removes such an
+> address from the temporary address list, but keeps the address since it
+> is permanent. A subsequent deletion of the address calls ipv6_del_addr()
+> which tries to remove the address from the temporary address list again,
+> resulting in a general protection fault [1].
+> 
+> Fix by not setting IFA_F_PERMANENT on temporary addresses. Do not reject
+> such requests as they are currently accepted and user space might
+> inadvertently rely on that.
+> 
+> [1]
+> Oops: general protection fault, probably for non-canonical address 0xdead000000000108: 0000 [#1] SMP
+> [...]
+> RIP: 0010:ipv6_del_addr (include/linux/list.h:264 include/linux/list.h:275 net/ipv6/addrconf.c:1344)
+> [...]
+> Call Trace:
+>  <TASK>
+>  inet6_addr_del.isra.0 (net/ipv6/addrconf.c:3163)
+>  inet6_rtm_deladdr (net/ipv6/addrconf.c:4864)
+>  rtnetlink_rcv_msg (net/core/rtnetlink.c:7169)
+>  [...]
+> 
+> Fixes: f1705ec197e7 ("net: ipv6: Make address flushing on ifdown optional")
+> Reported-by: zhuorao yang <alex000young@gmail.com>
+> Closes: https://lore.kernel.org/netdev/20261201122605.8080-1-alex000young@gmail.com/
+> Reported-by: Patrick Di Fazio <patrick.difa@gmail.com>
+> Tested-by: Patrick Di Fazio <patrick.difa@gmail.com>
+> Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+> ---
+> 
+> Notes:
+>     Sashiko:
+>     
+>     [Severity: Low]
+>     A temporary address replaced with an infinite lifetime is no longer
+>     permanent, so had_prefixroute is false when it is replaced again and the
+>     old prefix route is not updated or cleaned up.
+>     
+>     Answer:
+>     
+>     Pre-existing. A single "ip address replace" with a different metric
+>     already leaves a stale prefix route for any address with a finite
+>     lifetime. Unlikely with temporary addresses as it requires two replaces.
+>     Can be fixed separately by not relying on IFA_F_PERMANENT to determine
+>     if the address had a prefix route.
+>     
+>     Sashiko:
+>     
+>     [Severity: Medium]
+>     Temporary addresses with an infinite lifetime are no longer skipped early
+>     by addrconf_verify_rtnl(), which now takes a lock and calculates the age
+>     of each one.
+>     
+>     Answer:
+>     
+>     Not pre-existing, but noise. It is one more lock in a slow path, only for
+>     temporary addresses that were replaced without a finite lifetime.
+>     Autoconfigured addresses with an infinite lifetime already take this path.
+> 
+>  net/ipv6/addrconf.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+> index 28870650f928..2f0085058bf0 100644
+> --- a/net/ipv6/addrconf.c
+> +++ b/net/ipv6/addrconf.c
+> @@ -4957,6 +4957,9 @@ static int inet6_addr_modify(struct net *net, struct inet6_ifaddr *ifp,
+>  	if (!(ifp->flags & IFA_F_TENTATIVE) || ifp->flags & IFA_F_DADFAILED)
+>  		cfg->ifa_flags &= ~IFA_F_OPTIMISTIC;
+>  
+> +	if (ifp->flags & IFA_F_TEMPORARY)
+> +		cfg->ifa_flags &= ~IFA_F_PERMANENT;
+> +
+>  	if (cfg->peer_pfx &&
+>  	    memcmp(&ifp->peer_addr, cfg->peer_pfx, sizeof(struct in6_addr))) {
+>  		if (!ipv6_addr_any(&ifp->peer_addr))
 
-Use the same bits for the lookup.
-
-Reported by Sashiko in the review of the previous patch. Reproduced in
-QEMU with "route fromif" on a veth with ifindex 5 and 50 forwarded packets:
-none matches without this patch, all 50 match with it.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
-New in v2.
-
- net/sched/cls_route.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/sched/cls_route.c b/net/sched/cls_route.c
-index 6f8b4a98bb..caa3f459aa 100644
---- a/net/sched/cls_route.c
-+++ b/net/sched/cls_route.c
-@@ -106,7 +106,7 @@ static inline int route4_hash_from(u32 id)
- 
- static inline int route4_hash_iif(int iif)
- {
--	return 16 + ((iif >> 16) & 0xF);
-+	return 16 + (iif & 0xF);
- }
- 
- static inline int route4_hash_wild(void)
--- 
-2.43.0
+Reviewed-by: Yue Haibing <yuehaibing@huawei.com>
