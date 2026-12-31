@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702690;
-	b=Ky3Ku8d45vQcSGsJWcOKZ3YF9y+US0/lxmU8QPNOthUku8mZUFfjKuv21AYNH7dKjpAc
-	 +HyARfIIAcvS/gCe2zJhzIsOFoldpMln77FFAD6sp1AtpA+gacsyJq8bYpzUow9X1hieT
-	 y6WiYRNw7n3tSesvRfH/qhtC4AOopYGbHNOIMpTV9aZsjrKJDD3OyFFnUCPoJy5kmliK8
-	 soGsJg37OpsZIBAEOS9B3IsoLYMPfZ2OhWIcapZpSMONuyAQ1UXB+gxmZ3EodWRiOJx0o
-	 U2/3AL5JEEZzHP/5xGrYuCms1W0pQ6565e0ncRHoMflG3RwTeJmyUxtqbK3dhFg3b3Q==
+	t=1798702700;
+	b=uATucfOA34DlkUZL2xdRfw0wbKXdexSeJaikdYwekPMwi7ex0EpBDadKAAB/FPOeggBi
+	 xent4x6xTHaGLzyEJhyTT1S3EVxMV74rZGyENPnB+l/MngyiSAFNSu/MXda/tk4q7JdzE
+	 AcpxwWLRsGKspxWaee35VqgpyBwhRsLIb770BhfQ3QRn3hY1N1vnOf7aaQoalG+k27rDF
+	 2z6JO7GxkLkpPBTthXMaOdKeV1+3lUK1kI/15NxzcDIQ2hzNFhFNwYjUcYWNPWaDn12PW
+	 oVE10BFObQhiBxRvgJpX6oPcwBfNQ6mf+qi/kL2zX0DlQMY/pOy+YYq/Rt5VRNoRk6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702690;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=fsGCY3/pg9BEc+Ew6Bs4oQie3gsEtY421/Gkz2rx8XE=;
-	b=zCCkqQwSany9zxRpzQ6cXroUN0ZfWjKh1y+sth2wdtAw2KebCYp0ii9563SBbW1JQ3FO
-	 /OBC1i0o1oxONXqZry5kxVPFDggF2ICLkqBmCT6mkzZRoezblT7urGvKMCVRybvHUJZjc
-	 zzflQ1rWLpqn04OS4e1enDrd0si+Nnmd9mPdG5kfKiIsUp9cX3k1av9N9dMIW9nRDQ91D
-	 S/PrxAv6LxQ6A8rVe258VwuDnb1alZomgb+rWLZFQ1b1hHt5VDWdRhmUMZVqweCYkDmSW
-	 Pkdc9Ew7wq7eT1cUDkGETtTLTT4eTec6AeRYRiMByQWj9yvXL/rMBu8SLW/GT2kF47A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702700;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=YKYzj1Xv1iPW0o1ZLbb3ofE+cg3XN/eeVRqsqdNF53w=;
+	b=WbRc44cnTHNOnjj8HNofuYkVYGA1LDExb8g1ofngWaTQYHPUKdQWOD1UewEgtACfPNGP
+	 qgPtzqfM5HXCHjqR3nYpebAVihf6f0szQW38gGi3KzNqqcniyHeaFe0xdOWcXqcu5uBcx
+	 zOudyrK3JB9chpDAP89TB7g7YrTFMxdzSTIb7mit511Uoe66ccqTMMGhzQG0NBCoZaPhl
+	 AuIM2WfjNtP1ay0FIZzGxnaunO3Rx5RRDRmot5PL9i1FkGbXXVkDPmfXu5xuRq6ubHa1x
+	 mtbPP9O5Bmfz+plGTHtqqn57BRIDNXIrWSIltnqxHL7qfDIuEciEbTVc8Fy5ONEOX+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bRg3c43l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ye4zaH/U";
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD4D2606A685
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 07:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406D2606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 07:38:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bRg3c43l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727EC1F000DA;
-	Thu, 31 Dec 2026 07:38:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798702690;
-	bh=fsGCY3/pg9BEc+Ew6Bs4oQie3gsEtY421/Gkz2rx8XE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bRg3c43lUVTiX+BqzgoDVjq6xDy/lmN7mG/K5EA454gpWq2LJwyMalb+DxB6dVm7E
-	 jMvd5Z+GXebuGHdPqnrxRoFamOm7SU+zszldUf3LBRwToG40UN4QPW53Yl5pz52t/P
-	 WOsaddp8D128Eq8Pntij7459hW5kwDKGuC3MWSvmlPbkxxYDUgeJolMY4D5gXr/rG1
-	 4V8AQKG58ZxgxTZKZfq+GbIJKZhr1AZ/H/VAcSOy1G56iPXEaHR6AC+ielMWfNUH3i
-	 lF8kKkeyMqHPpH68lnav+RlroN0Iw+PBlRh0LkqXFWqIaQMZFF29MFtjNMUcu5AsqO
-	 99Ahj3hIw400g==
-Subject: Re: [PATCH net 3/3] packet: fix VLAN TCI extraction on SOCK_DGRAM
-From: netdev-bot+sashiko@kernel.org
-To: willemb@google.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Date: Thu, 31 Dec 2026 07:38:10 +0000
-Message-ID: <179870269006.2435140.7323435242189249786@kernel.org>
-In-Reply-To: <20261229164035.659440-4-willemb@google.com>
-References: <20261229164035.659440-4-willemb@google.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ye4zaH/U
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so6618766a12.3
+        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 23:38:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798702698; x=1799307498; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YKYzj1Xv1iPW0o1ZLbb3ofE+cg3XN/eeVRqsqdNF53w=;
+        b=Ye4zaH/UuGxeEZfbFk2T3ruNwzTrJnKoTnn0aGpYCkE1lQUzpDHf4OtsN/FM7kO3dh
+         Yk6Btne3SC3eqZAg5N6VjJdIhWzgfexqFMEL67Nm+i/qrg8IqFH6GLLzqMWrXp3MijEU
+         8ZfEVI2kW9caYv4jtUHfsHYzNiveHrrvxydO2tJhoVSRe2sByXHmmOMGzgcPFedz+Rfv
+         R0gV4sG3K22YUq25oEOM7NXUEyZ3J2cA9zqwI1DEy/jVfHZa9yWIjPY0Q3DA9oNzhvHe
+         K/ugvoN+lPBSljQjnF7UAGuFeqA9ef3cRKy16AkXyZor6iPfW+UFCfKmzb0leDd0dVEs
+         KtfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798702698; x=1799307498;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YKYzj1Xv1iPW0o1ZLbb3ofE+cg3XN/eeVRqsqdNF53w=;
+        b=Z3r8GjVS6xSXaMCfi6AadoqEl5Szdtxc2jgH7arWGeBEwfZDyBGyGdB3hr5Ea5pIlf
+         0X1VuxcELB89Qod5x8jaSMsDeKuhIOiTxsPEgG8DMmivwyMlS5+4R1kJPJ4BPAx97YoF
+         hqptvD3ca1BjDQpZ5pEOnc9DWEGdvzDmodQds5541lOwmwnZmYlQWyFWI04B1DKU1S6O
+         moT//tibN0ibZ001hYDA3b3kJHPTcJibKQEKKG52TavsJHX+pYA/NgN9DOM7/axdbsV3
+         hoDUi1673a6T/Tr9zpwn/VuVnN12j+uABdx767iQF/hv+LTwiXqAyLbdIgw4rpH0fH+q
+         H2zA==
+X-Gm-Message-State: AB4q+uF/+EQQVjegdfMVj2w0h3g3lX2DgATz9x9qTc+GVUhv6eqBwz7r
+	ysenMEJGYxu1esFAC1SoOskkFxS4kG3cTxU4RhUsDrPwv4n8XKnU56e0
+X-Gm-Gg: AZFdTZd9SRyx+3/Lrz5vGdfUDJCeGBVwPM9W7J7Ooj7+soz+mKrA8Tt/VJcTKmuDUsa
+	jvUsOu2/5du8kTc967oc6GARAV068s6g1HrejhkJ0d4VvdV5Dv1MpxEImW+m3OQku0dn/yx+Vul
+	nfaFuuoSncrt7tH0imjw6Hx7NKaexR+zzqdX8c5ufH+QLqSBdBEpUtTc9dV57bKROop4NLfg1Cy
+	i7P+oScxFl3rtiH0YgG7sNk7kE1OgzH5s7/1H9WTdlgB5aNKwIzvAxjLP1Vbdd333GyX5IftHJF
+	D98JG1WUXK2TQvmWTwStIETpvy5kSPO/ZT/j4d9i+ClrF1pAqrKDDBH1jBDoetp7ZZQsptHYuRC
+	FNXO6Qfnd3A3yQoYJ3EQAcFCMym2ujoEJewFPF7PvK4A7f66/2MP4OrpEQ5O9byqTgtlD8d5l9n
+	8RsOTS3qOnKiSxLV1Kdfpmabh0hMQRetO7mWwz9k2B4HlECk+AN7HfDESGjcxyiNEe3RkbYpXz8
+	nxy2IEKSTZmdftOWwW4q2kvkq5A31GpD/Ejv+h0LKQ1f0sBkq88Q42IsM7DQKpc9FTziHUrqb6u
+	/NmMG/S+IaKtBkh5pJc4IqcjlI8iAE5SmXA=
+X-Received: by 2002:a05:6a20:a124:b0:430:23ae:8c7c with SMTP id adf61e73a8af0-430ddd08479mr25032938637.50.1798702698467;
+        Wed, 30 Dec 2026 23:38:18 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce46f97995csm10348595a12.20.2026.12.30.23.38.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 23:38:18 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Finn Thain <fthain@linux-m68k.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: netdev@vger.kernel.org,
+	linux-m68k@lists.linux-m68k.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v3] net: macmace: free IRQs and DMA rings in mace_close()
+Date: Thu, 31 Dec 2026 15:38:10 +0800
+Message-ID: <20261231073810.2236865-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,330 +100,182 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 3 (2) · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] vlan_get_tci() now treats dev->type == ARPHRD_ETHER or
-  ARPHRD_LOOPBACK as proof that a 14-byte Ethernet header is present.
-- [Medium] The new link-type check covers only vlan_get_tci().
-- [Medium] packet_recvmsg() now takes the link type from
-  PACKET_SKB_CB(skb)->sa.ll.sll_hatype.
-- [Medium] vlan_get_tci() returns true whenever four bytes are readable
-  at MAC + ETH_HLEN.
-- [Low] The commit message lists "zeroed TP_STATUS_COPY skbs" among the
-  cases that misbehave because "callers unconditionally set TP_STATUS…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the comment
-  in vlan_get_tci() says SOCK_DGRAM skb data starts after the VLAN…
-- [Medium] This problem wasn't introduced by this patch, but
-  packet_recvmsg() overwrites sll_family and sll_protocol in…
-
---
-
-packet: fix VLAN TCI extraction on SOCK_DGRAM
-
-This commit replaces the min_header_len/hard_header_len heuristic in
-vlan_get_tci() with a link type check for ARPHRD_ETHER and ARPHRD_LOOPBACK,
-reading the VLAN header at offset ETH_HLEN. The helper now returns a bool so
-that callers set the VLAN valid flags only on success. packet_recvmsg()
-passes sll_hatype instead of looking up the device under RCU.
-
-> The function returns zero on failure and callers unconditionally set
-> TP_STATUS VLAN valid flags.
->
-> As a result,
-
-[ ... ]
-
-> - So can non-Eth devices, truncated frames, and zeroed TP_STATUS_COPY skbs
-
-[Severity: Low]
-Is the zeroed TP_STATUS_COPY case accurate here?
-
-For these skbs, tpacket_rcv() clears the whole sockaddr_ll, including
-sll_ifindex. The old packet_recvmsg() only set the valid flags after a
-successful device lookup:
-
-	dev = dev_get_by_index_rcu(sock_net(sk), sll->sll_ifindex);
-	if (dev) {
-
-No device is registered at ifindex 0, because dev_index_reserve() treats 0 as
-a request for automatic allocation and that allocation starts at 1. The
-lookup would have returned NULL, and the else branch cleared tp_vlan_tci and
-tp_vlan_tpid without setting any valid flags.
-
-The new sll_hatype check gives the same result for these skbs. Could the
-changelog drop this case or describe it as unchanged?
-
-> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-> index 22e6447980702..278e1b7fd4966 100644
-> --- a/net/packet/af_packet.c
-> +++ b/net/packet/af_packet.c
-> @@ -547,34 +547,25 @@ static void *packet_current_frame(struct packet_sock *po,
->  	return packet_lookup_frame(po, rb, rb->head, status);
->  }
->  
-> -static u16 vlan_get_tci(const struct sk_buff *skb, struct net_device *dev)
-> +static bool vlan_get_tci(const struct sk_buff *skb, unsigned short type,
-> +			 u16 *tci)
->  {
->  	struct vlan_hdr vhdr, *vh;
-> -	unsigned int header_len;
->  
-> -	if (!dev)
-> -		return 0;
-> +	if (type != ARPHRD_ETHER && type != ARPHRD_LOOPBACK)
-> +		return false;
-
-[Severity: High]
-Is dev->type enough to show that a 14-byte Ethernet header is present?
-
-On tun, userspace can set the type independently of the header layout. With
-an IFF_TUN device that is down, ioctl(TUNSETLINK, ARPHRD_ETHER) reaches this
-in drivers/net/tun.c:__tun_chr_ioctl():
-
-	tun->dev->type = (int) arg;
-
-Apart from addr_len, nothing else is updated. hard_header_len stays 0 and
-header_ops stays &ip_tunnel_header_ops, which has no create callback.
-
-If an AF_PACKET sender then transmits on that device with sll_protocol =
-htons(ETH_P_8021Q):
-
-packet_snd()
-  dev_hard_header() returns 0, no link-layer header is added
-xmit_one()
-  dev_queue_xmit_nit()
-    skb_reset_mac_header(), so the MAC header is the payload start
-    tpacket_rcv() or packet_rcv() on a SOCK_DGRAM tap
-      dev_has_header() is false, no pull, skb_mac_offset() is 0
-
-Would vlan_get_tci() then pass the type check and return payload bytes 14-15
-as the TCI, with TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID set?
-
-The commit message lists headerless devices such as tun reading payload as
-TCI among the cases being fixed. In this configuration the read seems to move
-from payload offset 0 to offset 14.
-
-Could the check also establish that a link-layer header exists, for example
-with dev_has_header() where the device is available, or by validating the
-EtherType in the MAC header?
-
->  
->  	/* In the SOCK_DGRAM scenario, skb data starts at the network
->  	 * protocol, which is after the VLAN headers. The outer VLAN
-> -	 * header is at the hard_header_len offset in non-variable
-> -	 * length link layer headers. If it's a VLAN device, the
-> -	 * min_header_len should be used to exclude the VLAN header
-> -	 * size.
-> +	 * header is at the ETH_HLEN offset from the MAC header.
->  	 */
-
-[Severity: Medium]
-This is a pre-existing issue, but does the statement that skb data starts
-after the VLAN headers hold for ARPHRD_LOOPBACK, which the check above
-accepts?
-
-packet_parse_headers() in net/packet/af_packet.c moves the network header
-past VLAN tags only for ARPHRD_ETHER:
-
-	if (likely(skb->dev->type == ARPHRD_ETHER) &&
-	    eth_type_vlan(skb->protocol) &&
-	    vlan_get_protocol_and_depth(skb, skb->protocol, &depth) != 0)
-		skb_set_network_header(skb, depth);
-
-When a VLAN-tagged frame is sent with SOCK_RAW on lo, the network header
-stays at MAC + 14. An outgoing SOCK_DGRAM tap then does:
-
-	skb_pull(skb, skb_network_offset(skb));
-
-This removes only 14 bytes, so the data starts at the 4-byte VLAN header.
-
-The tap still gets a valid TCI, and sll_protocol holds the inner protocol.
-Can userspace be told that the payload is IPv4, for example, while it begins
-with VLAN header bytes?
-
-> -	if (dev->min_header_len == dev->hard_header_len)
-> -		header_len = dev->hard_header_len;
-> -	else if (is_vlan_dev(dev))
-> -		header_len = dev->min_header_len;
-> -	else
-> -		return 0;
-> -
-> -	vh = skb_header_pointer(skb, skb_mac_offset(skb) + header_len,
-> +	vh = skb_header_pointer(skb, skb_mac_offset(skb) + ETH_HLEN,
->  				sizeof(vhdr), &vhdr);
->  	if (unlikely(!vh))
-> -		return 0;
-> +		return false;
->  
-> -	return ntohs(vh->h_vlan_TCI);
-> +	*tci = ntohs(vh->h_vlan_TCI);
-> +	return true;
-
-[Severity: Medium]
-Should vlan_get_tci() check the EtherType in the MAC header before returning
-true?
-
-It currently succeeds whenever four bytes are readable at MAC + ETH_HLEN. The
-callers, prb_fill_vlan_info(), tpacket_rcv() and packet_recvmsg(), use
-skb->protocol both to decide that a tag exists and to report the TPID.
-
-On the AF_PACKET transmit path that value comes from the sender. packet_snd()
-does:
-
-	skb->protocol = proto;
-
-packet_parse_headers() derives the protocol from the frame only when
-skb->protocol is 0, so a mismatch persists until the taps run.
-
-Two cases look affected:
-
-(a) A SOCK_RAW sender supplies sll_protocol = htons(ETH_P_8021Q) with an
-untagged Ethernet frame. A SOCK_DGRAM tap on that device would report the
-first two network header bytes, 0x4500 for a typical IPv4 header, as a valid
-TCI.
-
-(b) An ETH_P_8021Q datagram is sent through an 802.1AD VLAN device with
-REORDER_HDR disabled. vlan_dev_hard_header() sets skb->protocol to
-vlan->vlan_proto, but packet_snd() then overwrites it. The tap would report
-the outer 802.1AD TCI with TPID 0x8100 instead of 0x88a8.
-
-In both cases TP_STATUS_VLAN_VALID and TP_STATUS_VLAN_TPID_VALID are set. The
-mismatch was possible before this patch, but the new return value now gates
-those flags.
-
-__vlan_get_tag() in include/linux/if_vlan.h already has this check:
-
-	if (!eth_type_vlan(veth->h_vlan_proto))
-		return -ENODATA;
-
-Could vlan_get_tci() do the same, and also return the TPID it read from the
-frame?
-
->  }
->  
->  static __be16 vlan_get_protocol_dgram(const struct sk_buff *skb)
-
-[Severity: Medium]
-Does vlan_get_protocol_dgram() need the same link type check?
-
-It still parses an in-band VLAN header based only on skb->protocol:
-
-	if (unlikely(eth_type_vlan(proto)))
-		proto = vlan_get_protocol_offset_inline(skb, proto,
-							skb_mac_offset(skb),
-							NULL);
-
-tpacket_rcv() and packet_recvmsg() call it for the same SOCK_DGRAM packets to
-fill sll_protocol.
-
-On a headerless device such as tun (ARPHRD_NONE), take a packet transmitted
-with skb->protocol = htons(ETH_P_8021Q). mac_len is 0, so
-__vlan_get_protocol_offset() uses:
-
-	vlan_depth = ETH_HLEN;
-
-sll_protocol is then read from payload bytes 16-17, or is 0 if the payload is
-too short.
-
-That parse predates this patch, but the two helpers now disagree. The VLAN
-metadata reports no tag and tp_vlan_tpid = 0, while sll_protocol comes from a
-VLAN header that does not exist.
-
-Previously tp_vlan_tpid at least carried the real skb->protocol. Is the
-original EtherType now lost to userspace in this case?
-
-Could vlan_get_protocol_dgram() fall back to skb->protocol when the link type
-rules out an in-band header?
-
-[ ... ]
-
-> @@ -3617,7 +3615,9 @@ static int packet_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
->  	}
->  
->  	if (packet_sock_flag(pkt_sk(sk), PACKET_SOCK_AUXDATA)) {
-> +		const struct sockaddr_ll *sll = &PACKET_SKB_CB(skb)->sa.ll;
->  		struct tpacket_auxdata aux;
-> +		u16 tci;
->  
->  		aux.tp_status = TP_STATUS_USER;
->  		if (skb->ip_summed == CHECKSUM_PARTIAL)
-
-[Severity: Medium]
-This is a pre-existing issue, but can aux.tp_len be wrong after a MSG_PEEK
-read?
-
-In struct packet_skb_cb, sa.origlen shares storage with sll_family and
-sll_protocol. Earlier in packet_recvmsg() in net/packet/af_packet.c:
-
-	origlen = PACKET_SKB_CB(skb)->sa.origlen;
-	sll->sll_family = AF_PACKET;
-	sll->sll_protocol = (sock->type == SOCK_DGRAM) ?
-		vlan_get_protocol_dgram(skb) : skb->protocol;
-
-With MSG_PEEK, __skb_try_recv_from_queue() only takes a reference and leaves
-the same skb on the receive queue:
-
-	refcount_inc(&skb->users);
-
-The first reader therefore overwrites origlen. The next recvmsg() on that skb
-would report a tp_len made up of AF_PACKET and the protocol value:
-
-	aux.tp_len = origlen;
-
-A plain peek followed by a read with PACKET_AUXDATA enabled looks sufficient,
-with no race needed. The sll_hatype field that this patch now reads is outside
-the shared bytes and is not affected.
-
-> @@ -3636,21 +3636,12 @@ static int packet_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
->  			aux.tp_vlan_tci = skb_vlan_tag_get(skb);
->  			aux.tp_vlan_tpid = ntohs(skb->vlan_proto);
->  			aux.tp_status |= TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID;
-
-[ ... ]
-
-> +		} else if (unlikely(sock->type == SOCK_DGRAM &&
-> +				    eth_type_vlan(skb->protocol) &&
-> +				    vlan_get_tci(skb, sll->sll_hatype, &tci))) {
-
-[Severity: Medium]
-Is sll_hatype populated for TP_STATUS_COPY skbs?
-
-packet_rcv() sets it from dev->type, but for copy_skb, tpacket_rcv() only
-clears the structure and never fills it in:
-
-	memset(&PACKET_SKB_CB(copy_skb)->sa.ll, 0,
-	       sizeof(PACKET_SKB_CB(copy_skb)->sa.ll));
-
-So this becomes vlan_get_tci(skb, 0, &tci), which always returns false, even
-on ordinary Ethernet devices.
-
-Consider an oversized frame with an in-band tag on a TPACKET_V2 SOCK_DGRAM
-socket with PACKET_COPY_THRESH set. tpacket_rcv() passes dev->type, so the
-ring header has the TCI, the TPID and both valid flags. PACKET_AUXDATA from
-recvmsg() for the full copy of the same frame reports no VLAN tag.
-
-The previous code also reported no VLAN here, because the ifindex 0 lookup
-failed, so this isn't new behavior. However, the commit message lists these
-skbs as an affected case, and the patch makes sll_hatype the new input.
-
-Would setting sll_hatype = dev->type on copy_skb after the memset make the
-two paths agree?
-
-> +			aux.tp_vlan_tci = tci;
-> +			aux.tp_vlan_tpid = ntohs(skb->protocol);
-> +			aux.tp_status |= TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID;
-
+Content-Transfer-Encoding: 8bit
+
+mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
+and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
+them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
+and dma_free_coherent() for both rings.
+
+Removing a device that was never opened frees unrequested IRQs and NULL
+DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
+frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
+mac_mace_device_remove() later double-frees them. Re-opening after close
+also fails request_irq() with -EBUSY.
+
+Move the free_irq() and dma_free_coherent() calls back into mace_close().
+In mace_open(), move the DMA ring allocations and mace_dma_off() ahead of
+request_irq() with reverse-order error unwinding so an early interrupt
+cannot see unallocated rings. In mace_close(), move mace_dma_off() after
+free_irq() so mace_dma_intr() cannot re-enable RX DMA before the rings
+are freed. Also pair netif_start_queue() in mace_open() with
+netif_stop_queue() in mace_close() so the TX queue does not stay stopped
+across reopen if closed while a frame was in flight.
+
+This issue was discovered by static analysis and verified by manual code
+inspection; it was not dynamically triggered. The fix was compile-tested
+with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
+(`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
+and was not tested on physical Macintosh hardware.
+
+Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+v3:
+  - Drop the redundant mace_dma_off() in mace_close() and instead move the
+    single mace_dma_off() call after free_irq() (Finn Thain).
+  - Drop clearing mp->*_ring and mp->*_ring_phys on teardown since nothing
+    checks or reads them while closed (Finn Thain).
+v2: https://lore.kernel.org/netdev/20261230071235.1412991-1-0xbeac@gmail.com/
+  - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
+    to recipients.
+  - Move ring allocations and existing mace_dma_off() ahead of
+    request_irq() in mace_open(), with reverse-order error unwinding.
+  - Call netif_start_queue() in mace_open() and netif_stop_queue() in
+    mace_close().
+v1: https://lore.kernel.org/netdev/20261229045003.2619124-1-0xbeac@gmail.com/
+
+ drivers/net/ethernet/apple/macmace.c | 74 +++++++++++++++-------------
+ 1 file changed, 40 insertions(+), 34 deletions(-)
+
+diff --git a/drivers/net/ethernet/apple/macmace.c b/drivers/net/ethernet/apple/macmace.c
+index 8989506..c27ffb7 100644
+--- a/drivers/net/ethernet/apple/macmace.c
++++ b/drivers/net/ethernet/apple/macmace.c
+@@ -369,36 +369,38 @@ static int mace_open(struct net_device *dev)
+ {
+ 	struct mace_data *mp = netdev_priv(dev);
+ 	volatile struct mace *mb = mp->mace;
+-
+-	/* reset the chip */
+-	mace_reset(dev);
+-
+-	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
+-		printk(KERN_ERR "%s: can't get irq %d\n", dev->name, dev->irq);
+-		return -EAGAIN;
+-	}
+-	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
+-		printk(KERN_ERR "%s: can't get irq %d\n", dev->name, mp->dma_intr);
+-		free_irq(dev->irq, dev);
+-		return -EAGAIN;
+-	}
++	int err;
+ 
+ 	/* Allocate the DMA ring buffers */
+-
+ 	mp->tx_ring = dma_alloc_coherent(mp->device,
+ 					 N_TX_RING * MACE_BUFF_SIZE,
+ 					 &mp->tx_ring_phys, GFP_KERNEL);
+-	if (mp->tx_ring == NULL)
+-		goto out1;
++	if (!mp->tx_ring)
++		return -ENOMEM;
+ 
+ 	mp->rx_ring = dma_alloc_coherent(mp->device,
+ 					 N_RX_RING * MACE_BUFF_SIZE,
+ 					 &mp->rx_ring_phys, GFP_KERNEL);
+-	if (mp->rx_ring == NULL)
+-		goto out2;
++	if (!mp->rx_ring) {
++		err = -ENOMEM;
++		goto err_free_tx;
++	}
+ 
++	/* reset the chip */
++	mace_reset(dev);
+ 	mace_dma_off(dev);
+ 
++	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
++		netdev_err(dev, "can't get irq %d\n", dev->irq);
++		err = -EAGAIN;
++		goto err_free_rx;
++	}
++	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
++		netdev_err(dev, "can't get irq %d\n", mp->dma_intr);
++		err = -EAGAIN;
++		goto err_free_irq;
++	}
++
+ 	/* Not sure what these do */
+ 
+ 	psc_write_word(PSC_ENETWR_CTL, 0x9000);
+@@ -413,15 +415,18 @@ static int mace_open(struct net_device *dev)
+ 	mb->maccc = ENXMT | ENRCV;
+ 	/* enable all interrupts except receive interrupts */
+ 	mb->imr = RCVINT;
++	netif_start_queue(dev);
+ 	return 0;
+ 
+-out2:
+-	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
+-	                  mp->tx_ring, mp->tx_ring_phys);
+-out1:
++err_free_irq:
+ 	free_irq(dev->irq, dev);
+-	free_irq(mp->dma_intr, dev);
+-	return -ENOMEM;
++err_free_rx:
++	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
++			  mp->rx_ring, mp->rx_ring_phys);
++err_free_tx:
++	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
++			  mp->tx_ring, mp->tx_ring_phys);
++	return err;
+ }
+ 
+ /*
+@@ -433,10 +438,21 @@ static int mace_close(struct net_device *dev)
+ 	struct mace_data *mp = netdev_priv(dev);
+ 	volatile struct mace *mb = mp->mace;
+ 
++	netif_stop_queue(dev);
++
+ 	mb->maccc = 0;		/* disable rx and tx	 */
+ 	mb->imr = 0xFF;		/* disable all irqs	 */
++
++	free_irq(dev->irq, dev);
++	free_irq(mp->dma_intr, dev);
++
+ 	mace_dma_off(dev);	/* disable rx and tx dma */
+ 
++	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
++			  mp->rx_ring, mp->rx_ring_phys);
++	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
++			  mp->tx_ring, mp->tx_ring_phys);
++
+ 	return 0;
+ }
+ 
+@@ -742,18 +758,8 @@ MODULE_ALIAS("platform:macmace");
+ static void mac_mace_device_remove(struct platform_device *pdev)
+ {
+ 	struct net_device *dev = platform_get_drvdata(pdev);
+-	struct mace_data *mp = netdev_priv(dev);
+ 
+ 	unregister_netdev(dev);
+-
+-	free_irq(dev->irq, dev);
+-	free_irq(IRQ_MAC_MACE_DMA, dev);
+-
+-	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
+-	                  mp->rx_ring, mp->rx_ring_phys);
+-	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
+-	                  mp->tx_ring, mp->tx_ring_phys);
+-
+ 	free_netdev(dev);
+ }
+ 
+base-commit: a522a9955927556602df5ed2d8be68cd72531f16
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229164035.659440-1-willemb%40google.com
+2.53.0
+
