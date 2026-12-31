@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798736756;
-	b=Tbb68PVHT/zs93JNkArWq91V6MUCu6okUXnVDhj1zTd51CxpBwn+h0C5bj1yQ0rjEZ7e
-	 3tGzufVqhvvzwerLb54+fxibF2/yZr4bv5KGST/2eaCtJc3v/QUsALlqvCixrp8kg/ecT
-	 6G8MPH1KxV5nbAqarOrDXG8h1VaXZ/TyWbSurgtPT/ZLfLl6lellfu5HCp3Uyl8sNKmZ5
-	 /xbd6HI2REz2YkXG6rpJQp4/fOSD2NlK7dEBQk6SVeutTey08m+Wxm5+zFHFTV8aMP9Wm
-	 hMqnJ569GkSjnqpgya3GmGcbclUIj9K0uJHgxyFqxNro2tGQszP8Y9VlG0fFTx8Ou6A==
+	t=1798736757;
+	b=S+OLF9F8OJdWAQPJ8Aaggm8tmqsYQIR+OscEpYdW8IUCbQNaIBQtqTxVCTDYtwTDGiPV
+	 Jg6DC52dHUa83pwjo54AymakM/FSpL61IyyMx2ias0WfJpYAikUaEF8LlVqP9HH1+4Pb2
+	 TBidu7ApZjB0WMeM+TUocw9G32gGiGpWULopm+gVAqjvu9Ko3sIKQxBlXHKhRGZbRhTG0
+	 V7W24hrJ3Jaf194HlzRRt+fJ2MGPDW5ex0VFPlXEycdNdCOGlZZ8VK/EMiu/4heSsJpL5
+	 4TJz+V/wquyT0opLtfFgLJ2FwNli+7uKCpgEl9aBRSg456GMtL1oU7dxTa+briJUXFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798736756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736757;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=58mkCYe1fEypVLQ23Qke/MPtQY1Vkp7ewsvfghdWCdw=;
-	b=Qwf5VDrFH2ZR2H+O7KNVzUqUQk2ra1o1lcpKhQkfpPe6VVRniTjrOlCNgX4zpNzx8QKq
-	 4lEFBLw28KUM6Ox5OHGiFW1rg35gMjZboQQitayu3uP8TRYcuDDU+JHuQjCo7VDZk2f5C
-	 2ElU0o5SC0h0L6PWCqA5kqh/P6QjVujxZiRhPYpVIfSxc6thsB+iqq1syPW8diV8W0dFa
-	 tuK439Wn8YmT+I1xiUTqkigeQC5YX+Fial+Sx3ByVWe+SOVAhKqkBmowU9FabPQtynX7X
-	 7CnIYszmMvkEGmX5RGiPde55kF1kcFGGKMCtnkVB2eCAoiiFeLqviMGs/cjGAkqIMjQ==
+	bh=h0eDxHMo3bNajMJza7UKt0ky30ulDGO1stTn1As67TE=;
+	b=flUZz6VOCiebr431utcxmZZ9QZrTIdPMXBu5nsSnXUIx8QtmDHun7K+s99W2Ur3OhiDj
+	 +fc4vqjecbksdEBMqs7aQo66d5+JpBd49o3i18hcZKQ/tr1l6Xw9Pu6ldmGJ8WP5VtXgD
+	 3k4HPGiPiLaSClRpwELHPuFfnf+eJ04g+wwh5KaE9puFh0XTF4iD517hNG7yYdXmn/ONe
+	 S+/hTMzm3gw0Sa4EC7GTgR1BVYvF/6qJJW5hE330DGVDgJiyxVDrWiET0yWkKkl4/rlhW
+	 51Jyc3lLyChhgCEp7/apYbaSfcMAma5X+6HwYPvWAADYhWBcxqPYvHDj2j6Wd7dGqig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QLwMe8bz;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y30HANf+;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C78606A68C
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:05:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7C78606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3688606A686
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:05:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3688606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QLwMe8bz
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b7839816d1so12074273c88.1
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:05:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y30HANf+
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a2761c69fbso16507857c88.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:05:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798736755; x=1799341555; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798736756; x=1799341556; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=58mkCYe1fEypVLQ23Qke/MPtQY1Vkp7ewsvfghdWCdw=;
-        b=QLwMe8bzCrgbOVgrzGMGPpYGa0TMe0CCItCtpn3Fhj3OH62SSvnuasnvy0sh+w6tX7
-         LSrOb1Vwbnq6se2FLzZT1jFUSPepGvRqf1MzFgtjTjWDrnmfzXGoDFkzcwQx5I6ka3+6
-         xBRRJF+oE67o9My6WvkRuRFOOs6uKpFQsN+Ttomm0vBD5a6SZEK98Ahz4U/QE5iCkHqn
-         O4nLdz7iEPPlXXHvN7K2CKN8RYn2znUDXVfPwhDhN4uSYhzPyBEmOYuHcBfSenU9HNUB
-         h3UKpeeQs1yG0m71QXVubkIy/zlaNs1aOaTXVwAAVnAnkjj3C/nZBgmXBZz/2D+kJF/p
-         F7lQ==
+        bh=h0eDxHMo3bNajMJza7UKt0ky30ulDGO1stTn1As67TE=;
+        b=Y30HANf+pJtKRJVFjdE7VRTXPwpBnhMtwJSEHv4efx/sz/zizbc2SOfXoI8DvxYyuX
+         8109+QaRZdd/CMSs+goe/48H3lR+pfQAyDHZXd4x5PN6dHuieBZSJD+rV8I/doSriGnm
+         UN2xaslWVS3Elu6s3x3EhpQ93MQJJXUeZulp16qCFekNbTCvrPXp1sdew1w4yZSbSyHH
+         wyrGa4QE/ZFdybqY4j98K4ecFvFV2/ZkNEX6h8O4fMj54Y3/AcF7T4sqCdV+z1lDqumI
+         3/gPFWrRbDBaNnqWfHMpH/95z4bB8kiYW8B54729UrANTKV8KIYxQZynE9ap2MpU154+
+         CuGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798736755; x=1799341555;
+        d=1e100.net; s=20260707; t=1798736756; x=1799341556;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=58mkCYe1fEypVLQ23Qke/MPtQY1Vkp7ewsvfghdWCdw=;
-        b=Wi9ynKXPf14OcQkTiakAJ6/SDh7SLNwhtC2JFQWHhnk08rz3qqaAh3GCXexoam9M3O
-         8PjCmfOK1Yxig2uEjA8r5WaR0nU2wwDqQ3agTQ5iqA4YJYKhAIpYtLjWkNWGrX2sl7Cf
-         yulzkLkBwmUv88/EdbPBfwMkaRGVNWoYeHrU1t/XuLAEnX/fGvSKNve7Okvfo/P1T9nP
-         trmVRUS9OHuj8oO0YYnodO6QN29BzQBOZqXH8VkLMkO7teOFPsyRNYK/mCBs8sCkYl4W
-         VsF1jbk9MqLgIVBH5SjVBzOtzf66cy2vEz9oTVkB10jbyJ320dN3g4gygoTR3MdKgODR
-         VMWQ==
-X-Gm-Message-State: AB4q+uHMcThq9QXp9LJ4elHIYgdlcj5fdHstmlA17EfaGc2Fr3jAOMuN
-	/TTb6IhVx6ZnSbgQvGlSogSaA0hCduTy0ly7m3M7MRxD4bylTemiiLYsx7xLMqdZ4QY=
-X-Gm-Gg: AZFdTZfNro0GmwKA/A+Gq+ubJy7v57Ildfp1L45x5B5aFAVT4QyRj3QGU+tUPmiJk1C
-	ngSaAC+vV0G7wwUWani4e8k5EXn4fwQ+7f6c/1+zC2rpaUMTMJEWoDMysq+O3yYasuTjh+shdeQ
-	lolNwtUDvTJX2+uHSbBZzuuUKBeqmTmYVs35IN0WJfBjMsNtFECEoWkUjs25T8ni9deXeoBBkeg
-	0L4NQ10/+ijoO9LqiVWp1i9qmzBZfahiQSsyaFXvXgJTbtckgXrKJYtTcqVlzL5oi+EleQTiIDl
-	13mUa4N2MELH9iK2iymWnkxlC4dMea5XYPNiG3Yh2a0+jEAhsL3qwn96q0b5yH9eyC4jbVsatmi
-	EWvG2MspH6zXWfRAar0G1pXZOz/cc/xkyD+lH8fhifNVtSzIFc5scZXFO6Ko8V07kA9ZMeOTnHe
-	gcmBzbRujNk50NrF3+AlsgMkEcV/61BXfCVJbe/g5uimPjTATnE9XrwZXxAZZ605hUlwSyzyJMc
-	HYqeIKU/CI4yeLVfNr2DeFnk9kAliCYAuanwrfV3AbdrGGuU3pcoTa0eJ6ADq3S71pBI9UwGVmR
-	p2KN5b30EhsUzp8jQTD0eqSzznV/ozrpwz6HtEwOzqw6pzXopRK9Dr4jwBe1/F+1SzS6n1okK3f
-	Vl6QRuxB/S+Hd6zqlXLzgUzYtAEAZ3OVzfXdo9U3hJqu8pkqEvEsG52V3qKHhV39QdMvcYMjdCa
-	9TG6ZHgmzRqdYVn7wRFRmZKNN5l4LD8yFlX1PkrMw=
-X-Received: by 2002:a05:7022:29c:10b0:1b7:86d3:3c0e with SMTP id a92af1059eb24-1c9b8c2a17dmr30510558c88.24.1798736754647;
-        Thu, 31 Dec 2026 09:05:54 -0800 (PST)
+        bh=h0eDxHMo3bNajMJza7UKt0ky30ulDGO1stTn1As67TE=;
+        b=QMvQatga/2D39F+P6w1QyvqsQ8cS6puf8YZ9syNFYTmHTD1EhBx/Gr4uV95/gOAZVv
+         S6J8Ms7WCke7zhWdmPqA1VWr93slOj3eDhk6l/tL1slLGhIMeeV+tFdgD5Eup2BEk8kb
+         rKRkoNpH29ar6aLnVnXamk64QKJ1yuZNfVsBeCuF3o1VTcCy8pLHTmNP/FjWi/qFsN2n
+         A7vxoz2n7vZubv9/+L97WDfZxVyHqvZ4XO0OzWL8l/H7C/cWo8neFTiNJjRALXHheFha
+         dWYDEnR6MWyDJYe7/z+br7EGJuTE+xfV6vCBa0QIvJR4asAPyMHtw9bSkouOAyrDP9Rd
+         9DIg==
+X-Gm-Message-State: AB4q+uGunIg90Ub91CJmHmdOZJK4/nnbfzGbJFZ2slqHntBVKvX/i882
+	Z7WSr9p+R5cxA+8VdtUV++k2iB3dwS9ltpbWDC7n4bXbiVPw+T1fgGoFYXcQ0SWoyIs=
+X-Gm-Gg: AZFdTZe1gbOtJmw5gl6QN3S9iTi/910TCYphCf6QJzlfZk3cCSoX4KunRJ3XEtFMCzZ
+	AIS37XV0oPoAed2fxJQRKrr0Gun6hOoK61mnAa34N7G5fPGsPaR0jLHP7GQo8i08/gg0dY43g1i
+	3l1hA0hADFheVGzgfUugw4RVU0lzIRCW12UBDYFIiN19uDk/1YdaUpnPe4TxO1dqkKTB7DbJUqy
+	zSjAGYjl1Sz71xdhjpP0pzFbrTQIukFz0MFR6sBnui/9izPpjRJUqIH9rJHfhT03v1HqKWbZtZx
+	UPzr5va/UFgNuNshIScYZm3cUPpYj1fculAt2mEyc+z5kQaeQ7PA2mUy/M8fYlRGFwFo+rOpg4S
+	IduBPjPeJUwWgeHp0bX0f5FgE0HSk3qSrp0/YeJxikb1qkY7yW4aKmFt7AqzaikW3CviHkCkEb0
+	j6Zll/bEL9xWk1XR6IpIng1kn6jMJEjZ/ysX9VH/zjG3T22ZbvM40LjgA2bF6DjGPst2IL+oRnX
+	JaS5M8lIY/ERMiTnuTwHQtBrLRbjJQ8+BVYiEpf8uhZBcFCm8jQpEcRNmAKt8aBM66dS8W/15eT
+	N3idOAk66jNn7hGf6LYJ3Dn4AL+ILEY0tk20qaO8a9M1BHdYgrUYUeoJIedIzMOZF3+ooo2lN2N
+	dBHSzPKUhrUlgtbavO7HsRRB+7gp821P/fv3SrSEAqjq4ASVef32wbemSFcW6EPPNFSXoYILT61
+	HeLqDykRd86DyTjtonjT1j9wIQxz+juCkGrEbhvuQ=
+X-Received: by 2002:a05:701a:cb91:20b0:1bb:388e:31be with SMTP id a92af1059eb24-1c9b669b4dcmr28393178c88.7.1798736755964;
+        Thu, 31 Dec 2026 09:05:55 -0800 (PST)
 Received: from Mac.net (198-27-228-154.fiber.dynamic.sonic.net. [198.27.228.154])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm105634290c88.12.2026.12.31.09.05.53
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm105634290c88.12.2026.12.31.09.05.54
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 31 Dec 2026 09:05:54 -0800 (PST)
+        Thu, 31 Dec 2026 09:05:55 -0800 (PST)
 From: Ahmad Byagowi <ahmadexp@gmail.com>
 To: netdev@vger.kernel.org
 Cc: richardcochran@gmail.com,
@@ -94,9 +94,9 @@ Cc: richardcochran@gmail.com,
 	arkadiusz.kubalewski@intel.com,
 	jonathan.lemon@gmail.com,
 	milena.olech@intel.com
-Subject: [PATCH net v11 4/6] ptp: ocp: correct the ART 10 MHz input selector frequency
-Date: Thu, 31 Dec 2026 09:05:44 -0800
-Message-ID: <20261231-timecard-ocp-v11-4-ahmadexp@gmail.com>
+Subject: [PATCH net v11 5/6] ptp: ocp: keep ART SMA state unchanged on a rejected route
+Date: Thu, 31 Dec 2026 09:05:45 -0800
+Message-ID: <20261231-timecard-ocp-v11-5-ahmadexp@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261231-timecard-ocp-v11-0-ahmadexp@gmail.com>
 References: <20261231-timecard-ocp-v11-0-ahmadexp@gmail.com>
@@ -111,31 +111,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The ART input selector named 10Mhz is recorded as 1000000 Hz, while
-the ART output table and DPLL capability list use 10000000 Hz.
-Consequently the driver frequency callbacks associate the input
-selector with 1 MHz and cannot match a 10 MHz request to it.
+ART uses a single mux register per connector, and its setter rejects
+a zero selector or a selector not supported by that connector. The
+shared store path tries to clear the old direction with selector zero,
+then changes the cached mode before programming the requested route.
+A rejected write leaves the cache describing a different route than
+the hardware, as noted in the v9 review and again at v10 boundaries.
 
-Correct the input table value. This does not change how ART reports
-pin state to DPLL or fix the separate selector programming issues.
+Use a single ART mux operation and commit the cached state only after
+success. Do not choose a replacement route for a DPLL direction
+change; a request without a usable selector remains unsupported.
+Leave the dual-map FB and ADVA paths as they are.
 
 Fixes: 09eeb3aecc6c ("ptp_ocp: implement DPLL ops")
 Signed-off-by: Ahmad Byagowi <ahmadexp@gmail.com>
 ---
- drivers/ptp/ptp_ocp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/ptp/ptp_ocp.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
-index a3d46dc..1058135 100644
+index 1058135..91440c8 100644
 --- a/drivers/ptp/ptp_ocp.c
 +++ b/drivers/ptp/ptp_ocp.c
-@@ -1469,7 +1469,7 @@ static const struct ocp_selector ptp_ocp_sma_out[] = {
- 
- static const struct ocp_selector ptp_ocp_art_sma_in[] = {
- 	{ .name = "PPS1",	.value = 0x0001,  .frequency = 1 },
--	{ .name = "10Mhz",	.value = 0x0008,  .frequency = 1000000 },
-+	{ .name = "10Mhz",	.value = 0x0008,  .frequency = 10000000 },
- 	{ }
+@@ -331,6 +331,7 @@ struct ocp_sma_op {
+ 	u32 (*get)(struct ptp_ocp *bp, int sma_nr);
+ 	int (*set_inputs)(struct ptp_ocp *bp, int sma_nr, u32 val);
+ 	int (*set_output)(struct ptp_ocp *bp, int sma_nr, u32 val);
++	int (*set_mux)(struct ptp_ocp *bp, int sma_nr, u32 val);
  };
  
+ #define OCP_CAP_BASIC	BIT(0)
+@@ -3316,8 +3317,7 @@ static const struct ocp_sma_op ocp_art_sma_op = {
+ 	.tbl		= { ptp_ocp_art_sma_in, ptp_ocp_art_sma_out },
+ 	.init		= ptp_ocp_art_sma_init,
+ 	.get		= ptp_ocp_art_sma_get,
+-	.set_inputs	= ptp_ocp_art_sma_set,
+-	.set_output	= ptp_ocp_art_sma_set,
++	.set_mux	= ptp_ocp_art_sma_set,
+ };
+ 
+ /* ART specific board initializers; last "resource" registered. */
+@@ -3543,6 +3543,7 @@ static int
+ ptp_ocp_sma_store_val(struct ptp_ocp *bp, int val, enum ptp_ocp_sma_mode mode, int sma_nr)
+ {
+ 	struct ptp_ocp_sma_connector *sma = &bp->sma[sma_nr - 1];
++	int err;
+ 
+ 	if (sma->fixed_dir && (mode != sma->mode || val & SMA_DISABLE))
+ 		return -EOPNOTSUPP;
+@@ -3553,6 +3554,17 @@ ptp_ocp_sma_store_val(struct ptp_ocp *bp, int val, enum ptp_ocp_sma_mode mode, i
+ 		return 0;
+ 	}
+ 
++	if (bp->sma_op->set_mux) {
++		if (val & SMA_DISABLE)
++			return -EOPNOTSUPP;
++		err = bp->sma_op->set_mux(bp, sma_nr, val);
++		if (err)
++			return err;
++		sma->mode = mode;
++		sma->disabled = false;
++		return 0;
++	}
++
+ 	sma->disabled = !!(val & SMA_DISABLE);
+ 
+ 	if (mode != sma->mode) {
 
