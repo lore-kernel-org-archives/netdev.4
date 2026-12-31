@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709704;
-	b=BDAJz+947DZBI1UXU+LwUS7abUQccvKe/rBT6R3E44ZjD4jIwpeZ0WuFTCveFSZ208oW
-	 4xXf/CUp1uGgs1F+TyvrxupE9td5Uwa8yNHJZtUUZMKHTE1OS+Nk5o2qzSjiiTY6HJHhA
-	 mrHhGsFKwCV8V8RdGsO0rIWIEfMcL1gnnWm3iKvbWeQY19su82PO+I4AL5I4iRmSA4nOg
-	 qZXRZ5KBnC9+pdDe/UPl2ZUkko2sMMjJ5cPiwXUlTK/vMadWM+Xw3TKlz+0qzTGQsYc32
-	 xC6kbPpvsrDe6FHrNUMBoqeiMAzLm8c0NE1cXCIbVLpIqW+b/mCZbFBr7DEYSsxOSsw==
+	t=1798709714;
+	b=FI68bF+819jwE/m29EEPlIlTh7WMYI0Jmc8ublryhkEpXS6R4HeyawM8SZNDnfrvikRb
+	 E7uN3VpQwYJYjjaWHSCdEshbJ8chCc4FF2VixXYsS0uoBP26BqP4RqnBNtLFkTgzBsu5D
+	 AikBcve63SI5jJ46J3S+SvioyxvHpmZ2dG/IQpAgm2p3ygFoPjm45e+1CxqP/5Fqy0XvK
+	 UY/CNZRKqJnHaDyGKIJKgwSqEKA/pg3Jd+vt5FaZD8pz8DxkAJrQkFn/3VTpru/fGw0ui
+	 XTx/HFy1om7Oxp+04wIhjCzsPPQQJ9t+9e5dWsWvySAgawrbu7PEhyG7zr04H0s4V0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798709714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h2yQTlYBZr6kJiszqKCu0l0j28OnqJYbwsPQ0jSNcW8=;
-	b=TCjJ5mLD9JCsi5nIX2FNTbkv+44uFTRRaVJM5TQ2ns/URgrUvc7ohdW7tYdmULah+kw3
-	 1P9+4aZ4F7PYdgvFRK8+uatQuMFsmpwN5L4K2MAsUb68n+FswhWK2n1ZoVjT3rU/3lf2O
-	 /Om6lCadqLJY1pruivkihcwyXMNyzl1sMy8/SeEEJR3JTNpuxOtcGHrYonkCp7ZtWrXtz
-	 iR/hksVJfVnc/nrxLzI1iVklP23e509XvX3XY6ve/4+mNqki6biRnW7pBYZsmuU6Ppjcw
-	 nb3kTg8k47Duv6f4uBUu2rOQXl4AwB2c4lRaNPt/sLbffDb/oPZBudMk/GacEWNv3lg==
+	bh=1tp/7HWEf43d+zpqybrW0JgF94oDyMGqicsbg4deiWI=;
+	b=bxDXLDitqoWOKp1J91+al0Zies0vmM7QQU9VroBiVVzInA8xfHEfPsmA+6WROWoH83R+
+	 dWuPwdiCFcbLXvyKP+ISVxHMDmcGwHPU+O8cxjB3dNwGAABoio6L9nwCsiYED5c5tETX6
+	 Q6jjbtGpFvP6P/37cagUBBerrTRwWpZfiz+I5tETTfQHxYFPP1kjBhjGHXLp0luiSvv9K
+	 sOQFQBFtj0hzwRw7Pd1DflL+ChUgMd/cQzCNWlUj1obHprNMHCqQ7+FUXVtzVjFXha+IV
+	 Mksmaz3k8DQJ7cv3T6cs1ltVn/pII6k9xFDdVSSiO14A+khEqGaLT8kArxMiVi3+GNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsdvs40N;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjWUZWkV;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8855606A686
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:35:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8855606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 529E9606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 09:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 529E9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsdvs40N
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab327ff1bso5032114eec.0
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 01:35:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjWUZWkV
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3282db206d3so13884213eec.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 01:35:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798709703; x=1799314503; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798709713; x=1799314513; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h2yQTlYBZr6kJiszqKCu0l0j28OnqJYbwsPQ0jSNcW8=;
-        b=jsdvs40NfhqHDpm8GEiPsL9aPWUSgZezJevceW++LpoP5UFH9UWsAbm1pX0ofGVum5
-         Sz/4g378v5GNT+w98jLiJWRUPx0FS48z1fvbSeyPLLw8LEpnHS5JgQoixXU/1OWO7Vji
-         6im/3MqvcYjxTrb3JRBttD+WDcdNepkku9kAKS/RsOJGoTS4dxOFNRy97DpCc8NfLWVv
-         Jom0++QJGiXDQsPGzakIbQQ0hJbchCKTvGrY4i5p2EUze/gVty6wYWCzgoLsfzvHdEce
-         n0U/uRQxRd25GNEq3nsGfb68Xqvxr3QU8RX+x2Nd8xPSvDlsF2iGdp9nytW/UFiuNwSh
-         V4QQ==
+        bh=1tp/7HWEf43d+zpqybrW0JgF94oDyMGqicsbg4deiWI=;
+        b=JjWUZWkV1U3ZAlttl8LldthE/UbFRmK1gCfEpNaZXJp8Q2Y1x0gQfpUbVchxwNKPQW
+         4IdaLsjohQoVsT87G5wWzZwEgjj+jNywbI0sckoj3qnx0h5uhBtAgmX5MU++O2gxplX1
+         0Aldzus4OChtLR4w9ZvU+0xmQrCGNzfHEEh50I1nsAhfkGQfHaX+eisYDc60QaJM/Ucm
+         kVJtsA8IzRyyicFzGUz0ywKQr2qEfDDxXjSltP9iwUw4jRPM1p+wMvfu7/B1GxgzAVVK
+         kbEP7R0bO3AIVjfEGUFze+X6v7b8iKXvza+GQj6bUhNFYYxcAm+FNwAPwwCacABobHp7
+         +A8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798709703; x=1799314503;
+        d=1e100.net; s=20260707; t=1798709713; x=1799314513;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h2yQTlYBZr6kJiszqKCu0l0j28OnqJYbwsPQ0jSNcW8=;
-        b=rBcQzu5lhvAL9LJHPlbqrQubf4nsvEo0+zteo6Skxxv0l0vtKa/5uLmW4UINWYWXxk
-         8KBQauATs5X5E9/OdpqXPhVblF8qYd6VFbVg5BIcdISQ13AW6lu/ClKnnA2dGCpneG5m
-         eu1sKOAJUS7oynfCp+Z1dLVTAx/4KHcW4c8e9wkNGE+gBn1xtIU4i/jJ/iq+10HNi4V2
-         D4NuFoyyIlWj4DAVJr0ybSF8JAgMMi8bNEXhvc6O0c/wz1ea9b3Mo5d47Ma0477cK21m
-         lhhaa9BxxtKwmPkTOmJQa80zQK+uyOCoT5EeIdCFfiM6/CVBh2QuyDjLegaaUQZ3IgYI
-         uQEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFBhmWL0M1Exe1np8sX80dDE01mlmYjiuKaUNAHixjkXQobM0ToHui+I15digDNfe8MGhTR1Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3G8T+1WDslYnETOKQLhqGF+jhLFT18WuZCWIKpo4hzRyTXBzu
-	0OKzFKN4GugjfsnxNNhEKPDsAAk364Mfo5hkPqlahVbmsfPx1kESpgew
-X-Gm-Gg: AZFdTZfbr2IDLuFXPePrbzC+u16rjdF0oualYw1UltygbMjSVydr8hQnxq9fC1j2Gtr
-	yC6hgl6GA24WfCUn59dKPApxA1u5izAH0SXijdnXZw+mmLu21HMk4S8xWQ7qXoauF0l8FpzRGpp
-	ncQMDl6mYKncfaXOI55ODE2c8kWMNlFGpChIss/PuI0TxCbyf7wL/bY5J4ZVoRfV2qV0XdPbk6i
-	DaFnpztagRvorRXXbiXHImdPoD/TZycqX9VSLBCCEGsda3qzDEPONziRp2x0Xm3iD4kGA1rx4P2
-	bnYd75fs0whAuKiV1p1IQfpvDiS4kgVA72rbZpt+m/MQWcF+WSe7Oq4Uh4dqZv6WkXyC5OB9HCR
-	hk2r4pkoqwX9NRcIQosdshJZatqJsv4DY29JezHafLoJ6GIr08di74pSN2YlGVT1y4v3s0TIz/G
-	r0AZBYqaDVurZdxbddaFV3MFzUp0+L6xWQnv/3CK4+cgjBOjg1XbdbkhHk2fSlSTb3XTwyKWma6
-	iMv1ShAq/tL604U2NlXY0YV9Dl5XUw/6LowkaMLjpYcvWMco1PFpPSC74AVXA5mj04elL+aso3d
-	qJMhvtOtXGxo4Glj+CDWf7xc35mQG7dl6j1+5dS4g1Ogq3QZzr+EkwzsaaZ/LVDq
-X-Received: by 2002:a05:7300:6d22:b0:38a:cb9a:8a8a with SMTP id 5a478bee46e88-38b278ae65fmr48919961eec.3.1798709702878;
-        Thu, 31 Dec 2026 01:35:02 -0800 (PST)
+        bh=1tp/7HWEf43d+zpqybrW0JgF94oDyMGqicsbg4deiWI=;
+        b=f5LtCT2mWRSBu8F1D9+2HEpCM5H4c1Vnc0t6MnHVkRbnL8T//q6UKZImIx2KKoEnS+
+         2m/xtJYkeRTtveRN5cCC0TNWyEV36gQTW6NeLK0y784vi+m2IvT5W91RzOWOru/7E7wG
+         1rdeDiILAhhiMC1hi4NCHXlrIUCwzj+MNHs+ltesDU3v8RXN/6V6ZqJ90etaDcIbbQ0Z
+         yaUyBHN2lVTNh1t7SNY8k/fgEKp6VWDDykax4WsAIU3ZCHh2It5zZm4kGFkoOxvlvBmP
+         Id8CaDG9A9p2DOeNgDlaJAwVNO76IaMbLmZ9CtFcUwljJNy5hyx0/MwmuHO9qxhADB9y
+         0O/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFEEADLdzmleoZaHyFw2Xi8u6ZJ2Qo6pxxqWC3wv2otWd8dHjNHK67zSjnKuzctMq6n2ryFl88=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFm3TODWNXM1G+zLr2rr0cVACFEu8D+0FEgpHsXPjvnCNAuk3Fs
+	mywJECIJyr2jJL7zXw7rterjKdbYEeg62rV7w64Nc8g9TdX5LB7eMZj7
+X-Gm-Gg: AZFdTZehn9kgaVy5NKZuMP+foK16q12pKU0Q3jgcNCrZ1UyjWcZSBqdiUNXBeN5cDGM
+	ivJQo5E6RRHTAROmeAITlcprRkH5exYSxvuRoKBwwLyEGDqeEZBY1gNBVXZnQAoiC3ExTSBgDgq
+	H2lWEGxRDC559mtnb0p8O/9rM0ENZT/DxnIdaKdlvhZM3L1RAH4Fw31q7xZpA8+2Zo4Vtf8J4V/
+	5i3Egy6Mco/93HcbT0CEEr770k9ntVhOVrF2LY5EGaKFmnW2Y+RaE7egvpePe8DcQeA5wGrm9SP
+	D4W2ORjRgSG9Lxr52z2m81kVC6uB0OsU7gRqZOhR/bsfVxhWsFEWr54w55d9B4nOisG1mfn8K/X
+	xjd4BeBqNC8fifuoh3pkn4ZOUZtV/TTep2XG0mHatRXA1a+csq5jtCMIVeUHVM1EspEP/k9NOqi
+	Gzsd9dXgIKR4Uz3K8xwd3rpSOnDx1Pxiis4nJ8E9OVPCSH4Mkx1wKIa+4yTLG5U4IThboNrV+sL
+	xybumAIuO8tdWBFaiD22A0xy38Unrzs0VWJ32FNydHeianWgmS2GgfafCMHHFzYqwaaDyruR/wS
+	DqAfryn/mP68j+xOpFroOw8ab09QfXRnL/lqQe9/RpstbpMjFXYXjYnkCMyvkA4O
+X-Received: by 2002:a05:7300:3b1a:b0:376:5b99:a816 with SMTP id 5a478bee46e88-38d7240d562mr9985295eec.3.1798709713376;
+        Thu, 31 Dec 2026 01:35:13 -0800 (PST)
 Received: from vineet-kernel.. ([115.242.144.166])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm89810344eec.16.2026.12.31.01.34.57
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm48225251eec.19.2026.12.31.01.35.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:35:02 -0800 (PST)
+        Thu, 31 Dec 2026 01:35:13 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: james@jamessawyer.co.uk
 Cc: Vineet Thakran <vineet789thakran@gmail.com>,
@@ -91,13 +91,14 @@ Cc: Vineet Thakran <vineet789thakran@gmail.com>,
 	horms@kernel.org,
 	stephen@networkplumber.org,
 	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net 1/2] net/sched: em_meta: do not read the VLAN tag from the network header
-Date: Thu, 31 Dec 2026 09:34:54 +0000
-Message-ID: <20261231093454.197806-1-vineet789thakran@gmail.com>
+	stable@vger.kernel.org,
+	syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com
+Subject: Re: [PATCH net 2/2] net/sched: cls_flow: fix reading of the VLAN tag
+Date: Thu, 31 Dec 2026 09:35:03 +0000
+Message-ID: <20261231093503.198131-1-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230-tc-vlan-ingress-v1-1-80bb9c34e2b4@jamessawyer.co.uk>
-References: <20261230-tc-vlan-ingress-v1-0-80bb9c34e2b4@jamessawyer.co.uk> <20261230-tc-vlan-ingress-v1-1-80bb9c34e2b4@jamessawyer.co.uk>
+In-Reply-To: <20261230-tc-vlan-ingress-v1-2-80bb9c34e2b4@jamessawyer.co.uk>
+References: <20261230-tc-vlan-ingress-v1-0-80bb9c34e2b4@jamessawyer.co.uk> <20261230-tc-vlan-ingress-v1-2-80bb9c34e2b4@jamessawyer.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,33 +112,48 @@ Content-Transfer-Encoding: 8bit
 
 Hi James,
 
-Tested on net (32e1a4804), arm64 under QEMU with KASAN and PROVE_LOCKING.
-meta(vlan mask 0xfff eq 2), packets matched out of 20 sent per case:
+Tested together with 1/2, on net (32e1a4804), arm64 under QEMU with
+KASAN and PROVE_LOCKING, over veth and tun. flow map key vlan-tag,
+packets classified as VLAN 2 out of 20 sent per case:
 
-                                                     before   after
-  veth ingress, untagged, src 10.9.0.1 (control)          0       0
-  veth ingress, untagged, src 129.0.0.2                  20       0
-  veth ingress, real VID 2 tag (control)                 20      20
-  veth egress (txvlan on), accelerated VID 2 (control)   20      20
-  veth egress (txvlan on), VID 2 in payload (control)    20      20
-  veth egress (txvlan on), VID 2 payload bytes under
-    skb->protocol 0x88b5                                 20       0
-  veth egress, 16-byte frame with TCI (no ethertype)     20       0
-  veth egress, 17-byte frame with TCI (truncated)        20       0
-  veth egress, 18-byte frame with TCI (full, control)    20      20
-  tun ingress, untagged, src 129.0.0.2                   20       0
-  tun egress, untagged, src 129.0.0.2 (txvlan on/off)    20       0
+  txvlan on                                        before   after
+    accelerated tag, real vlan device (control)        20      20
+    tag in payload, protocol 0x8100                     0      20
+    tag-shaped bytes, protocol 0x88b5 (control)          0       0
+    16-byte frame (too short)                            0       0
+    17-byte frame (too short)                            0       0
+    18-byte frame (full tag)                             0      20
 
-Row 2 is the bug: on ingress skb->data is the IP header, so the source
-address 81 00 00 02 is read as TPID and TCI. Row 6 is the behaviour
-change your changelog describes, reproduced with a packet socket
-setting skb->protocol directly, as you note is needed to trigger it.
-Rows 7-8 confirm the length check; row 9 (a complete, real tag) still
-matches on both. tun has no Ethernet header at all, same mechanism as
-row 2.
+  txvlan off                                       before   after
+    accelerated tag, real vlan device                    0      20
+    tag in payload, protocol 0x8100 (control)           20      20
+    tag-shaped bytes, protocol 0x88b5                   20       0
+    16-byte frame (too short)                           20       0
+    17-byte frame (too short)                           20       0
+    18-byte frame (full tag, control)                   20      20
+
+  tun, untagged, txvlan on (control)                     0       0
+  tun, untagged, txvlan off                             20       0
+
+This is a fuller picture than just the length check: vlan_get_tag()
+branches on NETIF_F_HW_VLAN_CTAG_TX, so with txvlan on the base kernel
+only ever consults the accelerated tag and ignores payload bytes
+entirely (correct for the real-tag row, but it also means a genuine
+payload tag is missed, row "tag in payload, protocol 0x8100" above).
+With txvlan off, the base kernel reads payload bytes unconditionally,
+with no length or protocol check, which is where the real bugs are:
+wrong protocol and short frames both wrongly match. tcf_vlan_get_tag()
+removes the txvlan branch entirely, so it now checks the accelerated
+tag first and falls back to a length- and protocol-checked payload read
+regardless of txvlan, fixing both sides. The tun row confirms the same
+mechanism applies to devices with no Ethernet header at all.
 
 Not covered: the KMSAN report itself (this machine has no x86/s390 to
 run KMSAN on).
+
+Non-blocking: 2/2 needs 1/2's tcf_vlan_get_tag() to compile, and the two
+carry different Fixes: tags, so it may be worth telling stable that 2/2
+depends on 1/2.
 
 Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
 Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
