@@ -1,130 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798751416;
-	b=bdzs9eTAv2lZYeQMLtlpzjqP4jVFctP2C71M8IcAS1JmYQac6PFbbefkIeI9GTa4/2W6
-	 uZEiujvgNFdc5lAggJAax7QMCUm++DQyYM78UpQSXIS8upUwCuvINZ7QEIlarYnNl8iz7
-	 ANU4rwp2NbnN2jOr6LGswPt/aJLcMmefiGAO1GDEM43W4R3QxpwxX6wtz11qPmcJApJO0
-	 OEr6xpMRQq2MDOUwlfHYTerQn9l3v3kh+aYgD5sQKsuafVOhZl3WKT2xs31706Np9tmGg
-	 kcILTeXMe/rEN6lc/dAOURi9jLasbY9LK7OjLUhN4qt8ZBQ0MrsNablDJKkrxStdtyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798751416;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=OeB4uNeyyoFOu+2yNB5f2w6q34kOoTrFYIaczS3ARco=;
-	b=m5NqZipp7W94N94lkSOIaT7nDJOtEUwIMhm3c61JvOUXOVh4V3KUVFdfo7zJXulbDOop
-	 PeRN1/dDh7HAX1/EvWknQgi3KfVsOg51sG1ZfZEOi3CmBtX7GNyc3/LSE4H/HVooC2qnr
-	 yIdDo1xdj8+wgqFCbJJeTmtlgf2HW5JcrEQmPfOgXZPaXepadbIVjJX40UE3svra3u9wn
-	 JvK20tkOjIclzau6vvC2Qy/Wu58xlKMvwL8gKp2Zyf3+eKa8/Ho7gJmWnPxlszOiN2gxV
-	 RCOnWyYMpxHTEjW0KSyHWjAA1TTzYqIFlrMDojZVKcnLYVM2H4yW2UN3nHFQlkM8Akw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=t4t.net;
-	spf=pass smtp.mailfrom=t4t.net;
-	dkim=pass header.d=t4t.net header.i=@t4t.net header.a=rsa-sha256 header.s=fm3 header.b=sJKXErbU;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wmEfUbTH;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798751641;
+	b=l9MSmx4boogQThxjqtyh8PyEXZoKAPmZyDnu4t8lCGQvvK/c8xvbhN3ctt4/zdLCkfg1
+	 srRGaHjGcG33R31ScFDQNFnk7PBwWxZLushSFh/lhWzh5dQ0WyBiOkutRFfCBM0CB0q+J
+	 pYiRuDuO4Flng1Nnx7qI8bt5PZs4Nl1ry+iXS7U93XTrUTUGc1hvt8hA6oHXfde1gMYsr
+	 s0eNQLuLAryWarAYx20EXxAZh8b2aFhJwkoKDh+d7QixJ/woKWVzXYArlGd8/SW/BedOs
+	 zWC8AEGlwDWpNeZ/GzSA+K/ATylgvDAv72aZXL+QXD5qGN0KLEHxEwP6zppU6Ua7ReA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798751641;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
+	b=FUSrmr9Y2OOM2JB/RWNE+3MPIFt7Zgqvm1UP2h1jnKgp6WxKaPxbcMaDoHY3al/OCyZr
+	 LYSl2il2NiekuxtzfeHOhMXAz6/UON13BF1167MGxEbys8i3BiXV8/DlyeoY+cTPu8ATP
+	 1tijMlxEd8yFtGEljE/IgQHgjX1KSpBs4/D/vzLo/cyC6ME4fbMlx6Y9Te8eaWm8oGSO6
+	 NwCUlSWGMu/9wAbT+CYmEVLHB3EAufBpM2QnW+5kaVHXXmUy2apDTtmCI6BAA5FL62fbw
+	 uj9LV9msVrY9fcLEC/HPWy6nFu/JhVpwTwnMz5vSuLqfb+xrkRLjfLcM0I5Wmptc8/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yt4HGvBM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0258E606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 21:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0258E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=t4t.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t4t.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DFA606A684
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 21:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52DFA606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=t4t.net header.i=@t4t.net header.a=rsa-sha256 header.s=fm3 header.b=sJKXErbU;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wmEfUbTH
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id 3654AEC0260
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:10:15 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Thu, 31 Dec 2026 16:10:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=t4t.net; h=cc:cc
-	:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1798751415; x=
-	1798837815; bh=OeB4uNeyyoFOu+2yNB5f2w6q34kOoTrFYIaczS3ARco=; b=s
-	JKXErbUyx+xvIEa3erH6EbJSl3lMdKzdubNEXzBknvlzQ6rMfg5H7mmPxSchayFv
-	wpXKChdM2Uqk7VwBJ0DFVIJThtOZ+jUJFOYLMKCKcVS6gP22eIh4/Jany47yN1r4
-	xe1aSMrruiDOtYjKgGDi3Lwp9B0/chxnWnrEASDFU4JMVBJapA1S++8+NUod1R40
-	rElKYvmBGb2766BCFP8k8WXgEnkq8ILidqF7i5iEhzrhWqnPe/T7vtthFsKKcCpa
-	95ztlGE4C7WGPTJVN8J53YarJeEGwhDjIpXDpn6gLmtczN7jbJmPykV9bOVBPRtN
-	jlQiHUwLkej4e5SBXWKrA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798751415; x=1798837815; bh=O
-	eB4uNeyyoFOu+2yNB5f2w6q34kOoTrFYIaczS3ARco=; b=wmEfUbTHa9SEnTmLq
-	r8r4k1zOCWDvAnjbuoILYeM7GUGIcJMZqDbMCPmc/TJg5Ins/+93srsfoa3ehI21
-	nU1H81zhpnPo4k8hlBTHfTxK8mSLbBsHOummm0jZSsWE/U+GzsY198BW8Zn7m0oX
-	KHYDGVgYVSL7nkjxTXqpFUYt1xBb2ncAS76GNDMCBWvw31oOyETjXF3JDSeLCoR/
-	NppEoRWWFjqJP3KsNWEBulwjIpq6L1dGnGxxB1fTPhIl/zcTrvAIilXeWWS3WYpP
-	Vu18xjjhIUoGHKZwhvmnpOXXJgNo6TgwBZ2IIXohtYpNFVHloX7nn5oUv+GaucSY
-	NV5WA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=t4t.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798751415; d=t4t.net;
-	mf=PGVsbGllQHQ0dC5uZXQ+; rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:D2+1K8dOp+37J8uH6+7td5bgZDZP7vC3f/Uk4FZCeWjBql6
-	8k96d7OpTN6j897B7oyb2QB+HDDMRp1rl1/8eGa7eOU9XTGjXvKCDI6zgHEe5WYk
-	IAh0CdV5+gcsD8//QL3gPQ1NgxHSEA/hdekLyOlAQqpVeNxBhEZnQaEQkHnVEBBw
-	JZKYPjIlBtWi7pggPANoruSlgwzvcznC3Y1ElNRQMEOolxshjH8Ghf/ucNnb61G2
-	2vxs43uJabOYq8FGIz7F5R1Yes08g4j5rR8SYrzj7UITtg40TVxdbmBJ/iu+/Ezg
-	lOrfMzvNv6wIhHHxbyKMXKizi73txWxQhEA/8tA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:+HZp/ZKh9QFsVbezegzB341XYr+EWqz+3kkx0EVKle0=:FyNzwq0scb5M4yTDMcKKGNJ4PiGYEyzPrT16q1bkUSI=;
-X-ME-Sender: <xms:t8Q2a6Ij5Dxw90_W1NA5DqYyz1739rBrJKPAXdTnt4ozYDfCXFW-zg>
-    <xme:t8Q2a8PCaNMNYF1zFp8sO-d4Eb_LQCwzYT2sxM5-MRVy6tAJ5oZTR5vj_lfNby5gE
-    D9oXkZnaRUJoit4mPyQS7AZ_toy7yYItwXbM-fhD-emnmQ_HEMjZGe3>
-X-ME-Received: <xmr:t8Q2a_pqBNbGHWHjRsAc5XKUAqbSn66zeTZ5Rc6_BzDthSP4nczWYxigwQO7xItIXSqjn4_o7Fv9azXx2IjfwbslM-IHI7pD5kG-zHMk84lTfYAaVQ>
-X-ME-Proxy-Cause: dmFkZTEuF1GILDO7NU1btwEmN1JowPPuJsj+fJRu7hgU8WjD0F72icb/e1Y1vhKOhrXu/a
-    d+mmNb7V+tOzUC/jfDJMfDwq+FQBRdZ2GA/GRV5VlOYo75+/IXX25qU8efVsGWV33Qi4/Y
-    Mtc7//yFEJhsc6y93OSplwh7uYPEv0ip4In4ywAHRH5jKyWp82nt6PnRGFmp7r6l4Q122m
-    Hezo8xCkY9yE3cu/QQLrDxqHndR4hOm4rAvmgd/1chQqpJm9jaAwgpvMo0ZKKtJ7Hp+erM
-    F69oQL4PJMO83UHEBlMbKKr0AIPLxM4jSqteVM0GzXxffexWMk2hVJeMmJHyv/f1e9dKDt
-    u+ZLA6SBtapxgglqiYux/0CkudaSgBWVJlywDCgZmGKDO6Hs2sNfIMMHs73JhNyAG3ospt
-    Ox0Jhas1kpckDIsuCzO2gUIRXirG5gU1oh88jaw4KpWv7MH3Em9NjksWC2jN6600QgGcqI
-    RkUM5wIs2KFX9zjjjFO87VTVHYjVAFSDSVOi4cUj2FU3+kXqm1mICYT7m4O8eRuxejojKa
-    ajGA1tQciO3L9h9Y63NgVGIJ4slSPbPGdlQaQoM8mC5E/8qUUmR2wLn4ItMj+6oUoag7hE
-    lB6oy11CAKhlS7JhXheVVWIyTHp1gW93bOFB0nP5IQfhJ81AjH+jNTjZp9Tw
-X-ME-Proxy: <xmx:t8Q2a3ILZPyUW7hKIGWQVUmxcOZMdTjz1AMB_n4hPG0QXn3-yY_gHg>
-    <xmx:t8Q2a-0-v19STBOa5jhiGA0IjfXu0npz9YMvh4kZst-8zoWMCsLhPQ>
-    <xmx:t8Q2a4UG6ubNKOI-28jmu28e9kjDwGN4cCAMDFopJbkFeDYGd5-Qsg>
-    <xmx:t8Q2axyMnBzoxOkBfG_GK9hJUON1KR1eAiGPFxQc2GDGsvDhSvyTNA>
-    <xmx:t8Q2aycHSGe6YIB5vVe0sGgl4wvR-ts8bTUG1eZ8-YDS8GUmFp6fYZuj>
-Feedback-ID: id3064826:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 31 Dec 2026 16:10:13 -0500 (EST)
-From: Ellie Ford <ellie@t4t.net>
-To: anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	jacob.e.keller@intel.com,
-	intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org,
-	aleksander.lobakin@intel.com,
-	maciej.fijalkowski@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	Ellie Ford <ellie@t4t.net>
-Subject: [PATCH iwl-net 2/2] ice: persist bridge port VLAN across VF resets
-Date: Thu, 31 Dec 2026 13:09:28 -0800
-Message-ID: <20261231210928.37289-3-ellie@t4t.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231210928.37289-1-ellie@t4t.net>
-References: <20261231210928.37289-1-ellie@t4t.net>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yt4HGvBM
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so60387665e9.2
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 13:14:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798751640; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BWGQOev+Y5Ts+Ml6mzPhgRyi9SvmXKVytOAqDzsaHsj921obwvNeO1guUaw72OeyXJ
+         BMmnOx4ubXWLODZk+BzK3n5lZmW6L+PJ5Ea83yMILZcmki5kqPkvvs0Ro8nE5BBOSvjL
+         EpZ5HSXA4KBJgfmwwanc72OGTxL8aN2sI/LjI4Mn1sayUxGte4TVmLWLwcxmf0/ayAR1
+         NCzAiev8ljlee7jfC7Rq56woXvzY63caaWFjWUj0sdwI7HIyAi6tP1LJOCYkuAFshFEl
+         LGOOtrKUvOIgX7/M56vjvX9nniD1CsxmZBto7G99UAsTmF8o9u7nlW0w0KP7XnXrULFu
+         ztlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
+        fh=9IbGvLa7aWxmTmFXpFFPJHDlNBc2EKUeQcbukByhgjM=;
+        b=glDWa8N5wNAOuCCj90XAKtm5XyuxHDvgZhjno4nNyylODnOkwF+YbKlPFPD/UFRqsp
+         NmrDbDe3MB7tDZP4ndEpZfTcx/Hvs08U5SWIck0ULsrBP0Hn60uQ50bxQcsQm9JSbuCU
+         z/EN6YwQI0YfdaoboCw0HTH2jTwrr1wpRCOSZZ9p5cWdfkr87PpN2WA5Pz6posAYkcHe
+         AIMRVFnqhpKb7l6abVB9BmCeZd19tMk8Nw9CdBRzV0gUpTqoPL3jk7kJrroAeZeQPOG8
+         /Uq5qm2n8uf//00+qnpQcVzTCte6pyi6ONvX8ki+HOVU10X97Gdda/Ds0BPKZP6mmZzV
+         VMxQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798751640; x=1799356440; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
+        b=Yt4HGvBMe4G696VOIGcVeD3QwTxAQ2u9be64ZKMC1YZdv/6Qv0cT2iYwIFyPCRIWMT
+         TCtitVgVjvBphK4mYn7BAwuNnbChzSRszrZUtRHRd1F+efcjn5nEsWkXxB1klC/cECuq
+         rxaHay1J7BzNi6ls4IKNZ8SXhSABz3Ar9rpWVyrVQ+cUjfoAnYp6RUQ1pvcq8ZDppOTx
+         gUCdHGRz0puYhSCH7MO4Qf/F+txqjfnteOfXO4HBbPLXoC9trquI7oPDyWZLhNFf6PUD
+         dvRDLsNCJci1zqHJRpX/Kycya3jdCit8lOBmxmcNHeDdaqV3u5r8txOMWGYaKiBQhHuv
+         kCoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798751640; x=1799356440;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
+        b=C3O/LkeBt9kitPm8OFFZgI1ArEkN3A8JDizugo225fhzyIl/6K+yRyxZMz2k/25GJJ
+         bs44gsTjxwvUcsrnHwOkbGUYFMIFFc0w1A8HQud18i07Q4XRTHB67UosPFf8k/9o9YAu
+         0jrC9ooZ2dME0SkNdqxhKe/vQsm7XnFvRCa+o6MKWjTVwFpgq5pstkXGpk9zwCTwNONw
+         OuU4wIxP2dAYRw1r0vZEhknhIjESzQqRAeG5vZoOVppTKBFXjFulkfiWkxJ8ms8U34Lb
+         UKhhRlA977fxPHtf/iYeq9eSD4LA5w1IXeJnuyNIcxkM+Mx+W1sw65aC1lgtK0kQJ88m
+         R2CA==
+X-Forwarded-Encrypted: i=1; AL+hErFirOpMVtsmZHN4YrDDXKpQfFczMpBdgAmwu8OAjIFFB0sA5epWpH4dKpQij/CCayHBk6AATMk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAF2Dmll9C//GNNY6blT5XfNFVltJ0/YoRWgDg4Ypfp1e4BTvs
+	PlFteNLP3XF76Z3ZoTZz6kYifBSbARRmsT780GCIeiI6vkLEHNff2DK4S9zTsE57nr0JxvQa+YU
+	JhXVeRmB5/WQvLM3QeKdNUPFPx2EftV0=
+X-Gm-Gg: AZFdTZc+UUaQ26+OFJ0Zp97Ec7BMuAmKPbbcVA+vOc6hnUB3tjBHC7+l2vy1obnAzbY
+	b8luvEd3G/Vx7wMLCdBHmn5M4DQt+h7VTh9Z/ZqIoansFB7Cxw6/GBXXU5+7LTWH/k/A6eN7IIT
+	7iOGY1/4qBU7fltvQtCPeGXhUEMARJdJX2lJ8X/LiioLeUxbElkZg9d9uQNI41UjiTfuEIQy6Wi
+	VCoYEBnpcwfaAceF/oDdDxshaT7OsXzjb6g4vXThOk04iUDFhlCfKXyZGX1VWIKmnvORFwfp93P
+	5YDDPKmf0jhwhyYNMEujHBrCyWqNdBCNSnDpM9vzq3AHTsLyh91eOTddhTENGwm/h6itoNiT5Xp
+	rpRozpJOrecfx+OMr+1Hi+yCaz/PJ6gz8j27QuIguQVPTKXQs4ptIWtGanf4EGjQ7daKiHIymMR
+	hJfblRLTZk8CI=
+X-Received: by 2002:a05:600c:a0b:b0:4bd:cdfe:375f with SMTP id
+ 5b1f17b1804b1-4bdcf8b1b59mr471307105e9.21.1798751639474; Thu, 31 Dec 2026
+ 13:13:59 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -134,111 +104,40 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261231153734.410780-1-shirzady.1934@gmail.com>
+ <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org> <CAPHwvGOKPrLfURF1jOge4Y=r8unWVCfnzmZcKjfDLF1whTN3sw@mail.gmail.com>
+ <30ab1e17-0597-4276-9c9d-935571c2e83d@blackwall.org>
+In-Reply-To: <30ab1e17-0597-4276-9c9d-935571c2e83d@blackwall.org>
+From: Nima Shirzady <shirzady.1934@gmail.com>
+Date: Fri, 1 Jan 2027 00:43:48 +0330
+X-Gm-Features: Aa3M54rHJqKIN_QRccIT_DkitODCKmJzTGnASSTQhrQ3s-nz30-981y1ag01CA8
+Message-ID: <CAPHwvGPzKRy1Rhwb=VTj0gdO72jBB=D11BAF_BmhnvjUrFczLA@mail.gmail.com>
+Subject: Re: [PATCH net] net: bridge: orphan a prefetched socket before forwarding
+To: Nikolay Aleksandrov <razor@blackwall.org>
+Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, bridge@lists.linux.dev, 
+	netdev@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-ice_eswitch_br_set_pvid() programs the VF VSI's port VLAN directly in
-hardware and sets port->pvid, but never records the VLAN in
-vf->port_vlan_info.
+On Fri, Jan 1, 2027 at 12:10 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+> Feel free to take it over and finish it.
+> Note that you might have to go with a simpler approach and always take a
+> ref in the beginning. Also there are many special cases (e.g. GRO clearing
+> skb->sk) that need to be carefully taken care of.
 
-When the VF is subsequently reset (for example via a guest iavf driver
-reload, FLR, or host MAC update), ice_vf_vsi_init_vlan_ops() and
-ice_vf_rebuild_host_vlan_cfg() consult ice_vf_is_port_vlan_ena(vf).
-Because vf->port_vlan_info is still zeroed, the rebuild switches the VF
-back to non-port-VLAN mode, clears the hardware port VLAN, and adds
-VLAN 0 while port->pvid still claims the bridge PVID is active. VF
-traffic then silently escapes the configured VLAN untagged, and a later
-ice_eswitch_br_clear_pvid() runs against non-port-VLAN ops.
+Thanks, I'll take it over. Get well soon.
 
-Record port_vlan in vf->port_vlan_info in ice_eswitch_br_set_pvid() and
-clear it in ice_eswitch_br_clear_pvid() under vf->cfg_lock (matching
-ice_set_vf_port_vlan()), guarding on port->vsi->type == ICE_VSI_VF
-since vsi->vf shares a union with vsi->sf.
+I read your series and 7ae215d23c12. The listener ref was dropped on
+purpose to keep bpf_sk_assign() off the refcount path, so always
+taking a ref reverses that.
+The borrow-then-own way has a lot of escapes to cover: the redirect
+and netkit ones in your series, plus act_mirred ingress and egress,
+the forward path, and the GRO/clone/time-wait/syncookie cases. I think
+it's cleaner to just always take the ref so none of them can be
+missed. The cost is one ref on assigned packets, mostly SYNs to a
+shared listener. If you'd rather keep the no-ref fast path, I'll
+extend your borrow-then-own series to the rest instead.
 
-Fixes: 2946204b3fa8 ("ice: implement bridge port vlan")
-Signed-off-by: Ellie Ford <ellie@t4t.net>
----
- .../net/ethernet/intel/ice/ice_eswitch_br.c   | 34 +++++++++++++++++--
- 1 file changed, 32 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch_br.c b/drivers/net/ethernet/intel/ice/ice_eswitch_br.c
-index 6d07c15..2967d41 100644
---- a/drivers/net/ethernet/intel/ice/ice_eswitch_br.c
-+++ b/drivers/net/ethernet/intel/ice/ice_eswitch_br.c
-@@ -611,6 +611,13 @@ ice_eswitch_br_clear_pvid(struct ice_esw_br_port *port)
- {
- 	struct ice_vlan port_vlan = ICE_VLAN(ETH_P_8021Q, port->pvid, 0);
- 	struct ice_vsi_vlan_ops *vlan_ops;
-+	struct ice_vf *vf = NULL;
-+
-+	if (port->vsi->type == ICE_VSI_VF)
-+		vf = port->vsi->vf;
-+
-+	if (vf)
-+		mutex_lock(&vf->cfg_lock);
- 
- 	vlan_ops = ice_get_compat_vsi_vlan_ops(port->vsi);
- 
-@@ -619,6 +626,11 @@ ice_eswitch_br_clear_pvid(struct ice_esw_br_port *port)
- 
- 	ice_vf_vsi_disable_port_vlan(port->vsi);
- 
-+	if (vf) {
-+		vf->port_vlan_info = ICE_VLAN(0, 0, 0);
-+		mutex_unlock(&vf->cfg_lock);
-+	}
-+
- 	port->pvid = 0;
- }
- 
-@@ -658,6 +670,7 @@ ice_eswitch_br_set_pvid(struct ice_esw_br_port *port,
- 	struct ice_vlan port_vlan = ICE_VLAN(ETH_P_8021Q, vlan->vid, 0);
- 	struct device *dev = ice_pf_to_dev(port->vsi->back);
- 	struct ice_vsi_vlan_ops *vlan_ops;
-+	struct ice_vf *vf = NULL;
- 	int err;
- 
- 	if (port->pvid == vlan->vid || vlan->vid == 1)
-@@ -674,21 +687,38 @@ ice_eswitch_br_set_pvid(struct ice_esw_br_port *port,
- 		return -EEXIST;
- 	}
- 
-+	if (port->vsi->type == ICE_VSI_VF)
-+		vf = port->vsi->vf;
-+
-+	if (vf)
-+		mutex_lock(&vf->cfg_lock);
-+
- 	ice_vf_vsi_enable_port_vlan(port->vsi);
- 
- 	vlan_ops = ice_get_compat_vsi_vlan_ops(port->vsi);
- 	err = vlan_ops->set_port_vlan(port->vsi, &port_vlan);
- 	if (err)
--		return err;
-+		goto err_unlock;
- 
- 	err = vlan_ops->add_vlan(port->vsi, &port_vlan);
- 	if (err)
--		return err;
-+		goto err_unlock;
-+
-+	if (vf) {
-+		vf->port_vlan_info = port_vlan;
-+		mutex_unlock(&vf->cfg_lock);
-+	}
- 
- 	ice_eswitch_br_port_vlans_flush(port);
- 	port->pvid = vlan->vid;
- 
- 	return 0;
-+
-+err_unlock:
-+	if (vf)
-+		mutex_unlock(&vf->cfg_lock);
-+
-+	return err;
- }
- 
- static struct ice_esw_br_vlan *
--- 
-2.56.1
-
+Which do you prefer? I have a KASAN reproducer for the bridge case to
+test either way.
