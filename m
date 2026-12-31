@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717356;
-	b=TFwA925cCw4zyFnze8SmudUJUDj8Ww2eg3/u+1d+lk+uxSNDdNxfW0BYsvBTtf0BwRjn
-	 wT03K+sJ/xSMlEDlWCT7l5vl7/23JmoR5ybyA42wozJrDz2Rf46jI0t0Qz221UKXLYHWt
-	 wSoPRk0JFjNazn3DLZ02qk6IU3BPJ9GcT7SxY/8EX3dt7dwKP5NqUOVPoYo5gs9Jyo4c5
-	 8KI79BaCiY5jr4D9YQMZ8/Ut6hJuK74Bz1k1EY3i4aar8uZkP16K60FoWps7tdUG1UAT/
-	 QdBrxb3hoHoUBneFgvn7KmfRbgq2kKVyxdvOHel0dY3zzzUC7eY/5pnbXOf61+p0Eig==
+	t=1798717490;
+	b=10ACLVR5QA3TofuPRMi2F7e4v132cWWoABPUJLxVKP2S0CYbTj2gkugCJeurLgqYwPNM
+	 PjG16m/0B3738ZaJpRGX2z6LW/0886omkdlGzDQRqLmiBRdQkOLU4J/FcxEUrOxwQWdvT
+	 kTMchSCHYhaTdB/LTI0k36wjoIs9BFysxtxsVCOo8eZErEmN31SIDPm22O6RlfKrkS0O2
+	 Q6CY7QX5UzLFRVYwCEtEeBg46GtfXVZ6UbTCU25NQR6s/0lMteDp18b3B6f08TSsgKBxx
+	 OLzYQnzS9pX2YCm7PfyM1UAT8l4zXU3Jje9n0Nc6O0TRuPcH+wgfDqVaOkeWPlUcMmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717356;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=x9NCcF5g7W4WQHCORYd9lqkTZaqN848UMzuvJU13L04=;
-	b=gOZArcKZ/9rnoThgOrcU8hfBMwFdX29BPwvcOQORlhnUoqr4LH60YQus8Nv+CMDNjt+Q
-	 URAkos2tvtLKShNI0gQrCz39j1SfZmejsvoOlgQAC5tDtn8KiFQbpWyCwO5HIhAQaV1w9
-	 xzwuteUOpjHERHy6QThFPG8AlFM2JqPzmQnJgCJm189smaWIY301cNavcznO+00gzi9Cr
-	 b6L1vUEqAYABpYPxLzzQJjrFItQSLrSTrE4rMCZS/Bn3uQY+Bs5RX+NLuSX3oRJ257E0i
-	 owyu7aOsQJ93Mn+WIaNCEtpFQIr2dbnb5w6AiDe4yTsGzrxKPWTs1lMmWDdbWbzIImQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717490;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aIGi2FmDC5STb6akwZ2400zot7V5jI2t9/qfwoONURE=;
+	b=HeuE31Nqm+STZZ7Xio4cpSS9MioxNteiL3DPPlHz5b+SwtKP1+zq/H3EMa40bbYkYlEF
+	 wBVJ2ns+VqVUT+tvGyXbUJoDoV/Rw3IuWV2DxhWYA24VnOfyaib1dG+PlxfeDxBIXyiIg
+	 oVN6EYpB9HxxGTeACzDz+pNWb1jT24sHYH5506RxyldGs0SGK1I+V76IPTl4ifvQ1yj25
+	 q2TVIobJ8PG2RCAhcG8qwfbfU1zRNl5ESft3gZ8mfKSVn8kuZmMA9ZLg2VUBiim1bQMc+
+	 XQ/qqBDwdRIqhDvszuw7o4AGxsRtvdR2NENxXQHPbT9EH3V1Y1HNR2Y+2Q9/9b4+6Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BI4EW+Xu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=edictum.ai;
+	spf=pass smtp.mailfrom=edictum.ai;
+	dkim=pass header.d=edictum.ai header.i=@edictum.ai header.a=rsa-sha256 header.s=google header.b=LI2eMUT0;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9AB606A695;
-	Thu, 31 Dec 2026 11:42:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08926606A683
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 11:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08926606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=edictum.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=edictum.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BI4EW+Xu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346BE1F000DC;
-	Thu, 31 Dec 2026 11:42:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798717355;
-	bh=x9NCcF5g7W4WQHCORYd9lqkTZaqN848UMzuvJU13L04=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=BI4EW+Xu2xGU/YVo1xP6IitOkZGd5E3I9k4ExP1e/+gO4GX1XXso5dqrpShV+D5eW
-	 fkQqa68BsMZcQwVdkPPdmfu7lGhVGh4deT1P4SKvIuFPbU35jgRklYP4ptMGdTrFam
-	 wzXT8AIak+BBA8xV10Lycu0PrBFQDRzw1Gytu1OyCk9+knCWirII47E0c4huBFOQDe
-	 /MqhKaSLt+xAezNc0lwruRTBoooqyQgAPwyo6ENUYaJkZ54FMnZYuaiAuy9NkHN5ib
-	 o/FCPKU2mBTHdtPvm/hhWLSj1L0u7Eh/EnBzrERrF1MJ6lk/vKackREFQIDEUxWcYO
-	 Rul+OHC67d1Mw==
-Message-ID: <8648a31e-c9fc-4cf3-b4fa-171e97eb9f04@kernel.org>
-Date: Thu, 31 Dec 2026 12:42:29 +0100
+	dkim=pass (2048-bit key) header.d=edictum.ai header.i=@edictum.ai header.a=rsa-sha256 header.s=google header.b=LI2eMUT0
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso7078419f8f.1
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 03:44:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=edictum.ai; s=google; t=1798717487; x=1799322287; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aIGi2FmDC5STb6akwZ2400zot7V5jI2t9/qfwoONURE=;
+        b=LI2eMUT0wX/GyYwE8BzD9suu6Qlwwm3ep+0M2smNg2toAn0YB9IWuxaaSiCYpP+SJW
+         A9hhDe4uywtrbk78kf6Pd5iu5PiMXItyV4VLHBo/LZ7QwHCFdaAbJv0NXNpxi8leI/Sf
+         3aCSPQ5DhgXO1g7NEhk1YpGI8L+9RbzNi0dGY+XRf47x1e7H9Z6NSGA9AAa9+0BgxJ4+
+         y5fk1MWL45D4o2tt7LduNCF7ufo23yqbvV0XkTZFyEDpKhuRLZjMx0t3+E0+VCUcG4Qe
+         n9wAKWDhFiH9TpQI5bpZlhy+6DHtPCEaxfFXzlX4wJxWzQeMe6wuAzVEAvwepNYRXIF0
+         egZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798717487; x=1799322287;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aIGi2FmDC5STb6akwZ2400zot7V5jI2t9/qfwoONURE=;
+        b=Hc1vRR3Zg7K9Hfr4egYeQ6QKhS7HBYt9JT4i5cR/lLb2SBPHkHFz+RJCOvdHYgWpV5
+         C/6XdQxdKOuPsXKLzZ4t8lC4fEWbi75hQ0cDIXGYcTSjevmu5+JWPR6ABED619pu/FTX
+         /pM4Yvsbx1ArgzG49+rDCqt/75oRKSCASZWyo3atexhvKFTkuCmfXnJuWfW06WI+ixLW
+         EIU8rI1Q9WS1bVgSQa2qp+GgYI8BranMLFKixkMuxKX3iQv4MjXWmoegVl8z5L3tv0g6
+         2/yPJnAaUgUre4hg8gIJTX/Vg1iKbY/n+I5dmA/eWUoejX83p9db+VZZZ82mczlL62ez
+         QI1Q==
+X-Forwarded-Encrypted: i=1; AL+hErGJTorhWFB6M8+zJ57Ww1jfl3dODzKq1AQwT5Gu+V2p6KdxZPAtYIJ5NrUf1SdOR6CrhY2k9TQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqz4c5d/L8SPwXDdMuE3JklcsnSaB+hQxMcApqwEBS+vEqHure
+	h+C2PodTRFEcTdQteTmq78LndocLykeBvcMvym/12R3VuKZ6vXyoOteMAn0YWVwkMrJH
+X-Gm-Gg: AZFdTZfXhqdEbU1d2jDuMMD3/6RUR+pjm4mwxraacvBzRN7+dS+cyzQoQXwF4OQjSMB
+	mVE9Ys71/0xff25HDVGsJg968oaf36cVs6jcQ5IIkLTAYNcAahZHRmrtNUGJnmL7kmVm1CxuEk2
+	Y6YQVNxpQcFZKH+pI/1FGPoHw4H3l3L14d4BuTY9nInSFuxyy0wEyAd7fXy6oX1ZWClqq2aGJib
+	pF/xNpmCwvGLtsEz75nDSOEf0yLP3kb5q4sVR1LoUtfQR8pPdjondDiCEpo7jWunTwxORIGGNMR
+	P7U5nBO4WgfU8YalBCulvIbjGzNgCWBUEAK+rSKM4ea05E9hZqAPl4lNh/+0m5oncjpT3OWRaf1
+	x3kxbeUnEuuWRk014gX/GeSIlsjt7nsYzeogNZVJvw9oy1UKobQTLKr5d9z/VUrpc1+qPN0JOxe
+	K+ePqUQ1jLC4MjIfUWhRm4TlcteP44ZRFTtxUsOsmAzAyhwXc+aYgOcHwki2j/iGIwntC0e/JLt
+	QRx0AcSdnPs7YlFsiopMjRL8LA5wU9e8X2jvvvk20Bb+HUIr/hugcJqIxp55OAEE8EWHkaZob/r
+	k3QU5SjLWM8ckTcLJLD5NJ7MavnSZcCqOHJAf7qskaCH5BTWqsSOXdx5myitEIqB4DbD8fKNn8e
+	SN3uS
+X-Received: by 2002:a05:6000:41d1:b0:492:9630:6a7f with SMTP id ffacd0b85a97d-4f00e1d850fmr44238402f8f.55.1798717487454;
+        Thu, 31 Dec 2026 03:44:47 -0800 (PST)
+Received: from localhost.localdomain ([2a02:8308:7183:4d00:b590:9d56:fa51:7361])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee7bsm59301330f8f.8.2026.12.31.03.44.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 03:44:47 -0800 (PST)
+From: Arnold Cartagena <arnold@edictum.ai>
+To: steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net
+Cc: edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev
+Subject: [PATCH ipsec] xfrm: espintcp: release non-full sockets with sock_gen_put()
+Date: Thu, 31 Dec 2026 12:44:44 +0100
+Message-ID: <20261231114444.2825-1-arnold@edictum.ai>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,120 +102,95 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH v2] selftests: mptcp: diag: Wait for all listeners
-Content-Language: fr
-To: =?UTF-8?B?UmljYXJkbyBCLiBNYXJsacOocmUgKFNVU0Up?= <ricardo@marliere.net>
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, linux-kselftest@vger.kernel.org
-References: <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Ricardo,
+esp_find_tcp_sk() and esp6_find_tcp_sk() look up the TCP socket of an
+espintcp state in the established hash table. That table also holds
+TIME_WAIT and request sockets, which are smaller than struct sock.
 
-On 31/12/2026 10:53, Ricardo B. Marlière (SUSE) wrote:
-> The "many listener sockets" check starts 100 mptcp_connect servers in the
-> background and only waits for the last port to listen before counting the
-> listening sockets. The servers are independent processes, so the earlier
-> ones are not guaranteed to be listening when the last one is. On a loaded
-> or low-CPU machine, ss then reports fewer than 100 sockets and both "many
-> listener sockets" subtests fail, e.g.:
-> 
->   31 many listener sockets - mptcp      [FAIL] expected 100 found 88
->   32 many listener sockets - subflows   [FAIL] expected 100 found 98
-> 
-> Commit f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
-> replaced a wait for each port with this wait for the last one, since
-> listing all sockets once per port is slow enough on debug kernels for the
-> listeners to reach their poll timeout.
-> 
-> The "many msk socket present" check before it starts 100 servers the
-> same way. A client whose server is not listening yet fails to connect
-> and exits, so the expected number of msk sockets is never reached.
-> 
-> Instead, in both places, count the listening TCP sockets with one ss
-> call every 100 ms until all servers are listening, for at most 10
-> seconds.
+These do not use the espintcp proto, so they take the error path, which
+releases the lookup reference with sock_put(). For a TIME_WAIT socket,
+the timewait timer can drop the other references in the meantime and
+leave this as the last one. sock_put() then calls sk_free(), which
+updates sk_wmem_alloc, a struct sock field that lies outside the
+smaller TIME_WAIT object.
 
-Thank you for the patch, it looks good to me:
+With KASAN and a delay added after the lookup to widen the race:
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+  BUG: KASAN: slab-use-after-free in sk_free+0x22/0x60
+  Write of size 4
+   sk_free
+   esp_find_tcp_sk
+   esp_output_head
+   esp_output
+   xfrm_output_resume
 
+The IPv6 test reported slab-use-after-free and slab-out-of-bounds in
+sk_free(). With sock_gen_put() selected in the same instrumented kernel
+and the same delay, neither test reported KASAN errors, although the
+instrumentation saw a TIME_WAIT reference count of one just before the
+release 37 times on IPv4 and 31 times on IPv6.
 
-@Net maintainers: please apply this directly in net-next (I suppose,
-even if it would help other CIs to have it in -net to avoid flaky
-results for a few months :) ), and ideally add:
+With the delay off and the instrumentation kept, the IPv4 and IPv6 tests
+each completed 3056 connections without a KASAN report. A reference
+count of one was seen once, on IPv6. Request sockets were not tested.
 
-Fixes: f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
+Use sock_gen_put(), which handles all three kinds of socket. Commit
+f920436a4429 ("net: use sock_gen_put() when sk_state is TCP_TIME_WAIT")
+fixed the same mistake in the TCP GRO code.
 
+The bug was pointed out by the Sashiko AI review of another patch. An
+AI assistant was used to check it, to write and run the test, and to
+draft the change and this description.
 
-@Ricardo: for next time, please check:
+Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
+Fixes: 26333c37fc28 ("xfrm: add IPv6 support for espintcp")
+Link: https://lore.kernel.org/r/179369310134.488856.11660609562678130680@kernel.org
+Cc: stable@vger.kernel.org
+Signed-off-by: Arnold Cartagena <arnold@edictum.ai>
+---
+Testing:
+- The results in the changelog are from net.git commit a522a9955927 with
+  a test-only delay and switch added.
+- This exact patch, on net.git commit 32e1a480465c with KASAN: ESP in TCP
+  traffic over IPv4 and IPv6 passed with no loss and no kernel warnings.
+- Selftests on the same kernel: net/xfrm_state.sh, net/xfrm_policy.sh,
+  net/xfrm_policy_add_speed.sh and net/vrf-xfrm-tests.sh pass.
+- allmodconfig and allyesconfig build with W=1 and add no warnings in
+  esp4.c or esp6.c. CONFIG_WERROR was off, because W=1 warnings in
+  samples/trace_events stop the build otherwise.
+A reproducer is available privately to maintainers.
 
-  https://docs.kernel.org/process/maintainer-netdev.html
+ net/ipv4/esp4.c | 2 +-
+ net/ipv6/esp6.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-e.g. designate the tree in the prefix, Fixes tag, don’t repost your
-patches within one 24h period.
-
-
-FYI, I have another fix for a different issue with diag, see:
-
-https://lore.kernel.org/20261127-mptcp-cmason-fixes-v4-9-3f393ea8c48d@kernel.org
-
-(I have a new version I need to send.)
-
-Cheers,
-Matt
+diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
+index 111bea0bd..0ae261217 100644
+--- a/net/ipv4/esp4.c
++++ b/net/ipv4/esp4.c
+@@ -141,7 +141,7 @@ static struct sock *esp_find_tcp_sk(struct xfrm_state *x)
+ 		return ERR_PTR(-ENOENT);
+ 
+ 	if (!tcp_is_ulp_esp(sk)) {
+-		sock_put(sk);
++		sock_gen_put(sk);
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
+diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
+index b287c807b..5fa35cebb 100644
+--- a/net/ipv6/esp6.c
++++ b/net/ipv6/esp6.c
+@@ -158,7 +158,7 @@ static struct sock *esp6_find_tcp_sk(struct xfrm_state *x)
+ 		return ERR_PTR(-ENOENT);
+ 
+ 	if (!tcp_is_ulp_esp(sk)) {
+-		sock_put(sk);
++		sock_gen_put(sk);
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
 -- 
-Sponsored by the NGI0 Core fund.
+2.53.0
 
