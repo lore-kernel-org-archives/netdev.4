@@ -1,109 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798730419;
-	b=A714Y0wrFkkLxEKtCcGTkUYgQH9h0bBsn0WbhJdrowTLSaOwPptTfGzGdUFElsGwG1X9
-	 9UBLYjLb3S26ov8ZiTgsLAOvdPDrjzjeuhWpaWT9NY0oWEBI0Oyp0su5paMg3cHRs86iN
-	 S4aRAy5NSQ2ZeDZFEBmD/lYvPajXksnVOuU6MPRmNFjnI+VrD0tymf5XIYwS9aWIC2MHy
-	 rQO03TUMzG8TMkr/js1Wg+eLzMa+bNOK9ClHSxiSwCy4Av5T+QeIDSkm7iimSPshTsHd6
-	 IJPz13JeU+U69d7LhruQSObx+ukZvetTulliyGoKZBoiYonPlr5saYFA1JKKBFJpo2A==
+	t=1798730698;
+	b=ZQ9UfcWAC8aeQyckrjmMPLJoH0Q5riI5elV1q4/Xik9aMZQzs+fycx5GzNrmkkjMrlm2
+	 TpohUIV2h+X9UUUlB5v3YZ7gL0BcrEBf8OwmYQucGg/B4dpB67JEDh7iYLArDQAR8fNvI
+	 1CEgSVn3yXKqWr/Kd0MeI10rckhohGiozbSxfQWWNdnJigqrEE9OtKSbfwAIWEHSZUAvR
+	 xs4kuKT4VSUTMDnswANJCBv1ikOFqgv6Rjyvf7n+U1+cXysxlNglKBjLRdwcQ6yI3NYEL
+	 0I/7xfT93WNW1lFsdGUWNYkwAMw1mmKEPWlXQxoSy90oMWK4kg7ORn6fWCO3teSZhHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798730419;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=wBrHBoVAs3SKThSUL5Y5X6IAfXpYb0GgLMJv7EeLWFM=;
-	b=cB5P9ea0mWs4GuJTmIJczaw9B20ViWtfieh1iGrQXYuK+7QgfvCt3bSKXeIcpha6ywlw
-	 fbcHMeo+UWz3KFIgMQ/jBkvP+CNYPes92HWgp+tytFtjCxXGOAE2hzxdJaVqQXzubvnV5
-	 GBApt6zpYrlBqobZQjYX++6PY1qPN1xps0/kOJkkvGkNV3PQWHmYyCfl3DZUCb9J0jzav
-	 IvluqENRcYEYejX8Vhm2BDrIdTUdoUFx1bVKvLHHU0sNiQNVDe7eJVLsB8cflxvweuruk
-	 ephLFmFllziMkEbquKJQVI48m+4OmycfRnkFzl7Ws25TglUktGIO00W3xYXnQeUs5pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798730698;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CZQj2Z/xDE1r0xBI01TsiLRGmzRcMkqN8Wwpq3vVLf0=;
+	b=Pyq5JmVkZg6jpkUYAqKEWMFrKHUWJRnjyC7mNQSmWxDiBqAAlUZf73DAeCbXMNBW+TJw
+	 vs0DUrMFPAQ7/eRXhkW6HRVN4QOJKwGaR8qdw9STaiA3J3iokC0JTH7NxgQpD3v4D5+Zr
+	 xCyQz2/ktoTYWVNcCO/U2valuH/CDdyALSegLDCS+DELhRzyTqVMfZBlY6+VN5aKlT4+1
+	 S0M3yBetxEOmWMzvF1UHShe8C3lPibfSW4B6oqi1REiNjC7aq95S1EYVNAo3+YxZa16Vh
+	 MQNA4ByMoHt1aasooMPBCCoEnJIiJdyRVyW8Wtk5yvRVYma95cXcqA1NwU1ZRDA17Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=GMDORGJC;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9Xhx+kI;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBCD606A684;
-	Thu, 31 Dec 2026 15:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CBCD606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820C7606A683
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 15:24:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 820C7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=GMDORGJC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1798730416;
-	bh=pkGWZo658Rr3XS4xVhYXnmG+9cfkv9pZHcNbpSO6flI=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=GMDORGJCLZHdANi+EoN9iJ3uLw2TshJ2hIUr++5Mj+YtukpDW6UJNGuRx70hrIYxW
-	 BbY7Iz2hKV8RWQKo1VYXMMRuGS19J1kBskH6V54RbMSzvcTYbhGhkBPUe4rxKVioro
-	 LNSML85CibFap2TvaxmK2ZOHCrbKpuRVshN51vIg=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id A3B7C1C01C3;
-	Thu, 31 Dec 2026 10:20:15 -0500 (EST)
-Message-ID: <104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
-Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro	
- <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton	
- <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein	
- <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai	
- <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>,
- Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
- =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?=	 <mic@digikod.net>,
- =?ISO-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,  Colin Walters
- <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, Serge Hallyn
- <sergeh@kernel.org>,  David Howells <dhowells@redhat.com>, Jarkko Sakkinen
- <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, Eric Dumazet
- <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, Paolo
- Abeni	 <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, "David
- S. Miller"	 <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon
- Horman	 <horms@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Jiri Slaby	 <jirislaby@gmail.com>,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 10:20:15 -0500
-In-Reply-To: <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-	 <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9Xhx+kI
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38d03109f4cso726621eec.0
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 07:24:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798730697; x=1799335497; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CZQj2Z/xDE1r0xBI01TsiLRGmzRcMkqN8Wwpq3vVLf0=;
+        b=T9Xhx+kILjwuM7OfiCU0u0MCyj7JIoXI2Ml608/p6xMQVAZZ/MFOD49eRk6BNaE5Dh
+         aNrbNKfDY1cg3q9RYtgRnRCZr2ou3j8RmHIUjuemD1uQ2AIivbBIE/AAWHoR9bX89IPr
+         9dCddi+kjtgOXoMbNF0FNkPlOF3MGKOGdODo5sratfkT/dBbT/+DGuQWXcxX7BPPbr0U
+         xDUjH7N9P2DKbQhDLoy62FvAUsHQiykH3lE+nYcPhP13ifcDtCz/lCbXwyenDm/ZgWdk
+         Fet3mwkIpfPdGQc4dLRnfiIjSOTcsuwdBQZOVe0d+XLPRrcqgGfvyjRfJmLgU0r71cl9
+         3r2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798730697; x=1799335497;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CZQj2Z/xDE1r0xBI01TsiLRGmzRcMkqN8Wwpq3vVLf0=;
+        b=X7ciYW1drgdHq8BU5ucUGE5CGPZHBdmEKlOl+qrj2gpyXGH3zgsleXqsEg6yUChaiB
+         8OJthQ6I2wP2Krw2JewR18eT3Qacq6sMaD28DukU4UG3aRT6JJvNuQmxEg2P7V88XPnH
+         NNxuntb1QqtKWEppmF15GzmpPOOrS/wGhdu4sk0vI5Ir9nwAGJH4m/moe/3xpTDF2Kun
+         JAEa1Wa3vFaZR577s+JDKTJbhCak7D0713rvMukz8OBZrTotXXKLisH4ZBzo7z54+BTk
+         5tB1rsdu5eksCsSPOBhOyI5mwRfDoySlOz03wduTgKF4nzCQAz/XBzVs9chnN2tIJW6w
+         tWQg==
+X-Forwarded-Encrypted: i=1; AL+hErHw/tjxVliKKkLkEZE+MpSYkw8kQiZu7DGwZzIzvlpxt6VxX7HwvGmZsqrgWt9AyqYzUEfXPk8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlxcQ4Mog2zvRFKxhGkWJUXPpoivEqMHm3wQJM29EV5NiXK+1L
+	j3h/J4qRuquVVgsUOCcITj2nvcZ3l91D+BPNKGarykVdKcCXRJ6S0HpL
+X-Gm-Gg: AZFdTZfxWTEWA2MpHPYkZr1QRNaakjPL64SAUbsFFO8eIPJDMe1Dyt1xTFg5SbFXWO/
+	PLYO0sZsHlMAuibTOqymnGO3lB3kUl5BPBl3sf0j2awJsPjeNTLlfDeQ/HgEoCmFBHmsvwVVA+s
+	+aj7nOaD2pHSF2nUGkCKJNvzloWL9MmOiAJWKItnOki0AM2hGXFfQBU6VnGElnuNo9B4fTWhskf
+	gUdmghKDEMs/fzC8FDs+vZW/zPs5cb57nISsa70o0EIrqwYjm0CDGtyr5007UzeJBObJ8FeTTx+
+	/ESZTv4IWBqvaQ20YufGxhk+sUZLnyTzuhESWOMSfyeVRAjYzSa1cWGqCnW8ECobKUeEr0dBDzt
+	XwIem/Dfc3GK/MYrD/3LXN4DhRVzVq1eoTD/9D3iSZKKCs3SYA46fww8KAlnoOAXcAkU6SWm5oP
+	4rFKSDiQWuLK1uy8bPB8f5LLsLAO8T8bXj63IWlBn3TrBQVgR3AysTBUjJQsgHXGciTU/8NlGx0
+	WD8y2z9nrlqntiIu4HbWzeUtTGN/rlqrOcJaKlJWIh+Mc9vOi8KlSitzUsiatWdnBb+WRys/xDn
+	RHhQyey611r1qYiiVk6+8QhlwJ7TKGcbj/jqvjqWEkQnEdQ4LhneyHPPcT8=
+X-Received: by 2002:a05:7300:5bab:b0:389:ade8:b005 with SMTP id 5a478bee46e88-38b182068a6mr46020139eec.9.1798730697399;
+        Thu, 31 Dec 2026 07:24:57 -0800 (PST)
+Received: from ubuntu-a.localdomain ([39.118.158.168])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm65340087eec.26.2026.12.31.07.24.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 07:24:57 -0800 (PST)
+From: Kiwon Lee <kwl3434@gmail.com>
+To: James Chapman <jchapman@katalix.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Kiwon Lee <kwl3434@gmail.com>
+Subject: [PATCH net] l2tp: prevent connecting socket to a dead PPP session
+Date: Fri,  1 Jan 2027 00:24:45 +0900
+Message-ID: <20261231152445.263047-1-kwl3434@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,29 +101,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
-> On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wro=
-te:
-[...]
-> > - Only the process that opened a file can seal it now, instead of
-> > everybody with the same uid.=C2=A0 Otherwise a child could use it
-> > against its parent (G=C3=BCnther).
->=20
-> I continue to think that this is problematic.=C2=A0 And I still kind of
-> think the best solution is to make sealing be an open/reopen-time
-> operation instead of something that one does to an existing OFD.
+In pppol2tp_connect(), when attaching a PPPoX socket to a pre-existing
+PPP session created via netlink (L2TP_CMD_SESSION_CREATE), the code
+checks whether ps->sk or ps->__sk is non-NULL under ps->sk_lock to
+prevent reusing an already connected or closed session.
 
-For container managers that's not going to work because a container
-manager likely wants to do privileged operations on the fd before
-sealing it and passing it on to the container (say
-creation/modification of configuration or attestation data and passing
-it on read only).  If the system only trusts the container manager so
-far, the latter may only have the bare fd to work with and so might not
-have enough access to reopen ... unless we add some kind of new
-O_REOPEN flag to openat that actually does a reopen of the underlying
-struct file*.
+However, if the session is deleted via L2TP_CMD_SESSION_DELETE (or
+L2TP_CMD_TUNNEL_DELETE) before any socket has been attached,
+pppol2tp_session_close() runs while ps->sk is still NULL, leaving
+ps->__sk as NULL as well. If a concurrent pppol2tp_connect() obtained a
+session reference via l2tp_session_get() just before the session was
+unhashed, it then acquires ps->sk_lock and passes the check:
 
-Regards,
+  CPU 0 (pppol2tp_connect)           CPU 1 (l2tp_session_delete)
+  l2tp_session_get() -> session
+                                     test_and_set_bit(0, &session->dead)
+                                     l2tp_session_del_work():
+                                       l2tp_session_unhash(session)
+                                       pppol2tp_session_close(session):
+                                         mutex_lock(&ps->sk_lock)
+                                         ps->__sk = ps->sk /* NULL */
+                                         mutex_unlock(&ps->sk_lock)
+  mutex_lock(&ps->sk_lock)
+  /* ps->sk == NULL && ps->__sk == NULL */
+  sock_hold(sk)
+  rcu_assign_sk_user_data(sk, session)
+  rcu_assign_pointer(ps->sk, sk)
+  mutex_unlock(&ps->sk_lock)
 
-James
+When the socket is later closed in pppol2tp_release(),
+l2tp_session_delete() sees session->dead already set and becomes a
+no-op. As a result, pppol2tp_session_close() never runs again, leaving a
+permanent circular reference between the PPPoX socket and the
+l2tp_session. This leaks the socket, session, tunnel, module reference,
+and the owning network namespace, and can be triggered by an
+unprivileged user in a user+net namespace (GENL_UNS_ADMIN_PERM).
+
+Fix this by checking test_bit(0, &session->dead) under ps->sk_lock in
+pppol2tp_connect() and returning -ENODEV if the session is already
+marked dead. Because l2tp_session_delete() sets session->dead before
+queueing l2tp_session_del_work(), the ps->sk_lock acquire/release pair
+guarantees that either pppol2tp_connect() observes session->dead and
+aborts, or pppol2tp_session_close() acquires ps->sk_lock after the
+socket is attached and cleans it up properly.
+
+Fixes: c5cbaef992d6 ("l2tp: refactor ppp socket/session relationship")
+Signed-off-by: Kiwon Lee <kwl3434@gmail.com>
+---
+ net/l2tp/l2tp_ppp.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/net/l2tp/l2tp_ppp.c b/net/l2tp/l2tp_ppp.c
+index e10f8228e4..d441da134f 100644
+--- a/net/l2tp/l2tp_ppp.c
++++ b/net/l2tp/l2tp_ppp.c
+@@ -731,6 +731,11 @@ static int pppol2tp_connect(struct socket *sock, struct sockaddr_unsized *userva
+ 		 * been connected yet.
+ 		 */
+ 		mutex_lock(&ps->sk_lock);
++		if (test_bit(0, &session->dead)) {
++			mutex_unlock(&ps->sk_lock);
++			error = -ENODEV;
++			goto end;
++		}
+ 		if (rcu_dereference_protected(ps->sk,
+ 					      lockdep_is_held(&ps->sk_lock)) ||
+ 		    ps->__sk) {
+-- 
+2.43.0
