@@ -1,61 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705730;
-	b=hQDG7D7kdGe0ndX2fUnIfl8WkfDNB2mhrWTTnGnQ03Gm9cJIBh1wYEduz2bXgJqlNRaV
-	 Tewph9HuOyR8027qeYJgQo4ctlu06aKqDOu2fJ71AsKQHCSx4UecEc4/0T4SbJmA5SLCe
-	 JNGIlyINYay7TgzOcEeQKS42mqeDZ6h/llwyCf59IhHNi3OEoZqsayqjHcW23Wxf4mFe2
-	 FlUa74Fh9qjLSVUx/U1icYhzpAgrDcEgTdKj1FdEhIP1REW/Ih1q9zDpvvERZgoP20zqW
-	 SjVkDPjhgjFGn4JZFaLENOavV/jzvzP0Ya6+54CyZfpX6eoIMVADeVxZMjLITBrkixQ==
+	t=1798706044;
+	b=PA3Yw6PAoiS3ArTYusGj9/R4pdSGzLF1Ehk13OoLRVogCqbR/KVWsMrD7AGqb66HTuyr
+	 ytGVPGcyA+E4vIL10lRgcBCMw7c96xc/MP0hHkryioKjGrdi6JTM3/T6zrnnNN5Nh5bPV
+	 k4K25E5AroM15RhY+GAvAJn8mieEnjZGX+zsm0xCtMo4yw0ths9Z5BrPCwXmHZfeLZOAR
+	 uhBl2oUnWmmAh3Z+ocSEQjBb73/EDyPbUdvY6uTNw8lwFYOO1xJaavK7Cf7Xt1QDWsJM7
+	 rq52Rw8MSgZrnHhtjvbSg8bB9GbASTMzPeRTqKWsPPSfn2HDWmrCt0iHDqKedTOPEWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705730;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/dt39vYajjCx2kxB5buvOIDsw9EE1EdzvrYC2sQX2Ok=;
-	b=V+Sv14vdgbW9kp6DQkc6cOJCsRAemgT5eTY2CsqFvZB+XZ2XvDkc8ucTt20gSbbg+ttF
-	 z8xaiSKpI77YHNvVQruAydZTH2U0m0Lgcaasjhn0c013QKnZ4pXGP0fXWDjxH9ebPOJiG
-	 edGchRXK26EwmCobt1QXn+wZFj78PbF1Jkdy8ApYiPjaEP3jmUB9Q+XIp4DuoTmminTzM
-	 JZnqVMEhv4lZ0m1HvL9jfn8PrqwOLX0wMYpdikqEN+lXhmsvvh1nDDV7B4obDh6Wf5KZ4
-	 O7b9kacDrLlqHpirTYBLGA6HBqFwtQbCb6NAbKApV7xc3hzP2DhxztfiRUtdFd9Qdzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706044;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
+	b=VIefuH5q+3pmpQ+COoHTAphqNnKfrBLonHEJAucZZW7O8LTNW4iNaUgNpA49zYAQe5UA
+	 djAbjq76a5ghEE/WNNOZn/u/GRG1kQyXAS8G9F3iqADirwCfDEwUnDUuzgmnXWoY8A8Z3
+	 tl2YzahBjnL/D0gIMQHt63WcUY3Zrqklo5esnvzNes87fPE6zOlKZBfjgJA+gNr37dkP/
+	 g9L6gzM2urYqZgo2Ex++/QUZPPyGioMLpD6b8n4d0q0vvJGciZgIU1U7e0wl4nmSFDbsF
+	 qSBdf5d6Pax4TDAGGPOHwcTDMl3n1fqA8v+tXKqn+y7WogKdxZUfsUpwSyDQ/bqyzuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HDsnKJog;
-	arc=none smtp.remote-ip=95.215.58.110
-Received: from out-110.mta1.migadu.com (out-110.mta1.migadu.com [95.215.58.110])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Vj3qwM/q";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HdQmHMsz;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC0B606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 08:28:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC0B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A51C606A685
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 08:34:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A51C606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HDsnKJog
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wAgP9reTZGdFbJOZTt12rhVfIs8mJUxTT2KPeuwqUvQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798705727; v=1; x=1799310527;
- b=HDsnKJog+fX4YobZE/AhFC6FDK4BkPBnO4h+l5UNpsMmkspMJQaqyEjNgUcljAaw+uc1QKBT
- ulA4FpdN3ZKChPN/mxwFHCzM4I4vIR3GkqCbCraCPF8IF3U2M9glcvhVnUdl47xOJDzrYVX5Obf
- xC+oA5LitsgQlH368LtC/vEY=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 2b1812a2525b7bfc;
-	Thu, 31 Dec 2026 08:28:46 +0000
-X-Mizu-Trace-ID: 2b1812a2525b7bfc
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 31 Dec 2026 16:28:31 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
-	pabeni@redhat.com, edumazet@kernel.org, willemb@google.com,
-	horms@kernel.org, dsahern@kernel.org, alex000young@gmail.com,
-	patrick.difa@gmail.com
-Subject: Re: [PATCH net] ipv6: Do not mark temporary addresses as permanent
-Message-ID: <azYSL9gQTyjS9OO2@fedora>
-References: <20261229091217.664217-1-idosch@nvidia.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vj3qwM/q;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HdQmHMsz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798706043;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
+	b=Vj3qwM/qwkrRqri3fYlkEmBkWvK6MZJoN+v843QNPYl2W1gsP3/vL8Msvjsph19C1gBN6E
+	8fXKI8XafwwCfiaoTdcv0RgHRi/ISlQBGTtAK/1raNRF9tbhwnoB+GTOH4N3KbKFQRpEJ2
+	cEdYFAlei8L5dQ/9anOIiEy/MYwCIwI=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-572-rZ_oR3JONT6_aLEVfRQtLw-1; Thu, 31 Dec 2026 08:34:00 +0000
+X-MC-Unique: rZ_oR3JONT6_aLEVfRQtLw-1
+X-Mimecast-MFC-AGG-ID: rZ_oR3JONT6_aLEVfRQtLw_1798706039
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a0284121c6so103451585e9.3
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 00:34:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1798706039; x=1799310839; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
+        b=HdQmHMszTYG9aIfu4f56qnl1DgcS3nZqN/mK+xH4SeidIS93CRIgPMf2+hDvlV6EPT
+         ih2KQLR15Z+ng8lVm2sLusMKWIpbdR+NyvuyWpGUfIaWhUXOEYi9MQu3rk3+cKEeicSu
+         sTErcUrLVF+MHWlCzxD9ITuMhoORaorT1GUo4pt7nKqorr8QhTtDUkop5w23VsbNzTeb
+         tJbXosvxNoAO6Y+tXh1dYuWitZ54wjz3OkXseIwJw2aDQqZTVnckK8sI3D9TJBDu8KtL
+         7EGLt9+9g9NMfjQ7OrlDCcNDCqLKMQUvol0bPZZxeqDv+oudQTeukvQBKYfDB59+U5Nf
+         EgZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798706039; x=1799310839;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
+        b=12XJKV0XrXdTWus6mi4hFhmjbijc4kgT/szjVRzHFA69Gp1wwtmnxjs+VDtvebqBmT
+         IpuX4x/PXYIjFYxScF5bzC9WNW2i3P9lR2ephcvW9Sxqcp+fPGKvJzF10q2UW5ZHTaS+
+         Ta+Q+nQPeGWAo4YL/Y7M+96VIC0xWg+2MffvWppDeCtYxmq5mkJ0rmGVIp9GTz1PomvX
+         GaGIiHpCOQN5Bz6DS1Fj+MRt+ep+0S7/3VH1BfIJJjaya0uoiXnwrk0Xylad7pT2/NzW
+         BXptTsCfaFSsrgS8NUsru+FG9w2eZYLoKDA50jrzhjj+6v2z3FXzTbsWFQJ51JSEI8o6
+         cxkw==
+X-Forwarded-Encrypted: i=1; AL+hErGv0LETyzjvpVi1snq8XiZOjChr7gL/KxbLj0G8f356z6L+Wfbt0I1L/sI7PnoB/gCQm7jGKP4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHFmQPgCtkRBCpEPbcJRdGv2H4B3v9LSrJwbSFwaceCdTfFtLA
+	x1krWt8ckLZ7S0jKqRBih0+XvslFwFwnc0yARaGX2AnZ+IAKjqZFxlVdoas+L14e5xLv2o4Pi/P
+	gD+yftrhnaNQYzz2+fg/fXEQksThzfHBkceaazCXg+/KqvFjwUTAWRkeFPA==
+X-Gm-Gg: AZFdTZebWs8JOwmo+TrvP1RjAuHpZsvWOG69AyQjyYQZCc2rxnAWNtnWJllPDJgjdtq
+	oWVOIMYIuw7QWvUDopaNnGHvlnvj8QwYZlH9xAtIr1tyVj+Izf/GFUVS+PNPqQMNLiJpZvPVKHX
+	lgihy2FGEAhe6P6YgNiG8c3NyyYqUDmzesf5GxCPhAy+8LiPzjoDvSIEusosT29/FB9//OfPrr6
+	9xPnlCrOwEljNHxAYfIn1GAQMRgfbPQH/K602E6KtfrZB9X+eRjmvNYEQpTG8tgIQHJwYxOAAM5
+	q6jxmyHKe4dS/6EmOPY8feff/C0JttETdCd50OoVsigdOpTYD+Cn4i5YGmVjeO2vgPMhh923kI2
+	n3F0OTjmBH7HvA/4JPoGCmw+ND4SujAmTsxIuhVRGEE8emd41QRn4
+X-Received: by 2002:a05:600c:8716:b0:4bd:bf26:70e1 with SMTP id 5b1f17b1804b1-4bdcf8ddc4fmr445060615e9.28.1798706039337;
+        Thu, 31 Dec 2026 00:33:59 -0800 (PST)
+X-Received: by 2002:a05:600c:8716:b0:4bd:bf26:70e1 with SMTP id 5b1f17b1804b1-4bdcf8ddc4fmr445060155e9.28.1798706038776;
+        Thu, 31 Dec 2026 00:33:58 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm922088845e9.5.2026.12.31.00.33.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 00:33:58 -0800 (PST)
+Date: Thu, 31 Dec 2026 03:33:55 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Mingshu Liu <17868388227@163.com>
+Cc: jasowangio@gmail.com, eperezma@redhat.com, netdev@vger.kernel.org,
+	virtualization@lists.linux.dev, xuanzhuo@linux.alibaba.com,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	byu@xidian.edu.cn, Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Subject: Re: [PATCH net] virtio-net: require CTRL_VQ for DEVICE_STATS and
+ CTRL_GUEST_OFFLOADS
+Message-ID: <20261231030828-mutt-send-email-mst@kernel.org>
+References: <20261228065653.506891-1-17868388227@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,92 +119,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261229091217.664217-1-idosch@nvidia.com>
+In-Reply-To: <20261228065653.506891-1-17868388227@163.com>
 
-On Tue, Dec 29, 2026 at 11:12:17AM +0200, Ido Schimmel wrote:
-> RTM_NEWADDR marks the address as permanent unless the request carries a
-> finite valid lifetime. This is also true when the request replaces an
-> existing temporary address, resulting in a temporary address that is
-> also permanent.
+On Mon, Dec 28, 2026 at 02:56:53PM +0800, Mingshu Liu wrote:
+> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
 > 
-> When keep_addr_on_down is enabled, addrconf_ifdown() removes such an
-> address from the temporary address list, but keeps the address since it
-> is permanent. A subsequent deletion of the address calls ipv6_del_addr()
-> which tries to remove the address from the temporary address list again,
-> resulting in a general protection fault [1].
+> virtnet_validate_features() requires VIRTIO_NET_F_CTRL_VQ when a
+> feature that uses the control virtqueue is offered. The check does
+> not include VIRTIO_NET_F_DEVICE_STATS or
+> VIRTIO_NET_F_CTRL_GUEST_OFFLOADS.
 > 
-> Fix by not setting IFA_F_PERMANENT on temporary addresses. Do not reject
-> such requests as they are currently accepted and user space might
-> inadvertently rely on that.
+> Both features send control virtqueue commands. Without CTRL_VQ,
+> those commands hit BUG_ON(!VIRTIO_NET_F_CTRL_VQ).
 > 
-> [1]
-> Oops: general protection fault, probably for non-canonical address 0xdead000000000108: 0000 [#1] SMP
-> [...]
-> RIP: 0010:ipv6_del_addr (include/linux/list.h:264 include/linux/list.h:275 net/ipv6/addrconf.c:1344)
-> [...]
-> Call Trace:
->  <TASK>
->  inet6_addr_del.isra.0 (net/ipv6/addrconf.c:3163)
->  inet6_rtm_deladdr (net/ipv6/addrconf.c:4864)
->  rtnetlink_rcv_msg (net/core/rtnetlink.c:7169)
->  [...]
+> Reject devices that offer either feature without CTRL_VQ.
 > 
-> Fixes: f1705ec197e7 ("net: ipv6: Make address flushing on ifdown optional")
-> Reported-by: zhuorao yang <alex000young@gmail.com>
-> Closes: https://lore.kernel.org/netdev/20261201122605.8080-1-alex000young@gmail.com/
-> Reported-by: Patrick Di Fazio <patrick.difa@gmail.com>
-> Tested-by: Patrick Di Fazio <patrick.difa@gmail.com>
-> Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+> The issue was found while testing virtio-net feature combinations.
+
+This device is out of spec anyway...
+
+If you are bothering with this, maybe, instead of failing probe, let us
+begin to disable the features to downgrade gracefully?  You can still
+print the error.
+
+
+> Fixes: 3f93522ffab2 ("virtio-net: switch off offloads on demand if possible on XDP set")
+> Fixes: 941168f8b40e ("virtio_net: support device stats")
+> Cc: stable@vger.kernel.org
+> Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+> Cc: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
 > ---
+>  drivers/net/virtio_net.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
 > 
-> Notes:
->     Sashiko:
->     
->     [Severity: Low]
->     A temporary address replaced with an infinite lifetime is no longer
->     permanent, so had_prefixroute is false when it is replaced again and the
->     old prefix route is not updated or cleaned up.
->     
->     Answer:
->     
->     Pre-existing. A single "ip address replace" with a different metric
->     already leaves a stale prefix route for any address with a finite
->     lifetime. Unlikely with temporary addresses as it requires two replaces.
->     Can be fixed separately by not relying on IFA_F_PERMANENT to determine
->     if the address had a prefix route.
->     
->     Sashiko:
->     
->     [Severity: Medium]
->     Temporary addresses with an infinite lifetime are no longer skipped early
->     by addrconf_verify_rtnl(), which now takes a lock and calculates the age
->     of each one.
->     
->     Answer:
->     
->     Not pre-existing, but noise. It is one more lock in a slow path, only for
->     temporary addresses that were replaced without a finite lifetime.
->     Autoconfigured addresses with an infinite lifetime already take this path.
-> 
->  net/ipv6/addrconf.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
-> index 28870650f928..2f0085058bf0 100644
-> --- a/net/ipv6/addrconf.c
-> +++ b/net/ipv6/addrconf.c
-> @@ -4957,6 +4957,9 @@ static int inet6_addr_modify(struct net *net, struct inet6_ifaddr *ifp,
->  	if (!(ifp->flags & IFA_F_TENTATIVE) || ifp->flags & IFA_F_DADFAILED)
->  		cfg->ifa_flags &= ~IFA_F_OPTIMISTIC;
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -6739,7 +6739,11 @@ static bool virtnet_validate_features(struct virtio_device *vdev)
+>  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_HASH_REPORT,
+>  			     "VIRTIO_NET_F_CTRL_VQ") ||
+>  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_NOTF_COAL,
+>  			     "VIRTIO_NET_F_CTRL_VQ") ||
+>  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_VQ_NOTF_COAL,
+> -			     "VIRTIO_NET_F_CTRL_VQ"))) {
+> +			     "VIRTIO_NET_F_CTRL_VQ") ||
+> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_DEVICE_STATS,
+> +			     "VIRTIO_NET_F_CTRL_VQ") ||
+> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS,
+> +			     "VIRTIO_NET_F_CTRL_VQ"))) {
+>  		return false;
+>  	}
 >  
-> +	if (ifp->flags & IFA_F_TEMPORARY)
-> +		cfg->ifa_flags &= ~IFA_F_PERMANENT;
-> +
->  	if (cfg->peer_pfx &&
->  	    memcmp(&ifp->peer_addr, cfg->peer_pfx, sizeof(struct in6_addr))) {
->  		if (!ipv6_addr_any(&ifp->peer_addr))
 > -- 
-> 2.98.0
-> 
-
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> 2.34.1
