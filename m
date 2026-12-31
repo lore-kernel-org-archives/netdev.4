@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798676433;
-	b=tZ7N9KttsooV+d/Oje9DKBgXckBuGUmAw3aWrFjXSECwJclxemhMvBjfTmYQRptIxgaM
-	 XSb+p6xPPmtstrxPAupPCkpwyuC0rKUJ4hZxHOODwahF0xj3CEvZIozNrLt7wxN6mKrit
-	 lm3oZCS5gRNQr/yW7nw5V7p44aGsa4i05lAnq3WTlDedhNE0DLF/6JlYj2vB5CPqyqO66
-	 p2ZDGmw+M/2//B1tX7gKHrSsIOC/0I8pl6GjK4MAuLLeh1A+ZWGHwLmCee4GyAdTPColT
-	 usmqNCxjNI5TvoMtCprrhpTXxwKynmgfX0o/UbzZRG1yu7OaH7obgWaVofzRFk0xbOg==
+	t=1798676798;
+	b=Od7+aLtWEclEUV+yJRLHucGdkDDvwW/aaCE9xD02r/KQ4MUgiOPr/GkOzMHCBY2MvSeq
+	 QyItYjUUcMz2Eg3M4xFTLvuyrrrNCh0Gdm36p3un5j4DSbMFNZEh4m4HWCFl5tCQjWtbx
+	 iqLujoF1SIJGNMY8MijbsT4kW/kA7Lsz3qlw5fVJ7u2QE29V1wkoqecoINrxgK1OttJH4
+	 qdEW3oW6O/h+q/dZQyW0JsZo1aXa/CSkuknHRRj+5lT849bsPi+ABK/QaM5PIChTGgcdw
+	 b/VsMcn4i53Yf7BYnLIn0UJSUerHfFkW68IGeAgdtDBkOy0ncePbXLbaWuulIRa5Z1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798676433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798676798;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XWc+HlN3+BLAhMvKM02Jw5U8jxjVNHR53zmAOIUtXvQ=;
-	b=Ru//DojnC8RwU13ACWuukWzissQZ7TCovuAnXknI8LzDgFv4DMe/LtNPPluT/8VAoJpH
-	 fHFpI/UCgdbs8KrcX0Wpefg8PtfoC0OBwrFlLquEL/P/bRmpgOsaAEtSEp1ZmtByLrbJY
-	 +/bkECaCX462EH0S8wfTZISnkgBpluX1O9xReGS8+TMVMHOMgH+AUM6WzcRoTb0YGUXaF
-	 Eic9c2HLDkEfwynmRYEL1GuD4AUnagdTvXQhdaevgGLlUgahs4a+x15BQ1cjQKAVTzbd3
-	 mVlajIwPov/mYgoCoQuS06tDSz35f9kzz21YKFqm8dq5DfAaBHmeS1Ewbb8bUzFt56w==
+	bh=7bCiqvKrguXXH71hQ81xSUKPRzYptO4iXi0TlzeGESQ=;
+	b=eAGnfAxiz5Qhbz8wJNQaqQ7m/gYvFl0cHFIHhe/AU4NIXpSGcSBDpdOy3GQwiFz+sQ9b
+	 1eM9qm5e/c7FTI6ICz43OV2+wB3boLDMGrPKiLmxQM1pfcfP66bci7Xx1Lt4kizbMSe+z
+	 20hlXn6CCdomPSKTNzNXwYNGJQHEezTUex7vDfO4ezCP7dY4qS03ltR2PDMjO/9WY0FoF
+	 FcU+UBG3mXdckTxgUO5dlReeBNBldkPATV2dSi5hu6C41wtJ9lYRmIkYwNHT+XA2pH6hs
+	 FwoIu+/5K37dbLuOr9L5yzR80vwAF/IRDc03LBhv/64/RzxAqLuHxy7IJsq//tE7Uvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ2x+VbK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUyctzi1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0BA606A31F;
-	Thu, 31 Dec 2026 00:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA73606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 00:26:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ2x+VbK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46BEA1F000DB;
-	Thu, 31 Dec 2026 00:20:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUyctzi1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5981F000DA;
+	Thu, 31 Dec 2026 00:26:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798676433;
-	bh=XWc+HlN3+BLAhMvKM02Jw5U8jxjVNHR53zmAOIUtXvQ=;
+	s=k20260515; t=1798676798;
+	bh=7bCiqvKrguXXH71hQ81xSUKPRzYptO4iXi0TlzeGESQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aJ2x+VbK0ZP35zO4Cs9PD2T15K106VGd+kB+elBXOoFOgdUr0a1vNUftzsYh721E+
-	 QKQOf5XGaJxKFpjhn1mPi/hHkJgsGgQefFmBPe7vGEIQP1Eyh2GD6Tr0eatVtxxUwh
-	 W6q9unS0Lfxhk7dD8DnLFeIR5hGyScs8LKPnsqcwPYsGfAaisIBIKMtbab7FZhInUo
-	 FsDr7d80eeT5XYBqyh74MUmDadgF7hloPEFrbmO+6MwS/K3IrHv9MEYEZG7IX6o9ZK
-	 FvuxSUctceXxWbaYtIAvxA+Pbno6fI8A64TqPIM6+yg/z/7sBfm5SsLGHbHNxumFr/
-	 2k9mLVQhOVWew==
-Subject: Re: [PATCH net] xsk: don't expose the TX metadata address as a
- hardware timestamp
+	b=EUyctzi1srcNR5ImmvyWo4yzN9XZdho7bLfuTUk9K7ZIQ9F53CPBhqqtkPmH6fqbp
+	 PiGROlSiqEjOkJ+o0ijyaylaTkg4O9Zma9ENPaE1+5Naj+sRU8OW4dTTan9+kh/pPX
+	 Zl9nTWkFKZj0WioJ8QtQwwnDq09FB5HkfxtoCDqwk/B16apC3T5DKq8FfMkeIKroH2
+	 MqjMKrvX/u7migad5BI/Oe/E6czYSLme6HhFRc6XSosq5Z12sXsUfIJh6wkAxsYoBz
+	 08pW7TeNUx64jFIXiGzXtf0YcZkN3/916AJltnwRkwLe4LTS76YBUU/nkDrGC6zQ3C
+	 9iBD/NFJKknSg==
+Subject:
+ Re: [PATCH net] atm: br2684: scope device name lookup to the socket netns
 From: netdev-bot+sashiko@kernel.org
-To: sbfmt06@gmail.com
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, sdf@fomichev.me,
- bjorn@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- netdev@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 00:20:31 +0000
-Message-ID: <179867643184.2435140.6973859141635696613@kernel.org>
-In-Reply-To: <20261228121924.1200-1-sbfmt06@gmail.com>
-References: <20261228121924.1200-1-sbfmt06@gmail.com>
-X-sashiko-severity: Medium
+To: lee@jaeyeong.cc
+Cc: netdev@vger.kernel.org, linux-atm-general@lists.sourceforge.net,
+ 3chas3@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org
+Date: Thu, 31 Dec 2026 00:26:37 +0000
+Message-ID: <179867679740.2435140.9703491089879166955@kernel.org>
+In-Reply-To: <20261227.bug109.0557ad9597c32ef4@jaeyeong.cc>
+References: <20261227.bug109.0557ad9597c32ef4@jaeyeong.cc>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 (3) · Low: 0
+Critical: 0 (2) · High: 1 (2) · Medium: 0 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,209 +75,312 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] xsk: per-packet slab alloc and locked free for 64-bit TX
-  timestamp packets
+- [High] The new check in br2684_find_dev() does not fully close the
+  misattachment the commit message describes.
+- [Low] The commit message does not say that the br2684_setfilt() hunk
+  fixes a separate kernel oops.
+- [Low] The commit has no Signed-off-by: tag from the author, Jaeyeong
+  Lee.
 
 Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the only
-  automated selftest covering the AF_XDP software TX completion…
-- [Medium] This problem wasn't introduced by this patch, but on 64-bit
-  kernels the generic (copy-mode) AF_XDP transmit path loses bit 0 of…
-- [Medium] This problem wasn't introduced by this patch, but in the
-  generic AF_XDP transmit path a descriptor with invalid TX metadata…
+- [Critical] This problem wasn't introduced by this patch, but
+  br2684_setfilt() has a use-after-free write in the lookup block the…
+- [Critical] This problem wasn't introduced by this patch, but the VCC
+  teardown path in br2684_push() can free a net_device that another VCC…
+- [High] This problem wasn't introduced by this patch, but
+  br2684_regvcc() does not reject a VCC that already has a br2684…
+- [High] This problem wasn't introduced by this patch, but
+  br2684_regvcc() publishes a brvcc before initializing it.
 
 --
 
-xsk: don't expose the TX metadata address as a hardware timestamp
+atm: br2684: scope device name lookup to the socket netns
 
-This commit stops storing the kernel address of the TX completion timestamp
-field in skb_shared_info, where it shared a union with hwtstamps and could be
-read back as a hardware timestamp by a receiving socket. The pointer is moved
-to struct xsk_addrs, which is now also allocated for packets that request a TX
-timestamp.
+This commit passes the ATM socket's network namespace to br2684_find_dev() and
+checks it when matching a br2684 device by name. The lookup by device number
+is unchanged. It also checks for a failed lookup in br2684_setfilt() before
+converting the net_device to its private data.
 
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 1e9f243de05e6..c9a9b4e0816a6 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
+> Pass the ATM socket's namespace to br2684_find_dev() and check it when
+> matching a name. PVC sockets are currently restricted to init_net.
+> Keep the numeric lookup unchanged because br2684 device numbers are
+> allocated globally. Check for a failed lookup before converting the
+> device to its private data in the filter path.
+
+[Severity: Low]
+This isn't a bug in the code, but could the commit message say that the
+br2684_setfilt() change also fixes an oops?
+
+Before this patch, the lookup in net/atm/br2684.c:br2684_setfilt() was:
+
+	brdev = BRPRIV(br2684_find_dev(&fs.ifspec));
+	if (brdev == NULL || list_empty(&brdev->brvccs) ||
+
+netdev_priv() returns the address of dev->priv, so BRPRIV(NULL) is a small
+non-NULL pointer and the brdev == NULL test never fired.
+
+A BR2684_SETFILT request with an ifname or devnum matching no br2684 device
+then reached list_empty() on a near-NULL address with devs_lock held. No
+namespaces are needed to trigger that.
+
+The subject and Fixes: tag only describe the namespace issue, so a backporter
+can't tell that this hunk is a separate crash fix.
+
+> This issue was found with static analysis.
+>
+> Fixes: ce286d327341 ("[NET]: Implement network device movement between namespaces")
+
+[Severity: Low]
+The commit message ends at the Fixes: tag with no Signed-off-by: tag. Could
+one be added in a resend?
+
+The note about LLM assistance is only present below the --- separator, so it
+would be dropped when the patch is applied. Should it move into the commit
+message?
+
+> diff --git a/net/atm/br2684.c b/net/atm/br2684.c
+> index 05712c28386af..27c43f3007b44 100644
+> --- a/net/atm/br2684.c
+> +++ b/net/atm/br2684.c
 
 [ ... ]
 
-> @@ -834,18 +835,35 @@ static struct xsk_addrs *xsk_addrs_alloc(struct sk_buff *skb)
->  	return xsk_addr;
->  }
->  
-> -static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr)
-> +static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr,
-> +				       __u64 *tx_timestamp)
->  {
-> -	if (IS_ENABLED(CONFIG_64BIT)) {
-> +	struct xsk_addrs *xsk_addr;
-> +
-> +	if (IS_ENABLED(CONFIG_64BIT) && !tx_timestamp) {
->  		skb_shinfo(skb)->destructor_arg = (void *)((uintptr_t)addr | 0x1UL);
->  		return 0;
->  	}
+> @@ -136,7 +137,8 @@ static struct net_device *br2684_find_dev(const struct br2684_if_spec *s)
+>  	case BR2684_FIND_BYIFNAME:
+>  		list_for_each(lh, &br2684_devs) {
+>  			net_dev = list_entry_brdev(lh);
+> -			if (!strncmp(net_dev->name, s->spec.ifname, IFNAMSIZ))
+> +			if (net_eq(dev_net(net_dev), net) &&
+> +			    !strncmp(net_dev->name, s->spec.ifname, IFNAMSIZ))
+>  				return net_dev;
 
-[Severity: Medium]
-Does this add a slab allocation and free for every timestamped packet on
-64-bit kernels?
+[Severity: High]
+Can this lookup still return the wrong device while a namespace move is in
+progress?
 
-Before this patch, a single-descriptor packet with
-XDP_TXMD_FLAGS_TIMESTAMP kept its address inline in destructor_arg and
-never touched xsk_tx_generic_cache. With the added !tx_timestamp check,
-each of these packets now goes through __xsk_addrs_alloc() from the
-__xsk_generic_xmit() loop:
+br2684_find_dev() reads dev_net(net_dev) and net_dev->name under devs_lock,
+but the writers of those fields don't take devs_lock. The ioctl path holds
+ioctl_mutex and devs_lock, not RTNL.
 
-	xsk_addr = kmem_cache_zalloc(xsk_tx_generic_cache, GFP_KERNEL);
+__dev_change_net_namespace() runs under RTNL and switches the namespace before
+it replaces a conflicting name:
 
-struct xsk_addrs is sized for MAX_SKB_FRAGS + 1 descriptors. With the
-default MAX_SKB_FRAGS that is 160 bytes to zero, in a 192-byte object
-once SLAB_HWCACHE_ALIGN is applied with 64-byte cachelines. A
-single-descriptor packet only uses num_descs, tx_timestamp and addrs[0].
-
-The completion side gets more expensive too. xsk_destruct_skb() calls
-xsk_cq_submit_addr_locked(), which now takes the unlikely() branch for
-each of these packets and frees the object with interrupts disabled and
-pool->cq_prod_lock held:
-
-	spin_lock_irqsave(&pool->cq_prod_lock, flags);
-	...
-		kmem_cache_free(xsk_tx_generic_cache, xsk_addr);
-
-That free under the lock already existed for multi-buffer packets, but
-it now runs for every timestamped packet, which lengthens the hold time
-on a lock shared by all completions for the pool.
-
-The changelog says the struct is allocated if a timestamp was requested,
-but doesn't mention the cost. Was the impact on copy mode TX with
-timestamps measured?
-
-Could the kmem_cache_free() be moved after the spin_unlock_irqrestore()?
-
-And is there a way to keep single-descriptor packets on the inline path,
-for example by recording only that a timestamp was requested and
-deriving the metadata pointer from the pool and the descriptor address
-in xsk_destruct_skb()? If the allocation is the preferred trade-off for
-a fix going to stable, could the changelog say so?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can the tagging in
-xsk_skb_destructor_set_addr() lose bit 0 of an odd TX descriptor address on
-64-bit kernels?
-
-The address is stored with bit 0 set as a tag, and the reader always clears
-that bit:
-
-net/xdp/xsk.c:xsk_skb_destructor_get_addr() {
-	return (u64)((uintptr_t)skb_shinfo(skb)->destructor_arg & ~0x1UL);
+net/core/dev.c:__dev_change_net_namespace() {
+    ...
+	dev_net_set(dev, net);
+	netdev_unlock(dev);
+	dev->ifindex = new_ifindex;
+    ...
+	if (new_name[0]) {
+		/* Rename the netdev to prepared name */
+		write_seqlock_bh(&netdev_rename_lock);
+		strscpy(dev->name, new_name, IFNAMSIZ);
+		write_sequnlock_bh(&netdev_rename_lock);
+	}
+    ...
 }
 
-Neither xp_aligned_validate_desc() nor xp_unaligned_validate_desc() in
-net/xdp/xsk_queue.h rejects odd addresses. In copy mode, a valid descriptor
-with addr = 129 and no TX timestamp request would then be written to the
-completion ring by xsk_cq_submit_addr_locked() as addr = 128.
+Starting from the scenario in the commit message, suppose the old nas0 moves
+back to init_net while the new nas0 exists there. This can happen through
+default_device_exit_net() when the other namespace is destroyed:
 
-The first descriptor of a multi-buffer packet looks affected in the same way,
-when xsk_addrs_alloc() converts the tagged address:
+CPU1
+__dev_change_net_namespace(old nas0)
+    dev_net_set(dev, &init_net);
+    /* dev->name is still "nas0" */
 
-	xsk_addr = __xsk_addrs_alloc(skb, xsk_skb_destructor_get_addr(skb));
+CPU2
+br2684_regvcc()
+    write_lock_irq(&devs_lock);
+    br2684_find_dev()
+        /* old nas0 is first in br2684_devs and matches both checks */
+    list_add(&brvcc->brvccs, &brdev->brvccs);
 
-With this patch, packets that request a timestamp keep the full address in
-xsk_addr->addrs[0] and complete correctly, while packets that don't request
-one still get the altered address back.
+CPU1
+    strscpy(dev->name, new_name, IFNAMSIZ);
 
-Should odd addresses also use the allocated struct xsk_addrs?
+The VCC is then left attached to the old device. The by-name lookup in
+br2684_setfilt() has the same window and could set the filter on the wrong
+device.
 
-[ ... ]
+Would it work to take RTNL before devs_lock around the lookup and attach?
+br2684_create() already calls register_netdev() under ioctl_mutex, so that
+lock order exists today.
 
-> @@ -921,11 +939,11 @@ static void xsk_cq_cancel_locked(struct xsk_buff_pool *pool, u32 n)
->  INDIRECT_CALLABLE_SCOPE
->  void xsk_destruct_skb(struct sk_buff *skb)
->  {
-> -	struct xsk_tx_metadata_compl *compl = &skb_shinfo(skb)->xsk_meta;
-> +	__u64 *tx_timestamp = xsk_skb_destructor_get_tx_timestamp(skb);
->  
-> -	if (compl->tx_timestamp) {
-> +	if (tx_timestamp) {
->  		/* sw completion timestamp, not a real one */
-> -		*compl->tx_timestamp = ktime_get_tai_fast_ns();
-> +		*tx_timestamp = ktime_get_tai_fast_ns();
->  	}
+>  		}
+>  		break;
+> @@ -368,9 +370,12 @@ static int br2684_setfilt(struct atm_vcc *atmvcc, void __user * arg)
+>  		 * This is really a per-vcc thing, but we can also search
+>  		 * by device.
+>  		 */
+> +		struct net_device *net_dev;
+>  		struct br2684_dev *brdev;
+> +
+>  		read_lock(&devs_lock);
+> -		brdev = BRPRIV(br2684_find_dev(&fs.ifspec));
+> +		net_dev = br2684_find_dev(sock_net(sk_atm(atmvcc)), &fs.ifspec);
+> +		brdev = net_dev ? BRPRIV(net_dev) : NULL;
+>  		if (brdev == NULL || list_empty(&brdev->brvccs) ||
+>  		    brdev->brvccs.next != brdev->brvccs.prev)	/* >1 VCC */
+>  			brvcc = NULL;
 
-[Severity: Medium]
-This is a pre-existing issue, but would the automated selftest notice if this
-write in xsk_destruct_skb() were skipped?
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can br2684_setfilt() write to a
+freed brvcc just after this lookup?
 
-complete_tx() in tools/testing/selftests/bpf/prog_tests/xdp_metadata.c only
-checks that the value is non-zero:
+The brvcc found by device name or number can belong to a different ATM socket.
+devs_lock is dropped before the filter is written, and no reference is held:
 
-	ASSERT_NEQ(meta->completion.tx_timestamp, 0, "tx_timestamp");
+net/atm/br2684.c:br2684_setfilt() {
+    ...
+			brvcc = list_entry_brvcc(brdev->brvccs.next);
+		read_unlock(&devs_lock);
+		if (brvcc == NULL)
+			return -ESRCH;
+    ...
+	memcpy(&brvcc->filter, &fs.filter, sizeof(brvcc->filter));
+    ...
+}
 
-In struct xsk_tx_metadata, completion.tx_timestamp shares a union with
-request.csum_start, request.csum_offset and request.reserved.
-generate_packet() fills those bytes in the same metadata before sending:
+If the owning socket is closed between read_unlock() and memcpy(), the object
+is unlinked and freed immediately:
 
-	meta->request.csum_start = sizeof(*eth) + sizeof(*iph);
-	meta->request.csum_offset = offsetof(struct udphdr, check);
+vcc_release()
+  vcc_destroy_socket()
+    br2684_push(vcc, NULL)
+      br2684_close_vcc()
+        kfree(brvcc)
 
-If the kernel never writes the timestamp, the leftover values (34 and 6) are
-still non-zero and the assertion passes. The test therefore can't confirm that
-timestamps are still delivered now that the pointer lives in struct xsk_addrs.
+vcc_release() takes lock_sock() on the socket being closed but not
+ioctl_mutex, so it isn't serialized against the ioctl. The memcpy() would then
+put the user supplied prefix and netmask into freed slab memory.
 
-The manually run tools/testing/selftests/net/xdp_hw_metadata.c has a similar
-non-zero check in its complete_tx(), and its ping_pong() also sets the
-overlapping checksum fields.
+Could the memcpy() be done before read_unlock(&devs_lock)?
 
-Could the selftest compare the value with the original request bytes, or
-require it to fall in a plausible CLOCK_TAI window around the send?
+> @@ -548,7 +553,7 @@ static int br2684_regvcc(struct atm_vcc *atmvcc, void __user * arg)
+>  	 */
+>  	atomic_set(&brvcc->qspace, 2);
+>  	write_lock_irq(&devs_lock);
+> -	net_dev = br2684_find_dev(&be.ifspec);
+> +	net_dev = br2684_find_dev(sock_net(sk_atm(atmvcc)), &be.ifspec);
 
-[ ... ]
+[Severity: Critical]
+This is a pre-existing issue, but can br2684_regvcc() find a net_device here
+that br2684_push() is about to free?
 
-> @@ -1185,7 +1205,8 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
->  
->  			if (desc->options & XDP_TX_METADATA) {
->  				err = xsk_skb_metadata(skb, buffer, desc,
-> -						       xs->pool, hr);
-> +						       xs->pool, hr,
-> +						       &tx_timestamp);
->  				if (unlikely(err))
->  					goto free_err;
+When a VCC is destroyed, br2684_push() tests brdev->brvccs without devs_lock
+and doesn't repeat the test once it has the lock:
 
-[Severity: Medium]
-This is a pre-existing issue, but can a descriptor with invalid TX metadata
-block the TX ring here?
+net/atm/br2684.c:br2684_push() {
+    ...
+		br2684_close_vcc(brvcc);
+		if (list_empty(&brdev->brvccs)) {
+			write_lock_irq(&devs_lock);
+			list_del(&brdev->br2684_devs);
+			write_unlock_irq(&devs_lock);
+			unregister_netdev(net_dev);
+			free_netdev(net_dev);
+		}
+    ...
+}
 
-xsk_skb_metadata() returns -EINVAL when XDP_TX_METADATA is set but
-pool->tx_metadata_len is 0, when the metadata flags are invalid, or when the
-checksum offsets are out of range. xp_unused_options_set() in
-net/xdp/xsk_queue.h accepts XDP_TX_METADATA without looking at
-tx_metadata_len, so the first case does reach this code.
+With one task closing the last VCC on nas0 and another issuing
+ATM_SETBACKEND for nas0 on a different socket:
 
-The free_err path in xsk_build_skb() treats every error except -EOVERFLOW as
-retryable and doesn't release the descriptor:
+CPU1
+br2684_push(vcc, NULL)
+    br2684_close_vcc(brvcc);
+    list_empty(&brdev->brvccs) is true
 
-	} else {
-		/* Let application retry */
-		xsk_cq_cancel_locked(xs->pool, 1);
-	}
+CPU2
+br2684_regvcc()
+    write_lock_irq(&devs_lock);
+    br2684_find_dev() returns nas0
+    list_add(&brvcc->brvccs, &brdev->brvccs);
+    write_unlock_irq(&devs_lock);
 
-__xsk_generic_xmit() then exits before its own xskq_cons_release():
+CPU1
+    list_del(&brdev->br2684_devs);
+    unregister_netdev(net_dev);
+    free_netdev(net_dev);
 
-	if (err != -EOVERFLOW)
-		goto out;
+The new VCC keeps brvcc->device and its brvccs linkage pointing into the freed
+net_device. Later calls to br2684_push(), br2684_pop() and br2684_close_vcc()
+on that VCC would then access freed memory.
 
-The next sendto() or poll() reads the same descriptor and fails again, so
-valid descriptors queued behind it are not sent. With tx_metadata_len equal to
-0, a retry can't succeed unless the application rewrites the ring entry it has
-already submitted. The rejected descriptor isn't counted in invalid_descs
-either.
+Should the list_empty() test and the list_del() be done together under
+devs_lock?
 
-xsk_build_skb_zerocopy() passes the same error back for IFF_TX_SKB_NO_LINEAR
-devices, so that path appears to behave the same way.
+>  	if (net_dev == NULL) {
+>  		pr_err("tried to attach to non-existent device\n");
+>  		err = -ENXIO;
 
-Should -EINVAL from xsk_skb_metadata() consume the descriptor and count it as
-invalid, rather than leaving it at the head of the ring?
+[Severity: High]
+This is a pre-existing issue, but should br2684_regvcc() reject a VCC that
+already has a br2684 backend?
+
+The checks after this lookup cover a NULL push callback and a device that
+already has a VCC. A second ATM_SETBACKEND on the same connected socket,
+naming a different and unattached br2684 device, passes both of them and
+reaches:
+
+net/atm/br2684.c:br2684_regvcc() {
+    ...
+	atmvcc->user_back = brvcc;
+	brvcc->encaps = (enum br2684_encaps)be.encaps;
+	brvcc->old_push = atmvcc->push;
+	brvcc->old_pop = atmvcc->pop;
+	brvcc->old_release_cb = atmvcc->release_cb;
+    ...
+}
+
+At that point atmvcc->push, pop and release_cb are already the br2684
+callbacks, so they are saved as their own old callbacks.
+
+On the next TX completion, br2684_pop() calls brvcc->old_pop(vcc, skb), which
+is br2684_pop() again with the same brvcc, and this recurses without end.
+
+If the socket is closed instead:
+
+br2684_push(vcc, NULL)
+  br2684_close_vcc(brvcc)
+    brvcc->atmvcc->user_back = NULL
+    brvcc->old_push(brvcc->atmvcc, NULL)
+      br2684_push(vcc, NULL)
+        net_dev = brvcc->device    <-- brvcc is NULL
+
+The first brvcc also stays linked on the first device and still points at the
+atm_vcc.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does br2684_regvcc() publish
+the new brvcc before it is initialized?
+
+Later in the function, the zeroed object is added to the list and devs_lock is
+dropped before the fields are set:
+
+net/atm/br2684.c:br2684_regvcc() {
+    ...
+	list_add(&brvcc->brvccs, &brdev->brvccs);
+	write_unlock_irq(&devs_lock);
+	brvcc->device = net_dev;
+	brvcc->atmvcc = atmvcc;
+    ...
+}
+
+If the interface is already up and transmits in that window,
+br2684_start_xmit() can pick this brvcc under read_lock(&devs_lock) while
+brvcc->atmvcc is still NULL:
+
+	atmvcc = brvcc->atmvcc;
+
+	bh_lock_sock(sk_atm(atmvcc));
+
+Reading /proc/net/atm/br2684 in the same window has a similar problem, since
+br2684_seq_show() dereferences brvcc->atmvcc->dev->number without a NULL
+check.
+
+Could the brvcc fields be filled in before the list_add()?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228121924.1200-1-sbfmt06%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227.bug109.0557ad9597c32ef4%40jaeyeong.cc
