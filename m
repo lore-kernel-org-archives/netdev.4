@@ -1,99 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.240.164.96
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798719419;
-	b=g02/pVEUnv0cXgxn91zCG36lQT3Hkqdrvsi3BN0fulsla3O07L1WS5aavkhO4zBl2fTA
-	 v8AzOSHZ7EhtqRcF7fsAxFZgiOMwsWkf+mQY6kSZ/64BZNrcszTn/kS53YkMuWsypda7s
-	 WZqwRIe0PIp6C8M2JQXQxmcvFVFPk0+Ivb4xLlvczTalDkCgGNac63WBPqidyXsuZYej3
-	 l2xrSSMfDDfuYKfD0bE6lS7139D16UJ+0kK2YErhRmQIR9u9+a/FBYtXW0CLuWmVrbSGB
-	 ksQLXtgoAM7bD364Glm0dzYgJhXLAc60k7oxp601Js2FgRyPYjymbdoNWSplQuCbSjQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798719419;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 X-Virus-Scanned:Received:Received:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-Mailer:Thread-Topic:
-	 Thread-Index:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=QUsQN/kGhf3MZwYCEXuDkKDCXKsjrJYoLDKHH0cKgWA=;
-	b=C5fOSlmI7LiR4tPpdQ9Gyw9RTL0Rp/UrLXBS9191hnvFJ/FMXV/7HJ1qijdjU/mSVCl8
-	 gsTSjlsRxCNiZfefJcsCkpZ365cz5vQRgL3q77s2P3SrD9Xk0SVBqVhyB5WCSnzQBPYhb
-	 A1rpoBd1B3wuRO1sJBcLU21kYp5SbZzV9ylvZJBoIhjbahXkun0hPuidrfNFt7t/ZtVGj
-	 CHBCWuYWVm2ATv4moDcmimsDqedjH+QeLvy3RKm/sJM2ta+3yQNa2LRCkxe5wJ5lzKHEI
-	 vgXGyNNvAkwioGK11zT9GBo0bw53iDCfQsuq+2eYOdxg7rmRybXyuwV63xnBX5DzGpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=couthit.com;
-	spf=pass smtp.mailfrom=couthit.com;
-	dkim=pass header.d=couthit.com header.i=@couthit.com header.a=rsa-sha256 header.s=default header.b=fRY7rGEh;
-	arc=none smtp.remote-ip=162.240.164.96
-Received: from server.couthit.com (server.couthit.com [162.240.164.96])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798720841;
+	b=Q0iGQmi/XtUZRWrvMreB2+KhiWERiHcr0X/tPHj8Uxjb8N2NvwkYZaxcQedfnkEvQNEU
+	 c+yNGv/0mg2DcgnS0glDEtnwLzaSdXaucmR30snmuPZZqoh7wfuRLPmjKfvuuxXO52fk6
+	 1t8bMAs8HwKrcEUo9a4ahUrvfh5ya+MqwafY/YrqH+lpVZM1yIYdVyO9uoOaX8z8+QB3n
+	 QNu1MvPimunqqX8RWI1+KKYHnC5mNTC6/sB73XdUy+knJF/ShDpwfteQygTGwpNCfHAwM
+	 ZNO5ssMFU3fAH/0KYu1E5dTpPkOtrQazgCgfOO7/g2jXtgwT+AqpGAuw8TsmLKn+Fvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720841;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=FBCuOBb/dth7Y1R68FF4miB4N9k/9X2MMcH3kAje9ss=;
+	b=KrcTnujhMK6PX3FtVgWVx9V0Q+m2FcwdNiQpKfvMyju4wzcP9WZlQ39gTqiYpPSvKSo/
+	 mhBrGsIof4jwUkAYHvSC2pdaCdR7iCrGVwRDQyBk8bJ8nzbEs+PRG0G+m8t+avSF1SQQM
+	 tsA85KPs79XCe/1A7URMAmqySanIenKjfHAeTWO7CcmUJ5ON45Dkwp1Fg0jMKuoznX9ZM
+	 kSNUmlfpuOHlCF+pi/sql42htrL7nnFKNSbEUo/hTKdHzaUi5cI5BCmRwELG6zTD4MtVk
+	 OlBS5nl5ShHqjpRvnK08T3Ghg0pBdG/2nYM3gS3z3ikh7XanmjXtSd6xEI9SvYWj5zA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aYjHXbc8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F28606A31F;
-	Thu, 31 Dec 2026 12:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87F28606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=couthit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=couthit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D078606A31F;
+	Thu, 31 Dec 2026 12:40:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D078606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=couthit.com header.i=@couthit.com header.a=rsa-sha256 header.s=default header.b=fRY7rGEh
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=couthit.com
-	; s=default; h=Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:
-	References:In-Reply-To:Message-ID:Cc:To:From:Date:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=QUsQN/kGhf3MZwYCEXuDkKDCXKsjrJYoLDKHH0cKgWA=; b=fRY7rGEhRwSINadHVYHmpfCX5C
-	Ahveu6kC7TJo+A0uy8V6WVHN0Sd2ixNfWIEe1MQiDbgAqM7lOjHpXPQsSe/+yDgNCk9FBivOab2JN
-	1pGOaaCoCU8MxMVX5ZSCcxISkWLOqnrH5gpmIr/Flpaj63kDH5d4IU1rKTl/TygkeIVzaWvlq5m8K
-	G7MJc/iZ4iwoHUsZrOwTxVmPOzFP6/P427X/86WZ0vtG9Htcs7A2TzMrkXLhHr1863od+VPHG5Osk
-	bpQkH3Ore1cCBgx9Oc14pTKzeyWL9ZpNds/yfcgPxzkspWllaxy5gbX73bPXqRKlOJBPjUx3JMNUY
-	6ebT+MmA==;
-Received: from [115.246.246.98] (port=31297 helo=zimbra.couthit.internal)
-	by server.couthit.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <saivarun@couthit.com>)
-	id 1xjF5T-00000004N8U-3Jut;
-	Thu, 31 Dec 2026 07:16:56 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by zimbra.couthit.internal (Postfix) with ESMTP id 225221A65FB1;
-	Thu, 31 Dec 2026 17:46:52 +0530 (IST)
-Received: from zimbra.couthit.internal ([127.0.0.1])
- by localhost (zimbra.couthit.internal [127.0.0.1]) (amavis, port 10032)
- with ESMTP id LAyUGMZoL6Xv; Thu, 31 Dec 2026 17:46:50 +0530 (IST)
-Received: from localhost (localhost [127.0.0.1])
-	by zimbra.couthit.internal (Postfix) with ESMTP id C0CDC1A65F97;
-	Thu, 31 Dec 2026 17:46:50 +0530 (IST)
-X-Virus-Scanned: amavis at couthit.internal
-Received: from zimbra.couthit.internal ([127.0.0.1])
- by localhost (zimbra.couthit.internal [127.0.0.1]) (amavis, port 10026)
- with ESMTP id wg-jfF3iqMX9; Thu, 31 Dec 2026 17:46:50 +0530 (IST)
-Received: from zimbra.couthit.internal (zimbra.couthit.internal [10.10.10.103])
-	by zimbra.couthit.internal (Postfix) with ESMTP id 9FAA11A65FB1;
-	Thu, 31 Dec 2026 17:46:50 +0530 (IST)
-Date: Thu, 31 Dec 2026 17:46:50 +0530 (IST)
-From: Saivarun Mudepally <saivarun@couthit.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: danishanwar <danishanwar@ti.com>, parvathi <parvathi@couthit.com>, 
-	rogerq <rogerq@kernel.org>, pmohan <pmohan@couthit.com>, 
-	vadim fedorenko <vadim.fedorenko@linux.dev>, 
-	andrew+netdev <andrew+netdev@lunn.ch>, davem <davem@davemloft.net>, 
-	edumazet <edumazet@kernel.org>, kuba <kuba@kernel.org>, 
-	pabeni <pabeni@redhat.com>, afd <afd@ti.com>, 
-	basharath <basharath@couthit.com>, arnd@arndb.de, haokexin@gmail.com, 
-	linux-arm-kernel <linux-arm-kernel@lists.infradead.org>, 
-	netdev <netdev@vger.kernel.org>, 
-	linux-kernel <linux-kernel@vger.kernel.org>, 
-	pratheesh <pratheesh@ti.com>, vigneshr <vigneshr@ti.com>, 
-	praneeth <praneeth@ti.com>, srk <srk@ti.com>, 
-	j-rameshbabu <j-rameshbabu@ti.com>, m-malladi <m-malladi@ti.com>, 
-	rogerq <rogerq@ti.com>, krishna <krishna@couthit.com>, 
-	mohan <mohan@couthit.com>
-Message-ID: <30475680.161147.1798719410593.JavaMail.zimbra@couthit.internal>
-In-Reply-To: <179707817921.3148.3351081960913053407@kernel.org>
-References: <20261208114839.115963-4-saivarun@couthit.com> <179707817921.3148.3351081960913053407@kernel.org>
-Subject: Re: [PATCH net-next v7 3/3] net: ti: icssm-prueth: Support
- duplicate HW offload feature for HSR and PRP
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aYjHXbc8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798720840; x=1830256840;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=FBCuOBb/dth7Y1R68FF4miB4N9k/9X2MMcH3kAje9ss=;
+  b=aYjHXbc86qVv84+oTxsmjRd5Qjw/iZsc4CcKns6ffF+DWXY68RO2UlKg
+   TKprS6Azv5vUhhYWGNT7tq3/oA7FJuYHIAEMCTIIc+U1l4c9UvHs294D+
+   kzAme4EmhN+lDkmvgtqUUYtaHgWFqps6tt1N/QAisCIBI8PkXR1+jKnAc
+   0MN/m3fowqkdyfQMUe/W+gwGce8TRNj3812jzx5wjnK3qg99/DDLo+tQv
+   QGoYoo66AeXfOW2zLbSk3MKQetjtVANYyIEu4WYBTBDtWufvAHH5VlaQt
+   O1mWGSzJDHD1F30GpYx2Xl7NCzLsrdkeiJ0vauMB2yfTEBt98kEUZEtV1
+   A==;
+X-CSE-ConnectionGUID: kG8OEkwYT7uNHIrsEzHAVQ==
+X-CSE-MsgGUID: 1kjx66uKQyij9sAOHZzohw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7595315"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="7595315"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 04:40:17 -0800
+X-CSE-ConnectionGUID: QvkuZPj5RAiupZrR8Hg06g==
+X-CSE-MsgGUID: UE9ZzZRxR+6lpYDsXEnmWA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="20853332"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 04:40:16 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 31 Dec 2026 04:40:15 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Thu, 31 Dec 2026 04:40:15 -0800
+Received: from DM5PR21CU001.outbound.protection.outlook.com (52.101.62.51) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 31 Dec 2026 04:40:15 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ASYogZmPAMARYyFoj0gQr+4svFWYenra4BUI76oCX74CWMr+q3iYCAB4ifMiS+KLMoJi4W4y0FJgTrKcOWqo+t3M71inM7Ic2mLS6HizMIK+K8EdO05Y8x57pVjceRHFc/fV5kFhHn8yEBICrjen9QvYKJ/JM0kG3OskPAG8JAlrYxMHbxqumjWIHdo1DxhnBERhnCyNK38TiuAbcjHSkZvBYkB/fnbcdhYkSOyv9/ccwiFkXbN4+OTlVgt5aNMg3grqWGaVPT+njGo7ZvFmzR4WtVQ9kQcjYup9d8OkBRWSLHkywryPV8TL/0+rLPpN3E8RdYF24azqzYnYfxMlhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FBCuOBb/dth7Y1R68FF4miB4N9k/9X2MMcH3kAje9ss=;
+ b=dckBAxT5NMpvjsGjouGc/Fja2H8q9+ZV07lrR+JDe8cUyvU6zAxRfYMaM2T/YLk3GquLb3/InhEmPj1+iiu6PUgrTezlwj0QrluYgg843Ev5UD2qIWoEZmsesnSdlyFE0xyYIn4rP69CyOOdrnynjl2/zVkCXhmVwZDnGBI1JWwSP/1qCVgjoqwr0lIo3L2TzZ+wcsa1kDTroTJgKzJGpdVMzh3uBTElglDQHCrXizZzkhlsmTqOir8IROteP1qYIHzhoK3gpOtK4/sedHxyME7PEU4rmS29ZgsHwGxXTwXwp00mGDTw9Wkbe4DMUYgHtkW3eYRN0quCPOjPWjTkng==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DM4PR11MB5520.namprd11.prod.outlook.com (2603:10b6:5:39f::20)
+ by DSM1PF21183B112.namprd11.prod.outlook.com (2603:10b6:f:fc02::145) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Thu, 31 Dec
+ 2026 12:40:12 +0000
+Received: from DM4PR11MB5520.namprd11.prod.outlook.com
+ ([fe80::75b2:c8b1:10eb:2ed1]) by DM4PR11MB5520.namprd11.prod.outlook.com
+ ([fe80::75b2:c8b1:10eb:2ed1%3]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
+ 12:40:12 +0000
+Message-ID: <8a8731ea-7c65-40cd-8bcd-8634c1d6a381@intel.com>
+Date: Thu, 31 Dec 2026 14:40:04 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-net 1/5] e1000e: retry a global reset the I219 didn't
+ apply
+To: Steffen Dirkwinkel <lists@steffen.cc>, Tony Nguyen
+	<anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, David Ertman <david.m.ertman@intel.com>,
+	=?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>, "Willem de
+ Bruijn" <willemb@google.com>
+CC: <intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Helge Deller <deller@kernel.org>, "Kurt
+ Kanzenbach" <kurt@linutronix.de>, Steffen Dirkwinkel
+	<s.dirkwinkel@beckhoff.com>, <stable@vger.kernel.org>
+References: <20261123-e1000e-tx-hang-v1-0-ecb4309942f1@beckhoff.com>
+ <20261123-e1000e-tx-hang-v1-1-ecb4309942f1@beckhoff.com>
+Content-Language: en-US
+From: "Cohen, MichalX" <michalx.cohen@intel.com>
+Organization: Intel Corporation
+In-Reply-To: <20261123-e1000e-tx-hang-v1-1-ecb4309942f1@beckhoff.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TLZP290CA0010.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:9::9)
+ To DM4PR11MB5520.namprd11.prod.outlook.com (2603:10b6:5:39f::20)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,537 +143,95 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Zimbra 9.0.0_ZEXTRAS_20240927 (ZimbraWebClient - GC156 (Linux)/9.0.0_ZEXTRAS_20240927)
-Thread-Topic: icssm-prueth: Support duplicate HW offload feature for HSR and PRP
-Thread-Index: bmEgh1y87JBPyNOhsG+y5kM5/jumUw==
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - server.couthit.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - couthit.com
-X-Get-Message-Sender-Via: server.couthit.com: authenticated_id: smtp@couthit.com
-X-Authenticated-Sender: server.couthit.com: smtp@couthit.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR11MB5520:EE_|DSM1PF21183B112:EE_
+X-MS-Office365-Filtering-Correlation-Id: 72f08e76-904a-4c76-4a24-08df673b362b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|261223233116899003|22082099003|18002099003|921020|261102123227099003|261021123027099003|261021121427099003|261022075727099003|261009223027099003|261009221227099003|56012099006|4143699003|10067099003|11063799006;
+X-Microsoft-Antispam-Message-Info: qUY7pUYlBnXS/QtnpzyQC+5+WRTbiDfXWsjYgRrujT6I4DH0GmNviCgUUcrJhLECAGWsw2JBtUFU2RsRmOdmQO91kueRjzp09AXn3sieIf2x3pRCVTlfyK1CX9zMJxcDs5x0lcUszCmU10PPhkkQdQTzpmMfJi3SHcZHAQbb0G+Wxek8tQcp40b1ZPtLaQHa8xkOoHgPSr/ECs5dN5COtWuw0Zl9Lt+Ubw8tHesZJqRLcpaDK+5d+jMkWAdxSee6tgRX/SUKemMLSnU/QEyc4frNM3s2odetVutEpSrqu7vRrbcBVR+OZUBxU0ISh3R/5nfLHdcMj8fcPTuu9URfnetqgwgSJ15HnHjAUQWWnwDPLCJlPKm0wVRdtKVualT/EW3+lcHYfswKYyDmAuqmJYkmn1+cghaI0o9Arcg4Btsv/3ZbrQR4oGiGTZMgmNjNN2rW2bOhvl6nVxish70iSPsMa5BeouAti446ku5kvfnocQdaa1T9rr4hbM5/fv7ONveL4OYRgQ1vQSydGBje3Fcx68HG7zHhBLDWd7xfCGuiWD035ESlUJC8XBjAkacZCD4XdEowwfgO5dPjlR31XnKJ8c4OhdwdEgcmp3LR1eNBlOjokJETLh6vrO5KvShBsNBgBVcs+xc1+6c2uiX0b2QCplgkHu2Y++KsedSSrk6Tka5VfJaXDgZV9CEbOvrq3xLvNhG9t556LhoigZTYSQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB5520.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(261223233116899003)(22082099003)(18002099003)(921020)(261102123227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261009223027099003)(261009221227099003)(56012099006)(4143699003)(10067099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SVllU1owcnBKRWJyY1dKK1ZZWk43VWV2Qkl2dk0yL05pVDI5WkJOajJSWVlY?=
+ =?utf-8?B?bncrUWpmSXkvLzFJMmFKWVVEWFhVUVBnMTB4YlorQzZZQ1pwQW9ob0o0b3ds?=
+ =?utf-8?B?TG9XVFowZ1puRlJnTHArcll6MjVzek5pcXM0ZkN6aDRRdmdEc1VCQ2FXRTQ0?=
+ =?utf-8?B?ck9sM2wxcDJVRGRoYUl2QTFvbjV3cHBDRi84d0VsY1VrUjVWZ0lyUXRRL2pk?=
+ =?utf-8?B?bWlqb3IyWkY2YWlSc0ZER0UvVXhYWlRLa3g2MWI3R2ZMSjFIbFBBQjl1THBF?=
+ =?utf-8?B?VFF0dFV0RUNxaWwxZXhMNzZMeVRscVFlY3ZXKzRJK0prRTZ4bGVmL21kT0JX?=
+ =?utf-8?B?RUxpOW9rV0tmcnltLzFxUzEzUE16UnZ6a08zUjdGcnA0ckFjeUVCenVhbzZE?=
+ =?utf-8?B?ajZHWG9zc3NIT3JEc0pTVEJ1cW5DcVZlOTA2c1hmRm5Jcnd5ZzNCSk5DVy8r?=
+ =?utf-8?B?WEZhb2xKc2ptTHdaeFZLM1B4Q1llT2VLSlhXRUNVdWRjS3FpM0Jjb2RRdW4v?=
+ =?utf-8?B?cXJqdmJzRExLV3NRQllEdEthWlJlUVdTeTRpQ2l4THE2eXdtUXo3WEg5NDVH?=
+ =?utf-8?B?R1pHd1BSUFlKN1QyZkxoNTBnYzVNYVlGUW5IZkhreEdNaGszYlFjKzRZWFdy?=
+ =?utf-8?B?dk11L0JVd1FLbjVCbzBrTG52M1RFUzI5KzVMNWo0bEtpMGVmandidkU3WWpy?=
+ =?utf-8?B?MFNBb2tsWGgzRmJQUDJLUlo0MFlrSU0vQ3FpalJRc3E0Q2NYZXpUQ05SdGdk?=
+ =?utf-8?B?UVpBNFkxRWdxYStsUVozMkZKOXV0NmQvL0hyVVVXZHhOc3BCSm9kME9zNG9k?=
+ =?utf-8?B?T0s2ZytKamJKcE1DNXpQaEZDT1F1YXVYdnZmVHQxek1OaE5Wa3d0cDVXQ25E?=
+ =?utf-8?B?SXJjUzJHbzdXWWVMdVVoVG9NUm9LdlFyL2RuLy9raVYxWmdMUDVGMkRwbzAw?=
+ =?utf-8?B?aitNRGRyV2MrSXpVQ01hZS9TZjNxQ3VvdHJRbFR1Y3B4YkdHVi9MeWx3RTlV?=
+ =?utf-8?B?OG1jdzNOYWE5OFpzeUM3akMzdng5TkdMSUpJaGJyWUplenVqSnhPdXVTcTZK?=
+ =?utf-8?B?dXNNVVVkWU9CSUN6aGJDdDBTQm9TWlBRVFRLeUhSU1ZKTEgya0daMUhxY3B1?=
+ =?utf-8?B?YjhUYjZ0bytaa1h6NnJMWGttZXQwcTVtQzI1NU8xWTNLdVk1Y0k5S09Ga3l2?=
+ =?utf-8?B?SEVhR1ptWCtJOHpaSFN5YkQ3ai9LUjROaDVDbEkxc0RiWnI1aVNqVHQxN3Nw?=
+ =?utf-8?B?WjRHTWhTRExmRWdlK005bERrejd3RUN3SFhqb3pleThXOFp2QW9aQVNMNEQv?=
+ =?utf-8?B?ZjV0U2NXVmdiQzRpOFJmeFA4UXo4dG5XdDlJMC9VS1l2TkhrM0hOb2lmdnFo?=
+ =?utf-8?B?dmsyVS9XZkVQMSt4SnNSckpKbkVCZWVEdkNTbXg4b1FtTXdBVUNaUmF6OEtt?=
+ =?utf-8?B?ZSt0ZlJkSWdhZEZQcm5CSGhIWlNVOUxsMVBzWWVnZVNsc3phZ0NqMVNSejJS?=
+ =?utf-8?B?bEhaNFBNUGpRdk53MzNYQjA5cFdldytCcUpHQk1BWkVIZ1lPeWVBcnQyS1ZU?=
+ =?utf-8?B?VlZyWVZOTndpWWpjU1ZwTTJBekZpankybStsVFIyUnV3NUZGZTNWTm4zaFVq?=
+ =?utf-8?B?TjhJYi92QnBmNEJGbDFMOWdUa2ZSZ3VpZnNUL0JkYjdqSk5SYzV5cnJYZFFp?=
+ =?utf-8?B?WG4xM291WXFSN2dYd01Sa25RMjlnUDk4K0Z5U2JiNzRXQlo1dkl0OVVib0dq?=
+ =?utf-8?B?eDhYZWZ0amFqeWcwaEtRUHBvOG1KUjFHWFpmUlBBcjdNMjBNa2pCRS8rRVph?=
+ =?utf-8?B?VEZuUm01c2pyNHdrcWdFcGJUMXdFL3d2Vkk4N2FKdENhSVMxMk93a3ltL25K?=
+ =?utf-8?B?SmJpdUpEUEN1anZCaTBrbFp5Y0ZZYUFCeVlzeDllWVFVZHQ2ZlRpUlVmN0RS?=
+ =?utf-8?B?WkpkRlREci83R0FkMDkrWEl3K2d0RHd3OE9HTThiUjVWdE43b21rR2Q0UGIz?=
+ =?utf-8?B?TXZlMEdiTEdHZGJLUEdoR0RxdjZuTmFOREdDUjd1d253ZWRmVm1URWcweUl0?=
+ =?utf-8?B?ZVhGRkNRTExuR2tQUUxxWU8xeG40UXBHd3JHbXE4dHFjbDkyeFl4Q0lIdWNT?=
+ =?utf-8?B?cEhzeGxnRGNzUFFscCtPdzRrRzFKcjFPYlNEYmpIQUNGQTh1R1FFemF5bzBP?=
+ =?utf-8?B?U1dOc1JmYnJDRjBTMmpBeXlLcVU0eUN2SlVOWGVvbXBKVmFFRHVhOXQrZjI4?=
+ =?utf-8?B?L24yTFVWdkJSemRURU5WcERndVdUbjZYV0dJZ3p0TEZOeFMxb05lOE1rV2F4?=
+ =?utf-8?B?SXlSSHhHY0RDYngwVzNQRmYrdUo4ZnMyL3ZTejErTzJKTGRKVGlGUT09?=
+X-Exchange-RoutingPolicyChecked: HdrkaXG4eEgzH4LRLXefFILBSU7a4+hXwCkCXgZbD9uYViEiwphfb4VlYkGkcLsprrfFdg9bTRoLuONMQWl1SbDbupxKrkUKTuZ6rjVeycDcWu0Kvcr3t5354BdWGIYSMHeLkN/VsgdAEdnQHhPDHqX3kv03eODugwOzNXtrhQmJPzZjdetQImL8TymBzSZCMw8SMYpd6s/MQlG9qP4fWd2a6/kY7+etbkGVuy/2g0CMYBXdFyT7noggZGOIh7+NUV6AYokC4Od8X4tKPbkgy3BMyBtYrbzpZ1f7OT/GbTfHaIn+ubYRKtF6stGY1bjaxgOaqYRF+L69dQwNFJtUPw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 72f08e76-904a-4c76-4a24-08df673b362b
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB5520.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 12:40:12.4226
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FyfvsJy9Yyp3EQoIQDBiMJcZ5JqoWzlI0558gM0yE4QDgsUeSb8KsEYCCHRE8LVrEaGqDUdj+zkCeX/RLvmylA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSM1PF21183B112
+X-OriginatorOrg: intel.com
 
 
-Hi,
 
-> Thank you for your contribution! Sashiko AI review found 8 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 4 =C2=B7 Low: 4 (1)
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] The patch changes the host/firmware ABI for HSR/PRP but keeps
->  the firmware file names and adds no version check, so the driver=E2=80=
-=A6
-> - [Medium] NETIF_F_HW_HSR_DUP is now part of
->  NETIF_PRUETH_LRE_OFFLOAD_FEATURES and is advertised whenever the=E2=80=
-=A6
-> - [Medium] The TX free-space test in icssm_prueth_tx_enqueue(), `if
->  (pkt_block_size > free_blocks) return -ENOBUFS;`, lets a frame use=E2=80=
-=A6
-> - [Medium] In HSR/PRP mode, icssm_emac_ndo_start_xmit() takes
->  prueth->lre_host_queue_lock[qid - 2] with plain spin_lock().
-> - [Low] The commit message leaves out several behaviour changes that go
->  beyond the shared-queue/DUP feature.
-> - [Low] The new LRE queue tables disagree on the size of the same BD
->  rings.
-> - [Low] The NRT buffer descriptor comment in icssm_switch.h still
->  documents bits 8..12 as Block_length.
-> - [Low] In icssm_prueth_common_emac_rx_packets() the comment above the BD
->  write-back now reads "Leave the BD intact after reading.
->=20
-> Pre-existing issues:
-> - [Low] This was not introduced by this patch.
->=20
-> --
->=20
-> net: ti: icssm-prueth: Support duplicate HW offload feature for HSR and P=
-RP
->=20
-> This patch adds HSR/PRP TX duplicate offload. A TX queue is shared
-> between the two PRU ports, so a frame is written once into OCMC RAM and
-> the firmware sends it on both ports. NETIF_F_HW_HSR_DUP is advertised and
-> tied to the FWD and TAG_RM features. The RX path now uses a new HostRecv
-> BD bit and strips the HSR tag from the middle of the frame. The patch
-> needs updated HSR/PRP firmware, and the firmware file names are unchanged=
-.
->=20
->> diff --git a/drivers/net/ethernet/ti/icssm/icssm_prueth.c
->> b/drivers/net/ethernet/ti/icssm/icssm_prueth.c
->> index e2a57bbd1fdd5..328d670237f33 100644
->> --- a/drivers/net/ethernet/ti/icssm/icssm_prueth.c
->> +++ b/drivers/net/ethernet/ti/icssm/icssm_prueth.c
->> @@ -36,12 +36,14 @@
->=20
-> [ ... ]
->=20
->>  #define NETIF_PRUETH_LRE_OFFLOAD_FEATURES       (NETIF_F_HW_HSR_FWD | \
->> +=09=09=09=09=09=09 NETIF_F_HW_HSR_DUP | \
->>  =09=09=09=09=09=09 NETIF_F_HW_HSR_TAG_RM)
->=20
-> [Severity: Medium]
-> Can advertising NETIF_F_HW_HSR_DUP here stop all transmission on an
-> icssm slave when the other slave is a different NIC?
->=20
-> The HSR core trusts the flag without conditions:
->=20
-> net/hsr/hsr_forward.c:hsr_forward_do() {
->    ...
->=09=09if ((port->dev->features & NETIF_F_HW_HSR_DUP) && sent)
->=09=09=09continue;
->    ...
-> }
->=20
-> icssm_prueth_hsr_port_link() accepts the link as long as the peer icssm
-> port also has the offload features. It only switches the firmware to
-> HSR/PRP when both icssm ports are members:
->=20
->=09if (!prueth_is_lre(prueth) && prueth->hsr_members =3D=3D all_slaves) {
->=09=09ret =3D icssm_prueth_change_mode(prueth, mode);
->=20
-> Otherwise it returns 0 and the firmware stays in dual-EMAC mode.
->=20
-> For example, take hsr0 with slave A on another NIC and slave B on eth2.
-> The offload features are enabled on eth2 and eth3, but eth3 is not in
-> hsr0. Each frame goes out on slave A first, which sets sent. eth2 is then
-> skipped because it advertises DUP, and nothing in hardware duplicates the
-> frame. So eth2 never sends any HSR/PRP frames.
->=20
-> Before this patch only FWD and TAG_RM were advertised. FWD offload in
-> hsr_device.c requires both slaves to have NETIF_F_HW_HSR_FWD, so this
-> mixed setup still sent frames on both ports.
->=20
-> Should DUP, or the link itself, be refused unless both icssm ports are
-> slaves of the same HSR device?
->=20
-> [ ... ]
-
-We will address this in the next version.
-
->=20
->> @@ -610,6 +646,34 @@ static int icssm_prueth_tx_enqueue(struct prueth_em=
-ac
->> *emac,
->>  =09=09free_blocks =3D buffer_desc_count;
->>  =09}
->> =20
->> +=09/* Fetch queue state for the second LRE port */
->> +=09if (prueth_is_lre(prueth)) {
->=20
-> [ ... ]
->=20
->> +=09=09if (write_block > read_block_other_port) {
->> +=09=09=09free_blocks_other_port =3D buffer_desc_count -
->> +=09=09=09=09=09=09 write_block;
->> +=09=09=09free_blocks_other_port +=3D read_block_other_port;
->> +=09=09} else if (write_block < read_block_other_port) {
->> +=09=09=09free_blocks_other_port =3D read_block_other_port -
->> +=09=09=09=09=09=09 write_block;
->> +=09=09} else {
->> +=09=09=09free_blocks_other_port =3D buffer_desc_count;
->> +=09=09}
->> +
->> +=09=09if (free_blocks_other_port < free_blocks)
->> +=09=09=09free_blocks =3D free_blocks_other_port;
->> +=09}
->>  =09pkt_block_size =3D DIV_ROUND_UP(pktlen, ICSS_BLOCK_SIZE);
->>  =09if (pkt_block_size > free_blocks) /* out of queue space */
->>  =09=09return -ENOBUFS;
->=20
-> [Severity: Medium]
-> Can this check let a frame fill the ring exactly, so the new wr_ptr ends
-> up equal to a PRU's rd_ptr?
->=20
-> When write_block > read_block, free_blocks is N - w + r. If
-> pkt_block_size equals free_blocks, update_block =3D (w + pkt_block_size) =
-%
-> N =3D r. That gives wr_ptr =3D=3D rd_ptr, which is the empty state both h=
-ere
-> (free_blocks =3D buffer_desc_count) and on the RX side.
->=20
-> With the new shared LRE queue, the same value is then written to both
-> PRUs:
->=20
->=09if (prueth_is_lre(prueth))
->=09=09writew(update_wr_ptr, &queue_desc_other_port->wr_ptr);
->=20
-> Say a frame exactly fills the space up to the slower PRU's rd_ptr. If the
-> firmware treats rd_ptr =3D=3D wr_ptr as empty, as the driver does, would =
-that
-> PRU skip its whole backlog? The faster PRU has already sent those frames.
-> The duplicates would then be missing on one LAN, and later frames would
-> overwrite that part of the ring.
->=20
-> Would keeping one block free avoid this? That means returning -ENOBUFS
-> when pkt_block_size >=3D free_blocks, in both the own-port and peer-port
-> checks. The own-port check predates this patch. The peer-port accounting,
-> and its effect with two consumers, are new here.
->=20
-> [ ... ]
-
-This is a common API for all protocols. We will consider this as a pre-exis=
-ting
-issue and post the fix as a separate patch.
-
->=20
->> @@ -744,11 +860,38 @@ int icssm_emac_rx_packet(struct prueth_emac *emac,=
- u16
->> *bd_rd_ptr,
->=20
-> [ ... ]
->=20
->>  =09/* calculate new pointer in ram */
->>  =09*bd_rd_ptr =3D rxqueue->buffer_desc_offset + (update_block * BD_SIZE=
-);
->> =20
->> -=09/* Exclude the HSR tag bytes already stripped by firmware, if any. *=
-/
->> -=09actual_pkt_len =3D pkt_info->length - start_offset;
->> +=09if (PRUETH_IS_HSR(emac->prueth)) {
->> +=09=09if (!pkt_info->host_recv_flag)
->> +=09=09=09return 0;
->=20
-> [Severity: Medium]
-> What happens here with the existing HSR/PRP firmware images?
->=20
-> This patch changes the host/firmware interface for HSR and PRP. The
-> firmware file names stay ti-pruss/*-pruhsr-fw.elf and
-> ti-pruss/*-pruprp-fw.elf. The fw_rev field added by "Add priority based
-> RX IRQ handlers" is not used to reject an incompatible image.
->=20
-> With an older image:
->=20
-> - icssm_switch.h still documents bits 8..12 as Block_length. Bit 10
->  (PRUETH_BD_HOST_RECV_MASK) is then just part of the block length, and
->  any HSR frame with it clear is silently dropped by the return 0 above.
->=20
-> - Delivered frames no longer have the old start offset skipped. That
->  handling ("Exclude the HSR tag bytes already stripped by firmware") is
->  removed, so their contents are corrupted.
->=20
-> - In icssm_prueth_tx_enqueue(), the new TX BD bits are written into
->  fields that the old firmware reads as Block_length and Port:
->=20
->=09=09=09wr_buf_desc |=3D PRUETH_BD_LAN_INFO_MASK;
->=09=09=09wr_buf_desc |=3D PRUETH_BD_RED_PKT_MASK;
->=20
-> This also breaks bisection for HSR/PRP. The earlier "Add HSR and PRP HW
-> offload mode support" commit works only with the old interface. This
-> commit works only with the new one, and both use the same file names.
->=20
-> Documentation/driver-api/firmware/firmware-usage-guidelines.rst asks for
-> the file name to carry the ABI major version, or for the driver to detect
-> the version. Could the new firmware get new file names? Or could the
-> driver check fw_rev and refuse the LRE modes when it does not match?
->=20
-> [ ... ]
-
-We will review and revert back on this feedback.
-
->=20
->> @@ -1327,17 +1479,30 @@ static enum netdev_tx icssm_emac_ndo_start_xmit(=
-struct
->> sk_buff *skb,
->=20
-> [ ... ]
->=20
->>  =09qid =3D icssm_prueth_get_tx_queue_id(emac->prueth, skb);
->> +=09/* Select the TX queue spin lock for this queue ID */
->> +=09if (prueth_is_lre(emac->prueth))
->> +=09=09lock_queue =3D &emac->prueth->lre_host_queue_lock[qid - 2];
->> +=09else
->> +=09=09lock_queue =3D &emac->host_queue_lock[qid - 2];
->> +
->> +=09if (eth_skb_pad(skb)) {
->> +=09=09if (netif_msg_tx_err(emac) && net_ratelimit())
->> +=09=09=09netdev_err(ndev, "packet pad failed\n");
->> +=09=09atomic64_inc(&emac->stats.tx_dropped);
->> +=09=09return NETDEV_TX_OK;
->> +=09}
->> +
->=20
-> [Severity: Low]
-> This isn't a bug, but the commit message doesn't mention several changes
-> that also affect dual-EMAC and switch modes:
->=20
-> - icssm_emac_ndo_start_xmit() takes new TX spinlocks in every mode.
->  Non-LRE modes take the per-emac host_queue_lock[], although a
->  single-queue netdev is already serialized by the txq lock.
->=20
-> - eth_skb_pad() moves out of icssm_prueth_tx_enqueue(), and a pad failure
->  now returns NETDEV_TX_OK. The generic "packet queue failed" error path
->  and its log message are removed.
->=20
-> - The PORT_MAC_ADDR write moves from icssm_prueth_sw_port_config() to
->  icssm_prueth_sw_emac_config(). It now runs on every open, before the
->  emac_configured early return.
->=20
-> - In HSR mode, icssm_prueth_common_emac_rx_packets() no longer zeroes the
->  RX BD after use. This turns off the stale-BD protection added by "Add
->  priority based RX IRQ handlers". The removed comment said "a misaligned
->  rd_ptr would otherwise mistake stale data for a valid incoming frame".
->=20
-> Could the commit message describe these changes, or could they go into
-> separate patches?
->=20
-
-We will address this in the next version.
-
->> +=09spin_lock(lock_queue);
->>  =09ret =3D icssm_prueth_tx_enqueue(emac, skb, qid);
->> +=09spin_unlock(lock_queue);
->=20
-> [Severity: Medium]
-> Can this deadlock when netpoll sends on the other slave port?
->=20
-> lre_host_queue_lock[] lives in struct prueth and is shared by both slave
-> netdevs, but it is taken with plain spin_lock(). Before calling
-> ndo_start_xmit with IRQs disabled, netpoll only does a trylock on the
-> target netdev's own txq:
->=20
-> net/core/netpoll.c:__netpoll_send_skb() {
->    ...
->=09=09if (HARD_TX_TRYLOCK(dev, txq)) {
->=09=09=09if (!netif_xmit_stopped(txq))
->=09=09=09=09status =3D netpoll_start_xmit(skb, dev, txq);
->    ...
-> }
->=20
-> Suppose eth2's normal xmit holds the LRE lock (BH disabled, IRQs
-> enabled) and netpoll then sends on eth3. The eth3 txq trylock succeeds,
-> and then:
->=20
-> - If netpoll runs in a context that interrupted the lock holder on the
->  same CPU, that CPU spins forever on a lock it already holds.
->=20
-> - During a panic, if a stopped CPU held the lock, the panicking CPU spins
->  forever.
->=20
-> In this tree netconsole is CON_NBCON | CON_NBCON_ATOMIC_UNSAFE, so an
-> ordinary hardirq printk does not reach netpoll. The realistic triggers
-> are:
->=20
-> - The unsafe atomic flush at panic time. A hang there blocks panic
->  output and the panic_timeout reboot.
->=20
-> - PREEMPT_RT, where netconsole's write_thread path reaches this lock
->  with IRQs disabled.
->=20
-> Before this patch TX serialization was per netdev, so netpoll's trylock
-> covered this case. Would spin_lock_irqsave(), or spin_trylock() returning
-> NETDEV_TX_BUSY, avoid the same-CPU case?
->=20
->> -=09if (ret) {
->> -=09=09if (ret !=3D -ENOBUFS && netif_msg_tx_err(emac) &&
->> -=09=09    net_ratelimit())
->> -=09=09=09netdev_err(ndev, "packet queue failed: %d\n", ret);
->> +=09if (ret)
->>  =09=09goto fail_tx;
->> -=09}
->=20
-> [ ... ]
-
-We will address this in the next version.
-
->=20
->> @@ -1352,10 +1517,6 @@ static enum netdev_tx icssm_emac_ndo_start_xmit(s=
-truct
->> sk_buff *skb,
->>  =09=09=09      us_to_ktime(HR_TIMER_TX_DELAY_US),
->>  =09=09=09      HRTIMER_MODE_REL_PINNED);
->>  =09=09ret =3D NETDEV_TX_BUSY;
->> -=09} else {
->> -=09=09/* error */
->> -=09=09atomic64_inc(&emac->stats.tx_dropped);
->> -=09=09ret =3D NET_XMIT_DROP;
->>  =09}
->> =20
->>  =09return ret;
->=20
-> [Severity: Low]
-> This is a pre-existing issue, not one introduced by this patch. The
-> kernel-doc for icssm_prueth_tx_enqueue() says "Return: 0 (Success)", but
-> the function returns -ENOBUFS when the queue is full, and this caller
-> relies on that value.
->=20
-> With the generic error branch removed, fail_tx only handles -ENOBUFS.
-> Any other value would be returned unchanged as a netdev_tx_t.
-> icssm_prueth_tx_enqueue() only returns 0 or -ENOBUFS today. Could the
-> kernel-doc list the -ENOBUFS return so this contract is written down?
->=20
-> [ ... ]
->=20
->> diff --git a/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c
->> b/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c
->> index aa870a23892f8..0fb43bf6887b0 100644
->> --- a/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c
->> +++ b/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c
->> @@ -168,16 +168,17 @@ static int icssm_prueth_common_emac_rx_packets(str=
-uct
->> prueth_emac *emac,
->>  =09=09=09used++;
->>  =09=09}
->> =20
->> -=09=09/* Zero the BD after consuming it, a misaligned rd_ptr
->> -=09=09 * would otherwise mistake stale data for a valid incoming
->> -=09=09 * frame.
->> +=09=09/* Leave the BD intact after reading. Firmware reuses it to
->> +=09=09 * forward the frame to the second HSR port.
->>  =09=09 */
->>  =09=09if (port =3D=3D 0) {
->> -=09=09=09writel(0, shared_ram + bd_rd_ptr);
->> +=09=09=09if (!PRUETH_IS_HSR(prueth))
->> +=09=09=09=09writel(0, shared_ram + bd_rd_ptr);
->>  =09=09=09writew(update_rd_ptr, &queue_desc->rd_ptr);
->>  =09=09=09bd_rd_ptr =3D update_rd_ptr;
->=20
-> [Severity: Low]
-> This isn't a bug, but the new comment says the BD is left intact, while
-> the code below it still zeroes the BD in every non-HSR mode (switch,
-> PRP):
->=20
->=09=09=09if (!PRUETH_IS_HSR(prueth))
->=09=09=09=09writel(0, shared_ram + bd_rd_ptr);
->=20
-> The old reason for zeroing (a misaligned rd_ptr could treat stale data as
-> a valid frame) was removed. Could the comment say three things?
->=20
-> - The BD is left intact only in HSR mode.
-> - Why the other modes still zero it.
-> - What protects HSR mode from stale BDs instead.
->=20
-> [ ... ]
-
-We will address this in the next version.
-
->=20
->> diff --git a/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.c
->> b/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.c
->> index 9d67fc7c23acc..7bc65b2901cbb 100644
->> --- a/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.c
->> +++ b/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.c
->> @@ -199,6 +199,189 @@ static const struct prueth_queue_info
->> rx_queue_infos[][NUM_QUEUES] =3D {
->=20
-> [ ... ]
->=20
->> +=09[PRUETH_PORT_QUEUE_MII0] =3D {
->> +=09=09[PRUETH_QUEUE1] =3D {
->> +=09=09=09P0_Q3_BUFFER_OFFSET,
->> +=09=09=09P0_Q3_BUFFER_OFFSET +
->> +=09=09=09=09((HOST_QUEUE_3_SIZE - 1) * ICSS_BLOCK_SIZE),
->> +=09=09=09P0_Q3_BD_OFFSET,
->> +=09=09=09P0_Q3_BD_OFFSET + ((HOST_QUEUE_1_SIZE - 1) * BD_SIZE),
->> +=09=09},
->> +=09=09[PRUETH_QUEUE2] =3D {
->> +=09=09=09P0_Q4_BUFFER_OFFSET,
->> +=09=09=09P0_Q4_BUFFER_OFFSET +
->> +=09=09=09=09((HOST_QUEUE_4_SIZE - 1) * ICSS_BLOCK_SIZE),
->> +=09=09=09P0_Q4_BD_OFFSET,
->> +=09=09=09P0_Q4_BD_OFFSET + ((HOST_QUEUE_2_SIZE - 1) * BD_SIZE),
->> +=09=09},
->=20
-> [Severity: Low]
-> Are the buffer_desc_end values in these two MII0 entries using the right
-> queue size? They point at the P0_Q3 and P0_Q4 BD rings but use
-> HOST_QUEUE_1_SIZE and HOST_QUEUE_2_SIZE. The buffer end in the same
-> entries uses HOST_QUEUE_3_SIZE and HOST_QUEUE_4_SIZE.
->=20
-> lre_rx_queue_infos[PRUETH_PORT_QUEUE_MII0] describes the same rings with
-> the Q3/Q4 sizes, which matches the layout in icssm_switch.h:
->=20
->=09=09=09P0_Q4_BD_OFFSET,
->=09=09=09P0_Q4_BD_OFFSET + ((HOST_QUEUE_4_SIZE - 1) * BD_SIZE),
->=20
-> The queue-size table written by icssm_prueth_lre_port_config() also uses
-> the Q1/Q2 sizes for slots 0 and 1 on every port, including MII0:
->=20
->=09writew(HOST_QUEUE_1_SIZE, dram);
->=09writew(HOST_QUEUE_2_SIZE, dram + 2);
->=20
-> All four HOST_QUEUE_n_SIZE values are 194 today, so nothing goes wrong
-> yet. If one of them is changed, the driver's ring math from
-> icssm_get_buff_desc_count() and the firmware's view of the ring would no
-> longer match.
->=20
-> [ ... ]
-
-We will address this in the next version.
-
->=20
->> diff --git a/drivers/net/ethernet/ti/icssm/icssm_switch.h
->> b/drivers/net/ethernet/ti/icssm/icssm_switch.h
->> index b4d6b86605395..ec5925c812c36 100644
->> --- a/drivers/net/ethernet/ti/icssm/icssm_switch.h
->> +++ b/drivers/net/ethernet/ti/icssm/icssm_switch.h
->=20
-> [ ... ]
->=20
->> @@ -51,18 +54,19 @@
->>   *=09=09=09=09address found in FDB). For switch only.
->>   * 8..12=09Block_length=09number of valid bytes in this specific block.
->>   *=09=09=09=09Will be <=3D32 bytes on last block of packet
->> + * 8=09=09RED_INFO=09Set if the frame carries an HSR or PRP
->> + *=09=09=09=09redundancy tag
->> + * 10=09=09HostRecv=09Set if the frame is destined for the host port.
->> + *=09=09=09=09For HSR only.
->>   * 13=09=09More=09=09"More" bit indicating that there are more blocks
->=20
-> [ ... ]
->=20
->> - * 16..17=09Port=09=09different meaning for ingress and egress,
->> - *=09=09=09=09Ingress: Port =3D 0 indicates phy port 1 and
->> - *=09=09=09=09Port =3D 1 indicates phy port 2.
->> - *=09=09=09=09Egress: 0 sends on phy port 1 and 1 sends on
->> - *=09=09=09=09phy port 2. Port =3D 2 goes over MAC table
->> - *=09=09=09=09look-up
->> + * 16..17=09LAN=09=09Destination LAN for transmission:
->> + *=09=09=09=09bit 16 =3D LAN A, bit 17 =3D LAN B, set both to
->> + *=09=09=09=09duplicate to both LANs. For HSR and PRP only.
->=20
-> [ ... ]
->=20
->> @@ -86,14 +90,21 @@
->>  #define PRUETH_BD_SW_FLOOD_MASK=09=09BIT(7)
->>  #define PRUETH_BD_SW_FLOOD_SHIFT=097
->> =20
->> +#define PRUETH_BD_RED_PKT_MASK=09=09BIT(8)
->> +#define PRUETH_BD_RED_PKT=09=098
->> +
->> +#define PRUETH_BD_HOST_RECV_MASK=09BIT(10)
->> +#define PRUETH_BD_HOST_RECV_SHIFT=0910
->=20
-> [Severity: Low]
-> This isn't a bug, but the descriptor comment still lists bits 8..12 as
-> Block_length. The new RED_INFO (bit 8) and HostRecv (bit 10) rows fall
-> inside that range, and the comment doesn't say in which mode or direction
-> each meaning applies.
->=20
-> The Port description for bits 16..17 is replaced by a LAN description
-> that applies only to HSR/PRP. What those bits mean in EMAC and switch
-> mode is no longer documented.
->=20
-> The comment calls bit 8 RED_INFO, but the macro is
-> PRUETH_BD_RED_PKT_MASK. The position macro PRUETH_BD_RED_PKT also lacks
-> the _SHIFT suffix that every other field uses.
->=20
-> --
-> Sashiko AI review =C2=B7
-> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208114839.115963=
--1-saivarun%40couthit.com
-
-Thanks and Regards,
-Sai Varun M.
+On 23/11/2026 11:55, Steffen Dirkwinkel wrote:
+> From: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
+> 
+> On the Beckhoff CB7268 (Cannon Point-LP PCH) and CB3067 (Q370 PCH)
+> boards with an I219-LM (8086:15b7), Tx sometimes hangs for good right
+> after boot: "Detected Hardware Unit Hang" with TDH 0 and TDT 1. This
+> was observed in the field and reproduced in CI, where about one in 140
+> cold boots hung.
+> 
+> e1000_reset_hw_ich8lan() sets CTRL.GIO_MASTER_DISABLE through
+> e1000e_disable_pcie_master() and relies on the global reset to clear
+> it. On these boards the MAC occasionally ignores the reset: 20 ms
+> later CTRL still holds its old value, GIO_MASTER_DISABLE included.
+> A debug kernel that resets the MAC in a loop lost up to 7% of back-to-back
+> resets and still some with 20 ms between them.
+> 
+> Check GIO_MASTER_DISABLE after the reset and issue the reset up to two more
+> times. In 122 lost resets the first retry always took.
+> 
+> Tested by power cycling affected devices: 13 of 1816 boots hung without
+> this change and 0 of 2830 with it, where 19 lost resets were retried.
+> 
+> Fixes: 79849ebc0e06 ("e1000e: initial support for i219")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
+> ---
+>   drivers/net/ethernet/intel/e1000e/ich8lan.c | 27 +++++++++++++++++++++++----
+>   1 file changed, 23 insertions(+), 4 deletions(-)
+Tested-by: Michal Cohen <michalx.cohen@intel.com>
