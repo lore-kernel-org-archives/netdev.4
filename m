@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798689567;
-	b=Bzjy7lhsyqFyrO14Wclw92IEq+LDsQSJz1URvZxniYHDmV1upn9d+mILlYNOE9z5OX26
-	 l/4jeg20SV4h7/bRuNChNjgBLVIVGpGLXZkAWxrQVb4Te2cIBgr6TlsOun3gqWrShwn9o
-	 GxrZEjgS0wcSwwDWzchwKaVWRWi2kFEqhTIJg8TWudfeUsNku9qlo5GsE5wQF9ShVc33G
-	 AIqrj2MPl1NbymDx9pXWUXeGs0jgbw1KiHTYjzWVWYXo24jp8hew4npP+qZdwbUsVVfN2
-	 wE/mBkiq8cQ300hF2uiNrfboN6zYzqH0AbcZuu97Nb471rXIxPw4fuVYbPr7aC6F4uQ==
+	b=KX9tuK57nci7acgQ53C6Pp07Q/LgvYT4m2mfFG+pAdP3yXBjdqhht2qMNZ1eheowpE9u
+	 rSsXRzhb/dmof1EwpEHDDWvAP7o47MzzUI+pbkF3TnhlnDdDp5EcoZ2sfAPzLrdEWQ0j+
+	 qV+MeC//zgfJM2FOdwffJH+Hhl/SfoYa3YefXu01DCwyUejdpfcY9XysxYYUviAnP9svL
+	 5Vmv+MxPNaVYB25gSIrntmVdRn25s8rVYSSX0t5g8tKwCmvxkGFsgcjhGZNHY3xTyMld4
+	 m4jfPkLms66MXXgR1z88JH2Ib5hgu9ZD/YGwxenkk1N//lijNhKZkAZ6jiw/aSGYOzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798689567;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2hwZwGJQB56tUEyf5PxOIig4ivTSICM9+lpJEQUDnSw=;
-	b=YgoxSvfAmCJk2e1j1uKTO3HqeUA1LJAMItMXZj6+hQVeVW6Y1ZxMKnC0HOcda5/RdGYX
-	 4B2bSPY8VDKr5Gp/aN2wxJBzycV/CqnQkp6TtHXTWegZXpcALA6dfabQggPwvradkxNoX
-	 SAvQuIiNx3mxX24kLSQ+gtxsZp51BOB/RPueftMZq6Wt+gpB8R1SpmiPF1ASUx5Sbb7FP
-	 hSfelwqllygBuRi8VBkewMyxBdEH92qqw5xo9Hb1l/cIh4JsoxVsU2YxebJM2MYMPQcbL
-	 26L/8sj+Jt+SjINr7rpQcGbCWuWnG0n/wjnwnxGAeOid2bVEXj7fdIC+UhhG2Ft24gg==
+	bh=dHa59t2oZ48J5DKhZM7Uo5uoUotxU2OzcKyPj1w7Yk0=;
+	b=Gox2NPICrhqfnv9/42DAVjZfGqurDdCYflDwfPscfonMBpllTSdf6flj6DnxoZXBqCBZ
+	 c4H++YebSCYOhp/SlHUDj3UO0iTYUSB5UWuReo95UJkz5e5PtIGocGvii6L7e8AxqP5up
+	 xKH7G2BGyXadwj6SX7+ZWN0nIvJS1tqenXGS0Qh/o4LVErUfV0fYsQRgOyWQfXCeyDuvG
+	 to3WsHE0qqsLvKoXIopKcDrN5kzwBWsICW40syvID8pJQdTgATMS2sgzvGg6fosyYXF0a
+	 EH+ZmbPM1JdPQ5PCXVqLn67lOJyenn75vLhBgeDAwfgbiPdEtkwIK6XXCeQtFSzoWig==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cb+cvmKQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obhMQMoB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B35606A68B
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 03:59:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05AC606A69A
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 03:59:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cb+cvmKQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obhMQMoB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798689566;
-	b=XUIc3eotARcZI9neS+uV1Xa5Q4aRPqX3z8ZSPD2SE1P6/1x/R3/Zg01CkMOujkN8WPD7
-	 IQmFm5GydVeIsocXdGCYTrfzxycR0xNCrYNtO2mYj/NJVEPeEpvZB5RJe4s1ROy5yv/CL
-	 Fqk0v2iOZ4kWYVVZQ36qBAGeUT5KG2XciPjFoNa5bfEkytv5SsFA13g6G+svZWpMGkgj2
-	 KBmseirqcnx3pOv10Kn3TdtU5F5uJY4c1Hkq4yMPkgynNVyj9c4dUYjowtH4sX+7CYRfJ
-	 9i7jlnpSAF9SHvxyDahksQup+X2nj66i//635p9pb09uLw+eOBe6Otmsyli4J1DggKQ==
+	t=1798689567;
+	b=0lRNuyrmjNU9hbG99dDhkKAtob0T0ZWS78UQi6e3syuEKOdI7gkdTPVT5vwtNnLvrrHD
+	 hIRfRLNyQNQQmqnmb41QBlvlLzSEXWO5QjCOEYjFQA/EtKWShWj2Pbwl0usKsf1zDfqLv
+	 zinp1Ui9nRdTfdvG0NP7FA3bNZoIrehLSeQpLnTm6jApKkaai2AdawomjbmULSMxZbgFn
+	 A/QHdCnh9yp8pGNnE+kE/4ZnnFsm6fnlHeWe7LPs3Qphw7+gjzXplWPBcQ57V1sGnHNsy
+	 1SK5czLwoZ/16fhljwVVYhDPPsl3Vkdjulz5E29urwhNpUbEbw5Kha+NaZ8elgpNDxQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798689566;
+	c=relaxed/relaxed; t=1798689567;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2hwZwGJQB56tUEyf5PxOIig4ivTSICM9+lpJEQUDnSw=;
-	b=oMxpxy4LNIAHW/46FXA/Rek280dUGlYwJFYIo4G9cVcPl0aU+5HgUuCoJzMKIe5vVadR
-	 bK/xUaG0y/ph2M6ccMXvl+LiBtX8Nikn7H0+tJyLcOc1IfKZImxaWmMFsiM34bQKv8zSf
-	 i3PbiGadEQI4pzlXhW6EaCQ85blRJGZR3CzVEAC9UubKZnFrkZbwmx7OBEH5YH6doSC+Z
-	 AoI06dDxJ6ZqCZB6C92OTdsRp+NKZIwQcCtyl2ljQhVxFq9thOtpQDNXcfkTv1qwQGVsS
-	 pyQZuJ3s3YW1ENpGj6qZGyJfTkwp1i3mon3J59txmUtpw1UdiRx6CacVW1876rYTRVA==
+	bh=dHa59t2oZ48J5DKhZM7Uo5uoUotxU2OzcKyPj1w7Yk0=;
+	b=hmrr4wQeg5X1M1VEb0WWr/cNDZl8yCKy0DwBlzYVeyXYC1B91wT7mKxTIW3n+987PDHm
+	 aYkJvBPyraj+QM6fgVwX3zzBEDzjQhghVrSV0WGh3XJB9IlyxGzpw3ToKcGU1brW8XGNl
+	 SP9lg0o6RtS44yw1Kk/7R+3LVOoB83HqrnFv7boG35OCNMmvuwcc8VNfHnpZhp45zH4nh
+	 A/2i4CAQX9UMENNJO00R2qB+QhkSYoQOZOtaAd6bUemCANZIEgqVDPKe92Y5XYK73nlNA
+	 FZz5iTxmas3ecXR5z72uHdLbKlijQgFLkJmhEDXwBltRuO3xnSywT+wjmx+U8V0KWmw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CFD891F000DE;
-	Thu, 31 Dec 2026 03:59:25 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5B95E1F008B3;
+	Thu, 31 Dec 2026 03:59:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798689566;
-	bh=2hwZwGJQB56tUEyf5PxOIig4ivTSICM9+lpJEQUDnSw=;
+	s=k20260515; t=1798689567;
+	bh=dHa59t2oZ48J5DKhZM7Uo5uoUotxU2OzcKyPj1w7Yk0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Cb+cvmKQ0QWRq8JRVw2+iF0UkMJRhj8Kufms9Ndbvd51dLpNX7p4RtJFbvqrcL37I
-	 aqb1C3451BT6NI0UlRCA8xLSRvTNd9ty9pqZG40dhwo0fWDMLysmoN/pN7vvDQvr5i
-	 V5DuFJHvQolFGwXR/9/tN/K6qUqdSdwPExeQLdCoJW1lFv6zpvXmhNFuWvS9xCPIVA
-	 iOPaaZ1KxIJTUO5FkZfIc4aYWjzgZoa95dfJ5xnlpV7yZSC+TTCUChd5fSjaG3tw3V
-	 7qj8Ijp0SEaYZrbf6ILceSzkusb5o0uWsqtYxrjEDwAKN+VRkw8tQOiYTVW2PpfNoX
-	 tkEbueJ8h1wAQ==
+	b=obhMQMoB9vozEFUdnuWs67WT3JdaLqn1QEGfw8oWwqdbNBgu9IvwNQm3tWEpYqjYd
+	 aO2OovE1220jr4dRcApypcuAmAtnMCdq5w1M8xTvTRN8kwBVZhQ+Iq2VuiocYD+Zjy
+	 kSlr5jY93pisSYaFE5NgYoJCQUsIml7sVV/srHCiX2enJHBWYUOL3dtt7tS8Xxt8Dv
+	 SPkaye6VcGbVtRaQ/a4F+GIcs/5Oi0OrrvN+KXDMP78ckA9KFgAqP5tbYJhF9LuQWS
+	 g2Jg2lGqTFfCSsVrtPbML1C3tdli6ugKqnkM3oXeC6MOBJuUiwffQ3uD6O4crOs5fH
+	 KX6PqFHoU66xg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5FCA558D4D;
+	by lkml.kernel.org (Postfix) with ESMTP id DE77D58D55;
 	Thu, 31 Dec 2026 03:59:25 +0000 (UTC)
 From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Wed, 30 Dec 2026 21:59:25 -0600
-Subject: [PATCH net v3 1/3] net: xgene: Remove the MDIO bus in probe only
- after it was set up
+Date: Wed, 30 Dec 2026 21:59:27 -0600
+Subject: [PATCH net v3 3/3] net: mdio: xgene: Return NULL when PHY
+ registration fails
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-kbug-l2876-v3-1-7708486d51db@illinois.edu>
+Message-Id: <20261230-kbug-l2876-v3-3-7708486d51db@illinois.edu>
 References: <20261230-kbug-l2876-v3-0-7708486d51db@illinois.edu>
 In-Reply-To: <20261230-kbug-l2876-v3-0-7708486d51db@illinois.edu>
 To: Iyappan Subramanian <iyappan@os.amperecomputing.com>, 
@@ -96,11 +96,11 @@ To: Iyappan Subramanian <iyappan@os.amperecomputing.com>,
 Cc: Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org, 
  Weidong Wang <weidongw@illinois.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798689564; l=1747;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798689564; l=1291;
  i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=c74lh20nTtSzBVpWKSfnQtrVtX1yj+JbPd82E15pmQ4=;
- b=yf09uYIlkTv7p0KKoNCCXUGZ/2lGDM4tNiJ51XO01KbCGBjH2X9C47krAfHX2kokdyyFsu+KD
- UUKTQYKtwaUCen/cilCgr7pUrh0JFLHWkJaG62d+qlrxODNTczPqz1a
+ bh=kTDVuL2o21EkMm0KdbV3i5rizAnIZwfo9qrsg3B5264=;
+ b=6cWiWG/9Arsg6RPstFZ3Q5fcy+nKe16pu+7vPKROaWuhkCRY2JLqeao4TmRyadVbS9cadGLpT
+ t5PpPkwkkerDcBkXApejVk3r03Ycrg7Tf1wpe50iZqMiBC8lWNaGhzv
 X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
  pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
 X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
@@ -111,55 +111,40 @@ Content-Transfer-Encoding: 7bit
 
 From: Weidong Wang <weidongw@illinois.edu>
 
-The error path of xgene_enet_probe() calls xgene_enet_mdio_remove()
-for an RGMII port without the MDIO driver also when
-xgene_enet_init_hw() or xgene_enet_mdio_config() failed. In both
-cases pdata->mdio_bus is NULL and mdiobus_unregister() dereferences
-it.
+xgene_enet_phy_register() frees the PHY device when
+phy_device_register() fails but still returns the pointer. The ACPI
+path stores it in adev->driver_data, and xgene_enet_phy_connect()
+later passes the freed phy_device to phy_connect_direct(), a
+use-after-free. xgene_mdiobus_register() takes the non-NULL return as
+success.
 
-Call xgene_enet_mdio_remove() only for the failures that follow a
-successful xgene_enet_mdio_config().
+Return NULL after freeing the device. xgene_mdiobus_register() and
+xgene_enet_phy_connect(), which reads the pointer back from
+adev->driver_data, both treat NULL as a failure.
 
-Found by a static analysis tool.
-
-Fixes: 183db4812794 ("drivers: net: xgene: Correct probe sequence handling")
+Fixes: 43b3cf6634a4 ("drivers: net: phy: xgene: Add MDIO driver")
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
- drivers/net/ethernet/apm/xgene/xgene_enet_main.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/net/mdio/mdio-xgene.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/apm/xgene/xgene_enet_main.c b/drivers/net/ethernet/apm/xgene/xgene_enet_main.c
-index 0e3be3a7d6e1..8ffa46fd3eb4 100644
---- a/drivers/net/ethernet/apm/xgene/xgene_enet_main.c
-+++ b/drivers/net/ethernet/apm/xgene/xgene_enet_main.c
-@@ -2080,7 +2080,7 @@ static int xgene_enet_probe(struct platform_device *pdev)
- 			INIT_DELAYED_WORK(&pdata->link_work, link_state);
+diff --git a/drivers/net/mdio/mdio-xgene.c b/drivers/net/mdio/mdio-xgene.c
+index 78475749a625..070c5ef36cb5 100644
+--- a/drivers/net/mdio/mdio-xgene.c
++++ b/drivers/net/mdio/mdio-xgene.c
+@@ -268,8 +268,10 @@ struct phy_device *xgene_enet_phy_register(struct mii_bus *bus, int phy_addr)
+ 	if (!phy_dev || IS_ERR(phy_dev))
+ 		return NULL;
  
- 		if (ret)
--			goto err1;
-+			goto err_rings;
- 	}
+-	if (phy_device_register(phy_dev))
++	if (phy_device_register(phy_dev)) {
+ 		phy_device_free(phy_dev);
++		return NULL;
++	}
  
- 	spin_lock_init(&pdata->stats_lock);
-@@ -2103,13 +2103,16 @@ static int xgene_enet_probe(struct platform_device *pdev)
- 	 * the effects of xgene_enet_napi_add()'s calls to netif_napi_add().
- 	 */
- 
-+	if (!pdata->mdio_driver &&
-+	    phy_interface_mode_is_rgmii(pdata->phy_mode))
-+		xgene_enet_mdio_remove(pdata);
-+
-+err_rings:
- 	xgene_enet_delete_desc_rings(pdata);
- 
- err2:
- 	if (pdata->mdio_driver)
- 		xgene_enet_phy_disconnect(pdata);
--	else if (phy_interface_mode_is_rgmii(pdata->phy_mode))
--		xgene_enet_mdio_remove(pdata);
- err:
- 	xgene_enet_gpiod_put(pdata);
- 	free_netdev(ndev);
+ 	return phy_dev;
+ }
 
 -- 
 2.56.1
