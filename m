@@ -1,107 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798703957;
-	b=qX4c+RcPTiCyVGQ4fsAZiHK4EffiRcF3FeTnd3mX9Jn8R864rLLrtAm/06oSUfUGZVly
-	 s6FsJLn9S43uYC1BpDHr4HVc6Ny+naQg37wprFu1UzTM7XZSF/0uUvkmmIlxUwUKcNIx7
-	 wZgT5JtEK0YgBG2De+FQpArIexpYp48LAi6zSpvZRzzvopGENXFipdjeDrNaseUyhV096
-	 eVefKADXWoN7Z3KEbdMTpisvFLXc4lLvFSwZTYxGTvOAn5WC3ZlAAoTIVXJaJBCMNhDo1
-	 7gdrliLrhAiGWoa8/fZ+ChjFdKsjGj53nV+IuMMW7dv9hMoR3GE1GjD7JGY6cvYx/Xg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=BRxQWs93/3U8Phpvc8SZfPEquIV3x2MMlPPFp5/Mwwk=;
-	b=oP0+mknEtzj59mU1nAr4YqU5Bfv43otByIVeTZ6x7h01K8pK9a/wSdpFTk6yXY6hZWOA
-	 QeRmld32b5kXO+HuSOR+8vWW6AOJnC36zxk0ES/Q1JiqB2IOvyhBt2QHkZI9lIYXMjVhy
-	 p8MJDPukqLKpXl8al033a0EVpdesbwIFmFV7nDTcXlxjEzLOKWIX+p91S2UOgBMp8SvFc
-	 IVR5VBrScisD4CtDmDld4mFJP9BeqiBOcrZjtdVYri2cGlv9LuuwHhE/ojsCnsScv0fGO
-	 qg3pUz4Su4ca6tFPQBrLxQs6rsYvVVL0uPR0ctDKbYd5ayX+sSbYuHWGeG2qE4ihYZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OioICr6m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798704137;
+	b=u+/6aQ2HqI4MphRjDZjjT3p0cXQBPPxp1PvaRTyPSJAbJmWjNe2UyZMX3J10yguP8kxX
+	 O4yCWIoXllyCxx9KQ1nmTUgCpCaNGugOMwi2HT3PZhviHUs1NAhkdG2TNRfWOh4ConxvF
+	 1OfHOwEjmN0OBih/iZAwhH32F49soFLI3DBzueUf7b+nuMLc6UiJ5GXrBafETudnGx5r5
+	 wjsqmp4j169mkqI0lcr3tXwjb13BZ4qpvddZCfkHPCdZikRgn6Vqlqibk14yLLwVBXki8
+	 G5FEAuYn3NffPlbORoRMUvxs+9S2jPDTsooEjzq5fjgoSPu+XEgr3ebfbV3Lx4WBt2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798704137;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=/l8hpHFsd7iAUtuipA/8zffUndYVHlDW5L5Ca+z/rIk=;
+	b=wxxcvRNg6hbWn9sHI0nD4pbaSIl3I/5jsLFcx0SOdrDQhEdyJnKBJ7LL4Hh/0Awg8vc6
+	 oM3tDSph+gmVM6GDRYS8+lCPDCg5oXSYf3zL5IpYquNVIltHexmRwVYYZG2WKWecfh+/F
+	 8M0P7GHqxFXaREfHgYo6gY93fp9eb2xkOSJqS/Lbu8+EZwqVSx950tsOon0sZ7rKn+n2J
+	 1yDg81r4+P8xe3yhFPeSuNIP7PeNuXZS97wGNfkqdhPzooxXfJP+BksQPTEGE2m0ieMSy
+	 aWEnK/wtIkT0ZSDcigviPtwxwUTPXmtdZ1A5ihihsgOFNOgo2ymbsMIIUGhSgosQeZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="nIp/82tG";
+	arc=none smtp.remote-ip=91.218.175.97
+Received: from out-97.mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE5C606A31F
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 07:59:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE5C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475E6606A31F
+	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 08:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 475E6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OioICr6m
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bf45a5ff7aso1233955e9.3
-        for <netdev@vger.kernel.org>; Wed, 30 Dec 2026 23:59:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798703955; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SPDEpA2GQKKH0aqDs59O79eXwPzrxrjtDoqqvz7+76jNdziRuh1/9RyJfneNcOhI7D
-         T571cUN+KhmDrv2ao/hwYZRkB+/IqgYfYipOEAL2vxm9UByPXPMQPGK8xfTaFmUnxe1U
-         c4B/IBXgYbQznPzasJSBkeoDHhBoZnaC3ydt/0RvcPw79IHVsyc8dUG/dMjGA1ZZh5dp
-         prWsfiZFolIv8MuBY0FkhNaWVpRgbCR15ueu5/B/HlW6dMihTDmZy08Jtb8JNs5lhh9Z
-         PnSjBV72mVFgdY/gkkmhFKpvIaWTYXw1iXVzOAJEZj5GxOrc7g7+Es+cYGC8R9y4iEhm
-         ZiMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=BRxQWs93/3U8Phpvc8SZfPEquIV3x2MMlPPFp5/Mwwk=;
-        fh=fRLhHCa5dXOYvqXVlytJU+e5kLl/u9maybvadCRkMRg=;
-        b=fEiIVTcAZ9SeYJLyDN0XvfYQFoL8osR3jLO1y2aBqzy2wIywGktfzQDuC+2G/iyObu
-         ZSbV3oWV+FP/IAG9ao304i42N58+o2sjiP2tFpEJo/mUDlAAeg0BovdbgpI8CZKF7UC9
-         VqDVgbyI+b9yUzpBOWr0SaQc6uUYNR91Uv8BDKWnGLM0JrJaWvcSwU9TDYP0+SADSMcW
-         UXJn1trd5wKtX7ZavPEU6jMQPQYUz8vRTQbolllUqav17EoLnqaYqi+eZDsMePRlckqt
-         Zn4utfE7ey4ocTRaBms9XKKJsgNGMaW6/n28S5wI/XWhG3IfkD7IuSh7Axjrvocy+1Ks
-         WFBw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798703955; x=1799308755; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BRxQWs93/3U8Phpvc8SZfPEquIV3x2MMlPPFp5/Mwwk=;
-        b=OioICr6mXMdxIqfVu3A0uoQixogXne+/o9GfGI/8Ya0nDQy+yimNESNiOYtj4N8bTy
-         0ftHVwbQZi9L0A2DIhymBUMtc4HOlgxNwPA4jJonHJIGsNPjiRoxgRQAWeDaqdqJarEp
-         p7x9InqaBJDyXxuXuiP2IZn3fbvuQCYVq2Ra7uGOLVrTcc31AUkCf2mWmdlX3bjmkqGs
-         2SwylKcWKK4Er8nMXetFNSOWcFxzYiDQoV9WMHIWWb3NqEibJmJdrHcjU3TM97pRmTC1
-         +X355fuGdHbqWisW5nVIZ+CNJkMO9cGIxYzUiPhz5dT9MuUxOd4GqPf9c9CNWSJ4A585
-         7V5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798703955; x=1799308755;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BRxQWs93/3U8Phpvc8SZfPEquIV3x2MMlPPFp5/Mwwk=;
-        b=KQMyFr9bOpg8lLkB1iVbZHb2fjprFWoESEfiudRPiePAyQ8iHbgawR87VfNLGzIRzu
-         H7PrJm7u5DHjr/+j+aoYhoWrhdDbFA9keKj90GOCg0LZvoHGO9E1Bp9cvr6XcuGnJHbm
-         3kKNfWtrk1SsWdOZkWFtihb8jFNlhqTz1af/o7uttKoUWNW33qOMmHFgYtGFO5LVLNfK
-         uVc7uib+kvHWyxjRG4NZXgN1gK0OtX4C/140BEhjPVNkvSzIbmAK2smKutX78ixObVjZ
-         cW8jcSTeMeBMtuKoCmp0xoKde2wY1ofszbW8h28In8MZnqO8S9yl9ngJ+zwGhley5gB7
-         qTYw==
-X-Forwarded-Encrypted: i=1; AL+hErGa5BKVFyYZq8BRh8VktDGcf3HAGGfeY2KK3EdbImwYCREZUZwfb9AjrWuPaAZJ3Nq1DWTlJUI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXUUIIFppjkqwOE2lnuIx4XU7/gIXsWHygiwOgzLNMfz+1vrtd
-	gRCzRKkaQv6rt2ocqGlXFpn612wsrAT7fvby4lEKy42PVAL0bBzm5YRMy9MFMg9x9ao7+xZ6xbA
-	MuNAjWMAfgugi57HPwV9rA0AtS+g5oXI=
-X-Gm-Gg: AZFdTZdf1M/PXkc1ePd3HbpvPpWbTZZQAamkePeq0Iw0u5Ix3QJ6Bezqd+Dnvr+HyUV
-	3nYuhow3S9ubKt5qYnQhBm2h6I+9SQQthcv9egcESeZ4hO/wnQ1K68W98jLgjf3l/j8g9c9TRp7
-	C8bOAzfWfH3gRgVkDNOlZqGk9ViLEqb3NR2GXYHjVIVCObkWF8vSMdwFf8SeVPMf6Lvfk4hijru
-	YJH3DYlOfIsgi5uMdBi2BHHNDAAQjWEWTuad6RrmmIpyPCG0m5A9bOAaeQbd9wVIDPhWpXm2h6C
-	A8Ol6YhGcJlk20F1HALbKcPaJWZz6KeS27y1Q2DslkGQCwhwxd8v5ZBCSmxxyUEQLIL8Z8O+6/s
-	RuFyrKzcpv0fh+lVxvqqZOhlYhTKdC2AyeLDtjhxXap4bUa5lMMoDBxz7XGjwvMKX/1Jsr6MyhO
-	jxO3vtMYmLiKlpxpHnvbWQSKiqnhVHkTr5NUuCBaX8
-X-Received: by 2002:a05:600c:2188:b0:4bb:b884:7ec6 with SMTP id
- 5b1f17b1804b1-4bdcf80d573mr334656435e9.0.1798703955347; Wed, 30 Dec 2026
- 23:59:15 -0800 (PST)
-Received: from 863540050913 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 31 Dec 2026 01:59:12 -0600
-Received: from 863540050913 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 31 Dec 2026 02:57:21 -0500
-In-Reply-To: <CAM0EoMkJqQizkGPDriTidWGUnVrHoX=wSBhWQ6ZHEsYy4Ass-w@mail.gmail.com>
-References: <20261226055012.2343-3-z2ad0nam@gmail.com> <179859192190.2435140.8018061068078739640@kernel.org>
- <20261230081253.15975-1-z2ad0nam@gmail.com> <CAM0EoMkJqQizkGPDriTidWGUnVrHoX=wSBhWQ6ZHEsYy4Ass-w@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nIp/82tG
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pt454TAN9xEOJAMzx5lT/6eVh7v2gzzP/d4Gcc1i3Eg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798704133; v=1; x=1799308933;
+ b=nIp/82tGs3ZB+TEZn2hZ+7wcdVqnMREmiXvqFhKP5eFtTU95D13U+WxgXqU2FKXedYS5w48y
+ 1C9yH9GSHTxwgoakvHlU0BLSWrQPvzvwh0k4xhchY3iwREOcOWqpROr7yt0aBBPfV6QSVxr7ZnT
+ tRTPEhKf1uBa4kcvZ2WADOy8=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 2fcc0685f594fe3c;
+	Thu, 31 Dec 2026 08:02:13 +0000
+X-Mizu-Trace-ID: 2fcc0685f594fe3c
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 31 Dec 2026 16:02:03 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Daniel =?iso-8859-1?Q?L=F3pez?= Gala <daniel@kinetics-systems.ch>
+Cc: Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net] team: require CAP_NET_ADMIN to join the change_event
+ multicast group
+Message-ID: <azYL-83qanr23jcK@fedora>
+References: <179864662381.3979270.10603040572603256224@kinetics-systems.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,40 +68,70 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Sanghyun Park <z2ad0nam@gmail.com>
-Date: Thu, 31 Dec 2026 01:59:12 -0600
-X-Gm-Features: Aa3M54pV9k0Vmklnotcu0BecBQEJzGcY8dOdA1-wPCXWfUbSyF-YXBF2ECT5_3I
-Message-ID: <CAJ3pJaVg7j=kPk4qFA2zR2m5cMWwqN3kZWXPVbAFJ_TKM-3bDA@mail.gmail.com>
-Subject: Re: [PATCH net v4 2/3] net/sched: act_ct: check the link-layer header
- after defragmentation
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev-bot+sashiko@kernel.org, jiri@resnulli.us, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
-	horms@kernel.org, dsahern@kernel.org, idosch@nvidia.com, aconole@ovn.org, 
-	echaudron@ovn.org, i.maximets@ovn.org, netdev@vger.kernel.org, 
-	dev@openvswitch.org, marcelo.leitner@gmail.com, paulb@nvidia.com, 
-	yossiku@nvidia.com, zdi-disclosures@trendmicro.com, aconole@redhat.com, 
-	echaudro@redhat.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179864662381.3979270.10603040572603256224@kinetics-systems.ch>
 
-Hi Jamal,
+On Wed, Dec 30, 2026 at 04:03:49PM +0000, Daniel López Gala wrote:
+> The team generic netlink family sends a notification on its
+> "change_event" multicast group whenever an option or a port of a team
+> device changes. These notifications are built by the same
+> team_nl_send_options_get() and team_nl_send_port_list_get() helpers as
+> the replies to TEAM_CMD_OPTIONS_GET and TEAM_CMD_PORT_LIST_GET. They
+> carry the option values, the ports with their link state and, in
+> loadbalance mode, the traffic counters per hash and per port.
+> 
+> Both GET commands need CAP_NET_ADMIN, but generic netlink lets any user
+> join a multicast group by default. So an unprivileged user in the
+> network namespace of the team device can read all of this.
+> 
+> Such a listener can also disrupt changes made by the administrator.
+> TEAM_CMD_OPTIONS_SET passes on errors from sending the notification, so
+> a failed delivery ends the request with an error and skips the remaining
+> options.
+> 
+> Mark the group with GENL_MCAST_CAP_NET_ADMIN, as was done for gtp in
+> commit db627e71b6da ("gtp: Require 'CAP_NET_ADMIN' when joining the gtp
+> multicast group") and for l2tp in commit 41055751bb7b ("l2tp: require
+> CAP_NET_ADMIN to join the l2tp multicast group").
+> 
+> The group flag checks CAP_NET_ADMIN in the user namespace owning the
+> network namespace, while the GET commands need it in the initial user
+> namespace. Every process that can use the GET commands can therefore
+> still join. libteam sends TEAM_CMD_OPTIONS_GET right after joining and
+> gives up if that fails, so it already needs the privilege.
+> 
+> Tested in a virtual machine: root still joins the group and receives the
+> notifications, uid 65534 gets EPERM, and teamd, teamdctl and teamnl work
+> as before.
+> 
+> Found by Kinetics (https://kinetics-systems.ch) using automated source
+> analysis.
+> 
+> Fixes: 3d249d4ca7d0 ("net: introduce ethernet teaming device")
+> Signed-off-by: Daniel López Gala <daniel@kinetics-systems.ch>
+> ---
+> AI was used to find this bug, write the patch and changelog, and run the
+> tests. I reviewed the change and ran the test myself in a VM.
+> 
+>  drivers/net/team/team_core.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
+> index fb8ac43f4..5040cd575 100644
+> --- a/drivers/net/team/team_core.c
+> +++ b/drivers/net/team/team_core.c
+> @@ -3042,7 +3042,8 @@ int team_nl_port_list_get_doit(struct sk_buff *skb,
+>  }
+>  
+>  static const struct genl_multicast_group team_nl_mcgrps[] = {
+> -	{ .name = TEAM_GENL_CHANGE_EVENT_MC_GRP_NAME, },
+> +	{ .name = TEAM_GENL_CHANGE_EVENT_MC_GRP_NAME,
+> +	  .flags = GENL_MCAST_CAP_NET_ADMIN, },
+>  };
 
-Yes, it is the same principle as 1/3, and v5 does it centrally, in
-inet_frag_reasm_prepare(). That covers OVS as well as act_ct and the
-PRE_ROUTING hook, so it replaces patches 2 and 3. Only br_netfilter and
-6LoWPAN keep the first fragment's header.
+Hmm, do we also need to update Documentation/netlink/specs/team.yaml?
 
-It is more than a memcpy. I make room for the header first, and take
-mac_header, mac_len, protocol and the VLAN tag from the completing skb.
-If that skb has no L2 header, there is nothing to restore and the packet
-goes on.
-
-Two setups that only worked because the fragments took different paths
-will stop working, and two others will skip the nf egress hook. I
-describe them in the cover letter.
-
-v5 also fixes the nf egress bug that sashiko found in 1/3. I will post
-it after a performance test.
-
-Thanks,
-Sanghyun
+Thanks
+Hangbin
