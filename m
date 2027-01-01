@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764198;
-	b=1A9sDY3AS1Sf+uSq2js07Lcnkl1Tug2nC6ftDSbXsU5a8i30S8VJhuxOJdPMHFuvPnNv
-	 QwExpiU1IQA7HUcwOCt7gswRcwZ8IlhUrwfx1/OO653gTRHL0kcR7IsHCqCr5/my79cUv
-	 YocfrniWF1xSW6M7iEcWyX5+ozUkMWVY8sVT94c4aFmeGoaY1eX2W4wKqWYE8k97IjVS9
-	 PA0mXWWe4drKT7znDCNLou682x+87F8DK9/cI3zRGfIdztSDejnJFYq46ivvt3aQ3UZgM
-	 DEnxBxwh+BaT56dVajUzKpzd7NYRb9wTVK8WzcIpgAHw02Fmb+LpQH+FIWeLcoSnxuw==
+	t=1798764193;
+	b=xKVDSo5lM61Mzww2RnJpzkopiCK3n1fC4VcjHROxHurE3MSZ0qNWiNcgabXfSPOgKDEO
+	 YjBUE6wBbgk8YJzqXAD5G42Os94ehowAlv8hvE1TBdDmBIAnYXMdpNmW7ONvP9rwwmUZq
+	 qqF5Jc/IIHmwmncKUATRV/iUzLJubFfCMUWMuJtiGcVYswi09K8XcnBHJXbgpV2Bf6DXJ
+	 e1A048ptkIxL2UEInQpJGQhM7W+ZeY/bcBVyxH2tSAR+eKaOan4GjibnR/nMYkyEF8UAZ
+	 g4O0MXeu69QEfYr/4q2mfV+YmOiuNLbwMWo0MN+VSLUjNFjz47bRCbDJtUsndgzl6Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764193;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=u9hITRqLzXFR1rhYe8TCA37iUJxCYULXs56gtoUI10k=;
-	b=H0Y1TvgPjAcXkA5bq2HNBBn8/fAfIitLeBnSTrNn5VV1Un7hOkTP65CdGxO4zGmghd8F
-	 CCViGnQok0xdvl9BvqATdm9wcBxTywDMgW4QeGKjyvyM/yI7aAXzbsMOGp1zz1XGXbOLG
-	 CvNRjPXcrpO7+LFTWOKtXl//6imsYV50Z8sBnZ5X6o/JudspV+d1mgz6MKw1kF3C8GKCe
-	 2v/SHqnH4T4pL68MKLg8+7ZOYhS7Ckgt0aetgY/LeL+lYNf9yT0FW0EI+dxdLhq0NEMvT
-	 Z30emXFT01DNgm7SJuIeCvy2w39Ly/O5zhVu1bBgQfUka3gn+XyDtRZ1GSKgzVMDmbQ==
+	bh=Nsaar0qNNVLfPUIh6M0zg2FXFag+Tlyh170W5ndvjAE=;
+	b=mgoMFQj1F+R8yd+uxUe8xTxwya+feuc3QQnTre/jDc4kgeg2BbKfrx/YMGTQTg2ffZGv
+	 SgQOYz3G1rWmwiDmILVmrlHsW5qnNbRO9wTVEoLb9SlB+/LjwB5eiEF2aJ8DM9wYBxtZm
+	 ihb5ZfPdEMDQlP3n52dAbxo2H30hXVX/0uhY/yi8iERkP3dHpL0huuA6gWErXtReIgCsi
+	 TdNBGlBUCdHjTzyMeZVbyhamfEfLBfFjRXM1TVch/0cZ5uVLyj4dl9aFWaD/NBTUT0evs
+	 4Jy6Z8d9exzG/gZ44+uA2UEJaymEN/a5Jtps9doaHnlNy0uXHWaGbTTMhdvXn/Lzqgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A7axz3/a";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcsMBsby;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB3E606A684;
-	Fri,  1 Jan 2027 00:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF7A606A31F;
+	Fri,  1 Jan 2027 00:43:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7axz3/a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A6AE1F000CA;
-	Fri,  1 Jan 2027 00:43:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcsMBsby
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992B51F000CA;
+	Fri,  1 Jan 2027 00:43:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798764198;
-	bh=u9hITRqLzXFR1rhYe8TCA37iUJxCYULXs56gtoUI10k=;
+	s=k20260515; t=1798764193;
+	bh=Nsaar0qNNVLfPUIh6M0zg2FXFag+Tlyh170W5ndvjAE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=A7axz3/aExO27xLubCZCpTt38RJ3gIcrxWw247hYDtSjMAUwB4yHW5MxkmcMB/q52
-	 CR8g8NQeeAKshoI7TbbQSITIkMOQy6qOtW343ix+R+CQzwIM84XgVoOKPimPYzpBRu
-	 N2Ww5E0qqEXlytH8Y0oGSqfKHsQhv33zOCrGRl4MmRSibVxctvfNAUmavrLw+ne9m0
-	 HBtS3gABCFu4ucWKdrOZ056LrkXtEyFOJFH4Oxeh2fk/XRD14btrVNqCfDioCicnOQ
-	 wSmZH5fgl142oNTRY0Lv2dbxDl2tMn1ow/jlvdHB2gsNm+9q5EiKgqaAsZ223yX1Uv
-	 mQiUERdP2vnoQ==
-Subject: Re: [PATCH net v11 6/6] selftests/bpf: Grow test_run and generic XDP
- frags after a test run
+	b=BcsMBsby2DVMUBpEucyYuzYoXxWzk/eXkRa709ys3D+VU+3bPoYJ9v7/YVOrlxa05
+	 QArlrTX0t9snm6RWeHxRh/6PyDgKM84nOQDDn1sy68EIpDFCXEnMqToe40UtkCAwWA
+	 HknX1iyDtHi8ft6EbLzwzh4YWCT8TuAuCQCboTF3KXiI+DUN7crQccLV6Mba6jJ12T
+	 yznFRH7n7XThq3txodx93Xuqt4FtDr7afWVqoaxrhJAjbjYqY7Hiiz9g7kA6qxURrd
+	 JlRp550LQGIlJlIv1E64h4rQ066Mt19tTdsIz7DeE1WZq88HQavQPnE3MgzkvH2rXS
+	 TbT8Tra4IMjFQ==
+Subject: Re: [PATCH net v11 3/6] veth: use the frame mem type when running XDP
+ on an xdp_frame
 From: netdev-bot+sashiko@kernel.org
 To: sst@poczta.fm
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -55,10 +55,10 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  horms@kernel.org, andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com,
  song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, memxor@gmail.com,
  emil@etsalapatis.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
-Date: Fri, 01 Jan 2027 00:43:16 +0000
-Message-ID: <179876419603.2435140.17436157360670342043@kernel.org>
-In-Reply-To: <20261229094117.425334-7-sst@poczta.fm>
-References: <20261229094117.425334-7-sst@poczta.fm>
+Date: Fri, 01 Jan 2027 00:43:11 +0000
+Message-ID: <179876419118.2435140.11307683033779815023@kernel.org>
+In-Reply-To: <20261229094117.425334-4-sst@poczta.fm>
+References: <20261229094117.425334-4-sst@poczta.fm>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -79,259 +79,186 @@ you want to address the nit picks below when you respin.
 Low priority / nit picks for your consideration:
 
 New issues:
-- [Low] The commit message does not say that the
-  xdp_adjust_frags_tail_grow_ingress_ifindex subtest is skipped on every…
-- [Low] test_xdp_adjust_frags_tail_grow_lo_after_test_run() in
-  tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c still polls…
-- [Low] selftests/bpf: silent test__skip() calls in new xdp_adjust_tail
-  subtests
+- [Low] At this commit, the comment 'Save original mem info as it can be
+  overwritten' in veth_enable_xdp_range() no longer matches the code.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but at this commit
+  the skb branch of veth_xdp_rcv() still has the mismatched free that…
+- [High] This problem wasn't introduced by this patch, but
+  rq->stats.syncp in drivers/net/veth.c has several concurrent writers…
 
 --
 
-selftests/bpf: Grow test_run and generic XDP frags after a test run
+veth: use the frame mem type when running XDP on an xdp_frame
 
-This commit adds two xdp_adjust_tail subtests covering the frag_size of the
-rxq info a program runs with. The first grows the last frag of a 9000 byte
-test_run packet with ingress_ifindex set to a veth device and expects
-success. The second does a test run, then sends a UDP packet over lo with a
-generic XDP frags program attached and expects the grow to fail with
--EOPNOTSUPP.
+This patch makes veth_xdp_rcv_one() run the XDP program with an on-stack
+xdp_rxq_info whose mem type is set from the frame before the program runs.
+Frags freed by the program are then released according to the frame's own mem
+type, and rq->xdp_rxq is no longer modified on this path.
 
-> - xdp_adjust_frags_tail_grow_ingress_ifindex grows the last frag of a
->   9000 byte test_run packet with ingress_ifindex set to a veth device.
->   test_run allocates PAGE_SIZE frags, so the grow must succeed.
+Link: https://lore.kernel.org/all/DN3QVHST3PUQ.3NINFUW0FL9IW@gmail.com/
+
+> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+> index 482100bce2374..285f3049366fc 100644
+> --- a/drivers/net/veth.c
+> +++ b/drivers/net/veth.c
+
+[ ... ]
+
+> @@ -693,7 +694,8 @@ static struct xdp_frame *veth_xdp_rcv_one(struct veth_rq *rq,
+>  		u32 act;
+>  
+>  		xdp_convert_frame_to_buff(frame, xdp);
+> -		xdp->rxq = &rq->xdp_rxq;
+> +		rxq->mem.type = frame->mem_type;
+> +		xdp->rxq = rxq;
+>  		vxbuf.skb = NULL;
+>  
+>  		act = bpf_prog_run_xdp(xdp_prog, xdp);
+
+[ ... ]
+
+> @@ -717,7 +718,6 @@ static struct xdp_frame *veth_xdp_rcv_one(struct veth_rq *rq,
+>  			goto xdp_xmit;
+>  		case XDP_REDIRECT:
+>  			orig_frame = *frame;
+> -			xdp->rxq->mem.type = frame->mem_type;
 
 [Severity: Low]
-This isn't a bug, but could the changelog mention that this subtest is
-skipped on every page size other than 4K?
+This isn't a runtime bug, but is the comment in veth_enable_xdp_range() in
+drivers/net/veth.c now stale?
 
-In tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c,
-test_xdp_adjust_frags_tail_grow_ingress_ifindex() starts with:
+		/* Save original mem info as it can be overwritten */
+		rq->xdp_mem = rq->xdp_rxq.mem;
 
-	if (getpagesize() != 4096) {
-		test__skip();
-		return;
+With the XDP_TX and XDP_REDIRECT stores in veth_xdp_rcv_one() gone, nothing
+puts a different mem type into rq->xdp_rxq any more.
+
+The remaining writers only write back the value that is already there. In the
+XDP_TX and XDP_REDIRECT cases of veth_xdp_rcv_skb():
+
+		xdp->rxq->mem = rq->xdp_mem;
+
+and in veth_disable_xdp_range():
+
+		rq->xdp_rxq.mem = rq->xdp_mem;
+
+The two in veth_xdp_rcv_skb() also still write to the registered rxq info
+during the NAPI poll, while include/net/xdp.h says its contents "must not be
+updated during driver NAPI/softirq poll".
+
+The next patch in the series, "veth: use the page_pool mem type when running
+XDP on an skb", removes xdp_mem together with the comment, the save and all
+three restores, so this only applies at this point in the series.
+
+>  			if (xdp_do_redirect(rq->dev, xdp, xdp_prog)) {
+>  				frame = &orig_frame;
+>  				stats->rx_drops++;
+
+[ ... ]
+
+> @@ -972,7 +977,7 @@ static int veth_xdp_rcv(struct veth_rq *rq, int budget,
+>  			struct xdp_frame *frame = veth_ptr_to_xdp(ptr);
+>  
+>  			stats->xdp_bytes += xdp_get_frame_len(frame);
+> -			frame = veth_xdp_rcv_one(rq, frame, bq, stats);
+> +			frame = veth_xdp_rcv_one(rq, &rxq, frame, bq, stats);
+
+[Severity: High]
+This is a pre-existing issue, not introduced by this patch, but can the skb
+branch of veth_xdp_rcv() still free page_pool pages with page_frag_free() at
+this commit?
+
+The on-stack rxq is passed only to veth_xdp_rcv_one(). The ndo_start_xmit
+branch still calls:
+
+			skb = veth_xdp_rcv_skb(rq, skb, bq, stats);
+
+which reaches veth_convert_skb_to_xdp_buff() in drivers/net/veth.c. For a
+non-linear skb, that function copies the data into page_pool memory and then
+attaches the registered rxq info:
+
+		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
+			goto drop;
+	...
+	xdp_init_buff(xdp, frame_sz, &rq->xdp_rxq);
+
+veth_enable_xdp_range() registers rq->xdp_rxq as MEM_TYPE_PAGE_SHARED.
+
+If a frags-capable program then shrinks a whole frag away with
+bpf_xdp_adjust_tail(), the call chain is:
+
+veth_xdp_rcv_skb()
+  bpf_prog_run_xdp()
+    bpf_xdp_adjust_tail()
+      xdp_buff_shrink_data()
+        __xdp_return(MEM_TYPE_PAGE_SHARED)
+          page_frag_free()
+
+Would this bypass the page_pool reference accounting, and either trigger the
+"page_pool leak" bad page report or return a page to the allocator while the
+pool or other fragments still use it?
+
+The next patch in the series, "veth: use the page_pool mem type when running
+XDP on an skb", resolves this. It passes the on-stack rxq into
+veth_xdp_rcv_skb() and sets MEM_TYPE_PAGE_POOL before the program runs.
+
+This patch alone does not fix the skb path, so should backports take both
+veth patches together?
+
+>  			if (frame) {
+>  				/* XDP_PASS */
+>  				xdpf[n_xdpf++] = frame;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but are the writers of
+rq->stats.syncp in drivers/net/veth.c mutually exclusive, as u64_stats_sync
+requires?
+
+veth_xdp_xmit(), when called through ndo_xdp_xmit, updates the peer rq's
+stats from the redirecting CPU after dropping xdp_ring.producer_lock:
+
+	spin_unlock(&rq->xdp_ring.producer_lock);
+	...
+	if (ndo_xmit) {
+		u64_stats_update_begin(&rq->stats.syncp);
+		rq->stats.vs.peer_tq_xdp_xmit += nxmit;
+		rq->stats.vs.peer_tq_xdp_xmit_err += n - nxmit;
+		u64_stats_update_end(&rq->stats.syncp);
 	}
 
-The changelog only describes a page size skip (64K) for the second subtest,
-so it reads as if the first one runs everywhere.
+The NAPI poll of the same rq updates the same syncp in veth_xdp_rcv() and
+veth_xdp_flush_bq(), possibly on another CPU.
 
-On 16K and 64K kernels, the ingress_ifindex part of the commit "bpf:
-test_run: Set frag_size on a copy of the rxq info" gets no coverage from
-this subtest.
+Several redirecting CPUs can also pick the same rq, because veth_select_rxq()
+does:
 
-Would it make sense to either note the skip in the changelog or add a larger
-packet case? The BPF program already handles 90000 byte packets for 64K
-pages.
+	return smp_processor_id() % dev->real_num_rx_queues;
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c b/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-> index 43264347e7d77..c7c803fd9241e 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
+and veth_init_queues() sets one RX queue by default.
 
-[ ... ]
+On 32-bit SMP the sequence increment is not atomic, so could two overlapping
+writers leave it odd?
 
-> @@ -355,6 +359,135 @@ static void test_xdp_adjust_frags_tail_grow_64k(void)
->  	bpf_object__close(obj);
->  }
+CPU0                                 CPU1
+u64_stats_update_begin()             u64_stats_update_begin()
+  reads 0, stores 1                    reads 0, stores 1
+u64_stats_update_end()
+  stores 2
+                                     u64_stats_update_end()
+                                       stores 3
 
-[ ... ]
+Readers in veth_stats_rx(), called from veth_get_stats64(), and in
+veth_get_ethtool_stats() would then spin in u64_stats_fetch_begin(), without
+end if no further writer runs.
 
-> +static void test_xdp_adjust_frags_tail_grow_lo_after_test_run(void)
-> +{
+On 64-bit the syncp is a no-op, but can the plain += on peer_tq_xdp_xmit and
+peer_tq_xdp_xmit_err still lose updates when two CPUs transmit to the same
+rq?
 
-[ ... ]
-
-> +	fd = socket(AF_INET, SOCK_DGRAM, 0);
-> +	if (ASSERT_GE(fd, 0, "socket"))
-> +		ASSERT_EQ(sendto(fd, payload, len, 0, (struct sockaddr *)&addr,
-> +				 sizeof(addr)), len, "sendto");
-> +	for (i = 0; i < 100 && skel->data->grow_ret == 1; i++)
-> +		usleep(10000);
-
-[Severity: Low]
-Should test_xdp_adjust_frags_tail_grow_lo_after_test_run() in
-tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c still poll grow_ret
-when socket() or sendto() has failed?
-
-A failed ASSERT_GE() on the socket only skips sendto(), and a failed
-ASSERT_EQ() on sendto() doesn't change control flow.
-
-In both cases no packet was sent, so grow_ret stays 1 and the loop sleeps
-for all 100 iterations of 10 ms. The test then also reports a second,
-misleading failure from the check below:
-
-	if (ASSERT_TRUE(skel->data->grow_ret != 1, "xdp prog saw frags"))
-
-Could either failure jump to the bpf_xdp_detach() step instead, skipping the
-wait and the grow_ret checks?
-
-> +	bpf_xdp_detach(lo, XDP_FLAGS_SKB_MODE, NULL);
-> +
-> +	if (ASSERT_TRUE(skel->data->grow_ret != 1, "xdp prog saw frags"))
-> +		ASSERT_EQ(skel->data->grow_ret, -EOPNOTSUPP, "grow frag on lo");
-
-[ ... ]
-
-> @@ -355,6 +359,135 @@ static void test_xdp_adjust_frags_tail_grow_64k(void)
->  	bpf_object__close(obj);
->  }
->  
-> +/*
-> + * test_run allocates PAGE_SIZE frags, so a program may grow the last one up
-> + * to the end of its page, also when ingress_ifindex picks the rxq info of
-> + * another device.
-> + */
-> +static void test_xdp_adjust_frags_tail_grow_ingress_ifindex(void)
-> +{
-> +	struct xdp_md ctx = { .data_end = 9000 };
-> +	struct test_xdp_adjust_tail_grow *skel;
-> +	struct netns_obj *ns = NULL;
-> +	int err, ifindex, prog_fd;
-> +	__u8 *buf = NULL;
-> +	LIBBPF_OPTS(bpf_test_run_opts, topts,
-> +		.ctx_in = &ctx,
-> +		.ctx_size_in = sizeof(ctx),
-> +	);
-> +
-> +	if (getpagesize() != 4096) {
-> +		test__skip();
-> +		return;
-> +	}
-> +
-> +	skel = test_xdp_adjust_tail_grow__open_and_load();
-> +	if (!ASSERT_OK_PTR(skel, "skel open_and_load"))
-> +		return;
-> +
-> +	ns = netns_new("xdp_adjust_tail_ns", true);
-> +	if (!ASSERT_OK_PTR(ns, "netns_new"))
-> +		goto out;
-> +
-> +	SYS(out, "ip link add veth_xat0 type veth peer name veth_xat1");
-> +	ifindex = if_nametoindex("veth_xat0");
-> +	if (!ASSERT_GT(ifindex, 0, "veth ifindex"))
-> +		goto out;
-> +	ctx.ingress_ifindex = ifindex;
-> +
-> +	buf = malloc(16384);
-> +	if (!ASSERT_OK_PTR(buf, "alloc buf 16Kb"))
-> +		goto out;
-> +	memset(buf, 1, 16384);
-> +
-> +	/* Test case add 10 bytes to last frag */
-> +	topts.data_in = buf;
-> +	topts.data_out = buf;
-> +	topts.data_size_in = 9000;
-> +	topts.data_size_out = 16384;
-> +	prog_fd = bpf_program__fd(skel->progs._xdp_adjust_tail_grow);
-> +	err = bpf_prog_test_run_opts(prog_fd, &topts);
-> +
-> +	ASSERT_OK(err, "9Kb+10b");
-> +	ASSERT_EQ(topts.retval, XDP_TX, "9Kb+10b retval");
-> +	ASSERT_EQ(topts.data_size_out, 9000 + 10, "9Kb+10b size");
-> +out:
-> +	free(buf);
-> +	netns_free(ns);
-> +	test_xdp_adjust_tail_grow__destroy(skel);
-> +}
-> +
-> +/*
-> + * The frags generic XDP gets from skb_pp_cow_data() can be parts of a
-> + * page_pool page, so its rxq info must not allow growing them. test_run
-> + * must not change that for lo.
-> + */
-> +static void test_xdp_adjust_frags_tail_grow_lo_after_test_run(void)
-> +{
-> +	struct sockaddr_in addr = {
-> +		.sin_family = AF_INET,
-> +		.sin_addr.s_addr = htonl(INADDR_LOOPBACK),
-> +		.sin_port = htons(9),
-> +	};
-> +	struct test_xdp_adjust_frags_tail_grow_lo *skel;
-> +	struct netns_obj *ns = NULL;
-> +	static char payload[60000];
-> +	int fd = -1, lo, i, len, prog_fd;
-> +	LIBBPF_OPTS(bpf_test_run_opts, topts,
-> +		.data_in = &pkt_v4,
-> +		.data_size_in = sizeof(pkt_v4),
-> +		.repeat = 1,
-> +	);
-> +
-> +	/* larger than the head generic XDP copies the packet into */
-> +	len = getpagesize() + 500;
-> +	if (len > (int)sizeof(payload)) {
-> +		test__skip();
-> +		return;
-> +	}
-> +
-> +	skel = test_xdp_adjust_frags_tail_grow_lo__open_and_load();
-> +	if (!ASSERT_OK_PTR(skel, "skel open_and_load"))
-> +		return;
-> +
-> +	ns = netns_new("xdp_adjust_tail_ns", true);
-> +	if (!ASSERT_OK_PTR(ns, "netns_new"))
-> +		goto out;
-> +
-> +	SYS(out, "ip link set dev lo up");
-> +	lo = if_nametoindex("lo");
-> +	if (!ASSERT_GT(lo, 0, "lo ifindex"))
-> +		goto out;
-> +
-> +	/* a test run in this netns, before generic XDP sees a packet on lo */
-> +	prog_fd = bpf_program__fd(skel->progs.xdp_grow_frags);
-> +	ASSERT_OK(bpf_prog_test_run_opts(prog_fd, &topts), "test_run");
-> +
-> +	if (!ASSERT_OK(bpf_xdp_attach(lo, prog_fd, XDP_FLAGS_SKB_MODE, NULL),
-> +		       "attach generic XDP"))
-> +		goto out;
-> +
-> +	/*
-> +	 * a linear skb with little headroom: generic XDP copies it into a
-> +	 * page_pool head page and a frag
-> +	 */
-> +	fd = socket(AF_INET, SOCK_DGRAM, 0);
-> +	if (ASSERT_GE(fd, 0, "socket"))
-> +		ASSERT_EQ(sendto(fd, payload, len, 0, (struct sockaddr *)&addr,
-> +				 sizeof(addr)), len, "sendto");
-> +	for (i = 0; i < 100 && skel->data->grow_ret == 1; i++)
-> +		usleep(10000);
-> +	bpf_xdp_detach(lo, XDP_FLAGS_SKB_MODE, NULL);
-> +
-> +	if (ASSERT_TRUE(skel->data->grow_ret != 1, "xdp prog saw frags"))
-> +		ASSERT_EQ(skel->data->grow_ret, -EOPNOTSUPP, "grow frag on lo");
-> +out:
-> +	if (fd >= 0)
-> +		close(fd);
-> +	netns_free(ns);
-> +	test_xdp_adjust_frags_tail_grow_lo__destroy(skel);
-> +}
-> +
->  void test_xdp_adjust_tail(void)
->  {
->  	int page_size = getpagesize();
-
-[Severity: Low]
-This isn't a bug, but could the new subtests print a reason before they
-call test__skip()?
-
-test_xdp_adjust_frags_tail_grow_ingress_ifindex() skips whenever
-getpagesize() != 4096, and
-test_xdp_adjust_frags_tail_grow_lo_after_test_run() skips when len
-(getpagesize() + 500) is larger than sizeof(payload), which happens with
-64K pages.
-
-test__skip() only records the skipped state and prints nothing itself, so
-on those kernels the output shows SKIP with no hint that the page size is
-the cause. Someone reading CI results from a 16K or 64K machine has to go
-to the source to tell this apart from a missing config option or tool.
-
-Would a short printf() before each test__skip() work here, for example:
-
-	printf("%s:SKIP: requires 4K pages, have %d\n",
-	       __func__, getpagesize());
-
-and a similar one in the lo subtest saying that the page size is too
-large for the payload buffer?
+Would a separate syncp for the peer_tq_* counters, updated under the ring
+producer_lock, or per-CPU counters work here?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229094117.425334-1-sst%40poczta.fm
