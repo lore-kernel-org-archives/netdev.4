@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764421;
-	b=rwVvzP+zMGtr1VHRk7barrwocGmES3xiQ7g4zF+cPUMeIzgONBAZzRkYcRU40EhqtBPI
-	 1wHZ9VrlSzad0P+Th0v7U057PM/yn242bp0J+bVECpkCI4n6TWfcRmwNfjO1XAUiRkkii
-	 v9xYCc2yEFIOk1brIcBIjPsdClIPjOC+YSLhZLel5s9H7nq6ExuQSuT9TqL3IxR7wSKjd
-	 S4YCCDJLM5Gkp/Ud42Thmq7cZL7+ugzEguXj3k7vy/ifcnlGqioyzZ2MgUEoZ7lzSKEdQ
-	 9XkF7hAm/RvvXAZC075YppTTGtFENSwygciUtZGlex9JmecmHAms9TWmsJkaon6zcjw==
+	t=1798764426;
+	b=IURYlUWHTp/PCJ4fq4fvEc4gN3lIbPORYpP48S4/6oiglfTd7vYnCZRCG9HmnFz6yjLj
+	 Gl2dr7HshjHr/c2kX8hStP4lsoKfh3FQ8MqBZNdT7AgZ+AA9vYOiBkTVjv54iGePn3h+p
+	 VtAKCkgcVblXJS14lNlUk49arKXFuQ+JLv2Ih6fIh19B5Cz3fWqn4rkaVCiMv+2dpdHvD
+	 1G0piCmqmaCK57s0eqFJ8YJmOWZrsqEwrArQR6kqKabQfbes9QcLzIJ4A+mHfb8/xIlh8
+	 jAvItuZJ47SYVqPdTnkM2CBzbQTIUwD16ggxWURiyBj+HOhX3c6oK+kGVAt1eLF6VWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764426;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=r5IuM4HAwfCjtMhncXX+RAzij4dV7/BYWhVAQVxWMTc=;
-	b=VaiPLYGcqJb8Z5A6arWtKDiThjwKRcGAgl0mOPlT63hKJWc2yCilKTrOpywNX1QGUg5r
-	 oqz7JB2O5a2a61yEzDVuTqDiVlhD9kU69TjqyJDjoaxsoqPF1zLfgeRrpM/1RJKsgOeTQ
-	 OLgObBAapcl8jOBxXlXzCZxRNw65ZAsf7VKfr8Az8jDSP93EGAyoXvTvvr6QmMa4LnOj7
-	 BoqE05+vN0JHiWyCHTZglonUXMMUSe7NFH2Zt/dQXJyas3qcD3kbT/dKiukbAqyEQdxjL
-	 X2xfYs/Z0TfkiuR6SCdUI5cG7BX7/RBMghzNwfEkHUdmTwbEA2OHQjWG1WHtFuuh43w==
+	bh=lb1MD+TntxfZaUSLFfCQ5HE79c/z9I3jl1KYUPEOApM=;
+	b=h5pH3reIcdbW2RtByEUnvO2Wr2N2pc21vdU3T3huzEfBa619RorWl0vw4wewJxkzdeJ3
+	 BJ1clIZsRs0SoNg5y+Tm8SrLSJmo2fXqgBMuyCW9Bm2fAHYJcG3R+aeIuDI/qEQsbl6gg
+	 s7S0AgSoNfqhH0IsX1tZue+iUqhscxnXj8CZERh6vvkI7p7CoLUuSlSqc1YBzRYrGe5+i
+	 2mz0raE7EhnfzZbgBod1euvKmHdtraIzWbZfM+D02nbC9GstbLYBYUy5LrJ3g+oYGQPf4
+	 3/QUkhaWeNfwtLVnUOJibJfEkkDp75VjLTutC/aFy/p0OUGxdX+LiY5xg3TTfiTd7VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DI8QAKH3;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QbsvIHOZ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F92B606A6A7
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:47:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F92B606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BE4606A68E
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0BE4606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DI8QAKH3
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QbsvIHOZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798764420;
+	s=mimecast20190719; t=1798764425;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=r5IuM4HAwfCjtMhncXX+RAzij4dV7/BYWhVAQVxWMTc=;
-	b=DI8QAKH3wpmCBgn2JnQIpjrAcirmEOHmOe8s01L99rSk5LSX6UvczVKBi3MQfWqvVfanYy
-	4OUq9vIMBUhHTLSf5YLwU7z27WpdQyOXrD9XueLaGOu+ipCiWVMO6tpoFN526HughflrkW
-	+G4US810CrLPy9GmOeRbu0F2mO8PTCo=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=lb1MD+TntxfZaUSLFfCQ5HE79c/z9I3jl1KYUPEOApM=;
+	b=QbsvIHOZqJvkRfzTfoDDPguBySgfpxFonJW9cwnVgkcDRGai66yhlqTVwpEBGKklKUc6wt
+	sDOm5d4V6Sl8aCgBmyysGth4LxCb/khfFByny2ixhmuVBw0laH94rgkeoUDd6F6mOGODcv
+	B1jSzj3gr/Ty5q1lx3Tfk9qVFqvWX7k=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-464-BfAaCP8UP76qOTo1NIgtUw-1; Fri,
- 1 Jan 2027 00:46:56 +0000
-X-MC-Unique: BfAaCP8UP76qOTo1NIgtUw-1
-X-Mimecast-MFC-AGG-ID: BfAaCP8UP76qOTo1NIgtUw_1798764415
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-643-5wCi1QeDO-q0aGxpQOQAKA-1; Fri,
+ 1 Jan 2027 00:47:00 +0000
+X-MC-Unique: 5wCi1QeDO-q0aGxpQOQAKA-1
+X-Mimecast-MFC-AGG-ID: 5wCi1QeDO-q0aGxpQOQAKA_1798764419
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D4EE11800743;
-	Fri,  1 Jan 2027 00:46:54 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 38FCE19560A2;
+	Fri,  1 Jan 2027 00:46:59 +0000 (UTC)
 Received: from dhowells-thinkpadp1gen8.rmtgb.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3F8E43753E;
-	Fri,  1 Jan 2027 00:46:52 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 346FE3753F;
+	Fri,  1 Jan 2027 00:46:56 +0000 (UTC)
 From: David Howells <dhowells@redhat.com>
 To: netdev@vger.kernel.org
 Cc: David Howells <dhowells@redhat.com>,
@@ -73,9 +73,9 @@ Cc: David Howells <dhowells@redhat.com>,
 	linux-afs@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net 5/7] rxrpc: Fix ack parsing to mark reneged ACKs as lost for RACK-TLP
-Date: Fri,  1 Jan 2027 00:46:15 +0000
-Message-ID: <20270101004623.2197878-6-dhowells@redhat.com>
+Subject: [PATCH net 6/7] rxrpc: Fix detection of TLP probe response
+Date: Fri,  1 Jan 2027 00:46:16 +0000
+Message-ID: <20270101004623.2197878-7-dhowells@redhat.com>
 In-Reply-To: <20270101004623.2197878-1-dhowells@redhat.com>
 References: <20270101004623.2197878-1-dhowells@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -90,17 +90,58 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-If a packet that was ACK'd becomes NAK'd (ie. the peer discarded it), the
-now-missing packet shouldn't immediately contribute to RACK-TLP's packet
-reordering detection and loss detection by timestamp.  The packet wasn't
-lost due to network issues such as reordering - it was received by the peer
-(and we were informed of such) and then the peer discarded it, requiring a
-resend.
+The AF_RXRPC TLP probe detection implementation is not quite consistent
+with RFC8985 sec 7.4.  The pseudocode outlined in 7.4.2 only operates once
+the probe packet is hard-ACK'd, but AF_RXRPC is setting ->tlp_probe_acked
+for the case where the packet is soft-ACK'd (which may be coincidence
+rather than anything to do with the actual probe).
 
-Fix this by marking reneged ACKs as lost immediately.
+Fix it by making the following changes to bring it in line with the RFC:
+
+ (1) Fix the check to see whether an ACK is a TLP probe response to also
+     check ACKs that would otherwise be discarded as being out of order.
+
+ (2) Don't try and set summary.tlp_probe_acked from soft ACKs or during Tx
+     window rotation on a hard ACK.  summary.tlp_probe_acked is removed.
+
+ (3) The 7.4.2 pseudocode only examines the ACK that results in the TLP
+     probe packet being hard-ACK'd, so do that here too.  Change the code
+     to determine if the ACK is a probe response by cross-referencing the
+     serial number.  This is stored in summary.tlp_probe_ack and thence
+     used by rxrpc_tlp_process_ack().
+
+ (4) A new field, call->tlp_probing, is added to keep track of whether
+     we're actually in the process of doing TLP probing.  This is separate
+     to call->tlp_serial as the process of probing may conclude before we
+     get a probe response ACK from the peer.
+
+ (5) Initialise the TLP state before sending a probe.  The current probe is
+     abandoned, even if the ACK is not yet received.  Rx ACKs are a bit
+     more capable than TCP ACKs and can refer directly to the DATA packet
+     that triggered them.
+
+ (6) Fix clearing the probe serial if the highest ACK'ed serial reported by
+     the peer exceeds call->tlp_serial rather than comparing against
+     summary.acked_serial which might be 0 (invalid).
+
+ (7) Set call->tlp_rtt_taken when a probe is sent so that probing is
+     skipped if no new RTT sample has been collected.
+
+A couple of other changes are also made:
+
+ (8) Add a function rxrpc_end_loss_probe() to abstract out the cleaning up
+     of the in-progress probing state.
+
+ (9) Add a comment to note that the 7.4.2 pseudocode leaves the default
+     case undefined.
+
+(10) Switch the after(x,y) check at the top of rxrpc_tlp_process_ack() to
+     !after_eq(y,x) to better match the RFC.
+
+Note that the changes in items 4 & 5 will also be used to help keep count
+of in-flight packets in a future patch.
 
 Fixes: 7c482665931b ("rxrpc: Implement RACK/TLP to deal with transmission stalls [RFC8985]")
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261020201258.290827-1-dhowells%40redhat.com
 Signed-off-by: David Howells <dhowells@redhat.com>
 cc: Marc Dionne <marc.dionne@auristor.com>
 cc: Jeffrey Altman <jaltman@auristor.com>
@@ -112,74 +153,217 @@ cc: Simon Horman <horms@kernel.org>
 cc: linux-afs@lists.infradead.org
 cc: stable@vger.kernel.org
 ---
- net/rxrpc/ar-internal.h |  4 ++++
- net/rxrpc/input.c       |  4 +++-
- net/rxrpc/input_rack.c  | 17 +++++++++++++++++
- 3 files changed, 24 insertions(+), 1 deletion(-)
+ net/rxrpc/ar-internal.h |  9 ++++++++-
+ net/rxrpc/input.c       | 29 ++++++++++++++++++-----------
+ net/rxrpc/input_rack.c  | 35 ++++++++++++++++++++++++++---------
+ net/rxrpc/output.c      |  1 +
+ 4 files changed, 53 insertions(+), 21 deletions(-)
 
 diff --git a/net/rxrpc/ar-internal.h b/net/rxrpc/ar-internal.h
-index f0c8cbcc5dd5..20dd6bb86b63 100644
+index 20dd6bb86b63..1921b84f14b5 100644
 --- a/net/rxrpc/ar-internal.h
 +++ b/net/rxrpc/ar-internal.h
-@@ -1257,6 +1257,10 @@ void rxrpc_input_rack(struct rxrpc_call *call,
- 		      struct rxrpc_ack_summary *summary,
- 		      struct rxrpc_txqueue *tq,
- 		      unsigned long new_acks);
-+void rxrpc_input_reneged_acks(struct rxrpc_call *call,
-+			      struct rxrpc_ack_summary *summary,
-+			      struct rxrpc_txqueue *tq,
-+			      unsigned long reneged_acks);
- void rxrpc_rack_detect_loss_and_arm_timer(struct rxrpc_call *call,
- 					  struct rxrpc_ack_summary *summary);
- ktime_t rxrpc_tlp_calc_pto(struct rxrpc_call *call, ktime_t now);
+@@ -832,6 +832,7 @@ struct rxrpc_call {
+ 	bool			rack_dsack_round_none; /* T if dsack_round is "None" */
+ 	bool			rack_reordering_seen; /* T if detected reordering event */
+ 	enum rxrpc_rack_timer_mode rack_timer_mode; /* Current mode of RACK timer */
++	bool			tlp_probing;	/* T if TLP is probing */
+ 	bool			tlp_is_retrans;	/* T if unacked TLP retransmission */
+ 	rxrpc_serial_t		tlp_serial;	/* Serial of TLP probe (or 0 if none in progress) */
+ 	rxrpc_seq_t		tlp_seq;	/* Sequence of TLP probe */
+@@ -898,7 +899,7 @@ struct rxrpc_ack_summary {
+ 	bool		rtt_sample_avail:1;	/* T if RTT sample available */
+ 	bool		in_fast_or_rto_recovery:1;
+ 	bool		exiting_fast_or_rto_recovery:1;
+-	bool		tlp_probe_acked:1;	/* T if the TLP probe seq was acked */
++	bool		tlp_probe_ack:1;	/* T if this ACK explicitly refs the probe */
+ 	u8 /*enum rxrpc_congest_change*/ change;
+ };
+ 
+@@ -1268,9 +1269,15 @@ void rxrpc_tlp_send_probe(struct rxrpc_call *call);
+ void rxrpc_tlp_process_ack(struct rxrpc_call *call, struct rxrpc_ack_summary *summary);
+ void rxrpc_rack_timer_expired(struct rxrpc_call *call, ktime_t overran_by);
+ 
++static inline void rxrpc_end_loss_probe(struct rxrpc_call *call)
++{
++	call->tlp_probing = false;
++}
++
+ /* Initialise TLP state [RFC8985 7.1]. */
+ static inline void rxrpc_tlp_init(struct rxrpc_call *call)
+ {
++	rxrpc_end_loss_probe(call);
+ 	call->tlp_serial = 0;
+ 	call->tlp_seq = call->acks_hard_ack;
+ 	call->tlp_is_retrans = false;
 diff --git a/net/rxrpc/input.c b/net/rxrpc/input.c
-index cb34b428336e..cd931c0a6678 100644
+index cd931c0a6678..0774780df8c9 100644
 --- a/net/rxrpc/input.c
 +++ b/net/rxrpc/input.c
-@@ -888,7 +888,7 @@ static void rxrpc_input_soft_ack_tq(struct rxrpc_call *call,
- 				    rxrpc_seq_t *lowest_nak)
- {
- 	unsigned long prev_sack_mask = 0, flipped, new_acks = 0;
--	unsigned long a_to_n, n_to_a = 0;
-+	unsigned long a_to_n = 0, n_to_a = 0;
- 	int new, a, n, prev_sack_nr;
- 
- 	/* The SACK table could be shorter than the previous. */
-@@ -957,6 +957,8 @@ static void rxrpc_input_soft_ack_tq(struct rxrpc_call *call,
- 	if (summary->acked_serial)
- 		rxrpc_input_soft_rtt(call, summary, tq);
- 
-+	if (unlikely(a_to_n))
-+		rxrpc_input_reneged_acks(call, summary, tq, a_to_n);
+@@ -268,8 +268,6 @@ static bool rxrpc_rotate_tx_window(struct rxrpc_call *call, rxrpc_seq_t to,
+ 			/* Packet directly hard ACK'd. */
+ 			tq->nr_reported_acks++;
+ 			rxrpc_input_rack_one(call, summary, tq, ix);
+-			if (seq == call->tlp_seq)
+-				summary->tlp_probe_acked = true;
+ 			summary->nr_new_hacks++;
+ 			__set_bit(ix, &tq->segment_acked);
+ 			trace_rxrpc_rotate(call, tq, summary, seq, rxrpc_rotate_trace_hack);
+@@ -281,8 +279,6 @@ static bool rxrpc_rotate_tx_window(struct rxrpc_call *call, rxrpc_seq_t to,
+ 			/* Soft NAK -> hard ACK. */
+ 			call->acks_nr_snacks--;
+ 			rxrpc_input_rack_one(call, summary, tq, ix);
+-			if (seq == call->tlp_seq)
+-				summary->tlp_probe_acked = true;
+ 			summary->nr_new_hacks++;
+ 			__set_bit(ix, &tq->segment_acked);
+ 			trace_rxrpc_rotate(call, tq, summary, seq, rxrpc_rotate_trace_snak);
+@@ -962,11 +958,6 @@ static void rxrpc_input_soft_ack_tq(struct rxrpc_call *call,
  	new_acks |= n_to_a;
  	if (new_acks)
  		rxrpc_input_rack(call, summary, tq, new_acks);
-diff --git a/net/rxrpc/input_rack.c b/net/rxrpc/input_rack.c
-index bd29c53af04a..22c063e294da 100644
---- a/net/rxrpc/input_rack.c
-+++ b/net/rxrpc/input_rack.c
-@@ -142,6 +142,23 @@ void rxrpc_input_rack(struct rxrpc_call *call,
- 	trace_rxrpc_rack_update(call, summary);
+-
+-	if (call->tlp_serial &&
+-	    rxrpc_seq_in_txq(tq, call->tlp_seq) &&
+-	    test_bit(call->tlp_seq - tq->qbase, &new_acks))
+-		summary->tlp_probe_acked = true;
  }
  
-+/*
-+ * Mark packets that flipped from Acked to Nacked in the SACK table as being
-+ * lost.
-+ */
-+void rxrpc_input_reneged_acks(struct rxrpc_call *call,
-+			      struct rxrpc_ack_summary *summary,
-+			      struct rxrpc_txqueue *tq,
-+			      unsigned long reneged_acks)
-+{
-+	while (reneged_acks) {
-+		unsigned int ix = __ffs(reneged_acks);
-+
-+		__clear_bit(ix, &reneged_acks);
-+		rxrpc_rack_mark_lost(call, tq, ix);
-+	}
-+}
-+
  /*
-  * Update the reordering window [RFC8985 6.2 Step 4].  Returns the updated
-  * duration of the reordering window.
+@@ -1141,7 +1132,7 @@ static void rxrpc_input_ack(struct rxrpc_call *call, struct sk_buff *skb)
+ 	/* Discard any out-of-order or duplicate ACKs (outside lock). */
+ 	if (!rxrpc_is_ack_valid(call, hard_ack, prev_pkt)) {
+ 		trace_rxrpc_rx_discard_ack(call, summary.ack_serial, hard_ack, prev_pkt);
+-		goto send_response; /* Still respond if requested. */
++		goto check_for_tlp_probe; /* Still respond if requested. */
+ 	}
+ 
+ 	trailer.maxMTU = 0;
+@@ -1219,8 +1210,24 @@ static void rxrpc_input_ack(struct rxrpc_call *call, struct sk_buff *skb)
+ 	 */
+ 	rxrpc_congestion_management(call, &summary);
+ 	rxrpc_rack_detect_loss_and_arm_timer(call, &summary);
++
++check_for_tlp_probe:
++	/* Check to see if the ACK is a TLP probe response, even if the ACKs
++	 * may have come out of order.  A TLP response ACK could be of one of a
++	 * number of types, but we can detect it purely by checking the serial
++	 * number it references.
++	 */
++	if (call->tlp_serial && summary.acked_serial == call->tlp_serial)
++		summary.tlp_probe_ack = true;
++
+ 	rxrpc_tlp_process_ack(call, &summary);
+-	if (call->tlp_serial && after_eq(summary.acked_serial, call->tlp_serial))
++
++	/* Once we're no longer probing, forget about the probe if the peer
++	 * reports having seen it or packets beyond it.
++	 */
++	if (call->tlp_serial &&
++	    !call->tlp_probing &&
++	    after_eq(call->acks_highest_serial, call->tlp_serial))
+ 		call->tlp_serial = 0;
+ 
+ send_response:
+diff --git a/net/rxrpc/input_rack.c b/net/rxrpc/input_rack.c
+index 22c063e294da..c8d70e13d588 100644
+--- a/net/rxrpc/input_rack.c
++++ b/net/rxrpc/input_rack.c
+@@ -339,9 +339,11 @@ void rxrpc_tlp_send_probe(struct rxrpc_call *call)
+ 	 * have taken a new RTT sample since last probe or the start of
+ 	 * connection.
+ 	 */
+-	if (!call->tlp_serial &&
++	if (!call->tlp_probing &&
+ 	    call->tlp_rtt_taken != call->rtt_taken) {
+-		call->tlp_is_retrans = false;
++		rxrpc_tlp_init(call);
++		call->tlp_rtt_taken = call->rtt_taken;
++
+ 		if (after(call->send_top, call->tx_transmitted) &&
+ 		    rxrpc_tx_window_space(call) > 0) {
+ 			/* Transmit the lowest-sequence unsent DATA */
+@@ -349,6 +351,7 @@ void rxrpc_tlp_send_probe(struct rxrpc_call *call)
+ 			rxrpc_transmit_some_data(call, 1, rxrpc_txdata_tlp_new_data);
+ 			call->tlp_serial = call->tx_last_serial;
+ 			call->tlp_seq = call->tx_transmitted;
++			call->tlp_probing = true;
+ 			trace_rxrpc_tlp_probe(call, rxrpc_tlp_probe_trace_transmit_new);
+ 			in_flight = rxrpc_tx_in_flight(call);
+ 		} else {
+@@ -356,6 +359,7 @@ void rxrpc_tlp_send_probe(struct rxrpc_call *call)
+ 			call->tx_last_serial = 0;
+ 			rxrpc_resend_tlp(call);
+ 			call->tlp_is_retrans = true;
++			call->tlp_probing = true;
+ 			trace_rxrpc_tlp_probe(call, rxrpc_tlp_probe_trace_retransmit);
+ 		}
+ 	} else {
+@@ -374,34 +378,47 @@ void rxrpc_tlp_send_probe(struct rxrpc_call *call)
+ 
+ /*
+  * Detect losses using the ACK of a TLP loss probe [RFC8985 7.4].
++ *
++ * This checks for a repair directly effected by the loss probe itself or a
++ * detection of duplicate data with no hole left behind.
+  */
+ void rxrpc_tlp_process_ack(struct rxrpc_call *call, struct rxrpc_ack_summary *summary)
+ {
+-	if (!call->tlp_serial || after(call->tlp_seq, call->acks_hard_ack))
++	if (!call->tlp_probing || !after_eq(call->acks_hard_ack, call->tlp_seq))
+ 		return;
+ 
++	/* There is a probe in progress and the hard-ACK point has moved such
++	 * that the packet used as the probe has been hard-ACK'd.  Note that
++	 * this does not necessarily mean that the peer has seen the probe yet
++	 * or that we've received an ACK for it.
++	 */
++
+ 	if (!call->tlp_is_retrans) {
+ 		/* TLP of new data delivered */
+ 		trace_rxrpc_tlp_ack(call, summary, rxrpc_tlp_ack_trace_new_data);
+-		call->tlp_serial = 0;
++		rxrpc_end_loss_probe(call);
++
+ 	} else if (summary->ack_reason == RXRPC_ACK_DUPLICATE &&
+-		   summary->acked_serial == call->tlp_serial) {
++		   summary->tlp_probe_ack) {
+ 		/* General Case: Detected packet losses using RACK [7.4.1] */
+ 		trace_rxrpc_tlp_ack(call, summary, rxrpc_tlp_ack_trace_dup_acked);
+-		call->tlp_serial = 0;
++		rxrpc_end_loss_probe(call);
++
+ 	} else if (after(call->acks_hard_ack, call->tlp_seq)) {
+ 		/* Repaired the single loss */
+ 		trace_rxrpc_tlp_ack(call, summary, rxrpc_tlp_ack_trace_hard_beyond);
+-		call->tlp_serial = 0;
++		rxrpc_end_loss_probe(call);
+ 		// TODO: Invoke congestion control to react to the loss
+ 		// event the probe has repaired
+-	} else if (summary->tlp_probe_acked) {
++
++	} else if (summary->tlp_probe_ack) {
+ 		trace_rxrpc_tlp_ack(call, summary, rxrpc_tlp_ack_trace_acked);
+ 		/* Special Case: Detected a single loss repaired by the loss
+ 		 * probe [7.4.2]
+ 		 */
+-		call->tlp_serial = 0;
++		rxrpc_end_loss_probe(call);
+ 	} else {
++		/* The RFC leaves the default case undefined. */
+ 		trace_rxrpc_tlp_ack(call, summary, rxrpc_tlp_ack_trace_incomplete);
+ 	}
+ }
+diff --git a/net/rxrpc/output.c b/net/rxrpc/output.c
+index 57fae49e9ce8..1ffafac880f9 100644
+--- a/net/rxrpc/output.c
++++ b/net/rxrpc/output.c
+@@ -609,6 +609,7 @@ static size_t rxrpc_prepare_data_packet(struct rxrpc_call *call,
+ 		/* Sending TLP loss probe [RFC8985 7.3]. */
+ 		call->tlp_serial = serial - 1;
+ 		call->tlp_seq = seq - 1;
++		call->tlp_probing = true;
+ 	} else if (start_tlp) {
+ 		/* Schedule TLP loss probe [RFC8985 7.2]. */
+ 		ktime_t pto;
 
