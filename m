@@ -1,102 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798814279;
-	b=BcA0KrD2M8gMKeb9VEzoeost7NZGqUR13bOYGi7JlE5ZaOpRTt1vDa+vwqn2dnybP0Ef
-	 FXRRqtnJUFwqPmKt4tVXhV/1br8E+dzoAewcK3Vm7fybcD9fWKvJDhYPrvlQVO6nOrg1j
-	 friqbFAXufS6b7DTgBkhdCAgKNy8QeLicXJnb7eBsZQrxsnMXMxrv/01GIlz7mBvtiy4N
-	 JZxJ75lR+O+GAXMVa13nmHMRz8RPp4y/GMf3rfzjatONZkyhR2tr7vJCeo8hqFpsBWKB+
-	 aFrAbO7C7yH+fdG7EsuIHj71DJ4iT9Wok7mSUiFTH5GW6kj9HFpqmsMNKSTPbavNjug==
+	t=1798814615;
+	b=BPc8ukL1jZrCeVZ6fhy0wCY4s0H6N0hKgzkgfZ8oo/HyWcHRSuel0EMtzFXtsh3JI0pa
+	 Uta+r6rEW2eKeUIjvVrpe4c7qBhAUhbLHV0uHVAZkoc3KRq+8h9NTDQARohl4Goo648AB
+	 bp3m3peF5wFyUigRqI1OLboZ4/ey17OSdO25LT2nOYc6QMtvwtxTRSdSPihO4TxYam3+w
+	 8auTlh/YDqvwsM+4NDS5G+/wQSIerAYrcAKMFAWly4fhHR0S/TQj7WGlPFsKj/JMfs7hK
+	 zbgXFIaZy8nS/IxZ852YlVAK8xCGKSIjM1zjVSVlzoqhPUo/fDZ7Slr+n3w2mgktKLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798814279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798814615;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=do+ooVOXuQnta1en545MuH/YvdOC9p6zigNID4hqxU4=;
-	b=4yD/W47smqpe99Wz27hfAB8b83tF2/cOM8yZ/R6IzSZunBSna6Le9+KDOIUhhUeJcxM/
-	 VGSmj6c8TiqmrYoA0qMGBJ8nBAbQZEXRytS/CIYYRrjAR1fFksGhsq56PJwOI/AH9C/XL
-	 QEKpEpGBslfokx8NhJVbmgQD4YxpkZ/ofVs8U919+j2bmSFI4z1/Cp39OWhdLkTxUEtpd
-	 1rqRIxmjbyxL6BSfCoeBg1vdR+0bhbmk/nmUNDOeFCvRQPXxo7zwOvXAYrfoN1XyzN6iW
-	 h0+IeT1AoflYLzFH8OhlyXlArb0IPLoQMVo3GiFG8MQvFXT0wJ20PQZplv1YiZvMZZQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ruSzcn37PepjnYLiJ3RfjKXya0g9bH+kOhCbfxdwaTU=;
+	b=jwcftR8auIqYM9DEOZa6mVuvFTb7zbyaV1Ta03kxwBr9GcFxD2y1BSSWt6a/eInmQfg1
+	 h6hBqt7Scs/yiPzzdMmswazyRO3VRnmUWloU1PuZsnsWpsc1vIwnBXa8VJYLiSrfd3B3x
+	 E9Jgg/bEgXamOqU0ZBOprmrtpqIij9ujq6S/As5mp9AqmikTdWvQHSZjTvaxHTV5+/hFG
+	 AyTcLhPLLWYukxVHpZLFX+Cq8ZxqARJgKNoEa5GSz90nQbS77hHHWJytPjkDmS1jhGSdd
+	 YnIeyBwAMUg7kFrAy5NbRH/TUVNb8x1XJf/H2IONKN4ayfGbbBDTHBLUEwQh2hz1jRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gVCRL02B;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dmarc=pass header.from=zomp.com;
+	spf=pass smtp.mailfrom=zomp.com;
+	dkim=pass header.d=zomp.com header.i=@zomp.com header.a=rsa-sha256 header.s=google header.b=iUxAljBO;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1700606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 14:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1700606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11523606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 14:43:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11523606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zomp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zomp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gVCRL02B
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce4b60621f4so1112378a12.2
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 06:37:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=zomp.com header.i=@zomp.com header.a=rsa-sha256 header.s=google header.b=iUxAljBO
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-926505c05cbso73191616d6.3
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 06:43:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798814278; x=1799419078; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=do+ooVOXuQnta1en545MuH/YvdOC9p6zigNID4hqxU4=;
-        b=gVCRL02B4z/Bipyq/gvUWHYp8NpBnAP1em7fzhmae6CzgXDPdhEMZEBg7/Hpg/pyvN
-         9624aBnBsUhaJFVcsZYSsXAni+LW7xSoOG6P0ub00JqH/+1VWbMDg6PMyvKeZCgFOJdL
-         daeIXyOATt0CLeHub6Mcofg1n5ulW4EuPZ51JelI8E2lIMOj7ndrFqL3pzMi7JFow6I8
-         aEjUlJ7vME18KDYbOAx5GVORwAuT9EFPfwTszgaf71RU8zGeamquuYoLclOaBoXSOG47
-         jxGtP6bE5DfkPoAP8igazt+HrOmPIZ5YR4H6CYMhBcCTUdAS8CMoneSk8vPQ4f4dRu9D
-         q+LQ==
+        d=zomp.com; s=google; t=1798814614; x=1799419414; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ruSzcn37PepjnYLiJ3RfjKXya0g9bH+kOhCbfxdwaTU=;
+        b=iUxAljBOO/JZlQhMtWpF2u3K+IV5UHN4q4zc17TqI0N4s3aXTkv/UHQCjiYwacszO/
+         aF/3Fnx3Cfnd2jW4CRfQjyqQGtqHuAwbAqXUmtCFkLw6lvjdfaXEnLWTtBkoSIHJXsqp
+         2ZEE8HXAcnqskKIM0K+6DfeoTC5Fmoccexv5/C1F1GgQilxHEd+WFOyEsIdQg+8XT+ip
+         WSHMU3+qm1FbG6BZZvU2fKTFbwrOtouonp8OywPB+OFd5jTPyy6lp1TdeCpoz/DfOMF9
+         Y1GeXebs8VLSQtu7LqUm6nxNrMdEALqUaAoh6i0RCDR2KHlkrvcchYHMi2oFHJp3Pl4b
+         ak9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798814278; x=1799419078;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=do+ooVOXuQnta1en545MuH/YvdOC9p6zigNID4hqxU4=;
-        b=Jfi6WHr7QYCHpVNmjHxV3ryrTRDdYtMmh4Ek4+jEgXZEZsY0EG7cBnuXmnDL6hfQ19
-         Fv+hwnDqzcUfDvrhd67WIPWrIJCWxxEKCnMwM9hs0E/K3LY9cD21mbNqDtH/Ducw0Iz9
-         66RpXbZYVLthql3n50QQ3igChIGwKSAPT1Ve8ChkAAC+1hHNSptXDyRfGxuqAtyrJj2Y
-         E40xP6D0K3K3zXv2Cc0DHCwueQwlmobqQ1+ijwXors26t1giKabuLMQxEqJmYihHcCeg
-         ANJphLV4R/fHIq0/SEgcFoQ1N6KAA1n5YOt4tthxoRegDm9iZwSENsLrYtRis45DOp+b
-         CHHw==
-X-Forwarded-Encrypted: i=1; AL+hErFwUICCfQpHtBjBHxP/Fp+rTLgGJohgIlVOSGcKS9RdMf+1npewqB71T/2djcMJq125TpdOZ8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGG8e0jmyF2mIbxjWNuPhiB6qVb/ucSsmPO2GSHRUKSPv/ueqZo
-	gPbr215PPN7nSAaAAlQmh2f1p815g8RUNC0N4WS2pch8tEW2P9rwjWmQ
-X-Gm-Gg: AZFdTZdhb/AlBOHFj6iJgZeE31s+vwRfcGNRsJS4YGNEIoLCWcLTaK+1VveXi2s8dTZ
-	goNGmjzSWKA79HLkQNFY09hUEgTXE7tPWVOKHnjgvdpTTyBdOjLYgnDE0/+xXD58VJCW97rVkB5
-	jt6cLzvjtu+TnYWopLF8v6bTgBdYYaD2n04Miz8R1j6J3Mp4KYWk4ueDmqgfEbB6BpnwFL4hd/i
-	UsyIYqMz6HO1hludOAx5N5MOHBNMaXulA2S9EGBNJwi+aFaO2G0RlFLEDGdizGJGi60yMDkaYXG
-	T/cr4EfLplo+3eMmnJ+HoAz4Hq6ISWtBzNTwSxL0KYjzX0Ur+yhMckwVW4WRYEjUob5vgZLDHBB
-	alFzhy2DDKDw83JcQrniJg6qwsYNfYSZEM6nVY6ctHcK08VYYHbGO43jfQwxTuXhMvZ81aI4bYg
-	vKOjCKwx/g+hbSRGjSN/Ez8oFmRyVtMurJVH9DHRDf6Eg3Hyqy0NR/JSfcqWX4NJ0kG7f4A5KyW
-	6WLUEacjZhNi/AEH9ZcPq9jqVomeLAeTTz6+GodovkadzEvUIrzV4d0qEmWkz74JlQaEajHpRKe
-	/rdduRbq2ztgUtVTixEztJu8yYhgCzfixKDPk5zCcl4r2nbsa8rD+vHnBizJQeoqwAkjTIYGdbW
-	F31zKhsaVlMQ=
-X-Received: by 2002:a17:90a:d2d0:b0:3bc:74d:bab5 with SMTP id 98e67ed59e1d1-3bc074dbc70mr18717327a91.60.1798814278205;
-        Fri, 01 Jan 2027 06:37:58 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm53599107a91.13.2027.01.01.06.37.55
+        d=1e100.net; s=20260707; t=1798814614; x=1799419414;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ruSzcn37PepjnYLiJ3RfjKXya0g9bH+kOhCbfxdwaTU=;
+        b=GgB5X2ab3lHaHRYC8+WyG+ufSmxsPZH2nFkWkvuZOfIpz8wtLDOGUqyBT1Pyl1SxqS
+         rXyurwUrGgL61NgN/JKHdxuzu2CjdRYT58c0IX21pUcD/7WGI4cSnwFxM0X0iVSQXdtf
+         wSYmNiwfq39nHoelrLeFNKazDvMNVU+l7hf/FxI00Hop8HjmlDLuWnEbkBGzeVORYh7v
+         wwiBbkz69lwEn5+sE1Vl5xKpTM/4fJk9eX9oU1APhWvCLOL8FT1fVwjF8Zoqk5pDDM+c
+         Bc2yzZhQx9pyCf/1d5sW/OwZmkDrAIHXAX2zCU8mbDImxA986FuJdb70o538BkI+a48A
+         0SIg==
+X-Gm-Message-State: AB4q+uH9nP6qhL0oNhfqfMBKiwzxVAAwvJAosxVEa0jqID+indB0I7BE
+	L8qGJMEcjoQ01vMgy2wWotIZodUU2fMFA+peXc1fMzgp9fdgx6rq7oLcIS/mYxVNXkB7AUFg9vA
+	jsDFBqsc=
+X-Gm-Gg: AZFdTZf3DRg8gOyhsuDtkuQ1iifG9BP3gKWKkXO7KVNzgsUY8oeuFKcZR5X034e0TtB
+	uNAJFHceKiiN8mxsF/egQfQxrM+vu5M3NvVnezgy1Q0vcIzx33Y4ei3ual84bceGhNQBRTxejrc
+	zgd6wcNhMWw5V5GQQ3xJVLWuUTS1BzuqQRAGsGdkHRukFu0V8OECYAQL7QjJq2cvVtF9CnALJHF
+	GV5wEqRpa88Haa+AIl5FNpQwQVaGJhW3w7km8Yzkb8rFAJoukPOUAlAzdn4apPWvh6b22BBzda4
+	HEjui8k9uNQIRENKBtSNSRezdKm7gl3pG1gZhrLmA3kgxnlNls8+e0cr/XwNR+cKF047LVAQOwd
+	7ymMB7r9gG9STYfaIBHZfkSHTaWP0Zj7/a0Ol7C6mao39udzhMNRCO18yRlru4B2dP3vPky+TRS
+	f6gZmLm4cSaD+zj/oI7CNWfPoVjM6yxWVhgSje/iP/iM01OZdznwuOh9QkkrbU1tJpHgTerW1F1
+	SZYpwwRB3mGOI7uS7KLklyQYdr71PK8HXzutrMi6izhZcqt1Rq+LjkjyNww+SS/lUP/lZtD3oVw
+	bQO8h4cqiQRat4TMltlK9R9JK30qPZ/0VUVdSf2bLqVEpTF3qjcQT03nididvXsW0SbJlG7pO+s
+	cRJsQu8Y1ctzgO3kPRGC/22LdUw==
+X-Received: by 2002:a05:6214:8789:10b0:926:909f:ccf8 with SMTP id 6a1803df08f44-926909fd394mr150062736d6.44.1798814614080;
+        Fri, 01 Jan 2027 06:43:34 -0800 (PST)
+Received: from zompbox.tail109f3e.ts.net ([70.49.188.60])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f49fsm333690546d6.25.2027.01.01.06.43.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 06:37:57 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>
-Cc: Daniel Wade <danjwade95@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-afs@lists.infradead.org
-Subject: Re: [PATCH net] rxrpc: Fix rxkad using the first token of a key
-Date: Fri,  1 Jan 2027 23:37:52 +0900
-Message-ID: <20270101143752.515-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261229021054.1063-1-sbfmt06@gmail.com>
-References: <20261229021054.1063-1-sbfmt06@gmail.com>
+        Fri, 01 Jan 2027 06:43:33 -0800 (PST)
+From: Victor Irzak <victor.irzak@zomp.com>
+To: netdev@vger.kernel.org
+Cc: linux@armlinux.org.uk,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	Victor Irzak <victor.irzak@zomp.com>
+Subject: [RFC PATCH net-next 0/2] net: phylink: 1000base-X fallback for SFP modules
+Date: Fri,  1 Jan 2027 09:42:57 -0500
+Message-ID: <20270101144259.2064618-1-victor.irzak@zomp.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,15 +102,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 11:10:54AM +0900, Minjun Choi wrote:
-> rxrpc: Fix rxkad using the first token of a key
+An FS GPON-ONU-34-20BI GPON stick (Lantiq FALC ON) at 2500base-X stops
+linking after the host is warm rebooted while the stick stays powered.
+A single 1000base-X link with in-band negotiation gets it linking at
+2500base-X again. The host vendor firmware (TP-Link Archer GE800,
+IPQ9574) does not show the problem, probably because it cycles the
+serdes through its interface modes while the link is down.
 
-Please ignore this patch. It is for the same bug as Daniel Wade's patch
-"rxrpc: Fix rxkad to use the key's rxkad token, not the first token", which
-was posted first:
-https://lore.kernel.org/netdev/20261115121936.5523-2-danjwade95@gmail.com/
+Patch 1 factors out the interface change from ksettings_set, patch 2
+uses it to pass such modules through 1000base-X when 2500base-X has no
+link.
 
-That one is not in net.git yet. Sorry for the noise, I had missed it.
+RFC because net-next is closed, and to ask whether this belongs in
+phylink for any optical module that supports both interfaces, as here,
+or only for modules marked by an SFP quirk.
 
-Thanks,
-Minjun
+Tested on the GE800 with the OpenWrt 6.18 kernel (warm reboots, an
+ethtool switch from 1000base-X back to 2500base-X, and ifdown/ifup
+during the 1000base-X step). That kernel has out-of-tree 2500base-X PCS
+support, which needed its own fix to return from 1000base-X:
+https://github.com/openwrt/openwrt/pull/28216
+On net-next the series is only build tested.
+
+An AI coding assistant (Claude, Anthropic) helped find the cause on the
+router, write the code and run the tests; I reviewed all of it.
+
+Victor Irzak (2):
+  net: phylink: factor out the interface change from ksettings_set
+  net: phylink: fall back to 1000base-X for SFP modules
+
+ drivers/net/phy/phylink.c | 221 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 211 insertions(+), 10 deletions(-)
+
+
+base-commit: 5bfc6aa65567b002c9671c48d4bf13b9e6497291
+-- 
+2.53.0
+
