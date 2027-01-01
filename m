@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798771554;
-	b=Z8JMrnEkzBSb2vlgE1YU4fdUJYb1SZ7gnxYM6lFjC0wCQgIf+AzbBaDtQCFUcuysHsPK
-	 M0AV5w6AglrMnFUYEOTDJ3BirJ2eFADEOOYG8Qx1LOICDSW/32QiN0/96rNNApcAp/5Qs
-	 wwHwqndL1Wyww5wGSDi4TJOvtyODKWado1iFX5UUYp5E3WbcmVtXvW+dTFyt3sV3pwmIw
-	 b+te2QKs72oPcnY0DJXibmt9uoFHy7ebZMOYav9s0EMYKbNKxVIc1w72IQgohNIuD6Bon
-	 1+jvApWZ/ME056sNVVL7gYcSof1/4jvVHRi7e8n+K8PYSI/sLDyI6aRdltNET0Ma8IA==
+	t=1798771558;
+	b=ordqJSjn59dvWGhrp/nrEc+67NJAGfDym7jn7/diSuIc7bl3GA+rMGsBa0Syy1GDUGAi
+	 QMKmKgnBf1jHm2GQF+yKprBWmSHlrY6mN0Bqid4NCchltV3USMvvNobuCWdtMl8eZxNY2
+	 cyR2toThaIgM3UxXIxvXvU+TGfwXaNuXeOmemiWbdcoouncrNqR6tmkOFrU+D7xCQ3+qL
+	 Q1cvNYOgvClR/SXFHmcL9oV0miMkz5DqNCqR+/FoeQMtWOfDpSSbP8WoKA2of640CEQ/Q
+	 jLGDMB/yYd0vDMQRPTVWwMtwyeoYmaaBsXGE7EKQ5pioKUrFKELVqmYBTF7PJlUYV1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798771554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798771558;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=dQOfzK1AOePPOjfT2//UTqc44WBJtpNjt1pVBh5CCzs=;
-	b=HkdC28UDT4Zf+97DLhxdrJAOQk3+CSoh+bWF0xI8EVowgw/fjBDW6C5bYj+uvoy85QVz
-	 gIBtSkMVRXgOL6/5fFDmU0mnW3TcGmMbidDTNSTCzJ2J/VQ2NHwU9DOMRMiq5XVlgw1kk
-	 dD7K4xaMnaYyhQNrKU0uVi6uil8nRN/RALYF+9njd5U/lTuzTHssq3LSw88fil7IWv7GY
-	 Woix9GOEmiduzjJWus0hMJk44IZ6k3m7bdCDwzX0XmeOH6gDOpJWuYkNsac0G5BcslbLs
-	 LsDiUeMQD0pLIXjyl4uwfq0Y/XQ/F84mvXJxejo6wHVClRtfFeN1Dgu7L1qNm2DLpHg==
+	bh=oTR/CmLHj+x4PgtrNxePt5T5M5OqC0gRqhGQJL+mtSw=;
+	b=mYazZ4t3OJ4g1JSuzVQF/pIwqtydWlty4KR5tPt+HlSWfgGtbc5OSTIPIAMt+89RcQSo
+	 qSq26vQ2RsBtAciI/77WlA5fbUG1NAfci+9I3pZYrKpIWTpHIZ9WgmSz1vetVnhgiGBaa
+	 qXfPTd1kw1ifPbEfutHblXNbJusCHugcdD3JkcKbzoYPGbrlsQWjuZIuupdKBe7Dlr+u5
+	 y4IYwFQQnTj2XxrCMMynESQzPxsFosMnRbcVLQjNXAxZYnrzhZb5z43ZUW7luxkZSOP82
+	 PcUoohpgCwBZiU46+dO6X+XdxKI3kRqNlJWRevt6IZyZCqh5mdXtfkTUZqXuzuKBTjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qx3FdPdo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lllg62gL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071F1606A31F;
-	Fri,  1 Jan 2027 02:45:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31914606A31F;
+	Fri,  1 Jan 2027 02:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qx3FdPdo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7A671F000C4;
-	Fri,  1 Jan 2027 02:45:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lllg62gL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 521F21F000C4;
+	Fri,  1 Jan 2027 02:45:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798771553;
-	bh=dQOfzK1AOePPOjfT2//UTqc44WBJtpNjt1pVBh5CCzs=;
+	s=k20260515; t=1798771558;
+	bh=oTR/CmLHj+x4PgtrNxePt5T5M5OqC0gRqhGQJL+mtSw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Qx3FdPdoTeuSlNSGQ59IzyqSPJ9T0Sx7FUoUC2l8YhO3b/boab15KSxqyRiN2VCJi
-	 aDS0Ul0+cgXo2o3PhMjI56NZb1eEjtTLdAT8N1JBsCG0HxEvEiw+LY30wHM3CDhQVE
-	 HvrRLKgFGb2/ylSLWTwc0PDX9Q+EIMgG0VxyMy3oliIbnmnvQBORdMeS9SCbNLeuxb
-	 2OSNgGYtJ+iQVDfGoufD2P1LQnUiIRPpSVusJRtUohmmPYnuCzLjOO0oY0aTHQG1Iz
-	 La1WioFWZaTgJXBm1KTW62Qhes913S7uFLXA07AsO54NCeOCxfvLu1QdUoBWT9TavX
-	 mGZHA7RZS2hnw==
-Subject: Re: [PATCH net v2 1/3] gre: fix the checksum of partially segmented
- UDP packets
+	b=lllg62gLcbinSExY1ltK8DqTY0KkxWVmzIOmB1x65AY7wmR+fgMsWNbtFfl8kAbI5
+	 XPwhS+SJzgi0Tbh9b0jx8rRkjdsR7VtoFE/vrtEp+mJCu7NEl5eh3YwJK4ixeQeeOW
+	 P5Nqsq6VOeDtcL5o8qmY21cMtUwbwCXS5hcfP2T1OHpc3NEM+bo/QO7H6il8udkHwQ
+	 DBBtGdyTMNFTh63lJt1vxt5wT4CQIw4eiA32CdAhXYoVoNp2k9EOIg6iopuQu8AlCD
+	 XO6F8dYuI6Wxqdd8y5YoSjJu7l9gyuUHI9ejjWbTUV3VWcctNnd9p3anfNzSxcXjdN
+	 Z98xmGgQs2fCQ==
+Subject: Re: [PATCH net v4 2/2] selftests: tc-testing: add qfq reentrant
+ qlen_notify tests
 From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- alice.kernel@fastmail.im, alexanderduyck@fb.com, bradfitz@tailscale.com,
- netdev@vger.kernel.org, stable@vger.kernel.org, sashiko-bot@kernel.org
-Date: Fri, 01 Jan 2027 02:45:52 +0000
-Message-ID: <179877155251.2435140.6094477618701854248@kernel.org>
-In-Reply-To: <20261229-gre-gro-csum-v2-1-5ce71096ac65@jamessawyer.co.uk>
-References: <20261229-gre-gro-csum-v2-1-5ce71096ac65@jamessawyer.co.uk>
-X-sashiko-severity: High
+To: pikaball@foxmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, victor@mojatatu.com, shuah@kernel.org,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jeremy.Jean@oss.cyber.gouv.fr
+Date: Fri, 01 Jan 2027 02:45:56 +0000
+Message-ID: <179877155693.2435140.2148419491057981611@kernel.org>
+In-Reply-To: <tencent_D6DD9AEF93ABF2ACCA68B54E475B848BE70A@qq.com>
+References: <tencent_D6DD9AEF93ABF2ACCA68B54E475B848BE70A@qq.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 4 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,149 +78,172 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [High] Setting partial_adj = 0 for SKB_GSO_UDP_L4 in gre_gso_segment()
-  (net/ipv4/gre_offload.c) makes the GRE checksum wrong on ice, i40e and…
+- [Medium] Test 7e33 (tools/testing/selftests/tc-testing/tc-
+  tests/qdiscs/qfq.json) can pass without reaching the path it was…
+- [Medium] Test 7e33 is named "Nested QFQ agg_dequeue preserves outer
+  active state on inner drop-on-peek", but it never checks the outer…
+- [Medium] Tests 7e31, 7e32 and 7e33 put runtime pass/fail checks (`... |
+  grep -q ...`) in the "setup" array.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the same
-  fallout from commit 5f17ae0f595a is still present in…
+Unanswered issues:
+- [Medium] Tests 7e31 and 7e32 claim that "QFQ dequeue handles reentrant
+  qlen_notify" with remaining aggregates, but they verify only that…
 
 --
 
-gre: fix the checksum of partially segmented UDP packets
+selftests: tc-testing: add qfq reentrant qlen_notify tests
 
-This commit skips the partial_adj correction of the GRE checksum seed in
-gre_gso_segment() for SKB_GSO_UDP_L4 packets. The reasoning is that
-__udp_gso_segment() already bases the inner UDP checksum on the MSS size
-since commit 5f17ae0f595a.
+This commit adds three tdc regression tests to qfq.json covering synchronous
+qfq_qlen_notify() reentrancy during qfq_dequeue(). Tests 7e31 and 7e32 cover a
+drop-on-peek in qfq_peek_skb() with one or more remaining aggregates, and 7e33
+covers a nested qfq where the qdisc_peek_len() call in the inner agg_dequeue()
+drops a trailing oversized packet.
 
-Closes: https://lore.kernel.org/netdev/179849878938.2435140.8491465395640622703@kernel.org/
+> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> index c956439298414..4785b1012a2c2 100644
+> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> @@ -276,5 +276,123 @@
+>          "teardown": [
+>              "$TC qdisc del dev $DUMMY handle 1: root qfq"
+>          ]
+> +    },
+> +    {
+> +        "id": "7e31",
+> +        "name": "QFQ dequeue handles reentrant qlen_notify with one remaining aggregate",
 
-> diff --git a/net/ipv4/gre_offload.c b/net/ipv4/gre_offload.c
-> index c8129782d39de..ef8c49145d80b 100644
-> --- a/net/ipv4/gre_offload.c
-> +++ b/net/ipv4/gre_offload.c
-> @@ -101,6 +101,11 @@ static struct sk_buff *gre_gso_segment(struct sk_buff *skb,
->  			partial_adj = skb->len + skb_headroom(skb) -
->  				      SKB_GSO_CB(skb)->data_offset -
->  				      skb_shinfo(skb)->gso_size;
-> +
-> +			/* __udp_gso_segment() already uses the MSS size */
-> +			if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4)
-> +				partial_adj = 0;
+[ ... ]
 
-[Severity: High]
-Can this make the GRE checksum wrong on ice, i40e and fbnic, where it
-previously matched the bytes on the wire?
+> +            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 20:' | grep -q 'backlog [1-9]'",
 
-Setting partial_adj to 0 in gre_gso_segment() assumes the NIC turns the
-MSS-based seed from __udp_gso_segment() into a correct inner UDP checksum.
-These drivers subtract the full unsegmented L4 length from udp->check
-instead, for example:
+[Severity: Medium]
+Can a miss in this grep cause unrelated tests to be skipped?
 
-drivers/net/ethernet/intel/ice/ice_txrx.c:ice_tso() {
-    ...
-	/* remove payload length from checksum */
-	paylen = skb->len - l4_start;
+The check is in the setup array, where prepare_env() in tdc.py treats a
+non-zero exit status as fatal:
 
-	if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4) {
-		csum_replace_by_diff(&l4.udp->check,
-				     (__force __wsum)htonl(paylen));
-    ...
-}
+        if proc and (proc.returncode not in exit_codes):
+            ...
+            raise PluginMgrTestFail(
 
-i40e_tso() and fbnic_tx_lso() do the same. That needs a seed based on the
-full length, which is what tcp_gso_segment() provides:
+test_runner() catches that exception, breaks out of its loop and records all
+remaining tests in the run or batch as skipped.
 
-	if (skb_is_gso(segs))
-		mss *= skb_shinfo(segs)->gso_segs;
+One way to get here is a ping that is missing or cannot send. The || true
+hides that error, and the grep that follows then aborts the batch.
 
-__udp_gso_segment() seeds with a single MSS:
+The same pattern is used in the 7e32 setup for netem 20: and netem 30:, and in
+the 7e33 setup for the bfifo 5: drop check.
 
-	newlen = sizeof(*uh) + mss;
-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
+Could these checks move to verifyCmd/matchPattern, so that a miss fails only
+the test concerned? Tool availability could be handled through dependsOn.
 
-For a UDP_SEGMENT send over a GRE tunnel with csum, let T be the full inner
-UDP length of the partial skb, L be gso_size + 8, and P be the pseudo-header
-sum without the length:
+> +            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
+> +        ],
+> +        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 1:2",
+> +        "expExitCode": "0",
+> +        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
+> +        "matchPattern": "qdisc pfifo 11: parent 10:1 limit 0p\\s+Sent 0 bytes 0 pkt \\(dropped 1,",
 
-  - the stack seeds the inner checksum with P + L
-  - the driver hands P + L - T to the hardware
-  - the hardware adds L per segment, so the inner UDP checksum on the wire
-    is off by T - L
+[Severity: Medium]
+Is this pattern enough to show that qfq_dequeue() handled the reentrant
+qlen_notify? The same matchPattern is used in 7e32.
 
-The GRE checksum covers those inner bytes. The original partial_adj is equal
-to T - L, so the old GRE checksum matched what these NICs send. With
-partial_adj = 0, wouldn't both the GRE checksum and the inner UDP checksum be
-wrong? With gso_size 1400 and 10 segments, the error is 14008 - 1408 = 12600.
+pfifo 11: has limit 0, so it always drops the packet handed to it by
+netem_dequeue(). That drop is counted before control returns to qfq_dequeue()
+and reaches the revalidation there:
 
-The hardware step is inferred from the driver code and from TCP using the
-same scheme with a full-length seed. It was not checked against a datasheet.
+		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
+		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
+			goto retry;
 
-The commit message says the test used a dummy device with the same GSO
-features as ice. Such a device would not run the seed fixup in ice_tso(), so
-would the test have seen this?
+The surviving classes, 1:2 in 7e31 and 1:2 and 1:3 in 7e32, all sit behind
+netem delay 10000ms. None of their packets is ready to send during the test,
+and nothing checks that these classes are still scheduled or served.
 
-Could the fix go in __udp_gso_segment() instead, keeping uh->len at the MSS
-size but basing the checksum seed on the actual partial size? The original
-partial_adj would then be right for UDP as well, and this change would not be
-needed.
+Would the tests still pass if the remaining aggregates stalled, for example if
+the goto retry were a return NULL instead?
 
-mpnic_tx_lso() subtracts udph->len rather than the full length for UDP, so it
-would need a matching change.
+A regression that only triggers DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) in
+qfq_dequeue() would also pass. The tests do not look for the warning, and
+tools/testing/selftests/tc-testing/config does not enable CONFIG_DEBUG_NET.
 
-The later patches in this series do not change the partial_adj logic, so this
-still applies at the end of the series.
+Could a surviving class with an immediately sendable packet be added, with a
+check on its sent counter?
 
-> +
->  			*pcsum = ~csum_fold((__force __wsum)htonl(partial_adj));
+> +        "matchCount": "1",
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but does
-the same fallout from commit 5f17ae0f595a also affect UDP tunnels in
-__skb_udp_tunnel_segment()?
+[ ... ]
 
-That function sets the outer uh->len to the single-MSS length, but seeds the
-outer checksum with the full length of the partial skb:
+> +    {
+> +        "id": "7e33",
+> +        "name": "Nested QFQ agg_dequeue preserves outer active state on inner drop-on-peek",
 
-net/ipv4/udp_offload.c:__skb_udp_tunnel_segment() {
-    ...
-		len = skb->len - udp_offset;
-    ...
-		uh->check = ~csum_fold(csum_add(partial,
-				       (__force __wsum)htonl(len)));
+[ ... ]
 
-		if (skb->encapsulation || !offload_csum) {
-			uh->check = gso_make_checksum(skb, ~uh->check);
-    ...
-}
+> +            "$TC qdisc add dev $DUMMY parent 4:1 handle 5: bfifo limit 1100",
 
-The excess length only cancels in gso_make_checksum() if the inner checksum
-seed also uses the full length. TCP still does that, but __udp_gso_segment()
-now seeds with sizeof(*uh) + mss.
+[ ... ]
 
-The case would be a UDP_SEGMENT send through a tunnel with outer checksums,
-for example vxlan_build_skb() with udp_sum set, which selects
-SKB_GSO_UDP_TUNNEL_CSUM. The egress device would have
-NETIF_F_GSO_UDP_TUNNEL_CSUM in gso_partial_features and NETIF_F_GSO_UDP_L4 in
-hw_enc_features.
+> +            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "ping -c 1 -W 1 -s 1158 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC qdisc change dev $DUMMY root handle 1: tbf rate 400bit burst 2600b limit 20000",
+> +            "ping -c 1 -W 1 -s 22 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC -s qdisc show dev $DUMMY | grep -A 2 'qdisc bfifo 5:' | grep -q 'dropped 1,'"
 
-Would the outer UDP checksum then be off by the total payload minus gso_size
-for every full segment, so that a validating receiver drops the packets?
+[Severity: Medium]
+Can 7e33 pass without reaching the qdisc_peek_len() call in the inner
+agg_dequeue()?
 
-Which checksum ends up wrong on the wire seems to depend on the driver:
+The -s 1158 ping produces a 1200 byte packet, which exceeds the bfifo limit of
+1100 on its own. It is dropped whichever peek pulls it out of netem 4:, so
+'dropped 1,' does not identify the path that was taken.
 
-  - mpnic_tx_lso() subtracts udph->len, so the inner checksum is correct and
-    the outer one is wrong
-  - ice_tso() subtracts the full length, so the outer checksum happens to
-    match the bytes sent and the inner one is wrong
+The targeted call in agg_dequeue() needs a successful dequeue that leaves the
+child queue non-empty:
 
-Restoring the actual-size checksum seed in __udp_gso_segment(), while keeping
-uh->len at one MSS, looks like it would cover both GRE and UDP tunnels, with
-a matching change in mpnic.
+	else if (cl->deficit < qdisc_peek_len(cl->qdisc)) {
 
-The later patches in this series only touch gre_offload.c, so this is still
-present at the end of the series.
+If one or both of the -s 958 pings fail to transmit, the oversized packet is
+instead dropped from qfq_peek_skb() in the inner qfq_dequeue(). The || true
+hides the ping failure, the drop count is still 1, the delete still succeeds
+and the final pattern still matches.
+
+Could the test also check that the two smaller packets went through bfifo 5:,
+for example using its sent counter or the netem/qfq counters?
+
+> +        ],
+> +        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 2:1",
+> +        "expExitCode": "0",
+> +        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
+> +        "matchPattern": "qdisc qfq 2: parent 1:1",
+
+[Severity: Medium]
+Does this pattern verify the outer active state mentioned in the 7e33 test
+name?
+
+The "qdisc qfq 2: parent 1:1" line is present from the moment setup creates
+the outer qfq, and deleting the child qdisc at parent 2:1 does not remove it.
+
+The exit code of the delete does not appear to help either. If class 2:1 had
+already been wrongly deactivated, qfq_qlen_notify() would return early:
+
+	if (list_empty(&cl->alist))
+		return;
+
+The delete would then still exit 0 and the pattern would still match. The
+original crash on teardown should still be caught, but would a regression that
+loses the outer state without crashing go unnoticed?
+
+Could the test check that the packet left under 2:1 is served afterwards, or
+compare the qlen, backlog and sent counters of qfq 2: and qfq 3: before the
+delete?
+
+> +        "matchCount": "1",
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229-gre-gro-csum-v2-0-5ce71096ac65%40jamessawyer.co.uk
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_C04E4758648883DD6AED07A946AC726B350A%40qq.com
