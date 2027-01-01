@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798797128;
-	b=xBkxFSEKFIrq0/mq2lbzBLptx09pA2NVTRNP3U9gyEpTlLfr9giY6AURybJc0JHK9pPM
-	 sL/2Fq0NuDOCRPeZ7MeFoRiwjb99c6srABslLLWcI5owSlUvNKEeEICLeDbbl3nVRIgyD
-	 AsWWcDvMMdDGKMkyNnW9VZQr0dK4prktC+UubiAkC8wHu4AvLBejBguPaukeSdULilkAm
-	 b6vF84yqAqV5PaGTG8yeQiBdbHYTUwNFeGoeaSYQFinBPD0wUhrmmyxgmIn2dhcU0o9hk
-	 M/YYQlbE9BQdfUyKo8pXPRxoA/VBtifyfhbo1qA4vzeOLiRmr9MDVxCx2XpbkrzIXqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798797128;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RIfVs1STFUBOMUvdkgiBFd8Sk/mKCnmhP5Fn53CW+pc=;
-	b=lsa5PTmIvj0R7EyeY6C333VJq/1oKA4oKdhBIxcU2s6vPZrO8g5NFAsCxZGcZPOjfvWC
-	 qG2syAc+z9KOC/eBJtkQZuWz6qAwgMYic7ZKBct6+44C05b5srAzaTt6OE+3jgzevBsau
-	 VaklxuV07CcGvebKllPYRWkz6m9nGnK7GUpfKItNibnZG18hSCQiHUyZkOoXfnzWclXhe
-	 Q3NLhBd9rmURNKw/0cU01CGe7cLIK2w0NE419vTdgVj3ogc3D/2gi8fd2Pb+p86QEQt1z
-	 K0m0CTdtN9S9rJBC1IjmIUdLwsbPyAYZ5iQZvzbp3AIgo6tterezPb3orj7QZUZ49Vw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=I+utl98Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.18
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010018.outbound.protection.outlook.com [52.103.66.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798797219;
+	b=ZRpYrChPbkS+01ttimidlEHLl2kzNJvWjBFrHOcD0pubygptgx1kXk3NyHglJO4kY30f
+	 WNiVrFfFqrtyvXNtYKVgNoZr3ce2oSn0D2bjwuh6kzvutwX0N7BH57zn8qvTY9xpj4UPf
+	 OmVZTtFE41FW7VjaMjNbgaJuN+slqpCXxqDV93Cs+UMvWK7ScNlok/2/xvQLeX6x7d3xP
+	 y0Z70/h5bt2xEIjAUOyRP/nBg43q7EGm6yoZA3G0tyfAx3zBAbvxMA2Jn0FUeLqUFqRBH
+	 9ueMCH5UJEWOP0qdXtumk+nHKTQsypUAyKvamKinXG8Rt19nE7mghGWX+UaHmr0frHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798797219;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wmBi0xNU2Yi31f+QyVDI/i5ULyj6oVnAlsFkANxEEu4=;
+	b=LPnsGXBxGa1Risy+vDzYRGZG6dq4ixAkeSEZ827sBFz/+ISMCwmhOxO45KWqkGN43nzN
+	 xAzfAc2P9uNa/Pe8FznGWEINp4QZGDIeVCoJ2BUCEU9A+Dy2JCQs/SObxBXU/9JW/YrHt
+	 YsZjvz1zku4jXF78M7/lYggrlriXZ8dnutj0SJGo3kAXrS+/kxaYcXUMJ8euLBgypIlZy
+	 B8y5Bm/yVQkI2c5sMd2c8yN9x8oR3+cgLIXrhVU8NyvPvCCiQfGOCe/YBMr7Y02IxjFpw
+	 xL+626AAwSzqmiLhUTbR3cUw0YA66HVWex35RH7cYEuxjw6iSpBvKc0Kfgc7VlAhbhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GG2brCMZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C4F606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 09:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C4F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89AEE606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 09:53:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=I+utl98Z
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=W0kA3fjZ/mkHfIaVTGRZWU2Qb+tbXeKZiAuJ5h0OhcNVANPE7OpezLociJdq4ttNZIYrFyCaDBsKEvuX+83rGDkP8V7e+/BFr94bPBfiLCACJCdwX+MhzVXiWLYfb9PciJZd+i3JNjAmyQwHILLBb4Mmu6zuC0pVFlup2FjrCFpEgr/+Ziy0wy3GLMTfYD1wY0GTvyQjMgX2F+CT7YiJMcsEVgaT63FDoGQu2/CP3a8kyeklaAVpKqWGmqdSLHBGyxdfCalsc72z/j2v+PtMZGstl2gaKDt0aZ1wCrlLbFOa6zA1iDXzSXHbQaPIMNMWCZ30/I/AHB61623ta5cJ4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RIfVs1STFUBOMUvdkgiBFd8Sk/mKCnmhP5Fn53CW+pc=;
- b=P8G8XzeIxXAyJW21Ry216LcoNdVjX/8xM4vA6+sHR+o/j5i34+qotthscva5qr6SQsWP6GflavFVpq4Yl1ZUC7hrg6iWg9fKem/CEPyhtS0GdaO3eNFbyHEjxGNvKhk7fOVWTnzE0KaKzKdE3XBEI06L8MzCf9hLpzNfHA5/PiFLl57RtlIynL1HoHWEFpBRRt8chZgKoCLkOfufKbtLiPOdaSxZUKcLryfAmaXIJch3jAnGlWeTT5TrXUA4Him6jcGMc1TZEMipTkc1VmTXSgUNEVUKR1TJD731y0DV+0AcjIvHuSfFdcVC4vC1FvFtMGNVpWEU7Tawol3SUHzwMw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RIfVs1STFUBOMUvdkgiBFd8Sk/mKCnmhP5Fn53CW+pc=;
- b=I+utl98Zir6hqJujULNMjlU0k0UYMaXM3W6TfpX2gmeB9pssnwKQ9fkEiwjYjK0ObouUqlQxW25Gx4GBRPPzM1nCLPc9DmR/SsXwroNSaOHFMdET/IUSXi5C5jfgXHt9DnbD04ViZl6+KW/K2xFO11yq7S1TUeNaZmb+7MC2YaP2YFuV5hIQlt8WdoVb61T8a6bt5wi6tBnNXhaAp7z5J+wiM+Iu3JEi4xMCmTi86nV3JeUTpEQdFWnywBgscGmnRHtvFl72me3OC0nnRyAJCtG2w+GpMXAu/gipD9n2Te7N3eZOTr9cQz8le0nxaJoMJCalIutVECVpncZwpFhjOw==
-Received: from TYWPR01MB10258.jpnprd01.prod.outlook.com (2603:1096:400:1d5::9)
- by OSBPR01MB156808.jpnprd01.prod.outlook.com (2603:1096:604:42::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.10; Fri, 1 Jan
- 2027 09:52:02 +0000
-Received: from TYWPR01MB10258.jpnprd01.prod.outlook.com
- ([fe80::c9dd:461:aed9:cdc7]) by TYWPR01MB10258.jpnprd01.prod.outlook.com
- ([fe80::c9dd:461:aed9:cdc7%5]) with mapi id 15.21.0779.010; Fri, 1 Jan 2027
- 09:52:02 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH net] virtio_net: reject unsupported adaptive RX coalescing
-Message-ID:
- <TYWPR01MB10258D9C2FD7C9AC14F515409E72EA@TYWPR01MB10258.jpnprd01.prod.outlook.com>
-To: "Xiong Weimin" <xiongweimin@kylinos.cn>
-Cc: "Jiaming Fan" <fan.jiaming@hotmail.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, "Jason Wang" <jasowangio@gmail.com>, 
-	"Xuan Zhuo" <xuanzhuo@linux.alibaba.com>, 
-	"=?utf-8?Q?Eugenio_P=C3=A9rez?=" <eperezma@redhat.com>, 
-	<netdev@vger.kernel.org>, <virtualization@lists.linux.dev>, 
-	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, 
-	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
-	"Paolo Abeni" <pabeni@redhat.com>
-In-Reply-To: <20270101062919.1583744-1-xiongweimin@kylinos.cn>
-References: <20261231022335.1439685-1-xiongweimin@kylinos.cn>
-	<OS3PR01MB10251895CADEF83FE7B4BD9F5E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-	<20270101062919.1583744-1-xiongweimin@kylinos.cn>
-Date: Fri, 1 Jan 2027 09:51:57 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GG2brCMZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10FE1F000C4;
+	Fri,  1 Jan 2027 09:53:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798797219;
+	bh=wmBi0xNU2Yi31f+QyVDI/i5ULyj6oVnAlsFkANxEEu4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GG2brCMZf8qh1hLnKm/pkPR3r5Wqi7132FanM+gkD9ycTOetoXzjsckl26puhKgrb
+	 6z7KcOOPg/uq3M1mycHpn4Phh15e0nXa1aQD8FdV9jvqNG+BRLCsOTh5Nzqg9cD5VM
+	 fObpgL1sJL2L1kXz3HWZTDnHvEGk/dfQ3NJJx8fQGfBoJlAMr1u4yHybjdOvNCmY8O
+	 5vMvNAejD4u6bN9hrBvgrlEhMpF/dIDvpj6TD43cfvuWRzMa2LJ2T4rbRTsFlJX/Ar
+	 G8kzihn5t5hbWJqDnr2XZMXVX+ey+TiAHP4vSKl1x6ORIWpBBdRpeCrtDDGTbOYTN1
+	 43l6YFQn1iS9g==
+Subject: Re: [PATCH net v5 1/4] bnxt_en: Unwind queue start instead of closing
+ the device
+From: netdev-bot+sashiko@kernel.org
+To: pavan.chebbi@broadcom.com
+Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+ andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org,
+ netdev@vger.kernel.org, pabeni@redhat.com
+Date: Fri, 01 Jan 2027 09:53:38 +0000
+Message-ID: <179879721821.2435140.4491006190208080732@kernel.org>
+In-Reply-To: <20261229095315.2367916-2-pavan.chebbi@broadcom.com>
+References: <20261229095315.2367916-2-pavan.chebbi@broadcom.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TP0P295CA0059.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:910:3::12) To TYWPR01MB10258.jpnprd01.prod.outlook.com
- (2603:1096:400:1d5::9)
-X-Microsoft-Original-Message-ID:
- <1284360b-af28-497d-a5db-05aae2bbee42@milk.local>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,104 +63,478 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TYWPR01MB10258:EE_|OSBPR01MB156808:EE_
-X-MS-Office365-Filtering-Correlation-Id: 28b19e53-0a80-4b25-f01b-08df67ece280
-X-MS-Exchange-SLBlob-MailProps:
-	WaIXnCbdHrO+2YmbT5jW+WUSUt4IT5vRlynG4eD/9S974zDSDZORcLXegT7YtiVyPtcSMWBNUxR7Pwm46bTkKZcneCQ3cue9FCEGxCUAbWp/nZdEK1AGJrM2DO4Z8ZTqY+pWBpgVMxb4RoqNT49l6du3/usoTFcUQVHAF7XvN/hXKWFxxmO1H+jHpNtN9HwWV0ij8hAAAyJFnrYiTUQSAaETMbsCTns3JSeeuDA+b0jIMbrbyphVBYv1CazFSkSdKRJ4lklF+jeAMmmlTuih86skCWcERNUhDV9Q36oME5d8OkEvYsialA7iURDQ1t7T2siepZ4KL+zLWnWE8nYtA5ZtGlLErKRUYtlEZSp/fJfqBh32gLesCJiwQ80IGg78XtqjtchO+cp9Kw/UdGeU4vQjErolO5CffJPgiPNA31VjAZu3kY/GM9YiU9qOx+PUPzfOh48/qBYmdFX7QCbVzJmIMhwjo3lw4hqQsipWCiSmFdzvKY3GcdxQSLta/hFAsAYH6orVUadpcgD1NndIs5geO1FOX0UQ6WjJ5t5diyLb5rHgO76yyouMuRr2N1eKTU4hVUyqM+sdLr1npC37HG72wXkDV2o+AhqX8y1HPxVyjG/yM+Vy+NN9QcDWrx1zHdfWbIJFZt8t5UvLGh5JaYL+VavZ+G2hwaPJbLxgZaakZH9agEAK9WU6mOiDyDhhgg2+ZL5P9zWxz3a6H+D+Fy2nmGHp8qM+gaObhlQfmBssbTbHQLAjVyGyiGIEwd6e+zUqf88f1mY=
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|12121999013|25031999004|24121999003|15080799012|23021999003|22091999003|55001999006|24021099003|25010399006|5072599009|8060799015|19110799012|6090799003|51005399006|261223233016899003|40105399003|56899033|3412199025|440099028|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?aDkxMEZjVEpsb0FHZkFaRm5FdWYrbkNYdVpxdkoxVDUyK3VNL21iWU0yR1FB?=
- =?utf-8?B?SFI5bjBMZkhXMEM0RkM1SFBEdC8xRzg1dHJiMUFKTkRKQlpIQzg2SjBYdk8z?=
- =?utf-8?B?NWdtaVo5MG94UVdpa0FkNVAvaHlOUEp2eVJmZWZJMEsyTTh3RmZTUUdnNmdI?=
- =?utf-8?B?OUR1VWtEMzh3WDNVS0hoa0RVTHV0QUpVTlRRRkdRNEN6dS9mSGN3RTBNUDdT?=
- =?utf-8?B?WFF6OWQ4Q0JXb3p6dGdKZnp3QjRGZkNQeW1uY1F6YUZKSXVJZG1OcThhTTYw?=
- =?utf-8?B?ZEc1QlJhNUU4dXdiN3ZVQzU2cEljd3B0MUZCRzZIOE5CUzlzUVFNd3ZtNWlm?=
- =?utf-8?B?UGsxVG9iaXUyR0FCSllld0ZZbElkYVBjcUhmU29IUncreVJ2bTRMM2lqeUFu?=
- =?utf-8?B?M1FGRHAvMitISGp0RWtsTzRGVGRMd05PWUpjY09oVStuVXJ0cXVGMittNjhL?=
- =?utf-8?B?aVJCUFUwbTFVekVVbFBBRldwSmkwdkFGaG14V3Y3TTE5cVJnd1RFZUVWd1VU?=
- =?utf-8?B?L0p3TldRckg3Mm4zUEI0QWlmRzRRRWNFdlBuZm1LWlRvKzhTc1FDV3dadkp3?=
- =?utf-8?B?c2gzWjliRWJrc2Y2R0hBeFN0Y0R5RUN0SGRDRUc0U2RVNWpVQTl1aVZUbVNt?=
- =?utf-8?B?dm02SDJ0WWc1c1A0R1E4V2N1ZmZKUTc1RXNiOWZPcEowQmtPTGF4MTBJMVJK?=
- =?utf-8?B?UHNYTExucEpaenhsdVZNZllBOEJlRzFsQjMxa3A3cEpBclhzN3Y0K0p5aE5r?=
- =?utf-8?B?U3N6REZ5TnFJUzR5RTYzWDNoK3lpaW5yZnUrbFlseFJ6c244VWV6VjZjUmJu?=
- =?utf-8?B?T1dQNUNaTEprUWdWU0k2U2hlSWk5a3BoVC9wQ25aQ1VEY2RucWI0YVUwSENZ?=
- =?utf-8?B?bUN0TlR4a1gxdTB3OWtHdjlneDNhQ2tkamFSZjVIMUZNY2tJUlhGeWVtY1V1?=
- =?utf-8?B?MkNtQUNkaFZJdUdNa3JHR3dDekVLWE96WkhEaXc1NGM3MHlDSG81dnJhR2VN?=
- =?utf-8?B?YUR5N0dpQncrZTJTaWJJVzRwbUx3KzNTWm9oYWowSUhQZ0k5SVVCVkJCL0Nx?=
- =?utf-8?B?WTNuM2trRU5UbmxsU0g3Y3BaTmFhVG1rUHd5bU1HTXBQd25sWVRpT1FFTjJs?=
- =?utf-8?B?QnVhemFjd3ROZHdLdVFBeGpxc3VhY21DZVpDemR5VWZ3VDZKSDdjWTgzS1V2?=
- =?utf-8?B?cDdWSXhGWFN3dWdzZmhvcktlZ3l5MHpXSk9GU0UvaXY5MGE2a0pLby9QbmI4?=
- =?utf-8?B?eWMvOVIrUStCQlQvbjZ0endpY0RSTks0MWEvWU1jejJIQWtIZXZabjEycUdM?=
- =?utf-8?B?UVpTUkw2eHBNOGxsYTRtM0w5eml1SGdhYzBiSTM4L1pTVlJ3MUl2MWxhdlJi?=
- =?utf-8?B?WnY2RGNPMzJ0Qmlsei9VTjlNdmRkZ3NqVHJmWjR5WEFZcEgvOW5jTEYxOTdD?=
- =?utf-8?B?RTlxMEVIN3RnbHZxVEtHMVlPSmUwQXlNYk5qY0FsYUtLdlBzRndHaElncTM5?=
- =?utf-8?B?d0ZpcFZnL0ZRWWJ2NUVBK25WV2JPRHhXTHQ5YzhiVFpRYlVPWnhFTjlWWlhZ?=
- =?utf-8?B?bkkrUT09?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bWtPNHltbnVmb1luUWQ0YWFEa1VhTlRUd1lJWnh0eTk0RjFpbGs0SjBLdTQ1?=
- =?utf-8?B?MVl6UDhkTzZXSDBqcEtsUitMRThCN3VKYkZaZ2UwR2J1QzV5T0d0UXdJZDhY?=
- =?utf-8?B?TVYvMnVDQjJNN2prK3pzMGNYTHJaTStLOCtQd05JbFFMWGs5UVEwZGZiekVC?=
- =?utf-8?B?MDBTRkZSNUUxNWlTWkFYUFFHQUZqSVNvRWNuSDJhQ05rV1BYWWNMU2pPbTda?=
- =?utf-8?B?aksza092OE0xZFQrWHZSeEY5YWRYL3U2MzROUjF6cmFvQVltMC9EOVArMEw1?=
- =?utf-8?B?U0VURk9nYW83bER0OHJRM1I1YmM0MElnWnVFRHlTWWtjSzZ2TFdxUXdneU5w?=
- =?utf-8?B?MStnR25xd1hLKzd1QUUyeFlVTVlPSEIwZ3VVQ0tYZCtuVHhjSG1KUktBcFpX?=
- =?utf-8?B?UDV6SkNiRnV1SHptWExvNll2a1FERE5maW9FNGR6ZHB4QTV2TGxKa3V2SjdN?=
- =?utf-8?B?cWpGL3BYelYxeUYvRDhDazZvV3VuY015cnFvbWdQUi9POWhsZS9Fa0ZkVmEr?=
- =?utf-8?B?a0ZpU05KSGxwc2swSElMQisvRGthOWR6eTRBVUJxemtnN3BUWUUrd2NlNTNX?=
- =?utf-8?B?NFQ4aDJSZ3VjVjVrUS9qOHh5eWxhVU8xbFdWVGxlK0JIekxVMzVZbWcwUFFN?=
- =?utf-8?B?VHo1UGhWVXJieUxHVC91a09VK2xjQ2Y2dHRlMHpuaHRzTzBLc3djMzE1MzMv?=
- =?utf-8?B?NU9OQzZlQkJrZVRlVFUvRU8yZFgyVEc5Myt6c3l4bTNyTnkyMFFVSS9sUG9J?=
- =?utf-8?B?dFFacGVRZVVYak5UOTgzOHBNUXBZWUhFSFNYMWJwRUZGVE1IcldXUmd6L0pJ?=
- =?utf-8?B?K0tRNXh3ZmQ3TkhuOFYyM3FjOHJXNVgwYUU0K1YvcEFRUkZHQ0JZSWpmYk9r?=
- =?utf-8?B?Qk9ZZElJa1VhVUk2TmFqUkN6ME1zT1V6TzRFczZRMkN3a2pVUVF0KzBoKzZy?=
- =?utf-8?B?ZExCR1d0QitwZXMxeStvK2hyK1JMQ1FOeitIL3IvUGlINjFUN2ZFREVEL0Fq?=
- =?utf-8?B?cWJudkFNS1dNZXd6K09naGJSQm43S0crKzNFWjVheCtyanNncVBCSFpia21O?=
- =?utf-8?B?VGRLd1EveDhYNmI3bXROWWV1aDlvUUdsN0RGZVJFRDNLK0s1OHI4RnBVdTJB?=
- =?utf-8?B?YnI1SHdzWVJSMlNaMnBudHVhVmorYjNadStCdWtCSjVvcFNJdjViTFlFMEV5?=
- =?utf-8?B?MzVSU29oWlVPU0U0cGpheDdtd1cyTG1DRWJTOEllbjhvcG5MbXExM3Z3TjZC?=
- =?utf-8?B?UmNuNVE3ZVhqYWVrRWxOU0tjb1R6ODFCLzFBUGpDS011d2J6WGNIUTQweVJB?=
- =?utf-8?B?dnJBaWZXVXpPY1pnY0dubmVWRlp0VStneFdJRjJLTGRQRXhaR25GSy9ITWVj?=
- =?utf-8?B?aTRoY2xJVGZNRS8wakVJVTFNcFQ3QnVROHNUb1dCMHdMemEvWjBUenowYUl3?=
- =?utf-8?B?d3ZxdFZQUmZYOVhHWndEQW1YVUxWVTNwMVg0UkdVdW5XOWdmcEZzN2hRbnpD?=
- =?utf-8?B?eXlwVnNnNlpRelA4Nk1aMHhQTmMxbVZ6aEZOd1dJd1E0NDBaTzFjV2p6Z1VC?=
- =?utf-8?B?bXhYbUN5SlFnM0ZYK0NMMzBmVkNwS0o0MDk1QU1SRDVacG5BYW0wcWpEY3c4?=
- =?utf-8?B?UEJ6OTFrM0ZzbE5BNXRIL2hONkV0RnRyb3Jtd0duMjlyQ3ErR3dOeHRsME1S?=
- =?utf-8?B?S0R3QSsxanhFdEI0eXFiRTgvNjFqS284V0NuSlJ5czJ6alB3WWhMbzdpVThm?=
- =?utf-8?B?YTU2NlRkcWFrUmlSd28rS3BOMDV5Sm9uV2NNcHFHbnhXMHY2cTBMT00xV0VT?=
- =?utf-8?B?cHEwcFhxWXFZMnpQOXhTVEJnL014SWRRcWRnQTV2bVY5Wm9BRUdNaHZUZHBw?=
- =?utf-8?B?Nm55YVR1d3M4RDdrMnlZUEJBUlJBSERtWG1QOGFRc0JjUkp5MTMwR21OVnRB?=
- =?utf-8?Q?LZDdsAm1FDAvr8BZbut+yFpbUKKgLS+P?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 28b19e53-0a80-4b25-f01b-08df67ece280
-X-MS-Exchange-CrossTenant-AuthSource: TYWPR01MB10258.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jan 2027 09:52:02.4602
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSBPR01MB156808
 
-> Hi Jiaming,
->
-> Thanks for the pointers. I'll include the netdev maintainers on v2.
->
-> I spotted the missing adaptive RX check while reviewing the fallback
-> path and reproduced it in a QEMU guest using vdpasim_net.
-> Running ethtool -C eth0 adaptive-rx on returned success, but
-> ethtool -c eth0 still showed adaptive RX as off. I'll add that
-> context and the reproduction steps to the commit message.
->
-> Thanks,
-> Weimin
-You're welcome!
+Thank you for your contribution! Sashiko AI review found 10 potential
+issue(s) to consider.
 
-BTW, it's better not to send "naked" replies.=20
+Critical: 0 · High: 6 · Medium: 4 (3) · Low: 0
 
-Quoting the relevant parts of the previous email helps others follow the di=
-scussion. Just a tip from my own experience :)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+New issues:
+- [High] bnxt_queue_stop(), which the new unwind in bnxt_queue_start()
+  relies on, discards the results of bnxt_hwrm_rx_ring_free() and…
+- [Medium] The failed-saved-queue branch of bnxt_queue_start() sets
+  in_reset and rx_next_cons = 0xffff so that NAPI will 'discard any…
+
+Confirmed issues, not fixed yet:
+- [High] bnxt_set_vnic_mru_p5() ignores the return value of
+  bnxt_hwrm_vnic_update() and returns 0, so the new unwind in…
+
+Disputed issues:
+- [High] When the saved queue also fails to start, bnxt_queue_start()
+  leaves that queue with fw_ring_id == INVALID_HW_RING_ID on an open…
+- [High] If the replacement queue fails to start while an io_uring zcrx
+  provider is being closed, the core restarts the saved queue, whose…
+- [High] When the new queue fails and the saved queue is restarted,
+  bnxt_queue_start() refills the ring and resets rx_next_cons to 0, but…
+- [High] The new recovery paths in bnxt_queue_start() re-enable NAPI with
+  leftover TPA completions and a stale tpa_info->agg_count.
+- [Medium] bnxt_tph_update() now breaks out of its loop on any
+  netdev_rx_queue_restart() error.
+- [Medium] In TPH mode, bnxt_queue_stop() frees the queue's RX completion
+  ring and, with shared rings, its TX completion rings.
+- [Medium] bnxt_en: deferred page_pool_destroy() leaves unmapped zcrx
+  pool active
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  bnxt_queue_stop() cancels the DIM work before NAPI is disabled and…
+- [Medium] This problem wasn't introduced by this patch, but
+  bnxt_queue_mem_alloc() shallow-copies the live RX ring into the clone…
+- [Medium] This problem wasn't introduced by this patch, but
+  bnxt_tph_update() programs the new steering tag with…
+
+--
+
+bnxt_en: Unwind queue start instead of closing the device
+
+This commit makes bnxt_queue_start() release the queue with
+bnxt_queue_stop() and return an error on any failure, so that the core can
+restart the saved queue. A restarted saved queue gets its ring refilled from
+index 0, and if that restart also fails the driver keeps the ring memory and
+schedules a reset. It also delays enabling direct page pool recycling until
+the last VNIC update succeeds, and stops the TPH update at the first failed
+restart.
+
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> index eea7a0f892b1a..f4d81e1c7c27d 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> @@ -14877,7 +14877,7 @@ static void bnxt_tph_update(struct bnxt *bp)
+>  		if (err) {
+>  			netdev_err(dev, "RX queue restart failed: err=%d\n",
+>  				   err);
+> -			continue;
+> +			break;
+
+[Severity: Medium]
+Should this break apply to every netdev_rx_queue_restart() error in
+bnxt_tph_update()?
+
+The commit message justifies it for a queue that has no rings until the
+scheduled reset runs. netdev_rx_queue_reconfig() also returns an error when:
+
+  - an allocation fails before ndo_queue_stop() is called, for example
+    -ENOMEM from bnxt_queue_mem_alloc()
+  - the new queue fails to start but the saved queue is restarted
+    successfully, as the original error is still returned
+
+In both cases all queues have valid rings and no reset is pending from the
+failed start, but every higher-numbered queue with a changed tag is now
+skipped.
+
+The event is only set again by bnxt_irq_affinity_notify(), and each scan
+starts at ring 0. Can a low-numbered queue that keeps failing leave all later
+queues with stale steering tags?
+
+>  		}
+>  
+>  		irq->tag = tag;
+
+[Severity: Medium]
+This is a pre-existing issue, but can irq->tag get out of sync with the
+hardware when the restart in bnxt_tph_update() fails?
+
+The new tag is programmed before the restart is attempted:
+
+		if (pcie_tph_set_st_entry(bp->pdev, irq->msix_nr, tag))
+			continue;
+
+If netdev_rx_queue_restart() then fails while the old queue is still running
+or was restored, the hardware ST entry holds the new tag and irq->tag holds
+the old one.
+
+If affinity later moves back to the previous CPU, would the
+irq->tag == tag check skip the write and leave the wrong tag in hardware?
+
+[ ... ]
+
+> @@ -16728,6 +16734,7 @@ static int bnxt_queue_mem_alloc(struct net_device *dev,
+>  	clone->rx_sw_agg_prod = 0;
+>  	clone->rx_next_cons = 0;
+>  	clone->need_head_pool = false;
+> +	clone->saved_queue = false;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does bnxt_queue_mem_alloc()
+clear the NAPI association of the page pools used by the running queue?
+
+The clone is a shallow copy of the live ring, so it still points at the live
+pools when bnxt_reset_rx_ring_struct() is called on it:
+
+	rxr->page_pool->p.napi = NULL;
+	rxr->page_pool = NULL;
+	rxr->head_pool->p.napi = NULL;
+
+If a later step such as bnxt_alloc_rx_page_pool() or bnxt_alloc_ring() fails,
+netdev_rx_queue_reconfig() returns without stopping or restarting the queue.
+
+Would the running queue then lose direct recycling until its next successful
+restart or reopen?
+
+[ ... ]
+
+> @@ -16917,6 +16933,17 @@ static int bnxt_queue_start(struct net_device *dev,
+>  	bnapi = rxr->bnapi;
+>  	cpr = &bnapi->cp_ring;
+>  
+> +	/* The saved queue was stopped with its ring partly consumed, but the
+> +	 * new hardware ring starts at index 0. Free its buffers and allocate
+> +	 * new ones from index 0.
+> +	 */
+> +	if (clone->saved_queue) {
+> +		bnxt_clear_one_rx_ring(bp, rxr);
+> +		rc = bnxt_alloc_one_rx_ring(bp, idx);
+> +		if (rc)
+> +			goto err_reset;
+> +	}
+
+[Severity: High]
+What happens here when the saved queue belongs to an io_uring zcrx provider
+that is being closed?
+
+If the replacement queue fails to start, the core restarts the saved queue,
+and this branch in bnxt_queue_start() refills it from the zcrx page pool. The
+restart succeeds, and netdev_rx_queue_reconfig() returns the original error.
+
+io_uring/zcrx.c:io_close_queue() ignores that error and unmaps the areas:
+
+		netif_mp_close_rxq(netdev, ifq->if_rxq, &p);
+
+		scoped_guard(mutex, &ifq->pp_lock)
+			io_zcrx_unmap_areas(ifq);
+
+Does this leave the NIC running with posted descriptors that point at
+unmapped DMA addresses?
+
+__io_zcrx_unmap_area() also sets each niov DMA address to 0. Would later
+refills through __bnxt_alloc_rx_netmem() then post address 0 to the hardware?
+
+The missing check in io_close_queue() is older than this patch, but
+previously this failure did not end with a live provider-backed ring.
+net_devmem_unbind_dmabuf() keeps its mapping when the close fails.
+
+[Severity: High]
+Can completions left behind by the failed new ring be processed against the
+saved queue's new buffers?
+
+bnxt_queue_start() resets rx_next_cons to 0 and posts new buffers from index
+0, but the RX completion ring is only cleared by bnxt_queue_stop() in TPH
+mode:
+
+	if (bp->tph_mode) {
+		...
+		bnxt_hwrm_cp_ring_free(bp, rxr->rx_cpr);
+		bnxt_clear_one_cp_ring(bp, rxr->rx_cpr);
+	}
+
+Consider this sequence with TPH off:
+
+  bnxt_queue_start(new)
+    NAPI enabled, MRU raised on one VNIC, traffic arrives
+    a later VNIC or RSS context update fails, goto err_release
+  bnxt_queue_stop()
+    napi_disable_locked(), entries can remain in the completion ring
+  bnxt_queue_start(saved)
+    rx_next_cons = 0, new buffers posted from index 0
+
+__napi_poll() completes NAPI when a disable is pending even if the full budget
+was used, so the ring is not guaranteed to be drained.
+
+In bnxt_rx_pkt(), a stale L2 completion whose index matches rx_next_cons is
+accepted. TPA_AGG and TPA_END entries are handled without any rx_next_cons
+check. Can this pass buffers still posted to the hardware up the stack?
+
+If the index does not match, bnxt_sched_reset_rxr() schedules a full reset on
+P5+ chips, right after the rollback reported success.
+
+[ ... ]
+
+> @@ -16961,21 +16987,47 @@ static int bnxt_queue_start(struct net_device *dev,
+>  
+>  		rc = bnxt_set_vnic_mru_p5(bp, vnic, mru, idx);
+>  		if (rc)
+> -			return rc;
+> +			goto err_release;
+
+[Severity: High]
+Can this unwind in bnxt_queue_start() ever see a failed HWRM_VNIC_UPDATE?
+
+bnxt_set_vnic_mru_p5() drops the firmware status and returns 0:
+
+	vnic->mru = mru;
+	bnxt_hwrm_vnic_update(bp, vnic,
+			      VNIC_UPDATE_REQ_ENABLES_MRU_VALID);
+
+	return 0;
+
+If raising the MRU fails, the start is reported as successful while the
+hardware VNIC stays at MRU 0.
+
+If the clamp fails in bnxt_queue_stop(), which is now also used for the
+unwind, the VNIC can keep steering to a ring that is then freed.
+
+This appears to be resolved later in the series by "bnxt_en: Propagate MRU
+update errors in queue stop and start". Should that change come before this
+one?
+
+>  	}
+
+[ ... ]
+
+> +err_release:
+> +	saved = clone->saved_queue;
+> +	bnxt_queue_stop(dev, qmem, idx);
+
+[Severity: High]
+Is it safe for bnxt_queue_start() to release buffers after this call if
+HWRM_RING_FREE timed out?
+
+bnxt_queue_stop() ignores both ring free results:
+
+	bnxt_hwrm_rx_ring_free(bp, rxr, false);
+	bnxt_hwrm_rx_agg_ring_free(bp, rxr, false);
+
+On -EBUSY the firmware may still own the ring. The full close path,
+bnxt_hwrm_ring_free(), documents and handles this case.
+
+Here the unwind goes on to free the posted buffers, or lets the core free the
+ring memory, with bus mastering still enabled. Can the device then DMA into
+freed or unmapped memory?
+
+This appears to be resolved later in the series by "bnxt_en: Stop DMA if a
+ring free times out in queue stop".
+
+> +	if (!saved) {
+> +		netdev_err(bp->dev, "queue %d: start failed rc: %d, released the new queue\n",
+> +			   idx, rc);
+> +		return rc;
+> +	}
+> +	/* The core has no queue left to restart. The ring memory stays with
+> +	 * the driver, so clear the core's copy to have the reset free it
+> +	 * once. Release the buffers now, as a memory provider may unmap them
+> +	 * as soon as this returns, and discard any completion still pending
+> +	 * for them. Enable NAPI again, as the reset disables it.
+> +	 */
+> +	memset(clone, 0, sizeof(*clone));
+> +	bnxt_free_one_rx_ring_skbs(bp, rxr);
+> +	bnapi->in_reset = true;
+> +	rxr->rx_next_cons = 0xffff;
+
+[Severity: Medium]
+Can the page pool that stays on bp->rx_ring[idx] here still be used
+after io_uring has unmapped its areas?
+
+If both the new queue and the saved zcrx queue fail to start during
+io_close_queue(), clearing the clone makes bnxt_queue_mem_free() return
+early, so page_pool_destroy() is deferred to the scheduled reset.
+bnxt_free_one_rx_ring_skbs() only recycles the aggregation buffers into
+the pool. Nothing scrubs the pool, so pool->dma_sync can stay true.
+
+io_close_queue() ignores the error and unmaps the areas while it still
+holds the netdev lock, so the reset cannot run first:
+
+		netif_mp_close_rxq(netdev, ifq->if_rxq, &p);
+
+		scoped_guard(mutex, &ifq->pp_lock)
+			io_zcrx_unmap_areas(ifq);
+
+__io_zcrx_unmap_area() also sets every niov DMA address to 0. Until the
+reset destroys the pool, two paths seem able to use those addresses:
+
+  - An in-flight skb returns a net_iov to the pool, and
+    page_pool_dma_sync_for_device() syncs DMA address 0 on platforms
+    where dma_dev_need_sync() is true.
+
+  - Another netdev_rx_queue_reconfig() on this queue gets the lock
+    before the reset and falls back to the old memory.
+    bnxt_alloc_one_rx_ring() then refills from this pool.
+    io_zcrx_refill_slow() does not check area->is_mapped, so
+    bnxt_alloc_rx_netmem() would write address 0 into the RX
+    descriptors. If that start succeeds, the NIC can DMA to address 0,
+    which is an IOMMU fault or, without an IOMMU, memory corruption.
+
+The comment above says a memory provider may unmap the buffers as soon
+as this returns, but only the posted buffers are released, not the pool
+itself. Could the driver detach and destroy the page pools here and
+leave only the ring memory for the reset, or should io_close_queue()
+handle the failed close instead?
+
+[Severity: Medium]
+Does this discard all pending completions correctly on chips that emit
+CMP_TYPE_RX_L2_V3_CMP?
+
+With rx_next_cons set to 0xffff in bnxt_queue_start(), every L2 completion
+takes the mismatch branch in bnxt_rx_pkt() and goes to bnxt_discard_rx().
+That function counts aggregation entries for CMP_TYPE_RX_L2_CMP and pre-P5
+TPA_END, but has no case for the V3 type:
+
+	if (cmp_type == CMP_TYPE_RX_L2_CMP) {
+
+For a V3 completion only the two header entries would be consumed. The
+leftover aggregation entries are then passed to bnxt_rx_pkt(), which consumes
+two entries at a time.
+
+If the aggregation count is odd, can the parser lose alignment and treat the
+second half of a later completion as the start of a new one?
+
+The gap in bnxt_discard_rx() is older than this patch, but this path now
+relies on it to discard ordinary valid completions.
+
+[Severity: High]
+Can pending TPA completions reach the BUG_ON() in bnxt_tpa_agg() once NAPI is
+enabled again below?
+
+bnxt_rx_pkt() calls bnxt_tpa_agg() before any in_reset or index check, and
+the count is always incremented:
+
+	BUG_ON(tpa_info->agg_count >= MAX_SKB_FRAGS);
+	tpa_info->agg_arr[tpa_info->agg_count++] = *rx_agg;
+
+With the state set here in bnxt_queue_start(), nothing seems to reset
+agg_count:
+
+  - bnxt_tpa_start() returns on the 0xffff mismatch before clearing it
+  - bnxt_tpa_end() returns through bnxt_discard_rx() when in_reset is set
+  - bnxt_free_one_rx_ring_skbs() clears agg_idx_bmap and the data pointers,
+    but not agg_count
+
+With TPA enabled, TPH off and a TPA backlog in the completion ring, would
+entries from successive aggregations add up on the same tpa_info until the
+BUG_ON() is hit?
+
+The saved queue restart looks similar, as bnxt_clear_one_rx_ring() also keeps
+agg_count from an aggregation interrupted by the stop.
+
+> +	napi_enable_locked(&bnapi->napi);
+> +	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
+
+[Severity: Medium]
+In TPH mode, can enabling NAPI and arming the NQ here in bnxt_queue_start()
+lead to a doorbell write for a completion ring that was already freed?
+
+bnxt_queue_stop() has just freed the RX completion ring and, with shared
+rings, the TX completion rings. bnxt_hwrm_cp_ring_free() leaves
+cp_db.db_key64 in place, and bnxt_clear_one_cp_ring() does not clear
+had_nqe_notify or had_work_done. The NQ is not drained either.
+
+If an NQ entry is left over, the path would be:
+
+  bnxt_poll_p5()
+    __bnxt_poll_work()        sets had_work_done
+    __bnxt_poll_cqs_done()    writes the doorbell from db_key64
+
+I could not verify how the hardware reacts to this. If firmware has reused
+the ring ID, could the write change the state of another completion ring?
+
+The close path disables interrupts before freeing the completion rings.
+
+> +	netdev_err(bp->dev, "queue %d: start failed rc: %d, scheduling reset\n",
+> +		   idx, rc);
+> +	bnxt_queue_sp_work(bp, BNXT_RESET_TASK_SP_EVENT);
+>  	return rc;
+
+[Severity: High]
+What prevents another queue from being restarted between this return from
+bnxt_queue_start() and the scheduled reset?
+
+The commit message says that until the reset runs, "RX stays clamped on every
+VNIC that steers to the queue", and that "restarting another queue would
+program them into the VNICs". Only the loop in bnxt_tph_update() is changed
+to avoid that.
+
+A failed multi-queue devmem bind seems to reach the same state while the
+netdev lock is still held, so the reset cannot run first:
+
+  netdev_nl_bind_rx_doit()
+    queue j is bound
+    queue k fails both the new start and the saved restart
+    err_unbind:
+    net_devmem_unbind_dmabuf()
+      netif_mp_close_rxq(j)
+        bnxt_queue_start(j)
+          bnxt_set_vnic_mru_p5()
+            bnxt_hwrm_vnic_set_rss_p5()
+
+bnxt_fill_hw_rss_tbl_p5() then copies the ring ID of queue k without checking
+for INVALID_HW_RING_ID:
+
+		ring_id = rxr->rx_ring_struct.fw_ring_id;
+		*ring_tbl++ = cpu_to_le16(ring_id);
+
+Does this raise the MRU on VNICs whose RSS table refers to a ring that does
+not exist? Or, if firmware rejects the table, does the restart of the healthy
+queue j fail as well?
+
+A TPH update already waiting in bnxt_lock_sp() looks like a second path, as
+it only rechecks BNXT_STATE_OPEN after taking the lock.
+
+>  }
+>  
+>  static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
+>  {
+> +	struct bnxt_rx_ring_info *clone = qmem;
+
+[ ... ]
+
+> @@ -17029,6 +17081,7 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
+>  
+>  	memcpy(qmem, rxr, sizeof(*rxr));
+>  	bnxt_init_rx_ring_struct(bp, qmem);
+> +	clone->saved_queue = true;
+
+[Severity: Medium]
+This is a pre-existing issue, but can the DIM work be queued again after
+bnxt_queue_stop() cancels it?
+
+The cancel happens while NAPI is still enabled, and it is not repeated after
+NAPI is disabled:
+
+	cancel_work_sync(&cpr->dim.work);
+	bnxt_hwrm_rx_ring_free(bp, rxr, false);
+	...
+	napi_disable_locked(&bnapi->napi);
+
+bnxt_vnic_is_active() only checks vnic_info[0], which stays active if the
+stopped queue is not in its RSS table. NAPI can then call net_dim() in this
+window, and bnxt_dim_work() may run against completion rings that have been
+freed.
+
+If pending work is cancelled, does dim.state also stay at
+DIM_APPLY_NEW_PROFILE, so that adaptive moderation stops on this queue?
+
+Both parts appear to be resolved later in the series by "bnxt_en: Propagate
+MRU update errors in queue stop and start" and "bnxt_en: Restart DIM after
+cancelling its work".
+
+>  
+>  	return 0;
+>  }
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229095315.2367916-1-pavan.chebbi%40broadcom.com
