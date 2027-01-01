@@ -1,64 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798838640;
-	b=wXCgQjL9bSTeyBuBTHq+zEXQx/bFy+L+26iY2vt9XZ58JiTgyQVEjkKE4pRuel+gqok9
-	 xicYDOb58grqpMF9FBhVkPicm+tZWqVkCjacegxLqppKLLapNvOqhEW9xR9oXZxCpBCBU
-	 4NDIjx+pZToENXKGyolvCGhTy2zZkTHlmcljKZKSLxiTFOYdrog6pdvZObZb7a+M8qLpi
-	 HMTIVZ9aqPLGtIVECqRU9ziCt9++wyyz50lOonu3waS/GP2AAhk8tqHdQb5bAKX/yunyL
-	 PbwUlrl9g7Aw+q7ZWJ0GNeHnJVtl5laj6Uxjv2Yc6O3HSa5sCa+0xXN0AkKImXWIQDA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798838640;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=zp3JZWVgSImUOUyQ6Q2xXo/LVfGP8ea6BsLcF2tlA2o=;
-	b=FgQNgy+3nsEEV4ZB+HDAp/B5xfb/8Bfu7tTN8vCCkpNrToEWSjqSqage7QuSo9p5XsGs
-	 MeLoiqKuMUOq+XvvYuPur+iCI6D2R0YzYHhn3dCfSKXoCyrIufBWF7ICeGBlMwTcOXLh3
-	 /URegjxYz5CWL1W+AczjiP56PBsfkGqONfhB4nIbqSACQlg6nGgl02qHCHLGr6orVkHvI
-	 N9gMptRqjv80m4ZvGj9S5nZAsOa00NhfmuAw6gkK483rIO/SGXuK7NZ3H+MVGSXSDeD16
-	 TBM9qvE9jbOWlQf6YA8x9MfSwYILyAtBfnetVOX7xU+i+cxw49oME+KtAPV223t6C1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cVf0o3V1;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798841573;
+	b=J8MJxn2b7svs8jP7e5bn/rxOwXvNH91k3N67WREP96X4eQqCTZM2rk8d86+x8lH35SuA
+	 N2Eh96BdMVFeuujzPGxy0N4DKKWDvITzsI5bUEoafEmmxhBbV2m3tryBSrZOMaf0CZv7L
+	 9uQKzbZYflGfO3o5yEtcVIDlEqaSSRiTMVxexqJx4En0w8vfA2bzBhlSKmtZPzVKdVGb8
+	 jKhMJqosx0ukWEXHoflnnn3LP0v2ymicuA75o/Ll4vHwdD60ipz9Yo2XpXmWCVTnIAxjJ
+	 88eRofRiWxkpoxcN5AUMxDFopR50A2fsg1DJJEDAlF51ctpn5TnTR/HasPdHlt5kaGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798841573;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Js2OKHCZQjKwWnuj647PgxCf4H9eq2kdrTTEkh5Hb/Q=;
+	b=QNJqZ/jrZyCpDnO6689kJW1QxiS/KKYcoIJrVg+zL3E1bcEbZ/XUoa6opteA93I62aF+
+	 aAqpTXwymJGvAxTXuWru5a4CFjiV2QxdkHMKY2JNl4eYBaLPRkeivaKvLpu1QtEmHu1O6
+	 AX0QMn0v5TURE/0pDjV/HbahJfhRoImxYReWyKyFPnrhlaywD8EYJSVaVTKFlpy+9pGYj
+	 fyr6SHjpXIWGaIbGQViFFdtOllgibeBeo/vQKFgvfeobE79uIlesrOIQFW1WIW9PXId3a
+	 3Jk/srEKkUNW1TNmLZDz44/3ixZIBs1wBX8064/IlZKVRTc88vLQaUJThk1c8VWXeUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRaX+alN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A746606A684;
-	Fri,  1 Jan 2027 21:24:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FFA606A31F;
+	Fri,  1 Jan 2027 22:12:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cVf0o3V1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85C701F000C4;
-	Fri,  1 Jan 2027 21:23:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRaX+alN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798841573;
+	b=AC1GNkiSLqs/5EXXwFqDSxuZt9ro3VDKGKXueYW23OmR33iyettvldf/DvFDQ3tu814Z
+	 OX/Vj+vDmnwYOk7uWfZipREXDtcVnIBXRWXutWqpcipNJMAcJuORzn5zuOLgyBKJMKMCf
+	 X6sWkPrlwLe9dYyG7qWIbj3Ugk7fGng6HzdsP1rFjJOdDD/rgnQfEpe28U+34fgh/3a+E
+	 uSdEl+DZsNq/L7KgtG9fQ9tdqhkZga1B8WbFOaLkp+epd8JIMlqwEtrbUotkxs7CuNuX2
+	 QljJSlHWME6OOBsvTcrTSYeqqw+5TbCz5dOWAhB81gjPboYVXyqIz/JYj2bdv0epNHQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798841573;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Js2OKHCZQjKwWnuj647PgxCf4H9eq2kdrTTEkh5Hb/Q=;
+	b=FCEHoKflS4Wt+/iqANRThngBtyANOVCXLz3x6cDF5HTW93ky3AJwO3hYujNpI8k5Ucge
+	 d+7ItKbjcLQ896PovianPWQ4lxxgLspN1AjnSvTfkfKiJgznDhBBe4zBopbWg2y8WGz22
+	 pG/3S8Q4z4N5XxfwHyiYt5mwbyEk1KzuiuysQyWndEExqxJG+YfWwL4mqwj250Tydnk4l
+	 UVBZ5QAxXbd9lZUWtS/lWJZkU9iv3h+9xTU2XbpSt2hoN3Qd2PEkqR2nEBW1VPPJswWCP
+	 O9q1bOuysKSxco4NvOmC1I/y9mRxEn2xR6yRTG3B/esOHd4iM1TsTgaVwgN6GEFLcrw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9676D1F000CA;
+	Fri,  1 Jan 2027 22:12:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798838640;
-	bh=zp3JZWVgSImUOUyQ6Q2xXo/LVfGP8ea6BsLcF2tlA2o=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cVf0o3V160MdjCosocUWrucZPKSL4kT0Af/M4DHwLXN4gddA9AepGudnAgNBeOpKW
-	 9rSwZIcbP2BPNvxtCW21167hvHolPIagC2LEcwUw6YxehRQFEPKM7dM4+2Wm9sRcje
-	 Q8Ttydrk8nHuQDiZPs3pAALRi7iwyCsHvt1qaHVK3dHkr6U86TPn3vqLmIlm9rDwCu
-	 VLN8/nwe+ujPs7K5H5NVNhHTKSvQYMJnrHSFIPf35FI6zRXqxN+ju7sT72M1mXbi34
-	 v1SRHwM17HDDu36n2IOqn6FzkG7QrbeuOs7qUchs/X5faxxlprgb/30EuBx9arrzS/
-	 baAUDLyheVA5Q==
-Message-ID: <12650907c5664fff105af460e33470b8aea633a4.camel@kernel.org>
-Subject: Re: [PATCH net v8] net/rds: fix FRMR use-after-free of the QP and
- cm_id at shutdown
-From: Allison Henderson <achender@kernel.org>
-To: Piyus Kedia <piyus@presceralabs.ai>, "David S. Miller"
- <davem@davemloft.net>,  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,  Willem de Bruijn
- <willemb@google.com>, netdev@vger.kernel.org, linux-rdma@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, rds-devel@oss.oracle.com, Santosh
- Shilimkar <ssantosh@kernel.org>, Avinash Repaka
- <avinash.repaka@oracle.com>,  linux-kernel@vger.kernel.org, Kapil Vaswani
- <kapil@presceralabs.ai>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky
- <leon@kernel.org>
-Date: Fri, 01 Jan 2027 14:23:58 -0700
-In-Reply-To: <20261228074504.3189928-1-piyus@presceralabs.ai>
-References: <20261228074504.3189928-1-piyus@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	s=k20260515; t=1798841573;
+	bh=Js2OKHCZQjKwWnuj647PgxCf4H9eq2kdrTTEkh5Hb/Q=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=mRaX+alNZxclAZV3DceLiNc7ZxsAcw0nom0s8X0kPRB5oee93KdDWdNiaGwV6sW2+
+	 jAvMfQKdmC/4iATmxzthOP9hh1KpEx23A8SCuuevr6p8QNAW5zycVPieJymsUI3Mzx
+	 H9RWtobIwYW7psTvl0ldKdHeik2gNLHbJRZ7BdDO1l6IxZbMeJbqBbKjQfw7+LcM1t
+	 7eUMHda3lcOLalJ32dbHa/VpabBeUcZZ59uLy1RgXdA3BTU6rxeH1UvmyVg0fwl4WE
+	 XTygRofZh/FTlzqgu61AdOIt3j6Y0Wh9QNGJMucm0KhSW0Yy8qG2zcOgoNvRldUJeu
+	 SzPmu9tODiJuw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E6BD259341;
+	Fri,  1 Jan 2027 22:12:51 +0000 (UTC)
+From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
+Subject: [PATCH net-next v4 0/3] net: bridge, dsa: track MDB memberships by
+ cookie
+Date: Fri, 01 Jan 2027 22:08:11 +0000
+Message-Id: <20270101-mdb-pair-v4-0-d83b0911ad3f@wizle.tech>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,272 +84,195 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAMsjOGsC/2WOzW7DIBCEXyXiXFIWEjv01PeoemDtJd6qwRFQN
+ z/yuwfci6scZ2e+mb2LRJEpibfNXUSaOPEYiti9bEQ3uHAkyX3RQivdgFYHeepRnh1H2ey1Mcr
+ s0WMnSvwcyfNlqfoQgbIMdMni889JP/hFXa5NNYsukcToQjfU0xj5yOH15DhUd+CUx3hdfppg6
+ Xuen0AqSQiWWuU19PT+y7dv2mYqnXV10isSYEXqQnrvwbd6hwbgiTQrUrcr0hSyOVjbWmfRUvO
+ PnOf5Aeb3/xNPAQAA
+X-Change-ID: 20261208-mdb-pair-65233035bfbc
+To: Jiri Pirko <jiri@resnulli.us>, Ivan Vecera <ivecera@redhat.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: netdev@vger.kernel.org, bridge@lists.linux.dev, 
+ linux-doc@vger.kernel.org, Florian Fainelli <f.fainelli@gmail.com>, 
+ =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>, 
+ Anatoliy Oleinikov <admin@wizle.tech>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798841569; l=8582;
+ i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
+ bh=t+WurM3WHh4eSxoiPR9RTJJwoife+kb0MT8XqCvv+dA=;
+ b=FgT2hblI8Ya7T7xFwM7K52JXy7Le6hKF/mT+U29NxD4uR3LeOMar08Z9TPnhU6giXO+j5xOLY
+ 3IaDX8vXfXBBQGXIHVEk6i8ZRgNdj3q3mSX2ixT/+bef5O7QH4XdPl8
+X-Developer-Key: i=admin@wizle.tech; a=ed25519;
+ pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
+X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
+ auth_id=1720
+X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
+Reply-To: admin@wizle.tech
 
-On Mon, 2026-12-28 at 07:45 +0000, Piyus Kedia wrote:
-> The FRMR code uses the connection's QP and cm_id with nothing that makes
-> the connection teardown wait for it, so rds_ib_conn_path_shutdown() can
-> free them while they are in use.  Mapping memory with RDS_CMSG_RDMA_MAP
-> while the connection drops posts the registration to a freed QP:
->=20
->   BUG: KASAN: slab-use-after-free in rxe_post_send.cold+0x2bd/0x385
->    rds_ib_post_reg_frmr+0x401/0x600
->    rds_ib_get_mr+0x189/0x3d0
->    __rds_rdma_map+0x5a0/0xc30
->   Freed by task 13:
->    rdma_destroy_qp+0x97/0x1f0
->    rds_ib_conn_path_shutdown+0x19c/0xaa0
->=20
-> and closing a socket at that time makes the MR pool flush read the freed
-> cm_id in rds_ib_post_inv() (KASAN in rds_ib_unreg_frmr()).  A local user
-> with an RDS socket on an RDMA device can trigger both.  In other runs rxe
-> unlocked a spinlock in the freed QP, which writes to freed memory.
->=20
-> Registration: add the gate the UEK tree uses (Link below).
-> __rds_rdma_map() counts the request in cp_rdma_map_pending and then
-> checks that the path is up; the shutdown marks the path down and waits
-> for the count to reach zero after rdma_disconnect() has put the QP in
-> the error state, so that a registration stuck behind other work requests
-> is flushed.  A full barrier between the two steps makes sure that either
-> the shutdown waits for the request or the request sees the path down.
-> Then it fails with -ENODEV as with no QP, so sendmsg() returns -EAGAIN.
-> RDS_GET_MR has no connection and ODP does not use the QP: neither is gate=
-d.
->=20
-> Invalidation: the teardown already waits for every MR in use, and only
-> an MR in use needs invalidating, so rds_ib_post_inv() checks the state
-> before it reads the cm_id.  The completion can release the MR before
-> ib_post_send() returns, so it counts the MR in use once more until then.
-> After the state change another connection can reuse the MR, so read the
-> MR's connection before it; else the wrong connection's count is lowered.
->=20
-> This was found with syzkaller driven by an AI agent; the fix and this
-> changelog were drafted with Claude Code and reviewed and tested by us.
->=20
+A switch whose multicast entries are keyed by MAC address and VID cannot
+tell apart IP groups that share a MAC address: when a port leaves one of
+them, its driver removes the port from the entry the other group still
+needs. Jens Emil Schulz Østergaard showed in a review of the lan9645x
+driver [1] that the driver cannot count its way out of it, as the bridge
+also notifies switchdev of changes to an existing port group.
 
-Hi Piyus,
+Nikolay Aleksandrov suggested to give each membership a cookie. Patch 1
+gives each port group and each host join one, and passes it in the MDB
+object. Patch 2 makes DSA count the MDB entries on all ports and hold one
+reference per cookie, on lists. Patch 3 replaces the lookups in these
+lists with rhashtables and changes nothing else, so patches 2 and 3
+compare the same implementation without and with the hash tables.
 
-Thanks for sticking with this. I've gone through the other sashiko findings=
-,
-and I think your v7 reply to the medium sev rdma_disconnect() complaint sti=
-ll
-applies.  The two other High sev findings are pre-existing bugs also report=
-ed
-in v7, so I dont think they should hold up this patch.
+Patch 2 keeps two questions apart:
 
-Reviewed-by: Allison Henderson <achender@kernel.org>
+- Who needs an entry: the references. A repeated addition does not take
+  another one, and the deletion of a membership that the port has not
+  accepted does not drop the one of another group.
+- What the hardware has: a repeated addition always calls the driver
+  again. So if two groups share an entry and the hardware loses it because
+  the VLAN is deleted and added back, a replace of either group installs
+  it again, and the count stays at two.
 
-I'm working on a follow up series for the shutdown reconnect deadlock the r=
-eview
-found in rds_ib_conn_path_shutdown().  The rds_ib_post_inv() checks you hav=
-e=C2=A0
-here are fine for this patch, but the follow up will do some refactoring he=
-re,
-so if you follow up with the other sashiko findings, please avoid anything
-further in i_fastreg_inuse_count.
+If a driver fails a deletion or the rollback of an addition, the port that
+failed keeps the entry without references. The next group with that
+address takes it over. Otherwise the deletion is retried when a port
+leaves the bridge, only on the ports where it had failed.
 
-Thanks for working on this!
-Allison
+Drivers other than DSA see one new field, which they can ignore. DSA
+drivers can now get a repeated port_mdb_add() on CPU ports and DSA links
+as well, as they always have on user ports.
 
-> Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registrat=
-ion mode")
-> Cc: stable@vger.kernel.org
-> Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
-> Suggested-by: Allison Henderson <achender@kernel.org>
-> Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
-> ---
-> v8, for Sashiko's review of v7: kick the send CQ work only if there is a
-> send CQ, check that the path is up before counting a map request too, and
-> read the MR's connection before its state change.  Also read the count of
-> map requests with acquire in the shutdown.
-> Tested on rxe with KASAN, lockdep and debug delays: v7 crashes on the NUL=
-L
-> CQ, waits 21 s for retrying tasks and can leave both connections down; v8
-> does not.  12 four-minute stress runs show no KASAN or lockdep report.
-> v7: https://lore.kernel.org/r/20261223152349.2630576-1-piyus@presceralabs=
-.ai/
->=20
->  net/rds/connection.c |  1 +
->  net/rds/ib_cm.c      | 17 +++++++++++++++++
->  net/rds/ib_frmr.c    | 28 ++++++++++++++++++++++++----
->  net/rds/rdma.c       | 35 +++++++++++++++++++++++++++++++++++
->  net/rds/rds.h        |  1 +
->  5 files changed, 78 insertions(+), 4 deletions(-)
->=20
-> diff --git a/net/rds/connection.c b/net/rds/connection.c
-> index 8c4df7d6b294..f4ad3b09f4a4 100644
-> --- a/net/rds/connection.c
-> +++ b/net/rds/connection.c
-> @@ -167,6 +167,7 @@ static void __rds_conn_path_init(struct rds_connectio=
-n *conn,
->  	atomic_set(&cp->cp_state, RDS_CONN_DOWN);
->  	cp->cp_send_gen =3D 0;
->  	cp->cp_reconnect_jiffies =3D 0;
-> +	atomic_set(&cp->cp_rdma_map_pending, 0);
->  	cp->cp_conn->c_proposed_version =3D RDS_PROTOCOL_VERSION;
->  	INIT_DELAYED_WORK(&cp->cp_send_w, rds_send_worker);
->  	INIT_DELAYED_WORK(&cp->cp_recv_w, rds_recv_worker);
-> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> index a580a8c667ca..b1fe463c5f76 100644
-> --- a/net/rds/ib_cm.c
-> +++ b/net/rds/ib_cm.c
-> @@ -1132,6 +1132,23 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pat=
-h *cp)
->  				ic->i_cm_id, err);
->  		}
-> =20
-> +		/* The path is not up now, so no new RDMA map request will
-> +		 * use the QP.  Wait for the ones still using it; see
-> +		 * __rds_rdma_map().  Wait only after rdma_disconnect(): it
-> +		 * moves the QP to the error state, so their work requests
-> +		 * complete even if the send queue was stuck.  They complete
-> +		 * on the send CQ; kick its handler as the wait below does,
-> +		 * in case an event was missed.  There is no send CQ if the
-> +		 * connection attempt failed before creating it.  Acquire:
-> +		 * read i_fastreg_inuse_count below only after this count.
-> +		 */
-> +		while (!wait_event_timeout(cp->cp_waitq,
-> +					   !atomic_read_acquire(&cp->cp_rdma_map_pending),
-> +					   msecs_to_jiffies(1000))) {
-> +			if (ic->i_send_cq)
-> +				queue_work(system_bh_wq, &ic->i_send_work);
-> +		}
-> +
->  		/* kick off "flush_worker" for all pools in order to reap
->  		 * all FRMR registrations that are still marked "FRMR_IS_INUSE"
->  		 */
-> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> index b6172d8ca43d..4559ca260e57 100644
-> --- a/net/rds/ib_frmr.c
-> +++ b/net/rds/ib_frmr.c
-> @@ -37,6 +37,11 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
->  			  enum rds_ib_fr_state old_state,
->  			  enum rds_ib_fr_state new_state)
->  {
-> +	/* Once the state has changed, the MR can be reused on another
-> +	 * connection.  So read the connection to uncount it from first.
-> +	 */
-> +	struct rds_ib_connection *ic =3D ibmr->ic;
-> +
->  	if (cmpxchg(&ibmr->u.frmr.fr_state,
->  		    old_state, new_state) =3D=3D old_state &&
->  	    old_state =3D=3D FRMR_IS_INUSE) {
-> @@ -44,7 +49,7 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
->  		 * before decrementing i_fastreg_inuse_count
->  		 */
->  		smp_mb__before_atomic();
-> -		atomic_dec(&ibmr->ic->i_fastreg_inuse_count);
-> +		atomic_dec(&ic->i_fastreg_inuse_count);
->  	}
->  }
-> =20
-> @@ -278,13 +283,19 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  {
->  	struct ib_send_wr *s_wr;
->  	struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
-> -	struct rdma_cm_id *i_cm_id =3D ibmr->ic->i_cm_id;
-> +	struct rdma_cm_id *i_cm_id;
->  	int ret =3D -EINVAL;
-> =20
-> -	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-> +	/* rds_ib_conn_path_shutdown() frees the cm_id and its QP only
-> +	 * after every MR in use has been released.  So read them only if
-> +	 * this MR is in use (an MR not in use has nothing to invalidate).
-> +	 * Acquire: read them only after this check.
-> +	 */
-> +	if (smp_load_acquire(&frmr->fr_state) !=3D FRMR_IS_INUSE)
->  		goto out;
-> =20
-> -	if (frmr->fr_state !=3D FRMR_IS_INUSE)
-> +	i_cm_id =3D ibmr->ic->i_cm_id;
-> +	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
->  		goto out;
-> =20
->  	while (atomic_dec_return(&ibmr->ic->i_fastreg_wrs) <=3D 0) {
-> @@ -301,7 +312,16 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  	s_wr->ex.invalidate_rkey =3D frmr->mr->rkey;
->  	s_wr->send_flags =3D IB_SEND_SIGNALED;
-> =20
-> +	/* The invalidation can complete and release the MR before
-> +	 * ib_post_send() returns, and the shutdown could then free the QP
-> +	 * that ib_post_send() is still using.  Count one more MR in use
-> +	 * until it returns, so the shutdown keeps waiting.
-> +	 */
-> +	atomic_inc(&ibmr->ic->i_fastreg_inuse_count);
->  	ret =3D ib_post_send(i_cm_id->qp, s_wr, NULL);
-> +	if (atomic_dec_and_test(&ibmr->ic->i_fastreg_inuse_count) &&
-> +	    wq_has_sleeper(&rds_ib_ring_empty_wait))
-> +		wake_up(&rds_ib_ring_empty_wait);
->  	if (unlikely(ret)) {
->  		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
->  		frmr->fr_inv =3D false;
-> diff --git a/net/rds/rdma.c b/net/rds/rdma.c
-> index 71b57abb96c4..b4bab00f6ae2 100644
-> --- a/net/rds/rdma.c
-> +++ b/net/rds/rdma.c
-> @@ -288,6 +288,35 @@ static int __rds_rdma_map(struct rds_sock *rs, struc=
-t rds_get_mr_args *args,
-> =20
->  		rdsdebug("RDS: trans_private nents is %u\n", nents);
->  	}
-> +
-> +	/* get_mr() uses the connection's QP, and the connection shutdown
-> +	 * frees that QP.  The shutdown first marks the path down and then
-> +	 * waits until cp_rdma_map_pending is zero; see
-> +	 * rds_ib_conn_path_shutdown().  We do the reverse: count ourselves
-> +	 * first, then check that the path is up.  So either the shutdown
-> +	 * waits for us, or we see the path down and give up without
-> +	 * touching the QP.  An ODP mapping does not use the QP, so it needs
-> +	 * neither.
-> +	 *
-> +	 * Check the state before counting as well: otherwise callers that
-> +	 * keep retrying while the path is down could keep the count above
-> +	 * zero and hold up the shutdown.
-> +	 */
-> +	if (cp && !need_odp) {
-> +		if (!rds_conn_path_up(cp)) {
-> +			trans_private =3D ERR_PTR(-ENODEV);
-> +			goto get_mr_failed;
-> +		}
-> +		atomic_inc(&cp->cp_rdma_map_pending);
-> +		/* The count must be visible before we read the state. */
-> +		smp_mb__after_atomic();
-> +		/* Acquire: if the path is up, its QP is fully set up. */
-> +		if (atomic_read_acquire(&cp->cp_state) !=3D RDS_CONN_UP) {
-> +			trans_private =3D ERR_PTR(-ENODEV);
-> +			goto get_mr_done;
-> +		}
-> +	}
-> +
->  	/* Obtain a transport specific MR. If this succeeds, the
->  	 * s/g list is now owned by the MR.
->  	 * Note that dma_map() implies that pending writes are
-> @@ -296,7 +325,13 @@ static int __rds_rdma_map(struct rds_sock *rs, struc=
-t rds_get_mr_args *args,
->  		sg, nents, rs, &mr->r_key, cp ? cp->cp_conn : NULL,
->  		args->vec.addr, args->vec.bytes,
->  		need_odp ? ODP_ZEROBASED : ODP_NOT_NEEDED);
-> +get_mr_done:
-> +	if (cp && !need_odp &&
-> +	    atomic_dec_and_test(&cp->cp_rdma_map_pending) &&
-> +	    wq_has_sleeper(&cp->cp_waitq))
-> +		wake_up_all(&cp->cp_waitq);
-> =20
-> +get_mr_failed:
->  	if (IS_ERR(trans_private)) {
->  		/* In ODP case, we don't GUP pages, so don't need
->  		 * to release anything.
-> diff --git a/net/rds/rds.h b/net/rds/rds.h
-> index f476168c904c..35cce56d88a3 100644
-> --- a/net/rds/rds.h
-> +++ b/net/rds/rds.h
-> @@ -119,6 +119,7 @@ struct rds_conn_path {
-> =20
->  	struct workqueue_struct	*cp_wq;
->  	atomic_t		cp_state;
-> +	atomic_t		cp_rdma_map_pending;
->  	unsigned long		cp_send_gen;
->  	unsigned long		cp_flags;
->  	unsigned long		cp_reconnect_jiffies;
+br_switchdev_mdb_replay() still stops at the first deletion that fails.
+DSA deletes the memberships that this leaves behind when the port leaves
+the bridge. A patch that makes the replay go on follows separately, as it
+is not specific to DSA.
+
+Time in br_switchdev_mdb_replay() under rtnl_lock in an arm64 virtme-ng
+VM (TCG, dsa_loop with no-op port_mdb_add/del ops, median of 3 runs via
+function_graph) when a port joins a bridge with N host groups (replay)
+and when a port with N port groups leaves it (teardown), before (patch 2,
+list) and after patch 3 (rhashtable):
+
+  groups   replay (list / rht)      teardown (list / rht)
+  ------   ----------------------   ----------------------
+      16      2.5 ms /   2.4 ms        1.3 ms /   2.4 ms
+     256     28.7 ms /  17.1 ms        8.2 ms /  14.7 ms
+    1024     63.7 ms /  64.4 ms       39.2 ms /  55.9 ms
+    4096    383.7 ms / 236.9 ms      311.7 ms / 200.7 ms
+    8192   2230.3 ms / 490.0 ms     1132.5 ms / 395.5 ms
+
+Tested in an arm64 virtme-ng VM on net-next (all three patches build
+cleanly with W=1 individually):
+
+- bridge_mdb.sh, bridge_mdb_host.sh (3/3), bridge_mdb_port_down.sh (1/1),
+  bridge_igmp.sh (17/17) and bridge_mld.sh (15/15) all pass.
+  bridge_mdb_max.sh passes 73/79; the 6 failures are in
+  test_maxgroups_too_low() on ctl4/ctl6, where the test script itself
+  calls bridge_maxgroups_errmsg_check_cfg instead of ..._${CFG} on a
+  control-plane add that has no netlink extack.
+- On veth with ftrace on switchdev_port_obj_{add,del}: IGMPv3 EXCLUDE {},
+  BLOCK {S1}, ALLOW {S2} followed by delete still notifies on state
+  changes (6 additions and 3 deletions), as before this series.
+- On dsa_loop with test-only MDB ops (supporting -ENOSPC injection on
+  port_mdb_add and -EIO injection on port_mdb_del) and a test-only knob
+  to skip the deletion replay, traced with dsa_mdb_* events:
+  - two groups sharing one MAC (239.1.1.1, 239.129.1.1) on VLAN 10
+    produce add_hw and add_bump (refcount 2); deleting and re-adding
+    VLAN 10 followed by a replace of G1 calls add_hw again without
+    bumping the refcount; deleting G1 then drops refcount 2->1 (del_drop)
+    and deleting G2 calls del_hw;
+  - failed port_mdb_del (-EIO) keeps the entry on the port without
+    references; when the port leaves the bridge, the deletion is retried
+    and succeeds (del_hw err 0) before DSA_NOTIFIER_BRIDGE_LEAVE;
+  - failed add of G1 (-ENOSPC), successful add of G2 on the same MAC,
+    then del of G1 leaves G2 untouched (no driver call); del of G2 calls
+    del_hw;
+  - host join + port join on an L2 group (01:00:5e:02:02:02, VLAN 10):
+    deleting the port triggers br_multicast_sg_del_exclude_ports(),
+    which now notifies of the host leave and retires its cookie; a second
+    join/leave cycle starts from a fresh add_hw with no leaked references;
+  - port leave with the deletion replay skipped flushes both references
+    cleanly (del_drop + del_hw), with no kernel warnings in dmesg.
+
+The code, the changelogs and this letter were drafted with Claude
+(Anthropic).
+
+[1] https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
+
+Changes in v4 (after the review by Nikolay Aleksandrov):
+- Track what the hardware has separately from the memberships. A replace of
+  a known cookie calls the driver again instead of being a no-op, and does
+  not change the count. A new group with the same address calls it too if
+  the last call failed or the VLAN has been deleted since.
+- Keep an entry whose deletion or rollback failed, without references, on
+  the port that failed, so that the deletion can be retried. v3 forgot it.
+- Retire the cookie when the host leaves an L2 group because a port left
+  it: br_multicast_sg_del_exclude_ports() now notifies of that leave, so
+  repeated joins do not add up references.
+- Drop v3's patch 2 and keep the notifications for IGMPv3 and MLDv2 state
+  changes, so that these can still retry an addition that had failed.
+- Move all hash tables to the last patch, and measure the replay and the
+  teardown with and without them.
+- Link to v3: https://lore.kernel.org/netdev/20261227-mdb-pair-v3-0-689979a9b9e6@wizle.tech/
+
+Changes in v3:
+- Identify memberships by a u64 cookie in struct switchdev_obj_port_mdb
+  instead of counting per MAC address and VID (Nikolay Aleksandrov).
+- Compare the cookie in the replay's check for queued additions and on
+  the completion of an offload.
+- Notify switchdev of a replace again, with the same cookie, so that it
+  still retries a failed offload, as mlxsw needs. The changes of the
+  offload flags in v2's patch 1 are gone with that.
+- Do not pass the host joins that (S, G) entries inherit from (*, G) to
+  switchdev, neither in the replay nor in a deletion through netlink.
+- Drop v2's patch 2. The replay stays off while snooping is disabled, as
+  lan966x and mlxsw need.
+- Look up the MDB entries of DSA ports in an rhashtable instead of a list.
+- Undo an addition on the other switches of the tree and on the conduit if
+  one of them refuses it, and let a deletion reach all switches even if
+  one fails it.
+- Delete the leftovers of a port before DSA_NOTIFIER_BRIDGE_LEAVE, also
+  when joining the bridge fails, and delete them from the DSA links of
+  other switches, the CPU port and the conduit too.
+- Update all comments on the address tracepoints, and dsa.rst.
+- Link to v2: https://lore.kernel.org/netdev/20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech/
+
+---
+Anatoliy Oleinikov (3):
+      net: switchdev, bridge: add membership cookie to MDB objects
+      net: dsa: track bridge MDB memberships by cookie on all ports
+      net: dsa: index port MDB entries in an rhashtable
+
+ Documentation/networking/dsa/dsa.rst |  18 ++-
+ include/net/dsa.h                    |  20 ++-
+ include/net/switchdev.h              |   6 +
+ net/bridge/br_mdb.c                  |   3 +-
+ net/bridge/br_multicast.c            |  30 +++-
+ net/bridge/br_private.h              |   3 +
+ net/bridge/br_switchdev.c            |  28 +++-
+ net/dsa/dsa.c                        |  25 +++
+ net/dsa/port.c                       | 289 +++++++++++++++++++++++++++--------
+ net/dsa/port.h                       |   9 +-
+ net/dsa/switch.c                     | 254 ++++++++++++++++++++++++++----
+ net/dsa/switch.h                     |  11 ++
+ net/dsa/trace.h                      |  27 ++--
+ net/dsa/user.c                       |   2 +-
+ net/switchdev/switchdev.c            |   1 +
+ 15 files changed, 605 insertions(+), 121 deletions(-)
+---
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+change-id: 20261208-mdb-pair-65233035bfbc
+
+Best regards,
+--  
+Anatoliy Oleinikov <admin@wizle.tech>
+
 
