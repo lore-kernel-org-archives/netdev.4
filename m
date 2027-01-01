@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798812971;
-	b=v8/NUI8/3wbDfIVe1MRGipk6IjlL4TMqwK+CXi1gFDe3EFjZ9OwAIyPCC3WPD4GyD9bQ
-	 ebkRypOCjUiqD56oWukz6Zvn9m5FzHFQfJ7XYd8kT0ORkO4r1T3/hnCxLtjWilzYHq5Bg
-	 yT5sKeBwuZ7MjDoqRxR9SHJ6XXw98sstGv2vuaKLDW3HwqqYh8MQyjtRAHGsGUIvS0du9
-	 aYmKarMwot9mauQw05XcECu5HdMIVZ/MBAcpD86GzaQgbcUac0y6oni+fF8btrAHMY3Yd
-	 HDrherCSAGn3PSkT0TMmUUGCvm6VdXHKuMI8ukiHF7y8yOs375SJTE0Z5ZgFZn8ig1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812971;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798813114;
+	b=jSsylTHoYe+SwhuzcX+1Mt0pyEwWHNrFl/4A0TDWAM6BgIyJiY2Cb1eFm+KeMYtwjY4l
+	 9Ayb5SpDAS75nI07oi8fBCECnSQwmacR944zgZMv2xDOa2usJ9KLUf0bXRvBQSwdPje4c
+	 LGg6LMnHSpqH6CIe2XuYcAYSwkYE90FalC+vYfAtfiZQJNlpJQA6Fz/IVgLNoLf+XYaIK
+	 5Yl0Ln62c7ZnQ3Xt+HHTAfgqFaD+FTEcTWs0ODEz+lUsISg+kh+odBCSQUvXgJj8vOlre
+	 2yXlNlhLRFVJJJsYSR5hAo1x/OnGhn4dTt4eqlB5gEVRFbAsoFTW/QYJL7sjQsqjOlw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813114;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=TAc1hrfxurT/od5MkmzaJC0XW9EM1gc+8jkconJsSwc=;
-	b=X9o5ZqMEyn+TevLwUTagZLVGGYyxxsE1NWF2tnuh0YtJ/cIk9HajCowCDw88PMk8sjev
-	 eJb6z9KES3IPPiV/TKOSikoM0eAC4H57zt1pbGG3MBncaMYM+pBuelHJ2N/UCJ1HGY9VC
-	 JCKRFl7nQY9SVE/kdEzk+E/t6mHDIvlvqNNOxvAgIW+40e/G/eo34ZOVsNXc3lL0hzrv4
-	 yYsOVWWdLx9S+qWhXvsgHRkxm9GB/gyaZXnlER+1j2HQ18cPzot9D/Ty86lVWaQxHpuo6
-	 qKyH9tm5viui8d/GGK89qpkpCJXdiW8MwJ1GBG1pbxXh64MHB5MdylOdeDjvTwGcBdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MM70kw0+DtVVZJSdugVXX3y+D1ViuulQvkN33eW2xUA=;
+	b=yRRSTnz1lrsoHPkubRqKiMoVzT0RB9QhjFOSfpJE8ufjVSSsPJI30sjZ1XDL35+Efgsl
+	 SmckTuo107nmMz4rUt9l4oit6ChJCVDU+2okpWxMJxl2Nfbm0i8f+rm4Z6muQimi5oxPt
+	 K5hPQbzZ8AXSFCkwOoHSs8582tAzhSlYH48QpezXInMCAUm19VrNo112JVbJz0ipcOAw4
+	 Rv+tfMQOod81vrf1ZVh45jyjwn62+KwT8Qy35+8PHdsv3jM85Y6Mt36urg0h62mTFpBhs
+	 zMMyYNqfD7MnQcUi55plOFwF8eogDMUEtRUcAIZH0mA98R0Zfo2qsbrffABW/zxdG0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjmy1epC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIqtVv5j;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6045606A689
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 14:16:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6045606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9183A606A684
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 14:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9183A606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjmy1epC
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-9525216ba0bso1065091185a.1
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 06:16:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798812969; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k8fpFCl4PXHuh+g5fqFYLJsqRTZPi1kM1UX5at2obtdPNVeKssckRouT8Nec1/EvUK
-         Bo1fRGn8R3AoyEoUvTp3v1T4uxHmUM79y8hIlVdoOytUAW42U5WszKAEwpttEKhua0iw
-         v+gLiVXjcOwYBFXroE+qwjmr8mZlfIDB3G1nwTPxk+eADG55mIcdbpGKMb0CvIhKb3pb
-         VupekZ/zmwF0VheM7TbiaPdBhmhd6mnlPAiIWEvtmuUW02HpPulWx90cwL8H21BnbHn1
-         uKf71QQxYaJPUd5IHMonmfpzWtmNrIHrpbo8n5KbICpHNc+hfGWdqXmnNNsJrngyJuJH
-         Zw2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=TAc1hrfxurT/od5MkmzaJC0XW9EM1gc+8jkconJsSwc=;
-        fh=9U+Bkg8Wlah+hBOZENsq9cwCwlCygnAhA297qZ9ybQQ=;
-        b=AlIWF+QjDEK4njBu4uEVYOS8Bgq2ZEiwk8oDsY6YeU6/6f62mZZWR6RGTgkry9ZObF
-         SChoffzka2qeEMbxG5V5g/SGlo5cQLSGRjw/2vFeRV5SnO6RqmR41oDmg2bCu1HGGztu
-         Ot3bA1tQ+ZL8XoZ6euaGHR+enMHuXRED19wVNEYvWKnHJbzhR7HkzDIfl15V+mMzw8Ek
-         dlmbYWprIOPkd9J9Hl3pj6ttw5T1kjHMv/o2bzUXUBe1GDCvJvrQbFV4x0XPwaHZXBoW
-         G4w5lFnsvajg87tgUut97Cz98AvMq2gIwq5dyTvTq3sc0Pxjh9Pw00xeroAUUdZChP5y
-         OaQg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIqtVv5j
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f77259413aso45467315ad.0
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 06:18:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798812969; x=1799417769; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TAc1hrfxurT/od5MkmzaJC0XW9EM1gc+8jkconJsSwc=;
-        b=Zjmy1epCR4PjO16S/HKobV7UDOq3429jDtGdUPqWCbazeGaGTr9xussRVadz2hqvpN
-         P5NFh2kjWarhIF3+zd1nk6plUVaybpBktC1Mt1rE3jn7NmegnwAKAv0OUxkEDVzHzFw0
-         wNlqom0trOQxG6QSjQ/s9/kKJvz1J9kQyI5OLspTomVnMXS2ElUNIgdkWPnUiHMIuCsI
-         RQIwbppKfWjH+eY5SYHThhJq9gKfouZeaFm4BzgzUAu1Kj3eNPtUjNWKeNokVeg8I4jb
-         ll0+UsFS+i9MbHQ1nbQLMshTV3/MDrcYwPowucsoUH44M+lF2NzeRNgvgOMxe0+rv1yS
-         UBdw==
+        d=gmail.com; s=20260707; t=1798813114; x=1799417914; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MM70kw0+DtVVZJSdugVXX3y+D1ViuulQvkN33eW2xUA=;
+        b=QIqtVv5jkOgqoTsF6cxRazPVGMVoSHzQzcSYHTDyuUiyNZRgi4XBk459wQfaoiLzmy
+         wwtjW0gmECuhl8x1u3juQhEWsOksVqPN/rqX8+zUz+KYaEDkyeaxwfB+oXza0fPqMOQG
+         5X1P6sDjR3QXtls981avnSul7+H6xwpeoEJl19VZq8kc62MB/EF/CRui0F7Mpl5Qtadn
+         oA2fN1eM/RZjR2KEHck+uQaLgeQFScTf9ovzGrJRS2cuTfoUCX5L8qtCc4VWMjLgN4YA
+         ccSTCbceUgWtWybAko3Iy7xry5dE7gHyoUHxMtvEMw4fh20NEU924GaLWnIVREhDRsEY
+         WoHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798812969; x=1799417769;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=TAc1hrfxurT/od5MkmzaJC0XW9EM1gc+8jkconJsSwc=;
-        b=Lr2oqVpZdJzYamfcN+VG4WVJuTe1J1K/p0+GRkItZeIqGd9rekrhtO+Pho/vwU9+Lc
-         MKlAZ64jq7db4UkxGNlcVbnZi/S5h3sNcrEjaRFxlyu04iswcKJGh5k5UAIppOGOYL0U
-         qIVx6RPN6AcyMSAN88sG/o6BYrH2I93IgUdTPhL3xVT7ovP+1yPNY2NyfW8EjbK0gQqj
-         /69xAuzI2x5R2v8oR8ICf1/DS6Z09L/pF8WKlYb/L9DRObCwgXBqJIKyH73bHNCPd+Lk
-         lsGGHS0GtXN94RCU9RC5LC1DuzFTsDJ4jkDhi8cxgwpGkK4tXPuZ4+OnoyGwOPRyGWvV
-         65Fw==
-X-Forwarded-Encrypted: i=1; AL+hErG4bFe3zprF+SJE2x2VghLmXO4luL8I61eMh5UZstgGsBHPy4aNvGxlWvzM0Tu1yvk6CW82JTA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1geytWvLFeZX/RYaNsq5tg+MGr0esBgAjh8kRq4o/cJk/q7c5
-	/9CX+IyLtjdyrAQEXqgb/Zp43TW+VLHs3K0GDdwQ+8dPGjs7/OO6gbQf04LQDbSZKZBVA6CVOFJ
-	bAu8XOls8oLR8WWw0Eqo/ujtH6i3XPz0=
-X-Gm-Gg: AZFdTZfW5FL8uViES4FCWt95yBwqTd2Z0XRFyaZzYcQnouPOgNrWjF23tjIzifQSen5
-	yGUPJeev3JkIIWiwmYaBAMSqopMoVE+Lm/QZK/Rsw6zd7IhRoK63SuCKK78k02Xc+QmDg5eJNbV
-	6uv/VM4bYN6Ekig42R1Yh26OFvnqbyHs6YpCy1s68cPeQJsTzHgcBDSUQMqOruRd/MfjuoBZ9PT
-	I25PjJ7Uwkkh0hyQI1ryU3XPs3IpMb+/TKxGDW5xywHRbvPKYG8FD9V4Q4Q1TXmn6QQPP5W58rn
-	Nyqy/KxhGX13AFVqT+d2DfQQCHmmV7JbfDLLNJz3hWkzLo5tFLPESXDdAX2jE+hEi2HMC1oxsLB
-	Yotx6EUOrxvI2S5sdT9JXob0l8P1qZsu/yyCcH6N8G5WA5l4WLvolKZdSVw==
-X-Received: by 2002:a05:620a:458a:b0:94a:9a16:e3e6 with SMTP id
- af79cd13be357-9562bf080bemr5972194285a.26.1798812969296; Fri, 01 Jan 2027
- 06:16:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798813114; x=1799417914;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MM70kw0+DtVVZJSdugVXX3y+D1ViuulQvkN33eW2xUA=;
+        b=RT+Gwsz3vOGfC7hVpyw9qmZUdes8g01XvMvsstqirlF8xR46qUm8aHT+UCi5xw5dc2
+         L7NIlf9FFUk1cv7SlaqTnDbJ/gZhdDfOe9ZUNgkf2oiDqNpNwBra3kQqtMIRNvpVSKJD
+         xd7hwVpnf7eSChK9jHxMbpCHHbUobsc41Hd6xI/LepFYiCVOv+JXJeIQkAfHj02jJdim
+         AWiKOXC829uAJ39A4tcdzUz04wnzwK9ybicKHTL2Mhb8xRXV7plJ2ySiH3ICCu3vGgoX
+         KINsjeCMfkIPViui+5ZjZxvd2PMX7yXW7KN/y69Rdw0xtwqOHfI5OfHLc4P3VSGYciFl
+         2VlQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlNBUZ9cCaTktIp9+7lu6nA9NrkoNPU50HbPKKuv7EBovjQf3aO9R++i/WJ5eDd0uxXP+l+KY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBA8WkhSxAxZGMYJX+nkpSU3vOjYKNu3HXSf8UKQXFXBK9IB5h
+	wIvgOuMzSRK20vKIF6lE/GkMt6oaBKfJqvj80qVqt4PbBG16VAEQvwVb
+X-Gm-Gg: AZFdTZecMqr/GKzyVSLKIke6Xf93gpbrnapAkRbe3kS3ZIqV85nbuKPBs4jrAizR/yc
+	5cREKtmFDpmIYdW12WUTvaMoxDGyGjXDRYauW3sAhEOLRpmylAI0ZRgFBfACzVZvrM6RQalLi99
+	BEaLftOYfVd0QsX/ZrGk8+UQ5GEURtD1mOLKt87A3vQz6PqIyRtG+YfX6v5ec/1zcrr9aKLokuh
+	JrxtesO02miSonAhcIWeQlBiKxJhDyki6iz1b0WX3G73QQU1hZOIqUsi0tMiLphzvHbrEfa0kV4
+	74tCGuGg0h/iG9u6egVYwUtZAgm1KNo3Aqx9rXZ3+Qjho4hP05Wt4MgGpoQI5pTymfJyq7YIY7g
+	hB7gmkRZe9bCPzdmbf7wp92nNccvS7Psuk6G4cMX3fyouMlBf4yVPvqnGs/ArljEuXdlHqyuKQK
+	TYbtTW1b8pUERz2A1OxGFRY1pOYlHT6P7Gq56qK31sWDlH4X53TBZ5yl+OsVCxmJutiO1gh7/+O
+	8VafN2KSmx7GHg5oQrSi3fFSbgRnN5lCWhE+MyRIbIDVZP60/WUHsTEI8Ndeuj1jHK3opFXk0zw
+	mlAsjeHbEVhxCIDLwr/YJaCDG46/Gg3bRQaULpB1aU+ypA==
+X-Received: by 2002:a17:902:f78f:b0:2f5:5142:bb5a with SMTP id d9443c01a7336-2f772385abdmr251677695ad.52.1798813113888;
+        Fri, 01 Jan 2027 06:18:33 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm270260345ad.67.2027.01.01.06.18.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 06:18:33 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: David Heidelberg <david@ixit.cz>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 0/2] nfc: llcp: fix SDRES TLV list leaks on allocation failure
+Date: Fri,  1 Jan 2027 21:18:24 +0700
+Message-Id: <20270101141826.1960754-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,51 +101,29 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20270101134009.45637-1-physicalmtea@gmail.com> <179881116186.3287.4729949477106795643@kernel.org>
-In-Reply-To: <179881116186.3287.4729949477106795643@kernel.org>
-From: Jia Jia <physicalmtea@gmail.com>
-Date: Fri, 1 Jan 2027 22:15:33 +0800
-X-Gm-Features: Aa3M54qVqlpUgPdqbYR9Rgb5H8J-hK5FVOOxspiqrjxeWyAUtAOPUng2IXtADDc
-Message-ID: <CAJwVaMJDQ-UkRCi1nbviJS8H8JTO-+3rQxzh9DQoAcpAY1m97A@mail.gmail.com>
-Subject: Re: [PATCH net] vsock/virtio: trim consumed offset bytes in read_skb()
-To: netdev-bot+sinfo@kernel.org
-Cc: Stefano Garzarella <sgarzare@osdev.it>, Bobby Eshleman <bobbyeshleman@meta.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+Fix two memory leaks in NFC LLCP Service Name Lookup (SDRES) where an
+allocation failure returns early without freeing the caller-owned
+sdres_list / tlv_list.
 
-Yes, I reproduced this via /dev/vhost-vsock on next-20260925.
- (KASAN doesn't detect this kind of data duplication)
+Found by code inspection and compile-tested with W=1.
 
-As described in the commit message, I sent 100 bytes, read 40, then
-added the receiving socket to a sockmap with an SK_PASS verdict
-program. After sending one more byte to trigger the callback, I
-received 101 bytes instead of 61. The 40 bytes already read were
-delivered again.
+Changes in v2:
+  - Patch 1/2: set rc = -ENOMEM and jump to a free_list label at the
+    shared error exit instead of returning directly (David Heidelberg).
+  - Patch 2/2: no code changes.
+  - Add cover letter and discovery/testing note.
 
-Thanks
+Cong Nguyen (2):
+  nfc: llcp: free the SDRES TLV list if the netlink message allocation
+    fails
+  nfc: llcp: free the SDRES TLV list if the SNL skb allocation fails
+
+ net/nfc/llcp_commands.c | 4 +++-
+ net/nfc/netlink.c       | 8 +++++---
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+-- 
+2.25.1
+
