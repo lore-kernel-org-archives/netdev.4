@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798811494;
-	b=dfbdPQZio6EhXhFvhWYvWrAmCZBctYegtlgjDJxu2FgZbHFbJmGDl/6/2hpob0Ijaw0Z
-	 M1w5GNa5GSqKiqRlLGRIlizW+ouJKamliIlZ6kltSGrOZztRW8DH6GB5j+iowiYLnQg/w
-	 /KjwtUijQ6b1AkqH+Xj2246nV3krnqagCJDZUCXkBbY8KUUtwfVfFRyCuPQyvxIIY3jtS
-	 NAigFhyYlXFS92sSUfqSmL1HF+rYIGFs1pL4+fFR/5cRCY7F8AmbYHS3r972Ew/AqLreK
-	 CzVJrTxeRVngRogw/tx9EMRuXpPY08SFn0Uq1GmoEWK8Ipqw6Y81jRVAdvocc5a/Pdg==
+	t=1798811491;
+	b=eqCr1kLEJxYFRIggNx9tf2vMK7lqE05oUHRcxUFkxfHDJo+C1uov8mRfx+U6c1N8Z3ee
+	 KZfYnRW9E7fGs+J7yQABV0qCTsG2dvlWrne9MJ6cZqK3JA6danb0kboxvsVx2VBVeor5h
+	 mEBciThaT3nx1j9TeyKvv8sSZ88aM7UgH+lTagDO6e74O32Dx+IQ7odY3+TMJmWhHQnGp
+	 Y4ZzVuh1vZ5Opyzs2Viui3/Nptz8ya2ij9dhxa9uePV6kCETOpcLDKKnnvLpfnJjhsTYI
+	 wt6tf/h6A77eu1+wNnPWF4JqGGdpGcSig0JR0muNiCxkQ+r0yivQPNmfl69r8cA7/8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798811494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798811491;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8gjHLGtIo2IFLralsI2KQ+vp8yCB2WPDuIaeNaSNlD0=;
-	b=1Ro2CISS0r0htEziZKf1CNAoe895YANUBMdlOeoUKETmFvzjb10/k4SWIH0qTMpjRp+H
-	 pT0ASBZLQdYLsjMTku8rfrjrMGrEuDyGxZZ9iZUGVWkUAAuaJ0wVZWLZuK5wznYiCVQZH
-	 3FDjU0lcNtGguzWPHCdToLbXfBqYH+xi+REGjPeS7glHrWssx6aSrWJ3LSDJWnNotWmaD
-	 CmIl/VXXMgsZeeCiFgcJdumYx4tSMOjurWCv6hHH/Biro47ofXheihRXAmgNfQDC4OPfR
-	 wnhVuWE7JImtKt5D+N1ihA3XJznmBtNzH6Z39u5TZZTGHsNGJPyYkOD7LeBa98PkWtw==
+	bh=YpplBNsu/MmqrQLoV0WowJJbOS6s/kV+RgE+J5nfDTA=;
+	b=rs5/ZZgdK73bc9V3eOUW8dkmqnii469XFR6HMiSTROzAFHPtf/2gvYXGU0Ui5kDph2Rx
+	 GQcanHkLGcOpl6nRveNbSUIUtosGj2iRiY2zVNdssG1ro0spoZVj7yEdYEw5Kb2mQ0MA/
+	 ptblF1zA8ZGeAfQ8W16421zsxQbvhy/6uRriSbnj679jgmBMhzhDPycXjLzYuzEzvv/Rg
+	 0LknIdJqtnQH/2Ye/hgz8leLlRwPpKFr9VcsgTAmMIrtYiC/eFCXiRCLjjWXxH0TNxjow
+	 W9X8Kl1tIgVkGvBPerny9ucsPR3nfb8GTO+hRXzEyvuaATYcy4ua/3mVDBvSG3Zb7gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HCsMO76B;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VpmSsZjZ;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657C3606A683
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 13:51:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657C3606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26723606A688
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 13:51:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26723606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HCsMO76B
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so79440405e9.1
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 05:51:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VpmSsZjZ
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bf49fea8a8so7927165e9.0
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 05:51:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798811493; x=1799416293; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798811489; x=1799416289; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=8gjHLGtIo2IFLralsI2KQ+vp8yCB2WPDuIaeNaSNlD0=;
-        b=HCsMO76BuW0BskAJzVGOAT7KJPYFM6bRFpChjKi9YrDAcXRxrqeDdjoy4/PzGvJHXX
-         1KqiL75ahj3DsPgyfUMT8UUwboUM//J8wKKSGI2VNeyav63pR7TGZPEqqMp1JewizW4D
-         kdmnrGDpbvcS4AFRmEw8tUSrN8Xcmbns6oR0wymHNgiZNzu7TkiOiEMuHvVyEEvp695h
-         ZqNqDDPrww6z83qb9u/+dfxevtXioTjsp9pZbgodyH10xiT2FmmwTklSmOqYvx8t3vIS
-         Cz8Vt5RhpQlTTjZ7kNpt05f9NC/2gy6PfFdUcAtgMSbDVlCYxSSXH268tlqZGwo477iH
-         TR0A==
+        bh=YpplBNsu/MmqrQLoV0WowJJbOS6s/kV+RgE+J5nfDTA=;
+        b=VpmSsZjZAtIuYwHHSmTSCP6UliE1nmH6IwPg/Jqy3WjVogqcNp/BjDdWxb1ZvILLME
+         hPxN1iay+bhGgKgmFEe0QgTd4LecOenGChui31NckMS6icmCl9sIExSnD49wk5HDqfUs
+         NlDTuvFomU+I1+b/14jhjaKzbhMQopUpse1T4/6nbWIFI6vFSMesB+fWNy8RxU3vQ45z
+         YMWiZy4a+VK+1ezPc4PGQkznwBPjN2FFMrcLf/heSmqKKflP1eNARByHU+9g6qyAiww6
+         /0BNkim+zHEPbDSHGD6hP3vGCtLEt6is/Y9wU7n0UQZ4sNmXmVK/EByzceF3VcVtuIE6
+         Pufg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798811493; x=1799416293;
+        d=1e100.net; s=20260707; t=1798811489; x=1799416289;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8gjHLGtIo2IFLralsI2KQ+vp8yCB2WPDuIaeNaSNlD0=;
-        b=1Qmz8yKJyfvvensXm0hgts/310bgO5TDBNuWZO1ZaIp/CtcZdc2vrqMc9c+gtBcm6H
-         RpIB9u61qaMpo6uYVAW1KGpzvybZq5qTVInj7cNSxeqxw9En7t+24LjKz/9acgtkV7N+
-         RFQ6nbJRdAAD3fwPGP3uwkWPw1+qiWEOSIUoDESjFpKPQod1zA82b2Le5uq+3U0BR4j8
-         KuEr71t/GnOUkQaRfVtxc8K1HSILDNf7SYXzrR0eI/1RRJb2j7Xm03e6sZz6Vx3BVVIe
-         1gDH/g3+wn+dN9rHOH3gByWIK9ycQDjv2X1wFYdAe32E0s5y0QgVLCeyh9v+sCrnmKmV
-         3veA==
-X-Forwarded-Encrypted: i=1; AL+hErFkuHFzJH8EoPdNhWGWuLaDO1Bwu2rvbuKj14sRnXzsN9CNWvpOR8yG5hoCYdt048e83SOOhS0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1iD5ATmJ8jodK3mOtDd4bxTYQ6I71rWPtnoX0aOuEJ/cKFd8F
-	uNG7n98hQVkp5YIGta0nz1hA4np1aPto/o1FZFZNdyTldcH6e6Pxi09g
-X-Gm-Gg: AZFdTZe65P5+7GUAqGIH3WNjEY5MfoOCSD5LUZ9VK5FfDQFpBxZuzB/T16hlxtdF4CN
-	qW0qs7X0L4pQN6+bEoo5SBb7J38NFn6vSM8jWYnbcEbliJ74ouYytNmm6uqH1Zy9LZ3JzDTMBGC
-	+kyKzz817gsw7gDVZTCZlgQyOJftozWdLNwTQXfwcRaA9mfcLjSzjnGL+Sdl4osAtXtGnqiysOV
-	o/6ulbyOIR0D4M2AKNsKfo6K+BcEYBxP41P25LOjllfg3rZNG/7DtMVtP9FEVhnACH4hmAcHSCL
-	9yEJ2pDuDwA/jsrbR7M4LOR4uRxxeF6KY9ODSFHbk1X8WuB4WsRP72/JoQ3ydZUuYh8c9BFXp1Y
-	lHu+WZ+3HiJicRc0ZNI4YlHvvpvCeyF5gJiNeyCxEKSxaeJpjleMm89EZEoRot0daRG4Q4dVUKj
-	qx3JpMIBDHniB0rCj3zC9Lst9tP0ddiEqMtT6LOxkfBoslJn2D+Eev1Qm9s2tjNjfY1YL3rF5ty
-	6pbh+dOmLvkCYxwbOc28F7lq+vT1xCAWlGh+OuvB9SrL2++So6zTAPYFGYXhI+1Yvio3dCuvhrx
-	9ToufHcEgWYtCpCW6vmQxQN/2bQ8uCzi8osHec/1odW2Toe41g==
-X-Received: by 2002:a05:600c:4e08:b0:4bd:8168:edab with SMTP id 5b1f17b1804b1-4bdcf891506mr498118695e9.6.1798811492738;
-        Fri, 01 Jan 2027 05:51:32 -0800 (PST)
+        bh=YpplBNsu/MmqrQLoV0WowJJbOS6s/kV+RgE+J5nfDTA=;
+        b=YKcqm8JmvQeYGSx1jRNQmK6vMip2pCdMcDn06Po5ec1Pes/ZtuMMfVsqFsl11eZ8zX
+         3yaagaP6ADxj4vfVPPF6LaGw6bTaz2epBG1c1+FKFeSYrwOOegDeRlqcwzSPHYRsH/ll
+         wRelE6noChxwwLZadA+ySeigsun3h0qjIRRf6VX+/5dygLYRjPD+njPeYHYjycbr/KKY
+         z/oKNXq6elYvo9PiAZgKO9yHW74gBudLSAOVXdAaK00OszBz3w4neckk8vnxS+p+62L+
+         Bg8omRX0JF0XGs9sZFJ/iMeJWIyeahZCFM60maFuqn/vXUDjIGVF8dfG5TFzik3M/njn
+         6bHQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9XhPj7dmGRVs+xF9Q9dAFCFiLZwWT6RaVCKsmqCIiQT58WQtI9Iwu3rIRUEpZ2fVqHCKXVVY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZwMi5+kbVH23mt4x7xlDI3/yYkVboGXHutt/ndNQLBHriXJQJ
+	qlFw3ifu5Dlwqu0p7WspCIb7gQxrFfasf3IPOLG9jnDadkGCdliag04V
+X-Gm-Gg: AZFdTZdMiDOIo1vz4YU/hNQPGnLOhSV6WLvogzP+t9aWXh3Bd635IvbZaw9BYjRWLgX
+	RcfSx2kqLTRcitStTIIid+2f+FbTFOoPwgvAcPXiVlRowJtmxo+xuztobaqOG0YWXbAHKoFOWc9
+	3WLiW3DGWze/P/QWwnYAe5tx7uvEs8PW3ra5Z7JksXptfLF4Ney8W/kLPZY7fGn1ZGlUGSZioOz
+	ViSKlNgLEkggGTOyN4mQM7SwdFOs781TE6OCL6g4tTD2szqF+7JxJ7CbtANAUK57HzSIlHfNRtV
+	HFIGBjpKJvwwfD91SSVz92ekesvfw0NJwX2VwFwh+h508/swUAeUYu7fRs82Md2RV2lSuC7jYDS
+	LN2QYzDKpAeELsxZfVEsYouR8gMnivgrGt2JGQF8aM7B1wHniTctrxTP4pOj72RFNjXGL0nG3Gi
+	uIu19+E5TOeCMbmszXKCg5qpmRYJ+Y2LP1mH+HsOsX6iNZOAAWgGqAvA0pTvmFLh/z0nQx2aZ3y
+	F81MEMzcvxAu8g9eU6Q/rkvfJD3jEPrfDj1e5C0SMb+StJKBqf9+C+ouLGPo173wVJeouy4XgF6
+	qclrPqS4HL+3gT8FkiQ2+BW9tfWRBYNiMcXl22ONhj/Yfk+vew==
+X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr536107255e9.13.1798811489418;
+        Fri, 01 Jan 2027 05:51:29 -0800 (PST)
 Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm1053155135e9.9.2027.01.01.05.51.30
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm1053155135e9.9.2027.01.01.05.51.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 05:51:32 -0800 (PST)
+        Fri, 01 Jan 2027 05:51:29 -0800 (PST)
 From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -96,9 +96,9 @@ Cc: stable@vger.kernel.org,
 	netdev@vger.kernel.org,
 	bpf@vger.kernel.org,
 	Simon Horman <horms@kernel.org>
-Subject: [PATCH net 2/2] net: clear stale skb metadata after generic XDP
-Date: Fri,  1 Jan 2027 16:44:22 +0300
-Message-ID: <20270101135056.525311-3-omermetekaya0@gmail.com>
+Subject: [PATCH net 1/2] veth: clear stale skb metadata after native XDP
+Date: Fri,  1 Jan 2027 16:44:21 +0300
+Message-ID: <20270101135056.525311-2-omermetekaya0@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20270101135056.525311-1-omermetekaya0@gmail.com>
 References: <20270101135056.525311-1-omermetekaya0@gmail.com>
@@ -114,52 +114,53 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bpf_prog_run_generic_xdp() only calls skb_metadata_set() when the program
+veth_xdp_rcv_skb() only calls skb_metadata_set() when the XDP program
 leaves metadata behind. An skb that already carries metadata, for example
-from native XDP on the lower device, keeps the old meta_len on XDP_PASS
-even when this program moved xdp->data or dropped the metadata.
+one redirected from another veth by tc, keeps the old meta_len even when
+this program moved xdp->data or dropped the metadata.
 
-skb->data_meta then covers unrelated headroom for tc programs and GRO.
+skb->data_meta then points in front of the metadata area. tc programs read
+unrelated headroom, and GRO compares it.
 
 Set the length unconditionally.
 
-Found by Sashiko. Tested in QEMU with KASAN:
-native XDP on veth adds 200 bytes of metadata and generic XDP on a macvlan
-above it moves the head. data - data_meta seen by tc on the macvlan was
-200 before and is 0 after the change.
+Found by Sashiko. Tested in QEMU with KASAN: tc
+redirect of an skb with 200 bytes of metadata into a veth whose XDP
+program moves the head. data - data_meta seen by tc was 200 before and is
+0 after the change.
 
-Fixes: de8f3a83b0a0 ("bpf: add meta pointer for direct access")
+Fixes: 948d4f214fde ("veth: Add driver XDP")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
 ---
- net/core/dev.c | 6 ++----
+ drivers/net/veth.c | 6 ++----
  1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index c28fc8e41..0f741e3fd 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -5714,8 +5714,8 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
- 	u32 mac_len, frame_sz;
- 	__be16 orig_eth_type;
- 	struct ethhdr *eth;
--	u32 metalen, act;
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 482100bce..62017adf8 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -838,8 +838,8 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 	struct bpf_prog *xdp_prog;
+ 	struct veth_xdp_buff vxbuf;
+ 	struct xdp_buff *xdp = &vxbuf.xdp;
+-	u32 act, metalen;
  	int off;
 +	u32 act;
  
- 	/* The XDP program wants to see the packet starting at the MAC
- 	 * header.
-@@ -5802,9 +5802,7 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
- 		__skb_push(skb, mac_len);
- 		break;
- 	case XDP_PASS:
--		metalen = xdp->data - xdp->data_meta;
--		if (metalen)
--			skb_metadata_set(skb, metalen);
-+		skb_metadata_set(skb, xdp->data - xdp->data_meta);
- 		break;
- 	}
+ 	skb_prepare_for_gro(skb);
  
+@@ -928,9 +928,7 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 
+ 	skb->protocol = eth_type_trans(skb, rq->dev);
+ 
+-	metalen = xdp->data - xdp->data_meta;
+-	if (metalen)
+-		skb_metadata_set(skb, metalen);
++	skb_metadata_set(skb, xdp->data - xdp->data_meta);
+ out:
+ 	return skb;
+ drop:
 -- 
 2.43.0
 
