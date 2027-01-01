@@ -1,74 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798765417;
-	b=CiGIJAkLWX69+MnZJ5mcfUqXHGWif5AEX/PGausMdVwRySvMrxKOQ8Hut19s0rVq46IC
-	 GxIAeEl6f23hpmSc/oUrY6ugCjHfV/W3AhCkNBzmZu/HFwa4PCqV7SiqbFg42x/oTtafW
-	 7dye7o8uoQm77/jQLYk/eE0N4POaxvLgEUR7xB2sDzKBFnicptECNSm7PT0GN13326sY2
-	 /wOXVCNcA7BW1aloB/fjJ5Ejs3r65dRO6eYcklxVcUDXknHsUJBiSojeDkMaR3Qhzs+fh
-	 XaJdIFtkd2Nl1IdO61bAHeWS0NDpg9PqK+/5nECGOK1HjFk/F1KkJP1xnRzSx3dUjww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798765417;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=V8wJEJmeQEYCEQarPxsHdjtEMG8PFJTmAm/4byJtt4c=;
-	b=o045WUjX4Yl/IEOaJ9vCdMmMwvXvZAEv6Pa03zoCdwnMogL08wC1Kmr+d2ldkimbc1a9
-	 yGzJRqeRTwASYVgWA3UcuNJpTUppNPxh6el/gmZ66IsZPRRUqBpuH+kmWy8Bqg3nm5H6H
-	 +COtWB4OEbxDUMJ6na5CD8+rPwLepDsHJ1qD9sjlYEmIV1fokip4JxcPCYL/dWVz183Ck
-	 dnXjoWKVHeIllbQRmZGzaGxf/HJ8BtletQ7/WwAliIU7glvp208Y0sEpbaWNrkve6A23N
-	 pDJ4AfP+oJz1JQz+VRQhRqsLFG1Wf+d1vdnV3R8C2eWYR+UtC8yObMN0dIOBQNnGm7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lNhGT1GW;
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798765466;
+	b=blXj7bfFvJSjz3XHudhDWga4eQU7K4RMppwwyKLRPU5kqNOijB+LfKRCUu0TDZu+Wl9/
+	 SCtFood7rK/yQCzKjwAHkw1EbNWz/E643uYTU4BErQk9pbbefwWej5kGroMtJ0JtT+fEf
+	 +x3iZ/elOP7vY8D8GHRK91mFZx9ASLWRmsFtFrI4ek+kvu3GwJvdpDkX/W18Q5NiTjW+f
+	 Fong6eV0UyMqlpviaERQlOMnHlcplFS0qFL69f3vpjoWfQa7QOoeTCK9MaHjrxvKkDSOn
+	 s1tLZLQ7gbtaNzqagHamSCaxmu1cCj2WsC10Ib/V/wh6dlGMmTHk4GVIH5oQeejQVDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798765466;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=vKs4r5+I37sXl/1Pv1iEHTJbSE3jugQwu7yKHRDryIo=;
+	b=x2ZGvQ4DbhXQstQEnV208w/agoXttj9K6aimxnds0h+oQYM4AGTAhFdDkuiRZmV3780U
+	 CVyai4jDI5qrI1BY+umxsUYcdNh+hQ3KUQ4zlHLsTWuKKeBsS2ksNN4XyGI+xd+9CQfMX
+	 a1wywhSB+nJFrFDANjA1HegZDuxYmJkJlZoA+w6FDLXh2rAatlhg9+Qp1t0yQO9ZR4lPY
+	 s5Y7BMXeUbOILJ6eEQDLmDWjX0/ucHUOtcn+IbjNM6Vv3MgtEKZtt9a344TpEGquysA0I
+	 tX3EGIwWlUAltp76rAf9W7YNi9LoITBnvq3G/r5eFc+E9IWB/HiR40zOLlKG5/j54Fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUZuHilr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBA1606A31F;
+	Fri,  1 Jan 2027 01:04:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUZuHilr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798765466;
+	b=F3smnipkHoEewt6F8/7iMbJuyhg6rPXwNQ0GgxLJQwSkQZuhU98LYT2YlpxfWrK22TnS
+	 vc4u+412+3bO2R/iS4+ImNAXaAvFciW07oVtgUwvrOWNS1HYz+lLPP1Mw0Zu0JrQ1AenG
+	 MzTki7TMdRey7uaVhTyIc/4tKy7wxPFrG3+rHIjdXJA2w17XgJkP2whgki84s+FH3eSmI
+	 YyAgemb72RGf2eRhVZ1jQoHi/6gURMkhxNohN6KBy+U0Y9X0X0L7K04/fNFnW8qqPqb+x
+	 lntMt0ytbLA2+iRW00sGUwtwcTItSJGP8z1klSXqfrQQNAK3rDzeoWW6J9sB4AZhQpQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798765466;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=vKs4r5+I37sXl/1Pv1iEHTJbSE3jugQwu7yKHRDryIo=;
+	b=FbHbW0hRxxuexjX/rIQlMJ/+0utX3+rWotZl9cgdvBYNrSmRgHC9MDSvUY5U7sMubeUp
+	 Nwn7Kwe4FDCN5sCsjOZYeXVyU2Hb05FLKBPZs0ntsVeB+kR6SxA5WuEIZ2FaOHCWLo4Yi
+	 dvb226W7jqsexUgS/GvXrGsvNwDkbpuFKVZfy1viCZZA7qnVjVevoAmsD0wzuby9GvLCo
+	 8O6d3apnrv9QRy93w76xlwDnAv2ul0YYhN+jq9lmAlZ/OmWHsCvNpe9cULMCceEgoeT7L
+	 TADQ6dQFBFntxAv4+HT2jrZeuIgNDVeFGogvDMSPI2wfEkYu5CiTDb7uwoQk25jC8qA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F81606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 01:03:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87F81606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lNhGT1GW
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-924766feb7bso68707236d6.2
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:03:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798765416; x=1799370216; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V8wJEJmeQEYCEQarPxsHdjtEMG8PFJTmAm/4byJtt4c=;
-        b=lNhGT1GWEwrwQi7BvpBhpYWdBw3saX0If9M9Zhd76VCxhhhgR+oUT6+ggIDXodJ+N2
-         rhMFVplG3V80ogcvx25Y3IjSnVroLcbuRUj3Vr0mMpzWheHeYFlEtbfW+0dAL1hO01d5
-         PgxCY4TxV3pMObsNbPRLtp/BNnvan5u/X5RoousfF/4xrcAvwcLIp5+ss4ikQPl9vEz/
-         s/GQ9Ey8T6RJBCiel2KhJyUcxcIC4wbONGBmaVh7kYMDSuRPl4XHAgkEnwuK8L5RD9Eq
-         aUWVOqogH0ZYIKifT7ReWLNd3RWtaZFsiVSgoWLVyfNbfiJ5xKAN76JlFvK2UvsEoxKx
-         IAcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798765416; x=1799370216;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=V8wJEJmeQEYCEQarPxsHdjtEMG8PFJTmAm/4byJtt4c=;
-        b=tKBt+fot4p8RtwJmejXkOv6xVjsFayIHTz24wld+Mx+urBFw3p1yepRZujrQt+b4K4
-         1GUuQzbpVKg1Xpq8Kgx2dzkvSicBJEiKXMFLltb1knNJ9F2tTW3qQWU0f+0nnzUSV35I
-         E6kN6dVLibDIFGXAWDVndfXdI4JlPTW9xGqiegeXF/w/9evHLNnir6uTd6DxnYvjPrJP
-         ImD7YJTimlRDbbCudEHTa9qqwCx4tnNGi2p72T0U73U3ZmypgJH51owlVmkybtC2Ujwq
-         YZRVbeGs1ju0C7xJa6/IsJXoTaVwW5pb5feFzK8L9nGf1mfaiaSB+31DlAzdtVBHscmT
-         U41g==
-X-Forwarded-Encrypted: i=1; AL+hErFetdFlUmGqxEfffgcOEClIvy8e6/E3ZDx4O+TinKNeSipjE63o9OSSfZQQLx3x6ktVDqm59IA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPW7EZ7g2Ry49PROdplD8RC7i6Q9ht9MmmYTGCpPDGqXaeN2Em
-	qF2H1ENcMbZCgdPYaR92eRhHfi6FC77R3Yc4Jfju1f3ilzZljSlxmwkDtEx933IpQ9EYbGsHqby
-	wXQCK1cIpRw==
-X-Received: from qvbdr14.prod.google.com ([2002:a05:6214:8ee:b0:926:4aec:6726])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5546:b0:924:99d4:7534
- with SMTP id 6a1803df08f44-9249fe87cf2mr513349166d6.51.1798765416012; Thu, 31
- Dec 2026 17:03:36 -0800 (PST)
-Date: Thu, 31 Dec 2026 20:03:35 -0500
-In-Reply-To: <20261226093115.7002-1-ylh440104@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E2F261F000C4;
+	Fri,  1 Jan 2027 01:04:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798765466;
+	bh=vKs4r5+I37sXl/1Pv1iEHTJbSE3jugQwu7yKHRDryIo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WUZuHilr+lTIgR8OarV0L1qWQdzgpE2kLUDqiRkyyX33lvjz8De7Tlk8zDeXSx0Yf
+	 gTahlvNPRD7DCr5fcT5C/JSqRMVMlqrlnjL/txejp1D5Li0D1FPW6ZWX3F3XqYRQDQ
+	 fJQVPfEIeOnKLAgmhfkm7S3lPsWmngYD365SLSYfMW87BLnzxXS3unM8TmKHXpMffd
+	 aG6PC245/nWUf09IWdJyCKcTcxtxNp3qsRMF13lqhkQJrXOZzKBQIwCvk6ICbUXDIz
+	 lgXFk9RjLxoUySAB823pkpZb1kZUSX9fDi7NLFszKmMWJ4pGpVOh6MWtlHjudg5UJI
+	 1Sqc8fkrzjx9A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4142454F6E;
+	Fri,  1 Jan 2027 01:04:25 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Subject: [PATCH net v2 0/2] net/sched: fix reading of the VLAN tag in
+ classifiers
+Date: Fri, 01 Jan 2027 01:04:20 +0000
+Message-Id: <20270101-tc-vlan-ingress-v2-0-5f32b2606252@jamessawyer.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,77 +83,72 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261226093115.7002-1-ylh440104@gmail.com>
-Message-ID: <willemb.1777171aa285c@google.com>
-Subject: Re: [PATCH v6 net] net/ncsi: fix use-after-free in generic netlink
- query path
-From: Willem de Bruijn <willemb@google.com>
-To: Yang Luohan <ylh440104@gmail.com>, netdev@vger.kernel.org
-Cc: Samuel Mendoza-Jonas <sam@mendozajonas.com>, Paul Fertser <fercerpav@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Markus Elfring <Markus.Elfring@web.de>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNSw6CMBCGr2Jm7ZB2IAZdeQ/Doq0jFLWYtlQJ4
+ e4WXLv8n98Mgb3lAKfdDJ6TDXZwWdB+B6ZTrmW016yBBB0klQKjwfRQDq1rPYeAVNW10IJqI0v
+ Iq5fnm/1sjxdwHKH5mWHUPZu4fq21zoY4+GnjJrmV/yKSRIEZoo+mrJh0de7VMwfqPbEvzFCMd
+ 2iWZfkCh2C2Ss0AAAA=
+X-Change-ID: 20261230-tc-vlan-ingress-24880b028c13
+To: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, 
+ Vineet Thakran <vineet789thakran@gmail.com>, 
+ Stephen Hemminger <stephen@networkplumber.org>, netdev@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>, 
+ syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798765464; l=1469;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=eZ1fAS6YtticauvFNWJ8eid47y4/MqYgUhYqXb2Mjr8=;
+ b=2NuyXoAYsHHRXM+ytngVTr7vxOV/eHfUryJ/DqK+wvDOWCGBFWg8G8bEotfTkrb23yF0sL36p
+ BJS75izArQqCqT0ERETWerWcUBFknSDiqxiCjyrV9Iz/oVM7ixGYo8N
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 
-Yang Luohan wrote:
-> The NCSI generic netlink handlers obtain a struct ncsi_dev_priv pointer
-> from ndp_from_ifindex(), which drops the net_device reference and returns
-> the pointer without taking a reference of its own:
-> 
-> 	dev = dev_get_by_index(net, ifindex);
-> 	...
-> 	nd = ncsi_find_dev(dev);
-> 	ndp = nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
-> 	dev_put(dev);
-> 	return ndp;
-> 
-> The handlers then use ndp (and the packages/channels behind it) while a
-> concurrent ncsi_unregister_dev() can remove the object from ncsi_dev_list
-> and free it with kfree(), which leads to a use-after-free read.
-> 
-> NCSI_CMD_PKG_INFO has .flags = 0, so the query can be issued by any local
-> user. The teardown comes from a driver removal path (for example
-> ftgmac100 remove or probe rollback). With KASAN enabled and a test driver
-> that unregisters the NCSI device concurrently, the following is observed:
-> 
->   BUG: KASAN: use-after-free in ncsi_write_package_info+0xc62/0xdf0
->   Read of size 4 at addr ffff8881037d80a8 by task ncsi_unpriv_pro/457
->   CPU: 1 UID: 65534 PID: 457 Comm: ncsi_unpriv_pro ...
->   Kernel panic - not syncing: Fatal exception
-> 
-> Fix this by giving struct ncsi_dev_priv a reference count and freeing it
-> with kfree_rcu() once the last user is gone:
-> 
->  - ndp_from_ifindex() takes a reference while holding rcu_read_lock() and
->    uses kref_get_unless_zero(), bailing out if unregistration already
->    removed the object;
->  - all netlink handlers release the reference on every exit path;
->  - ncsi_unregister_dev() sets NCSI_DEV_UNREGISTERED before list_del_rcu()
->    so a handler that still holds a reference cannot re-arm the work or
->    the reset path after unregistration has started;
->  - the release path cancels pending request timers, disables the work,
->    removes the packages and finally kfree_rcu()s the object.
-> 
-> Fixes: 955dc68cb9b2 ("net/ncsi: Add generic netlink family")
-> Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+em_meta and cls_flow read the VLAN tag with helpers that are meant for
+the transmit path. On ingress these helpers read the network header.
 
-I don't see a Sashiko review, but I have reason to believe this needs
-a respin. Please review these points
+syzbot reported a missing length check in cls_flow. A length check alone
+would stop that report, but the wrong header would still be read.
 
-- Deferring teardown to the kref release allows device unregistration to
-  return while a netlink handler is still running. The driver immediately
-  unregisters and frees the underlying network device, leaving the netlink
-  handler (and any still-armed channel monitor or request timers) with a
-  dangling network device pointer and driver callback.
+Patch 1 adds a helper for classifiers and uses it in em_meta. Patch 2
+uses it in cls_flow.
 
-- The kref release callback skips synchronous timer deletion when a request
-  timer's enabled flag is already false, which races with an in-flight
-  timeout callback that clears that flag at entry before accessing the device
-  and its packages.
+A reproducer is available to maintainers on request.
 
-- The netlink command-transmit path and part of the device reset path can
-  still transmit packets or arm timers after the unregistered flag is set.
+---
+Changes in v2:
+- Do not look at skb->protocol. In v1, a frame with a tag in the payload and
+  the protocol of the inner packet was treated as untagged. This happens on
+  egress, for example with packet sockets (netdev-bot+sashiko).
+- Do not read a tag on devices without an Ethernet header (netdev-bot+sashiko).
+- Correct the commit messages.
+- Not carried over: Vineet's tags, because the code changed.
+- Link to v1: https://patch.msgid.link/20261230-tc-vlan-ingress-v1-0-80bb9c34e2b4@jamessawyer.co.uk
 
-pw-bot: cr
+---
+James Sawyer (2):
+      net/sched: em_meta: do not read the VLAN tag from the network header
+      net/sched: cls_flow: fix reading of the VLAN tag
+
+ include/net/pkt_cls.h | 31 +++++++++++++++++++++++++++++++
+ net/sched/cls_flow.c  |  2 +-
+ net/sched/em_meta.c   |  6 ++----
+ 3 files changed, 34 insertions(+), 5 deletions(-)
+---
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
+change-id: 20261230-tc-vlan-ingress-24880b028c13
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
+
