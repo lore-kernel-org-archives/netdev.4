@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810799;
-	b=fwRfXlR5AqamsaaG7Mz+RO0q0rj7wS8oDKomF0e9yDqdvQw/uHgkn0WPtntmIZJ2PczU
-	 9c2dGk6YDxCiWVxh/cL5K4roqAZiTEbpMtbSg+5WlA+OM5Se6ZJF8/QDReLUJ5vlalMsv
-	 vB5wOiyC0/mexA4ikwR0WAN4axwrv563waEM4QXTbXqNFrFr1nLbHJ+nJZn3uJ8JucYqk
-	 ENw1A3ncBfQ9IWbHVnH+kOKJFXILoLBAaLDwZfQ1Du2kWUYxDGB7m/xz0AsTZ9WHFaOmn
-	 urfyz3E/fDaHZ+3alrAw4603WowNy15tgiqReaz0nHrBaddQuxSYtdwSIE2xUDwq2aA==
+	t=1798810842;
+	b=HjuQ/26i7j0qKnT4qmWBOGQ9gEe5+stFUqg1VoxGMqP6Vjax64MNO43kwGq2mJHfCzbI
+	 lXnKFcnlxNXcL7SGrG23Ho/54q0t0eLVXGBWaF5uVmkK92eLH3MNNMeW3dkxTgceY+lMQ
+	 MdtrmWONZMjNHY2m3g1YGzMhsbh2n7gOeEJeEkVtiJDOUBTqt8LTbHE8A+dwyFysoG1OW
+	 qeKcexUT73d/cGamBY4mgeHg12jUfbVGqzNjS8Hv5KSvUFcTmChMUe0L8Vs54NAUOBpOO
+	 0Hk7A+Bt97eQ57rsTC8yroBgQl7aVk5ZgafedgQosmR74jmprDAfnW1NC+y+opdHNcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810842;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6RBL1CqLoEQoqTLJph0OospU3UndQMl4f+FrbuR/dd0=;
-	b=sUWeAajATo3lB5QEuKFp+1FfY5+dqMpw7BM+hnDRM7OnD7Pk5YhXsrRM9aHjT+FX24wL
-	 6R8sGf6bZTdfI/YcFgPreYkiUMRwilTF3le3L2nctaDksU5pDcshsersk5Y95S26M+0y/
-	 Z26sfcG6H25s4Z/mvO5P2nY8KG17Jxcne9El7YxLt6EhMXew05qvi8D4Ha5QAsK/MuKjQ
-	 34ITUOTJNw8m/kASq9KdBCAWpXBjyRNtfR7gZyrbTSY66YGbbiiJgrBNOXJt8+jBl9KTQ
-	 YK5o2t7/a9E4jX7qn0RufGKa+ArZyJZ+drXeCVt9OAi17Jk+hJBIHKSgkyUe9dt7o0Q==
+	bh=RMwJNHnrCPSGP1/HMMN8I1TpD+zeCPGlr7hzyUDAncg=;
+	b=dMy/pzth5YEn82HDt8028YJ0ogf7t34Sg1ST7IwNzJtoHx3QkS3pMH6CMAG7OfqESwXy
+	 hsU/cWgerGaCbgoJO8ndmI1THxzs1VIG40j0Np+cvtBmNn1kkfLU4nBnujqtbm1cYOGP5
+	 xSk408i875IBl2GMFwt6eCwJ9wtlRZAtmaPlaGFfXhupSC0aQpSw0icB6H9OH068/T14I
+	 MX2fGM9eQC1815jsmxvhSJL58qZTJBHmcSrQmgQCprNynXFBWMEv1POFjIS3OvnchsDR3
+	 nTeZrYZ7B/sX0EaR49n5Lq/SZ5CMS1jrLuz4p//IIRLqMvHUSwoBNEkO0CL6uZ9uSqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vuFCuBIx;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sAX24Jn3;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F3A606A684
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 13:39:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F3A606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2061606A683
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 13:40:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2061606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vuFCuBIx
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f7656669f6so51049955ad.3
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 05:39:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sAX24Jn3
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f5a03b2257so52380335ad.2
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 05:40:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798810798; x=1799415598; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798810841; x=1799415641; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6RBL1CqLoEQoqTLJph0OospU3UndQMl4f+FrbuR/dd0=;
-        b=vuFCuBIxIR/Bj+bkffxGFnz12IPmePteLWRC+V2LKkJ+nWP9vAIgIpXB3R2aPkf1EN
-         u/QFEa9xsJ7F+1WE1v5ew2IBMuhTfmzI51kTZltWkmg9CvGmQrtT58WGQvCZs2PsgiC5
-         VJX/o4M7QRgIhheug6L3NlqL1stYfjDl40HRCr6UItjOH/E5ncdnmvs6cqXgoD/1Us8A
-         mXDo9sTI+DOde8edVNHzw7u2ApWV8aHAOs0bAlUWugZp6qvIpiesEwgNbiVCOXW5AP8q
-         dufuVOGHjY0smgh1zWF81C/eP5SFBUvhg6hIO9y466FuQA2Qk/3ERkfEPO5qZh8kKo7u
-         7w8A==
+        bh=RMwJNHnrCPSGP1/HMMN8I1TpD+zeCPGlr7hzyUDAncg=;
+        b=sAX24Jn3MECNcMD+LjpyhI582o4COlqYqscwaQShSF5fvst9s0Jk45Lty0hIuAGe7v
+         4yho0J8tX75WI6V8Vz15Ok7yAI8dAiZSSWO4Ntl9wEj0AV4UjJUyacflsujTn6MfHtg5
+         vMGG1DBQYu1dGu62riVKtGVm7a2IyPP4fICx4FA+MFAiiu88fHJGKnatYP5CJVVfP4ls
+         aRcE9fcjpUL8mDmULVXboTBgzE5N5tACJuc2L3/LT/Jfo1aB+WQsT8kYVbw360dxWReF
+         takh+rH3VQKI3d0/bds7EmPfkRVQEnJOKrx9dro+l2k7llhiKlA4AEg3idQpwN6C1fpn
+         RjEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798810798; x=1799415598;
+        d=1e100.net; s=20260707; t=1798810841; x=1799415641;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6RBL1CqLoEQoqTLJph0OospU3UndQMl4f+FrbuR/dd0=;
-        b=BvgaLL35y7ahFmISUPK9mWa254ih6cxc3Yeh4Lb+bhRwcdZl2cssJNiqAcmGeyatlJ
-         UqeCQEJHVVQx2g1sldqt/faat3YN3vnigZ8CbBKY7U7b70Cz1B2lqCJ/bLQ6hIWRdrMA
-         784T8qe9g2M4w5OY9uPXDjYTkvvE50Xxrdf0cH4aEBEFjoDDrntuczYlugNl/D6n7qET
-         5xompUCC4WXWRPC8g5trcwJTRrPjO114gk5BZx0kSfQnl2Dw/bOdeBB0DuWjE5C47fQC
-         VmeQpw035XG4zlza00KpLx4Bl7i8YOudNd+uM2s0XtsUDPjGg3yw00kX5pXpeoXvC4yZ
-         K51w==
-X-Forwarded-Encrypted: i=1; AL+hErEWncQc3R0bJSICXIgRP+TUbXBSl7aCGuvE6tKEjwcOgyBW88EHVp2mZE9LB0Ho7z2B/exhSjU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdXSta2IMrlDN9Pb1M84wss5gL26vTcQC2cP5n9xfCWC+HVBl5
-	TyDMFYMZOOxHcRyVns3zD6pF/bv4hwU9lpiACJDoQoQL9+wF5t97gOUv
-X-Gm-Gg: AZFdTZfm7tes86PCQmubi15YrXJ+A/kEcmgq3KTEKLEFCIJ3lYLAtJXdHWVzPPNS0jH
-	bgmB20+MhHeYW6nmwdLp5KdZmGIKSw8+yzCi219yunv6QjMGrMVxrqup+BMFPWRizeNEazb27H4
-	VvZrTsLAGxRPZT3eF50AC9YHUsAYsZTdP6zKWz+HsSjtq6w40gFiW6Z9aiyI2BWotoVijYqKTTK
-	1iUHrbXSgVo32NGbpJ6uQsohIh5fHMSuV9Y1ASv7GqgrresXeE7Npba3GQP+zgMFEmtI8QLrNSk
-	twlVoSds+hcG1bsG3m0vGOaWCX25KCBcqdfYs06X8kQ1VS4cgZ6GoifQYw3iG1yKisTFyWmzbri
-	1iv+T5QClBK9tinosPitJBocj/8HZNuzeBIBFdOWEb1M3FkSZaBKBBQ7NNUkGsYG5gYwdJfEb0k
-	6CptkCA296OhOmulh4tzx/ts5feG2BR3qa2h4ncgoB2vBzmxuNGCIZFJrgavroDkizfKVJF0m3G
-	VvVJB9L0mSajDnRsvPkcj+LXLDluWRqOsdUheqdpiYvMLCq1IUsN/S/+AZHvtv8P52AZmzXJn7S
-	tLmuYeHLQbqYQCmxE72v+zIabBMcbBCQ9zpwgrsT3bX4zVM=
-X-Received: by 2002:a17:903:2284:b0:2f7:3736:6c7b with SMTP id d9443c01a7336-2f772110c91mr242515675ad.7.1798810798105;
-        Fri, 01 Jan 2027 05:39:58 -0800 (PST)
+        bh=RMwJNHnrCPSGP1/HMMN8I1TpD+zeCPGlr7hzyUDAncg=;
+        b=ivwMUDX19Gsv4zEV8A2WWCzrWGj+IDMQ57Uzc6STAaLO+LkywMOgmlfQeAEFHmqpxZ
+         wypKnjnNi2IrKpOEd15v6opfPAalRPgTdjEFq4w+YFEHxPcgT0eQkrPVaShkgo/ZdEkm
+         8E4awKmToxlQkSwSNQWlqcd6Ene78hZ0HU7Cg54yCi2Eoz9bR7gv6O3ESrUz+XRUt+ES
+         B516F4OBwCtJhbP38VKKuqJhj7NJRj48V1dj4EoZ8AIogHBuyax9jCyo9G+gLw/OXIZ3
+         Ysa0GQeAEUXatk+7fOel03ywuA99bG3xua4dIEY0BjyMEeMWeF0mtdxk62kWqQYMuShz
+         HqEQ==
+X-Forwarded-Encrypted: i=1; AL+hErGPZ4EJEH33uwqV5e8cKLrqVxRvVzRqsTJJ6VjA0VP3S1zxlpuLtD+rPKh8KezTT8iIyXyMqhM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl+P6T2CuhdGaCqOVnMaLdz3O+2yLDiLkdZgXCvjTZAOyrno0Z
+	/cruVLZhwNW8gUfoPNPPGxcFZ3pYvcKg66OtEYbNF6WVf/1e3bpYBKA/
+X-Gm-Gg: AZFdTZcXIIDAWCuzblIHnuvHDFTglC0n+NZ35UK3Z5MAK/atLdcgiTeG3ppJK03NWkT
+	JfIQrkMV3Gf3XcHq/3Yf2O8DKUIkMZ1YsRWGPr+4VvStmy3r+TLhHx2GGCkMDqfFKmGEGazcB6T
+	HHFqWssIUrYH/+sovFHx7Gb6EEzVmAmQ8YWz8TVtaggC52qi+C2DxxfyV43xV57aapqtNQwBHFv
+	Ffnq0vrVioPChh6L0eaIU2tGzVEHlfKtpefA9obEPhgJKzDflv+Ldp+tAQ8F/KZ/9fg6dNNEJmb
+	HYIZT9JhjBuGdjdJLtvWIY1imiUU7dqikutRqEiGq8S8mWVf7puZy+w1xvTjZCBKWKsu8kzRf6d
+	pm/lKrVIZbHr8J20cHVH3oVf6PXEyrwAVeIPDYAUTdmA8R6a1vIZp3hpD7DfrDf+EUJQ4Qie1Vs
+	7mvUra/OLidKOtAFBmI2oM8PzYwpun0AJB6Aqr4nrge3Lq9yhwykYeSj4Sq2LIN+DbZyNFhqDMN
+	zkjsdf6FGUTRsHSNTDka3Hb/1MoCaqIbH/XNMP55RDfed8yYGVDAm63/z6w81BVM9fxt6X1UL+C
+	Bx9mA3BlgYGfJ2m0aPOcOOu7FCRfHRof/OKjR5xqFMIfsDo=
+X-Received: by 2002:a17:902:db0a:b0:2f7:6018:ee85 with SMTP id d9443c01a7336-2f771b06aa4mr271350395ad.0.1798810840900;
+        Fri, 01 Jan 2027 05:40:40 -0800 (PST)
 Received: from dbg-srv ([188.253.12.30])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f746e666d6sm237252865ad.56.2027.01.01.05.39.53
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7e3ea3a54sm144800365ad.66.2027.01.01.05.40.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 05:39:57 -0800 (PST)
+        Fri, 01 Jan 2027 05:40:40 -0800 (PST)
 From: Jia Jia <physicalmtea@gmail.com>
 To: Stefano Garzarella <sgarzare@osdev.it>,
 	Bobby Eshleman <bobbyeshleman@meta.com>
@@ -93,11 +93,10 @@ Cc: "Michael S. Tsirkin" <mst@redhat.com>,
 	Simon Horman <horms@kernel.org>,
 	virtualization@lists.linux.dev,
 	kvm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: [PATCH net] vsock/virtio: set socket owner on collapsed RX skbs
-Date: Fri,  1 Jan 2027 13:39:21 +0000
-Message-ID: <20270101133921.45540-1-physicalmtea@gmail.com>
+	netdev@vger.kernel.org
+Subject: [PATCH net] vsock/virtio: trim consumed offset bytes in read_skb()
+Date: Fri,  1 Jan 2027 13:40:09 +0000
+Message-ID: <20270101134009.45637-1-physicalmtea@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -110,84 +109,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-virtio_transport_recv_pkt() attaches every received skb to the target
-socket with skb_set_owner_sk_safe() before queuing it on vvs->rx_queue.
-When virtio_transport_collapse_rx_queue() merges small queued skbs into
-a freshly allocated linear skb, however, it leaves new_skb->sk as NULL.
+A partial SOCK_STREAM read advances VIRTIO_VSOCK_SKB_CB(skb)->offset
+without changing skb->data or skb->len. If the socket is then added to
+a sockmap with an SK_SKB verdict program, a later data packet triggers
+virtio_transport_read_skb(). It passes the full skb to
+sk_psock_verdict_recv(), which ignores the vsock offset. With SK_PASS,
+a 100-byte packet with 40 bytes already read is delivered as 100 bytes
+instead of the remaining 60.
 
-When the socket is attached to a BPF sockmap/sockhash with an SK_SKB
-verdict program, sk_psock_verdict_data_ready() invokes
-virtio_transport_read_skb(), which dequeues the collapsed skb and passes
-it directly to sk_psock_verdict_recv(). The BPF program runs before
-sk_psock_verdict_apply() calls skb_set_owner_r(), so skb->sk must already
-be set by the transport.
+Commit a463f55c791b ("vsock/virtio: account only unread bytes in
+read_skb()") fixed rx_bytes accounting for this case. The skb passed
+to recv_actor() still contains the consumed prefix.
 
-bpf_convert_ctx_access() turns reads of ctx->family into instructions
-that dereference skb->sk without a NULL check. A verdict program reading
-this field on a collapsed skb therefore causes a kernel NULL pointer
-dereference:
+Trim the consumed prefix before calling recv_actor(). The prefix can
+extend into page fragments, so skb_pull() is not sufficient. pskb_pull()
+may allocate memory to linearize bytes that are about to be discarded.
+Trim both linear data and page fragments in place, including zerocopy
+skbs.
 
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- RIP: 0010:bpf_prog_484684d8cbd6e0dc+0x10/0x28
- Call Trace:
-  bpf_prog_run_pin_on_cpu
-  sk_psock_verdict_recv
-  virtio_transport_read_skb
-  vsock_read_skb
-  sk_psock_verdict_data_ready
-  vsock_data_ready
-  virtio_transport_recv_pkt
-  vhost_vsock_handle_tx_kick
-
-Attach the receiving socket to each collapsed skb with
-skb_set_owner_sk_safe() so collapsed skbs preserve the same ownership
-invariant as non-collapsed skbs on vvs->rx_queue.
-
-Fixes: 2a12c05aef21 ("vsock/virtio: collapse receive queue under memory pressure")
+Fixes: 0df7cd3c13e4 ("vsock/virtio/vhost: read data from non-linear skb")
+Link: https://lore.kernel.org/all/179172875205.434549.8636973340087490564@kernel.org/
 Signed-off-by: Jia Jia <physicalmtea@gmail.com>
 ---
-Hi Bobby, Stefano,
+Hi Stefano, Bobby,
 
-While looking into some follow-up optimizations, I came across your
-discussion about skb ownership in [1].
+Sashiko pointed out this bug while reviewing my earlier vsock
+optimization series. Since it affects sockmap, I'd like to fix it before
+continuing the work to reduce CPU cycles.
 
-I traced the receive path and reproduced the NULL pointer dereference
-through /dev/vhost-vsock, using a BPF_SK_SKB_VERDICT program that reads
-ctx->family. sk_psock_verdict_recv() runs the program before the
-skb_set_owner_r() call, so reading ctx->family dereferences skb->sk
-while it is still NULL.
+Thanks,
+Jia
 
-This patch adds the skb_set_owner_sk_safe() call Bobby suggested.
-
-[1] https://lore.kernel.org/all/20260626134823.206676-1-sgarzare@redhat.com/
-
- net/vmw_vsock/virtio_transport_common.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ net/vmw_vsock/virtio_transport_common.c | 54 ++++++++++++++++++++++++-
+ 1 file changed, 53 insertions(+), 1 deletion(-)
 
 diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 1e762a4..6e477ad 100644
+index 1e762a4..ae59ad2 100644
 --- a/net/vmw_vsock/virtio_transport_common.c
 +++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -483,6 +483,7 @@ virtio_transport_collapse_rx_queue(struct virtio_vsock_sock *vvs,
- 				   u32 min_to_free)
- {
- 	struct sk_buff *skb, *next_skb, *new_skb = NULL;
-+	struct sock *sk = sk_vsock(vvs->vsk);
- 	struct sk_buff_head new_queue;
- 	u32 saved = 0;
+@@ -11,6 +11,7 @@
+ #include <linux/sched/signal.h>
+ #include <linux/ctype.h>
+ #include <linux/list.h>
++#include <linux/skbuff_ref.h>
+ #include <linux/virtio_vsock.h>
+ #include <uapi/linux/vsockmon.h>
  
-@@ -541,6 +542,12 @@ virtio_transport_collapse_rx_queue(struct virtio_vsock_sock *vvs,
- 			if (!new_skb)
- 				break;
+@@ -1921,6 +1922,50 @@ int virtio_transport_purge_skbs(void *vsk, struct sk_buff_head *queue)
+ }
+ EXPORT_SYMBOL_GPL(virtio_transport_purge_skbs);
  
-+			if (WARN_ON_ONCE(!skb_set_owner_sk_safe(new_skb, sk))) {
-+				kfree_skb(new_skb);
-+				new_skb = NULL;
-+				break;
-+			}
++/*
++ * RX skbs are neither shared nor cloned and have no frag_list.
++ * The consumed offset does not exceed skb->len.
++ */
++static void virtio_transport_skb_trim_head(struct sk_buff *skb, u32 offset)
++{
++	struct skb_shared_info *shinfo;
++	u32 headlen = skb_headlen(skb);
++	int i, k = 0;
++	u32 eat;
 +
- 			memcpy(virtio_vsock_hdr(new_skb), hdr,
- 			       sizeof(struct virtio_vsock_hdr));
- 			virtio_vsock_hdr(new_skb)->len = 0;
++	if (offset <= headlen) {
++		__skb_pull(skb, offset);
++		return;
++	}
++
++	if (headlen) {
++		__skb_pull(skb, headlen);
++		offset -= headlen;
++	}
++
++	shinfo = skb_shinfo(skb);
++	eat = offset;
++	for (i = 0; i < shinfo->nr_frags; i++) {
++		u32 size = skb_frag_size(&shinfo->frags[i]);
++
++		if (size <= eat) {
++			skb_frag_unref(skb, i);
++			eat -= size;
++		} else {
++			shinfo->frags[k] = shinfo->frags[i];
++			if (eat) {
++				skb_frag_off_add(&shinfo->frags[k], eat);
++				skb_frag_size_sub(&shinfo->frags[k], eat);
++				eat = 0;
++			}
++			k++;
++		}
++	}
++	shinfo->nr_frags = k;
++	skb->data_len -= offset;
++	skb->len -= offset;
++}
++
+ int virtio_transport_read_skb(struct vsock_sock *vsk, skb_read_actor_t recv_actor)
+ {
+ 	struct virtio_vsock_sock *vvs = vsk->trans;
+@@ -1928,6 +1973,7 @@ int virtio_transport_read_skb(struct vsock_sock *vsk, skb_read_actor_t recv_acto
+ 	struct virtio_vsock_hdr *hdr;
+ 	struct sk_buff *skb;
+ 	u32 bytes_read;
++	u32 consumed;
+ 	u32 pkt_len;
+ 	int off = 0;
+ 	int err;
+@@ -1947,10 +1993,16 @@ int virtio_transport_read_skb(struct vsock_sock *vsk, skb_read_actor_t recv_acto
+ 		vvs->msg_count--;
+ 
+ 	pkt_len = le32_to_cpu(hdr->len);
+-	bytes_read = skb->len - VIRTIO_VSOCK_SKB_CB(skb)->offset;
++	consumed = VIRTIO_VSOCK_SKB_CB(skb)->offset;
++	bytes_read = skb->len - consumed;
+ 	virtio_transport_dec_rx_pkt(vvs, bytes_read, pkt_len);
+ 	spin_unlock_bh(&vvs->rx_lock);
+ 
++	if (unlikely(consumed)) {
++		virtio_transport_skb_trim_head(skb, consumed);
++		VIRTIO_VSOCK_SKB_CB(skb)->offset = 0;
++	}
++
+ 	virtio_transport_send_credit_update(vsk);
+ 
+ 	return recv_actor(sk, skb);
 -- 
-2.34.1
+2.53.0
