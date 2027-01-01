@@ -1,111 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798808986;
-	b=k2n8Tmbb+KWn23z1SVB3WGufmZDCPCNk4Gwp1b0sp+BzrAbXwd18ybOXPfsv8mZ8S6XZ
-	 zjcLfT5xx55cbiBNaQbk1zAxPof98FN5s1V7SRKPtx0FiZDfcLcvgGYZnS78WdgyPK4u7
-	 wHBNNJB04bzgTXgZd2+NUJDkMvqn0xq/G1/B+vtDpxk3GykbSAQ4LB7dGwF4WYgzOSYkr
-	 jOicI7ladAuMFOfizTCZXWnQl/sxioYRms6Eh8Ontn0QZTWLHoo1KD5TAEI5qIB2B0m9W
-	 isvSKyTa0bIW9k3CatyTZhkO84Ryp13QWmzH9liKfto7kVce4iQj4b9C8Xgbq9bGsYQ==
+	t=1798809159;
+	b=0yI70BWgBdzUrAAeGeMbajVr4h29PntD573xiePB02RAJlPNZfag6YSPIxARJ9/T9xC3
+	 CPgqzk+M7ANgG3qsbU3sGMIPgL2We+YMn5QER1PJkjuKoj3uhr+qvtpcYkH27Yee8Dbau
+	 WmuzODZvJCoZnPNJ+sVmX5TpWkOlThQfZifSQasvzc+ObCM26/GcluWgT+2FH1nmFa44z
+	 R/tGPuGLLfxl98b2QqBDhi9C95mxbAnuwrwByA+LlqnwMJqr/zWBKLngyaLiqRuBbp8rf
+	 M/7/1mHUx8sKCYt6JdFff9VzLgRw88cpMjZ9qZCgywpeKUDvvgWyxoxGwn4A6OpglGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798808986;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID;
-	bh=Q0eale0/wKc82rQGv5VMguoKnoXrn0zklsIv5NqHCT8=;
-	b=xYlj/5ISaLYJPaq3jGTw0YL4avXfQ+HrH0tX3unEw2PiwgTeqS/YQBavxX94u0ECV/iF
-	 PiaJSWdECdPh1n6fnGgctvx0mRpaeV5dkLY96B/tNC0aXa5AHcsTZzjBfVQBKowzFt8be
-	 fqCxklMpsesu0DjEoeW0smuk2lKMvqhMpvGpsDE+qsuApvBpN13BX5m8E4xTFKHYkruKy
-	 936zf/QrZuRSWu86VZeCo7UYfB5yFef7xf5hM6rO5Z21+38V/SAKIPzzfCBINd30V5YxD
-	 FFOwOHceOPp7JVvNKOLf4eR/iKvDdXPPDU5/x/neAvgp2q4A1k9WfhADQpDoIyOUNzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809159;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=0eG1Tym6Ss9aIcLow/KCYLB0Gmef27B7SptfPwxu9F0=;
+	b=4ZBuUAYG/Hpq4lyxXZyGFVPWElZldyVLeSXiBcpHA8vvBWlDoTI2Dig9DGt9sNZzH4XO
+	 nTUKz//OX0Q7gcGltwePgHZ6CX46OBlZFRzIoko3tBo10CAmqGLRt+KSZG/2NauyDtxF4
+	 h37PpKa0qYEpM4BNTxv7WUPypAmH/J21Q4Uv+49reisDWhXMZNBE4iXPHbIE13WdRkVId
+	 Nl/NMc3D2S83ULnY2GMKdiRwxF0E/AF6YgfztDp75gCR4hlESzKqQo6uO7qt7mSbU3Xqx
+	 VL2BTJMr7x3ookC4zg5nGo3afqG/Hx1hC/JQuAh6DqJ3zuwk9Od/10CXx6WPI6i7F/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HoB8JOnD;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ovn.org;
+	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
+	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=adTADxPN;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=IJBSc1Y9;
+	arc=none smtp.remote-ip=121.127.44.73
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE88606A683
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 13:09:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE88606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3358606A683
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 13:12:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3358606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HoB8JOnD
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so79281885e9.1
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 05:09:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798808984; x=1799413784; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Q0eale0/wKc82rQGv5VMguoKnoXrn0zklsIv5NqHCT8=;
-        b=HoB8JOnDrr2m4h6OwM8cda0RruIHp+QkMPGn7QXk8mlEh7wfZf1PyziB1TBS7+45c3
-         OYXwnbi1kPhOljd41ZlytMQN6dJpo8qVsq5KWjKo0cA8XuFScspAi0n1dW3OuEJ9xgTm
-         hA9JlccOCZaJl+YagXVTyi7WFDmH0yLKIB9J20uOzVlinA5wUqCstdxop9pAS9yQ9uNm
-         ISqYCIbRUr42kVGF4pzkVJ65hWCfADwJSZHFRC5xBC+nMn5PbmxNpFOAnNUbldobdhmV
-         yfuZiPLsVsV3dHHR37eubBHbfuAv/lLT4Oz6XXB17c4UC40BAU3W6ERgRsXgEY0bU/6I
-         xo4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798808984; x=1799413784;
-        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q0eale0/wKc82rQGv5VMguoKnoXrn0zklsIv5NqHCT8=;
-        b=RJQDFJ7vVtWqIFjdoh62FMg7WKkLPBXDGnYFFG+3GAxSQ4U5av+/yc6lkBn4qva+V9
-         HzM8nlLfLfOSWGajFOMBGTg6IXTeIa3MZQ5+AxwSBSrfok/7eX/gioFTq/mAUuW4ZdIp
-         2CydZhZuhfifWOs8CYvAKL0AOWaRxGQfieBpoBOsr2+Mn0k7hsN1z6jw8iMOM6rtzXPc
-         uXeGDz7LZibo4hirvnrwjVyklywc+tXZMjBz+rEypLw/fg9jHqjxD6CbKqkSWs2+Ua4b
-         U6UiM3sDkmcosAlFIjxTC8avwsNR2y6L/oxjaImCGwuhwGxLVLhFuDWxCZsoUsLTcMiq
-         Q0ew==
-X-Forwarded-Encrypted: i=1; AL+hErFD/sVcMZqXN2hiw76hVnaHxpcR75FblirN6il/Xu3JNWVfeAObMNaNmMEq8kGL8N0LNIpJa68=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0KARj6EzDGR3dcyZntsWTRyvFup3SYvLqKGqZil0XdEMIj53k
-	xgpZmtRcfIp7KkFg1GHPySkda+s0XtUJkOryqQoHlS29D4EUJUCyCwPP
-X-Gm-Gg: AZFdTZcGcNBDPvQGqg17GNIko4NkknSo7yB700ceB9kiIvvx94rEbujakBmV4gFXOHm
-	N+g/B0khQ9JiXjFMuCz8kI5a/FrRYiwNSubrRtqQ+GVnMUKtfHQrpPFVE8nXIvbo1S1It0d1/Fa
-	feSnA19sE29Xwqrb7eQDIHh3yuTgBeFr1Iy472TROYOqyVQxqzh64VNyR8twXF0VurTKzioV7Tu
-	aZwuayjc7ul4I67SjJ9XX+5y+jIaN1faHY0J/6QQp7UimHso6weaMhS3fM0J6qKPvRpTk7BO53L
-	taTuQQyWMbjEnwDiFlRptGVjVT5g1VKRT6g64EFza0vNfq7yB+X/synmypIhWUJC3NDJoGamFH5
-	gQU0WOgY/IXGRKkKUnZgKdrMzMJmZbPK/aM6Ca8DzzAtYuGopI7Th9CioSRMZqC/dASM2Zgs6HA
-	8kGM3sTI5931C9FmrgMrUhCmU85P37UaZ1TvEnAY3ncZBR7TqnrYkdpf94XlpBlPIcK8GHZNspg
-	fVKX7qD3TrzyCV4WmJi+/gboI0wCyitjx7wD+qSEwGQ4Q0EKkHL9Eezma6yy78OBsf57oh0wGta
-	gIDok4xT4OONB79hoDOlZVJXPM04IJ3dCb+rObaahF2tpDbpH/UIFecDpFVTcC/pudl5F6+tNuY
-	FEHG0GfkavJEag0WJhexDTfz7MViRNIwDL8h1HrI4izOpIAdilyzJSj5vgDsX/rUI2XtNHN8wt6
-	fxLi+NlxWivTcQtWq7nD+jzOoX8QApOAI4nM0BgDJkbVH+cGlHaUQGxWSpjTbDcLXoxDKYq/XsY
-	lJ8DdOhwQY=
-X-Received: by 2002:a05:600c:310f:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bdcf8b07cemr514206875e9.20.1798808983806;
-        Fri, 01 Jan 2027 05:09:43 -0800 (PST)
-Received: from localhost (static.85-10-207-145.clients.your-server.de. [85.10.207.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm76856924f8f.1.2027.01.01.05.09.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 05:09:43 -0800 (PST)
-From: Gleb Pesin <dormancygrace@gmail.com>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: netfilter-devel@vger.kernel.org,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	bridge@lists.linux.dev,
-	Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH nf v4 1/2] netfilter: flowtable: leave the untagged pvid of a bridge port out of
- the flow
-In-Reply-To: <20261228173811.3078484-2-julius@bairaktaris.de>
-References:
- <20261228173811.3078484-1-julius@bairaktaris.de> <20261228173811.3078484-2-julius@bairaktaris.de>
-Date: Fri, 01 Jan 2027 13:09:37 -0000
-Message-ID: <179880897702.244594.8280532088377062508@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=adTADxPN;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=IJBSc1Y9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
+ h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
+ Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
+ s=fe-13eddc7e57; t=1798809152;
+ bh=0eG1Tym6Ss9aIcLow/KCYLB0Gmef27B7SptfPwxu9F0=;
+ b=adTADxPNK0mXj3VyGH4nJk16dH0REsrueA+34DkymeNKiDpI+UMUDV0vPqfL1J7YL8Gh107zJ
+ dZlzs7vOA/kS6C3p2cz/19CLfxUQBJRhWEpxabZB1u5bcneZc/J0Qx1wUEHc1Zxjr/BGi+bepos
+ R7fFm9Xofa1pzIilgZjNRSI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
+ Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
+ s=default; t=1798809152; bh=0eG1Tym6Ss9aIcLow/KCYLB0Gmef27B7SptfPwxu9F0=;
+ b=IJBSc1Y97DC6VQpC7VcJk+sDYWDc7bzbDS0YKnNobWv/fBmkkDdfQ22b46Kv1bh2b+8nii68G
+ mnHVOVFd+H1NQ2kbnPdQ5i9syfPkU/Lr1A/58i13tbPi0t0ecq0pU5+AorNTshsi6CnKDY64eNi
+ 7koMu0eHq1l6vT/+n0mdJ/I=
+CFBL-Feedback-ID: 6b37a63e019bc222bbba2eb8:98bca78572e1019b42535df8bf992ed6
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b37a63e019bc222bbba2eb8
+X-Forward-Email-Sender: rfc822; aconole@ovn.org, smtp.forwardemail.net,
+ 121.127.44.73
+X-Forward-Email-Version: 2.20.0
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+From: Aaron Conole <aconole@ovn.org>
+To: Ilya Maximets via dev <ovs-dev@openvswitch.org>
+Cc: Haocheng Yu <l1za0.sec@gmail.com>,  Aaron Conole <aconole@redhat.com>,
+  Ilya Maximets <i.maximets@ovn.org>,  Eelco Chaudron
+ <echaudro@redhat.com>,  "David S . Miller" <davem@davemloft.net>,  Eric
+ Dumazet <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,  Paolo
+ Abeni <pabeni@redhat.com>,  Simon Horman <horms@kernel.org>,
+  netdev@vger.kernel.org,  dev@openvswitch.org,
+  linux-kernel@vger.kernel.org,  Yihe Zhang <l1zao@zju.edu.cn>,
+  stable@vger.kernel.org
+Subject: Re: [ovs-dev] [PATCH v3] net: openvswitch: only use ND keys for
+ zero ICMPv6 code
+In-Reply-To: <3c376e15-c82c-4274-9851-4c8c66134155@ovn.org> (Ilya Maximets via
+	dev's message of "Wed, 30 Dec 2026 16:39:26 +0100")
+References: <20261230125144.4078193-1-l1za0.sec@gmail.com>
+	<3c376e15-c82c-4274-9851-4c8c66134155@ovn.org>
+Date: Fri, 01 Jan 2027 08:12:29 -0500
+Message-ID: <87jykogts2.fsf@bytheb.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,50 +89,142 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain
 
-On Mon, Dec 28, 2026, Julius Bairaktaris wrote:
-> On a router with its LAN address on a VLAN device of a VLAN-filtering
-> bridge, over switch ports that send this VLAN untagged, TCP connections
-> stall once the software flowtable takes them: the replies leave the port
-> with a VLAN tag.
+Ilya Maximets via dev <ovs-dev@openvswitch.org> writes:
 
-I ran into the same problem with the in-tree mt7530 driver and tested
-this patch on a Z8102AX router (MT7981 with an MT7531 switch) on
-net/main 32e1a480465c. Both patches applied with git am.
+> On 12/30/26 1:51 PM, Haocheng Yu wrote:
+>> parse_icmpv6() initializes the neighbor discovery fields only for ICMPv6
+>> Neighbor Solicitation and Advertisement messages with code zero.  The
+>> netlink serializer and the flow match validator both test only the
+>> message type.
+>> 
+>> Consequently, __ovs_nla_put_key() copies ipv6.nd for a nonzero-code NS/NA
+>> message even though those fields were never initialized.  At the same
+>> time, match_validate() requires OVS_KEY_ATTR_ND for such a key, allows an
+>> ND mask even if the code is wildcarded, and excludes the overlapping
+>> CT_ORIG_TUPLE_IPV6 mask, although conntrack fills that tuple for these
+>> non-ND messages.
+>> 
+>> Use sw_flow_key_is_nd() in both the serializer and match_validate().
+>> Only allow an ND mask when both the type and code are matched exactly.
+>> This keeps ND key and mask handling consistent with key extraction and
+>> conntrack, and restores round-tripping of keys and masks for NS/NA
+>> messages with a nonzero code.
+>> 
+>> Also zero-initialize the packet key in ovs_vport_receive().  Otherwise
+>> the uninitialized ipv6.nd/ct_orig union can still be consumed by a masked
+>> lookup even when it is no longer serialized.
+>> 
+>> The issue was found by a static-analysis tool using LLM-based analysis
+>> and was reproduced at runtime.
+>> 
+>> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+>> Fixes: 7c988176b6c1 ("net: openvswitch: fix overwriting ct original tuple for ICMPv6")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+>> ---
+>> v3:
+>> - Use sw_flow_key_is_nd() in match_validate() as well.  Allow an ND mask
+>>   only when both the type and the code are matched exactly.
+>> - Zero-initialize the packet key in ovs_vport_receive() so uninitialized
+>>   union bytes cannot be consumed by a masked lookup.
+>> - Add runtime checks for flow installation, lookup and deletion, rejection
+>>   of invalid ND keys and masks, and CT original tuple masks.
+>> 
+>> Testing:
+>> Built with GCC on Linux 7.4.0-rc7 at base commit
+>> 9e74372f2d5d53703018ea93805f0f3315399193, with CONFIG_OPENVSWITCH=y,
+>> CONFIG_INET6_AH disabled and CONFIG_INIT_STACK_NONE=y.
+>> 
+>> The earlier QEMU reproducer still shows the nonzero-code upcall without
+>> OVS_KEY_ATTR_ND.  A second raw-netlink test exercises OVS_FLOW_CMD_NEW,
+>> GET and DEL without a UFID.  It verifies that a type 135/code 1 flow can
+>> be installed, looked up and deleted without ND; that a type 135/code 1
+>> key with an ND attribute or an ND mask with a wildcarded code is rejected;
+>> that a code 0 NS with ND still works; and that a nonzero-code key can use
+>> a CT_ORIG_TUPLE_IPV6 mask.  All 12 checks passed in three fresh QEMU
+>> boots with the v3 kernel.  The same test against v2 fails the nonzero-code
+>> flow installation and CT original tuple cases, and still accepts an ND
+>> mask with a wildcarded code.
+>> 
+>> No sanitizer build was used.  The zero-initialization fix was verified by
+>> compiling the modified path and by code inspection; the runtime checks
+>> above cover the observable key and mask validation behavior.
+>> 
+>>  net/openvswitch/flow_netlink.c | 11 +++++------
+>>  net/openvswitch/vport.c        |  2 +-
+>>  2 files changed, 6 insertions(+), 7 deletions(-)
+>> 
+>> diff --git a/net/openvswitch/flow_netlink.c b/net/openvswitch/flow_netlink.c
+>> index de0053f70..d68d57b88 100644
+>> --- a/net/openvswitch/flow_netlink.c
+>> +++ b/net/openvswitch/flow_netlink.c
+>> @@ -271,9 +271,7 @@ static bool match_validate(const struct sw_flow_match *match,
+>>  				if (match->mask && (match->mask->key.ip.proto == 0xff))
+>>  					mask_allowed |= 1 << OVS_KEY_ATTR_ICMPV6;
+>>  
+>> -				if (match->key->tp.src ==
+>> -						htons(NDISC_NEIGHBOUR_SOLICITATION) ||
+>> -				    match->key->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
+>> +				if (sw_flow_key_is_nd(match->key)) {
+>>  					key_expected |= 1 << OVS_KEY_ATTR_ND;
+>>  					/* Original direction conntrack tuple
+>>  					 * uses the same space as the ND fields
+>> @@ -281,7 +279,9 @@ static bool match_validate(const struct sw_flow_match *match,
+>>  					 * at the same time.
+>>  					 */
+>>  					mask_allowed &= ~(1ULL << OVS_KEY_ATTR_CT_ORIG_TUPLE_IPV6);
+>> -					if (match->mask && (match->mask->key.tp.src == htons(0xff)))
+>> +					if (match->mask &&
+>> +					    match->mask->key.tp.src == htons(0xff) &&
+>> +					    match->mask->key.tp.dst == htons(0xff))
+>>  						mask_allowed |= 1 << OVS_KEY_ATTR_ND;
+>>  				}
+>>  			}
+>> @@ -2207,8 +2207,7 @@ static int __ovs_nla_put_key(const struct sw_flow_key *swkey,
+>>  			icmpv6_key->icmpv6_type = ntohs(output->tp.src);
+>>  			icmpv6_key->icmpv6_code = ntohs(output->tp.dst);
+>>  
+>> -			if (swkey->tp.src == htons(NDISC_NEIGHBOUR_SOLICITATION) ||
+>> -			    swkey->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
+>> +			if (sw_flow_key_is_nd(swkey)) {
+>>  				struct ovs_key_nd *nd_key;
+>>  
+>>  				nla = nla_reserve(skb, OVS_KEY_ATTR_ND, sizeof(*nd_key));
+>> diff --git a/net/openvswitch/vport.c b/net/openvswitch/vport.c
+>> index 083f7a8d9..a10944533 100644
+>> --- a/net/openvswitch/vport.c
+>> +++ b/net/openvswitch/vport.c
+>> @@ -422,7 +422,7 @@ u32 ovs_vport_find_upcall_portid(const struct vport *vport,
+>>  int ovs_vport_receive(struct vport *vport, struct sk_buff *skb,
+>>  		      const struct ip_tunnel_info *tun_info)
+>>  {
+>> -	struct sw_flow_key key;
+>> +	struct sw_flow_key key = {};
+>
+> This is a performance critical path called per packet and the key is
+> a very big structure, expensive to clear.  It's not cleared on purpose
+> and we must not do that unless absolutely necessary.  And if it is
+> necessary then we'll need some performance numbers in the commit message
+> to assess the impact.  As it is it's a NACK from me for this part.
 
-Setup: bridge with vlan_filtering 1, lan1 with pvid 20 untagged, the
-router address on br0.20, a flowtable on lan1 and the WAN port.
+I do agree that we shouldn't willy-nilly add this initializer.  Just an
+FYI, we could probably just do what other parts of the kernel do and
+rely on the config behavior to zero the stack (which is why on distros
+like RH, Debian, etc, this doesn't leak uninitialized bytes).
 
-Without the patch, TCP stalls right after the handshake in all 16 cases
-I tried: software and hardware flowtable, IPv4 and IPv6, with and
-without NAT, both directions. 12 to 14 of 13 to 15 frames towards the
-LAN carry tag 20. Without a flowtable the router forwards 109 to 125
-Mbit/s.
+> For the rest of the patch, it changes the user API and needs some deeper
+> look.  IIRC, ovs-vswitchd should not add ND keys when code and the type
+> are not exact matched, but I need to check.  I'll get to that next week.
 
-With the patch:
-- software flowtable: 155 to 162 Mbit/s in all eight cases;
-- hardware offload: 926 to 939 Mbit/s for IPv4, IPv6 and IPv4 NAT, with
-  one bound entry in each of ppe0 and ppe1;
-- 0 of 2000 captured frames per case carry a tag, towards LAN or WAN.
+I thought I tested the earlier version with ovs-vswitchd, but I would be
+good to get your verification.  Regardless, ovs-vswitchd may not be the
+only user of the openvswitch module.  It seems LLMs really like it too.
 
-IPv6 NAT is not bound in hardware with or without the patch and runs
-through the software flowtable.
-
-Three other bridge setups behave the same with and without the patch:
-address on br0 with VLAN 1 untagged, VLAN 20 tagged on the port with
-the address on br0.20, and VLAN 10 on the WAN port. No kernel warnings
-with PROVE_LOCKING and PROVE_RCU.
-
-Not tested: a switch that hands PVID-tagged frames to the CPU (MT7531
-removes the tag before the flowtable sees it, so as far as I can tell
-the new check in the lookup does not trigger here), an untagged VLAN
-that is not the PVID, a VLAN on top of the PVID, 802.1ad, changing the
-PVID under a running flow, and the selftest from patch 2.
-
-The same case also works with patch 1 on a WE826 (MT7620), but that
-runs out-of-tree MT7620 switch and PPE drivers.
-
-The tests were scripted and run with the help of an AI assistant
-(Claude); I reviewed the results.
-
-Tested-by: Gleb Pesin <dormancygrace@gmail.com> # MT7981 + MT7531, untagged PVID on a DSA port
+> Best regards, Ilya Maximets.
+> _______________________________________________
+> dev mailing list
+> dev@openvswitch.org
+> https://mail.openvswitch.org/mailman/listinfo/ovs-dev
