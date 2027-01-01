@@ -1,95 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827865;
-	b=DycOL8J0x51ZF+T6KdFToOtrdOpMVhIK3z1VGzOV9Oew4Fr66HW0d9OXM9LwrBQwLNKE
-	 JGusSptpE1hSjbG9oSrUn15KAEAXqWujP6iSrX9nxDClcK7OAdVsBCAF88HHsVvsLKGvF
-	 p4OV89PxGUIHMuvT3Ce5hq6YcDAtkckLza7dicCs0OsTRq7lBx5slJMipJ9a0EypZPz4Y
-	 mlKg2aYNKyQt7+NIhvI/mx+kS9wi5vNQxmBnkZV64Ww6mSlmc+jkVLbuvghiURPn76Pjg
-	 xu3l11gIF5HrG8GPcjhFLDIEjg7wWfWkmhgffWozLJh19kIwY/CBrgvsUoLKA58xlDg==
+	t=1798832804;
+	b=AS2Mn0Ekfmb8RBb0S03nmfZSqb+hT5akmSscF1AOZqnIF9wHYOb0gXdXBYCmIFfmJ9yR
+	 6IY3eh1et7wD4D8ZgXeJe88NcI20BXbPlT/VQ9Qr7qMDLIK1cB9sJwdYYATaeaHKuvjgn
+	 5hzsf9If8kMeeoqJSsCIF+KxUn+YskYHq8dX+ijTWBPw4hs/JdV/fBwtPp3ZVfN/3c2B4
+	 Y92F0qcu1YdaLKofN7VeF4pMzE2Ww8KOMAWsRjoyQYwlq8Yc2l+2dgYQeJgDk2hV4VF+B
+	 8NPkRs2LH0mqMg7s/qaGAJfCT+er8ju0gcMqf3KkF0ZBfh7RAHnKdTw26sKwyKaMEIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832804;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=N/xdV1NkwTE1AhzFx7TUiGQO3VIUtjdW4JhmA8tK4+U=;
-	b=lngL/ezgmp1l3A5SZM02UtcATzGH/eh+xZqfVMuSPp7XosYhLmgD8HCvNwQTicnXKXAk
-	 oRuAqgMb+ObS0GpB3bCD1zDOhXDi8GeWQwnuqZOj/hrtaPYYy/IP9NTZQPe9ls+WpyQVy
-	 J92qmeNyiR3ZATUjgfZdEk6s0tZk3MQEj6DhIEBASr8kndWC1jO3Tpx61y3/p3Ghd0oaH
-	 9t6vvpoknZ52CSEg0+FPxGqfSdm3zoE7fs/FePSqQYeM/8SZdG2V4/gASaqj2fCSXFeOh
-	 fAC7vjzdLBZ95treCSD+UQqG9iq8n9MhjoHxFJknY1hz2D6NPdXqBz8ca0OsgLUsjAg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=jy5y1orXpVgPrdNRGe7KGNjnteMP2ViHfEQ4ZLoxr30=;
+	b=lyJBiYwqWyk6gDolngqReKKQuETWUmi7NXZTRSQ6kl5BYXi+sGePPt/aE2AREicdJIeF
+	 LPoHY049DezaIDWCFh3oj1ryDMZAZ39mPy07sY4UiLdIoqeLBKUKBi1ezfqRYFKhn4GYE
+	 Wk7WK90X69gHLp3ATaH+3MEsznhkE/eC3U0s01jcvZpPUGXS11LdPY0YEP93j5qwzs0n+
+	 NP4WRT9l/f5nabw9FzgCyqIWdcSAUrlBtnPuR6lX+MKdbsFDKU2gF+A5dHqLAnfchVvbD
+	 TGrjwPuSrOe0bk5QUuNCLavLu5kgLCUjPc1oLo56HQ6eMAqLUeJ0Ged8axa5quXiCEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmGPOetH;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rdklXVUo;
+	arc=none smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5EF0606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 18:24:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5EF0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D25D0606A685
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 19:46:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D25D0606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmGPOetH
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bbf7ca2ef8so3634344a91.1
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 10:24:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rdklXVUo
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c773bbcfa3so956467e87.0
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 11:46:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798827864; x=1799432664; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798832802; x=1799437602; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N/xdV1NkwTE1AhzFx7TUiGQO3VIUtjdW4JhmA8tK4+U=;
-        b=bmGPOetHkaRf+H9RM0G7PmfcKz9Gwx6SRY4wwDmjC6gH0DfBwP8X4SfgiGXzFwxWsr
-         LfXC3uSGQnTKlaBRlOt2qPS7M9o6z/OAXnLQc14bm4Ahx6qLTEHwymXK1vbcY2Zl27Wd
-         JChFTTiaXY27RSZJ7pzB0YsotV48rkyS/W/xE62JY6h8yp+IudRcEWbcXWpPEnNaRhc/
-         rFWSy7CAH/CmgULBmvg3hVU2miMxCc7oU6UIM0G6epZjLj3q2az2l7skcvr0lqeHWTht
-         9ezluWrH9Dc+BAHdsykdOL5/s4sC2nuDbuHHHVfBb2BYOK0L8Gfvb0+PxwBzVFZ6Kw3Z
-         WDgg==
+        bh=jy5y1orXpVgPrdNRGe7KGNjnteMP2ViHfEQ4ZLoxr30=;
+        b=rdklXVUoc0XRY7Lbi7TxbS8fRHm7Nuh3BXg1tLEHNciI4+esOxi9mvFprxgEZdE9hA
+         NT4M7l+hwEsUUspOlf+PaJDWKyhSJUuXfph9pakFdNzxI/YOCCuBr5U1ssJIZnMv+4/Q
+         k4X32SK+6XMQC6mvXsu/uyoxFNPIZR7JaMMk2Fl5U4LqL6jL/VO4KYuxV/Avi5pa/3T6
+         xtmR/niNTSJarZfUagFSZEd4NJMh7l6X+zRWum1U+jeQH0HPI369sJ6L8D4h2fC+YF1C
+         uoejfrAc+tE8vGQRpAVdHMGsd3lsq87/gRjtvU0ag0jsa5IpO4ZWo+SHVfL9GvKECtCh
+         /YZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798827864; x=1799432664;
+        d=1e100.net; s=20260707; t=1798832802; x=1799437602;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=N/xdV1NkwTE1AhzFx7TUiGQO3VIUtjdW4JhmA8tK4+U=;
-        b=KeR4IqdzrbZUS0jAacZpR6JIKMHoDf36cq7E1OWvduXDSQuy6qGJAIgqjYupExk6S6
-         8mTbByNzdauGRUrjDjoUO+lXUy6aVQf5wE8nBNwP772ymYYjzVF4mwkMZKIeKf+APsDp
-         H+2U9VWto5BJUNBSdmoPpnofrmAIUBpWwwjBpLRzoT5B5ZewF4cDUar/seJ1y3KWYTCD
-         kVAd/yE6dwR7NcOxpMlgZMx4v4GqgXKlBW1EsQLjWChzXLh+oq+RjDEp0y/GkaoZ9csH
-         kVnYo2UahTX+WI9DazDJ9E5Hdg8B32n5IHeeUoQUu6mTMSeLnhTeqNsyKTQiB3BccW0w
-         KfDA==
-X-Forwarded-Encrypted: i=1; AL+hErEScrLsUChjrDkBw5ZXOutpj2OIphJfQh4YjP/wbQ7yDtHLbzp1TRamtk+8Dz5XGuyY1/pzjO0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBAlUndZsDPDXuswZfo5ha1ygAzzwxh0DrJYtSktInSJ1rGB4o
-	ZfUVVuLtMPlfXYNoZhl+LZb3/2fJzu2mieX9sGJmOA9b52wbv5Mxp/a1
-X-Gm-Gg: AZFdTZfKuDXwTINO7xIboGOSUsdnUtqBnGOZPBo7KM8An+KPXuBg/n1SmH1uthCcYY8
-	W5rkSPsXBRS1u/IDF6XKXW+GVZ5cHO7mPcqw7eUOwzcicb3eQ/U66cxU6HC+7TI+pjIOrqScdPy
-	Waie3PCAZHWJzkhhlpQYIPf/JhqlXvwt52trlaJRjdheumK/ajPbYgVygVSqkkyPanc9yaEe4Yj
-	wwft5F/Zj4ZBZ+sfcLXMc32FFkTGRq5Gfsbv9mGPLDlYbzPg2Htf6ttJPKkhZd7GmJxqvlWSgkm
-	1TLpdwtJGglxmceWW2LwMMFUYYKtbTJKL3O+PNr0iNzrIHjo+uDiLXvD21lEuaKmMmwXxhI/fCU
-	Ki+xAUk5KfbJdvspz3oix2FU5WhQsV1xlXSdur9ZHRF4r8xKNvF7DRwRAco6rYmP/F1OgSA4f7e
-	3la5BmzlZpcCkgSoxoN+pJbUaSoSftDX/g8akeWojL6yfVTJlTlTVnf1msP02qS9CbAa69/W3Iw
-	ETQLY0kfJcTjfHIgWAFE+q4+xXsRviaGLV9sXXx13XzF5s3TEWitz6iQK0ofcWikRAZbCtkvXEb
-	r1nTtZZ65sD8eMbGVslsWkpa7wZd2QEiCeIB/3Fd02BddysT91c+nsNn09Zv
-X-Received: by 2002:a17:90b:1c11:b0:3bc:188f:d86f with SMTP id 98e67ed59e1d1-3bc188fdbfcmr20675762a91.9.1798827864235;
-        Fri, 01 Jan 2027 10:24:24 -0800 (PST)
-Received: from vineet-kernel.. ([27.7.107.200])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe762eb75sm24015402a91.3.2027.01.01.10.24.19
+        bh=jy5y1orXpVgPrdNRGe7KGNjnteMP2ViHfEQ4ZLoxr30=;
+        b=wSTqKtO6GoXL7SMhsT3+574kBp2iRiLGgEgrBDFpc1xHdaw02tfeiXXqDYM7w9TNYJ
+         q+6GqLKQe/h+/7yNXLGDsvG1ab1bEaw8DtuItmLlCRiNuEiqqthay3Vy82OciZGPgyeF
+         dz7ij3NfGSV1u1Fu1aQyRWcNsMfnu1Q901/8BxHqj8hJzRI6aseBrLqE3v3TeyhU6fLK
+         w0LDl5SJuaqF5fJdCBLtUeJnz07fHriZxJkYtkSEhEyMz+s07NY3rGIiYc70uv0ZU+4i
+         c1R5xguz1BtEXfKlu1dIajs1v6E4g9YWP/dTbvn/pt3fVdYFtZ3mefE/FG4oD7rK5NF+
+         4WcQ==
+X-Gm-Message-State: AB4q+uGu1jzE5C6nCirrdVh0VxAhlNcz4MIkjwhvHbf8Ae9AEiXDJGlz
+	Zk3m8jPyzEB2yfKPxZwSFBJCJTiKTCcWBmNafRkaA2aGrZeDgHExtWChtG+FR6Tu
+X-Gm-Gg: AZFdTZfjyjibRbQnqNwE5HwcKRCPFqoZiD0aE6LY45viXw8u9jz2pOsiR65OiIi1UvL
+	foG0gEyiTqvea3odGNrlegC3O51I6GY6ASkCsKAennV6eD+gIqcW8yFtsXSoHUFdgOA21rZTP+u
+	IvJeGnFRsL5oGsNyCn0XbonCAxWvdfV+juzmAokCZBX0RQWq7VHvTY0y7q/Q6+4ZzVMkvJYXmRk
+	AiAMKDrXyx/6rg7uFUsQjLIkjE33ieeOhwIbDb9nvHOs9jjIC0xzMSBxfP2yR0K+4+nII5SJmKG
+	Yo9NQt0DOPLlMH02kL8OW9eoLq6yKesy0ZDB3fAJrw6WfMacLCDPfMKZZJ7T0pCHC3HEPSXtWCp
+	UerQKcbq1U989m+cTh+imkvW4DQknE59pNLzWzGEb5ROdd4UsrR4gmNHpLF4ES+MLUzp/RlaO6S
+	u8dmL6ACRC4XgnM18LRz/YP13H7KgVSLayBzWyORnrTt2Q7tspkKSwYMwRlmsyZaZwYQbBHKBnU
+	F8frPVexekfoPP9zDoKVecHahpLLa6Rvfs8k4OTX37a240ZulxdikNaksJuKZvmieUE7JrrbUjc
+	IdYsM3PNpqlzGCJMbPRf1mO3I1JXIUWBmgcDt6qSMdrefaW+hiNAbhI1dz0yeyMtj4NsHq81KVT
+	uJXaplJlBvhR2ffH++bMOmOIqztrK5QJs/ReftQO0+azmt9fd1ndt1k0nf7AgIqL4j4M=
+X-Received: by 2002:a05:6512:110f:b0:5c5:51ef:285b with SMTP id 2adb3069b0e04-5c5a3ae519cmr7253480e87.4.1798832801597;
+        Fri, 01 Jan 2027 11:46:41 -0800 (PST)
+Received: from laptop.tail250202.ts.net ([2a03:ec00:b98a:f004:775e:56ca:ded0:5997])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c7785fcf61sm634446e87.56.2027.01.01.11.46.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:24:23 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: jv@jvosburgh.net
-Cc: andrew+netdev@lunn.ch,
+        Fri, 01 Jan 2027 11:46:39 -0800 (PST)
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: netdev@vger.kernel.org
+Cc: willemdebruijn.kernel@gmail.com,
+	jasowangio@gmail.com,
+	andrew+netdev@lunn.ch,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH net] bonding: fix use-after-free of current_arp_slave on release race
-Date: Fri,  1 Jan 2027 18:23:59 +0000
-Message-ID: <20270101182359.1848683-1-vineet789thakran@gmail.com>
+	mst@redhat.com,
+	eperezma@redhat.com,
+	horms@kernel.org,
+	magnus.karlsson@intel.com,
+	maciej.fijalkowski@intel.com,
+	sdf@fomichev.me,
+	bjorn@kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org
+Subject: [RFC PATCH net-next 0/8] tun: add AF_XDP TX zerocopy support for tap
+Date: Fri,  1 Jan 2027 21:45:30 +0200
+Message-ID: <20270101194538.934666-1-janislacis06@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -102,99 +114,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In active-backup mode with arp_interval set, bond_ab_arp_probe() reads
-bond->current_arp_slave under rcu_read_lock() only and, when it picks a
-new candidate slave, stores that slave into bond->current_arp_slave with
-rcu_assign_pointer().
+This series implements AF_XDP zerocopy support for the tap driver. Some
+inspiration was taken from an old patch (and comments on it) by
+Yunjian Wang <wangyunjian@huawei.com>.
+Link to the patch:
+    https://lore.kernel.org/netdev/1709118356-133960-1-git-send-email-wangyunjian@huawei.com/
 
-__bond_release_one() clears bond->current_arp_slave before unlinking and
-freeing the slave, then calls synchronize_rcu() and proceeds to free it.
-If bond_ab_arp_probe() picks the slave being released and stores it into
-current_arp_slave after the NULL store but before the RCU grace period
-elapses, the grace period does not wait for that later store, and the
-pointer is left dangling once the slave is freed. bond_ab_arp_commit()
-and bond_arp_rcv() later dereference bond->current_arp_slave and can
-read or write through the freed slave.
+Performance testing was done on an AMD Ryzen 5 5600X host running
+Linux 7.4.0-rc7+ and QEMU 8.2.2. The guest ran Linux 6.8.0-155-generic
+with two vCPUs and a single virtio_net queue pair.
 
-Fixing the ordering alone is not enough: an RCU reader can still load the
-stale value during the grace period already in __bond_release_one()
-before the store lands. Clear bond->current_arp_slave again, with
-cmpxchg() to only clear it if it still points at the slave being
-released, and take a second grace period when that happens, so any
-racing store is either prevented or its effect is undone and waited out
-before the slave is freed.
+The host ran xdpsock with the following flags:
 
-Found by reading the code. Reproduced with a kernel built with a delay
-inserted between bond_ab_arp_probe()'s rcu_assign_pointer() and
-__bond_release_one()'s unlink, under KASAN in a QEMU guest: the unpatched
-kernel hits a slab-use-after-free read in bond_arp_monitor() reliably (5/5
-forced iterations); the same build with this fix applied ran 19/20 forced
-iterations through the identical window with no report. 400 iterations
-of ordinary enslave/release with no inserted delay did not reproduce it
-on the unpatched kernel either, which is expected given how narrow the
-race window is. Selftests were not run.
+    `xdpsock --txonly -i <IFACE> -s {64|512|1024} -b <BATCH_SIZE>
+                -N {-z|-c} -d 13`
 
-Fixes: b0929915e035 ("bonding: Fix RTNL: assertion failed at net/core/rtnetlink.c for ab arp monitor")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
----
+The guest ran `xdp-bench <IFACE> drop` to measure pure
+throughput.
 
-Notes:
-    Setup: net a3aa9c4fb370, arm64 QEMU, KASAN, BONDING built in. bt0 in
-    active-backup mode, arp_interval set, two veth slaves s1/s2. A test-only
-    build added a delay between bond_ab_arp_probe()'s store into
-    current_arp_slave and __bond_release_one()'s unlink of s1, to force the
-    race deterministically; this delay is not part of the patch.
-    
-    1) Bug exists (unpatched, forced race, 5/5 iterations):
-        BUG: KASAN: slab-use-after-free in bond_arp_monitor+0x41a8/0x4478
-        Read of size 8 at addr fff00000073a9808 by task kworker/u8:0/12
-        Allocated by task 67: ... bond_enslave+0x3ec/0x4ca8
-        Freed by task 70:
-         kfree+0x2ac/0x4b0
-         slave_kobj_release+0x4c/0x70
-         __bond_release_one+0x8a8/0x1370
-         bond_release+0x1c/0x30
-        Kernel panic - not syncing: Oops: Fatal exception
-    
-    2) Root cause: bond_ab_arp_probe() stores the slave being released into
-    bond->current_arp_slave after __bond_release_one() already cleared it
-    and entered synchronize_rcu(); the grace period does not cover the later
-    store, and bond_arp_monitor() (inlining bond_ab_arp_commit()) reads the
-    freed slave on the next tick.
-    
-    3) Bug fixed (same forced-race build, this patch applied, 19/20 forced
-    iterations through the identical window): no KASAN report, no oops.
-    
-    Also run: 400 enslave/release iterations of the unmodified bonding code
-    (no inserted delay, no test build) produced no KASAN report either,
-    consistent with a window this narrow needing the forced delay to hit
-    reliably.
-    
-    Not covered: other bonding modes (the same pointer is touched only in
-    active-backup ARP monitor code), selftests, a transmit-hash issue seen in
-    the same file that is a separate, lower-impact bug and is not part of
-    this patch.
+For single-packet batches, zerocopy improves throughput by up to 278%.
+For batch sizes of 32 and above, the improvement ranges from 28% to 44%.
 
- drivers/net/bonding/bond_main.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Zerocopy throughput remains relatively insensitive to batch size
+across all tested packet sizes.
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 6692583044c9..6ec1bb4366ab 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -2615,6 +2615,11 @@ static int __bond_release_one(struct net_device *bond_dev,
- 
- 	unblock_netpoll_tx();
- 	synchronize_rcu();
-+
-+	if (unrcu_pointer(cmpxchg(&bond->current_arp_slave,
-+				  RCU_INITIALIZER(slave), NULL)) == slave)
-+		synchronize_rcu();
-+
- 	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
- 
- 	if (!bond_has_slaves(bond)) {
+Full benchmark result table in Mpps:
++-------+------+------+-------+------+------+-------+------+------+-------+
+|       |         64 B        |        512 B        |        1024 B       |
++-------+------+------+-------+------+------+-------+------+------+-------+
+| batch | copy |  zc  | delta | copy |  zc  | delta | copy |  zc  | delta |
++-------+------+------+-------+------+------+-------+------+------+-------+
+|     1 | 0.82 | 3.02 | +266% | 0.79 | 2.97 | +278% | 0.76 | 2.86 | +277% |
+|     8 | 2.03 | 3.00 |  +48% | 1.88 | 2.96 |  +57% | 1.70 | 2.85 |  +67% |
+|    16 | 2.09 | 2.97 |  +42% | 2.06 | 2.96 |  +44% | 1.93 | 2.85 |  +48% |
+|    32 | 2.20 | 2.96 |  +35% | 2.13 | 2.95 |  +39% | 2.00 | 2.86 |  +43% |
+|    64 | 2.22 | 2.88 |  +30% | 2.12 | 2.96 |  +39% | 2.00 | 2.85 |  +43% |
+|   128 | 2.17 | 2.77 |  +28% | 2.13 | 2.96 |  +39% | 1.99 | 2.86 |  +44% |
+|   256 | 2.16 | 2.95 |  +36% | 2.13 | 2.97 |  +39% | 2.00 | 2.86 |  +43% |
++-------+------+------+-------+------+------+-------+------+------+-------+
+
+Janis Edvarts Lacis (8):
+  xsk: remove DMA requirement on xsk_pool
+  net: add NETDEV_XSK_POOL_DISABLE notification
+  tun: prepare for xdp descriptors in the ring
+  tun: add XSK descriptor consumption and completion
+  tun: add XSK pool management
+  tun: retry XSK TX when ring space becomes available
+  vhost_net: drop xdp descriptors on pool disable
+  tun: advertise XSK zerocopy
+
+ drivers/net/tun.c         | 434 +++++++++++++++++++++++++++++++++++++-
+ drivers/vhost/net.c       |  81 ++++++-
+ include/linux/if_tun.h    |  50 ++++-
+ include/linux/netdevice.h |   1 +
+ net/core/dev.c            |   2 +-
+ net/core/lock_debug.c     |   1 +
+ net/xdp/xsk_buff_pool.c   |   7 -
+ 7 files changed, 559 insertions(+), 17 deletions(-)
+
 -- 
 2.43.0
 
