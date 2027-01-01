@@ -1,61 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798798312;
-	b=G2iLNLiNTGvOKvQECEpUoFlYScLt57ZkbZ2C9PpNeDINoFwLLyUFd2atXT96tXnNII8g
-	 zE11nurGJC/l3tU3+bbIG20QIeyyiPocYL0/YaEIZFE/5yDA37201oGZ1r2IFEATsvoln
-	 +CJyc17Ko3bWcLRkxABfffXCRNFjtzekl1aH1vugbK+7GjjObcoOoB92ovJNVJb2TiLaw
-	 0nsR5T68C0j31qL6d2SV61JL9Swc9R941pEC60yi5EvO/TJhvzJ8obFAgZVz79HnxWSZQ
-	 LOQmrzrTzXwgPJ6QLYonWtF8l96O5EFZi6f6NvmrcXOveDRySeK2VtaL14LvWgCTGJw==
+	t=1798798435;
+	b=vfyUVK0s1arMy529U/wNaX012ptq5jqYv80VevprU+S0vyu/CgWsniiK8WLAoWVhAOKf
+	 JZHZKCzaHgCLdiPoSStxs70PqX9vSzR8Ld5QA0zgymHSDBQ9gwJ0NfhCsU7Ba1JgkQUyW
+	 JgteAFfJr0yXGZ6mIi8W3N+uP6s/F9mPYI9Gau1ReU6IboYFbjegQo2Hfj1jLN+Ycy3zc
+	 NejFAGF+1gBWKMLYDHowgljn6X6YsI6j+bYV8YEm8uwcJy/4TaOySwrQDnVEi6PDVwmtw
+	 lKpH185juTijmlDf5EVDFHJ8bGgyQbZl9APKuab0BdT2x6iaGprDK5aNW3wxdCPcs0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798312;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:DKIM-Signature;
-	bh=QKosmnWlNVN4FF424uKO5KPRqWwwCBYEVJMJhi39ADU=;
-	b=Rozm5/ThS2XX4OjZn/c4W6KGAKMy3vDL12e/O3ns59ratq9f1Zz9uV/Ut13SkYyucPjm
-	 TZNiitDtpQk9rPBqyjODswKYBAMApPppx3tWHmW/28VUsMHqlfL+kuU+/SAsGMz4lCFQL
-	 fUODI2wY85vLjPa6rr8oob62Lt1PnZhYWGmCgIxQ+YTha9Sx+nHve/XT2dps8h4AU8/MY
-	 mnXw/KPr9KxOQaCNG2rGANq6gM6oWVhd99D7OCnDPjEX326uXONOO8JmeY/i4GszelrYd
-	 POPWKxu1lG5C3ibm8jsuvicTC5qPb+cSPTVQgmrPaUb7OdMyjoyo+WEUl/Nux+tqEmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8mIGmqO+URXhzufAtzy5SfUMFTWZVKeB3qPXgytKDwQ=;
+	b=QmhqbCzfhp3+pXIcubq0rvYGywqRf+DBRBAgN7RozHaxZlaUprc2VfUJWKF6XNKqm61s
+	 68M4yvh1RQuGs7UnX5sdJHt6kZImrVy1dVmKbgtyRXtlDcXI4plDWBTBEUhMqCd7DFgiH
+	 mbO6NowVL59g1qLV6ClUSicY5KmpjD/CPp/wsDLoVnIAwN0PRcCGEp3EFtqyC09Vgr9lF
+	 QoZZ4kTKlEWRMPdegR7a2xF3BS0DTlXA+jOZKVROQpXxWaDWuMfupsnzShYqvt3KWfggE
+	 a6awkdZ/1Hccvqdb2CPX8vOkKS7aC6fcIC5ax0Hxjc8hn+mzWiT/h5kFhUppv2CC+ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=XC+DNMTX;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0cVvg9W;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20E8606A31F;
-	Fri,  1 Jan 2027 10:11:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D20E8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E253606A683
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 10:13:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E253606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=XC+DNMTX
-Received: from abreu.localdomain (dynamic-089-012-095-099.89.12.pool.telefonica.de [89.12.95.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 8B39E4C442F7FE;
-	Fri, 01 Jan 2027 11:10:59 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Eric Van Hensbergen <ericvh@kernel.org>,
-	Latchesar Ionkov <lucho@ionkov.net>,
-	Dominique Martinet <asmadeus@codewreck.org>,
-	Christian Schoenebeck <linux_oss@crudebyte.com>
-Cc: Xiaolei Wang <wangxiaolei01@kaihong.com>,
-	v9fs@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0cVvg9W
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f154008758so4616788f8f.0
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 02:13:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798798434; x=1799403234; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8mIGmqO+URXhzufAtzy5SfUMFTWZVKeB3qPXgytKDwQ=;
+        b=p0cVvg9WYk0y1y2dZO47x26ncD10qurbSoeAGfl8R4J7eqVHJQUFNTn6cNgfzfsd/6
+         qsp8OAdS5VpY0vBYJtoMdxmG7ZZ1aT3jMndNBfy/y8EFUb9f+hsMAw/lsglHDkkUD0Dv
+         fLLICsXrrHDXxheuIXxMhKsGih2qkgPgjScZiN/2C5tDUhh6zyc0iSbDFywzac4uGLcL
+         JDMTCpKib7b16GNtCvTazqDyTS04Y/9pUF+6vgkStFxhetWJigzUkbdQUAavPmiT0h0r
+         ZTeZExMIDSt0qTYUuZL6M74YkZCMteP8P7ARe7I9XecaZKsDLnNGfnQnzmHglr29w35r
+         xi5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798798434; x=1799403234;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8mIGmqO+URXhzufAtzy5SfUMFTWZVKeB3qPXgytKDwQ=;
+        b=RxsgHiEC+SHF25lQNtveBTKBVKp/be5G9cELhTgFJp63fHnXg5EjAZ7BARAixc1a11
+         jtGWn4M3G2SgfzXCtCDpcoqtLffZ5SGvFSA/fdHljWTZNJsdABIlY/rZbnQ7isGkXYDk
+         xYZbpSLwmCcq+yZSOBadSV2v7ZcX3zeAeqPCnaiqB6e+Xi3Wh8iJqOvjSBIP5k+4GQ4M
+         HsEPAZBNnbjvxLFo0SLPcPVxxazxhPKwoEEbNbAcoYxpA7zqj+XbzEjiS4slHvkCHZh5
+         S30F2dackTD3Bp+GPjiKf08FM6oGcMKxIKVqgbxhl6JI567MDpMLd5KFg9KrfqTo2Y1W
+         aF8A==
+X-Forwarded-Encrypted: i=1; AL+hErGjE3Fzjl0CouFRmdqTp3v9tiyDeYHLNUnhd8xME+LPnLFbF8u/5Grj0xPeRDnp0esDZhphcaQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4xJpylnrLOL05oazGGNglzdmshkjD9yqFkm/sJ3jodg0c0CoM
+	juxutteFeMf+tIRH4NnKK9az+iVVg9bOWlt7KoI/JjIVwt/HkuCpvKFV
+X-Gm-Gg: AZFdTZeaaBWy/uf0GeN0APjDi3E+5dfxYUr16H+EFfMdkZ77AckNK+xW6K8KwMjo27U
+	4/vewjDDio+L6KlnUikJw/U8h4sTUk41SSwIyVVVqU3HJE/0cZM+pfj5GPu+0AOfEsEY7OZWjMS
+	BDPewtp9h2/jQ8N/MI3XLcpgtFlSBQwBnp41dlNrQxJSpr8P7TmmfFnKi8TCJQgqr5izahx7ii0
+	ZhlwlRLAyxCbntz55i23cefcEK45aY/odMu16I4FQBIWQrniSeBOlC/3GshnPW5rM3NJS+gMuMA
+	SnFhMHR+2Yafqsli0QPGPxKrXqnKGhSTEVtQhWMeWb93sDrq5b2PcUXevREnQriTHjvKRcMfAnu
+	dmwz8WnriloqNXxuvUy54ESC/1szB0U4eju8aOVRbxHhr4r9TYLK8b5QD5+8UtN/8oMohQqxoJr
+	w5v512Yr+i9UVbZkva6a2KY/qJbucHur44cL7I3LzV9g905XHM5jhfq03XqEd/pMo1+TRXPLsbk
+	OZhbY0mx1QzWhkoJ0Bz3saymmnR4ORcmXcGkXFNzZheD6S6fUxgeDEsj6FcltMlbAkaOhy84weK
+	w7t6OX9QsQXpqdISDv1W6/2IS9mmXISmHFSUuFSfTo/Vl9Xgcwl3MsffIw==
+X-Received: by 2002:a5d:5848:0:b0:4f1:8a0d:7b4f with SMTP id ffacd0b85a97d-4f18a0d817bmr1464809f8f.10.1798798433479;
+        Fri, 01 Jan 2027 02:13:53 -0800 (PST)
+Received: from ami-laptop ([2a02:27b0:5309:1dc0:43c8:a495:ccc:bc4f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm68531858f8f.26.2027.01.01.02.13.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 02:13:53 -0800 (PST)
+From: Stjepan Poljak <stjepan.poljak@gmail.com>
+To: Shahar Shitrit <shshitrit@nvidia.com>,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: [PATCH] 9p/trans_virtio: Abort suspend for mounted channels, restore idle ones
-Date: Fri,  1 Jan 2027 11:10:23 +0100
-Message-ID: <20270101101024.133121-2-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261225061236.225560-1-wangxiaolei01@kaihong.com>
-References: <20261225061236.225560-1-wangxiaolei01@kaihong.com>
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowang@redhat.com>,
+	pabeni@redhat.com
+Cc: virtualization@lists.linux.dev,
+	parav@nvidia.com,
+	yohadt@nvidia.com,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
+	jgg@ziepe.ca,
+	kevin.tian@intel.com,
+	kuba@kernel.org,
+	andrew+netdev@lunn.ch,
+	edumazet@google.com,
+	danielj@nvidia.com,
+	gal@nvidia.com,
+	tariqt@nvidia.com
+Subject: Re: [PATCH v2 0/3] virtio_pci: Lock admin virtqueue info across driver bind and unbind
+Date: Fri,  1 Jan 2027 11:13:41 +0100
+Message-ID: <179879586278.640045.15965305416348055854.virtio-admin-v2-combined@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229161905.37776-1-shshitrit@nvidia.com>
+References: <20261229161905.37776-1-shshitrit@nvidia.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,217 +113,268 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798798260; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=QKosmnWlNVN4FF424uKO5KPRqWwwCBYEVJMJhi39ADU=; 
-	b=XC+DNMTXHVvzz+fnoXGYp1XbD6NI6d+NSaOG7nobLG3dl0qMua4J89d93JzpaYAV4LjMakU9Y/Mq
-	sah2cZC/x8E2G5fW8g+gJEwYt0+GYZOfGXcvsudNp6TmkMxpJdLvDlX9Xp3FJXMLE+bG5Sf/1cc+fu
-	xwv7jFryJeqpNW///T9RXWhVOG+s80GbuaqMoSP9d35uXQOaUNqtbiT17gkROd67PSFcvIdbUwFE5s
-	S48i6jbGn06GLK6LdfGCyHRJgjFJHUGKDNaQHegpEz/bDMk0QaASE+0aqpCJC7XqpJBOU9XOqK72RU
-	Qg6RxuWauPL6o7leBrXREekIs9ig/Txg==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-virtio-pci resets the device on hibernation, and on suspend unless the
-device sets No_Soft_Reset. As the 9p virtio driver has no .freeze and
-.restore callbacks, virtio_device_restore() sets DRIVER_OK on a device
-without any virtqueue. Afterwards, every request on the channel waits
-forever: a mounted 9p file system, for example the root file system of a
-QEMU guest, hangs, and so does mounting an idle channel. In QEMU 11.1.2
-with pm_test=devices, after a suspend with the idle channel unmounted,
-mount(8) on it does not return, and killing it leaves it stuck in the
-flush, so the next suspend aborts in the freezer:
-
-    Freezing user space processes failed after 20.005 seconds (1 tasks refusing to freeze, wq_busy=0):
-    task:mount           state:D stack:12992 pid:99    tgid:99    ppid:1      task_flags:0x400100 flags:0x00080002
-    Call Trace:
-     <TASK>
-     __schedule+0x527/0xf80
-     schedule+0x23/0xa0
-     io_schedule+0x41/0x60
-     p9_client_rpc+0x14d/0x420
-     p9_client_flush.isra.0+0x9c/0x110
-     p9_client_rpc+0x3e0/0x420
-     p9_client_create+0x1dd/0x410
-     v9fs_session_init+0x2b/0x240
-     v9fs_get_tree+0x57/0x350
-     vfs_get_tree+0x24/0xd0
-     vfs_cmd_create+0x54/0xd0
-     __do_sys_fsconfig+0x434/0x560
-     do_syscall_64+0xdd/0x490
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Rebuilding the virtqueue alone would not save a mount: the device reset
-makes the server drop the whole session (QEMU’s `virtio_9p_reset()` clunks
-all fids), and the 9p client cannot recover a session.
-
-So, implement .freeze to refuse with -EBUSY and an error message if the
-channel is in use, which makes the suspend or hibernation abort cleanly
-instead of leaving a hung mount behind:
-
-    9pnet_virtio virtio2: mount tag idle in use, the device reset would lose the 9p session; unmount it to suspend or hibernate
-    virtio-pci 0000:03:00.0: PM: pci_pm_suspend(): virtio_pci_suspend returns -16
-
-For an idle channel, reset the device and delete the virtqueue in
-.freeze, and set it up again in .restore, so the channel can be mounted
-after resume. Hold virtio_9p_lock during both, so that a mount cannot
-take the channel in between. While the channel has no virtqueue,
-p9_virtio_create() treats it as busy.
-
-Tested in a QEMU 11.2.0 q35 guest (KVM) with x86_64_defconfig plus
-kvm_guest.config, the root file system over virtio-9p, and suspend
-(s2idle) and hibernation with pm_test=devices. The root and output
-shares sit behind PCIe root ports with No_Soft_Reset; a third 9p device
-without it is the test channel. Three runs each:
-
-                                          base 4282ca8931bb8   patched
-  A  suspend, test channel idle,
-     then mount and read it               mount hangs          works
-  B  suspend, test channel mounted        suspend succeeds,    -EBUSY, mount
-                                          then hangs           still works
-  C  hibernate, root mounted              hibernation          -EBUSY, root
-     (test channel idle: freeze + thaw)   succeeds, then hangs works, test
-                                                               channel mounts
-
-Three more patched runs with KASAN, PROVE_LOCKING and DEBUG_ATOMIC_SLEEP
-pass without reports.
-
-Not tested: real hibernation (image written and resumed), virtio-mmio or
-virtio-ccw transports, or other 9p servers than QEMU.
-
-With the patch, hibernating a guest with a 9p root file system is no
-longer possible at all; it fails with -EBUSY instead of hanging after
-resume.
-
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
-
-Notes:
-    Hi Xiaolei, I have had this patch since November, and should have sent it
-    earlier. It refuses to suspend only while the channel is mounted. An idle
-    channel gets its virtqueue set up again, so a probed but unused 9p device
-    does not block suspend. That covers the idle channel and the mount race
-    from the review of your patch. I am happy to combine the two, or to add
-    your tag.
-
-    https://lore.kernel.org/all/20261225061236.225560-1-wangxiaolei01@kaihong.com/
-    https:////lore.kernel.org/all/e457d7c64cc913174affb10b272225cc3cbe88a3.e7e74508.16e9.42bc.94c3.631cf942b7cd@feishu.cn/
-    
-    Tool use: Claude Code (claude-opus-5-5, claude-opus-5-6) wrote the code
-    change, the QEMU test harness, the commit message and these notes, and
-    ran the tests.
-
- net/9p/trans_virtio.c | 73 +++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 71 insertions(+), 2 deletions(-)
-
-diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
-index 9fa63e3ebf673..a1e6085f2bb42 100644
---- a/net/9p/trans_virtio.c
-+++ b/net/9p/trans_virtio.c
-@@ -48,7 +48,8 @@ static atomic_t vp_pinned = ATOMIC_INIT(0);
-  * @lock: protects multiple elements within this structure
-  * @client: client instance
-  * @vdev: virtio dev associated with this channel
-- * @vq: virtio queue associated with this channel
-+ * @vq: virtio queue associated with this channel, NULL while the device is
-+ *	frozen for suspend or hibernation
-  * @ring_bufs_avail: flag to indicate there is some available in the ring buf
-  * @vc_wq: wait queue for waiting for thing to be added to ring buf
-  * @p9_max_pages: maximum number of pinned pages
-@@ -712,7 +713,7 @@ p9_virtio_create(struct p9_client *client, struct fs_context *fc)
- 	mutex_lock(&virtio_9p_lock);
- 	list_for_each_entry(chan, &virtio_chan_list, chan_list) {
- 		if (!strcmp(devname, chan->tag)) {
--			if (!chan->inuse) {
-+			if (!chan->inuse && chan->vq) {
- 				chan->inuse = true;
- 				found = 1;
- 				break;
-@@ -776,6 +777,72 @@ static void p9_virtio_remove(struct virtio_device *vdev)
- 
- }
- 
-+/**
-+ * p9_virtio_freeze - prepare a virtio 9p device for suspend or hibernation
-+ * @vdev: virtio device to freeze
-+ *
-+ * The transport resets the device on suspend and hibernation, and a reset
-+ * makes the server drop all fids of the session.  The 9p client cannot
-+ * recover from that, so refuse to freeze a channel that is in use, and abort
-+ * the transition instead of hanging the mount after resume.  For an idle
-+ * channel, delete the virtqueue, so that p9_virtio_restore() can set it up
-+ * again.
-+ *
-+ * Return: 0 on success, -EBUSY if the channel is in use.
-+ */
-+
-+static int p9_virtio_freeze(struct virtio_device *vdev)
-+{
-+	struct virtio_chan *chan = vdev->priv;
-+
-+	mutex_lock(&virtio_9p_lock);
-+	if (chan->inuse) {
-+		mutex_unlock(&virtio_9p_lock);
-+		dev_err(&vdev->dev,
-+			"mount tag %s in use, the device reset would lose the 9p session; unmount it to suspend or hibernate\n",
-+			chan->tag);
-+		return -EBUSY;
-+	}
-+
-+	virtio_reset_device(vdev);
-+	vdev->config->del_vqs(vdev);
-+	/* No new mounts on this channel until p9_virtio_restore(). */
-+	chan->vq = NULL;
-+	mutex_unlock(&virtio_9p_lock);
-+
-+	return 0;
-+}
-+
-+/**
-+ * p9_virtio_restore - set up a virtio 9p device again after resume
-+ * @vdev: virtio device to restore
-+ *
-+ * Return: 0 on success, or a negative error code if the virtqueue cannot be
-+ * set up again.  The channel then stays unavailable for mounts.
-+ */
-+
-+static int p9_virtio_restore(struct virtio_device *vdev)
-+{
-+	struct virtio_chan *chan = vdev->priv;
-+	struct virtqueue *vq;
-+
-+	mutex_lock(&virtio_9p_lock);
-+	vq = virtio_find_single_vq(vdev, req_done, "requests");
-+	if (IS_ERR(vq)) {
-+		mutex_unlock(&virtio_9p_lock);
-+		dev_err(&vdev->dev, "failed to set up virtqueue on restore: %pe\n",
-+			vq);
-+		return PTR_ERR(vq);
-+	}
-+
-+	chan->vq = vq;
-+	chan->ring_bufs_avail = 1;
-+	virtio_device_ready(vdev);
-+	mutex_unlock(&virtio_9p_lock);
-+
-+	return 0;
-+}
-+
- static struct virtio_device_id id_table[] = {
- 	{ VIRTIO_ID_9P, VIRTIO_DEV_ANY_ID },
- 	{ 0 },
-@@ -793,6 +860,8 @@ static struct virtio_driver p9_virtio_drv = {
- 	.id_table	= id_table,
- 	.probe		= p9_virtio_probe,
- 	.remove		= p9_virtio_remove,
-+	.freeze		= pm_sleep_ptr(p9_virtio_freeze),
-+	.restore	= pm_sleep_ptr(p9_virtio_restore),
- };
- 
- static struct p9_trans_module p9_virtio_trans = {
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
--- 
-2.56.1
-
+Hi Shahar,=0D
+=0D
+I re-reviewed the v2 series. Re-reviewing 2/3 and 3/3 was=0D
+straightforward, as their diffs are unchanged. Patch 1/3 also looks good=0D
+for the scenarios covered by my tests, with one limitation already=0D
+raised in the Sashiko review (see below).=0D
+=0D
+I also took the liberty to utilize an LLM to reproduce the three issues=0D
+at hand and then test with your three patches. The testing was done on=0D
+Hearth, my own KVM-based VMM. The LLM has implemented minimal host-side=0D
+admin vq capability - just enough to trigger the code affected. This=0D
+also required a small kernel tweak to export an admin vq function which=0D
+would otherwise require real hardware.=0D
+=0D
+See the disclosure below for details on tools used.=0D
+=0D
+Test setup=0D
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
+=0D
+All tests used the same minimal PCI virtio device in Hearth and the same=0D
+x86 defconfig with KASAN, PROVE_LOCKING, DEBUG_ATOMIC_SLEEP and=0D
+FAILSLAB. The device advertised VERSION_1, ADMIN_VQ and INDIRECT_DESC,=0D
+with one data virtqueue and an admin virtqueue at index 1, using legacy=0D
+INTx. LIST_QUERY and LIST_USE were issued on every probe. Kernel=0D
+variants and workloads are listed per patch below.=0D
+=0D
+Results=0D
+=3D=3D=3D=3D=3D=3D=3D=0D
+=0D
+Console excerpts below omit timestamps; "..." marks elided lines.=0D
+=0D
+1/3: GFP_ATOMIC under the admin virtqueue lock=0D
+----------------------------------------------=0D
+=0D
+  Kernels:=0D
+    unpatched: base f69035c81 (7.4.0-gf69035c81d74), with no test-only=0D
+      instrumentation.=0D
+    patched: base + the full v2 series (7.4.0-g946fae0223da), with no=0D
+      test-only instrumentation.=0D
+=0D
+  Workload:=0D
+    Probe plus 8 unbind/bind cycles of virtio_blk (18 admin commands),=0D
+    in three phases: no fault injection, then the same failslab phase in=0D
+    both kernels (stacktrace filter on virtqueue_add_split and=0D
+    ignore-gfp-wait=3D1), then no injection again.=0D
+=0D
+  Unpatched:=0D
+=0D
+    With the unpatched base kernel, the first admin command triggers a=0D
+    "BUG: sleeping function called from invalid context" report:=0D
+=0D
+      BUG: sleeping function called from invalid context at include/linux/s=
+ched/mm.h:295=0D
+      in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 1, name: swapp=
+er/0=0D
+      preempt_count: 1, expected: 0=0D
+      locks held by swapper/0/1: 2, on CPU#0:=0D
+       #0: ffff88800a0871b0 (&dev->mutex){....}-{4:4}, at: __driver_attach+=
+0x89/0x1f0=0D
+       #1: ffff88800a0876a0 (&vp_dev->admin_vq.lock){....}-{3:3}, at: vp_mo=
+dern_admin_cmd_exec+0x336/0x4b0=0D
+      Call Trace:=0D
+       <TASK>=0D
+       dump_stack_lvl+0x5d/0x80=0D
+       __might_resched.cold+0x126/0x137=0D
+       __kmalloc_noprof+0x54c/0x790=0D
+       virtqueue_add_split+0x881/0xce0=0D
+       virtqueue_add_sgs+0x113/0x180=0D
+       vp_modern_admin_cmd_exec+0x358/0x4b0=0D
+       virtio_pci_admin_cmd_list_init+0x12b/0x220=0D
+       vp_set_status+0x49/0x60=0D
+       virtblk_probe+0xdb8/0x1230=0D
+=0D
+    The allocation is made with GFP_KERNEL from virtqueue_add_split()=0D
+    while admin_vq.lock is held and interrupts are disabled. Lockdep=0D
+    also reports the corresponding IRQ lock inversion:=0D
+=0D
+      WARNING: possible irq lock inversion dependency detected=0D
+      ...=0D
+      swapper/0/1 just changed the state of lock:=0D
+      ffff88800a0876a0 (&vp_dev->admin_vq.lock){-...}-{3:3}, at: vp_modern_=
+avq_done+0x88/0x130=0D
+      but this lock took another, HARDIRQ-unsafe lock in the past:=0D
+       (fs_reclaim){+.+.}-{0:0}=0D
+=0D
+    Failslab was enabled in both runs with ignore-gfp-wait=3D1, which only=
+=0D
+    allows allocations without __GFP_WAIT to fail. The unpatched=0D
+    GFP_KERNEL allocation was therefore ignored, and all 18 admin=0D
+    commands used indirect descriptors.=0D
+=0D
+  Patched:=0D
+=0D
+    With the full v2 series applied, the GFP_ATOMIC indirect-table=0D
+    allocations were eligible for failslab and failed during phase B.=0D
+    The test completed without KASAN, WARNING, lockdep, atomic-sleep or=0D
+    panic reports:=0D
+=0D
+      AVQTEST-KASAN: 0=0D
+      AVQTEST-WARNING: 0=0D
+      AVQTEST-lockdep: 0=0D
+      AVQTEST-atomic-sleep: 0=0D
+      AVQTEST-panic: 0=0D
+=0D
+    The device processed 12 admin commands using indirect descriptors=0D
+    and six using direct descriptors. All six direct-descriptor commands=0D
+    occurred during the failslab phase and completed through the=0D
+    direct-descriptor fallback.=0D
+=0D
+Caveats:=0D
+=0D
+This test covers the LIST_QUERY/LIST_USE workload, but it does not cover=0D
+scatterlists larger than the ring or the -ENOSPC retry path. In=0D
+particular, I have not verified the scenario raised in the Sashiko=0D
+review, where an indirect allocation failure could force the=0D
+direct-descriptor path to retry when the scatterlist cannot fit in the=0D
+ring. I therefore would not consider that concern covered by these=0D
+results.=0D
+=0D
+The nine "-95" probe messages in both kernels are expected=0D
+CAP_ID_LIST_QUERY filtering by supported_cmds, not failures of the=0D
+tested commands.=0D
+=0D
+2/3: use-after-free after driver unbind=0D
+---------------------------------------=0D
+=0D
+  Kernels:=0D
+    unpatched: base + helper (7.4.0-gc5b6be985d48).=0D
+    patched: base + the full v2 series + the same helper=0D
+      (7.4.0-gdf28838135d3).=0D
+=0D
+  Workload:=0D
+    With the test-only helper, issue an admin command from a workqueue=0D
+    while the driver is bound, unbind the driver, issue another command,=0D
+    rebind the driver and issue a final command. Both A/B kernels=0D
+    included the same helper.=0D
+=0D
+  Unpatched:=0D
+=0D
+    With the unpatched base kernel, KASAN reports a use-after-free in=0D
+    vp_modern_admin_cmd_exec() after unbind. The allocation is freed=0D
+    through vp_del_vqs() / virtblk_remove():=0D
+=0D
+      AVQ2-UNBOUND=0D
+      BUG: KASAN: slab-use-after-free in vp_modern_admin_cmd_exec+0x2af/0x4=
+b0=0D
+      Read of size 8 at addr ffff88800a342140 by task kworker/0:2/49=0D
+      ...=0D
+      Call Trace:=0D
+       ...=0D
+       vp_modern_admin_cmd_exec+0x2af/0x4b0=0D
+       ...=0D
+       virtio_pci_admin_cmd_exec_test+0x122/0x190=0D
+       ...=0D
+       avq_test_work_fn+0x17/0x30 [avq_test]=0D
+       ...=0D
+      Freed by task 1:=0D
+       ...=0D
+       kfree+0x241/0x620=0D
+       vp_del_vqs+0x118/0x3a0=0D
+       virtblk_remove+0xa1/0xe0=0D
+       virtio_dev_remove+0x6a/0x100=0D
+       ...=0D
+       unbind_store+0xa9/0xb0=0D
+=0D
+    I observed nine KASAN reports; the remaining reports are in=0D
+    virtqueue_is_broken, virtqueue_add_sgs and virtqueue_add_split. The=0D
+    post-unbind command does not return, rebind wedges, and the VM does=0D
+    not shut down cleanly; run.sh times out with exit 124.=0D
+=0D
+  Patched:=0D
+=0D
+    With the full v2 series applied, the commands return 0, -EIO and 0=0D
+    respectively across the bound, unbound and rebound states:=0D
+=0D
+      bound:        AVQMOD: exec opcode=3D0x0 ret=3D0=0D
+      after unbind: AVQMOD: exec opcode=3D0x0 ret=3D-5=0D
+      after rebind: AVQMOD: exec opcode=3D0x0 ret=3D0=0D
+=0D
+    -EIO after unbind is the expected rejection. The sanitizer summary=0D
+    is clean and the guest shuts down cleanly:=0D
+=0D
+      AVQ2-KASAN: 0=0D
+      AVQ2-WARNING: 0=0D
+      AVQ2-lockdep: 0=0D
+      AVQ2-atomic-sleep: 0=0D
+      AVQ2-panic: 0=0D
+      reboot: Power down=0D
+=0D
+3/3: serialize admin virtqueue setup and cleanup=0D
+------------------------------------------------=0D
+=0D
+  Kernels:=0D
+    unpatched: base + 1/3 + 2/3 + helper (7.4.0-gb2b90ffcdc08).=0D
+    patched: base + the full v2 series + the same helper=0D
+      (7.4.0-gdf28838135d3).=0D
+=0D
+  Workload:=0D
+    With preempt=3Dfull (required to make the race reachable on this UP=0D
+    guest), 8 threads issue admin commands in a loop while init runs 40=0D
+    unbind/bind cycles and samples the triggered and completed counters.=0D
+=0D
+  Unpatched:=0D
+=0D
+    Without 3/3, the test froze at cycle 25:=0D
+=0D
+      AVQ3-SAMPLE: triggered=3D286880 completed=3D286872 last_ret=3D0=0D
+      AVQ3-CYCLE-25-BIND-ISSUED=0D
+      AVQ3-SAMPLE: triggered=3D286880 completed=3D286872 last_ret=3D0=0D
+      AVQ3-STALLED: completed frozen at 286872 during cycle 25=0D
+      ...=0D
+      AVQ3-WEDGE-SUSPECT: completed frozen at 286872 with loop running=0D
+      AVQ3-AFTER-CYCLES:=0D
+      AVQ3-SAMPLE: triggered=3D286880 completed=3D286872 last_ret=3D0=0D
+=0D
+    The final gap is 8, equal to loop_threads, suggesting that all eight=0D
+    worker threads are wedged inside exec with commands that never=0D
+    completed. The init script still finishes and the VM powers off; the=0D
+    wedged kthreads only block themselves. There are no KASAN, WARNING,=0D
+    lockdep or atomic-sleep reports.=0D
+=0D
+  Patched:=0D
+=0D
+    With 3/3 applied, the workers continued making progress and the=0D
+    final gap is zero:=0D
+=0D
+      AVQ3-ALIVE: completed 436469 -> 509511 with loop running=0D
+      AVQ3-AFTER-CYCLES:=0D
+      AVQ3-SAMPLE: triggered=3D509684 completed=3D509684 last_ret=3D0=0D
+      AVQ3-KASAN: 0=0D
+      AVQ3-WARNING: 0=0D
+      AVQ3-lockdep: 0=0D
+      AVQ3-atomic-sleep: 0=0D
+      AVQ3-panic: 0=0D
+=0D
+    Late commands fail with -EIO instead of wedging, and the guest=0D
+    powers off cleanly.=0D
+=0D
+Disclosure=0D
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
+=0D
+Hearth is my own Rust-based KVM VMM. The device-model code, guest=0D
+module, init scripts and reproduction scripts were created with the help=0D
+of the Mistral Vibe agent running on Mistral 5 Flash, Mistral AI. The=0D
+kernel patches under test are yours; I reviewed the generated code and=0D
+used the instrumentation and test results above to validate the relevant=0D
+paths. I can share the VMM changes, guest module and reproduction=0D
+scripts if useful.=0D
+=0D
+Also note that the device is a minimal software model in Hearth, not=0D
+real hardware, but the guest-side code paths are the real ones and all=0D
+printouts above are from the guest kernel.=0D
+=0D
+Conclusion=0D
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
+=0D
+I have not added Tested-by or Reviewed-by tags pending investigation of=0D
+the Sashiko concern. I can look into the -ENOSPC retry path and large=0D
+scatterlists separately if that would be useful.=0D
+=0D
+Thanks,=0D
+Stjepan=0D
