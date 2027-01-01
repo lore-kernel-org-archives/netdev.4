@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798779657;
-	b=BryVL4mGch0Fg29HcR0MGok+vXHfYiY76Cm+Ii76bHm7bSPvhVdzM7PAqe0yo3/68oWz
-	 K4MvBJRnLM1b0fXx2j+UqReYqkBoA9fL8StQTTwp3z9ZUfMRKjkAur7f7n2OkrGpfkfTz
-	 agpRnUs+JJQO5OJ/bjJlcbjKxObTQqFbQZySowqujYRvWqiSr0Uy9kuudrNGI2NdvyMPi
-	 TA6REi9EVbSsxTIByGOLCiEIyR6hm0RaksfjzCxeOGlf6U7LF6Wof21Gj2etDBZ79kl5s
-	 OnAkZ/ZPPRhTq6fxj3M38KgPMPT6M4CAzoUwMg1icfwq5tp6oGUXQrKrGAPis2TvfqQ==
+	t=1798779653;
+	b=AT0UQFm4dIDUxlbsDpMq6z84rb0K9w2QUGuxHYLKxl9FGGG27gisNwyayC0Rowbtys/Q
+	 v1sotZND47zC9dFDp4w5oDjI2t9XWCqe9AXNEaYA8mmjR2/XgN3DHbMCJHjxPdydXNdtm
+	 FOWBFRgWFpE4bo7kEDhhUGcVCcnw8YSi969juSgW/+n+UG8YhWtESLHITLvCZF9G8dojU
+	 Aryaq08LE47GY8xKxMe1bGD74Fdyb0VIhdD6lCMIAVgLSWtZ6jULXrdLQOcoIMHskI9Cd
+	 zI5zUBnU/S8pdx2e8+a5IKuYiEP//V4bwAJEtLcBJTU/CurHP5AGtEPZhwGsXQ6yx7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798779657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779653;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=WxmK/sRk63Em/uNMa7cM8PJcV+rrxGmX8UCXKAYFaNk=;
-	b=mF5V9D/cB5tcJbO+Bd7MaBKhVWhRuHF8bzpL2MfnC4Av85TOf1Vna2IDwPRVkMlF9HV4
-	 c/R6pu1qlGiS05RDgH4gST+ANpYsXR0auQ7Y87YsnkcoGCGpKxfUXCuRApK6LK2aiyl7U
-	 IS7iUhj802069YtmWXxRTsP2SMdF/aZ3UHlts7yroRKhDqqCT94kz9KVDMZA+mHOCxvAg
-	 emjZaL4e+kB+y1Jg0aUvnXNHWUVR0dupuoApJWQh0RRoYpsn53DQMc/prEPq1OGwC5ap5
-	 YYzY8udhAs87tEyPH2EgD6ZrMDo0gLdWu5YZd3XqKU9sf4S2OmLZVuRyvghztPECYQg==
+	bh=+35EX3mg8A2fiP8Nj5dMOmGppHU8cWHAgJpbcPYroOI=;
+	b=DMfQfNwidPiQalR1vVphvIrKhMvyLVds1zYUpZDkSCi6mvDr1llzT6vPmCf9Cpb+oZsZ
+	 1fwyotoIzeIRA+0tZw09PIlbwoY8/JuXfuN4X0g10n2XAXUglkYeP4VVB5ideyKWld1pU
+	 kbkFhEew6+hzr/evklo6400FiI5yM/CtlMH5dxDbiEudhs9lL4VMs9Pau8hKb7FFGc4kS
+	 LTT8WV1NL49fPZPApeB7B3joYbBr4OgZ1AUEpiOx7GQAbcJHHfPV05Fg+CKdIaq//PgNO
+	 WReRa/XBfF1KTJiBBrkO4jWEDr9x7hMq+BFi7/DTV1Lhf4PVbgJhQq89KEEvAcCFkrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTEbW1L+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRCqHAml;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68B5606A68C;
-	Fri,  1 Jan 2027 05:00:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D56A606A31F;
+	Fri,  1 Jan 2027 05:00:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTEbW1L+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A6C1F000C4;
-	Fri,  1 Jan 2027 05:00:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRCqHAml
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B5F71F000C4;
+	Fri,  1 Jan 2027 05:00:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798779657;
-	bh=WxmK/sRk63Em/uNMa7cM8PJcV+rrxGmX8UCXKAYFaNk=;
+	s=k20260515; t=1798779653;
+	bh=+35EX3mg8A2fiP8Nj5dMOmGppHU8cWHAgJpbcPYroOI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DTEbW1L+c8PO6rtfYcDZVWQGoy2I6sgiauQ5/x/n+kh/CBMX6Znr9obKfONtczhP3
-	 vYV6V/RRdcxqW9AOwBNAazcmLI7sFMia1VWyiWzpj0MwBKXw7wJxwTBOuinrF8qFFM
-	 4UC/FBaI5mGCNJFffO4MwhX4hjnYBq3EITyRadFXS5U7aw2NaVPjGi085AFaSbnqfO
-	 sr004nIq6KAJC8FOFtReV5l/MbA2PET6RE5URMtXwZfYsFbABcvYSks81N6aijaLXc
-	 E+xd9o+b2VaUsLU3zzoISMdICx1j4LzaIpuO7GcRWq0rGQ4D+b7OceJv0yVhLtinqL
-	 BiotWb4HZTwWQ==
-Subject:
- Re: [PATCH net 04/11] net: enetc: scrub tx_swbd when unwinding a TX frame
+	b=RRCqHAmlWfRPHAtY+8qfvHa6o304mbwwbWxAgxZqo1rMGMCHE7Lg5sdx7CtLJ+zb/
+	 sB3zJWjFjEyaUSODqKtcRsv3zcE46ifSwyD/jUpEjCdsnOWdeJiOVQudeXXBDXdJ20
+	 xQV/TndgvYH9c6yM8wYup9gNvulx1zvtVURqsTon+g0pK3F8MSm1fyleK42ohqab0/
+	 qISlGpqtZAmK4fDEdACO+SNqAq70hPVK4Ms8W0G0uEl5wM5De4YZEILLqY6R0uyIb1
+	 av44p0iSajVR4B+CAJd+P5MDaS1ViZwbzQe/BEe/OlPE3zYgqJedFBYuSzsfuRaton
+	 mYJ9bCEeV2TMQ==
+Subject: Re: [PATCH net 01/11] net: enetc: make enetc_stop() wait for pending
+ ndo_xdp_xmit()
 From: netdev-bot+sashiko@kernel.org
 To: wei.fang@oss.nxp.com
 Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
@@ -49,10 +49,10 @@ Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
  kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
  hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, wei.fang@nxp.com,
  imx@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Fri, 01 Jan 2027 05:00:56 +0000
-Message-ID: <179877965634.2435140.6973620366966606222@kernel.org>
-In-Reply-To: <20261229020022.2017011-5-wei.fang@oss.nxp.com>
-References: <20261229020022.2017011-5-wei.fang@oss.nxp.com>
+Date: Fri, 01 Jan 2027 05:00:51 +0000
+Message-ID: <179877965178.2435140.7266617167164512530@kernel.org>
+In-Reply-To: <20261229020022.2017011-2-wei.fang@oss.nxp.com>
+References: <20261229020022.2017011-2-wei.fang@oss.nxp.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,276 +72,195 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message names a DMA mapping failure as the only
-  trigger for stale tx_swbd state ("a DMA mapping failure leaves stale…
-- [Low] The commit message says enetc_lso_hw_offload() is switched to
-  enetc_unwind_tx_frame() "so that it also benefits" from the scrub.
+- [Low] The comment added in enetc_stop() says synchronize_net() waits
+  for in-flight .ndo_xdp_xmit() calls "to observe ENETC_TX_DOWN".
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but at this commit
-  enetc_free_tx_frame() does not free the page owned by an XDP_TX…
-- [High] This problem wasn't introduced by this patch, but the one-step
-  PTP Sync TX path never releases ENETC_TX_ONESTEP_TSTAMP_IN_PROGRESS…
-- [High] This problem wasn't introduced by this patch, but
-  priv->tx_onestep_tstamp is scheduled from NAPI in…
 - [High] This problem wasn't introduced by this patch, but enetc_stop()
-  does not wait for in-flight ndo_start_xmit() callers.
-- [Low] This problem wasn't introduced by this patch, but the kernel-doc
-  of enetc_unwind_tx_frame() does not match its contract.
+  still does not wait for in-flight ndo_start_xmit() callers.
+- [High] This problem wasn't introduced by this patch, but the
+  tx_onestep_tstamp work item is never cancelled or flushed, and…
+- [High] This problem wasn't introduced by this patch, but on devices
+  without ndo_xdp_xmit (VFs and the ENETC v4 PF) the new grace period is…
+- [Medium] This problem wasn't introduced by this patch, but an
+  enetc_stop()/enetc_start() cycle without enetc_setup_bdrs() loses the…
 
 --
 
-net: enetc: scrub tx_swbd when unwinding a TX frame
+net: enetc: make enetc_stop() wait for pending ndo_xdp_xmit()
 
-This commit zeroes each tx_swbd in enetc_free_tx_frame(), so that unwinding a
-TX frame no longer leaves stale is_eof and is_dma_page state for later frames
-to inherit. It also converts the enetc_lso_hw_offload() error path to use
-enetc_unwind_tx_frame() instead of an open-coded loop.
-
-> enetc_unwind_tx_frame() does not do that, so a DMA mapping failure
-> leaves stale state in the swbds of the unwound frame.
->
-> This matters for software TSO, where a frame spans several segments
-> and enetc_map_tx_tso_data() sets is_eof on the last data BD of each
-> segment, but never touches is_dma_page. If mapping fails in a later
-> segment, the slots of earlier segments keep is_eof = 1 and possibly
-> is_dma_page = 1 (left over from a previous frag BD).
-
-[Severity: Low]
-Is a DMA mapping failure the only trigger here? In
-drivers/net/ethernet/freescale/enetc/enetc.c, enetc_map_tx_tso_buffs() also
-unwinds when every mapping succeeded, if one TSO segment needs more than
-priv->max_frags data BDs:
-
-	if (unlikely(bd_data_num >= priv->max_frags && data_len))
-		goto err_chained_bd;
-
-Earlier segments of the same skb already have is_eof = 1 at that point.
-ENETC_MAX_SKB_FRAGS is 13, which is below MAX_SKB_FRAGS, so a segment built
-from 14 or more small fragments can get there.
-
-The code change does cover this path. Could the commit message mention it, so
-that the is_eof half of the problem isn't read as depending only on DMA
-mapping errors?
-
-> Scrub the swbd in enetc_free_tx_frame(), like enetc_clean_tx_ring()
-> does. Also make enetc_lso_hw_offload() use enetc_unwind_tx_frame()
-> instead of its own copy of the same loop, so that it also benefits.
-
-[Severity: Low]
-Is the "so that it also benefits" part accurate? The loop removed from
-enetc_lso_hw_offload() in drivers/net/ethernet/freescale/enetc/enetc.c already
-called enetc_free_tx_frame() for every BD:
-
-	do {
-		tx_swbd = &tx_ring->tx_swbd[i];
-		enetc_free_tx_frame(tx_ring, tx_swbd);
-		...
-	} while (--count);
-
-The memset() was added in enetc_free_tx_frame(), so the LSO error path would
-have been scrubbed without this hunk.
-
-LSO was added by 69797ff888d3, well after the commit in the Fixes: tag, so
-there are trees with software TSO but no LSO.
-
-Could the LSO change be described as a cleanup, or split into its own patch,
-so that backporters know it isn't needed for the fix?
+This commit adds a synchronize_net() call to enetc_stop() after
+ENETC_TX_DOWN is set, for devices that implement ndo_xdp_xmit. The grace
+period keeps enetc_close() and enetc_reconfigure() from freeing or replacing
+the TX ring resources while a concurrent enetc_xdp_xmit() still uses them.
 
 > diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-> index b9e083ac4b840..d84860c9ff9f8 100644
+> index 0a0d23b31a39b..d3f97c5d6887c 100644
 > --- a/drivers/net/ethernet/freescale/enetc/enetc.c
 > +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-> @@ -166,13 +166,15 @@ static void enetc_free_tx_frame(struct enetc_bdr *tx_ring,
->  	if (tx_swbd->dma)
->  		enetc_unmap_tx_buff(tx_ring, tx_swbd);
+> @@ -3147,6 +3147,10 @@ void enetc_stop(struct net_device *ndev)
 >  
-> -	if (xdp_frame) {
-> +	if (xdp_frame)
->  		xdp_return_frame(tx_swbd->xdp_frame);
-> -		tx_swbd->xdp_frame = NULL;
-> -	} else if (skb) {
-> +	else if (skb)
->  		dev_kfree_skb_any(skb);
-
-[Severity: High]
-This is a pre-existing issue, but can a one-step PTP Sync frame that fails or
-is torn down leave ENETC_TX_ONESTEP_TSTAMP_IN_PROGRESS set forever?
-
-enetc_start_xmit() in drivers/net/ethernet/freescale/enetc/enetc.c takes the
-bit before any step that can fail:
-
-	if (test_and_set_bit_lock(ENETC_TX_ONESTEP_TSTAMP_IN_PROGRESS,
-				  &priv->flags)) {
-		skb_queue_tail(&priv->tx_skbs, skb);
-		return NETDEV_TX_OK;
-	}
-
-The only clear_bit_unlock() is in the enetc_tx_onestep_tstamp() worker, which
-is scheduled only from enetc_clean_tx_ring() when a one-step skb completes.
-
-These exits appear to leave the bit set:
-
-  - the DMA mapping error in enetc_map_tx_buffs(), which goes through
-    enetc_unwind_tx_frame() and then drop_packet_err
-  - skb_checksum_help() or skb_linearize() failure
-  - the NETDEV_TX_BUSY return, which the worker also ignores when it calls
-    enetc_start_xmit() directly
-  - ring teardown, when the pending skb is freed here in
-    enetc_free_tx_frame()
-
-After any of these, wouldn't every later one-step Sync packet be parked on
-priv->tx_skbs, reported as NETDEV_TX_OK and never transmitted?
-
-An interface down/up doesn't seem to recover it either.
-enetc_tx_onestep_tstamp_init() doesn't clear the bit, and it calls
-skb_queue_head_init() without purging the queue, so are the skbs left on
-priv->tx_skbs leaked as well?
-
-> -		tx_swbd->skb = NULL;
-> -	}
-> +
-> +	/* Like enetc_clean_tx_ring(), scrub the swbd so that no
-> +	 * stale state is inherited when it is reused during xmit.
-> +	 */
-> +	memset(tx_swbd, 0, sizeof(*tx_swbd));
-
-[Severity: High]
-This isn't a bug introduced by this patch, but does enetc_free_tx_frame() in
-drivers/net/ethernet/freescale/enetc/enetc.c leak the page owned by a pending
-XDP_TX tx_swbd at this point in the series?
-
-For an is_xdp_tx swbd, both xdp_frame and skb are NULL, so only the DMA unmap
-runs. The memset() then clears tx_swbd->page, the last software reference to
-the page.
-
-This is reached for XDP_TX buffers still in the ring when enetc_close() or
-enetc_reconfigure() calls:
-
-enetc_free_rxtx_rings()
-  enetc_free_tx_ring()
-    enetc_free_tx_frame()
-
-The increment from enetc_clean_rx_ring_xdp() isn't undone either:
-
-	rx_ring->xdp.xdp_tx_in_flight += xdp_tx_bd_cnt;
-
-Can the elevated count then throttle or block later RX refill, which is gated
-by this check?
-
-	if (cleaned_cnt > rx_ring->xdp.xdp_tx_in_flight)
-
-This is resolved later in the series by "net: enetc: fix leak of pending
-XDP_TX frames when going down", which adds an is_xdp_tx branch that frees the
-page and decrements the counter, so no change seems to be needed here.
-
-[Severity: High]
-This is a pre-existing issue, but can the priv->tx_onestep_tstamp work run
-while these swbds are being scrubbed, or after they are freed?
-
-enetc_clean_tx_ring() in drivers/net/ethernet/freescale/enetc/enetc.c
-schedules the work from NAPI. It doesn't appear to be cancelled or flushed in
-enetc_stop(), enetc_close(), enetc_reconfigure() or enetc_pf_remove().
-
-If a second Sync skb is waiting on priv->tx_skbs when the interface goes down:
-
-CPU1                                    CPU2
-enetc_clean_tx_ring()
-  schedule_work(&priv->tx_onestep_tstamp)
-                                        enetc_close()
-                                          enetc_stop()
-                                          enetc_free_rxtx_rings()
-                                          enetc_assign_tx_resources(priv, NULL)
-enetc_tx_onestep_tstamp()
-  skb_dequeue(&priv->tx_skbs)
-  enetc_start_xmit()
-    enetc_map_tx_buffs()
-      writes through tx_ring->tx_swbd
-
-The worker holds the TX lock but teardown does not, and enetc_start_xmit()
-checks neither ENETC_TX_DOWN nor the queue stopped state. Could this
-dereference a NULL or freed tx_swbd?
-
-On PF removal, free_netdev() in enetc_pf_remove()
-(drivers/net/ethernet/freescale/enetc/enetc_pf.c) also frees the
-enetc_ndev_priv containing the work_struct. Can work that is still pending
-then touch freed memory?
-
-Would cancel_work_sync(&priv->tx_onestep_tstamp), after NAPI is disabled and
-before the rings are cleaned, address this?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can enetc_free_tx_frame() run
-from teardown and from ndo_start_xmit() on the same tx_swbd at the same time?
-
-enetc_stop() in drivers/net/ethernet/freescale/enetc/enetc.c does:
-
-	if (ndev->netdev_ops->ndo_xdp_xmit)
-		synchronize_net();
-
-	netif_tx_stop_all_queues(ndev);
-
-The grace period comes before the queues are stopped, and
-netif_tx_stop_all_queues() doesn't wait for transmitters that are already
-running. enetc_start_xmit() doesn't test ENETC_TX_DOWN, so a transmit can
-start after synchronize_net() and still be running when enetc_reconfigure()
-cleans the rings:
-
-CPU1                                    CPU2
-enetc_start_xmit()                      enetc_reconfigure()
-                                          enetc_stop()
-                                          enetc_free_rxtx_rings()
-  enetc_unwind_tx_frame()                   enetc_free_tx_ring()
-    enetc_free_tx_frame()                     enetc_free_tx_frame()
-
-Xmit runs under the TX queue lock and teardown under RTNL. Can both sides see
-tx_swbd->dma set and unmap the same buffer twice? Could the transmit also
-write to the old tx_swbd and BD ring after enetc_assign_tx_resources() has
-freed them?
-
-enetc_reconfigure() is reachable on a running interface from
-enetc_setup_xdp_prog(), and from enetc_hwtstamp_set() when RX timestamping is
-toggled.
-
-Would netif_tx_disable(), or stopping the queues before synchronize_net(),
-close this window for the stack xmit path?
-
->  }
-
-[ ... ]
-
-> @@ -906,13 +907,7 @@ static int enetc_lso_hw_offload(struct enetc_bdr *tx_ring, struct sk_buff *skb)
->  	return count;
+>  	set_bit(ENETC_TX_DOWN, &priv->flags);
 >  
->  dma_err:
-> -	do {
-> -		tx_swbd = &tx_ring->tx_swbd[i];
-> -		enetc_free_tx_frame(tx_ring, tx_swbd);
-> -		if (i == 0)
-> -			i = tx_ring->bd_count;
-> -		i--;
-> -	} while (--count);
-> +	enetc_unwind_tx_frame(tx_ring, count, i);
+> +	/* Wait for in-flight .ndo_xdp_xmit() calls to observe ENETC_TX_DOWN */
 
 [Severity: Low]
-This is a pre-existing issue, but could the kernel-doc of
-enetc_unwind_tx_frame() in drivers/net/ethernet/freescale/enetc/enetc.c be
-updated to match how it is called?
+This isn't a functional problem, but is the wording of this comment in
+enetc_stop() accurate? In enetc.c, enetc_xdp_xmit() tests the flag only once,
+at function entry:
 
- * @count: Number of Tx buffer descriptors which need to be unmapped
- * @i: Index of the last successfully mapped Tx buffer descriptor
+	if (unlikely(test_bit(ENETC_TX_DOWN, &priv->flags) ||
+		     !netif_carrier_ok(ndev)))
+		return -ENETDOWN;
 
-Callers pass the full range of prepared BDs, including header and extension
-BDs that have no streaming DMA mapping. In enetc_lso_hw_offload(), if the
-first mapping in enetc_lso_map_data() fails, count is 2 and i is the index of
-the extension BD, and neither BD has tx_swbd->dma set.
+The in-flight calls that make the wait necessary have already passed this
+test, so they never observe the flag. synchronize_net() works here because it
+waits for those calls to finish, while later calls see the flag and return
+-ENETDOWN.
 
-The code handles this correctly, but the kernel-doc also doesn't mention that
-every visited swbd is now zeroed.
+Would something like this describe it better?
+
+	/* Wait for in-flight .ndo_xdp_xmit() calls which may have missed
+	 * ENETC_TX_DOWN to finish. New calls will see it and bail out.
+	 */
+
+> +	if (ndev->netdev_ops->ndo_xdp_xmit)
+> +		synchronize_net();
+
+[Severity: High]
+This is a pre-existing issue, but can the unlocked ENETC_TX_DOWN test in
+enetc_clean_tx_ring() (enetc.c) still race with enetc_stop() on devices
+without ndo_xdp_xmit, such as VFs and the ENETC v4 PF? The new grace period is
+skipped there.
+
+If a subqueue was stopped earlier because its ring was full:
+
+CPU A                                CPU B
+                                     enetc_clean_tx_ring()
+                                       __netif_subqueue_stopped() is true
+                                       test_bit(ENETC_TX_DOWN) is false
+enetc_stop()
+  set_bit(ENETC_TX_DOWN)
+  netif_tx_stop_all_queues()
+                                       netif_wake_subqueue()
+
+napi_disable() then waits for the poll to end, but nothing stops the queue
+again.
+
+Can the stack then keep entering enetc_start_xmit() while enetc_reconfigure(),
+reached from enetc_hwtstamp_set(), frees and replaces the TX rings?
+
+On devices that do have ndo_xdp_xmit, the new synchronize_net() closes this
+window as a side effect. Would making it unconditional cover the other devices
+as well?
+
+> +
+>  	netif_tx_stop_all_queues(ndev);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does anything in enetc_stop()
+wait for in-flight ndo_start_xmit() callers?
+
+netif_tx_stop_all_queues() only sets the stopped bits and takes no TX queue
+lock, and enetc_start_xmit() in enetc.c never tests ENETC_TX_DOWN. The new
+synchronize_net() runs before the queues are stopped, and is skipped when
+ndo_xdp_xmit is NULL, so it does not cover this sequence:
+
+CPU A                                CPU B
+enetc_reconfigure()
+  enetc_stop()
+    set_bit(ENETC_TX_DOWN)
+    synchronize_net() (if called)
+                                     sees the queue running
+                                     enetc_start_xmit()
+                                       tx_ring = priv->tx_ring[...]
+    netif_tx_stop_all_queues()
+  enetc_free_rxtx_rings()
+  enetc_assign_tx_resources()
+                                       writes through tx_ring
+
+enetc_reconfigure() is reached on a running interface from
+enetc_hwtstamp_set() and enetc_setup_xdp_prog(), without the qdisc
+deactivation that precedes ndo_stop.
+
+Can enetc_start_xmit() then use bd_base, tx_swbd or tso_headers after they
+have been freed, or corrupt the state of the newly assigned ring?
+
+A late transmitter could also advance TBPIR after enetc_wait_bdrs() saw the
+ring idle, so that the ring is disabled with PI != CI. On ENETC v1,
+enetc_setup_txbdr() does not clear that difference, so the new ring would
+inherit it.
+
+Would netif_tx_disable(), or an unconditional synchronize_net() after stopping
+the queues and before enetc_wait_bdrs(), close the qdisc transmit side?
+
+[Severity: High]
+This is a pre-existing issue, but should the tx_onestep_tstamp work also be
+cancelled, and priv->tx_skbs purged, when the interface is stopped,
+reconfigured, closed or removed?
+
+With one-step Sync timestamping enabled and a second Sync skb waiting in
+priv->tx_skbs, enetc_clean_tx_ring() schedules the work when the first one
+completes. The worker in enetc.c then transmits without checking
+ENETC_TX_DOWN, the queue state or whether the rings still exist:
+
+enetc_tx_onestep_tstamp() {
+	...
+	skb = skb_dequeue(&priv->tx_skbs);
+	if (skb)
+		enetc_start_xmit(skb, priv->ndev);
+	...
+}
+
+If enetc_close() or enetc_reconfigure() runs before the worker does, can
+enetc_start_xmit() use freed or NULL bd_base and tx_swbd pointers? The new
+synchronize_net() doesn't help here, since work that has not started yet is
+not an RCU reader.
+
+There are a few related cases:
+
+On removal, enetc_pf_remove() in enetc_pf.c calls free_netdev(). Can the
+work_struct embedded in netdev_priv() still be pending at that point?
+
+On the next enetc_open(), enetc_tx_onestep_tstamp_init() runs INIT_WORK() and
+skb_queue_head_init() again. Does this leak any skbs left in priv->tx_skbs,
+and can it re-initialise pending work?
+
+enetc_free_tx_frame() can free an unreaped one-step skb without clearing
+ENETC_TX_ONESTEP_TSTAMP_IN_PROGRESS or scheduling the work. Would every later
+one-step Sync packet then be queued and never sent?
 
 >  
->  	return 0;
->  }
+>  	enetc_disable_rx_bdrs(priv);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does an enetc_stop() and
+enetc_start() cycle without enetc_setup_bdrs() lose the TX ring priority and
+VLAN insertion settings in TBMR?
+
+Further down in enetc_stop(), enetc_disable_tx_bdrs() calls
+enetc_disable_txbdr() (enetc.c), which clears PRIO and VIH along with EN:
+
+	/* disable EN bit on ring */
+	enetc_txbdr_wr(hw, idx, ENETC_TBMR, 0);
+
+enetc_enable_txbdr() then only restores EN:
+
+	tbmr = enetc_txbdr_rd(hw, idx, ENETC_TBMR);
+	tbmr |= ENETC_TBMR_EN;
+	enetc_txbdr_wr(hw, idx, ENETC_TBMR, tbmr);
+
+enetc_set_coalesce() in enetc_ethtool.c does this on a running interface when
+the interrupt mode or tx_ictt changes:
+
+	if (netif_running(ndev) && changed) {
+		...
+		enetc_stop(ndev);
+		enetc_start(ndev);
+	}
+
+After such an ethtool -C change, can the hardware no longer match
+tx_ring->prio or NETIF_F_HW_VLAN_CTAG_TX?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229020022.2017011-1-wei.fang%40oss.nxp.com
