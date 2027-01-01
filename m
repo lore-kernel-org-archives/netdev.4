@@ -1,102 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798824564;
-	b=IK647j7FM+IbajhKS+si7RkqmVjhgjJNQ63PY+iCgbbUnISg2FC+bW003me3ICAljpZB
-	 rJAdIYNoKhvfceYytpoCqOMl/4NI27DdLHvfrd28ECKV38MiBikLYo+OryEI6dz/ZBr0A
-	 MWbXkoY88+0S5p8evs8UJ7ZEGYLdfJb1HvKrf2NjkaNA36joT7s+RgSLImqg7heCidJCZ
-	 MXWTbAi91pRMnAaf0Kzndy3Bm7FxxvkivI7W+k2UfPPxYVJ2o2ADpTXt4Lpcf8m/LIgqF
-	 +exg6e8vb1BHbT0EPvTLA+iUYvtffKep4KOFx/2sdxncGv6u6l2Yi5g6AUUvLiDLe0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798824564;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798827865;
+	b=DycOL8J0x51ZF+T6KdFToOtrdOpMVhIK3z1VGzOV9Oew4Fr66HW0d9OXM9LwrBQwLNKE
+	 JGusSptpE1hSjbG9oSrUn15KAEAXqWujP6iSrX9nxDClcK7OAdVsBCAF88HHsVvsLKGvF
+	 p4OV89PxGUIHMuvT3Ce5hq6YcDAtkckLza7dicCs0OsTRq7lBx5slJMipJ9a0EypZPz4Y
+	 mlKg2aYNKyQt7+NIhvI/mx+kS9wi5vNQxmBnkZV64Ww6mSlmc+jkVLbuvghiURPn76Pjg
+	 xu3l11gIF5HrG8GPcjhFLDIEjg7wWfWkmhgffWozLJh19kIwY/CBrgvsUoLKA58xlDg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827865;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wE7uzPM4iQs8DLWxeaPnzS+deva6eadQBDO+5jLN64g=;
-	b=EP6wZ7ez1mduWlE3+3NoUtuQyO7sXII4xYTgdIAMoLiQRhcKyDLxWvfERT74R/pAy5SY
-	 OiVt33OHu9fBC4FcmaL3ykF60fNey9Qnixtd/WZAo65/B/YsSZSzZscriE3taVc8m4LMo
-	 SAXrSFw5urX4Lh7ThsjG0vHf9g25uoPAsOtQAKE8jjT0HmV6wLsWn/lzD7Gi5WpCntqTc
-	 RulV60AF6qLxhxieDTJkZMsgGBb16KTeC+vl5RB6WFTVlaMNQADd94OYAs//iBQYrMX/P
-	 SkpjGoV04kXnk0808sgNnAgIQSr3wnNE5/AM9p34/phBknEE2ohzKLq3tY1DJ0HhiYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H1PWeXZM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N/xdV1NkwTE1AhzFx7TUiGQO3VIUtjdW4JhmA8tK4+U=;
+	b=lngL/ezgmp1l3A5SZM02UtcATzGH/eh+xZqfVMuSPp7XosYhLmgD8HCvNwQTicnXKXAk
+	 oRuAqgMb+ObS0GpB3bCD1zDOhXDi8GeWQwnuqZOj/hrtaPYYy/IP9NTZQPe9ls+WpyQVy
+	 J92qmeNyiR3ZATUjgfZdEk6s0tZk3MQEj6DhIEBASr8kndWC1jO3Tpx61y3/p3Ghd0oaH
+	 9t6vvpoknZ52CSEg0+FPxGqfSdm3zoE7fs/FePSqQYeM/8SZdG2V4/gASaqj2fCSXFeOh
+	 fAC7vjzdLBZ95treCSD+UQqG9iq8n9MhjoHxFJknY1hz2D6NPdXqBz8ca0OsgLUsjAg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmGPOetH;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44F6606A684
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 17:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A44F6606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5EF0606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 18:24:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5EF0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H1PWeXZM
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3c344338b16so83497631fa.0
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 09:29:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798824562; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cqdCsBv1z5YlEFUVOzt02b+z8D/eMoKQrxYi+SCERP9Z1deyO5iZf7ceaLh4YCaIsj
-         uDU0X9/qOBwGj9wcUqnnI3ppdERmp8oWAnkjx0MvVzxt3npjQs5ZSxeD4ebUk/v0yhi/
-         otjTZB3tRiuW34Hc3UAIE3yUdILwzvE/lsiTagqENaWtTNEyrstNSj6aBiclipYdxqxx
-         FlFp+T2xa77ZzM62PFkkHWwGRpaYqvXk7oZqcXVsh3aV+9F8xFp/vLI/Y5IoqMQV3pqT
-         rBZSZOzpjuOZ0f+9UzzO06HBsSyOBcw+uCASzaI9EGdWDNhBN0TVLlSuGzFsuBpu8ZE1
-         h8gw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=wE7uzPM4iQs8DLWxeaPnzS+deva6eadQBDO+5jLN64g=;
-        fh=IEJRRRc+v9xs5fw0dd8vgXncJTWtNDjkBUWQlz491AM=;
-        b=UsOD6bCRwmdJYHMZKdeM2SA+MCUaGgvpvDnq4iPsqiUImpXkTi3ibEUpGeOBEwV89R
-         YqF8id6NmCMy7DQViOsjjml07n2j0frxyFZPHWsY7+ysA6ye7tobJ/CtVS/lNnjbb1ec
-         vz/vcsXg5v4sH93yDeLhsFdPrrcFxO1Zea7pPz36GJ2dzaPGCa2Ke1e9y0JHX9K6K3iQ
-         NKR976arFRVnqLCaUJEn/c/nCgsak88qVhHXZKke+CTY/Fycm3ucqKudqZDbAF5Zmse4
-         nVQVzWumU1kT/lyYoQdwsgimKlYqOL+We89laV1AhgI0JSOl501cHXKxKgRdGlBOOlZT
-         MvDA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmGPOetH
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bbf7ca2ef8so3634344a91.1
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 10:24:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798824562; x=1799429362; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wE7uzPM4iQs8DLWxeaPnzS+deva6eadQBDO+5jLN64g=;
-        b=H1PWeXZMsGZ2B2DRAykHOcWJDqN+CS0b0QIdO6CZj6ZDz/IuXlGTazqMD1rNlUsuqP
-         jDDjfKAghghBcT/7KyF2IrtS9IN42B/ph3xtLfmNaXSmpyvN7Kw1Jmsu239I1mmwcy/v
-         92L0BnwhYBUlkXdePVwbKIDSc7A+DJvxg9kYlKUpzabprRqvcxjcSJMI6KqfuoJmlHy+
-         Z6RbHbkV2wMJYaRhePGc0XCzfzb0dxS/tZjsYGzjeU0k3/nIotgtpKx6OEL+MJQdnQ3/
-         cSwegg2xMxD3MArResa7W6jPUr06TsD4MvXZQ/3+7x7oXt4g6es9CkhGwwg8GhRjj1g+
-         S84A==
+        d=gmail.com; s=20260707; t=1798827864; x=1799432664; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N/xdV1NkwTE1AhzFx7TUiGQO3VIUtjdW4JhmA8tK4+U=;
+        b=bmGPOetHkaRf+H9RM0G7PmfcKz9Gwx6SRY4wwDmjC6gH0DfBwP8X4SfgiGXzFwxWsr
+         LfXC3uSGQnTKlaBRlOt2qPS7M9o6z/OAXnLQc14bm4Ahx6qLTEHwymXK1vbcY2Zl27Wd
+         JChFTTiaXY27RSZJ7pzB0YsotV48rkyS/W/xE62JY6h8yp+IudRcEWbcXWpPEnNaRhc/
+         rFWSy7CAH/CmgULBmvg3hVU2miMxCc7oU6UIM0G6epZjLj3q2az2l7skcvr0lqeHWTht
+         9ezluWrH9Dc+BAHdsykdOL5/s4sC2nuDbuHHHVfBb2BYOK0L8Gfvb0+PxwBzVFZ6Kw3Z
+         WDgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798824562; x=1799429362;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wE7uzPM4iQs8DLWxeaPnzS+deva6eadQBDO+5jLN64g=;
-        b=LsHxO4UHSuIf1GSQbq/oCMfQd62TzBm8dowSzng275/i3mNdbWu3DMXJwwkKructcy
-         SOa0BM9Xfb1l0rmJbYnXGvs0I6Ai2ds7IDszZz8q9O4Rb+NRdUwrTUSfhMiNaTqN5iI7
-         JOHB40uuJ5bmmtOKW9xFU+aK3vqqXKMtYOQ3BaGu33oroDcqJP0fQ6Srt5KMad6MVvWu
-         oc0TMInjIufpWcbqnX40m4J227KBlhMbGUW4Jhyeku2MikJMEsNCPZ9Ik9z0Uz8B1WrD
-         L1yX+BhhDGkQT08FcDJxZ2kSmQuR/PYBP66ObGmtv3vbanEtH2CXk5qqKBs7jCWsHdIB
-         cEFQ==
-X-Forwarded-Encrypted: i=1; AL+hErFXaKjzTmILUvG3GmWH2Ijb7o8EwaNoY9/IWGTRa1RW66iO98I0JlJOYqxbnrKSU1FNK184V50=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrjaX8N5qUphWkAXwhcEWPfNJJbyRfjzRxoxAp+I/hdhEWnw4a
-	Psj0xK09zOHfQgBtcRLCGErXd6qoxP0boqITh13EEtGK8cwHbT+Vjh1MRsIwdsOy0Q3yezJpXD3
-	VJwJ51863X5t+YpYw+A6RadupLAraAeMBhTPwdzYw
-X-Gm-Gg: AZFdTZfIPgWMSCBbdZSjhGGIQGWYqHkLBL8L6ba4aYxLYtQYwUy0XcQ+9eoEB4X3ROf
-	Ifp4ngpb11I5K0QJBUlPfvA5EDgRc9g2u21xOz4dMVCJoMN+pPwRny+4zJhUvOTk9f0W4UAuRBe
-	Z8b2XRUBWr134wqrOlN/TtFyA6CpgvH+yHbTRQObEoFudpTD8RU+v7zWX+WhnqjvCcfGf5T5Qec
-	c8XQfm2KkDfPRTpkkuVx5Q0a4pPXYBSISp4uDEMt4rdQ5/T+DDTzdwMoZ9Z+8LzJT0KC6wyZlEz
-	05QARXBQOWGPLPxnJQaOqJYFsNJ5g0GFbT2QBxaFn8zeJLJYoD7vF54o2N6R38MbIKDPPR0up9G
-	4hyc+aeDgyZ3A6o4FVhxhrY30/IYLP1fzvlSGFZeVqsB17SqYfZ/B0u/bwWkn5fzOAq46R6z//F
-	1IorQzXC24wYGjpDtg/fyJEfJ1dDmhQHuHZLMfXy6HOBgPNhqenzmy+L1iuhgcIR0F4tlKdxcPQ
-	uEB2MSjsajLjmmpgiISs3E1q4GA0Cm6w4rQEQ==
-X-Received: by 2002:a05:651c:305a:b0:3cc:c3e5:6c3c with SMTP id
- 38308e7fff4ca-3ccc3f4b731mr21505471fa.7.1798824561466; Fri, 01 Jan 2027
- 09:29:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798827864; x=1799432664;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N/xdV1NkwTE1AhzFx7TUiGQO3VIUtjdW4JhmA8tK4+U=;
+        b=KeR4IqdzrbZUS0jAacZpR6JIKMHoDf36cq7E1OWvduXDSQuy6qGJAIgqjYupExk6S6
+         8mTbByNzdauGRUrjDjoUO+lXUy6aVQf5wE8nBNwP772ymYYjzVF4mwkMZKIeKf+APsDp
+         H+2U9VWto5BJUNBSdmoPpnofrmAIUBpWwwjBpLRzoT5B5ZewF4cDUar/seJ1y3KWYTCD
+         kVAd/yE6dwR7NcOxpMlgZMx4v4GqgXKlBW1EsQLjWChzXLh+oq+RjDEp0y/GkaoZ9csH
+         kVnYo2UahTX+WI9DazDJ9E5Hdg8B32n5IHeeUoQUu6mTMSeLnhTeqNsyKTQiB3BccW0w
+         KfDA==
+X-Forwarded-Encrypted: i=1; AL+hErEScrLsUChjrDkBw5ZXOutpj2OIphJfQh4YjP/wbQ7yDtHLbzp1TRamtk+8Dz5XGuyY1/pzjO0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBAlUndZsDPDXuswZfo5ha1ygAzzwxh0DrJYtSktInSJ1rGB4o
+	ZfUVVuLtMPlfXYNoZhl+LZb3/2fJzu2mieX9sGJmOA9b52wbv5Mxp/a1
+X-Gm-Gg: AZFdTZfKuDXwTINO7xIboGOSUsdnUtqBnGOZPBo7KM8An+KPXuBg/n1SmH1uthCcYY8
+	W5rkSPsXBRS1u/IDF6XKXW+GVZ5cHO7mPcqw7eUOwzcicb3eQ/U66cxU6HC+7TI+pjIOrqScdPy
+	Waie3PCAZHWJzkhhlpQYIPf/JhqlXvwt52trlaJRjdheumK/ajPbYgVygVSqkkyPanc9yaEe4Yj
+	wwft5F/Zj4ZBZ+sfcLXMc32FFkTGRq5Gfsbv9mGPLDlYbzPg2Htf6ttJPKkhZd7GmJxqvlWSgkm
+	1TLpdwtJGglxmceWW2LwMMFUYYKtbTJKL3O+PNr0iNzrIHjo+uDiLXvD21lEuaKmMmwXxhI/fCU
+	Ki+xAUk5KfbJdvspz3oix2FU5WhQsV1xlXSdur9ZHRF4r8xKNvF7DRwRAco6rYmP/F1OgSA4f7e
+	3la5BmzlZpcCkgSoxoN+pJbUaSoSftDX/g8akeWojL6yfVTJlTlTVnf1msP02qS9CbAa69/W3Iw
+	ETQLY0kfJcTjfHIgWAFE+q4+xXsRviaGLV9sXXx13XzF5s3TEWitz6iQK0ofcWikRAZbCtkvXEb
+	r1nTtZZ65sD8eMbGVslsWkpa7wZd2QEiCeIB/3Fd02BddysT91c+nsNn09Zv
+X-Received: by 2002:a17:90b:1c11:b0:3bc:188f:d86f with SMTP id 98e67ed59e1d1-3bc188fdbfcmr20675762a91.9.1798827864235;
+        Fri, 01 Jan 2027 10:24:24 -0800 (PST)
+Received: from vineet-kernel.. ([27.7.107.200])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe762eb75sm24015402a91.3.2027.01.01.10.24.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 10:24:23 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: jv@jvosburgh.net
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH net] bonding: fix use-after-free of current_arp_slave on release race
+Date: Fri,  1 Jan 2027 18:23:59 +0000
+Message-ID: <20270101182359.1848683-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,111 +100,101 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20270101152516.J9hTMKOt-lkp@intel.com>
-In-Reply-To: <20270101152516.J9hTMKOt-lkp@intel.com>
-From: Willem de Bruijn <willemb@google.com>
-Date: Fri, 1 Jan 2027 12:28:44 -0500
-X-Gm-Features: Aa3M54qplPUjj4bpUcnTDsrj1YDtwpI3HuC97zkOnCT-qnMZjA5buGoIExcgvXk
-Message-ID: <CA+FuTSeME32b9fT6SwWZRWJ2kypcOY0uToQjDz5pwTG5=s0nNw@mail.gmail.com>
-Subject: Re: net/ipv6/ip6_flowlabel.c:213:1-20: fl_intern() asserts
- &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_lock)
-To: kernel test robot <lkp@intel.com>
-Cc: Maoyi Xie <maoyi.xie@ntu.edu.sg>, oe-kbuild-all@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
-	Network Development <netdev@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 1, 2027 at 9:30=E2=80=AFAM kernel test robot <lkp@intel.com> wr=
-ote:
->
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.gi=
-t master
-> head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-> commit: 7ce5556f255a680d80daa31b1cedecf7f89e2c22 ipv6: flowlabel: take ip=
-6_fl_lock across mem_check and fl_intern
-> date:   8 months ago
-> config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-c=
-i/archive/20270101/20270101152516.J9hTMKOt-lkp@intel.com/config)
-> compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 9=
-8b2966e5ed3f91141d9dae4ebde87cb32d12a89)
->
-> If you fix the issue in a separate patch/commit (i.e. not just a new vers=
-ion of
-> the same patch/commit), kindly add following tags
-> | Fixes: 7ce5556f255a ("ipv6: flowlabel: take ip6_fl_lock across mem_chec=
-k and fl_intern")
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20270101152516.J9hTMKOt-l=
-kp@intel.com/
->
-> cocci warnings: (new ones prefixed by >>)
-> >> net/ipv6/ip6_flowlabel.c:213:1-20: fl_intern() asserts &ip6_fl_lock is=
- held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_loc=
-k)
-> >> net/ipv6/ip6_flowlabel.c:467:1-20: mem_check() asserts &ip6_fl_lock is=
- held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_loc=
-k)
->
-> vim +213 net/ipv6/ip6_flowlabel.c
->
->    207
->    208  static struct ip6_flowlabel *fl_intern(struct net *net,
->    209                                         struct ip6_flowlabel *fl, =
-__be32 label)
->    210  {
->    211          struct ip6_flowlabel *lfl;
->    212
->  > 213          lockdep_assert_held(&ip6_fl_lock);
->    214
->    215          fl->label =3D label & IPV6_FLOWLABEL_MASK;
->    216
->    217          if (label =3D=3D 0) {
->    218                  for (;;) {
->    219                          fl->label =3D htonl(get_random_u32())&IPV=
-6_FLOWLABEL_MASK;
->    220                          if (fl->label) {
->    221                                  lfl =3D __fl_lookup(net, fl->labe=
-l);
->    222                                  if (!lfl)
->    223                                          break;
->    224                          }
->    225                  }
->    226          } else {
->    227                  /*
->    228                   * we dropper the ip6_fl_lock, so this entry coul=
-d reappear
->    229                   * and we need to recheck with it.
->    230                   *
->    231                   * OTOH no need to search the active socket first=
-, like it is
->    232                   * done in ipv6_flowlabel_opt - sock is locked, s=
-o new entry
->    233                   * with the same label can only appear on another=
- sock
->    234                   */
->    235                  lfl =3D __fl_lookup(net, fl->label);
->    236                  if (lfl) {
->    237                          atomic_inc(&lfl->users);
->    238                          return lfl;
->    239                  }
->    240          }
->    241
->    242          fl->lastuse =3D jiffies;
->    243          fl->next =3D fl_ht[FL_HASH(fl->label)];
->    244          rcu_assign_pointer(fl_ht[FL_HASH(fl->label)], fl);
->    245          fl_size++;
->    246          return NULL;
->    247  }
->    248
->
-> --
-> 0-DAY CI Kernel Test Service
-> https://github.com/intel/lkp-tests/wiki
+In active-backup mode with arp_interval set, bond_ab_arp_probe() reads
+bond->current_arp_slave under rcu_read_lock() only and, when it picks a
+new candidate slave, stores that slave into bond->current_arp_slave with
+rcu_assign_pointer().
 
-Apparently this was reported now, 8 months after the commit is merged,
-because 88e55a447038 (coccinelle: locks: Add must_hold.cocci) was just
-merged in the v7.5-rc1 window.
+__bond_release_one() clears bond->current_arp_slave before unlinking and
+freeing the slave, then calls synchronize_rcu() and proceeds to free it.
+If bond_ab_arp_probe() picks the slave being released and stores it into
+current_arp_slave after the NULL store but before the RCU grace period
+elapses, the grace period does not wait for that later store, and the
+pointer is left dangling once the slave is freed. bond_ab_arp_commit()
+and bond_arp_rcv() later dereference bond->current_arp_slave and can
+read or write through the freed slave.
 
-It's a simple two line annotation. I'll send a patch to net-next when it op=
-ens.
+Fixing the ordering alone is not enough: an RCU reader can still load the
+stale value during the grace period already in __bond_release_one()
+before the store lands. Clear bond->current_arp_slave again, with
+cmpxchg() to only clear it if it still points at the slave being
+released, and take a second grace period when that happens, so any
+racing store is either prevented or its effect is undone and waited out
+before the slave is freed.
+
+Found by reading the code. Reproduced with a kernel built with a delay
+inserted between bond_ab_arp_probe()'s rcu_assign_pointer() and
+__bond_release_one()'s unlink, under KASAN in a QEMU guest: the unpatched
+kernel hits a slab-use-after-free read in bond_arp_monitor() reliably (5/5
+forced iterations); the same build with this fix applied ran 19/20 forced
+iterations through the identical window with no report. 400 iterations
+of ordinary enslave/release with no inserted delay did not reproduce it
+on the unpatched kernel either, which is expected given how narrow the
+race window is. Selftests were not run.
+
+Fixes: b0929915e035 ("bonding: Fix RTNL: assertion failed at net/core/rtnetlink.c for ab arp monitor")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+---
+
+Notes:
+    Setup: net a3aa9c4fb370, arm64 QEMU, KASAN, BONDING built in. bt0 in
+    active-backup mode, arp_interval set, two veth slaves s1/s2. A test-only
+    build added a delay between bond_ab_arp_probe()'s store into
+    current_arp_slave and __bond_release_one()'s unlink of s1, to force the
+    race deterministically; this delay is not part of the patch.
+    
+    1) Bug exists (unpatched, forced race, 5/5 iterations):
+        BUG: KASAN: slab-use-after-free in bond_arp_monitor+0x41a8/0x4478
+        Read of size 8 at addr fff00000073a9808 by task kworker/u8:0/12
+        Allocated by task 67: ... bond_enslave+0x3ec/0x4ca8
+        Freed by task 70:
+         kfree+0x2ac/0x4b0
+         slave_kobj_release+0x4c/0x70
+         __bond_release_one+0x8a8/0x1370
+         bond_release+0x1c/0x30
+        Kernel panic - not syncing: Oops: Fatal exception
+    
+    2) Root cause: bond_ab_arp_probe() stores the slave being released into
+    bond->current_arp_slave after __bond_release_one() already cleared it
+    and entered synchronize_rcu(); the grace period does not cover the later
+    store, and bond_arp_monitor() (inlining bond_ab_arp_commit()) reads the
+    freed slave on the next tick.
+    
+    3) Bug fixed (same forced-race build, this patch applied, 19/20 forced
+    iterations through the identical window): no KASAN report, no oops.
+    
+    Also run: 400 enslave/release iterations of the unmodified bonding code
+    (no inserted delay, no test build) produced no KASAN report either,
+    consistent with a window this narrow needing the forced delay to hit
+    reliably.
+    
+    Not covered: other bonding modes (the same pointer is touched only in
+    active-backup ARP monitor code), selftests, a transmit-hash issue seen in
+    the same file that is a separate, lower-impact bug and is not part of
+    this patch.
+
+ drivers/net/bonding/bond_main.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 6692583044c9..6ec1bb4366ab 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -2615,6 +2615,11 @@ static int __bond_release_one(struct net_device *bond_dev,
+ 
+ 	unblock_netpoll_tx();
+ 	synchronize_rcu();
++
++	if (unrcu_pointer(cmpxchg(&bond->current_arp_slave,
++				  RCU_INITIALIZER(slave), NULL)) == slave)
++		synchronize_rcu();
++
+ 	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
+ 
+ 	if (!bond_has_slaves(bond)) {
+-- 
+2.43.0
+
