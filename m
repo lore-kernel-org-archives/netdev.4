@@ -1,100 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798814638;
-	b=pb5XFjUSXCo16rH4vz8QagJkow/tY5bJxlcTEmVtIHG1KsURqFYK0NdnszWtA9jzJhG3
-	 uaVBvhTbyO8a24Dh3IUNl1c17nygWOhmC9C/l66PHu2eQcXZlSysmGzASGpilVD0OUT3g
-	 mldmWNRifuZEsKnKzvR5VTBlCNKzbFqYGEvUfwMPomxhU2G6LKU4jwCxalTGTIyhxkm1E
-	 lVF9QG+Rbjaeu1e9KTEYdVtnzUKxVchIwzADOaUK2/yjmzorNXe8IY7JlIYYEJli7OJsL
-	 f0ItPDzRnMU7YcDu9fbLj74W41qUzIFBjX0ZnzWYW58rC1I7GQzLsQVPzV5Qc4JpCew==
+	t=1798814859;
+	b=mrWcvU4H7mTOCOaTiZt3RcDUtrPmPui4bTZCPEElxCMB4NFv3cZ0bud/61XId8IWVQmf
+	 FAo0N/uYTHkMGiwB/L18VL0Tn07TJOjn16EGm0Q8yFUwnV/pQZWI2+DCSHf4xU+SLbbMY
+	 dUD296wQvxlnZGll2ic1iBtFFesqvG3C67jgNty6LDMR18qZj/CqUwXasCQXVrWGdOHZa
+	 G8Gl24dGpGnpz/qMdF1+KJA4xxzyvJr9cxTZ4VSHT9a5X0NhMull9xXKmqMEapWzJHWmY
+	 LDIhXKlou0oJX7X9Bu0oG6goh3S/mfTeW7h+xLTwE58ZZE16JKdf1B5+VumYvkJdnvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798814638;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dP+ZmpFqA8o4ofgOGJ9kOW6YSEC/Pj8gEk7MXAs4qjQ=;
-	b=gEWnzzdF729MaG4Y4MherYGQeka+WyEbJob+TXv55aMqgK59kKGBI4NuqaYrw1Nv7j+Y
-	 0aBKetj/KlCFJuN7UyCMsn77XkjdP/iO3IDOLQjZJeiLMYNINUaUQvRWjSgz7VbVefXZl
-	 jf9gi5d/QVpsoMrcLEWZ4+aGmMPjgaZFK6zd1sAPKVEq+SmRpSH2A/QmiyA2Xd5HIwE3g
-	 sCrrnze9yUdPtN4/14OGR2PkYcX2wHOnxsikGsJ5rii9O+5AR72jNnjJgSHKYpBY3467n
-	 MTlkEYv9ggx8QAODzCUVSSyJik5EBSn6exKuWlZVofnQM0GfWAKxpoc/Zxqei/o61fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798814859;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CNPpxdonDjpWOIgcP1mba7XF8d0y1+UqPaJSM1wSOvQ=;
+	b=q0Q8HZQpJqV7NbuL1TdrGg6jDgOSAlbrPc24txzOK0wDwk70Z1grKfVyEydouWIiaJWK
+	 StE3hLHOnegzGa8O8b0AzoLG4wWharqVs1TE3Ho/A29YR90uExKS4qMnEDjVwoM/7M9Tp
+	 oNaoQgXjGD7mml9crdJWoZUwQEO6NL4vZdfOuTMVKHRMXY307LolqvwV7ko9szJ5Y2ZiT
+	 Yz2wRPODII3sDD/Avs48PLoPUKGUWksf3Zovbpa54LKiRIEoQ7BqRvWCDb9qetTw7q0kW
+	 7c+4D/GMI4IyC0mkUO+sbajjh9EZaYXAWgjzGCTEgEq6HqcAnTVTkt+FZFIYl2r9xqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g0uiochK;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m5lx/Fjw";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E431606A684
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 14:43:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E431606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22A9606A31F;
+	Fri,  1 Jan 2027 14:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g0uiochK
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b9b4c43f12so3938891a91.1
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 06:43:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798814638; x=1799419438; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dP+ZmpFqA8o4ofgOGJ9kOW6YSEC/Pj8gEk7MXAs4qjQ=;
-        b=g0uiochK+sTxDnfsfrS/4/r5Is/A2bCA7csaR+MPcBkscwDF0GMQ7bEJbWHsL0qUUg
-         wMMHoA4BU9ugE7NgYx/ASeP9lvzfZp4pX/4mSZydFbSuIB2U0iz8Q7zAf1YcFKTQXs2N
-         54hMgOvmKAzbXnb9KUkT+U54ZMYi7TkdP2rR4edad9tB4Of7X+LOCqhpeiSE/Kq21Mrj
-         iuLF9C4G9Cc50lo8lMQe9FL9+3VZy7TpATZPxJRmgosyfJIa2brkvMRpSk0VM+npXz4y
-         iXhzP0og2F1H+lT9oh5TcZtVj1+eMfI44hlu9ioAVe8fg8OQ6LQ6GALOGzkymYww3snL
-         iQpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798814638; x=1799419438;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dP+ZmpFqA8o4ofgOGJ9kOW6YSEC/Pj8gEk7MXAs4qjQ=;
-        b=2Igfg6cGKHKF8v10bfcnnVDoi1WzhXG5uVJyfreywbWExtE/CV3W6SOIAisbFiMqBk
-         hi2pr05d7CgA7DplRhrtpqOISAtj1kY1Wt9T/U5Ytt7j3/NeXuTcABaL+y5sPZ8LoB9V
-         dYbAKc6eBg4gOvdrY2MT0IL/MbowOqy0JznlvHsB22rvLYxMz1lXDHgHfsEaL5TrghjD
-         5N6GgTe/kgmhawFqjE1tf9+hogOuEF1seYVtiLVIakr36K8yfAKbiQR8yGxvIExWnfXX
-         xW5moRaWH2Vt1o36mVFL4l2rfbb+eY07tbuaywUjXsHtwcXdwEu4m+DfCkcCgOzjbPyc
-         hK8g==
-X-Forwarded-Encrypted: i=1; AL+hErHzw3oxDqGdOPrwUR9bgl3GaOkJcrh1TE3N1Qeb2z+jCKFb7mMcO1XwjeJm+EE7XcyLaZup9rA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIz14ILTFQSaS8XaG322wApNkw5bQj4BeDFJPJRt/raQGUGYCB
-	ft2kOkQT2ewtbcnpzcdw5yLRuCycp0bG/KQV2ye52Qy1PmouFe4yiFpM
-X-Gm-Gg: AZFdTZey9rL087YlvLbvH/mqIHY/vq5JARGFoH5QGi/CJ4iIuHfo5M1S6sG7Tc+MOdp
-	eKxzU3WUKWpVrCy57gBblVWucWahH+o9aWUpt52vQXr4suFcAZtjFQmbuVMNsroXmQbng04RFBo
-	i21cvaYGzToSGgYjDoQM0dczrgYTmbsD6vGu45DcKGWeTkCcaMdpkJpHWMsvjk9qdChp+Hm0p3b
-	3JE590nU3NZUROMW1+x4Xv5Q554HCkiZ0H7u0LhePLRL1MrUc3jyF5uq9ZM+S26IRNTX0ATnFND
-	6vrX7Src8hiDXRvBReV1D02uOF9ovvezggEFJKdHKCWnploRM9YITqf9q6R9/xb4tbIJtEXUuW4
-	beZen5urefjXwlXN3DYMgo0E0tALppZCkU6Un7ojc4WJXuvbhqnJGsXIc5uH7rTjYdiom0iOn+l
-	flQ+9+ZUEhdsXnPdXjwX9v9rGAckmB/Sz5gEonSvcKrZssE2EP34ihls2gpj95K4RDOOT45m1/f
-	QsHP4FzvVhCOzQsoCWVzt71eR5sl3q9ss0rXv/qYB3divp73x1QGBE46drlLztxfsZpRvcyEivi
-	O6G720qopdBi45x1gpK6bt0CH8lri0jPOrkjqAcTb/Eltx/2BBpDcvqk5zSFneQCug==
-X-Received: by 2002:a17:90b:39a7:b0:3ab:413:49b6 with SMTP id 98e67ed59e1d1-3bbbb7c8e04mr26319124a91.41.1798814637718;
-        Fri, 01 Jan 2027 06:43:57 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc6a3879ecsm32331073a91.4.2027.01.01.06.43.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 06:43:57 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Atharva Vartak <atharva.a.vartak@gmail.com>,
-	ipsec@lists.linux.dev,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH ipsec v2] xfrm: hold the netns and the input device during async crypto on output
-Date: Fri,  1 Jan 2027 23:43:49 +0900
-Message-ID: <20270101144349.202-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5lx/Fjw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78BED1F000CA;
+	Fri,  1 Jan 2027 14:47:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798814859;
+	bh=CNPpxdonDjpWOIgcP1mba7XF8d0y1+UqPaJSM1wSOvQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=m5lx/FjwWL6C/eipKDPCRH8aQ6+JOVT9lEnh44U42mv8W8ZQxYZ7LZQsjQgg4eu1k
+	 MUiENT62+aZ3GrIH7p8IUuagzN0SNStNAaYWlBL3vrAEsTc89HtqmudHnH4GJTw2Cx
+	 0Bt8d0K28QIDOBjIKKAIISbHni3UU3iP9HIYj5vF5fM/82YgewAL1Ak0VJNVZXTnAf
+	 LKI6MdD7tM5dcp1VBXKHK7OV2s07nP8YEv9/iq4rtKcNu9NgYK1WfMrlDrYdcDhN1j
+	 2SyFVcjYYmIyAJqUAU9p/CUBrfCVavQ/EHyfDLRO7/x2pekpWnvtjBPpdpSVaddUia
+	 NwQaZFVHn0Gcw==
+Date: Fri, 1 Jan 2027 15:47:35 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: dev@miliangchuan.cn
+Cc: Felix Fietkau <nbd@nbd.name>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, bpf@vger.kernel.org
+Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: fix multi-frag XDP frame
+ leak on full ring
+Message-ID: <aze8h5apByAzZsyl@lore-qca>
+References: <20270101-xdp-leak-v1-1-d9cfe4068cc8@miliangchuan.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,417 +68,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="yRkD54+AiWglhHLT"
+Content-Disposition: inline
+In-Reply-To: <20270101-xdp-leak-v1-1-d9cfe4068cc8@miliangchuan.cn>
 
-When the crypto layer completes an output packet asynchronously,
-xfrm_output_resume() goes on with the netns of the state and with skb->dev,
-the device that the packet came from. Nothing holds them in the meantime
-for a packet without a socket, for example a forwarded one.
+--yRkD54+AiWglhHLT
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-If the netns exits before the crypto is done, already the release of the
-dst uses the freed netns, because the dst_ops of xfrm are part of it. ESP
-and AH, IPv4 and IPv6 are all affected:
+> From: Liangchuan Mi <dev@miliangchuan.cn>
+>=20
+> Unlike the regular transmit path, mtk_xdp_submit_frame() checks for free
+> TX descriptors before it takes page_lock. Suppose CPU A and CPU B both
+> pass the check when there is only room for one complete frame. CPU A
+> takes the lock first and uses up most of the free descriptors. CPU B is
+> waiting for the lock and does not check again once it gets it, so it
+> starts filling descriptors although its frame no longer fits.
+>=20
+> While mapping the fragments, CPU B reaches last_free and jumps to the
+> unmap label. err is still 0 at that point, because the earlier parts of
+> the frame were mapped successfully and nothing sets err to an error when
+> the descriptors run out.
+>=20
+> As a result, the frame is unmapped but reported as sent. The caller does
+> not free it because the return value is 0, and the driver has no record
+> of it because it was never fully queued, so its pages are leaked.
+>=20
+> Return -ENOMEM instead, as the check for the first descriptor already
+> does.
+>=20
+> I was trying to use XDP to make traffic between USB and the Ethernet
+> controller more efficient. This bug was found during that work. While
+> searching for related information, I saw that the netdev review bot had
+> also reported it, see the link below.
+>=20
+> The bug was reproduced in an arm64 QEMU guest with an emulated MT7988
+> Ethernet controller. A loadable kernel module called ndo_xdp_xmit() from
+> two and three CPUs, with two or three fragments per frame. It also slowed
+> down the reclaim of completed frames to simulate high load and keep the
+> ring nearly full. The driver itself was not modified to reproduce it.
+>=20
+> Before the fix, 433 of the 1.67 million frames reported as sent were
+> leaked. With the fix, no leak was seen in 1.61 million frames. This was
+> not tested on real hardware, and the kernel selftests were not run.
+>=20
+> An AI coding assistant found the bug and drafted the fix and the tests.
+> I reviewed the fix line by line. I wrote this commit message in Chinese.
+> An AI assistant translated it into English, and I checked every line of
+> the translation.
+>=20
+> Fixes: 155738a4f319 ("net: ethernet: mtk_eth_soc: introduce xdp multi-fra=
+g support")
+> Link: https://lore.kernel.org/179825201933.179043.249855429178679129@kern=
+el.org
+> Signed-off-by: Liangchuan Mi <dev@miliangchuan.cn>
 
-  BUG: KASAN: slab-use-after-free in percpu_counter_add_batch (lib/percpu_counter.c:98)
-  Read of size 8 at addr ff11000012d8f218 by task kworker/0:2/91
-  Workqueue: cryptd cryptd_queue_worker
-   percpu_counter_add_batch (lib/percpu_counter.c:98)
-   dst_release (include/net/dst_ops.h:59 net/core/dst.c:169 net/core/dst.c:166 net/core/dst.c:183 net/core/dst.c:172)
-   skb_dst_pop (include/net/dst.h:272 include/net/dst.h:284 net/xfrm/xfrm_output.c:57)
-   xfrm_output_resume (net/xfrm/xfrm_output.c:594 net/xfrm/xfrm_output.c:618)
-   esp_output_done (net/ipv4/esp4.c:246)
-   cryptd_aead_crypt (include/crypto/algapi.h:270 include/crypto/internal/aead.h:85 crypto/cryptd.c:763)
-   cryptd_queue_worker (include/crypto/algapi.h:270 crypto/cryptd.c:187)
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
-If only the device is deleted, ip_output() passes the freed net_device to
-the POSTROUTING hooks as the input device.
+> ---
+>  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
+hernet/mediatek/mtk_eth_soc.c
+> index 2acadebb0..38746c184 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> @@ -2057,8 +2057,10 @@ static int mtk_xdp_submit_frame(struct mtk_eth *et=
+h, struct xdp_frame *xdpf,
+> =20
+>  		if (MTK_HAS_CAPS(soc->caps, MTK_QDMA) || (index & 0x1)) {
+>  			txd =3D mtk_qdma_phys_to_virt(ring, txd->txd2);
+> -			if (txd =3D=3D ring->last_free)
+> +			if (txd =3D=3D ring->last_free) {
+> +				err =3D -ENOMEM;
+>  				goto unmap;
+> +			}
+> =20
+>  			tx_buf =3D mtk_desc_to_tx_buf(ring, txd,
+>  						    soc->tx.desc_size);
+>=20
+> ---
+> base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
+> change-id: 20270101-xdp-leak-8fb5d7e21c97
+>=20
+> Best regards,
+> -- =20
+> Liangchuan Mi <dev@miliangchuan.cn>
+>=20
+>=20
 
-Take references to both before the request is submitted, and put them at
-the end of the completion callback. Do this only if the algorithm is
-asynchronous, so that nothing changes for synchronous crypto. If the netns
-is already going away, drop the packet.
+--yRkD54+AiWglhHLT
+Content-Type: application/pgp-signature; name=signature.asc
 
-Packets that esp_output_done() passes to xfrm_dev_resume() are not covered.
-They can still wait for the device after the callback.
+-----BEGIN PGP SIGNATURE-----
 
-The input side got the same treatment in commit 8045c0df98d4 ("xfrm: Fix
-dev use-after-free in xfrm async resumption") and commit c16f74dc1d75
-("xfrm: input: hold netns during deferred transport reinjection").
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaze8hwAKCRA6cBh0uS2t
+rJv3AQCvHAy1h1wxZGUsftsr2ce2Lq4xWRU9C5oeLiPlG8sKkgD9E5sFf1XRPTB3
+Hp9jrOZ1H/mnQhRFM7bR1HkfuLDuRAw=
+=ON82
+-----END PGP SIGNATURE-----
 
-Fixes: d7c7544c3d5f ("netns xfrm: deal with dst entries in netns")
-Fixes: 28f8bfd1ac94 ("netfilter: Support iif matches in POSTROUTING")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-v2: only patch 4/5 of the series is left. The bugs that the other four fix were
-already posted before mine. Sorry, I had missed that:
- - 1/5 and 2/5: Juan Agustin Niccolini, December 1st [1]
- - 3/5: Jun Yao, November 11th [2]
- - 5/5: Qihang, September 30th [3]
-Changes to this patch:
- - In ipcomp_compress(), drop the packet if the netns is going away. v1 sent it
-   on uncompressed (Sashiko)
- - Describe which packets are not covered
- - Decode the stack trace, move the note about the AI assistant below the ---
-v1: https://lore.kernel.org/netdev/20261229072014.142-5-sbfmt06@gmail.com/
-
-The packets for xfrm_dev_resume() are fixed by Atharva Vartak's series, which
-changes the same lines, so one of the two needs a small rebase [4].
-
-Sashiko also asked about the cost of the netns reference. It is an atomic
-operation per packet only outside of the initial netns, and only with an
-asynchronous algorithm. I did not measure it.
-
-The bug was found, and this fix and changelog were written, with the help of an
-AI assistant (Claude). It was tested in QEMU on x86-64. I have no asynchronous
-algorithm for IPComp, so I tested that part by forcing the new code path with a
-software algorithm.
-
-[1] https://lore.kernel.org/all/20261201032200.37030-1-juanagusnicco@gmail.com/
-[2] https://lore.kernel.org/all/20261112111946.375692-1-yaojun8558363@gmail.com/
-[3] https://lore.kernel.org/all/20261107111617.21347-1-q.h.hack.winter@gmail.com/
-[4] https://lore.kernel.org/all/20261228145737.204161-1-atharva.a.vartak@gmail.com/
-
- include/net/xfrm.h     | 23 +++++++++++++++++++++++
- net/ipv4/ah4.c         | 25 ++++++++++++++++++++++++-
- net/ipv4/esp4.c        | 34 +++++++++++++++++++++++++++++++++-
- net/ipv6/ah6.c         | 25 ++++++++++++++++++++++++-
- net/ipv6/esp6.c        | 34 +++++++++++++++++++++++++++++++++-
- net/xfrm/xfrm_ipcomp.c | 14 ++++++++++++++
- 6 files changed, 151 insertions(+), 4 deletions(-)
-
-diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index 70afdd76c39..b2588da2ae8 100644
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -1845,6 +1845,29 @@ int xfrm_trans_queue(struct sk_buff *skb,
- 		     int (*finish)(struct net *, struct sock *,
- 				   struct sk_buff *));
- int xfrm_output_resume(struct sock *sk, struct sk_buff *skb, int err);
-+
-+/* xfrm_output_resume() uses the netns and the device that the packet came from.
-+ * Nothing else keeps them while async crypto has the packet: hold them before
-+ * the request is submitted, and put them when the completion callback is done
-+ * or if the request does not return -EINPROGRESS.
-+ */
-+static inline bool xfrm_output_crypto_hold(struct net *net,
-+					   struct net_device *dev)
-+{
-+	if (!maybe_get_net(net))
-+		return false;
-+
-+	dev_hold(dev);
-+	return true;
-+}
-+
-+static inline void xfrm_output_crypto_put(struct net *net,
-+					  struct net_device *dev)
-+{
-+	dev_put(dev);
-+	put_net(net);
-+}
-+
- int xfrm_output(struct sock *sk, struct sk_buff *skb);
- int xfrm4_tunnel_check_size(struct sk_buff *skb);
- #if IS_ENABLED(CONFIG_IPV6)
-diff --git a/net/ipv4/ah4.c b/net/ipv4/ah4.c
-index cc696fd3615..c6489ea764f 100644
---- a/net/ipv4/ah4.c
-+++ b/net/ipv4/ah4.c
-@@ -120,6 +120,8 @@ static void ah_output_done(void *data, int err)
- 	struct iphdr *iph;
- 	struct sk_buff *skb = data;
- 	struct xfrm_state *x = skb_dst(skb)->xfrm;
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
- 	struct ah_data *ahp = x->data;
- 	struct iphdr *top_iph = ip_hdr(skb);
- 	struct ip_auth_hdr *ah = ip_auth_hdr(skb);
-@@ -144,6 +146,27 @@ static void ah_output_done(void *data, int err)
- 
- 	kfree(AH_SKB_CB(skb)->tmp);
- 	xfrm_output_resume(skb_to_full_sk(skb), skb, err);
-+	xfrm_output_crypto_put(net, dev);
-+}
-+
-+static int ah_output_digest(struct xfrm_state *x, struct sk_buff *skb,
-+			    struct ahash_request *req)
-+{
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
-+	int err;
-+
-+	if (!ahash_is_async(crypto_ahash_reqtfm(req)))
-+		return crypto_ahash_digest(req);
-+
-+	if (!xfrm_output_crypto_hold(net, dev))
-+		return -ENETDOWN;
-+
-+	err = crypto_ahash_digest(req);
-+	if (err != -EINPROGRESS)
-+		xfrm_output_crypto_put(net, dev);
-+
-+	return err;
- }
- 
- static int ah_output(struct xfrm_state *x, struct sk_buff *skb)
-@@ -238,7 +261,7 @@ static int ah_output(struct xfrm_state *x, struct sk_buff *skb)
- 
- 	AH_SKB_CB(skb)->tmp = iph;
- 
--	err = crypto_ahash_digest(req);
-+	err = ah_output_digest(x, skb, req);
- 	if (err) {
- 		if (err == -EINPROGRESS)
- 			goto out;
-diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
-index 1bb7c4b24cc..e00b516904a 100644
---- a/net/ipv4/esp4.c
-+++ b/net/ipv4/esp4.c
-@@ -211,8 +211,10 @@ static void esp_output_done(void *data, int err)
- {
- 	struct sk_buff *skb = data;
- 	struct xfrm_offload *xo = xfrm_offload(skb);
-+	struct net_device *dev = skb->dev;
- 	void *tmp;
- 	struct xfrm_state *x;
-+	struct net *net;
- 
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		struct sec_path *sp = skb_sec_path(skb);
-@@ -237,6 +239,8 @@ static void esp_output_done(void *data, int err)
- 		secpath_reset(skb);
- 		xfrm_dev_resume(skb);
- 	} else {
-+		net = xs_net(x);
-+
- 		if (!err &&
- 		    x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
- 			err = esp_output_tail_tcp(x, skb);
-@@ -245,6 +249,8 @@ static void esp_output_done(void *data, int err)
- 		} else {
- 			xfrm_output_resume(skb_to_full_sk(skb), skb, err);
- 		}
-+
-+		xfrm_output_crypto_put(net, dev);
- 	}
- }
- 
-@@ -501,6 +507,32 @@ int esp_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
- }
- EXPORT_SYMBOL_GPL(esp_output_head);
- 
-+static int esp_output_encrypt(struct xfrm_state *x, struct sk_buff *skb,
-+			      struct aead_request *req)
-+{
-+	struct crypto_aead *aead = crypto_aead_reqtfm(req);
-+	struct xfrm_offload *xo = xfrm_offload(skb);
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
-+	int err;
-+
-+	/* esp_output_done() passes these packets to xfrm_dev_resume() */
-+	if (xo && (xo->flags & XFRM_DEV_RESUME))
-+		return crypto_aead_encrypt(req);
-+
-+	if (!crypto_tfm_is_async(crypto_aead_tfm(aead)))
-+		return crypto_aead_encrypt(req);
-+
-+	if (!xfrm_output_crypto_hold(net, dev))
-+		return -ENETDOWN;
-+
-+	err = crypto_aead_encrypt(req);
-+	if (err != -EINPROGRESS)
-+		xfrm_output_crypto_put(net, dev);
-+
-+	return err;
-+}
-+
- int esp_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *esp)
- {
- 	u8 *iv;
-@@ -597,7 +629,7 @@ int esp_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
- 	       min(ivlen, 8));
- 
- 	ESP_SKB_CB(skb)->tmp = tmp;
--	err = crypto_aead_encrypt(req);
-+	err = esp_output_encrypt(x, skb, req);
- 
- 	switch (err) {
- 	case -EINPROGRESS:
-diff --git a/net/ipv6/ah6.c b/net/ipv6/ah6.c
-index 264a4e9456e..d9494b27c61 100644
---- a/net/ipv6/ah6.c
-+++ b/net/ipv6/ah6.c
-@@ -320,6 +320,8 @@ static void ah6_output_done(void *data, int err)
- 	u8 *icv;
- 	struct sk_buff *skb = data;
- 	struct xfrm_state *x = skb_dst(skb)->xfrm;
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
- 	struct ah_data *ahp = x->data;
- 	struct ipv6hdr *top_iph = ipv6_hdr(skb);
- 	struct ip_auth_hdr *ah = ip_auth_hdr(skb);
-@@ -345,6 +347,27 @@ static void ah6_output_done(void *data, int err)
- 
- 	kfree(AH_SKB_CB(skb)->tmp);
- 	xfrm_output_resume(skb_to_full_sk(skb), skb, err);
-+	xfrm_output_crypto_put(net, dev);
-+}
-+
-+static int ah6_output_digest(struct xfrm_state *x, struct sk_buff *skb,
-+			     struct ahash_request *req)
-+{
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
-+	int err;
-+
-+	if (!ahash_is_async(crypto_ahash_reqtfm(req)))
-+		return crypto_ahash_digest(req);
-+
-+	if (!xfrm_output_crypto_hold(net, dev))
-+		return -ENETDOWN;
-+
-+	err = crypto_ahash_digest(req);
-+	if (err != -EINPROGRESS)
-+		xfrm_output_crypto_put(net, dev);
-+
-+	return err;
- }
- 
- static int ah6_output(struct xfrm_state *x, struct sk_buff *skb)
-@@ -451,7 +474,7 @@ static int ah6_output(struct xfrm_state *x, struct sk_buff *skb)
- 
- 	AH_SKB_CB(skb)->tmp = iph_base;
- 
--	err = crypto_ahash_digest(req);
-+	err = ah6_output_digest(x, skb, req);
- 	if (err) {
- 		if (err == -EINPROGRESS)
- 			goto out;
-diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
-index ced910d44b4..ed896b8d920 100644
---- a/net/ipv6/esp6.c
-+++ b/net/ipv6/esp6.c
-@@ -246,8 +246,10 @@ static void esp_output_done(void *data, int err)
- {
- 	struct sk_buff *skb = data;
- 	struct xfrm_offload *xo = xfrm_offload(skb);
-+	struct net_device *dev = skb->dev;
- 	void *tmp;
- 	struct xfrm_state *x;
-+	struct net *net;
- 
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		struct sec_path *sp = skb_sec_path(skb);
-@@ -274,6 +276,8 @@ static void esp_output_done(void *data, int err)
- 		secpath_reset(skb);
- 		xfrm_dev_resume(skb);
- 	} else {
-+		net = xs_net(x);
-+
- 		if (!err &&
- 		    x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
- 			err = esp_output_tail_tcp(x, skb);
-@@ -282,6 +286,8 @@ static void esp_output_done(void *data, int err)
- 		} else {
- 			xfrm_output_resume(skb_to_full_sk(skb), skb, err);
- 		}
-+
-+		xfrm_output_crypto_put(net, dev);
- 	}
- }
- 
-@@ -533,6 +539,32 @@ int esp6_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
- }
- EXPORT_SYMBOL_GPL(esp6_output_head);
- 
-+static int esp_output_encrypt(struct xfrm_state *x, struct sk_buff *skb,
-+			      struct aead_request *req)
-+{
-+	struct crypto_aead *aead = crypto_aead_reqtfm(req);
-+	struct xfrm_offload *xo = xfrm_offload(skb);
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
-+	int err;
-+
-+	/* esp_output_done() passes these packets to xfrm_dev_resume() */
-+	if (xo && (xo->flags & XFRM_DEV_RESUME))
-+		return crypto_aead_encrypt(req);
-+
-+	if (!crypto_tfm_is_async(crypto_aead_tfm(aead)))
-+		return crypto_aead_encrypt(req);
-+
-+	if (!xfrm_output_crypto_hold(net, dev))
-+		return -ENETDOWN;
-+
-+	err = crypto_aead_encrypt(req);
-+	if (err != -EINPROGRESS)
-+		xfrm_output_crypto_put(net, dev);
-+
-+	return err;
-+}
-+
- int esp6_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *esp)
- {
- 	u8 *iv;
-@@ -629,7 +661,7 @@ int esp6_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
- 	       min(ivlen, 8));
- 
- 	ESP_SKB_CB(skb)->tmp = tmp;
--	err = crypto_aead_encrypt(req);
-+	err = esp_output_encrypt(x, skb, req);
- 
- 	switch (err) {
- 	case -EINPROGRESS:
-diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
-index c2cc88c8c36..71d5636854f 100644
---- a/net/xfrm/xfrm_ipcomp.c
-+++ b/net/xfrm/xfrm_ipcomp.c
-@@ -264,19 +264,26 @@ static void ipcomp_output_done(void *data, int err)
- {
- 	struct ipcomp_req_extra *extra;
- 	struct sk_buff *skb = data;
-+	struct net_device *dev = skb->dev;
- 	struct acomp_req *req;
-+	struct net *net;
- 
- 	req = ipcomp_cb(skb)->req;
- 	extra = acomp_request_extra(req);
-+	net = xs_net(extra->x);
- 
- 	xfrm_output_resume(skb_to_full_sk(skb), skb,
- 			   ipcomp_output_done2(extra->x, skb, err));
-+	xfrm_output_crypto_put(net, dev);
- }
- 
- static int ipcomp_compress(struct xfrm_state *x, struct sk_buff *skb)
- {
- 	struct ip_comp_hdr *ipch __maybe_unused;
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
- 	struct acomp_req *req;
-+	bool async;
- 	int err;
- 
- 	req = ipcomp_setup_req(x, skb, sizeof(*ipch),
-@@ -286,9 +293,16 @@ static int ipcomp_compress(struct xfrm_state *x, struct sk_buff *skb)
- 		goto out;
- 
- 	acomp_request_set_callback(req, 0, ipcomp_output_done, skb);
-+
-+	async = acomp_is_async(crypto_acomp_reqtfm(req));
-+	if (async && !xfrm_output_crypto_hold(net, dev))
-+		return ipcomp_post_acomp(skb, -ENETDOWN, 0);
-+
- 	err = crypto_acomp_compress(req);
- 	if (err == -EINPROGRESS)
- 		return err;
-+	if (async)
-+		xfrm_output_crypto_put(net, dev);
- 
- out:
- 	return ipcomp_output_done2(x, skb, err);
--- 
-2.43.0
-
+--yRkD54+AiWglhHLT--
