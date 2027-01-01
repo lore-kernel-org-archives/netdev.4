@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798787774;
-	b=CkQNB+9P6JRCU6S65MpaqBoyTsVEV6ydUasDsToXA4NkSwzlpbsc2gN6iludMd4Mb3Q1
-	 Sk5BV4CUkcV0+u9H0TtDt5hlWprIx1CAgIbk56Hcq+8YqqlnFyy3EE0WxFLrdloqDysUR
-	 lOsZ55oAmWP3GHghuxgWyKYtpKvfyJsY8pG2R8Imp5ndNWk5tHdSBCmJW1f9J+VVP2PYX
-	 HU5HjwT6oMXmHP16u3/luxI9dybNvipARX2vtObdwTbt/CacgbFZlTkI/la2OtUClSXuv
-	 e6gI5fVcnZ/nbwudnXMaI1kbEFPicswxdHo2hJJAe9KNU7OvnbDSVe4P10PJYQuElnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798787774;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BdZFNQ9qOJ85U5cAQeVt8CdRx+Wa5JVPJ0O1J5aiX6s=;
-	b=Pve6GgPHCt1o+4XEBfZw08meZi2fjQk06rHbPemrvdatwcMi9LmiBAWCIyeXi0JbyLnN
-	 0XvHEO5J4yGyb8KOUygwYGBB36wLBtN0yVH2v1AYUJBkhNb/kkphwXAy2lhY9agq8/4mU
-	 Bjev3bD0G66POvWZkOD/4nCC8/wLzh/cyW40E7crO29AVU+8eXYS2ZNiTuv9s1nxIPhzz
-	 BalgJOW/F3F9V86sRtYZaXy0bIQK+HTdJ5705GCZKoSFSPKfKamRAXVQSpeHHIFGt74VO
-	 X83FPtCSL1wlfq7WRa76bzqRMpcqC6KcayfPkJPavNurUTP6iXajGKjDMtR3p4zD29Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8gX+zIF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798787865;
+	b=BF7uolLiHXa0Dwel5eiqCMtxyRnUKdcPilVuz7mFqKIhDxxx1L0bDhycphFSJZR+LKd8
+	 ICpsSBizTXT2m505vOi61GDDe4G4r7lvVJ42fgMzUh/uzPXrh8Nxn1jJdVU5eG+rPsST6
+	 T2DZ3AWyaJQRvtQ6yR2G2Y/xnNoag7rDnti1StaBRL0LAgMoGARcvHXZdhGkuUJiptBLo
+	 8M3K8RL/9DVLe3pEVcQRntSFg3HEO4eCtocUQUQA+wcgDvoQYvfVQEqm3l9i/qOhb/L9c
+	 p+0iyxztYLBKFAk5fmuVPSEVgx5u7KDgn1DtSlXb0hlcDOwG8twnZoPGwl076jI4g5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798787865;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
+	b=VfpNk6AvgjdSJd8TKhOPwLrP/woqC9osmEy4ajHOqpJ/LAVBbeL+glP1gJE2jLrvieVP
+	 VrZ3Loo2s+s2rm/r7gsiSwA8PZS3XFMmSNZXKe09GHd0B4ap6PgXWmwJgu3MUnfK4414v
+	 lBiOy6+LJXU7FMOKfRHjokd/IUGO47co1uYDpy7PYZZKxviwVu/9wOuf4R7xthkV3b2E1
+	 yeHMJzxEddq0S1bkGhuLZf/husjtNYQKDyUUhwsltMUilc+PUihgjxtMxADnifh8gFI0d
+	 IRuiRmLPe3Qacwv2hi1orv3EkcspbA36LtlCbciZrL9CJqP+/G9sDaTw9OzWPsn6O4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHuaTnh6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD1D606A31F;
-	Fri,  1 Jan 2027 07:16:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F291A606A683
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 07:17:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F291A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8gX+zIF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1761F000C4;
-	Fri,  1 Jan 2027 07:16:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798787774;
-	bh=BdZFNQ9qOJ85U5cAQeVt8CdRx+Wa5JVPJ0O1J5aiX6s=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q8gX+zIFkZKXFxxE6OuHBCU94tfBKmE+XFArNFIijM2OTWxfFbWLccaOh/Wp6sMcD
-	 eoNo3Y88qEXysz7atj3oaegexgJp2zNUfrd1ZLiEaOg3sj6KWhxT0YeGLrZNJ6Qa3Y
-	 P/93F8X0BAmx6uZURpCqmo/FfUIxW4LsnRZYTI0UbTXXimOfEQImOABHl/4rYAEIN7
-	 IU99zp3FjijzHLOb3TiCZueWAZ1muX9Lc7zmxFRT5rS6YYyuAKecjV47S8ybZAGZjT
-	 UaS2N4yEWzubHJIZPK0ngCR9dgf6crUsMeGvkL3/FgBd5kYEah20b9L3PH7x0z5CqM
-	 qmEbWafrSs0mw==
-Subject: Re: [PATCH net] nfc: st-nci: shut down SE timers on remove
-From: netdev-bot+sashiko@kernel.org
-To: congnt264@gmail.com
-Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Fri, 01 Jan 2027 07:16:13 +0000
-Message-ID: <179878777316.2435140.849790600917693265@kernel.org>
-In-Reply-To: <20261230151556.827283-1-congnt264@gmail.com>
-References: <20261230151556.827283-1-congnt264@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHuaTnh6
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6d9f4089debso7679441a12.3
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 23:17:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798787863; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NONGRE43YSWgFRpLBsAwZiKVuRA0mAbTMudEb4vfMpId56MceVACfJ4YDgP1nlriqL
+         LfVRLuenigVff3/ClkJeupieq2glOyi2NisYdc27UMRs5KkJaBE/idfV74Tczvp71ewF
+         LSMcw3Fq2sHryCquaQ4Rip9W6G8VganNW150XB4eC90R9fWVjLxTM5YyuUN2bjaQYZbc
+         +yi0EcmhZuMKH4tci3lgLxbZRjMxh9iezcSBP7g0pDAcya1FmFHP1Dk6OgdBEyId0q1h
+         Tb2IRdRCgoZlvy9VSPcvbuOnM2puJRTyzW4nI9RqXtv0C6/H/tOhf2X6tRMxzUEES8rD
+         a+hg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
+        fh=TOlkCERjGMwhk7Us+vX9TuVjeri0+7V2A3QcsK3lyxo=;
+        b=PAunp96TQKAr2OOYv9Yl5vC5Etj6UoK/CCW8FOo92wnmhB1Z32anW+/1ZtQ9BjcXF8
+         mg6O5SHDcew+V2nzWLhrl3zkOwI73glnLKemoHOa/1zU1jBlC73FJ6RfYNSIARw1as8f
+         lnxxmCKBdIUakID8M3r8ONRJMhkYu072aDmizSi6hfDmrTBVkRSUHrWfUVvgqt//rqij
+         fom/yilF4LIujBKZ49Horn4mYPHGqlJ/9M/ItVVONj7UlsTrhPs0DKZEhfKS4kB4d2b0
+         OqbBcX9NcdrwPT2DmG7z4DlnSW34EDV2x6Z+0PA/XpSf4yo7bWScSMEfBaQ0fROAc4JE
+         MzgA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798787863; x=1799392663; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
+        b=ZHuaTnh63Dtp8v2+N/zKAhYCsW0FtRl39lqpp0n/PrXM59EULk0OvljRIu3OYY52+y
+         LpuLTfa3I6kFiIJ7P0SF3362+lFKCEASDOEKoKUFIlog3OuZHA5+db/bTFSQ9OKEX2NL
+         vHLg1e4RQfnPCWvXpp3dNkeFiGuslnOqOmV4PJoJvwZRCv0+oNIsq4eEUpZRHg4D8bgJ
+         QPhi9kIGSXsyK1x++7W6F65iJyJEsBP+if6ZoF9WQAOxoqpjbh1DqCymWNFgeEwNNPBe
+         ih1q2zPNz99STFQ81AOnjDu31Ufe3/egzatFx5mizbzaSdaznrZJe0hM1rK1ieFjjMWm
+         ph5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798787863; x=1799392663;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
+        b=f6pUmV7tLqYfu/xJdq3eWy7/ZKI6iV40C2Qjephjexbt6756g3sCdpnPJ6c/zGsvJl
+         S2Lo1tmdFPJcZlUndYh2pJC9gzMC7w7wnl2t9lEQsn0ZiubcrAv04aL5C5J8BsybeAYf
+         W3xHhImgm4q1jipmXQVY0aaxc9KXNBLGfw0UktYkvpaMAh+nFY/7WyNbQfhwTCfE0Tqb
+         EpHXNOZxRuFgXrrWL3cDzFr3G4LPr8X7FehiqPCQfeptxRqPaiqegMGvK4DNb3d8M/x7
+         u2PzeV1hOv/kyDuu04/JBAx58RCb7Z6/WlCj0ULAFmLAtp3nAdZyDQQh3l5VDOMUnWBA
+         hPzA==
+X-Gm-Message-State: AB4q+uFjDINESte8dKND9ux4BLjA8wzEzkJ+9mW+W7RTyADg7eXzAkOX
+	6qMOurEcdu1cvyA8K4h23fV6Quv4zjYVuvwDUhOUl176uf/yIvmV3aZ6VyQh+kQc7CfoVT8/aee
+	v0RsEQB4nEsuFXzfaVCQT2ul8TKk/dFE=
+X-Gm-Gg: AZFdTZdy+CwKNPuA7OGAFVDnm78Fg/vMwIf08hBihuY3lm6zsJM5w24qX0ljlILPUAW
+	gyewD6kFyO1/JtlVubzsWJtkqRY9TesnZCgj3C0FL0WiHEIMFzO7eZ895y02HjbxF9eo0jnrnJF
+	VnUfO6yxNffOJ6WfXebecl+3f5DR5jfhgNE7md53QRTF52d0HufmOomIg7M5XzQtRh/K2ZYV/qv
+	daXRvjrlSGeXm4wh8KJsKwFRoFZ5OTg0UE/F2qmZ/DOz5dtk5BeB28PwMs6kHhQlqhjxrcDaqxI
+	b8hMD5vqRW6e3UTzyZ5ETRkY/gWqbkYPDsEy7KBKeI0V9KFJg0zJyyhL3uEyNtiwLXmDjNfoBav
+	rQ97l8IlpQs3rOyEq7dBPd2w6Kqj5vMO4FzflavnZrMjUlEh6jgcJU3HRXA==
+X-Received: by 2002:a05:6402:5c9:b0:6e4:3e6f:c211 with SMTP id
+ 4fb4d7f45d1cf-6e43e6fc3ecmr283405a12.40.1798787863289; Thu, 31 Dec 2026
+ 23:17:43 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,396 +103,100 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 (1) · High: 1 (7) · Medium: 1 (1) · Low: 1 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] st_nci_remove() calls st_nci_se_deinit() only after ndlc_close()
-  and nci_unregister_device() have returned, so bwi_timer stays live…
-- [Medium] st_nci_se_deinit() shuts down a pending bwi_timer without
-  completing the outstanding se_io request.
-- [Low] The patch removes the only read of st_nci_se_info.bwi_active.
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the secure
-  element or NFC controller can make the driver invoke se_info.cb with…
-- [High] This problem wasn't introduced by this patch, but the st21nfca
-  driver has the same deinit logic that this commit message calls…
-- [High] This problem wasn't introduced by this patch, but ndlc_remove()
-  cancels t1_timer, t2_timer and sm_work before calling st_nci_remove(),…
-- [High] This problem wasn't introduced by this patch, but
-  st_nci_se_wt_timeout() is a timer_list callback running in softirq…
-- [High] This problem wasn't introduced by this patch, but
-  st_nci_i2c_probe() and st_nci_spi_probe() return the error from…
-- [High] This problem wasn't introduced by this patch, but
-  nci_hci_dev->msg_rx_work is queued on the system workqueue and is…
-- [High] This problem wasn't introduced by this patch, but nfc_se_io()
-  does not check dev->shutting_down, unlike nfc_enable_se(),…
-- [High] This problem wasn't introduced by this patch, but several HCI
-  response parsers in drivers/nfc/st-nci/se.c trust lengths and indexes…
-- [Medium] This problem wasn't introduced by this patch, but
-  ndlc_remove() purges rcv_q and send_q and not ack_pending_q, so frames…
-- [Low] This problem wasn't introduced by this patch, but st_nci_probe()
-  calls nci_register_device() before st_nci_se_init(), so the device is…
-
---
-
-nfc: st-nci: shut down SE timers on remove
-
-This commit calls st_nci_se_deinit() from st_nci_remove(), between
-nci_unregister_device() and nci_free_device(). It also makes
-st_nci_se_deinit() shut down bwi_timer and se_active_timer unconditionally
-with timer_shutdown_sync(). The aim is to stop either timer from firing
-after ndev and info have been freed.
-
-> diff --git a/drivers/nfc/st-nci/core.c b/drivers/nfc/st-nci/core.c
-> index 1ad3275e6c14e..f535c8ecc3ff4 100644
-> --- a/drivers/nfc/st-nci/core.c
-> +++ b/drivers/nfc/st-nci/core.c
-> @@ -166,6 +166,7 @@ void st_nci_remove(struct nci_dev *ndev)
->  	ndlc_close(info->ndlc);
->  
->  	nci_unregister_device(ndev);
-> +	st_nci_se_deinit(ndev);
-
-[Severity: High]
-Can bwi_timer still expire while nci_unregister_device() is tearing down the
-resources its callback uses?
-
-The timer stays live until ndlc_close() and nci_unregister_device() have both
-returned. If an SE_IO request or ST_NCI_EVT_WTX_REQUEST armed it shortly
-before removal, this can happen:
-
-CPU0
-st_nci_remove()
-  nci_unregister_device()
-    destroy_workqueue(ndev->tx_wq);
-    list_del(&conn_info->list);
-    nfc_remove_device()
-      device_del()
-        devres_release_all(dev);    <- frees conn_info
-
-CPU1 (timer softirq)
-st_nci_se_wt_timeout()
-  nci_hci_send_event()
-    nci_hci_send_data()
-      conn_info = ndev->hci_dev->conn_info;
-      conn_info->max_pkt_payload_len
-      nci_send_data()
-        queue_work(ndev->tx_wq, &ndev->tx_work);
-
-nci_hci_send_data() in net/nfc/nci/hci.c only checks conn_info for NULL, and
-hci_dev->conn_info is not cleared when devres frees it. Depending on timing,
-the callback could use the freed conn_info, walk conn_info_list while it is
-being emptied without a lock, or queue tx_work on the destroyed tx_wq.
-
-Would it make sense to shut down bwi_timer before ndlc_close() and
-nci_unregister_device()?
-
-Moving the whole st_nci_se_deinit() call earlier doesn't look safe as is.
-st_nci_control_se() relies on se_active_timer to end this wait, which has no
-timeout:
-
-	wait_for_completion_interruptible(&info->se_info.req_completion);
-
-So se_active_timer needs to keep working until nfc_unregister_rfkill() has
-synchronized on device_lock.
-
-[Severity: High]
-This is a pre-existing issue, but can a new SE_IO request still enter
-st_nci_se_io() while nci_unregister_device() is running?
-
-nfc_unregister_rfkill() sets dev->shutting_down under device_lock, and
-nfc_enable_se() and nfc_disable_se() check it. nfc_se_io() in
-net/nfc/netlink.c does not:
-
-	if (!device_is_registered(&dev->dev)) {
-		rc = -ENODEV;
-		goto error;
-	}
-
-	if (!dev->dev_up) {
-		rc = -ENODEV;
-		goto error;
-	}
-
-nci_close_device() doesn't clear dev_up, and device_is_registered() stays true
-until kobject_del(), which device_del() calls after devres_release_all().
-
-With an SE enabled, an NFC_CMD_SE_IO request in that window could reach
-st_nci_se_io()->nci_hci_send_event()->nci_hci_send_data() and use the freed
-conn_info, or call queue_work() on the destroyed tx_wq.
-
-Should nfc_se_io() also reject the request when dev->shutting_down is set?
-
->  	nci_free_device(ndev);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can hci_dev->msg_rx_work still
-be pending or running when nci_free_device() is called here?
-
-nci_hci_data_received_cb() in net/nfc/nci/hci.c queues it on the system
-workqueue:
-
-	skb_queue_tail(&ndev->hci_dev->msg_rx_queue, hcp_skb);
-	schedule_work(&ndev->hci_dev->msg_rx_work);
-
-nci_unregister_device() only destroys cmd_wq, rx_wq and tx_wq. Nothing in
-net/nfc/nci cancels or flushes msg_rx_work, and nci_hci_deallocate() is just:
-
-	kfree(ndev->hci_dev);
-
-If an HCI command or event arrives shortly before removal, could
-nci_hci_msg_rx_work() then run on the freed hci_dev, ndev and info?
-
-The separate HCI core calls cancel_work_sync() on its own msg_rx_work. Is the
-same needed here, after rx_wq is drained and before these structures are
-freed?
-
->  }
->  EXPORT_SYMBOL_GPL(st_nci_remove);
-
-[Severity: High]
-This is a pre-existing issue, but does st_nci_remove() re-arm the ndlc timers
-and work that its caller has just cancelled?
-
-ndlc_remove() in drivers/nfc/st-nci/ndlc.c does:
-
-	timer_delete_sync(&ndlc->t1_timer);
-	timer_delete_sync(&ndlc->t2_timer);
-	...
-	cancel_work_sync(&ndlc->sm_work);
-
-	st_nci_remove(ndlc->ndev);
-
-If the device is up at removal, ndlc_close() and nci_close_device() then send
-commands through st_nci_send()->ndlc_send(), which calls:
-
-	schedule_work(&ndlc->sm_work);
-
-llt_ndlc_send_queue() arms t1_timer and t2_timer for each frame written. The
-first ndlc_close() has already disabled the chip interrupt, so no
-acknowledgement can arrive to stop them.
-
-Nothing cancels the timers or sm_work again before ndev is freed and devres
-frees ndlc. Can they then run on freed memory?
-
-Could they be shut down after nci_unregister_device() and before
-nci_free_device()?
-
-[Severity: Medium]
-This is also a pre-existing issue, but does ndlc_remove() leak the skbs left
-on ack_pending_q?
-
-After st_nci_remove() returns, only two of the three queues are purged:
-
-	skb_queue_purge(&ndlc->rcv_q);
-	skb_queue_purge(&ndlc->send_q);
-
-llt_ndlc_send_queue() moves every frame it writes to ack_pending_q, so any
-frame not yet acknowledged at removal is never freed.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but what happens if
-devm_request_threaded_irq() fails after ndlc_probe() has succeeded?
-
-st_nci_i2c_probe() in drivers/nfc/st-nci/i2c.c only logs the error and returns
-it, and st_nci_spi_probe() in drivers/nfc/st-nci/spi.c does the same:
-
-	if (r < 0)
-		nfc_err(&client->dev, "Unable to register IRQ handler\n");
-
-	return r;
-
-ndlc_remove() is not called, so st_nci_remove() and st_nci_se_deinit() never
-run. The nfc device stays registered while devres frees info, ndlc and phy.
-
-Would a later NFC_CMD_DEV_UP then reach st_nci_open() and use the freed info?
-
-	if (test_and_set_bit(ST_NCI_RUNNING, &info->flags))
-
-[Severity: Low]
-This is a pre-existing ordering question rather than a confirmed bug, and it
-was not introduced by this patch. Could st_nci_probe() call st_nci_se_init()
-before nci_register_device()?
-
-	r = nci_register_device(ndlc->ndev);
-	...
-	return st_nci_se_init(ndlc->ndev, se_status);
-
-The device is visible to userspace before req_completion, both timers and
-se_status are initialized.
-
-No crash was confirmed from this. The paths that use se_info need a response
-from the chip, and the I2C and SPI probe functions request the interrupt that
-delivers responses only after st_nci_se_init() has returned.
-
-Swapping the order would remove that dependency.
-
-> diff --git a/drivers/nfc/st-nci/se.c b/drivers/nfc/st-nci/se.c
-> index 607ec768eb7b4..8ab18cb23386d 100644
-> --- a/drivers/nfc/st-nci/se.c
-> +++ b/drivers/nfc/st-nci/se.c
-> @@ -751,10 +751,8 @@ void st_nci_se_deinit(struct nci_dev *ndev)
->  {
->  	struct st_nci_info *info = nci_get_drvdata(ndev);
->  
-> -	if (info->se_info.bwi_active)
-> -		timer_delete_sync(&info->se_info.bwi_timer);
-> -	if (info->se_info.se_active)
-> -		timer_delete_sync(&info->se_info.se_active_timer);
-> +	timer_shutdown_sync(&info->se_info.bwi_timer);
-
-[Severity: Medium]
-Does this leak the struct se_io_ctx when an SE_IO request is outstanding at
-removal?
-
-nfc_genl_se_io() allocates the context, and st_nci_se_io() stores it in
-info->se_info.cb_context and arms bwi_timer. After that, only se_io_cb()
-frees it.
-
-If the device is removed before a response or timeout, timer_shutdown_sync()
-dequeues the timer without running st_nci_se_wt_timeout(), so this call never
-happens:
-
-	info->se_info.cb(info->se_info.cb_context, NULL, 0, -ETIME);
-
-The context is then never freed, and userspace gets no NFC_CMD_SE_IO
-completion or error.
-
-Should st_nci_se_deinit() complete the outstanding request exactly once? A
-pending timer alone doesn't show that cb_context is still owned, because
-ST_NCI_EVT_WTX_REQUEST can re-arm bwi_timer after the context was consumed.
-
-> +	timer_shutdown_sync(&info->se_info.se_active_timer);
->  
->  	info->se_info.se_active = false;
->  	info->se_info.bwi_active = false;
-
-[Severity: Low]
-This isn't a bug, but is bwi_active still needed?
-
-The check removed from st_nci_se_deinit() was its only reader in st-nci. The
-field is still declared in struct st_nci_se_info in
-drivers/nfc/st-nci/st-nci.h and assigned in several places in se.c, but
-nothing reads it any more.
-
-Could it be removed, or used to track whether an se_io callback is still
-outstanding at deinit?
-
-[Severity: Critical]
-This is a pre-existing issue, but can the secure element or NFC controller
-make the driver call se_info.cb with no request outstanding?
-
-st_nci_hci_apdu_reader_event_received() in drivers/nfc/st-nci/se.c calls it on
-every ST_NCI_EVT_TRANSMIT_DATA:
-
-	timer_delete_sync(&info->se_info.bwi_timer);
-	info->se_info.bwi_active = false;
-	info->se_info.cb(info->se_info.cb_context,
-			 skb->data, skb->len, 0);
-
-st_nci_se_wt_timeout() also calls it on every expiry. Neither function checks
-for a pending request or clears cb and cb_context, while se_io_cb() frees the
-context on every call.
-
-Wouldn't any of these sequences use cb_context after it was freed, and then
-free it again?
-
-  - a response that arrives after st_nci_se_wt_timeout() has already run
-  - two ST_NCI_EVT_TRANSMIT_DATA events for one request
-  - ST_NCI_EVT_WTX_REQUEST after completion, followed by bwi_timer expiring
-
-If no SE_IO was ever issued, cb is NULL and is called anyway.
-
-Could cb and cb_context be claimed and cleared atomically before the callback
-is invoked?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can st_nci_se_wt_timeout()
-sleep in softirq context?
-
-It is a timer_list callback and calls se_info.cb directly. For netlink SE_IO
-requests that is se_io_cb() in net/nfc/netlink.c, which does:
-
-	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
-	...
-	genlmsg_multicast(&nfc_genl_family, msg, 0, 0, GFP_KERNEL);
-
-This path is taken whenever the secure element doesn't answer within
-wt_timeout.
-
-Could the timeout handling move to a work item, as st21nfca does with
-timeout_work?
-
-[Severity: High]
-This is a pre-existing issue in a different driver, but does st21nfca need the
-same change?
-
-st21nfca_se_deinit() in drivers/nfc/st21nfca/se.c still has the conditional
-deletes that this commit message describes as insufficient:
-
-	if (info->se_info.bwi_active)
-		timer_delete_sync(&info->se_info.bwi_timer);
-	if (info->se_info.se_active)
-		timer_delete_sync(&info->se_info.se_active_timer);
-
-st21nfca_se_wt_work() clears bwi_active, and ST21NFCA_EVT_WTX_REQUEST re-arms
-bwi_timer without setting it. A WTX request received after a timeout therefore
-leaves a pending timer that st21nfca_se_deinit() skips.
-
-st21nfca_hci_remove() in drivers/nfc/st21nfca/core.c also runs the deinit
-before unregistering the device:
-
-	st21nfca_se_deinit(hdev);
-	nfc_hci_unregister_device(hdev);
-	nfc_hci_free_device(hdev);
-	kfree(info);
-
-Since timer_delete_sync() doesn't prevent re-arming, an event arriving in
-between could queue the timer again. Can info be freed with bwi_timer still
-pending in either case?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but do the HCI response parsers in
-drivers/nfc/st-nci/se.c trust indexes and lengths supplied by the controller?
-
-In st_nci_hci_load_session(), pipe_info[2] is copied from skb_pipe_list->data
-and used as an index without a bounds check:
-
-	ndev->hci_dev->pipes[pipe_info[2]].gate =
-				st_nci_gates[j].gate;
-	ndev->hci_dev->pipes[pipe_info[2]].host =
-				dm_pipe_info->src_host_id;
-
-pipes[] has NCI_HCI_MAX_PIPES (128) entries. Would a pipe id from 128 to 255
-write past it into the adjacent gate2pipe[] table?
-
-The same function reads a struct st_nci_pipe_info from skb_pipe_info->data
-without checking the skb length.
-
-In st_nci_control_se(), the loop can end with i equal to sk_host_list->len
-when se_idx is not in the list. Does this then read one byte past the received
-data?
-
-	host_id = sk_host_list->data[i];
-
-In st_nci_se_get_bwi(), i can be incremented twice after the loop bound check.
-With i at 32 and both the TA and TB bits set, does this read atr[34] of the
-33-byte atr[] array?
-
-	return info->se_info.atr[i] >> 4;
-
->  }
->  EXPORT_SYMBOL(st_nci_se_deinit);
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230151556.827283-1-congnt264%40gmail.com
+References: <20270101065211.22132-1-zayy4699@gmail.com> <179878653793.3287.685754091335599944@kernel.org>
+ <CAJYdxaprVgQPZ06WNRSk9wyZOM_jjF2qJrex8xSvwe7enWa9ww@mail.gmail.com>
+In-Reply-To: <CAJYdxaprVgQPZ06WNRSk9wyZOM_jjF2qJrex8xSvwe7enWa9ww@mail.gmail.com>
+From: zay yar <zayy4699@gmail.com>
+Date: Fri, 1 Jan 2027 13:47:31 +0630
+X-Gm-Features: Aa3M54qFwYbIPLljjMup9FReJ15s10yFukzH5dMcpXYWtOzV4ZFGHCmwLLFJ_xk
+Message-ID: <CAJYdxapABGNLniyRmiVCPFeq53WHp2njnH8FdLtLssODF-g2qw@mail.gmail.com>
+Subject: Re: [PATCH net] net/smc: fix NULL dereference during DELETE_LINK handling
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, alibuda@linux.alibaba.com, 
+	dust.li@linux.alibaba.com, sidraya@linux.ibm.com, mjambigi@linux.ibm.com, 
+	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+	tonylu@linux.alibaba.com, guwen@linux.alibaba.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, gregkh@linuxfoundation.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi,
+
+The issue was discovered through source code inspection of the SMC-R
+DELETE_LINK handling path, specifically the interaction between
+smc_llc_delete_link_work() and __smcr_link_clear().
+
+I reproduced the issue in a two-VM SMC-Rv2/RXE environment using an
+instrumented peer to send a DELETE_LINK request targeting the
+receiving link. The unmodified KASAN-enabled Linux 7.3.9 target
+panicked due to a NULL pointer dereference.
+
+After applying the fix, the same test completed without a kernel panic
+or KASAN report. Normal link management and connection teardown were
+also tested successfully with an unmodified peer.
+
+The crafted request required an instrumented peer. I have not
+confirmed whether an unmodified peer can trigger the same condition.
+
+Best regards,
+Zay Yar Htet
+
+
+=E1=81=82=E1=81=80=E1=81=82=E1=81=87 =E1=80=87=E1=80=94=E1=80=BA =E1=81=81=
+=E1=81=8A =E1=80=9E=E1=80=B1=E1=80=AC=E1=80=80=E1=80=BC=E1=80=AC =E1=80=90=
+=E1=80=BD=E1=80=84=E1=80=BA =E1=81=81=E1=81=83:=E1=81=83=E1=81=87 =E1=81=8C=
+ =E1=80=90=E1=80=BD=E1=80=84=E1=80=BA zay yar <zayy4699@gmail.com> =E1=80=
+=9B=E1=80=B1=E1=80=B8=E1=80=81=E1=80=B2=E1=80=B7=E1=80=9E=E1=80=8A=E1=80=BA=
+=E1=80=99=E1=80=BE=E1=80=AC -
+>
+> Hi,
+>
+> The issue was identified through source code inspection of the SMC-R DELE=
+TE_LINK handling path, particularly the interaction between smc_llc_delete_=
+link_work() and __smcr_link_clear().
+>
+> I subsequently reproduced the issue in a two-VM SMC-Rv2/RXE setup using a=
+n instrumented peer to send a DELETE_LINK request targeting the receiving l=
+ink.
+>
+> The unmodified KASAN-enabled Linux 7.3.9 target triggered a NULL pointer =
+dereference in smc_llc_delete_link_work() and panicked.
+>
+> With the patch applied, the same test completed without a KASAN report or=
+ kernel panic. Normal link management and connection teardown were also tes=
+ted with an unmodified peer.
+>
+> The crafted DELETE_LINK request required an instrumented peer; I have not=
+ established that the same condition can be triggered by an unmodified peer=
+.
+>
+> Best regards,
+> Zay Yar Htet
+>
+>
+> =E1=81=82=E1=81=80=E1=81=82=E1=81=87 =E1=80=87=E1=80=94=E1=80=BA =E1=81=
+=81=E1=81=8A =E1=80=9E=E1=80=B1=E1=80=AC=E1=80=80=E1=80=BC=E1=80=AC =E1=80=
+=90=E1=80=BD=E1=80=84=E1=80=BA =E1=81=81=E1=81=83:=E1=81=82=E1=81=85 =E1=81=
+=8C =E1=80=90=E1=80=BD=E1=80=84=E1=80=BA <netdev-bot+sinfo@kernel.org> =E1=
+=80=9B=E1=80=B1=E1=80=B8=E1=80=81=E1=80=B2=E1=80=B7=E1=80=9E=E1=80=8A=E1=80=
+=BA=E1=80=99=E1=80=BE=E1=80=AC -
+>>
+>> Hi!
+>>
+>> This is an automated message. This series looks like a fix, but its
+>> commit messages seem to be missing some information:
+>>
+>>  - How the issue was discovered, e.g. hit in production, hit during
+>>    development, syzbot report, manual code inspection, LLM or static
+>>    analysis tool scan.
+>>
+>> Please do not repost the series just to address the above. Instead,
+>> reply to this email with the missing information, so that reviewers
+>> can take it into account.
+>>
+>> *IMPORTANT*: If you do repost (for other reasons) - please include
+>> the relevant info in the cover letter or commit messages.
+>> --
+>> The evaluation is done by an LLM so it may be wrong, if you think
+>> that is the case please reply and explain.
