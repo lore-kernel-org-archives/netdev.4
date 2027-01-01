@@ -1,61 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798779653;
-	b=AT0UQFm4dIDUxlbsDpMq6z84rb0K9w2QUGuxHYLKxl9FGGG27gisNwyayC0Rowbtys/Q
-	 v1sotZND47zC9dFDp4w5oDjI2t9XWCqe9AXNEaYA8mmjR2/XgN3DHbMCJHjxPdydXNdtm
-	 FOWBFRgWFpE4bo7kEDhhUGcVCcnw8YSi969juSgW/+n+UG8YhWtESLHITLvCZF9G8dojU
-	 Aryaq08LE47GY8xKxMe1bGD74Fdyb0VIhdD6lCMIAVgLSWtZ6jULXrdLQOcoIMHskI9Cd
-	 zI5zUBnU/S8pdx2e8+a5IKuYiEP//V4bwAJEtLcBJTU/CurHP5AGtEPZhwGsXQ6yx7Q==
+	t=1798779659;
+	b=AZE+qGAblHextQHOyIw44l5h938LDrprFGReRop1LUjOKNZVz8AbOv2KQ333c+ngfcqh
+	 26qdxNNl3HLLasFVdlDJRgb/IFGVq7b2I955PthiHjHI40fufNb0z5vnichSDUUWTXX4n
+	 xjS1IS8RxjE2RE2RzCWq1G4L95iEEmd3QpxiZSBYzZExdNoInFDNuITVBSo1JDYlQcrC9
+	 qWq9+GTK6voD4jexkpCoHdOz6lMeUw+bS6hTtFlOb+pIwq8RGcoxWx6vQVQ9L+jJre9xy
+	 /Jt1Ilk2DotBx65Pwp6OKwOj+S3UkH8baOqlUX3H3HbNuiKBTUgRp1SWlH5k0OKhKkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798779653;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+35EX3mg8A2fiP8Nj5dMOmGppHU8cWHAgJpbcPYroOI=;
-	b=DMfQfNwidPiQalR1vVphvIrKhMvyLVds1zYUpZDkSCi6mvDr1llzT6vPmCf9Cpb+oZsZ
-	 1fwyotoIzeIRA+0tZw09PIlbwoY8/JuXfuN4X0g10n2XAXUglkYeP4VVB5ideyKWld1pU
-	 kbkFhEew6+hzr/evklo6400FiI5yM/CtlMH5dxDbiEudhs9lL4VMs9Pau8hKb7FFGc4kS
-	 LTT8WV1NL49fPZPApeB7B3joYbBr4OgZ1AUEpiOx7GQAbcJHHfPV05Fg+CKdIaq//PgNO
-	 WReRa/XBfF1KTJiBBrkO4jWEDr9x7hMq+BFi7/DTV1Lhf4PVbgJhQq89KEEvAcCFkrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779659;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XqvRlpal8Oi74hYir1mbwgV3SEvXR6uWuGt+GE2VhP4=;
+	b=X5eKLXDFWJKgxJDkbXpYWyhGrevTHvGQH4wen+Trecnq7vZb3QepPtFZ8r3BoEaM2sLL
+	 +PXK2U7+HEy/n3O/en3uY+o4E4RKz9bg2YtsFAy6oHFooGHTavvtCx07JDhXLLKGVPPXS
+	 e7CTyCAvcVFISWCfpCWhW6LMMTGC8j1jeSL4Vk1OQeP0xosJ6xKvbYbs4c6lLxW6CnN6T
+	 wkJBbbsEHb2I24gGqE6dBm0t1MtYiSsFeKCsUqcws2gAjRBbH+JLV9WG0sL0SlJ812fHn
+	 c9SEJhUyauW6GKFSrVeWAZYfBOCCN00vmJqbtxUSeesq7kA1fBRb3SA1Pw8wuF7JyFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRCqHAml;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhD3kdYp;
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D56A606A31F;
-	Fri,  1 Jan 2027 05:00:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8CE606A68F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 05:00:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF8CE606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRCqHAml
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B5F71F000C4;
-	Fri,  1 Jan 2027 05:00:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798779653;
-	bh=+35EX3mg8A2fiP8Nj5dMOmGppHU8cWHAgJpbcPYroOI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RRCqHAmlWfRPHAtY+8qfvHa6o304mbwwbWxAgxZqo1rMGMCHE7Lg5sdx7CtLJ+zb/
-	 sB3zJWjFjEyaUSODqKtcRsv3zcE46ifSwyD/jUpEjCdsnOWdeJiOVQudeXXBDXdJ20
-	 xQV/TndgvYH9c6yM8wYup9gNvulx1zvtVURqsTon+g0pK3F8MSm1fyleK42ohqab0/
-	 qISlGpqtZAmK4fDEdACO+SNqAq70hPVK4Ms8W0G0uEl5wM5De4YZEILLqY6R0uyIb1
-	 av44p0iSajVR4B+CAJd+P5MDaS1ViZwbzQe/BEe/OlPE3zYgqJedFBYuSzsfuRaton
-	 mYJ9bCEeV2TMQ==
-Subject: Re: [PATCH net 01/11] net: enetc: make enetc_stop() wait for pending
- ndo_xdp_xmit()
-From: netdev-bot+sashiko@kernel.org
-To: wei.fang@oss.nxp.com
-Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, wei.fang@nxp.com,
- imx@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Fri, 01 Jan 2027 05:00:51 +0000
-Message-ID: <179877965178.2435140.7266617167164512530@kernel.org>
-In-Reply-To: <20261229020022.2017011-2-wei.fang@oss.nxp.com>
-References: <20261229020022.2017011-2-wei.fang@oss.nxp.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhD3kdYp
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b8f37c79b2so84088427b3.1
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 21:00:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798779658; x=1799384458; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XqvRlpal8Oi74hYir1mbwgV3SEvXR6uWuGt+GE2VhP4=;
+        b=bhD3kdYp0i9D04P233kk+cEbeKUX3Xw6J+Vq3THDYWsyRHVb2wlaKmHp28Je6aBfGI
+         jeYkKTnjdyphcMAFMwj6SvFPmxEDeg8E1uu54bRxszMwDKOlMrknhMjIvlcmyul40R+K
+         lzcUvWc3CXfj+lR//gLEkmNkMghYXe8I25xVDDy3Ka0q8VAyUWPP38TKxFL1fA9T4QYa
+         NJ5Wmg+F0g9SSTBYhRorJbkX35pNJrxLtJtchkCji23WYFHTcAwUNob77/+sGR08f6iM
+         8AXROtUYfwYgxJwK5iiLXdx2H7wq7n3KyvpVVcxzZnnSb2Md7jXjSqBJZq4ZKslTbl1G
+         B7dQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798779658; x=1799384458;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XqvRlpal8Oi74hYir1mbwgV3SEvXR6uWuGt+GE2VhP4=;
+        b=G/m97MkbW/a3cuZe66mF8NNZdFhardvvqH4YjsuLPtH0hbjH6Leao863x4+dgtUHng
+         /qfDncuAJ4UD9nmMIGjLG9lwCC0ABhPN6nygpSg70GXYDBqISwD3WTSdlAV9TEgbznUb
+         mPG1kKqvlW1aa4iScddcvG1bjBwvI9J/R7xhpJ/Z+rDDxjCqSP66qP/fYjmCWTkvyzNa
+         Oz0FSrZpPbgCZrRKqiuj8WqBagM+qEFEwhQ7kX7Y6wyKU3wHPjc+KTWIlwpO5QkAi2GA
+         ACPfQtJFfw8eH33/bTIyhaRnU9CIpOw+vRotWaSMhOZf50l7WmTB7ztrggtpEpuagPug
+         9Q3A==
+X-Forwarded-Encrypted: i=1; AL+hErH8Dyt1SREdEDrP/5ILMtoF+5nYyU4LxdIszayHEhkGlpXRTOe4pF/tSEsQ4LfdJW4ohFTZFJQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGb4soSF129huv0ZoNcsOAnWuT4DbvFbuBCprXRG5+2GN3YlG1t
+	aC8mZRY702S+i6vTgGppZaFiIvvKltpgZ+ZFiMcCxgowcd5qJp+W//G1
+X-Gm-Gg: AZFdTZftJbdXtwDCGk0OVla3C+L6tpBBgpA4fbAPpbJTQK+pfMgHaPNCg2sbgdh9aLv
+	jzhLusUiGm4PPW4Ll+7FhAGAgRW5HIH+ylcXUjloPMuMh42iDpjUEcmBSDmEbIE6ijl84kwZsP4
+	qbWijVHbsb1QPkcS4DFsc85sxJXwwUUOCcXFkyeIxms+DvV6MCmNZe9+Bc1XslksUC6I7NVdouQ
+	VXANCBbCMYMJeYLHBXasb7yNsuB2l7tu4IUumS+nZkUrMPxhVSYB5N7TxDuz0PYW6Lm/2yn0rO1
+	0nHHcJY/oZhE+LffNy1SCpim7jqkH2R9N2FJofdvXve7m80kSOD+KmnPtbl3pfHUTdzagO4nJT4
+	6r0+e+AK4Ctk1NclqsPh/HDT4U2cRYZh2RwWCaM06TKYEVuNlLiPnoRKsmntpibhD+CgOCT3WP8
+	ohq/tjd5W72rk1CgGj+2gmWeJEbGxfXVLce4rFnBSYy2Ckf1PoNm1tAcNDI5zjRccdIgCe6yIrS
+	mlwA7y+5NO3554ACD+5FyymU+tM4zZr/qtXthm6UWJeCGJAntQwSS19ONKbUi6UFpMzj+TbQ9wh
+	mcc6g4tX00dCUkMyfiS58OTWDXEWIvkeHyNw8aoes1T9Q2DgH29Nda1NfmoWC2Ouyg6fcA==
+X-Received: by 2002:a05:690c:6181:b0:8b9:729:e7e1 with SMTP id 00721157ae682-8b911a2a5aamr113820697b3.13.1798779657762;
+        Thu, 31 Dec 2026 21:00:57 -0800 (PST)
+Received: from VPN-156-211.vpn.usf.edu ([2607:fe50:0:f802::4046])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b90c292db4sm139236857b3.36.2026.12.31.21.00.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 21:00:56 -0800 (PST)
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+To: edumazet@kernel.org,
+	ncardwell@google.com,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com
+Cc: kuniyu@google.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Subject: [PATCH net] tcp: update packets_out when a retransmitted skb is trimmed
+Date: Fri,  1 Jan 2027 00:00:47 -0500
+Message-ID: <20270101050047.17245-1-juanagusnicco@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,202 +101,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+__tcp_retransmit_skb() calls tcp_trim_head() if the start of the skb is
+already acked. tcp_trim_head() recomputes the number of segments of the
+skb, but nothing subtracts the removed ones from packets_out: the later
+tcp_adjust_pcount() calls, here and in tcp_fragment(), only read the old
+number after the trim. If the trim removes segments, packets_out stays
+too high for the rest of the connection.
 
-Low priority / nit picks for your consideration:
+A remote client can trigger this on any server that sends it more than
+three segments, the last one short. It acks up to the middle of a
+segment it has sacked, and then sends an older ACK that sacks the
+segments after it: SACK processing merges them into the partly acked
+skb. The client then stays silent until the retransmit timer fires and
+trims that skb. Once everything is acked, the loss probe or the
+retransmit timer finds the queue empty and warns. With the loss probe:
 
-- [Low] The comment added in enetc_stop() says synchronize_net() waits
-  for in-flight .ndo_xdp_xmit() calls "to observe ENETC_TX_DOWN".
+ invalid inflight: cwn:10 out:1 sacked:0 lost:0 retrans:0 [...]
+ WARNING: include/net/tcp.h:2760 at tcp_send_loss_probe+0x1b9/0x210
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but enetc_stop()
-  still does not wait for in-flight ndo_start_xmit() callers.
-- [High] This problem wasn't introduced by this patch, but the
-  tx_onestep_tstamp work item is never cancelled or flushed, and…
-- [High] This problem wasn't introduced by this patch, but on devices
-  without ndo_xdp_xmit (VFs and the ENETC v4 PF) the new grace period is…
-- [Medium] This problem wasn't introduced by this patch, but an
-  enetc_stop()/enetc_start() cycle without enetc_setup_bdrs() loses the…
+If the client also closes its window, no timer is armed, and the socket
+is never freed after the application closes it.
 
---
+The error also adds up. After about 2^32 leaked segments, packets_out can
+wrap to 0 with the FIN still queued. An ACK of the FIN then does not
+remove it, and the loss probe trims one byte too many and sends an skb
+that has a length but no fragments. With igb, the client can then
+receive data from a page that TCP has already freed, a use-after-free
+read that can disclose memory of the kernel and of other processes. The
+driver can also read past the end of frags[] and panic the kernel. Both
+happen in a VM with the counters set by hand instead of by 2^32 leaked
+segments. KASAN reports the read past frags[]:
 
-net: enetc: make enetc_stop() wait for pending ndo_xdp_xmit()
+ BUG: KASAN: slab-out-of-bounds in igb_xmit_frame_ring+0x3846/0x3c40
+ Read of size 4 at addr ff110000074e4b88 by task swapper/1/0
 
-This commit adds a synchronize_net() call to enetc_stop() after
-ENETC_TX_DOWN is set, for devices that implement ndo_xdp_xmit. The grace
-period keeps enetc_close() and enetc_reconfigure() from freeing or replacing
-the TX ring resources while a concurrent enetc_xdp_xmit() still uses them.
+Fix this by reading the number of segments before the trim and passing
+the difference to tcp_adjust_pcount(), which also corrects lost_out,
+sacked_out and retrans_out.
 
-> diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-> index 0a0d23b31a39b..d3f97c5d6887c 100644
-> --- a/drivers/net/ethernet/freescale/enetc/enetc.c
-> +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-> @@ -3147,6 +3147,10 @@ void enetc_stop(struct net_device *ndev)
->  
->  	set_bit(ENETC_TX_DOWN, &priv->flags);
->  
-> +	/* Wait for in-flight .ndo_xdp_xmit() calls to observe ENETC_TX_DOWN */
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+---
+Tested in VMs with a client that repeats the ACK sequence above. Without
+this patch, packets_out grows by one almost every time and the warning
+fires. With it, packets_out returns to 0 every time, also with random
+response sizes and ACK positions, and a socket closed while the client's
+window is 0 sends window probes as usual.
 
-[Severity: Low]
-This isn't a functional problem, but is the wording of this comment in
-enetc_stop() accurate? In enetc.c, enetc_xdp_xmit() tests the flag only once,
-at function entry:
+It applies as is to the 7.3 and 6.18 stable branches. 6.12, 6.6 and 6.1
+need a small backport, which I have ready. I ran the same tests on all
+five, with the same results.
 
-	if (unlikely(test_bit(ENETC_TX_DOWN, &priv->flags) ||
-		     !netif_carrier_ok(ndev)))
-		return -ENETDOWN;
+I found the bug during an LLM-based audit.
 
-The in-flight calls that make the wait necessary have already passed this
-test, so they never observe the flag. synchronize_net() works here because it
-waits for those calls to finish, while later calls see the flag and return
--ENETDOWN.
+ net/ipv4/tcp_output.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Would something like this describe it better?
-
-	/* Wait for in-flight .ndo_xdp_xmit() calls which may have missed
-	 * ENETC_TX_DOWN to finish. New calls will see it and bail out.
-	 */
-
-> +	if (ndev->netdev_ops->ndo_xdp_xmit)
-> +		synchronize_net();
-
-[Severity: High]
-This is a pre-existing issue, but can the unlocked ENETC_TX_DOWN test in
-enetc_clean_tx_ring() (enetc.c) still race with enetc_stop() on devices
-without ndo_xdp_xmit, such as VFs and the ENETC v4 PF? The new grace period is
-skipped there.
-
-If a subqueue was stopped earlier because its ring was full:
-
-CPU A                                CPU B
-                                     enetc_clean_tx_ring()
-                                       __netif_subqueue_stopped() is true
-                                       test_bit(ENETC_TX_DOWN) is false
-enetc_stop()
-  set_bit(ENETC_TX_DOWN)
-  netif_tx_stop_all_queues()
-                                       netif_wake_subqueue()
-
-napi_disable() then waits for the poll to end, but nothing stops the queue
-again.
-
-Can the stack then keep entering enetc_start_xmit() while enetc_reconfigure(),
-reached from enetc_hwtstamp_set(), frees and replaces the TX rings?
-
-On devices that do have ndo_xdp_xmit, the new synchronize_net() closes this
-window as a side effect. Would making it unconditional cover the other devices
-as well?
-
-> +
->  	netif_tx_stop_all_queues(ndev);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but does anything in enetc_stop()
-wait for in-flight ndo_start_xmit() callers?
-
-netif_tx_stop_all_queues() only sets the stopped bits and takes no TX queue
-lock, and enetc_start_xmit() in enetc.c never tests ENETC_TX_DOWN. The new
-synchronize_net() runs before the queues are stopped, and is skipped when
-ndo_xdp_xmit is NULL, so it does not cover this sequence:
-
-CPU A                                CPU B
-enetc_reconfigure()
-  enetc_stop()
-    set_bit(ENETC_TX_DOWN)
-    synchronize_net() (if called)
-                                     sees the queue running
-                                     enetc_start_xmit()
-                                       tx_ring = priv->tx_ring[...]
-    netif_tx_stop_all_queues()
-  enetc_free_rxtx_rings()
-  enetc_assign_tx_resources()
-                                       writes through tx_ring
-
-enetc_reconfigure() is reached on a running interface from
-enetc_hwtstamp_set() and enetc_setup_xdp_prog(), without the qdisc
-deactivation that precedes ndo_stop.
-
-Can enetc_start_xmit() then use bd_base, tx_swbd or tso_headers after they
-have been freed, or corrupt the state of the newly assigned ring?
-
-A late transmitter could also advance TBPIR after enetc_wait_bdrs() saw the
-ring idle, so that the ring is disabled with PI != CI. On ENETC v1,
-enetc_setup_txbdr() does not clear that difference, so the new ring would
-inherit it.
-
-Would netif_tx_disable(), or an unconditional synchronize_net() after stopping
-the queues and before enetc_wait_bdrs(), close the qdisc transmit side?
-
-[Severity: High]
-This is a pre-existing issue, but should the tx_onestep_tstamp work also be
-cancelled, and priv->tx_skbs purged, when the interface is stopped,
-reconfigured, closed or removed?
-
-With one-step Sync timestamping enabled and a second Sync skb waiting in
-priv->tx_skbs, enetc_clean_tx_ring() schedules the work when the first one
-completes. The worker in enetc.c then transmits without checking
-ENETC_TX_DOWN, the queue state or whether the rings still exist:
-
-enetc_tx_onestep_tstamp() {
-	...
-	skb = skb_dequeue(&priv->tx_skbs);
-	if (skb)
-		enetc_start_xmit(skb, priv->ndev);
-	...
-}
-
-If enetc_close() or enetc_reconfigure() runs before the worker does, can
-enetc_start_xmit() use freed or NULL bd_base and tx_swbd pointers? The new
-synchronize_net() doesn't help here, since work that has not started yet is
-not an RCU reader.
-
-There are a few related cases:
-
-On removal, enetc_pf_remove() in enetc_pf.c calls free_netdev(). Can the
-work_struct embedded in netdev_priv() still be pending at that point?
-
-On the next enetc_open(), enetc_tx_onestep_tstamp_init() runs INIT_WORK() and
-skb_queue_head_init() again. Does this leak any skbs left in priv->tx_skbs,
-and can it re-initialise pending work?
-
-enetc_free_tx_frame() can free an unreaped one-step skb without clearing
-ENETC_TX_ONESTEP_TSTAMP_IN_PROGRESS or scheduling the work. Would every later
-one-step Sync packet then be queued and never sent?
-
->  
->  	enetc_disable_rx_bdrs(priv);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does an enetc_stop() and
-enetc_start() cycle without enetc_setup_bdrs() lose the TX ring priority and
-VLAN insertion settings in TBMR?
-
-Further down in enetc_stop(), enetc_disable_tx_bdrs() calls
-enetc_disable_txbdr() (enetc.c), which clears PRIO and VIH along with EN:
-
-	/* disable EN bit on ring */
-	enetc_txbdr_wr(hw, idx, ENETC_TBMR, 0);
-
-enetc_enable_txbdr() then only restores EN:
-
-	tbmr = enetc_txbdr_rd(hw, idx, ENETC_TBMR);
-	tbmr |= ENETC_TBMR_EN;
-	enetc_txbdr_wr(hw, idx, ENETC_TBMR, tbmr);
-
-enetc_set_coalesce() in enetc_ethtool.c does this on a running interface when
-the interrupt mode or tx_ictt changes:
-
-	if (netif_running(ndev) && changed) {
-		...
-		enetc_stop(ndev);
-		enetc_start(ndev);
-	}
-
-After such an ethtool -C change, can the hardware no longer match
-tx_ring->prio or NETIF_F_HW_VLAN_CTAG_TX?
-
+diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+index 770b1f2a78f8..a0823cd9249c 100644
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -3663,10 +3663,14 @@ int __tcp_retransmit_skb(struct sock *sk, struct sk_buff *skb, int segs)
+ 			err = -EINVAL;
+ 			goto out;
+ 		}
++		diff = tcp_skb_pcount(skb);
+ 		if (tcp_trim_head(sk, skb, tp->snd_una - TCP_SKB_CB(skb)->seq)) {
+ 			err = -ENOMEM;
+ 			goto out;
+ 		}
++		diff -= tcp_skb_pcount(skb);
++		if (diff)
++			tcp_adjust_pcount(sk, skb, diff);
+ 	}
+ 
+ 	if (inet_csk(sk)->icsk_af_ops->rebuild_header(sk)) {
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229020022.2017011-1-wei.fang%40oss.nxp.com
+2.53.0
+
