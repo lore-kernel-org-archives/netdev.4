@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798799048;
-	b=XOjSAW423M+pMXsDRPCty9IgL67S+1pzG5oj+qrXIbMaD9nQ4/UDm2yoQgadZ+GoHzpX
-	 3Hq1zUaxNmYnFGfmeGlwoXJoS7JrZcFiK18kW+6HTLgmgNsoZGv0KtvkTjqRbGtr+voHX
-	 sImLjiVHo/gSW3COYwnje5lOkaEGMubGrEsG7bCBYrsJuvpprGqmkhoLxCD2Yf0o0cGLx
-	 EbataSHUEhSklj0OaThRgoltJM+qRH8w+BhrNhz7xRPGZMjjP1ydLIOnakGrOmSA1vNxN
-	 n5KKyGnh0TgMIbIBczxKeGlTAUT4qWUodvyohLEAn+GjknKd2PZA3ziVeWQADiNUcPQ==
+	t=1798799078;
+	b=cvhijOmV7lZPsCw4HSm7t9baaHqosoTmLiLW0XG+DPRXgYpooVoLK8uZ/VaZopNg5Gy2
+	 ljtGOzFezeMZovnwy2bWcyzmcQ3Trq2PDxT1UluoBDpQ/Do2oGIYc4yxHZZqrytBof9tt
+	 55XQTBgpuJulVqJHsi6TIhQKcBAXfXINd8XzhcOQW/d6rsJxq2CnJDieQ1+IqaQbCPfLW
+	 Icx3LFt56Q7uE6Vug9nuVoS7uxVOggYbgoXHZnbsZHQy8OXVE8Zg2f/xGVoYS3H5Lyu3C
+	 zsrf+8Ccxv7vJztobD2rGMbhqpbwa6lR66kJYgbCRxf0AaTjKaxIWJ+udZHHnFww+dQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798799048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798799078;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9RsdXjHT1oQllOpBUXwSiSKatKFpoikzb8ip/JB0maM=;
-	b=N5uQ6S+EuSHALnFQCHyJwscoqIwhM/7wCYeAz4M6O7WfwCgIEMZxPIz97m/KiF7C2mTr
-	 hiwJxODaK97h6aBmcVQK+5vrLU6JJbOvh2hOL+Q4RMTJo+qwKc4qQ9y4EEW99+Sx5bviU
-	 2qZFaQA0wNWOC0FbECAM55ije8zeqJ2CYU9DCIz/vuKG2EB6KBfx/GuhlhD4+I1k0iFSy
-	 A5L9HxWBMprYfe9xVAOxBQQYMEeex0LEp+O7qOWVMKoujxMnyp7DJBNz8QpVC/3YQp6kU
-	 FCYEBg3KMymEbU9SdEMgzJnVypQPuJ70p1HmwghrL64r29UmaVj7bDJdY/4IOxnTR6w==
+	bh=QFMysI8Uz96wzoyfT7FYlBD5RUpa/fx3XCiBqNjG05s=;
+	b=upx10zK2erqrjSp6DzWuVcVSB0hhc0mK782qTu+CAjR6eWza2ORL2fSASAAOOS/UnWKe
+	 64ISnEV/OxrMTnLRHv6XRk6VrW4mrKSqZWTePactW1GhoVS1oCSwA/waLE9wjPIAR0Yrw
+	 +nDU8lkCPO3wIcvHamVUyWPmjdLq58dqdOiHfy2WzAX/V0f2qiQ8L34qg4cZhJVpdrPTO
+	 m+3HJrlzA4qtYk+ZPHFIyX/yHsn2cQnD8BRfrqtzWJEKTgS0zt5++F1enxH5oS62Xp9J2
+	 A9nr5TMSDWKv9E8E07YwzfPieDqWYA2UeoyT1pobQmo3XyazTS1jujMnxeusTpDdlbA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MuLjXEZR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQTmSfU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28ECD606A68A;
-	Fri,  1 Jan 2027 10:24:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0825606A31F;
+	Fri,  1 Jan 2027 10:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MuLjXEZR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQTmSfU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798799047;
-	b=VA9NirBd4QuSO1SeDk5aOtfGeNfbJftOzeUu6wWPKQ7loPXcC1brmeph78cAOm1ZN6Wx
-	 JVTKX3w6NyfsGlDHRPSHQCJMNARsczb7TbLLBN0iPDYlylKMKWge0pfmAx+AmXAJpcFGp
-	 AIzKI/IcQOgNcs45enV4kydhnYvOdAaXT5UPFWmNdZYAXK/hSIsG5HAM2VQf3woyTPuJI
-	 s5/VaaWrQUUrMvqjFCeEGxDYtWlzo0nMTJIe1W3f7wFAWa5Ta7tw294YbHsF8BhzSBjK6
-	 lrkWkSYZ3egE5m/yAwBLSAlFlUuLMR9AVPFVTCO4WGmBbFzu1V4Ivu4JmhRjvB7xBag==
+	t=1798799078;
+	b=ZivIWwPe77kmgmEqyrVkrL7RhZrXqfu5XpFY/RNSZpuYz61+t7jkshpnH8nNBhUV2WiA
+	 oOt+Ikv4D+JjgATSQyTKYOW3mqYORnCu0GOnkrg4xJF3DvQdBBFLs+21o5T9xtRYbH0Pj
+	 SkClZ9xipHjR3YlitCGI94XPrky50J+UdBs3hgMpeySYViq3Cm0MSwtxtV49hes11kF64
+	 Q3qR48pfI9Rb9pwgqtvUt44UH9k/l+AyNDFzTTZbwbMuXhoTPB5i8Ny38FvVXfDBGGWim
+	 dExmwhOrVQfCDmdaUuT/r42s8Hrr8ctWOfnmaoxacd8eNDPEJ2C8x5RwzFiaLxPPpAQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798799047;
+	c=relaxed/relaxed; t=1798799078;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9RsdXjHT1oQllOpBUXwSiSKatKFpoikzb8ip/JB0maM=;
-	b=nD31RlqjWYlUDYgT9xADlh1zKzzEquvLRuCSCXsWJyq3uZasFPmnT0hOLAtmpqGFNlKG
-	 oJI+GsTNW8+v9R0jEWDUOiNAs+hX+NG4IAiJflk5aPurupG4TQHCDgX2veBeykWh62ksw
-	 L27N51zNQsiu6JHW0Qg09qu4gzL+g9+sQDhz7AXOEquNDq2WqxzZzdki8gJT3Xj45vE6p
-	 sjwO+sV/IvGvtLpC1IkdtjG21pQnd25OnPZw8qxwWaoestqy0/wfYGo9cfQ9YzkLfncBs
-	 PztyM//zvVixpAP2w5W4xCvRtsA+UEV5ae91wzpEhKGEk80Vlh7D+UhGrXvkBnEG9Wg==
+	bh=QFMysI8Uz96wzoyfT7FYlBD5RUpa/fx3XCiBqNjG05s=;
+	b=2jKfVJ0ZH6Z7VjyuvwecL529iFHc1QJgPdJs6VkJedG6FZl8+aMdwEPYrH7gvSj6WQEU
+	 9hFxYbo9xVVlRvjVQE7WarKy0KZOcIZVnbPPpOmiRB1B/RK9HYEvKXokEnjEczAv4PG6S
+	 ajegWchPIaWqpP0GjMhDN/0MNpPrcGqp4HBKHKfLCpN6l7X4vFkHF4SgRaMWH6niNTbN8
+	 M/MOe7B4TC8RYMmZyQO19iiMbMvRnrafN43F3UBnPHwK2NmbjLhhPs7eAa7v8/JJCWVeh
+	 MCRaPdCDD5iHahZgEi6XEniE2rHSr+ya8FdCGqt7EaA99ZUBtk5eTGg7qHx8Vd0PJWA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0D9A41F000D3;
-	Fri,  1 Jan 2027 10:24:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AC2571F000C4;
+	Fri,  1 Jan 2027 10:24:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798799047;
-	bh=9RsdXjHT1oQllOpBUXwSiSKatKFpoikzb8ip/JB0maM=;
+	s=k20260515; t=1798799078;
+	bh=QFMysI8Uz96wzoyfT7FYlBD5RUpa/fx3XCiBqNjG05s=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MuLjXEZRrORjTziFf0+on4Jz/gynVdMcTmEqZHj6kQHYRa7cxykNcWGaB61FEqoID
-	 JAZhrefR7zOo09hmu1kCYRtZR+YgoUU+qHNlwTX0zpOyApq8Y1SfRD0iHL0R0u7TCQ
-	 bMnny3FMJM2QX+8Wr4+0nXcPje8S4CDzMHrD4Ww+tHvvd0L2WVLcncT/5GC97BFjy0
-	 rk94b+245dNkWWCuo8dM3SVkN1QnLw/HPg9yZ0zpwjZp2uPwc3xpUv5g2lMhODa5FE
-	 OnLJj75XyPSzqBm2v19qGygH0JRHmi8CGPLBbWrIKfhLno5phm25btIRbZs1tOJuCi
-	 T8/EpDz9o+8QQ==
+	b=XtQTmSfUq83Hb5y1YT30D4XzIXG7msb52nm++yjjtuKq56rxOgVxYDdlGBSgTCRO0
+	 JsYBN/x5Im/RZoutVIvsP6G3HwHmQFssOPMVr89uvfzf/Mcx5rTYmKStHBtbkdKdZ7
+	 oNMyu71XO6CVVWRjSr64kwlFZD7jnH+wtiqMONgj4Hba3GADvEPpgvmrSastDNDpf4
+	 6PSFyJ39G3tXyLtHbhUrfdhJaWd92rKy+xgd5hfipmq0jOEONt5G88YU8CPJT5Sj97
+	 zn7JXH3jWlUHpVFmDX3DdfZABAE4vgUZfqjQd3cEivAvYN/d5DzxAIUNyy0r6clbNO
+	 za+EOOdyGP+Hg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5CE6E55051;
-	Fri,  1 Jan 2027 10:24:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3CD1255052;
+	Fri,  1 Jan 2027 10:24:37 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Fri, 01 Jan 2027 10:24:03 +0000
-Subject: [PATCH net v3] net: gro: charge header pulls to the socket that
- owns the skb
+Date: Fri, 01 Jan 2027 10:24:31 +0000
+Subject: [PATCH net] net: fix drop of forwarded IPv6 TCP GSO packets with
+ extension headers
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,28 +84,23 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-gro-truesize-v3-1-651863c23827@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NTQ7CIBAF4KsY1tIA/SG48h7GBaVDS43FAK3Wp
- neX4saYLt/kzfcW5MEZ8Oh0WJCDyXhjhxjy4wGpTg4tYNPEjBhhFWWM4dZZHNwI3rwBQ54XUoB
- WtKQovjwcaPNK3AUNEND1e/Rj3YMKG7TVOuODdXManWgq7/sTxRRXtGi0EppwBude3sF7+ZzBZ
- cpm4y1NTOwXEX8Ii0hdEi4Erwlv1B6yrusHMR+qUwwBAAA=
-X-Change-ID: 20261222-gro-truesize-e334a9efc151
+Message-Id: <20270101-gso-exthdr-v1-1-0ad6aeec0ce8@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBQFryJv3UBiCrW9SulC41O/i1jyowji3
+ Zu2yxmYOaBMQsWjOpC4icoSC7hLhTC1caSRvjBqW9+ss86MuhjueeqTGZpr6Dy98/aOErwTB9l
+ /syciM15/qWs3M+TvBuf5AfgP2KNzAAAA
+X-Change-ID: 20270101-gso-exthdr-f84cb3e31309
 To: "David S. Miller" <davem@davemloft.net>, 
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
  Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
+ Simon Horman <horms@kernel.org>, Joe Damato <joe@dama.to>
+Cc: netdev@vger.kernel.org, stable@vger.kernel.org, 
  James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798799045; l=6122;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798799076; l=3997;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=ypa6xmL7u87f06XNP5sUstRA4Xsv+nJybUS5AZ8lg4E=;
- b=GK61531r3ZJ4gUCY4jPp61ti6MzWpzcBN4msDVsONRIn55U48GY6TOULQtRBbX3DQbCYY/+ct
- f2Lz/TNmoNyBnW3vZR7usoCqZXpcnVVIMBBnLAoy2UCYcvaRDeMWjMx
+ bh=zJY63SLXhkGtEwm6YnbVAmOx/flDHcyv/wP07f/YLcE=;
+ b=QuaAPhlHyM6njrsTxjdZ4iV2RP1gRZftbJ6Cvzpf3aC9k0YP5TL49Uokq7nPnu1/c/q8xmQ0U
+ xlVIitOVpvqDaKWUUjK/Xer2XL14BDJotLZkXsi+Fel+1OpFNm0xmqS
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
@@ -116,157 +111,108 @@ Content-Transfer-Encoding: 7bit
 
 From: James Sawyer <james@jamessawyer.co.uk>
 
-pskb_expand_head() does not update the truesize of an skb that is owned by
-a socket. GRO uses pskb_may_pull() to get at the headers, so when they
-don't fit in the head, the head of such an skb grows without being charged
-to the socket.
+When GRO merges IPv6 TCP packets that have extension headers, and the
+result is forwarded, qdisc_pkt_len_segs_init() can drop it with
+SKB_DROP_REASON_SKB_BAD_GSO.
 
-GRO relies on the truesize when it merges. skb_gro_receive() computes what
-is left for the frags as
+It expects the transport header to point to the TCP header. But
+ip6_rcv_core() sets it to what follows the IPv6 header, which is the first
+extension header. br_nf_pre_routing_ipv6() does the same for
+bridged packets. The TCP header length is then read from byte 12 of the
+extension header, and if that gives less than 20 bytes, the packet is
+dropped. Packets that GRO didn't merge are not affected.
 
-	delta_truesize = skb->truesize - SKB_TRUESIZE(skb_end_offset(skb));
+Before the commit below, a wrong length only made the estimated packet
+length less precise.
 
-For example, an IPv6 TCP packet with 12 extension headers of 2048 bytes and
-1000 bytes of data, sent from an AF_PACKET socket over veth with only the
-Ethernet header in the linear part, is charged 29568 bytes. After GRO has
-pulled the headers, the head alone needs 33024 bytes, so delta_truesize
-wraps. Each merged skb then uncharges more than was charged. With 12 such
-packets, sk_wmem_alloc underflows:
+Set the transport header to the TCP header before using it. Do the same for
+the inner transport header, because a tunnel copies the wrong one when a
+forwarded packet is encapsulated.
 
-  refcount_t: underflow; use-after-free.
-  refcount_t: saturated; leaking memory.
+With destination options or a segment routing header, no data of the merged
+packets arrives when they are routed, bridged with br_netfilter, or routed
+into a Geneve tunnel. With this patch, all of it arrives.
 
-The socket is then never freed, and keeps its network namespace alive. A
-user who can create a user namespace can set this up.
+Found while testing another GRO patch. An AI assistant (Claude) was used
+for the analysis, the patch, the tests and this description.
 
-If the charge covers the head but not all of the data, the packet is only
-undercharged, and skb_try_coalesce() warns about delta < len when TCP
-queues it. A single packet that isn't merged can trigger that too.
-
-Charge the growth to the socket, like skb_expand_head() does. Use the new
-helper for all pulls in the GRO engine, and in the fraglist path of UDP.
-
-The bug was found with a fuzzer. An AI assistant (Claude) was used for the
-analysis, the patch, the tests and this description.
-
-Fixes: 5e10da5385d2 ("skbuff: allow 'slow_gro' for skb carring sock reference")
+Fixes: 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
+Cc: stable@vger.kernel.org
 Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
-v3 is a different fix, as suggested by the review of v2. v2 was not
-enough: when the packet that GRO holds was the one with the enlarged head,
-the merged packet was still undercharged.
+Tested on net (a3aa9c4fb370) on arm64 with KASAN and crafted packets over
+veth and tap, with and without TSO on the output device, and with normal and
+fraglist GRO. Not tested on real NICs.
 
-Tested on net (a3aa9c4fb370) on arm64 with KASAN, with crafted packets from
-AF_PACKET sockets over veth and from tap and tun with IFF_NAPI: TCP and UDP
-over IPv6 with extension headers and over IPv4 in Geneve with options, for
-local delivery, routing and bridging, with and without fraglist GRO. I
-compared the truesize of each packet that left GRO with the memory it
-holds. In the runs where a head grew, it was too small in 180 of 180 runs
-without the patch and in none of 120 with it.
-
-Not tested: real NICs, x86, performance, and skbs owned by a TCP socket.
+I put the fix here because it covers routing, bridging and tunnels at once.
+The alternative is to restore the transport header in ip6_forward() and in
+br_netfilter. That would also help skb_gso_validate_network_len(), which
+from reading the code leaves out the extension headers for the same reason
+when it checks the MTU. I can do it that way if you prefer.
 ---
-Changes in v3:
-- Charge the growth of the head to the socket when GRO pulls headers,
-  instead of changing how skb_gro_receive() merges (Sashiko).
-- This also fixes the single packet that v1 and v2 left out.
-- New title, and new numbers in the commit message from the current tree.
-- Link to v2: https://patch.msgid.link/20261229-gro-truesize-v2-1-b507997b07dc@jamessawyer.co.uk
+ net/core/dev.c | 38 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-Changes in v2:
-- Also take the merge path if the remaining charge is smaller than the
-  payload (Sashiko).
-- Drop the claim that the truesize of the aggregate stays accurate.
-- Link to v1: https://patch.msgid.link/20261222-gro-truesize-v1-1-614dfc9f072e@jamessawyer.co.uk
----
- include/net/gro.h      | 22 +++++++++++++++++++++-
- net/core/gro.c         |  4 ++--
- net/ipv4/udp_offload.c |  2 +-
- 3 files changed, 24 insertions(+), 4 deletions(-)
-
-diff --git a/include/net/gro.h b/include/net/gro.h
-index 7a19d44864563..94f04de1c56e7 100644
---- a/include/net/gro.h
-+++ b/include/net/gro.h
-@@ -10,6 +10,7 @@
- #include <linux/skbuff.h>
- #include <net/udp.h>
- #include <net/hotdata.h>
-+#include <net/sock.h>
- 
- /* This should be increased if a protocol with a bigger head is added. */
- #define GRO_MAX_HEAD (MAX_HEADER + 128)
-@@ -169,11 +170,30 @@ static inline void skb_gro_frag0_invalidate(struct sk_buff *skb)
- 	NAPI_GRO_CB(skb)->frag0_len = 0;
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 307c78b6cd80d..c013c6b516e2f 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -4316,6 +4316,41 @@ struct sk_buff *validate_xmit_skb_list(struct sk_buff *skb, struct net_device *d
  }
+ EXPORT_SYMBOL_GPL(validate_xmit_skb_list);
  
-+/* pskb_may_pull() for GRO. pskb_expand_head() does not update the truesize of
-+ * a socket-owned skb, so charge the growth of the head to the socket here.
++/* ip6_rcv() and br_netfilter leave the transport header at the first
++ * IPv6 extension header. Move it to the TCP header.
 + */
-+static inline bool skb_gro_pull_header(struct sk_buff *skb, unsigned int hlen)
++static void skb_gso_fix_tcpv6_header(struct sk_buff *skb)
 +{
-+	unsigned int osize = skb_end_offset(skb);
-+	unsigned int delta;
++	const struct ipv6hdr *ip6h;
++	struct ipv6hdr _ip6h;
++	__be16 frag_off;
++	u8 nexthdr;
++	int offset;
 +
-+	if (!pskb_may_pull(skb, hlen))
-+		return false;
++	if (!skb->encapsulation)
++		offset = skb_network_offset(skb);
++	else if (skb_inner_network_header_was_set(skb))
++		offset = skb_inner_network_offset(skb);
++	else
++		return;
 +
-+	delta = skb_end_offset(skb) - osize;
-+	if (unlikely(delta && is_skb_wmem(skb))) {
-+		refcount_add(delta, &skb->sk->sk_wmem_alloc);
-+		skb->truesize += delta;
-+	}
-+	return true;
++	ip6h = skb_header_pointer(skb, offset, sizeof(_ip6h), &_ip6h);
++	if (!ip6h || ip6h->version != 6 || likely(ip6h->nexthdr == IPPROTO_TCP))
++		return;
++
++	nexthdr = ip6h->nexthdr;
++	offset = ipv6_skip_exthdr(skb, offset + sizeof(*ip6h), &nexthdr,
++				  &frag_off);
++	if (offset < 0 || nexthdr != IPPROTO_TCP ||
++	    skb_headroom(skb) + offset > U16_MAX)
++		return;
++
++	if (!skb->encapsulation)
++		skb_set_transport_header(skb, offset);
++	else
++		skb_set_inner_transport_header(skb, offset);
 +}
 +
- static inline void *skb_gro_header_slow(struct sk_buff *skb, unsigned int hlen,
- 					unsigned int offset)
+ static enum skb_drop_reason qdisc_pkt_len_segs_init(struct sk_buff *skb)
  {
- 	skb_gro_frag0_invalidate(skb);
--	if (!pskb_may_pull(skb, hlen))
-+	if (!skb_gro_pull_header(skb, hlen))
- 		return NULL;
+ 	struct skb_shared_info *shinfo = skb_shinfo(skb);
+@@ -4330,6 +4365,9 @@ static enum skb_drop_reason qdisc_pkt_len_segs_init(struct sk_buff *skb)
  
- 	return skb->data + offset;
-diff --git a/net/core/gro.c b/net/core/gro.c
-index c093fe388dfe8..7828c281bc18a 100644
---- a/net/core/gro.c
-+++ b/net/core/gro.c
-@@ -246,7 +246,7 @@ int skb_gro_receive_list(struct sk_buff *p, struct sk_buff *skb)
- 		return -EINVAL;
+ 	qdisc_skb_cb(skb)->pkt_segs = gso_segs = shinfo->gso_segs;
  
- 	skb_gro_frag0_invalidate(skb);
--	if (!pskb_may_pull(skb, skb_gro_offset(skb))) {
-+	if (!skb_gro_pull_header(skb, skb_gro_offset(skb))) {
- 		NAPI_GRO_CB(skb)->flush = 1;
- 		return -ENOMEM;
- 	}
-@@ -472,7 +472,7 @@ static bool gro_try_pull_from_frag0(struct sk_buff *skb)
- 		gro_pull_from_frag0(skb, grow);
- 		return true;
- 	}
--	return pskb_may_pull(skb, skb_gro_offset(skb));
-+	return skb_gro_pull_header(skb, skb_gro_offset(skb));
- }
- 
- static void gro_flush_oldest(struct gro_node *gro, struct list_head *head)
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index f6d29e82370d8..8d2234b2d45db 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -751,7 +751,7 @@ static struct sk_buff *udp_gro_receive_segment(struct list_head *head,
- 		} else {
- 			if (NAPI_GRO_CB(skb)->is_flist) {
- 				skb_gro_frag0_invalidate(skb);
--				if (!pskb_may_pull(skb, skb_gro_offset(skb))) {
-+				if (!skb_gro_pull_header(skb, skb_gro_offset(skb))) {
- 					NAPI_GRO_CB(skb)->flush = 1;
- 					return NULL;
- 				}
++	if (shinfo->gso_type & SKB_GSO_TCPV6)
++		skb_gso_fix_tcpv6_header(skb);
++
+ 	/* To get more precise estimation of bytes sent on wire,
+ 	 * we add to pkt_len the headers size of all segments
+ 	 */
 
 ---
 base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
-change-id: 20261222-gro-truesize-e334a9efc151
+change-id: 20270101-gso-exthdr-f84cb3e31309
 
 Best regards,
 --  
