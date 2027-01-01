@@ -1,63 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764402;
-	b=P+wIRAPWMUI1BFCu+HFRFu2xqnNsz+yfq9FMFUcXQQhuwd3w++o4baCXTVonlG1eNlSm
-	 nb4rPZdk6/MzvNLblOpHOUVVfnYTNLnexszAie6/bHvMG7sp73bK5Jt6Aqi/jtNCMcQvr
-	 UYLVUDbdFSpZlueHnH+FoZy5aLJ7pDzNJRTrnPBYTQZJUdBks2k/oWmw8sEGgi8J1JMEB
-	 qoZknW9IJJtSv5QShD2mGW/FGZupK04W02vpb+BGZBvALLn69sMdXMdVlF4g2UM6B4+ls
-	 xYBCpRj/cVR88qzPlz3cx8yCL5MsZsV2AIe5Htm17bKqhdnSaBet0nOn4bcMoFEx57A==
+	t=1798764408;
+	b=ahmNpuqStAiKy0qUoCSOEN4ezW3ql8NnxOmtXlEWssrHJvg/vbnTAsd3ap3cXU/umyrf
+	 aHmavNHMMz70lhfx+8hAdh6NRrKnUPgXsbL71B4Bbc6ZmhcJSFjLzcLnOjMIEDQTsf3/q
+	 NC4yjlO+pOuDNRx6DgWUvwge6miC/rol+N69zcmprTXMY2NhxQKGY5hO7CpoaCNiGeYI3
+	 rQRgq95lgJdBSklJl90Ouy+nMPmtQ5+mD7IAwru4Z8UdUyASlyQ6p02S9irlp5M48/wyE
+	 MGyiTEz56KMM88b0pbiu0s5TcwLkCgFGUtk2xBBWTcwL1AvTNrTfs1o8Wt77RlugIcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764408;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=TNtNwXmbTyEACdhu9UK/gVjJme+xT3mKfPdRyI189kE=;
-	b=Fq2+mtXJo3NsuvkXq4qREytv8897SZZ3Cbt7HlQIdfVCLz9XGSA/mJX1+6b8tDNx49Se
-	 UmuzTqlIL4N31B1wDzFNbkPkVYUEMvqtis56UgjM2AMIsOHK9yanhxVB2xODLzLFMU8N2
-	 yL414BR0Lq59cuFP2RaPQtJo8veUEfw85+WFYeDAaNCxq74/b8NgaRG4HXbFOfC4rfNI1
-	 qsi0WRiImyjHC5darFFchAiCpke5e5BFFJYXYqNfHztXzLErQDmuhV9MfLgcwhkvhI6s+
-	 LZ3tDZvsi8odeK4mSHbf83JGaJaK1nZiaYT09l6dCfQfUYId+AGun8u4GG8rhXzOqmA==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=YS8BRtMQv4UEEvpJgzb9opxqroPmaGRRZ8V10K21GWo=;
+	b=gmfv71M0Y4aMWE2Ts8CsGuSLJ23DaH0ImARs3Eg+gfTi2M+JH44JJGh6HtKC89qJr5Om
+	 tOMNW3jcyf5Y29Jt31nD/rzDFGo39M3hxa7oaPPY+2isypQkCe0XCMbPIoYSK3wMneaol
+	 j2GDzGW48Gk6aLFZGjhdZ7kcB8wxgNo7gELdZFLCFJ4hySoWSLXr5ikD8QTgYiToEgUiq
+	 TKJZRKqe88ZYQ7/GfO91PiagTSStyavCeQ/cmGs/KtwqpWTaDAQ9ynz4rNPzAM/NXqyhU
+	 NS32VBl0evekzQNDfaP68107fDYLRPm2Amjb0FGcdtzRNjEoDtQjzcf3KVktjQplEPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eLPinyxg;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ARg33S6t;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA14606A683
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EA14606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D5F606A683
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D5F606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eLPinyxg
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ARg33S6t
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798764400;
+	s=mimecast20190719; t=1798764407;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=TNtNwXmbTyEACdhu9UK/gVjJme+xT3mKfPdRyI189kE=;
-	b=eLPinyxgVIs+FNjvZ0U5WdHmdxLvtmngBxZd1g8KrBIKyEro+I7Ty+7hkoxhFKDTBB8LnL
-	kDTJ+xqsRwT/s10c1MDoucO0a5Mn0BR0Rtxd6qJ6v0pnmzcSggt9GVCNPL8drP+duJnarj
-	aPJ6+/t8Vioo4sYpL2+Xcx0SqnFykO8=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YS8BRtMQv4UEEvpJgzb9opxqroPmaGRRZ8V10K21GWo=;
+	b=ARg33S6tw8ZXrSwpmwG37CQbDAf26a8Is6dptGzGj0KMdGAWIThylko9uZeZerZXr6thL0
+	1XWSudqXHXN3OSVp4ALy6PQ4DUWqtXwJaHyt27yinvjvsWXvj1W0DpSZDOS065JNWBiLr2
+	UWrPafeWRfHznFShL+udrqS4cogfA10=
 Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-186-We5SM3GBPNCvJxD_JI6xRQ-1; Fri,
- 1 Jan 2027 00:46:36 +0000
-X-MC-Unique: We5SM3GBPNCvJxD_JI6xRQ-1
-X-Mimecast-MFC-AGG-ID: We5SM3GBPNCvJxD_JI6xRQ_1798764394
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-44-qVhPG8DRPZiaUYB2VifGAw-1; Fri,
+ 1 Jan 2027 00:46:40 +0000
+X-MC-Unique: qVhPG8DRPZiaUYB2VifGAw-1
+X-Mimecast-MFC-AGG-ID: qVhPG8DRPZiaUYB2VifGAw_1798764399
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 209F2195608C;
-	Fri,  1 Jan 2027 00:46:34 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A80D1195608C;
+	Fri,  1 Jan 2027 00:46:38 +0000 (UTC)
 Received: from dhowells-thinkpadp1gen8.rmtgb.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A80F3195609D;
-	Fri,  1 Jan 2027 00:46:30 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 64F603005179;
+	Fri,  1 Jan 2027 00:46:35 +0000 (UTC)
 From: David Howells <dhowells@redhat.com>
 To: netdev@vger.kernel.org
 Cc: David Howells <dhowells@redhat.com>,
@@ -69,10 +71,13 @@ Cc: David Howells <dhowells@redhat.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Simon Horman <horms@kernel.org>,
 	linux-afs@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 0/7] rxrpc: RACK-TLP fixes
-Date: Fri,  1 Jan 2027 00:46:10 +0000
-Message-ID: <20270101004623.2197878-1-dhowells@redhat.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net 1/7] rxrpc: Fix limit on packets to be transmitted in one go
+Date: Fri,  1 Jan 2027 00:46:11 +0000
+Message-ID: <20270101004623.2197878-2-dhowells@redhat.com>
+In-Reply-To: <20270101004623.2197878-1-dhowells@redhat.com>
+References: <20270101004623.2197878-1-dhowells@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,64 +88,74 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Here's a set of (mostly) RACK-TLP patches, mostly found by sashiko or
-Claude.
+Fix rxrpc_transmit_fresh_data() to honour the limit set on the number of
+packets it can transmit in one go.  The 'limit' variable is accidentally
+shadowed by another variable calculating the limit dynamically.  Without
+this, we can shovel a whole bunch of packets into a TLP probe rather than
+just 1 as the RFC specifies.
 
- (1) Fix shadowed limit variable in rxrpc_transmit_fresh_data(), thus
-     restricting loss probes to the number of (sub)packets specified.
+This was spotted by Claude-opus-5-5 run locally.
 
- (2) Handle an ACK with a shorter SACK table that doesn't cover as far as
-     the preceding ACK's SACK table did.  This may cause packets to
-     incorrectly be considered reneged and may cause problems with loss
-     detection and congestion control.
+Fixes: 7c482665931b ("rxrpc: Implement RACK/TLP to deal with transmission stalls [RFC8985]")
+Signed-off-by: David Howells <dhowells@redhat.com>
+cc: Marc Dionne <marc.dionne@auristor.com>
+cc: Jeffrey Altman <jaltman@auristor.com>
+cc: Eric Dumazet <edumazet@google.com>
+cc: "David S. Miller" <davem@davemloft.net>
+cc: Jakub Kicinski <kuba@kernel.org>
+cc: Paolo Abeni <pabeni@redhat.com>
+cc: Simon Horman <horms@kernel.org>
+cc: linux-afs@lists.infradead.org
+cc: stable@vger.kernel.org
+---
+ net/rxrpc/call_event.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
- (3) Fix three cases of integer truncation in time unit conversion.
-
- (4) Fix the transmission of delay ACKs to add in tx_backoff.
-
- (5) Mark reneged ACKs (ie. soft ACK->NAK transition) as lost so that they
-     get retransmitted more quickly.  The RACK-TLP loss-detection algorithm
-     doesn't really apply to them as we know they arrived and they weren't
-     lost due to intervening network issues.
-
- (6) Fix detection of TLP probe responses in a couple of ways: don't detect
-     a probe by sequence number if one isn't in flight and check dismissed
-     out-of-order ACKs to see if they're TLP probe responses.
-
- (7) Count in-flight packets directly by tracking them in the rxrpc_txqueue
-     structure rather than trying to derive the quantity from values that
-     change at different times.  Special handling for TLP probe
-     retransmission of an already-ACK'd packet is added (the ACK parser
-     ignores re-ACKs of already ACK'd packets) as is TLP probe loss
-     handling on RTO expiry.
-
-Tested by running fio doing DIO reads and writes against a local AFS server
-through kafs, by checking out and building a kernel again through kafs and
-by using Auristor's rxperf client to bounce large send and receive requests
-off of the in-kernel test rxperf server.
-
-David
-
-The patches can be found here also:
-
-	http://git.kernel.org/cgit/linux/kernel/git/dhowells/linux-fs.git/log/?h=rxrpc-fixes-3
-
-David Howells (7):
-  rxrpc: Fix limit on packets to be transmitted in one go
-  rxrpc: Fix the handling of a shorter SACK table in an ACK
-  rxrpc: Fix time unit conversion truncation
-  rxrpc: Fix missing backoff for delay ACKs
-  rxrpc: Fix ack parsing to mark reneged ACKs as lost for RACK-TLP
-  rxrpc: Fix detection of TLP probe response
-  rxrpc: Fix counting of in-flight transmitted packets
-
- include/trace/events/rxrpc.h |  11 ++--
- net/rxrpc/ar-internal.h      |  42 +++++++-------
- net/rxrpc/call_event.c       |  34 ++++++-----
- net/rxrpc/input.c            |  84 +++++++++++++++++----------
- net/rxrpc/input_rack.c       | 107 ++++++++++++++++++++++++++---------
- net/rxrpc/output.c           |  23 ++++++--
- 6 files changed, 201 insertions(+), 100 deletions(-)
+diff --git a/net/rxrpc/call_event.c b/net/rxrpc/call_event.c
+index 21be9c86d7a7..d97df4dd7995 100644
+--- a/net/rxrpc/call_event.c
++++ b/net/rxrpc/call_event.c
+@@ -189,7 +189,8 @@ static void rxrpc_close_tx_phase(struct rxrpc_call *call)
+ }
+ 
+ /*
+- * Transmit some as-yet untransmitted data, to a maximum of the supplied limit.
++ * Transmit some as-yet untransmitted data, to a maximum of the supplied limit
++ * (UINT_MAX for no limit).
+  */
+ static void rxrpc_transmit_fresh_data(struct rxrpc_call *call, unsigned int limit,
+ 				      enum rxrpc_txdata_trace trace)
+@@ -212,7 +213,8 @@ static void rxrpc_transmit_fresh_data(struct rxrpc_call *call, unsigned int limi
+ 		struct rxrpc_txqueue *tq;
+ 		struct rxrpc_txbuf *txb;
+ 		rxrpc_seq_t send_top, seq;
+-		int limit = min(space, max(call->peer->pmtud_jumbo, 1));
++		int jlimit = umin(umin(space, max(call->peer->pmtud_jumbo, 1)),
++				  limit);
+ 
+ 		/* Order send_top before the contents of the new txbufs and
+ 		 * txqueue pointers
+@@ -242,7 +244,7 @@ static void rxrpc_transmit_fresh_data(struct rxrpc_call *call, unsigned int limi
+ 			req.n++;
+ 			if (!txb->jumboable)
+ 				break;
+-		} while (req.n < limit && before(seq, send_top));
++		} while (req.n < jlimit && before(seq, send_top));
+ 
+ 		if (__rxrpc_call_state(call) == RXRPC_CALL_CLIENT_PRE_SEND)
+ 			rxrpc_set_call_state(call, RXRPC_CALL_CLIENT_SEND_REQUEST);
+@@ -255,6 +257,11 @@ static void rxrpc_transmit_fresh_data(struct rxrpc_call *call, unsigned int limi
+ 
+ 		space -= req.n;
+ 		rxrpc_send_data_packet(call, &req);
++		if (limit < UINT_MAX) {
++			limit -= req.n;
++			if (limit == 0)
++				break;
++		}
+ 	}
+ }
+ 
 
