@@ -1,58 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798797222;
-	b=S2A/TU62cVbj6NYepSd41GcKkj5fkBj1UzhREsRYkopRgeOzhMNtKOHw0Cr4p+Pv2i1f
-	 xhKuOb22fkjmC8cTlHSq7yABbYnVEyfYrEsLGLQAkihh2ZCn+mcFQ0DPSy2w8inEMGjxD
-	 cFGyrqIt0Bg6+mQtJsW0T1m37rc8d1t5ZrWsyGFtc78qTa3C/zQCSq9i6bUyaSXo3koS8
-	 TyQ8YhDjndc2QdBWyF5+tVOonaebuv3xsxH3Uuy7N21pnrpCJXVMZWpPhDoUi8Nbjdc5B
-	 ck23T0CGY0RcfnGuhjhEQPQ2GFkeGRwFD6ypmJLZu6cteu26YqLI3+imfrdfjyflXPQ==
+	t=1798797267;
+	b=HgR4xah4pSGarpOjvU2ZADvXoUIc2A0n6SrLXWqIWA9ZGWF32akfsH4uvaaT0FCV8B2p
+	 Otlr+KK9CbjzxTOh9rh2wl5y9Dnt8apglcBs5qnXh3HKHoLnwvzllVPvwFQk5xmUvpG5+
+	 YwUs9aYfYbBeT/TRN7ES1DTJytFddvTio38Z3NEIvus8Qt86VREsazniVXEQg5DcKzzQI
+	 ZXcrT+P5YyenlVtLDIbUDqrFBAV6RbFPhz+yeObjC+6LvPo9EvH+ZUHRrPUdWvA5gJ1Xc
+	 CJJ74ngoPTkk2z0G4nzLtgNKoUUCj8V9QJQXWswHovSCGvrwu3VciUVh985sDTHvkaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798797222;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=nWn9KDtaDOV6370eMAL9HBBLnDQhpMFnVcW6fFh2qIo=;
-	b=UjhY6UW4HpX96eU4U74CEoa8KdCPRCyzBIoYGea9zRFzdBTNlHLcvg4Cyq/QzIFsYppn
-	 TPP5+YbRKWDjo4kDf+77fTvx/LXF2DO8n8IKoy2KYUiOGsWiWXuMrBY9BY4r7pQiopxZ9
-	 tyfKqe90K7ivjV8wUL8komdRja8ZkLCV2J9f2ETZdtoN+JNEq5kZ9BPiYvQJZMEmaEcwA
-	 wioyiap/LIZhfb6o39Iry2CC+CakK2Eu6KN9P3PUVt2To96GaLuYNadMSy9lhdREUATdx
-	 Su+xVaDKJEqpIkxSQTaEYO+5RbYbo40Cam44VV9QyvQlvADac9pFoic/6uJ4y97ZiIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798797267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=uN6fjfCXs4nBgRggxnU5f80tJdhyfB6bBN4XDZqFu1U=;
+	b=dySaZTBgyjBSF46HQQsJGGypFfjVITOinhr1nUSAn2IEBy7rJ2kMG/NnWLZhka6NcYlH
+	 XpkgNpv6yGHtIdd4JXJ7joblSFbaV7nSNNuy0uqlkDed7d0H1dslfwb+tME5dqrzKGTh+
+	 I5NqjCuqKclDbZisuPShOVHbBWWhZ3KcXLP5fUU5JNU3k2uUWtwuvWTMnZ/1HbWuth6BJ
+	 tm0Eh5SmXAFJNo6wa+/bNXsABuqD7AD0OmcMh0HR2CvmFi4iwXqpbV+qjJfm/uUchmN4U
+	 06ao9S8EfljY4Hlo25BJ+NfQJZ7Oo0nTB8s75SiSKUVkZigvvOvtppdDiuJ4SvMDWgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P42LqrKL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bEzoPmDH;
+	arc=none smtp.remote-ip=209.85.221.171
+Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2C2606A684
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 09:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B21606A684
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 09:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4B21606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P42LqrKL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E20731F000CA;
-	Fri,  1 Jan 2027 09:53:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798797222;
-	bh=nWn9KDtaDOV6370eMAL9HBBLnDQhpMFnVcW6fFh2qIo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P42LqrKLDNKFweaCpLkXcc43HuFofOw3BRcUZv3mFORI/DH9EEiOrBlvUQWIcMQnd
-	 X1GUbUS8iWNj6+Wwg+NH3bF4AhxpMWS8Vr1y308FfzKcpkr6z4/Hy3RSVWoDCMagL0
-	 64vzXRfHK4GGqkDHhAPR7IVMPgdJaSIX9l2U66DpZVsQMArjNOM9HAOVeBdAnPgQuE
-	 wrY+7PR6h4R40SeLIj/dyzsDlzD8oEC4g/Hs9scCM2NxSA6aIfR94cqdc6kClo992a
-	 YigQyCJgFBJLEhSnF8uJXHglnILZLxQmfK+9je4673M4zhobZYvO5UqICgSFJw3R7D
-	 y91pUhFHwtNsg==
-Subject: Re: [PATCH net v5 4/4] bnxt_en: Restart DIM after cancelling its work
-From: netdev-bot+sashiko@kernel.org
-To: pavan.chebbi@broadcom.com
-Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org,
- netdev@vger.kernel.org, pabeni@redhat.com
-Date: Fri, 01 Jan 2027 09:53:41 +0000
-Message-ID: <179879722152.2435140.11989946000991393250@kernel.org>
-In-Reply-To: <20261229095315.2367916-5-pavan.chebbi@broadcom.com>
-References: <20261229095315.2367916-5-pavan.chebbi@broadcom.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bEzoPmDH
+Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5f1da282e4cso6200297e0c.0
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 01:54:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798797265; x=1799402065; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uN6fjfCXs4nBgRggxnU5f80tJdhyfB6bBN4XDZqFu1U=;
+        b=bEzoPmDHiu/PtYsiXG6gY3B9FdmIhi8i1egevLN48lIkJSJRPPJr9jaZTEEtmj7xSE
+         kRhcwHIkiTIrhp22T5yxvh3XWabQ6yLCQjZ3l7TvtnNu39Uqv5c6ReOTZhtC4cOFPZ05
+         FRyk4kipISkfZnMWG2AJgwonK/vbmi/wkooGysBLaw/bhDDfdesg00wrK75L0U/0P64p
+         vTxbx4KeH/xP1Cvb661TnIe6g8G0qHzveB/MrCzsNZuMCbwVcBSe53sfNVLJlBR8GzZf
+         Rwjrc1euuM5lwpRfX46vUjDSSSuueib+S1xuMC6IUBdl9R4Yv5xLRahZRPi7qQNY2F58
+         4Law==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798797265; x=1799402065;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uN6fjfCXs4nBgRggxnU5f80tJdhyfB6bBN4XDZqFu1U=;
+        b=sz9BGvqNlp7SP37mshkev0imwpcorj+GQ2023HBcL4H4nhseNqXFbIS6BuyC+nrgTr
+         uF1ib6E1ZJtaC2/xnqg8RexLhIklurd42tILJWrvEtP8xnGBvlUmzXP+hDsk+HMRqYYB
+         O28ERRktrTUxdp0e6s5UJdjP3jnQuG55vLJrmgA4DmZa0SbJZXTaGBOoxRlWablIAqb4
+         bb6WrlWt7s4W1w7wQpaMjY2ALykPH1zdUtS1SOyiE9l/Cm8Q0qUlVkZZm/2JsFNeTz0N
+         SgAgxD/H2qZFn7M3f3O9+n4JD3yP7jgq/hA3d57xW0InqxvU12kL1ddqfHDJzyd5P3Lw
+         ly2w==
+X-Gm-Message-State: AB4q+uGE22AqmR16kM7VI6dY5h55tYRdQk5jjZ7TaUyhb4yjujTxU0ps
+	FX/hf08W/dPUKgIpbfVvGgvQ7RlIF7mLDyeFkpQI1E1N6+1tgiyf1cD2bXdCS3hp
+X-Gm-Gg: AZFdTZd7Pqfp8AOdR5O7a0zTaszs79HarbHRsZ3kxeXV/k3FokGBE+jpzE6BEktGqly
+	uYGCMiN7IJHQWSz9zZ3v4as1flMjJrvZTcGuy/L5e6FuAv/lWBdxs1xgIow76mKUdj4ZYEtZxpB
+	+IeTL6w9Hgki4NDAK6CVlPpIHuGZ85Pah4+tfgJdls3toqvUiPJoPw5ketgsu/KeoCAuHl8vxXI
+	oirZLkMIcrYy41RuCHTR7IlVaSVzvmBVOd9fYdTKy1RVsL1wX48dTtX3vmzveXAgHNlWbh4oFIN
+	9iGwVnXax/fj4NJkPd6aHuMV0jld0HhjYMde8C2CUBuN8kx6NI0lNY8/UDTUMHA6KOA9O+aszi2
+	C91sZfnfc0u+CbB0oAhG5f0YaA8UJ8A2eBEVKJopcrLpM0Km523WCwW729MHdxeN2r6afNq89yN
+	2c6GwFVeSRvFIlrYVPXdKXaUkt+0tJNKy20/2KZoDOJftfz8c0uroy055fhZmK5ccjOuvK3lTnv
+	FTSKE9pCJgYscs1sfs29d6NMe1cZiQikvszMsObcvJkyYAc9WahaZ5Xc2/nHJv21IDzDUYLkoOI
+	7jqhA+SC8C1vXN3dXvaQLpZYqbW6Q0y45usn+d28XAq6Kttd9cAs1Xw9bGOzopioIKpVMYtllj8
+	GypDEgcg=
+X-Received: by 2002:a05:6122:4f83:b0:5e9:5e79:aa5 with SMTP id 71dfb90a1353d-5f1f4bb1bb6mr6306564e0c.7.1798797265556;
+        Fri, 01 Jan 2027 01:54:25 -0800 (PST)
+Received: from houminxi ([61.170.226.198])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d8f50fe5sm10268882e0c.2.2027.01.01.01.54.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 01:54:24 -0800 (PST)
+From: Minxi Hou <houminxi@gmail.com>
+To: netdev@vger.kernel.org
+Cc: aconole@ovn.org,
+	davem@davemloft.net,
+	dev@openvswitch.org,
+	echaudron@ovn.org,
+	edumazet@kernel.org,
+	horms@kernel.org,
+	i.maximets@ovn.org,
+	i.maximets@redhat.com,
+	jesse@nicira.com,
+	jhs@mojatatu.com,
+	kuba@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	matttbe@kernel.org,
+	pabeni@redhat.com,
+	paulb@nvidia.com,
+	shuah@kernel.org,
+	stable@vger.kernel.org,
+	tgraf@suug.ch,
+	willemb@google.com,
+	zoltan.kiss@citrix.com
+Subject: [PATCH net v10 0/3] net: openvswitch: fix a feature leak on a failed change
+Date: Fri,  1 Jan 2027 04:53:42 -0500
+Message-ID: <cover.1798727565.git.houminxi@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,168 +111,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+This series contains three functional fixes for OVS datapath feature state.
+The complete selftest changes from v9 remain in a separate local validation
+overlay and are not part of this public series.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+Patch 1 uses one user_features value for the upcall hlen and padding decisions.
+Patch 2 updates feature state only after fallible per-CPU PID work succeeds and
+balances the TC skb extension reference on feature transitions and error paths.
+Patch 3 annotates the remaining lockless user_features readers.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The local validation overlay was built with virtme-ng. Targeted runs of
+runner_helpers, dp_features, and dp_features_recirc passed. The full OVS
+selftest run did not complete; it timed out at psample. The test kernel
+configuration did not enable CONFIG_NF_CONNTRACK_ZONES, so that separate
+configuration-dependent path was not exercised.
 
-Confirmed issues, not fixed yet:
-- [Low] When bnxt_cancel_dim() or bnxt_queue_stop() drops a queued DIM
-  work, the patch resets only dim.state.
+An LLM coding assistant helped prepare the code and messages and ran the build
+and targeted tests. The submitter must review the final patches and confirm the
+DCO sign-off before sending.
 
-Disputed issues:
-- [Medium] bnxt_cancel_dim() cancels the DIM work once and then re-arms
-  DIM (dim.state = DIM_START_MEASURE) while NAPI and interrupts are…
+Changes in v10 since v9:
+- Drop the explanatory comment from patch 1, as requested by Jakub Kicinski.
+- Remove Reported-by and Link from patch 2, as requested.
+- Keep the full selftest patch in a local validation overlay, not this series.
+- Rebase the three functional patches onto net/main 32e1a480465c.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but on the
-  firmware-fatal and PCI-frozen paths bnxt_cancel_dim() returns before…
+OVS maintainers: please review these fixes and provide an Acked-by if they
+look correct. No OVS maintainer Ack is recorded for this version yet.
 
---
+Historical versions follow. These entries describe the earlier posted
+series, not additional changes or test results in v10. In particular,
+v9 contained four patches; v10 contains only the three functional fixes.
 
-bnxt_en: Restart DIM after cancelling its work
+v9: https://lore.kernel.org/netdev/20261224065246.3615325-1-houminxi@gmail.com/
+- Split the _ONCE() and locking-comment changes out of patch 2 into a
+  separate patch 3/4 (Paolo Abeni). This added a fourth patch to v9;
+  the series name and the other three subjects stayed unchanged.
+- In patch 2, use plain loads under ovs_mutex and sort setter locals in
+  reverse Christmas tree order. Use READ_ONCE() only on lockless
+  readers.
+- In test_dp_features_recirc(), test rejected 0xc sets with recirc clear
+  and set instead of setting dispatch only with recirc set.
+- Do not register datapath deletion when add-dp fails, and propagate
+  cleanup-registration errors. Run SKIP cleanup for all sandboxes via
+  ovs_cleanup_sandbox(), failing the test if cleanup fails, and drop the
+  per-test manual ovs_exit_sig() calls on skip paths. Keep suite exit
+  status as SKIP when only the helper test can run.
+- Add the host-only runner_helpers test for the runner changes.
+- Rebase on net main c7e9456f54e0.
 
-This commit sets dim.state back to DIM_START_MEASURE after
-bnxt_cancel_dim() and bnxt_queue_stop() cancel the DIM work. A work that was
-queued but dropped by cancel_work_sync() otherwise leaves the state at
-DIM_APPLY_NEW_PROFILE, which freezes adaptive RX moderation on that ring.
+v8: https://lore.kernel.org/netdev/20261216104013.2701388-1-houminxi@gmail.com/
+- Shorten the comments and commit messages following Aaron Conole's
+  review. Use ovs_fail() for test diagnostics and fold the feature
+  lookup into the check.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index b3cbeb3080062..0e8cf05a39227 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -7658,6 +7658,7 @@ static void bnxt_cancel_dim(struct bnxt *bp)
->  		struct bnxt_napi *bnapi = rxr->bnapi;
->  
->  		cancel_work_sync(&bnapi->cp_ring.dim.work);
+v7: https://lore.kernel.org/netdev/20261127173039.ovs-features-v7-1-houminxi@gmail.com/
+- Clarify the upcall and reference counting comments. Propagate the
+  add-dp exit status in ovs_add_dp().
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-bnxt_cancel_dim() skip this cancel_work_sync() on the firmware-fatal and
-PCI-frozen paths, and leave the DIM work live while bp->bnapi is freed?
+v6: https://lore.kernel.org/netdev/20261124145033.627044-1-houminxi@gmail.com/
+- Split the upcall fix into a separate patch with its own Fixes tag.
 
-bnxt_cancel_dim() returns early when NAPI is already disabled:
+v5: https://lore.kernel.org/netdev/20261118065435.2367014-1-houminxi@gmail.com/
+- Use an empty per-cpu-pids attribute to test a rejected SET.
 
-	if (!bp->bnapi || test_bit(BNXT_STATE_NAPI_DISABLED, &bp->state))
-		return;
+v4: https://lore.kernel.org/netdev/20261115163134.3202677-1-houminxi@gmail.com/
+- Report test failures outside the sandbox log.
 
-bnxt_fw_reset_close(), when the firmware fatal condition is set, and
-bnxt_io_error_detected(), when the channel is frozen, both disable NAPI
-before the close:
+v3: https://lore.kernel.org/netdev/20261110174651.972936-1-houminxi@gmail.com/
+- Use one setter for the feature bits and split out the recirc test.
 
-bnxt_fw_fatal_close()
-  bnxt_disable_napi()            <- sets BNXT_STATE_NAPI_DISABLED
-__bnxt_close_nic(bp, true, ...)
-  bnxt_hwrm_ring_free()
-    bnxt_cancel_dim()            <- returns early, no cancel
-  bnxt_free_mem()
-    kfree(bp->bnapi)
+v2: https://lore.kernel.org/netdev/20261108123424.2825403-1-houminxi@gmail.com/
+- Skip the recirc check only on EOPNOTSUPP and update the test config.
 
-If NAPI queued bnxt_dim_work() just before it was disabled, could the work
-still be pending or running at the kfree()? The work_struct is embedded in
-that allocation, and bnxt_dim_work() in bnxt_dim.c writes to it after
-issuing a firmware command:
+v1: https://lore.kernel.org/netdev/20261107113403.797779-1-houminxi@gmail.com/
+- Initial version: failed SET feature update fix and selftests.
 
-	bnxt_hwrm_set_ring_coal(bnapi->bp, bnapi);
-	dim->state = DIM_START_MEASURE;
 
-Commit 40452969a506 removed the cancel_work_sync() that bnxt_disable_napi()
-used to do after disabling NAPI, which had covered this path.
+Minxi Hou (3):
+  net: openvswitch: read the datapath features once when sending an
+    upcall
+  net: openvswitch: do not record user features when the change fails
+  net: openvswitch: annotate lockless user feature readers
 
-Would cancelling the DIM work in bnxt_disable_napi() after NAPI is disabled,
-in addition to the cancel here, close this?
+ net/openvswitch/actions.c  |  2 +-
+ net/openvswitch/datapath.c | 61 +++++++++++++++++++++++++++-----------
+ net/openvswitch/datapath.h |  6 +++-
+ net/openvswitch/vport.c    |  2 +-
+ 4 files changed, 50 insertions(+), 21 deletions(-)
 
-> +		bnapi->cp_ring.dim.state = DIM_START_MEASURE;
 
-[Severity: Medium]
-Can NAPI queue the DIM work again after this assignment in
-bnxt_cancel_dim()? NAPI and interrupts are still enabled at this point in
-the close path.
-
-The commit message says:
-
-    In bnxt_cancel_dim() the VNIC is already freed and synchronize_net() has
-    run, so NAPI no longer calls net_dim()
-
-Does that hold if hwrm_req_init() fails in bnxt_hwrm_vnic_free_one()?
-
-	if (hwrm_req_init(bp, req, HWRM_VNIC_FREE))
-		return;
-	...
-	vnic->fw_vnic_id = INVALID_HW_RING_ID;
-
-In that case fw_vnic_id stays valid and the teardown continues, so
-bnxt_vnic_is_active() can remain true and NAPI can keep calling net_dim().
-
-Before this patch, a dropped work left the state at DIM_APPLY_NEW_PROFILE,
-which happened to block a requeue. With the state set back here, that block
-is gone. If no work was pending at the cancel, the late requeue was already
-possible.
-
-__bnxt_close_nic() calls bnxt_disable_napi() later but does not cancel the
-work again. Could the work then be pending when bnxt_free_mem() frees bnapi,
-or when bnxt_enable_napi() runs INIT_WORK() on it after a close that keeps
-the interrupts?
-
-bnxt_queue_stop() handles the equivalent case with a second cancel after
-NAPI is disabled, followed by the state reset. Should the close path do the
-same, or should bnxt_hwrm_vnic_free_one() invalidate fw_vnic_id even when
-the request cannot be allocated?
-
->  	}
->  }
->  
-> @@ -17083,6 +17084,7 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
->  	 * scheduled the DIM work after the first cancel.
->  	 */
->  	cancel_work_sync(&cpr->dim.work);
-> +	cpr->dim.state = DIM_START_MEASURE;
-
-[Severity: Low]
-Should the rest of the DIM tuning state be reset along with dim.state, both
-here in bnxt_queue_stop() and in bnxt_cancel_dim()?
-
-When a queued work is dropped, profile_ix, tune_state, steps_left,
-steps_right and prev_stats still describe a step that was never programmed.
-The next net_dim_decision() in lib/dim/net_dim.c then credits its
-measurement to a profile the ring is not using.
-
-The commit message says:
-
-    The ring catches up the next time DIM moves to a new profile and
-    bnxt_dim_work() programs it.
-
-Can DIM park on the unapplied profile first? For example:
-
-  - DIM steps right to profile 3, so steps_right is 3
-  - a worse result turns it left, giving profile_ix = 2 and steps_left = 1,
-    and the work is queued
-  - bnxt_queue_stop() drops the work, so the ring still runs profile 3
-  - the first comparison after the restart is better, so there is no turn
-
-net_dim_decision() then takes this path:
-
-		if (dim_on_top(dim)) {
-			dim_park_on_top(dim);
-			break;
-		}
-	...
-	return dim->profile_ix != prev_ix;
-
-It returns false, so net_dim() does not schedule the work. DIM then stays
-parked, with the ring on the old coalescing settings, until a measured rate
-changes by more than 10%.
-
-Would resetting profile_ix, tune_state, the step counters and prev_stats
-together with dim.state make the first measurement after the restart step
-and program a profile?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229095315.2367916-1-pavan.chebbi%40broadcom.com
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
