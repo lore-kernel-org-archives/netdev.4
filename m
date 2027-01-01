@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798786343;
-	b=3JJRia/nAl4qjejsZ4lxozdXXp3H8wP72RJpcum3K2hKyRsGbxSUJMiF+ON+6U3AfYhq
-	 PqPbhbp5sARc6O3c0DmPb+3tLTTgqai79JrbC2fPSoGLWqYSCPeFr4bDNkdBeaQaQ9DQ+
-	 0lR2v9lMHbW6p0ntrjvZNPH/8zs0+wB4BJ/Q7SEqghjSnzIIjN9uWJ95hLWGaPtwPmusu
-	 ZbF3hyjUi+BJv+Mtf2LSYtRMXr4aGTR0K4XmG7aQ4Hs2+neU/oWI241Zi3JnHd90hWCbf
-	 oYdxirQVc++O7v4gAMhe64eg8GPTTuJQjnnoCl5bDr75KtZGav4NTvkuHG7+hIcHL9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798786343;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=QvTBznTFjrU09pjty6Bbbg9wrWNNsDnq6gJBqLRXig0=;
-	b=O0Td0ILC/fIALCx3xxfzdVEU+IO5lMTkH/TXYYbIIz2ilgcQ4tuCQefcIN5jg2MUcuJa
-	 4hFeLSjU8BiHtpxUJeADMSzV0u4DNS0TmCOUliGua03+Ohfuk9JLCUZSPZ03bqzQ51ZEY
-	 CK0u5bCk7nFUGCWQhF2TP0PbwAhkJBDU364DNXnWoO9qfmD++qp6as8F4jQ/JBCZmpMDv
-	 FCQk8iMAiBfDNtp7tq4FM2QMsDsO4JsyHvKnIhAYnNeaBTeNoKz4l1+jEs3EaO1yjiArh
-	 ZRmRt7UShyz/oNjDv6+CaQuxat9K0SclFXm8ZlbVyQf4ea6ltaombiftS94nFxtbSKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iY+zC8gr;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798786506;
+	b=zCSCknvF9fLSYOG4s2z9IlJzbeuRuHzcgeT6cKem6+q6zElbnf2KvUnUh6O8gVcppYor
+	 9wwUxk6d/yoHC7dRZHG0zl7IW+jD3AFJAHPh+CB0lT0aloaPOOae1jHYy8LditTudxJUc
+	 PFxhfC8ZJjs5WMplDmFVOwmpFKxcHSeykXhOQAS63YTfZ8OG9lNnbFUcxCI56rrBXWgTe
+	 UqOjj8v437Om67IjUPVqZh44gWLlml/70POxA+btpW4y2uoM2sa7S7VGF46DvSAsO4Gcr
+	 b52B3MlR1st2bMN0pVBJ7g9Ot2GdkaYgUisVCIIXAbdXUBHRfxAZ2hOv/Uo3wEdulBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798786506;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=9nmOBdAtK+GxqX7KL80tx45juxzmHve+4zq7n9y3DYI=;
+	b=BmBrt9a4fdjhcMVxQ0OHZiCqnloB+Dwo7B4JQPs4KZlsUzzHftkEWn9MPvi4vTPi1p/2
+	 34G0aA4M11QTQJUhhJRa9QRZ/ZOmP92Pot228T4HMyGiBxAwVT0s9CNwcMk7dCA+JJg35
+	 nppwA8a4xv+OG/ux8Cn/4L3GDJtg9mfCO01hb9vQr/Uz65dGk+TebHhWxKpnlDEufbvN6
+	 u0vc4+29qBZa3O0GHvCh5SIUXp1NoPKHcxh08QrX7ErSYNcVDUkeNlpB/BR/w9FJfCBQb
+	 ycuMlo3soK3QBC7DJlnAoAQyfGJupiUPUkrzM3u946uJ5lXw3qeJTHSs4yiBtxcOfZw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ZiWuIusp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.3
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010003.outbound.protection.outlook.com [52.103.43.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84565606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 06:52:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84565606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A96C606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 06:55:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A96C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iY+zC8gr
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so3585736b3a.1
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 22:52:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798786343; x=1799391143; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QvTBznTFjrU09pjty6Bbbg9wrWNNsDnq6gJBqLRXig0=;
-        b=iY+zC8grIeosrsTn/jublQbWLhzwr6JqfoV7nZJz+3KuKU113DZeYlyZsWYsmyLywI
-         190LIaavxOQ8HjpC/z26rN3zoP4oe9QknW8281BSGSh2k1xDkazagEtAxMFQAb7VR5/w
-         OR8wv/YUGbz4moRhhubZVbacDfq0vGsVtSV7bwyXgkoHYGZUZIzFaiWDU/ywVHCizmBq
-         ymfGMDzPdUSE9v6/lbu+9uECdll5HBxpDC9USQuq150Oomr/9CLVqdSOCIMbsL9MN3B6
-         QIOHATvgW4D3iJ+4v4ygpb5vL7oANqUbVD1bxLW5scXdOe1/jDjKmK9/DsdsbE+FEOhU
-         KmUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798786343; x=1799391143;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QvTBznTFjrU09pjty6Bbbg9wrWNNsDnq6gJBqLRXig0=;
-        b=teSnZL5KhpqtW+GMkLmv05NBYq/4zh9/H/SiwsIQk+VryOtI5Bm6AkHQnecwgjcBkk
-         XEEmTsImS7ML1dHXzTqJvcR65H7mqQNc4EhUlj0R48S9Bwh7tJI/o1XV6JDRUeqbq0Yu
-         9bRIeTn1AyJq0PcREgNhRODuatZpgSRtp8iOzrT3YylFwCq34OWovhAEM2/S8ZVKCKqA
-         8tv94tDLdWuVUJFNJOs1gJHxaI5UK+f37PgocjbucPqZQCuipDXz/rPanlrQpLkNU130
-         GgBsJf8vU3JRpiswVs8C2+FvfWDFcfXeORmpFvCX9LOuk9qZQ9jI8dIrenXJavPggxvQ
-         OHwQ==
-X-Gm-Message-State: AB4q+uGvvZdnIsGslaeX+pjrZTVwXqGKYmlb2o4jTgsU9CU9eQfxhOuM
-	v5DElLRDOE+IduSqD4I1MOWM5fuUwHE7LAMDKTjTIiymz9UojTARUWf2ROYTuY0I
-X-Gm-Gg: AZFdTZfmBzv3klpGp4Ws0WTo1eZqYNIlIToUJB57U6T5w63pgDTd3/r+zBluTK3YSyl
-	2pwbSaTPge2MnJT0GV/TPu5q4MpmAPBWDLMiVWXQG49qNgr8sYF4sSQ06VY1yo9QW0XUCR21ntg
-	Zcac8SMIM4l8r12Id1yjf8FIdNutElfRvowJ3QrwbZYu4AKy8FHtqyG2qmF58FWic43JLTLCVuS
-	ZiP/caqgC7jN6ryIz0sPXZ576s2Itg3MqpmHFpbtG1l3+QNqxUTYOlZ2KGbvlgezAPeDLqNbzny
-	VbshO74fJxXUoQG9SMybqNm4bke7uoecyaJazfsKTcC+Id3E2TDVOy5Trzb90KODNQ4NPEsZ70G
-	LT2OcdvvNAdnfMB2YHVt1fnB4RQtPvne0DbcE2t1Pwf/HEQ8UtqhpnQoAGZoXjK3KKiQjVgR6Ux
-	owkYWk5sO2v/B9EluQsLHaos1Dk/IDMFCnHKl5lU+XokoDpp8ovECYORiM0PfBpAUUkES6ghhEY
-	abXUWde2j/CdCqbaqLKb87lVDl008VOPwLiTHo/ev2cDqpxHES5FK770ZMol23cDNfHoD1LXivV
-	bDDROeAIGX7Qu/gskjya7upj6Y2i0LxaWe5C3LxUmTAhspi2vSDX0wRXVg==
-X-Received: by 2002:a17:903:94b:b0:2f0:a904:dd15 with SMTP id d9443c01a7336-2f77210e90dmr226225865ad.24.1798786342726;
-        Thu, 31 Dec 2026 22:52:22 -0800 (PST)
-Received: from ht3t-LOQ-15IRX10.. ([103.67.51.144])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246287a43sm28532427b3a.43.2026.12.31.22.52.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 22:52:22 -0800 (PST)
-From: Zay Yar Htet <zayy4699@gmail.com>
-To: netdev@vger.kernel.org,
-	alibuda@linux.alibaba.com,
-	dust.li@linux.alibaba.com,
-	sidraya@linux.ibm.com,
-	mjambigi@linux.ibm.com
-Cc: linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	tonylu@linux.alibaba.com,
-	guwen@linux.alibaba.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	gregkh@linuxfoundation.org
-Subject: [PATCH net] net/smc: fix NULL dereference during DELETE_LINK handling
-Date: Fri,  1 Jan 2027 13:22:11 +0630
-Message-ID: <20270101065211.22132-1-zayy4699@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ZiWuIusp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vttD+yreigZUQFFnUjXKyKCX7rClfnOFrJ0DX/a+ANbgs5Sjrx9raotquRAf9nFq4FSS+Vd5JhQ5xRu6vYesMXcfWTx3OUNuMK6WLhisNJked0KTPuqFMgZ8ciePIAK5qh36b8fY02qtMhfHENSaPbBRQn4qWkVOCigXE2twEv9xZsh8fxIgp2OGWBqP2D5oWG6MAW19Ds6mnZNvYF/S+SWEHPlM5rszOLtHZUqtc0cCxiv0JFhSKarM8R7urX8cQflvAZFP2IE3kIQiKEY0CMgrx6zfJMBLIdpeETAtn0Qpi6GFqOZkol0VqAS54Hod9evjuFd93LIprSngQqQ+CA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=9nmOBdAtK+GxqX7KL80tx45juxzmHve+4zq7n9y3DYI=;
+ b=e34vPhG+Z29d+2lmoUNWH8t7q1EJoacpalM2bX6LdOwho/TIAr4zbRYIevkcBMK+3tyIOcB7KY0rLGtrysBhIPLocOVDFtZmqQizM9o63LbjQlTTHPBlvNVG5vmH+ZxfXZNt6X/BJ1JlqRixFQzLa9iULn0bUZkC+n9vsctn2h+JNob3OW6RYe900kPAD6kSfsFUQUs7mA/7toVtpG+N+hQ7q9/71XM64HOh5F4MiVpycEcozcEyow3hcJ0tWKZsphBHA+luQpmFbF7kb5k5lSO8sI8ELfRl/VguT0HXTwWqP68OTNKZJetV2M6Z2H3GnUfMF0ljDhBJMAzICNmFJQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=9nmOBdAtK+GxqX7KL80tx45juxzmHve+4zq7n9y3DYI=;
+ b=ZiWuIuspwb3DIYkSGYI4TbOssxmteLKCO3JpweW1aKU2Pf8VmVdCfzhUfZIUi4BZqE14NEusbOPR8GL5SKsmBraUKxN3Ty1+uz0EH4fdxJKCUC/v8Z65Vn0xkRe/V1ELfDdEftMp9+J/8xLC+Xd/q+aS6xA5e55e2onI6O+pksxUGRU2+7Rg5NdbraAIqAphPnMuEIA4nrg0mjtmPcBi1XyF7Rlc0hDxon2SxhXR8vJ2uujdj+MqOwLDzkB0DxYeonBWvSMnYHpSSzBGca9nNez3oiHDwhYgPiVO/FWyrXTnyrGhG2P/W0G2n92buOj1mSa1XnNlL8ZwCxlgB768Dw==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by OSCPR01MB16165.jpnprd01.prod.outlook.com (2603:1096:604:3e4::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.10; Fri, 1 Jan
+ 2027 06:55:01 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0779.010; Fri, 1 Jan 2027
+ 06:55:01 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: =?us-ascii?Q?Re:_[PATCH_net_v3]_virtio=5Fnet:_fix_teardown_and_?=
+	=?us-ascii?Q?queue_access_after_a_failed_restore?=
+Message-ID:
+ <OS3PR01MB10251ED8084EE0E73FB1C8FDBE72EA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: "Jakub Kicinski" <kuba@kernel.org>
+Cc: "Jiaming Fan" <fan.jiaming@hotmail.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, "Jason Wang" <jasowangio@gmail.com>, 
+	"=?utf-8?Q?Eugenio_P=C3=A9rez?=" <eperezma@redhat.com>, 
+	"Paolo Abeni" <pabeni@redhat.com>, <netdev@vger.kernel.org>, 
+	<virtualization@lists.linux.dev>
+In-Reply-To: <20261231102005.6b87517b@kernel.org>
+References: <OS3PR01MB1025190F862B9F9BF43E20297E723A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	<20261230121632.6bdd9c58@kernel.org>
+	<OS3PR01MB1025181BFDD3132A36DE0D733E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	<20261231102005.6b87517b@kernel.org>
+Date: Fri, 1 Jan 2027 06:54:57 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TP0P295CA0018.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:5::16) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <f7f2e7e4-b8b0-4f4c-aeaa-6f48ca0b8b3c@milk.local>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,66 +103,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OSCPR01MB16165:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6a43881e-d1d9-4f84-35d7-08df67d42806
+X-MS-Exchange-SLBlob-MailProps:
+	02NmSoc12Dcj/mAxI/NGvzdUkjNASRo/tLHLp7dQZhB6J+VJ3wZYoQUKYDlq+2XF3BrUhuRqkXbcFOp+EuMF1jYmmNtDx5rbjbIl7djal89VFztTU7+ZHUcZDdqwjOBPkvmrPaAvZ+/hbhjSB4btgT7ePybvPMbKh1TNck6Yk1BtZyUWuwhG5fPguilHK3oKcR8uAnAEd62PCnJLStDh7zuCVn/HCH9r6TeQD5hkZS+frJxW8o+1JKsqLnHvd5gd5H41bBlWKTBfXSCAZXUeQ7a+qyKcq73lSOZfJhz4m1ya7E/2w8AEL7Gxu4M1V9BnerLLNBvZU4vM7WP0l+Hw1oipTZichkpm3FQtraKUM/o5/YLd80ezfQyQJ7/4+wYPAYC6eSR8hoX07t+2GFURWoTh9q3I84xHv7m3DqCdO64yityxewP+/Ib5rUXvSCcjwq+Wu949zVQdUTbH4fXbdPGpeDCDmxIVNMZI3L2g5x1EGJ0lsXko6kP865rcpFSN+n4hLTCEpHdhmgpiJTr8k2kyQS8P6lbVaJnAVnnoIuoN5ctxJp5R0Et05yBsnDMpI9OLDKDuCyh96OfuHcYn8NcNK1KsyOQ3xPn5nNZmMnUOh0xkUu3N5zrxo1Cgspxk3tCBHJM/dtIlrpkIx5pq2NBvu5LGtnWtHtVMMOUn2ciwjf8Vx377RUiiMt6KE7Zv8FG4OYE+BTUIKSMvwjD0+/kH/UoWMDdXENyNUFtz+dgh1/qivET62b7cMdiYHZe6
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|19110799012|8060799015|5072599009|261223233016899003|51005399006|6090799003|15080799012|23021999003|22091999003|55001999006|24121999003|25031999004|24021099003|25010399006|440099028|3412199025|40105399003|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?L1krWXJrUWt4bFZUNmdGMTBqVWtRRWNiWlRKaVJiN09jcTFkZ3dGNTFWMjdX?=
+ =?utf-8?B?RlFDWFI5WlBDUXlnRlJXWk84TTk2SmZVSE5LelJWSUZoOHJSUlgzdlJkVlhR?=
+ =?utf-8?B?dmhsMTlRWmNRQjUzM1lKQnhOdWJheDJPTWJXNEhvb0FxZkhXVlh5VG4vMlpx?=
+ =?utf-8?B?RHBWWDFBTzZUTGJ2WWY0NXJCdUg5N01PWmRDTzZkajAzck1yc0FIdHp1WTdv?=
+ =?utf-8?B?cnNxYVp2b052bHF1V0gyeHd1NThNWXYrUW4rQ0VzdElFUUdQdHM5TVFxdEkr?=
+ =?utf-8?B?Rm5LbHRBTVl5eS9WKytZVVFyZkE5eWpOZWFKOHZrMVhxVWpoWHNtMnRDSGRM?=
+ =?utf-8?B?WVZNWTdOblM3eTJTbmtmUUdnZFByeTlpQVJCVVkybW1nTyt0YzhJNVdMTVVQ?=
+ =?utf-8?B?ZU5xQlFGSE9kcUlNYlU2a05ieGo3MEc1bjZmR055cmV6Mlovci9CV1poQURv?=
+ =?utf-8?B?OVY2aUhCVVM3RjZZeXdtZXh4N05jZXhWY3NXZlRCM3kvREpCVGVibTNKSXMw?=
+ =?utf-8?B?Wkw5ZW1tRldjc29udDlUaEJyaWtyUW1Fdm90WG13Q2p3cTdMQTZ5WFFnRnRa?=
+ =?utf-8?B?MTNFWG5QdDNYVys5azVmTDF5TGp5Q3EwZmtwN2VoMXBkRGRiRUUyRVJvVTB6?=
+ =?utf-8?B?N2tLVUJTcDlFWkw4WU1GQ1UwNzN3QkZaOEE2S01Qbk40YVNoNWpnS0h2eW5X?=
+ =?utf-8?B?Y3FRbDhVcGVaaVFVRTA5WjFZaUppa2dVODFBTVJ2Q0VIYU43ejFxNEJ3T093?=
+ =?utf-8?B?eTJ6SUZSeWtuSmplaXEvMFRMT2p2OE9Za3NFVUowR0NsNVkyeDNNUGtPSnE5?=
+ =?utf-8?B?eUdjWWhsYkRHMWdvQUNPUllKUnlCUE9HRzJkYmUybEdFTnRUc2xBK3gyVGU4?=
+ =?utf-8?B?NmZDc1p0V1luQWxBUDNPc3dyb2E3OUFqc3R5QlJOUTg5Y3FDL21yYmxxRkxo?=
+ =?utf-8?B?NDZHUENFS1JqZVR5SGNyaTlHK3I5NUx5QUJPNEZQQ042ZUVKdk8zR0E4bG1i?=
+ =?utf-8?B?bWd6WGdnbUNtOGpaUFhYOG5JVENaNnJZY1MwS2NmOE9MTHIrR3pTVGxGMWdx?=
+ =?utf-8?B?VUlPUEs3alhqVkwwZkp5aS9nK2lWMkp2YXpOSzk0NVFvTVRwbXl1Y09hdity?=
+ =?utf-8?B?ZnVWb3JuUldWdGw2U3hEN1d3aHVoMzVKVi9xYUhUanZDd3pxbUhkWW00VmJJ?=
+ =?utf-8?B?QjZHOXJIb3RhYktOOXdIeVpVRC9ERzR1dmhrZzdDKzRTd05SZlp0VlF1SDVn?=
+ =?utf-8?B?UmpZQXVyeExhbHFBV0ZXTUE2ZnFabnRjWkZjVmwrZkZuYjR6OGQzVjM0aVky?=
+ =?utf-8?B?ejUvNlBVZ3lPSnJMUU91NUU5RDkyZjloVGtDTWdMaHdyNytQZFhOOXRaUmlB?=
+ =?utf-8?B?ZEJwUkUyaEE4RUhhTlJUNHhNMUZISmxyV0IyZVIvQ3kyS1pFTVlpY21YSU0y?=
+ =?utf-8?B?K3dwQ2d5cWNIUTZBdWJ2T2FmZkZNVTVyN3FXYkMxaXEzcFpPZ2dDT01XTFh2?=
+ =?utf-8?Q?C84TsZ9ZHJLl4V3A8ir4HNiD/Jv?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NXNkSW9oaS81R3RSaGl4eHpGNTNvVGRlVTFPY1V1Y28vUUFkQThObFNWYlds?=
+ =?utf-8?B?MzI0dEhZVFg1NEJqN1BSQzc5djF4bzZLSnVnN08zeTFSUEpKcExTcVhDZTd6?=
+ =?utf-8?B?cGVORm9sVnV1REZHeEdOU3EyQlUzUWZyaU05Mit3VVhtcmJXbjZJOXdSVXk2?=
+ =?utf-8?B?VnNNSWNPSlhMUEo5SjdGVmlDMldET0hTSWRFR2FiakxYWVFRSFZZWnNsa0pv?=
+ =?utf-8?B?MVJzMEEzYnl6WjZiT1M2bzErNFhPem96SC9xQVlmTzhub211K3U2VzlnMmQ3?=
+ =?utf-8?B?ZWlGRTRKaHBvR2hUbVhtdjlSaGMxWHdINGNjemROU1Bzc3Bzb1hZM2ptbVNi?=
+ =?utf-8?B?dGVGTnA4TlRNbzZ0ZnlSYTBlYjkrVERMRmRoRmhzMldvek5JdHV5a2dvWWNw?=
+ =?utf-8?B?U3Z6aUl2VmloVmtuclZXUGhBcUZZMW90NlRDL21odUFtNjJ2c2g5Tklwd3NJ?=
+ =?utf-8?B?dktaU1cwZFFnS3hsTmZ3OGg5Y3VSTnFscDhSMEMrK3VvSkRhV01TQUxKMTBT?=
+ =?utf-8?B?TW9Va1FTbFYyK3hDbmhuUEg5MG9waUNjTE1JeUJFWmQvNGpVdWlKcWdRUWZa?=
+ =?utf-8?B?OTJnU2svY2RjeVQ1cEtnMXZTdjdhWnkxWXFXQkNGVjBrQlVHZU9CbVVwMXc3?=
+ =?utf-8?B?dGpwQmxQMmVsVDAzR1BrNzJreTFhQWxrSDZoaitBajNGQVJLcVpudElEZ2pF?=
+ =?utf-8?B?aWM5MGREZ0JpWTIvcEEvaCtrMGZnMmV3Q0NsbGh1N2FOVmtjV0xsNHZKcVhJ?=
+ =?utf-8?B?Tnh4Rk40MUxGaUY0aEF0UHRWMVdXYXVSc3B0RXI3WkNRbkdlcTdJbkxERWI5?=
+ =?utf-8?B?amg4ZU9ObmtqRkpYUjFwVVM2WkNJeFBQQ0hCK2tnTEIrbThHZ0FaRmRLYlIz?=
+ =?utf-8?B?dmRGRlE5T20yY3NOUnJhRGoxY083VzVmcUxBSE1LUTQrL1pTL1FpdVh0TEV1?=
+ =?utf-8?B?U3NML3pCUDdIclI5T0pPcG5NNHRERjJEdndGYnJiTjRVSzNCRGNNMjR4bmdV?=
+ =?utf-8?B?dFQyVTZBekxtbzVYb2ZmdVNKc3h2RjFsVTQxZDk1ekg0YTg0RVdxa1QyazhY?=
+ =?utf-8?B?TWN0NXNMTG9IQTlCczZTZThqS1IxcmQyMyswOTJDbWxvbEk0QXRyanFVcmh3?=
+ =?utf-8?B?Q2g0OG04MWxSWGxnVTdtWE9rYk42UVRSek1aQ0J3UWtzZDk3ZEVpeEVqNEU2?=
+ =?utf-8?B?ZGE5Q2M1STE1M0xhWXV3SXVaZkFFN2xrTmp4bCswU2lFYWxCdCtwQmt4ZzRR?=
+ =?utf-8?B?L2dpbnRtZHJCOU0xNXNTRVVNMFoxMVJCR3lOa1VReTY4ZEdSWWYrQkVFa2RZ?=
+ =?utf-8?B?YnVaUDRvWlBDZGRxQkxjdG1pSXV0TUtzS2pGUUhhbVJSUkhqSTJ1dnRRNXRY?=
+ =?utf-8?B?YkFLamlWRy9wL3Z0OHNuMWRPVzNBb2owd2M3aTJHS0JNbXNyTHNHNUd2SUpJ?=
+ =?utf-8?B?b083Z1p6WXV4cVNaMnBlZVFoRG5YcExjRGNyZDBrbXVsbjNCdlFrZGYzemFT?=
+ =?utf-8?B?anordnc1SUMwbXJuamhiWHcxV3pRRTBHQXFLYXBvbmJ2SDZDbHBUV3NPMXlk?=
+ =?utf-8?B?TVFVallxeWNDaVlCa1lHTXAwOWJzZmx3LzdjMGQ2a3FxR2FoRXNKVitCK3c2?=
+ =?utf-8?B?UVJYUU5OaG81R21MK2d4TTBQM0gzSjBzdCszZnhNS0Q5UU5DZVMxRk9DcmlU?=
+ =?utf-8?B?MkRxNHZMcVMwWmFEWXRnazBGQm5ocmMyQzZkRXlYODhGWE1haThvT3FTb05R?=
+ =?utf-8?B?VFBOd3hkZklKYWNaZkRma2krUkFTcnFBVUpMZ2ZuSHpPQTJXaEIrNEJjcFBz?=
+ =?utf-8?B?QmZWLzZuYVl6OEpTMVBmOW16M3hJWW5CMUVUUUg5dmM1cStDK0haanlrNHZG?=
+ =?utf-8?B?eHFCLzBTUXF3dXZQbjBVaEE4bDhZZjBnbHZ3U0hKTkZaMWszVzBZUzR1K2pZ?=
+ =?utf-8?Q?ol7ZpJK8pg3NS6XFo3GSkZ/0hIRG0QpK?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6a43881e-d1d9-4f84-35d7-08df67d42806
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jan 2027 06:55:01.4508
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB16165
 
-A peer can send a DELETE_LINK request over the SMC-R link selected for
-removal. smc_llc_process_srv_delete_link() gets the receiving link from
-qentry->link and independently selects the deletion target by link ID.
-Both pointers can refer to the same struct smc_link.
+> On Thu, 31 Dec 2026 14:56:05 +0000 Jiaming Fan wrote:
+> > So, what do you think, Jakub?
+>
+> What's your role in this equation if I'm doing the thinking and LLM is
+> writing the code?
 
-When smcr_link_clear() drops the final reference, __smcr_link_clear()
-zeros the link, including its lgr pointer. If the group still has a
-connection and one usable link, the handler transitions to SINGLE and
-starts local ADD_LINK recovery through the original receiving link.
-smc_llc_add_link_local() then dereferences link->lgr while initializing
-the LLC header, causing a NULL pointer dereference.
+My bad.
 
-After clearing the target, select a usable link from the group for the
-recovery request. This avoids reusing the cleared receiving link and
-preserves ADD_LINK recovery over the surviving path.
+> My intuition is that taking the device fully down is the best option.
+> Network Manager or systemd is more likely to bring it back up from
+> fully closed than correctly guess from no carrier that reset is needed.
 
-An unmodified, KASAN-enabled Linux 7.3.9 target panicked during a two-VM
-SMC-Rv2/RXE test when an instrumented peer sent the crafted same-link
-DELETE_LINK request. With this fix, the target survived the same request,
-returned to SINGLE, and retained its connection. Normal link operations
-and connection teardown were also tested without KASAN reports. The
-crafted request required the instrumented peer; a stock peer was not
-shown to generate it.
+1. "state" should be DOWN. I think we agree on that.
 
-Fixes: 4dadd151b265 ("net/smc: enqueue local LLC messages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zay Yar Htet <zayy4699@gmail.com>
-Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
----
- net/smc/smc_llc.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+2. Clearing UP as well doesn't help virtio_net today.
+   Bringing it up doesn't rebuild the queues, so even if Network Manager tr=
+ies,=20
+   it will fail and the NIC stays dead. To change that we need to touch the=
+ virtio
+   core, which may be a bit too invasive.
 
-diff --git a/net/smc/smc_llc.c b/net/smc/smc_llc.c
-index c9ccd84..741d663 100644
---- a/net/smc/smc_llc.c
-+++ b/net/smc/smc_llc.c
-@@ -1698,7 +1698,7 @@ void smc_llc_send_link_delete_all(struct smc_link_group *lgr, bool ord, u32 rsn)
- static void smc_llc_process_srv_delete_link(struct smc_link_group *lgr)
- {
- 	struct smc_llc_msg_del_link *del_llc;
--	struct smc_link *lnk, *lnk_del;
-+	struct smc_link *lnk, *lnk_del, *link;
- 	struct smc_llc_qentry *qentry;
- 	int active_links;
- 	int i;
-@@ -1755,8 +1755,10 @@ static void smc_llc_process_srv_delete_link(struct smc_link_group *lgr)
- 	}
- 
- 	if (lgr->type == SMC_LGR_SINGLE && !list_empty(&lgr->list)) {
--		/* trigger setup of asymm alt link */
--		smc_llc_add_link_local(lnk);
-+		/* trigger setup of asymm alt link over a surviving link */
-+		link = smc_llc_usable_link(lgr);
-+		if (link)
-+			smc_llc_add_link_local(link);
- 	}
- out:
- 	up_write(&lgr->llc_conf_mutex);
--- 
-2.43.0
+3. On machines where nothing takes the NIC down before suspend (no Network =
+Manager)
+   I think UP should stay after a failed restore. Becasue:
+   UP is what userspace asked for. `Documentation/networking/operstates.rst=
+` says=20
+   it "reflects whether the administrator wants to use the device for traff=
+ic".=20
+   I mean, if we do that, it could mislead users who don't know the virtio_=
+net driver well:=20
+   is there some scripts taking my NIC down?
 
+   As long as up can't bring the NIC back, I'd rather leave it alone.
+  =20
+   Also, if the next restore works(as Rafael said), the NIC comes back by i=
+tself, with=20
+   its routes and addresses still there.
+
+If you don't object, I'll go this way.
