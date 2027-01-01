@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798770576;
-	b=qLETS+NxxTH+6Sqabe3ljSfKSv7ca5KPPVSkOxvpNQSorgrfeY2zr+AfcipbtzS7aIo8
-	 CR6aKYhqURv/g2P+uJKzEZ/0Z6bNPXa1fVcQDC/VYcxyx01aTdP4v2TPQEjQT1hDats7O
-	 1oaoBJzPS22KCSpoIhmUzZ85M8xJLF0spla+s/E72l96pMqkGMQjVl6j8qveoh6ZJsv0d
-	 5l0AF8fmVfpnXUxyFBgklKLlPA6wDI89aoBWmcIfgljjlZBH46bO1edtPclAW3KBxpDUI
-	 ZjivDwWIih4K6b0E4xfyXE9q/PsQ/xmJJxkoG9tQyQCkzqtG50+inYZkRpVHVYh5/dw==
+	t=1798771554;
+	b=Z8JMrnEkzBSb2vlgE1YU4fdUJYb1SZ7gnxYM6lFjC0wCQgIf+AzbBaDtQCFUcuysHsPK
+	 M0AV5w6AglrMnFUYEOTDJ3BirJ2eFADEOOYG8Qx1LOICDSW/32QiN0/96rNNApcAp/5Qs
+	 wwHwqndL1Wyww5wGSDi4TJOvtyODKWado1iFX5UUYp5E3WbcmVtXvW+dTFyt3sV3pwmIw
+	 b+te2QKs72oPcnY0DJXibmt9uoFHy7ebZMOYav9s0EMYKbNKxVIc1w72IQgohNIuD6Bon
+	 1+jvApWZ/ME056sNVVL7gYcSof1/4jvVHRi7e8n+K8PYSI/sLDyI6aRdltNET0Ma8IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798770576;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=9+y3a+JCS61CxmuYLuw4nARHliMFm3ktstL4FATo7vk=;
-	b=APb7YwWu0Ff96qoaB4KhQApe36OKpuSEWvjSjIoONl2nnlbAf27vLQ5/QlGmxo5LLb36
-	 yB6RLVxbTNJ07BH70GH8fkhz+BU8Bv0EPRND3avHsq2VaxkAo8DK4lWXRGnUKNLOTB86K
-	 Z6f/GqJHYljFxZFWYcvz5lMZ4lWWSVsS7DAD+78sc6ZD8brTz+DeXAiIs07tefJeeVbUJ
-	 8Lu15B3Afnf3dI6CDAo2zE8rB+22H+CpDBl9M593r6I3GHHRp+eH0UtRVJP0MtqL+ZrI+
-	 KFagiUVjGKkXb5dC9CBsUNkcGG8LpHZHVrlSeoAh7ZjT1+38bUMvGKDdBoku2ulL9ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798771554;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=dQOfzK1AOePPOjfT2//UTqc44WBJtpNjt1pVBh5CCzs=;
+	b=HkdC28UDT4Zf+97DLhxdrJAOQk3+CSoh+bWF0xI8EVowgw/fjBDW6C5bYj+uvoy85QVz
+	 gIBtSkMVRXgOL6/5fFDmU0mnW3TcGmMbidDTNSTCzJ2J/VQ2NHwU9DOMRMiq5XVlgw1kk
+	 dD7K4xaMnaYyhQNrKU0uVi6uil8nRN/RALYF+9njd5U/lTuzTHssq3LSw88fil7IWv7GY
+	 Woix9GOEmiduzjJWus0hMJk44IZ6k3m7bdCDwzX0XmeOH6gDOpJWuYkNsac0G5BcslbLs
+	 LsDiUeMQD0pLIXjyl4uwfq0Y/XQ/F84mvXJxejo6wHVClRtfFeN1Dgu7L1qNm2DLpHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=devling.xyz;
-	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=QgqrnsXu;
-	arc=none smtp.remote-ip=136.175.108.66
-Received: from mail-108-mta66.mxroute.com (mail-108-mta66.mxroute.com [136.175.108.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qx3FdPdo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB711606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 02:29:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB711606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071F1606A31F;
+	Fri,  1 Jan 2027 02:45:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=QgqrnsXu
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta66.mxroute.com (ZoneMTA) with ESMTPSA id 1a2cf14b0ba000b42b.020
- for <netdev@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 01 Jan 2027 02:29:29 +0000
-X-Zone-Loop: c605fdcc16f714204412aa303158138ae19e2c1e1f72
-Received: by filter007.mxroute.com (Postfix) id 4k0nnh3tW0zWZfv;
-	Fri, 01 Jan 2027 02:29:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
-	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=9+y3a+JCS61CxmuYLuw4nARHliMFm3ktstL4FATo7vk=; b=Qgqrns
-	XuAvPOFHZ6zOVgS/9akuJXgpNyRSD/x3wh1Evj+QOApLcxZGT6RgStFe7jiXTOPmWji5HyKJhD/ty
-	se4ZcPcQDuBJHw/zIWPk21fi1ynZuOokZ2PoD1qTJU/UzgvK9hGUR8TKWyE/qCADlLY6gaP8Yg+PS
-	x7E4LsEOzaTH0B9jTtHMaR8iQHmB23FpdPkMubobswVTkHD2bCtKOIxLuG6tn+On+CUk7tafB4bkL
-	k6M+oMrq1F/InKQ+uVV2/hJL8mGuKuL7UMoLRfywTE3+UYNANTkBGJAyAsgzzU1EYbrQrEq5oNVuQ
-	HsCFcIl6j9DqX9TPP6bsRsHVXNCQ==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <valentin@devling.xyz>)
-	id 1xjSOU-00000000CAj-2aHj;
-	Fri, 01 Jan 2027 03:29:26 +0100
-From: Valentin D'Emmanuele <valentin@devling.xyz>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
-	Toshiaki Makita <toshiaki.makita1@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Tianyi Gao <tianyi@cloudflare.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Mohsin Bashir <mohsin.bashr@gmail.com>
-Subject: Re: [PATCH net 3/4] veth: turn off the peer's checksum offload while XDP is attached
-Date: Fri,  1 Jan 2027 03:29:09 +0100
-Message-ID: <20270101022911.2689378-1-valentin@devling.xyz>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179871382393.2435140.10024962244156764464@kernel.org>
-References: <20261228224107.3297441-1-valentin@devling.xyz> <20261228224107.3297441-4-valentin@devling.xyz> <179871382393.2435140.10024962244156764464@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qx3FdPdo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7A671F000C4;
+	Fri,  1 Jan 2027 02:45:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798771553;
+	bh=dQOfzK1AOePPOjfT2//UTqc44WBJtpNjt1pVBh5CCzs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Qx3FdPdoTeuSlNSGQ59IzyqSPJ9T0Sx7FUoUC2l8YhO3b/boab15KSxqyRiN2VCJi
+	 aDS0Ul0+cgXo2o3PhMjI56NZb1eEjtTLdAT8N1JBsCG0HxEvEiw+LY30wHM3CDhQVE
+	 HvrRLKgFGb2/ylSLWTwc0PDX9Q+EIMgG0VxyMy3oliIbnmnvQBORdMeS9SCbNLeuxb
+	 2OSNgGYtJ+iQVDfGoufD2P1LQnUiIRPpSVusJRtUohmmPYnuCzLjOO0oY0aTHQG1Iz
+	 La1WioFWZaTgJXBm1KTW62Qhes913S7uFLXA07AsO54NCeOCxfvLu1QdUoBWT9TavX
+	 mGZHA7RZS2hnw==
+Subject: Re: [PATCH net v2 1/3] gre: fix the checksum of partially segmented
+ UDP packets
+From: netdev-bot+sashiko@kernel.org
+To: james@jamessawyer.co.uk
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ alice.kernel@fastmail.im, alexanderduyck@fb.com, bradfitz@tailscale.com,
+ netdev@vger.kernel.org, stable@vger.kernel.org, sashiko-bot@kernel.org
+Date: Fri, 01 Jan 2027 02:45:52 +0000
+Message-ID: <179877155251.2435140.6094477618701854248@kernel.org>
+In-Reply-To: <20261229-gre-gro-csum-v2-1-5ce71096ac65@jamessawyer.co.uk>
+References: <20261229-gre-gro-csum-v2-1-5ce71096ac65@jamessawyer.co.uk>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,40 +64,162 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: valentin@devling.xyz
 
-On Thu, 31 Dec 2026 10:43:43 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Can CHECKSUM_PARTIAL skbs still reach the program around the time of attach?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Hi all,
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-Yes, good catch! As Mohsin noted [1], v1 followed veth's GSO
-handling. I missed the skbs already in flight.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-In v2 I leave TX checksumming on. Veth segments queued GSO skbs
-and completes checksums before XDP, using NAPI even with TSO on.
-I tested queued skbs and attaching XDP during traffic, but didn't
-see fq requeue anything.
+New issues:
+- [High] Setting partial_adj = 0 for SKB_GSO_UDP_L4 in gre_gso_segment()
+  (net/ipv4/gre_offload.c) makes the GRE checksum wrong on ice, i40e and…
 
-> Can this overwrite the EtherType of packets that a tc program decapsulates at
-> this device's egress?
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the same
+  fallout from commit 5f17ae0f595a is still present in…
 
-Yes, on all ten packets when I removed IPv4 and UDP. Doing the
-checksum in veth fixed that. With just UDP removed I still got
-0/10 until I fixed bpf_skb_adjust_room() to clear CHECKSUM_PARTIAL
-when it removes the checksum start. Then I got all ten.
+--
 
-I'll clear CHECKSUM_COMPLETE [2] and CHECKSUM_UNNECESSARY from GRO
-on every skb XDP_PASS. I no longer need the UDP or generic XDP
-backports. veth.sh checks both TX checksum flags on attach and
-detach.
+gre: fix the checksum of partially segmented UDP packets
 
-I'll wait for my SCTP series to settle before posting v2.
+This commit skips the partial_adj correction of the GRE checksum seed in
+gre_gso_segment() for SKB_GSO_UDP_L4 packets. The reasoning is that
+__udp_gso_segment() already bases the inner UDP checksum on the MSS size
+since commit 5f17ae0f595a.
 
-[1] https://lore.kernel.org/netdev/c7eee567-abf7-435a-96bc-f640751283d6@gmail.com/
-[2] https://lore.kernel.org/netdev/20261229190551.1142264-1-valentin@devling.xyz/
+Closes: https://lore.kernel.org/netdev/179849878938.2435140.8491465395640622703@kernel.org/
 
-Valentin
+> diff --git a/net/ipv4/gre_offload.c b/net/ipv4/gre_offload.c
+> index c8129782d39de..ef8c49145d80b 100644
+> --- a/net/ipv4/gre_offload.c
+> +++ b/net/ipv4/gre_offload.c
+> @@ -101,6 +101,11 @@ static struct sk_buff *gre_gso_segment(struct sk_buff *skb,
+>  			partial_adj = skb->len + skb_headroom(skb) -
+>  				      SKB_GSO_CB(skb)->data_offset -
+>  				      skb_shinfo(skb)->gso_size;
+> +
+> +			/* __udp_gso_segment() already uses the MSS size */
+> +			if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4)
+> +				partial_adj = 0;
 
-pw-bot: cr
+[Severity: High]
+Can this make the GRE checksum wrong on ice, i40e and fbnic, where it
+previously matched the bytes on the wire?
+
+Setting partial_adj to 0 in gre_gso_segment() assumes the NIC turns the
+MSS-based seed from __udp_gso_segment() into a correct inner UDP checksum.
+These drivers subtract the full unsegmented L4 length from udp->check
+instead, for example:
+
+drivers/net/ethernet/intel/ice/ice_txrx.c:ice_tso() {
+    ...
+	/* remove payload length from checksum */
+	paylen = skb->len - l4_start;
+
+	if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4) {
+		csum_replace_by_diff(&l4.udp->check,
+				     (__force __wsum)htonl(paylen));
+    ...
+}
+
+i40e_tso() and fbnic_tx_lso() do the same. That needs a seed based on the
+full length, which is what tcp_gso_segment() provides:
+
+	if (skb_is_gso(segs))
+		mss *= skb_shinfo(segs)->gso_segs;
+
+__udp_gso_segment() seeds with a single MSS:
+
+	newlen = sizeof(*uh) + mss;
+	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
+
+For a UDP_SEGMENT send over a GRE tunnel with csum, let T be the full inner
+UDP length of the partial skb, L be gso_size + 8, and P be the pseudo-header
+sum without the length:
+
+  - the stack seeds the inner checksum with P + L
+  - the driver hands P + L - T to the hardware
+  - the hardware adds L per segment, so the inner UDP checksum on the wire
+    is off by T - L
+
+The GRE checksum covers those inner bytes. The original partial_adj is equal
+to T - L, so the old GRE checksum matched what these NICs send. With
+partial_adj = 0, wouldn't both the GRE checksum and the inner UDP checksum be
+wrong? With gso_size 1400 and 10 segments, the error is 14008 - 1408 = 12600.
+
+The hardware step is inferred from the driver code and from TCP using the
+same scheme with a full-length seed. It was not checked against a datasheet.
+
+The commit message says the test used a dummy device with the same GSO
+features as ice. Such a device would not run the seed fixup in ice_tso(), so
+would the test have seen this?
+
+Could the fix go in __udp_gso_segment() instead, keeping uh->len at the MSS
+size but basing the checksum seed on the actual partial size? The original
+partial_adj would then be right for UDP as well, and this change would not be
+needed.
+
+mpnic_tx_lso() subtracts udph->len rather than the full length for UDP, so it
+would need a matching change.
+
+The later patches in this series do not change the partial_adj logic, so this
+still applies at the end of the series.
+
+> +
+>  			*pcsum = ~csum_fold((__force __wsum)htonl(partial_adj));
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but does
+the same fallout from commit 5f17ae0f595a also affect UDP tunnels in
+__skb_udp_tunnel_segment()?
+
+That function sets the outer uh->len to the single-MSS length, but seeds the
+outer checksum with the full length of the partial skb:
+
+net/ipv4/udp_offload.c:__skb_udp_tunnel_segment() {
+    ...
+		len = skb->len - udp_offset;
+    ...
+		uh->check = ~csum_fold(csum_add(partial,
+				       (__force __wsum)htonl(len)));
+
+		if (skb->encapsulation || !offload_csum) {
+			uh->check = gso_make_checksum(skb, ~uh->check);
+    ...
+}
+
+The excess length only cancels in gso_make_checksum() if the inner checksum
+seed also uses the full length. TCP still does that, but __udp_gso_segment()
+now seeds with sizeof(*uh) + mss.
+
+The case would be a UDP_SEGMENT send through a tunnel with outer checksums,
+for example vxlan_build_skb() with udp_sum set, which selects
+SKB_GSO_UDP_TUNNEL_CSUM. The egress device would have
+NETIF_F_GSO_UDP_TUNNEL_CSUM in gso_partial_features and NETIF_F_GSO_UDP_L4 in
+hw_enc_features.
+
+Would the outer UDP checksum then be off by the total payload minus gso_size
+for every full segment, so that a validating receiver drops the packets?
+
+Which checksum ends up wrong on the wire seems to depend on the driver:
+
+  - mpnic_tx_lso() subtracts udph->len, so the inner checksum is correct and
+    the outer one is wrong
+  - ice_tso() subtracts the full length, so the outer checksum happens to
+    match the bytes sent and the inner one is wrong
+
+Restoring the actual-size checksum seed in __udp_gso_segment(), while keeping
+uh->len at one MSS, looks like it would cover both GRE and UDP tunnels, with
+a matching change in mpnic.
+
+The later patches in this series only touch gre_offload.c, so this is still
+present at the end of the series.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229-gre-gro-csum-v2-0-5ce71096ac65%40jamessawyer.co.uk
