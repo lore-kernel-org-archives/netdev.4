@@ -1,99 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798761402;
-	b=H3lluKOvn5Q2FAvo36cUKcoMgUIqB1cHKe6yNNH3kXNd0dus+or2F1XhZjnSa162XPZN
-	 Ccf46vS9AYKxV0d1q3XM664Yw+1x45aP2fgYbnLQNmOhxLjQwQ7yLM8+1ONw+z3FtN2Xh
-	 UPi5ASCBT1ji9u3YyuH4JaiNkSZz7pDkbVR2fiW8546JtqBEOPro5fQa0fTOFsvpQsNt+
-	 jMiVFCUZoC/0bMexat3WqMZkOiRNAe1ct3amnjBOaL1eIGXaV7kyiFcDVKWeyA3hhqYHK
-	 7hSWiDABEJxd91sK4l7TvoHT/0/Laiu91tfOsDvvJnsnOmc2RR8GoMHKs9fDLtC1QOQ==
+	t=1798762516;
+	b=Fa4RHlEPuhnLwzImaOqAKzDI/8pK/lLGjXf34Z00I2dHODpesMeSJ8s2NaVnDcPzOdPI
+	 UsqRkC+DRROjXbru0LSVspIzAGduu6atEbZHlugqTdbIfY8WkhqWixeImiI+jdUdJrhbM
+	 3DbhLDjilsaQk4Qlit5JrCjjkworMmMxrHZ9NXe8+cEvlEE835MvaUomVagEa+zB13weo
+	 ajcAawx+MeGoWVObxqk44LjxCiefX9tYNt6yL5a2XAQ4EhdfhXcKr5X+FHel4UtFugPOQ
+	 UCZab/8Eb987h/6FWrIGXK6jrQhpBdlDUQBoFmjpM3u3Nshq/bHlcT2d00BsAI1Md2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798761402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762516;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=ypgkBXhhYHSUukyKf0xNTSZ1MBU3sW4iKKBz0D14MWc=;
-	b=bAmPY1YvgNfxN31swA3jcUE5Oeq2Tf7LQgyhOjO9zrn8TrMEhtU3AG8RfK1O3XWYlBJE
-	 PyXdiuc5CH3vaxY01CgpdiT3SsKuyWeRoFij7fR4Lmc9G4hFcDctfVIg3Vy43XeiOBPCy
-	 bmrII1qeGroaaiR8ZENNTYjYkBKEFdmViTEbXRTlL9RfoQXKL+U2/rqKY+ygcpxu/8uG+
-	 eXat9mOilwavWGDR4VSWzbHYPwGpdfREKGRiQw/UNlm79HLJHgqoUwIN3pg8IDq16RWuf
-	 1o5orY3BOr6n95wCMknIiDZxDy19uZXozHrsg/BEf4XArwuXJeGVF+RjolRoix1TiQg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=zLld3HQIX7euNQ7dMrL+pvpObh/eU79RY027EETdf4k=;
+	b=YaxriNu4aYJlHSqefTs9YVr38zx4/WUmpcetSer9DwDHSi+/cRpO7OVCUdsbIy47v2MC
+	 aEMvu+1fzdmfuub4MpHT6vZK3Z9M9LqQu8xvpwry6to+AKEaxZhA2PM0P48LiRO/nKSD1
+	 FiVHvq7qt14ziF3fp1AB679ds74aHmrR9aWxFEWodYUX17v99XsFFaleDAFDADxBWU/LK
+	 S5kNLZrXbKN9RQmdREXpmaRNoCQQcDmEPj1lIJuXKYjRNxlHKiLGwb9eRaSU38NV/Hzkg
+	 6MBgNtRrpuZK3Cj6/P4WMdqj3nq4hiP63EN5HTF0W9UYSEtqHnKLfStdD+7S6C3DveA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PObl1c0f;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mjB3qPhl;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE4C60A2617
-	for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 23:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAE4C60A2617
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314D7606A683
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 314D7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PObl1c0f
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so76753555e9.1
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 15:56:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mjB3qPhl
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-949b0d322fbso1208432585a.3
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:15:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798761400; x=1799366200; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ypgkBXhhYHSUukyKf0xNTSZ1MBU3sW4iKKBz0D14MWc=;
-        b=PObl1c0f33l0o/6qF1/HCCvuurPJFE1B1fSYmn+r4j7/5pE0BTdfTPfyVCytJLKnp2
-         wBBnz6vkMdYP6VcauGAEKLlGqutZ3x06wuyiVlH94EfOHx6f5TjAnZOGQ0AdzUTkH385
-         Iy7VGrNx23N+LwaOsL+pUyUHGFtCvAbYa+flViswnUaUvX/Pd0aTgrJ//PvDL4wmD+3m
-         LXqn4vRAmjdvbktVEaPIGgaeu62fLIbHHAb9QOUIlKSvqXkoE3xz18RKPdq2jQRtK98o
-         BKsZ2qSpoF3u9w7aohs/84jfpUBZTkOyyPqIB2Ajg5I4a2YjiCFOUUUeP8Kkr4Tm3WYx
-         ajIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798761400; x=1799366200;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1798762515; x=1799367315; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ypgkBXhhYHSUukyKf0xNTSZ1MBU3sW4iKKBz0D14MWc=;
-        b=00wD30WFHJ00EO4tLTBjswoNjavVZ64jyqZpCwPpDDExfZVHmevCWJPSwhPQAb5s1F
-         ypST25qQM2Khp6sfDfSWBWXIO42StDLQjyrzCQm6ph8KAKFxNl1QgV8r3CNojfZlZpx/
-         iTeeX6A92H9uVCf1dikpNTkGmISBgj4lAho1VC/OWqejmGzYMCod1T7EKqC9QIoND8ky
-         RB+kV/He4jQkuV0Z13l/aaVX3QlHgw0FElE03bm4bdCnl6wwJAuNbDFjqjjwlVYKh1Du
-         fbe40AygBe/AnUI9RHJNPnxpQJFPL6ERO8kYIsL63jOI+cHFWhwOpwHt+ytNk/NF3rja
-         JHwA==
-X-Forwarded-Encrypted: i=1; AL+hErFhg7Fl5Kvih4IdsqsXRIUbsW9w3jblOYA2nQIF15LFj28MLuaPiOxFDsKeXauSn8ePnnvFkLA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwuGlKOIWoOPhAdbXnBTaaTSZ/qj+bmuGygBX+/qKqtSmqOGnA
-	Ll7WVHW4LwkdtZUR/PHBKv1Wpuejj6NxnEQKpQ0clkipjZhblgsZpZo=
-X-Gm-Gg: AZFdTZdaiXAurvmVP1ZjTPD+kZB9ct6XNAAatLP2qt6QevH6+mYWB/SRmM2O5s76Oa9
-	tqAVez3gl12BXSVQ7NpIWei6j8genfOFZxWLq8zYFZsUTqBfTtw+afWt7OYvA/uUj9p3eeEIqwy
-	QcaG7VX9gGLNM7ksfOJD0KEwivFzvUmzenQ6IssknnTzuV9xKMuozOAP6A+w8oOU95OkjMUdx1v
-	dX4ZJ2GV4I7fIP20rk3oVvXssES1tMnfbRWhRUiv4tm7upTA0EHqMv4KuaPx05/WiW9GhvJ522r
-	6KlGy8OK82TqYKlv3siuNY+7UTNcfEt9S8XTrcRJBFTRe9NA6wjgdibkdLAX17MUThxsfFVpdUW
-	gsuXBhnO43WSXGMtKB+h5B2V7JIcFviVj5ZmE+d5PM/GJA5XwPsGsokYKU25ZVmzfJ9Y4xbGOJm
-	QYGFT3pGuqJe/tXQ/AFEr5Q621QBpjowd1jfePhAyh6Pcgdc7/QOxugBg9husS6zH47aRBDg0dz
-	1TwP7IeKWlP5AR54Tt3tCXDdQDKElvItZ/Jhe8GvOIrX72kB365Xp985X43E2hm1LYYkZU2CX+e
-	Iog6dA5GgbuRlV59LPZYB3Osl32EM8rTDRm2Gw==
-X-Received: by 2002:a05:600c:628f:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bdcf85c8e6mr519149465e9.1.1798761400041;
-        Thu, 31 Dec 2026 15:56:40 -0800 (PST)
-Received: from debian ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb3sm91337145e9.1.2026.12.31.15.56.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 15:56:39 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, stephen@networkplumber.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Subject:
- Re: [PATCH net] net: mana: prevent integer overflow in DMA buffer allocation
-Date: Thu, 31 Dec 2026 23:56:39 -0000
-Message-ID: <179876139931.1340713.10194169769080809437@gmail.com>
-In-Reply-To: <179874689325.3287.4289753144845558360@kernel.org>
-References: <20261231195222.4076988-1-tristmd@gmail.com>
- <179874689325.3287.4289753144845558360@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        bh=zLld3HQIX7euNQ7dMrL+pvpObh/eU79RY027EETdf4k=;
+        b=mjB3qPhl1DrglBapSc/kdkoGnx2k5hLXk/DAODq+XvuVRteXkK0RwH02kdFFVEECyp
+         MzOY7IyGtmkDpO1Tj57nEyWHvI7W4dc0e+evVne424+poXm0vTuL3oNktHXTkwdER2QO
+         9zmrZiLYhG/U3c3UzV5CjrgRFOfY794/u1yogwYGXgQqKUa8zxV4I5AsrrZdeIgASNF/
+         d9hWqCiHz1l6Vd4/WANzTqJXSMaEIpktvzhSy//R9RnADiKgv0oKNl4TRa2ko9rAGXlw
+         SdH/rNV4hyxPezMalk2U3s4Dqca9CpccPNMwSi1fNkKcs4bP8ru/TNrNEphjWMyZUSn+
+         Lm2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798762515; x=1799367315;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zLld3HQIX7euNQ7dMrL+pvpObh/eU79RY027EETdf4k=;
+        b=Aueg8YlBbPeXCCwtj57QjRe/BPvCyHHzJRY2zTe1FCsMpA1x8b66zjF0L7U2F9AC8l
+         HMzezdGNUpY6lYGc/3Ol8YjIHGsSMxtddsA4k2jqJwh9rsWksgM+9+bK6CrMmQEZjCaS
+         FT/eKtYP7z9UWvgWRZfFxwEdx2vmhJoz4HsS0gc9LLh477EgVoyfiOxYcXHaN7hNL3p9
+         m+a4NuXz4I9UuODpt60XgKzKv4UEb/+jkZ8hwukAkkfXE1yBxTgbmy4o5woGV9+xHtf7
+         TRVE05fV9+kITkyXE6MpCuW0mn7+7AhtTOof59yQeUmwTlSU4j2CH4TTnTVktwkhJG1U
+         DQ8w==
+X-Forwarded-Encrypted: i=1; AL+hErFURU2sH2tMHdlehhrnHSVeZjcIyC0kJrbuGmZx/Az+JrG2bHdiKedw3WwhMuy2roZ6u+eEmuw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkuS6LLVHhq2n9nJb9blD3VvB9tWc6LBPANCAZmAPMXqcrWY1o
+	M6EOnR32bw0down+GgBZT2npRD4t18Yfo6V7dJSW5OgT9DP0ySMKz/MEq+z0PdsSYvK+Uous0pS
+	6SqjCl03myg==
+X-Received: from qkak11-n1.prod.google.com ([2002:a05:620a:a0cb:10b0:94a:efd:c4d7])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:46a3:b0:96f:60c1:b10e
+ with SMTP id af79cd13be357-96f60c1b1fbmr374406885a.23.1798762514737; Thu, 31
+ Dec 2026 16:15:14 -0800 (PST)
+Date: Thu, 31 Dec 2026 19:15:14 -0500
+In-Reply-To: <179842167863.2162195.6405559542574195315@proton.me>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,26 +77,52 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <179842167863.2162195.6405559542574195315@proton.me>
+Message-ID: <willemb.a3d4fd8a1ec4@google.com>
+Subject: Re: [PATCH net] ieee802154: hwsim: fix MAC802154_HWSIM_CMD_MAX definition
+From: Willem de Bruijn <willemb@google.com>
+To: Lee Keon-Hyeong <leegun25@proton.me>, Alexander Aring <alex.aring@gmail.com>, 
+	Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: linux-wpan@vger.kernel.org, netdev@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-Hi,
+Lee Keon-Hyeong wrote:
+> MAC802154_HWSIM_CMD_MAX references the undeclared identifier
+> __MAC802154_HWSIM_MAX instead of the __MAC802154_HWSIM_CMD_MAX enum
+> terminator.
+> 
+> The macro is currently unused, so this is a latent compile error for
 
-Answering the questions above:
+If the macro is unused, better to remove that dead code, for net-next.
 
-- Discovery: found during a source review of the MANA hardware
-  channel setup path.
+pw-bot: cr
 
-- Not triggered, and I should correct the commit message: on current
-  mainline it is not reachable. Both mana_hwc_init_queues() callers pass
-  q_depth = HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH (1), so the product
-  cannot exceed U32_MAX. Only max_msg_size comes from the device. The
-  check is hardening in case q_depth is ever taken from
-  hwc_init_q_depth_max.
+> any future user rather than a present build failure.  Use the correct
+> enum terminator; the command values and ABI are unchanged.
+> 
+> Fixes: f25da51fdc38 ("ieee802154: hwsim: add replacement for fakelb")
+> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+> ---
+>  drivers/net/ieee802154/mac802154_hwsim.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ieee802154/mac802154_hwsim.h b/drivers/net/ieee802154/mac802154_hwsim.h
+> index 6c6e30e387..4cd740e3f1 100644
+> --- a/drivers/net/ieee802154/mac802154_hwsim.h
+> +++ b/drivers/net/ieee802154/mac802154_hwsim.h
+> @@ -32,7 +32,7 @@ enum {
+>  	__MAC802154_HWSIM_CMD_MAX,
+>  };
+>  
+> -#define MAC802154_HWSIM_CMD_MAX (__MAC802154_HWSIM_MAX - 1)
+> +#define MAC802154_HWSIM_CMD_MAX (__MAC802154_HWSIM_CMD_MAX - 1)
+>  
+>  /* mac802154 hwsim netlink attributes
+>   *
+> -- 
+> 2.56.1
+> 
+> 
 
-- Not tested on MANA hardware; compile-tested only.
 
-Given the above, the Fixes: and Cc: stable tags are not justified. I can
-respin for net-next without them, or drop the patch if you prefer.
-
-Thanks,
-Tristan
