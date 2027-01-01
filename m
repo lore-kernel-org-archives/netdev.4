@@ -1,89 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798777214;
-	b=JOiSFQ6kC8+t3cUNEMxJlnryD549A3139yllzc1lvhswhZKnKN80hBDVj6ItDnu8yGxT
-	 lO63DEQMeNoiZISpmSjPmywpD7Q/p+rdqBvwXM0qSp5ppb2b8Pvkwmj6Ticn7upOQErfL
-	 1LiRSR99QU7ybpTZZdVWoCnYZXIz/HD1WBB8eCOcuOzUMgAqpWfBJIYPSAh0g+10hT96l
-	 qDUur3ieeZk8WbGowrxZyKjoEqP7AbOGscJDj/LtWvuQDXI0VEmbykTi2/40aPTw0K/Sc
-	 G+GaKok7uJkPnVH41/CvQpvRLjlCoK2U/Chr3obxS2iJeuD4jm3Shg+MtPs8pdMdNKg==
+	t=1798777778;
+	b=pnaR1Ap9eiWOPQeNHYNqvn1W3P6R+DNYdAMfrUe/zIWn4p483TYecW0MZaUDmzHvocuB
+	 RHb+ZvXAXlINo1qPoiX2ue/eQYrKAXQouGSd4HJElnT+AyHhQq5EdatAOsw+c2A8SrexL
+	 9XkZBEKBteSfMIJc4vFSh4GR54jb++/Xe/AKggkDLTLUDTipH3OstxX1ZG61PtA3HF/tw
+	 sUuIJH+Gh0JZ7VNuxc2lcEnxVLlGdr9XvndkyEwu5KK/sih9iwITcWC1zGpzqiw5D1BtJ
+	 C6Qhl5f7nf1WDLzz4mRi0gsHeaEG0/mxcBYJ8R8mpXKOF9HBTbCY1aKWsUOreKZYS4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798777214;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Content-Type:Content-Transfer-Encoding:Mime-Version:Subject:
-	 Message-Id:Date:Cc:To:X-Mailer;
-	bh=UJS5fX6SZQx8ggdArshP8aRPuKBdVtuTunk2T+6YF8U=;
-	b=OZaqsGcKonYR3Bo8wKrK47TqqaODfpEc4AkEygOc1zgjFrOM/qvn3S237H5gzF3y5NXf
-	 8b/T5cFCky7XWAsmErokPRE32ju4hKgMoEmhoHm1h9p9qNxzqlR5P9NXNA1PYSGgvpt+K
-	 ProdlXYUAfiYMzHCGkKM4XElVkpu/IZ3EewctWiLhjrZbowJTteUwARI7oR7qy9YpyllV
-	 I1b7WrjhqbssmkLA9BwfiEaAIWM0PFnYRe/d72ZlBcF/BTWn4K8Qp9xy75whjCPumtz9F
-	 tFOitM2qBY3X+EzyP2214bkTnvOi98wH6osdGRf0eZKhw34j1jNtNTadIOlkhUowI/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798777778;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=qNJUkbETiVjOivUaP/rfeZjDssPttMUCYujp+a/kypc=;
+	b=wY7KeyrAA+iPIUYfZ1AM3n0nMlHFDG7sDpXh2w06QjfPpJZvpOGqRK7o8v5vVMejJ3BR
+	 VIPpsp9ZhvaLt8YuHZMDdQfsIV800OV8EyTMC9QSUFVusa5SGfx1gOeeDuR4nEpqPa4t+
+	 3vGRrlDDa3B3HOCipEEE9VDxT/A3cL9cBNWVxoj9BoBTrl8ppZkscgvb44mSD6U04TsUg
+	 TihOkewIy75jbmsl/9EgCGxmr/Y8/ntaUYb9n71Bbdz7UcyzMZWvxCouaEMbeXsn9uL8A
+	 b7N9zoBQB0MhSZgcDRd9whqcbIG1R20+YAFYGIfu+S8r6hbgAnrDovZdjpSWhw6GMcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=cooperlees.com;
-	spf=pass smtp.mailfrom=cooperlees.com;
-	dkim=pass header.d=cooperlees-com.20260707.gappssmtp.com header.i=@cooperlees-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TTfhf+rG;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bdFPxnkY;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367BE606A683
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 04:20:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367BE606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cooperlees.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cooperlees.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51D2606A31F;
+	Fri,  1 Jan 2027 04:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B51D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cooperlees-com.20260707.gappssmtp.com header.i=@cooperlees-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TTfhf+rG
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71d96a19c28so2925452eaf.0
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 20:20:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bdFPxnkY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cooperlees-com.20260707.gappssmtp.com; s=20260707; t=1798777213; x=1799382013; darn=vger.kernel.org;
-        h=to:cc:date:message-id:subject:mime-version
-         :content-transfer-encoding:content-type:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UJS5fX6SZQx8ggdArshP8aRPuKBdVtuTunk2T+6YF8U=;
-        b=TTfhf+rGx6r44OWAcaj5mTc5Xjq3FPU0JdUAmVnPHpchX9VErWOOQH+dIyvzP4BwFe
-         cNxemVKs+cEdwXdvboO62TZUddB3ZwxXhqoYB/+kuwyU1GOeDZ67Fy079XpUUMabhXki
-         JMHX/mjjvffAuDyI+CRS249Yfk1MPsAghgYvGjLNbeFI962AD0i+0VLP1N0k1CRetBvq
-         xvpg10N/RlcopaLmayABF6buPKc+ct/UmbzAMTDeYkIkMGc1kspVVthpbVE3RQqk+6Ka
-         QARaEh8jRBB1AyuaV5sQ0r+ojKrNl3jsmIFV8Qn/t3daVyJ/8gnPyO6qQ6Vb+4D7F9gC
-         xmDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798777213; x=1799382013;
-        h=to:cc:date:message-id:subject:mime-version
-         :content-transfer-encoding:content-type:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UJS5fX6SZQx8ggdArshP8aRPuKBdVtuTunk2T+6YF8U=;
-        b=qW4BRcFlyOo+pGvqZSXVLUp4WRfdCVk2ZbDelbwGc91fiRlnXM6IIWznFUMuPNAcYS
-         /mB8/0HVCAKAKI8Czq3N1Y9BDhT/ZpOB7POM3IEHHMrF8wRCldt3xtZczUY3k3MA7U4x
-         XD3InrLZpg336G6GEb1L4tl4jhLa5/mfqDKIDOTo0fgWmKiNyK4l6EVykyeOStYzntDN
-         LdLsMg//M9GEIS69S0BXdDPsnsR1b84Usq1uEicIFwF4RFAvhieNoO6QfpSDBF06Qg5E
-         s4Wz8Kx7++bL4PBZ+dY7oRQDKdKGGJaOCuI3QiYaDh/VJ7jvQVNc91jICwewtH5ck8R4
-         THag==
-X-Forwarded-Encrypted: i=1; AL+hErHGdD6qHSVPLxNya2sXGtt3HTOatzY5s3WYcJkj/iDQuQNdWJvgRn8erreC59wx3d54E29tkiU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKpqxMo3hVqt3CYE/US2KPUqnYCdpAJo3iYMBye9rB3NuSknth
-	cUOq5BVjZulyGrrNUy5+SFM4WLs+ptGS6CLeLvikEub7nYI06/34Yp4WN9ASFQI9nb4=
-X-Gm-Gg: AZFdTZcEBJI9gcQcP6b/2j3Lm2UGUoL71oFiuadYzv06L+wRQ8hF+iH3KCNhqmNTOPE
-	ybQGBrrLX0KIMkB7clDyd+nKsC/pwFe/fF4hoEEw+QOaIVo571zSMh7aCUkFlgXNy9CprGTKsMx
-	ryx3YVFV/2anv6HdU+3DBxXG7/q2EbX6SfvhRklEt2z9gUlMDG96z9TViHk7IPa+a0YeJGeKIxg
-	52/DGDM91nG5ADrSlUbP0fTXLh9tW0skoJnQY3dtrFgUljYqY+lFfGFG7zGnrz6NZyoFMvmsbcX
-	8Kcem+YesSfyLvBxI9m0ScXVYPfPXVZ3Yd95NJMDzMr5Aug3xKM5pNJ2XIqfcNHbAXSVYGXiGpq
-	NuINGjoi7dBYy5MqqLCJfC0wn+ssG3+IxOqJQBMeKa+X8L47VWI5RTbB/cqhRBq/mCHljBTb2rw
-	S2dwcdDyGA3lUL10Q/6MYn1g09hELbzVIU1AXv0a7i+fP4A2jismwlDoAv7Cyf5dwlX78S7JPq3
-	g/sysEhFck+RmzfVK8pmYcq9PMgnQ8diO5PKmSrEvkpDSmGp+NQd/LUMl91DQwv4rfC6Bo3oi/Z
-	Xic+BN5cTKRqCWRWPw1wVlHKcnfqsoN60NgBcAKeqdbrxKFcACjjNoSRUcjsxCaz/rkI18yub0K
-	R79zOFdyokGC0p6h5jbVsqYzwq5GcpuIbXJgo2G5HyI9k4IfvCeP/eLasFQ==
-X-Received: by 2002:a05:6820:c746:b0:732:7e75:95c8 with SMTP id 006d021491bc7-73ac7ca3946mr16175419eaf.72.1798777213039;
-        Thu, 31 Dec 2026 20:20:13 -0800 (PST)
-Received: from smtpclient.apple ([2600:1702:7310:20e1:8de9:22c6:6315:23b1])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm30496579eaf.5.2026.12.31.20.20.09
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 31 Dec 2026 20:20:11 -0800 (PST)
-From: Cooper Lees <me@cooperlees.com>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798777778; x=1830313778;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=qNJUkbETiVjOivUaP/rfeZjDssPttMUCYujp+a/kypc=;
+  b=bdFPxnkYKPm+G8QYFLdz4DXYLjX1JdRdga21VgCS4/3VKxUgdlhpChPw
+   L3DJBe8CyZf4QFuqMngBz1P7UipDg0oh7rwQB1GiTMMxHxF7rOf1YpbZv
+   /uDEN/vbUGeP6T9pHSSJ1JelSUL8JWYEJnlxIpAN25tADhqv70dtkSgkO
+   9gp/uhnKarOxu/FwPXmxZGkNZCqiEf9fjIf1XJ03KbRJ47Q85MA+2z2Lu
+   AfTQka30AsccPLWeYLawcuzfduaCifv/wLqRVEyU0zujGOGTr9PrG08je
+   HGQ5k12UP5cN0xGG6V9jtes6nVng5Q7WiDksCJwcZG6hrbc8ggxJYpwRE
+   g==;
+X-CSE-ConnectionGUID: jAOLsvdmQIqPRVnSmgOmAQ==
+X-CSE-MsgGUID: RKecfM03TKGAQPzCkf5suA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7631603"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7631603"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 20:29:37 -0800
+X-CSE-ConnectionGUID: hcly0fw+Q8qCMXyF1w8Z8g==
+X-CSE-MsgGUID: NaFTgbKkQEiB5z6ZVMXA4w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="20858436"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa008.jf.intel.com with ESMTP; 31 Dec 2026 20:29:35 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjUGi-000000000nn-1O4l;
+	Fri, 01 Jan 2027 04:29:32 +0000
+Date: Fri, 1 Jan 2027 05:29:29 +0100
+From: kernel test robot <lkp@intel.com>
+To: Yuansheng Yang <0xbeac@gmail.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
+	Corentin Labbe <clabbe.montjoie@gmail.com>,
+	linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] crypto: atmel - quiesce hardware and free IRQ on
+ remove and probe error
+Message-ID: <20270101052838.stZWbflG-lkp@intel.com>
+References: <20261231073653.2236148-1-0xbeac@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,146 +89,47 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: Re: [RFC net-next v3 00/15] net: introduce ipxlat stateless IPv4/IPv6
- translation
-Message-Id: <1005DBBD-F3BE-4025-8700-3C3D367A627B@cooperlees.com>
-Date: Thu, 31 Dec 2026 22:19:59 -0600
-Cc: XavierHsinyuan@outlook.com,
- antonio@mandelbit.com,
- bgalvani@redhat.com,
- coreteam@netfilter.org,
- davem@davemloft.net,
- david@hardeman.nu,
- dsahern@kernel.org,
- dxld@darkboxed.org,
- edumazet@kernel.org,
- fw@strlen.de,
- horms@kernel.org,
- idosch@nvidia.com,
- ipv6@lists.monostack.org,
- jool-list@nic.mx,
- kuba@kernel.org,
- linux-kernel@vger.kernel.org,
- lorenzo@google.com,
- maze@google.com,
- netdev@vger.kernel.org,
- netfilter-devel@vger.kernel.org,
- pabeni@redhat.com,
- pablo@netfilter.org,
- phil@nwl.cc,
- toke@kernel.org,
- willemb@google.com,
- ydahhrk@gmail.com
-To: ralf@mandelbit.com
-X-Mailer: Apple Mail (2.3901.300.60.1.1)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231073653.2236148-1-0xbeac@gmail.com>
 
-In reply to:
-https://lore.kernel.org/netdev/cover.1796635693.git.ralf@mandelbit.com/
+Hi Yuansheng,
 
-Hi Ralf,
+kernel test robot noticed the following build warnings:
 
-Thanks for this work. I run stateful NAT64 on two home routers with =
-Jool,
-  built through DKMS for every kernel, and would very much like to =
-replace it
-  with something in-tree. An nf_tables object fits well: the rest of the
-  router's NAT and firewall already lives there.
+[auto build test WARNING on f69035c81d74357401522b7e4275fa6d7f482a85]
 
-I tested v3 (applied to a16891a6c2f7, with the ipxlat branches of =
-libnftnl
-  and nftables) in VMs only, not yet on real routers.
+url:    https://github.com/intel-lab-lkp/linux/commits/Yuansheng-Yang/crypto-atmel-quiesce-hardware-and-free-IRQ-on-remove-and-probe-error/20261231-153653
+base:   f69035c81d74357401522b7e4275fa6d7f482a85
+patch link:    https://lore.kernel.org/r/20261231073653.2236148-1-0xbeac%40gmail.com
+patch subject: [PATCH v3] crypto: atmel - quiesce hardware and free IRQ on remove and probe error
+config: hexagon-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101052838.stZWbflG-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
 
-nft_ipxlat.sh passes completely (23/23) on a kernel with KASAN and
-  PROVE_LOCKING, with no reports in dmesg.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101052838.stZWbflG-lkp@intel.com/
 
-I then tested a PLAT whose public IPv4 address is dynamic, which the =
-guide
-  does not cover. The EAM maps an internal IPv6 address to an internal =
-IPv4
-  address, and ordinary IPv4 masquerade does the rest:
+cocci warnings: (new ones prefixed by >>)
+>> drivers/crypto/atmel-aes.c:429:1-20: atmel_aes_is_quiesced() asserts &dd->lock is held but lacks __must_hold(&dd->lock) or __must_hold_shared(&dd->lock)
+--
+>> drivers/crypto/atmel-sha.c:290:1-20: atmel_sha_is_quiesced() asserts &dd->lock is held but lacks __must_hold(&dd->lock) or __must_hold_shared(&dd->lock)
 
-      table inet nat {
-          chain postrouting {
-              type nat hook postrouting priority srcnat; policy accept;
-              ip6 daddr 64:ff9b::/96 snat ip6 to fd00:64::64
-              ip saddr 10.0.0.0/8 oifname { "wan0", "wan1" } masquerade
-          }
-      }
-      table inet nat64 {
-          ipxlat home {
-              pref64 64:ff9b::/96
-              eam 10.64.64.64/32 : fd00:64::64/128
-          }
-          chain out {
-              type filter hook postrouting priority srcnat + 10; policy =
-accept;
-              ip6 daddr 64:ff9b::/96 ipxlat name "home" drop
-          }
-          chain in {
-              type filter hook prerouting priority dstnat + 10; policy =
-accept;
-              ip daddr 10.64.64.64 ipxlat name "home"
-          }
-      }
+vim +429 drivers/crypto/atmel-aes.c
 
-This worked for everything I tried, behind a drop-by-default stateful
-  forward chain:
+   426	
+   427	static bool atmel_aes_is_quiesced(struct atmel_aes_dev *dd)
+   428	{
+ > 429		lockdep_assert_held(&dd->lock);
+   430	
+   431		return dd->stopping && !dd->active &&
+   432		       !(dd->flags & AES_FLAGS_BUSY) &&
+   433		       !crypto_queue_len(&dd->queue);
+   434	}
+   435	
 
-   - TCP, UDP and ping, with checksummed 20 MB transfers
-   - connections from the router itself, which my Jool setup cannot do
-   - traceroute, fragmented UDP and ICMP, and a smaller path MTU
-   - zero-checksum UDP replies
-   - new flows after the WAN address changed, and after moving to a =
-second WAN
-   - about 65k concurrent UDP flows to one server port, after which new =
-flows
-     were dropped, as expected with one internal address
-
-  One thing that may deserve a line in the guide: with the pref64 route =
-on the
-  uplink device, as in the PLAT example, the route disappears when that =
-link
-  goes down, and NAT64 stays broken after failing over to another =
-uplink. A
-  route on a device that stays up avoids it.
-
-Single-stream TCP over veth in a 4 vCPU VM, median of three 2 second =
-runs in Gbit/s (non-debug kernel, conntrack active in all cases):
-
-                                           offloads on   offloads off
-      routed IPv6                   42.5             10.2
-      NAT44 masquerade      53.1             10.4
-      ipxlat (above)                27.2              6.4
-      Jool 4.1.15                    31.9              6.3
-
-These are rough numbers from a shared machine, but ipxlat is in the same
-  range as Jool even with a NAT stage in each family.
-
-Test scripts, raw logs and steps to reproduce are here:
-- https://github.com/cooperlees/ipxlat-nat64-tests
-
-I would like to help this get merged. Would any of these be useful, and =
-is
-  anyone already working on them?
-
-   - JSON support, tests and man page text for the object in nftables
-   - a selftest and guide example for the dynamic address setup above
-   - retesting v4 when it is out
-
-For the netfilter maintainers: is an nf_tables object that takes the =
-packet
-  and continues it in the other family an acceptable direction? That =
-seems to
-  be the main open question, and I am happy to test alternatives.
-
-Later on, and not for this series, it would be nice if the common =
-stateful
-  case were closer to a single masquerade-like statement.
-
-  The tests and this report were prepared with the help of an AI =
-assistant
-  (Claude Code).
-
-  Thanks,
-  Cooper=
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
