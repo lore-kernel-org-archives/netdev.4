@@ -1,50 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798794538;
-	b=QKeQMKN9Ud0J6bKYAMI6R51xai5wtCSEH5AK2eXy6L+utdG3QwEwuDFGireazzfDFs5r
-	 fV/Q3ZwMMduCA+3HJCy9T2QOnJNhC4JI05dK3HRpGkrcXsIgIOarlqORnBhUsThypGNGO
-	 pjpnPFUIQ92V3UZq0mb5kJhLsl7xGfTPvEHK3CP2jhm+95k6AcsAVf9jKEm3Nfk7UXDSL
-	 4Eb23R2ji6dzACRH4Xafwck6EN4FxookJ3trG9PVjAHxseCp2jVv6Z+fIrxnrSlqFvwZT
-	 F3Y6+db18pSnBAMnUhLXmUTrY6ORmkeUPA8SCKTQzHT034JhC66k4Hma4/jaw4LQw2Q==
+	t=1798794745;
+	b=hI8s52MF0vr+Ho+2f+xBrsYyJBudyqAHqKgo+Jihq6res4SzkslFM8h9Cz1pIETzmTvz
+	 khZFy4Y2hD8a2CXdA+eVggLM1dINjdNu1kTIFzUrpB9JO9WEP2iarPBiBl3E1qEBtTVs9
+	 bYIjLzIkKDB99atOmmajni5Q5knQSAsZ4hfffn57nPpjaeOmy/c2HlCCC49h0wVicOUpZ
+	 /EXceMa2ZvU3Qn3sqOes7P1jwzya0TlkhTKA4mHaWETytoO+nH1REEmEvSc6e8GIwBt7O
+	 sVQBZQXAb9Srd391CNv9I/f1NIZp1lu6jIR00/k0JNDYH6cGT8PQLIqjy6yXY2NV3KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798794538;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IH23mN3smkw0JKtXgE9XwiF31hlquYbQfKwh+xthGeg=;
-	b=I69CGEmSLMOwfBC4kX1KrQhYkzEfcAEGgryd/rOvv3C6UqufT4ONDRhZ+aFKlUG7AWrh
-	 MBCKRgTG2k/t/Udu5bAHmo5UR46rnJsog4Rk2wmtn1RMwwtfUt6dU278g+tNFHgJYAQ/d
-	 EkYquEP9bzRrEZI/5fH+BqlXPVuSP7Wq01oVBhNWpNHcy34dgMs82XVofyqgKgoJhTz+3
-	 xDFV3MceSjOegJejDZ+okrJH9rLfb+hS8tSDDsr+KWVreB9JpCBlrp7sluU5RK4GMQoIW
-	 VTrqdL4M5EbGAzrmfPOhj7fR0rd32J2+SqG4OV/FrfVWu6MHSkw05O8pBngwtUk9EtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798794745;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Xx4jrKzgLSy+ZQ//xz0Er6ISm6lTUP3cuBwTkQ5Wl/A=;
+	b=4lXwPXSKfAtQJCNVgi5QZMIVlGlC20114QO1qvWRN7quZyCK1B0gRVEjHDY1QduMnqVP
+	 a/SZDxYNYgJ6UtjSE9aegxLIIxOxvlrrPwpkCqAyJNhtYJzRu0AEAIfmML6h6V24wB48/
+	 RBdTVXS16VTYoTP3WwJPWJODx9t/COjrJIkP76t6Qbx5q75mpf2t0v9IALXKP3ODNC1l4
+	 OfGlV4Vl325k54TWIQWuvcaLkOBgdZbP4aSckIxX9A8KFfcgIR0DaTvW05KSQ1NiwK9HI
+	 9Q15ksUk4b6/PRY06eR5Ki+JAB6bd5gAdcUEqAu2vybQLgNi7XufnKksN2T1q7xFxFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=keRHlIMY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DPk4fjNw;
+	arc=none smtp.remote-ip=95.215.58.126
+Received: from out-126.mta1.migadu.com (out-126.mta1.migadu.com [95.215.58.126])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA9C8606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 09:08:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 020F6606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 09:12:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 020F6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=keRHlIMY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256DF1F000C4;
-	Fri,  1 Jan 2027 09:08:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798794537;
-	bh=IH23mN3smkw0JKtXgE9XwiF31hlquYbQfKwh+xthGeg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=keRHlIMY8DtnAxfQIYyApzp0AZrqFhH/D/VwIr/hKxIjJ/ATsC6L4ArepWvLoh4Ez
-	 3rVkMCOJKndprU/WAUxODzBM9y44obR6KQlZ3sCHb49mrgD/hpvQtCQ83f6EqwpD/R
-	 Pgfm01w4wtopdet9IRROItvynkYAP+asnGyDqYNk=
-Date: Fri, 1 Jan 2027 09:37:11 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Fizan Ali <fizanali324926@gmail.com>
-Cc: security@kernel.org, netdev@vger.kernel.org, davem@davemloft.net,
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com
-Subject: Re: [PATCH] net: inet: fix double sock_put() in
- inet_csk_complete_hashdance()
-Message-ID: <2027010141-footwork-footage-9241@gregkh>
-References: <CAJUJqErhiWShmHHjSs3o5=R1WJfeQsvRvfF1_i7hVPjts1DV6A@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DPk4fjNw
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DrTy5IE5jLBdEltOOjD9rNmuYFpSTTt3WBrAQoA55Xo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798794741; v=1; x=1799399541;
+ b=DPk4fjNw2JvPp0HgRSP2rPCKkUVS3Qx3fDqWuzDcFFQEc4PcW4GEePW9hv4F6bP6/+zRZmsL
+ f2pZxxbzz+wyb5MrsESzlta2u8EVsCadr+DjXJhqjOXbd+M0OfF2nCyBQF1b+INnhj2XcLed1CX
+ 575AvQH7/Z1j/Ho/c4mYOWik=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b90deb4df51d8c45;
+	Fri, 01 Jan 2027 09:12:20 +0000
+X-Mizu-Trace-ID: b90deb4df51d8c45
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <60aa1c3f-97e1-4fc9-8146-888531689793@linux.dev>
+Date: Fri, 1 Jan 2027 17:12:13 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,65 +58,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJUJqErhiWShmHHjSs3o5=R1WJfeQsvRvfF1_i7hVPjts1DV6A@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] ppp: pptp: fix out-of-bounds read on short
+ payload_len in pptp_rcv_core()
+To: "R. A. Yin" <ryingp@gmail.com>
+Cc: Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>,
+ Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Hui Peng <benquike@gmail.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, linux-ppp@vger.kernel.org
+References: <20261230-pptp-short-payload-v2-1-ryingp@gmail.com>
+ <e7da0c26-9ec7-4e8f-aecd-27b08766059e@linux.dev>
+ <CAJZZNz2e=b=BzGUS=XFs5+2ZNJfM0K_CNZRiXzMN86zLfd=tsA@mail.gmail.com>
+Content-Language: en-US
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <CAJZZNz2e=b=BzGUS=XFs5+2ZNJfM0K_CNZRiXzMN86zLfd=tsA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 01, 2027 at 01:30:21PM +0500, Fizan Ali wrote:
-> There is a reference counting bug in inet_csk_complete_hashdance() that
-> leads to use-after-free when the SO_REUSEPORT migration path fails.
+On 1/1/2027 1:46 AM, R. A. Yin wrote:
+> On Wed, Dec 30, 2026 at 8:48 PM Qingfang Deng <qingfang.deng@linux.dev> wrote:
+>
+> Hi Qingfang,
 > 
-> When inet_csk_reqsk_queue_add() fails because the socket is not in
-> TCP_LISTEN state, it internally calls inet_child_forget() which does
-> sock_put(child) via inet_csk_destroy_sock(). Control then returns to
-> inet_csk_complete_hashdance() and falls through to child_put which does
-> another sock_put(child).
+> Thanks for looking. Yes, you are right, and it is a pre-existing issue. I
+> had not tested PFC and ACFC with alignment in mind.
 > 
-> The same double sock_put occurs when inet_reqsk_clone() fails:
-> inet_child_forget() is called explicitly, then goto child_put does
-> sock_put(child) again.
+> I tested v7.4 with and without this patch on QEMU Malta (24Kf, MIPS32r2,
+> big endian). For each case, 10 UDP packets go out through ppp0 without
+> MPPE and are fed back in through a tap device. These are the unaligned
+> accesses per packet, from unaligned_instructions in debugfs:
 > 
-> inet_csk_listen_stop() handles the same situation correctly by doing
-> sock_hold(child) before any code that might call inet_child_forget(),
-> then sock_put(child) at the end to balance.
+>    PFC  ACFC   send   receive
+>     0    0       0       0
+>     1    0      24      26
+>     0    1      15      17
+>     1    1      24      26
 > 
-> Fix by adding sock_hold(child) at the beginning of the own_req block
-> in inet_csk_complete_hashdance(), matching the pattern used in
-> inet_csk_listen_stop().
+> The numbers are the same with and without the patch. With
+> unaligned_action set to 2, the register dumps are mostly from
+> ip_send_check() on send, and from ip_rcv_core(), ip_rcv_finish_core() and
+> udp_rcv() on receive. None are from pptp_rcv() or pptp_rcv_core().
 > 
-> The bug was confirmed with KASAN showing slab-use-after-free in
-> _raw_spin_unlock called from inet_csk_listen_stop, plus refcount_t
-> underflow warnings. See evidence below.
+> There is no panic: MIPS emulates the accesses, and all packets arrive. So
+> on MIPS it costs performance. I did not measure how much, and I did not
+> test other architectures.
 > 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Fizan Ali <fizanali324926@gmail.com>
-> ---
->  net/ipv4/inet_connection_sock.c | 7 +++++++
->  1 file changed, 7 insertions(+)
+> I also reran the tests for this patch on MIPS with unaligned_action set
+> to 2. The reproducer panics the unpatched kernel and has no effect on the
+> patched one, and the 24 test packets are delivered the same by both.
 > 
-> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-> index abc123def456..789012abc345 100644
-> --- a/net/ipv4/inet_connection_sock.c
-> +++ b/net/ipv4/inet_connection_sock.c
-> @@ -1050,6 +1050,13 @@ struct sock *inet_csk_complete_hashdance(struct
-> sock *sk, struct sock *child,
->   struct request_sock *req, bool own_req)
->  {
->   if (own_req) {
-> + /* Hold a reference on child before any code path that may
-> + * call inet_child_forget() -> inet_csk_destroy_sock() which
-> + * does sock_put(). This balances the sock_put() at child_put
-> + * label below, matching the pattern in inet_csk_listen_stop().
-> + */
-> + sock_hold(child);
-> +
->   inet_csk_reqsk_queue_drop(req->rsk_listener, req);
->   reqsk_queue_removed(&inet_csk(req->rsk_listener)->icsk_accept_queue, req);
-> 
+> This patch only adds length checks in front of byte reads, so I would
+> keep it as it is and fix the alignment separately. Would you like to do
+> that, or should I?
+You can keep it as-is, and post the alignment fix separately.
 
-Patch is corrupted :(
-
-Also, why cc: security@kernel.org for something you post in public?  No
-need for us to get involved here, thanks.
-
-greg k-h
+Best regards,
+Qingfang
