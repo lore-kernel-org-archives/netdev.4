@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798769439;
-	b=Pt/3UCJAAhEqeEI+dzantTveWCgkrHcxevpetysw/Sqcv0ygzw5bFaZ2aW013f8l1aR7
-	 1AEfnbaCqA3u6Hb++r7dB3Rz0SDzpSX686O4tNq2d5xyST8dOSm9J/VlB+OrOW6eICLfT
-	 /bmb0fe8Xv7s78wMe28a/oLzz/V/4rUjtIaUrlFa3EHnSHgWCRM6i8YiZDLm/U+7zgSWE
-	 n2qifBKQQCFg50JhoxBN/wFI8YoY82pq4SakRdpGgkX2XyKokN7KwKp/2e78jS4DLbKin
-	 a9AYAWOOMilquTW/yXuyIPc1+yhR0IQ+kh2uQwJArnW2L1Ixj6/JeCNnS5Lz0j7TsxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798769439;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CqfmgV1E+gewulSm+6JOLNt7LRvj4hbhDBJa95YhgYU=;
-	b=bq/mRpba784XqMQvd9eXr8t12HefpjxJUDeL88fq6XnpZoEJITptnNRtjW5Q4uBY6VA5
-	 oeCcoyE8Vgga2BOHGnbudtmHL1Ekn57OCB5n4ApBetqt6VeaJwiul3/KRW4jtT/H4/li1
-	 FtE771q7XrcbM1vbrobdPAc2Wp0HzMwPZ4xJrR32VyVjQmyqWKWC/qQrjwiMnqoN0vofJ
-	 MZA+Sup0EyiPT91pGE/2EKFfzSRh06cizGJ+jP0c8KRpZ8NF2/jcLwLnKrAG92GARrpFR
-	 vmk9ZXxnRLnvhFcy5KEum3rITIDmvAExdx4RUPRPTNiZgW2LAEr19F4fNjVtwtLe+sA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0es/eXSo";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798770079;
+	b=dR33XsFg18tsPaWmzlJC1hZ+44qLIN55poLvYJaRR1bEFj/9wDpK6lJ3HWOGLtk0Q7l2
+	 PnX7rShfpG90OyJIT8mECX1/UQ4+w3t0pBpgy//MYy4bzFoL5RACgNSLWh0Aom5u0X8fV
+	 kc4K/LjNlK1KRKJoBrJmr+SpSPuvms9BPgUC08DgL7xCWHvPiNNuk4czN40FlVvext1i1
+	 8PeGiVzMn6LzuOKceB35YVBVQrGWxqki67GfDG8Q6nmh/j67IygGVZP30DZnrE4ABeM94
+	 DTyM9hS034MfAhVGG1z8JejxmH5g7vtB0FQwzef/D19jm4JrvGpvWHEYanhknwq/DlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798770079;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GqYdzw2j1FO7cuXUoVFIxamYNdi1aJUrfr5p5K1hUNE=;
+	b=wTWwX+GHcgmJVl7KMlbRgkrRSvh8fZIKkMueJM+/+qK9/LTMyYNPpGHr5eMKFz/au4+8
+	 rRUKGibRJorGvxQTR3hxOBt4zde5ReN/640fMURI1uQliBCZEaQV7e7zmSlj6y8kTQeYP
+	 nESMRWoaUiBJ0itHNngemX4rA3dyiKkZDSnh0tzKierwxBESzf2m2JUnlnbssMYXC5SFE
+	 7Ow2zflwcq0G6lYEJICnUvUhrZn3x83tagHMiEn3JzCluRL3etH/akcXrIVsSB2gxVR7F
+	 FvmrN7Vm5507z1KYT2xl01WHlG7+2LOClL8PrTGWw/c3KhSAfwV87o9onrwPTV5OFbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRkefkpP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A5E606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 02:10:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A5E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D07C0606A31F;
+	Fri,  1 Jan 2027 02:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0es/eXSo
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-6825419e42fso3673404d50.0
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 18:10:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798769438; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EKqvrGmGziEOTY5diYYYJ1++G//J0LqO+gQCc9MRhrZR7gi3PQeSH7zDKFh+ZYkmFz
-         Z+TEV80EdhOksk4p2vg1s4DN0HOxa+CJ7yHIVg7WTXHWbT0Tz2703sscSPwUNBxDOAf8
-         1PVh0tzzQx1KxG0lNn/G0FGPpqfwcJJ6Gj3ztrhcYgjXPMFqDUgJ2onAXxrAWawyrSWK
-         5BO69JM++bG9WxeVLcU9uFyYbHav181s7yAV6ZBIgRrChVuOMeHV45dsWLbqJFEgVeOs
-         VahbMAIdi0GtTr/TkEH38ys/n0D0IjeUF5FXK5EllFcICdMM3UJ4Jba/7Uxu9LvakqHy
-         uopA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CqfmgV1E+gewulSm+6JOLNt7LRvj4hbhDBJa95YhgYU=;
-        fh=CmJ0d+JHguSWi28a8w8ttuuW+tUARbrwXqTsIs1CEJI=;
-        b=VfLGaKedXdtoa2a35uOdjNvgft3umdKHNJxAk6z9s238FGUU2QzXq64vRRm47WtKAY
-         QrHKqmSj6nmNAfkTMcbc2vPafUvASCcOuXOily+6iD4ROSPEzoHLPhaDKk9jOlLD+lO/
-         N8WYUEIsHRJ78CSDxdt/AaO5tfPaOokqmyicmjW8E4Viy87eFlvczU8KhA+ww2d8mvRw
-         2ZOQEydNI+nxEDX5RfKrx8n0GwOYQu74n0805DCdOmsl9eOcFfrYIyzkhPVdyHmUr7lS
-         7062JWel0YNFBb9WQkKoDVrqtZdqbGrWk8kCkFBWhhHwxPHcZPrpspzYyXZd1NCxnrBA
-         C3lQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798769438; x=1799374238; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CqfmgV1E+gewulSm+6JOLNt7LRvj4hbhDBJa95YhgYU=;
-        b=0es/eXSoNj4Wa4kF32ofJDpn5IWSVbvjwwNhkdOHTaBk+vN8x3xhhzZVhDz1FTp6KI
-         SXKLEdXT4glZI0H9SNB0OYsYbgP1Kr7T208GRWYH2dxTZSOt36hY4484xy1cu0tx30vT
-         Bwrnzptz63nlbePZQPy0Q4abMXJIBG+T+J7eOgCjqtPW16ODmDUpv9kkhPTaPrUM3gLS
-         ra4BopKpAGryCxv1NSZNje1X9Z9c07Z2CxChc/S20gdmw6F7l2vV3kdCe2k4AgqgBMRM
-         AN7mJmJaiLL4iWcV4cCT2k7peV3GfKN+c/4PxMfTFa4g6/Lwp/5r/ogIXO5tNCbBroW5
-         b4sQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798769438; x=1799374238;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CqfmgV1E+gewulSm+6JOLNt7LRvj4hbhDBJa95YhgYU=;
-        b=GfAEOtDmXXojD4NL6sO9P8Dpji17P9ZdVSH4NzYDmFXOroc15Ubf/uT8t0SRK2dWrZ
-         6D+AFclB0BEbdwCv8oAyIEUuZV20f0F+XIscYaEXBkhOn4S9ZdqLMZhTa6rqNdK6KTS7
-         ATzAwIoXsjHRwH+xdTDrQT/L9CIaaVE+PZyc0viYmC0yG0OL6kTxe5I12IU0WBLMZfSo
-         BvKQ1MRYYuxeM1ulPuzBhZUub+DhZUEVzKq1g/xzvrCUSo3WuKt6JTxMpQ47j54V0MWc
-         6PHWQVEEDryo84sUfrzrgrP5XyhkXYdSd+NuSxltSNZ41yOBR+7tv28poNXGUImHG50K
-         P6fg==
-X-Gm-Message-State: AB4q+uGgbjmU7NvD/XT+sBOidxCBv+BUetCpe0gIqca5mx+5pmBdrtl2
-	xx8uR376Dh7hT2Iu+sF/fEjT2aPWN+/XVYpihylfl0KZ+iidh8ynmWFMdGfDSIPMVOfG3DIqRdz
-	VRT1refBiC8/sX9dKckvjdgQ6xBZLmAQ=
-X-Gm-Gg: AZFdTZezjX7snaLOjtBh/C73DRFCsZPLcnsDDuaRHiB0R9kg++e5/kIcwgS3RXr8K9j
-	EuevDsXFkMh7veaf2P1yCy0gWK30o4hIwG0n8olkwY/3lqfiRJxMjG/1++0bBEoSSSprMezjQ/9
-	q8zOiZGxrnfvoRP0i7oAvCAoxl7IiTR4gSGCOBm/tUSWKzCWlsvCCsNFODb+J7pq9wcCo6wPwy2
-	vUc3xCppLnpgmq2d+HIwTMiJlQlo/zgZHMvUc297ScRJjYXfUEmUGiy+Lmr2i0v5NuObRk+h/05
-	XgDj5hAZ7BTh4WjwvdSWtI6ZeeDyrgctzdwEokrQDHSqu0Z5+sK7VN930d1yuZE+crliOJgotsi
-	ht5gmhTtjq8++N6rZLbqhrB/IHp20aVq2drOro5ddbLDv2qAj4fhigHfFT4ZoKHL21UvnSlpxty
-	Su4BvnskS9cuqKoX23vDuWUs/ahnNgKtZvBRNo1TL25t/U5dSgAUa7ggTQs5sueseymfIgsw6Zh
-	Xo=
-X-Received: by 2002:a05:690e:408b:b0:682:2453:34c5 with SMTP id
- 956f58d0204a3-68224533649mr7862711d50.33.1798769437728; Thu, 31 Dec 2026
- 18:10:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRkefkpP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 970641F000CA;
+	Fri,  1 Jan 2027 02:21:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798770079;
+	bh=GqYdzw2j1FO7cuXUoVFIxamYNdi1aJUrfr5p5K1hUNE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CRkefkpPuUAXn9aR1sYP+Xo0In2v8VMNZkFaDTO+DywDPM47iAmBzwNpludsnathV
+	 RfjeTtDxXUTSTReJc0JlBRSM3QEDoQmNfub0i/d9ztQBvSVYOaXhloCS9oi7hVDPo2
+	 7fg+25iHKb50ZDZgzudQ+bgdz80wo/Ut8zJN2JVD/zwcmoDbGWuI8Y+XcEsoq+JMVW
+	 KGLyvWCnQwjmOdSEH+A7TIk/ycM9FxshZccA4xE6cdtC91Jx1cUmla6qbf4Ivvy3WG
+	 HGMkyL4eJ+kDlnDgN18A3hFE2/I7SdNpWRlLjTt5euuiusMFdpDdad4eeQGDLkvOIw
+	 ojss0bwfquudA==
+Subject: Re: [PATCH ipsec 2/5] xfrm: iptfs: don't keep the device of a partly
+ received packet
+From: netdev-bot+sashiko@kernel.org
+To: sbfmt06@gmail.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, chopps@labn.net, ipsec@lists.linux.dev,
+ netdev@vger.kernel.org, kipreyyy@gmail.com, stable@vger.kernel.org
+Date: Fri, 01 Jan 2027 02:21:18 +0000
+Message-ID: <179877007813.2435140.5957801891265321299@kernel.org>
+In-Reply-To: <20261229072014.142-3-sbfmt06@gmail.com>
+References: <20261229072014.142-3-sbfmt06@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,90 +64,285 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CACh_WdwauToKD1OtWXLkJV1VCXTqDKpE7rUYe5e8jGO90ECkpw@mail.gmail.com>
-In-Reply-To: <CACh_WdwauToKD1OtWXLkJV1VCXTqDKpE7rUYe5e8jGO90ECkpw@mail.gmail.com>
-From: Khoa Truong <foureight84@gmail.com>
-Date: Thu, 31 Dec 2026 18:10:27 -0800
-X-Gm-Features: Aa3M54rokNlxSts77Z1fh61YkaNfA806W-SAjJADI3ZuQWDy7fG9W66avXeivmo
-Message-ID: <CACh_Wdx44YFpKtTC-BEXMF39dvUVQ+T93ZwvxxCXUZkmoy1EVQ@mail.gmail.com>
-Subject: Re: igb: I350 with MAS never links with a copper SFP, resets in a loop
-To: intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com, 
-	przemyslaw.kitszel@intel.com, jacob.e.keller@intel.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-A quick update: I can now reproduce this with the stock igb driver, no
-reboot is needed. With the copper SFP inserted, unbind and bind the
-port in /sys/bus/pci/drivers/igb, then bring it up. It looped and
-never linked, 2 out of 2 tries (15 and 17 media changes in 10
-seconds). With the patch, the same port and SFP linked in 2.7 seconds.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-- Khoa
+Critical: 0 (1) · High: 1 (1) · Medium: 1 (3) · Low: 0
 
-On Thu, Dec 31, 2026 at 5:53=E2=80=AFPM Khoa Truong <foureight84@gmail.com>=
- wrote:
->
-> Hi,
->
-> I have a Cisco ENCS 5400 with an I350 (8086:1522). Two of its ports
-> have both an RJ45 jack and an SFP cage, and media auto sense (MAS) is
-> turned on in the NVM.
->
-> If a copper SFP is in the cage during startup, the port never links.
-> It resets more than once a second and the log fills up with this:
->
->   igb 0000:02:00.1 nic3: MAS: changing media to fiber/serdes
->   igb 0000:02:00.1 nic3: Reset adapter
->
-> It happened on 2 out of 2 cold boots. Setting the link down and up
-> doesn't help. Plugging the SFP in again while the system is running
-> usually works. The RJ45 jack on the same port stays dead until the SFP
-> is removed.
->
-> Kernel: 7.0.14-15-pve (Proxmox). The code is the same in mainline.
-> SFP: FS SFP-GB-GE-T (1000BASE-T)
->
-> You may be able to reproduce it without a reboot: leave the SFP in,
-> unbind and bind the port in /sys/bus/pci/drivers/igb, then bring it
-> up. One of my early test builds looped that way, but I didn't try it
-> with the stock driver.
->
-> What I think is going on:
->
-> 1. The driver reads the SFP, sees 1000BASE-T, and sets the media type
-> to copper with SGMII.
-> 2. igb_check_swap_media() sees copper and takes it for the internal
-> PHY, so it swaps to fiber/serdes and resets.
-> 3. The reset reads the same SFP, sets copper again, and it starts over.
->
-> Stopping the swap isn't enough. igb_watchdog_task() also forces the
-> link down when the media is copper and MAS is on, so the port stays
-> down even when the PHY has a link.
->
-> The attached patch skips both for a plugged copper SFP. If the signal
-> is gone for a few checks it still swaps, allowing the RJ45 jack to
-> work again after the SFP is pulled.
->
-> It looks like this started on the I350 with fb2308ba16bf ("igb: Enable
-> media autosense for the i350."). That's based on reading the code, I
-> didn't bisect it.
->
-> Tested on 7.0.14-15-pve:
->
-> - Copper SFP: links on 3 of 3 driver reloads and on a cold boot. An
-> earlier version, without the copper_tries reset in the watchdog,
-> linked on 6 of 6 reloads on the other port. 20,500 pings, no loss.
-> - Fiber SFP and RJ45 jack: both still work.
-> - Pulling the copper SFP: the RJ45 jack takes over.
->
-> Not tested: a mainline build, an 82580, or any other copper SFP.
->
-> I used Claude to trace the problem, write the patch and help with this
-> report. The tests were run on my own hardware. The patch has no
-> sign-off, so please treat it as a starting point.
->
-> I still have the hardware and can test other fixes.
->
-> Thanks,
-> Khoa
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The use-after-free that this patch sets out to close is still
+  reachable for reassembled packets.
+- [Medium] When reassembly completes, iptfs_reassem_cont() switches
+  newskb->dev to the device of the last outer packet but leaves…
+
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but the runt
+  branch that the patch edits delivers an skb whose MAC header was never…
+- [High] This problem wasn't introduced by this patch, but the reassembly
+  state is not serialized when two CPUs process payloads for the same…
+- [Medium] This problem wasn't introduced by this patch, but
+  iptfs_reassem_cont() checks the wrong byte when it handles a zero…
+- [Medium] This problem wasn't introduced by this patch, but
+  iptfs_reassem_cont() drops a valid partial packet when a continuation…
+- [Medium] This problem wasn't introduced by this patch, but completing
+  or aborting a reassembly can leave packets in the reorder window with…
+
+--
+
+xfrm: iptfs: don't keep the device of a partly received packet
+
+This commit clears skb->dev while a partly received inner packet waits in
+xtfs->ra_newskb, since nothing holds a reference on that device. When
+reassembly completes, the inner packet is given the device that the last
+piece was received on.
+
+Link: https://ratatoskr.run/netdev/2026/12/18182382 [1]
+
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index b621d61884640..85f4ab6182115 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
+> @@ -862,6 +862,7 @@ static u32 iptfs_reassem_cont(struct xfrm_iptfs_data *xtfs, u64 seq,
+>  			XFRM_INC_STATS(xs_net(xtfs->x), LINUX_MIB_XFRMINERROR);
+>  			goto abandon;
+>  		}
+> +		newskb->dev = NULL;
+
+[Severity: Critical]
+This is a pre-existing issue, but can the skb allocated in this runt branch
+of iptfs_reassem_cont() be delivered with a MAC header that was never set?
+
+newskb comes from iptfs_alloc_skb(), which leaves mac_header at its initial
+0xFFFF value. __input_process_payload() rebuilds the MAC header for the skbs
+it creates, but neither this branch nor the completion block does.
+
+If the completed packet is received on a device with header_ops (Ethernet or
+veth, for example) while a SOCK_RAW packet socket is listening,
+net/packet/af_packet.c:packet_rcv() does:
+
+	if (sk->sk_type != SOCK_DGRAM)
+		skb_push(skb, skb->data - skb_mac_header(skb));
+
+The difference is negative and becomes a huge unsigned length, so wouldn't
+skb_push() end up in skb_under_panic()? tpacket_rcv() has the same
+expression.
+
+gro_list_prepare() in net/core/gro.c could also read at skb->head + 65535
+when another packet with the same hash is on the GRO list.
+
+The trigger is a peer that ends an IPTFS payload with fewer than 4 (IPv4) or
+6 (IPv6) bytes of an inner packet and sends the rest in the next payload.
+This was found by reading the code and has not been reproduced.
+
+>  		xtfs->ra_newskb = newskb;
+>  
+>  		/* Copy the runt data into the buffer, but leave data
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but is the padding test earlier in
+iptfs_reassem_cont() looking at the right byte?
+
+	if (blkoff == 0) {
+		if ((*skb->data & 0xF0) != 0) {
+			...
+			goto abandon;
+		}
+		...
+		xtfs->ra_wantseq++;
+		/* will end parsing */
+		return data + remaining;
+	}
+
+iptfs_input_ordered() only advances its local data offset, so skb->data still
+points at the IPTFS header. That byte is the subtype, which has already been
+checked to be 0 or 1, so its high nibble is always zero.
+
+If the expected sequence arrives with blkoff == 0 and a real IPv4 or IPv6
+packet at the start of the payload, is the whole payload skipped as padding
+while the obsolete reassembly state is kept?
+
+Should the test read the byte at offset data instead?
+
+[Severity: Medium]
+This is a pre-existing issue, but can iptfs_reassem_cont() drop a valid
+partial packet when a continuation payload ends exactly at the end of the
+inner IP header?
+
+In that case the header copy succeeds and leaves remaining == 0, so copylen
+becomes 0. The copy path still calls:
+
+	if (skb_copy_seq_read(st, data, skb_put(newskb, copylen),
+			      copylen)) {
+
+with data equal to the end of the source skb. skb_copy_seq_read() in
+net/core/skbuff.c calls skb_seq_read() before looking at the length:
+
+	sqlen = skb_seq_read(offset, &data, st);
+	if (sqlen == 0)
+		return -EINVAL;
+
+skb_seq_read() returns 0 at the upper offset, so iptfs_reassem_cont() takes
+the abandon path. The inner packet is then freed and counted as a buffer
+error, whether it was a header-only packet that is now complete or one still
+waiting for its payload.
+
+Could the copy be skipped when copylen is 0?
+
+> @@ -956,6 +957,7 @@ static u32 iptfs_reassem_cont(struct xfrm_iptfs_data *xtfs, u64 seq,
+>  	} else {
+>  		/* We are done with packet reassembly! */
+>  		iptfs_reassem_done(xtfs);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can completing or aborting a
+reassembly leave packets in the reorder window with no drop timer?
+
+drop_timer is shared by reassembly and the reorder window, and
+__iptfs_reassem_done() cancels it without checking xtfs->w_savedlen:
+
+	/* We don't care if it works locking takes care of things */
+	hrtimer_try_to_cancel(&xtfs->drop_timer);
+
+For example:
+
+  seq 1 starts a partial packet and arms the timer
+  seq 4 is saved while seq 2 is wanted, timer already queued
+  seq 2 completes the inner packet and cancels the timer
+  seq 3 is lost
+  seq 5 is saved, but the timer is not armed
+
+For seq 5, iptfs_set_window_drop_times() stops at the slot occupied by seq 4,
+so index never reaches -1 and hrtimer_start() is not called:
+
+	if (index == -1 && !hrtimer_is_queued(&xtfs->drop_timer))
+
+The saved packets then stay until seq 3 arrives, the window overflows, or a
+new partial packet arms the timer. This also extends how long their
+unreferenced skb->dev pointers are kept.
+
+> +		newskb->dev = skb->dev;
+
+[Severity: High]
+Can skb->dev already be stale when iptfs_reassem_cont() copies it here?
+
+skb is the outer packet carrying the last piece, and it may itself have
+waited in the reorder window. __reorder_future_fits() and
+__reorder_future_shifts() both save it with skb->dev intact and no reference
+held:
+
+	xtfs->w_saved[index].skb = inskb;
+
+For example:
+
+  seq N   (first piece)  arrives on device A
+  seq N+2 (last piece)   arrives on device B, saved in w_saved[]
+  device B is deleted
+  seq N+1 (middle piece) arrives on device A and releases N+2
+
+iptfs_input() or iptfs_drop_timer() then passes the saved skb down this path:
+
+  iptfs_input_ordered()
+    iptfs_reassem_cont()
+      newskb->dev = skb->dev;      <- freed device B
+    __input_process_payload()
+      xfrm_input(newskb, 0, 0, -2)
+        dev_net(skb->dev)          <- use-after-free
+
+gro_cells_receive() would then use the same pointer again.
+
+Before this patch the inner packet kept device A in this ordering. Does the
+new assignment make a case that was previously safe use the freed device?
+
+The commit message says the reorder window patch [1] is still needed, but
+nothing in this series provides that protection. Could [1] be made a
+prerequisite that keeps skb->dev valid until iptfs_input_ordered() and the
+nested xfrm_input() finish, or could the device be taken from a packet known
+to be live?
+
+[Severity: Medium]
+Does the MAC header still match the device after this assignment in
+iptfs_reassem_cont()?
+
+Only newskb->dev changes here. mac_header, mac_len and the MAC header bytes
+stay as __input_process_payload() built them from the first outer packet:
+
+	skb_set_mac_header(skb, -first_skb->mac_len);
+	memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
+
+iptfs_complete_inner_skb() resets the network and transport headers, but not
+the MAC header.
+
+If the first piece arrives on a headerless device (tun or raw-IP wwan) and
+the last piece on Ethernet, the skb is delivered on the Ethernet device with
+mac_header at the start of the inner IP header.
+
+packet_rcv() in net/packet/af_packet.c would then give a SOCK_RAW socket a
+frame with no Ethernet header, and eth_header_parse() would report inner IP
+bytes as the source MAC address. In the reverse order, a headerless device
+sees a packet with a 14-byte MAC header.
+
+Before this patch the device and the MAC header both came from the first
+packet. Should the MAC header be rebuilt or reset when the device is
+switched?
+
+>  		iptfs_complete_inner_skb(xtfs->x, newskb);
+>  		list_add_tail(&newskb->list, list);
+>  	}
+> @@ -1185,7 +1187,10 @@ static bool __input_process_payload(struct xfrm_state *x, u32 data,
+>  		data += capturelen;
+>  
+>  		if (skb->len < iplen) {
+> -			/* Start reassembly */
+> +			/* Start reassembly. The device may go away before the
+> +			 * rest arrives, use the one that the rest arrives on.
+> +			 */
+> +			skb->dev = NULL;
+>  			spin_lock(&xtfs->drop_lock);
+>  
+>  			xtfs->ra_newskb = skb;
+
+[Severity: High]
+This is a pre-existing issue, but can this assignment in
+__input_process_payload() leak an skb when two CPUs process payloads for the
+same SA?
+
+xfrm_input() drops x->lock before xfrm_inner_mode_input(), and iptfs_input()
+holds drop_lock only while it pulls ordered skbs out of the window.
+Consecutive sequences can then run iptfs_input_ordered() in parallel, and the
+drop timer can also run it in parallel with receive.
+
+If both payloads end with a partial inner packet:
+
+CPU0 (seq N)                          CPU1 (seq N+1)
+iptfs_input()
+  __reorder_this() advances w_wantseq
+  spin_unlock(&xtfs->drop_lock)
+                                      iptfs_input()
+                                        iptfs_input_ordered()
+                                          xtfs->ra_newskb = P2
+  iptfs_input_ordered()
+    xtfs->ra_newskb = P1
+
+The old value is neither checked nor freed, so is P2 leaked here together
+with its dst and secpath references? ra_wantseq can also move backwards.
+
+In addition, iptfs_input_save_runt() writes the runt state with no lock held:
+
+	memcpy(xtfs->ra_runt, buf, len);
+
+	xtfs->ra_runtlen = len;
+	xtfs->ra_wantseq = seq + 1;
+
+iptfs_reassem_cont() reads and modifies the same fields under drop_lock. Can
+it see a mix of old and new values?
+
+This race was found by reading the code and has not been reproduced.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229072014.142-1-sbfmt06%40gmail.com
