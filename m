@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798788883;
-	b=eLLQ496AAJwizQwHz2KxlJ84YKUy9+JxC7PIePhpyYnzaI6J/t82IzUod0mStqt0Phlq
-	 nxWf5VQFupxc7scn4MNKVmRfKBuk6XcNHEpi1Bn6ahmpLlvA31JEaXle8cokUzk7kRryR
-	 t3LSXETh3TZ+7Fz8hi/1n2aBQWnF0LBFeXoaL+OUrTPlY4TOAFiCiV3n1Cser2a9H0li8
-	 UKyUhAguwNisBDJyyDoH4PwMpCijWuEvxanlp6yHCJmjyQefjLBDcHlX4pX+hbXgh0Dxu
-	 vHkOIxIJRTnYJk23B7vtY8uC3ClsBnWSjAzugtJ5qzp4rkeIuIOJhAHTXmsWRiL8U7w==
+	t=1798790589;
+	b=LT8DHAZUPJzLd8IXCeGBzIM1dnhd2PtrGOLTpWIzOA9VDoK/DAQECuCgukraTRin1iGP
+	 6jjV5rjm1tfUIeCaL5ZxWG9PRM2Hp1BWswcY9d7yL7sDFGt7FUNZZR2wbBLk2XR8Fr0Mq
+	 bYmCE0r7aP30hvQx3X0VUf04+XNRyWGj3a9p4oSazKWImGB7S/xN/efrt+iWTTPGdCQ+s
+	 fC/9pF48H66LQPAJdVL/qLnwZ3KnDWMoUg4b3bpC8TgzRD1J24Co23rDvwp8xs2OpJ9a2
+	 H7BM4VPWtbMSemPgTw0943WtHi8/6l2xNFh7CN29ATPFRhceV7eme1zCAURQA20DlyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798788883;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+2RLYGZ8fnCqn8NvK0aFOScrcJFcUR627lHeYZT4NFU=;
-	b=hQ6prQEW2uVSQ7c1WGBwavrGrD+A4l12I8Jl+GiiJz534UySS7xQWsGT/p6nbLFEcc6+
-	 RKcQrz4DT6yDsyPRRgzgBhXsg4j1uZkbMCR7yc4Shz0tBkjCSQfet6Ehz8HOaDWIFvK1B
-	 nSiEb3hZxUUXjKbSdLmbj0QNOdx/C3KkrF1R1iVNuLBJ3U30EXa+UchBFXQoFsFKwpuTy
-	 cPQIlLIf5x7ifqVXV/Vm73k7O/DAig/aY3y8L9WmA94iZNrI5rZzbcIsN+zOWAwCpBwkP
-	 PSqbdwweZlh9OLCwcmtAkWvAapdw9d+t4L3ptMQvYobon369xEW6FlLpfLSuxqKVfbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/ZLVyjXLwKNpyddeZTXry8hwHhaBPCmAalAfvJFFQyI=;
+	b=5GdHHofZYV9d05LbFbfwAxhqrhjn/ykdb64g9+VEFmZ6UPhoy5PxOP0L1+oQM1ynOahB
+	 l6o6Y7mc+n23VbOmgEUPyZtd7sdF/DbdT2NIHN8c+l8YT8tpGIUemZU89XuUItaBeyY3Q
+	 f6zVSVAF/H900VM8uQagzOxY6bliRhHbMqIDtfaQAxUd+gBXp9jRtst51uG6f0WbBU5wt
+	 bL4kDWdT3QhjBboKgV0G0HknaunJI/l9DThTMy57aoGbVbDGrNdsu9hQUz0fatQ18JpdO
+	 KRKB2lXocfv1/fZff0icXNYOhnvDo/Xw6Hq49kiyP/jkf0247ONB87+Ksy7DOMiDCeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFobry8I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OQyUK7ay;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 907DE606A31F;
-	Fri,  1 Jan 2027 07:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB61606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 08:03:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FB61606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFobry8I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 579B11F000C4;
-	Fri,  1 Jan 2027 07:34:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798788883;
-	bh=+2RLYGZ8fnCqn8NvK0aFOScrcJFcUR627lHeYZT4NFU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NFobry8IIkXsey2JYUt2teyyl7n5Fwuoh969AGdkxHWIaFaWrzRMVVty8IzgxRxPq
-	 HSQuQrKDkF+x4P/1PqMkDotIAu97fBiwH5SVM0LVjvMYJjl1+hmUajC9O2fj4utvBL
-	 xClNs4c6CHPHzM/LxgssjEu+RT1hYtGWohrCx9reMtNvhusO2vpl0d3BQNUfv32YXO
-	 mHmP5Z4/xWdwbj2sUwL+RHgLsdG5+3Cd/8LAl9im0Jxw6BmrXfLno2UJ8xx8l6AFTn
-	 howycTuMN5Ol5MqcE08r2fuGRTCqRK0T46HtPfSFptYfD0my8SXmlZ/MyvEJ9hUMxD
-	 kqJ1Jethd/hUw==
-Subject:
- Re: [PATCH net v4 3/3] selftests: net: add CBS link change notifier test
-From: netdev-bot+sashiko@kernel.org
-To: zhiqizhangg@gmail.com
-Cc: vinicius.gomes@intel.com, netdev@vger.kernel.org, xuanqiang.luo@linux.dev,
- victor@mojatatu.com, jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org
-Date: Fri, 01 Jan 2027 07:34:41 +0000
-Message-ID: <179878888187.2435140.17135790227387704846@kernel.org>
-In-Reply-To: <f9e111d445ebed2cd0280df9ca393e1e9c9795b4.1798609869.git.zhiqizhangg@gmail.com>
-References: <f9e111d445ebed2cd0280df9ca393e1e9c9795b4.1798609869.git.zhiqizhangg@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OQyUK7ay
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c5c2c93c16so5796220e87.0
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 00:03:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798790587; x=1799395387; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/ZLVyjXLwKNpyddeZTXry8hwHhaBPCmAalAfvJFFQyI=;
+        b=OQyUK7aye3e2yanDUqzfXyW8HBYakFBRQIe3Cd3cj2JRtlGjb3NsZIIcJBaxuff48A
+         riyigzx6CYLl/gncG6HaQuxexn05RSaWqTjxLnDOJ/+jSr7pu9uBOs8Wq7B8IrL3BiiL
+         TA4T42YmgWVavh9547AZiQHJDpL4hJ+isKU2qInUUoX3cK0Wk6t9DH6XOz8E0iaiYEbb
+         qlazmYEYJwtRlpDX+BqVZzq7wnXxEIUhZGYS84z/atfcQX46q3Zk91rHEVZXH4CaT30D
+         R6wehHeuhCxP8c8G4io5lNTC5kr9cWhO1Awcgm8L39UIociPt75aKiiN6s2kw6+H5Ohq
+         YKdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798790587; x=1799395387;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/ZLVyjXLwKNpyddeZTXry8hwHhaBPCmAalAfvJFFQyI=;
+        b=24dALFxBoBzENnbsze1N67Yng/61CNLTknzLRMGtySKAm7wDzjiy6EV+QBXvYfho0x
+         +QKKXa9P7w1pM4kuAoGaBTKOHWN3/ub7z57HBxxJh38H1ZpXWpMFwFQjhNdSR7967aJ/
+         iKR10hj3bE2l8tU1HTazKuwVM8Ts5oCQ3MYFW3+oMQo3V3CTmXPaUHkXFG+F+MJpZHil
+         heZz0FwxaHs3/StcjphliQavHzhp02Jsbu0zUGYQfjods67ERN0YIwVq1pCSjnTKujC6
+         i8+AVoXosWBWFNX0V6H1mt04w+VydqvlwlpmF0UfxIBUIbJbRzEPlgE5GpFXC44NTinl
+         ydLA==
+X-Gm-Message-State: AB4q+uFfEoHaN9ZjPtbnlcbBm2dByqhdHa7jEHzVxqKlK7KIH4FyR+eo
+	vEiyoEhvOZWrZBmsPK1Q7xO3yk5aDYpGVdDZ7tePCO/b4zb725la+Txz
+X-Gm-Gg: AZFdTZeo8WEUdC8p/sLdw4wuq6fuoTALfn+1oX08QBoaq5ldpVFJxBfnlk/Ewt5Ediy
+	2LSnjmL6u04mMsc1ALk6po2Q3GAebrPIyCCoXKtH92NQhD4ejh2GqkPJ/i44yi/XjGWv9b4TYlj
+	iMB1KhbPH6N11Op43KtlDDsYxVHc0Ca+PBfKAU4jdhAKCDWkewIZob/QfDtY4iJPPeoI3q7cl9u
+	EwK7irUQCBeyz/L0lVgT8I0iL2152NxdWfM0ghlxanhelZFtgfeMhTSu+I2YUaDwDqTLuLsZto+
+	P/eW9ummtQgvmqMFTq0Zu/xaX4mKo/7yOSWJS7oDM97kp8kUsUOBDmVP+4nF9a6+ZWmQcxBu4rI
+	BWNEDxPfmLgvpcS0G5JXUiWy/56d83Kvd7MZGhnM6KwCpU+0J9ECtRxc5UeFLmToERdtZzrxYWy
+	GuAaAVdhCteQ+a1hzzC4EZVWffG8Xi91SDnP1w/lGxCE1ycsTcVrYaIueqIR9nQ7ydmUaRbw0VI
+	HtXlV9NNmrxwdow4hWCcO4cRyxeRm+y+dogFfxNoBt4O7leHm5gUuoR9N0UFW9V93TYXZBvmRsu
+	Mtj7Qvil0JQ3C9QqVmp818k+AnUDZOzM4sTkKYThcW2FPW2Z4bw=
+X-Received: by 2002:a05:6512:3f0f:b0:5c7:48dd:81aa with SMTP id 2adb3069b0e04-5c748dd856fmr3288206e87.50.1798790587340;
+        Fri, 01 Jan 2027 00:03:07 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.145])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2027.01.01.00.03.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 00:03:06 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: stable@vger.kernel.org
+Cc: netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	Jeremy.Jean@oss.cyber.gouv.fr,
+	edumazet@kernel.org
+Subject: [PATCH 6.12.y v2] inet: frags: prevent acceptance of partially authenticated reassembly
+Date: Fri,  1 Jan 2027 11:45:58 +0400
+Message-Id: <20270101074558.578-1-liu1298662399@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,267 +98,140 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+
+[ Upstream commit 6fb4e32f2ce3234ae0c416872e911706a3484430 ]
+
+A reassembled skb retains the secpath from its first fragment, which
+makes it possible for the final policy check to accept bytes that were
+not covered by the transform recorded on the skb. This can affect IPsec
+tunnel traffic, including AH and ESP, and allow a packet to be accepted
+even though only part of its payload was authenticated.
+
+Reject a fragment when its secpath differs from the fragments already
+in the queue, and keep overlap statistics limited to actual overlaps.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+[ jiawen: Adapt the inet fragment API and IPv6 statistics for 6.12. ]
+Assisted-by: Codex:GPT-6
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+---
+v2:
+  Resend through git send-email after v1 arrived with wrapped
+  patch lines. The diff and commit-message body are unchanged.
+v1: https://lore.kernel.org/r/nh-3778980e-62d7-4314-a63d-0b428c3f234c@google.com
+
+Backport validation: A 6.12.123 QEMU queue probe accepted mixed secpaths
+before the fix and rejected them after it. No end-to-end IPsec policy
+bypass was tested.
+
+ include/net/inet_frag.h  |  1 +
+ include/net/xfrm.h       | 17 +++++++++++++++++
+ net/ipv4/inet_fragment.c |  5 +++++
+ net/ipv4/ip_fragment.c   |  3 ++-
+ net/ipv6/reassembly.c    |  5 +++--
+ 5 files changed, 28 insertions(+), 3 deletions(-)
+
+diff --git a/include/net/inet_frag.h b/include/net/inet_frag.h
+index 6aea2d1ac376..c1fb419a9cf0 100644
+--- a/include/net/inet_frag.h
++++ b/include/net/inet_frag.h
+@@ -173,6 +173,7 @@ extern const u8 ip_frag_ecn_table[16];
+ #define IPFRAG_OK	0
+ #define IPFRAG_DUP	1
+ #define IPFRAG_OVERLAP	2
++#define IPFRAG_MIXED_SECPATH	3
+ #define IPFRAG_TOOBIG	4
+ 
+ /* Max sum of the truesize of fragments in a queue. This keeps the sums
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index 1c5bef6de4c7..1329c3148063 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -1129,6 +1129,23 @@ secpath_reset(struct sk_buff *skb)
+ #endif
+ }
+ 
++static inline bool
++secpath_equal(const struct sk_buff *skb1, const struct sk_buff *skb2)
++{
++	const struct sec_path *sp1 = skb_sec_path(skb1);
++	const struct sec_path *sp2 = skb_sec_path(skb2);
++	int i;
++
++	if (!sp1 || !sp2)
++		return sp1 == sp2;
++	if (sp1->len != sp2->len)
++		return false;
++	for (i = 0; i < sp1->len; i++)
++		if (sp1->xvec[i] != sp2->xvec[i])
++			return false;
++	return true;
++}
++
+ static inline int
+ xfrm_addr_any(const xfrm_address_t *addr, unsigned short family)
+ {
+diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+index 8ecd70b4f20f..bce0b95befcd 100644
+--- a/net/ipv4/inet_fragment.c
++++ b/net/ipv4/inet_fragment.c
+@@ -24,6 +24,7 @@
+ #include <net/inet_ecn.h>
+ #include <net/ip.h>
+ #include <net/ipv6.h>
++#include <net/xfrm.h>
+ 
+ #include "../core/sock_destructor.h"
+ 
+@@ -443,6 +444,10 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+ {
+ 	struct sk_buff *last = q->fragments_tail;
+ 
++	/* The reassembled skb keeps the first fragment's secpath. */
++	if (last && !secpath_equal(last, skb))
++		return IPFRAG_MIXED_SECPATH;
++
+ 	if (skb->truesize > INET_FRAG_MAX_TRUESIZE - q->truesize)
+ 		return IPFRAG_TOOBIG;
+ 
+diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
+index 62c8bcbce628..eb592c055434 100644
+--- a/net/ipv4/ip_fragment.c
++++ b/net/ipv4/ip_fragment.c
+@@ -381,8 +381,9 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb, int *refs)
+ 		err = -EINVAL;
+ 		goto err;
+ 	}
++	if (err == IPFRAG_OVERLAP)
++		__IP_INC_STATS(net, IPSTATS_MIB_REASM_OVERLAPS);
+ 	err = -EINVAL;
+-	__IP_INC_STATS(net, IPSTATS_MIB_REASM_OVERLAPS);
+ discard_qp:
+ 	inet_frag_kill(&qp->q, refs);
+ 	__IP_INC_STATS(net, IPSTATS_MIB_REASMFAILS);
+diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
+index 34031424c978..8206be907f17 100644
+--- a/net/ipv6/reassembly.c
++++ b/net/ipv6/reassembly.c
+@@ -236,9 +236,10 @@ static int ip6_frag_queue(struct net *net,
+ 		err = -EINVAL;
+ 		goto err;
+ 	}
++	if (err == IPFRAG_OVERLAP)
++		__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
++				IPSTATS_MIB_REASM_OVERLAPS);
+ 	err = -EINVAL;
+-	__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
+-			IPSTATS_MIB_REASM_OVERLAPS);
+ discard_fq:
+ 	inet_frag_kill(&fq->q, refs);
+ 	__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [Medium] The retry condition in _measure_dev() does not match the pass
-  criteria in _check_rates() in…
-- [Low] test_cbs_notifier() in
-  tools/testing/selftests/net/cbs_notifier.py never places an unrelated…
-- [Low] _open_tap() in tools/testing/selftests/net/cbs_notifier.py does
-  not treat EACCES from os.open("/dev/net/tun") as an unavailable…
-- [Low] The patch adds CONFIG_NET_SCH_CBS=m to
-  tools/testing/selftests/net/config but not the other options…
-- [Low] _measure() in tools/testing/selftests/net/cbs_notifier.py waits
-  at most 2 s for the sender thread, but that thread can be blocked in…
-
---
-
-selftests: net: add CBS link change notifier test
-
-This commit adds cbs_notifier.py, a Python selftest that creates two software
-CBS qdiscs on a TAP device plus a CBS control instance on a second TAP device.
-It changes the advertised link speed and measures shaped throughput after
-NETDEV_UP and NETDEV_CHANGE. The test is added to TEST_PROGS and
-CONFIG_NET_SCH_CBS=m is added to the net selftests config.
-
-> diff --git a/tools/testing/selftests/net/cbs_notifier.py b/tools/testing/selftests/net/cbs_notifier.py
-> new file mode 100755
-> index 0000000000000..49ce2f398f156
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/cbs_notifier.py
-> @@ -0,0 +1,306 @@
-
-[ ... ]
-
-> +def _open_tap(ns: str, dev: str, stack: contextlib.ExitStack) -> TapDev:
-> +    """Create a TAP device in ns and disable IPv6 on it."""
-> +    with NetNSEnter(ns):
-> +        try:
-> +            fd = os.open("/dev/net/tun", os.O_RDWR | os.O_CLOEXEC)
-> +        except OSError as exc:
-> +            if exc.errno in (errno.ENOENT, errno.ENODEV,
-> +                             errno.ENXIO, errno.EPERM):
-> +                raise KsftSkipEx("needs /dev/net/tun") from exc
-> +            raise
-
-[Severity: Low]
-Should errno.EACCES also be in this list in _open_tap()?
-
-If /dev/net/tun sits on a nodev mount, for example in a container, the open
-fails with EACCES even for root:
-
-fs/namei.c:may_open() {
-    ...
-	case S_IFBLK:
-	case S_IFCHR:
-		if (!may_open_dev(path))
-			return -EACCES;
-    ...
-}
-
-The geteuid() check in _check_prereqs() doesn't catch this. The
-PermissionError is then re-raised, and ksft_run() reports a failure because
-only KsftSkipEx is treated as a skip.
-
-The commit message says the test skips when /dev/net/tun is unavailable.
-
-[ ... ]
-
-> +def _open_packet_sock(ns: str, tap: TapDev, band: int) -> socket.socket:
-
-[ ... ]
-
-> +        try:
-> +            tx.settimeout(MEASURE_TIMEOUT_S)
-> +            tx.bind((tap.name, 0))
-
-[ ... ]
-
-> +def _send_loop(tx: socket.socket, frame: bytes, count: int,
-> +               state: dict, stop: threading.Event) -> None:
-> +    """Record t0 just before sending count frames."""
-> +    state["t0"] = time.monotonic_ns()
-> +    for _ in range(count):
-> +        if stop.is_set():
-> +            return
-> +        try:
-> +            sent = tx.send(frame)
-
-[ ... ]
-
-> +def _measure(ns: str, tap: TapDev, band: int, phase: str,
-> +             count: int = FRAME_COUNT) -> float:
-
-[ ... ]
-
-> +    with _open_packet_sock(ns, tap, band) as tx:
-> +        sender = threading.Thread(target=_send_loop, daemon=True,
-> +                                  args=(tx, frame, count, state, stop))
-
-[ ... ]
-
-> +                if time.monotonic() >= deadline:
-> +                    raise TimeoutError(
-> +                        f"TAP timeout after {received}/{count} frames")
-
-[ ... ]
-
-> +        finally:
-> +            stop.set()
-> +            sender.join(timeout=2.0)
-> +        _raise_if_error(state)
-
-[Severity: Low]
-Can the sender thread still be running when _measure() closes tx?
-
-_open_packet_sock() sets a 10 second timeout on each send, and _send_loop()
-only checks the stop event between sends. The join here waits at most
-2 seconds.
-
-If shaping is very slow and the reader raises TimeoutError, a sender blocked
-in tx.send() may outlast the join:
-
-_measure()
-    raise TimeoutError
-    stop.set()
-    sender.join(timeout=2.0)    <- can expire, is_alive() is not checked
-    leaving the with block closes tx while _send_loop() is using it
-
-The final _raise_if_error(state) is also skipped on this path, so would a
-sender error recorded late or during the join be lost?
-
-Could the send timeout be made shorter than the join timeout, and the join
-result be checked?
-
-[ ... ]
-
-> +def _measure_dev(ns: str, tap: TapDev, band: int, phase: str,
-> +                 slow: bool) -> float:
-> +    """Measure DEV throughput; retry once on slow-machine dips."""
-> +    rate = _measure(ns, tap, band, phase)
-> +    if slow and rate < 15.0:
-> +        ksft_pr(f"retrying slow sample: phase={phase} band={band}")
-> +        rate = max(rate, _measure(ns, tap, band, f"{phase}_retry"))
-> +    return rate
-> +
-> +
-> +def _check_rates(notified: list[float], refreshed: list[float],
-> +                 control: tuple[float, float], slow: bool) -> None:
-> +    """Validate absolute and relative target and control rates."""
-> +    min_rate, ratio, min_ctrl = (15.0, 0.5, 2.0) if slow else (20.0, 0.6, 3.0)
-> +    for band, (n_rate, r_rate) in enumerate(zip(notified, refreshed), 1):
-
-[ ... ]
-
-> +        ksft_gt(n_rate, r_rate * ratio, f"band {band} notified below ratio")
-> +        ksft_lt(n_rate, r_rate / ratio, f"band {band} notified above ratio")
-
-[Severity: Medium]
-Can a scheduling stall make these ratio checks fail on a correct kernel?
-
-With KSFT_MACHINE_SLOW=yes, _measure_dev() only re-measures samples below
-15.0 Mbit/s, while _check_rates() also requires the two rates to be within a
-factor of 0.5 of each other. These pairs pass the absolute bounds and are
-never retried, but fail here:
-
-    notified=20 refreshed=45:  20 > 22.5 is false
-    notified=45 refreshed=20:  45 < 40 is false
-
-Without KSFT_MACHINE_SLOW there is no retry at all. The 0.6 ratio raises the
-effective minimum to about 30 Mbit/s when the other sample is near
-50 Mbit/s, which is well above the 20 Mbit/s min_rate.
-
-FRAME_COUNT is 400 frames of 1500 bytes, so the window at 50 Mbit/s is only
-about 96 ms. A net stall of about 64 ms in one of the two runs is enough to
-bring that sample down to 30 Mbit/s.
-
-A stale 10 Mbit/s port_rate would give roughly 9 Mbit/s, which already fails
-min_rate in both modes. Could the ratio checks be dropped, or the retry be
-driven by the same conditions that _check_rates() applies?
-
-[ ... ]
-
-> +def test_cbs_notifier(change: bool) -> None:
-
-[ ... ]
-
-> +        # Create control between band 1 and band 2 so head-inserted cbs_list
-> +        # is band2 -> control -> band1, exercising skips after a match.
-> +        _cbs_qdisc("add", 1, ns)
-> +        ctrl = _open_tap(ns, CONTROL_DEV, stack)
-> +        _setup_dev(ns, CONTROL_DEV, bring_up=True)
-> +        _tc_add_qdisc(f"dev {CONTROL_DEV} parent 1:1 handle 10: cbs "
-> +                      "idleslope 5000 sendslope -5000 "
-> +                      "hicredit 750 locredit -750 offload 0", ns, "cbs")
-> +        _cbs_qdisc("add", 2, ns)
-
-[Severity: Low]
-The commit message says "the test checks that unrelated devices are skipped
-both before and after a match". Is the "before" case covered by
-test_cbs_notifier()?
-
-cbs_init() inserts at the head of cbs_list, so with this creation order
-cbs_dev_notifier() walks:
-
-    band2 (match) -> control (skip) -> band1 (match)
-
-The first entry the test creates that is visited always belongs to DEV, so
-found is already true when the control instance is skipped:
-
-net/sched/sch_cbs.c:cbs_dev_notifier() {
-    ...
-	list_for_each_entry(q, &cbs_list, cbs_list) {
-		if (qdisc_dev(q->watchdog.qdisc) != dev)
-			continue;
-    ...
-}
-
-A notifier that stopped at a leading unrelated entry would still pass both
-the netdev_up and netdev_change variants. The in-file comment only mentions
-skips after a match.
-
-Would adding another control instance after band 2 close the gap?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-> index 18dfb45fb914e..81b8313cb006b 100644
-> --- a/tools/testing/selftests/net/config
-> +++ b/tools/testing/selftests/net/config
-> @@ -106,6 +106,7 @@ CONFIG_NET_L3_MASTER_DEV=y
->  CONFIG_NET_NS=y
->  CONFIG_NET_NSH=m
->  CONFIG_NET_PKTGEN=m
-> +CONFIG_NET_SCH_CBS=m
->  CONFIG_NET_SCH_ETF=m
-
-[Severity: Low]
-Does this fragment also need CONFIG_HIGH_RES_TIMERS=y and CONFIG_NET_SCHED=y?
-
-Neither option is in tools/testing/selftests/net/config. _check_prereqs() in
-cbs_notifier.py skips the whole test when the clock resolution is too coarse,
-which is the case without CONFIG_HIGH_RES_TIMERS:
-
-    if time.clock_getres(time.CLOCK_MONOTONIC) > 1e-4:
-        raise KsftSkipEx("high-resolution timers unavailable")
-
-NET_SCH_CBS and NET_SCH_PRIO are both inside "if NET_SCHED" in
-net/sched/Kconfig, so they can't be enabled without CONFIG_NET_SCHED.
-
-If the base config lacks either option, merging this fragment leaves both
-variants skipped. Documentation/dev-tools/kselftest.rst asks for options
-needed by a test to be enabled in the config file of the test directory.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1798609869.git.zhiqizhangg%40gmail.com
