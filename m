@@ -1,88 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798817301;
-	b=1rgCYZ3+skk8hoAiGh1fmfkfk2DBUILk1A3j00rL2d1L5pnjtoHg+n2nfGQloyJZlA39
-	 nqaMkcSe/90X/RApldg/UGyR6c73hV8Nw06/ghgOM2JQf/Ay1dSGCabcrGdli19+nLghR
-	 khUHKuSdadrkcID9PT9RkIgIV+HCMqnYLvoE3rGIHUTwBR0r/E0UTU+w3OXHTPLhSe+wn
-	 HxxV/sdJyEhuMqRjGrQu3PkUZvYytqIiDvWje7xPJBri4wXrNMTV8BqHJ5NwdKUNNkrJ9
-	 xVM1NE7tRr8yW4l59TwhYm9Rhn0FgYpWBtgKUC9LIcYTvZ/pYr+Jkfv58xYEcHiV/tw==
+	t=1798817559;
+	b=JPy/T9t9aWkI1nXiq26v7QmlnZXq2Dgh4Rf8QJMLwaK9T996xxiPcNuENrailJn9EkqI
+	 qqLZ6FSiom84BeFwJ8dr4vHBQYM4vEECfJ4iywQyF8Y7kcr+rFSkPqdb/hfmVl/DkmNxE
+	 uEO+Q3W9Fl7mDQRClgjqJwPNOQwQgheJuSsY6Zl1fRmlKJiN5Cuu7FV19Y+l/xG4kiD5e
+	 ZQxJFTcWnY5ZR/ug+tjT4IMh/FZ3Z4G3G325iDF3QBzv6Djk6AXRbOH5cUs/NtSg1yyUi
+	 ON5XvCb9TNHs8Vd0UNUf6stKWWxWAwdEyzESBYTyddZKXi1L1q9oB1idSK8xIaIUBXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798817301;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
-	b=FSe7cLVTpeJoNUTQBLYcPKqQm72NMASESCuX/sDNCh0TcMb/AgQNQoA5ILleIhCRgb1N
-	 Me7qMGAGpizqq65kAhLDUACOTQ2RU89jF5pTYIGUs7ZIr3v88svcYHGsRxzKlqFAe+Fb3
-	 R3pk9UOLSBhIlc65pQfi/yzHfUbcjIdnXBtJf9v8As1jKczOc74f1LXe0QL2snhRt0nDY
-	 1mU2AL2ykDmpegWriQDow1A68e2VMeiexGH/nDbgcLZ1VfSI+CMHJzuLCgD5cpAfRDoHP
-	 4SlDZhAvxkcSpoIr2yGBt7QYI6Q3EK1GZ9O+jQRXBnS5lix/m9kKozYt9dH43XqEdrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798817559;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:X-OQ-MSGID:To:Cc:Subject:
+	 From:X-Mailer:References:In-Reply-To;
+	bh=hW/uilF2xNvCjHXotDmjhG0GozEreiyBdwTvSbGmeYo=;
+	b=p2g3bUo1gHrwLfylW2DWU2mcHKcCLdfa+h4/N0SBTmCzPWc3geu4/OI9lPXMxPIPQC7w
+	 1sgyVevPFMEL5eZv3yGb7ZDOJ/5gdP7I+SiC62alOHreOsQmD1kBv3J4J4L9RjX4yJHoH
+	 GtThJnIc50n4YbEqmD6TqRi48rAg0lnMn5SDe9bNZOb9J8cAOBkiko9EykDP7pjHjtFyB
+	 Eh9iz2f2lqPijMFtHHsMnw1MGtzh5vJ4skiCZ5uRLNBaq46Jq/BfveQ8vHKuDTneDgaeh
+	 R+HD8Alt5G2/OmScOnAFmWtuJ5b7+0EaTN8tk1NIDh0e35p3cRic1toAjbxcZJqR3Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZNDmU7F0;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	arc=none smtp.remote-ip=162.62.58.69
+Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B47606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 15:28:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B47606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZNDmU7F0
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso36395555e9.3
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 07:28:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798817299; x=1799422099; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
-        b=ZNDmU7F0GFyTrEu7uf3Bl9FJ/l1ERRG6aP5b3eokZkTxZGshTQNlxtcSm6jh3ofsEe
-         vsj3cIvZ3pbUMCwFCsbBVlYK9V5aqEHzBI9f8id7AsIod4nzOBcNsBVGjAzICcyJmudM
-         jY5FzLbMcE1dzcSf/3WyTgcDiLYZALF+3N704rqij9MhQwrmVKZ1MOwQ49SRgsY7bFas
-         +zB935kr3BF4dZBlyPQcb/yqh8VHm8WJAo9L6L8iAs5pct6W1MHrz6akhfYI2Dsv29Wz
-         TvmISBG0hw3PTnX1Xd7JtZxY8yKroUq2p+EA3wsoEeai/niyipna7TQrzFGg3/vckEcP
-         EQzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798817299; x=1799422099;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WWe22AEiQPHEpIrcON8gsxO3V26uGYcDFPY7gz0x9X8=;
-        b=P5M7ny/+FGEdWEsFtvItLJpeLfHAnxSgArPbbn9BYtr379NlqZea8GZv+BjEAWiNFO
-         5s8Ml+VhNAaQVRo+feHq5PQbil8+uwfnQbmThZqaRaC9B2KivsS7fqHSnjKmRn+Kbv2L
-         Sh5xj1WYmH3CAp9BA6C7YusVcqoQk3+XxzgWQyYsHtLXj018qJGcNZl3u13HF9SIo0u1
-         cU79wXqterTPkzy1AwNW/vskjwssbxSexo6ztqCA6A5iEoXPhYrOjb1I927ief8hvnra
-         rKu0/sJx8eSUQGj08MNioboYSzcB9YcAjJUAq2rpWADsglzYV//+m1pi6cwvdG/h5OXR
-         /8rA==
-X-Forwarded-Encrypted: i=1; AL+hErHR6ckpa6F79cyNgWTglamzn9tlW7uv8lZQf5n8/cwSyB5NtUbdLVoHhsq7pUaTKzIi76B2eJc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMymU1yLk/7Dt27kKuYrw5L0ekMwaXOXJeB2Ys9qhPrM0lmJY7
-	+qiywRwAp50u0JdY4C2Q3H2U04uN1AVJbz3z5h1KJu2+nZhH4gK4dDiM
-X-Gm-Gg: AZFdTZcCZF/UT2LaFgFya0t5DYToarQyIjIIbD+681/lfeDtqxce5yveNO1MbPYv3et
-	XtSzcp3rokBbTFxlpvSUuQKVurQ/xBgMRj5dldpyBFs6LBalepB58u10FMNR/kqmXX60j2Td7GB
-	BeqMPMRLhnblo7+toKi5XDf/KN9pil/tKu342Oryfs+ittLQy/+jCNhBQ0QRRJ0W7wPjuDcnrmB
-	Iw6W3uQ1OenySkDZcvC0B0S/Kj0aTPRLeaeLgOO7rjjLkSh1dGn/W6xMJysnrbU2XR/fWIPh6/c
-	LQtj+1ybAAIeyCPYO9kbWD6BNonIL1RsQ+prvN1997yKp+QgcBBYKqH9bHjziZEyd13CzX+DeK8
-	Q9lVLk4Gy09z+c3mkCCpVwtMXyupFNVJCdR/qUy+llPIO49M2zGplKEdnXtKy1PuVga/g+cICma
-	AEwxSEeprgqUSHrU41neXOtCJMikksDRU2XNnRE+UEMG3N8dN+LVaTDG709QDReiQXc1VsXBZvs
-	jy6kJItRQf/l//VRNAV7439f5wnXiPgSAyfAok5LIF8/e9JRuyC64GA0J8OLm5MrCm9maH//1da
-	2RRaDV3gq9USqcD8FlockpXu36KLaD32dZGN/KhNmAsKxLtCmrN5yGVZQO8N
-X-Received: by 2002:a05:600c:628f:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bdcf85c8e6mr546811945e9.1.1798817298683;
-        Fri, 01 Jan 2027 07:28:18 -0800 (PST)
-Received: from [192.168.18.21] ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm1033321335e9.4.2027.01.01.07.28.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 07:28:18 -0800 (PST)
-Message-ID: <f01c9994-b9e1-4a3e-90f8-b6a021f5f37d@gmail.com>
-Date: Fri, 1 Jan 2027 18:28:16 +0300
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2387A606A683;
+	Fri,  1 Jan 2027 15:32:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2387A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798817546;
+	bh=hW/uilF2xNvCjHXotDmjhG0GozEreiyBdwTvSbGmeYo=;
+	h=Date:To:Cc:Subject:From:References:In-Reply-To;
+	b=i99L2FaxyRAOPdd2WhA0GmbwwAgB9XfnxXoZ5WoIGhIHnoxdGI/m+YJc9d9hfkVQ4
+	 mUXgeXBxdoBdsZXj6XARhLLKjMIOFpnpDFtlqq7tyrSa2xG9r7xLFLNHYsnR6ig+26
+	 7ki9/sl2q/eBOR5z9hHU1Rj9sG5OHT4npaf1eXpM=
+Received: from localhost ([2409:8a55:4e3c:b270:2c74:16b3:be90:1bd])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 816A64EF; Fri, 01 Jan 2027 23:32:22 +0800
+X-QQ-mid: xmsmtpt1798817542tiflccc2q
+Message-ID: <tencent_20A5085B924DFD05A76C571E20EFE1051F08@qq.com>
+X-QQ-XMAILINFO: MJf32pulH481bUYxgWHCJL+JTTiAcvGK56AHZMYe/PIYC/alRqkX8hgJ5wFUUR
+	 jZvmfdJ/jAJkzWIiqubMd6soK0pMSgoPIIrIoqZS2hoHuX6NYk0mUPbpR0wLGYPYZAc7uNcTILct
+	 vLnHmcdSQw6yYoZP+crUT3Q6mkKSDKoQkLr2CkFJZJpfDo4NEDEw2gVL/l4QTtyd5SppVBQfYdcP
+	 OskOZN6Ug2c107BzNddNPjK8W3h1IOYGaYN+xI3nQIwAsyMvt0fwMElV4WSaRW8CGc+Fha0eLbDX
+	 5+3so4gJpqo7/cYyJqIiDejhTNBbr5637ajrpNqZMwSW0ypsTl8WHV7OdychCDHflw5+KzJQJRpa
+	 2wWYEC3qhPJGI5Utr0HQ5LecUjd3IljzjJTtOf7YmqIxY1rbSTOdGaMj1qDpZcA3Tx4AqxqL6zje
+	 xoWXZNJ8ATs0bLliY24NjXmOC4FInpQEOhm5RI6O5WeXw7TXPwqjAFJrFiJjuoovi8GQ8bjlbBU9
+	 q8FDFB/z2jBu4Ybtnc/xQhCAd1uA/MhV644CYbk8wgj+EoNaSrdbMvxVWREl4ymHhSFA7YV2d2yj
+	 IUHwE4RhyHG/QV8R1GkKRysb23KZkUZg8Ur3pClBBEDkU226cgVqb4O8UUsK2Yvm+ve3oAg8t6Ew
+	 cQRsgmGjlRfU+uwY/GF751mwvEOuI5/psxWDuyn+X6etL2KX3E1Aahj/Qbs1cfAdjI49fxZ/oJjP
+	 jL+ZDaKbt/1waAhpINMyXBnxMDQGPz+rBe1CaQzv247Zp4Dg5jXEuacQruDkEUr1/VvNt9liukfQ
+	 EIHWuL/kK8AzpWBUmH49XXBcBRDnovVRTkr4ykRsaqYlcF56s/0KpcGf3/bFtPHoLL5IvuLIrAVG
+	 KSr8D8o+L2+F2kE3bwKU+QT8BnFosNkG0BSZSUeMpbsCZRVBknKjiXZ14PjLhXk9ziOItB8kWogl
+	 M3Ai0Sc5KGupuHUI1eik50tzVYMzQbQhjjp0b8PSv92ocGnuckTRQIQi7P2L3K99Lk7SWsCnpum9
+	 kiSe0gbTUxzIoxLrLPAsib0npcZ56uPYV9nVbICt91WCEZ8PGWKKDsOXRlRRkat87195Vqc/sXIi
+	 8XRnBJyn73vLVSQpjcNFVAPEOaW2vibZeEjfnQ
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-USESPAMBG: true
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,92 +68,37 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net] ixgbe: do not handle VF IPsec requests without
- IPsec support
-To: Shannon Nelson <sln@onemain.com>, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Jacob Keller <jacob.e.keller@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-References: <20261231230849.516139-1-omermetekaya0@gmail.com>
- <656a091b-97e3-4ee6-9da0-f536e099adfd@onemain.com>
-Content-Language: en-US
-From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
-In-Reply-To: <656a091b-97e3-4ee6-9da0-f536e099adfd@onemain.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 23:32:22 +0800
+X-OQ-MSGID: <DNZVLN2BLKEG.2I85DJF13LIPK@foxmail.com>
+To: "Jakub Kicinski" <kuba@kernel.org>, "conleylee" <conleylee@foxmail.com>
+Cc: "andrew+netdev" <andrew+netdev@lunn.ch>, "davem" <davem@davemloft.net>,
+ "edumazet" <edumazet@kernel.org>, "pabeni" <pabeni@redhat.com>, "wens"
+ <wens@kernel.org>, "jernej.skrabec" <jernej.skrabec@gmail.com>, "samuel"
+ <samuel@sholland.org>, "robh" <robh@kernel.org>, "krzk+dt"
+ <krzk+dt@kernel.org>, "conor+dt" <conor+dt@kernel.org>, "netdev"
+ <netdev@vger.kernel.org>, "linux-arm-kernel"
+ <linux-arm-kernel@lists.infradead.org>, "linux-sunxi"
+ <linux-sunxi@lists.linux.dev>, "devicetree" <devicetree@vger.kernel.org>,
+ "clabbe.montjoie" <clabbe.montjoie@gmail.com>
+Subject: Re: [PATCH] net: sun4i-emac: add TX DMA support
+From: "Conley Lee" <conleylee@foxmail.com>
+X-Mailer: aerc 0.22.1
+References: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
+ <20261231110023.06772667@kernel.org>
+In-Reply-To: <20261231110023.06772667@kernel.org>
 
+On Fri Jan 1, 2027 at 3:00 AM CST, Jakub Kicinski wrote:
+> On Tue, 29 Dec 2026 18:32:07 +0800 Conley Lee wrote:
+>> Add TX DMA support to the Allwinner sun4i EMAC driver and enable the
+>> RX/TX dedicated DMA channels in the sun4i-a10 device tree.
+>
+> net-next is closed. And this submission needs to be chopped up into=20
+> multiple patches. Please do that and try again in ~a week.
 
-
-On 1/1/27 02:32, Shannon Nelson wrote:
-> On 12/31/26 15:07, Ömer Mete Kaya wrote:
->> adapter->ipsec is NULL if the security engine is disabled in the device
->> or if its tables could not be allocated. The VF SA requests do not check
->> that, so a trusted VF can crash the PF by sending IXGBE_VF_IPSEC_DEL.
->>
->> Reject the requests in this case.
->>
->> Found by Sashiko. Compile tested only.
->>
->> Fixes: eda0333ac293 ("ixgbe: add VF IPsec management")
->> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
->> ---
->> How to test: send IXGBE_VF_IPSEC_DEL from a trusted VF with adapter-
->> >ipsec == NULL
->>
->>   drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c | 4 ++--
->>   1 file changed, 2 insertions(+), 2 deletions(-)
->>
->> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c b/drivers/
->> net/ethernet/intel/ixgbe/ixgbe_ipsec.c
->> index bd397b3d7dea..a1ffb4530f17 100644
->> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c
->> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c
->> @@ -883,7 +883,7 @@ int ixgbe_ipsec_vf_add_sa(struct ixgbe_adapter
->> *adapter, u32 *msgbuf, u32 vf)
->>       int err;
->>         sam = (struct sa_mbx_msg *)(&msgbuf[1]);
->> -    if (!adapter->vfinfo[vf].trusted ||
->> +    if (!ipsec || !adapter->vfinfo[vf].trusted ||
->>           !(adapter->flags2 & IXGBE_FLAG2_VF_IPSEC_ENABLED)) {
->>           e_warn(drv, "VF %d attempted to add an IPsec SA\n", vf);
->>           err = -EACCES;
->> @@ -988,7 +988,7 @@ int ixgbe_ipsec_vf_del_sa(struct ixgbe_adapter
->> *adapter, u32 *msgbuf, u32 vf)
->>       u32 pfsa = msgbuf[1];
->>       u16 sa_idx;
->>   -    if (!adapter->vfinfo[vf].trusted) {
->> +    if (!ipsec || !adapter->vfinfo[vf].trusted) {
->>           e_err(drv, "vf %d attempted to delete an SA\n", vf);
->>           return -EPERM;
->>       }
-> 
-> Much of this was written assuming that the only way particular functions
-> were called was through a path that had already checked for the validity
-> of adaptor->ipsec so as to not have a lot of pointless "check for NULL"
-> instructions.  If this is a miss, are there any other misses that should
-> be addressed?
-> 
-> You might look at how this is checked in other functions, such as the
-> top of ixgbe_ipsec_vf_clear() which gets called by something that
-> doesn't know if the ipsec field has been set up, and keep with the
-> existing code style.
-> 
-> sln
-
-Checked the other users of adapter->ipsec. They are
-only reached after an SA was added or with the engine running, so the
-two VF requests are the only ones I found. v2 will check at the top of
-both functions, like ixgbe_ipsec_vf_clear(). BTW noticed that
-IXGBE_VF_IPSEC_ADD always fails with -EINVAL, because xso.type is not
-set. I will add a fix for that to v2.
-
-regards,
-Mete
+Thanks Jakub. I'll split it up and resend as v2 once net-next reopens.
+While reworking it I also found several bugs in the existing RX DMA=20
+path, which I'll send to net first as a separate series.
 
