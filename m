@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798806132;
-	b=ORQvB0zJaNR9cJoYP/TeZFzSUgDn2LQjWeiIyBqZU+Z5u2QsjI5fVXm/2WT9FQKazvMz
-	 LFXsj+OiXJ3wAELJlKVUVrwfwLRYx/h0fkiHMXKyB4gXdykm9oral4k7ZwKVTy9af6sgJ
-	 omK1RM5yGpKfsoDuIOxp3hzOzYiCep3SzWffCQhQdoems3kbC8s7pU5AqSQioaVQMfWVm
-	 MZjAZBwB4t652h0O1VHT2SeWEGgCkIl4ZBoIsmQqAJxr2SqNCHqevBkfNQD5EgTbT7uHa
-	 +Dtw85mE1kvZyx7U7s5ykGpl3pp3bjlwx91yJi0bGMbDeY6VkYqCBtE/srhcEnumBSg==
+	t=1798806142;
+	b=UNdpe74etsv5Vbq1fQImcZFHhA1PaAV7x/OBZ1AJtVGiC0K1KgEMCWhITRiFFxYbMMzy
+	 trQlk/F32ZhO4P59Qf8U/uOBDwMJe8UXoHCq8fkTAL9oPK/ndUdoM/wwIpD94IJ0xwvQy
+	 0sKPZoI2mejLv4wECv5H+hrGgnWLTqI74Ygkhy8+3VrQCOGb55Gii4PEZwB6RFfow2+RJ
+	 tm86gw5uRGSg+zREJEBFvZ6brY2fR1nQKgjLCt2rqdZ0+V8TBMPyWogw3hBNYY0BWbfhP
+	 mQH6qcZr39ZDt3Olhq1lhJSfVvmlUXoVH1qTueM/+mJw+dSoclBG6xbf/VMBy8GHrpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798806132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798806142;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O+SHiHSdDZ5KzyaSpW68ZcwXBeSe3AdDdGHVXJuAHr8=;
-	b=5bSzbhU6itk0N89HHAudsDTDmbMVZqwGNvxpqGafmAiT3Mpi0VnY1bFXbmEiYO7o33UM
-	 gIw1zfFX5SXp8q2Bs/LKH9DveemPsCWBIvfK7Itz6yyg6t9nDBcc72ra9zyDjGxUoThSM
-	 UoRko8iKkVwWdDjouDc2ZZbBABPf81DyhwDz++L3TajpXUGZiXkYG6AB+Cg0kJ492r13f
-	 ruLnAYKjjCJTF7y2X/Sg/aleWN63UtEBYFpWObnQ70MGRmgSeBM7d3tpVvH8Jgq1+4FMN
-	 EcCoIFlpHRLEL+cWr4X41pBeXp5Yl7NP4sUnXt2vbZxC3shUKKLv1tSn+aKJQK+EWjw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FWKU2zEciSoHHattIYqjqbLN3oYtlB9I1ihW50OvugI=;
+	b=d7aQ49uvJksOA0CHKA8c22lEtSbx17qtKv7480gF+1GFYUoFXaWRaIc9wVnJitSj7XVV
+	 QGLivG3MbFOVVJUCckSmT8OvoUxc0oRD1pg3IcCH4MMc0D98o2K2B0hmEMu5UthPFqCfK
+	 Y5p+ktcDZwCl7P2bixX8D+IAOul/+xB+lxXezUef93xYEt4NTxhe/u42rcC60yB6YV71m
+	 8S3fyLDteBjtCWpUAYhd+vx7C2bFJDUf0ZwoWHST6ZkaxUoQLcUnM70cUsKR3B8BjE2ch
+	 +tdRxMkXLFojDeMHNz9F63sVYyvCFObd9tvM8Zd0B2qvrSuwPdFMXExIhhOX0rXoq9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ocQ3JOdN;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fv+8eff0;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B674606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 12:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B674606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30F3606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 12:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B30F3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ocQ3JOdN
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38acbc73b74so8383616eec.0
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 04:22:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fv+8eff0
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ffcf1681so11652686c88.1
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 04:22:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798806132; x=1799410932; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O+SHiHSdDZ5KzyaSpW68ZcwXBeSe3AdDdGHVXJuAHr8=;
-        b=ocQ3JOdNZHLMwo6YY7ZGJ/VYZYoaEvinstE2YgLHlFEfyj+bw36nsqc3k/kMOWOopA
-         wpuGa1//mp+KMwSYzwyldYPSkKFF08T9MfvjnRA7XMLC+kx20zS9FwE3EaQpt9E0f6GT
-         P04T52CsMdUsWLnBJqY0h8WRYr5F74gcaMPtP6iGQoSCZzTTsfxIY6Hlu0rXBJavO9qg
-         0Ssv394hyX+L3SqFKfPoMYCgtJfCpYlQZ2+zcBsvLHPQII/Ss2pO2/tB8J6++z3awsfH
-         A+z0VXLyZtljnFL4Az7H8EBWUZughUi4AKqLE3fmVfiQYfRrlN54/ZQcuVxF2GkIZI6f
-         BgyA==
+        d=gmail.com; s=20260707; t=1798806141; x=1799410941; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FWKU2zEciSoHHattIYqjqbLN3oYtlB9I1ihW50OvugI=;
+        b=fv+8eff0+fthJPQZNuqQQY9XFV1JflZosVgAGRX8rmHlDDP8J6ZZmcxvkqzOyNo3lR
+         fNgeBQHSnU6uV0cI99cAyNeVSYI3KKiW2tiG4cZ/ip6n6YsusTWSbnl1bNJU6ccHuD/K
+         3X3fpzMlO6Ls8HZLkcyDC8scOpQdR+akXAWA/Vuk0Vu5RJUsfeoAq62M0Nv0/6dp7LCd
+         o/BHQDmZn97DDOTGbFkTsB59EwkK+gFFIlZyD1KkdQI6RJQ1qxd5qcmR7Ej9dedvHdhO
+         cyf0ysFhiwetIuQov3OsTg7m52ebfHczwiIJ2RjPe2bDl4dDc7qD1Mg/J9KlAeEEDY5W
+         Ed1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798806132; x=1799410932;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O+SHiHSdDZ5KzyaSpW68ZcwXBeSe3AdDdGHVXJuAHr8=;
-        b=tbvDXSY7nPeEkazN7F+2t++f4IFvqU9afQ/B8Nr5q+QIkCkp30zWpLcpMCBKZFIj14
-         /scDHQ0CHvEPYzrDwMJIVTMOpXpEq7CzGGCVMWcubzjTlCJCotDlIa/5hqdwLeZKBokR
-         1ZGyGj47dbb8R7Ff/gibfIC0D24D6mF23cXSFXx0bXK8oLX5G2wREAJBoElw3tNDG6wJ
-         bz/GP6oLdSgooPJZxoxUs1H5FRqmIgkVOQrzuyOeDNKcaj1T7rXawgV15WeIdyPvshSM
-         subAKZGZpab5j7wbzQt0AiGCPHTAUbSnvDJrTi6k8kt5k+DZRCB8ZB1rmcNkaugGUNrA
-         zLoQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYSqHcTXL+aV0jxpGeare8YMdG3S9kc3QHW1plzZA11v1pKlvk1OL2jn1ODltpVYW/OyIWviU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgm9OU7Ki4jSyTs/FWA317EB2qcm8E/pvV3wMofHXLZ3TF6/LZ
-	Pt64otHjOrWRhYW3vlv7eXNmmWFpC3iRAkp5w46G/lVwMKJuvrmy926l
-X-Gm-Gg: AZFdTZeWi8nxtz8F++ytB13Myiz35fTqny1IZBPVftdNwW5vfaHc3S833XgGlqjGv50
-	8cde3gqkw2cwaM1fWku8pOuXjm3mfPz1r7CAM/jfHJJ5EWd5kmR9yGqzDZP2GWFEUkBsinZfSf9
-	lJ5vJfi1q1Q+atEfXW4EafGbtMwGPYB104+djiO6x5ggCx458BdPXwVXXR8zajn2AQhJbxe+pTv
-	CmqSFgKOcr3l+ppE/5/WWxXatP1OZiIMD7Wg1Xi0SGlKQWwY50Qq4SBYr8uPU6Nq97QVpO2kl9+
-	gttKdr8bzUy1r2oRXt7MCZHj/LPLwjLtt7vq5oIFfHlL9sHRlvCt43smfGFIPJcpwX8vNpIDJo7
-	NGzbM4tReGkVUjHaXhLynzY087G2METsprcZCsFvSWQlNCUFCcg2bv33uXlr73CKo6gEskdferS
-	TH6QtGeDTN59wONZZKaAgpy4y6+4X3AcUK4NefG51i723hFysqm9Hlfq37733flCK9nH56pJhXF
-	lDEHm5MAwaPZWDhQkRsCQOxz3sBF+AbE0qjMWlw58ua+jgF5HuUHUer2XWk8iukfp/BWgA7s952
-	RIBlwyHOrZ3k8ZwMI6D/oWAcxTRYxFeH1P1X58YtGGfWvd2h3fYM+vSx4Rcz0dtSSOhDbVI/mMk
-	=
-X-Received: by 2002:a05:7300:b597:b0:38a:adc5:4053 with SMTP id 5a478bee46e88-38b27a7cd2dmr52065043eec.12.1798806131621;
-        Fri, 01 Jan 2027 04:22:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798806141; x=1799410941;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FWKU2zEciSoHHattIYqjqbLN3oYtlB9I1ihW50OvugI=;
+        b=2kg2r8juQB6S6OAOR6HhHGv6EqrU/8GdqNi1uTMwRf34tE78DbYRXrB0flz7voHxwx
+         Z1A1lePGFjktmdXG/625OFhHrpuBYyKPKiMNrI4UnPo1peb+eV6wekD4lpaLc+XE9FQs
+         /zxAfXB1MBLXybr4ueNCjALanstE1IJFjY9aVtcTgtVchWA8W7cDXy+ZP6RyBWVWOC0f
+         Hfzb4mtg0Sdil6xhJxOD1VKfQ1+n25LwDWcFMEHM+E0wowWRIBBbTyjg1tejx+A0hFJ+
+         UG7bN6xLcEE8N7Y4IZpEgcM8ohzviP/DYSljOE/iY62Tnnl0KeIOn6IwphI0lHWoresw
+         DTjQ==
+X-Forwarded-Encrypted: i=1; AL+hErG//whgv6HEe//MX3SuFJQTa1Q1dSKMKQwQIVQNB6jZZazqL8f/LapbTWPOK4BVXHco8GGESlE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3n/MoiBjQ1mtxkOohRYk6qX9aZhfpD6457imo5ei7+NG+26pM
+	lNNc5soQjcC7eWcE3L3oZCT4Y70yUt7iIJTAe8JP+HtKWIAuCQupHgIf
+X-Gm-Gg: AZFdTZfbql/WIeZJWNf7vhHbmjcmoKa7r59iJMetYWzL+kGIj6CVvXouZgbS19U8jPU
+	+hdPTopIxpOwjJUdRH3aPcVRQN2T4eL6bNxIF9yPyFdoCaNWT32PJG5gUjWS8b7DaGL2OKqg/hi
+	E/U07/bNODFaOUn433Th2qh6/nBxaLZ9DWb2MdsKXzE7kiouSeYwqIHgDn+9CIUJXM8RSaAZdg+
+	JumvaTLDLUg884OgSFR7aSL1eZcDfRYfVG6vvKMukDbhtNr7OffywXbbXAejnu+ycBc9DFtMlYv
+	hAqMTkUzebG5DKKk8kUN3TlyH7Kw53/VFvHY9LnR40ymNMfsDdNcRAIL1Ibyr3BDqH+AEyMC1nC
+	uswOE8HjsW/zGmjbceAICaOpahc9f9YPmQZI7lXDMMggMhbiXV6I5cuGMFDUj6IjkXuAudgwaUZ
+	AZUox7IK7M3hSLKhbrcaARleotzzlkeRlTRg8wMtTZIQZ+x4/ag2Hmn7PYmyocbnVj5YtDP3N/K
+	gBukagy0RrLR9RCxrOkF0ihpJ7z34MDRF58jS/kXmJ4ZrYAvek0OfflbLwKyfrPVKf0In2q9VWj
+	QRoWeAq0DiLKlV468Q5qsY5NUcsUkxr3QGERbweLVksAkS40AHM2ln2ZIqiWNzdQHZ6lKPLv0/n
+	MRwYHHg0r8luk8Jun/JZ6
+X-Received: by 2002:a05:701a:cc05:10b0:1bc:def4:fde0 with SMTP id a92af1059eb24-1c9b98bd919mr32030335c88.24.1798806140512;
+        Fri, 01 Jan 2027 04:22:20 -0800 (PST)
 Received: from w2lab-server.comp.nus.edu.sg ([137.132.220.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm67312165eec.21.2027.01.01.04.22.08
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm116617872c88.6.2027.01.01.04.22.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 04:22:11 -0800 (PST)
+        Fri, 01 Jan 2027 04:22:20 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev-bot+sashiko@kernel.org,
-	Aaron Conole <aconole@ovn.org>,
+To: Aaron Conole <aconole@ovn.org>,
 	Eelco Chaudron <echaudron@ovn.org>,
 	Ilya Maximets <i.maximets@ovn.org>,
-	"David S . Miller" <davem@davemloft.net>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
-	dev@openvswitch.org
-Subject: Re: [PATCH net] openvswitch: check key->eth.type in execute_dec_ttl()
-Date: Fri,  1 Jan 2027 20:22:06 +0800
-Message-ID: <20270101122207.300432-1-zong.carry@gmail.com>
+	dev@openvswitch.org,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH net v2] openvswitch: check key->eth.type in execute_dec_ttl()
+Date: Fri,  1 Jan 2027 20:22:15 +0800
+Message-ID: <20270101122215.303723-1-zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <willemb.174310ec4af69@google.com>
-References: <20261224113636.647440-1-zong.carry@gmail.com> <179845822092.179043.813218919917208472@kernel.org> <willemb.174310ec4af69@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,30 +106,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Willem,
+In key_extract(), double-tagged (QinQ) packets intentionally keep
+skb->protocol set to the inner VLAN TPID (key->eth.cvlan.tpid) to
+satisfy skb_vlan_pop(), while storing the parsed inner L3 EtherType in
+key->eth.type and advancing skb->network_header to the IP header.
 
-Thanks for checking these.  Both new findings are valid and are fixed
-in v2, which I will post as a new thread:
+Unlike ovs_fragment() and conntrack, execute_dec_ttl() dispatches on
+skb->protocol == htons(ETH_P_IPV6) / htons(ETH_P_IP) instead of
+key->eth.type.  For any double-tagged IPv4 or IPv6 packet, neither
+branch matches and execute_dec_ttl() silently returns 0 without
+decrementing the TTL/hop limit or triggering the ttl <= 1 exception
+actions.  The same silent skip happens when a second VLAN tag is pushed
+before dec_ttl, because skb_vlan_push() then sets skb->protocol to the
+VLAN TPID, and after pop_mpls or pop_nsh to an Ethernet payload, which
+leaves skb->protocol set to ETH_P_TEB.
 
-1. Shared invalid flow key (push_vlan, push_vlan, sample(recirc),
-   dec_ttl): clone_execute() now clones the key when !last and the key
-   is invalid, so a nested recirc() cannot mark the caller's key valid
-   while the caller's skb still has a stale network_header.
+The problem was found by fuzzing the Open vSwitch datapath actions and
+checking the TTL / hop limit of the output packets, followed by code
+inspection.  Reproduced on v7.4-rc5+ (d14d00a5fea1, no modules loaded,
+with local coverage instrumentation enabled) via OVS_PACKET_CMD_EXECUTE
+on double-tagged (VLAN 10/20) IPv4 and IPv6 packets with dec_ttl +
+output, and on untagged IPv4 packets with push_vlan(30) + push_vlan(20)
++ sample(100%, dec_ttl + output): the output packets retained their
+original TTL / hop limit of 64 (and unchanged IPv4 header checksum)
+instead of decrementing to 63.
 
-2. pop_eth on an 802.3 LLC/SNAP frame, then dec_ttl: the key refresh is
-   now inside execute_dec_ttl() and limited to MAC_PROTO_ETHERNET.
-   MAC_PROTO_NONE packets still use skb->protocol and keep their
-   network_header.
+In execute_dec_ttl(), when ovs_key_mac_proto(key) is MAC_PROTO_ETHERNET,
+refresh the flow key with ovs_flow_key_update() first if it is invalid
+and dispatch on key->eth.type.  The refresh is required because actions
+such as a stacked push_vlan leave the stale key->eth.type set to IP
+while skb->network_header points at the in-band VLAN header; for packets
+with more than two VLAN tags, key_extract() sets key->eth.type to the
+third tag's TPID so execute_dec_ttl() continues to skip them.  For
+MAC_PROTO_NONE packets (such as after pop_eth, push_nsh, or L3 MPLS/NSH
+pop), keep dispatching on skb->protocol without calling
+ovs_flow_key_update(), so pop_eth on an 802.3 LLC/SNAP frame does not
+have key_extract() reset skb->network_header back to the LLC/SNAP
+header.
 
-On the issues marked as pre-existing:
+Also force clone_flow_key in clone_execute() when !last and the flow key
+is invalid.  Otherwise, a non-last sample(), clone(), or check_pkt_len()
+containing only actions considered flow-preserving (such as recirc())
+clones skb while sharing key, allowing the nested recirc() to call
+ovs_flow_key_update() on the cloned skb and clear SW_FLOW_KEY_INVALID on
+the shared key while leaving the outer skb's network_header stale for a
+subsequent dec_ttl or ct action.
 
-- CHECKSUM_COMPLETE in the IPv6 branch: the bug is older, but
-  double-tagged packets now reach that code, so v2 fixes it as well by
-  using set_ipv6_ttl().
-- Stale network_header in the set and output paths: this is a separate
-  bug in code that this patch does not touch, so I left it out of v2.
-- test_dec_ttl() coverage and the key_extract() kernel-doc: also left
-  out, to keep this fix small.
+The IPv6 branch never updated skb->csum for CHECKSUM_COMPLETE packets.
+Since double-tagged packets now reach it too, use set_ipv6_ttl(), which
+does.
 
-Thanks,
-Zong
+Tested by running these action lists through OVS_PACKET_CMD_EXECUTE on a
+KASAN and lockdep kernel, for IPv4 and IPv6: 0 to 3 VLAN tags, stacked
+push_vlan / pop_vlan, MPLS, NSH, pop_eth on Ethernet II and LLC/SNAP
+frames, and a recirc() nested in sample(), clone() and check_pkt_len()
+before dec_ttl.  The TTL or hop limit is decremented, or the exception
+actions run when it is 1, and the IP header stays valid.  The
+openvswitch selftests were not run.
+
+Fixes: 744676e77720 ("openvswitch: add TTL decrement action")
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
+---
+Changes since v1:
+- Force clone_flow_key = true in clone_execute() when !last and the
+  flow key is invalid, preventing a nested recirc() inside sample(),
+  clone(), or check_pkt_len() from clearing SW_FLOW_KEY_INVALID on
+  the shared key while leaving the original skb's network_header
+  stale (flagged in review).
+- Move the key refresh inside execute_dec_ttl() and restrict it to
+  MAC_PROTO_ETHERNET packets; keep dispatching on skb->protocol for
+  MAC_PROTO_NONE so pop_eth on an 802.3 LLC/SNAP frame preserves its
+  network_header offset (flagged in review).
+- Update skb->csum for CHECKSUM_COMPLETE in the IPv6 branch, which
+  double-tagged packets now reach (flagged in review).
+- Add discovery and testing details to the commit message.
+- Rebased onto netdev/net main (a3aa9c4fb370).
+
+v1: https://lore.kernel.org/netdev/20261224113636.647440-1-zong.carry@gmail.com/
+
+ net/openvswitch/actions.c | 29 ++++++++++++++++++++++++++---
+ 1 file changed, 26 insertions(+), 3 deletions(-)
+
+diff --git a/net/openvswitch/actions.c b/net/openvswitch/actions.c
+index c8503901c..7b68442d6 100644
+--- a/net/openvswitch/actions.c
++++ b/net/openvswitch/actions.c
+@@ -1214,9 +1214,21 @@ static int execute_check_pkt_len(struct datapath *dp, struct sk_buff *skb,
+ 
+ static int execute_dec_ttl(struct sk_buff *skb, struct sw_flow_key *key)
+ {
++	__be16 eth_type;
+ 	int err;
+ 
+-	if (skb->protocol == htons(ETH_P_IPV6)) {
++	if (ovs_key_mac_proto(key) == MAC_PROTO_ETHERNET) {
++		if (!is_flow_key_valid(key)) {
++			err = ovs_flow_key_update(skb, key);
++			if (err)
++				return err;
++		}
++		eth_type = key->eth.type;
++	} else {
++		eth_type = skb->protocol;
++	}
++
++	if (eth_type == htons(ETH_P_IPV6)) {
+ 		struct ipv6hdr *nh;
+ 
+ 		err = skb_ensure_writable(skb, skb_network_offset(skb) +
+@@ -1229,8 +1241,10 @@ static int execute_dec_ttl(struct sk_buff *skb, struct sw_flow_key *key)
+ 		if (nh->hop_limit <= 1)
+ 			return -EHOSTUNREACH;
+ 
+-		key->ip.ttl = --nh->hop_limit;
+-	} else if (skb->protocol == htons(ETH_P_IP)) {
++		/* Also fixes up skb->csum for CHECKSUM_COMPLETE. */
++		set_ipv6_ttl(skb, nh, nh->hop_limit - 1, 0xff);
++		key->ip.ttl = nh->hop_limit;
++	} else if (eth_type == htons(ETH_P_IP)) {
+ 		struct iphdr *nh;
+ 		u8 old_ttl;
+ 
+@@ -1538,7 +1552,16 @@ static int clone_execute(struct datapath *dp, struct sk_buff *skb,
+ 	 * Otherwise, try to clone key from the next recursion level of
+ 	 * 'flow_keys'. If clone is successful, execute the actions
+ 	 * without deferring.
++	 *
++	 * If the flow key is invalid on a non-last clone, force a key
++	 * clone so nested actions such as recirc() cannot call
++	 * ovs_flow_key_update() on the cloned skb and clear
++	 * SW_FLOW_KEY_INVALID on the shared key while leaving the
++	 * original skb's headers stale.
+ 	 */
++	if (!last && !is_flow_key_valid(key))
++		clone_flow_key = true;
++
+ 	clone = clone_flow_key ? clone_key(key) : key;
+ 	if (clone) {
+ 		int err = 0;
+
+base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
+-- 
+2.49.0
+
