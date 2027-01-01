@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798779667;
-	b=B6G8QF51IS8ssd03+3DDWmf0bAozcx7gOBNUMlOousL9NBhACEc3ZZ9ancPHGKVxrkdG
-	 CKedoUokaUrTHKc6Xat2J1xLE8V6lhk17WxW8OhG2SX9fX+dIbc40xHqL771NcmuP8fwy
-	 qCZQeDDQN3xUqH4p9SMZqbIwOYeY49cDtD8jT2CaFILL6moVn9NvqBNhwqs8/YatObqCx
-	 uuEGE+ed2YPZWaG7XlvfGVQXCZz1XWE6nN6ChnRyB6CHpSaJsh+YJQHC0u1+7okAP1ycn
-	 NsEQ+ZRPaADV/CQ5O8nZZ5/JrjSiYym5XyYXYQVS73vJJGJ7DVSHmhGEnVBODh5bnwg==
+	t=1798779808;
+	b=1TE0QVamBNlrHWFPTmEyBbCihLpBGrlfMlpODFlHufgduU9jPpcjSAvnTUVlvLsPKLJk
+	 ZrNVyR1HDNQ7Sir0snMDf0q5tAPPt2Nu1aMHsJkrtx0yWHMSYH05QY5GmJ9Q/viZPhcZQ
+	 DpwjWeHNcGpRGxl0tUwnt6/8HDdRnC51ZcbNtYNXBUwg2SxBi1bRAErR3StVTMCZU/+Hl
+	 KRzEhTgsHpGzGJfRj0ks62V40IqSfzgwrvvY5aoYi4JbR4Vk8GmSeHxWQRklKMzQ80Qm7
+	 pSGv+fsvM/WpcVsihrDo87xeEuN1HshpPlMCmQ818IF3iCXIY9RwyZsL7NDJjRyuitg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798779667;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Jz3Emcxb7Xu3ckfj2IYO9iW5DV/KHgEgRnP7vXYaDWY=;
-	b=hmnkfLQsFzvP2Lkaq0t1CKHmIV0FJzxRbJ9U0IB43zNWamiwiBwfccoqMUXcgP0cbwis
-	 NNOAVQf7+W8T1QwOiYY7JD7YSi0Dn9f9mb/bd4QZDI7fnTOUACYIt0CkV5mzFoI5lglwg
-	 BqofcfBA1rOsRZmEERToY6h6jrm2HN6kXPUd2L4cw4i8VideOcyupYst21mgwyy7QwRR+
-	 v5FiOxplVzJEsRURv7F0PFdJqMRLt2gHhWIYC0mNFBP+GffS7aN922c53sWkQVRWasDae
-	 qg0ot+YLXlRbecHwKVYM96VJ/qmBW6IWACM98WsO186hEZNUJFecDVEKnjlKWxs35xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779808;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GT2fgxax1OKhS6jmtKGmnaOkpLusaUKqhlU+kcs8o3E=;
+	b=28FwehQI6ecIkd0Qr8kS1T3v1w2RMw3xfxCNGHaTbYCNoTCyiCauaN0TWqVvDVtEQ3Y8
+	 jxwRBRgFpCz/J+DESiamDXTjRP/m+LF29VqnqEZmjZDzTabSkePm2nbxszsyR3G6RULIt
+	 M4UEG2grQI3UQaCenRtEbKJ9u1fhbXi0UpoAngZlJkzVDolK9BkKc05ZSdrAp11sSKtks
+	 niBTV/y2v6S0wiY4OdbF0hhnySCSL/z+VVuX9I/ipzHy34UtdlB0RLyyS+m6e9GwCCPuP
+	 3/zXFXqqIoJ4Ewcm5gYITeDCBkYiHuo/J3CZf2eSpl7EtEwmgw8lO0RvDuyhFZZ9zcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hn87iuNi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="l/GUt3bj";
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B75606A684;
-	Fri,  1 Jan 2027 05:01:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1829E606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 05:03:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1829E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hn87iuNi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4181F000CA;
-	Fri,  1 Jan 2027 05:01:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798779666;
-	bh=Jz3Emcxb7Xu3ckfj2IYO9iW5DV/KHgEgRnP7vXYaDWY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Hn87iuNieDbchIHZEG+PEuWOU9B2f90SFzWYxyBhHVyzk2urlAXb4uRPuFrWc/5lO
-	 MhmvOOziHOGdWRvo2dQ2cTHBXFm+wNjGsM+CXn04rcRF0SixN6CYdgQAVeRbG33Ad/
-	 9yMlFFTSSkcQ1Y51M+5CWa811MupNc+llrPpVoj2FHOFGS0jJs3suGIeD0jpTu1RXB
-	 jUnAwMIbU0jJBwYhzQjh24kx6WeAjTdtzM53VA1czxBDav0gc+iBIYaK9Fdk+xGhnN
-	 KKnDVv1lvT6t6EAgsZMne9ATbnTmQ+V9OT/zXd75xtee24MsNIINcKPIyK/qyzBTF2
-	 G8mTPGn/WXasA==
-Subject: Re: [PATCH net 11/11] net: enetc: forget XDP frags released by the
- BPF program
-From: netdev-bot+sashiko@kernel.org
-To: wei.fang@oss.nxp.com
-Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, wei.fang@nxp.com,
- imx@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Fri, 01 Jan 2027 05:01:05 +0000
-Message-ID: <179877966536.2435140.9428074506228689907@kernel.org>
-In-Reply-To: <20261229020022.2017011-12-wei.fang@oss.nxp.com>
-References: <20261229020022.2017011-12-wei.fang@oss.nxp.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l/GUt3bj
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1e1a25c75d3so2005244c88.1
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 21:03:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798779807; x=1799384607; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GT2fgxax1OKhS6jmtKGmnaOkpLusaUKqhlU+kcs8o3E=;
+        b=l/GUt3bjMl+ZpSt89CYtkL04puuoKurRCNX7zsmc2FeksXg0+0Px6c7L2KJc1MxKNB
+         thQ2sbQPnJ6HGwFfsK3tiIjCEz34Ghnn+mNEpjKXKs9sR+Ys2tUBKKJpm3EmbYMK9dTi
+         akDyHoBpAq7Rr/mKSJ0QAh2bhGkiKiEcKDIdYCR77M2BAXdCLx/WT9qfQfHPE3eVX/4W
+         thpQNloQuSMKq8isVnctrFtmG/d1k23fzt15OU2rovwBM8pUFLof47KKVyXLo1zdD4nk
+         sHgeUdMRPu6IKVo7ZTQPbrl8+vP6ZQM0Zr/AXbxGDK59yO+TJa32nD1gMMtOTxvkDcf6
+         mBog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798779807; x=1799384607;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GT2fgxax1OKhS6jmtKGmnaOkpLusaUKqhlU+kcs8o3E=;
+        b=Edbpfr7efj7epQb5ttZX6pI4SE3CLdthEJFAUFbh9pNwOHN2MmRdHNiFhD8kQAOkpe
+         zCVknnplNxa1lm9XSoD0cvZ2OweWb2stPzFidXgequrSVGsRzwRDQpdr5qnUh+4VkuXU
+         Kixk46LX7qpcPDL2rVRIEZlGLw8Nn6Dvbd227spULnLtNXrwOWR0pxOQH31lVxB2LFpq
+         WUJtpEDEMnGqKPsDfQgsZYYUPaUUQBuvdlDaWmWHoBABDEc1IhnB429yePjEBn/tZhzw
+         K+Dke8EJletJnZJvRib5OZEG51hEL/9TamaH14J7gOKwE4juotbPgMJtsjdnccwaWE4g
+         yXmQ==
+X-Gm-Message-State: AB4q+uFg9EnmQ0zZzUIO+dtkyVeDPv4nJJUTA/ReKixstZFJZaHHpE89
+	UYiXor40VDVA4isq5O21EZ0gZBpoGdPFejwjYC4zYNXODjMqssKr8bZmJXPSnRI7jpw=
+X-Gm-Gg: AZFdTZetjGWxaZQGnxSCOw/GdErnnGY2jXjrv78TU4w9a33rrXsXHm/VURmD1tQEYq1
+	1HUFphIVECbT7HZoKqgIq7TDtP0XrfmmPNTCb84dWab8FN8JK9gxMogW2aC5TS5ql0xZp8xAt09
+	tHXB4sOkRETbNKZGWocHPV+z8YScqT4bF0E6CpJhcHBBmVDyIkEeQDRfP43+bujw1Lg/mTl6lgW
+	P/WOTeiQcKgSIQhCNTdqTTsG/8kHRbGS02KcukfewfTjZp7E06PVvwelKejCrgVyjrOvT+vP+NG
+	Sn3Ks9hkQcVQUSAgO/fZnldIcmMwoaLXj4elY4Zsl75EX27CHoAgFGOmL+vtQWgCfCZGnflRmic
+	y36ZzEEeone8tBLjYvwWuF9QySEE7naVryVS+rJ88AmbPLVbvBX/VZpurlwLtGlkZmxUUF75xxx
+	+teI93QKyW9gbnPJ5E5OiiCwnmKUVkVL694U94UMeXMpTUxbtdVM2GAJl2dR1SM/L7fMvyxqTZ5
+	6KwroqMrGCahXYv8AKYoRI0lFS3YciRpYbyRB8txLuiiqetOxDt9kqs4rNZT/Miak3FbDRxdifJ
+	aIg5z5h630HFL6XaAYpLTfYX4glrKaV8oJ18vuBex8AaTYThy7wFnZZYaTQqJlyyQsJ6/Nle148
+	tqXLW
+X-Received: by 2002:a05:701a:cbdd:20b0:1b7:7637:2511 with SMTP id a92af1059eb24-1c9b731b75cmr29240266c88.13.1798779806964;
+        Thu, 31 Dec 2026 21:03:26 -0800 (PST)
+Received: from ubuntu-a.localdomain ([39.118.158.168])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm111911043c88.14.2026.12.31.21.03.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 21:03:26 -0800 (PST)
+From: Kiwon Lee <kwl3434@gmail.com>
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	kuniyu@google.com,
+	kyuwoncho18@gmail.com,
+	Kiwon Lee <kwl3434@gmail.com>
+Subject: [PATCH net] ipv6: anycast: insert and delete the anycast route under idev->lock
+Date: Fri,  1 Jan 2027 14:03:11 +0900
+Message-ID: <20270101050311.310083-1-kwl3434@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,302 +102,110 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 (1) · High: 1 (2) · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] This patch makes XDP_DROP depend on successful page allocation
-  when the BPF program has released frags.
-- [Medium] net: enetc: per-frag atomic page refcount ops on 1500B XDP
-  frames
-- [Low] The commit message says that in both release paths
-  "bpf_xdp_shrink_data() calls __xdp_return() on the frag".
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the use-
-  after-free it fixes in enetc also exists in the aquantia atlantic…
-- [High] This problem wasn't introduced by this patch, but
-  enetc_add_rx_buff_to_xdp() never initializes…
-- [High] This problem wasn't introduced by this patch, but the XDP_TX
-  path and ndo_xdp_xmit can use the same TX ring from two CPUs with no…
-
---
-
-net: enetc: forget XDP frags released by the BPF program
-
-This commit takes a temporary extra reference on the frag pages of
-multi-buffer XDP frames while the BPF program runs, so that a frag released
-by the program is not freed while it is still DMA-mapped. After the program
-returns, released buffers are unmapped and removed from the RX software BDs,
-and the verdict handlers skip them. The refill path then allocates new pages
-in their place.
-
-> A frags-aware BPF program can release some of these frags, either from
-> the tail using bpf_xdp_adjust_tail() with a negative offset, or from the
-> front using the bpf_xdp_pull_data() kfunc. In both cases,
-> bpf_xdp_shrink_data() calls __xdp_return() on the frag, which for
-> MEM_TYPE_PAGE_SHARED means page_frag_free(), i.e. put_page().
-
-[Severity: Low]
-This isn't a bug, but should bpf_xdp_shrink_data() be xdp_buff_shrink_data()
-here? There is no function named bpf_xdp_shrink_data() in this tree. The
-helper that calls __xdp_return() in both cases is xdp_buff_shrink_data() in
-net/core/xdp.c.
-
-> diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-> index f71ca8e7612b7..55253b3935bed 100644
-> --- a/drivers/net/ethernet/freescale/enetc/enetc.c
-> +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-
-[ ... ]
-
-> @@ -2060,12 +2066,86 @@ static int enetc_rx_swbd_to_xdp_tx_swbd(struct enetc_tx_swbd *xdp_tx_arr,
-
-[ ... ]
-
-> +static void enetc_xdp_get_frags(struct enetc_bdr *rx_ring, int rx_ring_first,
-> +				int rx_ring_last)
-> +{
-> +	/* Skip the head buffer */
-> +	enetc_bdr_idx_inc(rx_ring, &rx_ring_first);
-> +
-> +	while (rx_ring_first != rx_ring_last) {
-> +		page_ref_inc(rx_ring->rx_swbd[rx_ring_first].page);
-> +		enetc_bdr_idx_inc(rx_ring, &rx_ring_first);
-> +	}
-> +}
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but does the aquantia atlantic
-driver have the same use-after-free that is being fixed here for enetc?
-
-atlantic also registers its RX queues with MEM_TYPE_PAGE_SHARED, and
-aq_add_rx_fragment() in aq_ring.c places ring-owned pages in the frags
-without taking an extra reference:
-
-		skb_frag_fill_page_desc(frag, buff_->rxdata.page,
-					buff_->rxdata.pg_off,
-					buff_->len);
-
-aq_xdp_run_prog() then runs the program. If the program releases a whole frag
-with bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), can this sequence happen?
-
-aq_xdp_run_prog()
-  bpf_prog_run_xdp()
-    xdp_buff_shrink_data()
-      __xdp_return()            <- drops the ring's only reference
-
-aq_ring_rx_fill()
-  aq_get_rxpages()
-    page_ref_count(rxbuf->rxdata.page) > 1 is false
-                                <- freed page is reposted for RX DMA
-
-Nothing seems to clear rxdata.page for the released buffer in between.
-
-There is also a related question for i40e. On I40E_XDP_CONSUMED,
-i40e_process_rx_buffs() in i40e_txrx.c does:
-
-		else if (i++ <= nr_frags)
-			rx_buffer->pagecnt_bias++;
-
-This credits the first nr_frags + 1 buffers, which looks correct only if
-frags were released from the tail.
-
-With a head and two frags, if bpf_xdp_pull_data() consumes all of the first
-frag and the program returns XDP_DROP, nr_frags is 1. Would the released
-buffer then get its pagecnt_bias incremented, while the kept second frag does
-not?
-
-Would follow-up fixes, or a note to the maintainers of those drivers, make
-sense?
-
-[ ... ]
-
->  static void enetc_xdp_drop(struct enetc_bdr *rx_ring, int rx_ring_first,
->  			   int rx_ring_last)
->  {
->  	while (rx_ring_first != rx_ring_last) {
-> -		enetc_put_rx_buff(rx_ring,
-> -				  &rx_ring->rx_swbd[rx_ring_first]);
-> +		struct enetc_rx_swbd *rx_swbd = &rx_ring->rx_swbd[rx_ring_first];
-> +
-> +		/* Skip frags released by the BPF program */
-> +		if (rx_swbd->page)
-> +			enetc_put_rx_buff(rx_ring, rx_swbd);
->  		enetc_bdr_idx_inc(rx_ring, &rx_ring_first);
->  	}
->  }
-
-[Severity: High]
-Can XDP_DROP now lead to enetc_clean_rx_ring_xdp() walking past next_to_use
-when page allocation keeps failing?
-
-With released frags skipped here, a dropped frame recycles fewer buffers than
-the descriptors it consumed, and enetc_refill_rx_ring() has to allocate the
-rest. If that allocation fails, the loop breaks before the old completion
-status is cleared:
-
-		if (unlikely(!rx_swbd->page)) {
-			if (unlikely(!enetc_new_page(rx_ring, rx_swbd))) {
-				rx_ring->stats.rx_alloc_errs++;
-				break;
-			}
-		}
-		...
-		/* clear 'R" as well */
-		rxbd->r.lstatus = 0;
-
-For a two-buffer frame whose frag was released, each drop consumes two
-descriptors and reposts one, so the posted range shrinks for as long as
-allocation keeps failing.
-
-The RX walk in enetc_clean_rx_ring_xdp() stops only on the work limit or on a
-zero status:
-
-		bd_status = le32_to_cpu(rxbd->r.lstatus);
-		if (!bd_status)
-			break;
-
-Once all posted descriptors are consumed in one poll, would the slot at
-next_to_use, with its stale non-zero lstatus, be taken as a new frame?
-
-If its page is NULL, enetc_map_rx_buff_to_xdp() or enetc_xdp_get_frags()
-would use a NULL rx_swbd->page. If it holds a page recycled earlier in the
-same poll, stale data would be processed as a received frame.
-
-The missing boundary check is older than this patch, and it can already be
-reached from XDP_PASS or XDP_REDIRECT when pages are not reusable. This change
-adds XDP_DROP as a new way to get there. Should the RX walk stop at
-next_to_use regardless of the descriptor status?
-
-[ ... ]
-
-> @@ -2131,8 +2215,15 @@ static int enetc_clean_rx_ring_xdp(struct enetc_bdr *rx_ring,
->  			rx_byte_cnt += VLAN_HLEN;
->  		rx_byte_cnt += xdp_get_buff_len(&xdp_buff);
->  
-> +		nr_frags = enetc_xdp_buff_nr_frags(&xdp_buff);
-> +		if (unlikely(nr_frags))
-> +			enetc_xdp_get_frags(rx_ring, orig_i, i);
-> +
->  		xdp_act = bpf_prog_run_xdp(prog, &xdp_buff);
->  
-> +		if (unlikely(nr_frags))
-> +			enetc_xdp_put_frags(rx_ring, &xdp_buff, orig_i, i);
-> +
-
-[Severity: Medium]
-This isn't a correctness problem, but are multi-buffer frames really the
-uncommon case here, as the unlikely() and the comment above
-enetc_xdp_get_frags() suggest?
-
-With 4 KB pages, ENETC_RXB_TRUESIZE is 2048, so ENETC_RXB_DMA_SIZE_XDP
-is at most 1472 bytes once the skb_shared_info overhead and
-XDP_PACKET_HEADROOM are subtracted. enetc_setup_rxbdr() programs that
-value into ENETC_RBBSR whenever an XDP program is attached.
-
-A full-size frame at the standard 1500 byte MTU is 1514 bytes, so it
-already spans two RX BDs and has nr_frags = 1. A 9000 byte MTU frame
-spans seven BDs and has six frags.
-
-Each of those frames now walks its RX software BDs two more times, with
-a page_ref_inc() per frag in enetc_xdp_get_frags() and a page_ref_dec()
-per kept frag in enetc_xdp_put_frags(). That is two extra atomic
-operations per packet at 1500 MTU and twelve for jumbo frames, even if
-the BPF program never releases a frag.
-
-XDP_DROP and XDP_TX previously recycled these pages without touching the
-page refcount at all. For XDP_PASS and XDP_REDIRECT, the other half of
-the page may be in use on another CPU, so the extra atomics can also add
-cacheline bouncing on struct page.
-
-Has the impact on XDP_DROP and XDP_TX packet rates been measured with
-full-size frames on a 4 KB page kernel, for example on LS1028A?
-
-If it is significant, could the references be taken in bulk instead?
-i40e does this with page_ref_add(page, USHRT_MAX - 1) and a local
-pagecnt_bias counter, so the ring already holds spare references when
-the program runs. Converting the RX path to page_pool might be another
-option, though probably not as a fix for net.
-
-If the current approach is kept for net, could the comment at least stop
-describing single-buffer frames as the common case, and the commit
-message mention the cost for standard MTU traffic?
-
-[Severity: High]
-This is a pre-existing issue, but is shinfo->xdp_frags_truesize ever
-initialized for these multi-buffer frames?
-
-For the first frag, enetc_add_rx_buff_to_xdp() in enetc.c sets only two
-fields:
-
-	if (!xdp_buff_has_frags(xdp_buff)) {
-		xdp_buff_set_frags_flag(xdp_buff);
-		shinfo->xdp_frags_size = size;
-		shinfo->nr_frags = 0;
-	} else {
-
-The page comes from dev_alloc_page() and is not zeroed by default, so
-xdp_frags_truesize can hold stale page contents.
-
-If the program returns XDP_PASS with at least one frag left,
-xdp_build_skb_from_buff() in net/core/xdp.c trusts any non-zero value:
-
-		tsize = sinfo->xdp_frags_truesize ? : nr_frags * xdp->frame_sz;
-
-xdp_update_skb_frags_info() then adds it to skb->truesize. Can this corrupt
-the socket memory accounting?
-
-The generic __xdp_buff_add_frag() zeroes this field on the first frag. Should
-enetc_add_rx_buff_to_xdp() do the same, or accumulate ENETC_RXB_TRUESIZE per
-frag?
-
->  		switch (xdp_act) {
->  		default:
->  			bpf_warn_invalid_xdp_action(rx_ring->ndev, prog, xdp_act);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can the XDP_TX case of this
-switch and ndo_xdp_xmit use the same TX ring from two CPUs at once?
-
-The XDP_TX case in enetc_clean_rx_ring_xdp() picks the ring by RX ring index:
-
-			tx_ring = priv->xdp_tx_ring[rx_ring->index];
-
-while enetc_xdp_xmit() in enetc.c picks it by CPU:
-
-	tx_ring = priv->xdp_tx_ring[smp_processor_id()];
-
-These stay separate only if the NAPI instance for RX ring N always runs on
-CPU N. The only thing arranging that appears to be the
-irq_set_affinity_hint() call in enetc_setup_irqs(). User space can change the
-IRQ affinity, and threaded NAPI or busy polling can run enetc_poll() on
-another CPU.
-
-If NAPI for RX ring 0 runs on CPU 1, is this possible?
-
-CPU 1                                  CPU 0
-enetc_clean_rx_ring_xdp()              enetc_xdp_xmit()
-  enetc_xdp_tx(xdp_tx_ring[0])           enetc_xdp_tx(xdp_tx_ring[0])
-    i = tx_ring->next_to_use;              i = tx_ring->next_to_use;
-    fill tx_swbd[i] and BD i               fill tx_swbd[i] and BD i
-    tx_ring->next_to_use = i;              tx_ring->next_to_use = i;
-
-Neither path takes a TX lock. enetc_lock_mdio() is only a read_lock(), taken
-only when the enetc_has_err050089 static key is enabled, so it does not
-serialize the two.
-
-Would the overwritten entries leak the XDP_TX pages or the redirected
-xdp_frame and its DMA mapping, and leave xdp_tx_in_flight permanently
-elevated?
-
+Content-Transfer-Encoding: 8bit
+
+Commit b5275fd42e75 ("ipv6: anycast: delete the anycast route under
+idev->lock") moved ip6_del_rt() inside idev->lock in __ipv6_dev_ac_dec(),
+but __ipv6_dev_ac_inc() still calls ip6_ins_rt() after dropping
+idev->lock, and ipv6_ac_destroy_dev() still calls ip6_del_rt() after
+dropping idev->lock.
+
+Because IPV6_JOIN_ANYCAST no longer holds RTNL, a concurrent
+addrconf_ifdown(dev, true) (for example via NETDEV_CHANGEMTU lowering the
+MTU below IPV6_MIN_MTU, where dev remains registered) can slip between
+write_unlock_bh(&idev->lock) and ip6_ins_rt() in __ipv6_dev_ac_inc():
+
+  CPU0 __ipv6_dev_ac_inc           CPU1 addrconf_ifdown (NETDEV_CHANGEMTU)
+  ------------------------------   ---------------------------------------
+  write_lock_bh(&idev->lock)
+    add aca to idev->ac_list
+    ipv6_add_acaddr_hash(net, aca)
+  write_unlock_bh(&idev->lock)
+                                   rt6_disable_ip() (f6i not in FIB6 yet)
+                                   idev->dead = 1; dev->ip6_ptr = NULL
+                                   ipv6_ac_destroy_dev():
+                                     unlink aca from idev->ac_list
+                                     ip6_del_rt() -> -ENOENT (no-op)
+  ip6_ins_rt(net, f6i)
+    dev still registered -> f6i
+    inserted into RT6_TABLE_LOCAL!
+  aca_put(aca) -> kfree(aca)
+
+The same race also applies against a concurrent __ipv6_dev_ac_dec():
+ip6_del_rt() runs before ip6_ins_rt() and returns -ENOENT, leaving an
+orphaned RTN_ANYCAST route in RT6_TABLE_LOCAL with no matching ifacaddr6
+entry.
+
+Move ip6_ins_rt() in __ipv6_dev_ac_inc() and ip6_del_rt() in
+ipv6_ac_destroy_dev() inside write_lock_bh(&idev->lock), matching
+__ipv6_dev_ac_dec(). This preserves the existing idev->lock -> tb6_lock
+lock hierarchy and atomic context (ip6_ins_rt() runs under tb6_lock with
+GFP_ATOMIC).
+
+Discovery and runtime verification:
+This issue was discovered via LLM-assisted code audit followed by manual
+inspection of locking and route lifecycle in net/ipv6/anycast.c. It was
+triggered and verified at runtime in a local QEMU (virtme-ng) VM running
+mainline (CONFIG_IPV6=y, CONFIG_VETH=y, CONFIG_KASAN=y) by racing
+IPV6_JOIN_ANYCAST against SIOCSIFMTU(1000) on a veth interface
+(reproduced 4/4 runs, both as root and as unprivileged nobody inside
+"unshare -Urn").
+
+Observed symptoms on the unpatched kernel (after closing the socket and
+waiting 2s with veth0 at MTU 1000):
+  - /proc/net/anycast6 had no entry for veth0.
+  - RTM_GETROUTE (RT_TABLE_LOCAL) and /proc/net/ipv6_route still showed
+    the orphaned RTN_ANYCAST route (flags 0x00300001):
+  fd00beef000000000000000000000151 80 ... 00000002 00000000 00300001 veth0
+  - The stale route persisted even after restoring veth0's MTU to 1500.
+  - No KASAN/BUG/WARNING stack trace occurred, as this leaves an orphaned
+    FIB6 route rather than causing a UAF.
+
+On the patched kernel tested under CONFIG_PROVE_LOCKING=y,
+CONFIG_DEBUG_ATOMIC_SLEEP=y, and CONFIG_KASAN=y, 0 orphaned routes
+occurred across 6,000 race iterations (3,000 root + 3,000 unprivileged
+"unshare -Urn"), normal join/leave regression tests passed (100/100), and
+no lockdep or KASAN warnings were observed.
+
+Fixes: eb1ac9ff6c4a ("ipv6: anycast: Don't hold RTNL for IPV6_JOIN_ANYCAST.")
+Signed-off-by: Kiwon Lee <kwl3434@gmail.com>
+---
+ net/ipv6/anycast.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/net/ipv6/anycast.c b/net/ipv6/anycast.c
+index d66d0154ac..d1cd3a91fe 100644
+--- a/net/ipv6/anycast.c
++++ b/net/ipv6/anycast.c
+@@ -372,11 +372,10 @@ int __ipv6_dev_ac_inc(struct inet6_dev *idev, const struct in6_addr *addr)
+ 	rcu_assign_pointer(idev->ac_list, aca);
+ 
+ 	ipv6_add_acaddr_hash(net, aca);
++	ip6_ins_rt(net, f6i);
+ 
+ 	write_unlock_bh(&idev->lock);
+ 
+-	ip6_ins_rt(net, f6i);
+-
+ 	addrconf_join_solict(idev->dev, &aca->aca_addr);
+ 
+ 	inet6_ifacaddr_notify(idev->dev, aca, RTM_NEWANYCAST);
+@@ -447,14 +446,13 @@ void ipv6_ac_destroy_dev(struct inet6_dev *idev)
+ 	write_lock_bh(&idev->lock);
+ 	while ((aca = ac_dereference(idev->ac_list, idev)) != NULL) {
+ 		rcu_assign_pointer(idev->ac_list, aca->aca_next);
++		ip6_del_rt(dev_net(idev->dev), aca->aca_rt, false);
+ 		write_unlock_bh(&idev->lock);
+ 
+ 		ipv6_del_acaddr_hash(aca);
+ 
+ 		addrconf_leave_solict(idev, &aca->aca_addr);
+ 
+-		ip6_del_rt(dev_net(idev->dev), aca->aca_rt, false);
+-
+ 		aca_put(aca);
+ 
+ 		write_lock_bh(&idev->lock);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229020022.2017011-1-wei.fang%40oss.nxp.com
+2.43.0
+
