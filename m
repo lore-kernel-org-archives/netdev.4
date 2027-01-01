@@ -1,108 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798844389;
-	b=mPjYJXINSZtrGRNAcXYSVvY95pjnzCaXHlwGJW9ATpME+KRCjWgJSLs9wRmXNvepEKEr
-	 Llc4smOX+K4qMJ1ScATDyrSIad+LCWGky+B90EE1m0K6cCcGLuNiaMh4QGLUJcKMJgDlq
-	 RC16bnoLvnRnVZLDj9OCl8gfsyVKG+SGfwXkMetfrqdIo8jsjV0+QO+hkzzF0DWaXsvU5
-	 BGwyqGWvkJgXssskgP+19NTCQQpUWsEHqkGNL16N5WLyctD37Mvy1KdYklRzbxwvFJ8sL
-	 d6LpHeoLMW5bCMCOFjk8ApNaNcixJHi4OpNc11UKE+2jGd+CVuFR+N/v62IY0e/XhkQ==
+	t=1798845399;
+	b=QzcC6/uUZErb+gKdkKKfv+lMs3UrwvElYdgPaZjzL4cS953kWx2ovoENcwCKnEmzCBvP
+	 4UA27at/PG+Wkecv/dPeRhXouS/yTJl6FSrUV+EB1APdlrr0nI1j1TvThCYOyG10OTW2e
+	 apgH8sBBMO/nGoSjRW29/cdE5dviHa/Zph3sWDNcSxgr16NI0M31pYAwhVpHEMABs2QyW
+	 1kEkj+0xlM9nMKn+wLXHH41OxNgHQ2x7VbgVqN66xprJ1cMv4i9ENRtq6JVXdR9i/qoxr
+	 m7kivZpiLiuDIuQYNYQQOTBoh0/YrU21oaR5OLaf21H+xeHBYWBbLOTdV4GJDogCvrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798844389;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qDh273VTnEmoI78/l9UGjcv2YYvzj+ddcfu36lFsD3c=;
-	b=B61JVGC/Fh/Bp8f+DqOHmQafMKCt48SgUZOMpgKLa/b/pTJTVI6vXMMwqQSl9TPfcVoA
-	 7zwQJ8BTCdzn0KJDLgJCr9kyp5A+GmtxMPuEaDaBHPSQ7nm7B0yBjJVyq6SHOiBvsCgaR
-	 Ovbgp4Vw3k55pU2RF9WhR16xaKCKWAefboU2a4B1/1AND3rN13N65v/1eu2SLcgQBzFn4
-	 nVVnFL+x9lajljXALgQhD2dMmhZp2K4CZG+PdtbFbPxtB4/U7ieZ3eNZca2ny45gar5Kf
-	 JAUz5rCO4Kv0iGbSk3gIWsby4mVtlokikSURwWC++RfbszEU7lqph54jrRFxb+kTW1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798845399;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=/nYufpsjgLzkTeX9CtFU34SPYYGstmuG0LuZwueIPUM=;
+	b=vkUS79jnTNnxy+iX7uLmMQfv3KD2xzcxZE4GjUmbF224p38rQ66ideAXEox4BNWZEzsZ
+	 DuQ6sOecULGJgluAqFA1gT6+mfCRZz32B0rDI11vbX3RV6V1gxr6FLXD/b/N31hAMUWIv
+	 PI0531Z8lAfmUzAJmpS52koBq8Wc5jLQodkyGV12wMl89Q8fQxs49OpOSs/kMHnNqAkCB
+	 lg50MI1L12hNtCVGLSSFrfn4JltWL8eOZ2BC+dHpg4tS1JW7zLRj1JDPz+UvySsWDzJW3
+	 5iIxlW8BkrBQ2ODr0ytguJOjVRBwejQ+bZvb2ZRz3jfE3aqxhuJt4qI7syqMe+1KFew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Be1VuXpD;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=LMtIpq7M;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB9E606A685
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 22:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB9E606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C30606A31F;
+	Fri,  1 Jan 2027 23:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80C30606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Be1VuXpD
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bd1cb682a7so790404a91.1
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 14:59:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798844388; x=1799449188; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qDh273VTnEmoI78/l9UGjcv2YYvzj+ddcfu36lFsD3c=;
-        b=Be1VuXpDQXIQ7LfWDObAQuHSNmWRNJcRGcG30V3J0Xxis5TCg2u9jm4Zgu3ChGKEV2
-         Ybb3XTurScn5fo/unsdovsQc+3eFQMNBhh234klSjITk1G1bysc4AHlXVhKC8G7jOR4Z
-         N++8Nb4j1RxWAE5PiJzOH724QJZAS8jRaoMaJ5aV7JcIuh744NAqf6jCISWEjVX6ZG0J
-         sLNykkS/F0leNtTPwPn9lKbVlmnKlMGA7miR220jaqrFU2/xkcXY1Ic5OPegk3BU6oLs
-         E6NYUl+gsHOOz7HGjIJnrRr9qzPm9YkxDfDQq35bWYR/Fvs1Yvu+U3VMMoLEKuiAJOoy
-         7hcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798844388; x=1799449188;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qDh273VTnEmoI78/l9UGjcv2YYvzj+ddcfu36lFsD3c=;
-        b=QNPylWmjvEA7Qxjga5xMk32PHmJcuNgfvtTdXgUTmZ00Dbf9Tv4VeX4mHZjvs0kZgs
-         ri3sMgK4OzPFcGi+P8VGgG/fd6jBiJ0vjZcLo/tlNMRxWjYA6CZ4pfx9uz5Me7w3Xxgz
-         tQgKikzANwQjcmSwnisHMvA7teqsaz6X5D4Scx0UaFs2p/Xxk98O1Bnq5Xg0eBuNBP5q
-         Qo+mvxzZY0M7YRYrsKjphF1SpubK8zdnISbxAkPp32FDN7H9yp04MMo3KYDj2iUOTq7b
-         SwYktD2QbX2xS4m5Gr+JnVVJUSd+TD6HnCOmOyMLOspD/aGLa/F3DexctI2Y1CdH/tRF
-         yu8A==
-X-Forwarded-Encrypted: i=1; AL+hErEeu5TVsbNIrde0F2d1ONnNR5jyDoUgXEWbqSDTEx7EA2RE5GaMF476U5EupUvheBUJg5jpTnM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBKUbrIO/WC2KceyeTLWX0NLo1ZKFpZJzaMzNT9/unqlQuYGCU
-	yfmgBrL4car5pMlHH7jO9wG+xHOz7D5J37/5H1Vc1yGrdhJxBVnnOVDx
-X-Gm-Gg: AZFdTZe/2SRW0MQTP2WTic2lCGvpJdDX0DHIN/cnCMaiCgt4oA38cFzWuWmlRiLbIS/
-	RFAGZy/mPGfBlf1c5Rzp9sK6Ds7iTlnfgLhD1HKLyZp4o4Q2YMv/YfHm2s0mG+r1/qzY0MNT/wm
-	TwOc0tpK8An7q8yz9iJ7MeRw4irqopWx2BMrFTpJ6DB4/6GlHElWZ8NsHbG6DuPAIqOdASTGMfo
-	lhLkc1aLJ/OOiiail1z1mJ4S9q45rUMtQjvICxnfhO4aN92JcaN9aWB3CdKNQSdJnHSnBSvbJZ0
-	RErPs+XcIN7/UDRt4Reh5CmYtbYQ3u3ZNGA4JszCh2aGihfPCT1OzJ8U3+eXBku1/W93HgByIPi
-	HcFElL/5WFIBsqwY6yIDAn3TV0a6c/nKODsry2LFtvfYF97H34p4cj+1lv7qtWcaXCBFc5gkpe/
-	NSZoikZ3fOQl1xO+NrtmVHjNvde4Q6v0WyMre5HbebPGN93JCjjwBvvQJsq+TJtOol2aJo4CDll
-	vjkjvk7zoBfzuBVk/rKhRT/jOUncJb3/a3/M8J5YWjTRcHL7/9HrRN7wCtGZjcUgLd2FKpMAYTv
-	8KouHoWFBJmwUXDxrX5V/GCd0JvGuuvpQgC4HDUdaD52TBo3KTAWXhCM3NgKXD3mFw==
-X-Received: by 2002:a17:90b:4d83:b0:3b9:4b13:8714 with SMTP id 98e67ed59e1d1-3bbbb7b44c3mr24818199a91.37.1798844388027;
-        Fri, 01 Jan 2027 14:59:48 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm65150905a91.1.2027.01.01.14.59.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 14:59:47 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Eric Dumazet <edumazet@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Florian Westphal <fw@strlen.de>,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=LMtIpq7M
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=/nYufpsjgLzkTeX9CtFU34SPYYGstmuG0LuZwueIPUM=; b=LMtIpq7Mfx7ZLxCTSxf4tD8YmE
+	yVKq2O1voPJmNPubWAcusRH6yMRpVXcY2ov3vlUxzAXisUFM0vOxjR5N4fnW7RuCuIE+Ia7sU6GQB
+	NVuwExwdZYhNgevPoVixhhd8e6GjYM69i6JEyY+kphMU4EeY+ezbGwzMk1ahftfbnyVU=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xjlr5-007uJM-PY; Sat, 02 Jan 2027 00:16:15 +0100
+Date: Sat, 2 Jan 2027 00:16:15 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: james@jamessawyer.co.uk
+Cc: Sabrina Dubroca <sd@queasysnail.net>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	toke@toke.dk,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2 4/4] net/sched: leave an unconfirmed conntrack entry to one GSO segment
-Date: Sat,  2 Jan 2027 07:59:22 +0900
-Message-ID: <20270101225922.1546-5-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20270101225922.1546-1-sbfmt06@gmail.com>
-References: <20270101225922.1546-1-sbfmt06@gmail.com>
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Hannes Frederic Sowa <hannes@stressinduktion.org>,
+	netdev@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net] macsec: drop transmit frames shorter than an
+ Ethernet header
+Message-ID: <3a2426e8-e593-40c3-aa92-58c53e9cf6e7@lunn.ch>
+References: <20270101-macsec-short-tx-v1-1-9f97a4b40706@jamessawyer.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,172 +67,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101-macsec-short-tx-v1-1-9f97a4b40706@jamessawyer.co.uk>
 
-If tbf, netem, cake, taprio or dualpi2 split a GSO packet, all segments
-have its conntrack entry. netfilter treats an unconfirmed entry as owned by
-a single packet: nf_ct_ext_add() moves ct->ext with krealloc() and takes no
-lock.
+On Fri, Jan 01, 2027 at 10:21:47PM +0000, James Sawyer via B4 Relay wrote:
+> From: James Sawyer <james@jamessawyer.co.uk>
+> 
+> macsec_encrypt() works out the plaintext length by subtracting the SecTAG
+> and ICV lengths from skb->len, and passes the result to the AEAD as an
+> unsigned length. This assumes that the frame holds at least the two MAC
+> addresses. If it has fewer than 12 bytes the result is negative, the AEAD
+> is asked to encrypt almost 4 GiB, and it runs off the end of the
+> scatterlist:
+> 
+>   KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+>   RIP: 0010:memcpy_from_scatterwalk+0x132/0x350
+>   Call Trace:
+>    <IRQ>
+>    crypto_aes_gcm_encrypt_nonlinear.isra.0+0x8c7/0xf30
+>    crypto_aes_gcm_encrypt+0x7a/0xc0
+>    macsec_start_xmit+0xfe5/0x2100
+>    dev_hard_start_xmit+0xc6/0x510
+>    __dev_queue_xmit+0x146a/0x3650
+>    tcf_mirred_to_dev+0x906/0x1220
+>    ...
+>   Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> Two senders are known to get such a frame to a macsec device with
+> encryption on. AF_XDP in copy mode only refuses empty descriptors. A tc
+> mirred redirect from a layer 3 device, such as a GRE tunnel, passes on
+> packets that have no Ethernet header.
 
-lo and VRF devices put a sent packet back into the receive path with its
-entry. If the segments leave the qdisc on different CPUs, they are also
-received there, and the old area can be freed twice:
+Lets fix these sender, rather than penalise all the other parts of the
+kernel which gets it correct.
 
-  BUG: KASAN: double-free in krealloc_node_align_noprof (mm/slub.c:7098)
-  Call Trace:
-   krealloc_node_align_noprof (mm/slub.c:7098)
-   nf_ct_ext_add (net/netfilter/nf_conntrack_extend.c:126)
-   nf_ct_helper_ext_add (net/netfilter/nf_conntrack_helper.c:187)
-   nft_ct_expect_obj_eval (net/netfilter/nft_ct.c:1474)
-   nft_objref_eval (net/netfilter/nft_objref.c:22)
-   nft_do_chain (net/netfilter/nf_tables_core.c:237 net/netfilter/nf_tables_core.c:285)
+Passing a L3 packet to macsec is wrong anyway, what can it do with it?
 
-The entry is unconfirmed if tc act_ct attached it on egress. In a VRF, it is
-also unconfirmed for the first packet of a flow to a local address.
+If AF_XDP is in copy mode, what passed it an invalid frame? Keep
+tracing backwards and find the point where it ingresses to the
+kernel. That is where the length check should be performed.
 
-An unprivileged user can do this in a user and network namespace.
+> Commit 1d5e2c57e9ff ("macsec: reject frames that decapsulate into runt
+> Ethernet frames") added the ETH_HLEN check on receive.
 
-Leave an unconfirmed entry to the first segment, and drop it from the
-others, which are looked up again when they are received. This can not be
-done in skb_gso_segment(), because nfnetlink_queue needs the entry on all
-segments.
+This makes sense, we should never trust anything we receive from
+another machine.
 
-Fixes: e43ac79a4bc6 ("sch_tbf: segment too big GSO packets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-v2:
- - New patch. v1 covered this only for lo, by dropping the entry in
-   loopback_xmit()
-v1: https://lore.kernel.org/netdev/20261229072014.143-4-sbfmt06@gmail.com/
+Please also check the mainline list. I'm having a similar discussion
+with somebody else trying to indiscriminately scatter length checks
+all over the network stack, turning it into treacle, rather than fix
+the problem at the source.
 
-If NAT in the OUTPUT hook changed the destination of the packet to a local
-address in a VRF, the later segments lose the translation together with the
-entry. A TCP connection still works with tbf.
-
-nfnetlink_queue has the same problem when it splits a GSO packet itself.
-Yongjin Lee sent a patch for that:
-https://lore.kernel.org/netfilter-devel/20261231122607.5128-1-contact@marulee.dev/
-
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64, with KASAN:
-all five qdiscs, on net main and 6.18.71.
-
- include/net/pkt_sched.h |  1 +
- net/sched/sch_cake.c    |  1 +
- net/sched/sch_dualpi2.c |  1 +
- net/sched/sch_generic.c | 16 ++++++++++++++++
- net/sched/sch_netem.c   |  1 +
- net/sched/sch_taprio.c  |  1 +
- net/sched/sch_tbf.c     |  1 +
- 7 files changed, 22 insertions(+)
-
-diff --git a/include/net/pkt_sched.h b/include/net/pkt_sched.h
-index 90d3e7943b1..aaa31c91cc9 100644
---- a/include/net/pkt_sched.h
-+++ b/include/net/pkt_sched.h
-@@ -113,6 +113,7 @@ bool sch_direct_xmit(struct sk_buff *skb, struct Qdisc *q,
- 		     struct net_device *dev, struct netdev_queue *txq,
- 		     spinlock_t *root_lock, bool validate);
- 
-+void qdisc_segs_drop_unconfirmed_ct(struct sk_buff *segs);
- void __qdisc_run(struct Qdisc *q);
- 
- static inline struct sk_buff *qdisc_run(struct Qdisc *q)
-diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-index af8d8200539..d49f347207a 100644
---- a/net/sched/sch_cake.c
-+++ b/net/sched/sch_cake.c
-@@ -1813,6 +1813,7 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 		segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
- 		if (IS_ERR_OR_NULL(segs))
- 			return qdisc_drop(skb, sch, to_free);
-+		qdisc_segs_drop_unconfirmed_ct(segs);
- 
- 		skb_list_walk_safe(segs, segs, nskb) {
- 			skb_mark_not_on_list(segs);
-diff --git a/net/sched/sch_dualpi2.c b/net/sched/sch_dualpi2.c
-index 79eba7209e3..814ddf23a61 100644
---- a/net/sched/sch_dualpi2.c
-+++ b/net/sched/sch_dualpi2.c
-@@ -463,6 +463,7 @@ static int dualpi2_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 		nskb = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
- 		if (IS_ERR_OR_NULL(nskb))
- 			return qdisc_drop(skb, sch, to_free);
-+		qdisc_segs_drop_unconfirmed_ct(nskb);
- 
- 		cnt = 0;
- 		byte_len = 0;
-diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
-index b9442dff018..3bd5be399ee 100644
---- a/net/sched/sch_generic.c
-+++ b/net/sched/sch_generic.c
-@@ -29,6 +29,7 @@
- #include <net/sch_generic.h>
- #include <net/pkt_sched.h>
- #include <net/dst.h>
-+#include <net/netfilter/nf_conntrack.h>
- #include <net/hotdata.h>
- #include <trace/events/net.h>
- #include <net/xfrm.h>
-@@ -83,6 +84,21 @@ static void qdisc_maybe_clear_missed(struct Qdisc *q,
- 		set_bit(__QDISC_STATE_DRAINING, &q->state);
- }
- 
-+/* Netfilter changes a conntrack entry without a lock until it is confirmed, so
-+ * only one packet can have it. Leave it to the first segment.
-+ */
-+void qdisc_segs_drop_unconfirmed_ct(struct sk_buff *segs)
-+{
-+	enum ip_conntrack_info ctinfo;
-+	struct nf_conn *ct = nf_ct_get(segs, &ctinfo);
-+
-+	if (!ct || nf_ct_is_confirmed(ct))
-+		return;
-+	while ((segs = segs->next))
-+		nf_reset_ct(segs);
-+}
-+EXPORT_SYMBOL_GPL(qdisc_segs_drop_unconfirmed_ct);
-+
- /* Main transmission queue. */
- 
- /* Modifications to data participating in scheduling must be protected with
-diff --git a/net/sched/sch_netem.c b/net/sched/sch_netem.c
-index 41f96030b41..078913e08cd 100644
---- a/net/sched/sch_netem.c
-+++ b/net/sched/sch_netem.c
-@@ -459,6 +459,7 @@ static struct sk_buff *netem_segment(struct sk_buff *skb, struct Qdisc *sch,
- 		qdisc_drop(skb, sch, to_free);
- 		return NULL;
- 	}
-+	qdisc_segs_drop_unconfirmed_ct(segs);
- 	consume_skb(skb);
- 	return segs;
- }
-diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-index 9902a87c28f..25b20a06db8 100644
---- a/net/sched/sch_taprio.c
-+++ b/net/sched/sch_taprio.c
-@@ -619,6 +619,7 @@ static int taprio_enqueue_segmented(struct sk_buff *skb, struct Qdisc *sch,
- 	segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
- 	if (IS_ERR_OR_NULL(segs))
- 		return qdisc_drop(skb, sch, to_free);
-+	qdisc_segs_drop_unconfirmed_ct(segs);
- 
- 	skb_list_walk_safe(segs, segs, nskb) {
- 		skb_mark_not_on_list(segs);
-diff --git a/net/sched/sch_tbf.c b/net/sched/sch_tbf.c
-index 58c9687efb0..534e2b4ac56 100644
---- a/net/sched/sch_tbf.c
-+++ b/net/sched/sch_tbf.c
-@@ -220,6 +220,7 @@ static int tbf_segment(struct sk_buff *skb, struct Qdisc *sch,
- 
- 	if (IS_ERR_OR_NULL(segs))
- 		return qdisc_drop(skb, sch, to_free);
-+	qdisc_segs_drop_unconfirmed_ct(segs);
- 
- 	nb = 0;
- 	skb_list_walk_safe(segs, segs, nskb) {
--- 
-2.43.0
-
+	Andrew
