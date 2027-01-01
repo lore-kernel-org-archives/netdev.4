@@ -1,86 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798777778;
-	b=pnaR1Ap9eiWOPQeNHYNqvn1W3P6R+DNYdAMfrUe/zIWn4p483TYecW0MZaUDmzHvocuB
-	 RHb+ZvXAXlINo1qPoiX2ue/eQYrKAXQouGSd4HJElnT+AyHhQq5EdatAOsw+c2A8SrexL
-	 9XkZBEKBteSfMIJc4vFSh4GR54jb++/Xe/AKggkDLTLUDTipH3OstxX1ZG61PtA3HF/tw
-	 sUuIJH+Gh0JZ7VNuxc2lcEnxVLlGdr9XvndkyEwu5KK/sih9iwITcWC1zGpzqiw5D1BtJ
-	 C6Qhl5f7nf1WDLzz4mRi0gsHeaEG0/mxcBYJ8R8mpXKOF9HBTbCY1aKWsUOreKZYS4w==
+	t=1798779097;
+	b=FNW7wzuI/pI3UIJAjsCsthqLCs4aozTmVD3aWrgAlVdifg858j3Uv04eAOP8yHs/K1wu
+	 dcrNqXyoUnNupGrEkBUEK+GRTFCtdwT1ZL4K8pd0PrlZA3wGAo5VxUKyaFEGY4a6AOMBs
+	 akR5feRsRV/E1QT/d+RBEAvlP+SoQjUzaDJCi0QEeeJzBTrtx+RurZA2Y6DJBr46eSS3o
+	 VWOilpqIqaZd3eaY3hi7SEIBIfrt7lpiugXAMWmmeGldKoFHCeKYjdAmH1dCxtjthQ1qL
+	 Z3brsRNv/xsZGfpMelix3gubap+OD2R//tFDdUclMX8IkF1m6CT1ySdsInl7G4oKguA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798777778;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=qNJUkbETiVjOivUaP/rfeZjDssPttMUCYujp+a/kypc=;
-	b=wY7KeyrAA+iPIUYfZ1AM3n0nMlHFDG7sDpXh2w06QjfPpJZvpOGqRK7o8v5vVMejJ3BR
-	 VIPpsp9ZhvaLt8YuHZMDdQfsIV800OV8EyTMC9QSUFVusa5SGfx1gOeeDuR4nEpqPa4t+
-	 3vGRrlDDa3B3HOCipEEE9VDxT/A3cL9cBNWVxoj9BoBTrl8ppZkscgvb44mSD6U04TsUg
-	 TihOkewIy75jbmsl/9EgCGxmr/Y8/ntaUYb9n71Bbdz7UcyzMZWvxCouaEMbeXsn9uL8A
-	 b7N9zoBQB0MhSZgcDRd9whqcbIG1R20+YAFYGIfu+S8r6hbgAnrDovZdjpSWhw6GMcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779097;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=0YUsg5UQjGlKImVGehgMiGoyAVAwulPBqrdvImKPZdM=;
+	b=n5C//1AJlVfIjXq7UW/A+u7kzv4L2yaEXypBhlbqfQ1N/S9m4rwpsDfGxZKL/3HV+Wr4
+	 IP0RZlK/IUQi6Tr4Cdv8SFqYSBB9g6alsFXUq10e+MV/Qzb5xk8DIkevIPAJ7bLoYWxBC
+	 bh1RuxPsE5ta8FxKFRIjqyhyiF1nRbsc+jQt30BBHRoLlMOX5VBhqqf3NmTvGAQ0U9vQT
+	 nqfx9jtrQ9HjWjGFShQSEZ85LAC+z85j4gDfJr17X986m4WVDc4JEM2V0+OP4i/XFckC4
+	 8tkyqkj/Q1IYFEaPBDpBEN/PW8WgB9oPdCyQyjJW1azSzK9YZ6pAi4FF8N7zbh6MeRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bdFPxnkY;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PohIU2pR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51D2606A31F;
-	Fri,  1 Jan 2027 04:29:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B51D2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D362606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 04:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bdFPxnkY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798777778; x=1830313778;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=qNJUkbETiVjOivUaP/rfeZjDssPttMUCYujp+a/kypc=;
-  b=bdFPxnkYKPm+G8QYFLdz4DXYLjX1JdRdga21VgCS4/3VKxUgdlhpChPw
-   L3DJBe8CyZf4QFuqMngBz1P7UipDg0oh7rwQB1GiTMMxHxF7rOf1YpbZv
-   /uDEN/vbUGeP6T9pHSSJ1JelSUL8JWYEJnlxIpAN25tADhqv70dtkSgkO
-   9gp/uhnKarOxu/FwPXmxZGkNZCqiEf9fjIf1XJ03KbRJ47Q85MA+2z2Lu
-   AfTQka30AsccPLWeYLawcuzfduaCifv/wLqRVEyU0zujGOGTr9PrG08je
-   HGQ5k12UP5cN0xGG6V9jtes6nVng5Q7WiDksCJwcZG6hrbc8ggxJYpwRE
-   g==;
-X-CSE-ConnectionGUID: jAOLsvdmQIqPRVnSmgOmAQ==
-X-CSE-MsgGUID: RKecfM03TKGAQPzCkf5suA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7631603"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7631603"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 20:29:37 -0800
-X-CSE-ConnectionGUID: hcly0fw+Q8qCMXyF1w8Z8g==
-X-CSE-MsgGUID: NaFTgbKkQEiB5z6ZVMXA4w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="20858436"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 31 Dec 2026 20:29:35 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjUGi-000000000nn-1O4l;
-	Fri, 01 Jan 2027 04:29:32 +0000
-Date: Fri, 1 Jan 2027 05:29:29 +0100
-From: kernel test robot <lkp@intel.com>
-To: Yuansheng Yang <0xbeac@gmail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
-	Corentin Labbe <clabbe.montjoie@gmail.com>,
-	linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] crypto: atmel - quiesce hardware and free IRQ on
- remove and probe error
-Message-ID: <20270101052838.stZWbflG-lkp@intel.com>
-References: <20261231073653.2236148-1-0xbeac@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PohIU2pR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C817B1F000C4;
+	Fri,  1 Jan 2027 04:51:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798779097;
+	bh=0YUsg5UQjGlKImVGehgMiGoyAVAwulPBqrdvImKPZdM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PohIU2pRmnWeMSieCQzowR4RJk5NiuHdJSh1U53ogHFPIqLnQRqwSCey5Pjv93NcJ
+	 k8QxEEWpLdstcshBRo0H0NEn3Tr68he5lrPP+ZP7pV7U37krD2XQHXDxPuy2i6ZA/C
+	 o7jZazgqVTaNpW4Qkn6EZPs7cihUrjoGbx4hmXt494lH15Jq3hKR2EDxo3AIm7v3+R
+	 h5dnchIW85bOBeZIvWxTT6ScPlO851witHBz8edIgINg7lD/hDuEo1t86yvAsCMqdK
+	 Ln3idlL0b30CcpIhwsyfoZ9XVzJLjc7H1km3bvbK0BMIieVBy6bJq7+9Fj0gVDcpGb
+	 12yRU1sP7FQqw==
+Subject: Re: [BUG] rxrpc: RXRPC_UPGRADEABLE_SERVICE self-aborts upgraded calls
+ with RX_PROTOCOL_ERROR (-5) on INITIAL_PING
+From: netdev-bot+sashiko@kernel.org
+To: troy@7el.us
+Cc: dhowells@redhat.com, marc.dionne@auristor.com,
+ linux-afs@lists.infradead.org, netdev@vger.kernel.org, kuba@kernel.org
+Date: Fri, 01 Jan 2027 04:51:36 +0000
+Message-ID: <179877909636.2435140.9546362685989715808@kernel.org>
+In-Reply-To: <azLndwON40GMvWAD@false>
+References: <azLndwON40GMvWAD@false>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,46 +62,260 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231073653.2236148-1-0xbeac@gmail.com>
 
-Hi Yuansheng,
+Thank you for your contribution! Sashiko AI review found 7 potential
+issue(s) to consider.
 
-kernel test robot noticed the following build warnings:
+Critical: 0 · High: 2 · Medium: 2 · Low: 3
 
-[auto build test WARNING on f69035c81d74357401522b7e4275fa6d7f482a85]
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Yuansheng-Yang/crypto-atmel-quiesce-hardware-and-free-IRQ-on-remove-and-probe-error/20261231-153653
-base:   f69035c81d74357401522b7e4275fa6d7f482a85
-patch link:    https://lore.kernel.org/r/20261231073653.2236148-1-0xbeac%40gmail.com
-patch subject: [PATCH v3] crypto: atmel - quiesce hardware and free IRQ on remove and probe error
-config: hexagon-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101052838.stZWbflG-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
+- [High] The fix has no effect on the failing path.
+- [High] The rxrpc_eproto_reupgrade self-abort of the first upgraded call
+  stays reachable without any INITIAL_PING.
+- [Medium] Server applications are still told the pre-upgrade service ID
+  for an upgraded call, contrary to…
+- [Medium] Packet builders for one connection take the wire serviceId
+  from two different sources, and the patch leaves that split in place.
+- [Low] The commit message has no Signed-off-by: line, so the patch
+  cannot be applied as submitted.
+- [Low] Step 6 of the commit message says rxrpc_input_packet_on_conn()
+  "aborts the connection" when the PING_RESPONSE carries the old service…
+- [Low] The patch makes call->dest_srx.srx_service change value on a call
+  that is already visible to lockless readers.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101052838.stZWbflG-lkp@intel.com/
-
-cocci warnings: (new ones prefixed by >>)
->> drivers/crypto/atmel-aes.c:429:1-20: atmel_aes_is_quiesced() asserts &dd->lock is held but lacks __must_hold(&dd->lock) or __must_hold_shared(&dd->lock)
 --
->> drivers/crypto/atmel-sha.c:290:1-20: atmel_sha_is_quiesced() asserts &dd->lock is held but lacks __must_hold(&dd->lock) or __must_hold_shared(&dd->lock)
 
-vim +429 drivers/crypto/atmel-aes.c
+rxrpc: RXRPC_UPGRADEABLE_SERVICE self-aborts upgraded calls with RX_PROTOCOL_ERROR (-5) on INITIAL_PING
 
-   426	
-   427	static bool atmel_aes_is_quiesced(struct atmel_aes_dev *dd)
-   428	{
- > 429		lockdep_assert_held(&dd->lock);
-   430	
-   431		return dd->stopping && !dd->active &&
-   432		       !(dd->flags & AES_FLAGS_BUSY) &&
-   433		       !crypto_queue_len(&dd->queue);
-   434	}
-   435	
+This commit initializes call->dest_srx.srx_service from conn->service_id
+instead of the incoming wire header in rxrpc_incoming_call(). The intent is
+for the server's early ACK and PING packets to carry the upgraded service ID,
+so that the client's PING_RESPONSE is no longer rejected with
+rxrpc_eproto_reupgrade.
+
+> 6. When the server receives the client's PING_RESPONSE ACK,
+>    rxrpc_input_packet_on_conn() (net/rxrpc/io_thread.c:340-344) sees
+>    sp->hdr.serviceId (0x0034) != conn->service_id (0x09c7) with
+>    RXRPC_CONN_PROBING_FOR_UPGRADE unset, and aborts the connection with
+>    RX_PROTOCOL_ERROR (-5, rxrpc_eproto_reupgrade):
+
+[Severity: Low]
+Is "aborts the connection" accurate here? The code appears to generate a
+call-level abort when the PING_RESPONSE carries the old service ID:
+
+rxrpc_input_packet_on_conn()
+  rxrpc_protocol_error()
+    rxrpc_direct_abort()
+      skb->mark = RXRPC_SKB_MARK_REJECT_ABORT;
+
+rxrpc_reject_packet() in net/rxrpc/output.c then keeps the non-zero
+callNumber from the packet, and only clears it for the other mark:
+
+	case RXRPC_SKB_MARK_REJECT_CONN_ABORT:
+		whdr.callNumber	= 0;
+		fallthrough;
+	case RXRPC_SKB_MARK_REJECT_ABORT:
+
+Could step 6 say that the call is aborted instead?
+
+> Suggested Fix
+> =============
+> 
+> Initialize call->dest_srx.srx_service from conn->service_id in
+> rxrpc_incoming_call() (net/rxrpc/call_object.c):
+
+[Severity: Low]
+The commit message ends here without a Signed-off-by: line, so the patch
+can't be applied as submitted. Could one be added?
+
+There is also no Fixes: tag, although a reproducible, user-visible failure is
+described. Would this one be right?
+
+Fixes: 4722974d90e0 ("rxrpc: Implement service upgrade")
+
+That commit introduced server-side upgrade, but please confirm that it is the
+correct target.
+
+The text reads as a bug report ending in "Suggested Fix" rather than as a
+changelog. It lists where the problem was reproduced, but doesn't say whether
+the patched kernel was tested. Could that be stated?
+
+> diff --git a/net/rxrpc/call_object.c b/net/rxrpc/call_object.c
+> index 817ed9acb91e6..d2fa8daa53845 100644
+> --- a/net/rxrpc/call_object.c
+> +++ b/net/rxrpc/call_object.c
+> @@ -450,7 +450,7 @@ void rxrpc_incoming_call(struct rxrpc_sock *rx,
+>  
+>  	rcu_assign_pointer(call->socket, rx);
+>  	call->call_id		= sp->hdr.callNumber;
+> -	call->dest_srx.srx_service = sp->hdr.serviceId;
+> +	call->dest_srx.srx_service = conn->service_id;
+
+[Severity: High]
+Does the value stored here in rxrpc_incoming_call() survive until the first
+ACK or PING is sent?
+
+The DATA skb that created the call still has the old ID in sp->hdr.serviceId.
+rxrpc_new_incoming_call() queues that same skb to the call right after this
+function returns, and the I/O thread then processes it:
+
+rxrpc_new_incoming_call()
+  rxrpc_incoming_call()            <- srx_service = upgraded ID
+  rxrpc_queue_rx_call_packet()
+
+rxrpc_input_call_event()
+  rxrpc_input_call_packet()        <- srx_service = old ID again
+  rxrpc_send_initial_ping()
+
+The overwrite is at the top of rxrpc_input_call_packet() in
+net/rxrpc/input.c, with no check for a service call:
+
+	if (sp->hdr.serviceId != call->dest_srx.srx_service)
+		call->dest_srx.srx_service = sp->hdr.serviceId;
+
+rxrpc_fill_out_ack() in net/rxrpc/output.c then builds both the requested ACK
+and the initial ping from the reverted field:
+
+	whdr->serviceId = htons(call->dest_srx.srx_service);
+
+The client would still answer with the old ID, and
+rxrpc_input_packet_on_conn() would still reject that PING_RESPONSE with
+rxrpc_eproto_reupgrade.
+
+Should the overwrite be limited to client calls, which still need it to learn
+of the upgrade?
+
+Using call->conn->service_id in the ACK and ABORT builders would be another
+option, but that alone leaves the service ID reported by recvmsg() wrong.
+
+[Severity: High]
+Can the first upgraded call still abort itself without any initial ping being
+involved?
+
+Once rxrpc_new_incoming_connection() has upgraded conn->service_id,
+rxrpc_input_packet_on_conn() in net/rxrpc/io_thread.c rejects every client
+packet that still carries the original ID:
+
+	if (sp->hdr.serviceId != conn->service_id) {
+		int old_id;
+
+		if (!test_bit(RXRPC_CONN_PROBING_FOR_UPGRADE, &conn->flags))
+			return rxrpc_protocol_error(skb, rxrpc_eproto_reupgrade);
+
+RXRPC_CONN_PROBING_FOR_UPGRADE is only set in rxrpc_activate_channels(), on
+client connections, so a service connection always takes the reject path.
+
+A client keeps using the original ID until it receives a packet showing the
+upgrade. Two cases seem to reach this check:
+
+  - a request spanning several DATA packets, where seq 2 is sent before any
+    server ACK has been seen and isn't coalesced into a jumbo packet with
+    seq 1
+
+  - a retransmission of DATA seq 1 after the server's early ACKs were lost
+
+Correcting the service ID in the server's ACKs can't help with either case,
+because these packets are sent before the client sees such an ACK.
+
+rxrpc_reject_packet() echoes the old service ID in the ABORT, so a client that
+hasn't seen the upgrade accepts it and the call fails with -ECONNABORTED. The
+ABORT is sent with securityIndex 0, so this applies to connections with
+security index 0. On a secured connection the rejected packet is dropped and
+has to be retransmitted.
+
+Would it be better for the server side to accept conn->orig_service_id on an
+upgraded service connection, at least until the client is seen using the new
+ID? That would also cover the PING_RESPONSE case.
+
+[Severity: Medium]
+Is the upgraded service ID ever reported to the server application?
+
+Documentation/networking/rxrpc.rst says that an upgrade "will be reflected in
+msg_name obtained through recvmsg() when the request data is delivered to
+userspace".
+
+rxrpc_recvmsg() in net/rxrpc/recvmsg.c takes msg_name from the field being
+changed here:
+
+	memcpy(msg->msg_name, &call->dest_srx, len);
+
+and rxrpc_kernel_recv_data() returns the same field to in-kernel users:
+
+	*_service = call->dest_srx.srx_service;
+
+For the first DATA packet of an upgraded connection,
+rxrpc_input_call_packet() resets the field to the old ID before
+rxrpc_input_data() queues the data for recvmsg(). A server dispatching on
+srx_service would then treat the upgraded call as the old service, while its
+DATA replies go out under the new ID.
+
+The wrong msg_name was also reported before this patch, but the corrected
+value doesn't last long enough to change that.
+
+Could the next version check this behaviour, and could the changelog mention
+that the field is visible to server applications? Changing only the ACK and
+ABORT builders would leave this case broken.
+
+[Severity: Medium]
+Should the packet builders all take the service ID from the same place?
+
+rxrpc_fill_out_ack() and rxrpc_send_abort_packet() in net/rxrpc/output.c use
+the per-call copy:
+
+	whdr->serviceId = htons(call->dest_srx.srx_service);
+	pkt.whdr.serviceId = htons(call->dest_srx.srx_service);
+
+while rxrpc_prepare_data_packet() uses the connection:
+
+	whdr->serviceId = htons(call->conn->service_id);
+
+This patch makes the two equal at call setup, but they diverge again once
+rxrpc_input_call_packet() handles the first DATA packet.
+
+If the server then sends a DATA reply, the client moves its conn->service_id
+to the new ID. An ACK or ABORT sent before the server has processed a client
+packet with the new ID still carries the old one, and the client's
+rxrpc_input_packet_on_conn() rejects it:
+
+	if (old_id != conn->orig_service_id &&
+	    old_id != sp->hdr.serviceId)
+		return rxrpc_protocol_error(skb, rxrpc_eproto_bad_upgrade);
+
+That loses the ACK, or delays the client learning of the abort.
+
+Would using call->conn->service_id in the ACK and ABORT builders keep these
+consistent?
+
+[Severity: Low]
+Can this make the service ID visibly change on a call that lockless readers
+can already see?
+
+Preallocated service calls are added to rxnet->calls before they go live. On
+an upgraded call, rxrpc_incoming_call() now stores the new ID, and
+rxrpc_input_call_packet() writes the old ID back with a plain store while
+processing the opening DATA packet. Before this patch the two values were
+equal, so that second write didn't happen for the opening packet.
+
+rxrpc_call_seq_show() in net/rxrpc/proc.c reads the field with a plain load
+under rcu_read_lock() only, so a reader of /proc/net/rxrpc_calls could see the
+upgraded ID and then the old one while conn->service_id is unchanged. KCSAN
+might also report the access.
+
+rxrpc_kernel_recv_data() and rxrpc_kernel_query_call_security() don't share a
+lock with the writer either. That part predates this patch and matters for
+later service ID changes.
+
+Would limiting the packet-driven update in rxrpc_input_call_packet() to client
+calls remove the new write?
+
+>  	call->cid		= sp->hdr.cid;
+>  	call->cong_tstamp	= skb->tstamp;
+>
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/azLndwON40GMvWAD%40false
