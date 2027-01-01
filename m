@@ -1,74 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762516;
-	b=Fa4RHlEPuhnLwzImaOqAKzDI/8pK/lLGjXf34Z00I2dHODpesMeSJ8s2NaVnDcPzOdPI
-	 UsqRkC+DRROjXbru0LSVspIzAGduu6atEbZHlugqTdbIfY8WkhqWixeImiI+jdUdJrhbM
-	 3DbhLDjilsaQk4Qlit5JrCjjkworMmMxrHZ9NXe8+cEvlEE835MvaUomVagEa+zB13weo
-	 ajcAawx+MeGoWVObxqk44LjxCiefX9tYNt6yL5a2XAQ4EhdfhXcKr5X+FHel4UtFugPOQ
-	 UCZab/8Eb987h/6FWrIGXK6jrQhpBdlDUQBoFmjpM3u3Nshq/bHlcT2d00BsAI1Md2w==
+	t=1798763319;
+	b=HvZ/YxrWaoHWdBWtezqp4owNw2JF6trsUYU4pcd+JuOmoLlRFbfmsqEQ05X6thMs3/QG
+	 9kh+RPvyT3a/TJzNNBAs9vUGnZoq96LqvJQnAzVyMYvgSXEznzPsYzHyzOUu17O6JG0MP
+	 y8hROpqfExbXzlwp8FhdCkT4hdg/qAj1YojykcLPDOXQ8kVymUTPhXE7PklkJQi5mgH5U
+	 9PQWDHyj2cuGF5jfhsjZN4ckYRoaAq3YIt58xqJPhlzuXqabySVEV+JsZHZZiEn85wHAU
+	 hHpPoOGpwByH5K3IdXdC/GGgCrAO1UvD1WKCvpoieoE+oTLjPjMkixZacJPYcVGsJlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=zLld3HQIX7euNQ7dMrL+pvpObh/eU79RY027EETdf4k=;
-	b=YaxriNu4aYJlHSqefTs9YVr38zx4/WUmpcetSer9DwDHSi+/cRpO7OVCUdsbIy47v2MC
-	 aEMvu+1fzdmfuub4MpHT6vZK3Z9M9LqQu8xvpwry6to+AKEaxZhA2PM0P48LiRO/nKSD1
-	 FiVHvq7qt14ziF3fp1AB679ds74aHmrR9aWxFEWodYUX17v99XsFFaleDAFDADxBWU/LK
-	 S5kNLZrXbKN9RQmdREXpmaRNoCQQcDmEPj1lIJuXKYjRNxlHKiLGwb9eRaSU38NV/Hzkg
-	 6MBgNtRrpuZK3Cj6/P4WMdqj3nq4hiP63EN5HTF0W9UYSEtqHnKLfStdD+7S6C3DveA==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=rLVT5GtaBDKeE9sawlCXDa+zC0/lLaJdfUO2k5oJA/I=;
+	b=ZGe7LvUFKw8WjxGXuvBMu5/VX/VoGI8wk2aITIZ0L7mrqoZdnHtd8sSqpUd4TkiSK3bM
+	 GOZ7GjeU+VnHe3PODyKnqdqhRHjVK/qOUnyBXjSNBTE6E9N6O7QzUUgxUPDEy58YfJbwY
+	 QJayn0cb6A3vg3GnKiSrM3aC3VHutLWZb/dI9TlYntolZjKGO9XS2M7mUdGpnO3uN8gdI
+	 5ukW16BP9zUopfMQKyWQE16BNT+Qsqb/oCFhFFn3xTw8mVLCqnOuw3xfxjnQXfaZ+CFS6
+	 wQex4WpbdvxvNruQwuDhW4/4y0s7lnFDhuzPItGeCEiMTGJEQAWe9Xciws72vQTwwdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mjB3qPhl;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IJUv9snp;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314D7606A683
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 314D7606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20755606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:28:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20755606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mjB3qPhl
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-949b0d322fbso1208432585a.3
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:15:15 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IJUv9snp
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9264e56e7ecso125412176d6.3
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:28:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798762515; x=1799367315; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798763318; x=1799368118; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zLld3HQIX7euNQ7dMrL+pvpObh/eU79RY027EETdf4k=;
-        b=mjB3qPhl1DrglBapSc/kdkoGnx2k5hLXk/DAODq+XvuVRteXkK0RwH02kdFFVEECyp
-         MzOY7IyGtmkDpO1Tj57nEyWHvI7W4dc0e+evVne424+poXm0vTuL3oNktHXTkwdER2QO
-         9zmrZiLYhG/U3c3UzV5CjrgRFOfY794/u1yogwYGXgQqKUa8zxV4I5AsrrZdeIgASNF/
-         d9hWqCiHz1l6Vd4/WANzTqJXSMaEIpktvzhSy//R9RnADiKgv0oKNl4TRa2ko9rAGXlw
-         SdH/rNV4hyxPezMalk2U3s4Dqca9CpccPNMwSi1fNkKcs4bP8ru/TNrNEphjWMyZUSn+
-         Lm2g==
+        bh=rLVT5GtaBDKeE9sawlCXDa+zC0/lLaJdfUO2k5oJA/I=;
+        b=IJUv9snpvgwzz0B8ooiXzEo0+FHUJ+20gE8X6eOe+GvSweiULacagK9peobUeMQUzU
+         lwn0SkA6HvnMz5EPJCh8JcC+jUPGzKEwAZUVznBfrJdqbuw7ebLuCbEpBzezh3pvUThN
+         JVx12p9af6syMh2jPmP1OG2UJldEyGs0lMbSaclZ1OElz3eyMIko1OqcFQPDmmP3t0Tb
+         avZtKOQWpU/JnC4SfoHD6toIBMh/S6wcIBR9Vh8NpFWckxXum2ZIisb5sSVqM24CbjUB
+         MjWgVfhaObwGlkERR4t3aYkUP5/uYWplH2K/wRwYniKQpNv9VXJpoeVoRo/GdM+8G+nD
+         gYNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762515; x=1799367315;
+        d=1e100.net; s=20260707; t=1798763318; x=1799368118;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zLld3HQIX7euNQ7dMrL+pvpObh/eU79RY027EETdf4k=;
-        b=Aueg8YlBbPeXCCwtj57QjRe/BPvCyHHzJRY2zTe1FCsMpA1x8b66zjF0L7U2F9AC8l
-         HMzezdGNUpY6lYGc/3Ol8YjIHGsSMxtddsA4k2jqJwh9rsWksgM+9+bK6CrMmQEZjCaS
-         FT/eKtYP7z9UWvgWRZfFxwEdx2vmhJoz4HsS0gc9LLh477EgVoyfiOxYcXHaN7hNL3p9
-         m+a4NuXz4I9UuODpt60XgKzKv4UEb/+jkZ8hwukAkkfXE1yBxTgbmy4o5woGV9+xHtf7
-         TRVE05fV9+kITkyXE6MpCuW0mn7+7AhtTOof59yQeUmwTlSU4j2CH4TTnTVktwkhJG1U
-         DQ8w==
-X-Forwarded-Encrypted: i=1; AL+hErFURU2sH2tMHdlehhrnHSVeZjcIyC0kJrbuGmZx/Az+JrG2bHdiKedw3WwhMuy2roZ6u+eEmuw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkuS6LLVHhq2n9nJb9blD3VvB9tWc6LBPANCAZmAPMXqcrWY1o
-	M6EOnR32bw0down+GgBZT2npRD4t18Yfo6V7dJSW5OgT9DP0ySMKz/MEq+z0PdsSYvK+Uous0pS
-	6SqjCl03myg==
-X-Received: from qkak11-n1.prod.google.com ([2002:a05:620a:a0cb:10b0:94a:efd:c4d7])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:46a3:b0:96f:60c1:b10e
- with SMTP id af79cd13be357-96f60c1b1fbmr374406885a.23.1798762514737; Thu, 31
- Dec 2026 16:15:14 -0800 (PST)
-Date: Thu, 31 Dec 2026 19:15:14 -0500
-In-Reply-To: <179842167863.2162195.6405559542574195315@proton.me>
+        bh=rLVT5GtaBDKeE9sawlCXDa+zC0/lLaJdfUO2k5oJA/I=;
+        b=BZ1KUf/fCzKG1uVUxcPKSwT5C7FOQvnozjziJPNk40eV4+vw4WE3dYHZZMg4AslwOt
+         ZNqepu5emn/X/uadUJBmqoaWwN1b4PPBkV/X+f4PN7sV3oxZGk3E1OZIEmWuNYkyaUFb
+         FJdm6tmZfVKGOajNSoORnIb6PJgLJLeAlRywB5i+TNR4hXBj5zq/1auEKvG3bNUD0WXq
+         yuC8pEURACtXhELegbEqhp04+M9czuyi+wPudLERiPMdqnBbpSPdnkykE/J1EbDByFVZ
+         WOi96znNuIdJrxEEzhbRGq9HdclJ0WLZuC0F+O5ZYJ+vJdMkMRqwTpIAHhhOE+uo563E
+         6uJQ==
+X-Gm-Message-State: AB4q+uFkxvMhyVnZAIBkWJqkhRXlRF6B1xmn2ahGL25FSlNjdxzDZJA4
+	C1wIOFkbHhxa1+matFva74dICseEN19RtFOQvDmFZB2VaxX/XNCw1ZkJ7mODyt27ld4f2bzI5hp
+	6Gi4D72SlWA==
+X-Received: from qtuu19-n2.prod.google.com ([2002:a05:622a:aa53:20b0:55a:2bce:723])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5f49:0:b0:560:8168:1d1b
+ with SMTP id d75a77b69052e-5608f4980d1mr555830341cf.62.1798763317839; Thu, 31
+ Dec 2026 16:28:37 -0800 (PST)
+Date: Thu, 31 Dec 2026 19:28:37 -0500
+In-Reply-To: <20261226191008.298169-1-albu.victor.m@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,51 +77,37 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <179842167863.2162195.6405559542574195315@proton.me>
-Message-ID: <willemb.a3d4fd8a1ec4@google.com>
-Subject: Re: [PATCH net] ieee802154: hwsim: fix MAC802154_HWSIM_CMD_MAX definition
+References: <20261226191008.298169-1-albu.victor.m@gmail.com>
+Message-ID: <willemb.cd96f8f4cc9b@google.com>
+Subject: Re: [PATCH net-next] net: natsemi: handle closing a suspended device
+ in netdev_close()
 From: Willem de Bruijn <willemb@google.com>
-To: Lee Keon-Hyeong <leegun25@proton.me>, Alexander Aring <alex.aring@gmail.com>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: linux-wpan@vger.kernel.org, netdev@vger.kernel.org
+To: Albu Victor-Marian <albu.victor.m@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, "Martin K . Petersen" <mkp@kernel.org>, 
+	Albu Victor-Marian <albu.victor.m@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 
-Lee Keon-Hyeong wrote:
-> MAC802154_HWSIM_CMD_MAX references the undeclared identifier
-> __MAC802154_HWSIM_MAX instead of the __MAC802154_HWSIM_CMD_MAX enum
-> terminator.
+Albu Victor-Marian wrote:
+> Closing a suspended/detached device (!netif_device_present(dev)) in
+> netdev_close() calls napi_disable() a second time (deadlock) and
+> touches MMIO registers after natsemi_suspend() already stopped the
+> device.
 > 
-> The macro is currently unused, so this is a latent compile error for
+> Return early after freeing the IRQ/ring and stopping the carrier and
+> queue. Keep np->hands_off set until natsemi_resume() clears it when
+> !netif_running(dev), so callbacks like set_rx_mode() stay off the
+> suspended hardware.
+> 
+> Drop the FIXME: natsemi_suspend() already applies the same WOLCmd and
+> ClkRun settings, so there is no need to wake the NIC on close.
+> 
+> Signed-off-by: Albu Victor-Marian <albu.victor.m@gmail.com>
 
-If the macro is unused, better to remove that dead code, for net-next.
+Looks plausible, but net-next is still closed, and Sashiko did not
+review the patch.
+
+Please resubmit when net-next reopens.
 
 pw-bot: cr
-
-> any future user rather than a present build failure.  Use the correct
-> enum terminator; the command values and ABI are unchanged.
-> 
-> Fixes: f25da51fdc38 ("ieee802154: hwsim: add replacement for fakelb")
-> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
-> ---
->  drivers/net/ieee802154/mac802154_hwsim.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ieee802154/mac802154_hwsim.h b/drivers/net/ieee802154/mac802154_hwsim.h
-> index 6c6e30e387..4cd740e3f1 100644
-> --- a/drivers/net/ieee802154/mac802154_hwsim.h
-> +++ b/drivers/net/ieee802154/mac802154_hwsim.h
-> @@ -32,7 +32,7 @@ enum {
->  	__MAC802154_HWSIM_CMD_MAX,
->  };
->  
-> -#define MAC802154_HWSIM_CMD_MAX (__MAC802154_HWSIM_MAX - 1)
-> +#define MAC802154_HWSIM_CMD_MAX (__MAC802154_HWSIM_CMD_MAX - 1)
->  
->  /* mac802154 hwsim netlink attributes
->   *
-> -- 
-> 2.56.1
-> 
-> 
-
-
