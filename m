@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798787865;
-	b=BF7uolLiHXa0Dwel5eiqCMtxyRnUKdcPilVuz7mFqKIhDxxx1L0bDhycphFSJZR+LKd8
-	 ICpsSBizTXT2m505vOi61GDDe4G4r7lvVJ42fgMzUh/uzPXrh8Nxn1jJdVU5eG+rPsST6
-	 T2DZ3AWyaJQRvtQ6yR2G2Y/xnNoag7rDnti1StaBRL0LAgMoGARcvHXZdhGkuUJiptBLo
-	 8M3K8RL/9DVLe3pEVcQRntSFg3HEO4eCtocUQUQA+wcgDvoQYvfVQEqm3l9i/qOhb/L9c
-	 p+0iyxztYLBKFAk5fmuVPSEVgx5u7KDgn1DtSlXb0hlcDOwG8twnZoPGwl076jI4g5A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798787865;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
-	b=VfpNk6AvgjdSJd8TKhOPwLrP/woqC9osmEy4ajHOqpJ/LAVBbeL+glP1gJE2jLrvieVP
-	 VrZ3Loo2s+s2rm/r7gsiSwA8PZS3XFMmSNZXKe09GHd0B4ap6PgXWmwJgu3MUnfK4414v
-	 lBiOy6+LJXU7FMOKfRHjokd/IUGO47co1uYDpy7PYZZKxviwVu/9wOuf4R7xthkV3b2E1
-	 yeHMJzxEddq0S1bkGhuLZf/husjtNYQKDyUUhwsltMUilc+PUihgjxtMxADnifh8gFI0d
-	 IRuiRmLPe3Qacwv2hi1orv3EkcspbA36LtlCbciZrL9CJqP+/G9sDaTw9OzWPsn6O4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHuaTnh6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798787959;
+	b=AY7fnDU0j2gdHi9V7+41dMkdRRM8P65ebiZn95EWrmq8prPnhZ8dy2Jav/n4mWbQfKy6
+	 0S3B/f6u/hIvaXsLR+BFaELWVhTk+BJ9pmJEFRA2uNgIboIOvIlo7spDtjW2mdJLepsCE
+	 nej7X6K5s2ETSPP1rKzIDmS3ChmWIgclT6nPiLd/pIhJYgyGoL2Bf6Bol8oG98QiXY+Wu
+	 BvneLaF2/We0MohttxrRyYBk5im6TZOxw7aMRvsywuxYhS25/0hpJPYhVVIxzRiG7tSPi
+	 KlsvnOjfuV+wnx+8+R1Bzr3yfMhI8Acb2wSJ/s3mLhrIR1hukXF9IZlfIbPPGjZukDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798787959;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=37Z877lGIIjQoXMZBHvAqaGFbdtRNSUTVsUhGIln0qg=;
+	b=31KG+roOwOQQEzJDCsCP7K1XZIF7QFNl2QhUfuCJSTXEuD4nInsUH/LLVVLPuLo78ouW
+	 kPuSWsHDj6wbgIctfxqUn5rIsgNcsi9CMbE/KbL4irVckOYch+mNtvLMYBYX/u88OxyDw
+	 s0NN9RztNAgaGwcbUj6zEQfHab1bM6yjZnKXYS3exHEBcoLezdtZLOJWxTKNXYSJsACAF
+	 sTaMg1LfS6K4QGECPjvtSc0TKdVLpDfl47xwn7EPJkTiawrfvauc15zEVuD8MH0KZmzNR
+	 Ylij/XJrVuxxeoCeUqId+0VwRqf52ii2vRx1lb6RIAhpDm+oLI7EkFJuU/nP02YELZw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRs56ADo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F291A606A683
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 07:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F291A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BED606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 07:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHuaTnh6
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6d9f4089debso7679441a12.3
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 23:17:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798787863; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NONGRE43YSWgFRpLBsAwZiKVuRA0mAbTMudEb4vfMpId56MceVACfJ4YDgP1nlriqL
-         LfVRLuenigVff3/ClkJeupieq2glOyi2NisYdc27UMRs5KkJaBE/idfV74Tczvp71ewF
-         LSMcw3Fq2sHryCquaQ4Rip9W6G8VganNW150XB4eC90R9fWVjLxTM5YyuUN2bjaQYZbc
-         +yi0EcmhZuMKH4tci3lgLxbZRjMxh9iezcSBP7g0pDAcya1FmFHP1Dk6OgdBEyId0q1h
-         Tb2IRdRCgoZlvy9VSPcvbuOnM2puJRTyzW4nI9RqXtv0C6/H/tOhf2X6tRMxzUEES8rD
-         a+hg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
-        fh=TOlkCERjGMwhk7Us+vX9TuVjeri0+7V2A3QcsK3lyxo=;
-        b=PAunp96TQKAr2OOYv9Yl5vC5Etj6UoK/CCW8FOo92wnmhB1Z32anW+/1ZtQ9BjcXF8
-         mg6O5SHDcew+V2nzWLhrl3zkOwI73glnLKemoHOa/1zU1jBlC73FJ6RfYNSIARw1as8f
-         lnxxmCKBdIUakID8M3r8ONRJMhkYu072aDmizSi6hfDmrTBVkRSUHrWfUVvgqt//rqij
-         fom/yilF4LIujBKZ49Horn4mYPHGqlJ/9M/ItVVONj7UlsTrhPs0DKZEhfKS4kB4d2b0
-         OqbBcX9NcdrwPT2DmG7z4DlnSW34EDV2x6Z+0PA/XpSf4yo7bWScSMEfBaQ0fROAc4JE
-         MzgA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798787863; x=1799392663; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
-        b=ZHuaTnh63Dtp8v2+N/zKAhYCsW0FtRl39lqpp0n/PrXM59EULk0OvljRIu3OYY52+y
-         LpuLTfa3I6kFiIJ7P0SF3362+lFKCEASDOEKoKUFIlog3OuZHA5+db/bTFSQ9OKEX2NL
-         vHLg1e4RQfnPCWvXpp3dNkeFiGuslnOqOmV4PJoJvwZRCv0+oNIsq4eEUpZRHg4D8bgJ
-         QPhi9kIGSXsyK1x++7W6F65iJyJEsBP+if6ZoF9WQAOxoqpjbh1DqCymWNFgeEwNNPBe
-         ih1q2zPNz99STFQ81AOnjDu31Ufe3/egzatFx5mizbzaSdaznrZJe0hM1rK1ieFjjMWm
-         ph5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798787863; x=1799392663;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
-        b=f6pUmV7tLqYfu/xJdq3eWy7/ZKI6iV40C2Qjephjexbt6756g3sCdpnPJ6c/zGsvJl
-         S2Lo1tmdFPJcZlUndYh2pJC9gzMC7w7wnl2t9lEQsn0ZiubcrAv04aL5C5J8BsybeAYf
-         W3xHhImgm4q1jipmXQVY0aaxc9KXNBLGfw0UktYkvpaMAh+nFY/7WyNbQfhwTCfE0Tqb
-         EpHXNOZxRuFgXrrWL3cDzFr3G4LPr8X7FehiqPCQfeptxRqPaiqegMGvK4DNb3d8M/x7
-         u2PzeV1hOv/kyDuu04/JBAx58RCb7Z6/WlCj0ULAFmLAtp3nAdZyDQQh3l5VDOMUnWBA
-         hPzA==
-X-Gm-Message-State: AB4q+uFjDINESte8dKND9ux4BLjA8wzEzkJ+9mW+W7RTyADg7eXzAkOX
-	6qMOurEcdu1cvyA8K4h23fV6Quv4zjYVuvwDUhOUl176uf/yIvmV3aZ6VyQh+kQc7CfoVT8/aee
-	v0RsEQB4nEsuFXzfaVCQT2ul8TKk/dFE=
-X-Gm-Gg: AZFdTZdy+CwKNPuA7OGAFVDnm78Fg/vMwIf08hBihuY3lm6zsJM5w24qX0ljlILPUAW
-	gyewD6kFyO1/JtlVubzsWJtkqRY9TesnZCgj3C0FL0WiHEIMFzO7eZ895y02HjbxF9eo0jnrnJF
-	VnUfO6yxNffOJ6WfXebecl+3f5DR5jfhgNE7md53QRTF52d0HufmOomIg7M5XzQtRh/K2ZYV/qv
-	daXRvjrlSGeXm4wh8KJsKwFRoFZ5OTg0UE/F2qmZ/DOz5dtk5BeB28PwMs6kHhQlqhjxrcDaqxI
-	b8hMD5vqRW6e3UTzyZ5ETRkY/gWqbkYPDsEy7KBKeI0V9KFJg0zJyyhL3uEyNtiwLXmDjNfoBav
-	rQ97l8IlpQs3rOyEq7dBPd2w6Kqj5vMO4FzflavnZrMjUlEh6jgcJU3HRXA==
-X-Received: by 2002:a05:6402:5c9:b0:6e4:3e6f:c211 with SMTP id
- 4fb4d7f45d1cf-6e43e6fc3ecmr283405a12.40.1798787863289; Thu, 31 Dec 2026
- 23:17:43 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRs56ADo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3A01F000CA;
+	Fri,  1 Jan 2027 07:19:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798787959;
+	bh=37Z877lGIIjQoXMZBHvAqaGFbdtRNSUTVsUhGIln0qg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=MRs56ADoP0OrPe9w+B/t4UhQXRNJUhL3w8HOBRqv+rUYjIir7A1AGbrPDU/ZyLzK7
+	 q6jvYeG5RiuTKZZ+KE0lFBEK3AhUFwS0EglbicJrbrG3q9ojYrLCL+hBLvWXpj2qrC
+	 qYxkhW4k8eCGeIfie18JBKTQGc6EAiyKE9WIBu1/yYlLvKRP9F396EjRzFlAJuMxmN
+	 b6v6bUU3+OHiDUbY7oN9vktLw1zNEqc/RGeUEzfqC16TTkElcmPVrrYRKGUO85Ecg4
+	 5vgeBd/wHi1qdOh70DP30oah2f+W5dEY6mC25RziKoG/TW4bD5wqwk+DH6aV/Fc/Hd
+	 e1SRuYW7jpRog==
+Subject: Re: [PATCH net v2] net: 802: fix out-of-bounds write in GARP/MRP PDUs
+From: netdev-bot+sashiko@kernel.org
+To: love09010224@uos.ac.kr
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ zhaoyz24@mails.tsinghua.edu.cn, netdev@vger.kernel.org
+Date: Fri, 01 Jan 2027 07:19:18 +0000
+Message-ID: <179878795863.2435140.932871542908007925@kernel.org>
+In-Reply-To: <20261230041733.1521823-1-love09010224@uos.ac.kr>
+References: <20261230041733.1521823-1-love09010224@uos.ac.kr>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,100 +62,325 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20270101065211.22132-1-zayy4699@gmail.com> <179878653793.3287.685754091335599944@kernel.org>
- <CAJYdxaprVgQPZ06WNRSk9wyZOM_jjF2qJrex8xSvwe7enWa9ww@mail.gmail.com>
-In-Reply-To: <CAJYdxaprVgQPZ06WNRSk9wyZOM_jjF2qJrex8xSvwe7enWa9ww@mail.gmail.com>
-From: zay yar <zayy4699@gmail.com>
-Date: Fri, 1 Jan 2027 13:47:31 +0630
-X-Gm-Features: Aa3M54qFwYbIPLljjMup9FReJ15s10yFukzH5dMcpXYWtOzV4ZFGHCmwLLFJ_xk
-Message-ID: <CAJYdxapABGNLniyRmiVCPFeq53WHp2njnH8FdLtLssODF-g2qw@mail.gmail.com>
-Subject: Re: [PATCH net] net/smc: fix NULL dereference during DELETE_LINK handling
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org, alibuda@linux.alibaba.com, 
-	dust.li@linux.alibaba.com, sidraya@linux.ibm.com, mjambigi@linux.ibm.com, 
-	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
-	tonylu@linux.alibaba.com, guwen@linux.alibaba.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
-	horms@kernel.org, gregkh@linuxfoundation.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-The issue was discovered through source code inspection of the SMC-R
-DELETE_LINK handling path, specifically the interaction between
-smc_llc_delete_link_work() and __smcr_link_clear().
+Critical: 0 · High: 1 · Medium: 0 (4) · Low: 1 (1)
 
-I reproduced the issue in a two-VM SMC-Rv2/RXE environment using an
-instrumented peer to send a DELETE_LINK request targeting the
-receiving link. The unmodified KASAN-enabled Linux 7.3.9 target
-panicked due to a NULL pointer dereference.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-After applying the fix, the same test completed without a kernel panic
-or KASAN report. Normal link management and connection teardown were
-also tested successfully with an unmodified peer.
+New issues:
+- [High] The commit message names the unchecked `real_dev->mtu -
+  VLAN_HLEN` in vlan_newlink() (net/8021q/vlan_netlink.c:181) as the…
+- [Low] The commit message claims an unprivileged trigger but leaves out
+  two preconditions needed to assess it.
 
-The crafted request required an instrumented peer. I have not
-confirmed whether an unmodified peer can trigger the same condition.
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  garp_pdu_init() allows GARP PDUs that are too long for an 802.3 length…
+- [Medium] This problem wasn't introduced by this patch, but
+  garp_pdu_init() and mrp_pdu_init() use the MTU only as an allocation…
+- [Medium] This problem wasn't introduced by this patch, but the headroom
+  reserved in mrp_pdu_init() can exceed what the 16-bit skb header…
+- [Medium] This problem wasn't introduced by this patch, but
+  garp_attr_event() loses a leave notification when garp_pdu_init()…
+- [Low] This problem wasn't introduced by this patch, but
+  mrp_pdu_append_vecattr_event() can queue a PDU that ends in an…
 
-Best regards,
-Zay Yar Htet
+--
 
+net: 802: fix out-of-bounds write in GARP/MRP PDUs
 
-=E1=81=82=E1=81=80=E1=81=82=E1=81=87 =E1=80=87=E1=80=94=E1=80=BA =E1=81=81=
-=E1=81=8A =E1=80=9E=E1=80=B1=E1=80=AC=E1=80=80=E1=80=BC=E1=80=AC =E1=80=90=
-=E1=80=BD=E1=80=84=E1=80=BA =E1=81=81=E1=81=83:=E1=81=83=E1=81=87 =E1=81=8C=
- =E1=80=90=E1=80=BD=E1=80=84=E1=80=BA zay yar <zayy4699@gmail.com> =E1=80=
-=9B=E1=80=B1=E1=80=B8=E1=80=81=E1=80=B2=E1=80=B7=E1=80=9E=E1=80=8A=E1=80=BA=
-=E1=80=99=E1=80=BE=E1=80=AC -
+This commit clamps the MTU used to size GARP and MRP PDU buffers to
+ETH_ZLEN..ETH_MAX_MTU, so that a tiny or wrapped dev->mtu no longer leaves
+the skb without room for the PDU. It also reads LL_RESERVED_SPACE() only once
+in garp_pdu_init() and mrp_pdu_init(), so the reserved headroom matches what
+was allocated.
+
+> garp_pdu_init() and mrp_pdu_init() allocate dev->mtu bytes on top of
+> LL_RESERVED_SPACE() and then reserve the headroom, but dev->mtu can be
+> almost anything. A VLAN device accepts an MTU of 0, in which case only the
+> rounding done by the slab allocator leaves room for the PDU. A VLAN on top
+> of a macsec device with an MTU below VLAN_HLEN gets an MTU close to 2^32,
+> because vlan_newlink() subtracts VLAN_HLEN without a check. The size then
+> wraps around to slightly less than the headroom.
 >
-> Hi,
->
-> The issue was identified through source code inspection of the SMC-R DELE=
-TE_LINK handling path, particularly the interaction between smc_llc_delete_=
-link_work() and __smcr_link_clear().
->
-> I subsequently reproduced the issue in a two-VM SMC-Rv2/RXE setup using a=
-n instrumented peer to send a DELETE_LINK request targeting the receiving l=
-ink.
->
-> The unmodified KASAN-enabled Linux 7.3.9 target triggered a NULL pointer =
-dereference in smc_llc_delete_link_work() and panicked.
->
-> With the patch applied, the same test completed without a KASAN report or=
- kernel panic. Normal link management and connection teardown were also tes=
-ted with an unmodified peer.
->
-> The crafted DELETE_LINK request required an instrumented peer; I have not=
- established that the same condition can be triggered by an unmodified peer=
-.
->
-> Best regards,
-> Zay Yar Htet
->
->
-> =E1=81=82=E1=81=80=E1=81=82=E1=81=87 =E1=80=87=E1=80=94=E1=80=BA =E1=81=
-=81=E1=81=8A =E1=80=9E=E1=80=B1=E1=80=AC=E1=80=80=E1=80=BC=E1=80=AC =E1=80=
-=90=E1=80=BD=E1=80=84=E1=80=BA =E1=81=81=E1=81=83:=E1=81=82=E1=81=85 =E1=81=
-=8C =E1=80=90=E1=80=BD=E1=80=84=E1=80=BA <netdev-bot+sinfo@kernel.org> =E1=
-=80=9B=E1=80=B1=E1=80=B8=E1=80=81=E1=80=B2=E1=80=B7=E1=80=9E=E1=80=8A=E1=80=
-=BA=E1=80=99=E1=80=BE=E1=80=AC -
->>
->> Hi!
->>
->> This is an automated message. This series looks like a fix, but its
->> commit messages seem to be missing some information:
->>
->>  - How the issue was discovered, e.g. hit in production, hit during
->>    development, syzbot report, manual code inspection, LLM or static
->>    analysis tool scan.
->>
->> Please do not repost the series just to address the above. Instead,
->> reply to this email with the missing information, so that reviewers
->> can take it into account.
->>
->> *IMPORTANT*: If you do repost (for other reasons) - please include
->> the relevant info in the cover letter or commit messages.
->> --
->> The evaluation is done by an LLM so it may be wrong, if you think
->> that is the case please reply and explain.
+> If the headroom fills the slab object on its own, reserving it and adding
+> the PDU header moves skb->tail past skb->end. From then on skb_tailroom()
+
+[ ... ]
+
+> skb_release_data() then follows the overwritten skb_shared_info and the
+> kernel panics. An unprivileged user can trigger this from a user and
+> network namespace.
+
+[Severity: Low]
+This isn't a bug in the code, but could the commit message spell out two more
+preconditions for the unprivileged trigger?
+
+The applicant is attached to the lower device, not to the VLAN that enables
+GVRP or MVRP. For example, in net/8021q/vlan_mvrp.c:vlan_mvrp_request_join():
+
+	return mrp_request_join(vlan->real_dev, &vlan_mrp_app,
+				&vlan_id, sizeof(vlan_id), MVRP_ATTR_VID);
+
+vlan_gvrp_request_join() in net/8021q/vlan_gvrp.c passes vlan->real_dev in
+the same way. So a VLAN with an MTU of 0, or a VLAN on top of macsec, seems to
+be affected only when a second VLAN with GVRP or MVRP enabled is stacked on
+top of it.
+
+The message also says the headroom must fill the slab object on its own, but
+not which device configuration produces that headroom.
+
+Would a sentence on the stacked topology and on the source of the large
+needed_headroom be possible, so that the exposure can be judged without the
+private reproducer?
+
+> diff --git a/net/802/garp.c b/net/802/garp.c
+> index de6b96bd425ac..9f42a9efb1f6b 100644
+> --- a/net/802/garp.c
+> +++ b/net/802/garp.c
+> @@ -219,18 +219,23 @@ static void garp_attr_destroy_all(struct garp_applicant *app)
+>  
+>  static int garp_pdu_init(struct garp_applicant *app)
+>  {
+> +	int hlen = LL_RESERVED_SPACE(app->dev);
+>  	struct sk_buff *skb;
+>  	struct garp_pdu_hdr *gp;
+> +	unsigned int mtu;
+>  
+>  #define LLC_RESERVE	sizeof(struct llc_pdu_un)
+> -	skb = alloc_skb(app->dev->mtu + LL_RESERVED_SPACE(app->dev),
+> -			GFP_ATOMIC);
+> +	/* A tiny MTU must still leave room for one attribute, and a huge
+> +	 * one must not make the size wrap around.
+> +	 */
+> +	mtu = clamp(READ_ONCE(app->dev->mtu), ETH_ZLEN, ETH_MAX_MTU);
+
+[Severity: High]
+Should the wrapped MTU also be prevented where it is created? The clamp closes
+the out-of-bounds write in garp_pdu_init() and mrp_pdu_init(), but the
+subtraction named in the commit message is unchanged in
+net/8021q/vlan_netlink.c:vlan_newlink():
+
+	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
+						     real_dev->mtu;
+	if (!tb[IFLA_MTU])
+		dev->mtu = max_mtu;
+
+A VLAN created without IFLA_MTU on a macsec device with an MTU of 0..3 still
+registers with dev->mtu between 0xfffffffc and 0xffffffff, and other users of
+dev->mtu see that value.
+
+One of them is net/ipv6/mcast.c:mld_newpack():
+
+	size = min_t(int, mtu, PAGE_SIZE / 2) + hlen + tlen;
+	skb = alloc_skb(size, GFP_KERNEL);
+
+Here the wrapped MTU becomes -4..-1 after the int cast, so the skb is
+allocated with less than hlen + tlen bytes and no room for the headers.
+
+If the headroom nearly fills the skb head object, can this path then hit
+skb_over_panic()?
+
+mld_newpack()
+  skb_reserve(skb, hlen)
+  ip6_mc_hdr()
+    skb_put(skb, sizeof(struct ipv6hdr))
+
+As an example, assume x86_64 with a 320-byte aligned skb_shared_info, hlen of
+688 and tlen of 16. The size is then 700, the object has 704 usable bytes, and
+only 16 bytes remain for the 40-byte IPv6 header.
+
+The headroom looks selectable through rtnetlink, since netkit_new_link() in
+drivers/net/netkit.c accepts any u16 value for IFLA_NETKIT_HEADROOM, and
+macsec and VLAN devices on top inherit it. This path comes from reading the
+code and was not reproduced.
+
+vlan_dev_change_mtu() in net/8021q/vlan_dev.c has the same unchecked
+subtraction, which makes its upper bound check ineffective when the macsec MTU
+is below VLAN_HLEN:
+
+	if (netif_reduces_vlan_mtu(real_dev))
+		max_mtu -= VLAN_HLEN;
+	if (max_mtu < new_mtu)
+		return -ERANGE;
+
+Could both places reject or saturate the subtraction when real_dev->mtu is
+below VLAN_HLEN? That would not raise the minimum VLAN MTU, so the concern in
+the commit message about rejecting working configurations would not seem to
+apply. The lower clamp here would still be needed for an MTU of 0.
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but can
+garp_pdu_init() in net/802/garp.c lead to PDUs that are too long for an 802.3
+length field?
+
+The upper bound here is ETH_MAX_MTU, and garp_pdu_append_attr() stops only
+when skb_tailroom() runs out. The length is then written without a range
+check:
+
+garp_pdu_queue()
+  llc_mac_hdr_init()
+    eth_header()
+      eth->h_proto = htons(len);
+
+Once the LLC length reaches ETH_P_802_3_MIN (1536), receivers interpret the
+field as an EtherType and do not hand the frame to LLC, so the registrations
+in it are lost.
+
+This takes about 382 GVRP VLAN IDs in one PDU on one real device. It also
+seems possible at an MTU of 1500, because slab rounding leaves about 1.7 KB of
+tailroom.
+
+Would limiting the GARP PDU length to ETH_DATA_LEN cover both the wrap-around
+and the 802.3 format?
+
+> +	skb = alloc_skb(mtu + hlen, GFP_ATOMIC);
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but can
+GARP and MRP PDUs grow past dev->mtu?
+
+Both garp_pdu_init() in net/802/garp.c and mrp_pdu_init() in net/802/mrp.c use
+the MTU only as an allocation size. The append helpers start a new PDU only
+when the tailroom is exhausted, for example in garp_pdu_append_attr():
+
+	len = sizeof(*ga) + attr->dlen;
+	if (skb_tailroom(app->pdu) < len)
+		goto queue;
+
+mrp_pdu_append_vecattr_hdr() and mrp_pdu_append_vecattr_event() rely on
+skb_tailroom() in the same way. __alloc_skb() exposes the slab rounding as
+tailroom, so the split happens at the end of the slab object and not at the
+MTU. garp_queue_xmit() and mrp_queue_xmit() then send the frame without a
+length check.
+
+At an MTU of 1500 this takes about 374 GVRP VLAN IDs, or about 300
+non-consecutive MVRP VLAN IDs, in one PDU. Receivers that enforce the MTU
+would drop the frame.
+
+For GVRP, an attribute that has been appended twice reaches the QA state and
+is not sent again until a received PDU changes its state.
+
+Could the excess be reserved with skb_tailroom_reserve() and the helpers check
+skb_availroom(), or could the PDU length be compared with the clamped mtu?
+
+>  	if (!skb)
+>  		return -ENOMEM;
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but is a
+leave notification lost when this allocation fails?
+
+garp_attr_event() in net/802/garp.c ignores the result of
+garp_pdu_append_attr() for GARP_ACTION_S_LEAVE_EMPTY and destroys the
+attribute anyway:
+
+	case GARP_ACTION_S_LEAVE_EMPTY:
+		garp_pdu_append_attr(app, attr, GARP_LEAVE_EMPTY);
+		/* As a pure applicant, sending a leave message implies that
+		 * the attribute was unregistered and can be destroyed. */
+		garp_attr_destroy(app, attr);
+		return;
+
+If app->pdu is NULL and alloc_skb() with GFP_ATOMIC fails in garp_pdu_init(),
+no leave message is sent. Later transmit events cannot retry because the
+attribute is gone, so the peer may keep forwarding the VLAN.
+
+The join path in the same function and the leave path in mrp_attr_event() both
+return early on failure so that the next event retries. Should this case do
+the same?
+
+[ ... ]
+
+> diff --git a/net/802/mrp.c b/net/802/mrp.c
+> index 160a3b14569cb..6f010304e73d2 100644
+> --- a/net/802/mrp.c
+> +++ b/net/802/mrp.c
+> @@ -308,17 +308,22 @@ static void mrp_attr_destroy_all(struct mrp_applicant *app)
+>  
+>  static int mrp_pdu_init(struct mrp_applicant *app)
+>  {
+> +	int hlen = LL_RESERVED_SPACE(app->dev);
+>  	struct sk_buff *skb;
+>  	struct mrp_pdu_hdr *ph;
+> +	unsigned int mtu;
+>  
+> -	skb = alloc_skb(app->dev->mtu + LL_RESERVED_SPACE(app->dev),
+> -			GFP_ATOMIC);
+> +	/* A tiny MTU must still leave room for one attribute, and a huge
+> +	 * one must not make the size wrap around.
+> +	 */
+> +	mtu = clamp(READ_ONCE(app->dev->mtu), ETH_ZLEN, ETH_MAX_MTU);
+> +	skb = alloc_skb(mtu + hlen, GFP_ATOMIC);
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but can
+mrp_pdu_append_vecattr_event() in net/802/mrp.c queue a PDU that ends in an
+incomplete VectorAttribute once this buffer fills up?
+
+mrp_pdu_append_vecattr_hdr() checks for the vector header and the first value,
+but not for the mandatory first event byte:
+
+	if (skb_tailroom(app->pdu) < sizeof(*vah) + attrlen)
+		return -1;
+
+If exactly 4 bytes are left when a non-consecutive VLAN ID is added, the
+header is appended with lenflags set to 0. The next check in
+mrp_pdu_append_vecattr_event() then fails:
+
+	if (!pos) {
+		if (skb_tailroom(app->pdu) < sizeof(u8))
+			goto queue;
+
+mrp_pdu_queue() ignores the failure of both end marks, so the PDU ends with
+00 00 followed by the VLAN ID. A receiver reads the zero header as an end mark
+and the leftover VLAN ID as the start of another message.
+
+The attribute itself is still sent, because the goto again path appends it to
+a fresh PDU.
+
+Could the check cover the header, the first value and one event byte before
+anything is appended?
+
+>  	if (!skb)
+>  		return -ENOMEM;
+>  
+>  	skb->dev = app->dev;
+>  	skb->protocol = app->app->pkttype.type;
+> -	skb_reserve(skb, LL_RESERVED_SPACE(app->dev));
+> +	skb_reserve(skb, hlen);
+>  	skb_reset_network_header(skb);
+>  	skb_reset_transport_header(skb);
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but can
+hlen in mrp_pdu_init() in net/802/mrp.c exceed what the 16-bit header offsets
+can hold?
+
+LL_RESERVED_SPACE() adds two unsigned short fields and rounds up, so it can
+return 65536 or more. Both offsets in struct sk_buff are 16 bits wide:
+
+	__u16			transport_header;
+	__u16			network_header;
+
+skb_reset_network_header() and skb_reset_transport_header() would then store a
+truncated offset, for example 0, and warn once when CONFIG_DEBUG_NET is
+enabled. No out-of-bounds access resulting from the truncated offsets was
+demonstrated.
+
+This looks reachable with a VLAN using MVRP on a netkit device created with
+IFLA_NETKIT_HEADROOM of 65506 or more, since netkit_new_link() in
+drivers/net/netkit.c accepts any u16 value. The MTU clamp does not affect it.
+
+Would a limit on needed_headroom where it is configured, similar to
+ip_tunnel_limit_headroom(), be the right place to handle this?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230041733.1521823-1-love09010224%40uos.ac.kr
