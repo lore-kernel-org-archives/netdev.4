@@ -1,68 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798794825;
-	b=dX67GCDPyD9tHSeG59NRiCU2qb8Miq6Urd35jbf4JbdCq0ApIDkjxmWNbrvVdqzx0hyp
-	 QNFpL5PaN/sxZq3C9fOkOehWaKP6HZeLeqaI29lflqhOWE1N6frr56jf4sMae9m6swHUf
-	 Qo9W8F4z2RXc6CVMcWjatLZy31socKzKBUyLPcb4QfQKFv3OdAgJCm+OaZVJAot3N768w
-	 1YWtAg9BrlyrvvgDUT9fkXJlpkg/bsfeILXsZOxepDuND73z3S+MW1Xm9S2IHZjkJqIdJ
-	 tZG88g8goNx6oKsc4koJUWj+imsoZWCSyrpH9oPB2DlJw/LA5uM/tQ2lsseuS+VhlVg==
+	t=1798795035;
+	b=nmLsJvVXFe1zSBHq6Nf9Td2oqp6Fc/B1/rBytAObLegecuflhUfDvbePVay16/DyRtHQ
+	 d/XLmAbq824FBKjuX3K/fuzhTA8aQtZj2k3HSCBjXvUZwbA2x44/FSGmKUHo43aTkAoIw
+	 kuWnbmlhKILz+XaPFoymsPTZf19hE6hVo0a+h1lG205WjzZbmjXcoRtFE90tdD4dBNR43
+	 6ROOYtt0qeCi2Ff/WHl3fATROwRFUgjkd+cx/UmHyjGrfFrmdFrUaDaXT+K1Hhwa2rzok
+	 jyVsXUefoefhH6uMyHNjAzF949MHEinmHq0ZnmUb48CJaggICREP4MHpG7gYC7uO0Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798794825;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=4n5n+TNf9r2AkYTecnMt4s781xQbkUzPkRNpjI8VHg8=;
-	b=5U7guj5kIWauGRrdX5K635BVmYXCTJRabgrlrDfiVCG4O69ZxGC1+CtnaVTMLomEtwum
-	 dgpMtyhr9ADuVjsaG0WRiHEMnG/mqy8YsRrmXvZQo0AhhqaQzStlqUO1CaP1/2f4Oq4Yb
-	 d1IwmoYKRU4ZtMdcaLhqtt03y2njIwRP7OIRMHhu738qTES2c3Tp6RowwoJ5yYgjOUvHc
-	 5rlVsPaWVV98hUquuUvhkhrAdQozFqkgjfKXUd+0VfTYde5+HNectL6DKDvmaEDmXUrR9
-	 imvbXUizNwGgT+W3FfvfdtVBJjblMhR6YHWZ/qO3rwSrMdGuRaxHQkYKQB3lzO75t4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795035;
+	h=DMARC-Filter:X-Envelope-To:X-Envelope-To:Received:X-Mizu-Trace-ID:
+	 X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UAVr+V9/as1yT03u0X0nAl/Tx+gG8P10o+XDonUd9+o=;
+	b=TycTizXXGVThmdCc47WcpCEdXp8CU3SWHA+HIcTj7DMD3sm8uZe0d9pNyRufEQqW1D1W
+	 OvX0YrxffkYHKA+pcNZzCnt2/0kid7XTq4ZDBIKxTKWExMFG5FOA2yFzcniwSOfjY8iHt
+	 Bu9/MZwkHEru6RAzVnoOJZc5MWfA8jnVLLAhPPA+b1lXmZW8yvqw5wpJhfezI8IqQINbN
+	 R4RGsk4Vd1ytVx5Z/f1GgC9K+ECjOqHeEc4CuCf3jo6mBtNO77Q6xTyBtdiywK7Zg4H76
+	 J/iJLMuclcVgteLw/LEzSKHPb6Ik32VHFJxROXwRShEf1mQKD/hoq8WEP6yx/U8bXnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=DE6MvtQ9;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3DC9606A31F;
-	Fri,  1 Jan 2027 09:13:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3DC9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=DE6MvtQ9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=4n5n+TNf9r2AkYTecnMt4
-	s781xQbkUzPkRNpjI8VHg8=; b=DE6MvtQ9XyFYdKO4G2byibf20cDkxOJHzOShG
-	EZ76U8LLmpAQNEUH3NLffHMFGrUtr+LP86TztLJkF7zwB4EtWUBHnNZCYMoaZ752
-	akAUeOShVueVxXgfipcIeePPvPCdJOXTmEl/QsOQ/FJvsMxgz4VsfE9Vvmbc9Ae8
-	S08Ijw=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgAXxx5Bbjdra4rLAA--.4363S2;
-	Fri, 01 Jan 2027 17:13:37 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.96.199])
-	by mtasvr (Coremail) with SMTP id _____wCXn18lbjdrkH8uAQ--.9702S5;
-	Fri, 01 Jan 2027 17:13:36 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Jeremy Kerr <jk@codeconstruct.com.au>,
- Matt Johnston <matt@codeconstruct.com.au>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] net: mctp: i3c: separate per-bus device list lock
- from busdevs_lock
-Date: Fri, 01 Jan 2027 17:13:04 +0800
-Message-ID: <179879478468.8468.3331336987722271757@whu.edu.cn>
-In-Reply-To: <20261230103437.7e8fec36@kernel.org>
-References: <179787429364.243262.16531032434996920426@whu.edu.cn>
- <9bd2071733d61474a029ac6ce471d6c3aa1a06e6.camel@codeconstruct.com.au>
- <179792231619.288180.4602136242679614453@whu.edu.cn>
- <20261230103437.7e8fec36@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	arc=none smtp.remote-ip=95.215.58.164
+Received: from out-164.mta1.migadu.com (unknown [95.215.58.164])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54EB5606A685
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 09:17:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54EB5606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+X-Envelope-To: netdev@vger.kernel.org
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 952b429a0f593a0e;
+	Fri, 01 Jan 2027 09:17:05 +0000
+X-Mizu-Trace-ID: 952b429a0f593a0e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <0a6778f3-85bb-44d9-916a-1eb6575c22b2@linux.dev>
+Date: Fri, 1 Jan 2027 17:16:59 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,33 +48,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgAXxx5Bbjdra4rLAA--.4363S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYR7k0a2IF6F4UM7kC6x804xWl1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2
-	x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVWx
-	JVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
-	CE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vI
-	r41l42xK82IY6x8ErcxFaVAv8VW8CwCF54CYxVAaw2AFwI0_JF0_Jw1l4c8EcI0Ec7CjxV
-	Aaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1l
-	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
-	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Xr0_Ar1lIxAIcVC0I7IY
-	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
-	Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
-	yTuYvj4RR_MaDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcTCGs2dWcTSAAAsJ
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
+To: James Carlson <carlsonj@workingcode.com>, james@jamessawyer.co.uk,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Paul Mackerras <paulus@ozlabs.org>
+Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+ <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
+ <a13e39a9-00ac-4cc7-aecb-69e5dbdd22e9@workingcode.com>
+Content-Language: en-US
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <a13e39a9-00ac-4cc7-aecb-69e5dbdd22e9@workingcode.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Jakub,
+Hi,
 
-Indeed -- I checked netdev/net.git and Felix's commits (including
-9e50f59f80d8 and 3282dbe6cac4) already fixed both the busdevs_lock
-deadlock and the mctp_i3c_remove() drvdata race.  Please drop this
-patch; no respin is needed.
+On 1/1/2027 3:07 AM, James Carlson wrote:
+> On 12/30/26 4:09 AM, Qingfang Deng wrote:
+>>>   drivers/net/ppp/ppp_generic.c | 16 ++++++++++++++++
+>>>   1 file changed, 16 insertions(+)
+>>
+>> I don't think PPP Multilink has any active Linux users these days, as 
+>> it was designed for slow serial links, not for modern networks.
+>>
+>> Given that it's outdated, unmaintained, and flawed, I'll consider 
+>> removing it sometime later.
+> 
+> I'd agree with that. Though it's designed in a fairly general-purpose 
+> way, the big motivator for multilink PPP was ISDN. The residential 
+> version of ISDN ("Basic Rate ISDN" - BRI) had two 64kbps synchronous 
+> channels that were just about perfect for multilink.
+> 
+> It's technically possible to do multilink PPP using other serial 
+> connections, but it comes with issues that make it less advantageous. In 
+> particular, any variance in delay between the links gets magnified by 
+> reassembly and avoidance of reordering, which means that if you have 
+> typical error-correcting modems in the way, it won't be pretty.
+> 
+> Given that ISDN carrying PPP (sync HDLC, V.120, V.110) has pretty much 
+> run its course almost everywhere in the world -- I think plain old dial- 
+> up is more common at this point -- I'd be surprised if anyone needs it 
+> except for a very niche application. And even then, you might well be 
+> better off with good OS support for parallel links at the network (IP) 
+> layer rather than down in the data-link layer.
+> 
+> It had a good run.
+
+Thank you for the information. The Linux ISDN subsystem was removed on 
+Linux 7.1, which gives us a good reason to remove multilink PPP too.
 
 Best regards,
-Keqin Zhang
-
+Qingfang
