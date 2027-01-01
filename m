@@ -1,105 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798766563;
-	b=dBJ/b12MVdyDIn03gdLJClNPAwh3JSsOPu2dp9+wtjpijZ3A+YdGYH+Atd92a2KzCiZf
-	 QRaw/JUUq61Tfrkl/FDpBEYACpEEkJrM+cYhrHz2TZe1ZExaOOWnAZqmZol2hzktM0f+0
-	 sI+8a5B9mtNXNP6VvmoQpi5EzyDxGVbL5p4RYZJETv0xr3cjuLzA9M7HDyQQL4sgy6wJJ
-	 1OpgycBQh9gR7h3EWHTyerQ0Cyc8qMPKhHm3ECsJSUXx2YrMyP58YrT9a9vjQ6rCeTdtV
-	 OZORn/hn9gkXRoYLQYxx1hSSpp50cwIjVrHdtS2mowWAd0RtdTOl2SFxcWaqyyRILVA==
+	t=1798767153;
+	b=Jm7fv1GK0Y34BqJtUDOVvHy4TJVeT5NIIo/TIu2/5fY5cPTiGljAuZfjsfTA9Oby83aR
+	 Lg7yIbp1Gzju3JFrCYFsHaEESe30i4IrO7b1eR/7svZhwmC8CZMY2nxLfvytkSKzAFfDJ
+	 tV9YJ3r4qiRWvR1HsDbRM61kT+mQ2w4JxVFaY80XpuxQ/1XiNXhBYdS2yZBDvPIahyzUA
+	 pTsxFSNCOZM2Uf9ekw5DEeFpZvqcEg4hwFfQEcHuibS17h1nmn4QFSg7bXyTxKpY90Q7x
+	 jqA33wrRM6uCFIVbWfINz3h3HrvmfCPhs4Rl/SaPrJ+Ju4Y7hkIbBopKfcos5EHV3ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798766563;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FgRo2Tr8j5UQm59cvDzrEj8solY3Nqy85TLd0ksb4Wc=;
-	b=xCDNAayW1t+z2Uu90fxpWSQxxEg6BbfhVa8WQEIawmhNfqT3hfwCOW52fi1HlKr05hnh
-	 mnKwcyHbkQ0mi2uQWnrZbn+sMBwEOSiheetnTUxw03urYj6pvwEo65/rP7pRp6ZZWSAuB
-	 oD23Ca+vhFecdFAjc6H1iblvRwCVkxN+u7GGX/ASr5PszgTsko7XwRp/Z86wczCzZGjs8
-	 7lE7Ryj0eZWIMxLUyTLiCyXA+kHXlUKLuP2FPSHfejGtyRDH1JfLCdyObbUL+VMhZKKdb
-	 zE1mOqzlBv0FglAiNkM329h2zhMX9PSMEdUyKnxqCvltg+TjPmds/ltPKxGJmJ+D9ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798767153;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=o8gUjMgsojn2i1WGfr9XwFV2QQpPtwqRrwgyccXvHBY=;
+	b=u2FtEXnbpsYQ+5wF6zivP4InxWtwGStUFqooaDxXVnhTo6awNSppg0k/m31rtJm6odbF
+	 0BCfbq5juUZ6unoCRYRG8RFAw8bmTCsME7XL8CtWlClkBzLB21+JIdaXIvfUqbBRaAS0Z
+	 fTEv3hACyOsRMAFVCg6cBBiNP0Sf0wMoHyuy+eNXb8MqXD5XY6+72Yw2gQrkxb8yEeQWu
+	 WRLxTsfhkfoyEQkQi9BGgchDNyATFKlwVSchGVIWQllG9PPTgyy/nhFqKg84uCKF4boif
+	 qpNkLVvnkKzb7WEbbEM0XT2tLHq4a+bJEtKYU0XFev/CNDvACTH4w9Os+OLvDuNS1iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g5GKfUFB;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C73B606A684
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 01:22:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C73B606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g5GKfUFB
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so2991351b3a.2
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:22:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798766562; x=1799371362; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FgRo2Tr8j5UQm59cvDzrEj8solY3Nqy85TLd0ksb4Wc=;
-        b=g5GKfUFBM3YONKmFO2wrwBsrRY8ypeGPWay+LBFdvH6DX23pEJP+W4yaSWQhF+3MNY
-         AgxfoIciQVcXjHJ+K7rq1mxqtyjlOxoaac9peVmB/53lMyZeOMVeliERziO4P33swPHp
-         HCA+azNh5PbWKGIAOXl3vSQw7FLdeyRkyNw41k8csQ+Uz6Hf08NT9jxk1GJNGq14pvyI
-         11pyksmbbdIcV9tG1BImNWs4C7m1lr4zO/O3QmRcP8x2NURm1qiowzXnU2rsORjmL1p2
-         dxFIl+tBz2KaGQTobILUYPIjeMN8j5vgZu8R9D0qjSHLFhAWA42H7ofYWqZ2IkKU0kSA
-         lS1w==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92165606A685
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 01:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92165606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-5804db92640so9642237b6e.2
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:32:33 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798766562; x=1799371362;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FgRo2Tr8j5UQm59cvDzrEj8solY3Nqy85TLd0ksb4Wc=;
-        b=0wSoJkdCkQvw+56Smlq/LgTou75QFg4QmWRpZpAO2srgiE66xrwBdY7QcGX+jdqJAW
-         6OzBKo6pPa8GBb/AfNawbauMErsmxPklmPcs58qCP4/Iy662QXJylc1z0ydTH13od6sj
-         gSubb/n493RIUK7z7DpwuNgr2fnlpCmOmsN9rhNs7ESPxxIPRlGYQBPwJfd7gpcHLVpE
-         ODvYQ9GjnCDgHX7AXlQW4SgztcFLmH/lU5xt1ZUwTfrJo6dtQb48HKtOLZvzlbHpwN+8
-         dlNOFVJCmwIzziwbwQc5UI3/1hyiCyJpK8lKeLSL/oIO2IATNrTd7e/dd97rWxkDJJan
-         7EqA==
-X-Forwarded-Encrypted: i=1; AL+hErFZje9D7F7umVlQk6HzH+Jo2TTeJnf1JzyxiOC0XHHWu79aPTldCqYr0ZUGlxGC0818Ld/5foc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbTHyKRUoCbERTvP9zkt0KyoP7emPLxdJ7+aGX+Z2OWON0iJ6o
-	J7qqGOeOf1wfDUnQAZyst4MQ4O/T1Nxh8rbwHkiJSrYstczRV9xST6Oy
-X-Gm-Gg: AZFdTZdCr9tVhTH7zCVDgwTl4XD9dDJhZbzVtbcCRR91ErKl30FPzKWxp6vP1DqpC/0
-	acRawOabbRrmyNrSgMec7v9rvOGhb4ekfs0kFcta5MUGqaqbUaEU5fOVGVTJ0GIYcLA96z56iNj
-	2/CbXD3gDxBHM1Y3+kcGvyYapK0WNPSwxlQ1/inwlKBcyGUWiBknOrAL6bWzCDiiyY8ShewoYRS
-	PX1wi0X21sGv+/1hkEbX8ZFtO/uKRhbcVBU1oWXJYMF6Vd1L2qJpV1S6KMZezL/CgHywac01DsD
-	H0p71JG3qdNo7q3IFoEXzD8gNp8cVVx14WA1LeQFtn+XDFHtag6OkootPzrn691++iZY8cUrBxB
-	tysOXJyH7TqkIc4NEMHZUKQQXDC1ZzXFwWm+cG1Nx6oFpSyvbgUc00EiqY+PmiCVs/opQxwizuj
-	uvPxXGo4Z3bkCP+XWWYcoHA9q/NImAet+hrED7wyI5xLJoHAUwNNCGP6LXKngrtzXYkwgFdDbLS
-	5wUE9a/3WyRIML+mu5wCQ6Ii1HUfXAWnW73L9nd7Sb01cT5cBDxwCdowVtwBYDLcXESFqKfDSeF
-	fbfRB74FN0pEWTMz/4OAmhkeWDtbVBlN8Wh4sW7Zc2zm+zhNMaAdcpfvYZO0172rkw==
-X-Received: by 2002:a05:6a00:98f:b0:8ef:f4b:c49b with SMTP id d2e1a72fcca58-8f274e27fa0mr23319286b3a.45.1798766561790;
-        Thu, 31 Dec 2026 17:22:41 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628e3edsm28258512b3a.45.2026.12.31.17.22.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 17:22:41 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Stanislav Fomichev <sdf@fomichev.me>
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v4] xsk: don't expose the TX metadata address as a hardware timestamp
-Date: Fri,  1 Jan 2027 10:22:34 +0900
-Message-ID: <20270101012234.713-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+        d=1e100.net; s=20260707; t=1798767152; x=1799371952;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=o8gUjMgsojn2i1WGfr9XwFV2QQpPtwqRrwgyccXvHBY=;
+        b=vyq3+5X/HJEnkLkj0SStz3oU8rjcEE5b35bLc5ZNJHZbScO5TLKwOnY4rXOyE84IGk
+         A/hQHLlPQvhOLN+RHBOGEM4e7l9RogE7P08iGw0/WL46WClgiMkZ2Msj4kp8TsVqtdEs
+         V00YVfultxrEIrLBVxIn129M6JShIX9zHt6oXVP1lr66iOpwY1VNlTeYW/DEPH4jNBZu
+         tge1B8rbW0T8Vod06TKnox7OuZ7ySM90qc5E0RsaSv0vHK/cHiphS2Y3JXC5lOxpjEw/
+         oBXcXL3Xmif3lLWDuAeWq4AyOiuOZ0aDNLa4mGTCO7+zFh2y0PZ4rdMaOqdB7Fd88jMH
+         gZ2A==
+X-Forwarded-Encrypted: i=1; AL+hErFw89UKGGGZbCREMyMGSZ8qcu//yH4Rlt5iXdUo33n09aSJWwEhpbQIeU5cCFsf/NPowXinQBw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHr3SkSQVWB5x0gRYOoxaexutuY2WVOhiWguEh2fUOvix527//k
+	gfbnVGRbwpYfBolUwr67zYhJeblM6RyGgiupx+nJj5zjYI6zvkuL+WyYZWOTr8hwLDyHYsQAc6+
+	YqLzhYYKBaNyRvpzby6b6z+DKCQbfpcPj5BA/dS/EmcxW+TEiNQkdym3RwBQ=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,223 +58,278 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:1a1b:b0:598:ab90:3d40 with SMTP id
+ 5614622812f47-598ab903fbfmr4181158b6e.4.1798767152622; Thu, 31 Dec 2026
+ 17:32:32 -0800 (PST)
+Date: Thu, 31 Dec 2026 17:32:32 -0800
+In-Reply-To: <6b348702.be6d0952.1f44bd.0027.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b370230.2bb10d91.2b21c9.0297.GAE@google.com>
+Subject: Re: [syzbot] [wireless?] general protection fault in
+ __simple_recursive_removal (3)
+From: syzbot <syzbot+e702b8d949d476344187@syzkaller.appspotmail.com>
+To: benjamin.berg@intel.com, dakr@kernel.org, driver-core@lists.linux.dev, 
+	gregkh@linuxfoundation.org, gregory.greenman@intel.com, johan@kernel.org, 
+	johannes.berg@intel.com, linux-kernel@vger.kernel.org, 
+	linux-wireless@vger.kernel.org, miriam.rachel.korenblit@intel.com, 
+	netdev@vger.kernel.org, rafael@kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-xsk_skb_metadata() stores the kernel address of the completion timestamp
-field in skb_shinfo(skb)->xsk_meta, which is in a union with hwtstamps.
-That is fine while the skb belongs to the sender. But a packet sent over a
-virtual device such as veth is received with the same shared info, and
-clones for packet sockets share it as well. A socket with
-SOF_TIMESTAMPING_RAW_HARDWARE then gets the address as the hardware
-timestamp of the packet:
+syzbot has found a reproducer for the following issue on:
 
-  hardware timestamp -47801047.176400072 is address 0xff562d33803000c8
+HEAD commit:    98540d5e5c12 Merge tag 'exfat-for-7.5-rc1' of git://git.ke..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=16a2e075580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=465b6c0a6f7d237e
+dashboard link: https://syzkaller.appspot.com/bug?extid=e702b8d949d476344187
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15646f83580000
 
-An unprivileged user can do this in a user and network namespace. It tells
-them where the kernel maps the umem, that is memory whose content they
-control.
+The issue was bisected by AI to:
 
-The skb destructor already knows the umem address of the packet, and the
-metadata is at a fixed offset in front of it. So don't store the pointer,
-but calculate it in the destructor. Packets with a requested timestamp get
-their own destructor for that, so nothing else has to be stored. The
-hwtstamps field then stays zero.
+commit 0a3d898ee9a8303d5b3982b97ef0703919c3ea76
+Author: Benjamin Berg <benjamin.berg@intel.com>
+Date:   Wed Dec 20 02:38:01 2023 +0000
 
-On 64-bit, destructor_arg holds the address itself, and its lowest bit is
-a flag. An odd address loses that bit, and its timestamp would be written
-one byte too low. So store such an address in struct xsk_addrs, like all
-addresses on 32-bit. The completion ring then also returns it unchanged.
+    wifi: mac80211: add/remove driver debugfs entries as appropriate
 
-Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
-Cc: stable@vger.kernel.org
-Acked-by: Stanislav Fomichev <sdf@fomichev.me>
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-v4:
- - Add a comment about odd addresses, and the Acked-by (Stanislav Fomichev)
- - Move the note about the AI assistant below the ---. The code is the same
-v3: https://lore.kernel.org/netdev/20261230183650.896-1-sbfmt06@gmail.com/
- - Use a separate destructor for packets with a timestamp, so no bit is
-   needed (Stanislav Fomichev)
- - Keep only the check for odd addresses from v2
-v2: https://lore.kernel.org/netdev/20261229140122.707-1-sbfmt06@gmail.com/
-v1: https://lore.kernel.org/netdev/20261228121924.1200-1-sbfmt06@gmail.com/
+reasoning:      https://syzkaller.appspot.com/ai_job?id=a31853ba-b09b-48fb-acf1-a17308c8842c
 
-6.18.y has the same bug, but the code around it differs, so this patch will
-need a backport there.
+AI-generated root cause summary:
+ieee80211_debugfs_remove_netdev() and ieee80211_debugfs_recreate_netdev() in
+net/mac80211/debugfs_netdev.c recursively delete sdata->vif.debugfs_dir (which
+destroys stations/ and every child sta->debugfs_dir) without clearing or
+recreating sta->debugfs_dir on existing sta_info entries belonging to sdata.
+When drv_remove_interface() invokes ieee80211_debugfs_recreate_netdev() while
+stations remain alive (such as during __ieee80211_suspend() via debugfs
+reset_write or ieee80211_reconfig() rollback), sta->debugfs_dir becomes a
+dangling pointer to a killed/freed dentry with d_inode == NULL. Later station
+teardown in ieee80211_sta_debugfs_remove() passes that stale dentry to
+debugfs_remove_recursive() -> __simple_recursive_removal(), crashing on a NULL
+inode dereference in inode_lock_nested().
 
-The bug was found, and this fix and changelog were written, with the help of an
-AI assistant (Claude). It was tested in QEMU, on x86-64 over veth and virtio-net
-with KASAN and with PREEMPT_RT, and on 32-bit x86 over virtio-net and e1000,
-with single and multi-buffer packets, in aligned and unaligned mode.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e702b8d949d476344187
 
- include/linux/skbuff.h |  5 +---
- net/xdp/xsk.c          | 61 +++++++++++++++++++++++++++++-------------
- 2 files changed, 44 insertions(+), 22 deletions(-)
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+e702b8d949d476344187@syzkaller.appspotmail.com
 
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 4ad79de78f0..c4199d4e3c0 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -613,10 +613,7 @@ struct skb_shared_info {
- 	/* Warning: this field is not always filled in (UFO)! */
- 	unsigned short	gso_segs;
- 	struct sk_buff	*frag_list;
--	union {
--		struct skb_shared_hwtstamps hwtstamps;
--		struct xsk_tx_metadata_compl xsk_meta;
--	};
-+	struct skb_shared_hwtstamps hwtstamps;
- 	unsigned int	gso_type;
- 	u32		tskey;
- 
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 1e9f243de05..801f792a650 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -836,7 +836,11 @@ static struct xsk_addrs *xsk_addrs_alloc(struct sk_buff *skb)
- 
- static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr)
- {
--	if (IS_ENABLED(CONFIG_64BIT)) {
-+	/* The lowest bit marks an address that is stored directly. So store an
-+	 * odd address in struct xsk_addrs, because
-+	 * xsk_skb_complete_tx_timestamp() needs the exact address.
-+	 */
-+	if (IS_ENABLED(CONFIG_64BIT) && likely(!(addr & 0x1UL))) {
- 		skb_shinfo(skb)->destructor_arg = (void *)((uintptr_t)addr | 0x1UL);
- 		return 0;
- 	}
-@@ -918,22 +922,40 @@ static void xsk_cq_cancel_locked(struct xsk_buff_pool *pool, u32 n)
- 	spin_unlock(&pool->cq->cq_cached_prod_lock);
- }
- 
--INDIRECT_CALLABLE_SCOPE
--void xsk_destruct_skb(struct sk_buff *skb)
-+static void xsk_skb_complete_tx_timestamp(struct sk_buff *skb)
- {
--	struct xsk_tx_metadata_compl *compl = &skb_shinfo(skb)->xsk_meta;
-+	struct xsk_buff_pool *pool = xdp_sk(skb->sk)->pool;
-+	struct xsk_tx_metadata *meta;
-+	struct xsk_addrs *xsk_addr;
-+	u64 addr;
- 
--	if (compl->tx_timestamp) {
--		/* sw completion timestamp, not a real one */
--		*compl->tx_timestamp = ktime_get_tai_fast_ns();
-+	if (likely(xsk_skb_destructor_is_addr(skb))) {
-+		addr = xsk_skb_destructor_get_addr(skb);
-+	} else {
-+		xsk_addr = (struct xsk_addrs *)skb_shinfo(skb)->destructor_arg;
-+		addr = xsk_addr->addrs[0];
- 	}
- 
-+	meta = xsk_buff_raw_get_data(pool, addr) - pool->tx_metadata_len;
-+	/* sw completion timestamp, not a real one */
-+	meta->completion.tx_timestamp = ktime_get_tai_fast_ns();
-+}
-+
-+INDIRECT_CALLABLE_SCOPE
-+void xsk_destruct_skb(struct sk_buff *skb)
-+{
- 	xsk_cq_submit_addr_locked(xdp_sk(skb->sk)->pool, skb);
- 	sock_wfree(skb);
- }
- 
-+static void xsk_destruct_skb_tx_stamp(struct sk_buff *skb)
-+{
-+	xsk_skb_complete_tx_timestamp(skb);
-+	xsk_destruct_skb(skb);
-+}
-+
- static int xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
--			     u64 addr)
-+			     u64 addr, bool tx_timestamp)
- {
- 	int err;
- 
-@@ -946,7 +968,8 @@ static int xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
- 	skb->dev = xs->dev;
- 	skb->priority = READ_ONCE(xs->sk.sk_priority);
- 	skb->mark = READ_ONCE(xs->sk.sk_mark);
--	skb->destructor = xsk_destruct_skb;
-+	skb->destructor = tx_timestamp ? xsk_destruct_skb_tx_stamp :
-+					 xsk_destruct_skb;
- 	return 0;
- }
- 
-@@ -962,7 +985,7 @@ static void xsk_drop_skb(struct sk_buff *skb)
- 
- static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
- 			    struct xdp_desc *desc, struct xsk_buff_pool *pool,
--			    u32 hr)
-+			    u32 hr, bool *tx_timestamp)
- {
- 	struct xsk_tx_metadata *meta = NULL;
- 	u16 csum_start, csum_offset;
-@@ -991,9 +1014,7 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
- 
- 	if (flags & XDP_TXMD_FLAGS_LAUNCH_TIME)
- 		skb->skb_mstamp_ns = READ_ONCE(meta->request.launch_time);
--	if (!(flags & XDP_TXMD_FLAGS_TIMESTAMP))
--		meta = NULL;
--	xsk_tx_metadata_to_compl(meta, &skb_shinfo(skb)->xsk_meta);
-+	*tx_timestamp = flags & XDP_TXMD_FLAGS_TIMESTAMP;
- 
- 	return 0;
- }
-@@ -1073,7 +1094,8 @@ static int xsk_skb_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
- }
- 
- static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
--					      struct xdp_desc *desc)
-+					      struct xdp_desc *desc,
-+					      bool *tx_timestamp)
- {
- 	struct xsk_buff_pool *pool = xs->pool;
- 	u32 hr, len, ts, offset, copy, copied;
-@@ -1095,7 +1117,8 @@ static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
- 
- 		skb_reserve(skb, hr);
- 		if (desc->options & XDP_TX_METADATA) {
--			err = xsk_skb_metadata(skb, buffer, desc, pool, hr);
-+			err = xsk_skb_metadata(skb, buffer, desc, pool, hr,
-+					       tx_timestamp);
- 			if (unlikely(err)) {
- 				kfree_skb(skb);
- 				return ERR_PTR(err);
-@@ -1153,10 +1176,11 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- {
- 	struct net_device *dev = xs->dev;
- 	struct sk_buff *skb = xs->skb;
-+	bool tx_timestamp = false;
- 	int err;
- 
- 	if (dev->priv_flags & IFF_TX_SKB_NO_LINEAR) {
--		skb = xsk_build_skb_zerocopy(xs, desc);
-+		skb = xsk_build_skb_zerocopy(xs, desc, &tx_timestamp);
- 		if (IS_ERR(skb)) {
- 			err = PTR_ERR(skb);
- 			skb = NULL;
-@@ -1185,7 +1209,8 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 
- 			if (desc->options & XDP_TX_METADATA) {
- 				err = xsk_skb_metadata(skb, buffer, desc,
--						       xs->pool, hr);
-+						       xs->pool, hr,
-+						       &tx_timestamp);
- 				if (unlikely(err))
- 					goto free_err;
- 			}
-@@ -1224,7 +1249,7 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 	}
- 
- 	if (!xs->skb) {
--		err = xsk_skb_init_misc(skb, xs, desc->addr);
-+		err = xsk_skb_init_misc(skb, xs, desc->addr, tx_timestamp);
- 		if (unlikely(err))
- 			goto free_err;
- 	}
--- 
-2.43.0
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 0a3d898ee9a8 ("wifi: mac80211: add/remove driver debugfs entries as appropriate")
 
+==================================================================
+BUG: KASAN: slab-use-after-free in instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
+BUG: KASAN: slab-use-after-free in atomic_long_inc include/linux/atomic/atomic-instrumented.h:3591 [inline]
+BUG: KASAN: slab-use-after-free in dget include/linux/dcache.h:549 [inline]
+BUG: KASAN: slab-use-after-free in __simple_recursive_removal+0x42/0x5c0 fs/libfs.c:576
+Write of size 8 at addr ffff888073926d80 by task syz-executor956/6072
+
+CPU: 0 UID: 0 PID: 6072 Comm: syz-executor956 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_address_description mm/kasan/report.c:378 [inline]
+ print_report+0x13d/0x4b0 mm/kasan/report.c:482
+ kasan_report+0xdf/0x1c0 mm/kasan/report.c:595
+ check_region_inline mm/kasan/generic.c:186 [inline]
+ kasan_check_range+0x10f/0x1e0 mm/kasan/generic.c:200
+ instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
+ atomic_long_inc include/linux/atomic/atomic-instrumented.h:3591 [inline]
+ dget include/linux/dcache.h:549 [inline]
+ __simple_recursive_removal+0x42/0x5c0 fs/libfs.c:576
+ debugfs_remove+0x5d/0x80 fs/debugfs/inode.c:792
+ ieee80211_sta_debugfs_remove+0x38/0x80 net/mac80211/debugfs_sta.c:1316
+ __sta_info_destroy_part1+0x679/0x1920 net/mac80211/sta_info.c:1501
+ __sta_info_flush+0x3af/0x720 net/mac80211/sta_info.c:1919
+ sta_info_flush net/mac80211/sta_info.h:1010 [inline]
+ ieee80211_del_station+0x98/0xc0 net/mac80211/cfg.c:3011
+ rdev_del_station net/wireless/rdev-ops.h:230 [inline]
+ nl80211_del_station+0x595/0x930 net/wireless/nl80211.c:10294
+ genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
+ genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
+ genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
+ netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
+ genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
+ netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+ netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
+ netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x49e/0x4f0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0xe0/0x1c0 net/socket.c:2284
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f24f0d7e977
+Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+RSP: 002b:00007ffccbd1abc0 EFLAGS: 00000202 ORIG_RAX: 000000000000002c
+RAX: ffffffffffffffda RBX: 000055558ec45400 RCX: 00007f24f0d7e977
+RDX: 000000000000001c RSI: 00007ffccbd1d0d0 RDI: 0000000000000003
+RBP: 00007ffccbd1cfd0 R08: 00007ffccbd1ac14 R09: 000000000000000c
+R10: 0000000000000000 R11: 0000000000000202 R12: 00007f24f0dba1fd
+R13: 00007ffccbd1d0d0 R14: 00000000000007d0 R15: 00007f24f0dba1e8
+ </TASK>
+
+Allocated by task 6072:
+ kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
+ kasan_save_track+0x14/0x40 mm/kasan/common.c:79
+ unpoison_slab_object mm/kasan/common.c:354 [inline]
+ __kasan_slab_alloc+0x89/0x90 mm/kasan/common.c:380
+ kasan_slab_alloc include/linux/kasan.h:258 [inline]
+ slab_post_alloc_hook mm/slub.c:4769 [inline]
+ slab_alloc_node mm/slub.c:5093 [inline]
+ kmem_cache_alloc_lru_noprof+0x265/0x6a0 mm/slub.c:5126
+ __d_alloc+0x2c/0x260 fs/dcache.c:2220
+ d_alloc+0x4a/0x200 fs/dcache.c:2326
+ lookup_one_qstr_excl+0x171/0x250 fs/namei.c:1842
+ __start_dirop fs/namei.c:2984 [inline]
+ start_dirop+0x59/0xb0 fs/namei.c:3006
+ simple_start_creating+0xf9/0x110 fs/libfs.c:2285
+ debugfs_start_creating.part.0+0x7b/0x150 fs/debugfs/inode.c:401
+ debugfs_start_creating fs/debugfs/inode.c:375 [inline]
+ debugfs_create_dir+0x6c/0x440 fs/debugfs/inode.c:581
+ ieee80211_sta_debugfs_add+0x13b/0x950 net/mac80211/debugfs_sta.c:1291
+ sta_info_insert_finish net/mac80211/sta_info.c:1083 [inline]
+ sta_info_insert_rcu+0x19ab/0x33c0 net/mac80211/sta_info.c:1163
+ sta_info_insert+0x16/0xd0 net/mac80211/sta_info.c:1168
+ ieee80211_add_station+0x58e/0x980 net/mac80211/cfg.c:2990
+ rdev_add_station net/wireless/rdev-ops.h:219 [inline]
+ nl80211_new_station+0x15ae/0x24b0 net/wireless/nl80211.c:10219
+ genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
+ genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
+ genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
+ netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
+ genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
+ netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+ netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
+ netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x49e/0x4f0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0xe0/0x1c0 net/socket.c:2284
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Freed by task 27:
+ kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
+ kasan_save_track+0x14/0x40 mm/kasan/common.c:79
+ kasan_save_free_info+0x3b/0x60 mm/kasan/generic.c:599
+ poison_slab_object mm/kasan/common.c:267 [inline]
+ __kasan_slab_free+0x73/0x90 mm/kasan/common.c:299
+ kasan_slab_free include/linux/kasan.h:240 [inline]
+ slab_free_hook mm/slub.c:2807 [inline]
+ slab_free mm/slub.c:6704 [inline]
+ kmem_cache_free+0x297/0x6b0 mm/slub.c:6848
+ rcu_do_batch kernel/rcu/tree.c:2651 [inline]
+ rcu_core+0x5f0/0x1220 kernel/rcu/tree.c:2920
+ handle_softirqs+0x216/0xa20 kernel/softirq.c:669
+ run_ksoftirqd kernel/softirq.c:1141 [inline]
+ run_ksoftirqd+0x38/0x60 kernel/softirq.c:1133
+ smpboot_thread_fn+0x41f/0xb90 kernel/smpboot.c:162
+ kthread+0x373/0x450 kernel/kthread.c:436
+ ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Last potentially related work creation:
+ kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
+ __kasan_record_aux_stack+0xba/0xd0 mm/kasan/generic.c:561
+ __call_rcu_common.constprop.0+0x7b/0x2b0 kernel/rcu/tree.c:3292
+ dentry_free+0x167/0x2c0 fs/dcache.c:548
+ dentry_kill+0x9d9/0x13a0 fs/dcache.c:1023
+ finish_dput fs/dcache.c:1220 [inline]
+ dput+0x194/0x3c0 fs/dcache.c:1261
+ find_next_child+0x175/0x260 fs/libfs.c:567
+ __simple_recursive_removal+0x2b8/0x5c0 fs/libfs.c:584
+ debugfs_remove+0x5d/0x80 fs/debugfs/inode.c:792
+ ieee80211_debugfs_remove_netdev net/mac80211/debugfs_netdev.c:1029 [inline]
+ ieee80211_debugfs_recreate_netdev+0xb5/0x1790 net/mac80211/debugfs_netdev.c:1048
+ drv_remove_interface+0x28f/0x610 net/mac80211/driver-ops.c:125
+ __ieee80211_suspend+0xbc4/0x1310 net/mac80211/pm.c:169
+ reset_write+0x7f/0x2a0 net/mac80211/debugfs.c:392
+ short_proxy_write+0x133/0x1a0 fs/debugfs/file.c:384
+ vfs_write+0x2aa/0x1040 fs/read_write.c:670
+ ksys_write+0x12a/0x250 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The buggy address belongs to the object at ffff888073926cc0
+ which belongs to the cache dentry of size 344
+The buggy address is located 192 bytes inside of
+ freed 344-byte region [ffff888073926cc0, ffff888073926e18)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x73926
+head: order:1 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+memcg:ffff888031e01101
+flags: 0xfff00000000040(head|node=0|zone=1|lastcpupid=0x7ff)
+page_type: f5(slab)
+raw: 00fff00000000040 ffff88801dbdf280 dead000000000100 dead000000000122
+raw: 0000000000000000 0000000200140014 00000000f5000000 ffff888031e01101
+head: 00fff00000000040 ffff88801dbdf280 dead000000000100 dead000000000122
+head: 0000000000000000 0000000200140014 00000000f5000000 ffff888031e01101
+head: 00fff00000000001 ffffffffffffff81 00000000ffffffff 00000000ffffffff
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000002
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 1, migratetype Reclaimable, gfp_mask 0xd20d0(__GFP_RECLAIMABLE|__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5730, tgid 5730 (syz-executor), ts 90731215932
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0xfd/0x120 mm/page_alloc.c:1893
+ prep_new_page mm/page_alloc.c:1901 [inline]
+ get_page_from_freelist+0xf24/0x31b0 mm/page_alloc.c:4030
+ __alloc_frozen_pages_noprof+0x2b0/0x3070 mm/page_alloc.c:5577
+ alloc_slab_page mm/slub.c:3432 [inline]
+ allocate_slab mm/slub.c:3547 [inline]
+ new_slab+0xb1/0x6d0 mm/slub.c:3598
+ refill_objects+0x109/0x440 mm/slub.c:7632
+ refill_sheaf mm/slub.c:2962 [inline]
+ __pcs_replace_empty_main+0x365/0x640 mm/slub.c:4871
+ alloc_from_pcs mm/slub.c:4947 [inline]
+ slab_alloc_node mm/slub.c:5081 [inline]
+ kmem_cache_alloc_lru_noprof+0x4bb/0x6a0 mm/slub.c:5126
+ __d_alloc+0x2c/0x260 fs/dcache.c:2220
+ d_alloc_pseudo+0x1c/0xc0 fs/dcache.c:2431
+ alloc_path_pseudo fs/file_table.c:407 [inline]
+ alloc_file_pseudo+0x118/0x290 fs/file_table.c:423
+ sock_alloc_file+0x50/0x210 net/socket.c:557
+ sock_map_fd net/socket.c:587 [inline]
+ __sys_socket+0x1c0/0x260 net/socket.c:1828
+ __do_sys_socket net/socket.c:1833 [inline]
+ __se_sys_socket net/socket.c:1831 [inline]
+ __x64_sys_socket+0x72/0xb0 net/socket.c:1831
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+page last free pid 1 tgid 1 ts 20967587778 stack trace:
+ reset_page_owner include/linux/page_owner.h:26 [inline]
+ __free_pages_prepare mm/page_alloc.c:1435 [inline]
+ free_pages_prepare+0x586/0xe00 mm/page_alloc.c:1480
+ __free_contig_range_common+0x14f/0x250 mm/page_alloc.c:7230
+ debug_vm_pgtable_free_huge_page mm/debug_vm_pgtable.c:980 [inline]
+ destroy_args+0xa8/0x770 mm/debug_vm_pgtable.c:993
+ debug_vm_pgtable+0x1d69/0x3490 mm/debug_vm_pgtable.c:1368
+ do_one_initcall+0xac/0x560 init/main.c:1422
+ do_initcall_level init/main.c:1484 [inline]
+ do_initcalls init/main.c:1500 [inline]
+ do_basic_setup init/main.c:1520 [inline]
+ kernel_init_freeable+0x733/0x7f0 init/main.c:1738
+ kernel_init+0x21/0x1e0 init/main.c:1628
+ ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Memory state around the buggy address:
+ ffff888073926c80: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
+ ffff888073926d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+>ffff888073926d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                   ^
+ ffff888073926e00: fb fb fb fc fc fc fc fc fc fc fc 00 00 00 00 00
+ ffff888073926e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+==================================================================
