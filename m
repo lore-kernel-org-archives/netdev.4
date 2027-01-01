@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798797586;
-	b=P1k0eMyG1KoD41TR8CfMKSFaY+NHiMDxf8SSsFj5atAIIDa6rCZ+QmGeP7FzW9D+hyMW
-	 onUu+zbKdbH9RII0jd5aUFQv8ox0JLI1PHssin05wdCkdQz4RZQ+f3YHjS/k55rWJOI44
-	 qjEjikCaWEeIKY/BN+Vi8Gahlp0Ee7ShNxqI0jEx1L/JVhk3u4IYTCbKOCNBquTLDOnBt
-	 C3N12r5OwBgezT01SnQrUggmc8D7FWeJjIlj5sJBcKjjH7uvCli2L8I1ThaziT0SJ2DLl
-	 hZEwL7XvmPhLaKWjUs3hL2xM0NshuTs0NIivOWNlek8IgxhyS0ucBKrqqUZqv7zu1Yw==
+	t=1798798312;
+	b=G2iLNLiNTGvOKvQECEpUoFlYScLt57ZkbZ2C9PpNeDINoFwLLyUFd2atXT96tXnNII8g
+	 zE11nurGJC/l3tU3+bbIG20QIeyyiPocYL0/YaEIZFE/5yDA37201oGZ1r2IFEATsvoln
+	 +CJyc17Ko3bWcLRkxABfffXCRNFjtzekl1aH1vugbK+7GjjObcoOoB92ovJNVJb2TiLaw
+	 0nsR5T68C0j31qL6d2SV61JL9Swc9R941pEC60yi5EvO/TJhvzJ8obFAgZVz79HnxWSZQ
+	 LOQmrzrTzXwgPJ6QLYonWtF8l96O5EFZi6f6NvmrcXOveDRySeK2VtaL14LvWgCTGJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798797586;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=Kloi72mZxgqhuDeKtLRd/MgEsypE9tBU2mXw+7CGoBxKB2qhwLlGS2/EslTvukGAbPS8
-	 w29FFzSvmpKyIuwb8LtmuLGwBWEHLsJe0yg2u4CPCufh8ryook0qHD1O2brYD5vrPgD/w
-	 YcisLt7nTRff9CHJp48D/Ugauj/nLZSzcTte6VjgPKMDtrELJnb87/S62T6FSB7PX/pN/
-	 79ldtVl6zj3P2f/R0FFs96UnNRiF+zGBcGXmr7Avllduw0vwyr2V/kzQvfxN9wAGi7OCR
-	 oov/EKYxi4stib7rz9kXPdZQc70d9dp7o3dmt3w69DVYslO2SzIXaWu96WC6sP+hU0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798312;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:DKIM-Signature;
+	bh=QKosmnWlNVN4FF424uKO5KPRqWwwCBYEVJMJhi39ADU=;
+	b=Rozm5/ThS2XX4OjZn/c4W6KGAKMy3vDL12e/O3ns59ratq9f1Zz9uV/Ut13SkYyucPjm
+	 TZNiitDtpQk9rPBqyjODswKYBAMApPppx3tWHmW/28VUsMHqlfL+kuU+/SAsGMz4lCFQL
+	 fUODI2wY85vLjPa6rr8oob62Lt1PnZhYWGmCgIxQ+YTha9Sx+nHve/XT2dps8h4AU8/MY
+	 mnXw/KPr9KxOQaCNG2rGANq6gM6oWVhd99D7OCnDPjEX326uXONOO8JmeY/i4GszelrYd
+	 POPWKxu1lG5C3ibm8jsuvicTC5qPb+cSPTVQgmrPaUb7OdMyjoyo+WEUl/Nux+tqEmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lo0p55m+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=XC+DNMTX;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EC22606A31F;
-	Fri,  1 Jan 2027 09:59:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20E8606A31F;
+	Fri,  1 Jan 2027 10:11:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D20E8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lo0p55m+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D69A71F000CA;
-	Fri,  1 Jan 2027 09:59:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798797586;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lo0p55m+Am6pzDiVzksz1UIpsauRQMMpsPBeEDY05ClLJ51Nax48frH14QcbgoMER
-	 /vqr07/EnYXw1wrLvmPcm7LXXijfpzXSYqIs296P+VjeqswB4X/UxJXBp82mdkzree
-	 8j6uGOQVz/eRFmTNVoAheZHRbDHYA4ZxlQWh21FqsQEMKmhZM1dafBOi0mov//eD9C
-	 mIfXxYYdsVNTAkMcxFPQUrZFUDyE4iNNjbDHyRNqEHkWEUETXKrIcjBpAV7cIlbqxM
-	 58m4ZvhEkQuCUB6rp1LMsreEMKv9cFHAa/KpUp2jq8Es8uyqjmMFK8/mGuzy/bqedS
-	 85d+Kk0A3j2sw==
-From: netdev-bot+sinfo@kernel.org
-To: Minxi Hou <houminxi@gmail.com>
-Cc: netdev@vger.kernel.org, aconole@ovn.org, davem@davemloft.net,
- dev@openvswitch.org, echaudron@ovn.org, edumazet@kernel.org, horms@kernel.org,
- i.maximets@ovn.org, i.maximets@redhat.com, jesse@nicira.com, jhs@mojatatu.com,
- kuba@kernel.org, linux-kselftest@vger.kernel.org, matttbe@kernel.org,
- pabeni@redhat.com, paulb@nvidia.com, shuah@kernel.org, stable@vger.kernel.org,
- tgraf@suug.ch, willemb@google.com, zoltan.kiss@citrix.com
-Subject: Re: [PATCH net v10 0/3] net: openvswitch: fix a feature leak on a
- failed change
-Date: Fri, 01 Jan 2027 09:59:44 +0000
-Message-ID: <179879758440.3287.789604633420568133@kernel.org>
-In-Reply-To: <cover.1798727565.git.houminxi@gmail.com>
-References: <cover.1798727565.git.houminxi@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=XC+DNMTX
+Received: from abreu.localdomain (dynamic-089-012-095-099.89.12.pool.telefonica.de [89.12.95.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 8B39E4C442F7FE;
+	Fri, 01 Jan 2027 11:10:59 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Eric Van Hensbergen <ericvh@kernel.org>,
+	Latchesar Ionkov <lucho@ionkov.net>,
+	Dominique Martinet <asmadeus@codewreck.org>,
+	Christian Schoenebeck <linux_oss@crudebyte.com>
+Cc: Xiaolei Wang <wangxiaolei01@kaihong.com>,
+	v9fs@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Paul Menzel <pmenzel@molgen.mpg.de>
+Subject: [PATCH] 9p/trans_virtio: Abort suspend for mounted channels, restore idle ones
+Date: Fri,  1 Jan 2027 11:10:23 +0100
+Message-ID: <20270101101024.133121-2-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261225061236.225560-1-wangxiaolei01@kaihong.com>
+References: <20261225061236.225560-1-wangxiaolei01@kaihong.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,26 +65,217 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798798260; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=QKosmnWlNVN4FF424uKO5KPRqWwwCBYEVJMJhi39ADU=; 
+	b=XC+DNMTXHVvzz+fnoXGYp1XbD6NI6d+NSaOG7nobLG3dl0qMua4J89d93JzpaYAV4LjMakU9Y/Mq
+	sah2cZC/x8E2G5fW8g+gJEwYt0+GYZOfGXcvsudNp6TmkMxpJdLvDlX9Xp3FJXMLE+bG5Sf/1cc+fu
+	xwv7jFryJeqpNW///T9RXWhVOG+s80GbuaqMoSP9d35uXQOaUNqtbiT17gkROd67PSFcvIdbUwFE5s
+	S48i6jbGn06GLK6LdfGCyHRJgjFJHUGKDNaQHegpEz/bDMk0QaASE+0aqpCJC7XqpJBOU9XOqK72RU
+	Qg6RxuWauPL6o7leBrXREekIs9ig/Txg==
 
-Hi!
+virtio-pci resets the device on hibernation, and on suspend unless the
+device sets No_Soft_Reset. As the 9p virtio driver has no .freeze and
+.restore callbacks, virtio_device_restore() sets DRIVER_OK on a device
+without any virtqueue. Afterwards, every request on the channel waits
+forever: a mounted 9p file system, for example the root file system of a
+QEMU guest, hangs, and so does mounting an idle channel. In QEMU 11.1.2
+with pm_test=devices, after a suspend with the idle channel unmounted,
+mount(8) on it does not return, and killing it leaves it stuck in the
+flush, so the next suspend aborts in the freezer:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+    Freezing user space processes failed after 20.005 seconds (1 tasks refusing to freeze, wq_busy=0):
+    task:mount           state:D stack:12992 pid:99    tgid:99    ppid:1      task_flags:0x400100 flags:0x00080002
+    Call Trace:
+     <TASK>
+     __schedule+0x527/0xf80
+     schedule+0x23/0xa0
+     io_schedule+0x41/0x60
+     p9_client_rpc+0x14d/0x420
+     p9_client_flush.isra.0+0x9c/0x110
+     p9_client_rpc+0x3e0/0x420
+     p9_client_create+0x1dd/0x410
+     v9fs_session_init+0x2b/0x240
+     v9fs_get_tree+0x57/0x350
+     vfs_get_tree+0x24/0xd0
+     vfs_cmd_create+0x54/0xd0
+     __do_sys_fsconfig+0x434/0x560
+     do_syscall_64+0xdd/0x490
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Rebuilding the virtqueue alone would not save a mount: the device reset
+makes the server drop the whole session (QEMU’s `virtio_9p_reset()` clunks
+all fids), and the 9p client cannot recover a session.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+So, implement .freeze to refuse with -EBUSY and an error message if the
+channel is in use, which makes the suspend or hibernation abort cleanly
+instead of leaving a hung mount behind:
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+    9pnet_virtio virtio2: mount tag idle in use, the device reset would lose the 9p session; unmount it to suspend or hibernate
+    virtio-pci 0000:03:00.0: PM: pci_pm_suspend(): virtio_pci_suspend returns -16
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+For an idle channel, reset the device and delete the virtqueue in
+.freeze, and set it up again in .restore, so the channel can be mounted
+after resume. Hold virtio_9p_lock during both, so that a mount cannot
+take the channel in between. While the channel has no virtqueue,
+p9_virtio_create() treats it as busy.
+
+Tested in a QEMU 11.2.0 q35 guest (KVM) with x86_64_defconfig plus
+kvm_guest.config, the root file system over virtio-9p, and suspend
+(s2idle) and hibernation with pm_test=devices. The root and output
+shares sit behind PCIe root ports with No_Soft_Reset; a third 9p device
+without it is the test channel. Three runs each:
+
+                                          base 4282ca8931bb8   patched
+  A  suspend, test channel idle,
+     then mount and read it               mount hangs          works
+  B  suspend, test channel mounted        suspend succeeds,    -EBUSY, mount
+                                          then hangs           still works
+  C  hibernate, root mounted              hibernation          -EBUSY, root
+     (test channel idle: freeze + thaw)   succeeds, then hangs works, test
+                                                               channel mounts
+
+Three more patched runs with KASAN, PROVE_LOCKING and DEBUG_ATOMIC_SLEEP
+pass without reports.
+
+Not tested: real hibernation (image written and resumed), virtio-mmio or
+virtio-ccw transports, or other 9p servers than QEMU.
+
+With the patch, hibernating a guest with a 9p root file system is no
+longer possible at all; it fails with -EBUSY instead of hanging after
+resume.
+
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+
+Notes:
+    Hi Xiaolei, I have had this patch since November, and should have sent it
+    earlier. It refuses to suspend only while the channel is mounted. An idle
+    channel gets its virtqueue set up again, so a probed but unused 9p device
+    does not block suspend. That covers the idle channel and the mount race
+    from the review of your patch. I am happy to combine the two, or to add
+    your tag.
+
+    https://lore.kernel.org/all/20261225061236.225560-1-wangxiaolei01@kaihong.com/
+    https:////lore.kernel.org/all/e457d7c64cc913174affb10b272225cc3cbe88a3.e7e74508.16e9.42bc.94c3.631cf942b7cd@feishu.cn/
+    
+    Tool use: Claude Code (claude-opus-5-5, claude-opus-5-6) wrote the code
+    change, the QEMU test harness, the commit message and these notes, and
+    ran the tests.
+
+ net/9p/trans_virtio.c | 73 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 71 insertions(+), 2 deletions(-)
+
+diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
+index 9fa63e3ebf673..a1e6085f2bb42 100644
+--- a/net/9p/trans_virtio.c
++++ b/net/9p/trans_virtio.c
+@@ -48,7 +48,8 @@ static atomic_t vp_pinned = ATOMIC_INIT(0);
+  * @lock: protects multiple elements within this structure
+  * @client: client instance
+  * @vdev: virtio dev associated with this channel
+- * @vq: virtio queue associated with this channel
++ * @vq: virtio queue associated with this channel, NULL while the device is
++ *	frozen for suspend or hibernation
+  * @ring_bufs_avail: flag to indicate there is some available in the ring buf
+  * @vc_wq: wait queue for waiting for thing to be added to ring buf
+  * @p9_max_pages: maximum number of pinned pages
+@@ -712,7 +713,7 @@ p9_virtio_create(struct p9_client *client, struct fs_context *fc)
+ 	mutex_lock(&virtio_9p_lock);
+ 	list_for_each_entry(chan, &virtio_chan_list, chan_list) {
+ 		if (!strcmp(devname, chan->tag)) {
+-			if (!chan->inuse) {
++			if (!chan->inuse && chan->vq) {
+ 				chan->inuse = true;
+ 				found = 1;
+ 				break;
+@@ -776,6 +777,72 @@ static void p9_virtio_remove(struct virtio_device *vdev)
+ 
+ }
+ 
++/**
++ * p9_virtio_freeze - prepare a virtio 9p device for suspend or hibernation
++ * @vdev: virtio device to freeze
++ *
++ * The transport resets the device on suspend and hibernation, and a reset
++ * makes the server drop all fids of the session.  The 9p client cannot
++ * recover from that, so refuse to freeze a channel that is in use, and abort
++ * the transition instead of hanging the mount after resume.  For an idle
++ * channel, delete the virtqueue, so that p9_virtio_restore() can set it up
++ * again.
++ *
++ * Return: 0 on success, -EBUSY if the channel is in use.
++ */
++
++static int p9_virtio_freeze(struct virtio_device *vdev)
++{
++	struct virtio_chan *chan = vdev->priv;
++
++	mutex_lock(&virtio_9p_lock);
++	if (chan->inuse) {
++		mutex_unlock(&virtio_9p_lock);
++		dev_err(&vdev->dev,
++			"mount tag %s in use, the device reset would lose the 9p session; unmount it to suspend or hibernate\n",
++			chan->tag);
++		return -EBUSY;
++	}
++
++	virtio_reset_device(vdev);
++	vdev->config->del_vqs(vdev);
++	/* No new mounts on this channel until p9_virtio_restore(). */
++	chan->vq = NULL;
++	mutex_unlock(&virtio_9p_lock);
++
++	return 0;
++}
++
++/**
++ * p9_virtio_restore - set up a virtio 9p device again after resume
++ * @vdev: virtio device to restore
++ *
++ * Return: 0 on success, or a negative error code if the virtqueue cannot be
++ * set up again.  The channel then stays unavailable for mounts.
++ */
++
++static int p9_virtio_restore(struct virtio_device *vdev)
++{
++	struct virtio_chan *chan = vdev->priv;
++	struct virtqueue *vq;
++
++	mutex_lock(&virtio_9p_lock);
++	vq = virtio_find_single_vq(vdev, req_done, "requests");
++	if (IS_ERR(vq)) {
++		mutex_unlock(&virtio_9p_lock);
++		dev_err(&vdev->dev, "failed to set up virtqueue on restore: %pe\n",
++			vq);
++		return PTR_ERR(vq);
++	}
++
++	chan->vq = vq;
++	chan->ring_bufs_avail = 1;
++	virtio_device_ready(vdev);
++	mutex_unlock(&virtio_9p_lock);
++
++	return 0;
++}
++
+ static struct virtio_device_id id_table[] = {
+ 	{ VIRTIO_ID_9P, VIRTIO_DEV_ANY_ID },
+ 	{ 0 },
+@@ -793,6 +860,8 @@ static struct virtio_driver p9_virtio_drv = {
+ 	.id_table	= id_table,
+ 	.probe		= p9_virtio_probe,
+ 	.remove		= p9_virtio_remove,
++	.freeze		= pm_sleep_ptr(p9_virtio_freeze),
++	.restore	= pm_sleep_ptr(p9_virtio_restore),
+ };
+ 
+ static struct p9_trans_module p9_virtio_trans = {
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.56.1
+
