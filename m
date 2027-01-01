@@ -1,82 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798814615;
-	b=BPc8ukL1jZrCeVZ6fhy0wCY4s0H6N0hKgzkgfZ8oo/HyWcHRSuel0EMtzFXtsh3JI0pa
-	 Uta+r6rEW2eKeUIjvVrpe4c7qBhAUhbLHV0uHVAZkoc3KRq+8h9NTDQARohl4Goo648AB
-	 bp3m3peF5wFyUigRqI1OLboZ4/ey17OSdO25LT2nOYc6QMtvwtxTRSdSPihO4TxYam3+w
-	 8auTlh/YDqvwsM+4NDS5G+/wQSIerAYrcAKMFAWly4fhHR0S/TQj7WGlPFsKj/JMfs7hK
-	 zbgXFIaZy8nS/IxZ852YlVAK8xCGKSIjM1zjVSVlzoqhPUo/fDZ7Slr+n3w2mgktKLg==
+	t=1798814616;
+	b=wkGGNxrifgKT88GPuCwkqb1+KN94RprR3mjlkd+yo+6Y6vC3i6VpBvZnkxWMG6NHmeyJ
+	 V1/ixNB8aL2zFob0f3nWZNTjWJJ11aOfunuxepdeo2HZ3RGDH+hQbli8JY2s4M8CqWzxI
+	 Mlk74DytezFuk2bdDMK5t8dN6idXbBXmDGE0tCeYAhFRkdz1xtXss8tS1B0sjX6oPkC86
+	 12g3ImByv9Ua9pZQQZ0gk/jkEe/+0/6aM0Al6QPfa109MnuR1vPHa25GUtyDDQModiuVi
+	 Tawd7yvA4I7eTT76KM62xyb7a93aj7uaI56DBYv0YLLjg0ZLXgri+YdCoo3QYrYsccQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798814615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798814616;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ruSzcn37PepjnYLiJ3RfjKXya0g9bH+kOhCbfxdwaTU=;
-	b=jwcftR8auIqYM9DEOZa6mVuvFTb7zbyaV1Ta03kxwBr9GcFxD2y1BSSWt6a/eInmQfg1
-	 h6hBqt7Scs/yiPzzdMmswazyRO3VRnmUWloU1PuZsnsWpsc1vIwnBXa8VJYLiSrfd3B3x
-	 E9Jgg/bEgXamOqU0ZBOprmrtpqIij9ujq6S/As5mp9AqmikTdWvQHSZjTvaxHTV5+/hFG
-	 AyTcLhPLLWYukxVHpZLFX+Cq8ZxqARJgKNoEa5GSz90nQbS77hHHWJytPjkDmS1jhGSdd
-	 YnIeyBwAMUg7kFrAy5NbRH/TUVNb8x1XJf/H2IONKN4ayfGbbBDTHBLUEwQh2hz1jRg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/yxgqUKnt73YqEPwzu7CN50dMUY2phieT1p5ZcmQOFY=;
+	b=gYz4ScEpIzNw1sRCHyg9ftNTY2+9M9MxpTutHjQ2SDorHT3ClvTcjbincL71+SrZM6xZ
+	 bWk+goQADGmXbqorUOZVMsB42va8/vUBxG+WmDW8ZkKpH0w0xbpKu2Az7bBFNAbb9SZDQ
+	 YWzeXFm512JTQ+KF8OW2VhFo0Y/7ohy3EtmqgA02mdYrqb4BG85Ul4rpkZVfweu8gcoUO
+	 3xFX0k/OnDSmTciZIq5uunOWG6A9VaWTYlVlzKhkL02XdFRcjMTzltk+bhgBzZhLyYMON
+	 RpbqPEKmnzs760sF9DowxTRltq2s4O/EwTuTRHeNaFK7R43KDBs1eM8olBis8VkFUZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zomp.com;
 	spf=pass smtp.mailfrom=zomp.com;
-	dkim=pass header.d=zomp.com header.i=@zomp.com header.a=rsa-sha256 header.s=google header.b=iUxAljBO;
+	dkim=pass header.d=zomp.com header.i=@zomp.com header.a=rsa-sha256 header.s=google header.b=OyD4kdO+;
 	arc=none smtp.remote-ip=209.85.219.41
 Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11523606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 14:43:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11523606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8645606A685
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 14:43:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8645606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zomp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zomp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zomp.com header.i=@zomp.com header.a=rsa-sha256 header.s=google header.b=iUxAljBO
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-926505c05cbso73191616d6.3
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 06:43:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=zomp.com header.i=@zomp.com header.a=rsa-sha256 header.s=google header.b=OyD4kdO+
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-91f0274f88cso115509576d6.0
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 06:43:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=zomp.com; s=google; t=1798814614; x=1799419414; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ruSzcn37PepjnYLiJ3RfjKXya0g9bH+kOhCbfxdwaTU=;
-        b=iUxAljBOO/JZlQhMtWpF2u3K+IV5UHN4q4zc17TqI0N4s3aXTkv/UHQCjiYwacszO/
-         aF/3Fnx3Cfnd2jW4CRfQjyqQGtqHuAwbAqXUmtCFkLw6lvjdfaXEnLWTtBkoSIHJXsqp
-         2ZEE8HXAcnqskKIM0K+6DfeoTC5Fmoccexv5/C1F1GgQilxHEd+WFOyEsIdQg+8XT+ip
-         WSHMU3+qm1FbG6BZZvU2fKTFbwrOtouonp8OywPB+OFd5jTPyy6lp1TdeCpoz/DfOMF9
-         Y1GeXebs8VLSQtu7LqUm6nxNrMdEALqUaAoh6i0RCDR2KHlkrvcchYHMi2oFHJp3Pl4b
-         ak9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798814614; x=1799419414;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=zomp.com; s=google; t=1798814615; x=1799419415; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ruSzcn37PepjnYLiJ3RfjKXya0g9bH+kOhCbfxdwaTU=;
-        b=GgB5X2ab3lHaHRYC8+WyG+ufSmxsPZH2nFkWkvuZOfIpz8wtLDOGUqyBT1Pyl1SxqS
-         rXyurwUrGgL61NgN/JKHdxuzu2CjdRYT58c0IX21pUcD/7WGI4cSnwFxM0X0iVSQXdtf
-         wSYmNiwfq39nHoelrLeFNKazDvMNVU+l7hf/FxI00Hop8HjmlDLuWnEbkBGzeVORYh7v
-         wwiBbkz69lwEn5+sE1Vl5xKpTM/4fJk9eX9oU1APhWvCLOL8FT1fVwjF8Zoqk5pDDM+c
-         Bc2yzZhQx9pyCf/1d5sW/OwZmkDrAIHXAX2zCU8mbDImxA986FuJdb70o538BkI+a48A
-         0SIg==
-X-Gm-Message-State: AB4q+uH9nP6qhL0oNhfqfMBKiwzxVAAwvJAosxVEa0jqID+indB0I7BE
-	L8qGJMEcjoQ01vMgy2wWotIZodUU2fMFA+peXc1fMzgp9fdgx6rq7oLcIS/mYxVNXkB7AUFg9vA
-	jsDFBqsc=
-X-Gm-Gg: AZFdTZf3DRg8gOyhsuDtkuQ1iifG9BP3gKWKkXO7KVNzgsUY8oeuFKcZR5X034e0TtB
-	uNAJFHceKiiN8mxsF/egQfQxrM+vu5M3NvVnezgy1Q0vcIzx33Y4ei3ual84bceGhNQBRTxejrc
-	zgd6wcNhMWw5V5GQQ3xJVLWuUTS1BzuqQRAGsGdkHRukFu0V8OECYAQL7QjJq2cvVtF9CnALJHF
-	GV5wEqRpa88Haa+AIl5FNpQwQVaGJhW3w7km8Yzkb8rFAJoukPOUAlAzdn4apPWvh6b22BBzda4
-	HEjui8k9uNQIRENKBtSNSRezdKm7gl3pG1gZhrLmA3kgxnlNls8+e0cr/XwNR+cKF047LVAQOwd
-	7ymMB7r9gG9STYfaIBHZfkSHTaWP0Zj7/a0Ol7C6mao39udzhMNRCO18yRlru4B2dP3vPky+TRS
-	f6gZmLm4cSaD+zj/oI7CNWfPoVjM6yxWVhgSje/iP/iM01OZdznwuOh9QkkrbU1tJpHgTerW1F1
-	SZYpwwRB3mGOI7uS7KLklyQYdr71PK8HXzutrMi6izhZcqt1Rq+LjkjyNww+SS/lUP/lZtD3oVw
-	bQO8h4cqiQRat4TMltlK9R9JK30qPZ/0VUVdSf2bLqVEpTF3qjcQT03nididvXsW0SbJlG7pO+s
-	cRJsQu8Y1ctzgO3kPRGC/22LdUw==
-X-Received: by 2002:a05:6214:8789:10b0:926:909f:ccf8 with SMTP id 6a1803df08f44-926909fd394mr150062736d6.44.1798814614080;
+        bh=/yxgqUKnt73YqEPwzu7CN50dMUY2phieT1p5ZcmQOFY=;
+        b=OyD4kdO+knw8vtBezzEC6WJ+nqsxAkFDnGeGZi7xZ41vRwRqmTarv/GinCzvBdaYE/
+         ivFGsg8PZnC6ts+6//ibvug8FBIaK+yPAjHrX4kfr8ufHS3fh0CWsHQT0n6JJag0RMsl
+         eKdPjidjXcWDnKGjaX9xhawV2NgsvTPa72elMmLPl67Dj9tToDkYgrlBpoyUx0YUhYhh
+         lKB85aUSbP+rU/vDRdybYfUz3r7YXFnO3nOUFDzlx9WvSQD2NOZVa4A5QT+e86s/Z/VN
+         c63QzPinKxQE0iT7J4rM7ABUabfRnt+aPxMjD+0kYgl/6VB/kl+wbCI1qazHeMnL38rh
+         8Jww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798814615; x=1799419415;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/yxgqUKnt73YqEPwzu7CN50dMUY2phieT1p5ZcmQOFY=;
+        b=sA6+U5cJTNIDilZEaSP6EFAVmJWDFGDQJD9mluUIVihQyoeKoSNxCXHqMd/NxtuiLn
+         pPeDVGxgupzIxz7zJvkmH/dQHUiRA/wf9i4jPFscMdPtnTUrrEPLZreBH9yA98RkU+VI
+         UXALOtvIBsu6bTYFG2SJm/6zRP6sVuT8/MRZeecfUT79OIata9R4a31MUw4eHR34YpIv
+         MCNBY/dyFZlLqNG8tH5/a2XMoO3sJfvSducay6vOrp7lzuPsR4Cyj8jHjri/2IIx9jku
+         NjhL94C009SDXTnMwrTyHifmh8AkFvyCDkhS+n5hI9kL05CGajpcYqUTsXkvrlAQiAiO
+         E6hA==
+X-Gm-Message-State: AB4q+uEhusyFERJjTQGE4ZoNhoRiVoC+zElbeaeCLedPGow/hKWVVUxj
+	Nv+58RAEw1oq32y8vZ5voJnL0adJqqMU2btKfC1rHH+Oj1dqc7pZ42Bp7PCy1scG0YuG+SLRO8O
+	iQ/6jP8M=
+X-Gm-Gg: AZFdTZcBm4AJB6k+LOXkrk/Oz8NSeAWKGymmNLxi+36WiLpbinVyldSh3A2Ce56MTxS
+	k28oNNquQtr3JnT+2kHP1Ja6E4jf70gGooEtF7wJjwKU9ZXo0/YFkYBghP38/dF1dYtVoQiMWdt
+	7smtd0uL+y+8/mkpfWn+kiYwGBib/Kq3qhQ5e8drjTFAawMn0ng8YkG6fK1SaGW03nyo6FvZvVz
+	ZyH0WbrepwQov02pWboIggNvF0NMo3hRaS/xTP+AwhXme4OAVphjVuGWQ2Zf0hWp/YODdsrmqGR
+	XHRzDM348HUIR3tQwwSkbnIOSlyD5oHRbd+Ki8J3C9Kf+Buj2HsealvjzfF5cEK7+TERjyng87H
+	cASennbxP9jC6yoYlyPgkM+cUYxzOPR03xvMBoSJn9vr7AWu7NiI6s2dDlmNRhBlEH2XhreOUjF
+	klYMajXoxODmE8kBvEAEXSqRBEE51f5WG1HBs8btoUIMYl+kMueCcPENLuzbEhLMEuquMDxFBji
+	C8mvfTorMUu5iUcGpIF29zQjr2l3dANcegzGqmbzEkegN7D5PKHT9nT3x6FKp0WjwwfGCKutRjN
+	UD0msoT/3MHHr7yOs8fyhGb31GPB/b3N0wzS6YPA4NwCYPJ1jEhOqgonoyIDh2OFzcxJf1/5WcX
+	kWJIPCZDvuwWiob4pcbvqJl9IItdswFtIJ4f+6/VEdCJNxbI=
+X-Received: by 2002:a05:6214:495:b0:926:8e43:1600 with SMTP id 6a1803df08f44-9268e431720mr234901466d6.35.1798814614989;
         Fri, 01 Jan 2027 06:43:34 -0800 (PST)
 Received: from zompbox.tail109f3e.ts.net ([70.49.188.60])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f49fsm333690546d6.25.2027.01.01.06.43.33
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f49fsm333690546d6.25.2027.01.01.06.43.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 06:43:33 -0800 (PST)
+        Fri, 01 Jan 2027 06:43:34 -0800 (PST)
 From: Victor Irzak <victor.irzak@zomp.com>
 To: netdev@vger.kernel.org
 Cc: linux@armlinux.org.uk,
@@ -87,10 +89,12 @@ Cc: linux@armlinux.org.uk,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	Victor Irzak <victor.irzak@zomp.com>
-Subject: [RFC PATCH net-next 0/2] net: phylink: 1000base-X fallback for SFP modules
-Date: Fri,  1 Jan 2027 09:42:57 -0500
-Message-ID: <20270101144259.2064618-1-victor.irzak@zomp.com>
+Subject: [RFC PATCH net-next 1/2] net: phylink: factor out the interface change from ksettings_set
+Date: Fri,  1 Jan 2027 09:42:58 -0500
+Message-ID: <20270101144259.2064618-2-victor.irzak@zomp.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20270101144259.2064618-1-victor.irzak@zomp.com>
+References: <20270101144259.2064618-1-victor.irzak@zomp.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,40 +106,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An FS GPON-ONU-34-20BI GPON stick (Lantiq FALC ON) at 2500base-X stops
-linking after the host is warm rebooted while the stick stays powered.
-A single 1000base-X link with in-band negotiation gets it linking at
-2500base-X again. The host vendor firmware (TP-Link Archer GE800,
-IPQ9574) does not show the problem, probably because it cycles the
-serdes through its interface modes while the link is down.
+Move the link down, major configuration and link_config update that
+phylink_ethtool_ksettings_set() does when the interface changes into
+phylink_change_interface(), so that the next patch can use it.
 
-Patch 1 factors out the interface change from ksettings_set, patch 2
-uses it to pass such modules through 1000base-X when 2500base-X has no
-link.
+No functional change.
 
-RFC because net-next is closed, and to ask whether this belongs in
-phylink for any optical module that supports both interfaces, as here,
-or only for modules marked by an SFP quirk.
+This patch was prepared with the help of an AI coding assistant
+(Claude, Anthropic); the submitter reviewed and tested it.
 
-Tested on the GE800 with the OpenWrt 6.18 kernel (warm reboots, an
-ethtool switch from 1000base-X back to 2500base-X, and ifdown/ifup
-during the 1000base-X step). That kernel has out-of-tree 2500base-X PCS
-support, which needed its own fix to return from 1000base-X:
-https://github.com/openwrt/openwrt/pull/28216
-On net-next the series is only build tested.
+Signed-off-by: Victor Irzak <victor.irzak@zomp.com>
+---
+ drivers/net/phy/phylink.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-An AI coding assistant (Claude, Anthropic) helped find the cause on the
-router, write the code and run the tests; I reviewed all of it.
-
-Victor Irzak (2):
-  net: phylink: factor out the interface change from ksettings_set
-  net: phylink: fall back to 1000base-X for SFP modules
-
- drivers/net/phy/phylink.c | 221 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 211 insertions(+), 10 deletions(-)
-
-
-base-commit: 5bfc6aa65567b002c9671c48d4bf13b9e6497291
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index 23a7479e37cc..3cb11a23ca4d 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -1636,6 +1636,21 @@ void phylink_mac_interrupt(struct phylink *pl)
+ }
+ EXPORT_SYMBOL_GPL(phylink_mac_interrupt);
+ 
++/* Called with pl->state_mutex held */
++static void phylink_change_interface(struct phylink *pl,
++				     struct phylink_link_state *config)
++{
++	/* We need to force the link down, then change the interface */
++	if (pl->old_link_state) {
++		phylink_link_down(pl);
++		pl->old_link_state = false;
++	}
++	if (!test_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state))
++		phylink_major_config(pl, false, config);
++	pl->link_config.interface = config->interface;
++	linkmode_copy(pl->link_config.advertising, config->advertising);
++}
++
+ static void phylink_resolve(struct work_struct *w)
+ {
+ 	struct phylink *pl = container_of(w, struct phylink, resolve);
+@@ -3350,16 +3365,7 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
+ 
+ 	if (pl->link_config.interface != config.interface) {
+ 		/* The interface changed, e.g. 1000base-X <-> 2500base-X */
+-		/* We need to force the link down, then change the interface */
+-		if (pl->old_link_state) {
+-			phylink_link_down(pl);
+-			pl->old_link_state = false;
+-		}
+-		if (!test_bit(PHYLINK_DISABLE_STOPPED,
+-			      &pl->phylink_disable_state))
+-			phylink_major_config(pl, false, &config);
+-		pl->link_config.interface = config.interface;
+-		linkmode_copy(pl->link_config.advertising, config.advertising);
++		phylink_change_interface(pl, &config);
+ 	} else if (!linkmode_equal(pl->link_config.advertising,
+ 				   config.advertising)) {
+ 		linkmode_copy(pl->link_config.advertising, config.advertising);
 -- 
 2.53.0
 
