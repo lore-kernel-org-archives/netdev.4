@@ -1,70 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798805092;
-	b=kbT0xcirBiGzI8NuiisF8OdGAG+hdcY7F8C2ORNZT00fYPo+2QJZwqp8yZ77jek0skJz
-	 DYTtgmTItKl8qFnlZoh8Q/CVZl8YnIPWcg7WDAEYAUh1VFkMx+GcwU8US4gvCc1WcJX6o
-	 HRpg0dcBxjC6N2KWJSmA7bYtwtzI2zmf3jtfUX/6gdYsSNkWDs6JfOPvYJKfT+kUIadT4
-	 VDRk2K/1w04FiR/6j8+v9tZavO5OQKVkYJnB+W7arwc9o+NcNz0pj/pxDCFwfmdsLjO6Q
-	 VBG0lvpJL8rwWJ6mtBE/sFqmpqtNArI66MgB3cihSAn9h0P/E9w7nfmyu0IfiRXFgvQ==
+	t=1798806132;
+	b=ORQvB0zJaNR9cJoYP/TeZFzSUgDn2LQjWeiIyBqZU+Z5u2QsjI5fVXm/2WT9FQKazvMz
+	 LFXsj+OiXJ3wAELJlKVUVrwfwLRYx/h0fkiHMXKyB4gXdykm9oral4k7ZwKVTy9af6sgJ
+	 omK1RM5yGpKfsoDuIOxp3hzOzYiCep3SzWffCQhQdoems3kbC8s7pU5AqSQioaVQMfWVm
+	 MZjAZBwB4t652h0O1VHT2SeWEGgCkIl4ZBoIsmQqAJxr2SqNCHqevBkfNQD5EgTbT7uHa
+	 +Dtw85mE1kvZyx7U7s5ykGpl3pp3bjlwx91yJi0bGMbDeY6VkYqCBtE/srhcEnumBSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798805092;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0b2DXnY6qpYZzUPfoQ9gtY7XU2OOR3aWeeSYizeDiak=;
-	b=ViFAHLywz6uQ/EqAPGvH+zxWNLEZ7RgeSYPEJZZ/ee4W8zUP7+Wd5pitaamgctgWPkO7
-	 lAs77iSFzq756pLXqaKDBZf/0mFVdruqKyBv+q/gi+AQM5yK7X88IBYNi7NTHeIgR4+Vb
-	 7V9Nktcx5TKI8BQDzEOFgJB6NJpaEqs0o0/dpFcusXH9X9GU+kj18Hi521/cKjLSBgqlF
-	 4nRGZ6jfzYvG8rO0h8a15qcp1nwqlbPFXIwzlCquZp5J9xtYJY3ZNw4soDPwH4RSEsUj1
-	 PijN77yc/ibZm0hfnuXcnlJRhIA/S47a90fsfsD40LwBuemQgJqCnPWWU/P1atqh5uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798806132;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=O+SHiHSdDZ5KzyaSpW68ZcwXBeSe3AdDdGHVXJuAHr8=;
+	b=5bSzbhU6itk0N89HHAudsDTDmbMVZqwGNvxpqGafmAiT3Mpi0VnY1bFXbmEiYO7o33UM
+	 gIw1zfFX5SXp8q2Bs/LKH9DveemPsCWBIvfK7Itz6yyg6t9nDBcc72ra9zyDjGxUoThSM
+	 UoRko8iKkVwWdDjouDc2ZZbBABPf81DyhwDz++L3TajpXUGZiXkYG6AB+Cg0kJ492r13f
+	 ruLnAYKjjCJTF7y2X/Sg/aleWN63UtEBYFpWObnQ70MGRmgSeBM7d3tpVvH8Jgq1+4FMN
+	 EcCoIFlpHRLEL+cWr4X41pBeXp5Yl7NP4sUnXt2vbZxC3shUKKLv1tSn+aKJQK+EWjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b="D8cC+C/Q";
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ocQ3JOdN;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA6E606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 12:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA6E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B674606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 12:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B674606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=D8cC+C/Q
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id C311E240101
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 13:04:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798805089;
-	bh=0b2DXnY6qpYZzUPfoQ9gtY7XU2OOR3aWeeSYizeDiak=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=D8cC+C/Q7319kJFYBTlO/iVEGP13T3xQp9NrGoXXRrn2xjz1pB4irwsgfZqBfroUl
-	 w1epji9UNTiXsozZkuw+sfpEIfXWQLcMLhOYdDekdbro6jHrbo20CywvRE0q1pGS2r
-	 efeJmKqRkIIDy8RIzh0Cu14MQ4wzMnpCJhozM+IQHXwLrQzYknTRk8x1VUglNvWpVA
-	 703qMj57J3XLzGhnpUoiY4Ru0WTjh9sQfl21jjpc5WxyRJ2EsEfUtvt/rkKxXJRLq5
-	 ZReCF431swKrnhvxapSglLaPOYsiCRi2O0CaT78hChI5foS/pj0Un+q1B2Jc3aOcPU
-	 1bttketGReswg==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k12YV3JTHz9rxQ;
-	Fri,  1 Jan 2027 13:04:46 +0100 (CET)
-From: Nick Hainke <nick.hainke@posteo.de>
-To: intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>
-Subject: [PATCH iwl-net 2/2] igb: set the clock frequency again after a reset
-Date: Fri, 01 Jan 2027 12:04:47 +0000
-Message-ID: <20270101120406.77840-3-nick.hainke@posteo.de>
-In-Reply-To: <20270101120406.77840-1-nick.hainke@posteo.de>
-References: <20270101120406.77840-1-nick.hainke@posteo.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ocQ3JOdN
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38acbc73b74so8383616eec.0
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 04:22:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798806132; x=1799410932; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O+SHiHSdDZ5KzyaSpW68ZcwXBeSe3AdDdGHVXJuAHr8=;
+        b=ocQ3JOdNZHLMwo6YY7ZGJ/VYZYoaEvinstE2YgLHlFEfyj+bw36nsqc3k/kMOWOopA
+         wpuGa1//mp+KMwSYzwyldYPSkKFF08T9MfvjnRA7XMLC+kx20zS9FwE3EaQpt9E0f6GT
+         P04T52CsMdUsWLnBJqY0h8WRYr5F74gcaMPtP6iGQoSCZzTTsfxIY6Hlu0rXBJavO9qg
+         0Ssv394hyX+L3SqFKfPoMYCgtJfCpYlQZ2+zcBsvLHPQII/Ss2pO2/tB8J6++z3awsfH
+         A+z0VXLyZtljnFL4Az7H8EBWUZughUi4AKqLE3fmVfiQYfRrlN54/ZQcuVxF2GkIZI6f
+         BgyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798806132; x=1799410932;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O+SHiHSdDZ5KzyaSpW68ZcwXBeSe3AdDdGHVXJuAHr8=;
+        b=tbvDXSY7nPeEkazN7F+2t++f4IFvqU9afQ/B8Nr5q+QIkCkp30zWpLcpMCBKZFIj14
+         /scDHQ0CHvEPYzrDwMJIVTMOpXpEq7CzGGCVMWcubzjTlCJCotDlIa/5hqdwLeZKBokR
+         1ZGyGj47dbb8R7Ff/gibfIC0D24D6mF23cXSFXx0bXK8oLX5G2wREAJBoElw3tNDG6wJ
+         bz/GP6oLdSgooPJZxoxUs1H5FRqmIgkVOQrzuyOeDNKcaj1T7rXawgV15WeIdyPvshSM
+         subAKZGZpab5j7wbzQt0AiGCPHTAUbSnvDJrTi6k8kt5k+DZRCB8ZB1rmcNkaugGUNrA
+         zLoQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYSqHcTXL+aV0jxpGeare8YMdG3S9kc3QHW1plzZA11v1pKlvk1OL2jn1ODltpVYW/OyIWviU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgm9OU7Ki4jSyTs/FWA317EB2qcm8E/pvV3wMofHXLZ3TF6/LZ
+	Pt64otHjOrWRhYW3vlv7eXNmmWFpC3iRAkp5w46G/lVwMKJuvrmy926l
+X-Gm-Gg: AZFdTZeWi8nxtz8F++ytB13Myiz35fTqny1IZBPVftdNwW5vfaHc3S833XgGlqjGv50
+	8cde3gqkw2cwaM1fWku8pOuXjm3mfPz1r7CAM/jfHJJ5EWd5kmR9yGqzDZP2GWFEUkBsinZfSf9
+	lJ5vJfi1q1Q+atEfXW4EafGbtMwGPYB104+djiO6x5ggCx458BdPXwVXXR8zajn2AQhJbxe+pTv
+	CmqSFgKOcr3l+ppE/5/WWxXatP1OZiIMD7Wg1Xi0SGlKQWwY50Qq4SBYr8uPU6Nq97QVpO2kl9+
+	gttKdr8bzUy1r2oRXt7MCZHj/LPLwjLtt7vq5oIFfHlL9sHRlvCt43smfGFIPJcpwX8vNpIDJo7
+	NGzbM4tReGkVUjHaXhLynzY087G2METsprcZCsFvSWQlNCUFCcg2bv33uXlr73CKo6gEskdferS
+	TH6QtGeDTN59wONZZKaAgpy4y6+4X3AcUK4NefG51i723hFysqm9Hlfq37733flCK9nH56pJhXF
+	lDEHm5MAwaPZWDhQkRsCQOxz3sBF+AbE0qjMWlw58ua+jgF5HuUHUer2XWk8iukfp/BWgA7s952
+	RIBlwyHOrZ3k8ZwMI6D/oWAcxTRYxFeH1P1X58YtGGfWvd2h3fYM+vSx4Rcz0dtSSOhDbVI/mMk
+	=
+X-Received: by 2002:a05:7300:b597:b0:38a:adc5:4053 with SMTP id 5a478bee46e88-38b27a7cd2dmr52065043eec.12.1798806131621;
+        Fri, 01 Jan 2027 04:22:11 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.220.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm67312165eec.21.2027.01.01.04.22.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 04:22:11 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev-bot+sashiko@kernel.org,
+	Aaron Conole <aconole@ovn.org>,
+	Eelco Chaudron <echaudron@ovn.org>,
+	Ilya Maximets <i.maximets@ovn.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	dev@openvswitch.org
+Subject: Re: [PATCH net] openvswitch: check key->eth.type in execute_dec_ttl()
+Date: Fri,  1 Jan 2027 20:22:06 +0800
+Message-ID: <20270101122207.300432-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <willemb.174310ec4af69@google.com>
+References: <20261224113636.647440-1-zong.carry@gmail.com> <179845822092.179043.813218919917208472@kernel.org> <willemb.174310ec4af69@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,159 +109,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A reset of the adapter clears the frequency adjustment of the clock,
-and igb_ptp_reset() does not write it again. The clock then runs at its
-nominal rate, while the PTP core still reports the adjustment it was
-given last.
+Hi Willem,
 
-Remember the value of the last adjfine call and write it again in
-igb_ptp_reset(). The adjfine callbacks now store and write the value
-under tmreg_lock, which igb_ptp_reset() holds, so that a new value from
-user space is not lost to a reset that runs at the same time.
+Thanks for checking these.  Both new findings are valid and are fixed
+in v2, which I will post as a new thread:
 
-On an i210 with an adjustment of 100000 ppb the clock ran 99605 ppb
-fast against CLOCK_MONOTONIC_RAW before an MTU change and 352 ppb slow
-after it, and phc_ctl still showed 100000 ppb. With both patches, on a
-kernel without debug options, the rate after a reset was within 200 ppb
-of the rate before it, over 30 MTU changes, three down/up cycles and
-three runtime resumes.
+1. Shared invalid flow key (push_vlan, push_vlan, sample(recirc),
+   dec_ttl): clone_execute() now clones the key when !last and the key
+   is invalid, so a nested recirc() cannot mark the caller's key valid
+   while the caller's skb still has a stale network_header.
 
-An AI coding assistant (Claude) helped to find the cause and to write
-the patch.
+2. pop_eth on an 802.3 LLC/SNAP frame, then dec_ttl: the key refresh is
+   now inside execute_dec_ttl() and limited to MAC_PROTO_ETHERNET.
+   MAC_PROTO_NONE packets still use skb->protocol and keep their
+   network_header.
 
-Fixes: e57b8bdb4833 ("igb: Add 1588 support to I210/I211.")
-Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
----
-Tested on an i210 only. The 82576 has its own adjfine callback and
-register layout, the 82580, i350, i354, i210 and i211 share the other
-one. On the older chips the frequency is probably lost for longer than
-the Fixes tag says, but I cannot show it.
+On the issues marked as pre-existing:
 
-Without the patch the rate was also back to nominal after a runtime
-resume (3 of 3), with it the adjustment was kept (3 of 3). On a kernel
-with KASAN and lockdep the largest difference was 651 ppb.
+- CHECKSUM_COMPLETE in the IPv6 branch: the bug is older, but
+  double-tagged packets now reach that code, so v2 fixes it as well by
+  using set_ipv6_ttl().
+- Stale network_header in the set and output paths: this is a separate
+  bug in code that this patch does not touch, so I left it out of v2.
+- test_dec_ttl() coverage and the key_extract() kernel-doc: also left
+  out, to keep this fix small.
 
-Test of the locking: a new frequency written from user space 0 to
-150 ms after the start of an MTU change. Whether the call and the
-reset overlapped in a given round was not recorded. With an
-earlier form of the patch, in which the adjfine callbacks did not take
-the lock, and that place widened by 100 ms for the test, the new value
-was lost in 10 of 16 rounds: the PTP core reported it, the clock ran
-at the old one, also after the next reset. With this patch and the
-same delay it was kept in 16 of 16, and without the delay in 31 of 31,
-also on a kernel with lockdep.
-
- drivers/net/ethernet/intel/igb/igb.h     |  1 +
- drivers/net/ethernet/intel/igb/igb_ptp.c | 48 +++++++++++++++++++-----
- 2 files changed, 39 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
-index ae852164fcbc..a4ad33788a13 100644
---- a/drivers/net/ethernet/intel/igb/igb.h
-+++ b/drivers/net/ethernet/intel/igb/igb.h
-@@ -656,6 +656,7 @@ struct igb_adapter {
- 	ktime_t ptp_reset_start;
- 	bool ptp_time_saved;
- 	bool ptp_time_lost;
-+	long ptp_delta;
- 
- 	struct ptp_pin_desc sdp_config[IGB_N_SDP];
- 	struct {
-diff --git a/drivers/net/ethernet/intel/igb/igb_ptp.c b/drivers/net/ethernet/intel/igb/igb_ptp.c
-index 5d30267ff33e..41468794d9cf 100644
---- a/drivers/net/ethernet/intel/igb/igb_ptp.c
-+++ b/drivers/net/ethernet/intel/igb/igb_ptp.c
-@@ -191,29 +191,29 @@ static void igb_ptp_systim_to_hwtstamp(struct igb_adapter *adapter,
- }
- 
- /* PTP clock operations */
--static int igb_ptp_adjfine_82576(struct ptp_clock_info *ptp, long scaled_ppm)
-+static void igb_ptp_set_incvalue_82576(struct igb_adapter *igb,
-+				       long scaled_ppm)
- {
--	struct igb_adapter *igb = container_of(ptp, struct igb_adapter,
--					       ptp_caps);
- 	struct e1000_hw *hw = &igb->hw;
- 	u64 incvalue;
- 
-+	lockdep_assert_held(&igb->tmreg_lock);
-+
- 	incvalue = adjust_by_scaled_ppm(INCVALUE_82576, scaled_ppm);
- 
- 	wr32(E1000_TIMINCA, INCPERIOD_82576 | (incvalue & INCVALUE_82576_MASK));
--
--	return 0;
- }
- 
--static int igb_ptp_adjfine_82580(struct ptp_clock_info *ptp, long scaled_ppm)
-+static void igb_ptp_set_incvalue_82580(struct igb_adapter *igb,
-+				       long scaled_ppm)
- {
--	struct igb_adapter *igb = container_of(ptp, struct igb_adapter,
--					       ptp_caps);
- 	struct e1000_hw *hw = &igb->hw;
- 	bool neg_adj;
- 	u64 rate;
- 	u32 inca;
- 
-+	lockdep_assert_held(&igb->tmreg_lock);
-+
- 	neg_adj = diff_by_scaled_ppm(IGB_82580_BASE_PERIOD, scaled_ppm, &rate);
- 
- 	inca = rate & INCVALUE_MASK;
-@@ -221,6 +221,32 @@ static int igb_ptp_adjfine_82580(struct ptp_clock_info *ptp, long scaled_ppm)
- 		inca |= ISGN;
- 
- 	wr32(E1000_TIMINCA, inca);
-+}
-+
-+static int igb_ptp_adjfine_82576(struct ptp_clock_info *ptp, long scaled_ppm)
-+{
-+	struct igb_adapter *igb = container_of(ptp, struct igb_adapter,
-+					       ptp_caps);
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&igb->tmreg_lock, flags);
-+	igb->ptp_delta = scaled_ppm;
-+	igb_ptp_set_incvalue_82576(igb, scaled_ppm);
-+	spin_unlock_irqrestore(&igb->tmreg_lock, flags);
-+
-+	return 0;
-+}
-+
-+static int igb_ptp_adjfine_82580(struct ptp_clock_info *ptp, long scaled_ppm)
-+{
-+	struct igb_adapter *igb = container_of(ptp, struct igb_adapter,
-+					       ptp_caps);
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&igb->tmreg_lock, flags);
-+	igb->ptp_delta = scaled_ppm;
-+	igb_ptp_set_incvalue_82580(igb, scaled_ppm);
-+	spin_unlock_irqrestore(&igb->tmreg_lock, flags);
- 
- 	return 0;
- }
-@@ -1530,8 +1556,8 @@ void igb_ptp_reset(struct igb_adapter *adapter)
- 
- 	switch (adapter->hw.mac.type) {
- 	case e1000_82576:
--		/* Dial the nominal frequency. */
--		wr32(E1000_TIMINCA, INCPERIOD_82576 | INCVALUE_82576);
-+		/* The reset has cleared the frequency adjustment. */
-+		igb_ptp_set_incvalue_82576(adapter, adapter->ptp_delta);
- 		break;
- 	case e1000_82580:
- 	case e1000_i354:
-@@ -1544,6 +1570,8 @@ void igb_ptp_reset(struct igb_adapter *adapter)
- 		     TSYNC_INTERRUPTS |
- 		     (adapter->pps_sys_wrap_on ? TSINTR_SYS_WRAP : 0));
- 		wr32(E1000_IMS, E1000_IMS_TS);
-+		/* The reset has cleared the frequency adjustment. */
-+		igb_ptp_set_incvalue_82580(adapter, adapter->ptp_delta);
- 		break;
- 	default:
- 		/* No work to do. */
--- 
-2.98.0
-
+Thanks,
+Zong
