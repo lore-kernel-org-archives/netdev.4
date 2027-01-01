@@ -1,60 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798770082;
-	b=T7nq/qtXdNVhd2FSABa/KXdL0aei1b75und5tt1VIOrCsT5pjiaimiTOoBY4lY2aToP2
-	 sA2qoM1ucTQ5H2PNuE4ZpQudz4TRxa5OjHzgTa7KOYv/shLF/1JrXhDKpncxyGMHx1liz
-	 7jj1MLOrWYAnKlSqCJ0TNV9h+YolUkdFhbO/pGq76DwfQmk6zGQibCg4Q5qO+Ry6PV6yK
-	 oGVoHtoB0kE4cGjGMy+J1ynPwy+Hz0D4DWexpPafS93zlyqtoIYjuWBaqeq8WT7Z2J64h
-	 SHjYTgwi19p/H7eiU6eztAzHsbhdqvPrk3/dAoYtYNQbS3PJN0+wkmBUkLEt5a3pKWw==
+	t=1798770441;
+	b=tuuLEAH4/AEwyLvXdNR/V8xXx4iJOD5FfiAhqgdWWfmAXrpdMkcKUTym8jScZ4ut/845
+	 lAYsthNG5U+Gin8zKTtLl2Pv2kaSgytfR+td2Gthl+myP7tDR0S9S1PhWbMPLrRkCpt1j
+	 VUUj0sz9sRs19cpUaF94pTCoMJSxh1cisnY9Knzw4G35ECPMISCRxNUc0uUadB8EiFpcX
+	 r27U8BxG3n4jX/BnUgZ96DHaHZUmTG1gAYrCkkbZyIqiA0cQo6eVIvPuZsNTy4HRBD0eU
+	 a8z4HdlVw53sc7wKccJKX5wEeHVocZOpGqeG+zOHQlh4vOaIpI06XmDf0pja3ojrT+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798770082;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=lu3zlwAg68H8s5YmmosbretsKcFCqNqkfzzF96Q+XEw=;
-	b=mfDZ6bC0hOGZvzEsAKJrdi2CEzNJnqr3Jj62fXgSNyA7PcrM6b/+MwS2xp+dYj+K1dWV
-	 l76gNFOrTw3Ch2bzNz2kewIfySn4LOuf91MMitdvXPPRNQV1YI1U+KwL4HEcofUGwYlZS
-	 NRNdInf5kojRsyoiBt6Fgs3232aO0dxvEk+WVvS1W+1FzSs9ewJkpvg1QY62ENPSc3UZK
-	 9SN+c8f03JzvkaTM6cGIvuUysnFuVZ454XnWt/q2kFuwj8jOhMqS7VbxXpvckIWZGtSHe
-	 Li1GBV0F92aIRTjPAXpYPZQNyhaDxarqmEz/tH91u32XZeUYddzlCDIQ9zEPvi6e5Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798770441;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=YUIczIv3L0EKFOb9pUk9aLI8bdGAbuY7qFVySgO87Ug=;
+	b=HwWwePZU31qrLc3kmwH95rZ6k+hxqJbSYjSN2n5COTl694VOgwK+EuAU0QXYhZjS7Cl7
+	 O/6JkfkHF73V7iHyPsParBlA5m7ZbBG11tNnQvvUFwahGLnz+8UeIj/BFErPMVEj5wTmS
+	 Ald+OfCaeFLy9xVo300G0heZnA6d29M+mxG6JmI4gUgmz9FlAr0bIs9RI74x7I1Gyads2
+	 iu+XTLQZHF0qW09WjZr8uQaumUwReJbyDQORaOuerjao7CpMOJuRs85jO4iClM5XzQ0PD
+	 Lso8j733P4cy1TUPwI+3W1QZlXucNOnMp2UN1OY4/k+DfPUat12ZyJn8pW8I2CNmrDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0fSw5vK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=devling.xyz;
+	spf=pass smtp.mailfrom=devling.xyz;
+	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=U9jts8ke;
+	arc=none smtp.remote-ip=136.175.108.186
+Received: from mail-108-mta186.mxroute.com (mail-108-mta186.mxroute.com [136.175.108.186])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F7C606A688;
-	Fri,  1 Jan 2027 02:21:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42630606A684
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 02:27:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42630606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0fSw5vK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F4A71F000C4;
-	Fri,  1 Jan 2027 02:21:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798770081;
-	bh=lu3zlwAg68H8s5YmmosbretsKcFCqNqkfzzF96Q+XEw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H0fSw5vKGwDOI28a7KVpVAHzNPTi5N9h0akKMs46wEUkmzhxLiwvJXHZWQALt3BiV
-	 EFG//lCykHeJbO1pF5xRX6FINqGN6agkaZuX2KjwnyuaxjS4EJqaCARePbDyW/seh2
-	 rrnUzZLdQhTJE04WnKN7tIqghf+wpsDJgyrF7YmARaYEdTKh8eaYw+72TUlPbrJmZB
-	 uywISWi2YpAygLhMtKY3oM2FltsaE76KXaWkrQo3Q6jXQzGMPIQ965NRR1MvndfQKc
-	 6fXvuHvkIlcUkanOmNj+vCDf+EsvjKZ/x9F94lFU/tJZhl5NBf7kgLDS4RyIqA6ABC
-	 MLflY/CU0REhQ==
-Subject:
- Re: [PATCH ipsec 5/5] xfrm: hold the VTI device during async crypto on input
-From: netdev-bot+sashiko@kernel.org
-To: sbfmt06@gmail.com
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, chopps@labn.net, ipsec@lists.linux.dev,
- netdev@vger.kernel.org, kipreyyy@gmail.com, stable@vger.kernel.org
-Date: Fri, 01 Jan 2027 02:21:20 +0000
-Message-ID: <179877008085.2435140.16952684900883881225@kernel.org>
-In-Reply-To: <20261229072014.142-6-sbfmt06@gmail.com>
-References: <20261229072014.142-6-sbfmt06@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=U9jts8ke
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta186.mxroute.com (ZoneMTA) with ESMTPSA id 1a2cf129df5000b42b.020
+ for <netdev@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Fri, 01 Jan 2027 02:27:13 +0000
+X-Zone-Loop: 6188b6ec081a50fdea8d442babbbfdd4c3ad4b6602d9
+Received: by filter007.mxroute.com (Postfix) id 4k0nl23KSWzWZgj;
+	Fri, 01 Jan 2027 02:27:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
+	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=YUIczIv3L0EKFOb9pUk9aLI8bdGAbuY7qFVySgO87Ug=; b=U9jts8
+	kerZIGNj246UpXbJF3qz7e2+z6zkqwConHm/6LRHxm0WfivReP1EQ4Q4oaD2oJlhM1siZ0FXviF9Z
+	IMbYRIqbjSmQu3mNoB16RxafeCSxkXx5xppaOyRCkLCBSgbIog9fBpWekQqcoh6uys52d2eOXZpg+
+	XovClmCDyb00/oFJdnYE+GCu8+PPQsrMS/t6t0s1dxCSbrJdNV/E3YV1jXxrUfRoZh30FSix5vd6C
+	UQEK9RP/1ugzBgv17/uw+EnBcbWrRxkpKap6zNZU6ydk5ynI4xjnSL50rLTGJBKNYHLeIxFt/oNyn
+	Gz9SIjLjId8IpKtB3voWjlWz1mXg==;
+Received: from submission.mxroute.com
+	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <valentin@devling.xyz>)
+	id 1xjSMG-00000000934-2NyV;
+	Fri, 01 Jan 2027 03:27:08 +0100
+From: Valentin D'Emmanuele <valentin@devling.xyz>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Slawomir Stepien <sst@poczta.fm>
+Subject: Re: [PATCH net 1/4] veth: reset a verified checksum when XDP changes the header length
+Date: Fri,  1 Jan 2027 03:26:37 +0100
+Message-ID: <20270101022639.2678081-1-valentin@devling.xyz>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179871381972.2435140.1568587232622044105@kernel.org>
+References: <20261228224107.3297441-1-valentin@devling.xyz> <20261228224107.3297441-2-valentin@devling.xyz> <179871381972.2435140.1568587232622044105@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,216 +107,31 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: valentin@devling.xyz
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Thu, 31 Dec 2026 10:43:39 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Is the net movement of xdp->data enough to detect a removed outer header in
+> veth_xdp_rcv_skb() (drivers/net/veth.c)?
 
-Critical: 0 · High: 1 (1) · Medium: 0 (1) · Low: 0
+Hi all,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+No. I'd mentioned same-length replacements but missed copying the
+inner packet over the outer header and trimming the tail. Thanks!
 
-- [High] Use-after-free of the VTI net_device remains on the successful
-  async decapsulation path.
+In v2 I reset CHECKSUM_UNNECESSARY on every XDP_PASS on the skb
+path and clear CHECKSUM_COMPLETE as promised [1]. A KUnit stub
+checked both with unchanged packets, in-place edits and tail trims.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the IPTFS
-  reorder window keeps received skbs with a raw `skb->dev` pointer and…
-- [Medium] This problem wasn't introduced by this patch, but when an
-  async packet resumes in xfrm_input() (net/xfrm/xfrm_input.c) and its…
+> Could the changelog mention this cost and the missing opt-out, given that the
+> Fixes: tag makes a backport likely?
 
---
+Yes. Even popping a VLAN tag can cost another checksum calculation.
+XDP has no opt-out. I'll add both points.
 
-xfrm: hold the VTI device during async crypto on input
+Slawomir's v11 patch 4/6 [2] fixes the page_pool issue.
 
-This commit makes xfrm_input() take a reference on the VTI device that
-skb->cb points to before calling x->type->input(), alongside the existing
-reference on skb->dev. Both references are dropped at the same points, and
-in the drop path they are now dropped only after xfrm_rcv_cb() has run. The
-aim is to stop vti_rcv_cb() from using a freed tunnel when crypto completes
-asynchronously.
+[1] https://lore.kernel.org/netdev/20261229190551.1142264-1-valentin@devling.xyz/
+[2] https://lore.kernel.org/netdev/20261229094117.425334-5-sst@poczta.fm/
 
-Closes: https://ratatoskr.run/netdev/2026/05/17030428/t
-
-> diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
-> index 9343491f54008..3a5ebe7b29e94 100644
-> --- a/net/xfrm/xfrm_input.c
-> +++ b/net/xfrm/xfrm_input.c
-
-[ ... ]
-
-> @@ -495,8 +515,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
->  				XFRM_INC_STATS(net,
->  					       LINUX_MIB_XFRMINSTATEINVALID);
->  
-> -			if (encap_type == -1)
-> +			if (encap_type == -1) {
-> +				dev_put(tdev);
->  				dev_put(dev);
-> +			}
->  			goto drop;
-
-[Severity: Medium]
-This is a pre-existing issue, but is the VTI error callback skipped when an
-async packet resumes here and its state is no longer XFRM_STATE_VALID, for
-example because the SA was deleted while crypto was pending?
-
-This goto in xfrm_input() (net/xfrm/xfrm_input.c) is taken before the later
-assignment:
-
-	family = x->props.family;
-
-so family is still AF_UNSPEC when the drop label runs:
-
-	xfrm_rcv_cb(skb, family, xfrm_proto, -1);
-
-No callback table is registered for AF_UNSPEC, so xfrm_rcv_cb() returns
-early:
-
-	afinfo = xfrm_input_get_afinfo(family, is_ipip);
-	if (!afinfo)
-		return -EAFNOSUPPORT;
-
-vti_rcv_cb() in net/ipv4/ip_vti.c and vti6_rcv_cb() in net/ipv6/ip6_vti.c
-then never increment rx_errors and rx_dropped on the tunnel device for that
-packet.
-
-If this is fixed by assigning family earlier, the dev_put(tdev) added here
-would also need to move after the callback. Otherwise the callback would use
-the tunnel after its reference was dropped.
-
->  		}
->  
-
-[ ... ]
-
-> @@ -707,8 +734,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
->  
->  		err = xfrm_inner_mode_input(x, skb);
->  		if (err == -EINPROGRESS) {
-> -			if (async)
-> +			if (async) {
-> +				dev_put(tdev);
->  				dev_put(dev);
-> +			}
->  			return 0;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can the IPTFS reorder window
-use a freed skb->dev after xfrm_input() returns here?
-
-When a sequence gap is seen, iptfs_input() returns -EINPROGRESS and the
-out-of-order skb stays queued in net/xfrm/xfrm_iptfs.c with skb->dev
-unchanged:
-
-__reorder_future_fits() {
-	...
-	xtfs->w_saved[index].skb = inskb;
-	...
-}
-
-__reorder_future_shifts() {
-	...
-	xtfs->w_saved[xtfs->w_savedlen - 1].skb = inskb;
-	...
-}
-
-No device reference is left for that skb. It was dropped either after
-synchronous crypto or in the -EINPROGRESS branch above.
-
-If the receiving device is unregistered before the missing packet arrives or
-the drop timer fires, the saved skb is processed later through:
-
-iptfs_drop_timer() or iptfs_input()
-  iptfs_input_ordered()
-    __input_process_payload()
-      xfrm_input(skb, 0, 0, -2)
-        struct net *net = dev_net(skb->dev);
-
-Would that dev_net() call read the freed net_device?
-
-Inner skbs allocated from the saved packet also inherit the stale pointer in
-iptfs_alloc_skb():
-
-	skb->dev = tpl->dev;
-
-The reassembly path avoids this by setting skb->dev to NULL and using the
-device of the completing packet. Could the reorder window do something
-similar, or hold a reference while the skb is saved?
-
->  		} else if (err) {
->  			XFRM_INC_STATS(net, LINUX_MIB_XFRMINSTATEMODEERROR);
-> @@ -750,8 +779,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
->  			sp->olen = 0;
->  		if (skb_valid_dst(skb))
->  			skb_dst_drop(skb);
-> -		if (async)
-> +		if (async) {
-> +			dev_put(tdev);
->  			dev_put(dev);
-> +		}
->  		gro_cells_receive(&gro_cells, skb);
-
-[Severity: High]
-Is the VTI device still protected when gro_cells_receive() runs here?
-
-In the decaps branch of xfrm_input() (net/xfrm/xfrm_input.c), a successful
-vti_rcv_cb() or vti6_rcv_cb() has already pointed the skb at the VTI device:
-
-	skb->dev = dev;
-
-That is the same device tdev was pinning. If it is being unregistered while
-crypto is pending, this dev_put(tdev) can drop the last outstanding
-reference just before gro_cells_receive() in net/core/gro_cells.c uses it:
-
-	struct net_device *dev = skb->dev;
-	...
-	if (unlikely(!(dev->flags & IFF_UP)))
-		goto drop;
-	...
-drop:
-		dev_core_stats_rx_dropped_inc(dev);
-
-The rcu_read_lock() held here doesn't seem to help, because
-netdev_wait_allrefs_any() in net/core/dev.c returns as soon as the count
-reaches one:
-
-	if (netdev_refcnt_read(dev) == 1)
-		return dev;
-
-netdev_run_todo() then goes on to free the device, and netdev_release() in
-net/core/net-sysfs.c does not wait for a grace period:
-
-	/* no need to wait for rcu grace period:
-	 * device is dead and about to be freed.
-	 */
-	kfree(rcu_access_pointer(dev->ifalias));
-	kvfree(dev);
-
-Can this sequence lead to a use-after-free of the VTI net_device?
-
-CPU1 (async completion)              CPU2 (device removal)
-xfrm_input(skb, ..., -1)             netdev_run_todo()
-  rcu_read_lock()                      netdev_wait_allrefs_any()
-  vti_rcv_cb()
-    skb->dev = dev
-  dev_put(tdev)
-                                         refcnt == 1, return dev
-                                       netdev_release()
-                                         kvfree(dev)
-  gro_cells_receive()
-    reads dev->flags
-
-Should both dev_put() calls move after gro_cells_receive(), as the transport
-branch and the drop path already do?
-
->  		rcu_read_unlock();
->  		return 0;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229072014.142-1-sbfmt06%40gmail.com
+Valentin
