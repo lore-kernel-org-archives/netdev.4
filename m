@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798799078;
-	b=cvhijOmV7lZPsCw4HSm7t9baaHqosoTmLiLW0XG+DPRXgYpooVoLK8uZ/VaZopNg5Gy2
-	 ljtGOzFezeMZovnwy2bWcyzmcQ3Trq2PDxT1UluoBDpQ/Do2oGIYc4yxHZZqrytBof9tt
-	 55XQTBgpuJulVqJHsi6TIhQKcBAXfXINd8XzhcOQW/d6rsJxq2CnJDieQ1+IqaQbCPfLW
-	 Icx3LFt56Q7uE6Vug9nuVoS7uxVOggYbgoXHZnbsZHQy8OXVE8Zg2f/xGVoYS3H5Lyu3C
-	 zsrf+8Ccxv7vJztobD2rGMbhqpbwa6lR66kJYgbCRxf0AaTjKaxIWJ+udZHHnFww+dQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798799078;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QFMysI8Uz96wzoyfT7FYlBD5RUpa/fx3XCiBqNjG05s=;
-	b=upx10zK2erqrjSp6DzWuVcVSB0hhc0mK782qTu+CAjR6eWza2ORL2fSASAAOOS/UnWKe
-	 64ISnEV/OxrMTnLRHv6XRk6VrW4mrKSqZWTePactW1GhoVS1oCSwA/waLE9wjPIAR0Yrw
-	 +nDU8lkCPO3wIcvHamVUyWPmjdLq58dqdOiHfy2WzAX/V0f2qiQ8L34qg4cZhJVpdrPTO
-	 m+3HJrlzA4qtYk+ZPHFIyX/yHsn2cQnD8BRfrqtzWJEKTgS0zt5++F1enxH5oS62Xp9J2
-	 A9nr5TMSDWKv9E8E07YwzfPieDqWYA2UeoyT1pobQmo3XyazTS1jujMnxeusTpDdlbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQTmSfU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0825606A31F;
-	Fri,  1 Jan 2027 10:24:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQTmSfU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798799078;
-	b=ZivIWwPe77kmgmEqyrVkrL7RhZrXqfu5XpFY/RNSZpuYz61+t7jkshpnH8nNBhUV2WiA
-	 oOt+Ikv4D+JjgATSQyTKYOW3mqYORnCu0GOnkrg4xJF3DvQdBBFLs+21o5T9xtRYbH0Pj
-	 SkClZ9xipHjR3YlitCGI94XPrky50J+UdBs3hgMpeySYViq3Cm0MSwtxtV49hes11kF64
-	 Q3qR48pfI9Rb9pwgqtvUt44UH9k/l+AyNDFzTTZbwbMuXhoTPB5i8Ny38FvVXfDBGGWim
-	 dExmwhOrVQfCDmdaUuT/r42s8Hrr8ctWOfnmaoxacd8eNDPEJ2C8x5RwzFiaLxPPpAQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798799078;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QFMysI8Uz96wzoyfT7FYlBD5RUpa/fx3XCiBqNjG05s=;
-	b=2jKfVJ0ZH6Z7VjyuvwecL529iFHc1QJgPdJs6VkJedG6FZl8+aMdwEPYrH7gvSj6WQEU
-	 9hFxYbo9xVVlRvjVQE7WarKy0KZOcIZVnbPPpOmiRB1B/RK9HYEvKXokEnjEczAv4PG6S
-	 ajegWchPIaWqpP0GjMhDN/0MNpPrcGqp4HBKHKfLCpN6l7X4vFkHF4SgRaMWH6niNTbN8
-	 M/MOe7B4TC8RYMmZyQO19iiMbMvRnrafN43F3UBnPHwK2NmbjLhhPs7eAa7v8/JJCWVeh
-	 MCRaPdCDD5iHahZgEi6XEniE2rHSr+ya8FdCGqt7EaA99ZUBtk5eTGg7qHx8Vd0PJWA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798800032;
+	b=tNmE6XKEPzef6QXO40koWZRRQg1tpwui3W+wyWXQvxEwa7s+DcaIcPIGQWpY0+rjVE8V
+	 6ZIpxV18PUtWO/bN6WXyftpakrPzMOUNWVfL7fN8uAgTP9/DBlCnrylmUUuCfwnNw2R4M
+	 bWTPpGijzWgaBuCISY7oS3WcJP+dxw3BggOQHz2Jf4wN72MpC1yHkkfK39wu5XMDqd2Dy
+	 ybW1BAHpjOvLVLfmSsi4tEJrm1f+lCi5H+9o4ceBPPVs5u+zBkusltK4EStMs/BELSQ5s
+	 2As+scvLyxIVkjKxEJxxkQTlK1df1XWqkn7WrcPtjkNzDGUcHWwVWzGyCv6wr4EITLg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798800032;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QSqSs9JmKejVZoDeg94eu4+qStKSaumPFNsAyc/TfkY=;
+	b=f3Ss9i41oWnm+Ko4NlJVj/fSH8a8Y2CZDrbHrXi3l2oZm3QdSMtCUv3OIpRbu46VKe6x
+	 lTe0s8TKB5MuH3DLofbn2lNCymkfyuHLI8hU5yAhdS3LYKfz5mQUUWjImJ7aFTg10HKz2
+	 2wggZ2rvui4/JGw1yNLqEYoOqPUWa7SMWekwaYbAsrEdhD9aKpXfKJOhKYqvsP5T9vID6
+	 ZsREV8qDbVhO65iQ/gno6ltE1GnOuI7tM9J+RQL04kywZiLcir1SoLydKN2/UJY6JZuJg
+	 enV+uXE0AXuLDSTXINuhcv63DnEMT8kyYV/C8hrFn71kY4HabV6mntNhO2nZYSyWiOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4kL0I0o;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AC2571F000C4;
-	Fri,  1 Jan 2027 10:24:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798799078;
-	bh=QFMysI8Uz96wzoyfT7FYlBD5RUpa/fx3XCiBqNjG05s=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XtQTmSfUq83Hb5y1YT30D4XzIXG7msb52nm++yjjtuKq56rxOgVxYDdlGBSgTCRO0
-	 JsYBN/x5Im/RZoutVIvsP6G3HwHmQFssOPMVr89uvfzf/Mcx5rTYmKStHBtbkdKdZ7
-	 oNMyu71XO6CVVWRjSr64kwlFZD7jnH+wtiqMONgj4Hba3GADvEPpgvmrSastDNDpf4
-	 6PSFyJ39G3tXyLtHbhUrfdhJaWd92rKy+xgd5hfipmq0jOEONt5G88YU8CPJT5Sj97
-	 zn7JXH3jWlUHpVFmDX3DdfZABAE4vgUZfqjQd3cEivAvYN/d5DzxAIUNyy0r6clbNO
-	 za+EOOdyGP+Hg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3CD1255052;
-	Fri,  1 Jan 2027 10:24:37 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Fri, 01 Jan 2027 10:24:31 +0000
-Subject: [PATCH net] net: fix drop of forwarded IPv6 TCP GSO packets with
- extension headers
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C733B606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 10:40:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C733B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4kL0I0o
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so3465236a12.1
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 02:40:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798800031; x=1799404831; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QSqSs9JmKejVZoDeg94eu4+qStKSaumPFNsAyc/TfkY=;
+        b=G4kL0I0oObaPFzA7ZHkWPk2XKVnIx7AeEtPKMxDKwtqjFEoQEe066tknK/LlqHpag1
+         ozuW636l+i1iyW+HOUHvTM+RksYXbkhrrvUNa1B7K146gUZ4l4rtQ4Ow15VLXdcktf/f
+         exyDuyKyfJ/Ll/w7eT2bsOJs3UUWJ2yME1VgPIZZpLP2aS3xBv9mHNFUZXlPmsbTOgGI
+         vqIMjOAGmx8AQimQrF5xSLfWaQAHVlxdLuiydWOIx/zgz4W4UVjcsl0LbEgjLrBjjI4f
+         6xKeUENQ+NB0p0NVwz6T2e8qPKSD4SdvEQ/WTSpxYVdtjQAp5aWzfG5SAG/U+fDpL8Yd
+         cg6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798800031; x=1799404831;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QSqSs9JmKejVZoDeg94eu4+qStKSaumPFNsAyc/TfkY=;
+        b=IEwmBwWDMm61wQuyuwrncgzqpf1A0ZvN08VMuS1cylHY6AP3g8+n2kJZoFvcEoHwa/
+         XMsRKfzG+whB0InXxmEhJp138v3PHVt46FYaMlMgdtUQKN2ImpPoHLdxfboCuj4s4hFJ
+         JLHNKFHiaWz358EDSqcb6MkCTjwwW/fc2REwuxzFKrjxwh6pXl8e92HHVlrFCj/I2v8q
+         c7RyEVqHE1pu3TC3rcFc9LsgR84uJeVKibKqF8yL5Y9yR9JM9h5o2WlMSHb8bk3qSOGB
+         NeEeFgJx3bwTfPtfL8XWevdfHK/HFnV0nVn3Im++dZKvNd19WrW6clxxte2LLqnBTdvu
+         AXWQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbgGu/rXDI9x0P09J9u6fGq8l9OCctJP7pZLO8OwVVF9my+XPuXKLQz+IGNjoh7BFJPRCHL60=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcyazwPgBEOacUYCjrryKb/iXciCuOqJMyIt+zIkYtRZynMqqy
+	3AzOeuFOZK9AbejnP4NIUZDts1FjjGzoiUebIGYauw3EpR0h7L3Yao04
+X-Gm-Gg: AZFdTZffUDiPEEPsl2TbgLks/35yBwRnYuQ/8PBOmGPB3eNLDCI9gYq9m8bZZN9GBnF
+	AVRytvI9uH8I9oQONoLwMZS+ytf54Q05eG+QkGK2XUh+f42Mso3wk6ASkJbIBMkwEXAtM909yRn
+	D/RdbmLai3wZOWj19nK9wWlAjKCGErYoYVTDPy27+yXI0V5jbKT6HIPWFmeNymW7JvLK074WUpc
+	fT9ffn6FgYWyF9eKYzKmahQc7xaezSxdMVcg/0DeZNxcn/W3Xlqm+6bvRQmXJYRFGyYtOwmlIy/
+	VysBcXEbgeJs7rIpMLJ6fbDWKxQKSuEWfngbY+h0PV4G4P2ZtmB2I5TGAcSVll6rlA0qnnj7FQz
+	RU+jPq6uNANxQFJ7UD5AkLmdqr6DV2ACyQjvf89kJms7dpWpyVzN/F+kX4ymvStPFWEl8ZrhrgM
+	3/TGh8xt8Ix5UoZ6GDw7kIQdjTycRuuwZMStpa+tGHgp/BXJqA68Un98uXxnJXIjYUvRe2qJqm9
+	z4jZS4MPaBIHIqJ+QswLKU+au2A1Glg8kYo711Wx7Q4/ijSKVQzMpcB4m6NwAv/GFXYf/UZGYzX
+	MxzXJ+sUpmTCgFUwymWljcHI+IAHRqV9In/7epC8f9kvvSYzc2eE+XLJTX9KdXWr/CE70aDuR1L
+	/TY3hB2zyqQ==
+X-Received: by 2002:a17:90b:4a4e:b0:3bc:4920:aa9c with SMTP id 98e67ed59e1d1-3bc4920ac5fmr15982416a91.17.1798800030988;
+        Fri, 01 Jan 2027 02:40:30 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbbae813c7sm55399738a91.8.2027.01.01.02.40.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 02:40:30 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] l2tp: fix use-after-free of the route and device in the reorder queue
+Date: Fri,  1 Jan 2027 19:40:25 +0900
+Message-ID: <20270101104025.1964-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,139 +101,88 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-gso-exthdr-v1-1-0ad6aeec0ce8@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBQFryJv3UBiCrW9SulC41O/i1jyowji3
- Zu2yxmYOaBMQsWjOpC4icoSC7hLhTC1caSRvjBqW9+ss86MuhjueeqTGZpr6Dy98/aOErwTB9l
- /syciM15/qWs3M+TvBuf5AfgP2KNzAAAA
-X-Change-ID: 20270101-gso-exthdr-f84cb3e31309
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Joe Damato <joe@dama.to>
-Cc: netdev@vger.kernel.org, stable@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798799076; l=3997;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=zJY63SLXhkGtEwm6YnbVAmOx/flDHcyv/wP07f/YLcE=;
- b=QuaAPhlHyM6njrsTxjdZ4iV2RP1gRZftbJ6Cvzpf3aC9k0YP5TL49Uokq7nPnu1/c/q8xmQ0U
- xlVIitOVpvqDaKWUUjK/Xer2XL14BDJotLZkXsi+Fel+1OpFNm0xmqS
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+The route of a received skb is usually not refcounted. It is only valid in
+the RCU read-side section in which the skb is received. But an skb that
+arrives too early stays in session->reorder_q until the missing one
+arrives. The route can be freed in the meantime.
 
-When GRO merges IPv6 TCP packets that have extension headers, and the
-result is forwarded, qdisc_pkt_len_segs_init() can drop it with
-SKB_DROP_REASON_SKB_BAD_GSO.
+If the session socket is not bound to a PPP channel, pppol2tp_recv() then
+calls sock_queue_rcv_skb(), and skb_dst_force() writes to the refcount of
+the freed route:
 
-It expects the transport header to point to the TCP header. But
-ip6_rcv_core() sets it to what follows the IPv6 header, which is the first
-extension header. br_nf_pre_routing_ipv6() does the same for
-bridged packets. The TCP header length is then read from byte 12 of the
-extension header, and if that gives less than 20 bytes, the packet is
-dropped. Packets that GRO didn't merge are not affected.
+  BUG: KASAN: slab-use-after-free in __sock_queue_rcv_skb (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:1475 include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327 net/core/sock.c:513)
+  Write of size 4 at addr ff11000014503a40 by task l2ro/57
+   __sock_queue_rcv_skb (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:1475 include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327 net/core/sock.c:513)
+   sock_queue_rcv_skb_reason (net/core/sock.c:536 net/core/sock.c:527)
+   pppol2tp_recv (include/net/sock.h:2579 net/l2tp/l2tp_ppp.c:227)
+   l2tp_recv_common (net/l2tp/l2tp_core.c:692 net/l2tp/l2tp_core.c:740 net/l2tp/l2tp_core.c:1001)
+   l2tp_udp_encap_recv (net/l2tp/l2tp_core.c:1105)
+   udp_queue_rcv_one_skb (net/ipv4/udp.c:2486)
 
-Before the commit below, a wrong length only made the estimated packet
-length less precise.
+skb->dev is not refcounted either. A socket filter can read it after the
+device is freed, and dev_forward_skb() uses it for l2tp_eth.
 
-Set the transport header to the TCP header before using it. Do the same for
-the inner transport header, because a tunnel copies the wrong one when a
-forwarded packet is encapsulated.
+An unprivileged user can do this without any capability or namespace, if
+another host sends the packets and the routes change in the meantime. A
+new address on another interface is enough for that. In a user and network
+namespace, the user can do all of this alone.
 
-With destination options or a segment routing header, no data of the merged
-packets arrives when they are routed, bridged with br_netfilter, or routed
-into a Geneve tunnel. With this patch, all of it arrives.
+Drop the outer route, nothing needs it any more. Replace skb->dev with the
+loopback device of the same netns, which stays until the tunnel is gone.
+dev_forward_skb() still sees the right netns.
 
-Found while testing another GRO patch. An AI assistant (Claude) was used
-for the analysis, the patch, the tests and this description.
+Do so for every packet, not only for those that have to wait. All of them
+go through reorder_q, and once a packet is there, another CPU can take it
+out and deliver it, in an RCU read-side section that may have started too
+late to protect the route and the device.
 
-Fixes: 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
+This changes what a filter on a PPPoL2TP socket sees: SKF_AD_IFINDEX,
+SKF_AD_HATYPE and __sk_buff->ifindex are now those of the loopback device.
+__sk_buff->ingress_ifindex is still that of the receiving device.
+
+Fixes: 9e9cb6221aa7 ("l2tp: fix userspace reception on plain L2TP sockets")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
-Tested on net (a3aa9c4fb370) on arm64 with KASAN and crafted packets over
-veth and tap, with and without TSO on the output device, and with normal and
-fraglist GRO. Not tested on real NICs.
+v2:
+ - Say in the changelog that a socket filter sees another device now, and why
+   this is not limited to packets that wait (Sashiko). No change to the code
+ - The route may have a refcount, fix the comment (Sashiko)
+ - Decode the stack trace, and move the note about the AI assistant below
+   the ---
+v1: https://lore.kernel.org/netdev/20261229015131.152-1-sbfmt06@gmail.com/
 
-I put the fix here because it covers routing, bridging and tunnels at once.
-The alternative is to restore the transport header in ip6_forward() and in
-br_netfilter. That would also help skb_gso_validate_network_len(), which
-from reading the code leaves out the extension headers for the same reason
-when it checks the MTU. I can do it that way if you prefer.
----
- net/core/dev.c | 38 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+The review also lists three possible problems that are older than this patch: a
+socket from bpf_sk_assign() without a refcount, packets that are queued while
+the session is deleted, and the sequence state, which is updated without a lock.
+They are not addressed here.
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 307c78b6cd80d..c013c6b516e2f 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -4316,6 +4316,41 @@ struct sk_buff *validate_xmit_skb_list(struct sk_buff *skb, struct net_device *d
- }
- EXPORT_SYMBOL_GPL(validate_xmit_skb_list);
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64, with KASAN, on
+net main and 6.18.71.
+
+ net/l2tp/l2tp_core.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
+index aec84c8893b..f76ffc81b44 100644
+--- a/net/l2tp/l2tp_core.c
++++ b/net/l2tp/l2tp_core.c
+@@ -983,6 +983,12 @@ void l2tp_recv_common(struct l2tp_session *session, struct sk_buff *skb,
+ 	L2TP_SKB_CB(skb)->expires = jiffies +
+ 		(session->reorder_timeout ? session->reorder_timeout : HZ);
  
-+/* ip6_rcv() and br_netfilter leave the transport header at the first
-+ * IPv6 extension header. Move it to the TCP header.
-+ */
-+static void skb_gso_fix_tcpv6_header(struct sk_buff *skb)
-+{
-+	const struct ipv6hdr *ip6h;
-+	struct ipv6hdr _ip6h;
-+	__be16 frag_off;
-+	u8 nexthdr;
-+	int offset;
++	/* The outer route may not be refcounted, and the receiving device is
++	 * not. Both can go away while skb is in reorder_q.
++	 */
++	skb_dst_drop(skb);
++	skb->dev = tunnel->l2tp_net->loopback_dev;
 +
-+	if (!skb->encapsulation)
-+		offset = skb_network_offset(skb);
-+	else if (skb_inner_network_header_was_set(skb))
-+		offset = skb_inner_network_offset(skb);
-+	else
-+		return;
-+
-+	ip6h = skb_header_pointer(skb, offset, sizeof(_ip6h), &_ip6h);
-+	if (!ip6h || ip6h->version != 6 || likely(ip6h->nexthdr == IPPROTO_TCP))
-+		return;
-+
-+	nexthdr = ip6h->nexthdr;
-+	offset = ipv6_skip_exthdr(skb, offset + sizeof(*ip6h), &nexthdr,
-+				  &frag_off);
-+	if (offset < 0 || nexthdr != IPPROTO_TCP ||
-+	    skb_headroom(skb) + offset > U16_MAX)
-+		return;
-+
-+	if (!skb->encapsulation)
-+		skb_set_transport_header(skb, offset);
-+	else
-+		skb_set_inner_transport_header(skb, offset);
-+}
-+
- static enum skb_drop_reason qdisc_pkt_len_segs_init(struct sk_buff *skb)
- {
- 	struct skb_shared_info *shinfo = skb_shinfo(skb);
-@@ -4330,6 +4365,9 @@ static enum skb_drop_reason qdisc_pkt_len_segs_init(struct sk_buff *skb)
- 
- 	qdisc_skb_cb(skb)->pkt_segs = gso_segs = shinfo->gso_segs;
- 
-+	if (shinfo->gso_type & SKB_GSO_TCPV6)
-+		skb_gso_fix_tcpv6_header(skb);
-+
- 	/* To get more precise estimation of bytes sent on wire,
- 	 * we add to pkt_len the headers size of all segments
+ 	/* Add packet to the session's receive queue. Reordering is done here, if
+ 	 * enabled. Saved L2TP protocol info is stored in skb->sb[].
  	 */
-
----
-base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
-change-id: 20270101-gso-exthdr-f84cb3e31309
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
+-- 
+2.43.0
 
