@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798779662;
-	b=z7sXp39BvjkzZkEOvvDv9BdxqiL0nHBhL163tv8Qjc6fJUZA2ptkXpMuHLZDr0av/WoI
-	 bN9qFl4Yy8kLQs5SADOHB43gUnAzYlTwzpYHSeo8N084sQ6Eyw5EFovlNnJrk/GEzX6tI
-	 /R2QsALxBbwOA3EYxUPM06xul9ke23LLrLxEYM6lvqSGsW40O4TEJq1gN/aVujFvtz9wh
-	 +a0S3PeKbvSYEgmPIOLvsdn/mDi4yt/ujNi3vMqUahbXqUf5j5lBOQf7Fq1sCvPFGN19D
-	 /mZ3U0RyXEaHOBrehvTVi8OglCv87heBRYJhkL5Q11BNKcmXw3jL9QPZAiYUDb7OU7w==
+	t=1798779669;
+	b=VDGG8lFgK4x7Iq73jomamDzEiUkBwixq9BDJrndT5PHJ1Wi0hgJpNd0O0oIb7cKz6u8W
+	 y+k8+JWFS8/wCrHh90zvq1iFiZX2gT3oquUBFnBxCjN17EmTBn6rBn4KarCtRtOgNuZ3O
+	 UYJzIJdAbuFb7cz3qZisOcQYUuo1tSbS89L3rW74oWssv717IwHb/OsfvSdP2hv4DZ6jF
+	 XounI0NVJsTOJZyWG/yHprIzeKfXxGVZDCFd/b2Z9ojkCnN84i00vy69iyhx9T7C3gBfJ
+	 YJwK5zDHNTfvrwbn8veU9HDI2J7ADyUVSULLvIcCecKoNFfaBeSXISw/nWVfxm72E+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798779662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779669;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=LAgWIAQ2BKnbQ4QbhBL352LINZlYIGj77uGFLM8uuJo=;
-	b=LXGpQi+3c86yXwl7WGWF27maWC7sH+E/tpoQVBHY2Sp2I7xLZz/jdUDk+AIlbQBYTdXE
-	 Mt5Bo7uRxL7UKcyljQhY9RNCC3Drk3+YelWfH7gidlZgXYHCZtmgZIu6pvpWU5PX4fMqt
-	 hnaulLuGNGZR5AQZ6sn5/t1MMIk8VI64jdiZRslj0PGBf3qsUeTnqjIxJ75adejbEI2nR
-	 CKszh8dvvt9okxC4MCBbFFuXzxKdEZMYKFzAftT4krr/MQVp404ftXCG0em3qxYqIT15e
-	 4ni+Y6rOtz/4WWrlEdg4E3FHFOD8aJgVgY4Ve6QpKwBPUiQ1SDQVdFYxhA4hPVBOR3g==
+	bh=zXAF8BcJ99If+6kmcvAmLyDWfyJClJ3hMLBQBCcmyCs=;
+	b=lWLiGTrOhup9pDuN33RBeqvFfqkqxAF5y+4ZIlY9i2WBZYGHuuuV9RykayUuxBpujKMe
+	 D7UmptrK7Vjj4v74Vw46qvlFNA9wO5Ykdd7qEMZnKtcnK5XkAyFKWLSDovhdTxqa4ZmkP
+	 /qte0oSTvViV7rmWA71VEq2ckBDka0OKuU9Sjo4FEx76CPjW1b5ujty9qM7eYE5HUIEmp
+	 3Bi8NrSViD/ExrgjQ6z1mWSZ5e4l/j24hc4Tn3P4QHeU0Hllb32tEgst0YmVP2iXP9KsG
+	 kM5y+Y2TjSKUNwBYNbCu+Oo0h8VVaqIwZZnP4OnTl2EJngBcXa4fbgnpeZ3FlWBphEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZMOjGrh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZc07B1x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87D7606A685;
-	Fri,  1 Jan 2027 05:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003F5606A68E;
+	Fri,  1 Jan 2027 05:01:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZMOjGrh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 300F01F000CA;
-	Fri,  1 Jan 2027 05:01:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZc07B1x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86DA81F000C4;
+	Fri,  1 Jan 2027 05:01:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798779662;
-	bh=LAgWIAQ2BKnbQ4QbhBL352LINZlYIGj77uGFLM8uuJo=;
+	s=k20260515; t=1798779668;
+	bh=zXAF8BcJ99If+6kmcvAmLyDWfyJClJ3hMLBQBCcmyCs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dZMOjGrhWx1yOZTIr7+X7x6hAtRHu9viZhDbf5a0Jank/gQwyrJT0qWA4muofGXbM
-	 eg1svOy7h2ufP3rkgJ3hQr5g3OnlPdMykzrr0DrwIwjlB4YL8MjouyVo365/Tk9kP1
-	 9y61TDt97AERgCf9q3PP4PXhVxTZCruLlQ2iwUyuWPKF+amvaim9RLqzIXQI7moNt3
-	 9BaeTNY/PuY3NFrRAgDgypGm0J4KJubslo3IYNdzxtvJuqYkkfZTHJmvyMeHf0IyxX
-	 5zeIKO+0Tl4WQ89/I9BrIOLyNZTRcTzIRsO4uAT2OIWxrTgigj3I1XYvdIs5BuQ2yw
-	 aiVyWlD53kBSA==
-Subject: Re: [PATCH net 07/11] net: enetc: sync XDP_TX buffers for the device
+	b=iZc07B1xu7MoaOHTr0uc83rQDBn9scDvq+FbmU/ox39t1fUuGsYNNNjwsLVCFa7Zn
+	 RW3O24aZ6nmZoSyZDaQpQc3r3Hx9RsbKovm9/s2+FIaeU6UelmZrUU8hDIKQ+5WnpL
+	 rPt9U4cgMDWXWq5RyS77Jl7A5YYRF1KAAgnL/3wF+cYNz5w9MCLcgX+YlQ0gnSz+xz
+	 Ie9ZurkPV/3fpymNQ6yWnDUyCp3nAAV5zreS5d4QmzJR0lO/odk7URsH/B6UsZSuF8
+	 HBDAhGLmqEACaR+h60Jw7M0cfpU09BUEpfsnkY3pf4yVJojtZ4EQ8jSHg4+kePm+Xd
+	 fWKBj9MqE1JtA==
+Subject: Re: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for
+ Ethernet devices
 From: netdev-bot+sashiko@kernel.org
-To: wei.fang@oss.nxp.com
-Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, wei.fang@nxp.com,
- imx@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Fri, 01 Jan 2027 05:01:00 +0000
-Message-ID: <179877966079.2435140.1908869988792868824@kernel.org>
-In-Reply-To: <20261229020022.2017011-8-wei.fang@oss.nxp.com>
-References: <20261229020022.2017011-8-wei.fang@oss.nxp.com>
-X-sashiko-severity: Low
+To: sbfmt06@gmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, razor@blackwall.org, idosch@nvidia.com,
+ jv@jvosburgh.net, hangbin.liu@linux.dev, shmulik.ladkani@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ bridge@lists.linux.dev, bpf@vger.kernel.org, stable@vger.kernel.org
+Date: Fri, 01 Jan 2027 05:01:07 +0000
+Message-ID: <179877966710.2435140.8325271687328164261@kernel.org>
+In-Reply-To: <20261229140106.657-1-sbfmt06@gmail.com>
+References: <20261229140106.657-1-sbfmt06@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,204 +66,348 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 3 · Medium: 4 · Low: 1
 
-- [Low] The commit message suggests that i.MX95 and i.MX94 are exposed to
-  stale XDP_TX data because their NETC instances are not DMA-coherent.
-- [Low] net: enetc: double DMA sync on XDP_TX drops when TX ring is full
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [Critical] Resolved later in this series; retained only because
-  requires_validation is set.
-- [High] Resolved later in this series; retained only because
-  requires_validation is set.
-- [High] This problem wasn't introduced by this patch, but the XDP TX
-  rings have two producers with no mutual exclusion.
+New issues:
+- [High] The fix does not cover bpf_redirect_peer(), so the same out-of-
+  bounds MAC write stays reachable.
+- [High] The same out-of-bounds MAC write is reachable without
+  act_mirred, through `act_vlan pop_eth` on the ingress of a bridge port…
+- [High] The guard in tcf_mirred_to_dev() uses the target's current
+  dev->type == ARPHRD_ETHER to decide whether its rx_handler needs an…
+- [Medium] The new check in tcf_mirred_to_dev() (net/sched/act_mirred.c)
+  tests only the distance between mac_header and data, not whether the…
+- [Medium] tcf_mirred_add_eth_header() (net/sched/act_mirred.c) ignores
+  skb metadata.
+- [Medium] For egress-to-ingress redirects, tcf_mirred_to_dev() checks
+  dev->type when the packet is queued, but the rx_handler is looked up…
+- [Medium] net/sched: act_mirred: cold dev->type cacheline load on
+  want_ingress fast path
+- [Low] The patch changes generic XDP processing for ingress mirrors, and
+  the commit message does not say so.
 
 --
 
-net: enetc: sync XDP_TX buffers for the device
+net/sched: act_mirred: add an Ethernet header for Ethernet devices
 
-This commit adds a dma_sync_single_range_for_device() call for each RX buffer
-that enetc_rx_swbd_to_xdp_tx_swbd() converts into an XDP_TX buffer. The goal
-is to make BPF program writes visible to the hardware on platforms where
-ENETC is not DMA-coherent.
+This commit makes act_mirred add an Ethernet header with zero addresses when
+a packet without a link layer header is sent to the ingress of an Ethernet
+device. It is meant to stop the bridge ebtables targets and
+bond_handle_frame() from writing a MAC address past a short payload into
+struct skb_shared_info.
 
-> The LS1028A ENETC is DMA-coherent, so it is not affected, but the NETC
-> instances on i.MX95 and i.MX94 are not marked as dma-coherent.
->
-> Sync each XDP_TX buffer for the device before handing it to the TX
-> ring.
->
-> Fixes: 7ed2bc80074e ("net: enetc: add support for XDP_TX")
+> diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
+> index 657dbc86c31e2..01b8f0872e3b5 100644
+> --- a/net/sched/act_mirred.c
+> +++ b/net/sched/act_mirred.c
 
-[Severity: Low]
-This isn't a runtime bug, but can the i.MX95 and i.MX94 instances reach this
-code today?
+[ ... ]
 
-enetc_rx_swbd_to_xdp_tx_swbd() only runs when rx_ring->xdp.prog is set, and
-the only .ndo_bpf in the driver is in enetc_ndev_ops in enetc_pf.c, which is
-the LS1028A PF:
-
-	.ndo_bpf		= enetc_setup_bpf,
-	.ndo_xdp_xmit		= enetc_xdp_xmit,
-
-The enetc4_ndev_ops tables in enetc4_pf.c and enetc_vf.c don't have it, and
-enetc_pf_netdev_setup() in enetc_pf_common.c skips the xdp_features setup
-when !is_enetc_rev1(si).
-
-The sync itself looks correct under the DMA API. Could the changelog say that
-native XDP is not yet supported on the non-coherent instances, and that this
-is DMA API correctness or preparatory work?
-
-Alternatively, could it name a configuration that fails today, such as
-swiotlb bouncing, to support the Fixes: tag?
-
-> diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-> index 60480ae0d7799..ffb2e492163a0 100644
-> --- a/drivers/net/ethernet/freescale/enetc/enetc.c
-> +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-> @@ -2010,6 +2010,11 @@ static int enetc_rx_swbd_to_xdp_tx_swbd(struct enetc_tx_swbd *xdp_tx_arr,
->  		struct enetc_rx_swbd *rx_swbd = &rx_ring->rx_swbd[rx_ring_first];
->  		struct enetc_tx_swbd *tx_swbd = &xdp_tx_arr[n];
+> @@ -251,6 +252,25 @@ tcf_mirred_forward(bool at_ingress, bool want_ingress, struct sk_buff *skb)
+>  	return err;
+>  }
 >  
-> +		/* The BPF program may have written to the buffer */
-> +		dma_sync_single_range_for_device(rx_ring->dev, rx_swbd->dma,
-> +						 rx_swbd->page_offset,
-> +						 rx_swbd->len, rx_swbd->dir);
+> +/* Give a packet from a device without link layer header an empty one */
+> +static int tcf_mirred_add_eth_header(struct sk_buff *skb)
+> +{
+> +	struct ethhdr *eth;
+> +	int err;
+> +
+> +	err = skb_cow_head(skb, ETH_HLEN);
+> +	if (err)
+> +		return err;
+> +
+> +	eth = __skb_push(skb, ETH_HLEN);
+> +	eth_zero_addr(eth->h_dest);
+> +	eth_zero_addr(eth->h_source);
+> +	eth->h_proto = skb->protocol;
+> +	skb_reset_mac_header(skb);
+
+[Severity: Medium]
+What happens to skb metadata in tcf_mirred_add_eth_header()?
+
+The metadata is the meta_len bytes that end at skb_mac_header(). The helper
+writes 14 bytes in front of skb->data and moves mac_header back, but it
+neither moves the metadata nor clears skb_shinfo(skb)->meta_len.
+
+The new header then overwrites the last min(14, meta_len) bytes of the
+metadata, and the metadata window ends up 14 bytes further down in the
+headroom.
+
+One sequence that seems to reach this:
+
+  - an XDP program on an Ethernet device sets metadata
+  - act_vlan pop_eth on its TC ingress leaves mac_header == data
+  - an act_bpf program updates the metadata
+  - act_mirred redirects to the ingress of another Ethernet device
+
+A TC BPF program on the target would then get the shifted window through
+bpf_compute_data_pointers(). Before this patch, the redirect left the window
+unchanged.
+
+The kernel-doc of pskb_expand_head() says to call skb_postpush_data_move()
+before writing to the pushed area, and __bpf_skb_change_head() in
+net/core/filter.c does that for the same kind of push:
+
+		__skb_push(skb, head_room);
+		skb_postpush_data_move(skb, head_room, 0);
+		memset(skb->data, 0, head_room);
+		skb_reset_mac_header(skb);
+
+Should this helper do the same, or call skb_metadata_clear()? Clearing looks
+safer when mac_header != data, because skb_data_move() would warn there.
+
+> +	__skb_pull(skb, ETH_HLEN);
+> +	return 0;
+> +}
+> +
+>  static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
+>  			     struct net_device *dev,
+>  			     const bool m_mac_header_xmit, int m_eaction,
+> @@ -316,6 +336,15 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
+>  		}
+>  	}
+>  
+> +	/* Receive handlers of Ethernet devices rely on the Ethernet header */
+> +	if (want_ingress && dev->type == ARPHRD_ETHER &&
+
+[Severity: Medium]
+Could the two checks in this condition be swapped, so that dev->type is
+only read for packets that lack an Ethernet header?
+
+Before this patch, the want_ingress path in tcf_mirred_to_dev() read
+dev->flags and dev->state for each packet, which are both in the
+net_device_read_txrx cacheline group, but not dev->type. The type is
+only looked at when the action is configured, and the result is cached
+in m->tcfm_mac_header_xmit.
+
+Now dev->type is loaded for every packet that is redirected or mirrored
+to ingress. It is outside of the fast path cacheline groups in struct
+net_device, and only a few bytes in front of dev->stats:
+
+	unsigned short		type;
+	unsigned char		min_header_len;
+	unsigned char		name_assign_type;
+
+	int			group;
+
+	struct net_device_stats	stats; /* not used by modern drivers */
+
+This can be an extra cache miss per packet. With a driver that still
+updates dev->stats, the line may also bounce between CPUs.
+
+The length check only needs skb_to_send->data, head and mac_header. The
+same function has just used data, head and the adjacent network_header
+for at_nh, so these should already be in the cache. For the common
+Ethernet to Ethernet case the length check is false, and with it first
+dev->type would not be read at all:
+
+	if (want_ingress &&
+	    skb_to_send->data - skb_mac_header(skb_to_send) < ETH_HLEN &&
+	    dev->type == ARPHRD_ETHER &&
+	    tcf_mirred_add_eth_header(skb_to_send)) {
+
+Neither check has side effects, so the result is the same. This is a
+performance concern only. It comes from reading the source and the
+structure layout, and was not measured.
+
+[Severity: High]
+Can dev->type in tcf_mirred_to_dev() disagree with the rx_handler that is
+registered on the target?
+
+A tap device can be enslaved to a balance-alb bond while it is ARPHRD_ETHER,
+then set down and changed to a type such as ARPHRD_NONE with TUNSETLINK.
+bond_slave_netdev_event() in drivers/net/bonding/bond_main.c refuses this
+only in 802.3ad mode:
+
+	case NETDEV_PRE_TYPE_CHANGE:
+		if (BOND_MODE(bond) == BOND_MODE_8023AD)
+			return NOTIFY_BAD;
+		break;
+
+bond_handle_frame() stays registered on the tap, and the bond itself remains
+an Ethernet bridge port.
+
+If the tap is set up again and act_mirred redirects a short L3 packet to its
+ingress, this condition is false and no header is added. bond_handle_frame()
+then runs with mac_header == data:
+
+		if (unlikely(skb_cow_head(skb,
+					  skb->data - skb_mac_header(skb)))) {
+		...
+		bond_hw_addr_copy(eth_hdr(skb)->h_dest, bond->dev->dev_addr,
+				  bond->dev->addr_len);
+
+Would this still write the MAC address into struct skb_shared_info when the
+payload ends at skb->end, as in the changelog? This comes from reading the
+source and was not run.
+
+[Severity: Medium]
+Is the dev->type check still valid when the packet is delivered in the
+egress to ingress case?
+
+There, tcf_mirred_forward() calls netif_rx(), so tcf_mirred_to_dev() checks
+the type at queue time, but the rx_handler is looked up later from
+process_backlog(), in a separate RCU read-side section:
+
+  tcf_mirred_to_dev(bond0)
+    bond0->type is not ARPHRD_ETHER, no header added
+    netif_rx()
+
+  the non-Ethernet slave of bond0 is released
+  an Ethernet slave is added, bond_ether_setup() changes bond0->type
+  br_add_if() registers the bridge rx_handler on bond0
+
+  process_backlog()
+    __netif_receive_skb()
+      br_handle_frame() sees a packet without an Ethernet header
+
+An ebtables snat rule could then write past the payload.
+
+The packet has to stay in the backlog across several RTNL operations, and it
+was not shown that such a delay occurs in practice. Is there something that
+drains the backlog in between and rules this out?
 
 [Severity: Low]
-This isn't a correctness problem, but does this sync the buffers twice
-when the TX ring is full?
+Is the change for generic XDP on ingress mirrors intended?
 
-enetc_clean_rx_ring_xdp() calls enetc_rx_swbd_to_xdp_tx_swbd() before
-enetc_xdp_tx() has checked for ring space:
+This condition in tcf_mirred_to_dev() applies to mirrors as well as
+redirects, but only the redirect branch calls skb_set_redirected().
+netif_receive_generic_xdp() in net/core/dev.c has these two checks:
 
-	if (unlikely(enetc_bd_unused(tx_ring) <
-		     ENETC_TXBDS_NEEDED(num_tx_swbd)))
-		return false;
+	if (skb_is_redirected(skb))
+		return XDP_PASS;
 
-If that check fails, the frame never reaches the hardware and the caller
-goes straight to enetc_xdp_drop(). That calls enetc_put_rx_buff() for
-each BD, which already does its own dma_sync_single_range_for_device()
-over the full buffer_size.
+	/* XDP is Ethernet only, skip skbs without an Ethernet header. */
+	if (skb->data - skb_mac_header(skb) != ETH_HLEN)
+		return XDP_PASS;
 
-So each buffer of a dropped XDP_TX frame gets two back-to-back syncs for
-the device, and the one added here is wasted. It costs nothing on
-coherent hardware with direct mapping, but with a non-coherent device or
-swiotlb bouncing it adds cache maintenance or a copy per BD, at a point
-where the TX ring is already saturated.
+A packet mirrored from an L3 device used to be skipped by the second check.
+With the added header it passes both, so a generic XDP program on the
+Ethernet target now runs on it and sees an all-zero Ethernet header.
 
-Could the sync be done in enetc_xdp_tx() instead, after the ring space
-check? The tx_swbd entries already carry dma, page_offset, len and dir,
-and enetc_update_tx_ring_tail() only runs after the RX loop, so the sync
-would still happen before the hardware is told about the new BDs. Or is
-there a reason to prefer keeping it in the conversion helper?
+This matches what already happens for mirrors from Ethernet devices, but
+could the changelog mention it?
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but do
-rx_swbd->page_offset and rx_swbd->len still describe the packet once the BPF
-program has run?
+> +	    skb_to_send->data - skb_mac_header(skb_to_send) < ETH_HLEN &&
 
-Both are set before bpf_prog_run_xdp(), with the length recorded in
-enetc_map_rx_buff_to_xdp() and enetc_add_rx_buff_to_xdp():
+[Severity: Medium]
+Does this length check in tcf_mirred_to_dev() recognize ipgre tunnels that
+use ipgre_header_ops?
 
-	/* To be used for XDP_TX */
-	rx_swbd->len = size;
+These are tunnels with no remote address that are not collect_md, or with a
+multicast remote and CONFIG_NET_IPGRE_BROADCAST. For them, __ipgre_rcv() in
+net/ipv4/ip_gre.c leaves mac_header at the outer IPv4 header:
 
-bpf_xdp_adjust_head(), bpf_xdp_adjust_tail() and bpf_xdp_pull_data() only
-update the xdp_buff and its frags, and enetc_clean_rx_ring_xdp() doesn't pass
-the xdp_buff to enetc_rx_swbd_to_xdp_tx_swbd().
+		if (tunnel->dev->header_ops == &ipgre_header_ops)
+			skb_pop_mac_header(skb);
+		else
+			skb_reset_mac_header(skb);
 
-If a program adjusts the packet and returns XDP_TX, are pushed headers and
-grown tail bytes left out of both the sync and the TX descriptor, while popped
-headers and trimmed bytes are still sent?
+The distance from mac_header to data is then at least 24 bytes, so no
+Ethernet header is added and the target parses the outer IPv4 header as
+Ethernet.
 
-This appears to be fixed later in this series by the commit "net: enetc:
-honour XDP buffer adjustments on XDP_TX".
+If the target is a bridge port, the is_valid_ether_addr() check in
+br_handle_frame() normally accepts the bytes it takes for h_source (frag_off,
+ttl, protocol and checksum). The bridge can then learn a bogus address and
+flood the packet with a garbage Ethernet header.
 
-[Severity: Critical]
-This is also a pre-existing issue, not introduced by this patch, but can this
-loop sync and transmit a page that the BPF program has already released?
+There is no out-of-bounds write in this case, and the forwarding is the same
+as before the patch. Could the check also look at the type of the source
+device, for example with dev_is_mac_header_xmit()?
 
-enetc_add_rx_buff_to_xdp() puts rx_swbd->page in the frag without taking an
-extra reference. If a multi-buffer program trims a whole fragment with
-bpf_xdp_adjust_tail(), the XDP core drops that reference:
-
-bpf_xdp_adjust_tail()
-  xdp_buff_shrink_tail()
-    xdp_frags_shrink_tail()
-      xdp_buff_shrink_data()
-        __xdp_return()
-
-rx_swbd->page still points to the page afterwards. The loop here walks every
-original RX BD without looking at nr_frags, so the page is queued for TX.
-
-On TX completion, enetc_recycle_xdp_tx_buff() then either puts the page back
-in the RX ring for device writes or frees it a second time:
-
-	if (likely(enetc_swbd_unused(rx_ring))) {
-		enetc_reuse_page(rx_ring, &rx_swbd);
-	...
-	} else {
-	...
-		__free_page(rx_swbd.page);
-	}
-
-The drop, pass and redirect paths use the same stale rx_swbd entries through
-enetc_xdp_drop() and enetc_bulk_flip_buff().
-
-This appears to be fixed later in this series by the commit "net: enetc:
-forget XDP frags released by the BPF program".
-
+> +	    tcf_mirred_add_eth_header(skb_to_send)) {
+> +		if (skb_to_send != skb)
+> +			kfree_skb(skb_to_send);
+> +		goto err_cant_do;
+> +	}
 > +
->  		/* No need to dma_map, we already have DMA_BIDIRECTIONAL */
->  		tx_swbd->dma = rx_swbd->dma;
->  		tx_swbd->dir = rx_swbd->dir;
 
 [Severity: High]
-This isn't a bug introduced by this patch, but is anything serializing the TX
-ring that these buffers are handed to?
+The v2 notes say:
 
-In enetc.c, the XDP_TX case in enetc_clean_rx_ring_xdp() picks the ring by RX
-ring index:
+  "Dropping these packets in the bridge or in bonding is not needed with this
+  patch."
 
-	tx_ring = priv->xdp_tx_ring[rx_ring->index];
+Is that right for act_vlan pop_eth on the ingress of the port itself? That
+path never reaches tcf_mirred_to_dev().
 
-while enetc_xdp_xmit() picks from the same array by CPU number:
+tcf_vlan_act() in net/sched/act_vlan.c calls skb_eth_pop(), which leaves
+mac_header at the start of the payload:
 
-	tx_ring = priv->xdp_tx_ring[smp_processor_id()];
+	skb_pull_rcsum(skb, ETH_HLEN);
+	skb_reset_mac_header(skb);
+	skb_reset_mac_len(skb);
 
-Neither path takes a TX lock. enetc_lock_mdio() is only a read_lock() under
-the enetc_has_err050089 static key, so it doesn't exclude another producer.
+If the action returns ok or pipe, the packet continues to the rx_handler of
+the same device:
 
-If the NAPI for RX ring 0 runs on CPU1, for example after an IRQ affinity
-change or with threaded NAPI, while frames are redirected to the same port on
-CPU0, can this happen in enetc_xdp_tx()?
+  __netif_receive_skb_core()
+    sch_handle_ingress()
+      tcf_vlan_act()
+        skb_eth_pop()
+    br_handle_frame() or bond_handle_frame()
 
-CPU1 (XDP_TX)                      CPU0 (enetc_xdp_xmit)
-i = tx_ring->next_to_use;
-                                   i = tx_ring->next_to_use;
-write BD i and tx_swbd[i]
-                                   write BD i and tx_swbd[i]
-tx_ring->next_to_use = i + 1;
-                                   tx_ring->next_to_use = i + 1;
+With an ebtables snat rule on a bridge port, ebt_snat_tg() in
+net/bridge/netfilter/ebt_snat.c then does:
 
-One tx_swbd[] entry would be overwritten, leaking its page or xdp_frame and
-its DMA mapping. If the lost entry was an XDP_TX one, xdp_tx_in_flight would
-also stay elevated and reduce RX refill.
+	if (skb_ensure_writable(skb, 0))
+		return EBT_DROP;
 
-The later commit "net: enetc: consistently track dropped frames in
-enetc_xdp_xmit()" mentions that both paths can use the same TX ring
-concurrently and leaves serialization to a separate patch, but the race still
-seems to be there at the end of this series.
+	ether_addr_copy(eth_hdr(skb)->h_source, info->mac);
 
-Would holding a TX lock around both producers, including the tail update,
-address this?
+ebt_dnat_tg() has the same kind of write. So does bond_handle_frame() for a
+balance-alb slave whose bond is a bridge port.
+
+For a frame with a payload of a few bytes that ends at skb->end, can this
+write into struct skb_shared_info in the same way as the reported crash? It
+needs only tc, bridge, bonding and ebtables configuration, and no BPF. This
+was derived from the source and not run.
+
+Would a check in the receive handlers, or in the common path before the
+rx_handler is called, cover this as well?
+
+[Severity: High]
+The v2 notes also say that fixing this in act_mirred covers all receive
+handlers. Does that include packets moved by bpf_redirect_peer()?
+
+In skb_do_redirect() in net/core/filter.c, the BPF_F_PEER branch without
+BPF_F_EGRESS has no check for a link layer header:
+
+		skb_scrub_packet(skb, false);
+		if (flags & BPF_F_EGRESS)
+			return __bpf_redirect(skb, dev, 0);
+		if (unlikely(!skb_at_tc_ingress(skb)))
+			goto out_drop;
+		skb->dev = dev;
+		dev_sw_netstats_rx_add(dev, skb->len);
+		return -EAGAIN;
+
+If a program on the TC ingress of an L3 tunnel redirects to a veth peer this
+way, __netif_receive_skb_core() goes to another_round and runs the peer's
+rx_handler with mac_header still at the start of the payload.
+
+If the peer is a bridge port with an ebtables snat rule, or a balance-alb
+slave whose bond is a bridge port, can ebt_snat_tg() or bond_handle_frame()
+still write a MAC address over a missing Ethernet header?
+
+This needs the privilege to load and attach a tc BPF program, so it is
+narrower than the act_mirred case. It was also derived from the source and
+not run.
+
+>  	skb_to_send->skb_iif = skb->dev->ifindex;
+>  	skb_to_send->dev = dev;
+>
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229020022.2017011-1-wei.fang%40oss.nxp.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229140106.657-1-sbfmt06%40gmail.com
