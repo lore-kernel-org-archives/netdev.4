@@ -1,83 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768969;
-	b=Fkb9bQJPtHMkWgU1BoJD4/Eo8N6nPD8iMTqoQPQVgd/1/gMFu6TA5rkocgHhrKE/xVlM
-	 2LlblzyuTpPqEb/RDim45bR8Ho/jeuaPiI1/egEREHS0slRQgM0WmzbwELZqG6K/mOaSJ
-	 kFFP7Ylf1cV/e80iaSCTXFJvtIrWzdPbFlT/5kQusJ7eKYd/PUbH9gsT41FFi3tg/tAyz
-	 2NArCf1Z3eNdgKJXT/GxZ3h6xiLrK76Oc8oisFIxXr/Qv675wght3Q34jOvKlLFyOkcTr
-	 fm3IGPxyhjXUXM1/DGntwZ/kbMSZq8D4HUjnmzHbpFYDe3D76d/vW8FNEZBAFuNseNw==
+	t=1798768975;
+	b=xHxvUqrLAGDXGaL2YR/o2oYlGRvSs3umA3gRyUNRKt6h8iYIFkyuaLUZRG2ktUNqHlrK
+	 zVK6sjqdsUCxiFb7LVBAS2jzvuDFLow7fbNISwovQ+5UJo9DzKbuKJnbEfcwiXtWTqETB
+	 uR8iSDv+Al+gmO9a+i5Jglkn3Cko2q3roY/Yp3jBJ7wtSofk6XAllgBUvfTDVxXc5+32c
+	 oxXEL+Hzi9FGm0RFU8PRN04k0ixgurWq9Tk6U8n8mZ6hue4ZS7dTCSI44VX/m4dEipshC
+	 6EbXCj+GIcfvE2o/JWrRx0HwMU4ogP0Ba88rtrnqUnEGOtUHhlDdLgDp/8CtNve8mag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768969;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=doU7/caeE0xTzhPBsEF8NaAlzLRUhtb1WHhlfaMndsE=;
-	b=mCeuXNMfQudlIlZ8GEQ7M/U1Rb5F3zVit3FPFF/HFj+GT2km08H6rqakq8jc+NP5dw8p
-	 54QXxJCAt5eHx23kFLB6/YZCQN79oDu5ZQvTz2QKF0ghIREPPKy7qos6P+Q2NELh0b6F8
-	 qNzscsSw7IJpTBewku07osiOqSs2peOQxoYx6Lpig/tOMCmo65/0d5uRvQztavioAiYJo
-	 eyCnUN0P5RWYNmSgNCV4P9j3PApfNUvLv17sXLdoRKZrbhDImuMzqXEJ4kk76KKDvZlNA
-	 FonPyY50vcyQY+wox1QfatoH/78tQLr2SFeQlHIqHHgy8e5MIUIcTsUH/FuQk0iSCrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798768975;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/UHd0LhWrrf+hBQsR/3Q9TOxQyaD6TyQgY7/1A5J8aE=;
+	b=0fXywag2Bp9YxhhyDC8A+IupDf1L8ZVCUfrBnf50M67ShP66snwVYTSXujsRacVtsTFR
+	 eBcR3zqe5S1Ekx1s/X/weKMpaOhfoVn/1mqwP9jOG3R77UwFWmGSJ/Ynq6k3mGsyWfjuA
+	 tIO6aQ6l/jhcbKXXa0Fa/ce7JARATQ70KJfqi3kNamlZgtjQvgZDB26JXRdvhRuKXHvj7
+	 EoYh1WANmv9Ca8D4ldqqgIQEF+gjdECt2nP9bDt7wa1CmTeQWPylbxhpSP3VXQ6KXXx89
+	 NzvyaTkRvgvMeQinh6TNm8qZfIMgggsbf5ract3vmftF62MU9g7xVzsGWYztF5kfy3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=devling.xyz;
-	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=OB21tdz7;
-	arc=none smtp.remote-ip=136.175.108.172
-Received: from mail-108-mta172.mxroute.com (mail-108-mta172.mxroute.com [136.175.108.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXVGHXj2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FC2606A683
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 02:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8FC2606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E6F606A683;
+	Fri,  1 Jan 2027 02:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=OB21tdz7
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta172.mxroute.com (ZoneMTA) with ESMTPSA id 1a2cefc2691000b42b.00c
- for <netdev@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 01 Jan 2027 02:02:41 +0000
-X-Zone-Loop: dd3e092b494502a12cda92e350cab8ea3826fa943ec0
-Received: by filter007.mxroute.com (Postfix) id 4k0nBm2KXnzWZc8;
-	Fri, 01 Jan 2027 02:02:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
-	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=doU7/caeE0xTzhPBsEF8NaAlzLRUhtb1WHhlfaMndsE=; b=OB21td
-	z7coML+BcMuIbL9dvvK7B7QLlICd6HBlMWEYum822DyF+UeK2tQz91BV8XbSBO8EzYzpBpSxqOxUa
-	X8RTk+fKS0nRIXWUVrxuCNupQI5WWh6z3sJmsz7WC3M3nLeUB354OAftm4urY3yQ835vgDAQcqhQm
-	kViTCbbFbnDImNtekRjH4I+j5CueFtYyk5G1TBh8Hygs/q/Rt+GyFv0/XG1jRNX7msnsmwdW56bH/
-	5fR3zAWa5mtNO4zEft7Fk4nAO5jeAbw7R3Gosgr8Gxhw0EekiL2LJhHTbxNbtPDLECSs899RFwz5i
-	TKYGpje+R3ROZ+mBmFMpTltjKKdw==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <valentin@devling.xyz>)
-	id 1xjRyZ-0000000H8Wr-0BDV;
-	Fri, 01 Jan 2027 03:02:39 +0100
-From: Valentin D'Emmanuele <valentin@devling.xyz>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-sctp@vger.kernel.org,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Austin Schuh <austin.linux@gmail.com>
-Subject: Re: [PATCH net 3/3] sctp: end partial delivery when the association shuts down
-Date: Fri,  1 Jan 2027 03:01:58 +0100
-Message-ID: <20270101020159.2600506-1-valentin@devling.xyz>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179871235550.2435140.4329313790315413174@kernel.org>
-References: <20261228221204.3204097-1-valentin@devling.xyz> <20261228221204.3204097-4-valentin@devling.xyz> <179871235550.2435140.4329313790315413174@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXVGHXj2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF691F000C4;
+	Fri,  1 Jan 2027 02:02:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798768975;
+	bh=/UHd0LhWrrf+hBQsR/3Q9TOxQyaD6TyQgY7/1A5J8aE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fXVGHXj2fNpBBZ135gNTgSMyZAs3kJ63+df52VHHQgofNFc5izaapEVckp4F5S5Ny
+	 gtxDrJfrDKRMu/i4jApQqVS1gUlkUIPuOLvYf2T4zINZREMRL5Y9BliWTME9B0RWNs
+	 m5SaOuUIp87W1U9Yo2vDBeLXrMq0wzSL87nFy6c6pjNtSL42r4DvLk/+jLfdKkpTaX
+	 m5F2mI64uxtbCgKALJqzu0UouqHcdUcYTi4NmwfAMM4OrRfhjuwN4cNGAgSyTYVSdw
+	 yEieZd3hTaMLZX7O1H8K9Yu9EcFNzl7bu8rrV/fupfvWdwWDk6BGCjmsyp5jKU3/99
+	 3gVX2XNCnmFrw==
+Subject:
+ Re: [PATCH net v2] net: count qdisc transmits in the tunnel recursion level
+From: netdev-bot+sashiko@kernel.org
+To: sbfmt06@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, dsahern@kernel.org, idosch@nvidia.com,
+ andrew+netdev@lunn.ch, horms@kernel.org, bigeasy@linutronix.de,
+ linux-rt-devel@lists.linux.dev, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Fri, 01 Jan 2027 02:02:53 +0000
+Message-ID: <179876897398.2435140.13794463831962341211@kernel.org>
+In-Reply-To: <20261229140131.731-1-sbfmt06@gmail.com>
+References: <20261229140131.731-1-sbfmt06@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,49 +65,203 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: valentin@devling.xyz
 
-On Thu, 31 Dec 2026 10:19:15 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Does flushing before abort_pd() in sctp_cmd_delete_tcb() also discard
-> complete messages that were already acknowledged?
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Hi all,
+Critical: 0 · High: 0 · Medium: 1 · Low: 3 (1)
 
-Yes. Austin saw this with DATA on another stream [1]. In v2
-sctp_cmd_new_state() calls abort_pd() on entry to CLOSED from
-ESTABLISHED or later, before flushing or queuing SCTP_SHUTDOWN_COMP
-or SCTP_COMM_LOST.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-That skips temporary associations and the second call on failure.
-Graceful I-DATA shutdown walks the streams once. In my one-to-many
-KUnit test [2] both shutdown paths gave the abort, the complete
-ordered I-DATA message on the same stream, then SCTP_SHUTDOWN_COMP.
+New issues:
+- [Medium] The nest level belongs to the CPU (or, on PREEMPT_RT, the
+  task) that runs the qdisc, not to the packet.
+- [Low] The permanent changelog under-reports the behaviour change.
+- [Low] The commit message says net_tx_action() also counts the device
+  'so that the limit does not depend on where the qdisc runs'.
+- [Low] The documentation and diagnostics attached to the tunnel
+  recursion check no longer match what it measures.
 
-Only DATA had the socket-wide stall. I release sp->pd_lobby before
-draining ulpq->reasm to preserve stream order. No partial delivery
-starts in CLOSED.
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but the comment
+  above IP_TUNNEL_RECURSION_LIMIT (include/net/ip_tunnels.h:30-34) says…
 
-> Can this abort_pd() call make events readable without waking the reader?
+--
 
-Yes. With another association in partial delivery, sctp_clear_pd()
-can move messages and return 0. In CLOSED I check under the socket
-lock whether sp->pd_lobby shrank. That's enough to wake the reader
-even without an abort event, and leaves other callers alone.
+net: count qdisc transmits in the tunnel recursion level
 
-I've named patch 2 as a backport prerequisite. Otherwise the event
-can hold the socket and port after close.
+This commit adds a qdisc_nest counter that is raised around __dev_xmit_skb()
+in __dev_queue_xmit() and around qdisc_run() in net_tx_action(). The tunnel
+recursion checks in iptunnel_xmit() and ip6tunnel_xmit() now use the sum of
+this counter and the existing recursion counter, so that stacked devices with
+a qdisc can no longer overflow the stack before the tunnel limit is reached.
 
-Restart keeps the association alive, so I'd keep it separate.
-It's still open on net. Austin proposes a fix in v3 6/10 [3].
+> net_tx_action() starts on another stack, but count the device there as
+> well, so that the limit does not depend on where the qdisc runs.
 
-I'll leave changes to the event fields and documentation separate.
-DATA still reports zero for pdapi_stream and pdapi_seq. I-DATA
-reports the stream and MID and sets bit 0 of pdapi_flags for
-unordered messages. The comment calling it unused is stale.
+[Severity: Low]
+Is this statement accurate for a chain of devices?
 
-[1] https://lore.kernel.org/netdev/CABsbf=G6JEpM_BWFj6p_xg74QJEb2M+45NZ3OYPJo=MdSo2xTw@mail.gmail.com/
-[2] https://lore.kernel.org/netdev/20261230041157.324267-1-valentin@devling.xyz/
-[3] https://lore.kernel.org/netdev/20261226231437.304988-7-austin.linux@gmail.com/
+When a qdisc in the middle of a tunnel chain runs from net_tx_action() in
+net/core/dev.c, the levels accumulated above it are gone and counting
+restarts at one.
 
-Valentin
+With four nested gretap devices and direct qdisc runs, the tunnel checks see
+levels 1, 3, 5 and 7, so the fourth tunnel drops the packet.
+
+If __qdisc_run() exhausts its quota on the second device and calls
+__netif_schedule(), that qdisc runs from net_tx_action() instead. The second,
+third and fourth tunnels then see 1, 3 and 5, and the packet passes.
+
+The stack is still safe in that case, but could the changelog say that the
+limit applies per execution stack?
+
+> A tunnel device with a qdisc now counts like one without. So three gretap
+> devices with their default qdisc can be nested, like three without a qdisc.
+> So far, it was six.
+
+[Severity: Low]
+Should this paragraph also cover tunnels with other qdisc devices in between?
+
+With the new check in iptunnel_xmit() and ip6tunnel_xmit(), setups with fewer
+than four tunnels are affected too:
+
+  - one VLAN with a qdisc between gretap devices with their default qdisc:
+    the tunnel checks see 1, 4 and 7, so the third tunnel drops the packet
+
+  - three VLANs with a qdisc between two gretap devices: the second tunnel
+    sees 6 and drops the packet
+
+Before this patch the qdisc devices were not counted, so these packets passed.
+
+This is described only below the '---' line ("or fewer with other devices with
+a qdisc in between, worked so far and are dropped now"), as is the added
+per-CPU increment and decrement on each qdisc transmit. That text is discarded
+when the patch is applied, and the patch is tagged for stable.
+
+Could both notes be moved into the commit message?
+
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index c28fc8e415edb..087eb14a5c770 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+> @@ -5069,7 +5069,12 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
+>  
+>  	trace_net_dev_queue(skb);
+>  	if (q->enqueue) {
+> +		/* The qdisc may call the driver directly. Count this level, so
+> +		 * that tunnels stacked below see how deep they really are.
+> +		 */
+> +		dev_xmit_qdisc_nest_inc();
+>  		rc = __dev_xmit_skb(skb, q, dev, txq);
+> +		dev_xmit_qdisc_nest_dec();
+>  		goto out;
+>  	}
+
+[Severity: Medium]
+Can this drop packets from an unrelated, shallow sender that shares the qdisc?
+
+The nest level belongs to the CPU (or the task on PREEMPT_RT) that runs the
+qdisc, not to the packet. __dev_xmit_skb() can reach __qdisc_run() in
+net/sched/sch_generic.c, which also transmits packets queued by other CPUs:
+
+	while (qdisc_restart(q, &packets, quota)) {
+		quota -= packets;
+
+iptunnel_xmit() and ip6tunnel_xmit() then check those packets against the
+depth of the CPU that owns the qdisc.
+
+For example, with gretap1 to gretap4 nested and using their default qdiscs:
+
+CPU A
+  sends through gretap1 and reaches the gretap4 qdisc at level 7
+
+CPU B
+  sends directly to gretap4, where its own level would be 1
+  finds the qdisc already running, so it only enqueues the packet
+
+CPU A
+  __qdisc_run() dequeues the packet from CPU B
+    iptunnel_xmit()
+      dev_xmit_nest_level() is 7, so the packet is dropped with
+      SKB_DROP_REASON_RECURSION_LIMIT
+
+Before this patch the level at that point was 3, and the packet passed.
+
+It also looks possible when both flows are valid on their own. Suppose CPU A
+passes two gretap devices and then a bridge with a qdisc, at level 5, and
+leaves through a physical port. CPU B sends through the same bridge to a
+gretap port, where its own level would be 2.
+
+If CPU A dequeues the packet from CPU B, the check sees 6 and drops it. Before
+this patch it saw 2.
+
+The recursion counter was already attributed to the CPU running the qdisc, but
+does adding qdisc_nest make the limit reachable this way at ordinary nesting
+depths? This comes from reading the code and was not reproduced.
+
+[ ... ]
+
+> diff --git a/net/ipv4/ip_tunnel_core.c b/net/ipv4/ip_tunnel_core.c
+> index 6c2855adff289..1c9d0889a8672 100644
+> --- a/net/ipv4/ip_tunnel_core.c
+> +++ b/net/ipv4/ip_tunnel_core.c
+> @@ -58,7 +58,7 @@ void iptunnel_xmit(struct sock *sk, struct rtable *rt, struct sk_buff *skb,
+>  	struct iphdr *iph;
+>  	int err;
+>  
+> -	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
+> +	if (unlikely(dev_xmit_nest_level() > IP_TUNNEL_RECURSION_LIMIT)) {
+>  		if (dev) {
+>  			net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
+>  					     dev->name, dev_net(dev)->net_cookie);
+
+[Severity: Low]
+Do the comments and messages around this check still match what it measures?
+
+dev_xmit_nest_level() also counts every device whose qdisc runs through
+__dev_queue_xmit() or net_tx_action(), so the check in iptunnel_xmit() and
+ip6tunnel_xmit() can now fire for a short stack of devices without any loop.
+
+One gretap, three VLANs with pfifo and a second gretap give level 6 at the
+second tunnel. The packet is then dropped with the "Dead loop on virtual
+device" message, although no loop exists.
+
+The comment above IP_TUNNEL_RECURSION_LIMIT in include/net/ip_tunnels.h still
+describes a tunnel-only limit for routing loops:
+
+/* Recursion limit for tunnel xmit to detect routing loops.
+ * Unlike XMIT_RECURSION_LIMIT (8) used in the no-qdisc path, tunnel
+ * recursion involves route lookups and full IP output, consuming much
+ * more stack per level, so a lower limit is needed.
+ */
+
+The kernel-doc of SKB_DROP_REASON_RECURSION_LIMIT in
+include/net/dropreason-core.h also describes only a dead loop.
+
+The wording was already loose for noqueue devices, but could it be updated to
+describe a combined transmit nesting limit?
+
+[Severity: Low]
+This is a pre-existing issue, but is the same comment above
+IP_TUNNEL_RECURSION_LIMIT in include/net/ip_tunnels.h also inaccurate for
+CONFIG_KASAN builds?
+
+It gives XMIT_RECURSION_LIMIT as 8 and says that the tunnel limit is lower.
+include/linux/netdevice.h has:
+
+#ifdef CONFIG_KASAN
+#define XMIT_RECURSION_LIMIT	4
+#else
+#define XMIT_RECURSION_LIMIT	8
+#endif
+
+IP_TUNNEL_RECURSION_LIMIT is 5 in all configurations, so with CONFIG_KASAN
+enabled the tunnel limit is the higher of the two.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229140131.731-1-sbfmt06%40gmail.com
