@@ -1,60 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764673;
-	b=UMcjjUNCeuX2gq41iGwT1qtKk2ExryI9Z9kqftsETFC977T6RPxUDxHmu2gmkW6vF6rJ
-	 NuWj7EhWwLPnD8O8urWOE+1LXk9QYXqiUwqA2Pw7q2o/7dx5nMlWjaFQyfuVhzOuDSPOc
-	 JESdo35ekZGfu+1nb7G9QRwlwbHgKS0bdxoOsgKlbPAL2cSp8InkUsh8D2r7dlYw9vH+W
-	 OVvJ9jEzQfAK85pW8gIG4hiainmEmWOC5LPgqu1wNC7LRJ5TI62rz51iO9fcAo8iJrfk6
-	 ek75O9axBfwbdxcFFDjpU/jAKvtmb6O7pzvLbFYoEsi7ONg1bSZSZwnLcmidRn2KKPQ==
+	t=1798764728;
+	b=end6n9vw7JgX4sVTEj0txzpGK9TrGxjknuqmKuCoVnrwlzUCPMNlGewS/fWbopdtlW4P
+	 o9IV/OQ97bED5/OnsPL9uOIi1NHSetmuRQvCiOWZ8kwbx0q/gBp6gpw5rrtZZ6tIfLdMG
+	 +l1jx8jsOmvlyhC/B/hnYIWMz4tT+bqJ7ckbsYOVDPa9FOF7/NQ8fomJ9JyDqV7B7R4O1
+	 ZuPHIHOF/iAq/nk5AkPU8jmEsgTCpvUSTrfps5lGdF15foEp8sEa4o27brZgR25x6IYdi
+	 w8hvNJmHhcYwYCKX+0IY2OnCb/M7kSQt74E1hmD3NekhcyqYXVxJTnbO9wP6o49duxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764673;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=IP26ab1447tGcCa2YUdIIKkpum/dPE5bmZX1CFvOhWrNN2PY9ULM+btCQ3METbHvK2uF
-	 xpZyYKSzgft4P38gQ1bBLqBDprN5kO22MpCE1HLR+AAwumTfs8a08ExZI5WAUT2xSqzpQ
-	 VLkDWLxxdZAwmAoPt6EL1lx9y/YjVbvaW25nwbNQVjF1r3HSX5xjgaxG5eaXfr2Ia2I4n
-	 tO8Hlkd5ZaEaw5+K0lCacU0L8iGd2nTQA1NZ91Siu5cCQPeuasQI5hABtEiAtCWqDgVTG
-	 r+Lu8evdNATrYLskIpDvpVGX90h80OoZPzXtmJipKXPB29Vn7oyLG9sTTN/0Q34AjVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764728;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Content-Type;
+	bh=m+kPOzgxSqsihcbcnsbT/pmhqnYRAquRpKaqk6EkzVE=;
+	b=DjxRoAQUV1untFSjVUrPAZb4VisIdebnhr9MtIdIfVwfGvBSwlA0+0OivMqccqzhxJ+E
+	 XhoWsKTSMtcZzPshmbeOZaxLviB1Sc2uWQk5Hq0WT4q2ChLzIx3cS0cqKccRISHfU14y2
+	 jZX7LAfVhLLmZmX5W79zUBkVg+Tx9TossY6Lp4SPkr5zOS4V1TmvVJjDzZQA9Me7RmJEd
+	 MNXLI+inKSrHTUtk0SGng1c1QAceEaWsUmnA/d9ge/aQkG2a0ve9CnPjywSYfpIqEGwh5
+	 ZC26Nuc+z2tRJGHEBHbJe14mWdCMY0uRJ21TZBOVczS7r02Bb8QN7g323w/XN6yU2Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTJcSWzS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="CE4J/Wa/";
+	arc=none smtp.remote-ip=209.85.160.198
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28922606A31F;
-	Fri,  1 Jan 2027 00:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3190B606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:52:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3190B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTJcSWzS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6802D1F000C4;
-	Fri,  1 Jan 2027 00:51:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798764673;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fTJcSWzS3AfgsA8TIXxwjf8YcC7IpzgLqKavswm5sxvsrdah4WGl/jdmxpDnvXwY9
-	 9tH2bbFHwIoISexkWdxc+exkYv32h4Az4+iB/4Ji7LDi7sYP1yo1XvBBWrLi7Viyjy
-	 4yoelIhlRP3b9w1YPgy5aLp0EJw+AMeKZvuAuNucq/J+YqpHjLgFwMkc+VA74bc1Cy
-	 7+dSJR0aFVDoDamZHOXy6PYn2qZ8hlVQ0heXLBl2/QaK+gsyFg3Xa4C6ii0eFEothM
-	 7YgM5RVTCqJTg7oilvYxtgh3ri2urrkJ/wTf4OCfJd8dPbLm+RfiLLYv+xt2I12cJE
-	 45u12h0YuHO8A==
-From: netdev-bot+sinfo@kernel.org
-To: David Howells <dhowells@redhat.com>
-Cc: netdev@vger.kernel.org, Marc Dionne <marc.dionne@auristor.com>,
- Jeffrey Altman <jaltman@auristor.com>, Jakub Kicinski <kuba@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/7] rxrpc: RACK-TLP fixes
-Date: Fri, 01 Jan 2027 00:51:11 +0000
-Message-ID: <179876467197.3287.5342374923304244066@kernel.org>
-In-Reply-To: <20270101004623.2197878-1-dhowells@redhat.com>
-References: <20270101004623.2197878-1-dhowells@redhat.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CE4J/Wa/
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-56077245121so144666781cf.3
+        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:52:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798764727; x=1799369527; darn=vger.kernel.org;
+        h=content-type:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m+kPOzgxSqsihcbcnsbT/pmhqnYRAquRpKaqk6EkzVE=;
+        b=CE4J/Wa/B6d3Vou5+NJlXOHCbAUQQnw9uPqKTWvspoW/OweW6CSqpLgG+SuE38rUAA
+         eyt6SUfd7B+ZmANjI0O6XsJtcWJA/AtH6a73olpLVe7LlfZ47lVJDXrmdzt8z7I/rpxz
+         yCq04t8RCC4c99ZFBHVISQTS6uMiYGVEljLU6PvdHIRi4NkhNjTMs1H2qgfvZ+FKira6
+         pCNRKgEh5ocI1YrfQTBUYWddGYUodxs0Ow5hfum6dc5WsYXDlV8lePDMvJGeDOzBKoMA
+         N1wCDa8OYH8l7A5gXXh7QyH2X4oqKp908BgQvGpvQt/hfgOi66mo9Uxi5NmMN2K0WYsj
+         zbyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798764727; x=1799369527;
+        h=content-type:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m+kPOzgxSqsihcbcnsbT/pmhqnYRAquRpKaqk6EkzVE=;
+        b=aGWRwjtXm+sUp5AcC/Hd12BjaSKEnH4hjKXTtw9G3QXbOUkKx6MWucxxnSRP+W/qef
+         WFpPzKRXWOuwyhHy30ILVeCb56lHyol0Ylz9TWtmRjcmiv99WL5yVmjvKUbuRSQsCrXi
+         BOhUXoFx5DJ495PQBkVb2azqgcQcGYTOkHYhJIfstxItpiKk/6lzlRbqJ63IHxcA7mCW
+         UK7Uk1Doq51SR8oFcX9NgM6P1LtTBAQO+pgajYMTW5R8M8v6cbX5KYZ4a+UYpz50fflk
+         773/Uu84TlOohWKK1Qj0TS2O8a6HF1xzRvcgRJp+HT/ji48Sp8by0QNpCYGRrRC85VkV
+         VaAA==
+X-Forwarded-Encrypted: i=1; AL+hErFXHawSXHgNssz6wtdtloLL3iQEAEIBWGNfKMR44ARz/ntrsGB3e4MY/+j9ASqhic2xPkkQ+Z0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZ3u2di7reiWLK/gD/VnUSeHbBrjAKK1syWm0prU+UW8EqSr+Y
+	U5C8egUVtzog/ZsHp6QqSwuVXPcuk/VJ4Nhs7WL7uceW/tmZ4RFQN0eSIoOdAIU2h+dqarTp6gM
+	o7G6mPHWOIA==
+X-Received: from qvtl12.prod.google.com ([2002:ad4:444c:0:b0:924:2594:432a])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5fca:0:b0:55b:361:a90f
+ with SMTP id d75a77b69052e-5608f509c88mr551594391cf.69.1798764726878; Thu, 31
+ Dec 2026 16:52:06 -0800 (PST)
+Date: Thu, 31 Dec 2026 19:52:06 -0500
+In-Reply-To: <ce03d992-a320-45cb-91c5-db6ed5d20d4d@huawei.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,23 +77,73 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261228091123.1795378-1-yuehaibing@huawei.com>
+ <179844780795.3287.10616902279666913206@kernel.org> <ce03d992-a320-45cb-91c5-db6ed5d20d4d@huawei.com>
+Message-ID: <willemb.13a72a929c102@google.com>
+Subject: Re: [PATCH net] tipc: fix skb leak in tipc_l2_send_msg() on bearer teardown
+From: Willem de Bruijn <willemb@google.com>
+To: Yue Haibing <yuehaibing@huawei.com>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-Hi!
+Yue Haibing wrote:
+> 
+> On 2026/12/28 16:50, netdev-bot+sinfo@kernel.org wrote:
+> > Hi!
+> > 
+> > This is an automated message. This series looks like a fix, but its
+> > commit messages seem to be missing some information:
+> > 
+> >  - How the issue was discovered, e.g. hit in production, hit during
+> >    development, syzbot report, manual code inspection, LLM or static
+> >    analysis tool scan.
+> 
+> Thanks. The issue was found during AI-assisted review of the backport of
+> f4c3d89fc986 ("tipc: fix UAF in tipc_l2_send_msg()").
+> 
+> > 
+> >  - Whether the issue was actually triggered, or is only theoretical
+> >    (e.g. found by LLM and not proven at runtime). If it was triggered
+> >    please include the symptoms, like the stack trace or kernel messages.
+> > 
+> Not observed at runtime. The issue was confirmed only by static code analysis.
+> 
+> > Please do not repost the series just to address the above. Instead,
+> > reply to this email with the missing information, so that reviewers
+> > can take it into account.
+> > 
+> > *IMPORTANT*: If you do repost (for other reasons) - please include
+> > the relevant info in the cover letter or commit messages.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+PTAL at this Sashiko finding:
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+The code change looks right, but does the Fixes: tag name the commit
+that introduced this leak?
+Commit f4c3d89fc986 ("tipc: fix UAF in tipc_l2_send_msg()") only added
+RCU_INIT_POINTER(b->media_ptr, NULL) before synchronize_net() in
+tipc_disable_l2_media(). Before that, bearer_disable() already cleared
+b->media_ptr ahead of tn->bearer_list[bearer_id], with
+tipc_disc_delete() in between:
+net/tipc/bearer.c:bearer_disable() {
+    ...
+	b->media->disable_media(b);
+	RCU_INIT_POINTER(b->media_ptr, NULL);
+	if (b->disc)
+		tipc_disc_delete(b->disc);
+	RCU_INIT_POINTER(tn->bearer_list[bearer_id], NULL);
+    ...
+}
+So a RESET sender could already find the bearer, see a NULL media_ptr in
+tipc_l2_send_msg() and return 0 without freeing the skb. f4c3d89fc986
+appears to have widened that window rather than created it.
+The leak seems to date back to commit 7214bcf87531 ("tipc: eliminate
+redundant buffer cloning at transmission"). Before that commit,
+tipc_l2_send_msg() sent a clone and the callers freed the original skb
+after send_msg() returned, so the early return on a NULL dev was
+harmless. 7214bcf87531 moved skb ownership into send_msg() and made the
+pskb_expand_head() error path free the skb, but left the if (!dev) path
+unchanged.
+With the current tag, stable trees that contain 7214bcf87531 but not
+f4c3d89fc986 have the leak but may not pick up this fix automatically.
+Should the Fixes: tag point to 7214bcf87531 instead?
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
