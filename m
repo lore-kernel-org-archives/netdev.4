@@ -1,59 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798813430;
-	b=CYCdzgsVwJKAizBassDv/Y4h9hogn7+F4pEPZVROnJj+EUBwtZ5CKUS77cuYu6j3VWdc
-	 NWOFiVUbNqPwI/+Yn+8YqBrIkXLAtXVxUpobtbVRpjGjxMGLtK9FYoA+ylOE0gXTgCLcg
-	 AeH3dYniZLq7y3MdaCZ5EWA1O1phAoZHlM3coS86jDYLhcJxAob0efxxJ8EyzI2saXVjO
-	 vNNkGZA+xQqw4eyHBdi3wvk0Ft17Jyrvlzi2yrl4XOMs7DLg3w5X6iJCDpPjezLPhf1FQ
-	 /vcvYz90SLw3LDfzBpPh9O4UXqH0P1IoY60dyhkCkHaDplZIcYRFzO9HcKDkPHN44kg==
+	t=1798813533;
+	b=HMcJLtA5mEojkge5WYlTL9e8KQWWe6Crl8pZjx0D/oObuMXVPOYhnPKxDwrnuFaQnNXf
+	 kRWrkY9m3cVlcOEMyincOFjsosVNOPwgcbW/zOBxO9lGSq6WaHiht+/SjAR/5B5jd9jIa
+	 OFfYREp7LMv0NQRhpWkShVGj6rr/HutQYMqUEPJI4s2CR2QKrIWcFGrF69EXoKAyK8cwP
+	 JoVFaSmJ/4TW1FOQ7K8eeVLCFzMVTP40wXv0UmdoB+O3YL315DQ/AtNG2DHzO1B2SOzgX
+	 uLYzVOqeoQiwi5EDSOPb9PVWah+IUn7dwUWQgK8oRPupXJEmsn6JgVpqxGJ8SreCKug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798813430;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=V+OEd2jvL6rlGztJ+JAx3aeFhw0Y2ox3QEKqQToZ73U=;
-	b=tjXyzjqfr4D60JPBEu9r2NpKoQBuqGzR5ysQ9qffYMXV5R9Ptp9vUb01qCp2BWi4pstK
-	 EbSqh+EwgKZ4uGBVwLyXAOc6/asYbgoFH9p7ekhcXfvkkumztj7Cso+WTDS2kQPcXkaP2
-	 VDR1HKn8XH7CcrzMhFaQPVKG/ok4UmWtVirkz0seox00kwenpshIY2qEXJVaSs/UXoH8x
-	 2PJwTOLH+RJ3+c0a2B/tOhmbvx3GS+66rGqBf/mYQOoa3Prbhm818vOrDb4DSnihyxg10
-	 xcBPgt2OG4KS4T1+9V2A6c6361hkK7OzJMEgdf8BBWLZSpNmwbd7+uK+6QxDHcrsMcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813533;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=yZ31phn3/DyDKIdiJ/IVgopWde6vwWlJlGgmmqOwV6Y=;
+	b=sxXTD+RIx3YhpGd2oXLOtbbPU2NW47dthNR0GVG6M8S0Pw8WvRXdmEhiY/zsLgphA4CY
+	 cEdVDRmo9hGotMhcsgBfZXVObtdY8aNhEUR9jxtXD8n3lqFgfhaxLUOlBK3Hk+c9WTra0
+	 lfOnv5SqJptLPWUf6OKJkVkO0FW+hPPT2teV3IqlQInK+7xXt0EUbpwTRmBQNsQ9eW6wd
+	 KefxtJ/as63+Oe8AHlOBBpM5sfqEeHEJUKTDZgHj48AES8y75rDzNYdiAmZ+ipzJ4XkEe
+	 Yl3vlSXuBmdiMKOYdcJ7g0hnPG+V8DU458JcDSWWmKc5Gh0kW0nDCb5dwVvaV2WdG1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=VCkeAi1B;
-	arc=none smtp.remote-ip=220.197.31.7
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMZt+iuO;
+	arc=none smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8ED3606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 14:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8ED3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D26F606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 14:25:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D26F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=VCkeAi1B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=V+
-	OEd2jvL6rlGztJ+JAx3aeFhw0Y2ox3QEKqQToZ73U=; b=VCkeAi1Byzf7+6e2Jq
-	9wYH8VwugDBYu4/GWL+AeBHeRH36dQNR9rtRbMM5/tSehx4ebBTlE97Lz3jUCg6c
-	lP2G6GK86Ak2bytlKkUqxXdU90mFPK0wdbgyky3769ROj+jzs3Axh7qyBH2YO5Ow
-	bJ6/MW0IhkQN9syi5QXMftZD4=
-Received: from pbo.. (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PikvCgD3_++ftjdrBOd5GQ--.63493S2;
-	Fri, 01 Jan 2027 22:22:56 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org
-Subject: [PATCH net] udp: unshare skb head before modifying headers in ufo_fragment
-Date: Fri,  1 Jan 2027 22:22:21 +0800
-Message-Id: <20270101142221.3354869-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMZt+iuO
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3be8dc1fb10so57110311fa.2
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 06:25:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798813531; x=1799418331; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yZ31phn3/DyDKIdiJ/IVgopWde6vwWlJlGgmmqOwV6Y=;
+        b=FMZt+iuO3px5jfCfAzr5MveSg6tAAGAtlCbaqZ4sM40RyLUxczOpOH9T0M0Bk0P+vb
+         Cvp0AJ0Jqy01TlELEzCG/arHkHkHBILlipWZC9Wpi0J7q1+10So+VAv1u8+3eMpfmlBS
+         i/8D1uVhdBMrJBzBTwn0qRWLF4SUOI1PXMJFbUHn+ygD3gq+RlsX9YfM9yyyDGbmcZof
+         NdakMfzuZTXrsazQ24GDs1QuRP2YiQyrAQybDk2milMzG4wpEd/t/YIMYCHNnVj52g7j
+         Pzz8AWUkqgVw7GiXxn6k/mqvLHTvnbRjZ5fYneS2Ud6yZ1mAmq/F5ExrxNx77madf9ph
+         wTjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798813531; x=1799418331;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yZ31phn3/DyDKIdiJ/IVgopWde6vwWlJlGgmmqOwV6Y=;
+        b=VR2bQHcBrxqvXetSzni3NkpqNnk7b+RhXovbMa+kJzmg5dESCyp96aBxZtmIi6gU8q
+         /gE/1cpVt9L10tIMcoKGe7uwTJw2FXtOPKiMoScy8Z1jGQxgt0Hi8Q/RBdDPGiRYlBwJ
+         fKYjbLtNo13PvvrjaogKw1bENRktFDKROcYB5SAmG/lv1hN56b7QuzZwfHZn1KpHbHPM
+         SNPZxXPie2f/nc8wdGhPskMxVOcvc6TvaKZfCtrI3skaUTT/aE6GVoIauYIchsgCOH1s
+         A0fjqPXFwvMOKN2SxA6CjOSJDRVWwbK2IWXPfArjs6a/akjCNq2fO5lR6SJJTMG+t2Mo
+         G5Lg==
+X-Forwarded-Encrypted: i=1; AL+hErFmOiBvqUsmxvaBbA0hbmD4hmxRzeAu+bVgbIZokL2kZIXrnh2qwcbK/KmKrxXSmBqFaZrALmA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUDJNqAdIPnxuqZgbdgKvmbBS4LDYAvNqMirGPcBrT+WN5HKXI
+	6CILCBhq84L7vDq+BFNrDgNPrq9lwr3/0V5IjSBRJV0MNKwAFmWVmHja
+X-Gm-Gg: AZFdTZd6eOBXB69CQKKGtquz2QveJN8/8TtJBrUNDe2/cSmpd/vGQdYbEnKF1hGZ4x2
+	zjJhQW8KxA0ylLhzUbHQOtZ/DX2KfSu0U9hRKlw92PKAls/aawoX1qrl6tPXJh15/4REOqOTvqg
+	zVnHbn8j0jCg/Q2HCpVgn0KZiSNxyFiN5ze8GP2kcFJtWCCIkFGNx7NZf54JrvrXRH5P5tUdBLi
+	uxEuIeQECPpf+wVlj8yNn8PnhcQVguwXgnRzYs3FvjOAwq/55rILm53QySCIQNrEhU9teGJZhzi
+	qmr1uDm0D8faadUYSNcrdwvkbByaVjHMI85BmXdUzQJgRfFmAICUPTS40FdO1bwKV6Jdt/uDc8/
+	MY9BloRw6nYZp9YbGR0+mrsXLDFLg8uMSMuzSjsBEZZ1v2FFKh2g/XplhDwn+Z1XVFM1f77a2NJ
+	jYcjlrFhqINYY4pb23ZFCBkq22PR0WG0vcnly3bjup5/jpWkLrNxMX3VrpufdvzoNXq+wzgpRA/
+	2oBj85hbpjxIWvouUu4cKkTRFDwA6peRsHfACNz/tvNHZB0XnAu61muR6qFLqvISx/oZVpLtcU6
+	ZmqK7xoGo+XJFWySo/mvtaRI5YzlIWN3UKtpQl7a3cQGFDICjT9idKQ6G1G+dgiYPsQ4F2+dIu4
+	lP+2YXU+gInOZveU1DKtTUwEL0qggPib9g0xkcx9lKKfNitYsU7r96eQDtLhcMX5eZg==
+X-Received: by 2002:a05:651c:2106:b0:3a8:bd3d:546d with SMTP id 38308e7fff4ca-3c25367e66cmr61910991fa.5.1798813530914;
+        Fri, 01 Jan 2027 06:25:30 -0800 (PST)
+Received: from laptop.tail250202.ts.net ([2a03:ec00:b98a:f004:775e:56ca:ded0:5997])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bf8e08addfsm84309441fa.0.2027.01.01.06.25.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 06:25:30 -0800 (PST)
+Date: Fri, 1 Jan 2027 16:25:26 +0200
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: =?utf-8?B?w5ZtZXI=?= Mete Kaya <omermetekaya0@gmail.com>
+Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
+	Jason Wang <jasowangio@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Mahesh Bandewar <maheshb@google.com>, 
+	Petar Penkov <peterpenkov96@gmail.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH net] tun: don't batch zerocopy packets
+Message-ID: <ublds6gfm63cxipkhz4swehustkfv2llre2atk3wyzw2aip7ur@5lb7jbtljvr2>
+References: <20261231141633.368934-2-omermetekaya0@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,102 +102,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PikvCgD3_++ftjdrBOd5GQ--.63493S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZryfCryDXrWDuFykCryxuFg_yoW5tFW8pa
-	1rKFy8tr1kJr1DW3y0va1UWr4agw4kWF4agrZxX343tFn8KFy8J3yrKa13uFWay3y2y34a
-	qry2gF4fuws5X37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UMyIUUUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqwSHD2s3tsRQIwAA36
+In-Reply-To: <20261231141633.368934-2-omermetekaya0@gmail.com>
 
-When segmenting software UFO (SKB_GSO_UDP) packets in
-udp4_ufo_fragment() and udp6_ufo_fragment(), the linear skb head should
-be private and writable before modifying headers in place.
+On 31 Dec 17:15, Ömer Mete Kaya wrote:
+> A zerocopy skb sent with MSG_MORE can sit in sk_write_queue until the next
+> packet arrives. vhost_net_flush() waits for all outstanding zerocopy
+> buffers, so stopping the backend at that point hangs in uninterruptible
+> sleep.
+> 
+> Flush the queue right away for zerocopy skbs.
+> 
+> Found by Sashiko. Tested in QEMU with
+> vhost_net.experimental_zcopytx=1, with rx-frames and with IFF_NAPI:
+> VHOST_NET_SET_BACKEND hung before and returns after the change.
+> 
+> Fixes: 5503fcecd49f ("tun: rx batching")
+> Fixes: 943170998b20 ("tun: enable NAPI for TUN/TAP driver")
+> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+> ---
+> How to test: zerocopy with rx-frames set, stop the backend after a packet sent with MSG_MORE
+> 
+>  drivers/net/tun.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+> index 684b9b86f..a72a42258 100644
+> --- a/drivers/net/tun.c
+> +++ b/drivers/net/tun.c
+> @@ -2000,10 +2000,12 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+>  		skb->protocol = eth_type_trans(skb, tun->dev);
+>  
+>  	/* copy skb_ubuf_info for callback when skb has no error */
+> -	if (zerocopy)
+> +	if (zerocopy) {
+>  		skb_zcopy_init(skb, msg_control);
+> -	else if (msg_control)
+> +		more = false;
 
-Currently, __skb_gso_segment() skips skb_cow_head() when
-skb->ip_summed == CHECKSUM_PARTIAL (e.g., VIRTIO_NET_HDR_GSO_UDP frames
-cloned by bridge flooding, tc mirred, or AF_PACKET). Both
-udp4_ufo_fragment() and udp6_ufo_fragment() then overwrite uh->check in
-place, and udp6_ufo_fragment() also shifts headers and inserts struct
-frag_hdr into the shared skb->head whenever headroom is already
-sufficient, corrupting sibling clones.
+Wouldn't this remove MSG_MORE batching for all zerocopy packets? This
+seems to fix the hang but at the same time it loses batching altogether
+on the zerocopy path.
 
-Call skb_cow_head(skb, 0) in udp4_ufo_fragment(), and ensure
-udp6_ufo_fragment() either expands headroom via gso_pskb_expand_head()
-or unshares via skb_cow_head(skb, 0) before writing any headers,
-propagating errors via ERR_PTR(err). SKB_GSO_UDP packets are not
-produced with nohdr clones, so skb_header_cloned() matches skb_cloned()
-here, as in commit 3f137feaad8e ("net: gso: cow head on tcp fraglist
-fallback to skb_segment").
+Maybe we can preserve batching and explicitly flush the pending
+packets when a batch terminates earlier than expected (for example
+stopping the backend as in your reproducer). This is not verified, just
+an idea.
 
-Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-developed for academic research.
-
-Fixes: 0c19f846d582 ("net: accept UFO datagrams from tuntap and packet")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zizhen Liu <pointerliu@126.com>
----
- net/ipv4/udp_offload.c |  5 +++++
- net/ipv6/udp_offload.c | 16 +++++++++-------
- 2 files changed, 14 insertions(+), 7 deletions(-)
-
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index f6d29e82370d..ba534fea0969 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -645,6 +645,7 @@ static struct sk_buff *udp4_ufo_fragment(struct sk_buff *skb,
- 	__wsum csum;
- 	struct udphdr *uh;
- 	struct iphdr *iph;
-+	int err;
- 
- 	if (skb->encapsulation &&
- 	    (skb_shinfo(skb)->gso_type &
-@@ -666,6 +667,10 @@ static struct sk_buff *udp4_ufo_fragment(struct sk_buff *skb,
- 	if (unlikely(skb->len <= mss))
- 		goto out;
- 
-+	err = skb_cow_head(skb, 0);
-+	if (err < 0)
-+		return ERR_PTR(err);
-+
- 	/* Do software UFO. Complete and fill in the UDP checksum as
- 	 * HW cannot do checksum of UDP packets sent as multiple
- 	 * IP fragments.
-diff --git a/net/ipv6/udp_offload.c b/net/ipv6/udp_offload.c
-index 79346fc17df5..b62fcd90a4f1 100644
---- a/net/ipv6/udp_offload.c
-+++ b/net/ipv6/udp_offload.c
-@@ -50,6 +50,15 @@ static struct sk_buff *udp6_ufo_fragment(struct sk_buff *skb,
- 		if (unlikely(skb->len <= mss))
- 			goto out;
- 
-+		/* Check headroom for fragment header and unshare cloned head. */
-+		tnl_hlen = skb_tnl_header_len(skb);
-+		if (skb->mac_header < (tnl_hlen + frag_hdr_sz))
-+			err = gso_pskb_expand_head(skb, tnl_hlen + frag_hdr_sz);
-+		else
-+			err = skb_cow_head(skb, 0);
-+		if (err < 0)
-+			return ERR_PTR(err);
-+
- 		/* Do software UFO. Complete and fill in the UDP checksum as HW cannot
- 		 * do checksum of UDP packets sent as multiple IP fragments.
- 		 */
-@@ -73,13 +82,6 @@ static struct sk_buff *udp6_ufo_fragment(struct sk_buff *skb,
- 		if (!skb->encap_hdr_csum)
- 			features |= NETIF_F_HW_CSUM;
- 
--		/* Check if there is enough headroom to insert fragment header. */
--		tnl_hlen = skb_tnl_header_len(skb);
--		if (skb->mac_header < (tnl_hlen + frag_hdr_sz)) {
--			if (gso_pskb_expand_head(skb, tnl_hlen + frag_hdr_sz))
--				goto out;
--		}
--
- 		/* Find the unfragmentable header and shift it left by frag_hdr_sz
- 		 * bytes to insert fragment header.
- 		 */
--- 
-2.34.1
-
+> +	} else if (msg_control) {
+>  		net_zcopy_complete(NULL, msg_control, false);
+> +	}
+>  
+>  	skb_reset_network_header(skb);
+>  	skb_probe_transport_header(skb);
+> -- 
+> 2.43.0
+Best regards,
+Janis
