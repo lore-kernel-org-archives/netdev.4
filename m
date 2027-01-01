@@ -1,106 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.249.96.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798816265;
-	b=qB0VRfaf08bao6StYrSLdS/dRoGRvHyhwSxK39+rMid5igkC2tLYn9wk8EP/ffmK+LwV
-	 fv4rSX2ZfrUqqo8XgJ81wtiVHSiG4m+xhwx4dXh52SJLg83MAi+ioJOv3U4pFkN/SXyvt
-	 YsqN5raNAggO0RIHL994vmjidkG+FhW32JRB2PrN6Br98snk0nSFPK0BPZ4J3q4B3Z6rP
-	 tUBGzPapuvobTmO9tU1rxAT5bwyNMpKjhgcC3dc4+LCGA8D0cPhIAau7xaIv4Wp96fUV+
-	 Eu+1rmQijTtAWyb4M+C2gOr0Aor5cUSSgtiyGl/gf4eBlrpomAK9ejFY2mvBwxt/7Dw==
+	t=1798816973;
+	b=Em7PR9gv+YOgSdaMxPUZHuIG+lDahHJPKPWABclUeRoLiMHxn/4UUGmrmUvY55PuQK6V
+	 iezQ9zOPNNITqeheoNfEvRYoWUm82yd7ah0IM1SrwiB/gCcZRZ4XeEGTYXDwzPKKEF+3x
+	 gwHxBbZQEMI34VxNMiCWLer/XbW5irj5lJK/A7OtP+UxNgquzTqTAKs26VakgW9t9haJP
+	 G67oMptpDUDEcdq4x1T0QjVBf+jbsyEfh9v6GukDQcPxxLdHFEv0dATZ1Rd46a/Lgsj2A
+	 j39fh20NAnW0NbOiK+3n2mwoz7yZcDO1z2jZT3pac9gmvj9eYe1WoBEIaP60Cacy/eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798816265;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VNKbycTQbsxltkt3AZrjlBeemEdBpVMivEQcrZXtlBs=;
-	b=Uy8NHdj4loVlojLWSs+hzdSaFsR/a/UVkttDKuUWwXS4viWP78BjVRnmla8U1sqvFBxp
-	 i0lOW+3EEqbTLo80uauHkYvD8iHJilxo8tBRqkjjB1XYWunEhfewJ+mf3oUm39EiyrLva
-	 xFssgUl5CgW1JPI6M8kjhApjqLlMyl+zqNCFIIosYyeylqnre+YRy2E53bXVMhLtNEIr6
-	 wayV+nTCDovIJLtS5Vfqo/ufr6EGw8OVuD4wFAdcjGplJ27n/mvv7p7hRQs411mHt/h+f
-	 p8ooGJ1EI2HsG+n3mDv6GszWxzacKgHZ2J5gTiPQnIiOGFYs3eE6IbnOlzougD/K6Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798816973;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Original-SENDERIP:
+	 X-Original-SENDERCOUNTRY:X-Original-MAILFROM:X-Original-RCPTTO:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mVXEg3pv26MyuZ4nOsz55ZbJhsFaHPsOXjOveZMfOvU=;
+	b=2O2mbbv8jJvq6avwECo+PoqmWGU+sOYel3nwH3DqaYlo3rO2o0SfCEIjfx10gX6BKOyg
+	 8iPdNftldabjj6N/xt3vVPTEn8JEHAJ/RbL822BYoITvNyLX9SQPi/NkVARcnGxUbn7nr
+	 2W2i/qxJE6WHq0iFPYQUF22f1M9TVXkn9POaB1095+pd+VxIQZP/fJ0O2PxT+QiSrHK/b
+	 R76+Xq2rJNh3Qunet6/DriOb1k3cFdaBgc1asrPRsi9cFRcFunDntdd/hYi2v9fdjagO3
+	 uqc/giH6Jh5/KeWBqbji9OkqFkgkfWdDX7sWpyRPPn1WKvRgogthOsv594FwB7Xl8Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rUaivajH;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=uos.ac.kr;
+	spf=pass smtp.mailfrom=uos.ac.kr;
+	dkim=pass header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=WCD2QXI+;
+	arc=none smtp.remote-ip=203.249.96.38
+Received: from sniper.uos.ac.kr (sniper.uos.ac.kr [203.249.96.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF97606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 15:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CF97606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2872606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 15:22:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2872606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uos.ac.kr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uos.ac.kr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rUaivajH
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c4d28f75d62so1080660866b.0
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 07:11:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798816263; x=1799421063; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VNKbycTQbsxltkt3AZrjlBeemEdBpVMivEQcrZXtlBs=;
-        b=rUaivajH8dv9p8U35iNwubrtuaDgvaaxgCLjPl+PePc6u8B6aw5UqIRK900/NqxkX3
-         bzIVIvOSmRQZ1yLvrFtpyjVUWBTEzjIivPw1ALfRzLtXpEVRX6VJycW8nayM5QewCgzq
-         6mLykwOsDWwVadRHVgyyCe4l0HqZDi8AWwlTuq9NaXcMmrlfrlywrdty9YWqUjRbKsHc
-         H1pCAy+GB2XJKHvZBJSJ+EPuvS9PyH4zYwAGpxHduYIRIWs1eFh3U9GymWs0qtiwPUJB
-         54uTVhWmPmU2BheR1xE2uWEiA8iVY9vtXx0ZrJFm07N7c9zaDbj3tvw8mD8nVWFYe3TY
-         tOqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798816263; x=1799421063;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VNKbycTQbsxltkt3AZrjlBeemEdBpVMivEQcrZXtlBs=;
-        b=QabEt4Xw5ZzfKOzMJ2vqzlUuVzVeMNXGLLbGzx/vm/4vFYYfZsXbYdonGQDd2F0w1B
-         8KBkHNv9kWUBlpGnoOxpdh3yuN0rNkssAW45lvUn42p+Ue3l3Gz5f2M5SE5AxwYlmuFI
-         qQ7Q4bNMVUvKtsz9e/pfWNEOXGp71koAoaNfkbt53x70tZ6avNZlV2qXkL4iHaMr6I0b
-         RYeQDeoezUpjwzLwWvm6ncxqARUjdJ1slh5C4kcOvfGEsSsY1Z6Xg6ScZBS2jcwTSMWg
-         ixUp8i+IQeRzkoPIynIHlTJtNeVSGu4D4QhLwk5IJc2XxzCKsi0HACkf/J9dWej5xhbn
-         mxzA==
-X-Forwarded-Encrypted: i=1; AL+hErGTxAXg0hFb5YrF5VkNUU2/ec5mzoKPxXPT38w8r4Yano6w2ZIiqw94HdMoE0CYDYYlb+NtO0I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECAJt1FXSXfRZOojZlBFfFkUdhPfPSocPo0ffrf6/CAx7xi65p
-	YT5sNezebN8KvuUV5ecNbZBY3JmeXbI7O0BPa2A3UwtlhDmKuxOXMw1U
-X-Gm-Gg: AZFdTZe7/PTbfKDYlWMPXexgPuz8XFsV55pkj5MnSqFOemJZRpEWh8J5+cskjTf8YJM
-	kFw5U2zIuYKu+X96OHu6UenDe4F7VIhjfpbpdNfpEgzvLg33uRbXS88eRnf1O3OmCnPkr9014za
-	OkfYkTmTxJFzTWDIgHRG7glXRMt3F5OT+XPjiKjwSzHE25FNnU86wDYYJcfHMDz70xz4Zx3ZGg1
-	MQ57L4uVfgmLiscfSzk4WRU0E4QbT3Uxnq543n2lPn6ubjj7fZOi9vUXh1k7mUNESrpnSlrgaKT
-	G6Z7oHaZQcSVx/05LSGTxlrNdHxeJNeaB4sBEqbjjgCpAOx80WnBD6QkyknlwsiD5dLvRAr6aEZ
-	mdfykWwBzw2C/IrDfimibgrvg+sasUUEPvvajx51Mc/KWMuiiZH7kQDBbnFbV1ZOqrlVGcaJTdN
-	IbxSKEfRYZgtpx7CtdQCztfvpBENBZ3QZ2MYjFUnJ1wz81qn8XTWpPHrSw5d0tgfAJKk+dvi+Ko
-	oYggJ5mvI9azPizrd7kAseMG3SB4QACBnDaAOAX415IGAjATjhBOhVJbSUjC9ROKpBWPrR0vUMg
-	TBcFu+Wc4kf4AJRM+WShHzY9BghZg8hN0zO7t6Faz8tQCUUy
-X-Received: by 2002:a17:907:1a8a:b0:c55:61d3:379 with SMTP id a640c23a62f3a-c59ea81c4f5mr1907291366b.30.1798816263184;
-        Fri, 01 Jan 2027 07:11:03 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a531e87e5sm553937666b.4.2027.01.01.07.11.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 07:11:02 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>
-Cc: stable@vger.kernel.org,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org
-Subject: [PATCH net v2] virtio_net: fix use-after-free between XDP xmit and tx ring reset
-Date: Fri,  1 Jan 2027 18:06:29 +0300
-Message-ID: <20270101151045.568829-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key, unprotected) header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=WCD2QXI+
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=uos.ac.kr;
+	s=spamsniper-2026; t=1798816963;
+	bh=mVXEg3pv26MyuZ4nOsz55ZbJhsFaHPsOXjOveZMfOvU=; l=2583;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=WCD2QXI+ied9cW4hMWK0ilXk2OFw0wNnEKR2VuKH3J7GAPOEtFWcM+vtW+DIvVcE5
+	 PfIvpxwnhNRWTX0ppUlPazy5NG48HqWf6rLjD4IvkobABAtPDigZOLfHHktMbFmleg
+	 NgBaKV0rLFeOrtr7hyid20QQ3UV7UO+zG1QTptKs=
+Received: from unknown (HELO localhost.taild276f1.ts.net) (love09010224@uos.ac.kr@1.242.174.244)
+	by 203.249.96.38 with ESMTP; 2 Jan 2027 00:22:43 +0900
+X-Original-SENDERIP: 1.242.174.244
+X-Original-SENDERCOUNTRY: KR, South Korea 
+X-Original-MAILFROM: love09010224@uos.ac.kr
+X-Original-RCPTTO: netdev-bot+sashiko@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	zhaoyz24@mails.tsinghua.edu.cn,
+	sd@queasysnail.net,
+	xiaolinkui@126.com,
+	netdev@vger.kernel.org
+From: Seojin An <love09010224@uos.ac.kr>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	zhaoyz24@mails.tsinghua.edu.cn,
+	sd@queasysnail.net,
+	xiaolinkui@126.com,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] net: 802: fix out-of-bounds write in GARP/MRP PDUs
+Date: Sat,  2 Jan 2027 00:22:35 +0900
+Message-ID: <20270101152235.38101-1-love09010224@uos.ac.kr>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179878795863.2435140.932871542908007925@kernel.org>
+References: <179878795863.2435140.932871542908007925@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,113 +84,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A tx ring resize or an AF_XDP bind frees and reallocates the vring.
-sq->reset only keeps virtnet_poll_cleantx() away from it, so
-virtnet_xdp_xmit() and the XDP_TX kick in virtnet_poll() can still use
-the old vring.
+On Fri, 01 Jan 2027 07:19:18 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Low]
+> This isn't a bug in the code, but could the commit message spell out two more
+> preconditions for the unprivileged trigger?
 
-Check sq->reset in both places. Dedicated XDP queues do not take the tx
-lock, so also wait for a grace period before resetting one of them.
+Both are right. I left the topology out of the message on purpose, and the
+maintainers have the reproducer. I can add a sentence if they prefer.
 
-Found by Sashiko. Reproduced in QEMU by running "ethtool -G" in a loop
-under XDP_REDIRECT load: KASAN reports use-after-free in
-vring_read_split_used_idx() without this patch. With it, 250 resize
-iterations complete without a report.
+> [Severity: High]
+> Should the wrapped MTU also be prevented where it is created? The clamp closes
+> the out-of-bounds write in garp_pdu_init() and mrp_pdu_init(), but the
+> subtraction named in the commit message is unchanged in
+> net/8021q/vlan_netlink.c:vlan_newlink():
 
-With dedicated XDP queues (8 queue pairs, 2 CPUs), KASAN also reports
-use-after-free from virtnet_xdp_xmit() without this patch. With it, three
-120 second runs with more than 370 resizes each complete without a report.
-XDP_TX from an AF_XDP zero copy queue also survives 12000 resizes and does
-not leak memory.
+Yes. Linkui Xiao's series does that in vlan_newlink() and in
+vlan_dev_change_mtu():
+https://lore.kernel.org/netdev/20261231092220.3157792-2-xiaolinkui@126.com/
 
-Fixes: ebcce4926365 ("virtio_net: support tx queue resize")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
-Changes in v2:
-- Return 0 instead of an error during the reset. With an error,
-  virtnet_xdp_handler() does not free the frame, which leaks a page for
-  every XDP_TX on an AF_XDP zero copy queue
-v1: https://lore.kernel.org/netdev/20261231104504.299749-1-omermetekaya0@gmail.com/
+With v3 of that patch and this one applied, the VLAN gets an MTU of 0 in my
+tests. On 30 Dec I sent the maintainers a private note about other users of
+the wrapped MTU.
 
- drivers/net/virtio_net.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+This patch does not depend on that series. The lower bound is still needed
+for an MTU of 0, and the upper bound keeps GARP and MRP safe on kernels that
+only get this fix.
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 5eef2c3159..3dff743cdd 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -1627,6 +1627,12 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
- 		__netif_tx_unlock(txq);                                 \
- }
- 
-+static bool virtnet_sq_in_reset(struct send_queue *sq)
-+{
-+	/* Pairs with smp_store_release() in virtnet_tx_resume() */
-+	return smp_load_acquire(&sq->reset);
-+}
-+
- static int virtnet_xdp_xmit(struct net_device *dev,
- 			    int n, struct xdp_frame **frames, u32 flags)
- {
-@@ -1654,6 +1660,12 @@ static int virtnet_xdp_xmit(struct net_device *dev,
- 		goto out;
- 	}
- 
-+	/* Not an error, so that virtnet_xdp_handler() frees the frame */
-+	if (unlikely(virtnet_sq_in_reset(sq))) {
-+		ret = 0;
-+		goto out;
-+	}
-+
- 	/* Free up any pending old buffers before queueing new ones. */
- 	virtnet_free_old_xmit(sq, netdev_get_tx_queue(dev, sq - vi->sq),
- 			      false, &stats);
-@@ -3081,7 +3093,9 @@ static int virtnet_poll(struct napi_struct *napi, int budget)
- 
- 	if (xdp_xmit & VIRTIO_XDP_TX) {
- 		sq = virtnet_xdp_get_sq(vi);
--		if (virtqueue_kick_prepare(sq->vq) && virtqueue_notify(sq->vq)) {
-+		if (!virtnet_sq_in_reset(sq) &&
-+		    virtqueue_kick_prepare(sq->vq) &&
-+		    virtqueue_notify(sq->vq)) {
- 			u64_stats_update_begin(&sq->stats.syncp);
- 			u64_stats_inc(&sq->stats.kicks);
- 			u64_stats_update_end(&sq->stats.syncp);
-@@ -3545,8 +3559,8 @@ static void virtnet_tx_pause(struct virtnet_info *vi, struct send_queue *sq)
- 	 */
- 	__netif_tx_lock_bh(txq);
- 
--	/* Prevent rx poll from accessing sq. */
--	sq->reset = true;
-+	/* Prevent rx poll and XDP xmit from accessing sq. */
-+	WRITE_ONCE(sq->reset, true);
- 
- 	/* Prevent the upper layer from trying to send packets. */
- 	netif_stop_subqueue(vi->dev, qindex);
-@@ -3555,6 +3569,9 @@ static void virtnet_tx_pause(struct virtnet_info *vi, struct send_queue *sq)
- 	u64_stats_update_end(&sq->stats.syncp);
- 
- 	__netif_tx_unlock_bh(txq);
-+
-+	if (is_xdp_raw_buffer_queue(vi, qindex))
-+		synchronize_net();
- }
- 
- static void virtnet_tx_resume(struct virtnet_info *vi, struct send_queue *sq)
-@@ -3568,7 +3585,8 @@ static void virtnet_tx_resume(struct virtnet_info *vi, struct send_queue *sq)
- 	txq = netdev_get_tx_queue(vi->dev, qindex);
- 
- 	__netif_tx_lock_bh(txq);
--	sq->reset = false;
-+	/* Pairs with smp_load_acquire() in virtnet_sq_in_reset() */
-+	smp_store_release(&sq->reset, false);
- 	virtnet_tx_wake_queue(vi, sq);
- 	__netif_tx_unlock_bh(txq);
- 
--- 
-2.43.0
+> [Severity: Medium]
+> This is a pre-existing issue and was not introduced by this patch, but can
+> garp_pdu_init() in net/802/garp.c lead to PDUs that are too long for an 802.3
+> length field?
 
+Yes. On an unpatched kernel, 420 GVRP VLAN IDs at an MTU of 1500 give a
+frame with 1688 in the length field.
+
+> [Severity: Medium]
+> This is a pre-existing issue and was not introduced by this patch, but can
+> GARP and MRP PDUs grow past dev->mtu?
+
+Yes, it is the same test. See also my reply to the review of v1:
+https://lore.kernel.org/netdev/20261230031825.1395242-1-love09010224@uos.ac.kr/
+
+> [Severity: Medium]
+> This is a pre-existing issue and was not introduced by this patch, but is a
+> leave notification lost when this allocation fails?
+
+Yes, from reading the code. I did not test it.
+
+> [Severity: Medium]
+> This is a pre-existing issue and was not introduced by this patch, but can
+> hlen in mrp_pdu_init() in net/802/mrp.c exceed what the 16-bit header offsets
+> can hold?
+
+From reading the code, yes: netkit_new_link() takes any u16 value for the
+headroom. I did not test it. A limit where the headroom is set sounds right
+to me, but it is outside this patch.
+
+None of this changes the code of this patch, so I do not plan a v3 unless a
+maintainer asks for one. The four older issues are separate from the
+out-of-bounds write, and I will look at them in separate patches.
