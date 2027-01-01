@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818159;
-	b=R9m6Q0uA2Cp7xdhZXj/GEhRsgx2lgL7X93NLLDNj9rb6s8ldS+DnLwn0dKMbsHzarUwd
-	 wQ1ysseoZO2u84cynwn9iCoLmnRktiR7q74N/HCeZxm7cZKE0oHduc5mGmhQllpJF3Lvb
-	 HVW+LnTcwll19znMMcdwTPgwUoiUQNFifgikq342F8SzOIjGVM2LnGVAS+dbA9h8qfLRC
-	 I5vd16cCI5QB8UlWPd7Wdf4xyTW+mtg+eb3CHTrRm6NHreUExPMgXRvxxKfIwk/yU46Lu
-	 hVvUmnxfXme7ltwVnpguHLZeev2D0IkYcm9HBOO1ZQkPt4vlphngWQkA0x3lcNiMYrw==
+	t=1798820214;
+	b=0PG84+O7HrT1AuZeHe1YoJUN0+ulw2JC0fUGaF4h9gq3oS0ZNfyCRSY0X9OVO55dJ0ae
+	 FMf6w9P6lPT3iE46kYiy1DZ65pDkK4fz489AX94uo7DEmVSJVvIqA8YIxM/JO2lA+BsvA
+	 tesBuoekfE/7NSULt8/4mN5J8QT7Iklm6hvroDp0Z384ATRXYfUaLMV1eirh8vYSY1CN1
+	 kr6UOj6uIBNCLLHh5otjJAvXLcIW46Ea/Ji5ZdcgIMbni2BkShc4rrjm60XAaQxE1s9MM
+	 3eOIhU81NxSG+utQXz0RPVo4NRAs969T1JLBlm+ONx/HEL04bUah5f6PKuDWrqUJ3gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818159;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=DfKnSwXDw8lZYOsnJM2rsTdSxJzA/0QJkmi6UEmhit8=;
-	b=FqjKegGYe0AoOGTNRUT52YaAnw4pPKr/XExl2vL+4DlQiq/LkRUlOPmDyXdnQdjkrxIZ
-	 UU8wrmHodOHJhd50Lmr8IoJq5Km9HkHm2/Ga+/Dc0/qySS1BV6ZKZYf1DNCQZkKC+3Khp
-	 I1ZwafaPoKLxgeJruke/4kAGMP8s4Chlc6ihho1VhiZIMnxRJeSC6iQOSiwrEylzU1enL
-	 Wi6auajb2ahKPHJSErTJjnBveIcwAsf7QSPfSt3KNi/R29ySFKmqeGmBoxtLe1gwOpcXV
-	 Ev7ecw7UTdaPqNf/r9MtEUsz0m8XxeGYTjKKXfPIkGEvqrv6QxQGfEm4mCFnEZIhi9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820214;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SoOp0UYMpi6BIV4xBAZtBvRnohX0y9OR/7yQ8H+8E1Q=;
+	b=kHjTKpnXEy3dFtsLRjDp9+qU1USTHdGbs0bUsf3JfYiBlNLmqjRBni/9eGCP8fcXzoAT
+	 leVGVrHc8YFU82h6KbGhsflU3fGteRX7uvpVF89ghsN/6lT7FaCMRTo2AmxvcTMupnJVQ
+	 s39y2zoqq4TaDQTeg3kPwA4WBiJPCHX+tOazGbK8cRLp+wv5kASP+koJLpftmPlA5Hk//
+	 fboHZjliDVW9E9EOgb1w1jFEhzfE7Vi2arpyVK5Q7gEi95laYY/C7GYlV6P/jXmCA0Lhq
+	 JMYcRHHJaWFcR+pxapwtiicPI2NyOBLj+NRjK/IEm/NyHa/X0jRHzM1tVOBJEvebmxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=yC8jxk7p;
+	arc=none smtp.remote-ip=109.224.244.17
+Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C32CE606A31F;
-	Fri,  1 Jan 2027 15:42:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C32CE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowAB32EFjyTdrgZOWAQ--.28048S5;
-	Fri, 01 Jan 2027 23:42:33 +0800 (CST)
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: willemdebruijn.kernel@gmail.com,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com
-Cc: horms@kernel.org,netdev@vger.kernel.org,linux-kernel@vger.kernel.org
-Subject:
- [PATCH net] packet: order f->num_members against f->arr[] in rollover fanout
-Date: Fri, 01 Jan 2027 23:42:27 +0800
-Message-ID: <179881814713.715276.4496738437057441745@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DC4606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 16:16:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52DC4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=yC8jxk7p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798820211; x=1799079411;
+	bh=SoOp0UYMpi6BIV4xBAZtBvRnohX0y9OR/7yQ8H+8E1Q=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=yC8jxk7puamp/Cgb+IF5bWcPVrQguMKYMxHChB/nnH22G8MLW1QBkZaqcLOHgJFrF
+	 Whi0N+niNUl9YYElXq/+ZT53smZ8gx/QcFvGMc/BT/Ne1ZV8Ec0eCUZwfkaqI954Sl
+	 Z3Q0n0Xt29QOEudSzewiUvmWF4zjMWb4AZVORI7KxdGF+KA/FHrCTN3utOzYIULndh
+	 rHaF6yfopCmQUrQc87EqohLOS2fM1Qb/vGD+Vzvk8HQKDbt/NeIz7AX4XSFz2KnnSc
+	 g1MB0fTFzXTeRDtAPrUTUeoBbEuje7ORGZVKYiUC6EVv5DHRaUduua25ZY1/epAa17
+	 xFTSBq+QTkb7w==
+Date: Fri, 01 Jan 2027 16:16:44 +0000
+To: steffen.klassert@secunet.com, herbert@gondor.apana.org.au
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, netdev@vger.kernel.org, ipsec@lists.linux.dev, stable@vger.kernel.org
+Subject: [PATCH net] xfrm: state: fix packet offload fast path bypassing state checks
+Message-ID: <20270101161631.92061-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 27d1173092dc8b3ebda181be6ba3b711319520ca
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,72 +61,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowAB32EFjyTdrgZOWAQ--.28048S5
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZFy3KrWfAF15Xw15XFWxtFb_yoW8KFW8pF
-	WDKFWUJFWkXw1jqws7KFWDuF4a93yrtas5C3y8G34SkFs8tryFyFyjkr4fWFyqyF18A3y5
-	trWDJry7Ar1kAFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmYb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r1j6r4UM28EF7xvwVC2z280aVCY
-	1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
-	xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2
-	jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7
-	AKxVWUAVWUtwCY02Avz4vE14v_XrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
-	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
-	AY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
-	cVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjxUydWFUUUUU
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-In __fanout_link(), rcu_assign_pointer(f->arr[f->num_members], sk) is
-followed by smp_wmb() and a plain f->num_members++ increment. On the RCU
-reader side, packet_rcv_fanout() reads num via READ_ONCE(f->num_members)
-with no paired smp_rmb() or smp_load_acquire().
+In xfrm_state_find(), the packet offload fast path breaks out of the
+bydst scans mid-iteration when it reaches a state that is not in
+packet offload, leaving the loop cursor pointing at it.  When the
+policy has XFRM_POLICY_CPU_ACQUIRE set and no state bound to this CPU
+was found, the assignment "x =3D best" at the found: label is skipped,
+and the cursor value survives instead of being reset to NULL.
 
-Hash, lb, cpu, rnd, qm, and bpf modes derive the array index from num
-via arithmetic, creating an address dependency. PACKET_FANOUT_ROLLOVER
-and PACKET_FANOUT_FLAG_ROLLOVER instead call fanout_demux_rollover(),
-where the wrap condition (if (++i == num) i = 0;) provides only a
-control dependency from num to f->arr[i]. On ARM64, RISC-V, and POWER, a
-reader observing the incremented num when a second socket joins an
-active rollover group can read NULL from the new f->arr[i] slot and
-dereference po_next in packet_sock_flag().
+The unvalidated state is then returned to the resolver's caller:
+xfrm_state_look_at() never ran on it, so the state's own selector
+match and the LSM state/flow check are bypassed, and no acquire is
+reported to the key manager.  The flow is then encrypted with a state
+whose selector does not cover it.
 
-Publish f->num_members with smp_store_release() in __fanout_link() and
-load it with smp_load_acquire() in packet_rcv_fanout().
+Discard the stale cursor so resolution fails with -EAGAIN and the key
+manager is notified, as for any other unmatched lookup.
 
-Fixes: f98f4514d078 ("packet: read num_members once in packet_rcv_fanout()")
-Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Fixes: 1ddf9916ac09 ("xfrm: Add support for per cpu xfrm state handling.")
+Cc: stable@vger.kernel.org
+Tested-by: Ryan Prinz <rc4d5a@protonmail.com>
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
 ---
-Verified against torvalds/linux 4282ca8931bb and checked under an
-AArch64 ordering model (before: reader sees num==2 with f->arr[1]==NULL;
-after: prevented). Not reproduced on ARM64/RISC-V hardware.
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index a62fb07..faa2079 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -1500,7 +1500,8 @@ static int packet_rcv_fanout(struct sk_buff *skb, struct net_device *dev,
- 			     struct packet_type *pt, struct net_device *orig_dev)
- {
- 	struct packet_fanout *f = pt->af_packet_priv;
--	unsigned int num = READ_ONCE(f->num_members);
-+	/* Pairs with smp_store_release() in __fanout_link(). */
-+	unsigned int num = smp_load_acquire(&f->num_members);
- 	struct net *net = read_pnet(&f->net);
- 	struct packet_sock *po;
- 	unsigned int idx;
-@@ -1559,8 +1560,8 @@ static void __fanout_link(struct sock *sk, struct packet_sock *po)
- 
- 	spin_lock(&f->lock);
- 	rcu_assign_pointer(f->arr[f->num_members], sk);
--	smp_wmb();
--	f->num_members++;
-+	/* Pairs with smp_load_acquire() in packet_rcv_fanout(). */
-+	smp_store_release(&f->num_members, f->num_members + 1);
- 	if (f->num_members == 1)
- 		dev_add_pack(&f->prot_hook);
- 	spin_unlock(&f->lock);
+
+Verification notes:
+
+Verified in QEMU with a mock xfrmdev netdev whose xfrmdev_ops accept
+all offload requests.  Reproduction:
+
+1. Create an ESP packet-offload OUT policy on the mock device with
+   XFRM_POLICY_CPU_ACQUIRE, and a software SA in the same bucket whose
+   selector excludes the test flow but whose reqid and peers match the
+   policy template.
+2. Send a UDP flow covered by the policy but not by the SA selector.
+3. Observed result: with this change reverted, the flow left the
+   device as a 118-byte ESP frame carrying the colluding SA's SPI
+   (0xdeadbeef) instead of the template's, with no acquire sent; with
+   this change applied, there was no egress and an acquire was
+   received on the key-manager multicast group.
+
+Reproducer sources available on request.
+
+Security impact: a flow is encrypted under a state whose selector does
+not cover it, silently bypassing the selector match and the LSM
+state/flow check instead of dropping the traffic.
+
+Caveat: only the sending side was exercised; remote peer acceptance
+on hardware is untested due to lack of availability.
+
+Config scope: CONFIG_XFRM_OFFLOAD (via INET_ESP_OFFLOAD/INET6),
+CONFIG_MLX5_EN_IPSEC, and XFRM_POLICY_CPU_ACQUIRE on the policy;
+mlx5-class NICs are the only in-tree xdo_dev_policy_add
+implementation.
+ net/xfrm/xfrm_state.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+index 354108bce390..24401e49e2c4 100644
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -1535,6 +1535,8 @@ xfrm_state_find(const xfrm_address_t *daddr, const xf=
+rm_address_t *saddr,
+ =09if (!(pol->flags & XFRM_POLICY_CPU_ACQUIRE) ||
+ =09    (best && (best->pcpu_num =3D=3D pcpu_id)))
+ =09=09x =3D best;
++=09else
++=09=09x =3D NULL;
+=20
+ =09if (!x && !error && !acquire_in_progress) {
+ =09=09if (tmpl->id.spi &&
+--=20
+2.56.0
+
 
