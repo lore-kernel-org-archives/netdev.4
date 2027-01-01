@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798805088;
-	b=XxzknWxMjOu/tPii+5rzL/jyl38S0nPrvlB1HMv7OAcy/AV5TnHMb9AVU6Zz7AGPTYDV
-	 dw2cIKm7AHI0eVPj3D1F8IlnR34E2yS7hXmto4qKcVmlsuR0HulEVJwwwCA+hXkdhQIXj
-	 rVrg6mMExqhRUSbhMdKLxUzfi2twKvj33yu7iEyhVekezkHs/0MhWL/AVZtEF2rLFbDWe
-	 jOvUm6j6kQ6SFzaPa+MM+oeIiXL+Px8LoP+ZW96+Xu5i4dN1r/l/NrjR7TA2AvX73s3V1
-	 +MdPNg6XIC7YzleXbY+Bb3A404v1rbn+hKK1ZqJLHfkn8Q8eGvoVxHNDXbUQDwbaUCg==
+	t=1798805092;
+	b=kbT0xcirBiGzI8NuiisF8OdGAG+hdcY7F8C2ORNZT00fYPo+2QJZwqp8yZ77jek0skJz
+	 DYTtgmTItKl8qFnlZoh8Q/CVZl8YnIPWcg7WDAEYAUh1VFkMx+GcwU8US4gvCc1WcJX6o
+	 HRpg0dcBxjC6N2KWJSmA7bYtwtzI2zmf3jtfUX/6gdYsSNkWDs6JfOPvYJKfT+kUIadT4
+	 VDRk2K/1w04FiR/6j8+v9tZavO5OQKVkYJnB+W7arwc9o+NcNz0pj/pxDCFwfmdsLjO6Q
+	 VBG0lvpJL8rwWJ6mtBE/sFqmpqtNArI66MgB3cihSAn9h0P/E9w7nfmyu0IfiRXFgvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798805088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798805092;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Agx4dmF1rD0uK9XFrRpcP2T0dRDaVsRZ2enexiteqaA=;
-	b=n+jM6Ef2Q5JQi/09lt8yQmoiHlEZI1ItdKy19aAWDhEJfT0k1x5DleB4Sxe0AIGk7wRc
-	 6eXUFByAq47kgsZG7Gr3i8q8PiHBWHau1KsYc8kyWE4RTXYgu3pO14inKKV9/blmLlhvD
-	 lQYg3MqyQWCD1CtU9kOGTKp9G3u5gngEjWSYROv6pdzso2b+79dZqYqWV5TeKKwPCar5X
-	 7BGrRaYPLU90tMlQl0FCyRKcNn+XGhhj9cfc1XJmGa4DtOkJtl+A0fvzg2Vs6/ln6G3f/
-	 hobWGltx87KqVyV050+IE9lb1SCneps/bZFOeSa8+l4YBrhc6XFhrnICBqhoKYgUxTQ==
+	bh=0b2DXnY6qpYZzUPfoQ9gtY7XU2OOR3aWeeSYizeDiak=;
+	b=ViFAHLywz6uQ/EqAPGvH+zxWNLEZ7RgeSYPEJZZ/ee4W8zUP7+Wd5pitaamgctgWPkO7
+	 lAs77iSFzq756pLXqaKDBZf/0mFVdruqKyBv+q/gi+AQM5yK7X88IBYNi7NTHeIgR4+Vb
+	 7V9Nktcx5TKI8BQDzEOFgJB6NJpaEqs0o0/dpFcusXH9X9GU+kj18Hi521/cKjLSBgqlF
+	 4nRGZ6jfzYvG8rO0h8a15qcp1nwqlbPFXIwzlCquZp5J9xtYJY3ZNw4soDPwH4RSEsUj1
+	 PijN77yc/ibZm0hfnuXcnlJRhIA/S47a90fsfsD40LwBuemQgJqCnPWWU/P1atqh5uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=QgFjYrJN;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b="D8cC+C/Q";
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6819C606A687
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 12:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6819C606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA6E606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 12:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA6E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=QgFjYrJN
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=D8cC+C/Q
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id CAC0F240101
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 13:04:39 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id C311E240101
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 13:04:49 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798805079;
-	bh=Agx4dmF1rD0uK9XFrRpcP2T0dRDaVsRZ2enexiteqaA=;
+	s=1984.8680eb; t=1798805089;
+	bh=0b2DXnY6qpYZzUPfoQ9gtY7XU2OOR3aWeeSYizeDiak=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding:From;
-	b=QgFjYrJNuc1f9vw8X9MWo9jXyxFDlTfGvJjgrEoQ9L/eze/9fHA+dQnNiwiutXYOL
-	 ye4Wx5fR3OynNvfRfMqfL3t6ByeJqJ+tSdRH0/zhRcY4q99k0Kn0HPzswNCwZrQDSa
-	 Qocnh523PZBl495mhyQ1FyOy0r1idhN9AcNG8BkRUGvRoAsBxIgC8LHd8zqf67IioZ
-	 0Jybq5yRVI+ird5ozo86eQ14ww6QH6J55rGxXaKlgMCN8Z+BsLcc/0t1vKn1yR01/w
-	 geSNMdUOK18/ckVVPYgCy/abmHuEjNv/1x4jZI5dkDAbZYf1qkhOsG9gE49g/5KYqY
-	 Hg8waNSOqUnkw==
+	b=D8cC+C/Q7319kJFYBTlO/iVEGP13T3xQp9NrGoXXRrn2xjz1pB4irwsgfZqBfroUl
+	 w1epji9UNTiXsozZkuw+sfpEIfXWQLcMLhOYdDekdbro6jHrbo20CywvRE0q1pGS2r
+	 efeJmKqRkIIDy8RIzh0Cu14MQ4wzMnpCJhozM+IQHXwLrQzYknTRk8x1VUglNvWpVA
+	 703qMj57J3XLzGhnpUoiY4Ru0WTjh9sQfl21jjpc5WxyRJ2EsEfUtvt/rkKxXJRLq5
+	 ZReCF431swKrnhvxapSglLaPOYsiCRi2O0CaT78hChI5foS/pj0Un+q1B2Jc3aOcPU
+	 1bttketGReswg==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k12YJ5qxLz9rxL;
-	Fri,  1 Jan 2027 13:04:36 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4k12YV3JTHz9rxQ;
+	Fri,  1 Jan 2027 13:04:46 +0100 (CET)
 From: Nick Hainke <nick.hainke@posteo.de>
 To: intel-wired-lan@lists.osuosl.org
 Cc: netdev@vger.kernel.org,
@@ -60,9 +60,9 @@ Cc: netdev@vger.kernel.org,
 	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
 	Richard Cochran <richardcochran@gmail.com>,
 	Vinicius Costa Gomes <vinicius.gomes@intel.com>
-Subject: [PATCH iwl-net 1/2] igb: keep the time of the i210 clock over a reset
-Date: Fri, 01 Jan 2027 12:04:37 +0000
-Message-ID: <20270101120406.77840-2-nick.hainke@posteo.de>
+Subject: [PATCH iwl-net 2/2] igb: set the clock frequency again after a reset
+Date: Fri, 01 Jan 2027 12:04:47 +0000
+Message-ID: <20270101120406.77840-3-nick.hainke@posteo.de>
 In-Reply-To: <20270101120406.77840-1-nick.hainke@posteo.de>
 References: <20270101120406.77840-1-nick.hainke@posteo.de>
 X-Mailing-List: netdev@vger.kernel.org
@@ -76,20 +76,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-igb_ptp_reset() sets the clock of an i210 or i211 to the system time
-after every reset of the adapter, for example when the MTU or the ring
-sizes change, when the interface goes down, or after a Tx hang. A clock
-that ptp4l keeps on TAI is 37 s off afterwards.
+A reset of the adapter clears the frequency adjustment of the clock,
+and igb_ptp_reset() does not write it again. The clock then runs at its
+nominal rate, while the PTP core still reports the adjustment it was
+given last.
 
-Read the clock before the hardware is reset and write back that time
-plus the time the reset took, as igc does. After a resume and after a
-PCI slot reset the clock is treated as lost and restarts at the system
-time as before.
+Remember the value of the last adjfine call and write it again in
+igb_ptp_reset(). The adjfine callbacks now store and write the value
+under tmreg_lock, which igb_ptp_reset() holds, so that a new value from
+user space is not lost to a reset that runs at the same time.
 
-On an i210 with the clock set 1000 s ahead of the system time, an MTU
-change put it back to the system time. With the patch it was 1 to 4 us
-behind where it would have been without the reset, over 30 MTU changes
-and three down/up cycles.
+On an i210 with an adjustment of 100000 ppb the clock ran 99605 ppb
+fast against CLOCK_MONOTONIC_RAW before an MTU change and 352 ppb slow
+after it, and phc_ctl still showed 100000 ppb. With both patches, on a
+kernel without debug options, the rate after a reset was within 200 ppb
+of the rate before it, over 30 MTU changes, three down/up cycles and
+three runtime resumes.
 
 An AI coding assistant (Claude) helped to find the cause and to write
 the patch.
@@ -97,143 +99,136 @@ the patch.
 Fixes: e57b8bdb4833 ("igb: Add 1588 support to I210/I211.")
 Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
 ---
-The chips that keep the time in a timecounter (82576, 82580, i350,
-i354) are reinitialised with the system time in the same place. They
-are not changed here, I have none to test.
+Tested on an i210 only. The 82576 has its own adjfine callback and
+register layout, the 82580, i350, i354, i210 and i211 share the other
+one. On the older chips the frequency is probably lost for longer than
+the Fixes tag says, but I cannot show it.
 
-__igb_resume() and igb_io_slot_reset() mark the clock as lost before
-they reset the adapter. The resume path is tested (runtime resume, 3
-of 3: clock at the system time afterwards). The slot reset path is
-not: I have no way to inject a PCI error on this board.
+Without the patch the rate was also back to nominal after a runtime
+resume (3 of 3), with it the adjustment was kept (3 of 3). On a kernel
+with KASAN and lockdep the largest difference was 651 ppb.
 
-A clock_settime() or a time step that arrives while the adapter is
-being reset is overwritten when the reset ends, as before (then with
-the system time).
+Test of the locking: a new frequency written from user space 0 to
+150 ms after the start of an MTU change. Whether the call and the
+reset overlapped in a given round was not recorded. With an
+earlier form of the patch, in which the adjfine callbacks did not take
+the lock, and that place widened by 100 ms for the test, the new value
+was lost in 10 of 16 rounds: the PTP core reported it, the clock ran
+at the old one, also after the next reset. With this patch and the
+same delay it was kept in 16 of 16, and without the delay in 31 of 31,
+also on a kernel with lockdep.
 
-Test: clock set to CLOCK_REALTIME + 1000 s with phc_ctl, read against
-CLOCK_MONOTONIC_RAW before and after "ip link set mtu" (30 runs, 20 of
-them with the interface down) or "ip link set down; ip link set up"
-(3 runs), with frequency adjustments of 0 and 100000 ppb. The step is
-the clock after the reset minus the clock before it, extrapolated at
-the rate measured before: -0.9 to -4.2 us with both patches of the
-series, -1000 s without them.
-
- drivers/net/ethernet/intel/igb/igb.h      |  5 +++
- drivers/net/ethernet/intel/igb/igb_main.c |  4 +++
- drivers/net/ethernet/intel/igb/igb_ptp.c  | 41 +++++++++++++++++++++--
- 3 files changed, 48 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/intel/igb/igb.h     |  1 +
+ drivers/net/ethernet/intel/igb/igb_ptp.c | 48 +++++++++++++++++++-----
+ 2 files changed, 39 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
-index c49cb94d9ef0..ae852164fcbc 100644
+index ae852164fcbc..a4ad33788a13 100644
 --- a/drivers/net/ethernet/intel/igb/igb.h
 +++ b/drivers/net/ethernet/intel/igb/igb.h
-@@ -652,6 +652,10 @@ struct igb_adapter {
- 	u32 tx_hwtstamp_skipped;
- 	u32 rx_hwtstamp_cleared;
- 	bool pps_sys_wrap_on;
-+	struct timespec64 prev_ptp_time;
-+	ktime_t ptp_reset_start;
-+	bool ptp_time_saved;
-+	bool ptp_time_lost;
+@@ -656,6 +656,7 @@ struct igb_adapter {
+ 	ktime_t ptp_reset_start;
+ 	bool ptp_time_saved;
+ 	bool ptp_time_lost;
++	long ptp_delta;
  
  	struct ptp_pin_desc sdp_config[IGB_N_SDP];
  	struct {
-@@ -781,6 +785,7 @@ void igb_set_fw_version(struct igb_adapter *);
- void igb_ptp_init(struct igb_adapter *adapter);
- void igb_ptp_stop(struct igb_adapter *adapter);
- void igb_ptp_reset(struct igb_adapter *adapter);
-+void igb_ptp_time_save(struct igb_adapter *adapter);
- void igb_ptp_suspend(struct igb_adapter *adapter);
- void igb_ptp_rx_hang(struct igb_adapter *adapter);
- void igb_ptp_tx_hang(struct igb_adapter *adapter);
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 3ebbedbbb2d1..32c8f1081b30 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -2449,6 +2449,8 @@ void igb_reset(struct igb_adapter *adapter)
- 		wr32(E1000_VFTE, 0);
- 	}
- 
-+	igb_ptp_time_save(adapter);
-+
- 	/* Allow time for pending master requests to run */
- 	hw->mac.ops.reset_hw(hw);
- 	wr32(E1000_WUC, 0);
-@@ -9773,6 +9775,7 @@ static int __igb_resume(struct device *dev, bool rpm)
- 		return -ENOMEM;
- 	}
- 
-+	adapter->ptp_time_lost = true;
- 	igb_reset(adapter);
- 
- 	/* let the f/w know that the h/w is now under the control of the
-@@ -9917,6 +9920,7 @@ static pci_ers_result_t igb_io_slot_reset(struct pci_dev *pdev)
- 		 */
- 		hw->hw_addr = adapter->io_addr;
- 
-+		adapter->ptp_time_lost = true;
- 		igb_reset(adapter);
- 		wr32(E1000_WUS, ~0);
- 		result = PCI_ERS_RESULT_RECOVERED;
 diff --git a/drivers/net/ethernet/intel/igb/igb_ptp.c b/drivers/net/ethernet/intel/igb/igb_ptp.c
-index b5adc1d1fe06..5d30267ff33e 100644
+index 5d30267ff33e..41468794d9cf 100644
 --- a/drivers/net/ethernet/intel/igb/igb_ptp.c
 +++ b/drivers/net/ethernet/intel/igb/igb_ptp.c
-@@ -1484,6 +1484,34 @@ void igb_ptp_stop(struct igb_adapter *adapter)
- 	}
+@@ -191,29 +191,29 @@ static void igb_ptp_systim_to_hwtstamp(struct igb_adapter *adapter,
  }
  
-+/**
-+ * igb_ptp_time_save - Read the clock that a reset is about to clear.
-+ * @adapter: Board private structure.
-+ **/
-+void igb_ptp_time_save(struct igb_adapter *adapter)
-+{
-+	struct e1000_hw *hw = &adapter->hw;
-+	unsigned long flags;
+ /* PTP clock operations */
+-static int igb_ptp_adjfine_82576(struct ptp_clock_info *ptp, long scaled_ppm)
++static void igb_ptp_set_incvalue_82576(struct igb_adapter *igb,
++				       long scaled_ppm)
+ {
+-	struct igb_adapter *igb = container_of(ptp, struct igb_adapter,
+-					       ptp_caps);
+ 	struct e1000_hw *hw = &igb->hw;
+ 	u64 incvalue;
+ 
++	lockdep_assert_held(&igb->tmreg_lock);
 +
-+	/* After a suspend or a PCI slot reset the clock counts as lost. */
-+	if (adapter->ptp_time_lost) {
-+		adapter->ptp_time_lost = false;
-+		return;
-+	}
+ 	incvalue = adjust_by_scaled_ppm(INCVALUE_82576, scaled_ppm);
+ 
+ 	wr32(E1000_TIMINCA, INCPERIOD_82576 | (incvalue & INCVALUE_82576_MASK));
+-
+-	return 0;
+ }
+ 
+-static int igb_ptp_adjfine_82580(struct ptp_clock_info *ptp, long scaled_ppm)
++static void igb_ptp_set_incvalue_82580(struct igb_adapter *igb,
++				       long scaled_ppm)
+ {
+-	struct igb_adapter *igb = container_of(ptp, struct igb_adapter,
+-					       ptp_caps);
+ 	struct e1000_hw *hw = &igb->hw;
+ 	bool neg_adj;
+ 	u64 rate;
+ 	u32 inca;
+ 
++	lockdep_assert_held(&igb->tmreg_lock);
 +
-+	if (!(adapter->ptp_flags & IGB_PTP_ENABLED))
-+		return;
-+
-+	if (hw->mac.type != e1000_i210 && hw->mac.type != e1000_i211)
-+		return;
-+
-+	spin_lock_irqsave(&adapter->tmreg_lock, flags);
-+	adapter->ptp_reset_start = ktime_get();
-+	igb_ptp_read_i210(adapter, &adapter->prev_ptp_time);
-+	adapter->ptp_time_saved = true;
-+	spin_unlock_irqrestore(&adapter->tmreg_lock, flags);
+ 	neg_adj = diff_by_scaled_ppm(IGB_82580_BASE_PERIOD, scaled_ppm, &rate);
+ 
+ 	inca = rate & INCVALUE_MASK;
+@@ -221,6 +221,32 @@ static int igb_ptp_adjfine_82580(struct ptp_clock_info *ptp, long scaled_ppm)
+ 		inca |= ISGN;
+ 
+ 	wr32(E1000_TIMINCA, inca);
 +}
 +
- /**
-  * igb_ptp_reset - Re-enable the adapter for PTP following a reset.
-  * @adapter: Board private structure.
-@@ -1525,8 +1553,17 @@ void igb_ptp_reset(struct igb_adapter *adapter)
- 	/* Re-initialize the timer. */
- 	if ((hw->mac.type == e1000_i210) || (hw->mac.type == e1000_i211)) {
- 		struct timespec64 ts;
--
--		ktime_get_real_ts64(&ts);
-+		ktime_t delta;
++static int igb_ptp_adjfine_82576(struct ptp_clock_info *ptp, long scaled_ppm)
++{
++	struct igb_adapter *igb = container_of(ptp, struct igb_adapter,
++					       ptp_caps);
++	unsigned long flags;
 +
-+		if (adapter->ptp_time_saved) {
-+			delta = ktime_sub(ktime_get(),
-+					  adapter->ptp_reset_start);
-+			ts = adapter->prev_ptp_time;
-+			timespec64_add_ns(&ts, ktime_to_ns(delta));
-+			adapter->ptp_time_saved = false;
-+		} else {
-+			ktime_get_real_ts64(&ts);
-+		}
- 		igb_ptp_write_i210(adapter, &ts);
- 	} else {
- 		timecounter_init(&adapter->tc, &adapter->cc,
++	spin_lock_irqsave(&igb->tmreg_lock, flags);
++	igb->ptp_delta = scaled_ppm;
++	igb_ptp_set_incvalue_82576(igb, scaled_ppm);
++	spin_unlock_irqrestore(&igb->tmreg_lock, flags);
++
++	return 0;
++}
++
++static int igb_ptp_adjfine_82580(struct ptp_clock_info *ptp, long scaled_ppm)
++{
++	struct igb_adapter *igb = container_of(ptp, struct igb_adapter,
++					       ptp_caps);
++	unsigned long flags;
++
++	spin_lock_irqsave(&igb->tmreg_lock, flags);
++	igb->ptp_delta = scaled_ppm;
++	igb_ptp_set_incvalue_82580(igb, scaled_ppm);
++	spin_unlock_irqrestore(&igb->tmreg_lock, flags);
+ 
+ 	return 0;
+ }
+@@ -1530,8 +1556,8 @@ void igb_ptp_reset(struct igb_adapter *adapter)
+ 
+ 	switch (adapter->hw.mac.type) {
+ 	case e1000_82576:
+-		/* Dial the nominal frequency. */
+-		wr32(E1000_TIMINCA, INCPERIOD_82576 | INCVALUE_82576);
++		/* The reset has cleared the frequency adjustment. */
++		igb_ptp_set_incvalue_82576(adapter, adapter->ptp_delta);
+ 		break;
+ 	case e1000_82580:
+ 	case e1000_i354:
+@@ -1544,6 +1570,8 @@ void igb_ptp_reset(struct igb_adapter *adapter)
+ 		     TSYNC_INTERRUPTS |
+ 		     (adapter->pps_sys_wrap_on ? TSINTR_SYS_WRAP : 0));
+ 		wr32(E1000_IMS, E1000_IMS_TS);
++		/* The reset has cleared the frequency adjustment. */
++		igb_ptp_set_incvalue_82580(adapter, adapter->ptp_delta);
+ 		break;
+ 	default:
+ 		/* No work to do. */
 -- 
 2.98.0
 
