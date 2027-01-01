@@ -1,73 +1,155 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.62
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798796493;
-	b=ii1hvuzCIscKNivAxz2Trnr02VYdDMZ5iGyPq+OPtjeaf4MVc9+ndejT2+MtZQcdJZh9
-	 RhX9xOirsh++m9YPEqaRBrxaW0orx+Qu3l5wBW25DkRUOtOCPTQg3suMAWbAsJssCbyvM
-	 GR3VlQpsJi3i3f44FpDMI8vJi35+8rs4QbY+ZZlGaSYWK6FZA/+vtXqawmyM8POxtsl7N
-	 Jzu/0TTHIAXHgzbtOAKE+kRczmAX+FQPH1HrqQgiawkJK0BDiOZXpuKgL8Uxd0irSh2NS
-	 nZssljaoEv13YI8nF6IXuJwjURPu4UXpESIbfoUSTXO/1FusLYm2Kh4IjVhAuXFJVXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798796493;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=SzUv2sJJHj4p6KVZVJj7nKRwqTizwQhKB5LrmwPQxyY=;
-	b=w/2MY9GuG5DQd1rnbctR6q1rmzZ0Ogv9xWV03OXJqT4de0E7InY5E790CSevBOdlnGOh
-	 iVFSEbhKRNUZv8KUqr3bCNq2qmKtXlFkdkpJ3VnD9qOmIxg5P8UzpUFsvYH3Q/XKr2+nz
-	 bEZc4nioLOIjtsNAeZzw7qQOOX8yVjaS2K0Gc7WguyGlpMoC5z9vpaf1suNeL4XaMZY/p
-	 yND0eFleOd/S38Px7o1IosbOmv7W5Uj3vPJs5fG9RIBvnS7iEkpeOt9F8Z2EfamUv1zPW
-	 lai5eFaqxP+n0x9J7K/BFrvFPX0om4fzq/AKUyWj92yWgP/aXQTCTEDkzggN1R/9AUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DHeZSs9c;
-	arc=none smtp.remote-ip=95.215.58.62
-Received: from out-62.mta1.migadu.com (out-62.mta1.migadu.com [95.215.58.62])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.46.87
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798796739;
+	b=S4nGoLEMHX+Cn8m6EMSRf5Xzs0ZWU/bDm0EZUUgcvYlIE9lG6RRLO4EeUwYjtAwO6r1N
+	 k4VFLXQkug/TiapjGsxHur2/VKvndEVbHuDi4SzWbRaVMvLNejUiJqxoOvNPbIry62ck7
+	 MESMt4u6vDnpwgUXP/8JuEPc38UWhiOxIBxTv/A9kbkabN17pBIG6aLzKkLvsde+xIZhV
+	 oc64Uuv708eiF/H0epcif/hYVO1Ht0hclsJeC+B+n8dlZCV8ZEgrNi/YmYsumbA9pnhnr
+	 IV/SvopnghZJn/ziFCUvVc21jZLvUicMJnTLpp2Z6KUHUEoFE2Guq7odkqwT4AKke0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798796739;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cF440Cf4xibTfIU2cn2KtQ1ZWXMh7rVN5Kr3VgKuUyw=;
+	b=0arhaHcW/rk6ZK/z4yDdFALfncnMi0Lr9G0G4aUcySqrGL0twrhZ936Hx7zyXklcrR9V
+	 GXTnRC+5ZLPd3ytBFYFazfVUeFadGV+lXqosb8itUeEHFSF3HMdM3goJiahIxnhqt1tRm
+	 d/msCQuaUAJsnRKXLrpnfb7Zc2JTQpqGWPOczKq543JoN0iRhUKVHMZkH8MPbHYoszWVI
+	 EG0/1aAjzV4P8m3E10h9lhfA3WgqpXY6wlE+YwGqHvXzJqKk/A8IPu5t6iRiFKE3WZwPb
+	 P91wOfzpx9qd7NEEdxi0dqPXNV9EJMhAG/bGJM2XDdA99mHfMAf8s7rrYK946b4crmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Voo7eQXD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.46.87
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazolkn19013087.outbound.protection.outlook.com [52.103.46.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 996F8606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 09:41:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 996F8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39BA606A31F;
+	Fri,  1 Jan 2027 09:45:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B39BA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DHeZSs9c
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4u8ecfr7zUhMHxb1X975DOMjR8wGjB+dmV+p1KBb7BM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798796490; v=1; x=1799401290;
- b=DHeZSs9cUqBhQvQleVwv1JmkrGJf+qjLTJU06NLKe8IWWWdvAjT/DtgrzQKPCs4smOEtxIR7
- mrBjXlrXyEL/iM18DR4OjVot7FCM0bH3REtMPhfIfD4shRBxgOEQ8oIM7XxjQrpxyIDBCfg5OEf
- pPPCTqHrfW1EpetyqIt3hFNc=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3380a23bcb2135e8;
-	Fri, 01 Jan 2027 09:41:30 +0000
-X-Mizu-Trace-ID: 3380a23bcb2135e8
-X-Migadu-Flow: FLOW_OUT
-From: Qingfang Deng <qingfang.deng@linux.dev>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	James Chapman <jchapman@katalix.com>,
-	Guillaume Nault <gnault@redhat.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Chengfeng Ye <nicoyip.dev@gmail.com>,
-	Bin Luo <luob87709@gmail.com>,
-	Hengyu Liang <hengyul@cs.unc.edu>,
-	Linkui Xiao <xiaolinkui@kylinos.cn>,
-	netdev@vger.kernel.org
-Cc: Tom Parkin <tparkin@katalix.com>
-Subject: [PATCH net] l2tp: align outer IP header with L2TPv2 Offset field
-Date: Fri,  1 Jan 2027 17:41:18 +0800
-Message-ID: <20270101094120.1684-1-qingfang.deng@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Voo7eQXD
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WFXL+krYt9fDa5JbGle5bW2kziB1ijY+O31K4KbBqBd4q57L+QKL3zhpJ7cLl4d9l3tdt9GIP7TwONedTSSu8NTTSLdczIod82lSRVKOfiZEusINLhS2wGt5uhqjOAonD5shypCiTQ+MMf2F3ncnODtMQz0V6JFUr4qFX7CCyJqqzV4jDPnkJYXij33ScDJao3FqYhOqPljZu6r80sQ5CkiPah+HvKr+IrnFKMuzP0pJ4wixX/qpmeWTYRGrvqdedotpYQ+oCaUef4PkXrBzVz3JaPFLu4rsywnOag2NaWDXGkpj738zUXQlbyRjzZmjq7hpH6kXrHXSjI8Ou4cQGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cF440Cf4xibTfIU2cn2KtQ1ZWXMh7rVN5Kr3VgKuUyw=;
+ b=DwJ1w28dIe/BWscJtmhGK9yC0m1fonuPh3UNCz/X0sxWRZsYIJm5SCUwChjZ2MVAZvcUKtppP6F+5IJUMgaP0BUN2oLIg2bBAR6TDVmHggjHocqYHpbbLggJYG2z6bwhxqHSQFwsJVoabjACxxDeEOtCalXPMWrQ/cNaMTatl+InHz+knQU1u8VhL+EN4ziSySC6+tiG48KiC3qbtlDwhs3nJgPM6NHZgYs+ksXslZ3aiFFWK5ZaEGmoXaw7eV/6PmigtcIRSMX0Qf1yOlP0tmemIh+N/AxfvDX5vNIi6fWCUzExBequnQGnvzJBVEnmUHung79lLbUiMhUjDplbIw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cF440Cf4xibTfIU2cn2KtQ1ZWXMh7rVN5Kr3VgKuUyw=;
+ b=Voo7eQXD2amFLRvcRTop8LmmkZm1ZV6hVgoYVFfC5c4qp3hYIOIzhlZlKI9ckoj1MSgQgqZ1Mg3c9EPsHK0H1A4SkfM+f35l3vQ9hqBdOSLRWCOIkzfbyf4SnrdQSB6Vb8N7/virxbL7GmMOHL7+AOszoIKI/uyjbfpvKb8XXXMdACt90lHGGonEBuq59LYhjVGUHIWseH2B6h07Yh1WYitJ4vYtbc+HApiItcj0yWLrDYdFZ/oIrANCsN3b1XkjEQU69tfIGdNKHvEVEoVdas2ESJ8f/zObxTsoA4rKurW3CDa7V/JIB/owNXDQUcoiMvpsBM6TQ+dxbVyK59LCoA==
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
+ by DB4P194MB2678.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 1 Jan 2027
+ 09:45:34 +0000
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0779.010; Fri, 1 Jan 2027
+ 09:45:34 +0000
+From: James Sawyer <jamessawyer@outlook.com>
+To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
+	<horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+	<daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John
+ Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>,
+	"bpf@vger.kernel.org" <bpf@vger.kernel.org>, "netdev-bot+sashiko@kernel.org"
+	<netdev-bot+sashiko@kernel.org>
+Subject: Re: [PATCH net v2] net: gro: do not inflate truesize of socket-owned
+ skbs
+Thread-Topic: [PATCH net v2] net: gro: do not inflate truesize of socket-owned
+ skbs
+Thread-Index: AQHdmdTYfRkk2SBvdUCCotpmCRAIKA==
+Date: Fri, 1 Jan 2027 09:45:34 +0000
+Message-ID:
+ <DU4P194MB2971ABCABA4BA813C26A4312A72EA@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References: <20261229-gro-truesize-v2-1-b507997b07dc@jamessawyer.co.uk>
+ <179873915018.2435140.7396886698341555945@kernel.org>
+In-Reply-To: <179873915018.2435140.7396886698341555945@kernel.org>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: DU4P194MB2971:EE_|DB4P194MB2678:EE_
+x-ms-publictraffictype: Email
+client-request-id: f7f9fc59-5057-4018-a9fe-77ba1afd8d5b
+request-id: 2ff279ac-668b-4f96-0323-08df67ebfb5b
+x-ms-office365-filtering-correlation-id: 2ff279ac-668b-4f96-0323-08df67ebfb5b
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|261223233016899003|38102599003|31061999003|51005399006|8062599012|8060799015|19110799012|25031999004|37011999003|24121999003|22091999003|15080799012|55001999006|24021099003|25010399006|102099032|3412199025|440099028|40105399003;
+x-microsoft-antispam-message-info:
+ =?us-ascii?Q?sR0I3N4PAiZRgp9wrXonsdDuJd8PP4ST9fJfHbuHSsTF4gxw7QVXiBrtgHc4?=
+ =?us-ascii?Q?Ash9b5Cq+RYOevAn8RtZZEClTJaEEMA+Q1CVzgyppOrbkYQ9kKWhHPw+SpW0?=
+ =?us-ascii?Q?aZZz67pFB8rPgTqxJCSLHZ7xe6BhmDem6uxEhcGAKqvnijAPO8H3yKGviK7C?=
+ =?us-ascii?Q?foC7/kzNsQnJHmu9jTlubi+UpEJufjnSmN7zrf8ypzXLmbxGKffx1pGlkig9?=
+ =?us-ascii?Q?/At7gHOC6v2iFKTdQKTcWRpTjtpFt8DGJVYLgeygyaqdD5pB0f4T2L3jHc1c?=
+ =?us-ascii?Q?JvwINgNuY9YEgITIvsv0kY7bT/lrBC3DzragaHAMj1iX0lWmtMPYlBO0Tofw?=
+ =?us-ascii?Q?OXggoADqyPVVGDBYzLsr1uYXzGweuvZ9OuSf1NzrUzyRDEiMzetghr/TQ+9F?=
+ =?us-ascii?Q?w2J9gKPLzumHPDJJQrZYrKIdj3S517JnO6vsN2/SwpinXakjgHP//2wjMqka?=
+ =?us-ascii?Q?CLujEEC6rxq3IwMtaK+fQGKVBzegfK7oYPDwrbgXciU8fWZKeOkEoEOlhC1S?=
+ =?us-ascii?Q?BRu7DEhSxp+WIYfw6T3Wm3pUtNDYM0ftXp4KK8RdmTmNuF0CSTJQBdcP1Mcm?=
+ =?us-ascii?Q?ut7kIdbv8+haZWfss9N+VJogCzipIlJxXC32kuCUwlDspv53JbnQ9D02yhap?=
+ =?us-ascii?Q?tqiSMRBigJzZJxq0DhMoaHGiQ3Q8vZuAHj1A6B3ATUlov+bvWeeQmlaTFy1L?=
+ =?us-ascii?Q?2DlsYrg/g6BD9/lxDuwAxLtR7lqytSUyBb/++VtZFNKDMZgz/WdmrneoJp/a?=
+ =?us-ascii?Q?EzqUJ9i8ZK7QEH4ZUMrK1wtsMU/v5OqjTZgMpKqZx5z5KEFfYV8WVWaq5taW?=
+ =?us-ascii?Q?EvHqs2UTiw9wNJ6UP8VVMGUDGBqfALrR3sHeENfh/6CKfcfvpjx98aLpmSEI?=
+ =?us-ascii?Q?WAURCOzc6qRLbnWyAbon8Plp6z3R3hiFoAZTJp5q+WVrkbtd3c/QYYPKlJN1?=
+ =?us-ascii?Q?FaFhFKbLMUAk4q10X093DhxE21BtZxVWvfpL+udwW72cyFNalx6GgfPCkaYe?=
+ =?us-ascii?Q?gk8N5nuchey0DYgPl2oo4udw/VmK1LcXbk84U5NwIXjqQQL04USEVvEJrKLR?=
+ =?us-ascii?Q?f6ue1dQBJodyS+EKrwR6FUvG2+an4MAwuuGF655wYyGlJrDIe2HE6P7nj5uZ?=
+ =?us-ascii?Q?YZwmhitlVhNF?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?h5b/8VRwL8YD8EajNHNPRLkVxoXkf5a8eQ8TKMBR6IqkC1wQuAyFz+7aEJ2S?=
+ =?us-ascii?Q?4ArSamjZ5da94JufWV7WhDEKuVkWk0RbF7n6cWa/XITnuYseyN4AI/3/pJvo?=
+ =?us-ascii?Q?YGX8Kgt6CP6bGctHbU7YnTkPZ/yNnumNJoQhF8RvnK+f0DSklFDwpcpkWdUC?=
+ =?us-ascii?Q?/Fo4zg6lSiNUHKPkqPW2jEvXaf76c4sRACm6Vnr2wTvkpUN8vaFddwarWHTi?=
+ =?us-ascii?Q?qFYtsRLWagwQfG9ipvg8lJZyA+FDnGK5W0lkt8TcqizNKcW2KHd7brQu8MLy?=
+ =?us-ascii?Q?AQXfzUdeJ+31kSC7gbCZUzVwfE7N19DMPBO49djHPVtgtvMOAecENuIuZFdx?=
+ =?us-ascii?Q?nnqDEKAF43VXhEqnJzKF4v9UGEwfnpQ/bi1BD02hWQbKKBtoi6JIUUqQme1x?=
+ =?us-ascii?Q?UFjzQHO03OlmZBUA3xEoRrtdDIgxrKAZBD2MflejAuHLFKdb1lifTq96Gw31?=
+ =?us-ascii?Q?yTCQX71K6o8uOMnj2sDg/nt/A86FX6Iua3QDx3zKMhD2y2xJpS9X6y1zumBp?=
+ =?us-ascii?Q?M4ZyiwAQcdjnddT+TaH2FiO2/vQmYvFaOv8pZm6i8UPUc9p+b1uSVIML9yN7?=
+ =?us-ascii?Q?lpBlxVCM9ecu8y78W7CeRcobNONOgMojfA3EeEHyiDwrVMU7HgYReZz4uFen?=
+ =?us-ascii?Q?wzPxhnTuwCWRwnTQrD7o6b63DAtZV5edaiycW/JNvgIP1NB7I48drtFV2KyI?=
+ =?us-ascii?Q?bvFWuzzYKPOZgZZ17esSFPl6WearcWe23S3kRccnG7CxJApkWndWB0JsyTsr?=
+ =?us-ascii?Q?OSQAskM1QY/XIzHavmF3l7jFKFKuHPQcd+zlbFG1QQPDOok0fKTm2UEtx7ZW?=
+ =?us-ascii?Q?gJcNjgwdIPHyJGnJYekG1CxJfqPjw5Fwgiyz8E0a1+iIMDylqiWlw3K6rSP/?=
+ =?us-ascii?Q?JTo7YOss3Lq6I3yoip26NScaAwu1EwZ5EjuvdWCZRVDtWczIwHKVsD+4vLdS?=
+ =?us-ascii?Q?T0TpM9U51AAh01Vbd805q5mH70sa4nXNRf4c6oMaMuHi3aeAXGcLI/d3XiZi?=
+ =?us-ascii?Q?wqcO3V9H7NWCS8sa0anrVjDa/QICHQs+5aTpIwMZSpN5qygd7WZ0q+6b3yAy?=
+ =?us-ascii?Q?A7sRkzzKFwI0HJMWnAIN7oZZO4usB4/YbZid3HbWLao4sxnwpu2odOqB0aBZ?=
+ =?us-ascii?Q?nKW9LDtOT2nzlzO1aw+ehIH1GYraeasHVERQVlwhzl75E/AJ2BQh98f/VSVu?=
+ =?us-ascii?Q?hEYDoT4udCBSqi+sstF5MSGwut+8o9IzcRAkmFXqW8ueSJwI/uQ4zpcHoALw?=
+ =?us-ascii?Q?5MqSenI2VvW4au4RejdEfHQy0qRskSOsDtb5BbWC96epBN/3DBhbAcCL8+aJ?=
+ =?us-ascii?Q?IltJeqg8EgRxT1BZizSlW2YLCwrn5wgllA7JuyKNc3HedI5D8siUEYDiig7j?=
+ =?us-ascii?Q?97PwrtBI585/Wbu3spjB3EBtJHlc?=
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <921BD33CC9F5F34D991019163C3385DC@EURP194.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,120 +159,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2ff279ac-668b-4f96-0323-08df67ebfb5b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Jan 2027 09:45:34.1324
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB4P194MB2678
 
-PPPoL2TP prepends a 4-byte PPP header and a 6-byte L2TPv2 header, or 10
-bytes with sequencing. The UDP and IP headers are multiples of 4 bytes,
-so an aligned inner IP header leaves the outer IP header 2 bytes off a
-4-byte boundary.
+Please don't apply v2. The High issue is correct.
 
-pppol2tp.sh selftest on MIPS reproduces the first unaligned access
-exception in __ip_queue_xmit() when writing the outer IPv4 source
-address:
+On Thu, 31 Dec 2026 17:45:50 +0000, Sashiko wrote:
+> Can the aggregate still end up undercharged when the held packet p, rathe=
+r
+> than the incoming skb, is the one whose head was enlarged by the GRO head=
+er
+> pull?
 
-  epc   : 805c86e4 __ip_queue_xmit (net/ipv4/ip_output.c:462
-                                    net/ipv4/ip_output.c:522)
-  Cause : 10800014 (ExcCode 05)
-  BadVA : 83d45476
-  Call Trace:
-    __ip_queue_xmit (net/ipv4/ip_output.c:462 net/ipv4/ip_output.c:522)
-    l2tp_xmit_skb (net/l2tp/l2tp_core.c:1229 net/l2tp/l2tp_core.c:1331
-                   net/l2tp/l2tp_core.c:1347) [l2tp_core]
-    pppol2tp_xmit (net/l2tp/l2tp_ppp.c:362) [l2tp_ppp]
-    ppp_push (drivers/net/ppp/ppp_generic.c:1940
-              drivers/net/ppp/ppp_generic.c:1910) [ppp_generic]
-    ppp_xmit_process (drivers/net/ppp/ppp_generic.c:1689
-                      drivers/net/ppp/ppp_generic.c:1715) [ppp_generic]
-    ppp_start_xmit (drivers/net/ppp/ppp_generic.c:1494) [ppp_generic]
-    dev_hard_start_xmit (include/linux/netdevice.h:5501
-                         include/linux/netdevice.h:5510
-                         net/core/dev.c:4078 net/core/dev.c:4094)
-    __dev_queue_xmit (net/core/dev.c:5114)
-    ip_finish_output2 (include/net/neighbour.h:554
-                       net/ipv4/ip_output.c:236)
-    ip_output (net/ipv4/ip_output.c:324 include/linux/netfilter.h:421
-               net/ipv4/ip_output.c:442)
-    ip_send_skb (include/net/dst.h:472 net/ipv4/ip_output.c:131
-                 net/ipv4/ip_output.c:1546)
-    raw_sendmsg (net/ipv4/raw.c:666)
-    __sys_sendto (net/socket.c:798 net/socket.c:816 net/socket.c:2281)
-    syscall_common (arch/mips/kernel/scall32-o32.S:108)
+Yes. I ran that train on v2 with KASAN: a packet with a 14 byte linear
+part, then one with all headers linear, both with 8192 bytes of IPv6
+extension headers and 4096 bytes of data, over veth. The delta < len
+warning in skb_try_coalesce() fires in 3 of 3 rounds (delta=3D4736
+len=3D8192), the same as without the patch.
 
-Conversely, when the outer IP header is aligned on receive,
-decapsulation exposes a misaligned inner IP header.
+Charging the head growth to the socket where GRO pulls the headers, in
+skb_gro_header_slow() and the two pskb_may_pull() calls in gro.c, avoids
+the warning in all my cases. That includes the single packet that v2
+didn't cover. I have only tested AF_PACKET over veth with TCP over IPv6
+so far. I will test more paths before I send a v3.
 
-Include the optional Offset field from RFC 2661 section 3.1 in L2TPv2
-data messages. This makes the header 8 or 12 bytes long, matching
-Cisco's implementation. Update PPPOL2TP_HEADER_OVERHEAD from 40 to 44
-toaccount for the extra 2-byte Offset field as well as the 2-byte
-shortfall in the previous value (20 IPv4 + 8 UDP + 12 L2TPv2 with
-sequencing + 4 PPP).
+I will also take the numbers in the changelog again on the current tree.
 
-Fixes: 3557baabf280 ("[L2TP]: PPP over L2TP driver core")
-Link: https://www.cisco.com/c/en/us/support/docs/dial-access/virtual-private-dialup-network-vpdn/24320-l2tp-mtu-tuning.html
-Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
----
-Found by OpenAI Codex static code analysis. Reproduced on QEMU MIPS Malta.
+An LLM was used to help with the tests and this reply.
 
-L2TPv2 RX path needs a separate patch to handle arbitrary-length headers.
----
- net/l2tp/l2tp_core.c | 6 ++++--
- net/l2tp/l2tp_ppp.c  | 6 +++---
- 2 files changed, 7 insertions(+), 5 deletions(-)
+pw-bot: cr
 
-diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-index aec84c8893b6..b7dfc27df5e3 100644
---- a/net/l2tp/l2tp_core.c
-+++ b/net/l2tp/l2tp_core.c
-@@ -1151,7 +1151,7 @@ static int l2tp_build_l2tpv2_header(struct l2tp_session *session, void *buf,
- 	struct l2tp_tunnel *tunnel = session->tunnel;
- 	__be16 *bufp = buf;
- 	__be16 *optr = buf;
--	u16 flags = L2TP_HDR_VER_2;
-+	u16 flags = L2TP_HDR_VER_2 | L2TP_HDRFLAG_O;
- 	u32 tunnel_id = tunnel->peer_tunnel_id;
- 	u32 session_id = session->peer_session_id;
- 
-@@ -1169,6 +1169,8 @@ static int l2tp_build_l2tpv2_header(struct l2tp_session *session, void *buf,
- 		session->ns &= 0xffff;
- 		trace_session_seqnum_update(session);
- 	}
-+	/* Offset Size = 0 to keep the L2TPv2 header 4-byte aligned. */
-+	*bufp++ = 0;
- 
- 	return bufp - optr;
- }
-@@ -1777,7 +1779,7 @@ static void l2tp_session_set_header_len(struct l2tp_session *session, int versio
- 					enum l2tp_encap_type encap)
- {
- 	if (version == L2TP_HDR_VER_2) {
--		session->hdr_len = 10;
-+		session->hdr_len = 12;
- 	} else {
- 		session->hdr_len = 4 + session->cookie_len;
- 		session->hdr_len += l2tp_get_l2specific_len(session);
-diff --git a/net/l2tp/l2tp_ppp.c b/net/l2tp/l2tp_ppp.c
-index e10f8228e4d4..a0370899e393 100644
---- a/net/l2tp/l2tp_ppp.c
-+++ b/net/l2tp/l2tp_ppp.c
-@@ -102,14 +102,14 @@
- #define PPPOL2TP_DRV_VERSION	"V2.0"
- 
- /* Space for UDP, L2TP and PPP headers */
--#define PPPOL2TP_HEADER_OVERHEAD	40
-+#define PPPOL2TP_HEADER_OVERHEAD	44
- 
- /* Number of bytes to build transmit L2TP headers.
-  * Unfortunately the size is different depending on whether sequence numbers
-  * are enabled.
-  */
--#define PPPOL2TP_L2TP_HDR_SIZE_SEQ		10
--#define PPPOL2TP_L2TP_HDR_SIZE_NOSEQ		6
-+#define PPPOL2TP_L2TP_HDR_SIZE_SEQ		12
-+#define PPPOL2TP_L2TP_HDR_SIZE_NOSEQ		8
- 
- /* Private data of each session. This data lives at the end of struct
-  * l2tp_session, referenced via session->priv[].
--- 
-2.53.0
-
+James
