@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798767153;
-	b=Jm7fv1GK0Y34BqJtUDOVvHy4TJVeT5NIIo/TIu2/5fY5cPTiGljAuZfjsfTA9Oby83aR
-	 Lg7yIbp1Gzju3JFrCYFsHaEESe30i4IrO7b1eR/7svZhwmC8CZMY2nxLfvytkSKzAFfDJ
-	 tV9YJ3r4qiRWvR1HsDbRM61kT+mQ2w4JxVFaY80XpuxQ/1XiNXhBYdS2yZBDvPIahyzUA
-	 pTsxFSNCOZM2Uf9ekw5DEeFpZvqcEg4hwFfQEcHuibS17h1nmn4QFSg7bXyTxKpY90Q7x
-	 jqA33wrRM6uCFIVbWfINz3h3HrvmfCPhs4Rl/SaPrJ+Ju4Y7hkIbBopKfcos5EHV3ow==
+	t=1798767505;
+	b=TRN8WymHaqCalwlr60QO5/qOtRujQ/xwECd5aRb8D1HETvSD0cDxChxFk0a8TqSVe8nt
+	 DR+upcZ5EaHFeQqlQY2AhWbVhQmDOu3KI4DiLjlZxH3eelDhNqvImD/MzBu5JytXEg6Ue
+	 iwaqo81TDNy5D/EjjfISMlCyUiLLi4rPZw9TZ0D7GMQqYX0W8by/0ipwW4O01hwvLOxvg
+	 IzNSC9b99fo7xcEGdpTQEM2uvCQE5TL/Eaya4RPrTMOLh5jqFF4f388ydyhI0mPmIIThS
+	 dFrKJgISDUNOMgKfUv0WC2hI+Ah16DewYsCcU1qM6nevba6jNptIvtVNxzfD/dyO+5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798767153;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=o8gUjMgsojn2i1WGfr9XwFV2QQpPtwqRrwgyccXvHBY=;
-	b=u2FtEXnbpsYQ+5wF6zivP4InxWtwGStUFqooaDxXVnhTo6awNSppg0k/m31rtJm6odbF
-	 0BCfbq5juUZ6unoCRYRG8RFAw8bmTCsME7XL8CtWlClkBzLB21+JIdaXIvfUqbBRaAS0Z
-	 fTEv3hACyOsRMAFVCg6cBBiNP0Sf0wMoHyuy+eNXb8MqXD5XY6+72Yw2gQrkxb8yEeQWu
-	 WRLxTsfhkfoyEQkQi9BGgchDNyATFKlwVSchGVIWQllG9PPTgyy/nhFqKg84uCKF4boif
-	 qpNkLVvnkKzb7WEbbEM0XT2tLHq4a+bJEtKYU0XFev/CNDvACTH4w9Os+OLvDuNS1iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798767505;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zAFoyBE3sB790VXco3Ksk4GJ66T4UzbvrQW/2TUNXws=;
+	b=3kU35WRCVGVgU6cCURXiBHOcFr9i8NmUE7AdK/zpG52svMso9cq54S1hp66GVb7q7jrA
+	 LVs0F+Yg1u1dJ+csoyy3Xfmnm5WQbC/zYNmPPg90Fb2sSelACufaLMx+F/4mSNiJ61cWP
+	 ijBLALD4zE2+LArw5D/3tPWb5wXQuaow/B6zCARETzEWj9JWuycmMXu6K4MxCxi9ZZT6l
+	 hOAgf9yPrvgckMAhMqhANlStUmqx3pqe6Ezfp51KsDSWdKlWbqYGpw6O7qP+PGO8cfmo0
+	 jxe6eSvNpPpR4u7le7rUgQ+E0DZwdeJWCTdHNGn9fvaBgPHrt2L8miJZ/HvmSap/AsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+Gyae3K;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92165606A685
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 01:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92165606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-5804db92640so9642237b6e.2
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 17:32:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798767152; x=1799371952;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=o8gUjMgsojn2i1WGfr9XwFV2QQpPtwqRrwgyccXvHBY=;
-        b=vyq3+5X/HJEnkLkj0SStz3oU8rjcEE5b35bLc5ZNJHZbScO5TLKwOnY4rXOyE84IGk
-         A/hQHLlPQvhOLN+RHBOGEM4e7l9RogE7P08iGw0/WL46WClgiMkZ2Msj4kp8TsVqtdEs
-         V00YVfultxrEIrLBVxIn129M6JShIX9zHt6oXVP1lr66iOpwY1VNlTeYW/DEPH4jNBZu
-         tge1B8rbW0T8Vod06TKnox7OuZ7ySM90qc5E0RsaSv0vHK/cHiphS2Y3JXC5lOxpjEw/
-         oBXcXL3Xmif3lLWDuAeWq4AyOiuOZ0aDNLa4mGTCO7+zFh2y0PZ4rdMaOqdB7Fd88jMH
-         gZ2A==
-X-Forwarded-Encrypted: i=1; AL+hErFw89UKGGGZbCREMyMGSZ8qcu//yH4Rlt5iXdUo33n09aSJWwEhpbQIeU5cCFsf/NPowXinQBw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHr3SkSQVWB5x0gRYOoxaexutuY2WVOhiWguEh2fUOvix527//k
-	gfbnVGRbwpYfBolUwr67zYhJeblM6RyGgiupx+nJj5zjYI6zvkuL+WyYZWOTr8hwLDyHYsQAc6+
-	YqLzhYYKBaNyRvpzby6b6z+DKCQbfpcPj5BA/dS/EmcxW+TEiNQkdym3RwBQ=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BFCD606A31F;
+	Fri,  1 Jan 2027 01:38:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+Gyae3K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433871F000C4;
+	Fri,  1 Jan 2027 01:38:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798767505;
+	bh=zAFoyBE3sB790VXco3Ksk4GJ66T4UzbvrQW/2TUNXws=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=h+Gyae3KnO6GLDn43OhIA5ZR6cJxIfvGthhNAi9otTFcxNltHRSWX4M0gz2eY6j8u
+	 vEaeplJ9Z8oSY+nF+qwj93r5s2AZUPlxLxto7ovYVX9Kvn6jXj6dzcp+ORWIRm3okc
+	 G2UbVGfSi7K7E2ZTggH/SqvFRDXzT3g0yqT4NsCF0zTXrTX3aZPuFR2XAOBdnmTFNO
+	 NY8foY3krU8ALite9X1vSYVWKu8MwLQC6FBPsoKjA35NU7XqOZIZYc5vUYe/hK1yME
+	 X9tz/wD2XMaDcliwZwbGHu/PcHNwB/7NsiUQ4pYAe2oRjyO7YwL22ILPrSo3i5bz0O
+	 bWhR2elni5aIw==
+Subject: Re: [PATCH net] octeontx2-af: Fix NPC MCAM resource double-free and
+ reinit rollback
+From: netdev-bot+sashiko@kernel.org
+To: junlin_0118@163.com
+Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
+ sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, sumang@marvell.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 01 Jan 2027 01:38:23 +0000
+Message-ID: <179876750376.2435140.14737138344706340533@kernel.org>
+In-Reply-To: <20261230133601.2637549-1-junlin_0118@163.com>
+References: <20261230133601.2637549-1-junlin_0118@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,278 +64,504 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1a1b:b0:598:ab90:3d40 with SMTP id
- 5614622812f47-598ab903fbfmr4181158b6e.4.1798767152622; Thu, 31 Dec 2026
- 17:32:32 -0800 (PST)
-Date: Thu, 31 Dec 2026 17:32:32 -0800
-In-Reply-To: <6b348702.be6d0952.1f44bd.0027.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b370230.2bb10d91.2b21c9.0297.GAE@google.com>
-Subject: Re: [syzbot] [wireless?] general protection fault in
- __simple_recursive_removal (3)
-From: syzbot <syzbot+e702b8d949d476344187@syzkaller.appspotmail.com>
-To: benjamin.berg@intel.com, dakr@kernel.org, driver-core@lists.linux.dev, 
-	gregkh@linuxfoundation.org, gregory.greenman@intel.com, johan@kernel.org, 
-	johannes.berg@intel.com, linux-kernel@vger.kernel.org, 
-	linux-wireless@vger.kernel.org, miriam.rachel.korenblit@intel.com, 
-	netdev@vger.kernel.org, rafael@kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
 
-syzbot has found a reproducer for the following issue on:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-HEAD commit:    98540d5e5c12 Merge tag 'exfat-for-7.5-rc1' of git://git.ke..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=16a2e075580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=465b6c0a6f7d237e
-dashboard link: https://syzkaller.appspot.com/bug?extid=e702b8d949d476344187
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15646f83580000
+Critical: 0 · High: 2 (2) · Medium: 1 (5) · Low: 0
 
-The issue was bisected by AI to:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-commit 0a3d898ee9a8303d5b3982b97ef0703919c3ea76
-Author: Benjamin Berg <benjamin.berg@intel.com>
-Date:   Wed Dec 20 02:38:01 2023 +0000
+- [High] The patch adds a new rsrc_lock -> mcam->lock nesting in
+  rvu_af_dl_nix_maxlf_set() -> npc_mcam_rsrcs_init(), and the commit…
+- [High] The patch swaps and frees the MCAM tables under mcam->lock, but
+  rvu_mbox_handler_npc_delete_flow() writes…
+- [Medium] The patch puts the block->lf.max writes in
+  rvu_af_dl_nix_maxlf_set() under rvu->rsrc_lock, but rvu_probe() still…
 
-    wifi: mac80211: add/remove driver debugfs entries as appropriate
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  rvu_af_dl_nix_maxlf_set() still treats "no NIX LFs assigned" as proof…
+- [High] This problem wasn't introduced by this patch, but
+  rvu_mbox_handler_npc_mcam_alloc_entry() clamps req->ref_entry against…
+- [Medium] This problem wasn't introduced by this patch, but the
+  nix_maxlf get and set callbacks use different units.
+- [Medium] This problem wasn't introduced by this patch, but on non-cn20k
+  silicon a successful nix_maxlf change silently resets a previously…
+- [Medium] This problem wasn't introduced by this patch, but
+  rvu_npc_freemem() and npc_mcam_rsrcs_deinit() free the MCAM bitmaps…
+- [Medium] This problem wasn't introduced by this patch, but when
+  npc_mcam_rsrcs_init() fails during probe, the npc_err unwind in…
+- [Medium] This problem wasn't introduced by this patch, but the
+  npc_mcam_high_zone_percent devlink callbacks read and write the MCAM…
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=a31853ba-b09b-48fb-acf1-a17308c8842c
+--
 
-AI-generated root cause summary:
-ieee80211_debugfs_remove_netdev() and ieee80211_debugfs_recreate_netdev() in
-net/mac80211/debugfs_netdev.c recursively delete sdata->vif.debugfs_dir (which
-destroys stations/ and every child sta->debugfs_dir) without clearing or
-recreating sta->debugfs_dir on existing sta_info entries belonging to sdata.
-When drv_remove_interface() invokes ieee80211_debugfs_recreate_netdev() while
-stations remain alive (such as during __ieee80211_suspend() via debugfs
-reset_write or ieee80211_reconfig() rollback), sta->debugfs_dir becomes a
-dangling pointer to a killed/freed dentry with d_inode == NULL. Later station
-teardown in ieee80211_sta_debugfs_remove() passes that stale dentry to
-debugfs_remove_recursive() -> __simple_recursive_removal(), crashing on a NULL
-inode dereference in inode_lock_nested().
+octeontx2-af: Fix NPC MCAM resource double-free and reinit rollback
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e702b8d949d476344187
+This commit allocates new NPC MCAM tables into local variables, swaps them
+in under mcam->lock, and clears freed pointers in npc_mcam_rsrcs_deinit() to
+avoid double frees. The nix_maxlf devlink callbacks now hold rvu->rsrc_lock,
+recheck that no NIX LFs are assigned, and restore block->lf.max when
+npc_mcam_rsrcs_init() fails.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+e702b8d949d476344187@syzkaller.appspotmail.com
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
+> index c7c7230dc588a..f76ee090f0e8c 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
+> @@ -1494,7 +1494,9 @@ static int rvu_af_dl_nix_maxlf_get(struct devlink *devlink, u32 id,
+>  	struct rvu_devlink *rvu_dl = devlink_priv(devlink);
+>  	struct rvu *rvu = rvu_dl->rvu;
+>  
+> +	mutex_lock(&rvu->rsrc_lock);
+>  	ctx->val.vu16 = (u16)rvu_get_nixlf_count(rvu);
+> +	mutex_unlock(&rvu->rsrc_lock);
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 0a3d898ee9a8 ("wifi: mac80211: add/remove driver debugfs entries as appropriate")
+[Severity: Medium]
+This isn't a bug introduced by this patch, but do the nix_maxlf get and set
+callbacks in rvu_devlink.c use different units?
 
-==================================================================
-BUG: KASAN: slab-use-after-free in instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
-BUG: KASAN: slab-use-after-free in atomic_long_inc include/linux/atomic/atomic-instrumented.h:3591 [inline]
-BUG: KASAN: slab-use-after-free in dget include/linux/dcache.h:549 [inline]
-BUG: KASAN: slab-use-after-free in __simple_recursive_removal+0x42/0x5c0 fs/libfs.c:576
-Write of size 8 at addr ffff888073926d80 by task syz-executor956/6072
+rvu_af_dl_nix_maxlf_set() stores the value into each NIX block, and
+rvu_af_dl_nix_maxlf_validate() checks it against each block's own limit:
 
-CPU: 0 UID: 0 PID: 6072 Comm: syz-executor956 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_address_description mm/kasan/report.c:378 [inline]
- print_report+0x13d/0x4b0 mm/kasan/report.c:482
- kasan_report+0xdf/0x1c0 mm/kasan/report.c:595
- check_region_inline mm/kasan/generic.c:186 [inline]
- kasan_check_range+0x10f/0x1e0 mm/kasan/generic.c:200
- instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
- atomic_long_inc include/linux/atomic/atomic-instrumented.h:3591 [inline]
- dget include/linux/dcache.h:549 [inline]
- __simple_recursive_removal+0x42/0x5c0 fs/libfs.c:576
- debugfs_remove+0x5d/0x80 fs/debugfs/inode.c:792
- ieee80211_sta_debugfs_remove+0x38/0x80 net/mac80211/debugfs_sta.c:1316
- __sta_info_destroy_part1+0x679/0x1920 net/mac80211/sta_info.c:1501
- __sta_info_flush+0x3af/0x720 net/mac80211/sta_info.c:1919
- sta_info_flush net/mac80211/sta_info.h:1010 [inline]
- ieee80211_del_station+0x98/0xc0 net/mac80211/cfg.c:3011
- rdev_del_station net/wireless/rdev-ops.h:230 [inline]
- nl80211_del_station+0x595/0x930 net/wireless/nl80211.c:10294
- genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
- genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
- genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
- netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
- genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec net/socket.c:798 [inline]
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x49e/0x4f0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xe0/0x1c0 net/socket.c:2284
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f24f0d7e977
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffccbd1abc0 EFLAGS: 00000202 ORIG_RAX: 000000000000002c
-RAX: ffffffffffffffda RBX: 000055558ec45400 RCX: 00007f24f0d7e977
-RDX: 000000000000001c RSI: 00007ffccbd1d0d0 RDI: 0000000000000003
-RBP: 00007ffccbd1cfd0 R08: 00007ffccbd1ac14 R09: 000000000000000c
-R10: 0000000000000000 R11: 0000000000000202 R12: 00007f24f0dba1fd
-R13: 00007ffccbd1d0d0 R14: 00000000000007d0 R15: 00007f24f0dba1e8
- </TASK>
+	block->lf.max = ctx->val.vu16;
 
-Allocated by task 6072:
- kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
- kasan_save_track+0x14/0x40 mm/kasan/common.c:79
- unpoison_slab_object mm/kasan/common.c:354 [inline]
- __kasan_slab_alloc+0x89/0x90 mm/kasan/common.c:380
- kasan_slab_alloc include/linux/kasan.h:258 [inline]
- slab_post_alloc_hook mm/slub.c:4769 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- kmem_cache_alloc_lru_noprof+0x265/0x6a0 mm/slub.c:5126
- __d_alloc+0x2c/0x260 fs/dcache.c:2220
- d_alloc+0x4a/0x200 fs/dcache.c:2326
- lookup_one_qstr_excl+0x171/0x250 fs/namei.c:1842
- __start_dirop fs/namei.c:2984 [inline]
- start_dirop+0x59/0xb0 fs/namei.c:3006
- simple_start_creating+0xf9/0x110 fs/libfs.c:2285
- debugfs_start_creating.part.0+0x7b/0x150 fs/debugfs/inode.c:401
- debugfs_start_creating fs/debugfs/inode.c:375 [inline]
- debugfs_create_dir+0x6c/0x440 fs/debugfs/inode.c:581
- ieee80211_sta_debugfs_add+0x13b/0x950 net/mac80211/debugfs_sta.c:1291
- sta_info_insert_finish net/mac80211/sta_info.c:1083 [inline]
- sta_info_insert_rcu+0x19ab/0x33c0 net/mac80211/sta_info.c:1163
- sta_info_insert+0x16/0xd0 net/mac80211/sta_info.c:1168
- ieee80211_add_station+0x58e/0x980 net/mac80211/cfg.c:2990
- rdev_add_station net/wireless/rdev-ops.h:219 [inline]
- nl80211_new_station+0x15ae/0x24b0 net/wireless/nl80211.c:10219
- genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
- genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
- genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
- netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
- genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec net/socket.c:798 [inline]
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x49e/0x4f0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xe0/0x1c0 net/socket.c:2284
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+rvu_af_dl_nix_maxlf_get() returns the sum over all NIX blocks:
 
-Freed by task 27:
- kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
- kasan_save_track+0x14/0x40 mm/kasan/common.c:79
- kasan_save_free_info+0x3b/0x60 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x73/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:240 [inline]
- slab_free_hook mm/slub.c:2807 [inline]
- slab_free mm/slub.c:6704 [inline]
- kmem_cache_free+0x297/0x6b0 mm/slub.c:6848
- rcu_do_batch kernel/rcu/tree.c:2651 [inline]
- rcu_core+0x5f0/0x1220 kernel/rcu/tree.c:2920
- handle_softirqs+0x216/0xa20 kernel/softirq.c:669
- run_ksoftirqd kernel/softirq.c:1141 [inline]
- run_ksoftirqd+0x38/0x60 kernel/softirq.c:1133
- smpboot_thread_fn+0x41f/0xb90 kernel/smpboot.c:162
- kthread+0x373/0x450 kernel/kthread.c:436
- ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+rvu_nix.c:rvu_get_nixlf_count() {
+	...
+	max += block->lf.max;
+	...
+}
 
-Last potentially related work creation:
- kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
- __kasan_record_aux_stack+0xba/0xd0 mm/kasan/generic.c:561
- __call_rcu_common.constprop.0+0x7b/0x2b0 kernel/rcu/tree.c:3292
- dentry_free+0x167/0x2c0 fs/dcache.c:548
- dentry_kill+0x9d9/0x13a0 fs/dcache.c:1023
- finish_dput fs/dcache.c:1220 [inline]
- dput+0x194/0x3c0 fs/dcache.c:1261
- find_next_child+0x175/0x260 fs/libfs.c:567
- __simple_recursive_removal+0x2b8/0x5c0 fs/libfs.c:584
- debugfs_remove+0x5d/0x80 fs/debugfs/inode.c:792
- ieee80211_debugfs_remove_netdev net/mac80211/debugfs_netdev.c:1029 [inline]
- ieee80211_debugfs_recreate_netdev+0xb5/0x1790 net/mac80211/debugfs_netdev.c:1048
- drv_remove_interface+0x28f/0x610 net/mac80211/driver-ops.c:125
- __ieee80211_suspend+0xbc4/0x1310 net/mac80211/pm.c:169
- reset_write+0x7f/0x2a0 net/mac80211/debugfs.c:392
- short_proxy_write+0x133/0x1a0 fs/debugfs/file.c:384
- vfs_write+0x2aa/0x1040 fs/read_write.c:670
- ksys_write+0x12a/0x250 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+On silicon with both NIX0 and NIX1, would setting N read back as 2*N?
+Writing the default read-back value could also fail validation, because the
+sum can exceed each per-block limit.
 
-The buggy address belongs to the object at ffff888073926cc0
- which belongs to the cache dentry of size 344
-The buggy address is located 192 bytes inside of
- freed 344-byte region [ffff888073926cc0, ffff888073926e18)
+Documentation/networking/devlink/octeontx2.rst describes the parameter as
+the maximum number of LFs in the NIX hardware block, which matches set but
+not get.
 
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x73926
-head: order:1 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-memcg:ffff888031e01101
-flags: 0xfff00000000040(head|node=0|zone=1|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 00fff00000000040 ffff88801dbdf280 dead000000000100 dead000000000122
-raw: 0000000000000000 0000000200140014 00000000f5000000 ffff888031e01101
-head: 00fff00000000040 ffff88801dbdf280 dead000000000100 dead000000000122
-head: 0000000000000000 0000000200140014 00000000f5000000 ffff888031e01101
-head: 00fff00000000001 ffffffffffffff81 00000000ffffffff 00000000ffffffff
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000002
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 1, migratetype Reclaimable, gfp_mask 0xd20d0(__GFP_RECLAIMABLE|__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5730, tgid 5730 (syz-executor), ts 90731215932
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0xfd/0x120 mm/page_alloc.c:1893
- prep_new_page mm/page_alloc.c:1901 [inline]
- get_page_from_freelist+0xf24/0x31b0 mm/page_alloc.c:4030
- __alloc_frozen_pages_noprof+0x2b0/0x3070 mm/page_alloc.c:5577
- alloc_slab_page mm/slub.c:3432 [inline]
- allocate_slab mm/slub.c:3547 [inline]
- new_slab+0xb1/0x6d0 mm/slub.c:3598
- refill_objects+0x109/0x440 mm/slub.c:7632
- refill_sheaf mm/slub.c:2962 [inline]
- __pcs_replace_empty_main+0x365/0x640 mm/slub.c:4871
- alloc_from_pcs mm/slub.c:4947 [inline]
- slab_alloc_node mm/slub.c:5081 [inline]
- kmem_cache_alloc_lru_noprof+0x4bb/0x6a0 mm/slub.c:5126
- __d_alloc+0x2c/0x260 fs/dcache.c:2220
- d_alloc_pseudo+0x1c/0xc0 fs/dcache.c:2431
- alloc_path_pseudo fs/file_table.c:407 [inline]
- alloc_file_pseudo+0x118/0x290 fs/file_table.c:423
- sock_alloc_file+0x50/0x210 net/socket.c:557
- sock_map_fd net/socket.c:587 [inline]
- __sys_socket+0x1c0/0x260 net/socket.c:1828
- __do_sys_socket net/socket.c:1833 [inline]
- __se_sys_socket net/socket.c:1831 [inline]
- __x64_sys_socket+0x72/0xb0 net/socket.c:1831
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-page last free pid 1 tgid 1 ts 20967587778 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1435 [inline]
- free_pages_prepare+0x586/0xe00 mm/page_alloc.c:1480
- __free_contig_range_common+0x14f/0x250 mm/page_alloc.c:7230
- debug_vm_pgtable_free_huge_page mm/debug_vm_pgtable.c:980 [inline]
- destroy_args+0xa8/0x770 mm/debug_vm_pgtable.c:993
- debug_vm_pgtable+0x1d69/0x3490 mm/debug_vm_pgtable.c:1368
- do_one_initcall+0xac/0x560 init/main.c:1422
- do_initcall_level init/main.c:1484 [inline]
- do_initcalls init/main.c:1500 [inline]
- do_basic_setup init/main.c:1520 [inline]
- kernel_init_freeable+0x733/0x7f0 init/main.c:1738
- kernel_init+0x21/0x1e0 init/main.c:1628
- ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+>  
+>  	return 0;
+>  }
+> @@ -1505,21 +1507,49 @@ static int rvu_af_dl_nix_maxlf_set(struct devlink *devlink, u32 id,
+>  {
+>  	struct rvu_devlink *rvu_dl = devlink_priv(devlink);
+>  	struct rvu *rvu = rvu_dl->rvu;
+> +	u16 old_max[MAX_NIX_BLKS];
+>  	struct rvu_block *block;
+>  	int blkaddr = 0;
+> +	int err, i = 0;
+>  
+> -	npc_mcam_rsrcs_deinit(rvu);
+> +	mutex_lock(&rvu->rsrc_lock);
+>  	blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
+> -	while (blkaddr) {
+> +	while (blkaddr && i < MAX_NIX_BLKS) {
+> +		block = &rvu->hw->block[blkaddr];
+> +		if (rvu_rsrc_free_count(&block->lf) != block->lf.max) {
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "NIX LFs already assigned, can't resize");
+> +			err = -EPERM;
+> +			goto unlock;
+> +		}
 
-Memory state around the buggy address:
- ffff888073926c80: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
- ffff888073926d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->ffff888073926d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                   ^
- ffff888073926e00: fb fb fb fc fc fc fc fc fc fc fc 00 00 00 00 00
- ffff888073926e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-==================================================================
+[Severity: High]
+This is a pre-existing issue, but is "no NIX LFs assigned" enough to show
+that the MCAM tables are idle in rvu_af_dl_nix_maxlf_set()?
+
+After this check, npc_mcam_rsrcs_init() in rvu_npc.c replaces the entry
+bitmap, counter bitmap, ownership maps and refcounts with empty ones. It
+does not carry over reservations or disable live hardware entries.
+
+MCAM entries and counters can be live with no NIX LF attached:
+
+- Exact-match drop rules installed at probe, before devlink is registered:
+
+  rvu_npc_hash.c:rvu_npc_exact_init()
+    rvu_npc_fs.c:npc_install_mcam_drop_rule()
+      npc_mcam_rsrcs_reserve(rvu, blkaddr, mcam_idx);
+
+- The AF-owned range cached by rvu_switch_enable() in rvu_switch.c:
+
+	rswitch->start_entry = alloc_rsp.entry;
+
+- Entries left by a PF/VF whose LF was detached without freeing them. This
+  includes the window in rvu.c:__rvu_flr_handler() between
+  rvu_detach_rsrcs() and rvu_npc_free_mcam_entries().
+
+After a successful nix_maxlf change these are marked free, while the
+hardware entries, mcam->mcam_rules, table->counter_idx[] and
+rswitch->start_entry still refer to them.
+
+Can they then be handed to another PF/VF? For the detached function case,
+npc_mcam_free_all_entries() finds entries only through the map that was just
+reset, so would those entries stay enabled in hardware?
+
+	if (mcam->entry2pfvf_map[index] != pcifunc)
+		continue;
+
+rvu_af_dl_npc_mcam_high_zone_percent_validate() already refuses to resize
+while entries are allocated:
+
+	if (mcam->bmap_fcnt < mcam->bmap_entries) {
+
+Could the nix_maxlf path make a similar check, covering counters as well?
+
+> +		old_max[i++] = block->lf.max;
+> +		blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
+> +	}
+> +
+> +	blkaddr = rvu_get_next_nix_blkaddr(rvu, 0);
+> +	i = 0;
+> +	while (blkaddr && i < MAX_NIX_BLKS) {
+>  		block = &rvu->hw->block[blkaddr];
+>  		block->lf.max = ctx->val.vu16;
+
+[Severity: Medium]
+Can rvu_probe() still read this lf.max value without rvu->rsrc_lock?
+
+rvu_register_dl() calls devlink_register(), which makes nix_maxlf settable
+before probe has finished. Later in probe, lf.max is read with no lock held:
+
+rvu.c:rvu_probe() {
+	...
+	err = rvu_register_dl(rvu);
+	...
+	err = rvu_enable_sriov(rvu);
+	...
+	rvu_alloc_cint_qint_mem(rvu, &rvu->pf[RVU_AFPF], BLKADDR_NIX0,
+				(rvu->hw->block[BLKADDR_NIX0].lf.max));
+	...
+}
+
+If nix_maxlf is set in that window, the helper receives the changed value.
+That may even be a provisional limit which the new rollback later reverts.
+
+rvu_alloc_cint_qint_mem() in cn20k/mbox_init.c then uses it as the LF index
+for the CINT and QINT context base registers:
+
+	rvu_write64(rvu, blkaddr, NIX_AF_LFX_CINTS_BASE(nixlf),
+		    (u64)pfvf->cq_ints_ctx->iova);
+
+The helper returns early on OcteonTX2 and cn20k, and when the AF PF has no
+NIX configuration, so this looks limited to other silicon such as CN10K. The
+effect on the hardware could not be confirmed from the source.
+
+Would it make sense to finish the LF-dependent setup before registering
+devlink?
+
+> +		i++;
+>  		blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
+>  	}
+>  
+>  	blkaddr = rvu_get_blkaddr(rvu, BLKTYPE_NPC, 0);
+> -	npc_mcam_rsrcs_init(rvu, blkaddr);
+> +	err = npc_mcam_rsrcs_init(rvu, blkaddr);
+
+[Severity: High]
+Can this new nesting deadlock against paths that take the two locks in the
+opposite order?
+
+The commit message says the nix_maxlf callbacks hold rvu->rsrc_lock
+"(keeping rsrc_lock -> mcam->lock order)". rvu_af_dl_nix_maxlf_set() now
+holds rsrc_lock here while npc_mcam_rsrcs_init() takes mcam->lock.
+
+Some mailbox handlers do the reverse:
+
+rvu_npc.c:rvu_mbox_handler_npc_read_base_steer_rule() {
+	...
+	mutex_lock(&mcam->lock);
+	...
+	rc = nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
+	...
+}
+
+nix_get_nixlf()
+  rvu_get_lf()
+    mutex_lock(&rvu->rsrc_lock);
+
+The same order appears in cn20k/npc.c in
+rvu_mbox_handler_npc_cn20k_read_base_steer_rule(), and in rvu_npc.c via:
+
+rvu_mbox_handler_npc_mcam_write_entry()    <- takes mcam->lock
+  npc_config_mcam_entry()
+    npc_fixup_vf_rule()
+      npc_get_default_entry_action()
+        nix_get_nixlf()
+
+These handlers already conflict with rvu_detach_rsrcs() ->
+rvu_npc_clear_ucast_entry(), so the inversion is not entirely new, but this
+adds another instance of it.
+
+The window on the devlink path is narrow. The swap is reached only when no
+NIX LF is assigned, and nix_get_nixlf() returns early if pfvf->nixlf is 0. A
+hang needs the LF to be detached between that unlocked check and
+rvu_get_lf() taking rsrc_lock. Lockdep can report the inversion without an
+actual hang.
+
+Could the reverse paths resolve the NIX LF before taking mcam->lock?
+
+> +	if (err) {
+> +		blkaddr = rvu_get_next_nix_blkaddr(rvu, 0);
+> +		i = 0;
+> +		while (blkaddr && i < MAX_NIX_BLKS) {
+> +			block = &rvu->hw->block[blkaddr];
+> +			block->lf.max = old_max[i++];
+> +			blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
+> +		}
+> +	}
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> index 7fadd0e1329cb..f3b088d444fb6 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> @@ -2358,19 +2358,37 @@ void npc_mcam_rsrcs_deinit(struct rvu *rvu)
+>  	struct npc_mcam *mcam = &rvu->hw->mcam;
+>  
+
+[ ... ]
+
+>  	kfree(mcam->entry2target_pffunc);
+> +	mcam->entry2target_pffunc = NULL;
+
+[Severity: High]
+Can rvu_mbox_handler_npc_delete_flow() write to this array after it has been
+freed, or through the NULL stored here?
+
+The runtime swap in npc_mcam_rsrcs_init() relies on mcam->lock to exclude
+users of the tables, but the delete handler writes to the array after
+dropping that lock:
+
+rvu_npc_fs.c:rvu_mbox_handler_npc_delete_flow() {
+	...
+	mutex_unlock(&mcam->lock);
+
+	list_for_each_entry_safe(iter, tmp, &del_list, list) {
+		u16 entry = iter->entry;
+
+		/* clear the mcam entry target pcifunc */
+		mcam->entry2target_pffunc[entry] = 0x0;
+	...
+}
+
+The recheck for assigned NIX LFs does not seem to exclude this caller. The
+handler has no is_nixlf_attached() check, and rvu_detach_block() removes only
+the default unicast rule. A function that installs flows and then detaches
+its resources without NIX_LF_FREE has no LF but still owns rules.
+
+If that function sends NPC_DELETE_FLOW during a devlink nix_maxlf change,
+the handler can load the old pointer before the kfree() and store after it,
+or load NULL before the new pointer is published.
+
+The unlocked store predates this patch, but would moving it into the
+existing locked section be needed for the swap to be safe?
+
+>  	kfree(mcam->counters.bmap);
+> +	mcam->counters.bmap = NULL;
+>  }
+
+[Severity: Medium]
+This is a pre-existing issue, but are the rvu_npc_mcam_rule objects still
+linked on mcam->mcam_rules leaked at final teardown?
+
+rvu_npc_freemem() calls npc_mcam_rsrcs_deinit() in rvu_npc.c, which frees
+the bitmaps and maps, but neither function walks mcam->mcam_rules.
+
+The AF-owned exact-match drop rules are allocated and linked on that list at
+probe:
+
+rvu_npc_hash.c:rvu_npc_exact_init()
+  rvu_npc_fs.c:npc_install_mcam_drop_rule()
+    rule = kzalloc_obj(*rule);
+    ...
+    rvu_mcam_add_rule()
+
+On driver removal, rvu_remove() -> rvu_free_hw_resources() ->
+rvu_npc_freemem() leaves them on the list, and rvu->hw, which holds the list
+head, is then freed. The same applies to probe failures after
+rvu_npc_exact_init() has installed any of these rules.
+
+>  
+>  int npc_mcam_rsrcs_init(struct rvu *rvu, int blkaddr)
+>  {
+
+[ ... ]
+
+> @@ -2412,106 +2429,118 @@ int npc_mcam_rsrcs_init(struct rvu *rvu, int blkaddr)
+
+[ ... ]
+
+> -	mutex_init(&mcam->lock);
+> +	mutex_lock(&mcam->lock);
+> +	npc_mcam_rsrcs_deinit(rvu);
+> +
+> +	mcam->keysize = cfg;
+> +	mcam->total_entries = total_entries;
+> +	mcam->banks_per_entry = banks_per_entry;
+> +	mcam->bmap_entries = bmap_entries;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can a runtime change of
+mcam->bmap_entries make npc_mcam_alloc_entries() loop forever with
+mcam->lock held?
+
+rvu_mbox_handler_npc_mcam_alloc_entry() in rvu_npc.c clamps ref_entry and
+checks for an attached NIX LF without holding mcam->lock:
+
+	if (req->ref_entry > mcam->bmap_entries)
+		req->ref_entry = mcam->bmap_entries;
+	...
+	if (!is_pffunc_af(pcifunc) && !is_nixlf_attached(rvu, pcifunc))
+		return NPC_MCAM_ALLOC_DENIED;
+
+	return npc_mcam_alloc_entries(mcam, pcifunc, req, rsp);
+
+On non-cn20k silicon, raising nix_maxlf shrinks bmap_entries. If an FLR
+detaches the requester's LF and the resize completes after these checks, the
+stale ref_entry can exceed the new bmap_entries.
+
+For a PF request with NPC_MCAM_HIGHER_PRIO, end is then ref_entry and this
+u16 subtraction wraps:
+
+rvu_npc.c:npc_mcam_alloc_entries() {
+	...
+	start = mcam->bmap_entries - start;
+	end = mcam->bmap_entries - end;
+	swap(start, end);
+	...
+}
+
+The search starts past its end and finds nothing, and the retry condition
+stays true on every pass:
+
+	} else if ((req->ref_prio == NPC_MCAM_HIGHER_PRIO) &&
+		   ((end - start) != req->ref_entry)) {
+		start = 0;
+		end = req->ref_entry;
+		reverse = true;
+		goto alloc;
+	}
+
+With NPC_MCAM_LOWER_PRIO the wrapped value becomes the search end, so can
+the scan run past bmap_reverse when the request can't be satisfied inside
+it?
+
+The race needs an FLR and a devlink write in a short window. Could the clamp
+and the attachment check be done after mcam->lock is taken?
+
+> +	mcam->bmap_fcnt = bmap_entries;
+> +
+> +	/* Reserve 1/8th of MCAM entries at the bottom for low priority
+> +	 * allocations and another 1/8th at the top for high priority
+> +	 * allocations. cn20k does not need offsets to alloc mcam entries.
+> +	 */
+> +	if (!is_cn20k(rvu->pdev)) {
+> +		mcam->nixlf_offset = bmap_entries;
+> +		mcam->pf_offset = mcam->nixlf_offset + nixlf_count;
+> +		mcam->lprio_count = bmap_entries / 8;
+> +		if (mcam->lprio_count > BITS_PER_LONG)
+> +			mcam->lprio_count = round_down(mcam->lprio_count,
+> +						       BITS_PER_LONG);
+> +		mcam->lprio_start = bmap_entries - mcam->lprio_count;
+> +		mcam->hprio_count = mcam->lprio_count;
+> +		mcam->hprio_end = mcam->hprio_count;
+> +	}
+
+[Severity: Medium]
+This is a pre-existing issue, but does a successful nix_maxlf change
+silently discard a previously configured npc_mcam_high_zone_percent?
+
+On non-cn20k silicon, this block in npc_mcam_rsrcs_init() (rvu_npc.c) always
+recomputes lprio_count, lprio_start, hprio_count and hprio_end from the
+built-in split. Those fields are the only place the user's setting is kept:
+
+rvu_devlink.c:rvu_af_dl_npc_mcam_high_zone_percent_set() {
+	...
+	mcam->hprio_count = (mcam->bmap_entries * percent) / 100;
+	mcam->hprio_end = mcam->hprio_count;
+	...
+}
+
+For example, setting npc_mcam_high_zone_percent to 50 and then setting
+nix_maxlf before any LF is attached would put the zone back to the default.
+The getter derives its value from hprio_count, so it would no longer report
+50.
+
+Neither octeontx2.rst nor an extack message mentions the reset. Should the
+configured percentage be reapplied here, or the reset be documented?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should the
+npc_mcam_high_zone_percent callbacks in rvu_devlink.c also take mcam->lock
+when they access these zone fields?
+
+rvu_af_dl_npc_mcam_high_zone_percent_set() updates four related fields one
+after another with no lock:
+
+	mcam->hprio_count = (mcam->bmap_entries * percent) / 100;
+	mcam->hprio_end = mcam->hprio_count;
+	mcam->lprio_count = (mcam->bmap_entries - mcam->hprio_count) / 2;
+	mcam->lprio_start = mcam->bmap_entries - mcam->lprio_count;
+
+npc_mcam_alloc_entries() in rvu_npc.c reads them under mcam->lock from
+mailbox context. Can an allocation racing with the devlink write see a mix
+of old and new values and search the wrong zone?
+
+rvu_af_dl_npc_mcam_high_zone_percent_validate() also reads bmap_fcnt without
+the lock, and the set callback does not recheck it. An allocation can land
+between the two, so the zones may be resized while entries are in use.
+
+> +
+> +	mcam->bmap = bmap;
+> +	mcam->bmap_reverse = bmap_reverse;
+
+[ ... ]
+
+>  free_bmap_reverse:
+> -	bitmap_free(mcam->bmap_reverse);
+> +	bitmap_free(bmap_reverse);
+>  free_bmap:
+> -	bitmap_free(mcam->bmap);
+> +	bitmap_free(bmap);
+>  
+>  	return -ENOMEM;
+>  }
+
+[Severity: Medium]
+This is a pre-existing issue, but when npc_mcam_rsrcs_init() returns this
+error during probe, does rvu_setup_hw_resources() in rvu.c leak the block LF
+bitmaps, the per-PF/VF MSI-X bitmaps and the MSI-X DMA mapping?
+
+The unwind path does not release any of them:
+
+rvu.c:rvu_setup_hw_resources() {
+	...
+npc_err:
+	rvu_npc_freemem(rvu);
+	rvu_fwdata_exit(rvu);
+msix_err:
+	rvu_reset_msix(rvu);
+	return err;
+}
+
+rvu_reset_msix() only rewrites RVU_AF_MSIXTR_BASE. The bitmaps and the
+mapping are released only by rvu_free_hw_resources(), and rvu_probe() skips
+it for this failure:
+
+	err = rvu_setup_hw_resources(rvu);
+	if (err)
+		goto err_put_ptp;
+
+The err_put_ptp label is below err_hwsetup, which is where
+rvu_free_hw_resources() is called.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230133601.2637549-1-junlin_0118%40163.com
