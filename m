@@ -1,73 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763319;
-	b=HvZ/YxrWaoHWdBWtezqp4owNw2JF6trsUYU4pcd+JuOmoLlRFbfmsqEQ05X6thMs3/QG
-	 9kh+RPvyT3a/TJzNNBAs9vUGnZoq96LqvJQnAzVyMYvgSXEznzPsYzHyzOUu17O6JG0MP
-	 y8hROpqfExbXzlwp8FhdCkT4hdg/qAj1YojykcLPDOXQ8kVymUTPhXE7PklkJQi5mgH5U
-	 9PQWDHyj2cuGF5jfhsjZN4ckYRoaAq3YIt58xqJPhlzuXqabySVEV+JsZHZZiEn85wHAU
-	 hHpPoOGpwByH5K3IdXdC/GGgCrAO1UvD1WKCvpoieoE+oTLjPjMkixZacJPYcVGsJlQ==
+	t=1798763406;
+	b=UAO9+rtqtDjEhxGSq78ruJiRu/zV0MIztbt+DBgMFTYW2dQgcZNj1EJJxDuB55OycuHo
+	 zoAe04MuXR6SRmwo2GNO0IfQHWI26HeluCBb5yb6Vu6RaqNC1bSqUxE/hIIZKgVDzBEYr
+	 aQIchulweogVF51ozj307Tdg69wDdOlZ5Tdb4GLzHtDjfLtnjCtAfPbjB/RFb7JEA4Bd8
+	 vN9nGvAm6Zo9BMUjtvkAXTumsppTZdMeHNnF1kvh9OJRcVZ127ciZiQQUJTYX17MCO0qz
+	 NGpQecgJA1MaqKsUYwtLSpW4RH4dtn4zSda5MMkATcGScbOj5QQXA7Mja8FVHiokHkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763319;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=rLVT5GtaBDKeE9sawlCXDa+zC0/lLaJdfUO2k5oJA/I=;
-	b=ZGe7LvUFKw8WjxGXuvBMu5/VX/VoGI8wk2aITIZ0L7mrqoZdnHtd8sSqpUd4TkiSK3bM
-	 GOZ7GjeU+VnHe3PODyKnqdqhRHjVK/qOUnyBXjSNBTE6E9N6O7QzUUgxUPDEy58YfJbwY
-	 QJayn0cb6A3vg3GnKiSrM3aC3VHutLWZb/dI9TlYntolZjKGO9XS2M7mUdGpnO3uN8gdI
-	 5ukW16BP9zUopfMQKyWQE16BNT+Qsqb/oCFhFFn3xTw8mVLCqnOuw3xfxjnQXfaZ+CFS6
-	 wQex4WpbdvxvNruQwuDhW4/4y0s7lnFDhuzPItGeCEiMTGJEQAWe9Xciws72vQTwwdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=qSzbglgJ8N77FCtIGllkhhfBlavtF+i/eDw+d6rRuL0=;
+	b=RzDbIfM+PSlxMGq3XBnJvWj5dAzVGxdM42so9A6TXSGCIqnP0U7gJ+Jna/d03kk2HIga
+	 NNy9Mo+8uqwcCIw9nin7neNZ/4n1Mv5PnVJlZg/99VO08c+ZWackF9iT181YdPvj4d/af
+	 7PG3iYru8vtiAf6mf5h5XlpZUhQFjE6nV1V8NfHAdWbrA7jTpz2y54zjgMTwM6SH+P3Pc
+	 3Tmgtrvpd7nRsh3++QESy3htuWQ5JdWo/ShEZSZ7V/infmk6OS2IUZfgdjiFHXO0BmVO/
+	 YTiCBTlLjIyAX3rKv1vXM7TN9ehc82wugDbjpyJdwlzUrYpomTYGlAiRyuUR5SKQguw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IJUv9snp;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTjXBw8b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20755606A31F
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20755606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72556606A31F
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IJUv9snp
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9264e56e7ecso125412176d6.3
-        for <netdev@vger.kernel.org>; Thu, 31 Dec 2026 16:28:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798763318; x=1799368118; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rLVT5GtaBDKeE9sawlCXDa+zC0/lLaJdfUO2k5oJA/I=;
-        b=IJUv9snpvgwzz0B8ooiXzEo0+FHUJ+20gE8X6eOe+GvSweiULacagK9peobUeMQUzU
-         lwn0SkA6HvnMz5EPJCh8JcC+jUPGzKEwAZUVznBfrJdqbuw7ebLuCbEpBzezh3pvUThN
-         JVx12p9af6syMh2jPmP1OG2UJldEyGs0lMbSaclZ1OElz3eyMIko1OqcFQPDmmP3t0Tb
-         avZtKOQWpU/JnC4SfoHD6toIBMh/S6wcIBR9Vh8NpFWckxXum2ZIisb5sSVqM24CbjUB
-         MjWgVfhaObwGlkERR4t3aYkUP5/uYWplH2K/wRwYniKQpNv9VXJpoeVoRo/GdM+8G+nD
-         gYNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798763318; x=1799368118;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rLVT5GtaBDKeE9sawlCXDa+zC0/lLaJdfUO2k5oJA/I=;
-        b=BZ1KUf/fCzKG1uVUxcPKSwT5C7FOQvnozjziJPNk40eV4+vw4WE3dYHZZMg4AslwOt
-         ZNqepu5emn/X/uadUJBmqoaWwN1b4PPBkV/X+f4PN7sV3oxZGk3E1OZIEmWuNYkyaUFb
-         FJdm6tmZfVKGOajNSoORnIb6PJgLJLeAlRywB5i+TNR4hXBj5zq/1auEKvG3bNUD0WXq
-         yuC8pEURACtXhELegbEqhp04+M9czuyi+wPudLERiPMdqnBbpSPdnkykE/J1EbDByFVZ
-         WOi96znNuIdJrxEEzhbRGq9HdclJ0WLZuC0F+O5ZYJ+vJdMkMRqwTpIAHhhOE+uo563E
-         6uJQ==
-X-Gm-Message-State: AB4q+uFkxvMhyVnZAIBkWJqkhRXlRF6B1xmn2ahGL25FSlNjdxzDZJA4
-	C1wIOFkbHhxa1+matFva74dICseEN19RtFOQvDmFZB2VaxX/XNCw1ZkJ7mODyt27ld4f2bzI5hp
-	6Gi4D72SlWA==
-X-Received: from qtuu19-n2.prod.google.com ([2002:a05:622a:aa53:20b0:55a:2bce:723])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5f49:0:b0:560:8168:1d1b
- with SMTP id d75a77b69052e-5608f4980d1mr555830341cf.62.1798763317839; Thu, 31
- Dec 2026 16:28:37 -0800 (PST)
-Date: Thu, 31 Dec 2026 19:28:37 -0500
-In-Reply-To: <20261226191008.298169-1-albu.victor.m@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTjXBw8b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0699A1F000CA;
+	Fri,  1 Jan 2027 00:30:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798763406;
+	bh=qSzbglgJ8N77FCtIGllkhhfBlavtF+i/eDw+d6rRuL0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=jTjXBw8b81C1coqABYY02gwgxHqmAENv0zktIYzrcCXLswg6aBCUSRGd+jNqNmo0f
+	 3wJHhpYbyKyrvgA2OwDPiRN6xHklI5+4ITLrqHqTFxNB/sU69tqA2cET65iN18gCfd
+	 YEU0hpA7yhXK3R5TOUo4mZpK9FAzqnr33pO41swoBd6HosPxxoPXTbqpz0VcsRa45G
+	 FiAXghEpxsFwy0fmjc6mGNEeCBRtnilex3bPlZwL0aCO/nqvcG3RAYjiWBhhMWOVFW
+	 KCvw7wFpjfXitoTfAHnIdI8NEnKtO6BWVG8kX/rytCj3jWCQnTIG0QhFT+9FAEY0R4
+	 +N1sBPkHD00Lw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3EDA380820F;
+	Fri,  1 Jan 2027 00:30:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,38 +52,47 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261226191008.298169-1-albu.victor.m@gmail.com>
-Message-ID: <willemb.cd96f8f4cc9b@google.com>
-Subject: Re: [PATCH net-next] net: natsemi: handle closing a suspended device
- in netdev_close()
-From: Willem de Bruijn <willemb@google.com>
-To: Albu Victor-Marian <albu.victor.m@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, "Martin K . Petersen" <mkp@kernel.org>, 
-	Albu Victor-Marian <albu.victor.m@gmail.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] tap: complete the zerocopy buffer when the device is
+ gone
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179876340479.105386.12817474262449375726.git-patchwork-notify@kernel.org>
+Date: Fri, 01 Jan 2027 00:30:04 +0000
+References: <20261228202512.412685-1-omermetekaya0@gmail.com>
+In-Reply-To: <20261228202512.412685-1-omermetekaya0@gmail.com>
+To: =?utf-8?q?=C3=96mer_Mete_Kaya_=3Comermetekaya0=40gmail=2Ecom=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: willemdebruijn.kernel@gmail.com, jasowangio@gmail.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, cbulinaru@gmail.com,
+ netdev@vger.kernel.org
 
-Albu Victor-Marian wrote:
-> Closing a suspended/detached device (!netif_device_present(dev)) in
-> netdev_close() calls napi_disable() a second time (deadlock) and
-> touches MMIO registers after natsemi_suspend() already stopped the
-> device.
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Mon, 28 Dec 2026 23:23:58 +0300 you wrote:
+> If the tap device has been deleted, tap_get_user() frees the skb and
+> returns success before the ubuf is attached to it. The ubuf is never
+> completed, and vhost_net_flush() later waits for it forever.
 > 
-> Return early after freeing the IRQ/ring and stopping the carrier and
-> queue. Keep np->hands_off set until natsemi_resume() clears it when
-> !netif_running(dev), so callbacks like set_rx_mode() stay off the
-> suspended hardware.
+> Complete it before returning.
 > 
-> Drop the FIXME: natsemi_suspend() already applies the same WOLCmd and
-> ClkRun settings, so there is no need to wake the NIC on close.
+> Found by Sashiko. Tested in QEMU with
+> vhost_net.experimental_zcopytx=1 on a deleted macvtap:
+> VHOST_NET_SET_BACKEND hung before and returns after the change.
 > 
-> Signed-off-by: Albu Victor-Marian <albu.victor.m@gmail.com>
+> [...]
 
-Looks plausible, but net-next is still closed, and Sashiko did not
-review the patch.
+Here is the summary with links:
+  - [net] tap: complete the zerocopy buffer when the device is gone
+    https://git.kernel.org/netdev/net/c/e77151f45808
 
-Please resubmit when net-next reopens.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-pw-bot: cr
+
