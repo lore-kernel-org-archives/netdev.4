@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798798435;
-	b=vfyUVK0s1arMy529U/wNaX012ptq5jqYv80VevprU+S0vyu/CgWsniiK8WLAoWVhAOKf
-	 JZHZKCzaHgCLdiPoSStxs70PqX9vSzR8Ld5QA0zgymHSDBQ9gwJ0NfhCsU7Ba1JgkQUyW
-	 JgteAFfJr0yXGZ6mIi8W3N+uP6s/F9mPYI9Gau1ReU6IboYFbjegQo2Hfj1jLN+Ycy3zc
-	 NejFAGF+1gBWKMLYDHowgljn6X6YsI6j+bYV8YEm8uwcJy/4TaOySwrQDnVEi6PDVwmtw
-	 lKpH185juTijmlDf5EVDFHJ8bGgyQbZl9APKuab0BdT2x6iaGprDK5aNW3wxdCPcs0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798435;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8mIGmqO+URXhzufAtzy5SfUMFTWZVKeB3qPXgytKDwQ=;
-	b=QmhqbCzfhp3+pXIcubq0rvYGywqRf+DBRBAgN7RozHaxZlaUprc2VfUJWKF6XNKqm61s
-	 68M4yvh1RQuGs7UnX5sdJHt6kZImrVy1dVmKbgtyRXtlDcXI4plDWBTBEUhMqCd7DFgiH
-	 mbO6NowVL59g1qLV6ClUSicY5KmpjD/CPp/wsDLoVnIAwN0PRcCGEp3EFtqyC09Vgr9lF
-	 QoZZ4kTKlEWRMPdegR7a2xF3BS0DTlXA+jOZKVROQpXxWaDWuMfupsnzShYqvt3KWfggE
-	 a6awkdZ/1Hccvqdb2CPX8vOkKS7aC6fcIC5ax0Hxjc8hn+mzWiT/h5kFhUppv2CC+ew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0cVvg9W;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798799048;
+	b=XOjSAW423M+pMXsDRPCty9IgL67S+1pzG5oj+qrXIbMaD9nQ4/UDm2yoQgadZ+GoHzpX
+	 3Hq1zUaxNmYnFGfmeGlwoXJoS7JrZcFiK18kW+6HTLgmgNsoZGv0KtvkTjqRbGtr+voHX
+	 sImLjiVHo/gSW3COYwnje5lOkaEGMubGrEsG7bCBYrsJuvpprGqmkhoLxCD2Yf0o0cGLx
+	 EbataSHUEhSklj0OaThRgoltJM+qRH8w+BhrNhz7xRPGZMjjP1ydLIOnakGrOmSA1vNxN
+	 n5KKyGnh0TgMIbIBczxKeGlTAUT4qWUodvyohLEAn+GjknKd2PZA3ziVeWQADiNUcPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798799048;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9RsdXjHT1oQllOpBUXwSiSKatKFpoikzb8ip/JB0maM=;
+	b=N5uQ6S+EuSHALnFQCHyJwscoqIwhM/7wCYeAz4M6O7WfwCgIEMZxPIz97m/KiF7C2mTr
+	 hiwJxODaK97h6aBmcVQK+5vrLU6JJbOvh2hOL+Q4RMTJo+qwKc4qQ9y4EEW99+Sx5bviU
+	 2qZFaQA0wNWOC0FbECAM55ije8zeqJ2CYU9DCIz/vuKG2EB6KBfx/GuhlhD4+I1k0iFSy
+	 A5L9HxWBMprYfe9xVAOxBQQYMEeex0LEp+O7qOWVMKoujxMnyp7DJBNz8QpVC/3YQp6kU
+	 FCYEBg3KMymEbU9SdEMgzJnVypQPuJ70p1HmwghrL64r29UmaVj7bDJdY/4IOxnTR6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MuLjXEZR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28ECD606A68A;
+	Fri,  1 Jan 2027 10:24:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MuLjXEZR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798799047;
+	b=VA9NirBd4QuSO1SeDk5aOtfGeNfbJftOzeUu6wWPKQ7loPXcC1brmeph78cAOm1ZN6Wx
+	 JVTKX3w6NyfsGlDHRPSHQCJMNARsczb7TbLLBN0iPDYlylKMKWge0pfmAx+AmXAJpcFGp
+	 AIzKI/IcQOgNcs45enV4kydhnYvOdAaXT5UPFWmNdZYAXK/hSIsG5HAM2VQf3woyTPuJI
+	 s5/VaaWrQUUrMvqjFCeEGxDYtWlzo0nMTJIe1W3f7wFAWa5Ta7tw294YbHsF8BhzSBjK6
+	 lrkWkSYZ3egE5m/yAwBLSAlFlUuLMR9AVPFVTCO4WGmBbFzu1V4Ivu4JmhRjvB7xBag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798799047;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9RsdXjHT1oQllOpBUXwSiSKatKFpoikzb8ip/JB0maM=;
+	b=nD31RlqjWYlUDYgT9xADlh1zKzzEquvLRuCSCXsWJyq3uZasFPmnT0hOLAtmpqGFNlKG
+	 oJI+GsTNW8+v9R0jEWDUOiNAs+hX+NG4IAiJflk5aPurupG4TQHCDgX2veBeykWh62ksw
+	 L27N51zNQsiu6JHW0Qg09qu4gzL+g9+sQDhz7AXOEquNDq2WqxzZzdki8gJT3Xj45vE6p
+	 sjwO+sV/IvGvtLpC1IkdtjG21pQnd25OnPZw8qxwWaoestqy0/wfYGo9cfQ9YzkLfncBs
+	 PztyM//zvVixpAP2w5W4xCvRtsA+UEV5ae91wzpEhKGEk80Vlh7D+UhGrXvkBnEG9Wg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E253606A683
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 10:13:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E253606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0cVvg9W
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f154008758so4616788f8f.0
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 02:13:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798798434; x=1799403234; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8mIGmqO+URXhzufAtzy5SfUMFTWZVKeB3qPXgytKDwQ=;
-        b=p0cVvg9WYk0y1y2dZO47x26ncD10qurbSoeAGfl8R4J7eqVHJQUFNTn6cNgfzfsd/6
-         qsp8OAdS5VpY0vBYJtoMdxmG7ZZ1aT3jMndNBfy/y8EFUb9f+hsMAw/lsglHDkkUD0Dv
-         fLLICsXrrHDXxheuIXxMhKsGih2qkgPgjScZiN/2C5tDUhh6zyc0iSbDFywzac4uGLcL
-         JDMTCpKib7b16GNtCvTazqDyTS04Y/9pUF+6vgkStFxhetWJigzUkbdQUAavPmiT0h0r
-         ZTeZExMIDSt0qTYUuZL6M74YkZCMteP8P7ARe7I9XecaZKsDLnNGfnQnzmHglr29w35r
-         xi5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798798434; x=1799403234;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8mIGmqO+URXhzufAtzy5SfUMFTWZVKeB3qPXgytKDwQ=;
-        b=RxsgHiEC+SHF25lQNtveBTKBVKp/be5G9cELhTgFJp63fHnXg5EjAZ7BARAixc1a11
-         jtGWn4M3G2SgfzXCtCDpcoqtLffZ5SGvFSA/fdHljWTZNJsdABIlY/rZbnQ7isGkXYDk
-         xYZbpSLwmCcq+yZSOBadSV2v7ZcX3zeAeqPCnaiqB6e+Xi3Wh8iJqOvjSBIP5k+4GQ4M
-         HsEPAZBNnbjvxLFo0SLPcPVxxazxhPKwoEEbNbAcoYxpA7zqj+XbzEjiS4slHvkCHZh5
-         S30F2dackTD3Bp+GPjiKf08FM6oGcMKxIKVqgbxhl6JI567MDpMLd5KFg9KrfqTo2Y1W
-         aF8A==
-X-Forwarded-Encrypted: i=1; AL+hErGjE3Fzjl0CouFRmdqTp3v9tiyDeYHLNUnhd8xME+LPnLFbF8u/5Grj0xPeRDnp0esDZhphcaQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4xJpylnrLOL05oazGGNglzdmshkjD9yqFkm/sJ3jodg0c0CoM
-	juxutteFeMf+tIRH4NnKK9az+iVVg9bOWlt7KoI/JjIVwt/HkuCpvKFV
-X-Gm-Gg: AZFdTZeaaBWy/uf0GeN0APjDi3E+5dfxYUr16H+EFfMdkZ77AckNK+xW6K8KwMjo27U
-	4/vewjDDio+L6KlnUikJw/U8h4sTUk41SSwIyVVVqU3HJE/0cZM+pfj5GPu+0AOfEsEY7OZWjMS
-	BDPewtp9h2/jQ8N/MI3XLcpgtFlSBQwBnp41dlNrQxJSpr8P7TmmfFnKi8TCJQgqr5izahx7ii0
-	ZhlwlRLAyxCbntz55i23cefcEK45aY/odMu16I4FQBIWQrniSeBOlC/3GshnPW5rM3NJS+gMuMA
-	SnFhMHR+2Yafqsli0QPGPxKrXqnKGhSTEVtQhWMeWb93sDrq5b2PcUXevREnQriTHjvKRcMfAnu
-	dmwz8WnriloqNXxuvUy54ESC/1szB0U4eju8aOVRbxHhr4r9TYLK8b5QD5+8UtN/8oMohQqxoJr
-	w5v512Yr+i9UVbZkva6a2KY/qJbucHur44cL7I3LzV9g905XHM5jhfq03XqEd/pMo1+TRXPLsbk
-	OZhbY0mx1QzWhkoJ0Bz3saymmnR4ORcmXcGkXFNzZheD6S6fUxgeDEsj6FcltMlbAkaOhy84weK
-	w7t6OX9QsQXpqdISDv1W6/2IS9mmXISmHFSUuFSfTo/Vl9Xgcwl3MsffIw==
-X-Received: by 2002:a5d:5848:0:b0:4f1:8a0d:7b4f with SMTP id ffacd0b85a97d-4f18a0d817bmr1464809f8f.10.1798798433479;
-        Fri, 01 Jan 2027 02:13:53 -0800 (PST)
-Received: from ami-laptop ([2a02:27b0:5309:1dc0:43c8:a495:ccc:bc4f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm68531858f8f.26.2027.01.01.02.13.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 02:13:53 -0800 (PST)
-From: Stjepan Poljak <stjepan.poljak@gmail.com>
-To: Shahar Shitrit <shshitrit@nvidia.com>,
-	netdev@vger.kernel.org,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowang@redhat.com>,
-	pabeni@redhat.com
-Cc: virtualization@lists.linux.dev,
-	parav@nvidia.com,
-	yohadt@nvidia.com,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
-	jgg@ziepe.ca,
-	kevin.tian@intel.com,
-	kuba@kernel.org,
-	andrew+netdev@lunn.ch,
-	edumazet@google.com,
-	danielj@nvidia.com,
-	gal@nvidia.com,
-	tariqt@nvidia.com
-Subject: Re: [PATCH v2 0/3] virtio_pci: Lock admin virtqueue info across driver bind and unbind
-Date: Fri,  1 Jan 2027 11:13:41 +0100
-Message-ID: <179879586278.640045.15965305416348055854.virtio-admin-v2-combined@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229161905.37776-1-shshitrit@nvidia.com>
-References: <20261229161905.37776-1-shshitrit@nvidia.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D9A41F000D3;
+	Fri,  1 Jan 2027 10:24:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798799047;
+	bh=9RsdXjHT1oQllOpBUXwSiSKatKFpoikzb8ip/JB0maM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MuLjXEZRrORjTziFf0+on4Jz/gynVdMcTmEqZHj6kQHYRa7cxykNcWGaB61FEqoID
+	 JAZhrefR7zOo09hmu1kCYRtZR+YgoUU+qHNlwTX0zpOyApq8Y1SfRD0iHL0R0u7TCQ
+	 bMnny3FMJM2QX+8Wr4+0nXcPje8S4CDzMHrD4Ww+tHvvd0L2WVLcncT/5GC97BFjy0
+	 rk94b+245dNkWWCuo8dM3SVkN1QnLw/HPg9yZ0zpwjZp2uPwc3xpUv5g2lMhODa5FE
+	 OnLJj75XyPSzqBm2v19qGygH0JRHmi8CGPLBbWrIKfhLno5phm25btIRbZs1tOJuCi
+	 T8/EpDz9o+8QQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5CE6E55051;
+	Fri,  1 Jan 2027 10:24:06 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Fri, 01 Jan 2027 10:24:03 +0000
+Subject: [PATCH net v3] net: gro: charge header pulls to the socket that
+ owns the skb
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,268 +83,193 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-gro-truesize-v3-1-651863c23827@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NTQ7CIBAF4KsY1tIA/SG48h7GBaVDS43FAK3Wp
+ neX4saYLt/kzfcW5MEZ8Oh0WJCDyXhjhxjy4wGpTg4tYNPEjBhhFWWM4dZZHNwI3rwBQ54XUoB
+ WtKQovjwcaPNK3AUNEND1e/Rj3YMKG7TVOuODdXManWgq7/sTxRRXtGi0EppwBude3sF7+ZzBZ
+ cpm4y1NTOwXEX8Ii0hdEi4Erwlv1B6yrusHMR+qUwwBAAA=
+X-Change-ID: 20261222-gro-truesize-e334a9efc151
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798799045; l=6122;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=ypa6xmL7u87f06XNP5sUstRA4Xsv+nJybUS5AZ8lg4E=;
+ b=GK61531r3ZJ4gUCY4jPp61ti6MzWpzcBN4msDVsONRIn55U48GY6TOULQtRBbX3DQbCYY/+ct
+ f2Lz/TNmoNyBnW3vZR7usoCqZXpcnVVIMBBnLAoy2UCYcvaRDeMWjMx
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-Hi Shahar,=0D
-=0D
-I re-reviewed the v2 series. Re-reviewing 2/3 and 3/3 was=0D
-straightforward, as their diffs are unchanged. Patch 1/3 also looks good=0D
-for the scenarios covered by my tests, with one limitation already=0D
-raised in the Sashiko review (see below).=0D
-=0D
-I also took the liberty to utilize an LLM to reproduce the three issues=0D
-at hand and then test with your three patches. The testing was done on=0D
-Hearth, my own KVM-based VMM. The LLM has implemented minimal host-side=0D
-admin vq capability - just enough to trigger the code affected. This=0D
-also required a small kernel tweak to export an admin vq function which=0D
-would otherwise require real hardware.=0D
-=0D
-See the disclosure below for details on tools used.=0D
-=0D
-Test setup=0D
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
-=0D
-All tests used the same minimal PCI virtio device in Hearth and the same=0D
-x86 defconfig with KASAN, PROVE_LOCKING, DEBUG_ATOMIC_SLEEP and=0D
-FAILSLAB. The device advertised VERSION_1, ADMIN_VQ and INDIRECT_DESC,=0D
-with one data virtqueue and an admin virtqueue at index 1, using legacy=0D
-INTx. LIST_QUERY and LIST_USE were issued on every probe. Kernel=0D
-variants and workloads are listed per patch below.=0D
-=0D
-Results=0D
-=3D=3D=3D=3D=3D=3D=3D=0D
-=0D
-Console excerpts below omit timestamps; "..." marks elided lines.=0D
-=0D
-1/3: GFP_ATOMIC under the admin virtqueue lock=0D
-----------------------------------------------=0D
-=0D
-  Kernels:=0D
-    unpatched: base f69035c81 (7.4.0-gf69035c81d74), with no test-only=0D
-      instrumentation.=0D
-    patched: base + the full v2 series (7.4.0-g946fae0223da), with no=0D
-      test-only instrumentation.=0D
-=0D
-  Workload:=0D
-    Probe plus 8 unbind/bind cycles of virtio_blk (18 admin commands),=0D
-    in three phases: no fault injection, then the same failslab phase in=0D
-    both kernels (stacktrace filter on virtqueue_add_split and=0D
-    ignore-gfp-wait=3D1), then no injection again.=0D
-=0D
-  Unpatched:=0D
-=0D
-    With the unpatched base kernel, the first admin command triggers a=0D
-    "BUG: sleeping function called from invalid context" report:=0D
-=0D
-      BUG: sleeping function called from invalid context at include/linux/s=
-ched/mm.h:295=0D
-      in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 1, name: swapp=
-er/0=0D
-      preempt_count: 1, expected: 0=0D
-      locks held by swapper/0/1: 2, on CPU#0:=0D
-       #0: ffff88800a0871b0 (&dev->mutex){....}-{4:4}, at: __driver_attach+=
-0x89/0x1f0=0D
-       #1: ffff88800a0876a0 (&vp_dev->admin_vq.lock){....}-{3:3}, at: vp_mo=
-dern_admin_cmd_exec+0x336/0x4b0=0D
-      Call Trace:=0D
-       <TASK>=0D
-       dump_stack_lvl+0x5d/0x80=0D
-       __might_resched.cold+0x126/0x137=0D
-       __kmalloc_noprof+0x54c/0x790=0D
-       virtqueue_add_split+0x881/0xce0=0D
-       virtqueue_add_sgs+0x113/0x180=0D
-       vp_modern_admin_cmd_exec+0x358/0x4b0=0D
-       virtio_pci_admin_cmd_list_init+0x12b/0x220=0D
-       vp_set_status+0x49/0x60=0D
-       virtblk_probe+0xdb8/0x1230=0D
-=0D
-    The allocation is made with GFP_KERNEL from virtqueue_add_split()=0D
-    while admin_vq.lock is held and interrupts are disabled. Lockdep=0D
-    also reports the corresponding IRQ lock inversion:=0D
-=0D
-      WARNING: possible irq lock inversion dependency detected=0D
-      ...=0D
-      swapper/0/1 just changed the state of lock:=0D
-      ffff88800a0876a0 (&vp_dev->admin_vq.lock){-...}-{3:3}, at: vp_modern_=
-avq_done+0x88/0x130=0D
-      but this lock took another, HARDIRQ-unsafe lock in the past:=0D
-       (fs_reclaim){+.+.}-{0:0}=0D
-=0D
-    Failslab was enabled in both runs with ignore-gfp-wait=3D1, which only=
-=0D
-    allows allocations without __GFP_WAIT to fail. The unpatched=0D
-    GFP_KERNEL allocation was therefore ignored, and all 18 admin=0D
-    commands used indirect descriptors.=0D
-=0D
-  Patched:=0D
-=0D
-    With the full v2 series applied, the GFP_ATOMIC indirect-table=0D
-    allocations were eligible for failslab and failed during phase B.=0D
-    The test completed without KASAN, WARNING, lockdep, atomic-sleep or=0D
-    panic reports:=0D
-=0D
-      AVQTEST-KASAN: 0=0D
-      AVQTEST-WARNING: 0=0D
-      AVQTEST-lockdep: 0=0D
-      AVQTEST-atomic-sleep: 0=0D
-      AVQTEST-panic: 0=0D
-=0D
-    The device processed 12 admin commands using indirect descriptors=0D
-    and six using direct descriptors. All six direct-descriptor commands=0D
-    occurred during the failslab phase and completed through the=0D
-    direct-descriptor fallback.=0D
-=0D
-Caveats:=0D
-=0D
-This test covers the LIST_QUERY/LIST_USE workload, but it does not cover=0D
-scatterlists larger than the ring or the -ENOSPC retry path. In=0D
-particular, I have not verified the scenario raised in the Sashiko=0D
-review, where an indirect allocation failure could force the=0D
-direct-descriptor path to retry when the scatterlist cannot fit in the=0D
-ring. I therefore would not consider that concern covered by these=0D
-results.=0D
-=0D
-The nine "-95" probe messages in both kernels are expected=0D
-CAP_ID_LIST_QUERY filtering by supported_cmds, not failures of the=0D
-tested commands.=0D
-=0D
-2/3: use-after-free after driver unbind=0D
----------------------------------------=0D
-=0D
-  Kernels:=0D
-    unpatched: base + helper (7.4.0-gc5b6be985d48).=0D
-    patched: base + the full v2 series + the same helper=0D
-      (7.4.0-gdf28838135d3).=0D
-=0D
-  Workload:=0D
-    With the test-only helper, issue an admin command from a workqueue=0D
-    while the driver is bound, unbind the driver, issue another command,=0D
-    rebind the driver and issue a final command. Both A/B kernels=0D
-    included the same helper.=0D
-=0D
-  Unpatched:=0D
-=0D
-    With the unpatched base kernel, KASAN reports a use-after-free in=0D
-    vp_modern_admin_cmd_exec() after unbind. The allocation is freed=0D
-    through vp_del_vqs() / virtblk_remove():=0D
-=0D
-      AVQ2-UNBOUND=0D
-      BUG: KASAN: slab-use-after-free in vp_modern_admin_cmd_exec+0x2af/0x4=
-b0=0D
-      Read of size 8 at addr ffff88800a342140 by task kworker/0:2/49=0D
-      ...=0D
-      Call Trace:=0D
-       ...=0D
-       vp_modern_admin_cmd_exec+0x2af/0x4b0=0D
-       ...=0D
-       virtio_pci_admin_cmd_exec_test+0x122/0x190=0D
-       ...=0D
-       avq_test_work_fn+0x17/0x30 [avq_test]=0D
-       ...=0D
-      Freed by task 1:=0D
-       ...=0D
-       kfree+0x241/0x620=0D
-       vp_del_vqs+0x118/0x3a0=0D
-       virtblk_remove+0xa1/0xe0=0D
-       virtio_dev_remove+0x6a/0x100=0D
-       ...=0D
-       unbind_store+0xa9/0xb0=0D
-=0D
-    I observed nine KASAN reports; the remaining reports are in=0D
-    virtqueue_is_broken, virtqueue_add_sgs and virtqueue_add_split. The=0D
-    post-unbind command does not return, rebind wedges, and the VM does=0D
-    not shut down cleanly; run.sh times out with exit 124.=0D
-=0D
-  Patched:=0D
-=0D
-    With the full v2 series applied, the commands return 0, -EIO and 0=0D
-    respectively across the bound, unbound and rebound states:=0D
-=0D
-      bound:        AVQMOD: exec opcode=3D0x0 ret=3D0=0D
-      after unbind: AVQMOD: exec opcode=3D0x0 ret=3D-5=0D
-      after rebind: AVQMOD: exec opcode=3D0x0 ret=3D0=0D
-=0D
-    -EIO after unbind is the expected rejection. The sanitizer summary=0D
-    is clean and the guest shuts down cleanly:=0D
-=0D
-      AVQ2-KASAN: 0=0D
-      AVQ2-WARNING: 0=0D
-      AVQ2-lockdep: 0=0D
-      AVQ2-atomic-sleep: 0=0D
-      AVQ2-panic: 0=0D
-      reboot: Power down=0D
-=0D
-3/3: serialize admin virtqueue setup and cleanup=0D
-------------------------------------------------=0D
-=0D
-  Kernels:=0D
-    unpatched: base + 1/3 + 2/3 + helper (7.4.0-gb2b90ffcdc08).=0D
-    patched: base + the full v2 series + the same helper=0D
-      (7.4.0-gdf28838135d3).=0D
-=0D
-  Workload:=0D
-    With preempt=3Dfull (required to make the race reachable on this UP=0D
-    guest), 8 threads issue admin commands in a loop while init runs 40=0D
-    unbind/bind cycles and samples the triggered and completed counters.=0D
-=0D
-  Unpatched:=0D
-=0D
-    Without 3/3, the test froze at cycle 25:=0D
-=0D
-      AVQ3-SAMPLE: triggered=3D286880 completed=3D286872 last_ret=3D0=0D
-      AVQ3-CYCLE-25-BIND-ISSUED=0D
-      AVQ3-SAMPLE: triggered=3D286880 completed=3D286872 last_ret=3D0=0D
-      AVQ3-STALLED: completed frozen at 286872 during cycle 25=0D
-      ...=0D
-      AVQ3-WEDGE-SUSPECT: completed frozen at 286872 with loop running=0D
-      AVQ3-AFTER-CYCLES:=0D
-      AVQ3-SAMPLE: triggered=3D286880 completed=3D286872 last_ret=3D0=0D
-=0D
-    The final gap is 8, equal to loop_threads, suggesting that all eight=0D
-    worker threads are wedged inside exec with commands that never=0D
-    completed. The init script still finishes and the VM powers off; the=0D
-    wedged kthreads only block themselves. There are no KASAN, WARNING,=0D
-    lockdep or atomic-sleep reports.=0D
-=0D
-  Patched:=0D
-=0D
-    With 3/3 applied, the workers continued making progress and the=0D
-    final gap is zero:=0D
-=0D
-      AVQ3-ALIVE: completed 436469 -> 509511 with loop running=0D
-      AVQ3-AFTER-CYCLES:=0D
-      AVQ3-SAMPLE: triggered=3D509684 completed=3D509684 last_ret=3D0=0D
-      AVQ3-KASAN: 0=0D
-      AVQ3-WARNING: 0=0D
-      AVQ3-lockdep: 0=0D
-      AVQ3-atomic-sleep: 0=0D
-      AVQ3-panic: 0=0D
-=0D
-    Late commands fail with -EIO instead of wedging, and the guest=0D
-    powers off cleanly.=0D
-=0D
-Disclosure=0D
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
-=0D
-Hearth is my own Rust-based KVM VMM. The device-model code, guest=0D
-module, init scripts and reproduction scripts were created with the help=0D
-of the Mistral Vibe agent running on Mistral 5 Flash, Mistral AI. The=0D
-kernel patches under test are yours; I reviewed the generated code and=0D
-used the instrumentation and test results above to validate the relevant=0D
-paths. I can share the VMM changes, guest module and reproduction=0D
-scripts if useful.=0D
-=0D
-Also note that the device is a minimal software model in Hearth, not=0D
-real hardware, but the guest-side code paths are the real ones and all=0D
-printouts above are from the guest kernel.=0D
-=0D
-Conclusion=0D
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
-=0D
-I have not added Tested-by or Reviewed-by tags pending investigation of=0D
-the Sashiko concern. I can look into the -ENOSPC retry path and large=0D
-scatterlists separately if that would be useful.=0D
-=0D
-Thanks,=0D
-Stjepan=0D
+From: James Sawyer <james@jamessawyer.co.uk>
+
+pskb_expand_head() does not update the truesize of an skb that is owned by
+a socket. GRO uses pskb_may_pull() to get at the headers, so when they
+don't fit in the head, the head of such an skb grows without being charged
+to the socket.
+
+GRO relies on the truesize when it merges. skb_gro_receive() computes what
+is left for the frags as
+
+	delta_truesize = skb->truesize - SKB_TRUESIZE(skb_end_offset(skb));
+
+For example, an IPv6 TCP packet with 12 extension headers of 2048 bytes and
+1000 bytes of data, sent from an AF_PACKET socket over veth with only the
+Ethernet header in the linear part, is charged 29568 bytes. After GRO has
+pulled the headers, the head alone needs 33024 bytes, so delta_truesize
+wraps. Each merged skb then uncharges more than was charged. With 12 such
+packets, sk_wmem_alloc underflows:
+
+  refcount_t: underflow; use-after-free.
+  refcount_t: saturated; leaking memory.
+
+The socket is then never freed, and keeps its network namespace alive. A
+user who can create a user namespace can set this up.
+
+If the charge covers the head but not all of the data, the packet is only
+undercharged, and skb_try_coalesce() warns about delta < len when TCP
+queues it. A single packet that isn't merged can trigger that too.
+
+Charge the growth to the socket, like skb_expand_head() does. Use the new
+helper for all pulls in the GRO engine, and in the fraglist path of UDP.
+
+The bug was found with a fuzzer. An AI assistant (Claude) was used for the
+analysis, the patch, the tests and this description.
+
+Fixes: 5e10da5385d2 ("skbuff: allow 'slow_gro' for skb carring sock reference")
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+v3 is a different fix, as suggested by the review of v2. v2 was not
+enough: when the packet that GRO holds was the one with the enlarged head,
+the merged packet was still undercharged.
+
+Tested on net (a3aa9c4fb370) on arm64 with KASAN, with crafted packets from
+AF_PACKET sockets over veth and from tap and tun with IFF_NAPI: TCP and UDP
+over IPv6 with extension headers and over IPv4 in Geneve with options, for
+local delivery, routing and bridging, with and without fraglist GRO. I
+compared the truesize of each packet that left GRO with the memory it
+holds. In the runs where a head grew, it was too small in 180 of 180 runs
+without the patch and in none of 120 with it.
+
+Not tested: real NICs, x86, performance, and skbs owned by a TCP socket.
+---
+Changes in v3:
+- Charge the growth of the head to the socket when GRO pulls headers,
+  instead of changing how skb_gro_receive() merges (Sashiko).
+- This also fixes the single packet that v1 and v2 left out.
+- New title, and new numbers in the commit message from the current tree.
+- Link to v2: https://patch.msgid.link/20261229-gro-truesize-v2-1-b507997b07dc@jamessawyer.co.uk
+
+Changes in v2:
+- Also take the merge path if the remaining charge is smaller than the
+  payload (Sashiko).
+- Drop the claim that the truesize of the aggregate stays accurate.
+- Link to v1: https://patch.msgid.link/20261222-gro-truesize-v1-1-614dfc9f072e@jamessawyer.co.uk
+---
+ include/net/gro.h      | 22 +++++++++++++++++++++-
+ net/core/gro.c         |  4 ++--
+ net/ipv4/udp_offload.c |  2 +-
+ 3 files changed, 24 insertions(+), 4 deletions(-)
+
+diff --git a/include/net/gro.h b/include/net/gro.h
+index 7a19d44864563..94f04de1c56e7 100644
+--- a/include/net/gro.h
++++ b/include/net/gro.h
+@@ -10,6 +10,7 @@
+ #include <linux/skbuff.h>
+ #include <net/udp.h>
+ #include <net/hotdata.h>
++#include <net/sock.h>
+ 
+ /* This should be increased if a protocol with a bigger head is added. */
+ #define GRO_MAX_HEAD (MAX_HEADER + 128)
+@@ -169,11 +170,30 @@ static inline void skb_gro_frag0_invalidate(struct sk_buff *skb)
+ 	NAPI_GRO_CB(skb)->frag0_len = 0;
+ }
+ 
++/* pskb_may_pull() for GRO. pskb_expand_head() does not update the truesize of
++ * a socket-owned skb, so charge the growth of the head to the socket here.
++ */
++static inline bool skb_gro_pull_header(struct sk_buff *skb, unsigned int hlen)
++{
++	unsigned int osize = skb_end_offset(skb);
++	unsigned int delta;
++
++	if (!pskb_may_pull(skb, hlen))
++		return false;
++
++	delta = skb_end_offset(skb) - osize;
++	if (unlikely(delta && is_skb_wmem(skb))) {
++		refcount_add(delta, &skb->sk->sk_wmem_alloc);
++		skb->truesize += delta;
++	}
++	return true;
++}
++
+ static inline void *skb_gro_header_slow(struct sk_buff *skb, unsigned int hlen,
+ 					unsigned int offset)
+ {
+ 	skb_gro_frag0_invalidate(skb);
+-	if (!pskb_may_pull(skb, hlen))
++	if (!skb_gro_pull_header(skb, hlen))
+ 		return NULL;
+ 
+ 	return skb->data + offset;
+diff --git a/net/core/gro.c b/net/core/gro.c
+index c093fe388dfe8..7828c281bc18a 100644
+--- a/net/core/gro.c
++++ b/net/core/gro.c
+@@ -246,7 +246,7 @@ int skb_gro_receive_list(struct sk_buff *p, struct sk_buff *skb)
+ 		return -EINVAL;
+ 
+ 	skb_gro_frag0_invalidate(skb);
+-	if (!pskb_may_pull(skb, skb_gro_offset(skb))) {
++	if (!skb_gro_pull_header(skb, skb_gro_offset(skb))) {
+ 		NAPI_GRO_CB(skb)->flush = 1;
+ 		return -ENOMEM;
+ 	}
+@@ -472,7 +472,7 @@ static bool gro_try_pull_from_frag0(struct sk_buff *skb)
+ 		gro_pull_from_frag0(skb, grow);
+ 		return true;
+ 	}
+-	return pskb_may_pull(skb, skb_gro_offset(skb));
++	return skb_gro_pull_header(skb, skb_gro_offset(skb));
+ }
+ 
+ static void gro_flush_oldest(struct gro_node *gro, struct list_head *head)
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index f6d29e82370d8..8d2234b2d45db 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -751,7 +751,7 @@ static struct sk_buff *udp_gro_receive_segment(struct list_head *head,
+ 		} else {
+ 			if (NAPI_GRO_CB(skb)->is_flist) {
+ 				skb_gro_frag0_invalidate(skb);
+-				if (!pskb_may_pull(skb, skb_gro_offset(skb))) {
++				if (!skb_gro_pull_header(skb, skb_gro_offset(skb))) {
+ 					NAPI_GRO_CB(skb)->flush = 1;
+ 					return NULL;
+ 				}
+
+---
+base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
+change-id: 20261222-gro-truesize-e334a9efc151
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
+
