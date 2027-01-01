@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764413;
-	b=kUzuNYLboIkrjcSwNGAeJdeNP/rc1V/Ao7b7eA82vGkeY7FRQgu287fa7pEVkUMe1OTz
-	 XR5RcySTvXf0MH3iFzXgw+2b89bqJg3p+ys1IwM2Bcn+5t/PSntUeNuRsuw/vfsBaitVl
-	 FeFE0M0vdHobYYtqW3mhaRUYlVW5usTwVA5VZtNMbIV1lbd4Nd1CZATQbl1jyQklgbPIP
-	 xIyRgvMkj4LBQPSOSaLyo7KTisGZb0cqvCxUJv9hduUfc/sfeDL5bhyb9f3AGSBB6yqrS
-	 jBSF4cM/RhjzFkhTmevv3Id7h6gxXtcz8r+0jlqhIztbtsoChpEZBvVykkZbLi1mMGg==
+	t=1798764418;
+	b=AFyojtH4ICYYgf21uTMJydhhnjBe0F4aD687LmPcavSMt2G5IZ51XV0M6kmhUDUfLmyC
+	 DRKNTPVW03DqyWIYeoZzss3tAQcJhzGnYYqj1cexswejTsjcqMtCGeuGkvWflzA6ZUctt
+	 ioEsZxaG2SbL8rw3Q/ovcWThy/5USrdYadM7QPkG1cHXlupYMYCdywOOfupkKF8TVDnT+
+	 ug7EoXJR1wLJcIpmnATEjSvDADIHq95YDuMIL7KwDqOiy8fFkqI8mBfMy9ACUjV8YYUGZ
+	 o73iDqkayi10LAt14n77FdfzLHIZheV00V2ZJbPklmS8PgpZFMzCFLqrVvO1Xbq/aGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764418;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=H733ugAthjmd5dZ6tlEsviEUV3Vn0me6pwsjzWP7KPc=;
-	b=UKDDkrBgHUgaRVDVRdd/A83W7r+4QaOULBTGZLW+QsD68OEBmPNV6g/ohhHOBVA7EF+D
-	 iH5apynwCNWI8bbjsVeeCg6iHDGcnGQqOPss6HbjYmo+P4gHRgK+2ISBiH+CGw5U2y+II
-	 NsT2FfJlYxq2Cm7Rb4RxUoY6ehrzfbn0oOebQizieVYvg4U6Jwf7m0ed/EI3UYA+1JOP4
-	 a6J3gjoGKFGvhYit1Gurn9jDkZD7IKkn2GQnSW8iRwc4L++1lgxVgxu9PE0imITpwm3F3
-	 pZRxLKjqgkcaVWWLk44MYXdqPr8WCa7cLGCxYKEJptbQMgImRGUtwW2rqXPxH1Z8AFg==
+	bh=+QYwYt8itenvJQDmxEMcQmsiHe0A7cjQnNZy2Np9joU=;
+	b=UIHJqsvyvOSrPQSfmmohJ/vraXfZMXtzWGxSrZk3TNIWb01SGlQWqV/9FeDpFcV9WSsK
+	 M2o7devcidND0sieVLWq9Kupi4Iwg7CvQexyft2B9hDxTV29IQHnFwLH29frI8ajnBYQQ
+	 9XYsXFuaYP7p4PHcmntXr0Hu83ZHgGhf8xmYFvPxmbBXegosrkxQLPe9LaZyTmJp2N2R9
+	 jdV1czdeKdd0KO7h8mVNO0TJ/ACdNFYL1kb7YWPmEX7YNv6FOQrVi/Q09MIAN171NCK4Y
+	 R9yk9d578OawCrQKpDeizz183gPslmiGSX/E/TlUf2Z8780FSmmxTBDfxr/9xHzR0wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cDHhwJps;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Qx+PymSm;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450B4606A685
-	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 450B4606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEBD4606A685
+	for <netdev@vger.kernel.org>; Fri,  1 Jan 2027 00:46:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEBD4606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cDHhwJps
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Qx+PymSm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798764411;
+	s=mimecast20190719; t=1798764417;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=H733ugAthjmd5dZ6tlEsviEUV3Vn0me6pwsjzWP7KPc=;
-	b=cDHhwJps8xda7T6NCNP4cKsPMSi6R7XdpMY9KvMjRl3qHW14YPYKA6eIsPik2vuJ7DMp1Q
-	4vUTHwznA+ddtVVJUrFYscCwUeHywMgagKGYSbxplHKSWxeTIFgcpM6uoSFhTEx9GN9Iu9
-	TVsStEcjixJrB4SE6WS50DhuTvSOcbA=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+	bh=+QYwYt8itenvJQDmxEMcQmsiHe0A7cjQnNZy2Np9joU=;
+	b=Qx+PymSmBomHZvif+kPlz2udIJKp74JLLOvgSCYbJPrSUh3WXL0vU/cYiYtzBwHgrxDuID
+	4rB6RtAyUP5pJkB50dsDS++UifU9ZZAS6k1EIkRVJeiEwvlvqw13bHDiZS7A1lfqpcFcN+
+	pOJjdSRIHZJyZdUVEyjq8he4RZnH5ho=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-145-CzAG2feBNSCCz7dONxB45Q-1; Fri,
- 1 Jan 2027 00:46:48 +0000
-X-MC-Unique: CzAG2feBNSCCz7dONxB45Q-1
-X-Mimecast-MFC-AGG-ID: CzAG2feBNSCCz7dONxB45Q_1798764407
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-171-c3uHx9zLNEK15oPhO9Xo3A-1; Fri,
+ 1 Jan 2027 00:46:52 +0000
+X-MC-Unique: c3uHx9zLNEK15oPhO9Xo3A-1
+X-Mimecast-MFC-AGG-ID: c3uHx9zLNEK15oPhO9Xo3A_1798764411
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0E386195608D;
-	Fri,  1 Jan 2027 00:46:47 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 145B019560BC;
+	Fri,  1 Jan 2027 00:46:51 +0000 (UTC)
 Received: from dhowells-thinkpadp1gen8.rmtgb.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 514C11956088;
-	Fri,  1 Jan 2027 00:46:44 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 59EFD195608B;
+	Fri,  1 Jan 2027 00:46:48 +0000 (UTC)
 From: David Howells <dhowells@redhat.com>
 To: netdev@vger.kernel.org
 Cc: David Howells <dhowells@redhat.com>,
@@ -73,9 +73,9 @@ Cc: David Howells <dhowells@redhat.com>,
 	linux-afs@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net 3/7] rxrpc: Fix time unit conversion truncation
-Date: Fri,  1 Jan 2027 00:46:13 +0000
-Message-ID: <20270101004623.2197878-4-dhowells@redhat.com>
+Subject: [PATCH net 4/7] rxrpc: Fix missing backoff for delay ACKs
+Date: Fri,  1 Jan 2027 00:46:14 +0000
+Message-ID: <20270101004623.2197878-5-dhowells@redhat.com>
 In-Reply-To: <20270101004623.2197878-1-dhowells@redhat.com>
 References: <20270101004623.2197878-1-dhowells@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -90,17 +90,12 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-Fix three integer truncations on 32-bit arches in which a time unit
-conversion is performed that multiplies a 32-bit microsecond value by a
-largish number without first casting it to a 64-bit number.
+Fix rxrpc_propose_delay_ACK() to actually add in tx_backoff.  Currently,
+the value is calculated but then ignored.
 
-One of these bugs was found by Sashiko and the other two by Claude-opus-5-5
-run locally.
+Found during review by Claude-opus-5-5.
 
-Fixes: 5086d9a9dfec ("rxrpc: Move the cwnd degradation after transmitting packets")
 Fixes: 153f90a066dd ("rxrpc: Use ktimes for call timeout tracking and set the timer lazily")
-Fixes: 7c482665931b ("rxrpc: Implement RACK/TLP to deal with transmission stalls [RFC8985]")
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261020201258.290827-1-dhowells%40redhat.com
 Signed-off-by: David Howells <dhowells@redhat.com>
 cc: Marc Dionne <marc.dionne@auristor.com>
 cc: Jeffrey Altman <jaltman@auristor.com>
@@ -113,47 +108,19 @@ cc: linux-afs@lists.infradead.org
 cc: stable@vger.kernel.org
 ---
  net/rxrpc/call_event.c | 2 +-
- net/rxrpc/input.c      | 2 +-
- net/rxrpc/input_rack.c | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/rxrpc/call_event.c b/net/rxrpc/call_event.c
-index d97df4dd7995..4def732352e9 100644
+index 4def732352e9..599bdcedd30a 100644
 --- a/net/rxrpc/call_event.c
 +++ b/net/rxrpc/call_event.c
-@@ -45,7 +45,7 @@ void rxrpc_propose_delay_ACK(struct rxrpc_call *call, rxrpc_serial_t serial,
- 	trace_rxrpc_propose_ack(call, why, RXRPC_ACK_DELAY, serial);
- 
- 	if (call->srtt_us)
--		delay = (call->srtt_us >> 3) * NSEC_PER_USEC;
-+		delay = ns_to_ktime((u64)call->srtt_us * (NSEC_PER_USEC / 8));
+@@ -48,7 +48,7 @@ void rxrpc_propose_delay_ACK(struct rxrpc_call *call, rxrpc_serial_t serial,
+ 		delay = ns_to_ktime((u64)call->srtt_us * (NSEC_PER_USEC / 8));
  	else
  		delay = ms_to_ktime(READ_ONCE(rxrpc_soft_ack_delay));
- 	ktime_add_ms(delay, call->tx_backoff);
-diff --git a/net/rxrpc/input.c b/net/rxrpc/input.c
-index 776fb96c79f2..cb34b428336e 100644
---- a/net/rxrpc/input.c
-+++ b/net/rxrpc/input.c
-@@ -185,7 +185,7 @@ void rxrpc_congestion_degrade(struct rxrpc_call *call)
- 	    __rxrpc_call_state(call) == RXRPC_CALL_CLIENT_AWAIT_REPLY)
- 		return;
+-	ktime_add_ms(delay, call->tx_backoff);
++	delay = ktime_add_ms(delay, call->tx_backoff);
  
--	rtt = ns_to_ktime(call->srtt_us * (NSEC_PER_USEC / 8));
-+	rtt = ns_to_ktime((u64)call->srtt_us * (NSEC_PER_USEC / 8));
- 	now = ktime_get_real();
- 	time_since = ktime_sub(now, call->tx_last_sent);
- 	if (ktime_before(time_since, rtt))
-diff --git a/net/rxrpc/input_rack.c b/net/rxrpc/input_rack.c
-index 072e1d9ecb2e..bd29c53af04a 100644
---- a/net/rxrpc/input_rack.c
-+++ b/net/rxrpc/input_rack.c
-@@ -296,7 +296,7 @@ ktime_t rxrpc_tlp_calc_pto(struct rxrpc_call *call, ktime_t now)
- 
- 	if (call->rtt_count > 0) {
- 		/* Use 2*SRTT as the timeout. */
--		pto = ns_to_ktime(call->srtt_us * NSEC_PER_USEC / 4);
-+		pto = ns_to_ktime((u64)call->srtt_us * (NSEC_PER_USEC / 4));
- 		if (flight_size)
- 			pto = ktime_add(pto, call->tlp_max_ack_delay);
- 	} else {
+ 	call->delay_ack_at = ktime_add(now, delay);
+ 	trace_rxrpc_timer_set(call, delay, rxrpc_timer_trace_delayed_ack);
 
