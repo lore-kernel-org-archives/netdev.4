@@ -1,99 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798898630;
-	b=uj9+fumjKeknjq358Y+8aKzCMk7lF5OfsnCM/RykUq4+N700dZ3o5st0MwEthQQB/p23
-	 WP6h+0sOvrjpiqzcZgwgHEFtG+6CWKubQcIetgbxTioFgYz/GDTttURkw3NBpaqCp+AqI
-	 01UWz0kCaDn90F0ve1sD09ipSETd0Gggtn9tscqCfJQDVzA78VnCvbv8L1vm/O9cGGAIb
-	 b65hVpE9DfATm57VXQgNrjWuf+yA7A40RshLI5YhCCNfObzbXiIgaoyMlxnZeB+1kFVRc
-	 PzDN4AYAehaqDr40cCyn7nusc5psE44ABvV8KJdo9Tt/2i4DyQ+wBrDFf6k9N82QQ0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798898630;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798899266;
+	b=scLwSUmhYqjhNpOAWKqBdzPbtTQzeJAWlMTI+sGfo7ggo4dINc6+Kid3oW7VmYzzRuVN
+	 ihzb0qIJzzHjAbrLWb6lvq1hpmzB1S6QbK2Pbb6AX9HQEGgFzzBdDhRg+RiM36SQRUIuY
+	 nUESsofCC8LHj9WazGWtfYfvub2frRTfxDrvS7pv95juJ+GMWYOzGCbxV2y64uk7HLtKt
+	 7LhnjNEba2ycFF0HCM0ipzhYa2IB6Vs4fNaq9S9HYPzYPGpluHADPtjfJbP3uHOkF593V
+	 hy+g/t/7bAjcoorhkrOmNA7WaBqOU96RrFYD7YWVUydxFsIVhJV5xn2WAiMumhNOUmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899266;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=r3YK7+iFsegDXug0PLVw8oqvLD8KY9rcmD6jNjEZMOA=;
-	b=vXd6MnC4vn/shKYysJcajHc2uvotNYJpDCCUoq7ElXIayKkYUXoToFHRGns2JmqcJGTh
-	 e+IoE53E9+i8SL/THh+8XSDV5pCT6g4jOfTq4gPaV8IPqYXW2cR+RIU7uAhpfGNi4iB2T
-	 SBmWtESRVT0aG3yf5caDEwyF6nH0vnBiNvKysiS74BMCgvfzc9Jx1trfzhn8S04e3AhUh
-	 bA1dwRuRDX0e3WAsEpD/sq/bYv2MTSPgFqJmZVgg64+a4wpS+WBSRRTpN0yiHDbhSsHrP
-	 guqR0UuKSB4Ufp8z0++TgPa942gS/+Gy2S83Jn/w3OcqJgZrvOX/5xaTkmngDFNlxpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vSgNMsrXoyPzq/1oNncAcdh2YwMH3HTrEK/iQvVCF7o=;
+	b=kX7jReHdW4IF+QeOtnXOCwA7hk/zwt2IbvChhZE5YOrJ2VrZHYmgqZefZA4qZ23vR18A
+	 K1+fPvjjuJB4E00q5tKZJ6G4Eu2RdnJLcN9SLujbQKg+nKuSM0Fr2L2sJcZSL2Gb5vkxU
+	 ygk+Ah1zkJtkoTkh4eRlNSfzrTklGgbbPemyA8JQNzVZgDqW0ZZ3AQOmFL8wYWE6LxiKK
+	 ATrcvPh2ccSuDZGRYOd7f4KvvMrRI5T7d2e75OG1CMXmHgM8Q59yU5PyffyW3v4nVdihW
+	 eMZcinh8c0ezrUgj2OK3xfi/ZG0BX6+R05UyTmuRGNi8IxsUEH/Lp9IjKrI9HwFsMPQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="W438B/C+";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RZD7LFn;
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F2E606A31F
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 14:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8F2E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8E5606A683
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 14:14:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D8E5606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W438B/C+
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38ab58f2d41so21987626eec.0
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 06:03:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798898629; cv=none;
-        d=google.com; s=arc-20260327;
-        b=j1pVbEmVZft+AC/XhnmD20rD5a8gpH7Js4q4GNKCAzxaY6Tf+SWmUVZSzt/TmhHPzp
-         7Zad+ouNPWaK7TPMqZPFih06IGLEU2Yg6B/DOUbMAdyY7MXp5Zrg4dEn5ksSlVn8UP1p
-         MSfxvPhQp9Kap4GKVyKwQmiyv5+ttJD9sfkFitDOUiKT3FzfXkt8T/8woCnbAvv9Txks
-         eUIGXEHALFiF+kfLV9y7OAetkRyCYv0t6OL/3pzwcs/QIV12E1SrcoC2vIzfm/7KCSKq
-         7XYDYlju4R5TrqEjFOq9YyT07l+BORY/Mn0aznCRl0AVAU6PLKNGU5x5PN5CYSQiwys6
-         YZcQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=r3YK7+iFsegDXug0PLVw8oqvLD8KY9rcmD6jNjEZMOA=;
-        fh=YsMDba6sldE4WjwvLAQw/Xsc0XGRrOEtHk448wvlvE0=;
-        b=K8CAbbWo5fcMpYNKmbKPkfIs/wXxqUO5kWQskpURkxtptjAZNR4l1Pcr/ziVqikSHa
-         Gsvl3ChyArV8gO2s8M3guCX7TEhdB7DCzYtPNKiq43WquBDqFAsvELY9EUf1qA+JynAg
-         SKdyXmg+NRBhsACEh+OjTvSZN5Rks9FB0nsIRR1u4si+48Pl5ep5GBSNFC4x7lUiz7f0
-         BYZc4LjEauYGsrYLmHaGwL4g71FBZBHeCjtjDT+XXGuERWjgWWDIQHTUOubafLlZt0k0
-         QYqnKhR9XLmVkzf8UvVSvGNA7QCIYhsZ8H2wTZJnk0/VGcx2nCHchpciWFpFdmpH7AaF
-         v8wQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RZD7LFn
+Received: by mail-pj2-f6.google.com with SMTP id 98e67ed59e1d1-3bca6f0fc00so2087147a91.0
+        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 06:14:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798898629; x=1799503429; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r3YK7+iFsegDXug0PLVw8oqvLD8KY9rcmD6jNjEZMOA=;
-        b=W438B/C+bHvCYEsEsjD2JAxjT3PxPZzx/QdcZJ6hoTlyp+NOp4Y1ZO5ccyrRo2/lGn
-         rE+Mx5sR6cVTL5uJqFt9cectZKldVdoGG2MVoXPn9WIoiCYcLCQzC97ixTcI0UKH7Y8v
-         jfWI+A/2KuXgcif71eJCcRIUbNSJ70S/EcPV+A38zFTK8jdXDEvC2ANoGGMDSplDaksp
-         Bj0D5awmC4lG9DCJeLdgRrlCasQnTfCvMPvboBm+IaeD6BUbcZ/r8fuM7kUypxk5WAME
-         HDR1xXbbdt1GJSgjy5u+lZ5xDWHXi590PDzg0JcK7q2nRlIpK4FoKBSf9rDa2b0MszlD
-         IjHQ==
+        d=gmail.com; s=20260707; t=1798899265; x=1799504065; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vSgNMsrXoyPzq/1oNncAcdh2YwMH3HTrEK/iQvVCF7o=;
+        b=0RZD7LFnChAlxsEsR0ydXxgnZG40+p435tqK22Z/NEd8kI7LeFSSvwSzlAbq7fL1E4
+         4wI3d4MYX0m7vagiHw4YKT/XzkyY4+xbAKTvezAF4AhzAV1cty1Aag1TRQTs9MGab4gA
+         yf8OWRCp/1ElN18pF7ZOPJSUvKOpMxpHfKlkYIJ3cpg3gPRIp4PRYSYgWzferuJnbdgl
+         k3Tavipgj1KMyVDO92HnM5W/K14ih/pI8GIFJrz9rcpMpvqkhyhiSt4FRyGKxiSoZbnC
+         j1XBp8r3AXxg88EvozYX7qahsOVVpy6t8bZaiHvuCX7RFvyTzQq7+iRN2nC/BSir0HRy
+         qDgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798898629; x=1799503429;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=r3YK7+iFsegDXug0PLVw8oqvLD8KY9rcmD6jNjEZMOA=;
-        b=loTi/hpLo73pND1pPg7j43T/f9rt6Yx73ohpkrtjoI+M/A0f4plRn571qFkOZXaD0e
-         qwd6pp5RBhjjdTfW6K/dszEmjE8LosZoiZ8afVmloRwni9j5EfFzSRWkoreM4TXkBLW7
-         N/jcMrYsUiaKqgKeVep1j7P3SBVMcjqvv5bDxmltNvKPk/DQ1v3J+XcDbz5lofzJqNxy
-         vImxY7sEefyIa5+3htSsBrG8Iulu/tf42GvH2X624LM8i7t2vjuSu3jcn2QztCO9OTLN
-         lPXPFhl9C8PpFlj4ELl+L9qHBivEMk0kS8SpPnbpNbkb9fJEh+Q4xF0u8cwD/9hHhlEG
-         Know==
-X-Forwarded-Encrypted: i=1; AL+hErEbHsF61uiUYq5I1blKezUg1rtGYXxwA0rg2iKnIoNRVe1jDLlkgrsu63ENuEb8M9EEludtZb4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uED+QfXYPCHLUGIro4DQJwraPBze09rAFUjGlv9MkYMBFF5o3Xb
-	77f7f4jHucXD5EaFsrEZ5JftXCpkpBrIDkwn6uhnxiQ2u8/zes1eXCMF/lUKQTMRRfIVnkkuOUg
-	WTA97UQiqKdj9B9wT2yiBbxuJqt/au1w=
-X-Gm-Gg: AZFdTZefh1tx4uVoY8+MtLw/1uIp7+FujpnTk26Z5eZYYMb+c+ID9M1f4vPiLy2HKJO
-	8cOdXvco4NFtDlNn6IEIvX4HnQZOFLUCVPxLgdAq6+HBIeQnganL8rUqgtawERRZCJS4X0XF4S9
-	PG+3hdBXrHYXvcMlluUtHW3fX6QgYN0kNL0J3LH7wsCZyoAMqMtZ05dQe7eFvzQfD8qa74mS9Le
-	GMfoSbmba1ENjbri4Wzdd2lwAQTVo61xiaKrvGQ6jYwKGurMLeFGWdWFAj6XH2pdo0ZVwgCfLq9
-	9lbnbck7QHhnOSe5twtj6byWJQVx5xj8m3ENgTzhG6JKJtfH57uO/bu04192bHSSfPvPsxyVSHo
-	9V+DlIYocDLTc2zg3xFIFDWsqStHKYYAHLMrMW+AQa/yRCLGEPPBnkJccoQ==
-X-Received: by 2002:a05:7300:6ca8:b0:38a:7c33:acb0 with SMTP id
- 5a478bee46e88-38b27895efamr46819646eec.6.1798898628747; Sat, 02 Jan 2027
- 06:03:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798899265; x=1799504065;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vSgNMsrXoyPzq/1oNncAcdh2YwMH3HTrEK/iQvVCF7o=;
+        b=hiEEMq84azl/CuFgg1ovlDngNMlBZp+TUpMD3IFRVKngo4aQMGzDSeQTQ6hHk4QeEQ
+         1v84T6Ffa5wOis73ObIYtuxZ1t/LlW1v/LFJCJ3Rt+33N1XhH28VpItoRmYaRqnF+j+c
+         u0GGlbqMS3xmnzW7pV9ZsgHrJDlvoy3LBrf2g8XVwPZL1s1B0oqtmtBkczLj2iwSFwAC
+         2fBEzHz3FoDO6Ja+Ckirj0hdMicvBvZ0D/19Lf8Vcah0LhM1BaO4DmXbFVDqGpqqBSg7
+         +ao1BOS4R0q9QRIVUpZ+9/A7eCAP99kouGsirRIC4bpDzcvPoDgUxfRQtdI3e97Y+DJI
+         kYOg==
+X-Forwarded-Encrypted: i=1; AL+hErH7vJKLqYUWcEqxB2IJ2UflZ0VDzhagChzjPzuO78QHV7Tpf6LSJW3P9Pm2TZ/Lv0pbeUIOhws=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiNhu85QFzFwzKQPm5hHocrcgUa6WejcDjhDPSkM6kF9P6znyA
+	wotb0fbKnrJWOjxIhI5p/Njv6hXr0xBD/3cwGtykZlG//Xcd1lsXUuWf
+X-Gm-Gg: AZFdTZchfBZvoJx0qNEkujwZRumVTSNqamBrXKPdtHNPuPoCs7b1am9DEuXuMTUo+Ez
+	+dv4f+pZ1R8ex0zjyrlOtIh1dO5dwVaAye/uXeZtX8Th9xkCB9r9OvrRzwdJKa56vlgBCVCc4+A
+	wXcdk8qOadeLc5UMCzOgX6rlhwHOZ+JMoHtvSM7vsLkXepxCCmHkIdTiW97yKnfE0uO259k4tp3
+	Ru17U1bLrf5u7aHEoVuh3JxefnjVM9+8HOtApAAayZUhV8RXqhzXQIISfgxW8n7dgEyeylSsERn
+	CulfFWkzZb6+6tZMo1QYb80FO+ozpnLEF8b8rMwN0vl0WnD0U3JJpGGpeOOnt3vsok2x7aoI7eL
+	KokTuNF/LNwOmbH2513/KK9w1EyM4TdyAM74/Q2WvelQww+evOUYJ7x4aTjwYkGC8opR/vBUcxy
+	sznajc3BiFJWH4iCrOEIW+yxEgSySSPLybmN4urLmFqENunNnlr1ky1VSE5XCbe4zJyKhlwhujE
+	3dG/gQ6LQfu0VRkJk2IkYwG57QO6hBWG3JKUGSgiko7/GxiUVb4bM+r6kSdik/i0nJDx2kzz77R
+	rkCi0MLhJ7Ouw5CGymmy9i1gTzSlP7iNmrqpB+nLJ7ciarLEb5rDHumuZB/52c4PVI0LrguRQ9B
+	Ia0/xxpPmYmLeGieaFmF8j8kOgb7dF8wYuHsdb442BvY7GU1T/mY2/6IzSWuJ4me9f9JaPxEItF
+	7vkVbqdG0563IUR6uTP0b7n9kbdigGEwsID6Ewl3Rni/lb5Umil26RsR8AWe4NuI3+fz5h9LKAZ
+	gXa91kBg0s8
+X-Received: by 2002:a17:90b:4b89:b0:3bb:aac9:f8ad with SMTP id 98e67ed59e1d1-3bbbaf8e6admr28075103a91.7.1798899265501;
+        Sat, 02 Jan 2027 06:14:25 -0800 (PST)
+Received: from localhost.localdomain (111-242-183-85.dynamic-ip.hinet.net. [111.242.183.85])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm37211216a91.4.2027.01.02.06.14.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 06:14:25 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Masahide NAKAMURA <nakam@linux-ipv6.org>,
+	Shinta Sugimoto <shinta.sugimoto@ericsson.com>,
+	YOSHIFUJI Hideaki <yoshfuji@linux-ipv6.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	dennylin0707@gmail.com
+Subject: [PATCH ipsec] xfrm: reject migration of ipcomp fallback tunnels
+Date: Sat,  2 Jan 2027 14:13:02 +0000
+Message-ID: <20270102141302.325923-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,42 +108,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20270101-geneve_rx_opt_len_once_20261230-v1-1-3a79ca8aa0cb@gmail.com>
- <DO0NYIXHHBIH.XV49SJJR2FZ3@9elements.com>
-In-Reply-To: <DO0NYIXHHBIH.XV49SJJR2FZ3@9elements.com>
-From: Nicholas Dudar <main.kalliope@gmail.com>
-Date: Sat, 2 Jan 2027 09:03:37 -0500
-X-Gm-Features: Aa3M54pGIol5SobRb2z1MOQz2Q4WqPhDESEFhQUvQuWkR1xRzgxoR8tN2E9MlgY
-Message-ID: <CAJZwKkhJU2HkrhwOsvMB_zN+57QRMQ7HhZo5noGObbgV95MbQQ@mail.gmail.com>
-Subject: Re: [PATCH net] geneve: use the pulled option length for the tunnel metadata
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Thomas Graf <tgraf@suug.ch>, Jesse Gross <jesse@nicira.com>, Pravin B Shelar <pshelar@nicira.com>, 
-	netdev@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Sat, Jan 02, 2027 at 02:45:43PM +0100, Michal Gorlas wrote:
-> Isn't clone read-only? If the writer's skip unclone, then this
-> patch only covers the symptom.
+The fallback tunnel of an IPcomp tunnel state belongs to the kernel, and
+x->tunnel_users counts the states that use it, starting from 1.
+XFRM_MSG_DELSA checks xfrm_state_kern() and refuses such a state, but the
+migrate code doesn't.
 
-Yes, the writers should make the shared data writable first. Both
-are bugs in their own right and need fixing independently.
+xfrm_state_clone_and_setup() doesn't carry tunnel_users over, so the new
+state starts at 0 instead of 1. When its only user goes away, the count
+drops to 0, and xfrm_state_delete_tunnel(), which deletes the fallback
+tunnel when the count drops to 1, leaves it behind. During netns exit,
+xfrm_state_flush() may already have skipped the state by that time, so it
+is still on the lists when xfrm_state_fini() checks them, and its replay
+timer can fire after the netns is freed:
 
-In geneve, the metadata is sized by one read of opt_len and filled
-by another. If the length grows in between, the copy runs past the
-allocation. The caller already has the pulled length, so the patch
-uses that for both.
+  BUG: KASAN: slab-use-after-free in xfrm_replay_timer_handler+0x274/0x278
+  Read of size 8 at addr ffff0000051ecde8 by task swapper/1/0
+  Call trace:
+   xfrm_replay_timer_handler+0x274/0x278
+   call_timer_fn.isra.0+0x50/0x14c
+   run_timer_softirq+0x604/0x8d0
+  Freed by task 49:
+   kmem_cache_free+0xc8/0x390
+   cleanup_net+0x384/0x6d4
 
-> Could you please specify the which stores these are?
+Migrating an IPcomp state already attaches the new state to the right
+fallback tunnel, so there is no need to migrate the fallback tunnel
+itself. Reject it in xfrm_state_migrate_create(), which is common to
+XFRM_MSG_MIGRATE, XFRM_MSG_MIGRATE_STATE and SADB_X_MIGRATE.
 
-Both stores and their proposed fixes are here:
+Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+ net/xfrm/xfrm_state.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-  ip: do not write fragment headers into cloned frag_list members
-  https://lore.kernel.org/netdev/20261231-ip_refrag_fraglist_cloned_member_20261231-v1-1-8240cfba6509@gmail.com/
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+index d7b00be32203..2a6d21e7c056 100644
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -2194,6 +2194,11 @@ struct xfrm_state *xfrm_state_migrate_create(struct xfrm_state *x,
+ {
+ 	struct xfrm_state *xc;
+ 
++	if (xfrm_state_kern(x)) {
++		NL_SET_ERR_MSG(extack, "SA is in use by tunnels");
++		return NULL;
++	}
++
+ 	xc = xfrm_state_clone_and_setup(x, m);
+ 	if (!xc) {
+ 		NL_SET_ERR_MSG(extack, "Failed to clone and setup state");
 
-  vxlan: do not write the remote checksum into a shared skb
-  https://lore.kernel.org/netdev/20261230-vxlan_remcsum_nopartial_unclone_20261230-v1-1-f032189e224d@gmail.com/
+base-commit: 40f7f119586979589eaa2d7943ada386cee8f16e
+-- 
+2.43.0
 
-Thanks,
-Nicholas
