@@ -1,96 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798897555;
-	b=Xv1f4BZTXFGqO5sj6KN6D4EqHubzP1Jxrtqjwe1e802ys5cwqGGEV6o2x7K06WgIne77
-	 uJ8PwyVmZY/rUYNb1n8nY2HHYWTGbhDz+r6U6Ef3/NlJ0rPKhYkCfjsIQCHNETOPjThpe
-	 U/o1JarC+DD7xePLu9gSdC+dvrVmU1QQAbPmL/PT8mK1G6/FOy9g8Hm8uQt/q5LQHvti1
-	 5ze5fZVAR4j2S6Aph+Vf5obuajcK44iWDDi3SoaK3mXpKss8Zq+hb5mcVDXQL9QAoUHRU
-	 IuCQe+rn/pV93PSc0IjDQOaNyYf2mDuxN7u84uO0psuiGtulV4ucqlYHgp48VilA4fA==
+	t=1798897931;
+	b=2uZzeVa4PF3zBuwHWrzg0/TiulvrgmJB1fQKHBcAb7maJcBXPN75+dqhTyGkbSWzLKYm
+	 dVcva+Id5ZuLraMhLD0Bb4mgEK9ykXQ1osTdGaERbTOXEmWE31K+5mRKHbaL4OA8DkYdz
+	 wy8lN7iIuwiA/8/oNe9nbyysCudrB1b2tN3yE5mv6oX+1GC+7Yll7QP65bU7qaobbGkgw
+	 Dc/s0Gp93AaaNEGCdXOF5tG1YGDZYVc1lBw4WZzGt91ZubcF0p4CS+nxFKz2sUDPZTDaT
+	 NwgW0TCE55O/Jiw5iS6HtQVqMzPipWkeRUZDjowCEJHF/V1qVuZ/2Qv7biJ9ElY80EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798897555;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:Content-Transfer-Encoding:Mime-Version:
-	 X-Mailer:References:In-Reply-To;
-	bh=kc6hQwBSA/KZ9dtYiQhao6+6QEo6hTFwCsZ8u17o9p0=;
-	b=4za3Lq8p8HpD+Wanfcla/H6waVB5QCwqEoESV8Pvas7S4vlJncLyrrMgjirziKfuWx6Q
-	 Ue/yI9lOeturYdthRdJl6NCiyLyWNFiYlHB3vaHPSyranDFFax8EpqJpgI+9MazPoTWhf
-	 u6UOH7yOGBN1lKUXriLdIs6fKVEU4kCx+hjsYXpIwah4CKsJfuWFpxRYEbexal8GSwwyv
-	 g1O/6chfV9XtOtfZTAgqJxbDxcyXv4Cm9th4bnzdTN9QeHVBoOO234wEwx+XvmS0RvVH7
-	 JhArbfCYEzMIacUYkjHzo66l03UFZ83ZSUXJ5hnkdXODelAmbmJOMPcC4rNi+lwLLVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798897931;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=0t1QMSlc10PE95330Y/4mh0Y9GoXDksH7uIhCURnD/I=;
+	b=Bfo90L0B6i4o/U5acVA2WKeTkGYinT3tl4/gLKT4YCLF4l+5RJbHXkhSA5neAc4JpxwT
+	 Ibzaqx/nBhDQIbYay77hgQbJaoXrzutRVsL+H7TDF1A51osZ5b9DJOonWX+tePQKgoyex
+	 CSJOWs8aaW7Uaq3FJUX8KOuIQlCj6Om2QXA6F/WdAvwmMKYYUeD7AMQFcfyThHjcsfmJt
+	 GOLwb79eYDM0hhiPFvW1Sm35wuXOuLc0AiUJX7vwLuEPZ45eb6cJkHdbRr3SNeG8IAj8A
+	 dsj07/+qFwR57Lo0swXA1TFKNR1SQXO0sxNIODPAwv98Gsd+K+3JpOGQV1nErN9Sgrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=UiL6UjbH;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=kbcWHYqr;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01E7606A683
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 13:45:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A01E7606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30836606A31F;
+	Sat,  2 Jan 2027 13:52:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30836606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=UiL6UjbH
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso61411855e9.3
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 05:45:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1798897548; x=1799502348; darn=vger.kernel.org;
-        h=in-reply-to:references:mime-version:content-transfer-encoding:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kc6hQwBSA/KZ9dtYiQhao6+6QEo6hTFwCsZ8u17o9p0=;
-        b=UiL6UjbHEHDpf5uBtTTMjdK6qzPT1bi3b4lkm8TA8HjYy/Q5nCwOz7R2AQtjJ7xYMU
-         mui+pM2vjbL9mvxv5j+EmvExhPc6jPpdSH0wvvyqGoohio/a+NflsGaHPBvEadfESlEa
-         WMScZVAVtk7IXF+tkbAW7Ypm3OQaTKDIZlR91cz9DfQP84GwtERLYaR6WzTYD8XEpP/B
-         TOUFlazBMCwp+8QS7pSBPl7Yr8RbZsd/96iwdLGsX2PTJBU09T1Mj/U3B5E4e1Q09Yu8
-         uCrFrdH/uieAL5EGbMS7yVYlYzVPmItFEsgpT0AJa1oIDNIoKWSgWXf15uufiXD5LobD
-         LsYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798897548; x=1799502348;
-        h=in-reply-to:references:mime-version:content-transfer-encoding:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kc6hQwBSA/KZ9dtYiQhao6+6QEo6hTFwCsZ8u17o9p0=;
-        b=bpmmJMuwD/6yG9QCGzXNbwUmRb5/n5YnJcp1x94xl8/GnZTtFT7dOffG/lGCD1Q0oX
-         pwtdubvqYmH8aPpLSWyl3xSWZaxqSLmzed1+2ZW92i6lG7ZyBLVjuhBJVaLmkJSmfiUT
-         tS4ns0vT8Api3NqCx9MYiNGXQ2LsTRjTVkd6fqJGSTVLAXP/CTBbPCpfT0FssPo0MPvU
-         pMvO16t0kNeQ2Bcf43hPUicGOs4P/La+U8xt/YN8u2Z9i+4I05dXU3N0sH6gb66z1+ge
-         XJJWJLt6mftVbdbiOzmHvHVHmjOJX4W4uKEcLeWFCrr4tXY/lXhSu4OdBjT+XQy+Dkgv
-         JwtQ==
-X-Gm-Message-State: AB4q+uH8cgLQfJNMZx4O5prtpMNkrCA2loboGDxSb5aMNqxVZz7gMWj3
-	5baAgBOOhhEgCWsZ+aIGkEkBiSuy19XvV0m9mrpVqidbW075Cz9Qa3p1uj5s7d3zzA==
-X-Gm-Gg: AZFdTZdzIhNlfPOJTyhXVvemEeVZr90GvMEkng1Flf2bbwZA5BTVpuL3xIEHv5EJXyN
-	33KsPFBLU2/mQ2jKJoOlykxBbVVmCIc24QWuGMejryWNhLqN7J2IxhBXWh/gQIS9inM6qrUwwjG
-	5eiccWPiOnQOrxgUBkKgcLLcxOCNyVJX4bbNGrWHiply+MXX7V1t2DOoaiLmuauQtNMosWEw/UP
-	EuaejX6AQ7xpmy22WgbPm22qDqG7ScHSxFsEOm+wI3Df74xAGOTQklOOfYXOTO8rmjpxjsT2oB8
-	0m7x5hBczkD8yNDsxx0vAMFm0yGD+pSKcXvDwIFgCXP/G3HQd3jy1TAA2hUBvBw7c8pTOFupy1t
-	c/6W+bTR2drlEIc0oQyiF7kVIsBr8ajRJehA2S21+gxiEGxesTCQ/iyDE922DtGxjdHXv/Kph72
-	ZOmW8l56WaiOOW39l0jsBAcHs8jYHrdwNBVzZCE3we4W9vX9oZGSfuwp4EI8XC07wZrYmOCeSY1
-	E3NVQLW12E1NQSztma+3xK3UL5TLsXH+rL4MAhNPbsZNisGb3lbtLg9NRWyE7i7knfyHAY/9AOb
-	fY+YrSIMxbbLRqTbmwXea4QuRDi7qTUZB6gN+bHlh80gvHtTZFMfzdEsV4hZQeUr4y7OzOko
-X-Received: by 2002:a05:600c:e544:b0:4bd:b2e4:98a3 with SMTP id 5b1f17b1804b1-4bdcf8df17bmr390057815e9.29.1798897547903;
-        Sat, 02 Jan 2027 05:45:47 -0800 (PST)
-Received: from localhost (c131-94.icpnet.pl. [85.221.131.94])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm79731868f8f.24.2027.01.02.05.45.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 02 Jan 2027 05:45:47 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 02 Jan 2027 14:45:43 +0100
-Message-Id: <DO0NYIXHHBIH.XV49SJJR2FZ3@9elements.com>
-Cc: <netdev@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] geneve: use the pulled option length for the tunnel
- metadata
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: "Nicholas Dudar" <main.kalliope@gmail.com>, "Andrew Lunn"
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, "Thomas Graf" <tgraf@suug.ch>, "Jesse Gross"
- <jesse@nicira.com>, "Pravin B Shelar" <pshelar@nicira.com>
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=kbcWHYqr
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=0t1QMSlc10PE95330Y/4mh0Y9GoXDksH7uIhCURnD/I=; b=kbcWHYqrjGenYne769oCU/ihRM
+	CHmTaRKhAkn/YgCsZDNFg3eFBmJxOoNofQ0iijjZJrfcUMzNHoKseSY5EdPhrIPkPU/1rqDFvskKK
+	zqLrNVMY1TdicATOq2tX7YaH79nzyBFETBQZt6lfb+uUszoditWXpMPZoKFjDYMtP+Qdc0p4ASWrN
+	7qrLdISzh7pX9JWDkbwucYwm+kkrjg/5dVL3ioAGTB/uSlV+pnUQYtSeV35wXAztQZTP1kPt1wWVk
+	s+dqNhxfo48ULY5lzdKiPmH99wbr7VBN5T5zRFzgIME/sc5D72nZhOuWVJUnMGIHsFLURHKpSJwpz
+	vjHqc4RQ==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <bage@debian.org>)
+	id 1xjzWQ-000lJy-0Y;
+	Sat, 02 Jan 2027 13:51:50 +0000
+From: Bastian Germann <bage@debian.org>
+To: andrew@lunn.ch
+Cc: "Signed-off-by: Bastian Germann" <bage@debian.org>,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux@armlinux.org.uk,
+	olteanv@gmail.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5] net: mdio: handle broken-turn-around for non-PHY MDIO devices
+Date: Sat,  2 Jan 2027 14:51:32 +0100
+Message-ID: <20270102135136.6104-1-bage@debian.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,35 +73,65 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: aerc 0.22.1
-References: <20270101-geneve_rx_opt_len_once_20261230-v1-1-3a79ca8aa0cb@gmail.com>
-In-Reply-To: <20270101-geneve_rx_opt_len_once_20261230-v1-1-3a79ca8aa0cb@gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Debian-User: bage
 
-On Fri Jan 1, 2027 at 9:21 PM CET, Nicholas Dudar wrote:
-> geneve_udp_encap_recv() pulls the geneve header by opt_len, and in
-> metadata mode geneve_rx() reads gnvh->opt_len again to size the tunnel
-> metadata and once more to copy the options into it. The skb head can be
-> shared with a clone here, so a store through the clone can change the
-> length between the reads. If it grows after the allocation, the copy
-> runs past the metadata.
+From: "Signed-off-by: Bastian Germann" <bage@debian.org>
 
-Isn't clone read-only? If the writer's skip unclone, then this
-patch only covers the symptom.
+The "broken-turn-around" property is documented in mdio.yaml for any
+MDIO device, but the MDIO core currently parses it only for PHY devices
+in fwnode_mdiobus_phy_device_register(). Non-PHY devices, such as DSA
+switches, are registered through of_mdiobus_register_device(), where the
+property is ignored, so MDIO bus drivers that rely on phy_ignore_ta_mask
+still treat the turn-around/read failure as an error.
 
->
-> Pass the pulled length to geneve_rx() and use it for the allocation and
-> the copy. With one length the copy stays inside the allocation whatever
-> writes the header.
->
-> Found with an AI coding assistant during a review of receive paths for
-> packet length fields that are read more than once. On an unmodified
-> kernel KASAN reports a slab-out-of-bounds write in
-> geneve_udp_encap_recv() with two different stores into a cloned head;
+Parse the property once in __of_mdiobus_parse_phys(), before the PHY and
+non-PHY registration paths diverge, and drop it from
+fwnode_mdiobus_phy_device_register().
 
-Could you please specify the which stores these are? As mentioned above,=20
-I have a strong suspiction that the actual issue is in how the writers
-are handling the cloned skb's.
+The old code path can be called directly by out-of-tree PHYs, which do not
+register the property now. The only in-tree PHY affected by this is
+nxp-tja11xx -- and only for port 1 which is a child port of port 0. Port 1
+is not directly connected to the bus, so the broken-turn-around is not of
+interest for this usage, which is confirmed by the only in-tree
+imx6qp-prtwd3.dts referencing that PHY.
 
-Best,
-Michal
+Signed-off-by: Bastian Germann <bage@debian.org>
+---
+ drivers/net/mdio/fwnode_mdio.c | 3 ---
+ drivers/net/mdio/of_mdio.c     | 4 ++++
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/mdio/fwnode_mdio.c b/drivers/net/mdio/fwnode_mdio.c
+index ba7091518265..129481e8a910 100644
+--- a/drivers/net/mdio/fwnode_mdio.c
++++ b/drivers/net/mdio/fwnode_mdio.c
+@@ -89,9 +89,6 @@ int fwnode_mdiobus_phy_device_register(struct mii_bus *mdio,
+ 		phy->irq = mdio->irq[addr];
+ 	}
+ 
+-	if (fwnode_property_read_bool(child, "broken-turn-around"))
+-		mdio->phy_ignore_ta_mask |= 1 << addr;
+-
+ 	/* Associate the fwnode with the device structure so it
+ 	 * can be looked up later
+ 	 */
+diff --git a/drivers/net/mdio/of_mdio.c b/drivers/net/mdio/of_mdio.c
+index b8d298c04d3f..fe321fa16188 100644
+--- a/drivers/net/mdio/of_mdio.c
++++ b/drivers/net/mdio/of_mdio.c
+@@ -164,6 +164,10 @@ static int __of_mdiobus_parse_phys(struct mii_bus *mdio, struct device_node *np,
+ 			continue;
+ 		}
+ 
++		/* Common to PHYs and other MDIO devices */
++		if (of_property_read_bool(child, "broken-turn-around"))
++			mdio->phy_ignore_ta_mask |= BIT(addr);
++
+ 		if (of_mdiobus_child_is_phy(child))
+ 			rc = of_mdiobus_register_phy(mdio, child, addr);
+ 		else
+-- 
+2.47.3
+
