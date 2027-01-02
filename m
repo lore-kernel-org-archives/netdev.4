@@ -1,68 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798907417;
-	b=obTwGpl0J1yTLg6fUswFDuevoNDfg5pCt0YKizWXYNXhL7DyLPBELCePgs6af0VwGucT
-	 GXEVWUV1FU5WcPm6Gw8hICXqZGeIZ6TPMI0AkNgc+Xoftsohgt2ZfuFH9A9JWrGKj9VLt
-	 8whwOhacAmoN2G8/fkEEaSTvluggthXUiTU8YXlpi9OB4wIsR57XJocmKbG6NgleG5pEM
-	 u0lI0qiEkn5th9X6IyEqPBRUywu/YRdh8xmw+ouOeXRxd16aO0hmtmrxuh08kJcT33LrX
-	 oLPbc8xg0yW0qNzhIK6Xv+AfreywGraHwhOsfKj9QnHFj8DhQn+RxLasPDh3u0KTIvw==
+	t=1798907424;
+	b=pI7+kpRTkO9CZoFwwQu/EztDVe7uXeM7soQUTRVn+xd33yEZZGzscmlcNtM8FyVYPfT9
+	 ErDSurDvEBUG1FDA0l5I6oObR0NWBSe/jgn+acC3/kV9NLCpPLsm/ClaB2YcQ3AAL6bAQ
+	 +KmKPYM1PJPEfo1pJ0DPev7GWMdUW3dvSGMpsphm3VDo0ONqo3Vk5x041DkxKVh/7nHTu
+	 EsUtE6iA10V5tsUUrsTtLlrrtiC0s16jVj6M8zNAsw/AXUs36Y1jwZTJamqgdMAgllibo
+	 toND9y8qcLqrpLsMi0l0uUaBDHn/pZblXesIHhZE++9zlbbhgjq26kz6iRo6is60Ofw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798907417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798907424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MT1Y3alCrzWP9mjgn+cI5TuEtCKMPHjOvncLSqyQiHE=;
-	b=eyTKS4bzKS5eneK27zdet99UlVeJesLXjeal0l+39c9ad8F3iqmN0hANunHwbfod3KiQ
-	 HZvqvYGA7AtnroSfAEfAAoUtzNwNT79nC0VMOSRUs3gTMCw0KS6aaCLb7nLbE2HDWla6D
-	 UCavpKT42gQdvbqnqDwY+EBfCFqV/yVNukLKCENAd7pJKtOQ2EWiULNrp9HbqTxOFpiMP
-	 NwwtfLb9G9fwFmWjy7e4NLn3/7KFgkr1Lh3n4RGseIPlWilPKvkdqM/hhiX6Hx6UKI95z
-	 UWsinEoFiApwonfHrSNfSbrRy3MAMNnDRYsfWEBDsA8WAHYF3gTdtf5m0395ExF+x5Q==
+	bh=jgz1y97yPCFA2aVtO3cYo2kxeHUoFTf1tRIEkZjS7uw=;
+	b=YsvbRI24NCuLNMFKSH3gjsWkWxcEdkNIyu9tMUtZhGx0QcXSXgec7K61kJk9P/SEAIXE
+	 haS4jsO8+ywC4fKWhElezvEbKqlidgxpgexxMpCFnFa7UPN2OaLCxp5JA+wOilnS7XkqT
+	 7Tdt/k1sEOqLnJyyuyZLguXtG+MtkjmkQ/zvUOgxJXdnfIPWhvqgioTXjSoRgBT/Olosf
+	 uae5YMbQf/nDdcjY/uXBVwrGnUDMVZFrLM4dhBuR3/PgeGiIkN56C6UDWKmYjPwDIjFbx
+	 XbFZjPhej2x4enKrKGnRDpiFIYwEUlEd67jA8eU6qP/Wi3i2fyGDHydGZKLs1dQIh4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JscElu0m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xd7rEJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1648D606A687;
-	Sat,  2 Jan 2027 16:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9574C606A31F;
+	Sat,  2 Jan 2027 16:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JscElu0m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A9D91F000C4;
-	Sat,  2 Jan 2027 16:30:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xd7rEJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6541F000EC;
+	Sat,  2 Jan 2027 16:30:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798907416;
-	bh=MT1Y3alCrzWP9mjgn+cI5TuEtCKMPHjOvncLSqyQiHE=;
+	s=k20260515; t=1798907424;
+	bh=jgz1y97yPCFA2aVtO3cYo2kxeHUoFTf1tRIEkZjS7uw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JscElu0mWhapuJfbwbKINlN/OGRv0BzsuV7mSynugnqrOvtPijmd2fJvWn5GuHHLz
-	 Rg+5piaNzwOaTcG/0HyaZmVM7qaeizYO0l0HDmqlngNag6jN3DZkn3nHHVVMLyZNO9
-	 b9kXSrYefiyLvek6675aUGApkhUjrPI5kXT1R4YxhjL3rypfNnTx4NZG2HDBiKfHf2
-	 FvN1EgErtJu8qw9fbTyt8oLTqh//EOWHrLENsC69EwcN7MTCETnptwEzBMTnJnoF/v
-	 ym6rOoQPjdzJ4VeSwoFn8K0Nz4AAEjiTVG0yinaxXLUhUvu0uRV8JX5did2o/WIXBZ
-	 y6cjBTw81TI1w==
+	b=T0Xd7rEJc6ZHXPoTM/a2pMgsr2oZ+lxKcPcYI79lXvbLk2Fh6io72PqWykuuEvo8Y
+	 2amEf4Iv6I39bzK/fomPOXNQSon66WRraPw7qiMooq6y44KPB0okqHe9SHPxaoWYPv
+	 CoGyApmjEWfOoVrM1OXzg3YwWR0/eSSTNtnQFkcHV0DzYRBy4dnzYnmzYIlz4Jh4KY
+	 Ukn3K7f/XzpuirTvZdhBL0472pQKNF1LvkXbi14L8HJ/SoyiICpjOCY560VPLFkyYH
+	 NKbtQmMd3RDfkR8nPAZRijVMwYviWiXlettLqyBbOUUUbmngQBLWhT2pGwaYAMZkZO
+	 fS+DCFw67u4KA==
 From: Sasha Levin <sashal@kernel.org>
-To: Robert Kolchmeyer <rkolchmeyer@google.com>,
-	stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jiawen Liu <liu1298662399@gmail.com>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Pavan Kumar Linga <pavan.kumar.linga@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	intel-wired-lan@lists.osuosl.org,
 	netdev@vger.kernel.org,
-	Joshua Hay <joshua.a.hay@intel.com>,
-	Emil Tantilov <emil.s.tantilov@intel.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Kevin Berry <kpberry@google.com>,
-	Brian Vazquez <brianvv@google.com>,
-	Madhu Chittim <madhu.chittim@intel.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Samuel Salin <Samuel.salin@intel.com>
-Subject: Re: [PATCH 6.18] idpf: avoid calling get_rx_ptypes for each vport
-Date: Sat,  2 Jan 2027 11:29:56 -0500
-Message-ID: <2027-01-01-1-daily-reply-0005@kernel.org>
+	ipsec@lists.linux.dev,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	Jeremy.Jean@oss.cyber.gouv.fr,
+	edumazet@kernel.org
+Subject: Re: [PATCH 6.12.y v2] inet: frags: prevent acceptance of partially authenticated reassembly
+Date: Sat,  2 Jan 2027 11:30:02 -0500
+Message-ID: <2027-01-01-1-daily-reply-0011@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230182504.1117948-1-rkolchmeyer@google.com>
-References: <20261230182504.1117948-1-rkolchmeyer@google.com>
+In-Reply-To: <20270101074558.578-1-liu1298662399@gmail.com>
+References: <20270101074558.578-1-liu1298662399@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,10 +66,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 10:25:02AM -0800, Robert Kolchmeyer wrote:
-> commit 822cd0923344f03bb568f8a675fd1b955f9e858c upstream.
+On Fri, Jan 01, 2027 at 11:45:58AM +0400, Jiawen Liu wrote:
+> [ Upstream commit 6fb4e32f2ce3234ae0c416872e911706a3484430 ]
 
-Queued for 6.18, thanks.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
