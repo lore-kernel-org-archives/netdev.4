@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798892248;
-	b=chYh1K1dcNrNSvng5+zwq805hb+rLaMOOmXmGukCVZcK1R5KymThVbCaiNCq7HavrKjg
-	 +fVurSFbD0c4cmx7PayX+YkSD0rMu3QeRbQn2mK3cKe5BvBpGPm0PjSLe1gDt/1bUID51
-	 cFCULCB9LiTfny4U9rRQYRh30g6/8pnscxL3ZyfeBnU6mfjXkaf573yPNLfwrHRWnwSe/
-	 7nYWkbrXeVeYKl4MaPjsOUNe1kNorRgcyirUzOiWDJU9xBcmQzRe8EaVdy5MxQnzEzFD9
-	 jcGF0FKH+Bpixjs2sHolyKIIHpuy2eGdziDhASTzgisvEk+QRaxhOnZjy318Ru91nMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798892248;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=peF9HTRXilBuJvFbYMRXUTdhqpCzWA8ffjoQTZ1UoNo=;
-	b=zjNtXDfGXlCct+xXnsidf/t2Q23cUxdXbucUwt+p3YxDFG0YqZLkJjBQvWGLq8LsW1VX
-	 LNq5Xp7O3s7aTDn5dks2RW+eck7aoBhizOL/Lf54guk08uv2rAeksHj1LSsk7FI5sIuRE
-	 GX98AW31aRE1M5cciuWm1bnytmdgl1CdJMXBZ52uvoZXqXy4qIAOnIlhor5Dowz/bwnvd
-	 xjlOpCuBArAHFkaQkIdODKyA2Pcj6FuPAEyA+MYrx2LQYgJ7UV9tH6xHcHobZP+C1oNeY
-	 HJvwm6qg9pRErT/8awZAXp2Hpc1dM33uLXdFuIXvh7J1ThnltkzuFHxWGvI7RnxRBKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=m0AED9HB;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798892457;
+	b=rSjY2kUAIw+UK2/SIFZpLVqJtw+MJ88WmhfY3Ae6xIYUjmxcAWjrdPFjkA2OmaOrsf4m
+	 XVAftyEPoZyUazBfsO7JknonY4iPAv25rfM/DdtB/i5Gbv3k1/RScasJ5nQTbtBAIBLzh
+	 ljvFCDrO6EZCr2xb66xwezc8BKuK+SjsLbJT7qxpa5qlxM/Rc6H58V+5gSWBRZWcs+23T
+	 2a3IiTRihnfvPxlNNqyThANsfwUQAC+LP0e8NGfNahbwOsqmSZZuiT1Vfyvgc9JqxVytx
+	 yd2gEyF065k26QagrgacJoRzw44S1kPuIT9Emkv7puFr/saB92pcMgX4Xcaz+nCMVSg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798892457;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=YoCZVmw1N+PobYaVjU/oWQZrybH6Itf+IZal90468J8=;
+	b=bEpZCdwldWlZluev/4KFSGCiYNm8RRHzj47co3tEukBEOgBG+hdkFYeqvZcVwiyQUyY+
+	 haEx0JpN6Yldkfj2rylv2MgpnKlqjFSzZvFymf87ua1pInWNFG1qvdAKqd6QsGIMoiuDL
+	 6Mc2n64smho7Vq4nQ31+rYLvCyKn6fBSPtXzJvyRWCjLbzyGKDqg1tJ4nI+KGGWx2u2q8
+	 ZSopANcJYAhMMRWzL6UrR/bGJwIlAFe/DDG/71Q2KhPx1AtOEqDUJ+IqUZFcCHeVZSXGj
+	 vKIJQ+DfiQBJuP/Ysa27z9sRL3yTIT1TBK/lkgyZRDJdvcGnOh77fynjYI/ykpP5w3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kernelhacking.com;
+	spf=none smtp.mailfrom=kernelhacking.com;
+	dkim=pass header.d=kernelhacking-com.20260707.gappssmtp.com header.i=@kernelhacking-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=D0l0enKE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90891606A31F
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 12:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90891606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B09606A683
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 12:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B09606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kernelhacking.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=kernelhacking.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=m0AED9HB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=peF9HTRXilBuJvFbYMRXUTdhqpCzWA8ffjoQTZ1UoNo=;
-	b=m0AED9HBXgVR5R4Vgp/rAV/ZCvsQOsbRfhylqZaqduwUlUcaXsR5zGfPmWQpwj
-	G3u9+WlQHRJ3kT/uuXUnnTWeZHoGcQvIVdkrXCLYNF8RzyHZLYnlftVI8xwOOfma
-	KzFguH27eXyo8h8V0ZFodqaeyBIIBRsbyY44HcjmS5vDw=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDnL1OI6jhrLFP9Sg--.21376S2;
-	Sat, 02 Jan 2027 20:16:10 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: <anthony.l.nguyen@intel.com>, <przemyslaw.kitszel@intel.com>,
- <jacob.e.keller@intel.com>
-Cc: <aleksander.lobakin@intel.com>, <maciej.fijalkowski@intel.com>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <intel-wired-lan@lists.osuosl.org>,
- <netdev@vger.kernel.org>
-Subject: [PATCH net v2] i40e: validate DDP profile layout and section bounds
-Date: Sat, 02 Jan 2027 20:16:07 +0800
-Message-ID: <179889216755.16.4099989161284151507@163.com>
-In-Reply-To: <179870920765.26450.771106125160111900@163.com>
-References: <179870920765.26450.771106125160111900@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=kernelhacking-com.20260707.gappssmtp.com header.i=@kernelhacking-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=D0l0enKE
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5603d476bc8so106898661cf.1
+        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 04:20:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798892456; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dGdwg3xA1PIZrwcmkz24q16NyBJzqXnTI5jD15SoL2zU/3CQj1aaLazUBFK4N/rqjZ
+         yVT1s6hMHUshPDUnmqUzhy4bmXwuHiEgURUFRh9DH/TVR92I9vbXOvhS928smmY3EyXv
+         9dZh8gItAvmCHGRFXyEjhKhBHIC7947znqUoRj0KRdqz/WbIpeKG+KEzhXqjBMW747hR
+         8kiaGuh45MkZQBTUv4Yzt0md0DIA2KJy2gUYFmSqWxMC01ITL3tPxx1oHFSfH/zhNOLZ
+         9JF4vReEU6c3cngFEnP/Veouc2PtvfctocmRgNyzOzeVdhxJQGc7WrEgTGcG9pm2fRjL
+         xs4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=YoCZVmw1N+PobYaVjU/oWQZrybH6Itf+IZal90468J8=;
+        fh=xIQKVwvOQKyNnLkgpM+LfYP6KMTLrcz+nxfXzbIQD+w=;
+        b=n+IWqTe36fzhhwXKtRRP8TaiRXjqjSQlUx3xaM8SHG7B7QWpgXqNQmhZ6F3jTXwSl1
+         9qVpqnm2z65+hDxDzI3Lrxo8cItEjFs7lguigQgkE/WWBjGuAEhjD2fZqENVIwKv1ppO
+         KLmslF6xmlTiW9cojK6XHk3jgqzmee0Dq0o4A9c3NWc7iMa8gvPCRLUP77n+TgHndban
+         vKopHI6YT41RGSJc6nVNg7VVxXDL3UEC80MM+ykMjXyzp6rBTNnqaDDjQTXnpeu3xXnz
+         ZMjjmywa+6zruRBWjdkisK5lniVhhGO40ACtDx0MJ+e5Zn3U8i8+P2K+JYCYILjMLM7q
+         Hwqg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernelhacking-com.20260707.gappssmtp.com; s=20260707; t=1798892456; x=1799497256; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YoCZVmw1N+PobYaVjU/oWQZrybH6Itf+IZal90468J8=;
+        b=D0l0enKEJ/tOD8iirehbfevKao5EvKv5BLxmNNpSq8tjXyN/Y9FhEyqxVncBTCGZvu
+         mdQFK06HXA4qiIEjv59kqplt+pCOLgA1wWmAiliNA7zN77ITHpBaRJsRMQGR3U69qy41
+         6ZaU0A4wk9xqIm4hkMKL1Cb8OS6Rz2fxJGWRnbPf5s0Kxq/c3fs0NLoAg44qNmxv+inz
+         jnyuhcvXcT7x40zHR9jWLNeUcYvpHAKAiFfO6IUj714S6r8WTxt4l/TnJBtTgBFZdFO4
+         1C7fR2Ft8FB9pkJRjK0dLbvpyVFQQ78JR5A8py908eBo4A02/QHBTimyslTpO+9fFWge
+         7KwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798892456; x=1799497256;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YoCZVmw1N+PobYaVjU/oWQZrybH6Itf+IZal90468J8=;
+        b=Dh7GdQWnUvstq/wRZtjIE/pudTphf+V1iQUQSozhDfJIm/BgdtpuHg+GqJmswsTcVD
+         fnCAgEFt1TTUfkwOQi/MTVWP6H/78X+cZMgQ+Pja3YwvVfnvbj0vRzsEsoZGtWNXdFu1
+         m/dZZD4AcRm0lSPOkDlrFguHPyvcBjhoFyASPFSmHKeYDq5LWFz1OPLfgxiO6T9Pd2K4
+         aPEpwrTHP44EKV0FWQcVsuuIqTu+j3YfkLwzwvTk3BaSuUVaIkbs2I7qOf2nNh2VnXv0
+         dgxLpM3JZ8D60nr9R8X1kZRYjDVr47kR3rck2PZrGODe2G0EgVcgEUhFO5xq5O7KPfsx
+         rxbw==
+X-Forwarded-Encrypted: i=1; AL+hErGstT1A8IUus/VQzj8FvqR5Y6pDKDJCQUBbCwSlq7N7X0R4Rqbj/Fu13yD1lgFGFNBmrlBVc0E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERYWoM+2pgO/OHjCE6m79Two1732sSFNZNRB7n6Ay0dhp5k6Sy
+	uwee7PpOwKb+d7G5ROboZFX67piPa6fpr0jj/90GlfLCzzATISl79De1ZnSH7nTho2qn+6uk05E
+	dVvrDD24obl539NRX0IS2E9UNM0YmN54ommWCH+shww==
+X-Gm-Gg: AZFdTZfCROXGcx08XMFSkwhMCJpRTnA544258x9TJ8t/NBsiMlsbdMV1jYKnxf+N6j3
+	3Db73AkxHPNFPUkPgyMDAOmmlVA9v92L6jsFeuEjt3NtB42/ehLUiYUl8pXfnl4HqNSlVyKAsue
+	PC6+ECC7iLMMLWdxTvkgEqPFdyV2wVTBO45d0csn2J++P6o7ojjBCKXoHTsMadpvjETiRr40QaU
+	8B01CT/QJVYUusmaUyBcQAqDGAkOrc2rIiA1YAoOo1BJ/b7bIkp9SPufnwUucA8eL2OCe1Ra9K6
+	QSHOquQx5OM6oRkEhcaxmsAi4tOUhLjKxNL3qdqTD1Z43FhsWrmW/fTqZ1a1R+p2w+STr9xcCtA
+	IIrG1ig0eY4HNvUIqRPJQNgTyzuUnnYpF6t0Z/7D+LD+qe3RNV4Mg1WScMN1bYcHvjBm88kFNU3
+	SU3FovtHYXlZhzcuL0bWR7QrgcefXfI7Klaj+z6HE+A1AMG3s+9nrd4JNByZ1E+ISz14FJbyZpm
+	5D0gLNx7NCFDXWnNmL7
+X-Received: by 2002:a05:622a:5cf:b0:562:4c33:d4a4 with SMTP id
+ d75a77b69052e-5624c33d63amr225980561cf.1.1798892456069; Sat, 02 Jan 2027
+ 04:20:56 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,339 +103,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wDnL1OI6jhrLFP9Sg--.21376S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3urWrAr1UAw4kurykXF1kXwb_yoWDuryxpF
-	y5WFyUKr1ktrnrG34UXF48uF4rK39xJFy3W3sxWasYywnIqF4vga1UKFWFyFn8urWkAw1a
-	yw1DuFWrArWkZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jFv38UUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7grFBGs46orZtgAA35
+From: Rodrigo Branco <rodrigo@kernelhacking.com>
+Date: Sat, 2 Jan 2027 09:20:45 -0300
+X-Gm-Features: Aa3M54q1E3oTLR2N8oI121dfuH2QoAEJ4riSEhxayfIT9GpOpKezmi9lIdFnzIM
+Message-ID: <CAL6-1qVMrDoxYE6O2ZhofDQK4MZ3NyJNZZPb9_jRhDEBd=2TxQ@mail.gmail.com>
+Subject: [PATCH net] net/rds: prevent potential spectre v1 gadget in rds_set_transport()
+To: achender@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	netdev@vger.kernel.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
+Content-Type: text/plain; charset="UTF-8"
 
-i40e DDP loading trusts profile metadata from the firmware file:
-device_table_count, the NVM count, section_count, and section offsets are
-used to calculate pointers without checking that they fit within the
-profile buffer.  i40e_ddp_is_pkg_hdr_valid() also accepts segment offsets
-whose generic segment header extends past the end of the package, and its
-size calculation can overflow 32 bits.
+rds_set_transport() copies t_type from user space and checks it
+against RDS_TRANS_COUNT. rds_trans_get() then uses it as an index into
+transports[] and rds_trans_modules[]. If the CPU mispredicts the
+check, both arrays can be read out of bounds speculatively, and the
+value read
+from transports[] is dereferenced.
 
-Pass the remaining profile buffer size into profile validation and verify
-the device table, NVM table, section table, section headers, AQ datalen,
-and MMIO section sizes before dereferencing them.  Validate the metadata
-and profile segment headers and keep the top-level segment size arithmetic
-safe on 32-bit size_t builds as well.  Check the package minimum size
-before reading the version field.
+Any user who can open an RDS socket can reach this code.
 
-Fixes: cdc594e00370 ("i40e: Implement DDP support in i40e driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Harden t_type with array_index_nospec() after the check, which covers
+both arrays.
+
+In a user space model of this code on an Intel Xeon, the dereference
+never ran before the check was resolved. Build tested on x86-64.
+
+Fixes: d97dac54bf83 ("net/rds: Add setsockopt support for SO_RDS_TRANSPORT")
 ---
-v2:
-- Bound segment_count before size arithmetic to avoid 32-bit size_t overflow.
-- Use nvm_cnt >= ... instead of nvm_cnt + 1 to avoid 32-bit wraparound.
+net/rds/af_rds.c | 2 ++
+1 file changed, 2 insertions(+)
 
---- a/drivers/net/ethernet/intel/i40e/i40e_common.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_common.c
-@@ -4895,27 +4895,43 @@
-  * @profile: pointer to the profile segment of the package to be validated
-  * @track_id: package tracking id
-  * @rollback: flag if the profile is for rollback.
-+ * @profile_size: remaining size of the buffer starting at @profile.
-  *
-- * Validates supported devices and profile's sections.
-+ * Validates supported devices, profile layout, and profile sections.
-  */
- static int
- i40e_validate_profile(struct i40e_hw *hw, struct i40e_profile_segment *profile,
--		      u32 track_id, bool rollback)
-+		      u32 track_id, bool rollback, size_t profile_size)
- {
- 	struct i40e_profile_section_header *sec = NULL;
-+	struct i40e_profile_aq_section *aq;
- 	struct i40e_section_table *sec_tbl;
- 	u32 vendor_dev_id;
- 	int status = 0;
--	u32 dev_cnt;
-+	u32 dev_cnt, nvm_cnt, sec_cnt;
- 	u32 sec_off;
- 	u32 i;
-+	size_t table_off, sec_tbl_off, sec_arr_off;
- 
- 	if (track_id == I40E_DDP_TRACKID_INVALID) {
- 		i40e_debug(hw, I40E_DEBUG_PACKAGE, "Invalid track_id\n");
- 		return -EOPNOTSUPP;
- 	}
- 
-+	if (profile_size < sizeof(*profile)) {
-+		i40e_debug(hw, I40E_DEBUG_PACKAGE, "Invalid profile size\n");
-+		return -EINVAL;
-+	}
-+
- 	dev_cnt = profile->device_table_count;
-+	table_off = sizeof(*profile);
-+	if (dev_cnt > (profile_size - table_off) /
-+			sizeof(profile->device_table[0])) {
-+		i40e_debug(hw, I40E_DEBUG_PACKAGE,
-+			   "Invalid device table count\n");
-+		return -EINVAL;
-+	}
-+
- 	for (i = 0; i < dev_cnt; i++) {
- 		vendor_dev_id = profile->device_table[i].vendor_dev_id;
- 		if ((vendor_dev_id >> 16) == PCI_VENDOR_ID_INTEL &&
-@@ -4928,12 +4944,42 @@
- 		return -ENODEV;
- 	}
- 
--	I40E_SECTION_TABLE(profile, sec_tbl);
-+	table_off += (size_t)dev_cnt * sizeof(profile->device_table[0]);
-+	if (profile_size - table_off < sizeof(nvm_cnt)) {
-+		i40e_debug(hw, I40E_DEBUG_PACKAGE, "Invalid NVM table\n");
-+		return -EINVAL;
-+	}
-+	nvm_cnt = *(u32 *)((u8 *)profile + table_off);
-+	if ((size_t)nvm_cnt >=
-+		(profile_size - table_off) / sizeof(u32)) {
-+		i40e_debug(hw, I40E_DEBUG_PACKAGE, "Invalid NVM table count\n");
-+		return -EINVAL;
-+	}
-+	sec_tbl_off = table_off + ((size_t)nvm_cnt + 1) * sizeof(u32);
-+	if (profile_size - sec_tbl_off < sizeof(u32)) {
-+		i40e_debug(hw, I40E_DEBUG_PACKAGE, "Invalid section table\n");
-+		return -EINVAL;
-+	}
-+	sec_tbl = (struct i40e_section_table *)((u8 *)profile + sec_tbl_off);
-+	sec_cnt = sec_tbl->section_count;
-+	sec_arr_off = sec_tbl_off + sizeof(u32);
-+	if (sec_cnt > (profile_size - sec_arr_off) / sizeof(u32)) {
-+		i40e_debug(hw, I40E_DEBUG_PACKAGE,
-+			   "Invalid section count\n");
-+		return -EINVAL;
-+	}
- 
--	/* Validate sections types */
--	for (i = 0; i < sec_tbl->section_count; i++) {
--		sec_off = sec_tbl->section_offset[i];
--		sec = I40E_SECTION_HEADER(profile, sec_off);
-+	/* Validate section types and boundaries */
-+	for (i = 0; i < sec_cnt; i++) {
-+		sec_off = ((u32 *)((u8 *)profile + sec_arr_off))[i];
-+		if (sec_off > profile_size ||
-+		    profile_size - sec_off < sizeof(*sec)) {
-+			i40e_debug(hw, I40E_DEBUG_PACKAGE,
-+				   "Invalid section offset\n");
-+			return -EINVAL;
-+		}
-+		sec = (struct i40e_profile_section_header *)
-+			((u8 *)profile + sec_off);
- 		if (rollback) {
- 			if (sec->section.type == SECTION_TYPE_MMIO ||
- 			    sec->section.type == SECTION_TYPE_AQ ||
-@@ -4950,6 +4996,32 @@
- 				return -EOPNOTSUPP;
- 			}
- 		}
-+
-+		if (sec->section.type == SECTION_TYPE_AQ) {
-+			if (profile_size - sec_off - sizeof(*sec) < sizeof(*aq)) {
-+				i40e_debug(hw, I40E_DEBUG_PACKAGE,
-+					   "Invalid AQ section\n");
-+				return -EINVAL;
-+			}
-+			aq = (struct i40e_profile_aq_section *)&sec[1];
-+			if (aq->datalen >
-+				profile_size - sec_off - sizeof(*sec) - sizeof(*aq)) {
-+				i40e_debug(hw, I40E_DEBUG_PACKAGE,
-+					   "Invalid AQ section data\n");
-+				return -EINVAL;
-+			}
-+		}
-+
-+		if (sec->section.type == SECTION_TYPE_MMIO ||
-+		    sec->section.type == SECTION_TYPE_RB_MMIO) {
-+			if (sec->section.size >
-+				profile_size - sec_off - sizeof(*sec) ||
-+				sec->section.size > 0xFFFFU - sizeof(*sec)) {
-+				i40e_debug(hw, I40E_DEBUG_PACKAGE,
-+					   "Invalid MMIO section size\n");
-+				return -EINVAL;
-+			}
-+		}
- 	}
- 
- 	return status;
-@@ -4960,12 +5032,13 @@
-  * @hw: pointer to the hardware structure
-  * @profile: pointer to the profile segment of the package to be downloaded
-  * @track_id: package tracking id
-+ * @profile_size: remaining size of the buffer starting at @profile.
-  *
-  * Handles the download of a complete package.
-  */
- int
- i40e_write_profile(struct i40e_hw *hw, struct i40e_profile_segment *profile,
--		   u32 track_id)
-+		   u32 track_id, size_t profile_size)
- {
- 	struct i40e_profile_section_header *sec = NULL;
- 	struct i40e_profile_aq_section *ddp_aq;
-@@ -4976,7 +5049,8 @@
- 	u32 sec_off;
- 	u32 i;
- 
--	status = i40e_validate_profile(hw, profile, track_id, false);
-+	status = i40e_validate_profile(hw, profile, track_id, false,
-+				       profile_size);
- 	if (status)
- 		return status;
- 
-@@ -5023,12 +5097,13 @@
-  * @hw: pointer to the hardware structure
-  * @profile: pointer to the profile segment of the package to be removed
-  * @track_id: package tracking id
-+ * @profile_size: remaining size of the buffer starting at @profile.
-  *
-  * Rolls back previously loaded package.
-  */
- int
- i40e_rollback_profile(struct i40e_hw *hw, struct i40e_profile_segment *profile,
--		      u32 track_id)
-+		      u32 track_id, size_t profile_size)
- {
- 	struct i40e_profile_section_header *sec = NULL;
- 	struct i40e_section_table *sec_tbl;
-@@ -5038,7 +5113,8 @@
- 	u32 sec_off;
- 	int i;
- 
--	status = i40e_validate_profile(hw, profile, track_id, true);
-+	status = i40e_validate_profile(hw, profile, track_id, true,
-+				       profile_size);
- 	if (status)
- 		return status;
- 
---- a/drivers/net/ethernet/intel/i40e/i40e_ddp.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_ddp.c
-@@ -221,19 +221,12 @@
- 				      size_t size_huge)
- {
- 	u32 size = 0xFFFFFFFFU & size_huge;
--	u32 pkg_hdr_size;
-+	size_t pkg_hdr_size;
- 	u32 segment;
- 
- 	if (!pkg_hdr)
- 		return false;
- 
--	if (pkg_hdr->version.major > 0) {
--		struct i40e_ddp_version ver = pkg_hdr->version;
--
--		netdev_err(netdev, "Unsupported DDP profile version %u.%u.%u.%u",
--			   ver.major, ver.minor, ver.update, ver.draft);
--		return false;
--	}
- 	if (size_huge > size) {
- 		netdev_err(netdev, "Invalid DDP profile - size is bigger than 4G");
- 		return false;
-@@ -243,8 +236,21 @@
- 		netdev_err(netdev, "Invalid DDP profile - size is too small.");
- 		return false;
- 	}
-+	if (pkg_hdr->version.major > 0) {
-+		struct i40e_ddp_version ver = pkg_hdr->version;
- 
--	pkg_hdr_size = sizeof(u32) * (pkg_hdr->segment_count + 2U);
-+		netdev_err(netdev, "Unsupported DDP profile version %u.%u.%u.%u",
-+			   ver.major, ver.minor, ver.update, ver.draft);
-+		return false;
-+	}
-+
-+	if (pkg_hdr->segment_count >
-+	    (size - sizeof(*pkg_hdr)) / sizeof(u32)) {
-+		netdev_err(netdev, "Invalid DDP profile - too many segments");
-+		return false;
-+	}
-+	pkg_hdr_size = sizeof(*pkg_hdr) +
-+		       (size_t)pkg_hdr->segment_count * sizeof(u32);
- 	if (size < pkg_hdr_size) {
- 		netdev_err(netdev, "Invalid DDP profile - too many segments");
- 		return false;
-@@ -258,7 +264,8 @@
- 				   segment);
- 			return false;
- 		}
--		if (pkg_hdr_size > offset || offset >= size) {
-+		if (pkg_hdr_size > offset || offset > size ||
-+		    size - offset < sizeof(struct i40e_generic_seg_header)) {
- 			netdev_err(netdev,
- 				   "Invalid DDP profile %u segment offset",
- 				   segment);
-@@ -292,6 +299,7 @@
- 	struct i40e_vsi *vsi = np->vsi;
- 	struct i40e_pf *pf = vsi->back;
- 	u32 track_id;
-+	size_t metadata_off, profile_off;
- 	int istatus;
- 	int status;
- 
-@@ -313,6 +321,13 @@
- 		return -EINVAL;
- 	}
- 
-+	metadata_off = (const u8 *)metadata_hdr - data;
-+	if (metadata_off > size ||
-+	    size - metadata_off < sizeof(*metadata_hdr)) {
-+		netdev_err(netdev, "Invalid metadata segment in DDP recipe.");
-+		return -EINVAL;
-+	}
-+
- 	track_id = metadata_hdr->track_id;
- 	profile_hdr = (struct i40e_profile_segment *)
- 		i40e_find_segment_in_package(SEGMENT_TYPE_I40E, pkg_hdr);
-@@ -321,6 +336,13 @@
- 		return -EINVAL;
- 	}
- 
-+	profile_off = (const u8 *)profile_hdr - data;
-+	if (profile_off > size ||
-+	    size - profile_off < sizeof(*profile_hdr)) {
-+		netdev_err(netdev, "Invalid profile segment in DDP recipe.");
-+		return -EINVAL;
-+	}
-+
- 	pinfo.track_id = track_id;
- 	pinfo.version = profile_hdr->version;
- 	if (is_add)
-@@ -360,7 +382,8 @@
- 
- 	/* Load profile data */
- 	if (is_add) {
--		status = i40e_write_profile(&pf->hw, profile_hdr, track_id);
-+		status = i40e_write_profile(&pf->hw, profile_hdr, track_id,
-+					    size - profile_off);
- 		if (status) {
- 			if (status == -ENODEV) {
- 				netdev_err(netdev,
-@@ -371,7 +394,8 @@
- 			return -EIO;
- 		}
- 	} else {
--		status = i40e_rollback_profile(&pf->hw, profile_hdr, track_id);
-+		status = i40e_rollback_profile(&pf->hw, profile_hdr, track_id,
-+					       size - profile_off);
- 		if (status) {
- 			netdev_err(netdev, "Failed to remove DDP profile.");
- 			return -EIO;
---- a/drivers/net/ethernet/intel/i40e/i40e_prototype.h
-+++ b/drivers/net/ethernet/intel/i40e/i40e_prototype.h
-@@ -448,10 +448,10 @@
- 			     struct i40e_package_header *pkg_header);
- int
- i40e_write_profile(struct i40e_hw *hw, struct i40e_profile_segment *i40e_seg,
--		   u32 track_id);
-+		   u32 track_id, size_t profile_size);
- int
- i40e_rollback_profile(struct i40e_hw *hw, struct i40e_profile_segment *i40e_seg,
--		      u32 track_id);
-+		      u32 track_id, size_t profile_size);
- /* i40e_ddp */
- int i40e_ddp_flash(struct net_device *netdev, struct ethtool_flash *flash);
+diff --git a/net/rds/af_rds.c b/net/rds/af_rds.c
+index 021ce6830..b869dce7a 100644
+--- a/net/rds/af_rds.c
++++ b/net/rds/af_rds.c
+@@ -36,6 +36,7 @@
+#include <linux/gfp.h>
+#include <linux/in.h>
+#include <linux/ipv6.h>
++#include <linux/nospec.h>
+#include <linux/poll.h>
+#include <linux/uio.h>
+#include <net/sock.h>
+@@ -384,6 +385,7 @@ static int rds_set_transport(struct net *net,
+struct rds_sock *rs,
 
+if (t_type < 0 || t_type >= RDS_TRANS_COUNT)
+return -EINVAL;
++ t_type = array_index_nospec(t_type, RDS_TRANS_COUNT);
+
+/* RDS/IB is restricted to the initial network namespace */
+if (t_type != RDS_TRANS_TCP && !net_eq(net, &init_net))
+
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
