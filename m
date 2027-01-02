@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798906422;
-	b=hbm/K6fLUUTfcR4iNkjGdCoDZvnjW3ZSqe1nDlOAevZIpP0KdIFE0+8DatPj3rVcLC9k
-	 nZQ3QAtjqOvZvSwSEVwbwaeU271WPtRKLSo1l1U1K+DwmGMy2R9WNpfcu/gmXQpKCK8kB
-	 tnFGfUKT5c3GwU1yUVZS6N8SbyXE/Sz7gL/ykrgKy79SuQVysW2/+/ZGPmOJ0yBdb7Qpb
-	 qIQRuljDLaqMvNKPkTva+M5yAlfZ96YgVaLWgl5B89rLWQ+hoL8N+QT9sn7ss3GziKwpB
-	 TjF8vpW45X6JhY3Qk1IR+utTfcaA3cuDeiAtB3QIqDK2oj7AC3NU5St4jFg3pTqcXQA==
+	t=1798906529;
+	b=y0RMVD+KTu50VamrF9sukQYlatCC56HEU0XTidoGIsjBq2f2fOau/0dmk5PySDhFLJLX
+	 kEL51J8hxFci/qRw0kPpR3TPavOJE7Wo8g2grEyZ9IJJYnUKGBEfebvwE+MSL9uqVrfFj
+	 zcfmab387jxCqQcLG2+uM8YbAEVv9KwAq+BLr7sf0SrQfdgdxtlcrLfgboapuwuyS86eK
+	 SLyb1xeLgfZwtvBkrcIjy+Y3oV5i+pMYCHX6WjVr75iP01nd91ZLEcQzHFIFK3ejyv8y5
+	 yxCO5k0TCzEywbWv9QgLELsMkRbCSVHyd711gyH2si0ZbmcdCUNckQWXzFFOQ6g6JlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798906422;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QHM96KTnOV7V/PIJNoqPEuY+1HTjdpk9otKQidqHch0=;
-	b=lVUXQ+MeCL0A+lah3z0h2mHW/KEHe4S5lY9t77wTrE64HNnsZoKRrJFYexYHFEFgo1KM
-	 Qc8Pn0HEZoMq0L+hHIBYngCtStopt3F/djgCJ9ILKaoGxt2aVXnURh37oCVxxmi0wcEZP
-	 VF7v7Ou+nSm18WZ3pLYCdmtrES2L9uJcndWlcmHgsc0bjSu4dzEK/S95aBaCAnb0N+4pc
-	 KonqaQPGpJkmgcsgnG0jyHZp9K7Eb/w0w+VcCXjnO55xjA+svtcf98zQQv3LlGHKrIPuG
-	 2Efq4ayhm5t/8dHEfIKSqDnU6igLAdBldwcIyZBCl8E9knLj5rJmvDKXhsVapow5aiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798906529;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=8NBvNVoL0vNWfFahG6yM6JjuG70p3VEkia7gpegAUXA=;
+	b=JkVwmxpi1aT+lHHYTdZhNZ2ZxPAJljAx2l/NSrAObRIZO6Tm7eS7ZcAnZg695QcCfl4B
+	 nBIa6swIIs7sARKdPksDzonIVi3GY3WnvMyAgjKSSyZIYFG3N4sUQzM75g4FNQjJqwLiF
+	 cUiJujHpE5eWpKqn6FUl2GrBOrZrQl34K7oceX0cOZlX732yGOScxT/HZFChko/8jManP
+	 Yv4sdNH3gFki48l+Kwq79Tez8j5Zu4onXvwKCrBMecIv/QGsaqFjuY2I5qXBxXp4RBuHX
+	 GpafE5lb3pQUdMQDym/q7tmTFwGpNMTYuWSoK1/PSjJzE8Yeu1oE7WMvT+ym7zeD9dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0RDJr/Xu";
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kw79iNSg;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8160606A31F
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 16:13:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8160606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494DC606A31F;
+	Sat,  2 Jan 2027 16:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494DC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RDJr/Xu
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f29820c39fso3162082b3a.0
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 08:13:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798906421; x=1799511221; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QHM96KTnOV7V/PIJNoqPEuY+1HTjdpk9otKQidqHch0=;
-        b=0RDJr/XuFv7mJba9BPpWDonSmftkLAKdS4V08NMn52yDSmmGxFyxZ7V7NxcjQD/oVp
-         zLOfjfBCUWprISh1pRgvQElrxlrs8ABfgsZ8cOdSbQdsjcFmTD7IAk9hJHz04LzCuQ/c
-         bvW91ID/LCbkbUln17tqdebL0vUZiNvpAVInSpt/CiXp1oqVohQf2QeNMzaeecwGWOTn
-         1WhFnDlx0vdn29nvsSf/9RLZqiS9F8uIHuokGH9svJyP7rnbe8/nKjN60C1rpAtiMwoj
-         zn2zFz+S5qdFWuxIAQDb0NzSmvlKZkcPmVDMnhXBXnrZMdimD72UWdeJvmP0OOVn6Ip5
-         DBgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798906421; x=1799511221;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QHM96KTnOV7V/PIJNoqPEuY+1HTjdpk9otKQidqHch0=;
-        b=22dgoTqfkuBk7ljcyCAP7h0XpLJ/CZ24tu6KWgFsxT3oGBqa+zvPXjVuBxpe1jxOkp
-         trWc9MWRSQ5CqKG17vasUJXiN1HcT4/y8j+Qoxd3qc1M/j6XRFgciK1Cmc0S9biQxrBl
-         nKavhMDkAkm6XB9Jr+43aOzYLfEhWT9SdPnbG1GPXxEk/GqKm4zvDfyCTnknb34EY7to
-         ZYRfJMaCjMAEZHTKVxsKTIfc1PCr8DkjNvgCjZs+Cj8GJdP9SN+J9LJDekvuPvWu/vNU
-         VjsnSOSys9Q2HtmflOH0AerK1aoOZKgHoxXeMFwupcDJp8+kYHGL2iGbNmbI+mIx1wb8
-         D0Ew==
-X-Forwarded-Encrypted: i=1; AL+hErHlbhI0ViPF09CmcXOCCd4IjhxLAfLEng2jJPvMnanJOUGVmhRPanRGUBCvnUV6DsGqWKILTbM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMEFLlKpWwVz2vp9ZTbIq+dCuhkwCak8dLhzlQ0U7mvO0B3SqT
-	Lr7+r2H8iYN23jY0e6/gbZ6qLe4yQ/QpH0+QVPRqhI/NUZPKlQ5lHZNg
-X-Gm-Gg: AZFdTZfALWmCk80gAh+b2BQuhQ+R/Sk+vAh51Sh5EKxBCeDofXbRJ1aGsb5gy2BcJR8
-	Sbj6bweehl9um8JtjlhMO+oQGdHN2FmP8mYqM0mEvLkfI8QZ3HRm812fEdsNeXQIB1CGvFwPOyM
-	nUOyFVbC5q16GToUhfCwsEdNV/58fJmtUveUpKyrs5lDWil1Rw0YkqhcPT9keD65k5nzm9jz0qA
-	H+0SpdvnmVBv/wvZmLpRL/QNo8eQ3uTl0SryPUJy0G2vo/K+ev+X5Vtx5IXeK+BKWEuFHHpzvRu
-	iDpmiAmvMSGE38isWsk44xBe0hJrKYS/z667IUkn/ufkDIHYf6XxEfgTMPBw7hUzrtRT/30FCll
-	ypNW6XF/O0UX+lyzGFt/+ozAf66r5MHDY8OQfKBLK1/vmFZupbQJbTdyvfZQDRzS4wLV3N3Xcsf
-	NhbL9mhBx5cBtyhmYILOuN0hJyhZDZn/8tfC2WV3DTHmc5oIERtdYus9TWCh9Zd3qXyYewXnu4B
-	/lCzSeS2OZIzMitOSQLpvTSWju8pYE3varPNu966ZBiZA5EUsR0/9WEmrBGXSsoVWhSiN6CdxpH
-	DI0BozaSbtkQNRn9xG0+EXrOooIpFpZOLUXIzQTGjJfctpi5zwXwmHRn3zht
-X-Received: by 2002:a17:90b:3d92:b0:3ba:3145:1892 with SMTP id 98e67ed59e1d1-3bbbb48b26amr25479020a91.12.1798906420957;
-        Sat, 02 Jan 2027 08:13:40 -0800 (PST)
-Received: from vineet-kernel.. ([27.7.107.200])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm69554917a91.14.2027.01.02.08.13.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 08:13:40 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Daniel Borkmann <daniel@iogearbox.net>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Hanxiang Xu <xuhx@hust.edu.cn>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH RFC bpf] bpf: Don't queue skbs with the shared tunnel metadata_dst
-Date: Sat,  2 Jan 2027 16:00:58 +0000
-Message-ID: <20270102160058.3490621-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kw79iNSg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version:
+	Content-Type; bh=8NBvNVoL0vNWfFahG6yM6JjuG70p3VEkia7gpegAUXA=;
+	b=kw79iNSgzNRED3pGUL1vs6tc1UxBeXNbUvszNdmDq+9iDvuYG3aRseFNLn4MqC
+	Gq/4YbQehRPTc90dSuC+4+2rxtYjHf6YBP2S46ZsTD17rB+OZUOuzqvS34GKGyBH
+	m1NOkvsb3Zj+0jRo2uIkocNiOvXkAiT+xR4Iu4ySgBU1s=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDnL2iMIjlrM1X+Sg--.53497S2;
+	Sun, 03 Jan 2027 00:15:09 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: alex.aring@gmail.com,
+	miquel.raynal@bootlin.com
+Cc: kuba@kernel.org,
+	linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net v2] mac802154: enforce configured security levels on RX
+Date: Sat,  2 Jan 2027 16:15:08 +0000
+Message-Id: <20261231052805.c6b7a1705f604482@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261230111257.6a586338@kernel.org>
+References: <20261224073538.1581722-1-shawnq1@163.com> <20261230111257.6a586338@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,146 +64,257 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnL2iMIjlrM1X+Sg--.53497S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3AF4DGFykAw17tF13ZrWUArb_yoW3AF18pF
+	1DuF9xJ34kX347urnxXa1kWryYvw4Fv3yYyrZxJFn5Cr9Ivry8ZFWxZF1SqFy5tFZrZay5
+	ZFs8Gw45CwnrWa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j00PfUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzw3U4ms5Io2GkAAA3f
 
-bpf_skb_set_tunnel_key() writes the tunnel parameters into a per-CPU
-metadata_dst and points skb->dst at it. Each skb takes a reference, but
-the contents are not copied.
+Incoming LLSEC policy is not enforced consistently. Unsecured frames can
+bypass a configured nonzero security level, and secured frames can be
+accepted even when their security level is absent from the configured
+mask. MAC command rules also need to be selected by the command identifier.
 
-This is fine as long as the tunnel device transmits the skb before the
-helper runs again on that CPU. If the device has a qdisc which holds the
-skb, the next call on the same CPU overwrites the remote address, tunnel
-ID and tunnel options of the queued skb, and it is sent to the
-destination of the later packet. With netem or tbf on a collect_md vxlan
-or geneve device, a packet meant for one remote endpoint and VNI leaves
-for another one.
+Treat unsecured frames as level zero when a matching rule exists, while
+preserving acceptance of unsecured MLME traffic when no rule is configured.
+For secured frames, authenticate first, then select and enforce the
+policy using the decrypted command identifier where applicable. Update
+replay state only after authentication and policy checks succeed. Reject
+duplicate policy keys. Read coordinator parameters under the existing lock.
 
-Hanxiang Xu noted that this helper shares the scratch pattern of
-bpf_skb_set_xfrm_info(), which was fixed in commit 552253ba07f6
-("net: xfrm: interface: restore dst_orig on every xfrm interface") by
-allocating a metadata_dst per skb.
-
-Mark the per-CPU entries with a new DST_METADATA_SHARED flag, and give
-the skb its own copy with skb_tunnel_info_unclone() before it is handed
-to a qdisc. Devices without a queue, the default for tunnel devices, do
-not allocate anything.
-
-Found by reading the code. Reproduced, and the fix tested, in QEMU on
-arm64. No kernel modification or error injection was needed.
-
-Fixes: d3aa45ce6b94 ("bpf: add helpers to access tunnel metadata")
-Reported-by: Hanxiang Xu <xuhx@hust.edu.cn>
-Closes: https://lore.kernel.org/bpf/48129353.1960c.1a1859496bc.Coremail.xuhx@hust.edu.cn/
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+Fixes: 4c14a2fb5d14 ("mac802154: add llsec decryption method")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
+Changes in v2:
+- Preserve unsecured beacon/association traffic when no matching rule exists.
+- Select MAC command rules by command identifier and reject duplicate keys.
+- Apply the configured mask after authentication and defer replay-state
+  updates until policy validation succeeds.
+- Protect coordinator parameter reads with the existing lock.
 
-Notes:
-    Jamal, on Nov 20 you said you would track this one unless somebody
-    else wants it. I would like to take it. If you already have a fix, I
-    am happy to drop this and test yours instead.
-    
-    RFC for two reasons. The fix adds a check before every qdisc enqueue.
-    The alternative is to allocate in the helper, as was done for xfrm,
-    which also costs an allocation on devices without a queue. I am happy
-    to switch if that is preferred.
-    
-    Reproducer: a tcx egress program on a collect_md vxlan0 sets
-      10.1.0.2 -> remote 192.168.0.2, VNI 200
-      10.1.0.3 -> remote 192.168.0.3, VNI 300
-    Then add a qdisc, and ping both from CPU0, 100 ms apart:
-      tc qdisc add dev vxlan0 root netem delay 500ms
-    
-    Before (first packet, inner 10.1.0.2, sent to .3 with VNI 300):
-      IP 192.168.0.1.46456 > 192.168.0.3.4789: VXLAN, vni 300
-      IP 10.1.0.1 > 10.1.0.2: ICMP echo request
-      IP 192.168.0.1.37391 > 192.168.0.3.4789: VXLAN, vni 300
-      IP 10.1.0.1 > 10.1.0.3: ICMP echo request
-    
-    After:
-      IP 192.168.0.1.52608 > 192.168.0.2.4789: VXLAN, vni 200
-      IP 10.1.0.1 > 10.1.0.2: ICMP echo request
-      IP 192.168.0.1.38713 > 192.168.0.3.4789: VXLAN, vni 300
-      IP 10.1.0.1 > 10.1.0.3: ICMP echo request
-    
-    The same happens, and is fixed, with
-    "tbf rate 8kbit burst 200 latency 10s". Without a qdisc both packets are
-    correct before and after.
-    
-    With geneve and bpf_skb_set_tunnel_opt() setting an 8 byte option whose
-    data differs per remote, the option is overwritten too, with IPv4 and
-    with IPv6 remotes. Before, first packet, meant for .2, VNI 200, data
-    02000000:
-      192.168.0.1.29489 > 192.168.0.3.6081: Geneve, vni 0x12c,
-          options [... len 8 data 03000000]
-    After:
-      192.168.0.1.55633 > 192.168.0.2.6081: Geneve, vni 0xc8,
-          options [... len 8 data 02000000]
-    
-    Leak check with kmemleak: vxlan and geneve, three rounds each, about
-    4800 packets in total through netem (limit 5) and tbf, then the device
-    was deleted. No leaks, KASAN or refcount reports with the fix.
-    
-    Tested on the net tree at a3aa9c4fb370 with KASAN and PROVE_LOCKING. The
-    patch applies to the bpf tree at 204d9a620 but was not built there. Not
-    tested: allocation failure, performance.
+Tested: a temporary in-kernel QEMU harness called
+mac802154_llsec_decrypt() directly for unsecured data and MLME frames,
+level-zero and device-exempt overrides, duplicate command rules, and valid
+protected data frames with allowed and disallowed levels. This was a direct
+function test, not an over-the-air radio test. The modified llsec object builds
+with W=1.
 
- include/net/dst.h | 1 +
- net/core/dev.c    | 7 +++++++
- net/core/filter.c | 4 ++++
- 3 files changed, 12 insertions(+)
+ net/mac802154/llsec.c | 120 +++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 90 insertions(+), 30 deletions(-)
 
-diff --git a/include/net/dst.h b/include/net/dst.h
-index a692fe85f..6cd381be0 100644
---- a/include/net/dst.h
-+++ b/include/net/dst.h
-@@ -49,6 +49,7 @@ struct dst_entry {
- #define DST_XFRM_TUNNEL		0x0020
- #define DST_XFRM_QUEUE		0x0040
- #define DST_METADATA		0x0080
-+#define DST_METADATA_SHARED	0x0100
+diff --git a/net/mac802154/llsec.c b/net/mac802154/llsec.c
+index 32565f18897e5..4516bd60f71b7 100644
+--- a/net/mac802154/llsec.c
++++ b/net/mac802154/llsec.c
+@@ -492,12 +492,27 @@ llsec_find_seclevel(const struct mac802154_llsec *sec,
+ 	return NULL;
+ }
  
- 	/* A non-zero value of dst->obsolete forces by-hand validation
- 	 * of the route entry.  Positive values are set by the generic
-diff --git a/net/core/dev.c b/net/core/dev.c
-index c28fc8e41..ac8c15418 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -5069,6 +5069,13 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
- 
- 	trace_net_dev_queue(skb);
- 	if (q->enqueue) {
-+		if (skb_dst(skb) && (skb_dst(skb)->flags & DST_METADATA_SHARED) &&
-+		    !skb_tunnel_info_unclone(skb)) {
-+			dev_core_stats_tx_dropped_inc(dev);
-+			kfree_skb(skb);
-+			rc = -ENOMEM;
-+			goto out;
-+		}
- 		rc = __dev_xmit_skb(skb, q, dev, txq);
- 		goto out;
- 	}
-diff --git a/net/core/filter.c b/net/core/filter.c
-index a89c777a3..df07892a9 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -5157,6 +5157,8 @@ static const struct bpf_func_proto bpf_skb_set_tunnel_opt_proto = {
- static const struct bpf_func_proto *
- bpf_get_skb_set_tunnel_proto(enum bpf_func_id which)
- {
-+	int cpu;
++static bool llsec_seclevel_exists(const struct mac802154_llsec *sec,
++				  u8 frame_type, u8 cmd_frame_id)
++{
++	struct ieee802154_llsec_seclevel *pos;
 +
- 	if (!md_dst) {
- 		struct metadata_dst __percpu *tmp;
++	list_for_each_entry(pos, &sec->table.security_levels, list) {
++		if (pos->frame_type == frame_type &&
++		    (frame_type != IEEE802154_FC_TYPE_MAC_CMD ||
++		     pos->cmd_frame_id == cmd_frame_id))
++			return true;
++	}
++
++	return false;
++}
++
+ int mac802154_llsec_seclevel_add(struct mac802154_llsec *sec,
+ 				 const struct ieee802154_llsec_seclevel *sl)
+ {
+ 	struct mac802154_llsec_seclevel *entry;
  
-@@ -5165,6 +5167,8 @@ bpf_get_skb_set_tunnel_proto(enum bpf_func_id which)
- 						GFP_KERNEL);
- 		if (!tmp)
- 			return NULL;
-+		for_each_possible_cpu(cpu)
-+			per_cpu_ptr(tmp, cpu)->dst.flags |= DST_METADATA_SHARED;
- 		if (cmpxchg(&md_dst, NULL, tmp))
- 			metadata_dst_free_percpu(tmp);
+-	if (llsec_find_seclevel(sec, sl))
++	if (llsec_seclevel_exists(sec, sl->frame_type, sl->cmd_frame_id))
+ 		return -EEXIST;
+ 
+ 	entry = kmalloc_obj(*entry);
+@@ -529,17 +544,24 @@ int mac802154_llsec_seclevel_del(struct mac802154_llsec *sec,
+ static int llsec_recover_addr(struct mac802154_llsec *sec,
+ 			      struct ieee802154_addr *addr)
+ {
+-	__le16 caddr = sec->params.coord_shortaddr;
++	__le16 caddr, pan_id;
++	__le64 coord_hwaddr;
++
++	read_lock_bh(&sec->lock);
++	caddr = sec->params.coord_shortaddr;
++	pan_id = sec->params.pan_id;
++	coord_hwaddr = sec->params.coord_hwaddr;
++	read_unlock_bh(&sec->lock);
+ 
+-	addr->pan_id = sec->params.pan_id;
++	addr->pan_id = pan_id;
+ 
+ 	if (caddr == cpu_to_le16(IEEE802154_ADDR_BROADCAST)) {
+ 		return -EINVAL;
+ 	} else if (caddr == cpu_to_le16(IEEE802154_ADDR_UNDEF)) {
+-		addr->extended_addr = sec->params.coord_hwaddr;
++		addr->extended_addr = coord_hwaddr;
+ 		addr->mode = IEEE802154_ADDR_LONG;
+ 	} else {
+-		addr->short_addr = sec->params.coord_shortaddr;
++		addr->short_addr = caddr;
+ 		addr->mode = IEEE802154_ADDR_SHORT;
  	}
--- 
-2.43.0
+ 
+@@ -560,7 +582,9 @@ llsec_lookup_key(struct mac802154_llsec *sec,
+ 	if (key_id_mode == IEEE802154_SCF_KEY_IMPLICIT &&
+ 	    devaddr.mode == IEEE802154_ADDR_NONE) {
+ 		if (hdr->fc.type == IEEE802154_FC_TYPE_BEACON) {
++			read_lock_bh(&sec->lock);
+ 			devaddr.extended_addr = sec->params.coord_hwaddr;
++			read_unlock_bh(&sec->lock);
+ 			devaddr.mode = IEEE802154_ADDR_LONG;
+ 		} else if (llsec_recover_addr(sec, &devaddr) < 0) {
+ 			return NULL;
+@@ -738,18 +762,18 @@ int mac802154_llsec_encrypt(struct mac802154_llsec *sec, struct sk_buff *skb)
+ 	read_lock_bh(&sec->lock);
+ 
+ 	if (!sec->params.enabled) {
++		read_unlock_bh(&sec->lock);
+ 		rc = -EINVAL;
+-		goto fail_read;
++		goto fail;
+ 	}
++	read_unlock_bh(&sec->lock);
+ 
+ 	key = llsec_lookup_key(sec, &hdr, &hdr.dest, NULL);
+ 	if (!key) {
+ 		rc = -ENOKEY;
+-		goto fail_read;
++		goto fail;
+ 	}
+ 
+-	read_unlock_bh(&sec->lock);
+-
+ 	write_lock_bh(&sec->lock);
+ 
+ 	frame_ctr = be32_to_cpu(sec->params.frame_counter);
+@@ -781,8 +805,6 @@ int mac802154_llsec_encrypt(struct mac802154_llsec *sec, struct sk_buff *skb)
+ 
+ 	return rc;
+ 
+-fail_read:
+-	read_unlock_bh(&sec->lock);
+ fail:
+ 	rcu_read_unlock();
+ 	return rc;
+@@ -1009,14 +1031,48 @@ int mac802154_llsec_decrypt(struct mac802154_llsec *sec, struct sk_buff *skb)
+ 	struct ieee802154_llsec_key_id key_id;
+ 	struct mac802154_llsec_device *dev;
+ 	struct ieee802154_llsec_seclevel seclevel;
++	u8 cmd_frame_id = 0;
+ 	int err;
+ 	__le64 dev_addr;
+ 	u32 frame_ctr;
+ 
+ 	if (ieee802154_hdr_peek(skb, &hdr) < 0)
+ 		return -EINVAL;
+-	if (!hdr.fc.security_enabled)
++
++	if (!hdr.fc.security_enabled) {
++		read_lock_bh(&sec->lock);
++		if (!sec->params.enabled) {
++			read_unlock_bh(&sec->lock);
++			return 0;
++		}
++		read_unlock_bh(&sec->lock);
++
++		if (hdr.fc.type == IEEE802154_FC_TYPE_MAC_CMD &&
++		    skb_copy_bits(skb, 0, &cmd_frame_id, sizeof(cmd_frame_id)))
++			return -EINVAL;
++
++		rcu_read_lock();
++		/* Keep unsecured MLME frames working when no rule is configured. */
++		if (llsec_lookup_seclevel(sec, hdr.fc.type, cmd_frame_id,
++					  &seclevel) < 0) {
++			rcu_read_unlock();
++			return 0;
++		}
++
++		if (!(seclevel.sec_levels &
++		      BIT(IEEE802154_SCF_SECLEVEL_NONE))) {
++			dev = llsec_lookup_dev(sec, &hdr.source);
++			if (!seclevel.device_override || !dev ||
++			    !dev->dev.seclevel_exempt) {
++				rcu_read_unlock();
++				return -EINVAL;
++			}
++		}
++
++		rcu_read_unlock();
+ 		return 0;
++	}
++
+ 	if (hdr.fc.version == 0)
+ 		return -EINVAL;
+ 	if (hdr.sec.level == IEEE802154_SCF_SECLEVEL_NONE)
+@@ -1043,35 +1099,39 @@ int mac802154_llsec_decrypt(struct mac802154_llsec *sec, struct sk_buff *skb)
+ 		goto fail_dev;
+ 	}
+ 
+-	if (llsec_lookup_seclevel(sec, hdr.fc.type, 0, &seclevel) < 0) {
+-		err = -EINVAL;
++	frame_ctr = le32_to_cpu(hdr.sec.frame_counter);
++	if (frame_ctr == 0xffffffff) {
++		err = -EOVERFLOW;
+ 		goto fail_dev;
+ 	}
+ 
+-	if (!(seclevel.sec_levels & BIT(hdr.sec.level)) &&
+-	    (hdr.sec.level == 0 && seclevel.device_override &&
+-	     !dev->dev.seclevel_exempt)) {
++	dev_addr = dev->dev.hwaddr;
++	err = llsec_do_decrypt(skb, sec, &hdr, key, dev_addr);
++	llsec_key_put(key);
++	if (err)
++		goto fail;
++
++	/* Encrypted MAC command identifiers are available only after decrypt. */
++	if (hdr.fc.type == IEEE802154_FC_TYPE_MAC_CMD &&
++	    skb_copy_bits(skb, 0, &cmd_frame_id, sizeof(cmd_frame_id))) {
+ 		err = -EINVAL;
+-		goto fail_dev;
++		goto fail;
+ 	}
+ 
+-	frame_ctr = le32_to_cpu(hdr.sec.frame_counter);
++	if (llsec_lookup_seclevel(sec, hdr.fc.type, cmd_frame_id, &seclevel) < 0) {
++		err = -EINVAL;
++		goto fail;
++	}
+ 
+-	if (frame_ctr == 0xffffffff) {
+-		err = -EOVERFLOW;
+-		goto fail_dev;
++	if (!(seclevel.sec_levels & BIT(hdr.sec.level)) &&
++	    (!seclevel.device_override || !dev->dev.seclevel_exempt)) {
++		err = -EINVAL;
++		goto fail;
+ 	}
+ 
++	/* Commit the replay counter only after authentication and policy checks. */
+ 	err = llsec_update_devkey_info(dev, &key_id, frame_ctr);
+-	if (err)
+-		goto fail_dev;
+-
+-	dev_addr = dev->dev.hwaddr;
+-
+ 	rcu_read_unlock();
+-
+-	err = llsec_do_decrypt(skb, sec, &hdr, key, dev_addr);
+-	llsec_key_put(key);
+ 	return err;
+ 
+ fail_dev:
 
