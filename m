@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894853;
-	b=Pk2udkbfyr/plBjtuveQzf+cQS5kqPhpktoxJpGl7NDMGn+fKxFd0S/piiSMHshABX83
-	 iK5QlzJZajK3G7DLe+X7exuZteJLyBXJJMwhZnfs8lAD19+e/WlpOooDozGxkcTRWvuRp
-	 B4n8QlAvlUNKoAN9WcgpQCtzqFplnkEnkEzDdYlUwmjXtF00KcNsMf1JYWSEt6XGenIQd
-	 R3PsB4r8pfq/rCHHMmBksL+nWjwR+ukuxXbyZm6NHrhpj1iBCJ5UpwB5JadvAPuQVY+Vr
-	 bxdEkvXjSmk8HnJ8Q9RCV4yar/dmiavqjd+2s99nK/57YBJ1iJ7yJbYv3kL3/7jcWCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894853;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Gn9YYsTCwmQdqhBrVnqu6trA6zbQz0aV3iKxKHNDQIE=;
-	b=nb6wUYGsBgevqzKvPsWQngU3hYRA89zpG9cS9imhstFvehV1G7uoA7UdH4AZ2KKoD695
-	 Z/iNxlRzRVs6xQ9MtOHg8t0uIoyoZs68Uvowc7MyZuwmMdj3uJBrJUvuCwrnW4KtRJgk7
-	 7U69hz0UWSFSr3Ft8TpZhhLgDZtvRrYwzfUWGCvi5GSgB9qb4U2bs/IBgA1n+JRL0hf5B
-	 FKTS9787bP5yfSowhU1ttIXog1pjl+iOyXYe+b75Swti1CU/H7KQjtqaGYfmWiiRmZt6B
-	 SWtmdw5IEO/PLYSlmjqqTSSuQJdVqPT12QZYbI8C2bH+SMVm+IyyWWpabwHokCcP1fQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EM7FekfI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798895460;
+	b=PCm+vaGYpYkFTnPq8/G5QdJBPr5dFTQsaAe+WNKhajMfe5n1qjNcc7itwtOv9kCgMDFK
+	 LrB7b00xk8JYjIvpWVU6qd2lSSaD4ntiNatFBR6GWXVFHCeMtOzBiFarPasLFqz/D9B2U
+	 KuVniUktAHEdt9lteF44F8U08OQIXTHPzqyVOTRnoQyNH09IpjAnD9zJ4rBHonGU7NAwj
+	 xuD4HvDaTKBUnhuFvO8daLYtxyguWjjnvldBRzFaxPKNM0KxygWg/2aL5NSxXTTrAczeC
+	 1dabeLMOikPGt/Hm/P/AX7dWYK4Wzxs4AeFf6oIGcLnJW/YGWLqFML/MVkIt8hwbA5Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798895460;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=atrcS5jXJ+ZiSsL9hRQvhE5iGS21Bymh73seoznXSwc=;
+	b=f4LUBJgaaxuncAT3VLsU7IELxeaTa8R7Iw04hSU6aeLoCwGGmHWQyvvNrIgxbAwLS+J1
+	 g5YCJ0M5dbN7rOaL2tVaQzFDahaqts4kf986KuOMqYw1C47C0jF48KGU3ZD6YWIr2nZjj
+	 4HSFEFq626r7f6sU2wUvO67nqpSijI0lVVd97pDnesFPbZ+llu5BWTOZDVcYVp1H2g5T4
+	 8DjhgIRIoLbn6aAs9abdM3ZbWvSb5WoAQU5Ap1QMh+bs/p8quePX3aviECcvBdr8gE3O6
+	 2xDarqrgRYE93QDFAzP7FXaNcVZJChwBiXL50PJOeJdOuX2jJjm+67ax3TXey6R/TjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="cypIY/DQ";
+	arc=fail smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F48D606A31F;
-	Sat,  2 Jan 2027 13:00:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19000606A683
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 13:10:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19000606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EM7FekfI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD911F000C4;
-	Sat,  2 Jan 2027 13:00:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798894852;
-	bh=Gn9YYsTCwmQdqhBrVnqu6trA6zbQz0aV3iKxKHNDQIE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EM7FekfIafSLRZof2KZ5HZayvV482xc7WRrPPPdQ67kyW/UPFspL8fwY5HCbhPHxv
-	 kw9awmx6HW+aAHi2JXyVA0JojYF6X85XRMUIllfeY762ckjgK9dxgxHWCmIPgzmERb
-	 U8X58OOew9eAVj5jydFYNt4Azeqtfhlk+Zb9Pmr8viUNkAehT2uc7FY08mRS2fZX3R
-	 ok/3Fl5FJ/4s2JFC4/julPufBOrh06XG56YBeIwtt4n9ztW7/zke+sXbiKi+8iDpxh
-	 6O/w4I+a53wXGU7Cg3Z4qRj4WlC5y4WZ25HplE9KKz+ue5Wrcw8gEh5OtINOcOUV62
-	 kmsLYMcerNJIg==
-Subject:
- Re: [PATCH net] ppp: look up PPPIOCBRIDGECHAN target in the channel's netns
-From: netdev-bot+sashiko@kernel.org
-To: smorag@akamai.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, tparkin@katalix.com,
- linux-ppp@vger.kernel.org, netdev@vger.kernel.org, arcohen@akamai.com,
- stable@vger.kernel.org
-Date: Sat, 02 Jan 2027 13:00:51 +0000
-Message-ID: <179889485149.2435140.9649938620666218105@kernel.org>
-In-Reply-To: <20261229-p-22-v1-1-77aac5437420@akamai.com>
-References: <20261229-p-22-v1-1-77aac5437420@akamai.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cypIY/DQ
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-56241d72ad7so1140421cf.0
+        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 05:10:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798895459; cv=none;
+        d=google.com; s=arc-20260327;
+        b=d+oqJM1EQQB+WGPjWACFH9OH5XnpITIPVD+1/W2XOsIU6WYiLphqHeGlA9VPM8FWfu
+         fFAgc5EGQnRsZR83NmRjM4CHYgLftWjT/y0XJNAFp4HABm+3MDiFSVIKaQ3lEEQDG5Jk
+         MsPThJBmc1zPbJ9XQA7Fye9q45CeA8Y26qtyStGhccMW2wLGz3b8XvCBXdQ1x1eQskgO
+         9EoCQI4gtiTFbEF890TJ81/+F5dYZ2WR965W4zccctNfweoE76s/7sMSofxseuetUy/l
+         mYYAkHvFDD6A9xjpUmNAlksbyxKauzlEIncoN5M4MSxooIcNDxJSXEJU4/13Q7/Y9p5d
+         771Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=atrcS5jXJ+ZiSsL9hRQvhE5iGS21Bymh73seoznXSwc=;
+        fh=MoeS61R28xz+ulOm9Si46SHAIYg25TsZ7tAFajl01bI=;
+        b=cAn8anHIX9u2LYR3NXXA/ptSIL6BAddvvhOYD5KGpkUfIZdq1E0HM9d2GyLbvN/okQ
+         iIBWvr48e54sdnjm8AZRAXJrpmC0MI1LukkIQJtPfOq/jfmkcx4aQZRfXBIEsldJortF
+         0feDNQF3E+VWAeEux+mG+H9fPuCETSZ52U2VgCApKQ6BmR99F7fWXVkxqJYvboKKYCzw
+         x4SwOJOhrfSsggTeakAf5C+9IZIeTesfStLe0NXT6TnfKfG7qoB6qGp4QgjvVcj18erH
+         iMBn/PcZXaF8YOE87xrBA2T5xoIumFq9AOkZs2Qsgm7RQxgMzLnT8Xo5zSBvok7Nv+lu
+         nJ6w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798895459; x=1799500259; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=atrcS5jXJ+ZiSsL9hRQvhE5iGS21Bymh73seoznXSwc=;
+        b=cypIY/DQWToQ9s3LBA+dJ8dclVAAXYCaGnfVVYunQtzZh8OqS3IN6XC9ef71l29zP2
+         TAvfaxGpvVOec7E7pJaBOxP8eZQB+TsR87/UNJcFlS96NbfpN32Uy8GSktl/cjouBoKO
+         DAB1+jTl19Pc9ZMsmsCcGtjS8EhhSVMwmvevsrHtFVc5GqZfGQbVKFr3kmT3Ilv9aAI+
+         mXlOkiqehlmlfgMKpMT6KGX0YeTxZWDrr3EcW5fCA1wowrV3kug/3y79MGenNp2tzM2e
+         Wcd4P5NZyu/p++zqhJFRp/4ezLmjWLEmOICgBLh0zn9ZoO0OlyE8xEV8ik3AJOd/g9pZ
+         vWlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798895459; x=1799500259;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=atrcS5jXJ+ZiSsL9hRQvhE5iGS21Bymh73seoznXSwc=;
+        b=MGxAK+DvVQKHyABeMM6ik255ABZX5oKH9uqHpy5Fe7tcuMJwhZTyD1hn0Ugtbq3pPK
+         B1kb0wkijM75KzBEVa9mYJxUM45xDKhIfIYwga5ezc12dplUczqvrOWwKPWKX2k5/TxV
+         r5B6mQOGFNqf/NPWlef9Ze/efQU49BA7GnvTQzDtBA9AaWbRLcWGKZ46L3VFT0Z9ogcY
+         abaI33PhSGdsrPBFEhS4O9tpXyqM8e70X4YuBXcVkjSI38u0tUVyJoewIP6puEL1+iEp
+         3g3ntMlj7hilTFyYGQA2h7pNrI3cFTEJqes/7EDw+D+f7KSd5n5pU6ugoTAbP/Eo7Ua4
+         RRsw==
+X-Forwarded-Encrypted: i=1; AL+hErFG7B/WffXm1ZbgZAvlux8tPJgU53jjwRaS8wfaXTbjbIL+kz783usN/3ZRR03hMcGyCnr8/Ag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkNDJUvubTJBD5PS0/m37w4b/5nlokqAkOPSY94Akd/uWoqxi3
+	gl6/iWn07KP/tlpBm3TSPRaOHRVtDYvW8Y8XofMKhzi9typZTY9QNfj/oiJXea40SfTj5W4GlvF
+	0yqcruMiWHhnvflE7UmoImXzaL9oOhFWwRc2lEbYK
+X-Gm-Gg: AZFdTZcUYPPagQEOZd+ZqhXkpjjiRakPYMWTEKId5totnL9fFrc4ezz+fUy7Ys1IqmH
+	lo+WJvlyFTrSYF4W622kisWHiAehl+A6qAC0k4XIaMl+pLpy1XBtYccz1/3uhksDqau6IUHzs9+
+	rm5C4oH4v4M/52np4Pd7jwa/vdwO8HS4DRhPkZ9TuHNyjJdGsW5gwrTDTKPwDz/jdhjmFszIxdf
+	iSjKS9CAHLW22f4ruW3X36+iu75MSYTnW8/V+zLkLEy4kD6qoZnfmrDxTFcHARQP7HH3F1vU731
+	ASKh/ru4GzEl22WRFMwJpgpavgUxO9rkmXpd9GnKedKoP1tQrDhUVuiFDXXdhM2iNYsNWN75bUP
+	mvbjbGSzldS52e3hH2eTxTI0sRaYLXtkrMXzIwY4ZrwYYPNvjFProZAS4n/k1/uwgtCE9vKaizf
+	zN2yfzyynCXA3PqJRISo0rZOy8+FgIbAg0qYFNUNOpqdQC1WmDRrQq0N2OdyRg6q3SbQEHVVLbJ
+	Y3JdA==
+X-Received: by 2002:a05:622a:5a12:b0:52f:9ed4:8d76 with SMTP id
+ d75a77b69052e-5608e4e55c2mr139621211cf.14.1798895458483; Sat, 02 Jan 2027
+ 05:10:58 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,163 +105,33 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <cover.1796635693.git.ralf@mandelbit.com> <1005DBBD-F3BE-4025-8700-3C3D367A627B@cooperlees.com>
+ <20270102090313.90460-1-ralf@mandelbit.com>
+In-Reply-To: <20270102090313.90460-1-ralf@mandelbit.com>
+From: =?UTF-8?Q?Maciej_=C5=BBenczykowski?= <maze@google.com>
+Date: Sat, 2 Jan 2027 14:10:45 +0100
+X-Gm-Features: Aa3M54p8PRtId7MZFwiGnVnM7HALH0IuCqCH9uAp9Gq5hYh6r4ICxpKbf0x1XhY
+Message-ID: <CANP3RGcPf-aUK178MZfbJSZdL-znO8Qqz160jkmUTLKDz=hVdA@mail.gmail.com>
+Subject: Re: [RFC net-next v3 00/15] net: introduce ipxlat stateless IPv4/IPv6 translation
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: Cooper Lees <me@cooperlees.com>, XavierHsinyuan@outlook.com, antonio@mandelbit.com, 
+	bgalvani@redhat.com, coreteam@netfilter.org, davem@davemloft.net, 
+	david@hardeman.nu, dsahern@kernel.org, dxld@darkboxed.org, 
+	edumazet@kernel.org, fw@strlen.de, horms@kernel.org, idosch@nvidia.com, 
+	ipv6@lists.monostack.org, jool-list@nic.mx, kuba@kernel.org, 
+	linux-kernel@vger.kernel.org, lorenzo@google.com, netdev@vger.kernel.org, 
+	netfilter-devel@vger.kernel.org, pabeni@redhat.com, pablo@netfilter.org, 
+	phil@nwl.cc, toke@kernel.org, willemb@google.com, ydahhrk@gmail.com, 
+	Goetz Goerisch <goetz@goerisch.eu>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+I keep on meaning to look at this, but it doesn't look like I'll ever
+actually have the time.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+In the meantime I'll ask an important question: what is the plan to
+enable this automatically on kernel processing of a received RA with
+the appropriate PREF64 option?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch silently removes the ability to bridge PPP channels
-  that live in different network namespaces, even for a caller with…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  PPPIOCBRIDGECHAN can bridge a channel that has already been, or is…
-
---
-
-ppp: look up PPPIOCBRIDGECHAN target in the channel's netns
-
-This commit makes PPPIOCBRIDGECHAN resolve the target channel number in the
-network namespace of the channel attached to the /dev/ppp file, instead of
-the caller's current network namespace. This prevents a channel attached in
-an unprivileged user and network namespace from being bridged to a channel in
-the initial namespace. The lookup now matches what ppp_connect_channel() does
-for PPPIOCCONNECT.
-
-> diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-> index 040f7f2160377..430f82780ec3e 100644
-> --- a/drivers/net/ppp/ppp_generic.c
-> +++ b/drivers/net/ppp/ppp_generic.c
-> @@ -765,7 +765,11 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
->  			if (get_user(unit, p))
->  				break;
->  			err = -ENXIO;
-> -			pn = ppp_pernet(current->nsproxy->net_ns);
-> +			/* Only bridge to channels of the network namespace
-> +			 * this channel belongs to (and was authorised in),
-> +			 * not of the caller's current namespace.
-> +			 */
-> +			pn = ppp_pernet(pch->chan_net);
-
-[Severity: Medium]
-Does this lookup change in ppp_ioctl() (drivers/net/ppp/ppp_generic.c) also
-remove cross-namespace bridging for callers that have CAP_NET_ADMIN over both
-namespaces?
-
-Before this patch, a privileged process could do the following:
-
-    PPPIOCATTCHAN in netns A        (pch->chan_net is A)
-    setns() to netns B
-    PPPIOCBRIDGECHAN with a channel number from B
-
-With the lookup now done in pch->chan_net, the last step returns -ENXIO.
-
-If the same number also exists in A, could it instead bridge to an unrelated
-channel in A? The numbers come from a per-namespace counter in
-ppp_register_net_channel():
-
-    pch->file.index = ++pn->last_channel_index;
-
-The commit named in the Fixes: tag handled endpoints in different namespaces
-in ppp_channel_bridge_input():
-
-    skb_scrub_packet(skb, !net_eq(pch->chan_net, pchb->chan_net));
-
-After this change the !net_eq() argument looks like it is always false.
-
-The commit message describes a corrected lookup namespace, but doesn't say
-that this configuration stops working, and the patch is tagged for stable.
-
-If dropping it is intentional, could the changelog say so and explain why
-that is acceptable for stable?
-
-Alternatively, would it work to keep the current namespace lookup and require
-ns_capable(net->user_ns, CAP_NET_ADMIN) on the target namespace?
-
->  			spin_lock_bh(&pn->all_channels_lock);
->  			pchb = ppp_find_channel(pn, unit);
->  			/* Hold a reference to prevent pchb being freed while
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-PPPIOCBRIDGECHAN bridge a channel that has already been unregistered, or is
-being unregistered concurrently?
-
-ppp_ioctl() (drivers/net/ppp/ppp_generic.c) drops all_channels_lock before it
-calls ppp_bridge_channels():
-
-    spin_unlock_bh(&pn->all_channels_lock);
-    if (!pchb)
-            break;
-    err = ppp_bridge_channels(pch, pchb);
-
-ppp_bridge_channels() then checks only ->ppp and ->bridge on each side, and
-never looks at ->chan or file.dead.
-
-ppp_unregister_channel() doesn't take ppp_mutex, and it calls
-ppp_unbridge_channels() exactly once per channel.
-
-The first case needs no race. If the source channel was unregistered while
-its /dev/ppp file stayed open, the ioctl still returns 0. Frames received on
-the live peer are then freed in ppp_channel_bridge_input():
-
-    if (!pchb->chan) {
-            /* channel got unregistered */
-            kfree_skb(skb);
-            goto outl;
-    }
-
-PPPIOCCONNECT on the live peer also fails with -EINVAL because ->bridge is
-set. This lasts until an explicit unbridge, or until the live peer is
-unregistered.
-
-In the second case, the source A is already unregistered and the target B is
-unregistered during the ioctl:
-
-CPU1
-ppp_ioctl(A, PPPIOCBRIDGECHAN)
-   ppp_find_channel() returns B
-   refcount_inc(&B->file.refcnt)
-   spin_unlock_bh(&pn->all_channels_lock)
-
-CPU2
-ppp_unregister_channel(B)
-   ppp_unbridge_channels(B)
-      B->bridge is NULL, returns -EINVAL
-
-CPU1
-   ppp_bridge_channels(A, B)
-      A->bridge = B, reference taken on B
-      B->bridge = A, reference taken on A
-
-Both channels are now past their only automatic unbridge and hold references
-on each other.
-
-Once the /dev/ppp files are closed, does this leak both struct channel
-objects? Neither channel is on the lookup lists any more, so no new file can
-attach to issue PPPIOCUNBRIDGECHAN.
-
-The network namespace would stay pinned as well, since ppp_release_channel()
-only calls put_net_track() when the channel refcount reaches zero.
-
-ppp_connect_channel() already rejects unregistered channels by testing
-->chan under downl:
-
-    if (!pch->chan) {
-            /* Don't connect unregistered channels */
-            ...
-            ret = -ENOTCONN;
-
-Could ppp_bridge_channels() do a similar check on both channels, testing
-->chan under downl while holding upl at the point where ->bridge is
-published, so that it is serialized against ppp_unregister_channel()?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229-p-22-v1-1-77aac5437420%40akamai.com
+I was really hoping we'd have a solution for 464xlat somewhere in the
+routing stack so RAs could just correctly configure routing for
+ipv4...
