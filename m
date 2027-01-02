@@ -1,86 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798878004;
-	b=4X4iUIa65bxxF5+QSSIi3u6wi7AViT/D2Nk2yIKBvhbYkvtbjUzgAs6hpDhBvt1cACFi
-	 9KEGQsfEm4GDnOH+7ydhTFgOfaH67Lj7sak0PjqzUSyrNGXFJ3k1eMnbt0PzvksE5boCW
-	 2dP98M/83jbaJue7HU41U8OSVHnzkCfTFN0zxksoyGwSyWN6oL/KAqvziAbH73fVEdV/m
-	 5f+CmC7lELLRoyMZCzGuWYadr1KYMdF9XO8Qsd94ffzVwfPk1sYD1IzVfwx32Zno3uyWZ
-	 x120kQI2wv4n9YeHgBLwg2BAZPMNVzcNO2J8ZLaMyxkoJqq68K6JiFKPzFaOtMWCEEg==
+	t=1798878055;
+	b=l5KTYxTFFed6IuwOBRXoPMdkYMDxxuOhhdiwqHbpqdnsNkk5dMqypfwZTGnEQCOFatDi
+	 eGq1n7LmFFKnxHb/YNqg7AZijEWpCar0Hn/nRnHoUnLHyALtqOqk/L56MC2LDdxg6Z/4g
+	 +kPSKgxL8SQfR1LNXeZMtzHhYpqtxVhdtoZvnCP2DqgG+N+LIegD82o3sGIOcLo3R1pI2
+	 vr2Rn6ErZwl+lQGayCHxV7M22UgvLUyhMdnw+B3TvAqDFpz6QKgvIgObLrg70gWCPXZUx
+	 F9/mzU+r/aapcXUJIyhywMmY0zP5MDS92ctHo5/3oEyjASO17qQyfMURBiM3XYgcFrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798878004;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=lYVeN3yR185obXU/BMd8bSxJ9Nuo7M03RQgr1RzxIZg=;
-	b=h4ITn5bj7qKvvjEhxy4/13pgVajcHzME+CvWs+CHfWMHZ1BEYOrohEbzAYiXvGpbAoW+
-	 BBgSnfJNXO3UFJHcH/vAztqj898qzeuwC2Lyp80YDXjPlcG4KqAHo0CbHMNOpDH1aRJ36
-	 mCOET+6Pgf7CM7LTU9efn8fITcfz3ZsdKlvMwuEHvJkKDsjCcKA6wkEhjKrF4mcp0nhbV
-	 ktxW0OGVbQceohsfh3BVaLAsz+kGr8u5eqHtSmBTxceZerxnEwTr6fdXdDF5y07naBrd2
-	 1TG15DHAeoQmo5QzWO/SGPCxadHRFsqI2XADWB8xDdO9GEMQbUZExyrQF4GcQrihf7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798878055;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=n6KL3q2m5RLOnK0jBYOi7Mcd88+OCHWoiY7E8DCck28=;
+	b=DsCeHCMucI6nwhM0Z1bqgL34AlJZPEw9FHc9DQdoakU2jjEYsoZO31tT8aBtcxlaAguJ
+	 IcaG93qhoYhOWs7Oq8FJhy1Gl0DW2BJ2DtUu8ExIhH+M3xhR4cpWXQ0uDE0tcmAqp9lMY
+	 3Sz4mVCcUBPpnkg/yczrEU3rNxPybEoknI9M4I31wY3jbXevba7yicfwvx4/BVKpceX9J
+	 mfrWkXoPuj8jQuracSaTbjBj3VYoiwVKkoBMjXf5M2lTHyKQFbI3Z/aGrTYoUMtRabUl1
+	 jEC9JOR4D7NJvaBwQkZDnSRZSphB3DocnyFbfqpNR15lFkOe4P8NbIr1Y1IneWF7dCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=dAg+DqyY;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGRZ1+bl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CA7B606A31F
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 08:20:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CA7B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA0F606A31F;
+	Sat,  2 Jan 2027 08:20:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=dAg+DqyY
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f154008758so5061049f8f.0
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 00:20:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1798878002; x=1799482802; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lYVeN3yR185obXU/BMd8bSxJ9Nuo7M03RQgr1RzxIZg=;
-        b=dAg+DqyYSCUwoTpBmbhdVHMdANdoZwwdVgapHE9ALE7nRi7ubqcbnQPs+dwxW41/8u
-         PPpmndkrKEAp4k7IjLWzUi0wCWEcgmTpWcOlGLNM0n9iOU1v7gCC2XnQd349kydFAUvr
-         BmapKFun9XbVQ4C/ncJPJupefbcdfPqB2gK0aqh8+Vbn7k/ZNek+mzRNzo9ctc3esVdw
-         515Yrv4keNR/akntjDL6eAQrwzKbJ+hNtpuJq5PUK54Zl7edHJhJl3Qx3Oj3y4n669Cp
-         5DoszRQiERHlwHricYvXwQ6K05XhZ/dr730D7cEtiRp+rSasEnpKbQBIINS/TmzdkHBX
-         v/+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798878002; x=1799482802;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lYVeN3yR185obXU/BMd8bSxJ9Nuo7M03RQgr1RzxIZg=;
-        b=cARXMUwIxkORmRSOl3BlKB/sxPK0bDKceIsb16ZJVF6DUw5uImkNidWQZZ49s39Di8
-         JvwDvIdscHwIlfC4teaItsmjqv31K09aGQF9gtEKF1XmoTxOzCj1Vq0K5uaeyNYNOGC4
-         VZ1qZWpnpGf2W1kLaos/0gqJhCqunf7tUsbnstreuwGMIqcNIgEcsrzPujYF0Z/2wBvA
-         qEJyP5W5nUO8QkSPdJG2IG8dMk/E5ks2fotKCu93WUB31qvvl6ZUf2ZbC0K4iLsPYxAX
-         ApfHxdn2HSKRjgLbkFfl/3ZXaPpPaaRRNK07AOF3fXnmF36lrUV3vVHK9rqE/AoqCZV2
-         q8sA==
-X-Gm-Message-State: AB4q+uGR9WCp8lCzh9daiIPr2oymmBmDy2SX/GsW0y09lrRZIrkdIaLE
-	gXkH4v63CWeddcvTpB0IlNnJqBminhFn6y6n1m8ZlA6elJNndgrBm5nsPSJY4wUfuAY=
-X-Gm-Gg: AZFdTZfqi7y8sFravshpmW+mNzSomFOb81qm5NHoCfSVNca5Ua6fnfpHf+0d/PLXo5I
-	Jgkg6m04v2HqrZ7TgqFuyXbDP6Msb6k83apd2jq5faplCa60jcGn1OSTqvTR0H6RgurLTvkVU7j
-	SWxBxLww8OzwNFyrPmbBWZwpPCVAN1dQ53dYq113yfLupSRXNx4FD/0r69/qxNtjuE8PkhuC0hf
-	eyS7Z9AhKeX+KvukSx2u05sq501Gkt1WZYfoGJjpNpTg5By4HZnELcLyz3gI8CgbWOGxv9wlOyp
-	vDW6gd1Gwg9kr1MEgfAtVer/V2IZFHFS9pF2GWH4j+Qy5XmYj+SXI3J4xX2Vctf5Wm2Q9g9/QhK
-	bAwG/CwwexebYllVutkdYuRdprSjQWP8jm0N0iHciIDb6LbQQvkkEwv4qd+aYWvsIUmMNktNNK8
-	9hH2HVHv4zK5l1YcZ96kkv+uPLrCFu5XCz7KjEj/UdAB4ULNNF1QmLgXDedD1SxTW/8oszYxgHN
-	qcM7mtesi/jz5tSEQeBayExd9TrUgTmT/3APBJ8uMoOB5fyPEKs4cmGtjhmH7HZ4MRbeOMnaxfK
-	sOXEn8gAIP7WoJQ8I7yDegIWbxIA2keBLqx+CtMfsRvcAVGXhfKtzUAVGUIWClLgd/XjsGFaBTd
-	U0gk9mHFfog7uhkVbNI6NwAm3
-X-Received: by 2002:a05:6000:24c4:b0:4eb:79c2:7d8c with SMTP id ffacd0b85a97d-4f00dc011e3mr52051517f8f.22.1798878001482;
-        Sat, 02 Jan 2027 00:20:01 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f188bc7d3asm8561518f8f.20.2027.01.02.00.19.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 02 Jan 2027 00:20:00 -0800 (PST)
-Message-ID: <34b5c3f7-03ad-426f-8f73-0b10bab4541a@blackwall.org>
-Date: Sat, 2 Jan 2027 10:19:59 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGRZ1+bl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EE0F1F000C4;
+	Sat,  2 Jan 2027 08:20:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798878055;
+	bh=n6KL3q2m5RLOnK0jBYOi7Mcd88+OCHWoiY7E8DCck28=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gGRZ1+blpFAUBxxJsXzdxETq4kXvxMS+p/QZI+iQMibGbQcXLU2rh5T0amEz4itf0
+	 KTPFMXaW2ontCG/uAHRITtfoJYKgybZnTo02X8r8ejaC9j5nXhZqvdCnj5jxHTeRdn
+	 5YohFllECzu2W7UvKQ5MN0Tq6ZPno4Z/ZBueGXPmoBvHvTl30+FXGUGMn5OdFwKKnf
+	 zuuGIhrm5yS5mkbTxQxfGfRFRCSqyHH5aYXJSKXEGCny+rGR/mIMj3wvKLEhBLQIxS
+	 w1/UHazsyvosRRmfB6anPHXx0xYVWmMsszJkyxZmEGrJ0HrHfJwpe0w7vassUVHaf3
+	 wYyxhFkiBpjWg==
+Subject: Re: [PATCH net v10 2/2] net: stmmac: fix MAC safety IRQ storm before
+ handler registration
+From: netdev-bot+sashiko@kernel.org
+To: hongmei.xu@oss.qualcomm.com
+Cc: mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, brgl@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
+ linux@armlinux.org.uk, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, fancer.lancer@gmail.com,
+ yong.liang.choong@linux.intel.com, vee.khee.wong@linux.intel.com,
+ andrew@lunn.ch, netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ bpf@vger.kernel.org
+Date: Sat, 02 Jan 2027 08:20:52 +0000
+Message-ID: <179887805282.2435140.15116544979978690494@kernel.org>
+In-Reply-To: <20261229-stmmac-safety-fixes-v10-2-c83c5d9a2db0@oss.qualcomm.com>
+References: <20261229-stmmac-safety-fixes-v10-2-c83c5d9a2db0@oss.qualcomm.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,971 +72,564 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v4 2/3] net: dsa: track bridge MDB memberships by
- cookie on all ports
-Content-Language: en-US, bg
-To: admin@wizle.tech, Jiri Pirko <jiri@resnulli.us>,
- Ivan Vecera <ivecera@redhat.com>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Cc: netdev@vger.kernel.org, bridge@lists.linux.dev,
- linux-doc@vger.kernel.org, Florian Fainelli <f.fainelli@gmail.com>,
- =?UTF-8?Q?Jens_Emil_Schulz_=C3=98stergaard?=
- <jensemil.schulzostergaard@microchip.com>
-References: <20270101-mdb-pair-v4-0-d83b0911ad3f@wizle.tech>
- <20270101-mdb-pair-v4-2-d83b0911ad3f@wizle.tech>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20270101-mdb-pair-v4-2-d83b0911ad3f@wizle.tech>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 02/01/2027 00:08, Anatoliy Oleinikov via B4 Relay wrote:
-> From: Anatoliy Oleinikov <admin@wizle.tech>
-> 
-> DSA passes the MDB additions and deletions of a user port straight to the
-> driver. When two groups with one MAC address and VID are on a port and
-> one of them leaves, the driver removes the port from the entry that the
-> other still needs. On CPU ports and DSA links the entries are counted,
-> but the count goes wrong when a deletion comes for an addition that had
-> failed, or when an addition is repeated.
-> 
-> Count the entries on all ports, and use the cookie of the MDB object to
-> decide what to count. Each user port keeps a list of the memberships it
-> has accepted. A deletion with a cookie that is not there gets
-> -EOPNOTSUPP, which switchdev does not report, and does not touch the
-> entry of another group. So each membership holds exactly one reference on
-> each port that its addition reached, and on the multicast address of the
-> conduit if it is a host join.
-> 
-> What the hardware has is a separate question from who needs it. Deleting
-> a VLAN from a port can take its MDB entries along, and the groups stay in
-> the bridge when the VLAN is added back. So an addition with a known
-> cookie, which the bridge sends when a group is replaced or its state
-> changes, takes no reference but does call the driver again. User ports
-> have always had such repeated calls; now CPU ports and DSA links get them
-> too. If the call fails, the references stay, the bridge learns of the
-> error, and the next addition tries again. Each entry also records whether
-> the hardware is known to have it. That is not so after a failed call or
-> the deletion of its VLAN, and then a new group with the same address calls
-> the driver as well, rather than only take a reference.
-> 
-> An addition must reach all switches of the tree or none of them. Add
-> dsa_tree_notify_robust(), which undoes the addition on the switches that
-> took it before another one refused, and undo the address of the conduit
-> as well. No switch needs to undo a part of its own, as a host address is
-> on only one port of each. A deletion must reach all switches, so an error
-> of one no longer keeps the others from seeing it.
-> 
-> A driver can fail a deletion, or the rollback of an addition. The group is
+Thank you for your contribution! Sashiko AI review found 10 potential
+issue(s) to consider.
 
-Felix/ocelot can leave mc->pgid dangling if allocating a replacement pgid
-fails during delete. The new retry can deref that ptr. Add can also change the
-driver's mcast state before LEARN fails. DSA discards the cookie on that error
-so the subsequent delete never reaches the driver. Make the failed delete safe
-to retry and make sure a failed add is unwound or leaves enough state for cleanup.
+Critical: 0 · High: 2 (3) · Medium: 7 (2) · Low: 1 (1)
 
-> gone from the bridge then, so its reference must not stay: it would keep
-> the entry in place also after a later group with that address has left.
-> Drop it, but keep the entry, without references, on the port that failed.
-> This is all that a retry needs, and it leaves out the switches that have
-> succeeded. The next group with that address takes the entry over, and its
-> deletion deletes it. Otherwise the deletion is retried when a port leaves
-> the bridge. What fails again is forgotten on that port, and on the CPU
-> port and the DSA links once the last port of the bridge leaves, as the
-> drivers do not know the bridge after that.
-> 
-> Some memberships can be left when a port leaves the bridge. The replay of
-> the deletions misses an addition that is still in the deferred queue and
-> is delivered after it, and nothing undoes a replay of additions that
-> failed partway. Delete them through the same path, so that the references
-> on the DSA links of other switches, on the CPU port and on the conduit go
-> as well. Do it before DSA_NOTIFIER_BRIDGE_LEAVE, also when joining the
-> bridge fails: after it, drivers such as ocelot no longer know the bridge
-> of the port, which they need to find the entry.
-> 
-> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
-> ---
->   Documentation/networking/dsa/dsa.rst |  18 ++-
->   include/net/dsa.h                    |  14 +-
->   net/dsa/dsa.c                        |   5 +
->   net/dsa/port.c                       | 269 +++++++++++++++++++++++++++--------
->   net/dsa/port.h                       |   8 +-
->   net/dsa/switch.c                     | 153 +++++++++++++++++---
->   net/dsa/switch.h                     |  10 ++
->   net/dsa/trace.h                      |  27 ++--
->   8 files changed, 402 insertions(+), 102 deletions(-)
-> 
-> diff --git a/Documentation/networking/dsa/dsa.rst b/Documentation/networking/dsa/dsa.rst
-> index 7edfdd555f058..2128dca396d2f 100644
-> --- a/Documentation/networking/dsa/dsa.rst
-> +++ b/Documentation/networking/dsa/dsa.rst
-> @@ -863,9 +863,9 @@ The drivers which act upon the ``dsa_db`` argument in ``port_fdb_add``,
->   
->   DSA associates each offloaded bridge and each offloaded LAG with a one-based ID
->   (``struct dsa_bridge :: num``, ``struct dsa_lag :: id``) for the purposes of
-> -refcounting addresses on shared ports. Drivers may piggyback on DSA's numbering
-> -scheme (the ID is readable through ``db->bridge.num`` and ``db->lag.id``) or may
-> -implement their own.
-> +refcounting addresses on shared ports, and multicast addresses on user ports
-> +too. Drivers may piggyback on DSA's numbering scheme (the ID is readable through
-> +``db->bridge.num`` and ``db->lag.id``) or may implement their own.
->   
->   Only the drivers which declare support for FDB isolation are notified of FDB
->   entries on the CPU port belonging to ``DSA_DB_PORT`` databases.
-> @@ -1013,12 +1013,20 @@ Bridge VLAN filtering
->   - ``port_mdb_add``: bridge layer function invoked when the bridge wants to install
->     a multicast database entry. The switch hardware should be programmed with the
->     specified address in the specified VLAN ID in the forwarding database
-> -  associated with this VLAN ID.
-> +  associated with this VLAN ID. Multicast groups that share a MAC address and
-> +  VLAN ID are reference counted on every port, and the method is not called for
-> +  each of them. It is called again for an entry that is already there when the
-> +  bridge notifies of a group again, for example when it is replaced, or when the
-> +  hardware may have lost the entry. The driver must then program the entry again
-> +  and return 0, not an error such as ``-EEXIST``.
->   
->   - ``port_mdb_del``: bridge layer function invoked when the bridge wants to remove a
->     multicast database entry, the switch hardware should be programmed to delete
->     the specified MAC address from the specified VLAN ID if it was mapped into
-> -  this port forwarding database.
-> +  this port forwarding database. It is called when the last of the groups that
-> +  share the address leaves the port. If it fails, it is called again when a port
-> +  leaves the bridge, before ``port_bridge_leave``, unless a group with that
-> +  address has been added in the meantime.
->   
->   Link aggregation
->   ----------------
-> diff --git a/include/net/dsa.h b/include/net/dsa.h
-> index a81fe7ae4d182..9d9a398c05dd3 100644
-> --- a/include/net/dsa.h
-> +++ b/include/net/dsa.h
-> @@ -322,12 +322,19 @@ struct dsa_port {
->   	const struct ethtool_ops *orig_ethtool_ops;
->   
->   	/* List of MAC addresses that must be forwarded on this port.
-> -	 * These are only valid on CPU ports and DSA links.
-> +	 * @fdbs is only valid on CPU ports and DSA links, @mdbs on all ports.
->   	 */
->   	struct mutex		addr_lists_lock;
->   	struct list_head	fdbs;
->   	struct list_head	mdbs;
->   
-> +	/* The bridge MDB memberships that this port has accepted. Each holds
-> +	 * one reference on @mdbs of this port or, for a host join, of the CPU
-> +	 * port, and of the DSA links on the way. Valid only on user ports,
-> +	 * under rtnl_lock.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+New issues:
+- [Low] Comments in both safety config functions no longer match the
+  code.
+
+Unanswered issues:
+- [Medium] The new status drain in stmmac_mac_link_down() can race with
+  the safety IRQ handler.
+- [Medium] net: stmmac: __stmmac_open() runs phylink_start() before
+  enabling NAPI/DMA IRQ
+
+Confirmed issues, not fixed yet:
+- [Medium] Safety protection can stay off while the interface passes
+  traffic.
+
+Disputed issues:
+- [High] The fix does not cover system resume.
+- [High] The new disable in stmmac_mac_link_down() is skipped in the
+  error-recovery path this patch is meant to fix.
+- [Medium] If stmmac_request_irq() fails when __stmmac_open() is called
+  from stmmac_change_mtu(), the PHY is now left powered up.
+- [Medium] The new drain can silently discard a genuine safety fault
+  during an ordinary link-down.
+- [Medium] net: stmmac: dwxgmac3_safety_feat_config() omits BIT(5) in ECC
+  disable mask
+- [Medium] net: stmmac: XDP reload cycles safety IRQs and races with
+  mac_link_up()
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but attaching or
+  detaching an XDP program on a running interface can still hit the same…
+- [High] This problem wasn't introduced by this patch, but a failed
+  reopen in stmmac_change_mtu() leaves the device in a broken state.
+- [High] This problem wasn't introduced by this patch, but
+  stmmac_reset_subtask() does not check that the interface is still…
+- [Medium] This problem wasn't introduced by this patch, but if a
+  platform describes the safety IRQ and the MAC IRQ as the same positive…
+- [Medium] This problem wasn't introduced by this patch, but a reset
+  request can be lost if a safety error arrives while…
+- [Low] This problem wasn't introduced by this patch, but the dma_cap
+  debugfs file describes DWMAC5 safety capabilities incorrectly.
+
+--
+
+net: stmmac: fix MAC safety IRQ storm before handler registration
+
+This commit keeps the stmmac FuSa checkers and their interrupts disabled
+until the link is up, so that stale or repeated safety errors cannot storm
+the safety IRQ while stmmac_open() is running. The checkers are disabled and
+drained in stmmac_hw_setup() and stmmac_mac_link_down(), and enabled in
+stmmac_mac_link_up(). phylink_start() is also moved after
+stmmac_request_irq() in __stmmac_open().
+
+> Each uncorrectable error goes through stmmac_global_err() ->
+> stmmac_reset_subtask() -> dev_close()/dev_open(), which brings the link
+> down again, so the IRQ keeps firing while stmmac_open() is still
+> running.
+
+[Severity: High]
+This is a pre-existing issue, but can stmmac_reset_subtask() in
+stmmac_main.c reopen an interface that has just been closed or unregistered?
+It does not check netif_running() after taking the lock:
+
+	rtnl_lock();
+	netif_trans_update(priv->dev);
+	while (test_and_set_bit(STMMAC_RESETING, &priv->state))
+		usleep_range(1000, 2000);
+
+	dev_close(priv->dev);
+	dev_open(priv->dev, NULL);
+
+If a safety error queues the service task while another task holds rtnl_lock
+in dev_close(), the worker's own dev_close() does nothing. dev_open() then
+brings the interface back up after the administrator closed it.
+
+On driver removal, the lock holder can be unregister_netdev():
+
+stmmac_dvr_remove()
+  unregister_netdev()       <- worker is waiting on rtnl_lock
+  phylink_destroy()         <- frees priv->phylink
+  destroy_workqueue()       <- worker is only drained here
+
+Can the worker's dev_open() reach stmmac_open() and use priv->phylink after
+it has been freed? Would a netif_running() check after rtnl_lock() close
+both cases?
+
+[Severity: Medium]
+This is also a pre-existing issue, but can a reset request be lost if a
+safety error arrives while stmmac_service_task() is finishing an earlier
+reset?
+
+stmmac_service_task()
+  stmmac_reset_subtask()
+    clears STMMAC_RESET_REQUESTED
+    dev_close() / dev_open()
+                                 safety IRQ
+                                   stmmac_global_err()
+                                     netif_carrier_off()
+                                     sets STMMAC_RESET_REQUESTED
+                                     STMMAC_SERVICE_SCHED is still set,
+                                     so queue_work() is skipped
+  clear_bit(STMMAC_SERVICE_SCHED)
+
+STMMAC_RESET_REQUESTED is not checked again after STMMAC_SERVICE_SCHED is
+cleared. Does that leave the interface without carrier and without a reset
+until another error, a phylink event or an administrative down/up?
+
+> stmmac_xdp_set_prog() can also hit the same storm. When an XDP
+> program is attached or detached on a running interface,
+> stmmac_xdp_release() frees the safety IRQ with the safety sources still
+> enabled, and stmmac_xdp_open() requests it again without masking or
+> draining them first. This path predates this series and is not covered
+> by this patch.
+
+[Severity: High]
+This is a pre-existing issue, as the changelog says, but could the XDP path
+be covered as well? With the link up, attaching or detaching a program does
+this:
+
+stmmac_xdp_set_prog()
+  stmmac_xdp_release()
+    stmmac_free_irq()       <- checkers and interrupts still enabled
+  stmmac_xdp_open()
+    stmmac_request_irq()    <- nothing masked or drained
+
+Neither function in stmmac_main.c calls stmmac_safety_feat_configuration().
+They also bypass phylink, so stmmac_mac_link_down() does not disable the
+checkers either.
+
+Can status latched while no handler is registered fire as soon as the IRQ is
+requested again?
+
+Could stmmac_xdp_release() disable the sources before stmmac_free_irq(), and
+stmmac_xdp_open() re-enable them after stmmac_request_irq() only if the link
+is really up?
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> index 1d1a36930ddff..ae2f4ffb0654c 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> @@ -204,8 +204,41 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
+
+[ ... ]
+
+> +		value = readl(ioaddr + MTL_ECC_INT_STATUS);
+> +		writel(value, ioaddr + MTL_ECC_INT_STATUS);
+> +
+> +		value = readl(ioaddr + DMA_ECC_INT_STATUS);
+> +		writel(value, ioaddr + DMA_ECC_INT_STATUS);
+
+[Severity: Medium]
+Can this drain race with the safety IRQ handler when
+dwmac5_safety_feat_config() is called from stmmac_mac_link_down()? The
+handler is still registered at that point, and the two paths share no lock.
+
+dwmac5_safety_feat_irq_status() reads the summary registers first and the
+detailed status registers later:
+
+	mtl = readl(ioaddr + MTL_SAFETY_INT_STATUS);
+	dma = readl(ioaddr + DMA_SAFETY_INT_STATUS);
+
+If the drain clears MTL_ECC_INT_STATUS between those reads and the handler's
+read of the detailed register, the handler logs and counts nothing. It still
+does ret |= !corr based on the saved summary, so stmmac_global_err() is
+called for an uncorrectable error.
+
+Would that result in an adapter reset with no logged cause? The drain in
+dwxgmac3_safety_feat_config() has the same structure.
+
+> +
+> +		/* 2. Disable FSM parity/timeout and DPP */
+> +		if (asp > 0x1) {
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but does the dma_cap debugfs file
+describe dwmac5 safety capabilities correctly?
+
+dwmac5_safety_feat_config() treats asp 0x1 as ECC only.
+stmmac_dma_cap_show() in stmmac_main.c uses the XGMAC table for every core:
+
+	seq_printf(seq, "\tSafety Features: %s\n",
+		   dwxgmac_safety_feature_desc[priv->dma_cap.asp]);
+
+A dwmac5 device reporting asp 1 is then shown as "All Safety Features with
+ECC and Parity Ports on External Application Interface".
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index 7f94b92125c35..e1243bb0556b7 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+
+[ ... ]
+
+> @@ -899,12 +942,12 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
+
+[ ... ]
+
+> -	/* 6. Enable Data Path Parity Protection */
+> +	/* 8. Enable Data Path Parity Protection */
+>  	value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
+>  	/* already enabled by default, explicit enable it again */
+>  	value &= ~XGMAC_DPP_DISABLE;
+
+[Severity: Low]
+This isn't a runtime bug, but is the "already enabled by default" comment in
+dwxgmac3_safety_feat_config() still accurate? The driver now sets
+XGMAC_DPP_DISABLE before this enable path is reached, so clearing the bit
+here is required.
+
+The step comments in dwmac5_safety_feat_config() in dwmac5.c could also be
+updated. The new steps 1 and 2 are followed by the old steps 1, 2, 3, 5
+and 4.
+
+The new dwmac5 comment "2. Disable FSM parity/timeout and DPP" also leaves
+out the drain of MAC_DPP_FSM_INT_STATUS, which the matching XGMAC comment
+mentions.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 725479c0fdc67..77468002d6e05 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -1085,12 +1085,40 @@ static int stmmac_mac_finish(struct phylink_config *config, unsigned int mode,
+
+[ ... ]
+
+>  static void stmmac_mac_link_down(struct phylink_config *config,
+>  				 unsigned int mode, phy_interface_t interface)
+>  {
+>  	struct stmmac_priv *priv = netdev_priv(to_net_dev(config->dev));
+>  
+>  	stmmac_mac_set(priv, priv->ioaddr, false);
+> +
+> +	stmmac_safety_feat_configuration(priv, false);
+
+[Severity: High]
+Is this disable reached in the error recovery path described in the
+changelog? On an uncorrectable error with the link up, the IRQ handler clears
+the carrier first:
+
+stmmac_safety_feat_interrupt()
+  stmmac_global_err()
+    netif_carrier_off()
+
+The reset then closes the device:
+
+stmmac_reset_subtask()
+  dev_close()
+    __stmmac_release()
+      phylink_stop()
+        phylink_resolve()
+
+phylink takes its current link state from the carrier:
+
+drivers/net/phy/phylink.c:phylink_link_is_up() {
+	return pl->netdev ? netif_carrier_ok(pl->netdev) : pl->old_link_state;
+}
+
+phylink_resolve() only acts on a change:
+
+	if (link_state.link != cur_link_state) {
+
+Both values are false here, so it looks like stmmac_mac_link_down() is never
+called. __stmmac_release() has no other disable before stmmac_free_irq().
+
+Can the safety IRQ keep firing between the PHY being stopped and
+stmmac_free_irq()? Would an explicit
+stmmac_safety_feat_configuration(priv, false) in __stmmac_release(), before
+phylink_stop(), close this gap?
+
+[Severity: Medium]
+Can this call also discard a genuine fault during an ordinary link-down?
+
+With the all-zero cfg, dwmac5_safety_feat_config() and
+dwxgmac3_safety_feat_config() read each ECC, parity and FSM status register
+and write it back without decoding, logging or counting it:
+
+	value = readl(ioaddr + MAC_DPP_FSM_INT_STATUS);
+	writel(value, ioaddr + MAC_DPP_FSM_INT_STATUS);
+
+If an uncorrectable error latches while the link is up, and
+stmmac_mac_link_down() runs before the IRQ handler does, the handler finds
+nothing pending. Is it intended that the error is not reported and
+stmmac_global_err() is not called in that case?
+
+> +
+>  	if (priv->dma_cap.eee)
+>  		stmmac_set_eee_pls(priv, priv->hw, false);
+>  
+> @@ -1190,6 +1218,8 @@ static void stmmac_mac_link_up(struct phylink_config *config,
+>  				   phy_modes(interface), speed, ERR_PTR(ret));
+>  	}
+>  
+> +	stmmac_safety_feat_configuration(priv, true);
+> +
+
+[Severity: Medium]
+Can this enable run while no safety IRQ handler is registered, if the
+link comes up during an XDP program change?
+
+stmmac_xdp_set_prog() calls stmmac_xdp_release() and stmmac_xdp_open()
+under rtnl_lock, but it does not stop phylink. phylink_resolve() runs
+from a workqueue and does not take rtnl_lock, so nothing serializes the
+two:
+
+stmmac_xdp_set_prog()
+  stmmac_xdp_release()
+    stmmac_free_irq()
+                              phylink_resolve()
+                                stmmac_mac_link_up()
+                                  stmmac_safety_feat_configuration()
+                                  <- checkers and interrupts enabled
+  stmmac_xdp_open()
+    stmmac_request_irq()      <- latched status can fire here
+
+The changelog describes the XDP problem as predating this series, and
+that is true when the link is already up. This case is different: the
+link can be down with the checkers disabled when the XDP change starts,
+and the new call in stmmac_mac_link_up() then arms them in the middle of
+it. stmmac_xdp_open() does not mask or drain anything before requesting
+the IRQ, so this can lead to the same storm.
+
+Disabling the safety features in stmmac_xdp_release() would not be
+enough on its own, because a later link-up can enable them again before
+stmmac_request_irq(). How do you want to close this? Could phylink be
+stopped across the XDP release and open, or could the enable be skipped
+until the safety IRQ handler is registered?
+
+[Severity: Medium]
+Can the safety features stay disabled on a working link now that
+stmmac_mac_link_up() is the only place that enables them?
+
+stmmac_xdp_open() in stmmac_main.c forces the carrier on without checking the
+link state:
+
+	stmmac_enable_all_queues(priv);
+	netif_carrier_on(dev);
+
+Consider this sequence:
+
+  - the interface is up with no link, so the checkers are disabled
+  - an XDP program is attached or detached, and stmmac_xdp_open() calls
+    netif_carrier_on()
+  - the cable is connected
+
+phylink_resolve() then sees link_state.link equal to the carrier state and
+skips mac_link_up(). ECC, data path parity and FSM checking would stay off
+until the next real link-down/link-up cycle.
+
+Before this patch, stmmac_hw_setup() enabled them regardless of link state.
+
+>  	stmmac_mac_set(priv, priv->ioaddr, true);
+
+[ ... ]
+
+> @@ -3798,8 +3811,10 @@ static int stmmac_hw_setup(struct net_device *dev)
+>  			goto clk_unblock;
+>  	}
+>  
+> -	/* Initialize Safety Features */
+> -	stmmac_safety_feat_configuration(priv);
+> +	/* Disable and drain FuSa HW before IRQ registration to prevent
+> +	 * a default-enabled safety IRQ storm during request_irq().
 > +	 */
-> +	struct list_head	bridge_mdbs;
-> +
+> +	stmmac_safety_feat_configuration(priv, false);
 
-Shorten this comment to say that bridge_mdbs is used only on user ports and protected
-by RTNL. The commit message already explains how a cookie owns refs along the path.
+[Severity: Medium]
+Is BIT(5) of XGMAC_MTL_ECC_CONTROL left out of this mask on purpose? The
+new macros in dwxgmac2.h go from TSOED at BIT(4) to HDMAED at BIT(6),
+and nothing here disables a checker for the DMA descriptor cache.
 
->   	struct mutex		vlans_lock;
->   	union {
->   		/* List of VLANs that CPU and DSA ports are members of.
-> @@ -377,7 +384,12 @@ struct dsa_db {
->   struct dsa_mac_addr {
->   	unsigned char addr[ETH_ALEN];
->   	u16 vid;
-> +	/* On dsa_port::mdbs, 0 if only the deletion from hardware is left */
->   	refcount_t refcount;
-> +	/* Used only on dsa_port::mdbs: the hardware is known to have the entry,
-> +	 * so that another reference does not need a call to the driver
-> +	 */
-> +	bool installed;
->   	struct list_head list;
->   	struct dsa_db db;
->   };
-> diff --git a/net/dsa/dsa.c b/net/dsa/dsa.c
-> index 2771c34e84005..09d7104aa3b9d 100644
-> --- a/net/dsa/dsa.c
-> +++ b/net/dsa/dsa.c
-> @@ -1104,6 +1104,7 @@ static struct dsa_port *dsa_port_touch(struct dsa_switch *ds, int index)
->   	mutex_init(&dp->vlans_lock);
->   	INIT_LIST_HEAD(&dp->fdbs);
->   	INIT_LIST_HEAD(&dp->mdbs);
-> +	INIT_LIST_HEAD(&dp->bridge_mdbs);
->   	INIT_LIST_HEAD(&dp->vlans); /* also initializes &dp->user_vlans */
->   	INIT_LIST_HEAD(&dp->list);
->   	list_add_tail(&dp->list, &dst->ports);
-> @@ -1776,6 +1777,10 @@ bool dsa_mdb_present_in_other_db(struct dsa_switch *ds, int port,
->   		if (!ether_addr_equal(a->addr, mdb->addr) || a->vid != mdb->vid)
->   			continue;
->   
-> +		/* Nobody needs an entry that only waits for its deletion */
-> +		if (!refcount_read(&a->refcount))
-> +			continue;
-> +
->   		if (a->db.type == db.type && !dsa_db_equal(&a->db, &db))
->   			return true;
->   	}
-> diff --git a/net/dsa/port.c b/net/dsa/port.c
-> index 54c9709840952..f07a049587866 100644
-> --- a/net/dsa/port.c
-> +++ b/net/dsa/port.c
-> @@ -11,6 +11,7 @@
->   #include <linux/notifier.h>
->   #include <linux/of_mdio.h>
->   #include <linux/of_net.h>
-> +#include <linux/rtnetlink.h>
->   
->   #include "dsa.h"
->   #include "port.h"
-> @@ -35,6 +36,13 @@ static int dsa_port_notify(const struct dsa_port *dp, unsigned long e, void *v)
->   	return dsa_tree_notify(dp->ds->dst, e, v);
->   }
->   
-> +/* Like dsa_port_notify(), but undoes @e_up with @e_down if a switch fails it */
-> +static int dsa_port_notify_robust(const struct dsa_port *dp, unsigned long e_up,
-> +				  unsigned long e_down, void *v)
-> +{
-> +	return dsa_tree_notify_robust(dp->ds->dst, e_up, e_down, v);
-> +}
-> +
->   static void dsa_port_notify_bridge_fdb_flush(const struct dsa_port *dp, u16 vid)
->   {
->   	struct net_device *brport_dev = dsa_port_to_bridge_port(dp);
-> @@ -423,6 +431,188 @@ static void dsa_port_switchdev_unsync_attrs(struct dsa_port *dp,
->   	dp->ageing_time = 0;
->   }
->   
-> +/* A bridge MDB membership that a user port has accepted. Memberships that share
-> + * a MAC address and VID share an entry of the driver too, so only the cookie
-> + * tells which of them holds a reference on it.
-> + */
-> +struct dsa_bridge_mdb {
-> +	struct list_head list;
-> +	u64 cookie;
-> +	unsigned char addr[ETH_ALEN];
-> +	u16 vid;
-> +	bool host;
-> +};
-> +
-> +static struct dsa_bridge_mdb *dsa_port_bridge_mdb_find(struct dsa_port *dp,
-> +						       u64 cookie)
-> +{
-> +	struct dsa_bridge_mdb *entry;
-> +
-> +	list_for_each_entry(entry, &dp->bridge_mdbs, list)
-> +		if (entry->cookie == cookie)
-> +			return entry;
-> +
-> +	return NULL;
-> +}
-> +
-> +static struct dsa_db dsa_port_bridge_mdb_db(const struct dsa_port *dp)
-> +{
-> +	struct dsa_db db = {
-> +		.type = DSA_DB_BRIDGE,
-> +		.bridge = *dp->bridge,
-> +	};
-> +
-> +	if (!dp->ds->fdb_isolation)
-> +		db.bridge.num = 0;
-> +
-> +	return db;
-> +}
-> +
-> +static int dsa_port_bridge_mdb_add(struct dsa_port *dp,
-> +				   const struct switchdev_obj_port_mdb *mdb,
-> +				   bool host)
-> +{
-> +	unsigned long e_down = host ? DSA_NOTIFIER_HOST_MDB_DEL :
-> +				      DSA_NOTIFIER_MDB_DEL;
-> +	unsigned long e_up = host ? DSA_NOTIFIER_HOST_MDB_ADD :
-> +				    DSA_NOTIFIER_MDB_ADD;
-> +	struct net_device *conduit = dsa_port_to_conduit(dp);
-> +	struct dsa_notifier_mdb_info info = {
-> +		.dp = dp,
-> +		.mdb = mdb,
-> +		.db = dsa_port_bridge_mdb_db(dp),
-> +	};
-> +	struct dsa_bridge_mdb *entry;
-> +	int err;
-> +
-> +	ASSERT_RTNL();
-> +
-> +	if (WARN_ON_ONCE(!mdb->cookie))
-> +		return -EINVAL;
-> +
-> +	/* The bridge repeats the addition when the state of the group changes
-> +	 * or when it is replaced. The membership holds its references already,
-> +	 * but the hardware may have lost the entry, so program it again. If
-> +	 * that fails, the membership stays, and the next addition retries it.
-> +	 */
-> +	if (dsa_port_bridge_mdb_find(dp, mdb->cookie)) {
-> +		info.refresh = true;
-> +		return dsa_port_notify(dp, e_up, &info);
-> +	}
-> +
-> +	entry = kzalloc_obj(*entry);
-> +	if (!entry)
-> +		return -ENOMEM;
-> +
-> +	entry->cookie = mdb->cookie;
-> +	ether_addr_copy(entry->addr, mdb->addr);
-> +	entry->vid = mdb->vid;
-> +	entry->host = host;
-> +
-> +	if (host) {
-> +		err = dev_mc_add(conduit, mdb->addr);
-> +		if (err)
-> +			goto err_free;
-> +	}
-> +
-> +	err = dsa_port_notify_robust(dp, e_up, e_down, &info);
-> +	if (err)
-> +		goto err_mc_del;
-> +
-> +	list_add_tail(&entry->list, &dp->bridge_mdbs);
-> +
-> +	return 0;
-> +
-> +err_mc_del:
-> +	if (host)
-> +		dev_mc_del(conduit, mdb->addr);
-> +err_free:
-> +	kfree(entry);
-> +	return err;
-> +}
-> +
-> +static int dsa_port_bridge_mdb_del(struct dsa_port *dp,
-> +				   const struct switchdev_obj_port_mdb *mdb,
-> +				   bool host)
-> +{
-> +	unsigned long e = host ? DSA_NOTIFIER_HOST_MDB_DEL :
-> +				 DSA_NOTIFIER_MDB_DEL;
-> +	struct dsa_notifier_mdb_info info = {
-> +		.dp = dp,
-> +		.mdb = mdb,
-> +		.db = dsa_port_bridge_mdb_db(dp),
-> +	};
-> +	struct dsa_bridge_mdb *entry;
-> +	int err, mc_err;
-> +
-> +	ASSERT_RTNL();
-> +
-> +	/* A membership whose addition failed, or that is deleted already, holds
-> +	 * no reference. The bridge deletes it all the same, and must not take
-> +	 * away the entry of another one.
-> +	 */
-> +	entry = dsa_port_bridge_mdb_find(dp, mdb->cookie);
-> +	if (!entry)
-> +		return -EOPNOTSUPP;
-> +
-> +	/* The membership ends here in any case. A port whose driver fails keeps
-> +	 * the entry without references, see dsa_port_mdb_retry_del().
-> +	 */
-> +	list_del(&entry->list);
-> +	kfree(entry);
-> +
-> +	err = dsa_port_notify(dp, e, &info);
-> +	if (!err)
-> +		err = info.err;
-> +
-> +	if (host) {
-> +		mc_err = dev_mc_del(dsa_port_to_conduit(dp), mdb->addr);
-> +		if (!err)
-> +			err = mc_err;
-> +	}
-> +
-> +	return err;
-> +}
-> +
-> +/* Delete what is left of the bridge MDB on a port that leaves the bridge: the
-> + * deletions that the bridge replays miss an addition that the switchdev
-> + * deferred queue delivers after them, and nothing undoes a replay of additions
-> + * that failed partway. Then retry the deletions that had failed. Must run while
-> + * the drivers still have the port in the bridge, i.e. before
-> + * DSA_NOTIFIER_BRIDGE_LEAVE.
-> + */
-> +static void dsa_port_bridge_mdb_flush(struct dsa_port *dp)
-> +{
-> +	struct dsa_db db = dsa_port_bridge_mdb_db(dp);
-> +	struct dsa_bridge_mdb *entry, *tmp;
-> +	struct dsa_port *other_dp;
-> +	bool last;
-> +
-> +	list_for_each_entry_safe(entry, tmp, &dp->bridge_mdbs, list) {
-> +		struct switchdev_obj_port_mdb mdb = {
-> +			.obj.id = entry->host ? SWITCHDEV_OBJ_ID_HOST_MDB :
-> +						SWITCHDEV_OBJ_ID_PORT_MDB,
-> +			.vid = entry->vid,
-> +			.cookie = entry->cookie,
-> +		};
-> +
-> +		ether_addr_copy(mdb.addr, entry->addr);
-> +
-> +		/* Frees the entry. An error is retried below. */
-> +		dsa_port_bridge_mdb_del(dp, &mdb, entry->host);
-> +	}
-> +
-> +	/* The shared ports get another chance when the next port leaves */
-> +	last = refcount_read(&dp->bridge->refcount) == 1;
-> +
-> +	list_for_each_entry(other_dp, &dp->ds->dst->ports, list) {
-> +		if (other_dp == dp)
-> +			dsa_port_mdb_retry_del(other_dp, db, true);
-> +		else if (dsa_port_is_cpu(other_dp) || dsa_port_is_dsa(other_dp))
-> +			dsa_port_mdb_retry_del(other_dp, db, last);
-> +	}
-> +}
-> +
->   static int dsa_port_bridge_create(struct dsa_port *dp,
->   				  struct net_device *br,
->   				  struct netlink_ext_ack *extack)
-> @@ -463,6 +653,7 @@ static void dsa_port_bridge_destroy(struct dsa_port *dp,
->   {
->   	struct dsa_bridge *bridge = dp->bridge;
->   
-> +	WARN_ON(!list_empty(&dp->bridge_mdbs));
->   	dp->bridge = NULL;
->   
->   	if (!refcount_dec_and_test(&bridge->refcount))
-> @@ -534,6 +725,7 @@ int dsa_port_bridge_join(struct dsa_port *dp, struct net_device *br,
->   					&dsa_user_switchdev_blocking_notifier);
->   	dsa_flush_workqueue();
->   out_rollback_unbridge:
-> +	dsa_port_bridge_mdb_flush(dp);
->   	dsa_broadcast(DSA_NOTIFIER_BRIDGE_LEAVE, &info);
->   out_rollback:
->   	dsa_port_bridge_destroy(dp, br);
-> @@ -570,6 +762,8 @@ void dsa_port_bridge_leave(struct dsa_port *dp, struct net_device *br)
->   
->   	info.bridge = *dp->bridge;
->   
-> +	dsa_port_bridge_mdb_flush(dp);
-> +
->   	/* Here the port is already unbridged. Reflect the current configuration
->   	 * so that drivers can program their chips accordingly.
->   	 */
-> @@ -1169,40 +1363,16 @@ int dsa_port_fdb_dump(struct dsa_port *dp, dsa_fdb_dump_cb_t *cb, void *data)
->   	return ds->ops->port_fdb_dump(ds, port, cb, data);
->   }
->   
-> -int dsa_port_mdb_add(const struct dsa_port *dp,
-> +int dsa_port_mdb_add(struct dsa_port *dp,
->   		     const struct switchdev_obj_port_mdb *mdb)
->   {
-> -	struct dsa_notifier_mdb_info info = {
-> -		.dp = dp,
-> -		.mdb = mdb,
-> -		.db = {
-> -			.type = DSA_DB_BRIDGE,
-> -			.bridge = *dp->bridge,
-> -		},
-> -	};
-> -
-> -	if (!dp->ds->fdb_isolation)
-> -		info.db.bridge.num = 0;
-> -
-> -	return dsa_port_notify(dp, DSA_NOTIFIER_MDB_ADD, &info);
-> +	return dsa_port_bridge_mdb_add(dp, mdb, false);
->   }
->   
-> -int dsa_port_mdb_del(const struct dsa_port *dp,
-> +int dsa_port_mdb_del(struct dsa_port *dp,
->   		     const struct switchdev_obj_port_mdb *mdb)
->   {
-> -	struct dsa_notifier_mdb_info info = {
-> -		.dp = dp,
-> -		.mdb = mdb,
-> -		.db = {
-> -			.type = DSA_DB_BRIDGE,
-> -			.bridge = *dp->bridge,
-> -		},
-> -	};
-> -
-> -	if (!dp->ds->fdb_isolation)
-> -		info.db.bridge.num = 0;
-> -
-> -	return dsa_port_notify(dp, DSA_NOTIFIER_MDB_DEL, &info);
-> +	return dsa_port_bridge_mdb_del(dp, mdb, false);
->   }
->   
->   static int dsa_port_host_mdb_add(const struct dsa_port *dp,
-> @@ -1229,24 +1399,10 @@ int dsa_port_standalone_host_mdb_add(const struct dsa_port *dp,
->   	return dsa_port_host_mdb_add(dp, mdb, db);
->   }
->   
-> -int dsa_port_bridge_host_mdb_add(const struct dsa_port *dp,
-> +int dsa_port_bridge_host_mdb_add(struct dsa_port *dp,
->   				 const struct switchdev_obj_port_mdb *mdb)
->   {
-> -	struct net_device *conduit = dsa_port_to_conduit(dp);
-> -	struct dsa_db db = {
-> -		.type = DSA_DB_BRIDGE,
-> -		.bridge = *dp->bridge,
-> -	};
-> -	int err;
-> -
-> -	if (!dp->ds->fdb_isolation)
-> -		db.bridge.num = 0;
-> -
-> -	err = dev_mc_add(conduit, mdb->addr);
-> -	if (err)
-> -		return err;
-> -
-> -	return dsa_port_host_mdb_add(dp, mdb, db);
-> +	return dsa_port_bridge_mdb_add(dp, mdb, true);
->   }
->   
->   static int dsa_port_host_mdb_del(const struct dsa_port *dp,
-> @@ -1258,8 +1414,13 @@ static int dsa_port_host_mdb_del(const struct dsa_port *dp,
->   		.mdb = mdb,
->   		.db = db,
->   	};
-> +	int err;
->   
-> -	return dsa_port_notify(dp, DSA_NOTIFIER_HOST_MDB_DEL, &info);
-> +	err = dsa_port_notify(dp, DSA_NOTIFIER_HOST_MDB_DEL, &info);
-> +	if (err)
-> +		return err;
-> +
-> +	return info.err;
->   }
->   
->   int dsa_port_standalone_host_mdb_del(const struct dsa_port *dp,
-> @@ -1273,24 +1434,10 @@ int dsa_port_standalone_host_mdb_del(const struct dsa_port *dp,
->   	return dsa_port_host_mdb_del(dp, mdb, db);
->   }
->   
-> -int dsa_port_bridge_host_mdb_del(const struct dsa_port *dp,
-> +int dsa_port_bridge_host_mdb_del(struct dsa_port *dp,
->   				 const struct switchdev_obj_port_mdb *mdb)
->   {
-> -	struct net_device *conduit = dsa_port_to_conduit(dp);
-> -	struct dsa_db db = {
-> -		.type = DSA_DB_BRIDGE,
-> -		.bridge = *dp->bridge,
-> -	};
-> -	int err;
-> -
-> -	if (!dp->ds->fdb_isolation)
-> -		db.bridge.num = 0;
-> -
-> -	err = dev_mc_del(conduit, mdb->addr);
-> -	if (err)
-> -		return err;
-> -
-> -	return dsa_port_host_mdb_del(dp, mdb, db);
-> +	return dsa_port_bridge_mdb_del(dp, mdb, true);
->   }
->   
->   int dsa_port_vlan_add(struct dsa_port *dp,
-> diff --git a/net/dsa/port.h b/net/dsa/port.h
-> index 6bc3291573c02..f7584b4f62cc3 100644
-> --- a/net/dsa/port.h
-> +++ b/net/dsa/port.h
-> @@ -63,17 +63,17 @@ int dsa_port_lag_fdb_add(struct dsa_port *dp, const unsigned char *addr,
->   int dsa_port_lag_fdb_del(struct dsa_port *dp, const unsigned char *addr,
->   			 u16 vid);
->   int dsa_port_fdb_dump(struct dsa_port *dp, dsa_fdb_dump_cb_t *cb, void *data);
-> -int dsa_port_mdb_add(const struct dsa_port *dp,
-> +int dsa_port_mdb_add(struct dsa_port *dp,
->   		     const struct switchdev_obj_port_mdb *mdb);
-> -int dsa_port_mdb_del(const struct dsa_port *dp,
-> +int dsa_port_mdb_del(struct dsa_port *dp,
->   		     const struct switchdev_obj_port_mdb *mdb);
->   int dsa_port_standalone_host_mdb_add(const struct dsa_port *dp,
->   				     const struct switchdev_obj_port_mdb *mdb);
->   int dsa_port_standalone_host_mdb_del(const struct dsa_port *dp,
->   				     const struct switchdev_obj_port_mdb *mdb);
-> -int dsa_port_bridge_host_mdb_add(const struct dsa_port *dp,
-> +int dsa_port_bridge_host_mdb_add(struct dsa_port *dp,
->   				 const struct switchdev_obj_port_mdb *mdb);
-> -int dsa_port_bridge_host_mdb_del(const struct dsa_port *dp,
-> +int dsa_port_bridge_host_mdb_del(struct dsa_port *dp,
->   				 const struct switchdev_obj_port_mdb *mdb);
->   int dsa_port_pre_bridge_flags(const struct dsa_port *dp,
->   			      struct switchdev_brport_flags flags,
-> diff --git a/net/dsa/switch.c b/net/dsa/switch.c
-> index e9bef66fea317..299bffcd94cc7 100644
-> --- a/net/dsa/switch.c
-> +++ b/net/dsa/switch.c
-> @@ -164,27 +164,41 @@ static struct dsa_mac_addr *dsa_mac_addr_find(struct list_head *addr_list,
->   	return NULL;
->   }
->   
-> +/* With @refresh, the caller holds a reference already and does not get another
-> + * one, but the driver programs the entry again. An error leaves the references
-> + * as they were.
-> + */
->   static int dsa_port_do_mdb_add(struct dsa_port *dp,
->   			       const struct switchdev_obj_port_mdb *mdb,
-> -			       struct dsa_db db)
-> +			       struct dsa_db db, bool refresh)
->   {
->   	struct dsa_switch *ds = dp->ds;
->   	struct dsa_mac_addr *a;
->   	int port = dp->index;
->   	int err = 0;
->   
-> -	/* No need to bother with refcounting for user ports */
-> -	if (!(dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))) {
-> -		err = ds->ops->port_mdb_add(ds, port, mdb, db);
-> -		trace_dsa_mdb_add_hw(dp, mdb->addr, mdb->vid, &db, err);
-> -
-> -		return err;
-> -	}
-> -
->   	mutex_lock(&dp->addr_lists_lock);
->   
->   	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
->   	if (a) {
-> +		if (refresh || !a->installed) {
-> +			err = ds->ops->port_mdb_add(ds, port, mdb, db);
-> +			trace_dsa_mdb_add_hw(dp, mdb->addr, mdb->vid, &db, err);
-> +			a->installed = !err;
-> +		}
+The driver does know about descriptor cache ECC. XGMAC_DCEIE sits right
+after XGMAC_TCEIE in XGMAC_DMA_ECC_INT_ENABLE, and dwxgmac3_dma_errors[]
+lists DCES, DAMS and DUES right after the TSO entries. That ordering
+suggests BIT(5) could be the descriptor cache checker disable, but no
+in-tree definition confirms it.
 
-Before this patch dsa didn't call the driver again for an existing entry on a
-shared port. Now every same cookie refresh calls it. Ocelot issues FORGET followed
-by LEARN even if the port mask is unchanged, leaving a window without the programmed
-multicast entry.
+If it is, the checker stays enabled after this write, since these bits
+are active-high disables. Clearing XGMAC_DMA_ECC_INT_ENABLE only masks
+correctable errors, so an uncorrectable or address mismatch error in the
+descriptor cache could still assert the safety IRQ before
+stmmac_request_irq() or while the link is down. That is the storm this
+patch is meant to prevent.
 
-Skip the driver call on shared ports when the entry is already installed. A replace
-should still reprogram a shared entry invalidated by VLAN deletion or a failed
-hardware operation.
+A correctable error latched while the link is down would also be left
+pending when safety_feat_cfg is NULL. The enable path does not drain the
+status in that case, so it could fire as soon as XGMAC_DCEIE is set.
 
-> +
-> +		if (err || refresh)
-> +			goto out;
-> +
-> +		if (!refcount_read(&a->refcount)) {
-> +			/* Its deletion had failed. Now it is not due any more,
-> +			 * and the bridge can be another one with the same ID.
-> +			 */
-> +			a->db = db;
-> +			refcount_set(&a->refcount, 1);
-> +			goto out;
-> +		}
-> +
->   		refcount_inc(&a->refcount);
->   		trace_dsa_mdb_add_bump(dp, mdb->addr, mdb->vid, &db,
->   				       &a->refcount);
-> @@ -208,6 +222,7 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
->   	a->vid = mdb->vid;
->   	a->db = db;
->   	refcount_set(&a->refcount, 1);
-> +	a->installed = true;
->   	list_add_tail(&a->list, &dp->mdbs);
->   
->   out:
-> @@ -216,6 +231,10 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
->   	return err;
->   }
->   
-> +/* Drops the reference of the caller even if the driver fails. The entry stays
-> + * on the list without references then, for dsa_port_mdb_retry_del() or for the
-> + * next addition of the address.
-> + */
->   static int dsa_port_do_mdb_del(struct dsa_port *dp,
->   			       const struct switchdev_obj_port_mdb *mdb,
->   			       struct dsa_db db)
-> @@ -225,14 +244,6 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
->   	int port = dp->index;
->   	int err = 0;
->   
-> -	/* No need to bother with refcounting for user ports */
-> -	if (!(dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))) {
-> -		err = ds->ops->port_mdb_del(ds, port, mdb, db);
-> -		trace_dsa_mdb_del_hw(dp, mdb->addr, mdb->vid, &db, err);
+Can you check what the databook says about BIT(5), including for XGMAC3
+configurations with descriptor cache ECC? If it is a checker disable,
+should it be defined and added here? If it is reserved, a short comment
+in dwxgmac2.h explaining the gap would help.
+
+[Severity: High]
+Does this cover system resume? stmmac_suspend() neither frees nor disables
+the safety IRQ, so stmmac_resume() calls stmmac_hw_setup() with the handler
+still registered:
+
+stmmac_resume()
+  stmmac_hw_setup()
+    stmmac_init_dma_engine()        <- DMA soft reset
+    stmmac_core_init()
+    stmmac_mtl_configuration()
+    stmmac_rxp_config()
+    stmmac_safety_feat_configuration(priv, false)
+
+If power loss in suspend or the soft reset returns the checkers to their
+enabled defaults, can the safety IRQ storm before this call is reached?
+Whether that happens depends on the platform, and register loss was not
+confirmed for a specific SoC.
+
+If stmmac_init_dma_engine() or stmmac_rxp_config() fails, goto clk_unblock
+also skips this disable while the handler stays registered.
+
+Could the safety IRQ line be masked across suspend and resume until the
+sources have been disabled and drained?
+
+[ ... ]
+
+> @@ -4301,14 +4316,14 @@ static int __stmmac_open(struct net_device *dev,
+>  
+>  	stmmac_init_coalesce(priv);
+>  
+> -	phylink_start(priv->phylink);
 > -
-> -		return err;
-> -	}
+> -	stmmac_vlan_restore(priv);
 > -
->   	mutex_lock(&dp->addr_lists_lock);
->   
->   	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
-> @@ -242,7 +253,9 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
->   		goto out;
->   	}
->   
-> -	if (!refcount_dec_and_test(&a->refcount)) {
-> +	/* Without references, an earlier deletion failed: just try it again */
-> +	if (refcount_read(&a->refcount) &&
-> +	    !refcount_dec_and_test(&a->refcount)) {
->   		trace_dsa_mdb_del_drop(dp, mdb->addr, mdb->vid, &db,
->   				       &a->refcount);
->   		goto out;
-> @@ -251,7 +264,7 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
->   	err = ds->ops->port_mdb_del(ds, port, mdb, db);
->   	trace_dsa_mdb_del_hw(dp, mdb->addr, mdb->vid, &db, err);
->   	if (err) {
-> -		refcount_set(&a->refcount, 1);
-> +		a->installed = false;
->   		goto out;
->   	}
->   
-> @@ -264,6 +277,66 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
->   	return err;
->   }
->   
-> +/**
-> + * dsa_port_mdb_retry_del - Retry the deletions of MDB entries that had failed.
-> + * @dp: port to delete the entries from.
-> + * @db: database of the entries.
-> + * @forget: this is the last chance, so forget the entries that fail again.
-> + *
-> + * Only the entries that nobody holds a reference on are deleted.
-> + */
-> +void dsa_port_mdb_retry_del(struct dsa_port *dp, struct dsa_db db, bool forget)
-> +{
-> +	struct dsa_switch *ds = dp->ds;
-> +	struct dsa_mac_addr *a, *tmp;
-> +	int port = dp->index;
-> +	int err;
-> +
-> +	mutex_lock(&dp->addr_lists_lock);
-> +
-> +	list_for_each_entry_safe(a, tmp, &dp->mdbs, list) {
-> +		struct switchdev_obj_port_mdb mdb = {
-> +			.obj.id = SWITCHDEV_OBJ_ID_PORT_MDB,
-> +			.vid = a->vid,
-> +		};
-> +
-> +		if (refcount_read(&a->refcount) || !dsa_db_equal(&a->db, &db))
-> +			continue;
-> +
-> +		ether_addr_copy(mdb.addr, a->addr);
-> +
-> +		err = ds->ops->port_mdb_del(ds, port, &mdb, db);
-> +		trace_dsa_mdb_del_hw(dp, mdb.addr, mdb.vid, &db, err);
-> +		if (err && !forget)
-> +			continue;
-> +		if (err)
-> +			dev_err(ds->dev,
-> +				"port %d failed to delete %pM vid %d from mdb: %pe\n",
-> +				port, mdb.addr, mdb.vid, ERR_PTR(err));
-> +
-> +		list_del(&a->list);
-> +		kfree(a);
-> +	}
-> +
-> +	mutex_unlock(&dp->addr_lists_lock);
-> +}
-> +
-> +/* The hardware can lose the MDB entries of a VLAN that is deleted from a port.
-> + * The driver does not tell, so let the next addition program them again.
-> + */
-> +static void dsa_port_mdb_vlan_deleted(struct dsa_port *dp, u16 vid)
-> +{
-> +	struct dsa_mac_addr *a;
-> +
-> +	mutex_lock(&dp->addr_lists_lock);
-> +
-> +	list_for_each_entry(a, &dp->mdbs, list)
-> +		if (a->vid == vid)
-> +			a->installed = false;
-> +
-> +	mutex_unlock(&dp->addr_lists_lock);
-> +}
-> +
->   static int dsa_port_do_fdb_add(struct dsa_port *dp, const unsigned char *addr,
->   			       u16 vid, struct dsa_db db)
->   {
-> @@ -606,7 +679,7 @@ static int dsa_switch_mdb_add(struct dsa_switch *ds,
->   	if (!ds->ops->port_mdb_add)
->   		return -EOPNOTSUPP;
->   
-> -	return dsa_port_do_mdb_add(dp, info->mdb, info->db);
-> +	return dsa_port_do_mdb_add(dp, info->mdb, info->db, info->refresh);
->   }
->   
->   static int dsa_switch_mdb_del(struct dsa_switch *ds,
-> @@ -632,7 +705,8 @@ static int dsa_switch_host_mdb_add(struct dsa_switch *ds,
->   
->   	dsa_switch_for_each_port(dp, ds) {
->   		if (dsa_port_host_address_match(dp, info->dp)) {
-> -			err = dsa_port_do_mdb_add(dp, info->mdb, info->db);
-> +			err = dsa_port_do_mdb_add(dp, info->mdb, info->db,
-> +						  info->refresh);
->   			if (err)
->   				break;
->   		}
-> @@ -661,6 +735,18 @@ static int dsa_switch_host_mdb_del(struct dsa_switch *ds,
->   	return err;
->   }
->   
-> +/* Every switch that took an addition holds a reference for it, so the deletion
-> + * must reach all of them: return an error through @info rather than stop the
-> + * notifier chain with it.
-> + */
-> +static int dsa_mdb_del_save_err(struct dsa_notifier_mdb_info *info, int err)
-> +{
-> +	if (!info->err)
-> +		info->err = err;
-> +
-> +	return 0;
-> +}
-> +
->   /* Port VLANs match on the targeted port and on all DSA ports */
->   static bool dsa_port_vlan_match(struct dsa_port *dp,
->   				struct dsa_notifier_vlan_info *info)
-> @@ -763,6 +849,7 @@ static int dsa_port_do_vlan_del(struct dsa_port *dp,
->   	if (!(dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))) {
->   		err = ds->ops->port_vlan_del(ds, port, vlan);
->   		trace_dsa_vlan_del_hw(dp, vlan, err);
-> +		dsa_port_mdb_vlan_deleted(dp, vlan->vid);
->   
->   		return err;
->   	}
-> @@ -783,6 +870,7 @@ static int dsa_port_do_vlan_del(struct dsa_port *dp,
->   
->   	err = ds->ops->port_vlan_del(ds, port, vlan);
->   	trace_dsa_vlan_del_hw(dp, vlan, err);
-> +	dsa_port_mdb_vlan_deleted(dp, vlan->vid);
->   	if (err) {
->   		refcount_set(&v->refcount, 1);
->   		goto out;
-> @@ -1028,12 +1116,14 @@ static int dsa_switch_event(struct notifier_block *nb,
->   		break;
->   	case DSA_NOTIFIER_MDB_DEL:
->   		err = dsa_switch_mdb_del(ds, info);
-> +		err = dsa_mdb_del_save_err(info, err);
->   		break;
->   	case DSA_NOTIFIER_HOST_MDB_ADD:
->   		err = dsa_switch_host_mdb_add(ds, info);
->   		break;
->   	case DSA_NOTIFIER_HOST_MDB_DEL:
->   		err = dsa_switch_host_mdb_del(ds, info);
-> +		err = dsa_mdb_del_save_err(info, err);
->   		break;
->   	case DSA_NOTIFIER_VLAN_ADD:
->   		err = dsa_switch_vlan_add(ds, info);
-> @@ -1100,6 +1190,27 @@ int dsa_tree_notify(struct dsa_switch_tree *dst, unsigned long e, void *v)
->   	return notifier_to_errno(err);
->   }
->   
-> +/**
-> + * dsa_tree_notify_robust - Execute code for all switches, or undo it.
-> + * @dst: collection of struct dsa_switch devices to notify.
-> + * @e_up: event, must be of type DSA_NOTIFIER_*
-> + * @e_down: event that undoes @e_up.
-> + * @v: event-specific value, the same for both events.
-> + *
-> + * Like dsa_tree_notify(), but if a switch fails @e_up, the switches notified
-> + * before it get @e_down. The switch that failed must have undone its own part.
-> + */
-> +int dsa_tree_notify_robust(struct dsa_switch_tree *dst, unsigned long e_up,
-> +			   unsigned long e_down, void *v)
-> +{
-> +	struct raw_notifier_head *nh = &dst->nh;
-> +	int err;
-> +
-> +	err = raw_notifier_call_chain_robust(nh, e_up, e_down, v);
-> +
-> +	return notifier_to_errno(err);
-> +}
-> +
->   /**
->    * dsa_broadcast - Notify all DSA trees in the system.
->    * @e: event, must be of type DSA_NOTIFIER_*
-> diff --git a/net/dsa/switch.h b/net/dsa/switch.h
-> index 5362ee9bfb68c..2fe9b0818ddd6 100644
-> --- a/net/dsa/switch.h
-> +++ b/net/dsa/switch.h
-> @@ -72,6 +72,12 @@ struct dsa_notifier_mdb_info {
->   	const struct dsa_port *dp;
->   	const struct switchdev_obj_port_mdb *mdb;
->   	struct dsa_db db;
-> +	/* The addition repeats one that holds its references already: program
-> +	 * the hardware again, but do not take any more
-> +	 */
-> +	bool refresh;
-> +	/* First error of a deletion, which does not stop the notifier chain */
-> +	int err;
+>  	ret = stmmac_request_irq(dev);
+>  	if (ret)
+>  		goto irq_error;
 
-Drop the refresh comment here. The add path is the place to explain the refresh
-policy. Keep the comment on err.
+[Severity: Medium]
+Can this ordering lose RX interrupts on older cores? The MAC interrupt
+handler is now live across phylink_start() and stmmac_vlan_restore(),
+while NAPI and the DMA interrupts are still disabled:
 
->   };
->   
->   /* DSA_NOTIFIER_LAG_* */
-> @@ -115,7 +121,11 @@ struct dsa_notifier_conduit_state_info {
->   struct dsa_vlan *dsa_vlan_find(struct list_head *vlan_list,
->   			       const struct switchdev_obj_port_vlan *vlan);
->   
-> +void dsa_port_mdb_retry_del(struct dsa_port *dp, struct dsa_db db, bool forget);
+__stmmac_open()
+  stmmac_hw_setup()             <- MAC and DMA started, DMA IRQs off
+  stmmac_request_irq()          <- stmmac_interrupt() is live
+  phylink_start()               <- can sleep, may unmask the PCS IRQ
+  stmmac_vlan_restore()
+  stmmac_enable_all_queues()    <- NAPI enabled
+  stmmac_enable_all_dma_irq()
+
+Before this patch, only stmmac_enable_all_queues() and
+netif_tx_start_all_queues() ran in that window.
+
+Frames can already land in the RX ring at this point. In single-IRQ
+mode, a PCS, LPI or shared interrupt on dev->irq makes
+stmmac_interrupt() process the DMA status as well. With
+DMA_INTR_ENA_RIE clear, dwmac_dma_interrupt() in dwmac_lib.c does not
+report handle_rx, but it still acknowledges the RX status:
+
+	writel((intr_status & 0x1ffff), ioaddr + DMA_STATUS);
+
+loongson_dwmac_dma_interrupt() does the same.
+sun8i_dwmac_dma_interrupt() clears EMAC_INT_STA, and
+napi_schedule_prep() then fails because NAPI is still disabled.
+
+Once that status is gone, stmmac_enable_all_dma_irq() does not raise an
+interrupt for frames already in the ring. RX processing is delayed until
+another frame arrives. If the ring filled up in the meantime, can RX
+stall for good?
+
+Could stmmac_vlan_restore() run before stmmac_request_irq(), and
+phylink_start() after stmmac_enable_all_dma_irq()? The link still could
+not come up before the safety handler is registered, and it would match
+stmmac_resume(), which calls phylink_resume() last.
+
+[Severity: Medium]
+This is a pre-existing issue, but what handles safety status if a platform
+describes the safety IRQ and the MAC IRQ as the same positive number?
+
+stmmac_request_irq_single() skips the dedicated handler when they are equal:
+
+	if (priv->sfty_irq > 0 && priv->sfty_irq != dev->irq) {
+
+stmmac_interrupt() skips the safety check for any positive sfty_irq:
+
+	if (priv->sfty_irq <= 0 && stmmac_safety_feat_interrupt(priv))
+
+In that configuration it looks like nothing would acknowledge the safety
+status. No in-tree device tree describes the lines this way.
+
+>  
+> +	phylink_start(priv->phylink);
 > +
->   int dsa_tree_notify(struct dsa_switch_tree *dst, unsigned long e, void *v);
-> +int dsa_tree_notify_robust(struct dsa_switch_tree *dst, unsigned long e_up,
-> +			   unsigned long e_down, void *v);
->   int dsa_broadcast(unsigned long e, void *v);
->   
->   int dsa_switch_register_notifier(struct dsa_switch *ds);
-> diff --git a/net/dsa/trace.h b/net/dsa/trace.h
-> index 83f3e5f784917..7aaee3dde49b3 100644
-> --- a/net/dsa/trace.h
-> +++ b/net/dsa/trace.h
-> @@ -53,9 +53,11 @@ DECLARE_EVENT_CLASS(dsa_port_addr_op_hw,
->   		  __entry->vid, __entry->db_buf, __entry->err)
->   );
->   
-> -/* Add unicast/multicast address to hardware, either on user ports
-> - * (where no refcounting is kept), or on shared ports when the entry
-> - * is first seen and its refcount is 1.
-> +/* Add unicast/multicast address to hardware, either a unicast one on user
-> + * ports (where no refcounting is kept for it), or when the entry is first
-> + * seen and its refcount is 1. A multicast address is also added again when
-> + * the bridge repeats the addition of a group, or when the hardware may not
-> + * have the entry.
->    */
->   DEFINE_EVENT(dsa_port_addr_op_hw, dsa_fdb_add_hw,
->   	     TP_PROTO(const struct dsa_port *dp, const unsigned char *addr,
-> @@ -67,8 +69,9 @@ DEFINE_EVENT(dsa_port_addr_op_hw, dsa_mdb_add_hw,
->   		      u16 vid, const struct dsa_db *db, int err),
->   	     TP_ARGS(dp, addr, vid, db, err));
->   
-> -/* Delete unicast/multicast address from hardware, either on user ports or
-> - * when the refcount on shared ports reaches 0
-> +/* Delete unicast/multicast address from hardware, either a unicast one on user
-> + * ports or when the refcount reaches 0. The deletion of a multicast address
-> + * that failed is tried again when a port leaves the bridge.
->    */
->   DEFINE_EVENT(dsa_port_addr_op_hw, dsa_fdb_del_hw,
->   	     TP_PROTO(const struct dsa_port *dp, const unsigned char *addr,
-> @@ -112,7 +115,9 @@ DECLARE_EVENT_CLASS(dsa_port_addr_op_refcount,
->   		  __entry->vid, __entry->db_buf, __entry->refcount)
->   );
->   
-> -/* Bump the refcount of an existing unicast/multicast address on shared ports */
-> +/* Bump the refcount of an existing unicast address on shared ports or
-> + * multicast address on any port
-> + */
->   DEFINE_EVENT(dsa_port_addr_op_refcount, dsa_fdb_add_bump,
->   	     TP_PROTO(const struct dsa_port *dp, const unsigned char *addr,
->   		      u16 vid, const struct dsa_db *db,
-> @@ -125,8 +130,8 @@ DEFINE_EVENT(dsa_port_addr_op_refcount, dsa_mdb_add_bump,
->   		      const refcount_t *refcount),
->   	     TP_ARGS(dp, addr, vid, db, refcount));
->   
-> -/* Drop the refcount of a multicast address that we still keep on
-> - * shared ports
-> +/* Drop the refcount of a unicast address that we still keep on shared ports or
-> + * of a multicast address that we still keep on any port
->    */
->   DEFINE_EVENT(dsa_port_addr_op_refcount, dsa_fdb_del_drop,
->   	     TP_PROTO(const struct dsa_port *dp, const unsigned char *addr,
-> @@ -170,8 +175,10 @@ DECLARE_EVENT_CLASS(dsa_port_addr_del_not_found,
->   		  __entry->addr, __entry->vid, __entry->db_buf)
->   );
->   
-> -/* Attempt to delete a unicast/multicast address on shared ports for which
-> - * the delete operation was called more times than the addition
-> +/* Attempt to delete a unicast address on shared ports or a multicast address
-> + * on any port for which the delete operation was called more times than the
-> + * addition. A bridge membership that the port has not accepted is not deleted
-> + * from it, so it does not show up here.
->    */
->   DEFINE_EVENT(dsa_port_addr_del_not_found, dsa_fdb_del_not_found,
->   	     TP_PROTO(const struct dsa_port *dp, const unsigned char *addr,
-> 
+> +	stmmac_vlan_restore(priv);
+> +
+>  	stmmac_enable_all_queues(priv);
+>  	netif_tx_start_all_queues(priv->dev);
+>  	stmmac_enable_all_dma_irq(priv);
+> @@ -4316,8 +4331,6 @@ static int __stmmac_open(struct net_device *dev,
+>  	return 0;
+>  
+>  irq_error:
+> -	phylink_stop(priv->phylink);
+> -
 
+[Severity: Medium]
+Does removing this phylink_stop() leave the PHY powered up when
+stmmac_request_irq() fails during an MTU change?
+
+stmmac_change_mtu()
+  __stmmac_release()
+    phylink_stop()              <- suspends the PHY
+  __stmmac_open()
+    phylink_prepare_resume()    <- resumes the PHY
+    stmmac_request_irq()        <- fails
+
+The phylink_stop() on the irq_error path used to halt and suspend the PHY
+again. Nothing in __stmmac_open() undoes phylink_prepare_resume() now, and
+stmmac_change_mtu() returns without disconnecting the PHY.
+
+The stmmac_open() caller is not affected, since its error path calls
+phylink_disconnect_phy().
+
+>  	stmmac_stop_all_dma(priv);
+
+[Severity: High]
+This is a pre-existing issue, but does a failed __stmmac_open() from
+stmmac_change_mtu() leave priv->dma_conf pointing at freed rings?
+
+__stmmac_open() copies the configuration before any step that can fail:
+
+	memcpy(&priv->dma_conf, dma_conf, sizeof(*dma_conf));
+
+On error, stmmac_change_mtu() frees the rings through its own copy and
+returns with the interface still IFF_UP:
+
+	free_dma_desc_resources(priv, dma_conf);
+	kfree(dma_conf);
+
+The pointers in priv->dma_conf are not cleared. Can
+stmmac_rings_status_show() then dereference freed descriptor memory, given
+that it only checks IFF_UP and non-NULL ring pointers?
+
+A later close also looks like it would hang:
+
+__stmmac_release()
+  stmmac_disable_all_queues()
+    napi_disable()
+
+NAPI was already disabled by the earlier __stmmac_release() and was not
+re-enabled by the failed open. Would this second napi_disable() wait forever
+with rtnl_lock held?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229-stmmac-safety-fixes-v10-0-c83c5d9a2db0%40oss.qualcomm.com
