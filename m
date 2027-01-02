@@ -1,94 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798904262;
-	b=Y3o4qjWqJFFsLEsIn1Iflg0X/hKvJjMJI4S2hCXm5AYEblMOeEIQFwcHH4YmHGSFJPSA
-	 zaUBvtZfzGCy2O7Db6tatoDzLx/NIhXzixMjMXgjkW9dEMfm5XVy5a8qr0lywQL5mzcaU
-	 njI6uRxuckl67EiNVJBY5WNXpbl4dl2p+nnQyKLzEI9riJkDImeti+44tWdR3upuug6E6
-	 WFISmqdL+iqCdltc4/80/tLWt+y470Iy+bhB3vygE8563fTe4fHzszMn6Bw+3FbciKSir
-	 V0+VQhVobxUJ1/2SEGu+UMYpLCFhfleKpjdP4AOagE8jcmRVxD5IqqVondK+gzl3YBA==
+	t=1798906422;
+	b=hbm/K6fLUUTfcR4iNkjGdCoDZvnjW3ZSqe1nDlOAevZIpP0KdIFE0+8DatPj3rVcLC9k
+	 nZQ3QAtjqOvZvSwSEVwbwaeU271WPtRKLSo1l1U1K+DwmGMy2R9WNpfcu/gmXQpKCK8kB
+	 tnFGfUKT5c3GwU1yUVZS6N8SbyXE/Sz7gL/ykrgKy79SuQVysW2/+/ZGPmOJ0yBdb7Qpb
+	 qIQRuljDLaqMvNKPkTva+M5yAlfZ96YgVaLWgl5B89rLWQ+hoL8N+QT9sn7ss3GziKwpB
+	 TjF8vpW45X6JhY3Qk1IR+utTfcaA3cuDeiAtB3QIqDK2oj7AC3NU5St4jFg3pTqcXQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798904262;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=QCcElBJ+2g5uxyY8EGHgPYSi7R1airgEUt3KH+boMew=;
-	b=Q7OcWF2RG/4NiX0pT5TH3zse9mhy3hTDxfsPIjyyLQ5Fp7LT3dtXH96kiccnV7G4H/7s
-	 H1WJ9o7rVuJX9zZqehOyNffBltncrVAHqu15yqZ73aC9tYJPJvGAENzVcinOblyWrWiUB
-	 76CDKLUZcFjeSvPq7Zg6M55e86wWovcFyvP+p6dIoYJZYngbKyPDGqrTtY+QAD+eZ5+to
-	 xfAfgnPleo+JF/KWsYNwOX++dVU4jr1uu9iMiCL5Vqn1UFXKTGBTuvhkrFDUU0vfylyuQ
-	 OHWzF9CXthGKaYUSj4N+MJs6U1CXXbvUclxDw1nJ+8prARxejm2kVhZnLqcPhDmt1/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798906422;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QHM96KTnOV7V/PIJNoqPEuY+1HTjdpk9otKQidqHch0=;
+	b=lVUXQ+MeCL0A+lah3z0h2mHW/KEHe4S5lY9t77wTrE64HNnsZoKRrJFYexYHFEFgo1KM
+	 Qc8Pn0HEZoMq0L+hHIBYngCtStopt3F/djgCJ9ILKaoGxt2aVXnURh37oCVxxmi0wcEZP
+	 VF7v7Ou+nSm18WZ3pLYCdmtrES2L9uJcndWlcmHgsc0bjSu4dzEK/S95aBaCAnb0N+4pc
+	 KonqaQPGpJkmgcsgnG0jyHZp9K7Eb/w0w+VcCXjnO55xjA+svtcf98zQQv3LlGHKrIPuG
+	 2Efq4ayhm5t/8dHEfIKSqDnU6igLAdBldwcIyZBCl8E9knLj5rJmvDKXhsVapow5aiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Se3qbhS2;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0RDJr/Xu";
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF167606A31F
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 15:37:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF167606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8160606A31F
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 16:13:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8160606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Se3qbhS2
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so4759741a91.0
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 07:37:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798904261; x=1799509061;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QCcElBJ+2g5uxyY8EGHgPYSi7R1airgEUt3KH+boMew=;
-        b=rLw3BTicBgp9swT25saAaGT8oiR6AIKpk+A8uXyYEkVij7szIG1krIgMsLAjrPDe6S
-         kHEEcEyFblfuCLi1LCo9b++vP/kRSqFi+42bWB9IXFMEqfkQqdJ3guLZgjPgVx+bp9ep
-         KWIy80+s7UYEs5mlpz1LyW69MLPf39FEv0wRA0vCoJz7ID9FmuRF1A6rvxgZu0DPumHc
-         nGO5t9/9eGXzaDXdOmZYfdAJr8y33dKPBniWG+AZMwHPJ7yNEBZFfxyesLgqfzqYS8G8
-         zWFgq090ObhODFpBsjK8PtWnynvv6ld/TEphQMqA4mfPNgOB0HccLGvVQ/hBpDONeI8v
-         JqvA==
-X-Forwarded-Encrypted: i=1; AL+hErGyNuUKv/Zn3QPFyJaI4qvQJsl6lPFNihT0Rvt2sYDAxRBnuKW1uLsDe9d/EnEN4PcjgWt5wIU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXj82HuwAGh3eqc9bR1fM3XRhouGYgC1cqG4lXOwyVFmXLuR8l
-	xFgBa8/Yf5h0tLAzWEGZfssJoM4DoLTkBHeU4AP5g477p9YeChQ4AdhKnlgE9UqV4hxAF9xUqym
-	d49YSvUSf8Wu9kdhX7rBa+iQ9BZVv7peIe9b88iiTg1nSuHOPOyGf9YIFfD++5wOJE72GuzW8dz
-	hXmOmjm5qNZbXCcfhis6ZbMDXjyxi+AlMxAqcvdNftMWcjCdVegu1tdZ/S+3MDWyi3lazzqH0zh
-	HJXTPj+gWiKng==
-X-Gm-Gg: AZFdTZfL+luh7966c/s51aFOd1VWfEV48SmMKsQthHWYBjZCOlTP2pC2TXFw8eqUNzi
-	6aXAqfWVUAVh4xpR921L4zU3QwTRJ+GWzauWLaDu/DYPRSiRDR4IOSVFoGgrMZLh2LDvo6KlzS6
-	sk0H/bXzi6HYIW8HvmlJ73r2muVBlmco9uN9vuwbzg+GpN0BNPTnZXMep5g0QJeF1v/Svum526V
-	p6wswS8nbiV2/tXBXAsPfOVgLpKtR2Xv4bgNwE/E7Cf/8GWiKBAKwuuuEB5Z0+a81nwECkhrYHQ
-	JtTcE7Dl3oNjdt7wC4FsxSWAZg3hdz31THOOUubAlBDHY4emxabZy1MeGmDkOk1x3PMCwC/BgLK
-	LbE+6dXiaidE/Grw8AAQqG7Jbkz73esNIBygblSAxsAR9/EbUpEhLrbw5aYfFF5fnZQQ97ZjYMy
-	W+jfrhKsEkdCcRt/hqVFt+zTYuCU0SQ34aLJbx/SZgb6dO8w==
-X-Received: by 2002:a17:90b:4a12:b0:3b9:7cd0:2eac with SMTP id 98e67ed59e1d1-3bbbb0e89bbmr25204839a91.9.1798904260807;
-        Sat, 02 Jan 2027 07:37:40 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bc63fd78d8sm7022117a91.2.2027.01.02.07.37.40
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sat, 02 Jan 2027 07:37:40 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f53a47041bso76976865ad.2
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 07:37:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RDJr/Xu
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f29820c39fso3162082b3a.0
+        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 08:13:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798904259; x=1799509059; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QCcElBJ+2g5uxyY8EGHgPYSi7R1airgEUt3KH+boMew=;
-        b=Se3qbhS2NrVIcPBE18kzgh+sPQAJEmpwJjRR//YP128nsILtWCTrcbDmqcaIall4CI
-         Ty7SR1RQ+LtaZ8mKVi09f2ZXKMw5VF+vFGswn4KoM1BnEBuEDmMqCXR+Y29X3uORDbP9
-         FXRUCeiS+z9UDSImXiLi5QIbPV83hL/03bbak=
-X-Forwarded-Encrypted: i=1; AL+hErGSrze0Ps+h9CxFdKHztp42H8/clJsFTQUPCOyMWf3wft420RJWztIKc52IdTkRkDUdvP8S87k=@vger.kernel.org
-X-Received: by 2002:a17:903:3d10:b0:2e8:3d48:4d80 with SMTP id d9443c01a7336-2f7723a5118mr290550165ad.45.1798904259021;
-        Sat, 02 Jan 2027 07:37:39 -0800 (PST)
-X-Received: by 2002:a17:903:3d10:b0:2e8:3d48:4d80 with SMTP id
- d9443c01a7336-2f7723a5118mr290550035ad.45.1798904258545; Sat, 02 Jan 2027
- 07:37:38 -0800 (PST)
+        d=gmail.com; s=20260707; t=1798906421; x=1799511221; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QHM96KTnOV7V/PIJNoqPEuY+1HTjdpk9otKQidqHch0=;
+        b=0RDJr/XuFv7mJba9BPpWDonSmftkLAKdS4V08NMn52yDSmmGxFyxZ7V7NxcjQD/oVp
+         zLOfjfBCUWprISh1pRgvQElrxlrs8ABfgsZ8cOdSbQdsjcFmTD7IAk9hJHz04LzCuQ/c
+         bvW91ID/LCbkbUln17tqdebL0vUZiNvpAVInSpt/CiXp1oqVohQf2QeNMzaeecwGWOTn
+         1WhFnDlx0vdn29nvsSf/9RLZqiS9F8uIHuokGH9svJyP7rnbe8/nKjN60C1rpAtiMwoj
+         zn2zFz+S5qdFWuxIAQDb0NzSmvlKZkcPmVDMnhXBXnrZMdimD72UWdeJvmP0OOVn6Ip5
+         DBgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798906421; x=1799511221;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QHM96KTnOV7V/PIJNoqPEuY+1HTjdpk9otKQidqHch0=;
+        b=22dgoTqfkuBk7ljcyCAP7h0XpLJ/CZ24tu6KWgFsxT3oGBqa+zvPXjVuBxpe1jxOkp
+         trWc9MWRSQ5CqKG17vasUJXiN1HcT4/y8j+Qoxd3qc1M/j6XRFgciK1Cmc0S9biQxrBl
+         nKavhMDkAkm6XB9Jr+43aOzYLfEhWT9SdPnbG1GPXxEk/GqKm4zvDfyCTnknb34EY7to
+         ZYRfJMaCjMAEZHTKVxsKTIfc1PCr8DkjNvgCjZs+Cj8GJdP9SN+J9LJDekvuPvWu/vNU
+         VjsnSOSys9Q2HtmflOH0AerK1aoOZKgHoxXeMFwupcDJp8+kYHGL2iGbNmbI+mIx1wb8
+         D0Ew==
+X-Forwarded-Encrypted: i=1; AL+hErHlbhI0ViPF09CmcXOCCd4IjhxLAfLEng2jJPvMnanJOUGVmhRPanRGUBCvnUV6DsGqWKILTbM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMEFLlKpWwVz2vp9ZTbIq+dCuhkwCak8dLhzlQ0U7mvO0B3SqT
+	Lr7+r2H8iYN23jY0e6/gbZ6qLe4yQ/QpH0+QVPRqhI/NUZPKlQ5lHZNg
+X-Gm-Gg: AZFdTZfALWmCk80gAh+b2BQuhQ+R/Sk+vAh51Sh5EKxBCeDofXbRJ1aGsb5gy2BcJR8
+	Sbj6bweehl9um8JtjlhMO+oQGdHN2FmP8mYqM0mEvLkfI8QZ3HRm812fEdsNeXQIB1CGvFwPOyM
+	nUOyFVbC5q16GToUhfCwsEdNV/58fJmtUveUpKyrs5lDWil1Rw0YkqhcPT9keD65k5nzm9jz0qA
+	H+0SpdvnmVBv/wvZmLpRL/QNo8eQ3uTl0SryPUJy0G2vo/K+ev+X5Vtx5IXeK+BKWEuFHHpzvRu
+	iDpmiAmvMSGE38isWsk44xBe0hJrKYS/z667IUkn/ufkDIHYf6XxEfgTMPBw7hUzrtRT/30FCll
+	ypNW6XF/O0UX+lyzGFt/+ozAf66r5MHDY8OQfKBLK1/vmFZupbQJbTdyvfZQDRzS4wLV3N3Xcsf
+	NhbL9mhBx5cBtyhmYILOuN0hJyhZDZn/8tfC2WV3DTHmc5oIERtdYus9TWCh9Zd3qXyYewXnu4B
+	/lCzSeS2OZIzMitOSQLpvTSWju8pYE3varPNu966ZBiZA5EUsR0/9WEmrBGXSsoVWhSiN6CdxpH
+	DI0BozaSbtkQNRn9xG0+EXrOooIpFpZOLUXIzQTGjJfctpi5zwXwmHRn3zht
+X-Received: by 2002:a17:90b:3d92:b0:3ba:3145:1892 with SMTP id 98e67ed59e1d1-3bbbb48b26amr25479020a91.12.1798906420957;
+        Sat, 02 Jan 2027 08:13:40 -0800 (PST)
+Received: from vineet-kernel.. ([27.7.107.200])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm69554917a91.14.2027.01.02.08.13.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 08:13:40 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Daniel Borkmann <daniel@iogearbox.net>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Hanxiang Xu <xuhx@hust.edu.cn>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH RFC bpf] bpf: Don't queue skbs with the shared tunnel metadata_dst
+Date: Sat,  2 Jan 2027 16:00:58 +0000
+Message-ID: <20270102160058.3490621-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,178 +115,146 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229095315.2367916-5-pavan.chebbi@broadcom.com> <179879722152.2435140.11989946000991393250@kernel.org>
-In-Reply-To: <179879722152.2435140.11989946000991393250@kernel.org>
-From: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Date: Sat, 2 Jan 2027 21:07:27 +0530
-X-Gm-Features: Aa3M54qaoY0sdWOonuobNNXko4YqRNGAd481-uwuJLmkd06bTH9yhQAc7bffFhk
-Message-ID: <CALs4sv1+AAt2Hk8XQzpnPant16nzALmJpW+dTspoDQxLk9qSGA@mail.gmail.com>
-Subject: Re: [PATCH net v5 4/4] bnxt_en: Restart DIM after cancelling its work
-To: netdev-bot+sashiko@kernel.org
-Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch, 
-	andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org, 
-	netdev@vger.kernel.org, pabeni@redhat.com
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000005e5985066418095f"
+Content-Transfer-Encoding: 8bit
 
---0000000000005e5985066418095f
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+bpf_skb_set_tunnel_key() writes the tunnel parameters into a per-CPU
+metadata_dst and points skb->dst at it. Each skb takes a reference, but
+the contents are not copied.
 
-On Fri, Jan 1, 2027 at 3:23=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 1 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> Confirmed issues, not fixed yet:
-> - [Low] When bnxt_cancel_dim() or bnxt_queue_stop() drops a queued DIM
->   work, the patch resets only dim.state.
+This is fine as long as the tunnel device transmits the skb before the
+helper runs again on that CPU. If the device has a qdisc which holds the
+skb, the next call on the same CPU overwrites the remote address, tunnel
+ID and tunnel options of the queued skb, and it is sent to the
+destination of the later packet. With netem or tbf on a collect_md vxlan
+or geneve device, a packet meant for one remote endpoint and VNI leaves
+for another one.
 
-Right, the rest of the DIM tuning state is kept, as it is on every queue
-restart before this series. This patch only keeps DIM from staying
-frozen after a dropped work. DIM may stay parked until the traffic
-changes, and the commit message only says the ring catches up the next
-time DIM moves to a new profile. Resetting the full tuning state can be
-done separately.
+Hanxiang Xu noted that this helper shares the scratch pattern of
+bpf_skb_set_xfrm_info(), which was fixed in commit 552253ba07f6
+("net: xfrm: interface: restore dst_orig on every xfrm interface") by
+allocating a metadata_dst per skb.
 
->
-> Disputed issues:
-> - [Medium] bnxt_cancel_dim() cancels the DIM work once and then re-arms
->   DIM (dim.state =3D DIM_START_MEASURE) while NAPI and interrupts are=E2=
-=80=A6
+Mark the per-CPU entries with a new DST_METADATA_SHARED flag, and give
+the skb its own copy with skb_tunnel_info_unclone() before it is handed
+to a qdisc. Devices without a queue, the default for tunnel devices, do
+not allocate anything.
 
-Same as in the earlier review. This needs hwrm_req_init() to fail for
-HWRM_VNIC_FREE on close, so that fw_vnic_id stays valid.
-bnxt_cancel_dim() has relied on the VNIC being freed since commit
-40452969a506 ("bnxt_en: Fix DIM shutdown"), and a VNIC left active in
-that case has bigger problems than DIM, as it can still steer to rings
-that are being freed.
+Found by reading the code. Reproduced, and the fix tested, in QEMU on
+arm64. No kernel modification or error injection was needed.
 
->
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but on the
->   firmware-fatal and PCI-frozen paths bnxt_cancel_dim() returns before=E2=
-=80=A6
+Fixes: d3aa45ce6b94 ("bpf: add helpers to access tunnel metadata")
+Reported-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Closes: https://lore.kernel.org/bpf/48129353.1960c.1a1859496bc.Coremail.xuhx@hust.edu.cn/
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+---
 
-Same as in the earlier reviews. This predates the series and not changed
-anything here.
+Notes:
+    Jamal, on Nov 20 you said you would track this one unless somebody
+    else wants it. I would like to take it. If you already have a fix, I
+    am happy to drop this and test yours instead.
+    
+    RFC for two reasons. The fix adds a check before every qdisc enqueue.
+    The alternative is to allocate in the helper, as was done for xfrm,
+    which also costs an allocation on devices without a queue. I am happy
+    to switch if that is preferred.
+    
+    Reproducer: a tcx egress program on a collect_md vxlan0 sets
+      10.1.0.2 -> remote 192.168.0.2, VNI 200
+      10.1.0.3 -> remote 192.168.0.3, VNI 300
+    Then add a qdisc, and ping both from CPU0, 100 ms apart:
+      tc qdisc add dev vxlan0 root netem delay 500ms
+    
+    Before (first packet, inner 10.1.0.2, sent to .3 with VNI 300):
+      IP 192.168.0.1.46456 > 192.168.0.3.4789: VXLAN, vni 300
+      IP 10.1.0.1 > 10.1.0.2: ICMP echo request
+      IP 192.168.0.1.37391 > 192.168.0.3.4789: VXLAN, vni 300
+      IP 10.1.0.1 > 10.1.0.3: ICMP echo request
+    
+    After:
+      IP 192.168.0.1.52608 > 192.168.0.2.4789: VXLAN, vni 200
+      IP 10.1.0.1 > 10.1.0.2: ICMP echo request
+      IP 192.168.0.1.38713 > 192.168.0.3.4789: VXLAN, vni 300
+      IP 10.1.0.1 > 10.1.0.3: ICMP echo request
+    
+    The same happens, and is fixed, with
+    "tbf rate 8kbit burst 200 latency 10s". Without a qdisc both packets are
+    correct before and after.
+    
+    With geneve and bpf_skb_set_tunnel_opt() setting an 8 byte option whose
+    data differs per remote, the option is overwritten too, with IPv4 and
+    with IPv6 remotes. Before, first packet, meant for .2, VNI 200, data
+    02000000:
+      192.168.0.1.29489 > 192.168.0.3.6081: Geneve, vni 0x12c,
+          options [... len 8 data 03000000]
+    After:
+      192.168.0.1.55633 > 192.168.0.2.6081: Geneve, vni 0xc8,
+          options [... len 8 data 02000000]
+    
+    Leak check with kmemleak: vxlan and geneve, three rounds each, about
+    4800 packets in total through netem (limit 5) and tbf, then the device
+    was deleted. No leaks, KASAN or refcount reports with the fix.
+    
+    Tested on the net tree at a3aa9c4fb370 with KASAN and PROVE_LOCKING. The
+    patch applies to the bpf tree at 204d9a620 but was not built there. Not
+    tested: allocation failure, performance.
 
-So, I'd like to reiterate my submission. Unless anyone feels otherwise,
-I'd request that the series be accepted with the explanations above.. Thank=
- you
+ include/net/dst.h | 1 +
+ net/core/dev.c    | 7 +++++++
+ net/core/filter.c | 4 ++++
+ 3 files changed, 12 insertions(+)
 
---0000000000005e5985066418095f
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+diff --git a/include/net/dst.h b/include/net/dst.h
+index a692fe85f..6cd381be0 100644
+--- a/include/net/dst.h
++++ b/include/net/dst.h
+@@ -49,6 +49,7 @@ struct dst_entry {
+ #define DST_XFRM_TUNNEL		0x0020
+ #define DST_XFRM_QUEUE		0x0040
+ #define DST_METADATA		0x0080
++#define DST_METADATA_SHARED	0x0100
+ 
+ 	/* A non-zero value of dst->obsolete forces by-hand validation
+ 	 * of the route entry.  Positive values are set by the generic
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c28fc8e41..ac8c15418 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5069,6 +5069,13 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
+ 
+ 	trace_net_dev_queue(skb);
+ 	if (q->enqueue) {
++		if (skb_dst(skb) && (skb_dst(skb)->flags & DST_METADATA_SHARED) &&
++		    !skb_tunnel_info_unclone(skb)) {
++			dev_core_stats_tx_dropped_inc(dev);
++			kfree_skb(skb);
++			rc = -ENOMEM;
++			goto out;
++		}
+ 		rc = __dev_xmit_skb(skb, q, dev, txq);
+ 		goto out;
+ 	}
+diff --git a/net/core/filter.c b/net/core/filter.c
+index a89c777a3..df07892a9 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -5157,6 +5157,8 @@ static const struct bpf_func_proto bpf_skb_set_tunnel_opt_proto = {
+ static const struct bpf_func_proto *
+ bpf_get_skb_set_tunnel_proto(enum bpf_func_id which)
+ {
++	int cpu;
++
+ 	if (!md_dst) {
+ 		struct metadata_dst __percpu *tmp;
+ 
+@@ -5165,6 +5167,8 @@ bpf_get_skb_set_tunnel_proto(enum bpf_func_id which)
+ 						GFP_KERNEL);
+ 		if (!tmp)
+ 			return NULL;
++		for_each_possible_cpu(cpu)
++			per_cpu_ptr(tmp, cpu)->dst.flags |= DST_METADATA_SHARED;
+ 		if (cmpxchg(&md_dst, NULL, tmp))
+ 			metadata_dst_free_percpu(tmp);
+ 	}
+-- 
+2.43.0
 
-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
-/HTPxpDrr4vzZL0yoc9XefyCbdiwfyFl99oBekp+1ZxXc5bZsVhRPVyEWFtCys66nqu5cU2GPT3a
-ySQEHOtIKyGGgzMVvitOzO2suQkoMvu/swsftfgCY/PObdlBZhv0BD97+WwR6CQJh/YEuDDEHYCy
-NDeiVtF3/jwT04bHB7lR9n+AiCSLr9wlgBHGdBFIOmT/XMX3K8fuMMGLq9PpGQEMvYa9QTkE9+zc
-MddiNNh1xtCTG0+kC7KIttdXTnffisXKsX44B8ECAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
-oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
-Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
-BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
-IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
-FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
-hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
-BB0wG4EZcGF2YW4uY2hlYmJpQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
-HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUxJ6fps/yOGneJRYDWUKPuLPk
-miYwDQYJKoZIhvcNAQELBQADggIBAI2j2qBMKYV8SLK1ysjOOS54Lpm3geezjBYrWor/BAKGP7kT
-QN61VWg3QlZqiX21KLNeBWzJH7r+zWiS8ykHApTnBlTjfNGF8ihZz7GkpBTa3xDW5rT/oLfyVQ5k
-Wr2OZ268FfZPyAgHYnrfhmojupPS4c7bT9fQyep3P0sAm6TQxmhLDh/HcsloIn7w1QywGRyesbRw
-CFkRbTnhhTS9Tz3pYs5kHbphHY5oF3HNdKgFPrfpF9ei6dL4LlwvQgNlRB6PhdUBL80CJ0UlY2Oz
-jIAKPusiSluFH+NvwqsI8VuId34ug+B5VOM2dWXR/jY0as0Va5Fpjpn1G+jG2pzr1FQu2OHR5GAh
-6Uw50Yh3H77mYK67fCzQVcHrl0qdOLSZVsz/T3qjRGjAZlIDyFRjewxLNunJl/TGtu1jk1ij7Uzh
-PtF4nfZaVnWJowp/gE+Hr21BXA1nj+wBINHA0eufDHd/Y0/MLK+++i3gPTermGBIfadXUj8NGCGe
-eIj4fd2b29HwMCvfX78QR4JQM9dkDoD1ZFClV17bxRPtxhwEU8DzzcGlLfKJhj8IxkLoww9hqNul
-Md+LwA5kUTLPBBl9irP7Rn3jfftdK1MgrNyomyZUZSI1pisbv0Zn/ru3KD3QZLE17esvHAqCfXAZ
-a2vE+o+ZbomB5XkihtQpb/DYrfjAMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
-ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
-MjAyMwIMClwVCDIzIfrgd31IMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCCi83v1
-DfNEpMEZnpmF408EsA90zIai0U789NpVKNQP9TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
-CSqGSIb3DQEJBTEPFw0yNzAxMDIxNTM3MzlaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
-MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
-SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQB1eYZ8Fp4mMKMPSTynZ8T2UUyoZpd1GrrZxBI1EYib
-TNSpFPt7IeH4AGjjsTdj7qRIKCYbK30CclZjPhnmMoYU2PL6zqc0rlTg+o/a0XJorwHVkRxCjPXD
-4wEEaBC+ooAAqvzlt8oCh4dIktZeniRS9zliqRiobEbq9au5FZWcjwDWkTCpT/g8kEAC6mnAlnoJ
-ir3/T+6ISqAxQQYBaqKBAF+w0QS847MNsl0QN4GPEFpdsjPNwq8mpTB2/Br5F0U8EeaRgb51nHv6
-VavnL/I/R4K9aRWRPbMOWxqHjIO+9HO7F3/tByh/eL+gKlOB5eyT/NRXFIgCcwQa4POgEP0F
---0000000000005e5985066418095f--
