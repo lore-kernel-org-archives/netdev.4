@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.59
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.62
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798873689;
-	b=SD64MPCecPJcEffNTBtJ2nJRtkaatf8OiFYk+2e6BRYcwDz4U1dhD8oc6ab7QW0Gz1fB
-	 ARHXEa2qlF+isRCDJDPzW4OzebNpb200JSO54OXM8drBstwCb9PpIOvtCJ92Dh5xF38qi
-	 v1Y2OxHDHuuH7S1H7S/q/2edx14sYckdeYVp5iWurTBNsZzULX3adWtIOerQBLRPjtepN
-	 G12hxOb/+YhZKXIcaMo9NTn6yEQ8fH1I2+zmK8EmpicbZJg+YbKPA8EXilG6wPZ+wy7oM
-	 xLoOH1hV2mYoOiZEcxZR5N45U/5px5Rm5RvCfphXdVDfkziM0b5lfErbMtjldVbLXpw==
+	t=1798874942;
+	b=ji+JqO31h0goKXZ4jsM4EHl7mAUaSDo2YloOq5ex7kYk3eGhl7IpbduFWbWcaMFiGp4S
+	 z8EQoe0MNZOcTaDbuQp7JCfNjXVPB8Av13Uuf3sDlMjYHKrjE5khLeIkXw5xjOUAY1fN6
+	 TeeWEP6tujz2wSedEuXhmiixGjA1sp+5gh4BLiidrCQ1mDi3rOYqR8FJ/qJ18pT1YP2bE
+	 h3XSmhQlvXOeHIfb3tMj6iWzYsKSUtz18E8/MDrQV9P1M2Of/H17JkW/lj97dQCLC7H7h
+	 DRBMdFCnyas2rN+TTqHgAmhNkC2ERvKFHZDRJ+aF6RjMhLRk3ChCCb5KgN79Rsn1i5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798873689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798874942;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
 	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
 	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
@@ -24,34 +24,34 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-fromentityheader:
 	 X-MS-Exchange-CrossTenant-id:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Z81cIXTNNkKVCp3xyCNzOEqlCqJWDZxrur9tD5c7dig=;
-	b=uA/3W4gn9q8JW6f/9sYW/LBev/5+a+ybGPXGXHf2bxCi7n6Hbd3WCNNffyafSQC98wIM
-	 Bz+Pyd1woGuqdAO7+Q95Ys+kOny5EwkE+n9752yeoHNvvyjnUGH2R0be+7PSYWYoUBtnf
-	 oU1YATjlXHIkVzux9SFEfgH3fDcwCvGcmjroqLLcPtb1WiblxpIbspjQJLdww0PHesAOn
-	 21xLdzTfcZSVi2Jj7zrhARhb9v3BQxGOUGs1wTr1ssQW9Ep76MYtMxJ24B7eFa4spq5VF
-	 LEgkoAyO9BNUm4tiFS8x13U97wZu+46YgZbvXHmbd7wWHdgEIc9yo4/ztGpOvaqqzmw==
+	bh=QCCRzbtWo4j3iRf1UtlfkypbgvJQnDFRgx/OEhfNvu8=;
+	b=NigO09dTr1cFJtbzvshWpaQuxmWAa4UmlVgf/wE8VKcYE6aCmax59kZwFAZ+CRdwAWFQ
+	 ONEKpds7nCUwsXYIkqsrRVzDrPpqw/aRin8FCEDFUlbQb4M/Qkpi39QaIwLbhFznYcMAX
+	 E6jHHiBw+E/wfHXX2Ge0AvvXleZTqy5IOtRpuRBrUcPpTHRIOLr6D+84vP7G8VmJY+vFI
+	 xBhWRjpZLhkmvV7kmldlrbn0rqfU/uRD0QB4QCI99RH4M2lRlJzIYfehzwChe0ot6g6Ls
+	 Lb0MPNOhjcrlTnApmSRohSBOyp6DdTsqrb6PM6hDYuTZyqmUKS81s+Se7Tj7f5BpmOA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arescorporation.com;
 	spf=pass smtp.mailfrom=arescorporation.com;
-	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=Xr2nNvLc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.59
-Received: from USG02-CY1-obe.outbound.protection.office365.us (mail-cy1usg02on0059.outbound.protection.office365.us [23.103.209.59])
+	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=caYvx5sJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.62
+Received: from USG02-BN3-obe.outbound.protection.office365.us (mail-bn3usg02on0062.outbound.protection.office365.us [23.103.208.62])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2AD606A31F;
-	Sat,  2 Jan 2027 07:08:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A2AD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D68606A31F;
+	Sat,  2 Jan 2027 07:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D68606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arescorporation.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arescorporation.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=Xr2nNvLc
+	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=caYvx5sJ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=oj34cRJXQiKmT5T7meiFE7yuMZU5bfOpZ91Os5kybAmt9JPw6t2nChc/IoSNhJvSWlcGgexVZWhBpLqnOOkhQ7kbnbPqYGBrOGGxuAOIOcWdq42c17NrXCs3i+4FMi3hHXYnn0bHOr4AjkNt3nj5S0khtnZdscyAv9b649fhX7ajIr2YYCBFY09oCkTvxcPrc8rrcbTQBXZHxcGYS5TEpu4Da1RmrcBN4qguQ7UjjNyc+DeGE+adBLPbsNiTPV6Lh7UqiIMoQAtg/9KdF/d6c3tyjXW3FRIIBtbuv6sJntwHRGLhPCOsSoiIIMVz85TQ3UiXfT49hBrgv1Mr4jaeLg==
+ b=rddZdMCIsq70e9LXKl/zs036e29f9tiUM239IIqMGy1XM0pjv8PAPJ+zV7ZL6g2bJmdA6+5uHgUEDY1M3tQ3X+A7FjKRg1BhqYFSwxDmKRnWmTsv5Ft4OH4RtiXPJcEAIf7VZ/nG6ojkdV9zzMxytYnYa5EUagyfgQA3+7UB8zLVfnaJ+0uUqh1nTtsNY818CyAFLRo7HeZZfY2fyJYIL8dLoBcmFwcZRBXsOSoB1yNPQdTeYzgqEda7Ff4ZASYX+gsz7ASQhiO9fqRTmjaFrNVHVqitAJaeXleVmKVlgQVo1AoWr8lKvh8w9zmbnChW0PO/uPSE/y0Y5tlyDloT2A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector5401;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Z81cIXTNNkKVCp3xyCNzOEqlCqJWDZxrur9tD5c7dig=;
- b=FwF08ujOMeU/ITMWOhu/y8Sw1dHx6hB7nTm+9IeUlTSwuAmVx7+uxuJ/hLPwP1UX2teiUh7+oGb9FDvei4/RL+QeIiTgQKxNUoA2O+I61fYXdD21y9UL5cJoJOj1vCcvUiw5e398cEI82dppjOLGKlwVTDDnQ/Lm2VnrqKpPYVIB8vriKVTvjsxV+DiITWiC+vhlDxgADfMXoXWHZnywTIZWL8QxaNgG73qFqPAPIZ+7C+fGDf1tEYaScPeiXnoq4XbVhN5Kl/PoPgZc6tlEEu3TWaQj9FqCOmLAwTZs2Ibk9QLB0N4pR2Qt/YnnjNoaDzupqOf2BWj1++7oF8V9YQ==
+ bh=QCCRzbtWo4j3iRf1UtlfkypbgvJQnDFRgx/OEhfNvu8=;
+ b=kPN/l1ngs/3LCwhvksfxuzH33bVV6AGlia+1YCI4cuaIv5YDBScycuDA76UUwN6z+h4N7fGErVBLUQybw2/GrvSyrEGiuz0nq6DGY0dMIKQZ2bjCcP2KqKc1lUuraZ+a75zCaJVjDuKyywoUZmJrguTik2QDb6MNp/9RPToe+2nc1o1bWbYtHdJu/vG1XJa/gI481FaXlINopBlzxdwfOykp18wznF3oHfpFvTI36/zM3VW4+AY9CuMQ3chUgZL0ge5XmwULhas+abIoelUG4C1/lgvqaLECnGwtAlZNXMdR4sqkcqYnI99dv5VVLLcFXhknT23apOOgqBKDWWQYvA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=arescorporation.com; dmarc=pass action=none
  header.from=arescorporation.com; dkim=pass header.d=arescorporation.com;
@@ -59,30 +59,30 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arescorporation.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Z81cIXTNNkKVCp3xyCNzOEqlCqJWDZxrur9tD5c7dig=;
- b=Xr2nNvLcX3kXvKu9pxSH+J0fAoD7EnQkBhsbSV3I1l9E+SN7rSuAaAsDpvZQjsnZReeJgpMb7LEJxcEzItXIFnoELHuxRjpstf2LV1sQ3DDSYWjTL24CrN4yj56j18hBo5q6qsSou5vhU5ETvMF9dtHlUIstboUwA8BSJ2XOuj4r0W6YdxfxwWkFvE0nHQD6NGaDqsuRxAWDT7CnPEMLDI1jy667aLlrd9VrccWgVUwJKtX7AkWBpGRSg2EEU81BDLBxAjglSqFGsrFZYL9e/Wlhfo4qV4JCFqjcUf1t6Ox5CkfGtIUqIBlK1KuW1clBBH8gZZJVG1FRWO++cSBroA==
+ bh=QCCRzbtWo4j3iRf1UtlfkypbgvJQnDFRgx/OEhfNvu8=;
+ b=caYvx5sJtS6+Rk0o2cw1bqDtviGCHLugKM3t6Jic+GScq3t/pExA01dTQYK6ITloMGeJT1T0qxeaQmrNk6OdvEC80o2lSPp/+4AEWZ9ABUzuu6jbX8P+t+9dCB7IB1VqSsVF7fzot4BOAet4j9sQtLS9HNkyZbsgw4JPcD42afkGvSwTQCFfR76z1kdwazBuicCxCoqeaVitZFJbyVRWwf3UDMDhqdOxZsPQHL4uMqdRTHEZS80iEejVTCakxsJqPHJDSEQeCfozefzhL7e9oiIHkHfsIrSYS9XnprahdmvAoSodwK1V3GEtR4z9oCwMJW+GXg29llFZu3g/kzIZdA==
 Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:18f::12)
- by BN4P110MB2924.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:1ed::11) with
+ by BNAP110MB1983.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:1a1::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Sat, 2 Jan 2027
- 07:07:54 +0000
+ 07:28:50 +0000
 Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
  ([fe80::b13:b5ad:6cef:718f]) by PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
  ([fe80::b13:b5ad:6cef:718f%4]) with mapi id 15.21.0709.020; Sat, 2 Jan 2027
- 07:07:54 +0000
+ 07:28:50 +0000
 From: Daniel Owens <dowens@arescorporation.com>
 To: "stable@vger.kernel.org" <stable@vger.kernel.org>
 CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "davem@davemloft.net"
 	<davem@davemloft.net>, "edumazet@google.com" <edumazet@google.com>,
 	"kuba@kernel.org" <kuba@kernel.org>
-Subject: [PATCH 6.1-6.18] caif_virtio: unregister netdev before tearing down
- virtqueues in cfv_remove()
-Thread-Topic: [PATCH 6.1-6.18] caif_virtio: unregister netdev before tearing
- down virtqueues in cfv_remove()
-Thread-Index: Ad2ahpHaQZNS1AH2RWey5Oqn3h3bpQ==
-Date: Sat, 2 Jan 2027 07:07:54 +0000
+Subject: [PATCH 6.1-6.18] caif: fix stack buffer overflow in
+ cfctrl_link_setup()
+Thread-Topic: [PATCH 6.1-6.18] caif: fix stack buffer overflow in
+ cfctrl_link_setup()
+Thread-Index: Ad2ailzXRF7/gPNsQt28ibd0EmJzCQ==
+Date: Sat, 2 Jan 2027 07:28:50 +0000
 Message-ID:
- <PH1P110MB13639FF8D4362E921FA4032BDA2DA@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+ <PH1P110MB1363BC312A6C12075DF219C6DA2DA@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
@@ -90,46 +90,46 @@ X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=arescorporation.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH1P110MB1363:EE_|BN4P110MB2924:EE_
-x-ms-office365-filtering-correlation-id: f7c39ccf-f817-4a7c-cc34-08df689f1f80
+x-ms-traffictypediagnostic: PH1P110MB1363:EE_|BNAP110MB1983:EE_
+x-ms-office365-filtering-correlation-id: 198bd2f7-d262-45c0-232d-08df68a20bd4
 x-ms-exchange-senderadcheck: 1
 x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|366016|41320700013|261223233116899003|18002099003|38070700021|10067099003|261009223027099003|261102123227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|6133799003|5023799004|56012099006;
+ BCL:0;ARA:13230040|1800799024|23010399003|366016|41320700013|261223233116899003|18002099003|38070700021|10067099003|261102123227099003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|56012099006|3023799007;
 x-microsoft-antispam-message-info:
- iMYuuMV2JpAzMY0jO1J+mchTjx3884oTIZBh32+Ih6RvIg85XtNLT2o4I8KSC22uHTtHt1QitfUTeCilh4iwlpPyn+lq3nu9CZmG0yr7/hX3AumVuXuuhMHQ+aszoCYnpNeDfnhgFTQ8DQUZq92uj2DHYjg7MS0UDrSg2S0aoZ9WPSqylzu8TQt9/Zqqhf+D2IxIJPJarAGvchp7RQoxVjudVgD6yP9fIJX+opXqlJtOOjAGTBXpKMOt/63Al6cHiwP8kEq/K+UtgQIlezmOVhW3872bTeQ65wfJuD7NQQzfmV1Bo3z3JJmJ9YqqDLoDkjEPCRlgkrKdGbf7zZ579QkxuJLxFpK08A8qpArmNr34QdT+kZkmV2A1nHM/TDl4rpK5mPstY+Ts1N6tWGweveW+epvais0Q917S5bLE3529yJwL9sSP/9RGPBeB61uuuxeI4o7Y0JjP9CUZAs449D3q3yGEwY8blno7dM5vNiYju0oNjBp3w9IPWzLiUDi8e3PyfbUiqyyH4MNFe5fQqytKY1gddNcRO7VQvjyb8EMVEnj33QaZWBBwQH+8PAK4ELyMg7/05KOjNNdWM8w/MYvtOKHJ38UxV8LH8nmRpiJDD8HVjRBVCmjCC7JllW/7nRQVu35eQy/YTZ4l3G6wvV2wmmy7BwfaqW5fW3Hg4vS+T8FltNcGApwZJSLofG3YLv0LFA3K9R0wwqqInvIgR9XD+w6Qi55/RYTBoZTVl+Q=
+ wCmdzPX+CLlqZ4OK4PbWmvNnnyNA72dP0apu6XiZwW7FRVDFtc/EH4/isQBzhMlh38uPZH5hXo5l7FJmhylK+wPNUldXRdGZLHvmxwNCNG7QJTJw+t7ltrMU1UsnvbQyPmkEeiFIy81zvGglfFkOYRkn5KDG8MvktC+Zq/Ov9sX1YBig0TClTxPKJ0aCTtjY+u+WSSN6kSn9T3OKeOACw02uu4T98nVCYn4xnqZ6Y+UE/Sg9hJD3pFiitcs0OffhnxPxwceyW5D4MkVR1TYHvV2e4t8MvQDsCudiH+Rm2FtHi284Qqralw+JdVcEmBTNkW2pizf6/MQ0NQ88jargNytwmU1jk20fCf93WbG4bpUYQwB4umIhpfbzr6Ya/cdZOoNnthAO6UNPL4j3W7tptlTWgRhTTYhMwkJNnYiZ2FZsFDmbPabl3ngk6ZZqjx1dkkjv37u66zGhF4KzY5GKNE4oyzgkrJppxKY3x7NUHNe8ba+gL2ovuSYWKdKIKuN1GHzEG1g0bhRh+Ioy2w/rBoiRf2c1IICKDBDiJS7irC3M4zuezICf6XD1lXfDpJVf3tFYhcNL93u1W4cQmoDgoPT2bID1Bm5VyhzAcf4PTkJT/W4+GusIiIcdnGtHCHz0i0laBiogJZQ4+h7LMhf6AOKeHeE2AASGnuOUEG+iU2BQp7AcgZBDOPFnyMyvKDafzimQRjObas0uKD3eyIfpHxhyavN9LhkoRhJMgA4li7g=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(41320700013)(261223233116899003)(18002099003)(38070700021)(10067099003)(261009223027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(6133799003)(5023799004)(56012099006);DIR:OUT;SFP:1101;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(41320700013)(261223233116899003)(18002099003)(38070700021)(10067099003)(261102123227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?z7nzdesj6QA0UKRLomwNTuIdUyGcLQde7ObEQM6JZYIWjCd4CKzU7fOB5zVk?=
- =?us-ascii?Q?7BY/PRD3lLb9i63RINZqfJhUThQN8NkyFj33nHI3nv37LnbOuHTAHL2Qchmz?=
- =?us-ascii?Q?pDfPR9QrJHH7PpTz8QGXIxgo8zubexaC5e76Stmp+yYz7hDLRsBkR9qC2Aqh?=
- =?us-ascii?Q?bbCESEwzVDCBxW3QavZKAQY7YDAqQVo+jVyHdr2QSADsizEjI9BaP++toS05?=
- =?us-ascii?Q?2wtv8Inj0CcqeKEZF6gRDSyyh7E+IndtSF0RxmRP/kX3hlMPCvigJHln7RuY?=
- =?us-ascii?Q?2fM7XA6QPwEhQ6TVDREqCT5kMsxmtIZsDTOkIxmNrbZAdLqng4DUnqDKX3Q9?=
- =?us-ascii?Q?0maNAOw+L5lJR4s8iqfm17Vhsg43Y7si18PdnoF5wRJjj68+xfEuc+9B6nV2?=
- =?us-ascii?Q?zq1clu3L5cnj8lvcGGm59umAauqvZNd6CxqV4jgvOV9vj/moF6W7pz81xpfP?=
- =?us-ascii?Q?IlnSYs4wJbgoc9esMpwn/TwqxI7ZuyVF+HKGd9ZIfWdOxUmJVXSubbAnIw24?=
- =?us-ascii?Q?CzfDgs2kqU1YUeJrme61ERFoGZsqbazGX+K4azdK8NFQdrLE1S/xSp1KCUWT?=
- =?us-ascii?Q?iJkoZ4pKACWNc1g+iRf1IoA3ZEbbSAjxRnW95vZtCGl8HrTI0051Z67E+xky?=
- =?us-ascii?Q?N49WeOepB+StMmC9bsa1LOUi3zYU1JwUuuaqjgcTyG0w2a4GUX/N0kuWqwqz?=
- =?us-ascii?Q?dFv+8j5557O3v0VusNBKPTrQrQbzVF9hPUFGSCXQJLiV8qgSQm6Jcd2ZKgb+?=
- =?us-ascii?Q?pMdEHmo2jQ+9ip2HFUdkh6WkLOdHKcHAu2Bte7qIA3g96MSnKcKvMv7Sl83x?=
- =?us-ascii?Q?7D60HRds/aMV7hw5PUek5aZSbB+covl4yAdrzUmbgkIru/zJ74TvMRQkLJcH?=
- =?us-ascii?Q?E3p+cAbcAoV2Dw35pDqBsBOArqqmzaLi6CBr/ND7wKl9g2GDZ2f9q4q/UX5a?=
- =?us-ascii?Q?1myJPo2QcwxEUfipA652QMdjWvn5lnkHUUjLIswonbXzpcDDgh5PyyfgPeaY?=
- =?us-ascii?Q?5NnPuXMUrEucJ1au2Oad6Q+GLv4FvUF073vPz8V5Pop9iQ8+xbUp7HAG2C0I?=
- =?us-ascii?Q?q0QHEEoOcGRBYGqvvNTM8MFjpGnekfHf1BsGDd3ZfgzsY6FiIRtMELtEMNEg?=
- =?us-ascii?Q?A2Q151eHC8nLRzslFWXMDBwEa6jxU0skiOJhQxPB7+D/RLtJ97dCejyBWzEG?=
- =?us-ascii?Q?W0uKek2MurDhsgspD/2QJJ2mT+elGP9kHN/8lqMqNRpaYbSqlJFKIU4yHHVm?=
- =?us-ascii?Q?mRiWSdotnW6YgF2CppipJWCvntxf7pf11GXRW0BT+k9gQywnc7QVcbqxNEIW?=
- =?us-ascii?Q?4jWmF8mpln8lPw9cTO/UPjkbkFO57Si1vy/MKX46MPqVu3IylK/MkQIrYsWm?=
- =?us-ascii?Q?lxTKx0JQJmpzOYBotYF4At/v6odQHInonoMkG9A47sri9JOTkeRugBA/1aLs?=
- =?us-ascii?Q?Xx+HtxYBsGMwB3J0kyUYqrPNez3CpZ4e9Not7RPr2sNZyg+tTeoJZc8ODGSS?=
- =?us-ascii?Q?kpX4nLiUESrviUriArqKu3daoLxfN036KUsmKRsA8xmXPtprNEf+sIAXdhso?=
- =?us-ascii?Q?kJiRWJ4hi9GJlCP4LTFt1aJetPdB8JQnesThhMowfh4V+Ts2Y4tcvfWUIwqS?=
- =?us-ascii?Q?3G+HEfq5Pp2dHHfhcy0kx534ZZjtl3KP9gpc+7Wkq7fsEMkagoO+AqKaE9U3?=
- =?us-ascii?Q?Hr5twA=3D=3D?=
+ =?us-ascii?Q?811SfJMsJgqPWuyBm6t0dwZmezvbPjrLkAyzmPhIYZ0tCgBnWYq6IZWHqyvU?=
+ =?us-ascii?Q?QJ1DbSmcVwZbxhQ42v3puqMsLyTQ7vc/rANzqvuwHLZoLxKyESbrM8RjrKzd?=
+ =?us-ascii?Q?KyByRo7jJ0l4txK/GjdqdhuZ+3RNKKtSnPhP8pI93s8Dv9QjOjjhCb3/7SHy?=
+ =?us-ascii?Q?Sdi5GsJJOEUxMA+QxfhW/+UUdGtBISyrqJhnx3El6UDf1DX1mOl+LwoXyd4I?=
+ =?us-ascii?Q?m2asnFLpsSgaz1/jrcvYR3YXHPo+5+J63C0z+zIdX6HfKc6g5ofdID90xlVs?=
+ =?us-ascii?Q?LfjbP3n5MJv1EajBOeyc3AavjSr7F/TqhZSAjLbof/jFUr0NJV51ffSRzHWx?=
+ =?us-ascii?Q?aRsLHst/oGwDi8fVmFU6LoC1Kknf1SSEIoDMdCrN8Sl5znJIr+cQL+ysrXgk?=
+ =?us-ascii?Q?0gb1hn5sowuKJ5+xaL3aWbfgOZhs0aL97k/088oXm36MoCTzzxIp2NntdyWP?=
+ =?us-ascii?Q?873QfHH8nY0ywhI25fscEDZC0yP426RFN+Aedg7OTmo7gT3QCnUma0VHdMrW?=
+ =?us-ascii?Q?VP7jNjtwpdbu23xCEknJcsrmI4rTGL3z9NrPiSwyTwFIfMZrLGnLOMPCSkpb?=
+ =?us-ascii?Q?+uNLOViIBJexcxCBi4oK7tZiNk8bXfW/dAscU2qeVpElNE/oUQC3Mak41EyS?=
+ =?us-ascii?Q?dAPLht+zHAuRpW8chaN7R+ce3bhGdnQ9jYGFPOPyyPVwtM0fpn9lbTepGW2D?=
+ =?us-ascii?Q?4ETkEurhCm6yyEI6dfoo7DgsrLrh+PvRNkCyuTwDBKX/nJ5MV38ei7tQ0vIM?=
+ =?us-ascii?Q?jJVl05MVS5zltfoOMx0tktCE1uDwLy8I3A68ihipGLQTplLMmh+B8nhffepB?=
+ =?us-ascii?Q?XDFL7wXYcEomoUQjgKXw4+8KwhOHAX/X+YE9OynSBPJXraO6SsfLuBLge7kP?=
+ =?us-ascii?Q?LP+/jq24VNB8+Z9P61zBstZUIwqvpRn9zLpdbC68dMkc3mdizrvN+rdtUe4o?=
+ =?us-ascii?Q?slDEkMmslaqkf0Ts3KGm7P6fc3LCzwrFOoKxYZojj7k4zlXoJOnQPEQsEBzx?=
+ =?us-ascii?Q?TUEKeSVFK9SG37eBTnFcG5zbD0XT6aopz/Zu5kI7dcPER/FoelHGlPdJ6koH?=
+ =?us-ascii?Q?3YyCWEe6cwu2eEZduxAvAjpxopvAf6TLbRMOJLtGDEcyQBqSEKW8j9rAMmMc?=
+ =?us-ascii?Q?0QfqJy6PyfznxKQLMaTrM2+i9/pBhGHV3dumVSMYgEdgsm1c4FavDZKpLyoR?=
+ =?us-ascii?Q?UyLomJ73LCAwJJeMgap4I7Ro3DclTk0I6H8rLAgK6WZO+xt76xKlTPhqkWxN?=
+ =?us-ascii?Q?1X95PJJcy5CXabD/YgM3b/oOcAWPjpyMLOjRfFKzyMTEIdd22v6D265W3OiH?=
+ =?us-ascii?Q?xnoQ21Tr9K1lnrDo5EieMBrpckafDvReQ2yzI1IGK5C513yVNGGpgsORQke0?=
+ =?us-ascii?Q?0zjvWXW3PKfGm6QrlsojiWV9XaSdwwlYP/GF/AlTxGom6bYCrfKz7HTKWeh+?=
+ =?us-ascii?Q?5OUXkZSW9MFXW36PxuuUm3+JNu6Tuhtowwua61Ha4cGn/SrqaewcyQqAah+D?=
+ =?us-ascii?Q?a9w0WlTZirYd8LezMEGmN6jKEhGiHEF4BPkTH4W1ZAcTUGmRvNbZeol9Biwi?=
+ =?us-ascii?Q?ndY122EYnj8buyBEVEmDLz9TsO7dAD0LC+k/uOP+3M20f+LGySoA0n03R2tn?=
+ =?us-ascii?Q?2wt9JSxIiMm5F8UZhTTrpP9tP4hytEviSggrIpFxp8lAjOmo1Gc40B7s5xyV?=
+ =?us-ascii?Q?madvtw=3D=3D?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
@@ -144,84 +144,66 @@ MIME-Version: 1.0
 X-OriginatorOrg: arescorporation.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: f7c39ccf-f817-4a7c-cc34-08df689f1f80
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Jan 2027 07:07:54.7092
+X-MS-Exchange-CrossTenant-Network-Message-Id: 198bd2f7-d262-45c0-232d-08df68a20bd4
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Jan 2027 07:28:50.1926
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 8fb73d9b-8318-4520-b9be-149aab393ed5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN4P110MB2924
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BNAP110MB1983
 
-cfv_remove() calls virtio_reset_device() and then deletes the host
-vring and the transmit virtqueue (del_vrhs()/del_vqs()) before it
-calls unregister_netdev(), so the netdev stays registered, and
-reachable from the network stack, while the rings backing its
-receive path are already gone.  A packet already queued against the
-virtqueue when the device is removed can be dispatched into a
-receive path whose backing vringh or virtqueue state has already
-been released.
+Subject: [PATCH 6.1-6.18] caif: fix stack buffer overflow in cfctrl_link_se=
+tup()
 
-cfv is the netdev's private area (alloc_netdev()), and
-cfv_netdev_setup() sets netdev->needs_free_netdev =3D true, so simply
-moving unregister_netdev() earlier would free cfv -- and the
-tx_release_tasklet, napi and stats it embeds -- out from under a
-transmit virtqueue whose cfv_release_cb() callback is still
-installed and can still be invoked.
+cfctrl_link_setup() copies the remote modem's variable-length RFM
+volume string into the 20-byte linkparam.u.rfm.volume stack field
+with a loop that stops only on a NUL byte or packet exhaustion, with
+no comparison against the destination's own size anywhere in the
+loop.  A malicious or malfunctioning modem can send a LINK_SETUP
+request of service type CFCTRL_SRV_RFM with a long, unterminated
+volume field, making the loop write past the end of linkparam and
+into the rest of cfctrl_link_setup()'s own stack frame.
 
-Move unregister_netdev() ahead of virtio_reset_device(),
-del_vrhs()/del_vqs() and vringh_kiov_cleanup(), so the netdev leaves
-the network stack, and can no longer dispatch a received packet,
-before the rings feeding it are released.  Drop
-netdev->needs_free_netdev and call free_netdev(cfv->ndev) explicitly
-as the last statement of cfv_remove(), exactly as virtnet_remove()
-does, so cfv stays valid for the whole of the teardown it is no
-longer implicitly freed by.  Also move tasklet_kill() to immediately
-after virtio_reset_device(), the first point at which
-cfv_release_cb() can no longer requeue it, so the tasklet cannot run
-after the virtqueues and the netdev itself are gone.
+The adjacent CFCTRL_SRV_UTIL case copies its own analogous name[16]
+field with an explicit bound against UTILITY_NAME_LENGTH and a
+caif_assert() tying that bound to the field's real size, so the
+missing bound in the RFM case is a specific gap in that branch, not
+a general limitation of how this function copies variable-length
+fields.
 
-Fixes: 0d2e1a2926b1 ("caif_virtio: Introduce caif over virtio")
+Bound the RFM copy the same way.  Precompute cp_end as a pointer to
+the last writable byte of volume and add 'cp < cp_end' to the loop
+condition, so at most 19 bytes are stored and the existing
+unconditional '*cp =3D \0' terminator always lands inside the array.
+This leaves the behaviour for any volume of up to 19 characters
+unchanged, and bounds what an oversized, unterminated field from the
+peer can write at the field's own real capacity.
+
+Fixes: b482cd2053e3 ("net-caif: add CAIF core protocol stack")
 Cc: stable@vger.kernel.org # 6.1+
 Signed-off-by: Daniel Owens <dowens@arescorporation.com>
 ---
-diff --git a/drivers/net/caif/caif_virtio.c b/drivers/net/caif/caif_virtio.=
-c
---- a/drivers/net/caif/caif_virtio.c
-+++ b/drivers/net/caif/caif_virtio.c
-@@ -617,7 +617,6 @@
- 	netdev->tx_queue_len =3D 100;
- 	netdev->flags =3D IFF_POINTOPOINT | IFF_NOARP;
- 	netdev->mtu =3D CFV_DEF_MTU_SIZE;
--	netdev->needs_free_netdev =3D true;
- }
-=20
- /* Create debugfs counters for the device */
-@@ -759,15 +758,26 @@
- 	dev_close(cfv->ndev);
- 	rtnl_unlock();
-=20
-+	debugfs_remove_recursive(cfv->debugfs);
-+
-+	/* Take the netdev out of the network stack before releasing the rings
-+	 * its receive path feeds from. cfv is the netdev private area, so the
-+	 * netdev must outlive the teardown below and is freed explicitly.
-+	 */
-+	unregister_netdev(cfv->ndev);
-+
-+	/* Once the device is reset neither cfv_recv() nor cfv_release_cb() can
-+	 * be invoked any more, so the tasklet cannot be requeued behind our
-+	 * back and the rings are safe to release.
-+	 */
-+	virtio_reset_device(vdev);
- 	tasklet_kill(&cfv->tx_release_tasklet);
--	debugfs_remove_recursive(cfv->debugfs);
-=20
- 	vringh_kiov_cleanup(&cfv->ctx.riov);
--	virtio_reset_device(vdev);
- 	vdev->vringh_config->del_vrhs(cfv->vdev);
- 	cfv->vr_rx =3D NULL;
- 	vdev->config->del_vqs(cfv->vdev);
--	unregister_netdev(cfv->ndev);
-+	free_netdev(cfv->ndev);
- }
-=20
- static struct virtio_device_id id_table[] =3D {
+diff --git a/net/caif/cfctrl.c b/net/caif/cfctrl.c
+--- a/net/caif/cfctrl.c
++++ b/net/caif/cfctrl.c
+@@ -360,6 +360,7 @@
+ 	u8 prio;
+ 	u8 tmp;
+ 	u8 *cp;
++	u8 *cp_end;
+ 	int i;
+ 	struct cfctrl_link_param linkparam;
+ 	struct cfctrl_request_info rsp, *req;
+@@ -414,8 +415,12 @@
+ 		 */
+ 		linkparam.u.rfm.connid =3D cfpkt_extr_head_u32(pkt);
+ 		cp =3D (u8 *) linkparam.u.rfm.volume;
++		/* Bound the copy by the size of the destination buffer,
++		 * reserving the last byte for the zero termination below.
++		 */
++		cp_end =3D cp + sizeof(linkparam.u.rfm.volume) - 1;
+ 		for (tmp =3D cfpkt_extr_head_u8(pkt);
+-		     cfpkt_more(pkt) && tmp !=3D '\0';
++		     cp < cp_end && cfpkt_more(pkt) && tmp !=3D '\0';
+ 		     tmp =3D cfpkt_extr_head_u8(pkt))
+ 			*cp++ =3D tmp;
+ 		*cp =3D '\0';
