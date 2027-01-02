@@ -1,73 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798856439;
-	b=qlN2zYc/bkUXl1eXKL7qZ5VP0LNZE2LKW7mvlk6jFFInvPKnkvdAVUB6pfLpa8H1Xrnw
-	 0vCN2TiFQBhc6hDj5YZuJZcuUkVAwv4i/LkoYzuevv/sBTqQOkAAX6SQD26MWxn6hV9/Z
-	 9n4ratZRSnG1K9IhYeQfwQT/vki8dwQ/Ld5LylhrTCPh7+pOdiOBpEG1ZZ+5kAzvgvNS0
-	 6ERxjEESj1CpqZDGVEX0CY1mArIEZCf4myhAY7pcdYSk3APuo1CB0LJtsPxSlGfeeYaGZ
-	 WRWjsssOWbx5gXC49gbAbfFWunfI+dKmJ2g6oIfzWxs9lAG/+tPAwJcAkRLVlXeH6rw==
+	t=1798856472;
+	b=V2GBqnc3YxXM1xelzyuXxKpmYd32wGFQEhuLTWf7ie9vVI5m4VFXp5ynriSwkas5cwBU
+	 HhFTx07zaqPDhMLYRh6YcEn3ehnz1tDA3yVJ6VyT8Mz0I6huftr37AwHlNRj5zwuc34Hs
+	 7MsAlGqbmQS591joY3zw7o31kXfOf8uXjWIOdm1Hx9B7xLTvauDqA4mC1T+PootYRHH4e
+	 PY5XtJZYIXHhIrInQTKMqRgf4ebc4ssXwN/hT1g24IWr9cjHGYZihg5vkj3dGqJfCd+AL
+	 yxjvV8ZfdOTVQA8hksDnv+JvUsiI4BpMSqZjK23/RTshJTe5VPOu6zk3Sm14WkwVvaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798856439;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dcAo0ghDAdg0WZcqXDK4i+Et9AnyKsa9WFizNlZtDg4=;
-	b=kqOw83kom3V3aBcP6Ww3bYoV2GNtB3K0+q3YRBS1buAwhlY0K//rPP9AQJQE16UA53uY
-	 XmXDQSBBmeeO/MxXxLwdrK6XKiC2cXJHfa0q4Rs27iUheP47i7u7wZWAkHv8cC6VNxzvl
-	 hKXDzQIwHCbvYOMEtszfA/bwT9j1e7P1UkeOsOucPFkZYChnphRJIvH0XTFhGXoYcBAhs
-	 URTKv5bcrW8K3m2bHAug8kVFcfPqJofZgGdZL+wKElF7OjBLxtmUsMtc8EgJ1DWDH10Nh
-	 2QuPnobmdvWTzlmHYmjrIcSnkpjRol2SVGvgVyPUG1y6ciauuuSz5NBCkVzF0VadlWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798856472;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4ZIE4IXybTR7G+os7BhLU+3wOBwDzzPezRdjf7UBWQY=;
+	b=rviEN+dvlpE5qBl6yCUEgznWpXF7cEOfliSvpcYqVrPe29b0naNfEDdAUjrdNUVNgDmO
+	 jmdRAGnLUtjlJzXDCJmRJx9NXG6iLJt0o2kj9uoLZ9hKR9MQTo+vklxv2rnJtkBOX13AF
+	 xKVJWbXr0D7SuHV9vSyQXN/LvZ/FcvP4ZbJp+8AVQm31gKSuTpz+KbsQZpXnsZhUu4dwN
+	 uEJjiMhC1Niz5Wgo9bOFoR6T0KHo9+b4lcHcb5xKvIAmgT09YInJqUfrFJK1INb+5w9hu
+	 ZSIfJ4EU5iXRfTfEjriM4NXUFS+6JqbzPK3hE3KW8nDTtf7r7M7KSZt9tSM2tMlHRrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=o6ewMLav;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF0AE606A684
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 02:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0AE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=o6ewMLav
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=o6ewMLavU0KvXeIZt7pTxiH23k1nq1eCm8Gl6p/hM0oXHEzsyjtHbrT+lk46KeOV2k9auTCo/IaBQ
-	 KK2pJFPu7khB+3McPJj995/Hozmd+Oyva2WdkvhVfYxVSKyHv8am0Dbd4p7EPBv8ynFqKPdnd9Bo52
-	 8DSG6dDrv2gjzOUE=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b385ef3524-7a9ee;
-	Sat, 02 Jan 2027 10:20:36 +0800 (CST)
-X-RM-TRANSID:2ee16b385ef3524-7a9ee
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b385ee4487-004d1;
-	Sat, 02 Jan 2027 10:20:36 +0800 (CST)
-X-RM-TRANSID:2ee16b385ee4487-004d1
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: Haoxiang Lin <1328216639@qq.com>
-Cc: netdev@vger.kernel.org,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590F2606A31F;
+	Sat,  2 Jan 2027 02:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 590F2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 23093ae2065311f29a56ed5b684f684d-20270102
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:f0c51a26-da98-4677-8088-a0095662d37f,IP:10,
+	URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:-15
+X-CID-INFO: VERSION:1.3.19,REQID:f0c51a26-da98-4677-8088-a0095662d37f,IP:10,UR
+	L:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-15
+X-CID-META: VersionHash:7db8b62,CLOUDID:73b9eb086c45345ade6efef686d7d66e,BulkI
+	D:270102102058OJ8NY177,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|850|86
+	5|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:ni
+	l,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE
+	:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 23093ae2065311f29a56ed5b684f684d-20270102
+X-User: maguicai@kylinos.cn
+Received: from localhost.localdomain [(106.47.120.178)] by mailgw.kylinos.cn
+	(envelope-from <maguicai@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1518964934; Sat, 02 Jan 2027 10:20:54 +0800
+From: Guicai Ma <maguicai@kylinos.cn>
+To: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Tom Herbert <tom@herbertland.com>
-Subject: Re: [PATCH net v2] ip6_tunnel: validate inner protocol before copying DSCP
-Date: Fri,  1 Jan 2027 18:20:18 -0800
-Message-ID: <20270102022020.101789-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <tencent_EEBE943AC4BB26A32C5278386132FF71D80A@qq.com>
-References: <tencent_EEBE943AC4BB26A32C5278386132FF71D80A@qq.com>
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@osdev.it>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Allison Henderson <achender@kernel.org>,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: count pages per iovec for MSG_ZEROCOPY
+Date: Fri,  1 Jan 2027 21:20:51 -0500
+Message-ID: <20270102022051.1489499-1-maguicai@kylinos.cn>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,57 +86,230 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this on net (a3aa9c4fb370) in an arm64 VM with crafted packets
-to ip6gretap and ip6gre devices that have "dscp inherit". With the patch,
-IPv4, IPv6, ARP and VLAN-tagged frames come out right, apart from the ECN
-case below.
+mm_account_pinned_pages() estimates the charge from the byte count
+and adds two pages.  A send of 17 one-byte iovecs on separate pages
+is charged just two pages, while a page-aligned 64 KiB buffer is
+charged 18 pages with 4 KiB pages.
 
-> For a non-IP inner protocol, skb_vlan_inet_prepare() does not ensure
-> that an inner IP header is present. Copying DSCP through an IP header
-> pointer can therefore write outside the inner packet data.
+Pass the caller's iov_iter and count pages with iov_iter_npages_cap(),
+capped at one page past RLIMIT_MEMLOCK.  IP output paths fall back to
+the old estimate when getfrag is not ip_generic_getfrag.  CAP_IPC_LOCK
+and RLIM_INFINITY still skip accounting, and ITER_UBUF stays O(1).
+Per-segment counting can overcharge iovecs that share a page, even
+when their fragments can be merged: under a 64 KiB limit, sending 20
+one-byte iovecs in one page used to succeed and now fails with ENOBUFS.
 
-The bigger problem is normal traffic. Without the patch, ip6gretap with
-"dscp inherit" breaks the header of IPv4 packets, and with an outer
-traffic class of 0xb8 also ARP (hardware type 0x0001 becomes 0x0b81) and
-VLAN-tagged frames. I would start the commit message with that.
+I found this while trying to reproduce another issue.  With a 64 KiB
+RLIMIT_MEMLOCK and SO_ZEROCOPY enabled on a TCP socket, I could send
+all 17 bytes as uid 1000 using sendmsg(MSG_ZEROCOPY).  This required
+no kernel changes or error injection.
 
-> eth_type_trans() pulls the inner Ethernet header, but skb->mac_len
-> still describes the outer frame, so the VLAN walk done by
-> skb_protocol(skb, true) and skb_vlan_inet_prepare() starts at the wrong
-> offset. Neither the protocol they return nor the network header
-> position can be relied on for such frames.
+With the fix, that send fails with ENOBUFS and the aligned 64 KiB send
+succeeds.  The IPv4 and IPv6 TCP and UDP msg_zerocopy selftests passed
+on loopback, including the mixed-fragment UDP cork tests.
 
-Right, and IP6_ECN_decapsulate() still depends on that walk. skb->data is
-at the VLAN tag, but the walk starts 10 bytes later (mac_len - VLAN_HLEN)
-and takes the EtherType from the inner IPv6 source address. If the address
-starts with 0x86dd, CE can be written into it: 86dd:6020::1 arrives as
-86dd:6030::1. That is an old problem and doesn't have to be fixed here.
+Fixes: a91dbff551a6 ("sock: ulimit on MSG_ZEROCOPY pages")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+---
+Tested on arm64 KVM with 4 KiB pages, KASAN, UBSAN, PROVE_LOCKING,
+and DEBUG_ATOMIC_SLEEP.  There were no kernel warnings.
 
-> +	if (!(t->parms.flags & IP6_TNL_F_RCV_DSCP_COPY) ||
-> +	    eth_type_vlan(skb->protocol))
-> +		return;
-> +
-> +	switch (skb->protocol) {
+With the same 64 KiB limit, TCP also returned ENOBUFS for 64 and 1024
+one-byte iovecs on separate pages.  Before the fix, those calls sent
+64 and 646 bytes.  Sending 20 one-byte iovecs within a single page
+sent 20 bytes before and now fails with ENOBUFS.
 
-The eth_type_vlan() check isn't needed. The switch only handles ETH_P_IP
-and ETH_P_IPV6, so VLAN frames are skipped anyway.
+For both IPv4 and IPv6, UDP accepted 16 one-byte iovecs on separate
+pages and rejected 17 with ENOBUFS.  An aligned 60 KiB datagram
+succeeded.  Empty datagrams returned zero on both kernels.  With a
+zero limit, a one-byte TCP send failed with ENOBUFS on both.
 
-> +		ipv6_copy_dscp(ipv6_get_dsfield(ipv6h), ipv6_hdr(skb));
+I ran msg_zerocopy with -z -Z 0 as root and uid 1000.  I ran the
+UDP cork tests (-c 4 -m) as root only.  The RDS test failed at both
+ends with EOPNOTSUPP: the receiver sets SO_REUSEPORT on a non-INET
+socket, and the sender uses the loopback transport while RDS zerocopy
+requires TCP.  The RDS and virtio-vsock changes were build-tested
+only.
 
-Also old: this doesn't update skb->csum, unlike IP6_ECN_set_ce(). With
-CHECKSUM_COMPLETE, which I emulated on the underlay device, a changed DSCP
-gives "hw csum failure" for an IPv6 packet over ip6gre. It can be fixed
-separately.
+ include/linux/skbuff.h                  |  6 ++++--
+ net/core/skbuff.c                       | 24 +++++++++++++++++-------
+ net/ipv4/ip_output.c                    |  2 ++
+ net/ipv4/tcp.c                          |  1 +
+ net/ipv6/ip6_output.c                   |  2 ++
+ net/rds/message.c                       |  2 +-
+ net/vmw_vsock/virtio_transport_common.c |  3 ++-
+ 7 files changed, 29 insertions(+), 11 deletions(-)
 
-> +	ip6_tnl_dscp_copy(t, ipv6h, skb);
->  
->  	return IP6_ECN_decapsulate(ipv6h, skb);
-
-ip4ip6_dscp_ecn_decapsulate() and ip6ip6_dscp_ecn_decapsulate() are now
-the same. One function is enough, and ip6_tnl_rcv() doesn't have to
-choose.
-
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index c609cafc7a14e..4b9c1a1207d30 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -589,7 +589,8 @@ struct ubuf_info_msgzc {
+ #define uarg_to_msgzc(ubuf_ptr)	container_of((ubuf_ptr), struct ubuf_info_msgzc, \
+ 					     ubuf)
+ 
+-int mm_account_pinned_pages(struct mmpin *mmp, size_t size);
++int mm_account_pinned_pages(struct mmpin *mmp, size_t size,
++			    struct iov_iter *iter);
+ void mm_unaccount_pinned_pages(struct mmpin *mmp);
+ 
+ /* Preserve some data across TX submission and completion.
+@@ -1770,7 +1771,8 @@ void net_zcopy_complete(struct sk_buff *skb, struct ubuf_info *uarg,
+ 			bool zerocopy_success);
+ 
+ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
+-				       struct ubuf_info *uarg, bool devmem);
++				       struct ubuf_info *uarg,
++				       struct iov_iter *iter, bool devmem);
+ 
+ void msg_zerocopy_put_abort(struct ubuf_info *uarg, bool have_uref);
+ 
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 31ed9d96c2683..809241e0a509a 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -1742,7 +1742,8 @@ struct sk_buff *skb_morph(struct sk_buff *dst, struct sk_buff *src)
+ }
+ EXPORT_SYMBOL_GPL(skb_morph);
+ 
+-int mm_account_pinned_pages(struct mmpin *mmp, size_t size)
++int mm_account_pinned_pages(struct mmpin *mmp, size_t size,
++			    struct iov_iter *iter)
+ {
+ 	unsigned long max_pg, num_pg, new_pg, old_pg, rlim;
+ 	struct user_struct *user;
+@@ -1754,8 +1755,16 @@ int mm_account_pinned_pages(struct mmpin *mmp, size_t size)
+ 	if (rlim == RLIM_INFINITY)
+ 		return 0;
+ 
+-	num_pg = (size >> PAGE_SHIFT) + 2;	/* worst case */
+ 	max_pg = rlim >> PAGE_SHIFT;
++	if (iter) {
++		int cap = min_t(unsigned long, max_pg + 1, INT_MAX);
++
++		num_pg = iov_iter_npages_cap(iter, cap, size);
++		if (!num_pg)
++			return 0;
++	} else {
++		num_pg = (size >> PAGE_SHIFT) + 2;	/* worst case */
++	}
+ 	user = mmp->user ? : current_user();
+ 
+ 	old_pg = atomic_long_read(&user->locked_vm);
+@@ -1786,7 +1795,7 @@ void mm_unaccount_pinned_pages(struct mmpin *mmp)
+ EXPORT_SYMBOL_GPL(mm_unaccount_pinned_pages);
+ 
+ static struct ubuf_info *msg_zerocopy_alloc(struct sock *sk, size_t size,
+-					    bool devmem)
++					    struct iov_iter *iter, bool devmem)
+ {
+ 	struct ubuf_info_msgzc *uarg;
+ 	struct sk_buff *skb;
+@@ -1801,7 +1810,7 @@ static struct ubuf_info *msg_zerocopy_alloc(struct sock *sk, size_t size,
+ 	uarg = (void *)skb->cb;
+ 	uarg->mmp.user = NULL;
+ 
+-	if (likely(!devmem) && mm_account_pinned_pages(&uarg->mmp, size)) {
++	if (likely(!devmem) && mm_account_pinned_pages(&uarg->mmp, size, iter)) {
+ 		kfree_skb(skb);
+ 		return NULL;
+ 	}
+@@ -1824,7 +1833,8 @@ static inline struct sk_buff *skb_from_uarg(struct ubuf_info_msgzc *uarg)
+ }
+ 
+ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
+-				       struct ubuf_info *uarg, bool devmem)
++				       struct ubuf_info *uarg,
++				       struct iov_iter *iter, bool devmem)
+ {
+ 	if (uarg) {
+ 		struct ubuf_info_msgzc *uarg_zc;
+@@ -1855,7 +1865,7 @@ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
+ 		next = (u32)atomic_read(&sk->sk_zckey);
+ 		if ((u32)(uarg_zc->id + uarg_zc->len) == next) {
+ 			if (likely(!devmem) &&
+-			    mm_account_pinned_pages(&uarg_zc->mmp, size))
++			    mm_account_pinned_pages(&uarg_zc->mmp, size, iter))
+ 				return NULL;
+ 			uarg_zc->len++;
+ 			uarg_zc->bytelen = bytelen;
+@@ -1870,7 +1880,7 @@ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
+ 	}
+ 
+ new_alloc:
+-	return msg_zerocopy_alloc(sk, size, devmem);
++	return msg_zerocopy_alloc(sk, size, iter, devmem);
+ }
+ EXPORT_SYMBOL_GPL(msg_zerocopy_realloc);
+ 
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index cc192ced800a5..695a1df2c4722 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -1042,6 +1042,8 @@ static int __ip_append_data(struct sock *sk,
+ 			}
+ 		} else if (sock_flag(sk, SOCK_ZEROCOPY)) {
+ 			uarg = msg_zerocopy_realloc(sk, length, skb_zcopy(skb),
++						    getfrag == ip_generic_getfrag ?
++						    &msg->msg_iter : NULL,
+ 						    false);
+ 			if (!uarg)
+ 				return -ENOBUFS;
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 83a00a725ed93..9ab9dc5a5eda6 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -1151,6 +1151,7 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+ 		} else if (sock_flag(sk, SOCK_ZEROCOPY)) {
+ 			skb = tcp_write_queue_tail(sk);
+ 			uarg = msg_zerocopy_realloc(sk, size, skb_zcopy(skb),
++						    &msg->msg_iter,
+ 						    !sockc_err && sockc.dmabuf_id);
+ 			if (!uarg) {
+ 				err = -ENOBUFS;
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 9efc336e3a0a9..216719145795a 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -1576,6 +1576,8 @@ static int __ip6_append_data(struct sock *sk,
+ 			}
+ 		} else if (sock_flag(sk, SOCK_ZEROCOPY)) {
+ 			uarg = msg_zerocopy_realloc(sk, length, skb_zcopy(skb),
++						    getfrag == ip_generic_getfrag ?
++						    &msg->msg_iter : NULL,
+ 						    false);
+ 			if (!uarg)
+ 				return -ENOBUFS;
+diff --git a/net/rds/message.c b/net/rds/message.c
+index cea48ad745ca7..12e25a6855d02 100644
+--- a/net/rds/message.c
++++ b/net/rds/message.c
+@@ -471,7 +471,7 @@ static int rds_message_zcopy_from_user(struct rds_message *rm, struct iov_iter *
+ 	INIT_LIST_HEAD(&info->rs_zcookie_next);
+ 	rm->data.op_mmp_znotifier = &info->znotif;
+ 	if (mm_account_pinned_pages(&rm->data.op_mmp_znotifier->z_mmp,
+-				    length)) {
++				    length, from)) {
+ 		ret = -ENOMEM;
+ 		goto err;
+ 	}
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index bd2d43ff12138..8b33bb6d529e7 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -346,7 +346,8 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+ 			can_zcopy = virtio_transport_can_zcopy(t_ops, info, pkt_len);
+ 		} else if (sock_flag(sk_vsock(vsk), SOCK_ZEROCOPY)) {
+ 			uarg = msg_zerocopy_realloc(sk_vsock(vsk), pkt_len,
+-						    NULL, false);
++						    NULL, &info->msg->msg_iter,
++						    false);
+ 			if (!uarg) {
+ 				virtio_transport_put_credit(vvs, pkt_len);
+ 				return -ENOMEM;
+-- 
+2.47.3
 
