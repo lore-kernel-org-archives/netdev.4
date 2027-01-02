@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798918629;
-	b=ft2HeFY97+O3iodsF9GHNahaGU0KattWk3HUBkw+dINffpP1lvy9bhPrWni2eqjlhjy+
-	 Ag0HBA0T04i7H8Okqqa0NSFb8h+N77555mTbK4d3pP7zuoN2uunEPktAZgko2dvvnaXk6
-	 UQtmTE8g6o0kpR/+7o/uloYjtqbfemeAW9ONCgAqeB7jxfFnw+ljmgp3jbVFqYJnBE9nI
-	 q3JAk2WiFBudfm1Ghmve0hv9UMzLFYOS/LEX8Dick7LSv+pGKFBBh8i/wtwd8bSJAn5sC
-	 pbRZobdvHwvqy9X6rstlTyFxqQkN0MsaqNzj9ApzR7uqiSmck0tRVWOihosmU0PEyFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798918629;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=JLMf9/IMb9yh7bYcwdiQ8mCkd6J5W7hcU5kuI7Pptjc=;
-	b=VNf8Nknp/ae/RPI7GvvWi63INSZ1cGOqUK8BYeOh/uLpXVYrq7C07NrwPLuOtzzRlV8j
-	 aJaMgmy1v2opzXQxGb0YD3rfizSieXutEC2xvKzdIkyNDt+Q35RljeJriU6i99X592SX8
-	 sDru3DiLLR4uvGdkAp3nGpuzmK3AZWSVkJ+aDnjRD4+lNL5uGLjrJqDTyb7KXYKGaCQb7
-	 JNGkqtH44JigNhS5pwheQvQ/H2y2EHT3g+Q8Q7CbXyGdwcnSsXS/ABA6HIigC35wA/807
-	 XbzuKdrsI4onJK0/WUfqQEfKEkdZtrES2pGiDIgeiTT1DOjsKJW5SjqM6DDJFF5OQog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jD6zVMZA;
-	arc=fail smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798919041;
+	b=RDaVITc10h7CwQIYjFeVA676bCB7IMebideORNQczCeEJAx2QXWarOH0jbnTdltwHiCK
+	 d+4wlOXdL/sG4d5eBOnykrCvXcr9/0PofvFuyBKjaCcxmSmbPwyXL6e405n9PRmnJ16lh
+	 VRgxSWZLoVP7NEsNehevBVxLQQkB5ka7PxCrFopq3mAH3pA1iHcPx6s2RHCfS1JnOI3S0
+	 Erp4DdyDUOvNEHiVnlzCYqggKBwGMXcZjx5gkd7welLA9e0bxdu+eXnSVngAXpqi+BBqC
+	 eDdPn3DKVmXUx2/D28eK692es8d8nkse0p/VITMMDf3kvysdvXjvjkewsd8VezZGs9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798919041;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=OEkPj4PjYth92879bxQ8kiYVv3ODOEvNEkMKQaEOUIc=;
+	b=Cfi6ntVuhRwvfQ/gKUnDo/VVZpVh0ndAKR0TrdUdab6VXaJ51MyXz/4xUcPqFrj/VW4F
+	 SA2BYPrSfk0wZVaosSEh3qIVHjyaC6KjMXBObbvQvOQNhNTg5Aqaf4Z9304DWbh9oneWO
+	 4XWZh5sjfv94ZYeIY8Oa2h616FyDeG2sLXdlJzYQMj81/XPZGwJdeNrywwF3fRUoKCQ8/
+	 WQSqMmyIxWqh6/HiF9WVU4/MaTCFSzxOYfIv8rOxR/JWeHTVp9ysOwQgIg8MJiCZUfyOy
+	 gH7Fq4UrJ4nL5Vdn272GtLTZaTzVaYwmWMhN8z47jAtvJe++VIZthzh0qqhwX+dfjLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="mKLza6/J";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B966F606A684
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 19:37:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B966F606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F63606A683
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 19:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13F63606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jD6zVMZA
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ef23c94113so5366704f8f.1
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 11:37:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798918627; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oKoj8KXD2y4zM/gv4BS9GX5Z+RC3pUTzj8of1wfwlBkWf/vY6GrX7+Y/JXNe6y1jub
-         0ExYNKNVS3HTtR9+xeLBOZ7u8X8pcqzXrqvSId17K3v0xCR1pACHvev5aYyJHNIBKTWT
-         Vw2NchIH/vEPkNmbG98unbYjuIuM/hldzlwWwcsP5l+A9RkLFSXDE8xjyVmbXxBUeaRl
-         3SY0/+hENQkgh3S+l/7VQUHN/jK7qRlrn1o3i9tH6MYJrLBpGlvOrLnhYR5gfAXNZi8x
-         pxDu8MQ8/0M0JeKTihLq9BR7pZP58wt+qr2/TtKV+b2tBD0RjURZlPT6OO2mlHb5i+kM
-         ZV8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=JLMf9/IMb9yh7bYcwdiQ8mCkd6J5W7hcU5kuI7Pptjc=;
-        fh=debCv1vU0+UD5X11yUmM5yrGpATYABraPPiQg6A+D8A=;
-        b=pklJon4K+qT74pZZiFy8JERh9X/YU8CE/7YWQB78/4lctUpedEtttO/3LoAivsPMpe
-         76zVOFipAsX97pLcQj5BbWCSkvkkLDhGbx76gebiNZsG4ZXxoAnr9kSQbVGQxnaXc3O+
-         pLw7ai/+e/JWnUzveBcb0zbkYg9Dsno7NOgc0zelR4IdmUnAlRAnwLu59QfvPKEoCB49
-         l/wkSxTk/IJZdwqAjw6PVs9ZRvzJoGAXuD01qDYQ7YMlk4vga+67N39QMNxJxcUrnL0C
-         Nq4mcMzGPxtKRMJDskVD/vbbd4wRZsrSOS/rVzu7G9g5y8t7Hy4Um1n7tTikX0Dz13cE
-         8p/w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798918627; x=1799523427; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JLMf9/IMb9yh7bYcwdiQ8mCkd6J5W7hcU5kuI7Pptjc=;
-        b=jD6zVMZAwnGHGqvrvJX9CB3gBdCuG6L40oSmhQ79ZgptWX6ZR9HS2sM5b2HDRbmxrV
-         5cU6uL+LK9YIdQkXT/D1V7aK6KIC24MkrGO+2bFx1QqU417q8LQXGlbmxKdC3vr6H6Fa
-         XKtkT/MRiW/WdQ/U3JsDVg4zhqfD4YcltTlrLPHVfSFHuXTwPIvwXVWFqmWWnznZXWvk
-         hFvTuM4XAXgBdx0AQm2IkGmiSfraLxZMGD59CpLHMQ0VqEVIZLJAcCleZOt8kW8aIMvG
-         NwCW+IuUjI0x4JeEbPrPm03ELhXfgbVsUx1RX/RauQvqujIOB+TOe3YLg8WSF8Ia6XIf
-         l4Ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798918627; x=1799523427;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JLMf9/IMb9yh7bYcwdiQ8mCkd6J5W7hcU5kuI7Pptjc=;
-        b=eb0A7vtgZCajxngsUyckVI1Aynokg2ijQRremilS52J+56szmT7RBM0kMCP2v44jpj
-         Oy/aaMKMnx+BxkYG5xnlc3hf1g9lf1af9o9eYs3TAz4DqZPEcVcxuWFXXNsc6s4dRXOl
-         Mu6wiW796VFlCcKF/B9EXGSKkiArzgjOT1rJU2qepfs8PuYgyf8T8/rb7RYqHfaJBU58
-         FWv+SfwO3nLU2Oh6Hn9e1aWyBcEAGzWeRnGTH8UkOpdpmoR08MlIsLgYED8JOXxdz+r0
-         LgD1UPusdUrogFw3DMY/+jEY6wR1N6KQSxs7upmYOMAcQDkN5bLATNp8e6MSDg87EtPw
-         HweQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZCZciSuB0x+Ry9kfTqSqrzXGk58AJ69HgugPJ/meqG9oSD+j0ZVx+w/Um9upC59gVHm4Y1rk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGL5cYQh1PvWiHX+SGq5ayCKCigs9nS1FOCAP9RWEDrszXdHSnO
-	BRiqxZh7LKkFOXE7QE3gd8uI4ts+cyk9RAQ71QAqq+zMzEPYCnwgKF6QOhVNqTlWEQ5DG4O68gq
-	KvyUJkgpNBtOZXKknI0k4LrTqEY7/6dllNrr6cH85mgzbzOk=
-X-Gm-Gg: AZFdTZcdegAbG8FRkGrEqh5EXmeBE2pICswAh8WVjCmgfmbam/2QPLsvmxyNzOXYzbY
-	ayZmgIiSiA0KYidWOgaLbxdjNXT222FLKbh8UuD8XSoukXNZEM/FwnZwK4a6pBOMudTCZqniTwb
-	xQ+wHawl2AmGv1zFbRfYzGOHQhIWtDw6vvPTLDitncEMODfWososTNiQjPZCvEXHlVanTXXoq4m
-	ASIXq5XRZJnpWaGOUIYURgI1cYlH6H5CqwPrPTlILtaWrqCDQ23uZUAGcf50ow6hw/Q6K/GsShS
-	D7zVyU+S6XUlrzMq4R2nB4jH5N7DJw8m0bGprpkSOitBFsffoYxKApBfb0q0p9myZ+DfhSjaltW
-	5fZzLdczKKezry2/nWG91De8LKIrJMGCLvVHKcxiBQTSBzY54Tk2lUaheb1MSjhNQ75UoBSHmZd
-	AHIgRYg4BuGBUshVc=
-X-Received: by 2002:a05:6000:986:b0:4f1:3f1e:9ad with SMTP id
- ffacd0b85a97d-4f13f1e0a41mr47355992f8f.8.1798918626908; Sat, 02 Jan 2027
- 11:37:06 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=mKLza6/J
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=OEkPj4PjYth92879bxQ8kiYVv3ODOEvNEkMKQaEOUIc=; b=mKLza6/JsLLB3D4jaXhVbqfQK6
+	AH/L4SB4AniPk+XlwB4Rjp8JdknSTnNIHJzUyEI2sDDpkAJAnxo9dXBaLVqdyjh8iaxa+R80C/tai
+	WJig7G8Qrj16TfEqGTQisld2FlYIe232b+36b3TXbFvgUNb9ccnpo23vgbjSFmzC9DuU=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xk518-00811j-PN; Sat, 02 Jan 2027 20:43:54 +0100
+Date: Sat, 2 Jan 2027 20:43:54 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Victor Irzak <victor.irzak@zomp.com>
+Cc: netdev@vger.kernel.org, linux@armlinux.org.uk, hkallweit1@gmail.com,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com
+Subject: Re: [RFC PATCH net-next 2/2] net: phylink: fall back to 1000base-X
+ for SFP modules
+Message-ID: <4863d52b-07c2-43c7-bf28-76bd66265f7a@lunn.ch>
+References: <b27c32ef-4e46-4c62-9633-874d3a0c36fe@lunn.ch>
+ <20270101224430.419577-1-victor.irzak@zomp.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,28 +64,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231153734.410780-1-shirzady.1934@gmail.com>
- <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org> <CAPHwvGOKPrLfURF1jOge4Y=r8unWVCfnzmZcKjfDLF1whTN3sw@mail.gmail.com>
- <30ab1e17-0597-4276-9c9d-935571c2e83d@blackwall.org> <CAPHwvGPzKRy1Rhwb=VTj0gdO72jBB=D11BAF_BmhnvjUrFczLA@mail.gmail.com>
- <e2c29be3-9463-4311-bd82-a55720c1bdcc@blackwall.org>
-In-Reply-To: <e2c29be3-9463-4311-bd82-a55720c1bdcc@blackwall.org>
-From: Nima Shirzady <shirzady.1934@gmail.com>
-Date: Sat, 2 Jan 2027 23:06:54 +0330
-X-Gm-Features: Aa3M54pqnOK5l5laiuo9sd7Q4L-1v1_Y-00imFNPwqO7tUkz1ElWQR6nFBuuyRk
-Message-ID: <CAPHwvGPdxyMYFYZvCsCkhRkgDZPHBS100J6UsGgRez5AywKhvQ@mail.gmail.com>
-Subject: Re: [PATCH net] net: bridge: orphan a prefetched socket before forwarding
-To: Nikolay Aleksandrov <razor@blackwall.org>
-Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, bridge@lists.linux.dev, 
-	netdev@vger.kernel.org, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101224430.419577-1-victor.irzak@zomp.com>
 
-On Sat, Jan 2, 2027 at 12:14 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
-> IMO always take the ref, it's simpler and fixes all paths at once.
-> Please target bpf-next with all of it
-Thanks, I'll always take the ref then. The series is ready and tested,
-I'll send all of it to bpf-next when it reopens.
-Also cpumap needs skb_prepare_for_gro() like netdevsim, I added a patch for it.
-I measured the SYN flood and UDP to one socket, the numbers are in the
-changelog.
+> I ran that from a watchdog script before writing the patch. The drawback
+> is that each distribution would need such a daemon, with its own list of
+> affected modules, while the kernel already identifies the module and
+> knows when the link is down.
+
+Yes, this is why i was asking about the user space stack. If you were
+using that, it would of been a better location. However, you are not.
+
+It is a lot of code, and it is not simple. I would like to see what
+the LLM review bot makes of it, have you correctly handled all the
+corner cases, the module gets hot-unplugged while transitions are
+happening etc.
+
+	  Andrew
