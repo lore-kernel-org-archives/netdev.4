@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798909046;
-	b=aJ6Bzd2eYpBCS8rtfswk+ZCqRUxV8frgDbQ0QTyM8+vxalxJWP8jGx8aj6sT5V+cWn2F
-	 Sa7QVWwExTVzVFPXa/y1nvzmITvtidBQv/8Bq/ihADSqDhqFCcPP9HhbLkqSsnYDKwK2f
-	 J24J1j6fg5H4AcaEBVnjyNb8LT94ka4eLKQcpZ9IW91gpUItKMqF5g/dGhtYcQ5Kjhxmt
-	 6BLdEe06Z4kiVoZ7y50U4eJ79Ar1r6CjBrKXTjwUeXu+PYahYjxHZA55gD+qOhIjn/6ZT
-	 RcOS6ztreLCNDsPNFlstfiukBnhPZ3rwuX/DdWtWF316GB6K3OHCHDglyQoJMssE9/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798909046;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8VF6/lzfVX5ye7JGfP3M91HViUrq6pm83WrOv0Lr2sQ=;
-	b=dWJqH9EUml7JsLYwZXYrxXhh+nLju3XDsQ7eQjHhr6ofKuJeRGNfqBlqOMLbrVEOhezm
-	 ZBj+RqFKDzVDZjRumHAP7T5nXdQBntmV1flDP1oVdwMZgFMUL1EToZ0jEQ7P9BHFeOaK3
-	 RfM9BoF7f1b1pD4Z1wD4QBgknMP6QHevWILmAUSlC0p3wmXO4cvKIfoRSXLLC3CEMbPFO
-	 fcrhBAY6on9rXnhPOvGmZUJa2AhMY0kQBXg7RyCJdGreQMQ1F/bEAC2AFIBL9hs9ONgUE
-	 SOogoq6ZEvij4Ve//afQ9xjBD0YsKs2Yq4KXu4/qyStjN2cV2snrL+rzfB+nrdkANeg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRzOhHqx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F87D606A6A0;
-	Sat,  2 Jan 2027 16:57:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRzOhHqx
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798909046;
-	b=xlaav/qHdqhm+cXOM1achpXf9kcmPIcl8dIdvNIry0j5+SOrjFUywfMH1RF5UhfmKOIF
-	 Y9CqxMBRhK3PqHOMrm15XBA6H5e/PAv3Ds8vxSP+D5XlWISA5BOHNW6SCYb7UZqf3JwE0
-	 jhG8IoUe731KQe1gHYNUZ6TXdMGcWHVXZ35hbtPAlB7a+5lg4kM1N3rpVDzcpoBkrkinE
-	 JuXqXn/b3BryNFBgbMfeVN1eeMTtXOQP/p+lLmiN8XHecjz/Yf7auZQQuiuqPbHWmDGor
-	 +adnt4gGL1gimFgeedhX8/4/mVPjo83NfJUuFqOCsiamUS9BEFzQn2gB+lIWUMRYhEQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798909046;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8VF6/lzfVX5ye7JGfP3M91HViUrq6pm83WrOv0Lr2sQ=;
-	b=eRZcmldg8qBw/Lepk0zjHUi7zycF/XQzXsnOlWJg8f+cBIeawYrLpK5UaZR7wGgE+Fql
-	 rrsCL8lzZovAT0weKWR6p5q5IUNTLzrGk2uANqlmFNi+damafwzkkmV6jB5PInmza2fa5
-	 MQvQuMjcEMfJcVmA77N2FI7QV0gI8npFfwPzjyNmWBPcQBDfxVQPRN9juY0npkbuSWJIz
-	 LJLPR02xOw5IvFOsOAlwApcYb2I5QgF0nLofko3pR0Rdgx83+Q/ACQxVFm20NSPNrRoqY
-	 yw0a02lOFy0Km+BaVUaM5zDW6PPhtkwGe4jXEmfHeSbmJtcE1FHqCcufeNpY27FmuWw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=208.125.0.237
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798909569;
+	b=4OBcuNV+7hd2is8ZCVloZFQKgUG3BDWvmHtz9rMWMgosAfzbJMNne/p9Qckz0NXYdMPs
+	 oaUn0VkOWS+eiUzcSH47FXiWpIlBPhiZ3UQk78xw5x4STRG5hW16xDqPiWpmDrkkCNhM/
+	 IDedCZxptA6RamebcGXH4nuX18t3DF5nVLRqGDzs9Wb3nSCaxsaOwcltIlSufWLovStg+
+	 J5UZ0aKYc2eha9hrAWNWumRy0Pts8c9bVKnSAHQi8CWUAjym6Bmh9DDKp+ciVfnBWjPhT
+	 P8gq6b4UO0y/7tJd6iAKyRfb2ULxxLMyWfhDNK1AfaKadhnGBasMDkjaM875B8Js1YA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798909569;
+	h=DMARC-Filter:DKIM-Signature:X-MDAV-Result:X-MDAV-Processed:Received:
+	 X-Spam-Processed:X-MDRemoteIP:X-MDHelo:X-MDArrival-Date:
+	 X-MDOrigin-Country:X-Authenticated-Sender:X-Return-Path:
+	 X-Envelope-From:X-MDaemon-Deliver-To:Content-Type:Mime-Version:
+	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-MDCFSigsAdded;
+	bh=UbDigsqKQ/XqDIiRWZYicezdYH15ySF4XO2MuDtV1cQ=;
+	b=2hufmJQAHkBz5mIc3qxnIKyL6nfZPmPR2HY5wifWUPzFeB7ePsn9miwduNwFyna552Ny
+	 OIiIBf6iy0ubmuHBBInJL26gSFcI5pvzWoQtnUDDLjx0riKphjsArFjPJCjFVV8uUdTQI
+	 7wwzmRnJPd/rWmJnOpDOCB7L5o07V7SHDS/XayLwsI5fgPsrzPmXc0dg5CSvqX5U+DyZd
+	 /HfliOPgFEpKuI7dqG5VE3aEyOqPPh1UltO8VYv8tBG0qt6Ms1xK5umUEbTnq+PplDUv+
+	 EVONJ/5c3pz1ysrvO4UxQDp7ym9r7EpYP/aMYSQDpvBX9yUibwphMz0aqls2MFugJ+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=auristor.com;
+	spf=pass smtp.mailfrom=auristor.com;
+	dkim=pass header.d=auristor.com header.i=jaltman@auristor.com header.a=rsa-sha256 header.s=MDaemon header.b=D5tavwvT;
+	arc=none smtp.remote-ip=208.125.0.237
+Received: from monticello.secure-endpoints.com (monticello.secure-endpoints.com [208.125.0.237])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 672441F000D4;
-	Sat,  2 Jan 2027 16:57:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798909045;
-	bh=8VF6/lzfVX5ye7JGfP3M91HViUrq6pm83WrOv0Lr2sQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fRzOhHqxFDJTZ/GS1nDAtoiJMjxUPivRayo3YhTTIwNvBCoabzHebW5IWdm+sWiOT
-	 BdFwveNsbp2ri2+XyK9iPxlJNeWAj1TPqHKx9YJN3TX5aDyhl//mB3bHNReVJAYrVD
-	 Lm4vLSLHdNx7h8gloOkgNkRojAfnPcOhK9Sj2Dnv8hGq2qwheq/UQGsQGBjckA3WIV
-	 05JayqZu4gvJXQOYaAlAD1uCvQH0BSQygQK3WcV7K7RQcDrAmq0+cVEOPeJ/MOVZNX
-	 FvrL+MaAJ5zj0I80PAssaxPFNNKr02TcJ/VL45YAygg2wrsmpLNTgZkWsSkPDKbdIt
-	 vOyZNPshavOag==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E6D975966B;
-	Sat,  2 Jan 2027 16:57:24 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 16:57:22 +0000
-Subject: [PATCH net 2/2] net: ethernet: mtk_eth_soc: unmap the QDMA scratch
- buffers
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A81606A31F
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 17:06:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47A81606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=auristor.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=auristor.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=auristor.com header.i=jaltman@auristor.com header.a=rsa-sha256 header.s=MDaemon header.b=D5tavwvT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=auristor.com; s=MDaemon; r=y; l=11880; t=1798909518;
+	x=1799514318; i=jaltman@auristor.com; q=dns/txt; h=Content-Type:
+	Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	Content-Transfer-Encoding:Message-Id:References:To; z=Received:=
+	20from=20smtpclient.apple=20([23.234.103.49])=20by=20auristor.co
+	m=20(208.125.0.237)=20(MDaemon=20PRO=20v26.5.2)=20=0D=0A=09with=
+	20ESMTPSA=20id=20md5001006096363.msg=3B=20Sat,=2002=20Jan=202027
+	=2012=3A05=3A18=20-0500|Content-Type:=20multipart/signed=3B=0D=0
+	A=09boundary=3D"Apple-Mail=3D_1DD95323-C761-4B52-A162-B5FFD2174C
+	6E"=3B=0D=0A=09protocol=3D"application/pkcs7-signature"=3B=0D=0A
+	=09micalg=3Dsha-256|Mime-Version:=201.0=20(Mac=20OS=20X=20Mail=2
+	016.0=20\(3901.300.60.1.1\))|Subject:=20Re=3A=20[PATCH=20net=202
+	/7]=20rxrpc=3A=20Fix=20the=20handling=20of=20a=20shorter=20SACK=
+	20table=0D=0A=20in=20an=20ACK|From:=20Jeffrey=20Altman=20<jaltma
+	n@auristor.com>|In-Reply-To:=20<20270101004623.2197878-3-dhowell
+	s@redhat.com>|Date:=20Sat,=202=20Jan=202027=2012=3A05=3A44=20-05
+	00|Cc:=20netdev@vger.kernel.org,=0D=0A=20Marc=20Dionne=20<marc.d
+	ionne@auristor.com>,=0D=0A=20Jakub=20Kicinski=20<kuba@kernel.org
+	>,=0D=0A=20"David=20S.=20Miller"=20<davem@davemloft.net>,=0D=0A=
+	20Eric=20Dumazet=20<edumazet@google.com>,=0D=0A=20Paolo=20Abeni=
+	20<pabeni@redhat.com>,=0D=0A=20Simon=20Horman=20<horms@kernel.or
+	g>,=0D=0A=20linux-afs@lists.infradead.org,=0D=0A=20linux-kernel@
+	vger.kernel.org,=0D=0A=20stable@vger.kernel.org|Content-Transfer
+	-Encoding:=20quoted-printable|Message-Id:=20<06DB57FE-91E2-49EF-
+	879A-577254CA4FF0@auristor.com>|References:=20<20270101004623.21
+	97878-1-dhowells@redhat.com>=0D=0A=20<20270101004623.2197878-3-d
+	howells@redhat.com>|To:=20David=20Howells=20<dhowells@redhat.com
+	>; bh=UbDigsqKQ/XqDIiRWZYicezdYH15ySF4XO2MuDtV1cQ=; b=D5tavwvTI7
+	+ulIe2QhxezSHZzfGFVn+CdIYziaGuQPFnmD6DRyw7CgrodBnV8gjzslW1H0n5SX
+	2bPvmtfDcsxEpcOuqJTyp3C1ygvZxxU9P04qMt/WSf4Rmsh6xVBZA02lXpmIYJZM
+	uT86eqZbXySq5fFFyO1aMYRmUJ4puIX28=
+X-MDAV-Result: clean
+X-MDAV-Processed: monticello.secure-endpoints.com, Sat, 02 Jan 2027 12:05:18 -0500
+Received: from smtpclient.apple ([23.234.103.49]) by auristor.com (208.125.0.237) (MDaemon PRO v26.5.2) 
+	with ESMTPSA id md5001006096363.msg; Sat, 02 Jan 2027 12:05:18 -0500
+X-Spam-Processed: monticello.secure-endpoints.com, Sat, 02 Jan 2027 12:05:18 -0500
+	(not processed: message from trusted or authenticated source)
+X-MDRemoteIP: 23.234.103.49
+X-MDHelo: smtpclient.apple
+X-MDArrival-Date: Sat, 02 Jan 2027 12:05:18 -0500
+X-MDOrigin-Country: US, NA
+X-Authenticated-Sender: jaltman@auristor.com
+X-Return-Path: prvs=1827c3e134=jaltman@auristor.com
+X-Envelope-From: jaltman@auristor.com
+X-MDaemon-Deliver-To: netdev@vger.kernel.org
+Content-Type: multipart/signed;
+	boundary="Apple-Mail=_1DD95323-C761-4B52-A162-B5FFD2174C6E";
+	protocol="application/pkcs7-signature";
+	micalg=sha-256
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,120 +94,265 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-mtk-dma-unmap-fixes-v1-2-8db25353f417@gmail.com>
-References: <20270102-mtk-dma-unmap-fixes-v1-0-8db25353f417@gmail.com>
-In-Reply-To: <20270102-mtk-dma-unmap-fixes-v1-0-8db25353f417@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- John Crispin <john@phrozen.org>, Michael Lee <igvtee@gmail.com>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798909042; l=3406;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=PyjJf5tKQH+oPUbfWg+Bt5//7wGxAkk3XQvG/Z+t2HM=;
- b=2p4YOovnjhP60qo+2P2rAz/5GtQ831huTGSEWaC34PBW2zJqjtQk3f5cNSYTm2Ubznm6QU/Z7
- lYUo3x3zvXaCvnTS18Z204pvH5esxdSVYn90uubgjgGsUF4xO2jtZGC
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
+Subject: Re: [PATCH net 2/7] rxrpc: Fix the handling of a shorter SACK table
+ in an ACK
+From: Jeffrey Altman <jaltman@auristor.com>
+In-Reply-To: <20270101004623.2197878-3-dhowells@redhat.com>
+Date: Sat, 2 Jan 2027 12:05:44 -0500
+Cc: netdev@vger.kernel.org,
+ Marc Dionne <marc.dionne@auristor.com>,
+ Jakub Kicinski <kuba@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>,
+ Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>,
+ linux-afs@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <06DB57FE-91E2-49EF-879A-577254CA4FF0@auristor.com>
+References: <20270101004623.2197878-1-dhowells@redhat.com>
+ <20270101004623.2197878-3-dhowells@redhat.com>
+To: David Howells <dhowells@redhat.com>
+X-Mailer: Apple Mail (2.3901.300.60.1.1)
+X-MDCFSigsAdded: auristor.com
 
-From: Gleb Pesin <dormancygrace@gmail.com>
 
-mtk_init_fq_dma() maps the scratch buffers with dma_map_single().
-mtk_dma_free() only frees them, so each open of the first MAC and each
-reset leaves their mappings behind.
+--Apple-Mail=_1DD95323-C761-4B52-A162-B5FFD2174C6E
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=utf-8
 
-Keep the DMA addresses and unmap the buffers before freeing them. If
-the mapping fails, free that buffer right away, so that
-mtk_dma_free() only sees mapped ones.
+> On Dec 31, 2026, at 7:46=E2=80=AFPM, David Howells =
+<dhowells@redhat.com> wrote:
+>=20
+> There's a potential problem in the Rx ACK parser in which two ACKs are
+> received for a call such that the second one has a shorter SACK table =
+than
+> the first that doesn't cover as far as the first one did (e.g. the =
+first
+> ACK covers packets 1-100 and the second ACK covers packets 1-50, =
+leaving
+> the state of packets 51-100 unmentioned).
 
-On a Zbtlink ZBT-Z8102AX (MT7981B) running the net tree with
-CONFIG_DMA_API_DEBUG, each close of both MACs left one more 4 MiB
-mapping behind, 21 after 21 closes, and reopening them triggered
+The example of 1-100 shrinking to 1-50 spans two txqueue segments.  Does=20=
 
-  DMA-API: exceeded 7 overlapping mappings of cacheline 0x00000000011a0000
+the existing code modify the content of the second segment when the=20
+subsequent shorter SACK is received?   Perhaps limit the example to =
+within=20
+a single txqueue segment.=20
 
-With this series applied no scratch mapping was left after any of the
-closes in two runs of 20, and the message did not appear.
+> In such a case, the flipped-ACK checker may see some ACKs being =
+reneged and
+> becoming NAKs and the calculation of the number of new NAKs will be
+> negative, though the value isn't used beyond seeing if it's greater =
+than
+> zero.  The ->nr_reported_acks and ->segment_acked values will then =
+revert
+> to the shorter ACK's table, even though we may have ACK'd packets in =
+the
+> queue.
+>=20
+> Fix this by reducing the mask that we're checking for flips to just =
+those
+> old ACKs that we already have (which may be all of them), stopping the
+> "new" ACKs subtraction from going negative and only updating those =
+ACKs in
+> tq->segment_acked that were in the SACK we're parsing.
+>=20
+> Soft ACKs that are beyond the smaller SACK table are left marked as =
+ACK'd
+> until a future ACK packet provides an update.  They are not considered
+> reneged.
+>=20
+> This issue was found by AI code review and in theory may affect the
+> operation of RACK-TLP and congestion control as well as causing =
+unnecessary
+> retransmission, but hasn't been observed.
 
-Claude assisted with finding the cause, the fix, the board tests and
-the commit message.
+It is worth mentioning that there are no known rx implementations which =
+can transmit a SACK covering sequence number N and then send a =
+subsequent SACK that doesn=E2=80=99t cover sequence number N.  It is =
+possible for two ACKs to be received out of order but that is not the =
+case corrected by this change.=20
 
-Fixes: 656e705243fd ("net-next: mediatek: add support for MT7623 ethernet")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 15 ++++++++++++++-
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  2 ++
- 2 files changed, 16 insertions(+), 1 deletion(-)
+> Fixes: 9b052c6b92f9 ("rxrpc: Use the new rxrpc_tx_queue struct to more =
+efficiently process ACKs")
+> Link: =
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124161302.4044422=
+-1-dhowells%40redhat.com
+> Signed-off-by: David Howells <dhowells@redhat.com>
+> cc: Marc Dionne <marc.dionne@auristor.com>
+> cc: Jeffrey Altman <jaltman@auristor.com>
+> cc: Eric Dumazet <edumazet@google.com>
+> cc: "David S. Miller" <davem@davemloft.net>
+> cc: Jakub Kicinski <kuba@kernel.org>
+> cc: Paolo Abeni <pabeni@redhat.com>
+> cc: Simon Horman <horms@kernel.org>
+> cc: linux-afs@lists.infradead.org
+> cc: stable@vger.kernel.org
+> ---
+> net/rxrpc/input.c | 25 ++++++++++++++++---------
+> 1 file changed, 16 insertions(+), 9 deletions(-)
+>=20
+> diff --git a/net/rxrpc/input.c b/net/rxrpc/input.c
+> index 73cafe6bfa9f..776fb96c79f2 100644
+> --- a/net/rxrpc/input.c
+> +++ b/net/rxrpc/input.c
+> @@ -887,12 +887,14 @@ static void rxrpc_input_soft_ack_tq(struct =
+rxrpc_call *call,
+>    rxrpc_seq_t seq,
+>    rxrpc_seq_t *lowest_nak)
+> {
+> - unsigned long old_reported =3D 0, flipped, new_acks =3D 0;
+> + unsigned long prev_sack_mask =3D 0, flipped, new_acks =3D 0;
+> unsigned long a_to_n, n_to_a =3D 0;
+> - int new, a, n;
+> + int new, a, n, prev_sack_nr;
+>=20
+> - if (tq->nr_reported_acks > 0)
+> - old_reported =3D ~0UL >> (RXRPC_NR_TXQUEUE - tq->nr_reported_acks);
+> + /* The SACK table could be shorter than the previous. */
+> + prev_sack_nr =3D min(tq->nr_reported_acks, nr_reported);
+> + if (prev_sack_nr > 0)
+> + prev_sack_mask =3D ~0UL >> (RXRPC_NR_TXQUEUE - prev_sack_nr);
+>=20
+> _enter("{%x,%lx,%d},%lx,%d,%x",
+>       tq->qbase, tq->segment_acked, tq->nr_reported_acks,
+> @@ -903,7 +905,7 @@ static void rxrpc_input_soft_ack_tq(struct =
+rxrpc_call *call,
+> _debug("sack  %16lx %u", extracted_acks, nr_reported);
+>=20
+> /* See how many previously logged ACKs/NAKs have flipped. */
+> - flipped =3D (tq->segment_acked ^ extracted_acks) & old_reported;
+> + flipped =3D (tq->segment_acked ^ extracted_acks) & prev_sack_mask;
+> if (flipped) {
+> n_to_a =3D ~tq->segment_acked & flipped; /* Old NAK -> ACK */
+> a_to_n =3D  tq->segment_acked & flipped; /* Old ACK -> NAK */
+> @@ -919,9 +921,9 @@ static void rxrpc_input_soft_ack_tq(struct =
+rxrpc_call *call,
+> }
+>=20
+> /* See how many new ACKs/NAKs have been acquired. */
+> - new =3D nr_reported - tq->nr_reported_acks;
+> + new =3D nr_reported - prev_sack_nr;
+> if (new > 0) {
+> - new_acks =3D extracted_acks & ~old_reported;
+> + new_acks =3D extracted_acks & ~prev_sack_mask;
+> if (new_acks) {
+> a =3D hweight_long(new_acks);
+> n =3D new - a;
+> @@ -936,8 +938,13 @@ static void rxrpc_input_soft_ack_tq(struct =
+rxrpc_call *call,
+> }
+> }
+>=20
+> - tq->nr_reported_acks =3D nr_reported;
+> - tq->segment_acked =3D extracted_acks;
+> + if (nr_reported > tq->nr_reported_acks) {
+> + tq->nr_reported_acks =3D nr_reported;
+> + tq->segment_acked =3D extracted_acks;
+> + } else {
+> + tq->segment_acked &=3D ~prev_sack_mask;
+> + tq->segment_acked |=3D extracted_acks;
+> + }
+> trace_rxrpc_apply_acks(call, tq);
+>=20
+> if (extracted_acks !=3D ~0UL) {
+>=20
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 5be8b89d7b49..ab63e2a6f5e2 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1347,8 +1347,12 @@ static int mtk_init_fq_dma(struct mtk_eth *eth)
- 					  eth->scratch_head[j], len * MTK_QDMA_PAGE_SIZE,
- 					  DMA_FROM_DEVICE);
- 
--		if (unlikely(dma_mapping_error(eth->dma_dev, dma_addr)))
-+		if (unlikely(dma_mapping_error(eth->dma_dev, dma_addr))) {
-+			kfree(eth->scratch_head[j]);
-+			eth->scratch_head[j] = NULL;
- 			return -ENOMEM;
-+		}
-+		eth->phy_scratch_head[j] = dma_addr;
- 
- 		for (i = 0; i < len; i++) {
- 			struct mtk_tx_dma_v2 *txd;
-@@ -3365,6 +3369,15 @@ static void mtk_dma_free(struct mtk_eth *eth)
- 	}
- 
- 	for (i = 0; i < DIV_ROUND_UP(soc->tx.fq_dma_size, MTK_FQ_DMA_LENGTH); i++) {
-+		int len;
-+
-+		if (!eth->scratch_head[i])
-+			continue;
-+
-+		len = min_t(int, soc->tx.fq_dma_size - i * MTK_FQ_DMA_LENGTH,
-+			    MTK_FQ_DMA_LENGTH);
-+		dma_unmap_single(eth->dma_dev, eth->phy_scratch_head[i],
-+				 len * MTK_QDMA_PAGE_SIZE, DMA_FROM_DEVICE);
- 		kfree(eth->scratch_head[i]);
- 		eth->scratch_head[i] = NULL;
- 	}
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index 88a9b3b23bea..44e72fc29b7c 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -1284,6 +1284,7 @@ struct mtk_soc_data {
-  * @scratch_ring:	Newer SoCs need memory for a second HW managed TX ring
-  * @phy_scratch_ring:	physical address of scratch_ring
-  * @scratch_head:	The scratch memory that scratch_ring points to.
-+ * @phy_scratch_head:	DMA addresses of the scratch_head buffers
-  * @clks:		clock array for all clocks required
-  * @mii_bus:		If there is a bus we need to create an instance for it
-  * @pending_work:	The workqueue used to reset the dma ring
-@@ -1319,6 +1320,7 @@ struct mtk_eth {
- 	void				*scratch_ring;
- 	dma_addr_t			phy_scratch_ring;
- 	void				*scratch_head[MTK_FQ_DMA_HEAD];
-+	dma_addr_t			phy_scratch_head[MTK_FQ_DMA_HEAD];
- 	struct clk			*clks[MTK_CLK_MAX];
- 
- 	struct mii_bus			*mii_bus;
+Something to consider for a subsequent change is whether it is =
+appropriate to terminate the rx call if a truncated ACK packet is =
+received.  At present rxrpc_input_ack() calls rxrpc_proto_abort(call, 0, =
+rxrpc_eproto_ackr_short_sack) if the received ACK packet is too short to =
+include the entire nr_acks array. =20
 
--- 
-2.53.0
+The implementation could process the array elements that are available =
+and ignore the rest.  Aborting the call because the ACK packet was =
+truncated in-transit is unnecessary.
 
+Reviewed-by: Jeffrey Altman <jaltman@auristor.com =
+<mailto:jaltman@auristor.com>>=
+
+--Apple-Mail=_1DD95323-C761-4B52-A162-B5FFD2174C6E
+Content-Disposition: attachment;
+	filename=smime.p7s
+Content-Type: application/pkcs7-signature;
+	name=smime.p7s
+Content-Transfer-Encoding: base64
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCDRsw
+ggY0MIIEHKADAgECAhBAAZimBAJ19t4m6OTgn3OxMA0GCSqGSIb3DQEBCwUAMDoxCzAJBgNVBAYT
+AlVTMRIwEAYDVQQKEwlJZGVuVHJ1c3QxFzAVBgNVBAMTDlRydXN0SUQgQ0EgQTE0MB4XDTI1MDgx
+NDAwMzg1N1oXDTI3MTEwMTAwMzc1N1owgcwxKDAmBgNVBAUTH0EwMTQxMEMwMDAwMDE5OEE2MDQw
+MjY3MDAxMEYyNjIxGTAXBgNVBGETEE5UUlVTK05ZLTM1ODIyMzcxFTATBgNVBAoTDEF1cmlTdG9y
+IEluYzEZMBcGA1UEAxMQSmVmZnJleSBFIEFsdG1hbjEPMA0GA1UEBBMGQWx0bWFuMRAwDgYDVQQq
+EwdKZWZmcmV5MSMwIQYJKoZIhvcNAQkBFhRqYWx0bWFuQGF1cmlzdG9yLmNvbTELMAkGA1UEBhMC
+VVMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDKtXD1tqgXxlJvgI10FM0ZvyWukq2I
+eXgVhbgOk4k4PbRk1TvrGB04QatXac9soW7yHv6RhoovQ+URaXBEpBYxOE8Tsx+XfKZNkGbWj9bE
+dWgi8HPb33rf8eKFuhjx1QEv/YtD7lGIp7RhKWC5kBfvyut8o3XJmJF0hCR1m663wsttrn89dwZc
+zLU4JUjbTF0ukM0DbDk55ItDB4dXnW/uRfhrVuemMvbDily+etLCWsuJjtrjRBCQ805eYRHq5Lon
+X3oNLdXituSHXLKvq+uChgFN/veDHKpeBnBWmoNtOQnV8fsq5NCz/WswIACeZj+xGmZsWx7fyuze
+e78ZePfBAgMBAAGjggGhMIIBnTAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIE8DCBhAYIKwYB
+BQUHAQEEeDB2MDAGCCsGAQUFBzABhiRodHRwOi8vY29tbWVyY2lhbC5vY3NwLmlkZW50cnVzdC5j
+b20wQgYIKwYBBQUHMAKGNmh0dHA6Ly92YWxpZGF0aW9uLmlkZW50cnVzdC5jb20vY2VydHMvdHJ1
+c3RpZGNhYTE0LnA3YzAfBgNVHSMEGDAWgBTC1ESZoHHPSFa+DI5oOFynt/dFvDAjBgNVHSAEHDAa
+MAkGB2eBDAEFAwIwDQYLYIZIAYb5LwAGAgEwRQYDVR0fBD4wPDA6oDigNoY0aHR0cDovL3ZhbGlk
+YXRpb24uaWRlbnRydXN0LmNvbS9jcmwvdHJ1c3RpZGNhYTE0LmNybDAfBgNVHREEGDAWgRRqYWx0
+bWFuQGF1cmlzdG9yLmNvbTAdBgNVHQ4EFgQUY4JHedU4owyskKPvw4gOjSyBJZUwKQYDVR0lBCIw
+IAYIKwYBBQUHAwIGCCsGAQUFBwMEBgorBgEEAYI3CgMMMA0GCSqGSIb3DQEBCwUAA4ICAQCeOjCs
+cMFctL6UG8WBsFMIOHc7MpbrX7EIvO34SGVKhrbqS1RTIBQiVVWnQ4VI6qVw/n9dadUv4o1/F23s
+0uXE8/lGJAGn51kkw1xHU+0PGODOTWvAQOiPhSmaXG5xM4BgleroGggumd8fHRSKFK7DIdWcMMNb
+S6LpMAOUfXYzNBvcHbAcjJMHQ7N8pNXdEQDB9c6yIw4paVD6XDE5VFhLdf6749jGqSWXpyTMjXzr
+PMaDyxKiNOtsUrdT/fh8+Xx84nGpwiV9PA9/cGSAPcAc/qMBgPb4Qj9met/RUvCHPWr68Zlirgx4
+8W/7TTZFhXKZg3U+zCj4ASOfLJ6WT4PPoM+eLHbB402WNMFkQDmWBH4bMqUcbQWxarMxdQ/jHKTs
+JIkvg+rTCbWbDm7hgJbnPEZrJEghy69Opa9+F1HB90AQmb41N1PLZytu8pCGBJufyqjzNU0eyWkH
+JCwHDLFhoCENk/vujFCmsJUSh7a6ZMPSXf3PR4TPKkcgs9JBT0dyPGHEfC/Lp9ZHTGSO6zswK1Bd
+dBufYi3xqHNBO/s7ft6gpNvht7oKUhVcjM7EmQCA6t2ok44PNfeG8rJZxiDv04IruCbzLFwkPczW
+S5uCIuP3PWCfVtMnUPDamMVWAr4Ui/s6fy3TZbPUAPDjFRi7zpkFIKHlCS/HIHNR6Gr1lzCCBt8w
+ggTHoAMCAQICEEABnXkvjN86LuUGtUHudhAwDQYJKoZIhvcNAQELBQAwTTELMAkGA1UEBhMCVVMx
+EjAQBgNVBAoTCUlkZW5UcnVzdDEqMCgGA1UEAxMhSWRlblRydXN0IFB1YmxpYyBTZWN0b3IgUm9v
+dCBDQSAxMB4XDTI0MDEyMjAwMDAwMFoXDTI5MDExOTIzMDAwMFowOjELMAkGA1UEBhMCVVMxEjAQ
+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
+--Apple-Mail=_1DD95323-C761-4B52-A162-B5FFD2174C6E--
 
