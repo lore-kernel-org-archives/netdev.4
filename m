@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798885911;
-	b=ZGCNDUUt/8CdQ8W4hvCdHmxaMYw+Zy7NKKrMf7N46MxDJFwQ0aYKWsbqxhgBuWTgMhIp
-	 qDYrda3u4Ec9gsRa5WfxhhGWxs5auG0Avq6gb5DGGGp85w8gOYMGq07lw4oW1L2/8KaYH
-	 vJBevTQ0fiU41vRmBqCRyFrWkJbgjy7cALbseJ9F21R/gaV5HrEHUk7ey9dXe7eiCMX8h
-	 zkC4nXjyrjMBwbGWGrKwAjeK7AabHmVQfKCYPdToCZp9ybBx3w3+pudSzNpsHCqiE9vcz
-	 Mug7mC6T2zjN9owZmb6Eas6zgeNBpiR7J24rqK338hTmjT7K5esrJJSNX6FLtqTA+7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798885911;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798886867;
+	b=T7y8mfLSjuAVjhSsxWK6rIBabqmdm7iy/Afvw9rLOe7EpE8Z0KgEzaB4+FvDITwOAdB6
+	 FBQuoolqPTrLc7LuxOORlyIY0/M6qa+5KS1JBEZyd+Y78EXPF3cN3pJwuC40XuuWdpvcb
+	 FFhuESfXVhTCURh9w/ohaEkczlpcNFYLg/lRzkrO4PUh+3XAnvWqTmC+lKPmVWrg704+L
+	 SibhFmAYAzmIw8Ve1L6nsfHnqMx7PI92p8E8DQwiWaUevEd8xDa6hHTR4E1eBHTJSBBEO
+	 a4dfcd3ORsrXyt6Wma+JqKZH6wzVJK0yBudrrqpu0V6NaxDKgA+VoDS+rGmoueg2JSg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798886867;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=xWlMtfiiMQDHF4zkSvb1UGXmoYcFFWh+Laf/sJplZKI=;
-	b=LNpKMM7UTMZQ60WCmKw2AoyooEAnyM4+M4cjccdCwtquxrnOflUsrqDsM7NsPzF1X74m
-	 UKZdbUhamRipgXwCASKSQMligpgXhQI2QR10vLFyCJmnD+ZphHgrg58yvS/KjhZRRv2nW
-	 epGymPimixHzfqFaXgQeCNITy6crzTU9BiVGQzQxW9EllFlvjLNLb9ZUhgzrc5F3D87kP
-	 Qnyv9H/9u8XsMyVn0sMfOVSozqzQUaL2r8zbkML5Li85pZ9fVjIMWFMNsABDzyVNTGCIj
-	 voCMvX9WqT66eOuWxcEOBzjzX4ffM01MgfG6dXSd9qXMH6F5pYeijShyhlJKmkzMtsg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jk7ReDpn;
-	arc=none smtp.remote-ip=209.85.160.42
-Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fCFR0VZEv8wE46ytdecVRNHQYesdpB67XU5byXRNx8Y=;
+	b=PlLKiLJOMIR/racIpTZ7jpA0N5DKKG6bkNf3w79flYelG0rEFSeBkeChi+AQ7iMgbJ8l
+	 8XHudsdf8jddGoxCmgEcyi+jD2ecfetzjOHBHcodPLWrB8yKJR6PvX05nPtiFNj4pKfRp
+	 kdWItjvDoTNL4/WTH82hB0Sc+dAJ2RSrkt5cqfUmMWPZpI9+covdmtWU4IzNBL3YnOjAe
+	 Y8J3f0ma+PuOJ36sZ9wzgbo3qzVVaQzn34Hu5h4ily6GrinxZogs3H9vKRoC3OuickuAH
+	 bJGeGNNLN+uiP2CJIAUwKP7EmMO4hZzWaZjfD22OOBpls/pCfyQnUjri/ZU5gi3lVjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=presceralabs.ai;
+	spf=pass smtp.mailfrom=presceralabs.ai;
+	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=C6xvQHO3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09EBE606A31F
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 10:31:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09EBE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B47D606A31F
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 10:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B47D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jk7ReDpn
-Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-5222b1b30b6so5025195fac.0
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 02:31:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=C6xvQHO3
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-682574db753so5197137d50.0
+        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 02:47:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798886866; cv=none;
+        d=google.com; s=arc-20260327;
+        b=it6yrdCqxkIJEWYbK/dXqPYOPH0O2pws6//4vjWweIjewlPCFTNp3SqyvCFIrqvFrT
+         9zLw4GS1jlMme/Fs+eETil/YjkSIM67UvTqBHFiQj8ycfGtxPafr+8E9Z5+udlWQ31vY
+         dGUIVQPhZy/iWiLXYIAJsm3lnHJJYbAGMrsW4yy5tiUzZNuVT6OA0EvmSL5Afz5uxtyq
+         yCIqcZrlof7PqcL6tGvFH0p/kkEVoF2t7oOl8dkT6GAp3RPD9sLSaIiKvLjkhrqYm44K
+         ItTgS/ZszNZInQf78ycB0VDefmb0op+4UjI/ADkw6E8OkOvVgH3fbuf3tZFO9Prfo8Ai
+         Pc6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=fCFR0VZEv8wE46ytdecVRNHQYesdpB67XU5byXRNx8Y=;
+        fh=xXZSuUv535IgiPlQDPGgmFP8RK0blfElRsT3gphLYec=;
+        b=kYXmMnGNk9aYfgVjpubO2sS5E2ro99WCCmQUNFBlroe+vAYVgb71yo+vfzGoNBhfHr
+         UN3Hy33834y0dEyk9969omdQIVICBipFFTnBjhARok1G995+WmgdRc8jOFMXDR7B3fRO
+         j3DhnyBdmDmvboO3bidkcsJt6QQGU/U9p7/9M+PZ7Ewz9g1scyOrhBB70bHpfIaOb0RG
+         T8p/Vuqp9CQnIg9ggP6TRGRxnyqzIHmdD8eenpfwhHLdAfX0f/eH5fLP7zGt59aLFW8b
+         rSzjQrYOuK/ap/tOClKL9zgRccNkvs/+LFUWDtC7iUfMRXEn04hX8wnIQJCSy+tKFXs0
+         ajvg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798885910; x=1799490710; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=xWlMtfiiMQDHF4zkSvb1UGXmoYcFFWh+Laf/sJplZKI=;
-        b=Jk7ReDpntdoX70nr7A9puzExjdHzMlzA1Zn9BLpeH1APeZz/hA2FU4MjPFT3Zb0ILy
-         dSqVnh7dUrcBBrLIYGSDxSuz9Ab2vubI06jIYGy0tMsfNKFwC+cyD2To8LDM5A+6bnRt
-         c8Jslkn8FhS/4xZJg2cPRYyq1UzUQ+DDoUOdDRWwLTIIdoQ8fecZ955fxk1H6Sdw+nB/
-         zTDnDlHkNZLeDrPHSiLOWPozDsJNUrHSgPr5jf3V1ilt3Z3y3Yu/ljwJ/5hWV/VpU0no
-         vPVYpC4TPYu3NQKS8S2IVs62M9g0P6gK1RD7/SWxA3uyGhoSfnLHcBPLtlQMcuWJsSYC
-         maHA==
+        d=presceralabs.ai; s=google; t=1798886866; x=1799491666; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fCFR0VZEv8wE46ytdecVRNHQYesdpB67XU5byXRNx8Y=;
+        b=C6xvQHO3X5IgehKtTRx746dkpum3mKp/vT5hQnvfERYTgZlCa4ievst/WHV9O9VihG
+         sylNZLfYCSJw7jKhD4tVIp0qTXsNZaWzApASAe+3Tf1G460gsOWBCCWngyReSJN7jpQr
+         s3GkFoGsSrHIhUNPbuvaM/EdCCCOcsTchoYGq/S0K9ilVlkic74wVU6B3YIC5GAPHpqq
+         FQ9XOcEjHOdPjld4Uwp+DZLlAc9szGrWSHsUyuvrLw0k3uVP9VCjTHNe/V41Cd9YPOgh
+         hWBvTxrGT+YyjrMDJ18Nw9IKlBgrz3Cd3TOgOAxy7dVEirOLc+1dLQDAvKvIPg5+L3Lk
+         sydA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798885910; x=1799490710;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xWlMtfiiMQDHF4zkSvb1UGXmoYcFFWh+Laf/sJplZKI=;
-        b=RumCgFUVayGqsjEQnCX9HwQmQlHZPipVKJEL3Ek9LmbQdPwy5KPBWypmZ5nPgXpJKm
-         aKF7/LxqUgzPP3UmFSlauvYTAiOBZgYbnQ42Rg7X/hXq9jCzebvtfjFWlOneFFiU/4DP
-         EVd4XrdWeX1qEwThGBFP+MOr6ywj9+eqxucPbUM2dFBMAAKkqEk5tGJTVlNaD5zoMxwc
-         RvGNMRQuMg84DTBJ+67/cgH1OurCfR7hC5z6y/WQnmyVVyZfLy7ohmnIEJGkSblurTh/
-         UHAWiODpeq6fCxzm33xK210g2BJ2DZrQTtTmifnyChN1dQqyri0SDDv1sown9lKaCB1V
-         PGWw==
-X-Gm-Message-State: AB4q+uEZaaHnrCrCou7R4RiNGeE42Xlp1VcLZGIMbDBeaWl4x9iZIz2x
-	b897xHXgBYuRzK3hmtyIfPgGM+mY04cOyya60ZlKeCZq3w1ucfamHd9xxKeyJY2IH5iLPA==
-X-Gm-Gg: AZFdTZdD2prK6XyyBHqiXxqTt7/O3azlR1A+oYvDFy1H0yJ1VGhgQxhupfbRdqH2uQD
-	867c5G3veHtj2LqQ1JeJd3gCKZdCFcTi9879SsXnvbeyge057W7W2oVStvwEEDNcV3dCSdw8OUA
-	4oyr0HEsgM30p+DqeuOEANxRFnpXIqWVc9o6gztTr3OkHmViBY5jGIEMr0HGUnr3r/ef/uEWRu4
-	sSCrHdQdBlWE9M9p2Iyb8RbsTl9kG3D+BQgcrC7Jd4HIA+CL6J+4XdmZuh04l5eibyrW/qk9ijj
-	klZ3Ban6uJUlD+ojqlQFJIAURWtJfTIJ0JGIldfY/csVDDgj7i6is6A2zlu3QKugb9YDa0HfiR4
-	Cqj6dhiOHMyT/eIFrpd6ePxVC8xB3RVMcCYEGscEJrBuyDbvhXpu9G0c2iGb8p5mzrciERqFgmY
-	1OwKphj59VXfZOBbL/LwqynlDmtmAPpe2hUbt1B86P55Pl2QzxGL1yQD0kkVEGDmcdXM9nQ6eC2
-	eyMwlbqoNtPZVcL221GSFiv++YDcheWbQ/GUtwLAWyPLNxFmWx74FDAMKsmEfdBs7uE6Qr3oRrB
-	DFsBqfY0OEfgzPKttQ4OMHlR6ivmN0iyQLCamUf93EbojUKWbCTMQlNuiVSMOsiWSppGQ5MT3DP
-	1nwPy5atIQfICCBIiOSUlF7zZjfF9hg6I5RdskCAQn9jbItCIlS+sn8XlnjW18W3Csi81BLwou9
-	cXgTXyVo+LaiRBXo8PgUoCI1EdjC+qg7+XslX1cxOoODyxt2IxeKYyf6/pwwEmPoAQX/AcwQGuO
-	Yt+kwFKyz8T/ytN/Jmhe9WpSujU
-X-Received: by 2002:a05:6871:146:b0:4a6:f698:df8f with SMTP id 586e51a60fabf-51a783d9750mr29293219fac.42.1798885909801;
-        Sat, 02 Jan 2027 02:31:49 -0800 (PST)
-Received: from runnervmtxfie.ew3riwv2gpderfqibt5ghf0zrc.gx.internal.cloudapp.net ([135.119.108.58])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-521d45e3e31sm25109394fac.16.2027.01.02.02.31.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 02:31:49 -0800 (PST)
-From: Yang Luohan <ylh440104@gmail.com>
-Subject:
- [PATCH v7 net] net/ncsi: fix use-after-free in generic netlink query path
-Date: Sat, 02 Jan 2027 10:31:48 +0000
-Message-ID: <20270102103126.7003-1-ylh440104@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Samuel Mendoza-Jonas <sam@mendozajonas.com>,
- Paul Fertser <fercerpav@gmail.com>, David S. Miller <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Markus Elfring <Markus.Elfring@web.de>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+        d=1e100.net; s=20260707; t=1798886866; x=1799491666;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fCFR0VZEv8wE46ytdecVRNHQYesdpB67XU5byXRNx8Y=;
+        b=gVw2NHVe5WG4S2vP7ET9qIBew6E/2Gm/u/2FtfkEzDjAPgaPbUirukEJKvfJGO0LtC
+         mThRrlU92kAUaA8QfjrfpXSy7twIJDSlIBkuqOKexrE+Dcjh4kiPL5mZPw+WnwQlRILI
+         WJuLwHNUkA8LPUgACrLYLEu+b7vjRiDjRkxYsDrpL5elc27U1ieZ8lEei8mPyEu/2MT8
+         PZzvDytXS5qC9XyydiDLUVAUAjPQ1Sxk0g+rFssBKWbPVLFMP/JBub6+0xwNCsL3WE2G
+         RoUuTi5SQhehO4j+7f/6xxJWEUWjpa5KV9ikVEiLrN2d3ChI+ahS80/xKwzLFuREiPmp
+         FPXg==
+X-Forwarded-Encrypted: i=1; AL+hErHTE1z5P8rOATdxKZ7uQU6pGHxUOj2s2d2qJcrjupKsrkkCL2FaxrNNaYMDGLpQnqNDDn67f8U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaJVJiitdamLq4GJ+RS0ejXZkXnnsXcNgE08snzrjX3jncT9iL
+	a5flHMDEMzx4al2dUFuBrkZfFC3xqRriz3QDdaT36VoVcifP5gH/Ieb3voH71hNG5WfK7pTqES6
+	2Vzc3utKq//CB5jT1E75IVBFkXQyNdsUjaDnz68Q2FOY=
+X-Gm-Gg: AZFdTZfo69XM0hP3/NRDixKVGhHfEBHHOfYBCb5xadPx4NzlsWbQiipVXVJFiltJCuf
+	vYMSaxBdMifTBllH36tBSjiDP5qqeuaL7hCzate2dDRz7z/hpZwOSn5ckFUcuz7jlUuroqMNxCJ
+	32WL+vNHB3b2P7lS0M2o7iccL+ykv/56syPT4lrKuROb5h150lu9vD6pa1FwOB9nzUFiyDX23OD
+	xSB01UihBDwFdXqGj141akHf+nI1d4zhOjr8qVBzpYT4LHve2N7vsXBiQx0wNcQAWOoHeSkfFl1
+	eRz76TSFDpI1n8ICR5nxFe+SS1vGcpGPL7QmQEUhP8+AxO5taMmgVrr2dJVU+Bnai2Zs9ReJoih
+	0KSwmCa4m+I4ttnpTQScVmagvhnivfQCHhuA0FE1hZcg2LOkiJOBXK71F
+X-Received: by 2002:a05:690e:1244:b0:682:20ae:b992 with SMTP id
+ 956f58d0204a3-68220aebd14mr9888630d50.5.1798886865999; Sat, 02 Jan 2027
+ 02:47:45 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,709 +104,334 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261228074504.3189928-1-piyus@presceralabs.ai> <12650907c5664fff105af460e33470b8aea633a4.camel@kernel.org>
+In-Reply-To: <12650907c5664fff105af460e33470b8aea633a4.camel@kernel.org>
+From: Piyus Kedia <piyus@presceralabs.ai>
+Date: Sat, 2 Jan 2027 16:17:32 +0530
+X-Gm-Features: Aa3M54rdc7VszxN90xXWBUPCY1U26appK8NFYFtVbGCJ5u4luiCioG6Vl07S6b8
+Message-ID: <CAEWgk+VVir4z4N392SgsVconV-49H0wcwMmHqc5Ya=4d9aXW1w@mail.gmail.com>
+Subject: Re: [PATCH net v8] net/rds: fix FRMR use-after-free of the QP and
+ cm_id at shutdown
+To: Allison Henderson <achender@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, linux-rdma@vger.kernel.org, 
+	Simon Horman <horms@kernel.org>, rds-devel@oss.oracle.com, 
+	Santosh Shilimkar <ssantosh@kernel.org>, Avinash Repaka <avinash.repaka@oracle.com>, 
+	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The NCSI generic netlink handlers obtain a struct ncsi_dev_priv pointer
-from ndp_from_ifindex(), which drops the net_device reference and returns
-the pointer without taking a reference of its own:
-dev =3D dev_get_by_index(net, ifindex);
-...
-nd =3D ncsi_find_dev(dev);
-ndp =3D nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
-dev_put(dev);
-return ndp;
+Hi Allison,
 
-The handlers then use ndp (and the packages/channels behind it) while a
-concurrent ncsi_unregister_dev() can remove the object from ncsi_dev_list
-and free it with kfree(), which leads to a use-after-free read.
-NCSI_CMD_PKG_INFO has .flags =3D 0, so the query can be issued by any local
-user. The teardown comes from a driver removal path (for example
-ftgmac100 remove or probe rollback). With KASAN enabled and a test driver
-that unregisters the NCSI device concurrently, the following is observed:
-  BUG: KASAN: use-after-free in ncsi_write_package_info+0xc62/0xdf0
-  Read of size 4 at addr ffff8881037d80a8 by task ncsi_unpriv_pro/457
-  CPU: 1 UID: 65534 PID: 457 Comm: ncsi_unpriv_pro ...
-  Kernel panic - not syncing: Fatal exception
-Fix this by giving struct ncsi_dev_priv a reference count and keeping a
-net_device reference for each ncsi_dev_priv reference so handlers cannot
-outlive the net_device:
- - ndp_from_ifindex() takes a reference while holding rcu_read_lock() and
-   uses kref_get_unless_zero(), bailing out if unregistration already
-   removed the object, and transfers its net_device reference to the ndp
-   reference;
- - all netlink handlers release the reference on every exit path;
- - ncsi_unregister_dev() sets NCSI_DEV_UNREGISTERED, removes the device
-   from ncsi_dev_list, stops work, channel monitors and every request
-   timer synchronously, waits for all outstanding references to drain,
-   then removes the packages and frees the object;
- - request timers are always stopped with timer_delete_sync() regardless
-   of their enabled flag, closing the race with an in-flight timeout
-   callback that clears the flag before accessing the device;
- - command transmit, reset, monitor and work scheduling paths check
-   NCSI_DEV_UNREGISTERED so nothing transmits packets or arms timers after
-   unregistration has started.
-Fixes: 955dc68cb9b2 ("net/ncsi: Add generic netlink family")
-Signed-off-by: Yang Luohan <ylh440104@gmail.com>
----
-Changes in v7:
- - hold a net_device reference for every ncsi_dev_priv reference
- - make ncsi_unregister_dev() wait for all references and stop work,
-   channel monitors and request timers synchronously before returning
- - always call timer_delete_sync() for request timers, even when the
-   enabled flag was cleared by an in-flight timeout callback
- - reject command transmit and prevent work/monitor/reset paths from
-   running after NCSI_DEV_UNREGISTERED is set
-Changes in v6:
- - let the error code assignment in ncsi_pkg_info_nl() fall through
-   into the skb free label instead of adding a backward jump
-   (suggested by Markus Elfring)
-Changes in v5:
- - assign the error codes at error labels instead of duplicating the
-   assignments in each error branch (suggested by Markus Elfring)
-Changes in v4:
- - fix a remaining "goto out" in ncsi_pkg_info_all_nl() to use the
-   renamed put_ndp label (compile fix for v3)
-Changes in v3:
- - add function context to the diff hunk headers
- - move the error code assignments into the failure branches
- - rename the cleanup label from out to put_ndp
- - extend the Cc list per scripts/get_maintainer.pl
-Changes in v2:
- - use goto chains for the reference cleanup in the error paths of
-   ncsi_pkg_info_nl(), ncsi_pkg_info_all_nl(), ncsi_set_interface_nl()
-   and ncsi_set_channel_mask_nl() (suggested by Markus Elfring)
- net/ncsi/internal.h      |   8 +
- net/ncsi/ncsi-cmd.c      |  16 ++
- net/ncsi/ncsi-manage.c   | 116 ++++++++--
- net/ncsi/ncsi-netlink.c  | 108 ++++++---
- 4 files changed, 193 insertions(+), 55 deletions(-)
-diff --git a/net/ncsi/internal.h b/net/ncsi/internal.h
-index 2c9d1f2..0b6df8d 100644
---- a/net/ncsi/internal.h
-+++ b/net/ncsi/internal.h
-@@ -6,6 +6,10 @@
- #ifndef __NCSI_INTERNAL_H__
- #define __NCSI_INTERNAL_H__
-=20
-+#include <linux/completion.h>
-+#include <linux/kref.h>
-+#include <linux/rcupdate.h>
-+
- enum {
- 	NCSI_CAP_BASE		=3D 0,
- 	NCSI_CAP_GENERIC	=3D 0,
-@@ -202,6 +206,7 @@ struct ncsi_channel_stats {
- };
-=20
- struct ncsi_dev_priv;
-+void ncsi_dev_priv_put(struct ncsi_dev_priv *ndp);
- struct ncsi_package;
-=20
- #define NCSI_PACKAGE_SHIFT	5
-@@ -317,11 +322,14 @@ struct vlan_vid {
-=20
- struct ncsi_dev_priv {
- 	struct ncsi_dev     ndev;            /* Associated NCSI device     */
-+	struct kref         ref;             /* Reference count            */
-+	struct completion   refs_zero;       /* All references released    */
- 	unsigned int        flags;           /* NCSI device flags          */
- #define NCSI_DEV_PROBED		1            /* Finalized NCSI topology    */
- #define NCSI_DEV_HWA		2            /* Enabled HW arbitration     */
- #define NCSI_DEV_RESHUFFLE	4
- #define NCSI_DEV_RESET		8            /* Reset state of NC          */
-+#define NCSI_DEV_UNREGISTERED	16           /* Device is being unregistered */
- 	unsigned int        gma_flag;        /* OEM GMA flag               */
- 	struct sockaddr_storage pending_mac; /* MAC address received from GMA */
- 	spinlock_t          lock;            /* Protect the NCSI device    */
-diff --git a/net/ncsi/ncsi-cmd.c b/net/ncsi/ncsi-cmd.c
-index b3ff37a..2e6c47f 100644
---- a/net/ncsi/ncsi-cmd.c
-+++ b/net/ncsi/ncsi-cmd.c
-@@ -323,8 +323,12 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
- 	struct ncsi_request *nr;
- 	unsigned char type;
- 	struct ethhdr *eh;
-+	unsigned long flags;
- 	int i, ret;
-=20
-+	if (READ_ONCE(nca->ndp->flags) & NCSI_DEV_UNREGISTERED)
-+		return -ENODEV;
-+
- 	/* Use OEM generic handler for Netlink request */
- 	if (nca->req_flags =3D=3D NCSI_REQ_FLAG_NETLINK_DRIVEN)
- 		type =3D NCSI_PKT_CMD_OEM;
-@@ -393,8 +397,20 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
- 	 * corresponding response. Given NCSI is an internal
- 	 * connection a 1 second delay should be sufficient.
- 	 */
-+	spin_lock_irqsave(&nca->ndp->lock, flags);
-+	if (nca->ndp->flags & NCSI_DEV_UNREGISTERED) {
-+		spin_unlock_irqrestore(&nca->ndp->lock, flags);
-+		ncsi_free_request(nr);
-+		return -ENODEV;
-+	}
- 	nr->enabled =3D true;
- 	mod_timer(&nr->timer, jiffies + 1 * HZ);
-+	spin_unlock_irqrestore(&nca->ndp->lock, flags);
-+
-+	if (READ_ONCE(nca->ndp->flags) & NCSI_DEV_UNREGISTERED) {
-+		ncsi_free_request(nr);
-+		return -ENODEV;
-+	}
-=20
- 	/* Send NCSI packet */
- 	skb_get(nr->cmd);
-diff --git a/net/ncsi/ncsi-manage.c b/net/ncsi/ncsi-manage.c
-index c5cf2ca..16819d6 100644
---- a/net/ncsi/ncsi-manage.c
-+++ b/net/ncsi/ncsi-manage.c
-@@ -25,6 +25,16 @@
- LIST_HEAD(ncsi_dev_list);
- DEFINE_SPINLOCK(ncsi_dev_lock);
-=20
-+static void ncsi_schedule_work(struct ncsi_dev_priv *ndp)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&ndp->lock, flags);
-+	if (!(ndp->flags & NCSI_DEV_UNREGISTERED))
-+		schedule_work(&ndp->work);
-+	spin_unlock_irqrestore(&ndp->lock, flags);
-+}
-+
- bool ncsi_channel_has_link(struct ncsi_channel *channel)
- {
- 	return !!(channel->modes[NCSI_MODE_LINK].data[2] & 0x1);
-@@ -98,6 +108,9 @@ static void ncsi_channel_monitor(struct timer_list *t)
- 	unsigned long flags;
- 	int state, ret;
-=20
-+	if (READ_ONCE(ndp->flags) & NCSI_DEV_UNREGISTERED)
-+		return;
-+
- 	spin_lock_irqsave(&nc->lock, flags);
- 	state =3D nc->state;
- 	chained =3D !list_empty(&nc->link);
-@@ -159,9 +172,14 @@ bad_state:
- 	}
-=20
- 	spin_lock_irqsave(&nc->lock, flags);
-+	if (READ_ONCE(ndp->flags) & NCSI_DEV_UNREGISTERED) {
-+		nc->monitor.enabled =3D false;
-+		spin_unlock_irqrestore(&nc->lock, flags);
-+		return;
-+	}
- 	nc->monitor.state++;
--	spin_unlock_irqrestore(&nc->lock, flags);
- 	mod_timer(&nc->monitor.timer, jiffies + HZ);
-+	spin_unlock_irqrestore(&nc->lock, flags);
- }
-=20
- void ncsi_start_channel_monitor(struct ncsi_channel *nc)
-@@ -169,12 +187,15 @@ void ncsi_start_channel_monitor(struct ncsi_channel *nc)
- 	unsigned long flags;
-=20
- 	spin_lock_irqsave(&nc->lock, flags);
-+	if (nc->package->ndp->flags & NCSI_DEV_UNREGISTERED) {
-+		spin_unlock_irqrestore(&nc->lock, flags);
-+		return;
-+	}
- 	WARN_ON_ONCE(nc->monitor.enabled);
- 	nc->monitor.enabled =3D true;
- 	nc->monitor.state =3D NCSI_CHANNEL_MONITOR_START;
--	spin_unlock_irqrestore(&nc->lock, flags);
--
- 	mod_timer(&nc->monitor.timer, jiffies + HZ);
-+	spin_unlock_irqrestore(&nc->lock, flags);
- }
-=20
- void ncsi_stop_channel_monitor(struct ncsi_channel *nc)
-@@ -182,10 +203,6 @@ void ncsi_stop_channel_monitor(struct ncsi_channel *nc)
- 	unsigned long flags;
-=20
- 	spin_lock_irqsave(&nc->lock, flags);
--	if (!nc->monitor.enabled) {
--		spin_unlock_irqrestore(&nc->lock, flags);
--		return;
--	}
- 	nc->monitor.enabled =3D false;
- 	spin_unlock_irqrestore(&nc->lock, flags);
-=20
-@@ -409,7 +426,7 @@ void ncsi_free_request(struct ncsi_request *nr)
- 	spin_unlock_irqrestore(&ndp->lock, flags);
-=20
- 	if (driven && cmd && --ndp->pending_req_num =3D=3D 0)
--		schedule_work(&ndp->work);
-+		ncsi_schedule_work(ndp);
-=20
- 	/* Release command and response */
- 	consume_skb(cmd);
-@@ -437,6 +454,9 @@ static void ncsi_request_timeout(struct timer_list *t)
- 	struct ncsi_channel *nc;
- 	unsigned long flags;
-=20
-+	if (READ_ONCE(ndp->flags) & NCSI_DEV_UNREGISTERED)
-+		return;
-+
- 	/* If the request already had associated response,
- 	 * let the response handler to release it.
- 	 */
-@@ -1052,7 +1072,7 @@ static void ncsi_configure_channel(struct ncsi_dev_priv=
- *ndp)
- 		}
- 		if (ret < 0) {
- 			nd->state =3D ncsi_dev_state_config_clear_vids;
--			schedule_work(&ndp->work);
-+			ncsi_schedule_work(ndp);
- 		}
-=20
- 		break;
-@@ -1086,7 +1106,7 @@ static void ncsi_configure_channel(struct ncsi_dev_priv=
- *ndp)
- 			ret =3D clear_one_vid(ndp, nc, &nca);
- 			if (ret) {
- 				nd->state =3D ncsi_dev_state_config_svf;
--				schedule_work(&ndp->work);
-+				ncsi_schedule_work(ndp);
- 				break;
- 			}
- 			/* Repeat */
-@@ -1096,7 +1116,7 @@ static void ncsi_configure_channel(struct ncsi_dev_priv=
- *ndp)
- 			ret =3D set_one_vid(ndp, nc, &nca);
- 			if (ret) {
- 				nd->state =3D ncsi_dev_state_config_ev;
--				schedule_work(&ndp->work);
-+				ncsi_schedule_work(ndp);
- 				break;
- 			}
- 			/* Repeat */
-@@ -1243,6 +1263,10 @@ static int ncsi_choose_active_channel(struct ncsi_dev_=
-priv *ndp)
- 	bool with_link;
-=20
- 	spin_lock_irqsave(&ndp->lock, flags);
-+	if (ndp->flags & NCSI_DEV_UNREGISTERED) {
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+		return -ENODEV;
-+	}
- 	hot_nc =3D ndp->hot_channel;
- 	spin_unlock_irqrestore(&ndp->lock, flags);
-=20
-@@ -1408,15 +1432,14 @@ static void ncsi_probe_channel(struct ncsi_dev_priv *=
-ndp)
- 		if (!ndp->active_package) {
- 			/* No response */
- 			nd->state =3D ncsi_dev_state_probe_dp;
--			schedule_work(&ndp->work);
-+			ncsi_schedule_work(ndp);
- 			break;
- 		}
- 		nd->state =3D ncsi_dev_state_probe_cis;
- 		if (IS_ENABLED(CONFIG_NCSI_OEM_CMD_GET_MAC) &&
- 		    ndp->mlx_multi_host)
- 			nd->state =3D ncsi_dev_state_probe_mlx_gma;
--
--		schedule_work(&ndp->work);
-+		ncsi_schedule_work(ndp);
- 		break;
- 	case ncsi_dev_state_probe_mlx_gma:
- 		ndp->pending_req_num =3D 1;
-@@ -1537,6 +1560,9 @@ static void ncsi_dev_work(struct work_struct *work)
- 			struct ncsi_dev_priv, work);
- 	struct ncsi_dev *nd =3D &ndp->ndev;
-=20
-+	if (READ_ONCE(ndp->flags) & NCSI_DEV_UNREGISTERED)
-+		return;
-+
- 	switch (nd->state & ncsi_dev_state_major) {
- 	case ncsi_dev_state_probe:
- 		ncsi_probe_channel(ndp);
-@@ -1772,8 +1798,11 @@ struct ncsi_dev *ncsi_register_dev(struct net_device *=
-dev,
- 		return NULL;
-=20
- 	nd =3D &ndp->ndev;
-+	kref_init(&ndp->ref);
-+	init_completion(&ndp->refs_zero);
- 	nd->state =3D ncsi_dev_state_registered;
- 	nd->dev =3D dev;
-+	dev_hold(dev);
- 	nd->handler =3D handler;
- 	ndp->pending_req_num =3D 0;
- 	INIT_LIST_HEAD(&ndp->channel_queue);
-@@ -1818,6 +1847,9 @@ int ncsi_start_dev(struct ncsi_dev *nd)
- {
- 	struct ncsi_dev_priv *ndp =3D TO_NCSI_DEV_PRIV(nd);
-=20
-+	if (READ_ONCE(ndp->flags) & NCSI_DEV_UNREGISTERED)
-+		return -ENODEV;
-+
- 	if (nd->state !=3D ncsi_dev_state_registered &&
- 	    nd->state !=3D ncsi_dev_state_functional)
- 		return -ENOTTY;
-@@ -1826,7 +1858,7 @@ int ncsi_start_dev(struct ncsi_dev *nd)
- 		ndp->package_probe_id =3D 0;
- 		ndp->channel_probe_id =3D 0;
- 		nd->state =3D ncsi_dev_state_probe;
--		schedule_work(&ndp->work);
-+		ncsi_schedule_work(ndp);
- 		return 0;
- 	}
-=20
-@@ -1875,6 +1907,10 @@ int ncsi_reset_dev(struct ncsi_dev *nd)
-=20
- 	spin_lock_irqsave(&ndp->lock, flags);
-=20
-+	if (ndp->flags & NCSI_DEV_UNREGISTERED) {
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+		return -ENODEV;
-+	}
- 	if (!(ndp->flags & NCSI_DEV_RESET)) {
- 		/* Haven't been called yet, check states */
- 		switch (nd->state & ncsi_dev_state_major) {
-@@ -1936,39 +1972,81 @@ int ncsi_reset_dev(struct ncsi_dev *nd)
- 	if (!active) {
- 		/* Done */
- 		spin_lock_irqsave(&ndp->lock, flags);
-+		if (ndp->flags & NCSI_DEV_UNREGISTERED) {
-+			spin_unlock_irqrestore(&ndp->lock, flags);
-+			return -ENODEV;
-+		}
- 		ndp->flags &=3D ~NCSI_DEV_RESET;
- 		spin_unlock_irqrestore(&ndp->lock, flags);
- 		return ncsi_choose_active_channel(ndp);
- 	}
-=20
- 	spin_lock_irqsave(&ndp->lock, flags);
-+	if (ndp->flags & NCSI_DEV_UNREGISTERED) {
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+		return -ENODEV;
-+	}
- 	ndp->flags |=3D NCSI_DEV_RESET;
- 	ndp->active_channel =3D active;
- 	ndp->active_package =3D active->package;
- 	spin_unlock_irqrestore(&ndp->lock, flags);
-=20
- 	nd->state =3D ncsi_dev_state_suspend;
--	schedule_work(&ndp->work);
-+	ncsi_schedule_work(ndp);
- 	return 0;
- }
-=20
-+static void ncsi_dev_priv_release(struct kref *ref)
-+{
-+	struct ncsi_dev_priv *ndp =3D container_of(ref, struct ncsi_dev_priv, ref);
-+
-+	complete(&ndp->refs_zero);
-+}
-+
-+void ncsi_dev_priv_put(struct ncsi_dev_priv *ndp)
-+{
-+	dev_put(ndp->ndev.dev);
-+	kref_put(&ndp->ref, ncsi_dev_priv_release);
-+}
-+
- void ncsi_unregister_dev(struct ncsi_dev *nd)
- {
- 	struct ncsi_dev_priv *ndp =3D TO_NCSI_DEV_PRIV(nd);
-+	struct ncsi_channel *nc;
- 	struct ncsi_package *np, *tmp;
-+	struct ncsi_request *nr;
- 	unsigned long flags;
-+	int i;
-=20
- 	dev_remove_pack(&ndp->ptype);
--
--	list_for_each_entry_safe(np, tmp, &ndp->packages, node)
--		ncsi_remove_package(np);
-+	spin_lock_irqsave(&ndp->lock, flags);
-+	ndp->flags |=3D NCSI_DEV_UNREGISTERED;
-+	spin_unlock_irqrestore(&ndp->lock, flags);
-=20
- 	spin_lock_irqsave(&ncsi_dev_lock, flags);
- 	list_del_rcu(&ndp->node);
- 	spin_unlock_irqrestore(&ncsi_dev_lock, flags);
-+	synchronize_rcu();
-=20
- 	disable_work_sync(&ndp->work);
-=20
-+	list_for_each_entry(np, &ndp->packages, node)
-+		list_for_each_entry(nc, &np->channels, node)
-+			ncsi_stop_channel_monitor(nc);
-+
-+	for (i =3D 0; i < ARRAY_SIZE(ndp->requests); i++) {
-+		nr =3D &ndp->requests[i];
-+		timer_delete_sync(&nr->timer);
-+		spin_lock_irqsave(&ndp->lock, flags);
-+		nr->enabled =3D false;
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+	}
-+
-+	ncsi_dev_priv_put(ndp);
-+	wait_for_completion(&ndp->refs_zero);
-+
-+	list_for_each_entry_safe(np, tmp, &ndp->packages, node)
-+		ncsi_remove_package(np);
- 	kfree(ndp);
- }
- EXPORT_SYMBOL_GPL(ncsi_unregister_dev);
-diff --git a/net/ncsi/ncsi-netlink.c b/net/ncsi/ncsi-netlink.c
-index 8cc5383..2739257 100644
---- a/net/ncsi/ncsi-netlink.c
-+++ b/net/ncsi/ncsi-netlink.c
-@@ -47,10 +47,15 @@ static struct ncsi_dev_priv *ndp_from_ifindex(struct net =
-*net, u32 ifindex)
- 		return NULL;
- 	}
-=20
-+	rcu_read_lock();
- 	nd =3D ncsi_find_dev(dev);
- 	ndp =3D nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
-+	if (ndp && !kref_get_unless_zero(&ndp->ref))
-+		ndp =3D NULL;
-+	rcu_read_unlock();
-=20
--	dev_put(dev);
-+	if (!ndp)
-+		dev_put(dev);
- 	return ndp;
- }
-=20
-@@ -175,38 +180,42 @@ static int ncsi_pkg_info_nl(struct sk_buff *msg, struct=
- genl_info *info)
- 		return -ENODEV;
-=20
- 	skb =3D genlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
--	if (!skb)
--		return -ENOMEM;
-+	if (!skb) {
-+		rc =3D -ENOMEM;
-+		goto put_ndp;
-+	}
-=20
- 	hdr =3D genlmsg_put(skb, info->snd_portid, info->snd_seq,
- 			  &ncsi_genl_family, 0, NCSI_CMD_PKG_INFO);
--	if (!hdr) {
--		kfree_skb(skb);
--		return -EMSGSIZE;
--	}
-+	if (!hdr)
-+		goto err_msg;
-=20
- 	package_id =3D nla_get_u32(info->attrs[NCSI_ATTR_PACKAGE_ID]);
-=20
- 	attr =3D nla_nest_start_noflag(skb, NCSI_ATTR_PACKAGE_LIST);
--	if (!attr) {
--		kfree_skb(skb);
--		return -EMSGSIZE;
--	}
--	rc =3D ncsi_write_package_info(skb, ndp, package_id);
-+	if (!attr)
-+		goto err_msg;
-=20
-+	rc =3D ncsi_write_package_info(skb, ndp, package_id);
- 	if (rc) {
- 		nla_nest_cancel(skb, attr);
--		goto err;
-+		goto out_free;
- 	}
-=20
- 	nla_nest_end(skb, attr);
-=20
- 	genlmsg_end(skb, hdr);
--	return genlmsg_reply(skb, info);
-+	rc =3D genlmsg_reply(skb, info);
-=20
--err:
--	kfree_skb(skb);
-+put_ndp:
-+	ncsi_dev_priv_put(ndp);
- 	return rc;
-+
-+err_msg:
-+	rc =3D -EMSGSIZE;
-+out_free:
-+	kfree_skb(skb);
-+	goto put_ndp;
- }
-=20
- static int ncsi_pkg_info_all_nl(struct sk_buff *skb,
-@@ -240,21 +249,18 @@ static int ncsi_pkg_info_all_nl(struct sk_buff *skb,
- 		if (np->id =3D=3D package_id)
- 			package =3D np;
-=20
--	if (!package)
--		return 0; /* done */
--
-+	if (!package) {
-+		rc =3D 0;
-+		goto put_ndp;
-+	}
- 	hdr =3D genlmsg_put(skb, NETLINK_CB(cb->skb).portid, cb->nlh->nlmsg_seq,
- 			  &ncsi_genl_family, NLM_F_MULTI,  NCSI_CMD_PKG_INFO);
--	if (!hdr) {
--		rc =3D -EMSGSIZE;
--		goto err;
--	}
-+	if (!hdr)
-+		goto err_msg;
-=20
- 	attr =3D nla_nest_start_noflag(skb, NCSI_ATTR_PACKAGE_LIST);
--	if (!attr) {
--		rc =3D -EMSGSIZE;
--		goto err;
--	}
-+	if (!attr)
-+		goto err_msg;
- 	rc =3D ncsi_write_package_info(skb, ndp, package->id);
- 	if (rc) {
- 		nla_nest_cancel(skb, attr);
-@@ -265,10 +271,15 @@ static int ncsi_pkg_info_all_nl(struct sk_buff *skb,
- 	genlmsg_end(skb, hdr);
-=20
- 	cb->args[0] =3D package_id + 1;
-+	rc =3D skb->len;
-+	goto put_ndp;
-=20
--	return skb->len;
-+err_msg:
-+	rc =3D -EMSGSIZE;
- err:
- 	genlmsg_cancel(skb, hdr);
-+put_ndp:
-+	ncsi_dev_priv_put(ndp);
- 	return rc;
- }
-=20
-@@ -279,6 +290,7 @@ static int ncsi_set_interface_nl(struct sk_buff *msg, str=
-uct genl_info *info)
- 	u32 package_id, channel_id;
- 	struct ncsi_dev_priv *ndp;
- 	unsigned long flags;
-+	int rc;
-=20
- 	if (!info || !info->attrs)
- 		return -EINVAL;
-@@ -302,7 +314,7 @@ static int ncsi_set_interface_nl(struct sk_buff *msg, str=
-uct genl_info *info)
- 			package =3D np;
- 	if (!package) {
- 		/* The user has set a package that does not exist */
--		return -ERANGE;
-+		goto err_range;
- 	}
-=20
- 	channel =3D NULL;
-@@ -317,7 +329,7 @@ static int ncsi_set_interface_nl(struct sk_buff *msg, str=
-uct genl_info *info)
- 			netdev_info(ndp->ndev.dev,
- 				    "NCSI: Channel %u does not exist!\n",
- 				    channel_id);
--			return -ERANGE;
-+			goto err_range;
- 		}
- 	}
-=20
-@@ -350,7 +362,15 @@ static int ncsi_set_interface_nl(struct sk_buff *msg, st=
-ruct genl_info *info)
- 	if (!(ndp->flags & NCSI_DEV_RESET))
- 		ncsi_reset_dev(&ndp->ndev);
-=20
--	return 0;
-+	rc =3D 0;
-+	goto put_ndp;
-+
-+err_range:
-+	rc =3D -ERANGE;
-+
-+put_ndp:
-+	ncsi_dev_priv_put(ndp);
-+	return rc;
- }
-=20
- static int ncsi_clear_interface_nl(struct sk_buff *msg, struct genl_info *in=
-fo)
-@@ -389,6 +409,7 @@ static int ncsi_clear_interface_nl(struct sk_buff *msg, s=
-truct genl_info *info)
- 	if (!(ndp->flags & NCSI_DEV_RESET))
- 		ncsi_reset_dev(&ndp->ndev);
-=20
-+	ncsi_dev_priv_put(ndp);
- 	return 0;
- }
-=20
-@@ -433,6 +454,10 @@ static int ncsi_send_cmd_nl(struct sk_buff *msg, struct =
-genl_info *info)
- 		ret =3D -ENODEV;
- 		goto out;
- 	}
-+	if (READ_ONCE(ndp->flags) & NCSI_DEV_UNREGISTERED) {
-+		ret =3D -ENODEV;
-+		goto out_netlink;
-+	}
-=20
- 	package_id =3D nla_get_u32(info->attrs[NCSI_ATTR_PACKAGE_ID]);
- 	channel_id =3D nla_get_u32(info->attrs[NCSI_ATTR_CHANNEL_ID]);
-@@ -479,6 +504,7 @@ out_netlink:
- 				      info->nlhdr,
- 				      ret);
- 	}
-+	ncsi_dev_priv_put(ndp);
- out:
- 	return ret;
- }
-@@ -639,6 +665,7 @@ static int ncsi_set_package_mask_nl(struct sk_buff *msg,
- 			ncsi_reset_dev(&ndp->ndev);
- 	}
-=20
-+	ncsi_dev_priv_put(ndp);
- 	return rc;
- }
-=20
-@@ -650,6 +677,7 @@ static int ncsi_set_channel_mask_nl(struct sk_buff *msg,
- 	u32 package_id, channel_id;
- 	struct ncsi_dev_priv *ndp;
- 	unsigned long flags;
-+	int rc;
-=20
- 	if (!info || !info->attrs)
- 		return -EINVAL;
-@@ -675,9 +703,9 @@ static int ncsi_set_channel_mask_nl(struct sk_buff *msg,
- 			package =3D np;
- 			break;
- 		}
--	if (!package)
--		return -ERANGE;
--
-+	if (!package) {
-+		goto err_range;
-+	}
- 	spin_lock_irqsave(&package->lock, flags);
-=20
- 	channel =3D NULL;
-@@ -690,7 +718,7 @@ static int ncsi_set_channel_mask_nl(struct sk_buff *msg,
- 			}
- 		if (!channel) {
- 			spin_unlock_irqrestore(&package->lock, flags);
--			return -ERANGE;
-+			goto err_range;
- 		}
- 		netdev_dbg(ndp->ndev.dev,
- 			   "NCSI: Channel %u set as preferred channel\n",
-@@ -721,7 +749,15 @@ static int ncsi_set_channel_mask_nl(struct sk_buff *msg,
- 	if (!(ndp->flags & NCSI_DEV_RESET))
- 		ncsi_reset_dev(&ndp->ndev);
-=20
--	return 0;
-+	rc =3D 0;
-+	goto put_ndp;
-+
-+err_range:
-+	rc =3D -ERANGE;
-+
-+put_ndp:
-+	ncsi_dev_priv_put(ndp);
-+	return rc;
- }
-=20
- static const struct genl_small_ops ncsi_ops[] =3D {
+Thank you so much for the review!
+
+Best,
+Piyus
+
+On Sat, Jan 2, 2027 at 2:54=E2=80=AFAM Allison Henderson <achender@kernel.o=
+rg> wrote:
+>
+> On Mon, 2026-12-28 at 07:45 +0000, Piyus Kedia wrote:
+> > The FRMR code uses the connection's QP and cm_id with nothing that make=
+s
+> > the connection teardown wait for it, so rds_ib_conn_path_shutdown() can
+> > free them while they are in use.  Mapping memory with RDS_CMSG_RDMA_MAP
+> > while the connection drops posts the registration to a freed QP:
+> >
+> >   BUG: KASAN: slab-use-after-free in rxe_post_send.cold+0x2bd/0x385
+> >    rds_ib_post_reg_frmr+0x401/0x600
+> >    rds_ib_get_mr+0x189/0x3d0
+> >    __rds_rdma_map+0x5a0/0xc30
+> >   Freed by task 13:
+> >    rdma_destroy_qp+0x97/0x1f0
+> >    rds_ib_conn_path_shutdown+0x19c/0xaa0
+> >
+> > and closing a socket at that time makes the MR pool flush read the free=
+d
+> > cm_id in rds_ib_post_inv() (KASAN in rds_ib_unreg_frmr()).  A local use=
+r
+> > with an RDS socket on an RDMA device can trigger both.  In other runs r=
+xe
+> > unlocked a spinlock in the freed QP, which writes to freed memory.
+> >
+> > Registration: add the gate the UEK tree uses (Link below).
+> > __rds_rdma_map() counts the request in cp_rdma_map_pending and then
+> > checks that the path is up; the shutdown marks the path down and waits
+> > for the count to reach zero after rdma_disconnect() has put the QP in
+> > the error state, so that a registration stuck behind other work request=
+s
+> > is flushed.  A full barrier between the two steps makes sure that eithe=
+r
+> > the shutdown waits for the request or the request sees the path down.
+> > Then it fails with -ENODEV as with no QP, so sendmsg() returns -EAGAIN.
+> > RDS_GET_MR has no connection and ODP does not use the QP: neither is ga=
+ted.
+> >
+> > Invalidation: the teardown already waits for every MR in use, and only
+> > an MR in use needs invalidating, so rds_ib_post_inv() checks the state
+> > before it reads the cm_id.  The completion can release the MR before
+> > ib_post_send() returns, so it counts the MR in use once more until then=
+.
+> > After the state change another connection can reuse the MR, so read the
+> > MR's connection before it; else the wrong connection's count is lowered=
+.
+> >
+> > This was found with syzkaller driven by an AI agent; the fix and this
+> > changelog were drafted with Claude Code and reviewed and tested by us.
+> >
+>
+> Hi Piyus,
+>
+> Thanks for sticking with this. I've gone through the other sashiko findin=
+gs,
+> and I think your v7 reply to the medium sev rdma_disconnect() complaint s=
+till
+> applies.  The two other High sev findings are pre-existing bugs also repo=
+rted
+> in v7, so I dont think they should hold up this patch.
+>
+> Reviewed-by: Allison Henderson <achender@kernel.org>
+>
+> I'm working on a follow up series for the shutdown reconnect deadlock the=
+ review
+> found in rds_ib_conn_path_shutdown().  The rds_ib_post_inv() checks you h=
+ave
+> here are fine for this patch, but the follow up will do some refactoring =
+here,
+> so if you follow up with the other sashiko findings, please avoid anythin=
+g
+> further in i_fastreg_inuse_count.
+>
+> Thanks for working on this!
+> Allison
+>
+> > Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registr=
+ation mode")
+> > Cc: stable@vger.kernel.org
+> > Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
+> > Suggested-by: Allison Henderson <achender@kernel.org>
+> > Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
+> > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> > Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
+> > ---
+> > v8, for Sashiko's review of v7: kick the send CQ work only if there is =
+a
+> > send CQ, check that the path is up before counting a map request too, a=
+nd
+> > read the MR's connection before its state change.  Also read the count =
+of
+> > map requests with acquire in the shutdown.
+> > Tested on rxe with KASAN, lockdep and debug delays: v7 crashes on the N=
+ULL
+> > CQ, waits 21 s for retrying tasks and can leave both connections down; =
+v8
+> > does not.  12 four-minute stress runs show no KASAN or lockdep report.
+> > v7: https://lore.kernel.org/r/20261223152349.2630576-1-piyus@prescerala=
+bs.ai/
+> >
+> >  net/rds/connection.c |  1 +
+> >  net/rds/ib_cm.c      | 17 +++++++++++++++++
+> >  net/rds/ib_frmr.c    | 28 ++++++++++++++++++++++++----
+> >  net/rds/rdma.c       | 35 +++++++++++++++++++++++++++++++++++
+> >  net/rds/rds.h        |  1 +
+> >  5 files changed, 78 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/net/rds/connection.c b/net/rds/connection.c
+> > index 8c4df7d6b294..f4ad3b09f4a4 100644
+> > --- a/net/rds/connection.c
+> > +++ b/net/rds/connection.c
+> > @@ -167,6 +167,7 @@ static void __rds_conn_path_init(struct rds_connect=
+ion *conn,
+> >       atomic_set(&cp->cp_state, RDS_CONN_DOWN);
+> >       cp->cp_send_gen =3D 0;
+> >       cp->cp_reconnect_jiffies =3D 0;
+> > +     atomic_set(&cp->cp_rdma_map_pending, 0);
+> >       cp->cp_conn->c_proposed_version =3D RDS_PROTOCOL_VERSION;
+> >       INIT_DELAYED_WORK(&cp->cp_send_w, rds_send_worker);
+> >       INIT_DELAYED_WORK(&cp->cp_recv_w, rds_recv_worker);
+> > diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> > index a580a8c667ca..b1fe463c5f76 100644
+> > --- a/net/rds/ib_cm.c
+> > +++ b/net/rds/ib_cm.c
+> > @@ -1132,6 +1132,23 @@ void rds_ib_conn_path_shutdown(struct rds_conn_p=
+ath *cp)
+> >                               ic->i_cm_id, err);
+> >               }
+> >
+> > +             /* The path is not up now, so no new RDMA map request wil=
+l
+> > +              * use the QP.  Wait for the ones still using it; see
+> > +              * __rds_rdma_map().  Wait only after rdma_disconnect(): =
+it
+> > +              * moves the QP to the error state, so their work request=
+s
+> > +              * complete even if the send queue was stuck.  They compl=
+ete
+> > +              * on the send CQ; kick its handler as the wait below doe=
+s,
+> > +              * in case an event was missed.  There is no send CQ if t=
+he
+> > +              * connection attempt failed before creating it.  Acquire=
+:
+> > +              * read i_fastreg_inuse_count below only after this count=
+.
+> > +              */
+> > +             while (!wait_event_timeout(cp->cp_waitq,
+> > +                                        !atomic_read_acquire(&cp->cp_r=
+dma_map_pending),
+> > +                                        msecs_to_jiffies(1000))) {
+> > +                     if (ic->i_send_cq)
+> > +                             queue_work(system_bh_wq, &ic->i_send_work=
+);
+> > +             }
+> > +
+> >               /* kick off "flush_worker" for all pools in order to reap
+> >                * all FRMR registrations that are still marked "FRMR_IS_=
+INUSE"
+> >                */
+> > diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> > index b6172d8ca43d..4559ca260e57 100644
+> > --- a/net/rds/ib_frmr.c
+> > +++ b/net/rds/ib_frmr.c
+> > @@ -37,6 +37,11 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
+> >                         enum rds_ib_fr_state old_state,
+> >                         enum rds_ib_fr_state new_state)
+> >  {
+> > +     /* Once the state has changed, the MR can be reused on another
+> > +      * connection.  So read the connection to uncount it from first.
+> > +      */
+> > +     struct rds_ib_connection *ic =3D ibmr->ic;
+> > +
+> >       if (cmpxchg(&ibmr->u.frmr.fr_state,
+> >                   old_state, new_state) =3D=3D old_state &&
+> >           old_state =3D=3D FRMR_IS_INUSE) {
+> > @@ -44,7 +49,7 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
+> >                * before decrementing i_fastreg_inuse_count
+> >                */
+> >               smp_mb__before_atomic();
+> > -             atomic_dec(&ibmr->ic->i_fastreg_inuse_count);
+> > +             atomic_dec(&ic->i_fastreg_inuse_count);
+> >       }
+> >  }
+> >
+> > @@ -278,13 +283,19 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr=
+)
+> >  {
+> >       struct ib_send_wr *s_wr;
+> >       struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
+> > -     struct rdma_cm_id *i_cm_id =3D ibmr->ic->i_cm_id;
+> > +     struct rdma_cm_id *i_cm_id;
+> >       int ret =3D -EINVAL;
+> >
+> > -     if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+> > +     /* rds_ib_conn_path_shutdown() frees the cm_id and its QP only
+> > +      * after every MR in use has been released.  So read them only if
+> > +      * this MR is in use (an MR not in use has nothing to invalidate)=
+.
+> > +      * Acquire: read them only after this check.
+> > +      */
+> > +     if (smp_load_acquire(&frmr->fr_state) !=3D FRMR_IS_INUSE)
+> >               goto out;
+> >
+> > -     if (frmr->fr_state !=3D FRMR_IS_INUSE)
+> > +     i_cm_id =3D ibmr->ic->i_cm_id;
+> > +     if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+> >               goto out;
+> >
+> >       while (atomic_dec_return(&ibmr->ic->i_fastreg_wrs) <=3D 0) {
+> > @@ -301,7 +312,16 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
+> >       s_wr->ex.invalidate_rkey =3D frmr->mr->rkey;
+> >       s_wr->send_flags =3D IB_SEND_SIGNALED;
+> >
+> > +     /* The invalidation can complete and release the MR before
+> > +      * ib_post_send() returns, and the shutdown could then free the Q=
+P
+> > +      * that ib_post_send() is still using.  Count one more MR in use
+> > +      * until it returns, so the shutdown keeps waiting.
+> > +      */
+> > +     atomic_inc(&ibmr->ic->i_fastreg_inuse_count);
+> >       ret =3D ib_post_send(i_cm_id->qp, s_wr, NULL);
+> > +     if (atomic_dec_and_test(&ibmr->ic->i_fastreg_inuse_count) &&
+> > +         wq_has_sleeper(&rds_ib_ring_empty_wait))
+> > +             wake_up(&rds_ib_ring_empty_wait);
+> >       if (unlikely(ret)) {
+> >               rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_ST=
+ALE);
+> >               frmr->fr_inv =3D false;
+> > diff --git a/net/rds/rdma.c b/net/rds/rdma.c
+> > index 71b57abb96c4..b4bab00f6ae2 100644
+> > --- a/net/rds/rdma.c
+> > +++ b/net/rds/rdma.c
+> > @@ -288,6 +288,35 @@ static int __rds_rdma_map(struct rds_sock *rs, str=
+uct rds_get_mr_args *args,
+> >
+> >               rdsdebug("RDS: trans_private nents is %u\n", nents);
+> >       }
+> > +
+> > +     /* get_mr() uses the connection's QP, and the connection shutdown
+> > +      * frees that QP.  The shutdown first marks the path down and the=
+n
+> > +      * waits until cp_rdma_map_pending is zero; see
+> > +      * rds_ib_conn_path_shutdown().  We do the reverse: count ourselv=
+es
+> > +      * first, then check that the path is up.  So either the shutdown
+> > +      * waits for us, or we see the path down and give up without
+> > +      * touching the QP.  An ODP mapping does not use the QP, so it ne=
+eds
+> > +      * neither.
+> > +      *
+> > +      * Check the state before counting as well: otherwise callers tha=
+t
+> > +      * keep retrying while the path is down could keep the count abov=
+e
+> > +      * zero and hold up the shutdown.
+> > +      */
+> > +     if (cp && !need_odp) {
+> > +             if (!rds_conn_path_up(cp)) {
+> > +                     trans_private =3D ERR_PTR(-ENODEV);
+> > +                     goto get_mr_failed;
+> > +             }
+> > +             atomic_inc(&cp->cp_rdma_map_pending);
+> > +             /* The count must be visible before we read the state. */
+> > +             smp_mb__after_atomic();
+> > +             /* Acquire: if the path is up, its QP is fully set up. */
+> > +             if (atomic_read_acquire(&cp->cp_state) !=3D RDS_CONN_UP) =
+{
+> > +                     trans_private =3D ERR_PTR(-ENODEV);
+> > +                     goto get_mr_done;
+> > +             }
+> > +     }
+> > +
+> >       /* Obtain a transport specific MR. If this succeeds, the
+> >        * s/g list is now owned by the MR.
+> >        * Note that dma_map() implies that pending writes are
+> > @@ -296,7 +325,13 @@ static int __rds_rdma_map(struct rds_sock *rs, str=
+uct rds_get_mr_args *args,
+> >               sg, nents, rs, &mr->r_key, cp ? cp->cp_conn : NULL,
+> >               args->vec.addr, args->vec.bytes,
+> >               need_odp ? ODP_ZEROBASED : ODP_NOT_NEEDED);
+> > +get_mr_done:
+> > +     if (cp && !need_odp &&
+> > +         atomic_dec_and_test(&cp->cp_rdma_map_pending) &&
+> > +         wq_has_sleeper(&cp->cp_waitq))
+> > +             wake_up_all(&cp->cp_waitq);
+> >
+> > +get_mr_failed:
+> >       if (IS_ERR(trans_private)) {
+> >               /* In ODP case, we don't GUP pages, so don't need
+> >                * to release anything.
+> > diff --git a/net/rds/rds.h b/net/rds/rds.h
+> > index f476168c904c..35cce56d88a3 100644
+> > --- a/net/rds/rds.h
+> > +++ b/net/rds/rds.h
+> > @@ -119,6 +119,7 @@ struct rds_conn_path {
+> >
+> >       struct workqueue_struct *cp_wq;
+> >       atomic_t                cp_state;
+> > +     atomic_t                cp_rdma_map_pending;
+> >       unsigned long           cp_send_gen;
+> >       unsigned long           cp_flags;
+> >       unsigned long           cp_reconnect_jiffies;
+>
