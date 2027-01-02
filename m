@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798871095;
-	b=AF2jhoSQqDhKeOfdAxV7wqm0xVnEuW8BAGCt+lveH/SgAxqQ+68seEqiA8opuLm/1Nd9
-	 F70wJo2I7WG+Iphfn4zA8cDsQ9A4mvGfdZCFYviOOrddHIb5nWV5cu9gtIo6J46dsjEcd
-	 ko//uTqnCF5vwVseRW9DBT1ikHkTtcnkACGXQ2n9AwNUgdZfn1DJ5Ug0GZL06aQhnhDpF
-	 hFxT48ZvQ9Y2bp1s5op4DQpQ388uPHQylelzSAj9fhp+1kYka+wNmjrthxOmFm+AgKDP4
-	 qHfUpO16M88rzMT5t/k8u5om3++EghH3dp8zBT6jvD1OLvaAREpBZQnsUl02wH/339w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798871095;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x3cMCErMcj6U1nGQx4CzRMAkBl5vduAx8Qi0py20QGU=;
-	b=lC37Hrdlb8q1MSGXfm0PODaKtrTFNyNtSOzQeSSzssYBieQ8aEY6kgraiuQnE9KdvL+5
-	 A4FsiLfMhDm4Ff4FhEq9pAat37JGLEYVZz7/fVxlFk+mRZfK0+HBjEazjM9q9V99dSYx6
-	 y9cTlw6M7wen/QW511pa1Qaqp2JG/gE8yrtynK4g6BXT7Ld9/3X3SPIJAO2yNMWmbGQZF
-	 AW10KbwBxbUGc3bRymeDhKRQcC3LUaQlv846qDgw+3cgqEj5ZcY/PPmSfq8lCItcEawGB
-	 bNRf6p9+apJUQD7XHeI/KlzSwYxEqAA1P+smutS5OvEoCYf8smCPmS2q3sq6Wzm8neA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWWy9rAH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8041606A31F;
-	Sat,  2 Jan 2027 06:24:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWWy9rAH
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798871095;
-	b=zOT+x+s3CnmVf3K1IIxVQoKMDgmLe0be+eIJ4WJb+CslOGW99y2E79YrJeZzB65bMt0w
-	 SNume39iiitQf5/mLTHDYiY9CQ6w+kz/Ppf/Rko45ZUX4QvnnKGDuf1mVCBxCfmGMrGZ1
-	 76rG2HI2xpWSC7LwD/xh1rpRpxNjy/QiAq/0aJXkuNRR3sUdVYfXFUA04Gp5RY/nwLcCz
-	 q4SNX1ZIYizkQykU0Y8gSxOVG+bGSLuV+ljYwZLXSvzM06a7cgLRXuwCNKpfp1RgnfCVA
-	 iFKXbehr/KF3QPWsTCLEANWwACVbCAeTek8ErvXthtHpItm3CdtI779ET4yWYjUQo7A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798871095;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798871275;
+	b=b2T8plUuTlUgAnMpJOi+dyZjNp6pVhhMnt/or4fxx61aQp3rvJHRW/DNGX12yp9rTMRQ
+	 /DP8ho87W/QHRexpZiOmb984Se538sdxS8F/UZtTbQx3XtZxPv2EKTOZf4Wf9RmvpF7kq
+	 tvlvf09pxmKoWyuLWSQ1Nxz1agRYDChiax16gRmCMW3CUQLnzUAC4tBE32FEpbGZnsewX
+	 Xclm1NAK7AFqOHWi2VPaGoHazVeeArHiNlBSOTnv2HZQh+9HdQ3lGKeGc+DJ6T22lzSiM
+	 gEmkKq6OOQIBm/AVuiCZolSUEVatAQJMyjf7HNkQ12yo9n624HZFv1KDi3VBjDBgIYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798871275;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=x3cMCErMcj6U1nGQx4CzRMAkBl5vduAx8Qi0py20QGU=;
-	b=qe+Sz7Z6QRbTSfjlWZaRL3O5+gKmb9gbgi0/ippirpSEcVik5gA3N+bw6OzdYkSaEVop
-	 nsktHteTLcD+FSMF9nDbFoM2NNcq+p8bDipisqCulCsiZT/5GGHHGgfm3yDNdxjKUafy/
-	 uyR+v/N4JbLhIFs5bpZR4qKkvxkeW+wWKPUVeImmSkkQOaDMD+zNoopS5Ch+SIcUt/rTo
-	 HaJKvMdWTh+cKaPkVILFZ6MSrrEstM4HHS2NlYG1aW1nFuTXMNWdPHFX5i6jjcCjSBD11
-	 c2+vQ0HxzTm8XlyN+Lx1aOttWfWId/SAticfzgQu8t93ExPzBbG5ZsTvihsGcAq2cRA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=ZluFg5ueu24cpMCYTsg8W3e9/Visz6pGwj5zGUwXp5M=;
+	b=5mWYh0eco1tE0zwjYe7ZOYKOLMC0vBhYXba79H8/ZfZjEX3jG2Gxlp0TwuEHevgQKc38
+	 a+26NE91dwk9qHEitcPz6HbkO61rGOaufU0RgUDWiopfBRc9zrAabti6xFIRT+Y8lMrAG
+	 2die4DUfyEryzkrj18temcHL//K4RRZvXUUnunIrQq53LnogMAOkHJbCrV9w0k09pvRlu
+	 GeAS59+bOhk+hL0mmVtTIyMOvOO8m3qsYcZ5iBFbLzIX4JIxAFT5eAvY/d06yUe9FyynR
+	 lAq0bj9724DCVbwctULeWSvgTHnAKSDOfZNWscURXopvp6U35e61JiE+8dgf9U9f9gg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkWk0cMj;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1F8E51F000CA;
-	Sat,  2 Jan 2027 06:24:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798871095;
-	bh=x3cMCErMcj6U1nGQx4CzRMAkBl5vduAx8Qi0py20QGU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dWWy9rAHLEe0LIGLUprvWC0qI0KOphcELNkpfUNlmLC+sr02+gebnFTNkNYDucEwG
-	 DcBFf4gBXmD/GbSbaoZ/eEpVztgPE26mF2Zso+SkYFdPerr/iEaHKZ8XU2WwB0p7u3
-	 mSjVsNSvgFG7bPsFNGNadJ5QGoOCaHsykU+u7/m4uPUr8yXwMXAZFDDnV+dOtvVDVI
-	 XAiKFTRQb2iNbSHfMKmplm6KiEPlEVfZxyYn7qHHc2aAjRgCVUe9waqjNFCBsPIN63
-	 8wCvO2du5LIA2mt+GWwGMWFL3tH2vSU5CcxYCkEXrzY8+Pj4dVmv4Fx4tV7akcvOz2
-	 AsFzrb93feQcg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A3857594B9;
-	Sat,  2 Jan 2027 06:24:53 +0000 (UTC)
-From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 00:24:53 -0600
-Subject: [PATCH RFC net-next] udp: split connected hash4 sockets from
- hslot2 and fix early demux
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406DF606A31F
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 06:27:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406DF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkWk0cMj
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so4154668a91.0
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 22:27:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798871273; x=1799476073; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZluFg5ueu24cpMCYTsg8W3e9/Visz6pGwj5zGUwXp5M=;
+        b=rkWk0cMjrTwMcUcQ5kKqPWvmriz9/l6drQoPuqAAMIMacQZc9M1wn/bOLfSc5Ppw35
+         yAfR/4hRIUmjR6+VUu8h8WnTORV8UEmZZl9CsnUbPF36dmzUTB8pZ/QexaSYxbH9QKOL
+         +VM3IgmDXuyO2zE47x/FBPsWxnAHbBOvcoECUrgZEsNiowGWlBdf5IZ//Yt3XX7GLiaK
+         OB/2ICvQ4vQna4lETu4Vyzee5GVLZxEm+ObF8TvxnpZhHd64wozEeVhww4Z/kwypPuyQ
+         rl0tVBs/ZMYF3kMDPo1b58LXPPPXWZskNhVcaIdeR63UCo4kXxPkLIzG2APEY2xyb0eE
+         GMRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798871273; x=1799476073;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZluFg5ueu24cpMCYTsg8W3e9/Visz6pGwj5zGUwXp5M=;
+        b=o0eiUDqzQf9CY1iHlQnk66zd5yGhuGCdeyegyIujGeHjWnBGuPr3lzITFhN0qaP7Jv
+         SzzKBl5+zR2gcwnZP++JLWQOfQBuiAAFnAXW853pHdEvrECzoyLj1qfbTgzf7YIvuDKw
+         ksAKoK0+4j7P+Bru2tbcw9GRqovwJYw/sjC95NJYbMyGO4vGtd0PhH83gwOUFW0YbacE
+         QxDsUOOww7qlgrNvDlNMnSDR5SGl36S9hw/8uqEzDpUrbbYUuraR/21lX+8Z7QwsrmTR
+         fBc+YWKn11UtZWvGV3NfjrZwmpLcz9jPTwSDr34UE4kwuro+uNv/+x5D3hlNU1TcOYxI
+         Y4FA==
+X-Forwarded-Encrypted: i=1; AL+hErHj2LVCEShBP+w7B0XWJZ5PDNzanTbmfMnTKTfdSY2fAq0Y6yBJ69sqADgqRpWYNM9D9R/t93s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNT+8pQ8rVRkDunESvdLaUlNHoA8cCLeH5/tfW460cqtRcKBhe
+	i1RKXNKt2hPyBqOZ3W21JEKh+v8FYmCNYtjtB4Jlgw6fdGjjday42R4d
+X-Gm-Gg: AZFdTZeQjXFhErE81t9z0eDvneTeolCsGGimMPaLblpI19D25FpZUlys0uAHTlvOxFn
+	y3/pUoOEw6psPSWOr4RHgNtso+/secj9P5jld7blMuIJiBlNcF2MAthQRtbKQHcVd+1Dl0Uw3L0
+	AmgnbPAMPBha3nmVyf1VcjOqBOKI8qjLlmopHqK6yPuU3ws43vt2dL2SN0rCCYrYwvLmr+UIMH3
+	7UrN4++yt3+pZziV8NRwfs8m95inb1ofJPsCGzet7RhWp4zmpOWxdn77AUEiMnToYOKb9uv4VWc
+	BFFBskDEcBE9tRPGHUFZZVI/jeriuCpZ2UNiBm5unirOXYorjt3UzdqTDxtP7N5+qqIOcenDwOK
+	I9X6xOWWyxEonCUvMiEWwa27ur3gAfwI9ICj8b84Iyz/IUwfSuR0rcbruSiX9hjOVqpxJmtbG9n
+	BV8uUHs9bt/PrOeOqAr2CbiG9E+yjBT1kGyBf82WGbiHOiuMwBVo6OaXc9BYwi3tTjzQfgZxW/7
+	Sp5KVomm7Ab8BGk2Hmw1BFI30HgQo0nhg6d5NQ5wWtg0JLJFgBBduuiBw+TXn/VtiaLrW9x9DPC
+	6YQsQtTPXxFl5mdb+s+3rvpxKmJuSQfNe+McF6adDCOZZylICToFZ+/z3Dl9KZK0sA3Zi41QC2v
+	WXIWLOPUGHbY=
+X-Received: by 2002:a17:90b:5548:b0:3bc:631d:27a8 with SMTP id 98e67ed59e1d1-3bc631d291amr15949816a91.29.1798871273446;
+        Fri, 01 Jan 2027 22:27:53 -0800 (PST)
+Received: from abs.sf.dndws.com ([50.47.235.37])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm28947799a91.12.2027.01.01.22.27.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 22:27:52 -0800 (PST)
+From: Tao Gong <gongtao0607@gmail.com>
+To: Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	bridge@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: [PATCH net] net: bridge: reschedule FDB GC work on STP topology change
+Date: Sat,  2 Jan 2027 06:27:52 +0000
+Message-ID: <20270102062752.62114-1-gongtao0607@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,1052 +103,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-udp-hash4-split-v1-1-150e7369e20a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADWYOGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDI3MDQwMj3dKUAt2MxOIME93igpzMEl3DVGMzI3MLMzOD1CQloK6CotS0zAq
- widFKQW7OILG81BLdvNSKEqXY2loAWtRuh3IAAAA=
-To: pabeni@redhat.com, kuba@kernel.org, davem@davemloft.net, 
- Eric Dumazet <edumazet@kernel.org>
-Cc: willemb@google.com, linux-kernel@vger.kernel.org, kuniyu@google.com, 
- netdev@vger.kernel.org
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798871093; l=34093;
- i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
- bh=xDe06ASepnF5H6KRmn81G01reufKEGfSE8aqfCgbjSo=;
- b=KmkpkbiMxZNXUGWt/0utujV1HyKB8IgdSoqO0lpbHfJw27a8PRyf/4OM/xv/xUDFsHI8juCiO
- h7PU6WLYzARB0QZ7ZMlKpoNzAbD00CzySp4gMbFR34Ii4qjjtBX+RGz
-X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
- pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
-X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
- auth_id=2089
-X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
-Reply-To: ftruncev@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Fedor Truntsev <ftruncev@gmail.com>
+When kernel STP enters topology change, hold_time() drops from
+br->ageing_time (default 300s) to br->forward_delay, but br->gc_work
+stays scheduled according to the old hold time. Stale FDB entries may
+therefore not be purged during the topology change window, and become
+valid again once it ends.
 
-When connected UDP sockets are inserted into udptable->hash4 via
-udp_lib_hash4(), they remain linked in hslot2->head (and primary
-hslot->head). On workloads with a SO_REUSEPORT listener and N connected
-UDP sockets bound to the same (local_ip, port) -- e.g. QUIC/HTTP3,
-DTLS, or WireGuard servers -- this causes three scaling issues:
+Since commit f7cdee8a79a1 ("bridge: move to workqueue gc") FDB lookups
+do not check for expiry either, so traffic also keeps following the
+stale entries during the window.
 
-1. Every unconnected / handshake / migrated packet misses lookup4 in
-   O(1) and then linearly traverses all N connected sockets in
-   hslot2->head inside udp{4,6}_lib_lookup2(), even though none of
-   those hash4 sockets can match.
-2. udp_reuseport_add_sock() linearly walks hslot->head past all N-1
-   connected sockets (whose sk_reuseport_cb was cleared by
-   reuseport_detach_sock()) under spin_lock_bh(&hslot->lock), making
-   bulk SO_REUSEPORT bind() O(N^2).
-3. __udp{4,6}_lib_demux_lookup() inspects only the first socket on
-   hslot2->head and does not consult hash4, causing early demux to miss
-   almost all connected sockets.
+Schedule br->gc_work immediately when topology_change goes from 0 to 1.
 
-Split connected hash4 sockets out of hslot2->nulls_head into a second
-hlist_nulls_head head_hash4 placed in the existing 12 bytes of tail
-padding in struct udp_hslot_main (zero size growth in both struct sock
-and struct udp_hslot_main), converting skc_portaddr_node / hslot2 to
-hlist_nulls. Keep unconnected/listener lookups and
-udp_reuseport_add_sock() on the short nulls_head list, walk primary
-hslot->head in multicast delivery to avoid cross-list races, preserve
-lookup4/lookup2 ordering on concurrent connect/disconnect with memory
-barriers and retry, update bpf_iter_udp and udp_lib_lport_inuse2 to
-cover both lists, and consult hash4 first in early demux.
+Observed on real hardware: after an STP failover, a unidirectional flow
+to a silent receiver stayed blackholed after STP converged. With this
+change it recovers along with bidirectional flows.
 
-Tested on Linux 7.4.0 x86_64 KVM (AMD Ryzen 9 7950X, 4 vCPU, LOCKDEP=y,
-0 warnings) with 1 SO_REUSEPORT listener + N connected sockets on
-127.0.0.1:4433, measuring bind+connect time and 2,000 unconnected
-packets delivered to the listener (verifying connected RX and AF_UNSPEC
-disconnect):
+The issue can be reproduced on an unmodified kernel. The last command
+must not find the entry:
 
-  N = 10,000:
-    Before: bind+conn =  1387.42 ms | 2k RX = 226.45 ms (113.22 us/pkt)
-    After:  bind+conn =   565.70 ms | 2k RX =  16.28 ms (  8.14 us/pkt)
-            (2.45x faster bind+conn, 13.9x faster RX)
+  ip link add br0 up type bridge stp_state 1 forward_delay 200 max_age 600
+  ip link add p1 master br0 type veth peer name h1
+  ip link add p2 master br0 type veth peer name h2
+  ip link set h1 up; ip link set p1 up; sleep 15
+  bridge fdb add 02:00:00:00:00:aa dev p1 master dynamic
+  ip link set h2 up; ip link set p2 up; sleep 15
+  bridge fdb show br br0 | grep 02:00:00:00:00:aa
 
-  N = 25,000:
-    Before: bind+conn = 10042.89 ms | 2k RX = 527.17 ms (263.58 us/pkt)
-    After:  bind+conn =  3326.16 ms | 2k RX =  16.39 ms (  8.20 us/pkt)
-            (3.02x faster bind+conn, 32.2x faster RX, flat O(1))
+Tested on net (UML) with the reproducer, which fails before and passes
+after this change, and with the bridge_stp_mode.sh, bridge_vlan_dump.sh,
+vlan_bridge_binding.sh and fdb_flush.sh selftests.
 
-Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
+Fixes: 25442e06d20a ("bridge: fdb cleanup runs too often")
+Fixes: f7cdee8a79a1 ("bridge: move to workqueue gc")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Tao Gong <gongtao0607@gmail.com>
 ---
-Sending as RFC during the merge window for early feedback; happy to
-split into a multi-patch series and add a net selftest for non-RFC
-resubmission once net-next reopens after v7.5-rc1.
----
- include/linux/udp.h |  11 +-
- include/net/sock.h  |   2 +-
- include/net/udp.h   |  51 +++++++-
- net/ipv4/udp.c      | 341 ++++++++++++++++++++++++++++++++++------------------
- net/ipv6/udp.c      |  82 ++++++++-----
- 5 files changed, 332 insertions(+), 155 deletions(-)
+ net/bridge/br_stp.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/udp.h b/include/linux/udp.h
-index 998906ec3..d8bca1f1a 100644
---- a/include/linux/udp.h
-+++ b/include/linux/udp.h
-@@ -243,14 +243,11 @@ static inline void udp_allow_gso(struct sock *sk)
- 	udp_set_bit(ACCEPT_FRAGLIST, sk);
- }
- 
--#define udp_portaddr_for_each_entry(__sk, list) \
--	hlist_for_each_entry(__sk, list, __sk_common.skc_portaddr_node)
-+#define udp_portaddr_for_each_entry(__sk, node, list) \
-+	hlist_nulls_for_each_entry(__sk, node, list, __sk_common.skc_portaddr_node)
- 
--#define udp_portaddr_for_each_entry_from(__sk) \
--	hlist_for_each_entry_from(__sk, __sk_common.skc_portaddr_node)
--
--#define udp_portaddr_for_each_entry_rcu(__sk, list) \
--	hlist_for_each_entry_rcu(__sk, list, __sk_common.skc_portaddr_node)
-+#define udp_portaddr_for_each_entry_rcu(__sk, node, list) \
-+	hlist_nulls_for_each_entry_rcu(__sk, node, list, __sk_common.skc_portaddr_node)
- 
- #if !IS_ENABLED(CONFIG_BASE_SMALL)
- #define udp_lrpa_for_each_entry_rcu(__up, node, list) \
-diff --git a/include/net/sock.h b/include/net/sock.h
-index cf1aa5750..6f7e47131 100644
---- a/include/net/sock.h
-+++ b/include/net/sock.h
-@@ -186,7 +186,7 @@ struct sock_common {
- 	int			skc_bound_dev_if;
- 	union {
- 		struct hlist_node	skc_bind_node;
--		struct hlist_node	skc_portaddr_node;
-+		struct hlist_nulls_node	skc_portaddr_node;
- 	};
- 	struct proto		*skc_prot;
- 	possible_net_t		skc_net;
-diff --git a/include/net/udp.h b/include/net/udp.h
-index 5bc25dcf2..94db28197 100644
---- a/include/net/udp.h
-+++ b/include/net/udp.h
-@@ -69,17 +69,21 @@ struct udp_hslot {
- /**
-  *	struct udp_hslot_main - UDP hash slot used by udp_table.hash2
-  *
-- *	@hslot:	basic hash slot
-+ *	@hslot:	basic hash slot (unconnected / non-hash4 sockets)
-  *	@hash4_cnt: number of sockets in hslot4 of the same
-  *		    (local port, local address)
-+ *	@head_hash4: connected sockets hashed in hash4, split from hslot
-+ *		     so lookup2 and reuseport scans skip them
-  */
- struct udp_hslot_main {
- 	struct udp_hslot	hslot; /* must be the first member */
- #if !IS_ENABLED(CONFIG_BASE_SMALL)
- 	u32			hash4_cnt;
-+	struct hlist_nulls_head	head_hash4;
- #endif
- } __aligned(2 * sizeof(long));
- #define UDP_HSLOT_MAIN(__hslot) ((struct udp_hslot_main *)(__hslot))
-+#define UDP_HASH2_HASH4_NULLS_BIT	BIT(29)
- 
- /**
-  *	struct udp_table - UDP table
-@@ -136,6 +140,11 @@ static inline bool udp_hashed4(const struct sock *sk)
- 	return false;
- }
- 
-+static inline bool udp_hashed4_lockless(const struct sock *sk)
-+{
-+	return false;
-+}
-+
- static inline unsigned int udp_hash4_slot_size(void)
- {
- 	return 0;
-@@ -153,6 +162,17 @@ static inline void udp_hash4_inc(struct udp_hslot *hslot2)
- static inline void udp_hash4_dec(struct udp_hslot *hslot2)
- {
- }
-+
-+static inline struct hlist_nulls_head *
-+udp_hslot2_hash4_head(struct udp_hslot *hslot2)
-+{
-+	return NULL;
-+}
-+
-+static inline bool udp_hslot2_empty(const struct udp_hslot *hslot2)
-+{
-+	return hlist_nulls_empty(&hslot2->nulls_head);
-+}
- #else /* !CONFIG_BASE_SMALL */
- 
- /* Must be called with table->hash2 initialized */
-@@ -161,6 +181,8 @@ static inline void udp_table_hash4_init(struct udp_table *table)
- 	table->hash4 = (void *)(table->hash2 + (table->mask + 1));
- 	for (int i = 0; i <= table->mask; i++) {
- 		table->hash2[i].hash4_cnt = 0;
-+		INIT_HLIST_NULLS_HEAD(&table->hash2[i].head_hash4,
-+				      i | UDP_HASH2_HASH4_NULLS_BIT);
- 
- 		INIT_HLIST_NULLS_HEAD(&table->hash4[i].nulls_head, i);
- 		table->hash4[i].count = 0;
-@@ -179,6 +201,11 @@ static inline bool udp_hashed4(const struct sock *sk)
- 	return !hlist_nulls_unhashed(&udp_sk(sk)->udp_lrpa_node);
- }
- 
-+static inline bool udp_hashed4_lockless(const struct sock *sk)
-+{
-+	return !hlist_nulls_unhashed_lockless(&udp_sk(sk)->udp_lrpa_node);
-+}
-+
- static inline unsigned int udp_hash4_slot_size(void)
- {
- 	return sizeof(struct udp_hslot);
-@@ -186,17 +213,33 @@ static inline unsigned int udp_hash4_slot_size(void)
- 
- static inline bool udp_has_hash4(const struct udp_hslot *hslot2)
- {
--	return UDP_HSLOT_MAIN(hslot2)->hash4_cnt;
-+	return READ_ONCE(UDP_HSLOT_MAIN(hslot2)->hash4_cnt);
- }
- 
- static inline void udp_hash4_inc(struct udp_hslot *hslot2)
- {
--	UDP_HSLOT_MAIN(hslot2)->hash4_cnt++;
-+	struct udp_hslot_main *main = UDP_HSLOT_MAIN(hslot2);
-+
-+	WRITE_ONCE(main->hash4_cnt, main->hash4_cnt + 1);
- }
- 
- static inline void udp_hash4_dec(struct udp_hslot *hslot2)
- {
--	UDP_HSLOT_MAIN(hslot2)->hash4_cnt--;
-+	struct udp_hslot_main *main = UDP_HSLOT_MAIN(hslot2);
-+
-+	WRITE_ONCE(main->hash4_cnt, main->hash4_cnt - 1);
-+}
-+
-+static inline struct hlist_nulls_head *
-+udp_hslot2_hash4_head(struct udp_hslot *hslot2)
-+{
-+	return &UDP_HSLOT_MAIN(hslot2)->head_hash4;
-+}
-+
-+static inline bool udp_hslot2_empty(const struct udp_hslot *hslot2)
-+{
-+	return hlist_nulls_empty(&hslot2->nulls_head) &&
-+	       hlist_nulls_empty(&UDP_HSLOT_MAIN(hslot2)->head_hash4);
- }
- #endif /* CONFIG_BASE_SMALL */
- 
-diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-index ba87a6281..c7478cb03 100644
---- a/net/ipv4/udp.c
-+++ b/net/ipv4/udp.c
-@@ -176,20 +176,14 @@ static int udp_lib_lport_inuse(struct net *net, __u16 num,
- 	return 0;
- }
- 
--/*
-- * Note: we still hold spinlock of primary hash chain, so no other writer
-- * can insert/delete a socket with local_port == num
-- */
--static int udp_lib_lport_inuse2(struct net *net, __u16 num,
--				struct udp_hslot *hslot2,
--				struct sock *sk)
-+static int udp_lib_lport_inuse2_head(struct net *net, __u16 num,
-+				     struct hlist_nulls_head *head,
-+				     struct sock *sk, kuid_t uid)
- {
--	kuid_t uid = sk_uid(sk);
-+	struct hlist_nulls_node *node;
- 	struct sock *sk2;
--	int res = 0;
- 
--	spin_lock(&hslot2->lock);
--	udp_portaddr_for_each_entry(sk2, &hslot2->head) {
-+	udp_portaddr_for_each_entry(sk2, node, head) {
- 		if (net_eq(sock_net(sk2), net) &&
- 		    sk2 != sk &&
- 		    (udp_sk(sk2)->udp_port_hash == num) &&
-@@ -200,27 +194,50 @@ static int udp_lib_lport_inuse2(struct net *net, __u16 num,
- 			if (sk2->sk_reuseport && sk->sk_reuseport &&
- 			    !rcu_access_pointer(sk->sk_reuseport_cb) &&
- 			    uid_eq(uid, sk_uid(sk2))) {
--				if (udp_sk_reuseport_match(sk, sk2)) {
--					res = 0;
--					break;
--				}
-+				if (udp_sk_reuseport_match(sk, sk2))
-+					return 0;
- 				continue;
- 			}
--			res = 1;
--			break;
-+			return 1;
- 		}
- 	}
-+	return -1;
-+}
-+
-+/*
-+ * Note: we still hold spinlock of primary hash chain, so no other writer
-+ * can insert/delete a socket with local_port == num
-+ */
-+static int udp_lib_lport_inuse2(struct net *net, __u16 num,
-+				struct udp_hslot *hslot2,
-+				struct sock *sk)
-+{
-+	struct hlist_nulls_head *head4 = udp_hslot2_hash4_head(hslot2);
-+	kuid_t uid = sk_uid(sk);
-+	int res;
-+
-+	spin_lock(&hslot2->lock);
-+	res = udp_lib_lport_inuse2_head(net, num, &hslot2->nulls_head, sk, uid);
-+	if (res < 0 && head4)
-+		res = udp_lib_lport_inuse2_head(net, num, head4, sk, uid);
- 	spin_unlock(&hslot2->lock);
--	return res;
-+	return res > 0 ? 1 : 0;
- }
- 
--static int udp_reuseport_add_sock(struct sock *sk, struct udp_hslot *hslot)
-+static int udp_reuseport_add_sock(struct sock *sk, struct udp_hslot *hslot2)
- {
- 	struct sock *sk2, *match = NULL;
-+	struct hlist_nulls_node *node;
- 	struct net *net = sock_net(sk);
- 	kuid_t uid = sk_uid(sk);
- 
--	sk_for_each(sk2, &hslot->head) {
-+	/*
-+	 * Connected hash4 sockets detach from their reuseport group and live
-+	 * in head_hash4; scan only hslot2->nulls_head so bind() stays O(1).
-+	 * Primary hslot->lock is held by caller, pinning any found match.
-+	 */
-+	spin_lock(&hslot2->lock);
-+	udp_portaddr_for_each_entry(sk2, node, &hslot2->nulls_head) {
- 		if (net_eq(sock_net(sk2), net) &&
- 		    sk2 != sk &&
- 		    sk2->sk_family == sk->sk_family &&
-@@ -242,6 +259,7 @@ static int udp_reuseport_add_sock(struct sock *sk, struct udp_hslot *hslot)
- 				match = sk2;
- 		}
- 	}
-+	spin_unlock(&hslot2->lock);
- 
- 	if (match)
- 		return reuseport_add_sock(sk, match, inet_rcv_saddr_any(sk));
-@@ -341,8 +359,9 @@ int udp_lib_get_port(struct sock *sk, unsigned short snum,
- 	udp_sk(sk)->udp_port_hash = snum;
- 	udp_sk(sk)->udp_portaddr_hash ^= snum;
- 	if (sk_unhashed(sk)) {
-+		hslot2 = udp_hashslot2(udptable, udp_sk(sk)->udp_portaddr_hash);
- 		if (sk->sk_reuseport &&
--		    udp_reuseport_add_sock(sk, hslot)) {
-+		    udp_reuseport_add_sock(sk, hslot2)) {
- 			inet_sk(sk)->inet_num = 0;
- 			udp_sk(sk)->udp_port_hash = 0;
- 			udp_sk(sk)->udp_portaddr_hash ^= snum;
-@@ -355,15 +374,14 @@ int udp_lib_get_port(struct sock *sk, unsigned short snum,
- 		hslot->count++;
- 		sock_prot_inuse_add(sock_net(sk), sk->sk_prot, 1);
- 
--		hslot2 = udp_hashslot2(udptable, udp_sk(sk)->udp_portaddr_hash);
- 		spin_lock(&hslot2->lock);
- 		if (IS_ENABLED(CONFIG_IPV6) && sk->sk_reuseport &&
- 		    sk->sk_family == AF_INET6)
--			hlist_add_tail_rcu(&udp_sk(sk)->udp_portaddr_node,
--					   &hslot2->head);
-+			hlist_nulls_add_tail_rcu(&udp_sk(sk)->udp_portaddr_node,
-+						 &hslot2->nulls_head);
- 		else
--			hlist_add_head_rcu(&udp_sk(sk)->udp_portaddr_node,
--					   &hslot2->head);
-+			hlist_nulls_add_head_rcu(&udp_sk(sk)->udp_portaddr_node,
-+						 &hslot2->nulls_head);
- 		hslot2->count++;
- 		spin_unlock(&hslot2->lock);
- 	}
-@@ -489,15 +507,23 @@ static struct sock *udp4_lib_lookup2(const struct net *net,
- 				     __be32 daddr, unsigned int hnum,
- 				     int dif, int sdif,
- 				     struct udp_hslot *hslot2,
-+				     unsigned int slot,
- 				     struct sk_buff *skb)
- {
-+	const struct hlist_nulls_node *node;
- 	struct sock *sk, *result;
-+	bool restarted = false;
- 	int score, badness;
- 	bool need_rescore;
- 
-+begin:
- 	result = NULL;
- 	badness = 0;
--	udp_portaddr_for_each_entry_rcu(sk, &hslot2->head) {
-+	udp_portaddr_for_each_entry_rcu(sk, node, &hslot2->nulls_head) {
-+		if (unlikely(udp_hashed4_lockless(sk)) && !restarted) {
-+			restarted = true;
-+			goto begin;
-+		}
- 		need_rescore = false;
- rescore:
- 		score = compute_score(need_rescore ? result : sk, net, saddr,
-@@ -538,6 +564,10 @@ static struct sock *udp4_lib_lookup2(const struct net *net,
- 			goto rescore;
- 		}
- 	}
-+
-+	if (get_nulls_value(node) != slot)
-+		goto begin;
-+
- 	return result;
- }
- 
-@@ -556,7 +586,8 @@ static void udp_rehash4(struct udp_table *udptable, struct sock *sk,
- {
- }
- 
--static void udp_unhash4(struct udp_table *udptable, struct sock *sk)
-+static void udp_unhash4(struct udp_table *udptable, struct sock *sk,
-+			bool reinsert)
- {
- }
- #else /* !CONFIG_BASE_SMALL */
-@@ -620,7 +651,8 @@ static void udp_rehash4(struct udp_table *udptable, struct sock *sk,
- 	}
- }
- 
--static void udp_unhash4(struct udp_table *udptable, struct sock *sk)
-+static void udp_unhash4(struct udp_table *udptable, struct sock *sk,
-+			bool reinsert)
- {
- 	struct udp_hslot *hslot2, *hslot4;
- 
-@@ -628,14 +660,24 @@ static void udp_unhash4(struct udp_table *udptable, struct sock *sk)
- 		hslot2 = udp_hashslot2(udptable, udp_sk(sk)->udp_portaddr_hash);
- 		hslot4 = udp_hashslot4(udptable, udp_sk(sk)->udp_lrpa_hash);
- 
-+		spin_lock(&hslot2->lock);
-+		if (reinsert) {
-+			hlist_nulls_del_init_rcu(&udp_sk(sk)->udp_portaddr_node);
-+			hlist_nulls_add_head_rcu(&udp_sk(sk)->udp_portaddr_node,
-+						 &hslot2->nulls_head);
-+			/*
-+			 * Ensure sk is visible in hslot2->nulls_head before
-+			 * decrementing hash4_cnt and removing from hslot4.
-+			 */
-+			smp_wmb();
-+		}
-+		udp_hash4_dec(hslot2);
-+		spin_unlock(&hslot2->lock);
-+
- 		spin_lock(&hslot4->lock);
- 		hlist_nulls_del_init_rcu(&udp_sk(sk)->udp_lrpa_node);
- 		hslot4->count--;
- 		spin_unlock(&hslot4->lock);
--
--		spin_lock(&hslot2->lock);
--		udp_hash4_dec(hslot2);
--		spin_unlock(&hslot2->lock);
- 	}
- }
- 
-@@ -678,6 +720,14 @@ void udp_lib_hash4(struct sock *sk, u16 hash)
- 
- 	spin_lock(&hslot2->lock);
- 	udp_hash4_inc(hslot2);
-+	/*
-+	 * Ensure concurrent lookups observe hash4_cnt > 0 before sk leaves
-+	 * hslot2->nulls_head for head_hash4.
-+	 */
-+	smp_wmb();
-+	hlist_nulls_del_init_rcu(&udp_sk(sk)->udp_portaddr_node);
-+	hlist_nulls_add_head_rcu(&udp_sk(sk)->udp_portaddr_node,
-+				 &UDP_HSLOT_MAIN(hslot2)->head_hash4);
- 	spin_unlock(&hslot2->lock);
- 
- 	spin_unlock_bh(&hslot->lock);
-@@ -708,6 +758,7 @@ struct sock *__udp4_lib_lookup(const struct net *net, __be32 saddr,
- {
- 	struct udp_table *udptable = net->ipv4.udp_table;
- 	unsigned short hnum = ntohs(dport);
-+	bool checked_hash4 = false;
- 	struct udp_hslot *hslot2;
- 	struct sock *result, *sk;
- 	unsigned int hash2;
-@@ -716,19 +767,40 @@ struct sock *__udp4_lib_lookup(const struct net *net, __be32 saddr,
- 	hslot2 = udp_hashslot2(udptable, hash2);
- 
- 	if (udp_has_hash4(hslot2)) {
-+		checked_hash4 = true;
- 		result = udp4_lib_lookup4(net, saddr, sport, daddr, hnum,
- 					  dif, sdif, udptable);
- 		if (result) /* udp4_lib_lookup4 return sk or NULL */
- 			return result;
-+	} else {
-+		/*
-+		 * Pairs with smp_wmb() in udp_unhash4() before hash4_cnt
-+		 * decrement so disconnecting sockets are visible in nulls_head.
-+		 */
-+		smp_rmb();
+diff --git a/net/bridge/br_stp.c b/net/bridge/br_stp.c
+index c7e7e924f155..dfc661bb2881 100644
+--- a/net/bridge/br_stp.c
++++ b/net/bridge/br_stp.c
+@@ -696,7 +696,11 @@ void __br_set_topology_change(struct net_bridge *br, unsigned char val)
+ 			br->ageing_time = t;
  	}
  
- 	/* Lookup connected or non-wildcard socket */
- 	result = udp4_lib_lookup2(net, saddr, sport,
- 				  daddr, hnum, dif, sdif,
--				  hslot2, skb);
-+				  hslot2, hash2 & udptable->mask, skb);
- 	if (!IS_ERR_OR_NULL(result) && result->sk_state == TCP_ESTABLISHED)
- 		goto done;
- 
-+	if (!checked_hash4) {
-+		/*
-+		 * Pairs with smp_wmb() in udp_lib_hash4(): recheck hash4 if a
-+		 * socket transitioned into hash4 while walking nulls_head.
-+		 */
-+		smp_rmb();
-+		if (udp_has_hash4(hslot2)) {
-+			sk = udp4_lib_lookup4(net, saddr, sport, daddr, hnum,
-+					      dif, sdif, udptable);
-+			if (sk)
-+				return sk;
-+		}
+-	br->topology_change = val;
++	if (br->topology_change != val) {
++		br->topology_change = val;
++		if (val)
++			mod_delayed_work(system_long_wq, &br->gc_work, 0);
 +	}
-+
- 	/* Lookup redirect from BPF */
- 	if (static_branch_unlikely(&bpf_sk_lookup_enabled)) {
- 		sk = inet_lookup_run_sk_lookup(net, IPPROTO_UDP, skb, sizeof(struct udphdr),
-@@ -750,7 +822,7 @@ struct sock *__udp4_lib_lookup(const struct net *net, __be32 saddr,
- 
- 	result = udp4_lib_lookup2(net, saddr, sport,
- 				  htonl(INADDR_ANY), hnum, dif, sdif,
--				  hslot2, skb);
-+				  hslot2, hash2 & udptable->mask, skb);
- 	if (!IS_ERR_OR_NULL(result))
- 		goto done;
- 
-@@ -2277,7 +2349,7 @@ static void udp_unhash4_on_disconnect(struct sock *sk)
- 	hslot = udp_hashslot(udptable, net, udp_sk(sk)->udp_port_hash);
- 
- 	spin_lock_bh(&hslot->lock);
--	udp_unhash4(udptable, sk);
-+	udp_unhash4(udptable, sk, true);
- 	spin_unlock_bh(&hslot->lock);
  }
  
-@@ -2311,11 +2383,11 @@ void udp_lib_unhash(struct sock *sk)
- 			sock_prot_inuse_add(net, sk->sk_prot, -1);
- 
- 			spin_lock(&hslot2->lock);
--			hlist_del_init_rcu(&udp_sk(sk)->udp_portaddr_node);
-+			hlist_nulls_del_init_rcu(&udp_sk(sk)->udp_portaddr_node);
- 			hslot2->count--;
- 			spin_unlock(&hslot2->lock);
- 
--			udp_unhash4(udptable, sk);
-+			udp_unhash4(udptable, sk, false);
- 		}
- 		spin_unlock_bh(&hslot->lock);
- 	}
-@@ -2337,56 +2409,59 @@ void udp_lib_rehash(struct sock *sk, u16 newhash, u16 newhash4)
- 		nhslot2 = udp_hashslot2(udptable, newhash);
- 
- 		if (hslot2 != nhslot2 ||
--		    rcu_access_pointer(sk->sk_reuseport_cb)) {
-+		    rcu_access_pointer(sk->sk_reuseport_cb) ||
-+		    udp_hashed4(sk)) {
-+			struct hlist_nulls_head *nhead;
-+			bool hashed4;
-+
- 			/* we must lock primary chain too */
- 			spin_lock_bh(&hslot->lock);
- 			if (rcu_access_pointer(sk->sk_reuseport_cb))
- 				reuseport_detach_sock(sk);
- 
-+			hashed4 = udp_hashed4(sk);
-+			if (hashed4) {
-+				if (inet_rcv_saddr_any(sk)) {
-+					udp_unhash4(udptable, sk,
-+						    hslot2 == nhslot2);
-+					hashed4 = false;
-+				} else {
-+					udp_rehash4(udptable, sk, newhash4);
-+				}
-+			}
-+
- 			if (hslot2 != nhslot2) {
-+				nhead = (hashed4 && udp_hslot2_hash4_head(nhslot2)) ?
-+					udp_hslot2_hash4_head(nhslot2) :
-+					&nhslot2->nulls_head;
-+
- 				spin_lock(&hslot2->lock);
--				hlist_del_init_rcu(&udp_sk(sk)->udp_portaddr_node);
-+				hlist_nulls_del_init_rcu(&udp_sk(sk)->udp_portaddr_node);
- 				hslot2->count--;
-+				if (hashed4)
-+					udp_hash4_dec(hslot2);
- 				spin_unlock(&hslot2->lock);
- 
- 				spin_lock(&nhslot2->lock);
--				hlist_add_head_rcu(&udp_sk(sk)->udp_portaddr_node,
--							 &nhslot2->head);
--				nhslot2->count++;
--				spin_unlock(&nhslot2->lock);
--			}
--
--			spin_unlock_bh(&hslot->lock);
--		}
--
--		/* Now process hash4 if necessary:
--		 * (1) update hslot4;
--		 * (2) update hslot2->hash4_cnt.
--		 * Note that hslot2/hslot4 should be checked separately, as
--		 * either of them may change with the other unchanged.
--		 */
--		if (udp_hashed4(sk)) {
--			spin_lock_bh(&hslot->lock);
--
--			if (inet_rcv_saddr_any(sk)) {
--				udp_unhash4(udptable, sk);
--			} else {
--				udp_rehash4(udptable, sk, newhash4);
--				if (hslot2 != nhslot2) {
--					spin_lock(&hslot2->lock);
--					udp_hash4_dec(hslot2);
--					spin_unlock(&hslot2->lock);
--
--					spin_lock(&nhslot2->lock);
-+				if (hashed4) {
- 					udp_hash4_inc(nhslot2);
--					spin_unlock(&nhslot2->lock);
-+					/*
-+					 * Publish hash4_cnt before adding sk
-+					 * to nhslot2's head_hash4.
-+					 */
-+					smp_wmb();
- 				}
-+				hlist_nulls_add_head_rcu(&udp_sk(sk)->udp_portaddr_node,
-+							 nhead);
-+				nhslot2->count++;
-+				spin_unlock(&nhslot2->lock);
- 			}
- 
-+			udp_sk(sk)->udp_portaddr_hash = newhash;
- 			spin_unlock_bh(&hslot->lock);
-+		} else {
-+			udp_sk(sk)->udp_portaddr_hash = newhash;
- 		}
--
--		udp_sk(sk)->udp_portaddr_hash = newhash;
- 	}
- }
- 
-@@ -2565,33 +2640,22 @@ static int __udp4_lib_mcast_deliver(struct net *net, struct sk_buff *skb,
- 				    __be32 saddr, __be32 daddr)
- {
- 	struct udp_table *udptable = net->ipv4.udp_table;
--	unsigned int hash2, hash2_any, offset;
- 	unsigned short hnum = ntohs(uh->dest);
- 	struct sock *sk, *first = NULL;
- 	int dif = skb->dev->ifindex;
- 	int sdif = inet_sdif(skb);
--	struct hlist_node *node;
- 	struct udp_hslot *hslot;
- 	struct sk_buff *nskb;
--	bool use_hash2;
- 	int ret;
- 
--	hash2_any = 0;
--	hash2 = 0;
-+	/*
-+	 * Walk the primary port hash chain so concurrent connect()/disconnect()
-+	 * moves between hslot2->nulls_head and head_hash4 cannot cause
-+	 * duplicate or missed multicast delivery.
-+	 */
- 	hslot = udp_hashslot(udptable, net, hnum);
--	use_hash2 = hslot->count > 10;
--	offset = offsetof(typeof(*sk), sk_node);
- 
--	if (use_hash2) {
--		hash2_any = ipv4_portaddr_hash(net, htonl(INADDR_ANY), hnum) &
--			    udptable->mask;
--		hash2 = ipv4_portaddr_hash(net, daddr, hnum) & udptable->mask;
--start_lookup:
--		hslot = &udptable->hash2[hash2].hslot;
--		offset = offsetof(typeof(*sk), __sk_common.skc_portaddr_node);
--	}
--
--	sk_for_each_entry_offset_rcu(sk, node, &hslot->head, offset) {
-+	sk_for_each_rcu(sk, &hslot->head) {
- 		if (!__udp_is_mcast_sock(net, sk, uh->dest, daddr,
- 					 uh->source, saddr, dif, sdif, hnum))
- 			continue;
-@@ -2612,12 +2676,6 @@ static int __udp4_lib_mcast_deliver(struct net *net, struct sk_buff *skb,
- 			consume_skb(nskb);
- 	}
- 
--	/* Also lookup *:port if we are using hash2 and haven't done so yet. */
--	if (use_hash2 && hash2 != hash2_any) {
--		hash2 = hash2_any;
--		goto start_lookup;
--	}
--
- 	if (first) {
- 		ret = udp_queue_rcv_skb(first, skb);
- 		if (ret > 0)
-@@ -2840,6 +2898,7 @@ static struct sock *__udp4_lib_demux_lookup(struct net *net,
- 	struct udp_table *udptable = net->ipv4.udp_table;
- 	INET_ADDR_COOKIE(acookie, rmt_addr, loc_addr);
- 	unsigned short hnum = ntohs(loc_port);
-+	const struct hlist_nulls_node *node;
- 	struct udp_hslot *hslot2;
- 	unsigned int hash2;
- 	__portpair ports;
-@@ -2847,9 +2906,16 @@ static struct sock *__udp4_lib_demux_lookup(struct net *net,
- 
- 	hash2 = ipv4_portaddr_hash(net, loc_addr, hnum);
- 	hslot2 = udp_hashslot2(udptable, hash2);
--	ports = INET_COMBINED_PORTS(rmt_port, hnum);
- 
--	udp_portaddr_for_each_entry_rcu(sk, &hslot2->head) {
-+	if (udp_has_hash4(hslot2)) {
-+		sk = udp4_lib_lookup4(net, rmt_addr, rmt_port, loc_addr, hnum,
-+				      dif, sdif, udptable);
-+		if (sk)
-+			return sk;
-+	}
-+
-+	ports = INET_COMBINED_PORTS(rmt_port, hnum);
-+	udp_portaddr_for_each_entry_rcu(sk, node, &hslot2->nulls_head) {
- 		if (inet_match(net, sk, acookie, ports, dif, sdif))
- 			return sk;
- 		/* Only check first socket in chain */
-@@ -3433,21 +3499,65 @@ struct bpf_udp_iter_state {
- 
- static int bpf_iter_udp_realloc_batch(struct bpf_udp_iter_state *iter,
- 				      unsigned int new_batch_sz, gfp_t flags);
--static struct sock *bpf_iter_udp_resume(struct sock *first_sk,
-+static struct sock *bpf_iter_udp_first_sk(struct udp_hslot *hslot2,
-+					  bool *in_hash4)
-+{
-+	struct hlist_nulls_head *head4;
-+	struct sock *sk;
-+
-+	sk = hlist_nulls_entry_safe(hslot2->nulls_head.first, struct sock,
-+				    __sk_common.skc_portaddr_node);
-+	if (sk) {
-+		*in_hash4 = false;
-+		return sk;
-+	}
-+
-+	head4 = udp_hslot2_hash4_head(hslot2);
-+	if (head4) {
-+		*in_hash4 = true;
-+		return hlist_nulls_entry_safe(head4->first, struct sock,
-+					      __sk_common.skc_portaddr_node);
-+	}
-+
-+	*in_hash4 = false;
-+	return NULL;
-+}
-+
-+static struct sock *bpf_iter_udp_next_sk(struct udp_hslot *hslot2,
-+					 struct sock *sk, bool *in_hash4)
-+{
-+	struct hlist_nulls_node *next = sk->__sk_common.skc_portaddr_node.next;
-+	struct hlist_nulls_head *head4;
-+
-+	if (!is_a_nulls(next))
-+		return hlist_nulls_entry(next, struct sock,
-+					 __sk_common.skc_portaddr_node);
-+
-+	head4 = udp_hslot2_hash4_head(hslot2);
-+	if (head4 && !*in_hash4) {
-+		*in_hash4 = true;
-+		return hlist_nulls_entry_safe(head4->first, struct sock,
-+					      __sk_common.skc_portaddr_node);
-+	}
-+
-+	return NULL;
-+}
-+
-+static struct sock *bpf_iter_udp_resume(struct udp_hslot *hslot2,
- 					union bpf_udp_iter_batch_item *cookies,
--					int n_cookies)
-+					int n_cookies, bool *in_hash4)
- {
- 	struct sock *sk = NULL;
- 	int i;
- 
- 	for (i = 0; i < n_cookies; i++) {
--		sk = first_sk;
--		udp_portaddr_for_each_entry_from(sk)
-+		for (sk = bpf_iter_udp_first_sk(hslot2, in_hash4); sk;
-+		     sk = bpf_iter_udp_next_sk(hslot2, sk, in_hash4)) {
- 			if (cookies[i].cookie == atomic64_read(&sk->sk_cookie))
--				goto done;
-+				return sk;
-+		}
- 	}
--done:
--	return sk;
-+	return NULL;
- }
- 
- static struct sock *bpf_iter_udp_batch(struct seq_file *seq)
-@@ -3487,13 +3597,12 @@ static struct sock *bpf_iter_udp_batch(struct seq_file *seq)
- 
- 	for (; state->bucket <= udptable->mask; state->bucket++) {
- 		struct udp_hslot *hslot2 = &udptable->hash2[state->bucket].hslot;
-+		bool in_hash4 = false, last_in_hash4 = false;
- 
--		if (hlist_empty(&hslot2->head))
-+		if (udp_hslot2_empty(hslot2))
- 			goto next_bucket;
- 
- 		spin_lock_bh(&hslot2->lock);
--		sk = hlist_entry_safe(hslot2->head.first, struct sock,
--				      __sk_common.skc_portaddr_node);
- 		/* Resume from the first (in iteration order) unseen socket from
- 		 * the last batch that still exists in resume_bucket. Most of
- 		 * the time this will just be where the last iteration left off
-@@ -3501,14 +3610,19 @@ static struct sock *bpf_iter_udp_batch(struct seq_file *seq)
- 		 * reads.
- 		 */
- 		if (state->bucket == resume_bucket)
--			sk = bpf_iter_udp_resume(sk, &iter->batch[find_cookie],
--						 end_cookie - find_cookie);
-+			sk = bpf_iter_udp_resume(hslot2,
-+						 &iter->batch[find_cookie],
-+						 end_cookie - find_cookie,
-+						 &in_hash4);
-+		else
-+			sk = bpf_iter_udp_first_sk(hslot2, &in_hash4);
- fill_batch:
--		udp_portaddr_for_each_entry_from(sk) {
-+		for (; sk; sk = bpf_iter_udp_next_sk(hslot2, sk, &in_hash4)) {
- 			if (seq_sk_match(seq, sk)) {
- 				if (iter->end_sk < iter->max_sk) {
- 					sock_hold(sk);
- 					iter->batch[iter->end_sk++].sk = sk;
-+					last_in_hash4 = in_hash4;
- 				}
- 				batch_sks++;
- 			}
-@@ -3545,9 +3659,8 @@ static struct sock *bpf_iter_udp_batch(struct seq_file *seq)
- 
- 			/* Pick up where we left off. */
- 			sk = iter->batch[iter->end_sk - 1].sk;
--			sk = hlist_entry_safe(sk->__sk_common.skc_portaddr_node.next,
--					      struct sock,
--					      __sk_common.skc_portaddr_node);
-+			in_hash4 = last_in_hash4;
-+			sk = bpf_iter_udp_next_sk(hslot2, sk, &in_hash4);
- 			batch_sks = iter->end_sk;
- 			goto fill_batch;
- 		}
-@@ -3779,7 +3892,7 @@ static void __init udp_table_init(struct udp_table *table, const char *name)
- 		spin_lock_init(&table->hash[i].lock);
- 	}
- 	for (i = 0; i <= table->mask; i++) {
--		INIT_HLIST_HEAD(&table->hash2[i].hslot.head);
-+		INIT_HLIST_NULLS_HEAD(&table->hash2[i].hslot.nulls_head, i);
- 		table->hash2[i].hslot.count = 0;
- 		spin_lock_init(&table->hash2[i].hslot.lock);
- 	}
-@@ -3832,7 +3945,7 @@ static struct udp_table __net_init *udp_pernet_table_alloc(unsigned int hash_ent
- 		udptable->hash[i].count = 0;
- 		spin_lock_init(&udptable->hash[i].lock);
- 
--		INIT_HLIST_HEAD(&udptable->hash2[i].hslot.head);
-+		INIT_HLIST_NULLS_HEAD(&udptable->hash2[i].hslot.nulls_head, i);
- 		udptable->hash2[i].hslot.count = 0;
- 		spin_lock_init(&udptable->hash2[i].hslot.lock);
- 	}
-diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
-index 30e093ec0..48a1cfacf 100644
---- a/net/ipv6/udp.c
-+++ b/net/ipv6/udp.c
-@@ -221,15 +221,22 @@ static struct sock *udp6_lib_lookup2(const struct net *net,
- 		const struct in6_addr *saddr, __be16 sport,
- 		const struct in6_addr *daddr, unsigned int hnum,
- 		int dif, int sdif, struct udp_hslot *hslot2,
--		struct sk_buff *skb)
-+		unsigned int slot, struct sk_buff *skb)
- {
-+	const struct hlist_nulls_node *node;
- 	struct sock *sk, *result;
-+	bool restarted = false;
- 	int score, badness;
- 	bool need_rescore;
- 
-+begin:
- 	result = NULL;
- 	badness = -1;
--	udp_portaddr_for_each_entry_rcu(sk, &hslot2->head) {
-+	udp_portaddr_for_each_entry_rcu(sk, node, &hslot2->nulls_head) {
-+		if (unlikely(udp_hashed4_lockless(sk)) && !restarted) {
-+			restarted = true;
-+			goto begin;
-+		}
- 		need_rescore = false;
- rescore:
- 		score = compute_score(need_rescore ? result : sk, net, saddr,
-@@ -270,6 +277,10 @@ static struct sock *udp6_lib_lookup2(const struct net *net,
- 			goto rescore;
- 		}
- 	}
-+
-+	if (get_nulls_value(node) != slot)
-+		goto begin;
-+
- 	return result;
- }
- 
-@@ -349,6 +360,7 @@ struct sock *__udp6_lib_lookup(const struct net *net,
- {
- 	struct udp_table *udptable = net->ipv4.udp_table;
- 	unsigned short hnum = ntohs(dport);
-+	bool checked_hash4 = false;
- 	struct udp_hslot *hslot2;
- 	struct sock *result, *sk;
- 	unsigned int hash2;
-@@ -357,19 +369,40 @@ struct sock *__udp6_lib_lookup(const struct net *net,
- 	hslot2 = udp_hashslot2(udptable, hash2);
- 
- 	if (udp_has_hash4(hslot2)) {
-+		checked_hash4 = true;
- 		result = udp6_lib_lookup4(net, saddr, sport, daddr, hnum,
- 					  dif, sdif, udptable);
- 		if (result) /* udp6_lib_lookup4 return sk or NULL */
- 			return result;
-+	} else {
-+		/*
-+		 * Pairs with smp_wmb() in udp_unhash4() before hash4_cnt
-+		 * decrement so disconnecting sockets are visible in nulls_head.
-+		 */
-+		smp_rmb();
- 	}
- 
- 	/* Lookup connected or non-wildcard sockets */
- 	result = udp6_lib_lookup2(net, saddr, sport,
- 				  daddr, hnum, dif, sdif,
--				  hslot2, skb);
-+				  hslot2, hash2 & udptable->mask, skb);
- 	if (!IS_ERR_OR_NULL(result) && result->sk_state == TCP_ESTABLISHED)
- 		goto done;
- 
-+	if (!checked_hash4) {
-+		/*
-+		 * Pairs with smp_wmb() in udp_lib_hash4(): recheck hash4 if a
-+		 * socket transitioned into hash4 while walking nulls_head.
-+		 */
-+		smp_rmb();
-+		if (udp_has_hash4(hslot2)) {
-+			sk = udp6_lib_lookup4(net, saddr, sport, daddr, hnum,
-+					      dif, sdif, udptable);
-+			if (sk)
-+				return sk;
-+		}
-+	}
-+
- 	/* Lookup redirect from BPF */
- 	if (static_branch_unlikely(&bpf_sk_lookup_enabled)) {
- 		sk = inet6_lookup_run_sk_lookup(net, IPPROTO_UDP, skb, sizeof(struct udphdr),
-@@ -391,7 +424,7 @@ struct sock *__udp6_lib_lookup(const struct net *net,
- 
- 	result = udp6_lib_lookup2(net, saddr, sport,
- 				  &in6addr_any, hnum, dif, sdif,
--				  hslot2, skb);
-+				  hslot2, hash2 & udptable->mask, skb);
- 	if (!IS_ERR_OR_NULL(result))
- 		goto done;
- 
-@@ -956,33 +989,22 @@ static int __udp6_lib_mcast_deliver(struct net *net, struct sk_buff *skb,
- {
- 	struct udp_table *udptable = net->ipv4.udp_table;
- 	const struct udphdr *uh = udp_hdr(skb);
--	unsigned int hash2, hash2_any, offset;
- 	unsigned short hnum = ntohs(uh->dest);
- 	struct sock *sk, *first = NULL;
- 	int sdif = inet6_sdif(skb);
- 	int dif = inet6_iif(skb);
--	struct hlist_node *node;
- 	struct udp_hslot *hslot;
- 	struct sk_buff *nskb;
--	bool use_hash2;
- 	int ret;
- 
--	hash2_any = 0;
--	hash2 = 0;
-+	/*
-+	 * Walk the primary port hash chain so concurrent connect()/disconnect()
-+	 * moves between hslot2->nulls_head and head_hash4 cannot cause
-+	 * duplicate or missed multicast delivery.
-+	 */
- 	hslot = udp_hashslot(udptable, net, hnum);
--	use_hash2 = hslot->count > 10;
--	offset = offsetof(typeof(*sk), sk_node);
--
--	if (use_hash2) {
--		hash2_any = ipv6_portaddr_hash(net, &in6addr_any, hnum) &
--			    udptable->mask;
--		hash2 = ipv6_portaddr_hash(net, daddr, hnum) & udptable->mask;
--start_lookup:
--		hslot = &udptable->hash2[hash2].hslot;
--		offset = offsetof(typeof(*sk), __sk_common.skc_portaddr_node);
--	}
- 
--	sk_for_each_entry_offset_rcu(sk, node, &hslot->head, offset) {
-+	sk_for_each_rcu(sk, &hslot->head) {
- 		if (!__udp_v6_is_mcast_sock(net, sk, uh->dest, daddr,
- 					    uh->source, saddr, dif, sdif,
- 					    hnum))
-@@ -1008,12 +1030,6 @@ static int __udp6_lib_mcast_deliver(struct net *net, struct sk_buff *skb,
- 			consume_skb(nskb);
- 	}
- 
--	/* Also lookup *:port if we are using hash2 and haven't done so yet. */
--	if (use_hash2 && hash2 != hash2_any) {
--		hash2 = hash2_any;
--		goto start_lookup;
--	}
--
- 	if (first) {
- 		ret = udpv6_queue_rcv_skb(first, skb);
- 		if (ret > 0)
-@@ -1208,6 +1224,7 @@ static struct sock *__udp6_lib_demux_lookup(struct net *net,
- {
- 	struct udp_table *udptable = net->ipv4.udp_table;
- 	unsigned short hnum = ntohs(loc_port);
-+	const struct hlist_nulls_node *node;
- 	struct udp_hslot *hslot2;
- 	unsigned int hash2;
- 	__portpair ports;
-@@ -1215,9 +1232,16 @@ static struct sock *__udp6_lib_demux_lookup(struct net *net,
- 
- 	hash2 = ipv6_portaddr_hash(net, loc_addr, hnum);
- 	hslot2 = udp_hashslot2(udptable, hash2);
--	ports = INET_COMBINED_PORTS(rmt_port, hnum);
- 
--	udp_portaddr_for_each_entry_rcu(sk, &hslot2->head) {
-+	if (udp_has_hash4(hslot2)) {
-+		sk = udp6_lib_lookup4(net, rmt_addr, rmt_port, loc_addr, hnum,
-+				      dif, sdif, udptable);
-+		if (sk)
-+			return sk;
-+	}
-+
-+	ports = INET_COMBINED_PORTS(rmt_port, hnum);
-+	udp_portaddr_for_each_entry_rcu(sk, node, &hslot2->nulls_head) {
- 		if (sk->sk_state == TCP_ESTABLISHED &&
- 		    inet6_match(net, sk, rmt_addr, loc_addr, ports, dif, sdif))
- 			return sk;
+ void __br_set_forward_delay(struct net_bridge *br, unsigned long t)
 
----
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-change-id: 20270102-udp-hash4-split-1e36278660eb
-
-Best regards,
+base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
 -- 
-Fedor Truntsev <ftruncev@gmail.com>
-
+2.98.0
 
