@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798909045;
-	b=I0LHC9l9oEd6Ope0vq1VOa0LoGRVblTv7qttGR0pzhNF3sbOGIM35RYFyA5jNIDdzqkl
-	 ZZxSBr1W7UWU/YfnkvIa4RoznRxf/2OSNmNYQx1ys905lhbybJnwD+NxduLzqQeiB+WJw
-	 tMaYaJr11wtLBpThc/3w64TnDxzcthq5gEZuVKYVwE7q4W79XMtf9eio48gUIF/2F/nm1
-	 DGR8b36hYxqsNBR1+iOsHPKpYQNOBLHTCFMpdMzIq8bhAXuvh7kAWkj0y74DhzDO7vEjz
-	 c12zmhNhJ0P44t58uXl3PeJitx5lMobG0Tu58bnUbFcr6HncUj1gsG4ZYuLKd+Zu2cg==
+	b=DXufEplLwO1BJqJi803jvpaekzTLGFDH0kaJL1yxV50F0jFhaZlYc7R7yeTmYh0f38u/
+	 TeX+qTMyauKvsTZ1cUnIEQsJdoSQVmBdMTPfaTJYCZ0SV5LZoHcNZECY3eCS0BLYL9JeO
+	 wNAoacT4H4B6yj1g39mpH7q0tYDWojC+zhRSw9QiQ6RI6NN+OTyFN4RdB7olcuxsiIuQ+
+	 SlKyWp9j35MpfX9G+s0Bes6g7A+qCrHdTSNJLaPLmC91exyJahPTmA1oH5oTmuM8yWR9Y
+	 ejYVCAkb6mOi3k7T3yK2nkgwIIAONlDOatjWy7ucQQZzICaVFkCh1fYqrD/2Fs5VTjw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798909045;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=nUGLKrepshLdaSkH7s8Nn6OOfAwNZe3KEXFH1T6z1NM=;
-	b=vvS4yVJ7mQnztM/YXE8Ud3u7odV+/b6m0Je5MU66kzKKL6D+EofLKdsjhiKKSnnYwaH8
-	 tXArcVis/oaBMhrRPMmhabRs9vVL3QMgUIG4tTmWfCPBvpxOf/iSWZHU3LgHGRLrcnjmn
-	 TsLLEmPUTm6z+eo88reicdeT3BD7WSYy2sdD91M8Cc8jXNqij9Bmjk/xHKpI490B72VVD
-	 0c87m0avCL8am9RWeqGt3f6giJPJcwvGxQat47AKSN1qeS1a5gziolLD0Qxp1/EFtB9qs
-	 C2Pv/JZMcrLnnIIr4wNRfjxOuaawPW0h+K0VQtrPv+3Fh+UNLNHDXyewzV+TyxxISAg==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Mz+f4Yc/VnPVV9PeKXJ8+b+SL4ep8Qah7xOI36kNyYQ=;
+	b=2zfa3D8bzvY6X1z9xsHEUKbqMPt4W+YrhPbZt3KteflgPK0AdaTQnVRacVFtc4vrGTm6
+	 oyd27aeBAouB038QGzXD30z0E3rxKxE2z+tiMVECZFBr1mVkac8B12ZTN9alSKCRDurWh
+	 +OgEYMbn1OI6XIGI7ygNMhdbXf3dulk6T+LPfhuMfRR7p1bYl7veEdow4rGzghHOlf27V
+	 e4SwndBR5bOAPj7iyHzU4rRQIptLEMS7xvd0T2sauWT3yOQkzhNfMattdH6Fiozq2Mq38
+	 ZuV6p/k4zqeg3ePi+gKS1fgcCFHOz+lZ6Ock7hvlb1tWr3bBJbEqQadWl5n/9nP/2UQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXKfkfwp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ces88Elr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08FDB606A686;
-	Sat,  2 Jan 2027 16:57:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A3F606A69A;
+	Sat,  2 Jan 2027 16:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXKfkfwp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ces88Elr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798909044;
-	b=r440Ypv+nAPsXh90ZJf8qBnjhc6/Hmh7U/9V75pr7JPq4jctpfrY9zs5FQgtSqzx5ire
-	 eit5+7zWcZZaeXaBSdX0LuuEeYUX/2RTzCPfX/cPFCRHh0/O/Yg+CK1eMtkltHnWxUv/7
-	 kQfzgD+OlcaxTjqa9OGTSctzJBAkwYPu+YeQf5obZacs3yphbfs6yqWVsRai5qVScu6z0
-	 wLhxyxdmF2xC62fhdo5oFO9OKo5jzupuWKbTQcu1puBQwisXerQR3Tjsdzdm05kbQC0zJ
-	 UH7xbX/NS3C3S9XUQkYUEhrAFy0EmSLRUZNtlgkPRXcsgP18bQYkLac36WwSO0NUtkg==
+	t=1798909045;
+	b=bLR/WirvQOTvhb+dJS94TWx1chkKi/PAvRWyw2emjRsv7Ts85MfoGGnZCzD0LWA/pAHy
+	 zDtZI78YQ2tBFfrAe+IdSwgp4WEryweJAi5X8Zbq9mHg72tOTnzPdOJXnk68ULNIe/P+2
+	 5ln3bhF8KUvEP7o/ycAJYCqQFvBrHXSl0DhaTnCXQIk27C09MjHcsapwuVCdhHfNX1Gsk
+	 1Q3XfHFeWICxdZ2n8X7SPBj9kzpsM4cYgcjy4PU61plvIZzzT4D+I/jfBX1Sq7LCsfQe3
+	 3lCn/b4+n2HuysO5lk+B6l+vHMhugDI7Yaz3mq/kKHnrMkpcxAAkgWa6qTo87lBpM4A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798909044;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=nUGLKrepshLdaSkH7s8Nn6OOfAwNZe3KEXFH1T6z1NM=;
-	b=vLMFB0Y2t7Z0tvtdBa0QTAf5DULpBwOE2fugrKrD/C1A4OvY9MZWwyotoE3n1M3pIRgY
-	 oCTis+ykUxHHwxQTzZBLYknuBl1SwTSNRxgMos90wcbax+2mHHbB0V90qYdzLLohSwoPV
-	 Ursl5tbjhpLXxDYSREJGy5dNxK47zDqrnsrSpG5zt9F5t4sSSqlMNvvTJi/IrsJITQ/Kg
-	 x12y6yTOvvZlohc7H08UJHyyyAQI/8f3bp4fc4EZB9p5Z+jdaIlYNc0C5Eu1+Uq1nZABb
-	 tLWIpvyq6GfmP0rM9NvsvTLm76h1nhiaJPh+YaJd6bL2Cfaug4V6Q09oGuxxPaRVLyA==
+	c=relaxed/relaxed; t=1798909045;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Mz+f4Yc/VnPVV9PeKXJ8+b+SL4ep8Qah7xOI36kNyYQ=;
+	b=gtFr+gPrQ5G+pNGquiocSXRkMuPqybxAW6NWYdFWDs93cl5fhxUm2xJRdExnFElKDEHX
+	 HagfGRUeXGtsUwuzDOCsxQ0M2vb9YwgWU4dSbpA4Yp4VjZ4h/xvS2pi05LDI9O3sb2+7x
+	 +h5u8XkySg5IpnUzcF+YD5irdALonovjzPgSL4lArcerGS8NNVkkTMCwYbMM1MnwJM+3T
+	 e9fCpDojtE3k2nsPuUmAvtmOmofHNcMcCYv3sg+eJxlDfq1tO+YdyUFdEM9MpIPYHA1UD
+	 VzH1R5AHYikZwbreT1L6xiBQEgwSJy8xbGiuWuGrDkNwAV12Z95BHtfI6VEBeq3QFjA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2E5951F000CA;
-	Sat,  2 Jan 2027 16:57:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1083D1F000C4;
+	Sat,  2 Jan 2027 16:57:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798909044;
-	bh=nUGLKrepshLdaSkH7s8Nn6OOfAwNZe3KEXFH1T6z1NM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=QXKfkfwpwwvgewl4pF6B0ia4Bgb25DpjbKsHW8P2kKvK6px3iUkpAT5EGtD1LzBBQ
-	 v4mLF4fJ4Cm/ljCnHymVS/fDEcZLpAtNvHXhOMPsGBilrWxtFGk1jHlLzKnGkELFAW
-	 pJpwoySLfofqPAp7i3yZL7hZsaJr+p4O3GLz4Hqqqp9mR0FwdKkjOlq/2C36zHLupM
-	 V1rV9OGNt5VPWplQ/P6BiKOFtTgPCWZfxJxDxyJzxv0zwf1qM4BQ8q5JpTwkgXcP/R
-	 e7VgHUQ2YVWGJQSpjbKy6t51ZdPA+IIHTjcqyNUoqTaF6ijowJGY7cnvaphFf+yTFg
-	 gEV0qtwKbaweQ==
+	s=k20260515; t=1798909045;
+	bh=Mz+f4Yc/VnPVV9PeKXJ8+b+SL4ep8Qah7xOI36kNyYQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ces88Elrw/4oaZ/UXlioJTkrUWrPBGS44Uw4ayUcsdNIBLxowxifJUbMEVbsyrCe7
+	 4gPzgnpv5GdLymeKZDXEUB9wMaeypXSn9+35tt+Szqo5uTSDO2OIt20Bonhxj8zEPo
+	 8uZFSVqx28CHIRZViUNBZY2qqxQp+2JbAevc/QWesVrAiVDBSxZoMjBmc3XsKyqUCI
+	 YkZPBxL8uFv4RjQgfGXzdrjm7IIYkiGFmTyCLid4cpJ1ZClfrVphnS9OHm4U0m1mJj
+	 GsuXNOmxZiHCZj3z6vrZHRvoM9Ro9pu817/69+jTfJZWZoui71VvlhPnAx3t2cosmB
+	 obmKs5LzIKvoQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 785A459667;
-	Sat,  2 Jan 2027 16:57:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 92AC759662;
+	Sat,  2 Jan 2027 16:57:24 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Subject: [PATCH net 0/2] net: ethernet: mtk_eth_soc: fix DMA unmapping on
- close
-Date: Sat, 02 Jan 2027 16:57:20 +0000
-Message-Id: <20270102-mtk-dma-unmap-fixes-v1-0-8db25353f417@gmail.com>
+Date: Sat, 02 Jan 2027 16:57:21 +0000
+Subject: [PATCH net 1/2] net: ethernet: mtk_eth_soc: do not unmap page pool
+ buffers in mtk_rx_clean()
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/0VNSw7CIBC9SjNrJwKpafQqxsUAU4sGbBjamDS9u
- 6ALd+//NhDOgQUu3QaZ1yDhlSrRhw7cROnOGHzlYJQZlFYGY3mij4RLijTjGN4sOLhee3W2bE4
- EtTln/hq1eIXEBW4/URb7YFfaXotZEkabKbmpSZYrOEqhXP4PsO8fPCnZl6QAAAA=
-X-Change-ID: 20270102-mtk-dma-unmap-fixes-7c41d09be25a
+Message-Id: <20270102-mtk-dma-unmap-fixes-v1-1-8db25353f417@gmail.com>
+References: <20270102-mtk-dma-unmap-fixes-v1-0-8db25353f417@gmail.com>
+In-Reply-To: <20270102-mtk-dma-unmap-fixes-v1-0-8db25353f417@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -101,55 +98,75 @@ Cc: Matthias Brugger <matthias.bgg@gmail.com>,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798909042; l=1453;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798909042; l=2290;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=vqGWOrdFBzxsKxgCpc49tJ+vsQiO6NuaDzzaYOyv88I=;
- b=xBOMKC+oafODziW5k3+lcayE0CnO0a1wqd3eP3L5pUi2HJSJ0lB41KBnkyQZ2WEWAOsmab6aQ
- llavGZ12CdjClvYROmE5Cb7c2UkRRBiGGhYtccznH/53ZP4HevT9p6Y
+ bh=3wy9Gy9q3VXHvK2dOHb2bSQXqOprYEji2JC3UYw3jZQ=;
+ b=SrGD0zQcJhMrCHwQj60FMAPeIu+NbOUG4O2e++04Ie6Dgg33cb1GZNzN7dhtYazWLrY+tM812
+ MsL4ZcRuy8qB4UoVp0ZKIYKyjqSGjndSKHH/cJUbT/TyQHvpp1nFtg9
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
  auth_id=1799
 X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Two fixes for streaming DMA mappings in the close and reset path:
+From: Gleb Pesin <dormancygrace@gmail.com>
 
- - on NETSYS v2 and later the driver unmaps RX buffers whose mapping
-   belongs to the page pool;
- - the QDMA scratch buffers are freed without being unmapped.
+On NETSYS v2 and later the RX buffers come from a page pool created
+with PP_FLAG_DMA_MAP. The pool maps each page and unmaps it when the
+page is released.
 
-Both problems are old. The series applies to net on its own and does
-not depend on my other pending mtk_eth_soc patches.
+mtk_rx_clean() also calls dma_unmap_single() on every buffer left in
+the ring when the last MAC is closed or the hardware is reset. The
+address is offset by MTK_PP_HEADROOM from the one the pool mapped and
+the size differs, so this is not a valid unmap. Where the page is
+bounced through swiotlb, it can release a slot that the pool still
+owns.
 
-Tested on a Zbtlink ZBT-Z8102AX (MT7981B) with the net tree,
-CONFIG_DMA_API_DEBUG, KASAN and lockdep, closing both MACs under
-traffic 20 times:
+Unmap only the buffers that the driver mapped itself.
 
-                                 net       with this series
-  DMA-API errors per close       4096      0
-  4 MiB mappings left per close  1         0
+On a Zbtlink ZBT-Z8102AX (MT7981B) running the net tree with
+CONFIG_DMA_API_DEBUG, each close of both MACs under traffic added 4096
+errors, one for every buffer of the two RX rings:
 
-The run with the series was repeated with heavier traffic, with the
-same result. No DMA-API, KASAN or lockdep report was seen with the
-series applied. No swiotlb or IOMMU setup was tested.
+  DMA-API: mtk_soc_eth 15100000.ethernet: device driver tries to free
+  DMA memory it has not allocated [device address=0x000000004c64a100]
+  [size=2048 bytes]
 
-Claude assisted with both fixes, the board tests and the text.
+With this series applied there were none in two runs of 20 closes. No
+swiotlb or IOMMU setup was tested.
 
+The Sashiko AI review reported this as an existing problem. Claude
+assisted with the fix, the board tests and the commit message.
+
+Fixes: 23233e577ef9 ("net: ethernet: mtk_eth_soc: rely on page_pool for single page buffers")
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-Gleb Pesin (2):
-      net: ethernet: mtk_eth_soc: do not unmap page pool buffers in mtk_rx_clean()
-      net: ethernet: mtk_eth_soc: unmap the QDMA scratch buffers
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 23 ++++++++++++++++++++---
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  2 ++
- 2 files changed, 22 insertions(+), 3 deletions(-)
----
-base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
-change-id: 20270102-mtk-dma-unmap-fixes-7c41d09be25a
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 2acadebb036e..5be8b89d7b49 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -2964,8 +2964,12 @@ static void mtk_rx_clean(struct mtk_eth *eth, struct mtk_rx_ring *ring, bool in_
+ 			if (MTK_HAS_CAPS(eth->soc->caps, MTK_36BIT_DMA))
+ 				addr64 = RX_DMA_GET_ADDR64(rxd->rxd2);
+ 
+-			dma_unmap_single(eth->dma_dev, ((u64)rxd->rxd1 | addr64),
+-					 ring->buf_size, DMA_FROM_DEVICE);
++			/* The page pool owns the mapping of its pages. */
++			if (!ring->page_pool)
++				dma_unmap_single(eth->dma_dev,
++						 ((u64)rxd->rxd1 | addr64),
++						 ring->buf_size,
++						 DMA_FROM_DEVICE);
+ 			mtk_rx_put_buff(ring, ring->data[i], false);
+ 		}
+ 		kfree(ring->data);
 
-Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
+-- 
+2.53.0
 
 
