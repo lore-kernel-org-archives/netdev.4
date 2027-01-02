@@ -1,68 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798907418;
-	b=e9qqlkb1yo8Jwg7i6C15WYa13TTKiCy18Q9j2DC7OfBi/uAkmKqM1ED2TQhXRIHIRTUM
-	 B15UKYq7Z1oiz4wUoDCKT0kT9E9vqDfnBZkn0eZOVvEqZ2ss6r74XVij7Toxa+Cd4lHMh
-	 6taLniFZH0bd1bRuun8DX6vRs5MsjZ+UnjmehKP2LYoGXHWrh+eIL5Wuzx9wpql7EIQ7y
-	 EKwv4UCf1hy7EW7iiFQrNeDn4VKfw5r3Jnq3CZ9Mfzhwpd/0uwekoOk+YodqCfNiamC7J
-	 6ro4XzZ0slqm2/dR95ubr2hpRv8OM2vwBU3CsNo6I3UdZQ2FvUH/Vu2SIW+SZOi83tA==
+	t=1798907421;
+	b=NK1eFjVgZTmTA78uNV5rzjuYdVEpfUsgwfr/XZrIRcoOrrTGaKA5NKMZ7xVzi6PPwOiq
+	 f2XQEEbUOC5nLyGLjJiCfuaNGVtRXAEEh+Jk/iLQCLLFoGcNjVyw0Rb83l4OCX0EVvR8h
+	 ahlOl4YfCaekPxePoVZtEwf2qebT3h1b5ZN4QExsxmpUS3m0qQ5lpsKotLeZj6AQP1K+U
+	 n0D1pFlS4jmIwWvmJvPuNZCMSU39/bAgY0004R6XB8lCTpjxtDz2fzWwt2nSdnsMh7phD
+	 uPHMrlV8sw+NSdsB16ifMxsmf0BqG7NWTsUSdplc3sW1SQwzwg/TyFOtyiY0E7xAdjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798907418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798907421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rPHd3gNeD0OdrYkGOOlso9mJUlXpMV445RjG1hNswM4=;
-	b=I04IDeUka+ArFgF6UuFdaiLbMybGo7C8v0s7gXRH+RlGYdzztVnjUR6L5Bd8DbvnLqW0
-	 N88LZ6CPOMZfFiWWS/yVYRjzR+NFNLBARb704HLAVF3K6X4xAEsHKFUuN+WqBO3ZtAA4b
-	 6jQ/ENRD4oI3tvQzAbE0S5YrkCDzkLZeVOx1c5NLB1uahiU44d+TsEzDZqHJ0V2V5ZfBC
-	 AfD4WeBrOMoJyNkmk0sJjpc9fxAaxQrg5lZr9v0651UI7/d1mYfovMgcsbgtdTqS9zpvy
-	 fzY5fjvs8sVjcEj1RBDdAV/L3AHRPu2fIamjT1m5YuAKjfWmthVpESCH7mP/AqSks1g==
+	bh=+LEQ7ArYb1uN9odIzCAC8dfY1jeJy/Yra+FkeV+DG8g=;
+	b=Eg4e/I+30D4AhUnC8MnUXpgocdPb++61VID6ETXnvdHJ8U7zz1KoIyaD1LtJXuqjAZXW
+	 bI+zkUVqOwvuTer6bQkeKDeLQ7U1yGA0iUlZCMvf47j/cwbK6q+Si2fiDWcqNTeiFPOX/
+	 QP1CV0xpiasKL+D03yhdv54T3vXjDnhNQ6Sa2OzonlvfT2t3T8BStdGvdMHJrk6Ewdva0
+	 kLWAoPSnLqICW4qwxDPnecLQbTt2JBjjro0YdUNnYiwVKp8TQGyfkEJbBCP3lujUEIOgd
+	 QNG8GOG3ipV30LpYt93JPYFTXyQdoUxwsNdR7FeT9U/m8chWb6TSx3zILex+7AqoUww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjEAtb5Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a05wYyy0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4297606A31F;
-	Sat,  2 Jan 2027 16:30:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65894606A69D;
+	Sat,  2 Jan 2027 16:30:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjEAtb5Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A4621F000CA;
-	Sat,  2 Jan 2027 16:30:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a05wYyy0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF6D1F000CA;
+	Sat,  2 Jan 2027 16:30:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798907418;
-	bh=rPHd3gNeD0OdrYkGOOlso9mJUlXpMV445RjG1hNswM4=;
+	s=k20260515; t=1798907421;
+	bh=+LEQ7ArYb1uN9odIzCAC8dfY1jeJy/Yra+FkeV+DG8g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HjEAtb5YYhWNJGHQ4VnDEVWtm03N5CmT3rHEf3dd9pITmC65YxG+0tWTXHD62alAs
-	 A5Kz3BBpvNp87IzFaPcN24wYf070xloYpSbBpwqrQU6rQNEzcZolmiVoACpl/XHRXj
-	 q/iPKYQBHAA8cff4qlLFQdykJEfPBPOwNp/Ylk2AlPNBS0YvQL2MTZgZNPCYwjJHCF
-	 3Iey9AJLe1ck241R7QU6V0QDIWkPLP+bPBoNmgRthGXrg9uovdiLdEfQcAJCdKUjUC
-	 AZf0/TeSs2KE6mEIsunioU54KZf9W6RPruOsqXuX581o52FWUfO35SJd5d1LVAfiir
-	 10lX1H/8Cwagg==
+	b=a05wYyy0638SbGce2zTffORoCT4bNLu35LifosnWP6Eq6xe/fSkZitJHhB2xgUJEl
+	 1VVZLpm0wYMKFWz2bTAdYGE0UgpvotCaR8Plwp9j0CViJCRIzi0IRPZ0TzoenbDXnt
+	 kh1toJa+9+GKaAthLlvQdLAJA6vvyAn1pyL/DQUJpwUqJ/ASG4kqblMIiXTxj16h+z
+	 tX0EyghIhsD1ODz5b75ERGowPMEh8IXmmknkBFedH7v/iE0K57qLCVPwDTfZU63AA8
+	 OoTTzbtFJ1nHAgPoz8sWmqO87/bK37pCrpJvGNeBRwzcNJDVpXwCwxcnWOPWFnzWgo
+	 fPk27cjlw0T6A==
 From: Sasha Levin <sashal@kernel.org>
-To: Robert Kolchmeyer <rkolchmeyer@google.com>,
-	stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Haoxiang Lin <1328216639@qq.com>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Pavan Kumar Linga <pavan.kumar.linga@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	intel-wired-lan@lists.osuosl.org,
 	netdev@vger.kernel.org,
-	Joshua Hay <joshua.a.hay@intel.com>,
-	Emil Tantilov <emil.s.tantilov@intel.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Kevin Berry <kpberry@google.com>,
-	Brian Vazquez <brianvv@google.com>,
-	Madhu Chittim <madhu.chittim@intel.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Samuel Salin <Samuel.salin@intel.com>
-Subject: Re: [PATCH 6.12] idpf: avoid calling get_rx_ptypes for each vport
-Date: Sat,  2 Jan 2027 11:29:57 -0500
-Message-ID: <2027-01-01-1-daily-reply-0006@kernel.org>
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Shirong Qu <qc_n3ep@outlook.com>,
+	Yuxuan Liu <lyx050800@163.com>
+Subject: Re: [stable] Please backport commit a970e67a3d50 ("tcp: restore IPv6 operations when reconnecting a reused dual-stack socket")
+Date: Sat,  2 Jan 2027 11:29:59 -0500
+Message-ID: <2027-01-01-1-daily-reply-0008@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230182527.1119071-1-rkolchmeyer@google.com>
-References: <20261230182527.1119071-1-rkolchmeyer@google.com>
+In-Reply-To: <tencent_688698AF7F82B632A5A8F130C9FA8B051E08@qq.com>
+References: <tencent_688698AF7F82B632A5A8F130C9FA8B051E08@qq.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,10 +68,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 10:25:25AM -0800, Robert Kolchmeyer wrote:
-> commit 822cd0923344f03bb568f8a675fd1b955f9e858c upstream.
+On Thu, Dec 31, 2026 at 06:03:01AM -0500, Haoxiang Lin wrote:
+> Please consider backporting upstream commit:
+>
+>   a970e67a3d506df5cde346100bfa6a81ff32ca72
+>   ("tcp: restore IPv6 operations when reconnecting a reused dual-stack socket")
+>
+> to active stable trees.
 
-Queued for 6.12, thanks.
+Queued for 7.4, 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
+
+On 6.6 the tp->af_specific assignment is under #ifdef CONFIG_TCP_MD5SIG
+alone: tcp_sock_ipv6_specific is only declared under it there.
 
 -- 
 Thanks,
