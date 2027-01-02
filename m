@@ -1,98 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798912431;
-	b=I38KjulIwGtqaWGNfsYxZD29tXgXw7oU1iZ8uiJ18L8/CKzD7AAmdHfdog0d/83TTalE
-	 0L4HkecJDUfuhnajMRpw8y0XnjKZTjzcXWjAu8AC6gPRPQWApnKL4JSLGHZVAStGyv74m
-	 PhAYzW9C4GAk0SM7PoMOpHut+5gxbFaOjh0DdvVy1fXFU0Q8yzwGo2xleO57cxglpy0Ir
-	 ibCTzEJ9QqCI/UBCqvvv1N6q6SNnKHtY0WuQdONvOIa0OVCSOgIVX4KFOla14p2Qer/Ls
-	 7dvkNf/AOb7nvlrXrli+XNsulesxanB26GjJCDqofNJk9zpzz+CN/wxykXhOAweQPCw==
+	t=1798913982;
+	b=4+RHFrJDSRhPdFjDnUmAMjABWfcyxqBP+/D7EphcAueoB68DMqJm4YbW8fU2uT6c4OUc
+	 RKKUw1lSvkrjvCDQsPr7xFtRqLyI2YtspKZD3KGrSRMys1M0LsWIKGatVO66e8SakwJaO
+	 41XFDamdlbvAMMUqC6Am2oWsfjOo+Mw6W6tVm75s53kKThF67uFFVGmhP1fdL1GI+UpTA
+	 +6/fOPN/FEP5yE5Qcj0S/2tx0KLUsrcil3hF1kLX+LABi56ZL4dOFt5xahgKnjmMLLQaA
+	 UqOYlfPr9zix8T9GFi7AfJZ3NwjG7dUjCRvdIvtIVIYbQcSwDzRInPQ0BxedBLgc0ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798912431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798913982;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0LQCg8PoWqY8oJFpDW0+iPOotAHz8VJH4FhNW0QJHIQ=;
-	b=K/lwWGsNw3EilHj57B0jq1763uBEqvd7F4o4uYPO7jWl/ZSmsJLRatCc7K2DpSZ1eyuV
-	 trDNdD5cbJ04xRVZunFkhUVPTfuQ2Vgj3rt3MPDXqCuV0HKoDo0/MHPkoT2y+AbCTF+aq
-	 V2l3B0lQ+z686nXbzGULNGXhn5Y0GMt3fKD2EVjvB4+RLWm0NdL+VH00iPNNI9uFjQH2w
-	 PJMBOAV/6N/IQA5GFOqlv0l/rLMYNaLbtcUCNrvMK7v1F0cdioQmudLSk7yE8/vvVqBWH
-	 9GXa023NBsElHmu0CZsSicTYaNit46dXsgIPGCsS2G0aLwJXkFH/Hj3JrIKXoid5Mgw==
+	bh=lVDj9wsNF3b/3AciH1HfxMvknthmUd86Ee4kkCmeqn0=;
+	b=a82EbKsg0i9OptXa4qbyPnTr7btZe4rmbTCZvziH4+2wN/BYX9IaOG5B0bcT4UT+nV8s
+	 fQkSx7Ao4b5FDVFeO6dOx737f71jb/Ll2ypI08o+zz1TlwXrV21yn2GN/MKnYqqwNJThE
+	 GNpBtCeAGokLyBUyrVdkhKdxVOkEIJWXkzDKbQlbehZLHO9ShtgV9oTw/xytMhVDwCE7P
+	 kZKfZiyGcNTP6UGWuY6Oyl2EsOUeBiVPuR3/4toj2Pt3aV8cpSJXLQHY0vZvEsKxXvbNf
+	 qbb15j3JN4kmnsBDNCFsZHR9P5IGl5qLeadWDOdJXs7D2N/rB07P3BVgngQ7Na7ScgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RroGFSvq;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huQ+EYdG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF41606A31F
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 17:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCF41606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D78606A31F;
+	Sat,  2 Jan 2027 18:19:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RroGFSvq
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so3305444b3a.2
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 09:53:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798912430; x=1799517230; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0LQCg8PoWqY8oJFpDW0+iPOotAHz8VJH4FhNW0QJHIQ=;
-        b=RroGFSvqKuVI858zZpsQB4zewf4t1639BB6KpkTYccpjppueQD2Taypz033zUS35MR
-         miELJXjeJYsfzUjyxnfkk5+vFMKRSZF3yROrpHO23PsksU/ICqr38aeLyFV0Qo2G4o38
-         /ISYYM5M21NAxZZCyCbfwXWGRkxhXOdGiQJmsVj9d2NjzxtjcqI9pgTp9FEtW4j6hc6u
-         0/lVVi6L2dH/wFkd9DPGHIe7iQ4GxqxH34IPmnQIEw55mBc8DHqJJQSgtdfsUUywTnDq
-         9t+u++4CwCgzlykLoq2uVwn27KlGZPZr7rd+hPuVZhgex5CWGDSdND74tE7OR8QJMS+M
-         5U/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798912430; x=1799517230;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0LQCg8PoWqY8oJFpDW0+iPOotAHz8VJH4FhNW0QJHIQ=;
-        b=B8n+XaIgqxV1woMCUzmmEv5rp0D60ynsGaNhGJ77d+PXs2ZC4LGZIkMMvuYiBJUDbU
-         Uw7Ad/imFk/cMMOH6/E1m1gavD4A/nniW+ORv7Fa6FGuXgGmrTsq2VWzvj4nCWUHlJ93
-         ja/2jdBBQpbmffRrbzZpbbGfTNUHsOK7GOQsGUiclKBcPTswewdmGCWiRZlhhTFn+3f9
-         WoY2HToJ4bx0Vhe1dzXE+IIObWurvRC/N2IBAFeT6mkWjMYYmaKsGDf1XENAPfX08Wyg
-         7FYTuIOXPA4mDoantdkgrtIushJBiJ6UcPxg/7P1UP5+9jH+UmHnGBSxs1iUVCsVHM0E
-         ujpw==
-X-Forwarded-Encrypted: i=1; AL+hErF8dEIJTEGzK/7jLKL5H/UC/C7iBMlQ0/vctwMpvt++pPYRaRmVgdZWXemtJghLxOlFnBweDmM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfV2AbFpZLyBSrfkyHPHr4jm0RnwGimIkiA9QovPtflstJTmZR
-	SGuJ3YMR7SmsIbKUQ8jNj8EaQnC4CLQe5kgcDERgTA9s3k5KKGJZi6Vv2i2kihzb
-X-Gm-Gg: AZFdTZc7vm6o2w+gbi2WZGuB0stqngto6B8pFObS3hRiMfJJWNwmrNmbVEVxCc7dCrv
-	jE6Br45XBAAk8k8MO+4M2+aD4akppelW0VRSMXOJrmCGS5P4AicmawxfeQiZB23EDfOUij1NPaN
-	iYtq69gJtOYkiEenPamuO37cxgC8Ov/rJPpEYl/Zcol784m0lTptT58V1meWPI9tChZCMiMkeVn
-	g6Tlnk3MP5pqYawz1821mL8kxnFvfM7bFc9EWPbZk2vzPvvT0uLD3WHisrzn2fURmhGDWNtfU/l
-	oU57wXvYWOSdYjkNeIPihWt2bTYUR03+kb4UDB63qpY4PpPIAeYMMMYeUeOApBue3mKTK6Obxqq
-	32CB/OFWkWhro+eDxNZPw8tsEN8Kei7Vpz73lsvGG5RqBlOYHJjhIWFn6VKpmZUA4kkLPPq3xAg
-	0R8zNoRPJWKM+SG4yb0E6HfC0LDXx6MzfzzDhtB57ptgbnqoU81JV3nmJqo0WK4pPd4YOkrOpp6
-	S2D4XOrkId6Pe/MqzUFOvOT7m7zdq6X8C2EP0DHK6mdafunfwcJgyB4/EXbF7pR57UOpz1W+zfu
-	rCKqriwbrO2nN23K0/rJhHVnwbf0qJNk+U+YVCXdVirw2FD2ABhvTxCEGCqulyT2VdtIkYzwEyo
-	6X85dgT8Pa5MV9EtDb5wPUA==
-X-Received: by 2002:a05:6a00:a0b:b0:8e0:8137:5277 with SMTP id d2e1a72fcca58-8f2749f7a17mr26247115b3a.0.1798912430059;
-        Sat, 02 Jan 2027 09:53:50 -0800 (PST)
-Received: from blacktop.gemsbok-skate.ts.net ([2406:7400:51:ccb2:c2b6:f9ff:fe77:10a0])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm31045202b3a.21.2027.01.02.09.53.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 09:53:49 -0800 (PST)
-From: Amaan Cheval <amaan.cheval@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: recompute gso_segs of untrusted packets in __dev_direct_xmit()
-Date: Sat,  2 Jan 2027 23:23:41 +0530
-Message-ID: <20270102175342.687162-1-amaan.cheval@gmail.com>
-X-Mailer: git-send-email 2.49.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huQ+EYdG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3247F1F000C4;
+	Sat,  2 Jan 2027 18:19:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798913982;
+	bh=lVDj9wsNF3b/3AciH1HfxMvknthmUd86Ee4kkCmeqn0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=huQ+EYdGvHoiBjq8g+L9Zfk1l1QIbY0MAv9qa9Y7JkXdkAalonx704SDnEBAHXmXH
+	 KWTMysddpN4HNTlSVMnBvpQznAZLBl/nF5dHjZh4NVnzET1vIA1/CWfVdvG2Rwuc4g
+	 SWwFCwogadow2o1COMwPTRpIP7N/gPk5NSSlWxPz9QkQPsOrwLBkrI2mV2rn0C4Kj0
+	 G+APx7OhfhcLuMMuESX0i+nUZjowqBejLF06gEqsfqmMnSgwP3+WWIdwme/T464saJ
+	 raNMmmQP6mY/Q5vQuQPn7t+GCvAsLD5RKQZXcVkd1/1DNwcCSVXIa83wYgWuj3bO8+
+	 aQXug0Fiwec8g==
+Date: Sat, 2 Jan 2027 10:19:41 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+Cc: "Andrew Lunn" <andrew@lunn.ch>, "Alice Mikityanska"
+ <alice.kernel@fastmail.im>, <bpf@vger.kernel.org>, "Tariq Toukan"
+ <tariqt@nvidia.com>, "Gal Pressman" <gal@nvidia.com>,
+ <dtatulea@nvidia.com>, <noren@nvidia.com>, <netdev@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>,
+ <bhelgaas@google.com>, <robin.murphy@arm.com>, "Saeed Mahameed"
+ <saeedm@nvidia.com>, <leonro@nvidia.com>, "Mark Bloch" <mbloch@nvidia.com>
+Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
+Message-ID: <20270102101941.535cea57@kernel.org>
+In-Reply-To: <DNIE37UTIXRU.2AZ8VFTA3M6F9@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+	<20261207205900.4033348-12-alexei.starovoitov@gmail.com>
+	<79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com>
+	<DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com>
+	<36dd9228-a594-4f16-b5a3-486e84bcedfb@lunn.ch>
+	<DNIE37UTIXRU.2AZ8VFTA3M6F9@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,74 +69,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-A GSO packet built from a virtio-net header is marked SKB_GSO_DODGY and
-has gso_segs == 0. On the normal transmit path, __dev_queue_xmit() calls
-qdisc_pkt_len_segs_init(), which computes the real value before
-validate_xmit_skb() compares it with dev->gso_max_segs.
+On Sat, 12 Dec 2026 02:13:41 +0000 Alexei Starovoitov wrote:
+> On Fri, Dec 11, 2026 at 04:08 PM Andrew Lunn <andrew@lunn.ch> wrote:
+> >> things working. I recall few debates from the past where some
+> >> people argued strongly that it's impossible or very hard to do  
+> >
+> > If it is hard to do, why do most new drivers actually do it correctly?  
+> 
+> It's not hard to write. It's hard to test when code runs only when
+> an allocation fails.
+> I don't recall drivers adopting fail_malloc hooks.
 
-__dev_direct_xmit() skips that step. A packet socket that uses both
-PACKET_VNET_HDR and PACKET_QDISC_BYPASS can hand the driver a packet with
-more segments than the driver said it can handle: gso_within_dev_limits()
-sees 0, and only then does tcp_gso_segment() fill in gso_segs. With
-gso_max_segs set to 16 on a veth device, a packet of 60 segments goes out
-in one piece on the bypass path, while the normal path splits it.
-
-dpaa2-eth, for one, sizes a per-CPU array by that limit and has no other
-check.
-
-Call qdisc_pkt_len_segs_init() here too, as generic_xdp_tx() does since it
-validates its packets. This path doesn't send packets that need software
-segmentation, so an oversized one is now dropped and send() fails with
-ENOBUFS. As with other packets dropped here, a PACKET_TX_RING socket keeps
-the frame at the head of its ring. Packets whose headers are malformed, or
-whose estimated size on the wire is over QDISC_PKT_LEN_MAX, are dropped
-too, as on the normal path. Other packets are sent as before.
-
-Found by code review with an AI coding assistant, which also helped to
-write the fix. The Sashiko review bot described the same problem in the
-thread linked below. Reproduced on veth under QEMU, without changing the
-kernel. With the fix the 60 segment packet is refused and a 10 segment one
-is still sent, and the psock_snd selftest cases give the same results as
-before. Not tested on a physical NIC.
-
-Fixes: d346a3fae3ff ("packet: introduce PACKET_QDISC_BYPASS socket option")
-Link: https://lore.kernel.org/netdev/179370865864.488856.15971001209426521133@kernel.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
----
- net/core/dev.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 307c78b6c..6c05b796b 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -5155,6 +5155,7 @@ int __dev_direct_xmit(struct sk_buff *skb, u16 queue_id)
- {
- 	struct net_device *dev = skb->dev;
- 	struct sk_buff *orig_skb = skb;
-+	enum skb_drop_reason reason;
- 	struct netdev_queue *txq;
- 	int ret = NETDEV_TX_BUSY;
- 	bool again = false;
-@@ -5165,6 +5166,13 @@ int __dev_direct_xmit(struct sk_buff *skb, u16 queue_id)
- 
- 	skb_reset_mac_header(skb);
- 
-+	reason = qdisc_pkt_len_segs_init(skb);
-+	if (unlikely(reason)) {
-+		dev_core_stats_tx_dropped_inc(dev);
-+		kfree_skb_reason(skb, reason);
-+		return NET_XMIT_DROP;
-+	}
-+
- 	skb = validate_xmit_skb_list(skb, dev, &again);
- 	if (skb != orig_skb)
- 		goto drop;
-
-base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
--- 
-2.43.0
-
+page pool has a alloc fail hook, there's a HW drv selftest which
+exercises it so failed restart should more or less work for all 
+major vendors.
