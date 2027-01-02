@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.80
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798863644;
-	b=dJKn2deo8QN1S3ceHIwoOab/gtXOYLVSIXO7BA5Cu8PD9Lsm82FKyAML/BW3QnIqrQt5
-	 x8cZ6f32aWhmEwL7sn1BWYA2YcrAz4yA5HRxysIpntY5DOvYwlB+OaJSLzqKV2lr/zcWv
-	 E2HfoJov5RsxUmEsC0z+UdZ+qQTY3VDy3IDQgVxwigu6IjfQhtsg369fkWBMQ5TidoRGF
-	 Ip3WonN8iKC+5gaRd6W0I1v2Y/dH+pN9r46gyK3DmwrCab54iN5GZteeT37pN42shLfDM
-	 c2kS1DiR4HHSfYaXW10oFf4T31K3/M3Ol4vfYPDogATk0Zm/bcHwrIIQXcd4VeRSrNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798863644;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=2GnlRSGJXDdwzX0FbGi55kIPDpHxqpjBevbU/lATRuk=;
-	b=SV6n9dLcJ3n3ngtIcuStoV+5S6HkV5HGjbpxq726YJRwP7SWcmkdLEGvG+urwO4oGPNc
-	 dGuz1StRSYG4JO8InybvvdrLL3xyhze3/BWvvqvTKDvmkd8vC/fK3xLYbBq62vC6n4oOQ
-	 WyVpyR9r2QRFsytJhnCSKXJKbgJCrq64UzydBpj2TQev1Se+Ho5W64HitF+OK6aMBzLKS
-	 09FyU/rj7K1BL38fuW6k+h+1xECFX1fHFErNmv6maahdJ6LyGE6J5hE5uzU+/qAe8XwCf
-	 sZCRrnz4h5AcsLnna+QD/4Clf3qROHAL9V+aOq0+XAWWwbREifnmGK6jN75CXLqQe7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.80
-Received: from mail-ot1-f80.google.com (mail-ot1-f80.google.com [209.85.210.80])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798864706;
+	b=HX0pU0F2IOFT/Feluteo51MxGGE+d04KELHv7xGnt7RYgYgIBvhbYu4ZwbSh8gdv1Zay
+	 BS25SgMVr2NjPGsJ0yNsr/92LUcvwv48Hcd0ioQi+K7jkrA3RmrDLUHac0sywEAQr3pwR
+	 zDZ/c3hBK4ICSbWtiW/x/VBT8qnHxxrynracWCvhA8WXOFg+ANekd4vHhTdUKFnnfTiFj
+	 ATTx/UHe43v8SjMjYGZ0QV2ihS5zVPPupbKEja5waIdo16k6+R+sjy6HCRK74Nk8CmLaG
+	 NKBJiVoSBwM5DHO7NDh9JNF8nK5+baR38ikEMV79xtRzJ0PYemhVrgMLLd6lJ0t8Zwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864706;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=S4VZoXdZ4Ta978mhZAmtDUjsyygCAyM2TkLuJp6l2Rg=;
+	b=ukDXd4jhEZjAmjt9DXOaimGe4OXq1v1nw8Aq17D9kBJkDMyqjoIvCvbX0SkPjJRj7rRX
+	 yx2r7g0ij0SS4wrq/y5R9d6fPnci8OA3yHxDVXOFhcUeU8unLTGQZHoGGEI0JrpYT+E4x
+	 Wm5ZefKcsBMv3OjOkabb0U4TPAEScDwgWYW05HojepOica38ev2q5CthO0kH3F3sRKT7X
+	 jEJU0xNymemPHK9x7CwDyuZvyzFU7cw5NDpRPTqZMnMSUE2Ot7+hjvjNajOB6KGOiqDPW
+	 0Mt5Bmj2oBUiVYS/vqWtE+tl4BgGxNx4SX766qao1kHcCHkQU1h2C2LyjNVpSu0YCDQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RftRHvMY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF4E606A31F
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 04:20:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF4E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f80.google.com with SMTP id 46e09a7af769-86658b5223aso7973483a34.0
-        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 20:20:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798863643; x=1799468443;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB0AB606A684
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 04:38:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB0AB606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RftRHvMY
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94c71ef500aso749512485a.2
+        for <netdev@vger.kernel.org>; Fri, 01 Jan 2027 20:38:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798864704; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XVGLRnVh3AUr4nIn3V1CyHiBX7e67STSa8u1x67lzKH0rDApevQ6xboyvorucAJ1WS
+         waPIIZCnp9jtKWxzzMZiF6s4HfSs8/Ig2CjavmQbnAJnAjErsBNLv8B8pe4WrK6uPdDA
+         1u2k+oI7lQDpjzHad/7ieX1jbirkn90PHf7bmwqKI104uXE1MeFq0/WRuGGKYw+WacLg
+         kawhbUzwu+GECqDMEl9hntPPeAMPfVtK/Ms6DDz6kf8Xvj7JRjGQ8Hidodvt61NO8xKB
+         +wV+HoO8lft4ZGdlt7aKGiBmyg2LrSB3ARAVRw74rLmk82OsqdlWcJChgo/SgGY7bjN1
+         j3yA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=S4VZoXdZ4Ta978mhZAmtDUjsyygCAyM2TkLuJp6l2Rg=;
+        fh=pViwyumFsx/SdC/sudpNytfO7kxeUTiDg0zFBVWueE4=;
+        b=N8vanIRKRxFznZgxV8qJYynrLYlOkcNfdCLU8mHOslr97U7H+Bm05lETpjupndYvjB
+         ZrSMpVg6yYf1WAMwQySyuOROExXpABsW0TSZMtBRS7egEY6V1gbev/WnBlWEoH70SJqm
+         JwV+Y0szaXKN4eAG/2O2lYumojlMvLxGHj7pX29XBfrqQJrrb7EJmti1D2gRiESvcyAT
+         K03sYNN0GTX0UebczU96har8EvLDwWa4+n21XjU2IaSw51x2Hphv5/nie5lZ46C1MAHB
+         6WD1eyOLz5rxJ2wgOS8OR28ayHzoQJNvUxGq7mMccWq2jVRbLPSCahz2JJfwYySgs13N
+         50zg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798864704; x=1799469504; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2GnlRSGJXDdwzX0FbGi55kIPDpHxqpjBevbU/lATRuk=;
-        b=BmbngXbqoVmh3Xr5hxIU/jo3PwxVMQpmJZXHy6HzxeTiVqblSsctd3IE5Z7+EneeCy
-         gCTjpGTj0ulbwnXRBMxEnceLeiu2XcRxV8iVW9bqbzkeH79Eof1Ug0QLXSl6JHcjuZOG
-         x1wv6jxtGSGME+DHAFmq5a/xUYP23GPBVcwOr6QDgW+2Hs81mP+H9PQvnj7lkBeY4eH+
-         ORe/jNHhu9mT7x0+5OjUXtcvArWJ1ZFrHhXG/6zvesdwFm3xlYg3m87QebZEiCQIU7Xo
-         V9fVzGICMuLtehRi/l6cqLEFp8Tt13w3ufB1O90ZH9p4OVw2WTWtlf7BCf1BpEPHhd37
-         OF7A==
-X-Forwarded-Encrypted: i=1; AL+hErHJC98vXjJfD5Wddrm1LlVQofU/EVbFR2XjKvgYVQXHY59rLT9uA9uRh758CPJG7lM2exH4s2o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHygRQgogeu38Kp7/iNwnshATFeNEce5aUzEF8yOjHI5qP2Qs5a
-	L++Yg+ZgAAFHpLZR/muYkygDmywRKfL2xvsJbXhGR0Wya0GzUeTa5aXW6qoi+Drk9ZPXYA8Mrwf
-	WBQJUiGhv23Qp683+jAU7krSlooIPHE+gJdbjqCW2btkSor4mxqN9FuwoUPU=
+        bh=S4VZoXdZ4Ta978mhZAmtDUjsyygCAyM2TkLuJp6l2Rg=;
+        b=RftRHvMYQbUP5Yju/fS8u6KtuFvNqig3hEcOFOAih1CDafR5DDHme+znrf9uAeDMi6
+         oItMA/AEE17GzToCvj1Ck83lEl0HAkXkdGBIPs0cV3TJzj/CTroYgEyqIdB11khq/ktU
+         7FvxSu/oF3QwSZa2QbWH662Dd2ApbEvRDI9QlXdQ9QohHFaerp8KGmyQRGiA9JB+5yqV
+         dxO8RI83RPJ8lbo2OL+EhR5X964YW9PbaAVBXjjM9z7K7Iedj1sLgjtAA33mvv8c50lK
+         G39JBEpEpWjqvQZQ0uVjT3xOCS929Yp1vB97t0TDIxv1TDOjHPtJZCw7bY6FKYdsl4Jk
+         p9ew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798864704; x=1799469504;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S4VZoXdZ4Ta978mhZAmtDUjsyygCAyM2TkLuJp6l2Rg=;
+        b=aXZFjifbiCQA+OwhbeejFlH2Fvd2OzqP7apRiWWBYU/T07WqCX7o5/9LMnnZ9ot2wa
+         yWWuYuP89jVaJ6Fsi1U5w6CyDcH3yHLA71MMODyRAsTRh8gKqIvCygey7aUVCxRCHnSK
+         z+gspwB7rTDMIz39UvCNlW9MC43SvgwtiHOiiJMA9oj8kjqMUXsyUpYBBff/o2FmEYv3
+         cNyscXegbdFArBLsTQdS3AY6Hd3LEmrGbXLLhPdqdPykftQH3tRbdWlDBq79G7L0Uu9O
+         gWymUiZZDc1VMD18ZkPz6F0pKWuULpJ0ramRKZynw96pJskHKwI2go7ib9E4qMqGU4ps
+         ghdg==
+X-Forwarded-Encrypted: i=1; AL+hErHU9s1rO7NSMewgd83zjhuwCIWYYOEUuzJcQF+wswWIiwmxAJPx4w0UqGkQqbBywvcerieAZuo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1api2D7GzY0fzYIhvkDwwmc8XIQfHitLFgRyJvwDiFqUgVa/x
+	F6fcedg/l2wNfKVcBW3JKp6PokE9H5t0QhwylC2OO6PWC3NMISbw+qGVetviBalR1PiU371teOc
+	LN2S3sua1ypoB+XNLDUWK551rgodrbhs=
+X-Gm-Gg: AZFdTZcx/gK/Amxv5JVlX9OMKZEw8ppXUy6CmsdqcFypBDZ5cz+kOXP0L8aTekH16IG
+	qqZnKX6Gv+IbypfDpqiZJTgR2SSrSTqHjkBzxwAaMSsRddeorFOW/KwKNUMEEhF2Zd9l/KXfnwU
+	8894mr18oZYmFR6t3XAVHYD67FFRk4vUPLNBD1HNM3qzG34o1uv69FjkqlcypeOzgYChqbWt9kr
+	mtPLUD3ObjY0b891Fsd7JuGpmkD4oUA0QtDy/pooNiW8xI1YGATcsK6gQHfLm6a/9KY6ttsWu5i
+	RtXq9M0Fu0x8Mudd3la2SQ07VyiOaCMK3X/yWAuZxX4e0Jvfu5mbxtoeN4HHQIsDlREZfSwop5V
+	X1B9vPjME4XmvNNZRKK70u99ISt7yXuLB/6kkysyzXrw+3X9CTcgDfyx6pw==
+X-Received: by 2002:a05:620a:a8cb:20b0:953:3dab:e00e with SMTP id
+ af79cd13be357-9562d842adamr4224112985a.31.1798864704148; Fri, 01 Jan 2027
+ 20:38:24 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,191 +103,50 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1207:b0:4d6:9133:cfee with SMTP id
- 5614622812f47-5892e28e6f7mr23629796b6e.51.1798863643356; Fri, 01 Jan 2027
- 20:20:43 -0800 (PST)
-Date: Fri, 01 Jan 2027 20:20:43 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b387b1b.6a70fc7c.20349.00b1.GAE@google.com>
-Subject: [syzbot] [tipc?] KMSAN: uninit-value in tipc_node_create
-From: syzbot <syzbot+4a6ea4b385bc01f22cfc@syzkaller.appspotmail.com>
-To: davem@davemloft.net, edumazet@kernel.org, horms@kernel.org, 
-	jmaloy@redhat.com, jon.maloy@ericsson.com, kuba@kernel.org, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
-	syzkaller-bugs@googlegroups.com, tipc-discussion@lists.sourceforge.net, 
-	tung.quang.nguyen@est.tech, willemb@google.com, ying.xue@windriver.com
+References: <20270101134009.45637-1-physicalmtea@gmail.com> <010001a2d44ff7c4-1539f6b1-1131-4d53-bd24-2f6d0b4d3956-000000@email.amazonses.com>
+In-Reply-To: <010001a2d44ff7c4-1539f6b1-1131-4d53-bd24-2f6d0b4d3956-000000@email.amazonses.com>
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Sat, 2 Jan 2027 12:37:48 +0800
+X-Gm-Features: Aa3M54q_b73ynHg3ByNm9_m43s9nfAYrXmlGnxukX2Dv36hMt-GYRzJSyrM1Y4M
+Message-ID: <CAJwVaM+9Hsto5xOScQ7WTx2yLXGaQW3aDC1zdLLchm5Amh43qA@mail.gmail.com>
+Subject: Re: [PATCH net] vsock/virtio: trim consumed offset bytes in read_skb()
+To: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+Cc: Stefano Garzarella <sgarzare@osdev.it>, Bobby Eshleman <bobbyeshleman@meta.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
+	kvm@vger.kernel.org, netdev@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+>
+> On Fri, 01 Jan 2027 13:40:09 +0000, Jia Jia wrote:
+> > A partial SOCK_STREAM read advances VIRTIO_VSOCK_SKB_CB(skb)->offset
+> > without changing skb->data or skb->len. If the socket is then added to
+> > a sockmap with an SK_SKB verdict program, a later data packet triggers
+> > virtio_transport_read_skb(). It passes the full skb to
+> > sk_psock_verdict_recv(), which ignores the vsock offset.
+>
+> I can confirm this at runtime. I tested on mainline (4282ca8931bb) over
+> loopback, with KASAN and lockdep, and with a verdict program that returns
+> SK_PASS. The test reads a part of a packet, adds the socket to a sockmap,
+> sends 10 more bytes and compares what arrives.
+>
+> Without the patch, the bytes that were already read arrive again in all
+> eight cases with a partial read. For example, with 400 of 1000 bytes
+> read, 1010 bytes arrive instead of 610.
+>
+> With the patch, the data is right in all cases. This includes linear
+> packets and MSG_ZEROCOPY packets with page fragments, cut inside of a
+> page and at a page boundary.
+>
+> Tested-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+>
+> Thanks,
+> Ahmed
 
-syzbot found the following issue on:
+Thanks for taking the time to test this, Ahmed.
 
-HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=101b6a87580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=460eede322bee63d
-dashboard link: https://syzkaller.appspot.com/bug?extid=4a6ea4b385bc01f22cfc
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14f3a7b5580000
-
-The issue was bisected by AI to:
-
-commit 25b0b9c4e835ffaa65b61c3efe2e28acf84d0259
-Author: Jon Maloy <jon.maloy@ericsson.com>
-Date:   Thu Mar 22 19:42:51 2018 +0000
-
-    tipc: handle collisions of 32-bit node address hash values
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=2ac22962-b89a-4514-baa1-55f9691ca0dc
-
-AI-generated root cause summary:
-`tipc_msg_validate()` only guarantees a basic TIPC header between `MIN_H_SIZE`
-(24) and `MAX_H_SIZE` (60) bytes and `skb->len >= msg_size(hdr) >=
-msg_hdr_sz(hdr)`. When processing a `LINK_CONFIG` discovery message,
-`tipc_disc_rcv()` (`net/tipc/discover.c`) does not verify that `msg_hdr_sz(hdr)
-== MAX_H_SIZE` or that `msg_data_sz(hdr) >= NODE_ID_LEN` (16 bytes).
-Consequently, when `TIPC_NODE_ID128` is set in `msg_node_capabilities(hdr)`,
-`memcpy(peer_id, msg_node_id(hdr), NODE_ID_LEN)` at `net/tipc/discover.c:223`
-reads up to 16 bytes past the end of the received packet data into uninitialized
-skb page-fragment padding (or `struct skb_shared_info`). Those out-of-bounds
-bytes are propagated through `tipc_node_check_dest()` into `tipc_node_create()`,
-stored in `n->peer_id`, and formatted in `tipc_nodeid2string()`
-(`net/tipc/addr.c:117`), triggering the KMSAN uninit-value report.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=4a6ea4b385bc01f22cfc
-
-AI patch candidate, your feedback is welcome:
-tipc: validate header and payload lengths in tipc_disc_rcv()
-https://lore.kernel.org/all/6a43da52-44ea-43d4-b673-ab892ae8ee8e@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+4a6ea4b385bc01f22cfc@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 25b0b9c4e835 ("tipc: handle collisions of 32-bit node address hash values")
-
-tipc: Started in network mode
-tipc: Node identity 4, cluster identity 4711
-tipc: Node number set to 4
-tipc: Enabled bearer <eth:tipc_tap>, priority 10
-=====================================================
-BUG: KMSAN: uninit-value in tipc_nodeid2string+0x866/0x970 net/tipc/addr.c:117
- tipc_nodeid2string+0x866/0x970 net/tipc/addr.c:117
- tipc_node_create+0xaca/0x3c00 net/tipc/node.c:543
- tipc_node_check_dest+0xb7/0x2080 net/tipc/node.c:1195
- tipc_disc_rcv+0x178f/0x1c80 net/tipc/discover.c:252
- tipc_rcv+0x12e7/0x2770 net/tipc/node.c:2139
- tipc_l2_rcv_msg+0x339/0x4b0 net/tipc/bearer.c:721
- __netif_receive_skb_one_core net/core/dev.c:6504 [inline]
- __netif_receive_skb net/core/dev.c:6617 [inline]
- netif_receive_skb_internal net/core/dev.c:6703 [inline]
- netif_receive_skb+0x430/0x10f0 net/core/dev.c:6762
- tun_rx_batched+0x1e4/0x990 drivers/net/tun.c:1609
- tun_get_user+0x6472/0x7450 drivers/net/tun.c:2116
- tun_chr_write_iter+0x3ef/0x5c0 drivers/net/tun.c:2163
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0xbbf/0x15a0 fs/read_write.c:672
- ksys_write+0x1da/0x470 fs/read_write.c:724
- __do_sys_write fs/read_write.c:735 [inline]
- __se_sys_write fs/read_write.c:732 [inline]
- __x64_sys_write+0x97/0xf0 fs/read_write.c:732
- x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was stored to memory at:
- tipc_nodeid2string+0x85f/0x970 net/tipc/addr.c:117
- tipc_node_create+0xaca/0x3c00 net/tipc/node.c:543
- tipc_node_check_dest+0xb7/0x2080 net/tipc/node.c:1195
- tipc_disc_rcv+0x178f/0x1c80 net/tipc/discover.c:252
- tipc_rcv+0x12e7/0x2770 net/tipc/node.c:2139
- tipc_l2_rcv_msg+0x339/0x4b0 net/tipc/bearer.c:721
- __netif_receive_skb_one_core net/core/dev.c:6504 [inline]
- __netif_receive_skb net/core/dev.c:6617 [inline]
- netif_receive_skb_internal net/core/dev.c:6703 [inline]
- netif_receive_skb+0x430/0x10f0 net/core/dev.c:6762
- tun_rx_batched+0x1e4/0x990 drivers/net/tun.c:1609
- tun_get_user+0x6472/0x7450 drivers/net/tun.c:2116
- tun_chr_write_iter+0x3ef/0x5c0 drivers/net/tun.c:2163
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0xbbf/0x15a0 fs/read_write.c:672
- ksys_write+0x1da/0x470 fs/read_write.c:724
- __do_sys_write fs/read_write.c:735 [inline]
- __se_sys_write fs/read_write.c:732 [inline]
- __x64_sys_write+0x97/0xf0 fs/read_write.c:732
- x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was stored to memory at:
- tipc_disc_rcv+0x49f/0x1c80 net/tipc/discover.c:223
- tipc_rcv+0x12e7/0x2770 net/tipc/node.c:2139
- tipc_l2_rcv_msg+0x339/0x4b0 net/tipc/bearer.c:721
- __netif_receive_skb_one_core net/core/dev.c:6504 [inline]
- __netif_receive_skb net/core/dev.c:6617 [inline]
- netif_receive_skb_internal net/core/dev.c:6703 [inline]
- netif_receive_skb+0x430/0x10f0 net/core/dev.c:6762
- tun_rx_batched+0x1e4/0x990 drivers/net/tun.c:1609
- tun_get_user+0x6472/0x7450 drivers/net/tun.c:2116
- tun_chr_write_iter+0x3ef/0x5c0 drivers/net/tun.c:2163
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0xbbf/0x15a0 fs/read_write.c:672
- ksys_write+0x1da/0x470 fs/read_write.c:724
- __do_sys_write fs/read_write.c:735 [inline]
- __se_sys_write fs/read_write.c:732 [inline]
- __x64_sys_write+0x97/0xf0 fs/read_write.c:732
- x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was created at:
- __alloc_frozen_pages_noprof+0x801/0x1160 mm/page_alloc.c:5606
- alloc_pages_mpol+0x329/0x830 mm/mempolicy.c:2577
- alloc_frozen_pages_noprof mm/mempolicy.c:2648 [inline]
- alloc_pages_noprof+0x131/0x2a0 mm/mempolicy.c:2668
- skb_page_frag_refill+0x326/0x550 net/core/sock.c:3271
- tun_build_skb drivers/net/tun.c:1743 [inline]
- tun_get_user+0x2255/0x7450 drivers/net/tun.c:1897
- tun_chr_write_iter+0x3ef/0x5c0 drivers/net/tun.c:2163
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0xbbf/0x15a0 fs/read_write.c:672
- ksys_write+0x1da/0x470 fs/read_write.c:724
- __do_sys_write fs/read_write.c:735 [inline]
- __se_sys_write fs/read_write.c:732 [inline]
- __x64_sys_write+0x97/0xf0 fs/read_write.c:732
- x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-CPU: 1 UID: 0 PID: 6155 Comm: syz-executor737 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Jia
