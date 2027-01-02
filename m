@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798900500;
-	b=3KSZAxHcxnqzbNyWoxk8c5v5P6aMwGfFMokwXfXqLoomysI4o+mTzRHPfYN7Y9udJBKo
-	 X4Xvo4N4q1ZkGbE0fkm0Yx05iGH05N5kGpXg5sQBOrLr7z1FnIv/GBlTpKXPusiF9jw3j
-	 yOt/gGPuYlwAYooOiiPrnqT+B4WAVFOFW6wV5R/BFDVMrzCWuW7i1f9uGJ0V2G8sHvtpn
-	 You40XffW1waqrxr/PT3SnhuT7FpZXBTx5SXORbuyZt+Lk8ZVpkxdskEiRUcZj1ih1Jfc
-	 ratGwTZ2vzjUtvqxb7s5qCs/LpvUjCEcYHnU9VDkU6iGdryG8pBGc633P5Bl/jCvcCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900500;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798900723;
+	b=1r5E4YLtB/DJZ6WrS+3frhg92/sDcQzAqH6wiS9K925PKcWigqUN4zcwpDZQtXjp/PTw
+	 SURZc1AGCoP6KmHvf/BSn2G9+1o+SA/daMS9pMCIUOlkm4o6eiS07dl+3r8u/epD7ltqS
+	 BWRawyiU4AeBZR7L/ELP3anvAbMB5ieV2hVtHlcEmsLu6vxwsxs4qTpD9PXq/wxBKOTTD
+	 zzE4pEhjP2kAD9iKNLBWgr1HU1iUu1BR51Y+7nXyNcDV5dUwGX0pU857xRKWsJtIYuYNR
+	 Cys3UVk9eEP0yXEElHpZcxwi4EfFyAIXg6r40xhdmlYKZSJmfYot9hyZzZVcjVCt7mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900723;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JupDqxrS3bpRVlHpFdKbwsMQYeWuKtgVQ8CMSh1AhWE=;
-	b=5HvXip2ULjJ3FqggP2xOrn6nOafX8Xzh5n6xwoAz1PVGtA269ZZZ1qSIkLRnXoaZEtZ6
-	 NqNMebQkIbrDPY2RAlw1t9leam4zAhEeyA6m9CEB6fHU2So/dIUtCdYmEOuxBhuyCSf4t
-	 1AkL9vU1tTe+uPhP7NFUiNc6Yab8VQyYIBhdRJvgVGoczMdHXtyI82PXf0xK4PfWngQLy
-	 GhtJaE5WdjKUpxN0anEQAx7iLKjp/Ohjd+grba98x8sl5Wc80DJtqdYio+OaWLnIc2cC/
-	 tPtZ07MNL9gWRqYoRayUFGvd70q68xyqpbLt2Isv2ds34b2pbS0Zq0XWXynFGKMnApA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=a+0fkTUUQ5kz9WOJPVJ6MovXnAPAu7o9JdBARoJcMtw=;
+	b=Dg/EmnwDCiDh7atwlxSk7ya688v66rKzPgB2zFFttbbTryPKNFM4J2HBw30946IRchjB
+	 hhVLJci67Y+Bv7VnKQLl2SIMvT2bd4TpJXxTQuuDsdurvB6+eP1yjYpRRaLVbhJ+eDbRU
+	 ifY8sCTNKHQ66cuGeAFzxRF60IWOjn4NNSbCEeFIadoEh57NA4trwbG7e/k39CfRERGWh
+	 RUM3ksIeXjUdPdrLx1FkpB+yd2DZTu18/dI6xCMK7uExqPqTNS2cO8C9fT8uE59x/18mQ
+	 UowL66SqdNfGF7c7pRPjoZx+wxmm9W02SSkfmwnvPeY9yZVlEHTZxCpb9AY4pV/EH3w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAdklkZs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LTITSsa7;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC11606A683
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 14:34:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC11606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D954606A683
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 14:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D954606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAdklkZs
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7e7436bbeso76629227b3.2
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 06:34:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798900499; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I3eZlpAQoh2w+0jMvEc0LnrC1wJMWN/6BZ5HShu+VjDU/WbYgHVem3HAKqLBFUR6YX
-         7aN6/OP7P0uvzetYsChsEuiE3oy22cdsvcwMCtzLKr3im6JsjVobfO6twlx1xyfKmZXH
-         g+cb0AXseWhv2gwSYG2YP5p8mjsbl4ReO5U0FG2bd4dKWWBhjZkqUDFk/sLKCxRFwnDZ
-         wqZRC2yFt8hnRtkiAW/6g1DOBM0koDa1X7mWt0F8igSThFN7gxbp349qCagXQn/fBhc/
-         Ndqe7EsMuHZeOgM4ExavGxYQ9PPmWPUpzzKLi4dS0+JrHaJn9zyKvmLo0S/k+Vh7UVFf
-         Hm8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=JupDqxrS3bpRVlHpFdKbwsMQYeWuKtgVQ8CMSh1AhWE=;
-        fh=EAfHBrxn3AwP+RVGZCEjevDUb0YHzNLE1hShk88ViVM=;
-        b=b/8FDhRoxOcIOoqp9lRiKmpF+fMU6ohvTpYRzGClMfR749di69i5g06b0kMuITHLQO
-         eX/L7ZKIK08Z1T077wRPxKcuQoN7ulbulIMqOqBlK+of8XIwtasaT6c0PIre0UHrRsfK
-         SkoxYuC1rN/O61BNgnrtbBTfJiZMGyYsilO8epD0EpkKnUS85QqUm6pedw+6ifXncQsL
-         0lRPRbKecgpYqQXgD6UBWL9qgt+tc+64OdwUr6ISHNkb9l4S+lzI11RdcIq9iQtsyu3d
-         5O/0iw0ltV+Pxe9uvfuLceFR9lpnMEfDuv18XBR+Yb0Qe9zFvmrSZaSH85sYA7ff4s0s
-         Ndgg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LTITSsa7
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-924bb787515so85822646d6.1
+        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 06:38:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798900499; x=1799505299; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JupDqxrS3bpRVlHpFdKbwsMQYeWuKtgVQ8CMSh1AhWE=;
-        b=aAdklkZs+O0PI1vqahBySMMT9msAm2EuM1WVgF/Ykv117GKXA4TFPOnt312LlzBUE4
-         8qb9STBo0WK3wgcqxXnWSs38Q+S/2/iNHGvsqTyg5yHmpTvgV77odCAotcR7dGlAvJJk
-         1x2EKwmo1fisAt7r8qbB+Xu5evypw+c242ZLAh9ToVD4jbOAetOCuvuHHfmXXMdpOBRc
-         c0XApaQAbVr8/edTDeHs9VrTQJYPqD96NGJdX3RV+PEkV4Essf01DE9IMdiXtnFNj2i6
-         zZgEYRqbXgXpcFhllBp8uSiXxeTH4bH6Z/HZY0MjGuzutfHXliRKJDvzxoeREkFJA5S4
-         nw3w==
+        d=gmail.com; s=20260707; t=1798900721; x=1799505521; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=a+0fkTUUQ5kz9WOJPVJ6MovXnAPAu7o9JdBARoJcMtw=;
+        b=LTITSsa74DFz8c+0jfZAJJaNlWVeSOGxHxYKBsSOHR2fHNyCKOzD8gZ0MmAl9VQ5K2
+         JlpUkLOAJX42gJkCWHU1dCi2XMGV5M3npSYjfLYrOhcsvMynl18ZxFF52R0APNoMbUKA
+         7iMGZoL52nv9GgI8ymf0IXoy4rO9RyWFk1J8Sldn3GgZbf0kjrb1gnW+bxxqDDvZZzcC
+         QyTl3/hvlR2fPAYdQ3Gu0UAkX4v3q9IauxBNiNVelfY9COR3YGLPL9ogfvt3g2/kmaLY
+         9aO+Kki2UaFHwRBHg4WVfx24RMB5I2gIu2wf1c/VaT4BYk2JnLviTZsNmnDEqP0zrknZ
+         r9pw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798900499; x=1799505299;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JupDqxrS3bpRVlHpFdKbwsMQYeWuKtgVQ8CMSh1AhWE=;
-        b=uK7ayQfGYcFVYoiI3OaU2YfB+yNAcInlLA8bOIiZbd4Q8elAtLdSFocOOhlUD4r9qa
-         4shPFagia64T5r5VtoSCyTDJMadHCkIFpXCOKwid/+95krgx+fS0CX87jEVKD3WoW6q6
-         KhE6noEfnndqRYJ1D63bg0iBPp0rLhxXawqWwA0RIgyBT6lwzQP5RCP4HgjXd6xubB2A
-         pgMAXrL11NGwMaHK7S3nuTNfjq+TcYb8843Ekg0WRiGstRo7ieGziO0eUWkZXxu5U+ZB
-         TiE/QsRTKF2q3N2JOa4cPPE9/4I/ptEI+YtGlgXW4Pt+QpA0jhTARF7WWouEiTNFUY2d
-         CuBw==
-X-Forwarded-Encrypted: i=1; AL+hErG5yHHYUIorT0v6ThdJkayJSoPUwQOavVK0I+KN1L/hqXhg5G7Tlzx90nL8rAHWRn3WUYYrNZU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGT+Y/lvTlh7d+HasASRrYvn9ztDIbcWJgVyDihKIOzgXfCUjx0
-	zMMUOK3fFQwDFtjL50cxK8WXyIGnkIL4hsD0AflM3EjFrpG1pET4XXqvI5JzAx3UYEyjKuQmLE+
-	jU7iI8fVRh+UBeqKLdbuqPJ34xOrXGcw=
-X-Gm-Gg: AZFdTZdNVZS7ifjgdvTeg3hBeKw3k2Bu6ngvmX6T6nnzYHRByj8IwnwUHcIyRp3a8vV
-	8rhpFGPiEHjwcQrffVfc1Agb4GHcxaPsgIARX1L0iIR27gjoMZDlamP1puKxcJMTvjj2izmUI+v
-	Hq5E/JpEdzg9NEicMcvbwkL/SrtY8BD+5JifreKi12PQsIanqx9F24GrTEqnsohf3C6Y6F3FT89
-	cf1RARQmkt6MFZj+g6T7CNovmHH3Oa4cPTmXyrxVCa91F9TOtL2uk2SFpiccNbnpJyzNoZSbnkW
-	QzlDxlcvbARC0dlg4rm0bjTQTZHoWzxyat46JVdieKxs63qgklhVIbVFM2lHlz3zG6cj3kFSVFn
-	wnfjbT1Us1EyyXhZy87twJqzBrRY+X9JyHMmhZmnkO0B302zIq8chWTKuF5C8xoNRb0Nl1Qa99/
-	xPEczJq4+zfRjkavY=
-X-Received: by 2002:a05:690c:e3cb:b0:8b9:3ac9:ca36 with SMTP id
- 00721157ae682-8b93ac9cb62mr67021287b3.99.1798900498641; Sat, 02 Jan 2027
- 06:34:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798900721; x=1799505521;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=a+0fkTUUQ5kz9WOJPVJ6MovXnAPAu7o9JdBARoJcMtw=;
+        b=HreMj4etZqlT4MDUlBCccZPZV1VKoWFTvBgYfN+w59U8yB6z6gtM/0P1vKf4YZ0gt/
+         Sv426BjZlekAC82k7kKmJVzn9EXsA+NM2Pa5rcZbdpQLz4U8xEioveouuSFNk4k/F2jC
+         VvJJWz9vO7g5bWedEhIrw/IjJh093XcHyDjYZRw97ti7ne4fyip5nW6QKsTN4WfGiAsD
+         dcJ0FphouRuNA1GqI4qpa9THPJdwdHj1nmnjwcK+h9cGteDY2B9i1EkJxwzByhz9tvWV
+         ObvAHSwflQrFYVphq5PwMzCBdW4FVpET+0RWXP7J+tWzhBxEjLZ0ropJYpEDRXf1lwvn
+         uhDw==
+X-Forwarded-Encrypted: i=1; AL+hErFF7zME6eeOutSZWYtBKqtCEkdfIyDNDTB/CCiPdNk1gqVrIuJWZMg72uPLvemnIA0IKZXNxiI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIrd1uHihfPOg0tR7TEyTdCNSxMdOGhdlGIV03bE8KWx22DY8D
+	1KravF7BfhlTvk9hUHg5+1hi6WKkdgF6DY2I4/S5j0Wsyhg8LAnS/zmZ
+X-Gm-Gg: AZFdTZdOn3oXOSoYHSHFD0CrdOILM43ry990aQ7TAkEvbzlEKOPW4pzg+mJyIhsf1Sw
+	4ipIa9H5SG5tv84gKp86JKBmK77OnAmgI+QO7DEYH9pH8RFTOsRx6sWYfsgYiv+qd57QJr2M5Wd
+	oLbakdka30jflCtPGnQYgfW1s4bAulnZ+fbVUmzpgeiyOMLAsaDb2S7nH8rhdCWhFB0HUxD/zeH
+	pXqdSgp1qysGNZfnoI5VWuads9SO2SXHR5jp5Y3TJtl7U+a55cwYD+Tw+6IhRRuLUabUVWuL/wJ
+	zIS1rwB1l4qsNb7ov1HB9C38oout8KMGS69JLTmmVfZv8td8CI/0tGYC61MxuW+TATabY22U5kH
+	m9GX1I4LpfVl9bn11TuK3Ruv4OIo3MRvnxH9wcFxOPSV+J4SlnPF5A6IxeQdKjB8G+pmVq1FMLo
+	xaLVHSsRAw7qx/bKJrwQIzev/MNUcjl8/hBvyQDpxVxqPXG96KeGAnIZMGdOlSPX6qOLi0ntfDT
+	9Cw/FNYyuGiV0MzYzzfLXs+30vsrMwLlvr6BpsFuTwVwfGRM9SK8pjjYkRrgmW1HdC39TiQ/gbg
+	QIDRKWcm7JOLhaVmWwubKbiZtKjBugQdZrUrg/U/g1LfW70qjK6XSQ==
+X-Received: by 2002:ad4:5cce:0:b0:925:c0b3:48dc with SMTP id 6a1803df08f44-925c0b34e22mr662022596d6.41.1798900721610;
+        Sat, 02 Jan 2027 06:38:41 -0800 (PST)
+Received: from [127.0.1.1] ([187.15.141.74])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9249eee1920sm296570476d6.1.2027.01.02.06.38.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 06:38:41 -0800 (PST)
+From: Nicholas Dudar <main.kalliope@gmail.com>
+Date: Sat, 02 Jan 2027 09:38:32 -0500
+Subject: [PATCH net] sctp: do not make an association AUTH capable without
+ its own HMAC list
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,111 +91,95 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221180854.2398402-4-bestswngs@gmail.com> <179809259157.179043.1785032580392231265@kernel.org>
- <CANgPUi2SoikKG=_B4d2CfpSbVsan2KnpL=RXVGV7Yk9QYj8GEw@mail.gmail.com> <willemb.aaf6b7aa12af@google.com>
-In-Reply-To: <willemb.aaf6b7aa12af@google.com>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Sat, 2 Jan 2027 22:34:22 +0800
-X-Gm-Features: Aa3M54psnZPSHQpUNba3aBOb-TNdDSNymcNNIFW_ljX02mRCUUw56A8CxnTNKNQ
-Message-ID: <CANgPUi02AL=d=EMODeMqaiAME_r4wzk3V8TbJTiGoS5aodb2Hg@mail.gmail.com>
-Subject: Re: [PATCH net] gre: derive GSO outer header length from GRE entry mac_header
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev-bot+sashiko@kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, 
-	co+e2314469e27fe82e@bugs.sh, xmei5@asu.edu, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20270102-sctp_auth_late_enable_20270101-v1-1-d6de3b19065c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2NUQrCMBBEr1L222BSiFKvIhI2cWMiNZbsVoTSu
+ 5sq+PlmhjcLMNVMDKdugUqvzPlZGphdByFhuZHK18bQ6/6ojTaKg0wOZ0luRCFHBf1I7l8fokV
+ tBzuEaKFJpkoxv78HZygkcPmFPPs7BdnU28wjk/IVS0hb1Ib7B7JQhXX9AAoFY2qkAAAA
+X-Change-ID: 20270101-sctp_auth_late_enable_20270101-6f5a05959cf5
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
+ Xin Long <lucien.xin@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, linux-sctp@vger.kernel.org, 
+ netdev@vger.kernel.org, stable@vger.kernel.org, 
+ Nicholas Dudar <main.kalliope@gmail.com>
+X-Mailer: b4 0.16.0
 
-Hi Willem,
+An association copies the endpoint's HMAC list when it is created, and
+an endpoint that never had AUTH enabled has none. SCTP_AUTH_SUPPORTED
+can enable AUTH on the endpoint later, and sctp_process_ext_param()
+marks the peer AUTH capable from the endpoint's flag alone. An
+association created before the option was set is then AUTH capable with
+an empty list. sctp_auth_asoc_verify_hmac_id() takes the number of
+entries from a parameter length of zero and searches past the
+association, and sctp_sf_authenticate() can then compute a digest into
+an AUTH chunk that has no room for one.
 
-Thanks for applying both patches.
+Cookie authentication does not prevent this. The connecting side
+processes the INIT ACK without unpacking a cookie. On the listening
+side, the cookie is authentic and holds the empty list from before the
+option was set.
 
-I'll do that next time.
+Set peer.auth_capable only when the association has an HMAC list of its
+own. With addip_noauth at 0, a handshake that also negotiates ASCONF for
+such an association now fails, as it already does when AUTH is not
+enabled at all.
+
+Found with an AI coding assistant. Reproduced on an unmodified kernel as
+a KASAN slab-out-of-bounds read in sctp_auth_asoc_verify_hmac_id() and,
+without KASAN, a panic in skb_release_data(). With the patch the same
+packets are discarded and the log stays clean. A listener that enables
+the option between INIT and COOKIE ECHO no longer gets an AUTH capable
+association, AUTH enabled before connect() works as before, and the
+SCTP selftests pass on a normal and a debug kernel.
+
+Claude Mythos 5.2 assisted with this patch.
+
+Fixes: 56dd525abd56 ("sctp: add SCTP_AUTH_SUPPORTED sockopt")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nicholas Dudar <main.kalliope@gmail.com>
+---
+A report with a reproducer follows to the maintainers only.
+---
+ net/sctp/sm_make_chunk.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
+index cf5b5d390ac4..078bfa387b13 100644
+--- a/net/sctp/sm_make_chunk.c
++++ b/net/sctp/sm_make_chunk.c
+@@ -2052,6 +2052,7 @@ static void sctp_process_ext_param(struct sctp_association *asoc,
+ 				   union sctp_params param)
+ {
+ 	__u16 num_ext = ntohs(param.p->length) - sizeof(struct sctp_paramhdr);
++	struct sctp_paramhdr *auth_hmacs;
+ 	int i;
+ 
+ 	for (i = 0; i < num_ext; i++) {
+@@ -2067,8 +2068,14 @@ static void sctp_process_ext_param(struct sctp_association *asoc,
+ 		case SCTP_CID_AUTH:
+ 			/* if the peer reports AUTH, assume that he
+ 			 * supports AUTH.
++			 *
++			 * ep->auth_enable can be set after this asoc, or the
++			 * cookie it is rebuilt from, was created without the
++			 * AUTH parameters.  Without an HMAC list of its own
++			 * the asoc cannot check an AUTH chunk.
+ 			 */
+-			if (asoc->ep->auth_enable)
++			auth_hmacs = (struct sctp_paramhdr *)asoc->c.auth_hmacs;
++			if (asoc->ep->auth_enable && auth_hmacs->length)
+ 				asoc->peer.auth_capable = 1;
+ 			break;
+ 		case SCTP_CID_ASCONF:
+
+---
+base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
+change-id: 20270101-sctp_auth_late_enable_20270101-6f5a05959cf5
 
 Best regards,
-Weiming
+--  
+Nicholas Dudar <main.kalliope@gmail.com>
 
-
-On Thu, Dec 31, 2026 at 2:52=E2=80=AFAM Willem de Bruijn <willemb@google.co=
-m> wrote:
->
-> Weiming Shi wrote:
-> > On Thu, Dec 24, 2026 at 2:09=E2=80=AFPM <netdev-bot+sashiko@kernel.org>=
- wrote:
-> > >
-> > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > issue(s) to consider.
-> > >
-> > > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
-> > >
-> > > If you believe none of the issues are legitimate, please reply to eac=
-h
-> > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > If any of them are legitimate and you plan to respin, please let patc=
-hwork
-> > > know by including "pw-bot: cr" as a separate line at the end of your =
-reply
-> > > (one such reply per series is enough).
-> > >
-> > > - [High] The fix covers GRE but leaves the UDP-tunnel sibling with th=
-e
-> > > same bug.
-> > >
-> > > --
-> >
-> > Hi,
-> >
-> > Yes, __skb_udp_tunnel_segment() has the same issue (fixing
-> > nsh_gso_segment() alone would miss outer NSH). I sent a separate
-> > fix for the UDP tunnel path here:
-> >
-> > https://lore.kernel.org/all/20261224130228.2545831-2-bestswngs@gmail.co=
-m/
->
-> Applied both.
->
-> In the future please bundle such patches in a series (but indeed as
-> separate patches). That helps establish that no such gaps remain.
->
-
-On Thu, Dec 31, 2026 at 2:52=E2=80=AFAM Willem de Bruijn <willemb@google.co=
-m> wrote:
->
-> Weiming Shi wrote:
-> > On Thu, Dec 24, 2026 at 2:09=E2=80=AFPM <netdev-bot+sashiko@kernel.org>=
- wrote:
-> > >
-> > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > issue(s) to consider.
-> > >
-> > > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
-> > >
-> > > If you believe none of the issues are legitimate, please reply to eac=
-h
-> > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > If any of them are legitimate and you plan to respin, please let patc=
-hwork
-> > > know by including "pw-bot: cr" as a separate line at the end of your =
-reply
-> > > (one such reply per series is enough).
-> > >
-> > > - [High] The fix covers GRE but leaves the UDP-tunnel sibling with th=
-e
-> > >   same bug.
-> > >
-> > > --
-> >
-> > Hi,
-> >
-> > Yes, __skb_udp_tunnel_segment() has the same issue (fixing
-> > nsh_gso_segment() alone would miss outer NSH). I sent a separate
-> > fix for the UDP tunnel path here:
-> >
-> > https://lore.kernel.org/all/20261224130228.2545831-2-bestswngs@gmail.co=
-m/
->
-> Applied both.
->
-> In the future please bundle such patches in a series (but indeed as
-> separate patches). That helps establish that no such gaps remain.
->
