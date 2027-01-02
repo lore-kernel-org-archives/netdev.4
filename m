@@ -1,63 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798855046;
-	b=tRycIAqZgW4acmI8H68PhHkngu36lMDEivDpTt361q4bezFbQYuatAXfAH1IG9KFg5Po
-	 jir9cItBN6/K9R4FXSa8wDItyng05rclRsMJ1QZfYOOaUswbPvIU9vAH6WNUiBAcd5/py
-	 GMheZ8xyxl65h57vFhsQj+8XI/nUpjtryly7YORoGvENmcN+/Vmwxd8oJlTSW/fuF/db+
-	 woooPX97XLs48kgo/Ga0ZQ989V+2WxYReuytTUFykxeyawbKQqt4a1OYUosaX3JCoTGeg
-	 USCxN2uW4ireHg3DwrgyRKX4ssYI5OnL3kC6AfEE7xL4pHRcdufGAM2bii42DK4r9gQ==
+	t=1798856439;
+	b=qlN2zYc/bkUXl1eXKL7qZ5VP0LNZE2LKW7mvlk6jFFInvPKnkvdAVUB6pfLpa8H1Xrnw
+	 0vCN2TiFQBhc6hDj5YZuJZcuUkVAwv4i/LkoYzuevv/sBTqQOkAAX6SQD26MWxn6hV9/Z
+	 9n4ratZRSnG1K9IhYeQfwQT/vki8dwQ/Ld5LylhrTCPh7+pOdiOBpEG1ZZ+5kAzvgvNS0
+	 6ERxjEESj1CpqZDGVEX0CY1mArIEZCf4myhAY7pcdYSk3APuo1CB0LJtsPxSlGfeeYaGZ
+	 WRWjsssOWbx5gXC49gbAbfFWunfI+dKmJ2g6oIfzWxs9lAG/+tPAwJcAkRLVlXeH6rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798855046;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=VP7YiSvCuu78lbXjrre9Ofrwb1bWPnLLHtLU79prirY=;
-	b=tTE/j57JtV1ncD6ugza+zJzp92/Es2zjnTXCXxVNDH+ln22cXO60ZZU3TlbE6X0oOfDh
-	 qAqL2BuV6vqdLeSP+BbI+n+nNcho3eAk/R0oFTiBLxfxQCurlSx59NnBF4s1w1qmqiOSE
-	 ztdCO8t2NO6bo88jPyE/8byZ5ufKtnaGX7sI+7KS0YXMsEDml460CwzIwZAFnkpPK7xDR
-	 GAvQBMiZqAVaiXrA0CO5n9oc+IqQSN0pa/rCCyfx2/ncNuEFCp/qWabYWhvrtyaJFrqjh
-	 0fm0zNf3oPlbrHuwELJLiIWAb9tymeOsU2e5C44lBhO4L3G2s989kWzOfC9B2no+DDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798856439;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=dcAo0ghDAdg0WZcqXDK4i+Et9AnyKsa9WFizNlZtDg4=;
+	b=kqOw83kom3V3aBcP6Ww3bYoV2GNtB3K0+q3YRBS1buAwhlY0K//rPP9AQJQE16UA53uY
+	 XmXDQSBBmeeO/MxXxLwdrK6XKiC2cXJHfa0q4Rs27iUheP47i7u7wZWAkHv8cC6VNxzvl
+	 hKXDzQIwHCbvYOMEtszfA/bwT9j1e7P1UkeOsOucPFkZYChnphRJIvH0XTFhGXoYcBAhs
+	 URTKv5bcrW8K3m2bHAug8kVFcfPqJofZgGdZL+wKElF7OjBLxtmUsMtc8EgJ1DWDH10Nh
+	 2QuPnobmdvWTzlmHYmjrIcSnkpjRol2SVGvgVyPUG1y6ciauuuSz5NBCkVzF0VadlWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jYwasvH7;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870AE606A685;
-	Sat,  2 Jan 2027 01:57:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870AE606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=o6ewMLav;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF0AE606A684
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 02:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0AE606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jYwasvH7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=VP
-	7YiSvCuu78lbXjrre9Ofrwb1bWPnLLHtLU79prirY=; b=jYwasvH7cGsppf/cmb
-	HZLmV1/ZbPMLUN42XCADuv5aw6uur8/4bFlOwO1desRuvvbE41SvHSaz6i+Zgsx9
-	DwTXzJvZbfuRG2rwyDgpBmERfxjCi2c4nzk61n7J8A8IqoGLI9mHBwQ1aNNOwZuY
-	Xrxu4Ilj/pQMuoPsaTmbzNb44=
-Received: from kylin-pc.tail4fe88c.ts.net (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgBXcJ9SWThru_AEPQ--.36819S3;
-	Sat, 02 Jan 2027 09:56:36 +0800 (CST)
-From: luoqing <l1138897701@163.com>
-To: netfilter-devel@vger.kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	netdev@vger.kernel.org,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH nf-next 2/5] netfilter: nft_socket: prefer hook socket on LOCAL_OUT
-Date: Sat,  2 Jan 2027 09:56:31 +0800
-Message-Id: <20270102015634.119841-2-l1138897701@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20270102015634.119841-1-l1138897701@163.com>
-References: <20270102015634.119841-1-l1138897701@163.com>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=o6ewMLav
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=o6ewMLavU0KvXeIZt7pTxiH23k1nq1eCm8Gl6p/hM0oXHEzsyjtHbrT+lk46KeOV2k9auTCo/IaBQ
+	 KK2pJFPu7khB+3McPJj995/Hozmd+Oyva2WdkvhVfYxVSKyHv8am0Dbd4p7EPBv8ynFqKPdnd9Bo52
+	 8DSG6dDrv2gjzOUE=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b385ef3524-7a9ee;
+	Sat, 02 Jan 2027 10:20:36 +0800 (CST)
+X-RM-TRANSID:2ee16b385ef3524-7a9ee
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b385ee4487-004d1;
+	Sat, 02 Jan 2027 10:20:36 +0800 (CST)
+X-RM-TRANSID:2ee16b385ee4487-004d1
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: Haoxiang Lin <1328216639@qq.com>
+Cc: netdev@vger.kernel.org,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Tom Herbert <tom@herbertland.com>
+Subject: Re: [PATCH net v2] ip6_tunnel: validate inner protocol before copying DSCP
+Date: Fri,  1 Jan 2027 18:20:18 -0800
+Message-ID: <20270102022020.101789-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <tencent_EEBE943AC4BB26A32C5278386132FF71D80A@qq.com>
+References: <tencent_EEBE943AC4BB26A32C5278386132FF71D80A@qq.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,41 +77,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgBXcJ9SWThru_AEPQ--.36819S3
-X-Coremail-Antispam: 1Uf129KBjvdXoW7JFWDtrWrCr4UXr1kAF4kXrb_yoWfJrX_Cr
-	92kw4rKr4fArZ0kFZxursrJryDXr92gFySvry2q3y7Ca48Gr1FkrZ7urn8A347u3yDCFy7
-	A39YgFn7t347ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0hiSPUUUUU==
-X-CM-SenderInfo: jorrjmiyzxliqr6rljoofrz/xtbC3hRUmGs4WVRqbwAA3d
 
-From: Qing Luo <luoqing@kylinos.cn>
+I tested this on net (a3aa9c4fb370) in an arm64 VM with crafted packets
+to ip6gretap and ip6gre devices that have "dscp inherit". With the patch,
+IPv4, IPv6, ARP and VLAN-tagged frames come out right, apart from the ECN
+case below.
 
-Prefer nft_sk(pkt) over skb->sk when available so LOCAL_OUT uses the
-actual sending socket and avoids a redundant lookup.
----
- net/netfilter/nft_socket.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> For a non-IP inner protocol, skb_vlan_inet_prepare() does not ensure
+> that an inner IP header is present. Copying DSCP through an IP header
+> pointer can therefore write outside the inner packet data.
 
-diff --git a/net/netfilter/nft_socket.c b/net/netfilter/nft_socket.c
-index 6435f64e8948..be1c09fd4c07 100644
---- a/net/netfilter/nft_socket.c
-+++ b/net/netfilter/nft_socket.c
-@@ -115,10 +115,13 @@ static void nft_socket_eval(const struct nft_expr *expr,
- {
- 	const struct nft_socket *priv = nft_expr_priv(expr);
- 	struct sk_buff *skb = pkt->skb;
--	struct sock *sk = skb->sk;
-+	struct sock *sk = nft_sk(pkt);
- 	bool refcounted = false;
- 	u32 *dest = &regs->data[priv->dreg];
- 
-+	if (!sk)
-+		sk = skb->sk;
-+
- 	if (sk && !net_eq(nft_net(pkt), sock_net(sk)))
- 		sk = NULL;
- 
--- 
-2.25.1
+The bigger problem is normal traffic. Without the patch, ip6gretap with
+"dscp inherit" breaks the header of IPv4 packets, and with an outer
+traffic class of 0xb8 also ARP (hardware type 0x0001 becomes 0x0b81) and
+VLAN-tagged frames. I would start the commit message with that.
+
+> eth_type_trans() pulls the inner Ethernet header, but skb->mac_len
+> still describes the outer frame, so the VLAN walk done by
+> skb_protocol(skb, true) and skb_vlan_inet_prepare() starts at the wrong
+> offset. Neither the protocol they return nor the network header
+> position can be relied on for such frames.
+
+Right, and IP6_ECN_decapsulate() still depends on that walk. skb->data is
+at the VLAN tag, but the walk starts 10 bytes later (mac_len - VLAN_HLEN)
+and takes the EtherType from the inner IPv6 source address. If the address
+starts with 0x86dd, CE can be written into it: 86dd:6020::1 arrives as
+86dd:6030::1. That is an old problem and doesn't have to be fixed here.
+
+> +	if (!(t->parms.flags & IP6_TNL_F_RCV_DSCP_COPY) ||
+> +	    eth_type_vlan(skb->protocol))
+> +		return;
+> +
+> +	switch (skb->protocol) {
+
+The eth_type_vlan() check isn't needed. The switch only handles ETH_P_IP
+and ETH_P_IPV6, so VLAN frames are skipped anyway.
+
+> +		ipv6_copy_dscp(ipv6_get_dsfield(ipv6h), ipv6_hdr(skb));
+
+Also old: this doesn't update skb->csum, unlike IP6_ECN_set_ce(). With
+CHECKSUM_COMPLETE, which I emulated on the underlay device, a changed DSCP
+gives "hw csum failure" for an IPv6 packet over ip6gre. It can be fixed
+separately.
+
+> +	ip6_tnl_dscp_copy(t, ipv6h, skb);
+>  
+>  	return IP6_ECN_decapsulate(ipv6h, skb);
+
+ip4ip6_dscp_ecn_decapsulate() and ip6ip6_dscp_ecn_decapsulate() are now
+the same. One function is enough, and ip6_tnl_rcv() doesn't have to
+choose.
+
 
