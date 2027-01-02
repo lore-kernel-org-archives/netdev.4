@@ -1,86 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798917544;
-	b=NvEbVPKXfYJSX1ZjHsv6Kdb7aHKYKPg2sZGBOCFrWbrgbGWB9oiOwjDcPBgYv+MGocYf
-	 A8BquKyimfnDAV79N0qcrqv6UGVnt1tJqzPBjMF8QfZEZ2BzIRPFbjyMz54PXLff5qsv7
-	 jqqCXNs/eCDjR3NDlyv6jb6JaMnDHEZSSwCQJDQ6nYlAB+QYFMOI8Hifbd7mctzrf/0LP
-	 8N+JHE4LHMx9MRFOLqatuHH9ExM/ox7B1swuvsECTuLmcFh9jk0n+afcIeytFEZAZ88gv
-	 tni+/9SwX5kPebs8LhX3h+TeeFdajhBZM/4IF4fvya5Qb2Ip6tJF8KoZVa6NCAtPN2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798917544;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798917769;
+	b=MocfsFJvsSBjwgvu4F7z6/cXIvadWfnv7WnOtVU35S5Y4wc4unUT4QvBlWDZnEhmwTH0
+	 vw7FVIccwxMxII+bsrbUIMrMlMeBZ+IDl6/sxCxHZ4BKAg0zC0oHd8rrkX/wgwZR2tXCj
+	 6ZX1g6RlTr/EIRaAXF57BNr32F7vX5gP/kzFkwq4hspj6823TvfXXf6LH7c1IR2TNeBlz
+	 lt/rALGs1y29Lh8m/bEkIMYenoYYolNj0m5Xasub64mELTlmJR+OQaQIqNzOsOKyvQwtf
+	 OymbORPwON9G5zIjqCCFNylVZSNIaHlkBP8AqUWu+bkMYiqgX4DinbtiK8DIO38OOYw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798917769;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=lvbKneoYVL1A457l148e6/hdXCrXY9RKbDluWuGkUwY=;
-	b=EeGQE+EAdolBe1CNlZ5SbtOuqOhtgb7x+bhgTKxHiNPmlhaE/pUYio/9UdtPB54aLX9Q
-	 R7w34/KDWjLHV8RrXyk01bh+2YAPsICo74COxu1MSS9ElcR9aOyPfTUQPPx0FFFproNZk
-	 W59mKU3h5JmNKubmLfesls3JoN5uPZjzK/lO7y4juq671JSOWcF39ddRtpWsiXB766RpU
-	 6P13Y1y7AVs9r8sRyUZcDTHyhXYskdRO9nX+Xxhujro4fKGExGtaoFjzLcqjGyKnpu7oZ
-	 j3JRgCYDdW8RyKEQUJFrX0+X7X/8ExONiaU5JhAf1KduiGMeNOkcnswaWf1cE9wcotw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cwasec.com;
-	spf=pass smtp.mailfrom=cwasec.com;
-	dkim=pass header.d=cwasec.com header.i=@cwasec.com header.a=rsa-sha256 header.s=x header.b=bTF+64ow;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qdE/cd7+M4g4x7T1ee6isTRxrvSrt5+PTl/Z1c2U2MY=;
+	b=wv9a/YMTdPWbQyUwX2enFbfsAECSy6Frpkh1Q6VTXMtWVS5EhvN+PL+OVY5d0SVw8XqT
+	 11Ezmq8oVvKC6tQbrBTJ19VVldrWG7UFmivYZuIJrmpdwYPBcf5/yBItO9P3lcZF9jwqt
+	 NT0C8ZQ+6Im20cEnqu14xtNXoFnu2aQsPlK/bkKQX4uRDvmuBl7wftuElrB8HMP4Z6jM3
+	 pkJ2TAoKSZkkhef9VahdxAcdYMeGWZro/03dAC8VsgSVH5ZfxKyRuH8osyhRRq/4oXiTC
+	 LirLmwQ925IZeaeSVt7PORMVEBwGaiXQnKV6SpZaEyCMhPbOr1/XKttjKKoiCmPzLbw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=lnlPk5X0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA288606A31F
-	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 19:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA288606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cwasec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cwasec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07343606A31F
+	for <netdev@vger.kernel.org>; Sat,  2 Jan 2027 19:22:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07343606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cwasec.com header.i=@cwasec.com header.a=rsa-sha256 header.s=x header.b=bTF+64ow
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso4985731f8f.0
-        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 11:19:03 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=lnlPk5X0
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b2f59de176so6694568b3a.2
+        for <netdev@vger.kernel.org>; Sat, 02 Jan 2027 11:22:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798917768; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BUh6XmXmD6zdtJjL4LPUrSqNQAei9kj97WbUbVlJntXyfJXB0EjH3Mwt8KJUjV7CS3
+         aOqTJLAZy6U/h7mWz54LX8oSnLEPZLnPUTtbbMvZlw5PqafWmOqDZk6OxYZKntPavPdZ
+         UzNY8Ir0f0fQn8SBp5TciMIiOjvEmfgw+D1BAE+hGJuGkOnyinBc7PxEm1xY5mRQv6Da
+         VBIcMQ1ImPHRZBKMAL9yABdpkThIbYbtZ02+IrXZ6IIwhxQbng5FCC8wUdkFe4ayci/2
+         zVliVeMePEtEpqRjeu0n2XDNzThh/oqRTiKeOaTeFByZKCvFbLgDU3x3SnuM4r0FfxvA
+         5i5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qdE/cd7+M4g4x7T1ee6isTRxrvSrt5+PTl/Z1c2U2MY=;
+        fh=OjFhvsztIOjGUfe6nvCohgiIzIxElr2o6rKYXmlf050=;
+        b=naX+ccKw6TYuBgDpxiTMC04i+lKslFpViHTtyQ0DDkcpcY4NnVGFtFggvBzrlnCscc
+         hTwUxtHmhF6rbACdcGUkycZrfy0BzVRVEJBaLlr5u4XBiQAW4G49Ej+GIa6pDqj2gEiN
+         L676Rz6g5Z/TBa8xvhCQisSYOxlQzojpGzGY7O1K5eRcakR0xQkN6xc0dUn6mkYPAzJC
+         qZM4AlXZ3csJU1/CwVs7ajktzfBYweD9X5Jw7J0z54emuXuVmDHeasJSJOn1Rp4nutpi
+         p+Iiyl0XXQQrhDdXoYCA1X8tyaR1RjuEgUaugfCd/7mFOtdqTfihv3tx72/XZHonNWnc
+         TvzA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cwasec.com; s=x; t=1798917542; x=1799522342; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=lvbKneoYVL1A457l148e6/hdXCrXY9RKbDluWuGkUwY=;
-        b=bTF+64ow/fLxWqWzYmXRmfH1Ok9XbLW1UmxBYoIpLrBP5QGaS1DK9/ESpyDCjNPBjM
-         nFvXSl9YWrYasyqDf+hfx4l3pgQ05Fmf02vpmhwD3gILNCF/LS0JWEiG1xkUmUhxQ524
-         EpdokeSIAa/tlwYiiYWx0J/R4q7QJeO36FJdEWst8Rffv1bcHj+QE3VNgQ39nnmAHFWj
-         EXiV8lTqBucMQdCoC1LlUXstcMQDocv0z4Co2J8rB+4bFsClN4Nbdxm1iKvQ9StQclIs
-         7vHkCEy5fCLFAWBA3+EDM6n2lFxR6kWLS5gdWoHEMqzYofsaAg5UxFMf58jyNZoosWKT
-         iwjw==
+        d=mojatatu.com; s=google; t=1798917768; x=1799522568; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qdE/cd7+M4g4x7T1ee6isTRxrvSrt5+PTl/Z1c2U2MY=;
+        b=lnlPk5X05DUVYIWvZ6LW4fb4Xfe2vw4USYmFWD2jE7NwH6hrp+7T9WwhOW8kN9SGgS
+         6CO0YNv9srkMSOAiAJCevHJjSXK5HxJSsl4whNZto19AmWLdOkpCoUXlFXiR4/pBNoTT
+         ShsQ7X1xruM1iJFlJUseofX1I4FE9tuSz93v8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798917542; x=1799522342;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1798917768; x=1799522568;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lvbKneoYVL1A457l148e6/hdXCrXY9RKbDluWuGkUwY=;
-        b=h6z8eBoOcTHeqPCDo+BpXq5N8Y4enV5rg60A9/r/8IEi+HiVKjxP78uTN2pGGnvldF
-         lcfWwccqBFGiqC0mUXKe3GcwD/kcULSEhik88acCJHRFNtYbfADFsDJanIim9zv0XdYF
-         jIDWRngWxJpOilZuMvtjMw3rwYcb0IyjMLTziI+tx4QsE1me7NidRmUCmIVgD6iLjmCj
-         NrDLqQC/n1S2gL2HAPH7bFprBPDL8nOXsKkixcKP2zVK30ooYq865Zd5oqrTqiaAd4G0
-         YTs1GkIEgagsHoDvPi9bLSYbo+4QRNZfDONm3J3QcxZVOvWpEDqAiZlf7fwhl2euLUow
-         aqYA==
-X-Forwarded-Encrypted: i=1; AL+hErGgT3VcSZaYRAKGnRBmCnhHVplzshudf11QcBOc+W6v/HRcDd+8eqJyXPQxsLiNzsojuyjEZUE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFezqwzZ7jpNdy+l9JDACsJ+kNp2UcNPN7aYy/smGcVSwb8Y9Q4
-	IFR7gH1uwsGSBhplo1R59pN28Nv7XXlaWIOxPb0oqC11MaZ7jrxAl7dVjtWWAwSVPmY=
-X-Gm-Gg: AZFdTZeADeNwsK0WKghkT5Sjh47EM5M+uJ2G8Ef9aD4yN5u2Pk4JTbkvQ5MVi7X/Bfj
-	d3M3kg1CgibiKqBblZfzaxtunklsWyprJpzUN6yOgnKHBjTZ2khGlg6EiiGrheeZj5rYk7rrbkK
-	2J4YcJt/DtQdRJCDK0l7RzM6qvWesnJSIC39FnUAb7ck+nI7KpM6ZAYKTCgIoEgL3IxdAx8B/9h
-	prq2d+L/+gfHlymDusUo8TfH1GnGm7BRk/4ybkmrn9ih5MvBO/9q/bMNDEgBbagazWeenxAu4b6
-	22dFxCmmPvagVHacPW79D+HyDN48/F+xJYPSYGlx92Hi3NvFRG9HowegZ3LtFt/VhktK81vHAvS
-	HQ/iZM3qSBxbuBtH4+qgCxfV7705OkICj6lk4LA9PsRnElXqXXHOb12vyXY29xk7BceeUSIcRBC
-	znQpffsV8MuViwdvjeqTRiHTKqqWDHQxvBMTO3pWgqPu40OWwr3LkJY13zXjkmqOu/3FH1IhyGn
-	OycQJ+qb6crDsp/5UyU8kinvPTfv2XEPdApmwGmzj019Jx7xYYpV/ah35xUNIo86F+Gsc2jn9gA
-	JOaAR0B9g091sFZcojXBoazldjKYtVRI2azKcko4g8+CCesQE2bvOm+Av+pP
-X-Received: by 2002:a05:600c:348c:b0:4bc:1be9:99bc with SMTP id 5b1f17b1804b1-4bdcf8aaeb5mr605250345e9.12.1798917542078;
-        Sat, 02 Jan 2027 11:19:02 -0800 (PST)
-Received: from smtpclient.apple ([212.69.59.145])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm745007175e9.9.2027.01.02.11.19.01
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sat, 02 Jan 2027 11:19:01 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+        bh=qdE/cd7+M4g4x7T1ee6isTRxrvSrt5+PTl/Z1c2U2MY=;
+        b=Q1XyaZn977osdw7z09y5PnyVrXV7S9wdWX78fVtuzxJZyPdqFk+nxsS7loI4N9cl1Q
+         a+DmvqLkDHAoAe3Vb0srUNXlk9fx+xk8fQQ/qphYCtxG71QOotmffigROpvJdgw1gZoj
+         VB+JWYH6pg+8CWnC3eHFZ3BOftrT2Ahql66Zyi9F0a+jMfPPZPTWCCPg8gllkebWy3U9
+         bkmC9ROrsr09WNeMQe/A+WxoFTPwA52RE1gwMThtyf3bdB3nTVDDWPm7T4+lfqePvGZr
+         Gje6sf5i5pzbwCKz4FHysA4LvVj7IuxPh2/jW65zEQ1cwpYfkLwvLNRJ8n8a1Eca4CGo
+         MBwQ==
+X-Gm-Message-State: AB4q+uE7y2/tJgBp6FWeKzhyTLnRtQmP8KYvbsyv4WErtrF8tz4MNwzb
+	KyKtiZU/6oNv42N79gUNx9kfCGXKgeozX77i97ajNbkAjdQB0KzReQkcHU8RQiyMTb7N6p5Wpzy
+	VforGeKWLaZ8khgJKIGLnFRLQlT/pbPsgEMBbz4Yo
+X-Gm-Gg: AZFdTZeciyLUZsqZvm6mQC8CUvDUSoiGysaeQpkevNGVgPIAD+v0WG0rPeVJZgbr+/z
+	+nMfg9IczHIzJZdeNcbL7RUSTHQXF3ahMDXLtlTz+6gvKpiIItKWJDCJuaY7AI+dZA1vCl4jMhv
+	ZhUBpngNfLCvLUsOe7h1CsJyAN5VrhNOrzezB50Zn5lzcRC582dZtzOJ4Y+xcq5WUoUeUxH6W18
+	uOuxn+g+RxHBrm87bAm2XcUbBhSTTCrPiA+NsiDRh0pi+1zUvraKXx6kxjDHGYYwGHrFI1VcTwB
+	sBmWb2rGHXvNP2zKNX79ah/+73EtJ9B4YqGcg2ZA+jOLbnC2m95+KTVf8EUkNBXEtcQvwuu+lM+
+	ELjnXLbiaxeZdWmgxG1q81qaUIc6jolxWAERr0t9GE4Ofr7ctRq5SskdLlyjHzHVnQQgQ+ie1Q7
+	gpoRw8Ax9IA3u92tfoCixqzsCO1Ib5xOTJ7eLjGHVZ/bYaQyD8SFkEmPMtruZIWJheFnzyKntic
+	pdXCqHXbSdZJOiaETJ9UfzBedNv
+X-Received: by 2002:a05:6a00:9095:b0:8f2:2cad:1d10 with SMTP id
+ d2e1a72fcca58-8f274dd335emr29543022b3a.14.1798917768174; Sat, 02 Jan 2027
+ 11:22:48 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,78 +101,238 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.400.21\))
-Subject: Re: [PATCH net] l2tp: ppp: check access to an existing tunnel in
- pppol2tp_connect()
-From: Adam Palmer <ap@cwasec.com>
-In-Reply-To: <179891698954.3287.16680074792768718145@kernel.org>
-Date: Sat, 2 Jan 2027 19:18:50 +0000
-Cc: jchapman@katalix.com,
- davem@davemloft.net,
- edumazet@kernel.org,
- kuba@kernel.org,
- pabeni@redhat.com,
- willemb@google.com,
- horms@kernel.org,
- netdev@vger.kernel.org
+MIME-Version: 1.0
+References: <SER-QDTR.v2.r0.20261229113907-1@mojatatu.com> <179891400136.2435140.926908364476357248@kernel.org>
+In-Reply-To: <179891400136.2435140.926908364476357248@kernel.org>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Sat, 2 Jan 2027 14:22:35 -0500
+X-Gm-Features: Aa3M54pG9OrbPBvKSJIwJ9fC7N8nLJTs5T2hRzk3RdO0wCg22iDrDuqhErtI9vc
+Message-ID: <CAM0EoMm9EhC9uoJHESeuJkjDG=aNGJ8NzXBFMFr88hAYUYAJeQ@mail.gmail.com>
+Subject: Re: [PATCH net v2 1/2] net/sched: sch_sfq: serialise perturbation
+ rehash with reset
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, vinicius.gomes@intel.com, victor@mojatatu.com, 
+	toke@redhat.com, stable@vger.kernel.org, 
+	syzbot+9744ccaabe337c6fb123@syzkaller.appspotmail.com, sashiko-bot@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <9B145F2A-FF8B-4008-BA4C-BBC0D0CB4458@cwasec.com>
-References: <010201a2d7ca9dd0-1d5f9f5a-0c81-43d2-a6bc-6a4a723e740f-000000@eu-west-1.amazonses.com>
- <179891698954.3287.16680074792768718145@kernel.org>
-To: netdev-bot+sinfo@kernel.org
-X-Mailer: Apple Mail (2.3864.400.21)
 
-Hi,
+On Sat, Jan 2, 2027 at 1:20=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
+e:
+>
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+> you want to address the nit picks below when you respin.
+>
+> Low priority / nit picks for your consideration:
+>
+> New issues:
+> - [Low] The commit message says that sfq_change()'s limit-shrink
+>   sfq_drop() loop does not take perturb_lock and that, with HTB offload,=
+=E2=80=A6
+>
 
-> - How the issue was discovered
+I am not going to send another version to fix this prose and then wait
+a week for another review.
+The code is correct.
 
-By code review of the l2tp socket paths, done with the help of an LLM=20
-tool. I verified the result myself at runtime before sending.
+> Pre-existing issues:
 
-> - Whether the issue was actually triggered
+Captured the pre-existing issues for future fixes consideration.
 
-It was triggered, on mainline 4282ca8931bb (x86_64, QEMU) and against=20
-unmodified xl2tpd 1.3.18 with pppd 2.5.2. There isn=E2=80=99t a stack =
-trace or=20
-kernel message because nothing crashes. The symptom is behavioural.=20
+cheers,
+jamal
 
-As uid 1000 with no capabilities and no user namespace, a PPPoL2TP=20
-connect() that names an existing tunnel ID succeeds, and data sent on =
-the=20
-new session leaves from the tunnel owner's UDP socket. With the patch=20
-the same connect() fails with EPERM, and xl2tpd/pppd and the l2tp.sh and=20=
-
-pppol2tp.sh selftests work as before.
-
-A reproducer and its output went to the l2tp and networking maintainers
-and security@kernel.org separately.
-
-Thanks,
-Adam
-
-> On 2 Jan 2027, at 19:09, netdev-bot+sinfo@kernel.org wrote:
->=20
-> Hi!
->=20
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->=20
-> - How the issue was discovered, e.g. hit in production, hit during
->   development, syzbot report, manual code inspection, LLM or static
->   analysis tool scan.
->=20
-> - Whether the issue was actually triggered, or is only theoretical
->   (e.g. found by LLM and not proven at runtime). If it was triggered
->   please include the symptoms, like the stack trace or kernel =
-messages.
->=20
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->=20
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --=20
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
-
+> - [High] This problem wasn't introduced by this patch, but
+>   sfq_perturbation() can still rehash a live sfq under a stale root=E2=80=
+=A6
+> - [Low] This problem wasn't introduced by this patch, but the comment
+>   above qdisc_reset() (net/sched/sch_generic.c:1110) still says "Under=E2=
+=80=A6
+>
+> --
+>
+> net/sched: sch_sfq: serialise perturbation rehash with reset
+>
+> This commit adds a private perturb_lock to sfq, taken around the rehash i=
+n
+> sfq_perturbation() and around the dequeue/free loop in sfq_reset(). It
+> prevents the perturbation timer from rehashing an sfq while
+> __qdisc_destroy() resets it without the root lock.
+>
+> Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261030042312.=
+74363-1-kylebot%40openai.com
+> Link: https://lore.kernel.org/netdev/cover.1795540952.git.kylebot@openai.=
+com/
+> Link: https://lore.kernel.org/netdev/20261106161455.2412769-1-edumazet@ke=
+rnel.org/
+>
+> > sfq_change()'s limit-shrink sfq_drop() loop does not take perturb_lock;
+> > with HTB offload it is left to the same separate fix as
+> > htb_offload_move_qdisc().
+>
+> [Severity: Low]
+> Can the limit-shrink loop in sfq_change() ever run on a populated sfq in =
+this
+> tree?
+>
+> sfq_qdisc_ops in net/sched/sch_sfq.c has no change callback:
+>
+>         .change         =3D       NULL,
+>
+> so qdisc_change() in net/sched/sch_api.c rejects option changes:
+>
+>         if (tca[TCA_OPTIONS]) {
+>                 if (!sch->ops->change) {
+>                         NL_SET_ERR_MSG(extack, "Change operation not supp=
+orted by specified qdisc");
+>                         return -EINVAL;
+>                 }
+>
+> The only remaining caller is sfq_init(), before the slots are allocated a=
+nd
+> before any packet can be queued. sch->q.qlen is 0 at that point, so this
+> loop in sfq_change() is never entered:
+>
+>         while (sch->q.qlen > q->limit) {
+>                 dropped +=3D sfq_drop(sch, &to_free);
+>
+> Could this sentence, and the matching v2 changelog entry, be dropped or
+> corrected so it isn't read as an outstanding dependency?
+>
+> > diff --git a/net/sched/sch_sfq.c b/net/sched/sch_sfq.c
+> > index 8bbcfc9e85d94..62241d8b242c5 100644
+> > --- a/net/sched/sch_sfq.c
+> > +++ b/net/sched/sch_sfq.c
+>
+> [ ... ]
+>
+> > @@ -519,10 +520,14 @@ sfq_dequeue(struct Qdisc *sch)
+> >  static void
+> >  sfq_reset(struct Qdisc *sch)
+> >  {
+> > +     struct sfq_sched_data *q =3D qdisc_priv(sch);
+> >       struct sk_buff *skb;
+> >
+> > +     /* A detached sfq can be reset without its root lock held. */
+> > +     spin_lock_bh(&q->perturb_lock);
+>
+> [Severity: Low]
+> This is a pre-existing issue and was not introduced by this patch, but sh=
+ould
+> the comment above qdisc_reset() in net/sched/sch_generic.c be updated as =
+well?
+>
+> It still says:
+>
+>         /* Under qdisc_lock(qdisc) and BH! */
+>
+>         void qdisc_reset(struct Qdisc *qdisc)
+>
+> while __qdisc_destroy() calls qdisc_reset() without taking qdisc_lock() o=
+r
+> disabling BH:
+>
+>         gen_kill_estimator(&qdisc->rate_est);
+>
+>         qdisc_reset(qdisc);
+>
+> The new comment in sfq_reset() is accurate, but the two comments now desc=
+ribe
+> different locking rules for the same reset callback.
+>
+> Would it make sense for the qdisc_reset() comment to mention the destroy-=
+time
+> exception?
+>
+> >       while ((skb =3D sfq_dequeue(sch)) !=3D NULL)
+> >               rtnl_kfree_skbs(skb, skb);
+> > +     spin_unlock_bh(&q->perturb_lock);
+> >  }
+> >
+> >  /*
+> > @@ -613,9 +618,11 @@ static void sfq_perturbation(struct timer_list *t)
+> >       rcu_read_lock();
+> >       root_lock =3D qdisc_lock(qdisc_root_sleeping(sch));
+> >       spin_lock(root_lock);
+> > +     spin_lock(&q->perturb_lock);
+> >       q->perturbation =3D nkey;
+> >       if (!q->filter_list && q->tail)
+> >               sfq_rehash(sch);
+>
+> [Severity: High]
+> This isn't a bug introduced by this patch, but can sfq_perturbation() sti=
+ll
+> rehash a live sfq while holding a stale root lock?
+>
+> root_lock is sampled, then acquired, and never rechecked. With HTB offloa=
+d,
+> deleting another leaf class can move a live sfq leaf to a different queue
+> through this path in net/sched/sch_htb.c:
+>
+>   htb_destroy_class_offload()
+>     htb_offload_move_qdisc()
+>
+> If the perturb timer fires during the move, is this sequence possible?
+>
+> CPU0
+> htb_offload_move_qdisc()
+>     qdisc =3D dev_graft_qdisc(queue_old, NULL);
+>
+> CPU1
+> sfq_perturbation()
+>     root_lock =3D qdisc_lock(qdisc_root_sleeping(sch));
+>     /* resolves to the noop_qdisc lock */
+>
+> CPU0
+> htb_offload_move_qdisc()
+>     cl_old->leaf.q->dev_queue =3D queue_new;
+>     qdisc =3D dev_graft_qdisc(queue_new, cl_old->leaf.q);
+>     dev_activate(dev);
+>     /* the leaf is live again under its own lock */
+>
+> CPU1
+> sfq_perturbation()
+>     spin_lock(root_lock);
+>     spin_lock(&q->perturb_lock);
+>     sfq_rehash(sch);
+>
+> CPU0
+> sfq_dequeue()
+>     skb =3D slot_dequeue_head(slot);
+>     sfq_dec(q, a);
+>
+> There is no grace period between the two grafts, so the rcu_read_lock() i=
+n the
+> timer doesn't prevent this.
+>
+> sfq_enqueue() and sfq_dequeue() on the live path hold only the leaf's own=
+ root
+> lock and don't take perturb_lock, so the two sides share no lock.
+>
+> Could that corrupt the slot skb lists, q->dep[] and q->tail, and lead to =
+a
+> use-after-free or double free of the queued skbs?
+>
+> The commit message defers htb_offload_move_qdisc() to a separate fix, but=
+ the
+> only uncovered sfq code it names is the sfq_change() loop. Could it also =
+say
+> that the live enqueue/dequeue path is exposed, and reference the separate=
+ fix?
+>
+> Alternatively, would it work to re-read qdisc_root_sleeping() after takin=
+g
+> root_lock, and retry if the lock no longer matches?
+>
+> > +     spin_unlock(&q->perturb_lock);
+> >       spin_unlock(root_lock);
+>
+> [ ... ]
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/SER-QDTR.v2.r0.20261229113907%40mojatatu.com
