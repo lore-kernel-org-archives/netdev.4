@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798863544;
-	b=ioVFy8Ux5aC6GMxuHQzyFSxYV09/C/q5iMk/i8A0D/+kln0G4BCMNjsdB2lZpvQyiDrp
-	 0IUB22ieniiFZF8DXZ+cRo1hrldKMy4vnN1SIuPa235Uc+zRacdb5xxAB2pww5BDMZWFk
-	 xYAj30RqN1I44SvHJqiPKkjEgobr4J9DzjMJnZLFBwzPUsAqsaqZlHMbj7y1qU3NLcdT8
-	 RxdvYaUsLLpe4EbAZPr3ktBezhztdiY1mLNC2uszaH5TtfFgsomyISv3t759HFuLr77Ev
-	 RoREDvAyAov4OZNsAYhaq5bMdPXLSJY6T4gkLVsr7MxCVLM/1FdsSDjl+838C7AzYtQ==
+	t=1798863564;
+	b=P8uFj1on8/gyDBBcSRC0TdVlvuliRwjHv0C7Z2ug/PT8seEBH3KATlhttLhuieMagn80
+	 aiUtI3h0Jg6MbfUu2JYL6LBW7L85fxhs3HRFetzt0luWvfpEcHdbtvkT3Vu1S7VasS5y0
+	 KM8d+G1s8QAlasDDTwhLbpGWh9FZeGZS85YnnhZu0L67d3SdLivB+JkZotUGX6m6JENoZ
+	 j2ieyZji7A1Uh8kSQ5G/zb47AV4e/CeBishvnLas9IBfqBDOQe6OergTviYmxnVz9RBFC
+	 5vDQinv4ftRBwf6A2eNkKO13M+DXtLmvvQx66fcYLDtjhmNw5QVp8Mxn6RRZ+6aBgXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798863544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798863564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ef2WMASrJqxRFz24beNfwMRoTte4LapfMTwvvYkoXK4=;
-	b=kYgteTBODya31jCkO1rx3xNNtHMuJv2RtfTiY50ZrmNqLDMK8mbWQVA+TCCn6jjVjI+O
-	 s2x6x5wlyU2dfbM2cqF20TV05zzwh8FauPq8sC8mf7qoeP9wXqO/1R7sEwjXKkWnUeRVc
-	 o1ans4+JiCv6emCIdJbzX4kNzjCdTy4d6Z33jOsZ0oNVfclrW+554HV1CUI/JlTi9WF7h
-	 J065+sUZE9evh7lGEKUnMN1N0yHlFBshIjfVWfTpv9pQlNjQr6LYwjAmELXjmLKlJb95w
-	 Hq2Qbz1bcN/jtUL5qB+EqjzERxP10ah/walv3dBt54IZr81NiIVe5SWaJp7/1gudH8Q==
+	bh=PtnETSLObu5XSPn/whGhnltnOO2TmwUm5y5GvobF0+U=;
+	b=OQjuidWpYFssn5tszOavDUec1nUmkdde6Eb5jTLMGxiWLygt3tN8THcIjk03oMjiIL0G
+	 h2qGofetTZWw3GdVUpMJIC3e82FgmimacKAXNK4HzTEGGo9KMWs3ezwNxXoLooWnCjtVD
+	 yjPNKBOd03fUVl53ddNVbzm3bgCSbmim2S/sgTnMe8gHPdCoCe51VAq2HHLPaQyg4d95M
+	 PC5jmRKs4xajZcQr+kEDIozvhKALhbtzclv+9C9eMtJBak5oeJ4qV/CWH1P93iueORaE8
+	 kF1WvqsQf27NGUZzrk4gBfbJd7+Z6rbFh6kpt53xMUy+1V1JfIG58MOzmTKdAltGOuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAGEWpyh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSkRc5gZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BAB13606A688;
-	Sat,  2 Jan 2027 04:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 07C71606A689;
+	Sat,  2 Jan 2027 04:19:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAGEWpyh
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E30AD1F000C4;
-	Sat,  2 Jan 2027 04:19:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSkRc5gZ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2F7581F000CA;
+	Sat,  2 Jan 2027 04:19:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798863544;
-	bh=ef2WMASrJqxRFz24beNfwMRoTte4LapfMTwvvYkoXK4=;
+	s=k20260515; t=1798863563;
+	bh=PtnETSLObu5XSPn/whGhnltnOO2TmwUm5y5GvobF0+U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fAGEWpyhbjdQCs41JF3ht8k8g7duFRAhyOHOvUfI4Bk7y++F/LCwGPdqvl6E5qmgI
-	 GmQC2Numc3Fi7ZsNPY2nfGQ4GQrbk61vqsWbsSymKpB307IAyEOhnsXWag+7zOKWrS
-	 OYPRWhHVW2DDV9tC7VsS7q+Pha2l17o6kW//qekD/8vVUsMTK32y7IhpIuwJ1GawPQ
-	 vfpIFf2ZQVSEhbQHPmxzjxLZHnzEzGQ4lU/MQK0jU+hjDWqODDL5Q4W/2/R6Ni0rV3
-	 fQxshFNUw+W1Nxl7N2/FJBffn3jwrSnzILqSZigRpOziT0sWeEIAW2UklKcaKEFIFv
-	 FIoqAa7OsiBYA==
+	b=eSkRc5gZK+U9YEmDWaOTDqzmY+dQPIPJlrE1/UdQQaCO3Yo7p3Fk1b0Uo/z9UDAU9
+	 aMpZ6yemA2E6qaKZqZUo6wg/ragPCSddojw64RYtJdpTMMnt8okSV6av1iZwv3DPi0
+	 OkPu2cyYMH6X1CH6OEwz2RWJO+m5vwMzWN5iL7ybMIrruHVGyXIHZX2DybV2FsE29H
+	 lvGVp66Vm+KSTQwY4awLWT/TdZbmwmPZSPryIVfbpCqsrO+lWdPAlREkIl8r6DCiSj
+	 7YtBy6oCpWZNv23X6c7oy8OTCEUhhUPmszbxLUnh/S/IGWT9Nm/7SxkEhV6ZgWpPtP
+	 a3jFklPGOwdow==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v11 09/15] s390/cert_store: Start tracking subsystem keys
-Date: Sat,  2 Jan 2027 06:18:17 +0200
-Message-ID: <20270102041823.1606873-10-jarkko@kernel.org>
+Subject: [PATCH v11 14/15] KEYS: Pin the backing kernel module for a key type
+Date: Sat,  2 Jan 2027 06:18:22 +0200
+Message-ID: <20270102041823.1606873-15-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270102041823.1606873-1-jarkko@kernel.org>
 References: <20270102041823.1606873-1-jarkko@kernel.org>
@@ -106,348 +106,440 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cert_store falls back to unregistering and re-registering
-key_type_cert_store_key to purge keys when keyring invalidation fails.
-Once unregister_key_type() stops reaping live keys via key_type_dead,
-that fallback can no longer clear extant certificates.
+A key type can be looked up before its module has finished loading or
+while its exit routine is running. The caller can invoke preparse()
+before key_alloc() has a chance to take a module reference.
 
-Register key_type_cert_store_key once during init before creating sysfs
-attributes, and track subsystem-created keys explicitly so that the
-refresh operation unlinks and invalidates previous entries directly.
+Record THIS_MODULE when registering a key type. Pin the owner in
+key_type_lookup() until key_type_put(). Return -ENODEV if the module
+is still initializing or going away, and -ENOKEY for an unknown type.
 
-Unlink the old keyring from its parent before invalidating it so GC
-cannot remove the link first.
-
-Represent the uninitialized state with a positive value, since a failed
-refresh stores a negative error code and -1 (-EPERM) would otherwise be
-reported as "uninitialized". Access the status with READ_ONCE() and
-WRITE_ONCE(), as cs_status_show() reads it without cs_refresh_lock.
+Take separate references for keys and keyring restrictions. Drop them
+under RCU protection so that the type remains accessible until its
+counters have been updated.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 191 ++++++++++++++--------------------
- 1 file changed, 79 insertions(+), 112 deletions(-)
+ include/linux/key-type.h |  7 +++-
+ security/keys/gc.c       | 39 +++++++++++++++------
+ security/keys/internal.h |  8 +++++
+ security/keys/key.c      | 73 +++++++++++++++++++++++++---------------
+ security/keys/keyring.c  | 35 +++++++++++++++----
+ 5 files changed, 116 insertions(+), 46 deletions(-)
 
-diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 6e518ff38322..456f2d4767b5 100644
---- a/arch/s390/kernel/cert_store.c
-+++ b/arch/s390/kernel/cert_store.c
-@@ -17,8 +17,8 @@
+diff --git a/include/linux/key-type.h b/include/linux/key-type.h
+index f7b35d958270..f64885eb78da 100644
+--- a/include/linux/key-type.h
++++ b/include/linux/key-type.h
+@@ -10,10 +10,12 @@
+ 
  #include <linux/key.h>
- #include <linux/keyctl.h>
- #include <linux/kobject.h>
-+#include <linux/list.h>
- #include <linux/module.h>
--#include <linux/rwsem.h>
- #include <linux/seq_file.h>
+ #include <linux/errno.h>
++#include <linux/init.h>
+ #include <linux/cache.h>
+ 
+ #ifdef CONFIG_KEYS
+ 
++struct module;
+ struct kernel_pkey_query;
+ struct kernel_pkey_params;
+ 
+@@ -162,6 +164,7 @@ struct key_type {
+ 				     const void *in, const void *in2);
+ 
+ 	/* internal fields */
++	struct module		*owner;
+ 	struct list_head	link;		/* link in types list */
+ 	struct lock_class_key	lock_class;	/* key->sem lock class */
+ 	bool			track_keys;	/* Type can be unregistered */
+@@ -176,7 +179,9 @@ static inline bool key_type_in_use(const struct key_type *type)
+ {
+ 	return atomic_read_acquire(&type->nr_keys) != 0;
+ }
+-extern int register_key_type(struct key_type *ktype);
++
++int __register_key_type(struct key_type *ktype, struct module *owner);
++#define register_key_type(ktype) __register_key_type(ktype, THIS_MODULE)
+ extern void unregister_key_type(struct key_type *ktype);
+ 
+ extern int key_payload_reserve(struct key *key, size_t datalen);
+diff --git a/security/keys/gc.c b/security/keys/gc.c
+index 784b27e2c528..e7d748b757ef 100644
+--- a/security/keys/gc.c
++++ b/security/keys/gc.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/mutex.h>
  #include <linux/slab.h>
- #include <linux/sysfs.h>
-@@ -317,6 +317,18 @@ static int check_certificate_valid(const struct vce *vce)
- 	return check_certificate_hash(vce);
- }
++#include <linux/module.h>
+ #include <linux/security.h>
+ #include <keys/keyring-type.h>
+ #include "internal.h"
+@@ -176,8 +177,11 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
+ 		struct key *key =
+ 			list_entry(keys->next, struct key, graveyard_link);
+ 		struct key_type *type = key->type;
++		struct module *owner = type->owner;
+ 		struct key_type *restrict_type =
+ 			key->restrict_link ? key->restrict_link->keytype : NULL;
++		struct module *restrict_owner =
++			restrict_type ? restrict_type->owner : NULL;
+ 		short state = key->state;
  
-+struct cert_store_key {
-+	struct list_head list;
-+	struct key *key;
-+};
-+
-+static DEFINE_MUTEX(cs_refresh_lock);
-+/* Owned references, protected by cs_refresh_lock. */
-+static LIST_HEAD(cs_keys);
-+static struct key *active_cs_keyring;
-+static struct key *cs_keyring_parent;
-+
-+/* Return an owned reference to the user session keyring. */
- static struct key *get_user_session_keyring(void)
- {
- 	key_ref_t us_keyring_ref;
-@@ -326,139 +338,79 @@ static struct key *get_user_session_keyring(void)
- 	if (IS_ERR(us_keyring_ref)) {
- 		pr_dbf_msg("Couldn't get user session keyring: %ld",
- 			   PTR_ERR(us_keyring_ref));
--		return ERR_PTR(-ENOKEY);
-+		return ERR_CAST(us_keyring_ref);
- 	}
- 	return key_ref_to_ptr(us_keyring_ref);
- }
+ 		list_del(&key->graveyard_link);
+@@ -191,8 +195,13 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
+ #endif
  
--/* Invalidate all keys from cert_store keyring. */
--static int invalidate_keyring_keys(struct key *keyring)
--{
--	unsigned long num_keys, key_index;
--	long keyring_payload_len, rc;
--	key_serial_t *key_array;
--	struct key *current_key;
--
--	scoped_guard(rwsem_read, &keyring->sem) {
--		keyring_payload_len = key_type_keyring.read(keyring, NULL, 0);
--		if (keyring_payload_len <= 0)
--			return keyring_payload_len;
--
--		num_keys = keyring_payload_len / sizeof(key_serial_t);
--		key_array = kzalloc_objs(key_serial_t, num_keys);
--		if (!key_array)
--			return -ENOMEM;
--
--		rc = key_type_keyring.read(keyring, (char *)key_array, keyring_payload_len);
--	}
--
--	if (rc != keyring_payload_len) {
--		pr_dbf_msg("Couldn't read keyring payload");
--		rc = rc < 0 ? rc : -EINVAL;
--		goto out;
--	}
--
--	rc = 0;
--	for (key_index = 0; key_index < num_keys; key_index++) {
--		current_key = key_lookup(key_array[key_index]);
--		if (IS_ERR(current_key))
+ 		/* Throw away the key data if the key is instantiated */
+-		if (state == KEY_IS_POSITIVE && type->destroy)
+-			type->destroy(key);
++		if (state == KEY_IS_POSITIVE) {
++			if (type->destroy)
++				type->destroy(key);
++		} else if (key->restrict_link) {
++			key_put(key->restrict_link->key);
++			kfree(key->restrict_link);
++		}
+ 
+ 		security_key_free(key);
+ 
+@@ -206,19 +215,28 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
+ 
+ 		memzero_explicit(key, sizeof(*key));
+ 		kmem_cache_free(key_jar, key);
+-		if (restrict_type)
++
++		/* Keep types mapped across free_module()'s synchronize_rcu(). */
++		rcu_read_lock();
++		if (restrict_type) {
++			module_put(restrict_owner);
+ 			atomic_dec_return_release(&restrict_type->nr_keys);
+-		if (!type->track_keys)
++		}
++		if (!type->track_keys) {
++			rcu_read_unlock();
+ 			continue;
++		}
++		module_put(owner);
+ 
+ 		/* The next key keeps the type alive across the batch. */
+ 		batch++;
+-		if (chunk && !list_empty(keys) &&
+-		    list_first_entry(keys, struct key, graveyard_link)->type == type)
 -			continue;
--		pr_dbf_msg("Invalidating key %08x", current_key->serial);
--
--		rc = key_unlink(keyring, current_key);
--		if (rc)
--			pr_dbf_msg("Couldn't unlink key %08x: %ld", current_key->serial, rc);
--		key_invalidate(current_key);
--		key_put(current_key);
--		if (rc)
--			break;
--	}
--out:
--	kfree(key_array);
--	return rc;
--}
--
--static struct key *find_cs_keyring(void)
--{
--	struct key *us_keyring;
--	key_ref_t cs_keyring_ref;
--
--	us_keyring = get_user_session_keyring();
--	if (!IS_ERR(us_keyring)) {
--		cs_keyring_ref = keyring_search(make_key_ref(us_keyring, true),
--						&key_type_keyring,
--						CERT_STORE_KEYRING_NAME,
--						false);
--		key_put(us_keyring);
--		if (!IS_ERR(cs_keyring_ref))
--			return key_ref_to_ptr(cs_keyring_ref);
--	}
--	return NULL;
--}
--
- static void cleanup_cs_keys(void)
- {
--	struct key *cs_keyring, *us_keyring;
-+	struct cert_store_key *entry, *tmp;
-+	int rc;
- 
--	cs_keyring = find_cs_keyring();
--	if (!cs_keyring)
-+	if (!active_cs_keyring)
- 		return;
- 
--	pr_dbf_msg("Found cert_store keyring. Purging...");
--	/*
--	 * Remove cert_store_key_type in case invalidation
--	 * of old cert_store keys failed (= severe error).
--	 */
--	if (invalidate_keyring_keys(cs_keyring))
--		unregister_key_type(&key_type_cert_store_key);
--
--	keyring_clear(cs_keyring);
--	key_invalidate(cs_keyring);
--	us_keyring = get_user_session_keyring();
--	if (!IS_ERR(us_keyring)) {
--		key_unlink(us_keyring, cs_keyring);
--		key_put(us_keyring);
-+	/* Invalidate even certificates unlinked or linked into other keyrings. */
-+	list_for_each_entry_safe(entry, tmp, &cs_keys, list) {
-+		key_invalidate(entry->key);
-+		key_put(entry->key);
-+		list_del(&entry->list);
-+		kfree(entry);
+-		atomic_sub_return_release(batch, &type->gc_pending);
+-		atomic_sub_return_release(batch, &type->nr_keys);
+-		batch = 0;
++		if (!chunk || list_empty(keys) ||
++		    list_first_entry(keys, struct key, graveyard_link)->type != type) {
++			atomic_sub_return_release(batch, &type->gc_pending);
++			atomic_sub_return_release(batch, &type->nr_keys);
++			batch = 0;
++		}
++		rcu_read_unlock();
  	}
--	key_put(cs_keyring);
-+
-+	rc = keyring_clear(active_cs_keyring);
-+	if (rc)
-+		pr_dbf_msg("Couldn't clear cert_store keyring: %d", rc);
-+
-+	/* Unlink before invalidation can schedule keyring GC. */
-+	rc = key_unlink(cs_keyring_parent, active_cs_keyring);
-+	if (rc && rc != -ENOENT)
-+		pr_dbf_msg("Couldn't unlink cert_store keyring: %d", rc);
-+
-+	key_invalidate(active_cs_keyring);
-+	key_put(active_cs_keyring);
-+	key_put(cs_keyring_parent);
-+	active_cs_keyring = NULL;
-+	cs_keyring_parent = NULL;
  }
  
-+/* Return a borrowed reference; cleanup_cs_keys() owns the keyring. */
- static struct key *create_cs_keyring(void)
- {
- 	struct key_restriction *restriction;
--	struct key *cs_keyring, *us_keyring;
-+	struct key *cs_keyring, *parent;
+@@ -618,6 +636,7 @@ static void key_garbage_collector(struct work_struct *work)
+ 	spin_unlock(&key_serial_lock);
+ 	kdebug("destroy key %d", key->serial);
+ 	down_write(&key->sem);
++	module_put(key_gc_dead_keytype->owner);
+ 	atomic_dec_return_release(&key_gc_dead_keytype->nr_keys);
+ 	key->type = &key_type_dead;
+ 	if (key_gc_dead_keytype->destroy)
+diff --git a/security/keys/internal.h b/security/keys/internal.h
+index 5750655c0186..367ddace40ed 100644
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -12,6 +12,7 @@
+ #include <linux/wait_bit.h>
+ #include <linux/cred.h>
+ #include <linux/key-type.h>
++#include <linux/module.h>
+ #include <linux/task_work.h>
+ #include <linux/keyctl.h>
+ #include <linux/refcount.h>
+@@ -100,6 +101,13 @@ extern void key_set_index_key(struct keyring_index_key *index_key);
+ extern struct key_type *key_type_lookup(const char *type);
+ extern void key_type_put(struct key_type *ktype);
  
- 	/* Cleanup previous cs_keyring and all associated keys if any. */
- 	cleanup_cs_keys();
--	us_keyring = get_user_session_keyring();
--	if (IS_ERR(us_keyring))
--		return NULL;
-+	parent = get_user_session_keyring();
-+	if (IS_ERR(parent))
-+		return parent;
++static inline bool key_type_try_get(struct key_type *type)
++{
++	struct module *owner = type->owner;
 +
- 	restriction = kzalloc_obj(*restriction);
- 	if (!restriction) {
--		key_put(us_keyring);
--		return NULL;
-+		key_put(parent);
-+		return ERR_PTR(-ENOMEM);
- 	}
- 	/* Reject all links, the kernel bypasses the restriction. */
- 	restriction->check = restrict_link_reject;
++	return !owner || (!module_is_coming(owner) && try_module_get(owner));
++}
 +
- 	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
- 				   GLOBAL_ROOT_GID, current_cred(),
- 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
- 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
--				   restriction, us_keyring);
--	key_put(us_keyring);
-+				   restriction, parent);
- 	if (IS_ERR(cs_keyring)) {
- 		kfree(restriction);
- 		pr_dbf_msg("Can't allocate cert_store keyring");
--		return NULL;
-+		key_put(parent);
-+		return cs_keyring;
- 	}
+ extern int __key_link_lock(struct key *keyring,
+ 			   const struct keyring_index_key *index_key);
+ extern int __key_move_lock(struct key *l_keyring, struct key *u_keyring,
+diff --git a/security/keys/key.c b/security/keys/key.c
+index ab0f22b48bc2..feeeba66f925 100644
+--- a/security/keys/key.c
++++ b/security/keys/key.c
+@@ -7,6 +7,7 @@
  
-+	active_cs_keyring = cs_keyring;
-+	cs_keyring_parent = parent;
- 	pr_dbf_msg("Successfully allocated cert_store keyring: %08x", cs_keyring->serial);
+ #include <linux/export.h>
+ #include <linux/init.h>
++#include <linux/module.h>
+ #include <linux/poison.h>
+ #include <linux/sched.h>
+ #include <linux/slab.h>
+@@ -234,21 +235,32 @@ struct key *key_alloc(struct key_type *type, const char *desc,
  
--	/*
--	 * In case a previous clean-up ran into an
--	 * error and unregistered key type.
--	 */
--	register_key_type(&key_type_cert_store_key);
--
- 	return cs_keyring;
- }
- 
-@@ -496,6 +448,7 @@ static char *get_key_description(struct vcssb *vcssb, const struct vce *vce)
- static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
- 			       struct key *keyring)
- {
-+	struct cert_store_key *entry;
- 	key_ref_t newkey;
- 	char *desc;
- 	int rc;
-@@ -504,6 +457,13 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
- 	if (!desc)
- 		return -ENOMEM;
- 
-+	/* Reserve cleanup tracking before the key can be linked elsewhere. */
-+	entry = kmalloc_obj(*entry);
-+	if (!entry) {
-+		rc = -ENOMEM;
+ 	key = ERR_PTR(-EINVAL);
+ 	if (!desc || !*desc)
+-		goto error;
++		goto out;
+ 	if (restrict_link && type != &key_type_keyring)
+-		goto error;
++		goto out;
++
++	if (!key_type_try_get(type)) {
++		key = ERR_PTR(-ENODEV);
 +		goto out;
 +	}
 +
- 	newkey = key_create_or_update(
- 		make_key_ref(keyring, true), CERT_STORE_KEY_TYPE_NAME,
- 		desc, (u8 *)vce + vce->vce_hdr.vc_offset,
-@@ -515,10 +475,12 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
- 	if (rc) {
- 		pr_dbf_msg("Couldn't create a key from Certificate Entry (%d)", rc);
- 		rc = -ENOKEY;
-+		kfree(entry);
- 		goto out;
- 	}
- 
--	key_ref_put(newkey);
-+	entry->key = key_ref_to_ptr(newkey);
-+	list_add_tail(&entry->list, &cs_keys);
- out:
- 	kfree(desc);
- 	return rc;
-@@ -738,13 +700,13 @@ static int fill_cs_keyring(void)
- 	if (rc)
- 		goto cleanup_keys;
- 
--	rc = -ENOMEM;
- 	cs_keyring = create_cs_keyring();
--	if (!cs_keyring)
-+	if (IS_ERR(cs_keyring)) {
-+		rc = PTR_ERR(cs_keyring);
- 		goto cleanup_keys;
++	if (restrict_link && restrict_link->keytype &&
++	    !key_type_try_get(restrict_link->keytype)) {
++		key = ERR_PTR(-ENODEV);
++		goto out_put_module;
 +	}
  
- 	rc = add_certificates_to_keyring(vcssb, cs_keyring);
--	key_put(cs_keyring);
- 	if (rc)
- 		goto cleanup_keys;
- 
-@@ -757,18 +719,19 @@ static int fill_cs_keyring(void)
- 	return rc;
- }
- 
--static DEFINE_MUTEX(cs_refresh_lock);
--static int cs_status_val = -1;
-+static int cs_status_val = 1;
- 
- static ssize_t cs_status_show(struct kobject *kobj,
- 			      struct kobj_attribute *attr, char *buf)
- {
--	if (cs_status_val == -1)
-+	int status = READ_ONCE(cs_status_val);
-+
-+	if (status > 0)
- 		return sysfs_emit(buf, "uninitialized\n");
--	else if (cs_status_val == 0)
-+	if (!status)
- 		return sysfs_emit(buf, "ok\n");
- 
--	return sysfs_emit(buf, "failed (%d)\n", cs_status_val);
-+	return sysfs_emit(buf, "failed (%d)\n", status);
- }
- 
- static struct kobj_attribute cs_status_attr = __ATTR_RO(cs_status);
-@@ -793,7 +756,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
- 			break;
+ 	if (type->vet_description) {
+ 		ret = type->vet_description(desc);
+ 		if (ret < 0) {
+ 			key = ERR_PTR(ret);
+-			goto error;
++			goto out_put_restrict_module;
+ 		}
  	}
- 	WRITE_ONCE(cs_refresh_task, NULL);
--	cs_status_val = rc;
-+	WRITE_ONCE(cs_status_val, rc);
- 	mutex_unlock(&cs_refresh_lock);
  
- 	return rc ?: count;
-@@ -829,14 +792,18 @@ static int __init cert_store_init(void)
- 	if (!cert_store_kobj)
- 		goto cleanup_dbf;
+ 	desclen = strlen(desc);
+ 	if (desclen >= KEY_MAX_DESC_SIZE)
+-		goto error;
++		goto out_put_restrict_module;
+ 	quotalen = desclen + 1 + type->def_datalen;
  
--	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
-+	rc = register_key_type(&key_type_cert_store_key);
- 	if (rc)
- 		goto cleanup_kobj;
+ 	/* get hold of the key tracking for this user */
+@@ -329,8 +341,6 @@ struct key *key_alloc(struct key_type *type, const char *desc,
+ 	if (restrict_link && restrict_link->keytype)
+ 		atomic_inc(&restrict_link->keytype->nr_keys);
+ 	key_alloc_serial(key);
+-
+-error:
+ 	return key;
  
--	register_key_type(&key_type_cert_store_key);
-+	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
-+	if (rc)
-+		goto cleanup_key_type;
+ security_error:
+@@ -344,7 +354,7 @@ struct key *key_alloc(struct key_type *type, const char *desc,
+ 	}
+ 	key_user_put(user);
+ 	key = ERR_PTR(ret);
+-	goto error;
++	goto out_put_restrict_module;
  
- 	return rc;
+ no_memory_3:
+ 	kmem_cache_free(key_jar, key);
+@@ -358,13 +368,22 @@ struct key *key_alloc(struct key_type *type, const char *desc,
+ 	key_user_put(user);
+ no_memory_1:
+ 	key = ERR_PTR(-ENOMEM);
+-	goto error;
++	goto out_put_restrict_module;
  
-+cleanup_key_type:
-+	unregister_key_type(&key_type_cert_store_key);
- cleanup_kobj:
- 	kobject_put(cert_store_kobj);
- cleanup_dbf:
+ no_quota:
+ 	spin_unlock_irqrestore(&user->lock, irqflags);
+ 	key_user_put(user);
+ 	key = ERR_PTR(-EDQUOT);
+-	goto error;
++
++out_put_restrict_module:
++	if (restrict_link && restrict_link->keytype)
++		module_put(restrict_link->keytype->owner);
++
++out_put_module:
++	module_put(type->owner);
++
++out:
++	return key;
+ }
+ EXPORT_SYMBOL(key_alloc);
+ 
+@@ -797,29 +816,25 @@ struct key *key_lookup(key_serial_t id)
+ EXPORT_SYMBOL(key_lookup);
+ 
+ /*
+- * Find and lock the specified key type against removal.
+- *
+- * We return with the sem read-locked if successful.  If the type wasn't
+- * available -ENOKEY is returned instead.
++ * Pin the type's module before the caller can invoke any of its methods.
++ * On success key_type_put() releases both the pin and key_types_sem.
+  */
+ struct key_type *key_type_lookup(const char *type)
+ {
+ 	struct key_type *ktype;
++	int ret = -ENOKEY;
+ 
+ 	down_read(&key_types_sem);
+-
+-	/* look up the key type to see if it's one of the registered kernel
+-	 * types */
+ 	list_for_each_entry(ktype, &key_types_list, link) {
+-		if (strcmp(ktype->name, type) == 0)
+-			goto found_kernel_type;
++		if (strcmp(ktype->name, type))
++			continue;
++		if (key_type_try_get(ktype))
++			return ktype;
++		ret = -ENODEV;
++		break;
+ 	}
+-
+ 	up_read(&key_types_sem);
+-	ktype = ERR_PTR(-ENOKEY);
+-
+-found_kernel_type:
+-	return ktype;
++	return ERR_PTR(ret);
+ }
+ 
+ void key_set_timeout(struct key *key, unsigned timeout)
+@@ -842,6 +857,7 @@ EXPORT_SYMBOL_GPL(key_set_timeout);
+  */
+ void key_type_put(struct key_type *ktype)
+ {
++	module_put(ktype->owner);
+ 	up_read(&key_types_sem);
+ }
+ 
+@@ -1311,20 +1327,19 @@ int generic_key_instantiate(struct key *key, struct key_preparsed_payload *prep)
+ EXPORT_SYMBOL(generic_key_instantiate);
+ 
+ /**
+- * register_key_type - Register a type of key.
++ * __register_key_type - Register a type of key.
+  * @ktype: The new key type.
++ * @owner: Module owning the key type.
+  *
+  * Register a new key type.
+  *
+  * Returns 0 on success or -EEXIST if a type of this name already exists.
+  */
+-int register_key_type(struct key_type *ktype)
++int __register_key_type(struct key_type *ktype, struct module *owner)
+ {
+ 	struct key_type *p;
+ 	int ret;
+ 
+-	memset(&ktype->lock_class, 0, sizeof(ktype->lock_class));
+-
+ 	ret = -EEXIST;
+ 	down_write(&key_types_sem);
+ 
+@@ -1334,6 +1349,8 @@ int register_key_type(struct key_type *ktype)
+ 			goto out;
+ 	}
+ 
++	memset(&ktype->lock_class, 0, sizeof(ktype->lock_class));
++	ktype->owner = owner;
+ 	/* Permanent types installed by key_init() never need flushing. */
+ 	ktype->track_keys = true;
+ 	list_add(&ktype->link, &key_types_list);
+@@ -1345,7 +1362,7 @@ int register_key_type(struct key_type *ktype)
+ 	up_write(&key_types_sem);
+ 	return ret;
+ }
+-EXPORT_SYMBOL(register_key_type);
++EXPORT_SYMBOL(__register_key_type);
+ 
+ /**
+  * unregister_key_type - Unregister a type of key.
+diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+index e091d0183835..a4eec83604da 100644
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/export.h>
+ #include <linux/init.h>
++#include <linux/module.h>
+ #include <linux/sched.h>
+ #include <linux/slab.h>
+ #include <linux/security.h>
+@@ -493,8 +494,12 @@ struct key *keyring_alloc(const char *description, kuid_t uid, kgid_t gid,
+ 	if (!IS_ERR(keyring)) {
+ 		ret = key_instantiate_and_link(keyring, NULL, 0, dest, NULL);
+ 		if (ret < 0) {
+-			if (restrict_link && restrict_link->keytype)
++			if (restrict_link && restrict_link->keytype) {
++				rcu_read_lock();
++				module_put(restrict_link->keytype->owner);
+ 				atomic_dec_return_release(&restrict_link->keytype->nr_keys);
++				rcu_read_unlock();
++			}
+ 			keyring->restrict_link = NULL;
+ 			key_put(keyring);
+ 			keyring = ERR_PTR(ret);
+@@ -923,7 +928,7 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
+ 
+ 		if (!restrict_type->lookup_restriction) {
+ 			ret = -ENOENT;
+-			goto error;
++			goto out;
+ 		}
+ 
+ 		restrict_link = restrict_type->lookup_restriction(restriction);
+@@ -931,7 +936,13 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
+ 
+ 	if (IS_ERR(restrict_link)) {
+ 		ret = PTR_ERR(restrict_link);
+-		goto error;
++		goto out;
++	}
++
++	if (restrict_link && restrict_link->keytype &&
++	    !key_type_try_get(restrict_link->keytype)) {
++		ret = -ENODEV;
++		goto out_free_restriction;
+ 	}
+ 
+ 	down_write(&keyring->sem);
+@@ -951,12 +962,21 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
+ 	up_write(&keyring_serialise_restrict_sem);
+ 	up_write(&keyring->sem);
+ 
+-	if (ret < 0) {
++	if (ret < 0)
++		goto out_put_module;
++
++	goto out;
++
++out_put_module:
++	if (restrict_link && restrict_link->keytype)
++		module_put(restrict_link->keytype->owner);
++
++out_free_restriction:
++	if (restrict_link)
+ 		key_put(restrict_link->key);
+-		kfree(restrict_link);
+-	}
++	kfree(restrict_link);
+ 
+-error:
++out:
+ 	if (restrict_type)
+ 		key_type_put(restrict_type);
+ 
+@@ -1725,6 +1745,7 @@ void keyring_restriction_gc(struct key *keyring, struct key_type *dead_type)
+ 
+ 		key_put(keyres->key);
+ 		keyres->key = NULL;
++		module_put(dead_type->owner);
+ 		atomic_dec_return_release(&dead_type->nr_keys);
+ 		keyres->keytype = NULL;
+ 	}
 -- 
 2.47.3
 
